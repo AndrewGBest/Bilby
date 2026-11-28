@@ -443,7 +443,7 @@ fn the_first_install_from_a_source_nobody_checks_is_explained_once() {
         // Nothing starts until the person has read what is different about GitHub.
         assert_eq!(s.store().get_gate(), 1, "{shell:?}");
         assert_eq!(s.store().get_gate_title(), "Your first install from GitHub");
-        assert!(s.store().get_gate_text().contains("Nobody checks what projects publish on GitHub."));
+        assert!(s.store().get_gate_text().starts_with("GitHub has no review process."));
         assert_eq!(s.store().get_install_state(), 0);
 
         // Stepping back installs nothing and remembers nothing: it is said again.

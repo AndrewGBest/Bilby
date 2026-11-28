@@ -620,10 +620,6 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "다운로드 위치"
 
-msgctxt "SettingsBody"
-msgid "Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere."
-msgstr "각 줄은 해당 출처에 대한 사실이며, 특정 앱에 대한 평가가 아닙니다. 꼼꼼한 프로젝트는 어디에서나 안전할 수 있고, 허술한 프로젝트는 어디에서도 안전하지 않습니다."
-
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{}에 설치하는 모든 방법"

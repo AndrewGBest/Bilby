@@ -620,10 +620,6 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "Загрузки сохраняются в"
 
-msgctxt "SettingsBody"
-msgid "Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere."
-msgstr "Каждая строка — это факт об источнике, а не оценка отдельного приложения. Аккуратный проект может быть безопасным где угодно, а небрежный — нигде."
-
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Все способы установки на {}"

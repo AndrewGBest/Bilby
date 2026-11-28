@@ -27,8 +27,8 @@ pub(crate) fn rows(facts: &[Fact]) -> ModelRc<SafetyFact> {
 }
 
 /// The five things said of a source, under its name.
-pub(crate) fn of_source(kind: SourceKind, id: &str) -> SourceSafety {
-    SourceSafety { id: id.into(), label: l(kind.label()), facts: rows(&safety::of_source(kind)) }
+pub(crate) fn of_source(kind: SourceKind, id: &str, system: &str) -> SourceSafety {
+    SourceSafety { id: id.into(), label: l(kind.label()), facts: rows(&safety::of_source(kind, system)) }
 }
 
 impl App {
@@ -40,7 +40,7 @@ impl App {
             let Some(details) = current.details.as_ref() else { return };
             let option = current.release().and_then(|release| release.options.first());
             let own = self.safety_own.lock().unwrap().clone();
-            safety::of_app(&details.summary, option, own)
+            safety::of_app(&details.summary, option, own, &self.platform.read().unwrap().os_name)
         };
         store.set_safety(rows(&facts));
     }
@@ -62,11 +62,12 @@ impl App {
     /// The same five things for each other source the open app can come from, to
     /// set beside the one chosen.
     pub(crate) fn show_source_comparison(&self, store: &Store) {
+        let system = self.platform.read().unwrap().os_name.clone();
         let others: Vec<SourceSafety> = store
             .get_app_sources()
             .iter()
             .filter(|source| !source.on)
-            .filter_map(|source| Some(of_source(AppId::parse(&source.id)?.source, &source.id)))
+            .filter_map(|source| Some(of_source(AppId::parse(&source.id)?.source, &source.id, &system)))
             .collect();
         store.set_other_sources(ModelRc::new(VecModel::from(others)));
     }

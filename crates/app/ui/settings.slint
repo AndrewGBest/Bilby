@@ -320,12 +320,6 @@ export component SettingsBody inherits Rectangle {
                     wrap: word-wrap;
                 }
                 for source[i] in Store.sources : SourceRow { source: source; safety: Store.sources-safety[i]; }
-                Text {
-                    text: @tr("Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere.");
-                    color: Theme.text-dim;
-                    font-size: 12px;
-                    wrap: word-wrap;
-                }
                 SafetyLegend { }
             }
 

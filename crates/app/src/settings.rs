@@ -265,7 +265,7 @@ impl App {
             self.catalog()
                 .available_sources()
                 .into_iter()
-                .map(|kind| crate::safety::of_source(kind, kind.prefix()))
+                .map(|kind| crate::safety::of_source(kind, kind.prefix(), &self.platform.read().unwrap().os_name))
                 .collect::<Vec<_>>(),
         )));
         ui.global::<Theme>().set_reduce_motion(settings.reduce_motion);

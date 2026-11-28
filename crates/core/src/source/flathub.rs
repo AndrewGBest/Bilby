@@ -204,6 +204,8 @@ struct Permissions {
     filesystems: Vec<String>,
     #[serde(default)]
     devices: Vec<String>,
+    #[serde(default)]
+    shared: Vec<String>,
 }
 
 /// Flathub serves pictures from its own media host; nothing else is ever fetched.
@@ -489,8 +491,11 @@ impl Source for Flathub {
             .get(&format!("{}/summary/{key}", self.api))
             .ok()
             .and_then(|body| serde_json::from_str(&body).ok());
-        let asked = summary.and_then(|summary| summary.metadata).unwrap_or_default().permissions;
-        crate::safety::of_flatpak(&asked.filesystems, &asked.devices)
+        // Nothing is said of an app whose permissions could not be read.
+        let Some(asked) = summary.and_then(|summary| summary.metadata).map(|metadata| metadata.permissions) else {
+            return Vec::new();
+        };
+        crate::safety::of_flatpak(&asked.filesystems, &asked.devices, &asked.shared)
     }
 
     fn search_hits_are_final(&self) -> Option<&'static str> {

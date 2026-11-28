@@ -620,10 +620,6 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "ダウンロードの保存先"
 
-msgctxt "SettingsBody"
-msgid "Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere."
-msgstr "各行はその提供元についての事実であり、個々のアプリへの評価ではありません。丁寧なプロジェクトはどこにあっても安全でありえますし、ずさんなプロジェクトはどこにあっても安全ではありません。"
-
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{} にインストールするすべての方法"

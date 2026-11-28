@@ -620,10 +620,6 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "Downloads landen in"
 
-msgctxt "SettingsBody"
-msgid "Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere."
-msgstr "Jede Zeile ist eine Tatsache über den Ort, kein Urteil über eine einzelne App. Ein sorgfältiges Projekt kann überall sicher sein, ein nachlässiges nirgends."
-
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Alle Installationswege für {}"

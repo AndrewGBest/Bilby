@@ -620,10 +620,6 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "下载保存到"
 
-msgctxt "SettingsBody"
-msgid "Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere."
-msgstr "每一行都是关于这个来源的事实，而不是对某个应用的评判。认真的项目在哪里都可以是安全的，马虎的项目在哪里都不安全。"
-
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "在 {} 上安装的所有方式"
