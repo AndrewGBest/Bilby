@@ -125,6 +125,10 @@ pub struct InstalledApp {
     /// announced as usual.
     #[serde(default)]
     pub skipped_version: String,
+    /// The file the store found on the computer and took on, for an app it did not
+    /// install: where it is kept, and where its updates are written over it.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub found_at: String,
 }
 
 /// An app marked to come back to. Enough is kept to show it without the network.
@@ -348,6 +352,7 @@ impl InstalledApp {
             flatpak: String::new(),
             installed_at: now,
             skipped_version: String::new(),
+            found_at: String::new(),
         }
     }
 }
@@ -408,6 +413,7 @@ mod tests {
             flatpak: String::new(),
             installed_at: 1,
             skipped_version: String::new(),
+            found_at: String::new(),
         }
     }
 

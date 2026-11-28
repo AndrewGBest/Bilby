@@ -3,13 +3,13 @@
 #[cfg(target_os = "linux")]
 use crate::activation::wayland_activation;
 use crate::gate::Guarded;
-use crate::text::plain;
+use crate::text::{plain, plural};
 use crate::{App, AppWindow, Elsewhere, Store};
 use bilby_core::model::{AppId, SourceKind};
-use bilby_core::state::State;
+use bilby_core::state::{InstalledApp, State};
 use bilby_core::{install, Error};
 use slint::{ComponentHandle, SharedString};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
@@ -159,6 +159,11 @@ impl App {
             if let Some(entry) = self.outside_entry(id) {
                 return Some(entry);
             }
+        }
+        // A file found on the computer and taken on is started where it is.
+        if let Some(found) = state.installed(id).filter(|a| !a.found_at.is_empty()) {
+            let path = PathBuf::from(&found.found_at);
+            return path.is_file().then_some(path);
         }
         let app = state.installed(id).filter(|a| a.store_managed)?;
         let path = PathBuf::from(app.path.as_deref()?);
@@ -461,5 +466,92 @@ impl App {
                 self.uninstall_with_system(ui, &app_id, &entry.name);
             }
         }
+    }
+}
+
+impl App {
+    /// Where apps the store did not install are looked for: the folders people keep
+    /// AppImages in, beside the one for downloads.
+    fn folders_to_search(&self) -> Vec<PathBuf> {
+        let mut folders = vec![self.dirs.applications.clone(), self.dirs.downloads.clone()];
+        // The store's Applications folder is in the person's home; so are the rest.
+        if let Some(home) = self.dirs.applications.parent() {
+            // Folder names, as people and other tools make them.
+            const USUAL: [&str; 6] = ["Downloads", "AppImages", "Apps", "Desktop", "bin", ".local/bin"]; // (not shown)
+            for name in USUAL {
+                folders.push(home.join(name));
+            }
+        }
+        folders
+    }
+
+    /// Look through the person's folders for AppImages the store did not install, and
+    /// take on each one that says where its updates come from: it joins the library,
+    /// stays where it is, and is written over when it is updated.
+    pub fn find_apps(self: &Arc<Self>, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        if store.get_finding_apps() {
+            return;
+        }
+        store.set_finding_apps(true);
+        let folders = self.folders_to_search();
+        self.job(
+            move |app| {
+                let state = app.state();
+                let catalog = app.catalog();
+                let mut silent = 0;
+                let mut taken: Vec<InstalledApp> = Vec::new();
+                for found in bilby_core::found::appimages(&folders) {
+                    let Some(id) = found.id.clone() else {
+                        silent += 1;
+                        continue;
+                    };
+                    let known = id.to_string();
+                    // Already in the library, or the same app found a second time.
+                    let have = state.installed(&known).is_some() || taken.iter().any(|a| a.id.eq_ignore_ascii_case(&known));
+                    let placed = state.library.iter().any(|a| a.path.as_deref().is_some_and(|p| Path::new(p) == found.path));
+                    if have || placed {
+                        continue;
+                    }
+                    // Its name as its source gives it; the file's own where that cannot be had.
+                    let mut summary = catalog
+                        .source_summary(&id)
+                        .unwrap_or_else(|_| bilby_core::model::AppSummary::new(id.clone(), found.name.clone()));
+                    if summary.name.is_empty() {
+                        summary.name = found.name.clone();
+                    }
+                    let file = found.path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+                    let mut entry =
+                        InstalledApp::new(&summary, &found.version, "AppImage", &file, bilby_core::state::now_unix());
+                    entry.path = Some(found.path.display().to_string());
+                    entry.found_at = found.path.display().to_string();
+                    taken.push(entry);
+                }
+                (taken, silent)
+            },
+            |app, ui, (taken, silent)| {
+                ui.global::<Store>().set_finding_apps(false);
+                let added = taken.len();
+                if added > 0 {
+                    app.update_state(ui, |state| {
+                        for entry in taken {
+                            state.record_install(entry);
+                        }
+                    });
+                    app.refresh(ui);
+                    app.toast(ui, &format!("{} added to your library from this computer.", plural(added, "app")), false);
+                    // What it has found may already be out of date.
+                    app.check_updates(ui, false);
+                } else if silent > 0 {
+                    app.toast(
+                        ui,
+                        "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.",
+                        false,
+                    );
+                } else {
+                    app.toast(ui, "No apps were found that are not already in your library.", false);
+                }
+            },
+        );
     }
 }

@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- **Bilby can take on AppImages that are already on the computer.** "Find apps
+  already on this computer", under Updates in Settings, looks in your Applications,
+  Downloads, AppImages, Apps and Desktop folders and the two `bin` folders. An
+  AppImage that says where its updates come from joins the library. It stays where
+  it is, and an update is written over it. One that does not say is left alone.
+  [Only for projects on GitHub, and not yet on a TV or for Windows programs.]
+
 - **Trailers.** An app's page shows the videos its store publishes, ahead of the
   pictures; Steam's for now. Pressing one plays it in a video player on the device
   (mpv, VLC, Celluloid or Videos), or in the browser where there is none. Bilby

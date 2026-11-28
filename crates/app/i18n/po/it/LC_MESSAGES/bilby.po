@@ -649,6 +649,14 @@ msgid "Files that won't work on this device"
 msgstr "File che non funzionano su questo dispositivo"
 
 msgctxt "SettingsBody"
+msgid "Find apps"
+msgstr "Trova app"
+
+msgctxt "SettingsBody"
+msgid "Find apps already on this computer"
+msgstr "Trova le app già presenti su questo computer"
+
+msgctxt "SettingsBody"
 msgid "Flatpak"
 msgstr "Flatpak"
 
@@ -931,6 +939,14 @@ msgstr "Licenza"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "Chiaro"
+
+msgctxt "SettingsBody"
+msgid "Looking…"
+msgstr "Ricerca…"
+
+msgctxt "SettingsBody"
+msgid "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
+msgstr "Cerca nelle tue cartelle le AppImage che Bilby non ha installato. Quella che indica da dove arrivano i suoi aggiornamenti entra nella tua libreria. Resta dov’è, e un aggiornamento viene scritto sopra."
 
 msgctxt "DetailsBody"
 msgid "Made by"

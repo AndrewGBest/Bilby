@@ -649,6 +649,14 @@ msgid "Files that won't work on this device"
 msgstr "无法在此设备上使用的文件"
 
 msgctxt "SettingsBody"
+msgid "Find apps"
+msgstr "查找应用"
+
+msgctxt "SettingsBody"
+msgid "Find apps already on this computer"
+msgstr "查找这台电脑上已有的应用"
+
+msgctxt "SettingsBody"
 msgid "Flatpak"
 msgstr "Flatpak"
 
@@ -929,6 +937,14 @@ msgstr "许可证"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "浅色"
+
+msgctxt "SettingsBody"
+msgid "Looking…"
+msgstr "正在查找…"
+
+msgctxt "SettingsBody"
+msgid "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
+msgstr "在你的文件夹中查找不是由 Bilby 安装的 AppImage。能说明更新来源的会加入你的资料库。它留在原处，更新时会覆盖原文件。"
 
 msgctxt "DetailsBody"
 msgid "Made by"

@@ -253,8 +253,16 @@ impl App {
                     return fail(format!("{} no longer has a file for this device", entry.name));
                 };
                 let selected = details.versions.iter().position(|r| r.version == picked);
+                // An AppImage found on the computer is updated with an AppImage, to go
+                // over the file the person keeps, whatever else would suit this device.
+                let option = details
+                    .release
+                    .as_ref()
+                    .filter(|_| !entry.found_at.is_empty())
+                    .and_then(|r| r.options.iter().position(|o| o.plan.action == install::Action::PlaceAppImage))
+                    .unwrap_or(0);
                 if app.unattended.load(Ordering::SeqCst) {
-                    let alone = details.release.as_ref().is_some_and(|r| install::unattended(&r.options[0].plan));
+                    let alone = details.release.as_ref().is_some_and(|r| install::unattended(&r.options[option].plan));
                     if !alone {
                         // It needs the person: it stays waiting in the Library.
                         store.set_updating_id(SharedString::new());
@@ -265,7 +273,7 @@ impl App {
                 // The install step reads the app in focus; make it this one.
                 store.set_app(at_the_top(app.library_card(&entry)));
                 *app.current.lock().unwrap() = Current { id, details: Some(details), selected };
-                app.install(ui, 0);
+                app.install(ui, option as i32);
                 // Nothing started (should not happen once an option exists): do not get stuck.
                 if store.get_install_state() == 0 && !store.get_updating_id().is_empty() {
                     store.set_updating_id(SharedString::new());

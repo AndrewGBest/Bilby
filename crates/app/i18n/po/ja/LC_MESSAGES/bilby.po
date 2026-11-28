@@ -649,6 +649,14 @@ msgid "Files that won't work on this device"
 msgstr "このデバイスで使えないファイル"
 
 msgctxt "SettingsBody"
+msgid "Find apps"
+msgstr "アプリを探す"
+
+msgctxt "SettingsBody"
+msgid "Find apps already on this computer"
+msgstr "このコンピューターに既にあるアプリを探す"
+
+msgctxt "SettingsBody"
 msgid "Flatpak"
 msgstr "Flatpak"
 
@@ -929,6 +937,14 @@ msgstr "ライセンス"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "ライト"
+
+msgctxt "SettingsBody"
+msgid "Looking…"
+msgstr "検索中…"
+
+msgctxt "SettingsBody"
+msgid "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
+msgstr "Bilby がインストールしていない AppImage をフォルダーから探します。アップデートの入手先がわかるものはライブラリに追加されます。ファイルはそのままの場所に残り、アップデートで上書きされます。"
 
 msgctxt "DetailsBody"
 msgid "Made by"

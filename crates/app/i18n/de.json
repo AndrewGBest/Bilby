@@ -1364,5 +1364,13 @@
  "Play video: {}": "Video abspielen: {}",
  "Works with a gamepad.": "Funktioniert mit einem Gamepad.",
  "Works with a remote control and a gamepad.": "Funktioniert mit einer Fernbedienung und einem Gamepad.",
- "Works with a remote control.": "Funktioniert mit einer Fernbedienung."
+ "Works with a remote control.": "Funktioniert mit einer Fernbedienung.",
+ "Find apps": "Apps finden",
+ "Find apps already on this computer": "Apps finden, die schon auf diesem Computer sind",
+ "Looking…": "Suche…",
+ "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.": "Sucht in deinen Ordnern nach AppImages, die Bilby nicht installiert hat. Eine, die angibt, woher ihre Updates kommen, kommt in deine Bibliothek. Sie bleibt, wo sie ist, und ein Update wird darübergeschrieben.",
+ "No apps were found that are not already in your library.": "Es wurden keine Apps gefunden, die nicht schon in deiner Bibliothek sind.",
+ "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "Die AppImages auf diesem Computer geben nicht an, woher ihre Updates kommen. Bilby kann sich deshalb nicht um sie kümmern.",
+ "Updated where you keep it: {}": "Dort aktualisiert, wo du sie aufbewahrst: {}",
+ "{} added to your library from this computer.": "{} von diesem Computer zu deiner Bibliothek hinzugefügt."
 }

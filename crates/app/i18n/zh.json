@@ -1354,5 +1354,13 @@
  "Play video: {}": "播放视频：{}",
  "Works with a gamepad.": "支持游戏手柄。",
  "Works with a remote control and a gamepad.": "支持遥控器和游戏手柄。",
- "Works with a remote control.": "支持遥控器。"
+ "Works with a remote control.": "支持遥控器。",
+ "Find apps": "查找应用",
+ "Find apps already on this computer": "查找这台电脑上已有的应用",
+ "Looking…": "正在查找…",
+ "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.": "在你的文件夹中查找不是由 Bilby 安装的 AppImage。能说明更新来源的会加入你的资料库。它留在原处，更新时会覆盖原文件。",
+ "No apps were found that are not already in your library.": "没有找到尚未在资料库中的应用。",
+ "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "这台电脑上的 AppImage 没有说明更新来源，因此 Bilby 无法管理它们。",
+ "Updated where you keep it: {}": "已在原位置更新：{}",
+ "{} added to your library from this computer.": "已从这台电脑将{}添加到你的资料库。"
 }

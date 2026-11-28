@@ -533,6 +533,9 @@ export global Store {
     callback update-all();
     // The library's own updates and, after them, what the system's tools have waiting.
     callback update-everything();
+    // Look through the person's folders for apps the store did not install.
+    callback find-apps();
+    in property <bool> finding-apps;
     callback remove-from-library(string);
     callback skip-update(string);
     callback toggle-favourite();

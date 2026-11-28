@@ -1374,5 +1374,13 @@
  "Play video: {}": "Воспроизвести видео: {}",
  "Works with a gamepad.": "Работает с геймпадом.",
  "Works with a remote control and a gamepad.": "Работает с пультом и геймпадом.",
- "Works with a remote control.": "Работает с пультом."
+ "Works with a remote control.": "Работает с пультом.",
+ "Find apps": "Найти приложения",
+ "Find apps already on this computer": "Найти приложения, которые уже есть на этом компьютере",
+ "Looking…": "Поиск…",
+ "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.": "Ищет в ваших папках файлы AppImage, которые Bilby не устанавливал. Тот, что сообщает, откуда берутся его обновления, добавляется в библиотеку. Он остаётся на месте, а обновление записывается поверх него.",
+ "No apps were found that are not already in your library.": "Не найдено приложений, которых ещё нет в вашей библиотеке.",
+ "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "Файлы AppImage на этом компьютере не сообщают, откуда берутся их обновления, поэтому Bilby не может за ними следить.",
+ "Updated where you keep it: {}": "Обновлено там, где вы его храните: {}",
+ "{} added to your library from this computer.": "{} добавлено в библиотеку с этого компьютера."
 }

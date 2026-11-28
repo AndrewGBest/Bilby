@@ -1354,5 +1354,13 @@
  "Play video: {}": "動画を再生: {}",
  "Works with a gamepad.": "ゲームパッドで操作できます。",
  "Works with a remote control and a gamepad.": "リモコンとゲームパッドで操作できます。",
- "Works with a remote control.": "リモコンで操作できます。"
+ "Works with a remote control.": "リモコンで操作できます。",
+ "Find apps": "アプリを探す",
+ "Find apps already on this computer": "このコンピューターに既にあるアプリを探す",
+ "Looking…": "検索中…",
+ "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.": "Bilby がインストールしていない AppImage をフォルダーから探します。アップデートの入手先がわかるものはライブラリに追加されます。ファイルはそのままの場所に残り、アップデートで上書きされます。",
+ "No apps were found that are not already in your library.": "ライブラリにないアプリは見つかりませんでした。",
+ "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "このコンピューターの AppImage にはアップデートの入手先が書かれていないため、Bilby では管理できません。",
+ "Updated where you keep it: {}": "保存場所でアップデートしました: {}",
+ "{} added to your library from this computer.": "このコンピューターから{}をライブラリに追加しました。"
 }

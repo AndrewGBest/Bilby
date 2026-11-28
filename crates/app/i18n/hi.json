@@ -1364,5 +1364,13 @@
  "Play video: {}": "वीडियो चलाएँ: {}",
  "Works with a gamepad.": "गेमपैड के साथ काम करता है।",
  "Works with a remote control and a gamepad.": "रिमोट कंट्रोल और गेमपैड के साथ काम करता है।",
- "Works with a remote control.": "रिमोट कंट्रोल के साथ काम करता है।"
+ "Works with a remote control.": "रिमोट कंट्रोल के साथ काम करता है।",
+ "Find apps": "ऐप खोजें",
+ "Find apps already on this computer": "इस कंप्यूटर पर पहले से मौजूद ऐप खोजें",
+ "Looking…": "खोज रहा है…",
+ "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.": "आपके फ़ोल्डरों में वे AppImage खोजता है जिन्हें Bilby ने इंस्टॉल नहीं किया। जो बताता है कि उसके अपडेट कहाँ से आते हैं, वह आपकी लाइब्रेरी में जुड़ जाता है। वह जहाँ है वहीं रहता है, और अपडेट उसी के ऊपर लिखा जाता है।",
+ "No apps were found that are not already in your library.": "ऐसा कोई ऐप नहीं मिला जो पहले से आपकी लाइब्रेरी में न हो।",
+ "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "इस कंप्यूटर के AppImage यह नहीं बताते कि उनके अपडेट कहाँ से आते हैं, इसलिए Bilby उनकी देखभाल नहीं कर सकता।",
+ "Updated where you keep it: {}": "जहाँ आप इसे रखते हैं वहीं अपडेट किया गया: {}",
+ "{} added to your library from this computer.": "{} इस कंप्यूटर से आपकी लाइब्रेरी में जोड़े गए।"
 }

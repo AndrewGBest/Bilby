@@ -373,6 +373,13 @@ impl App {
                                     install::remove_placed(&app.dirs, &previous);
                                 }
                             }
+                        } else if let Some(kept) = app.written_over_found(&id, &outcome) {
+                            // An app found on the computer: its new version goes where
+                            // the person keeps it, over the old one.
+                            entry.path = Some(kept.display().to_string());
+                            entry.found_at = kept.display().to_string();
+                            entry.store_managed = false;
+                            say(format!("Updated where you keep it: {}", kept.display()));
                         } else if let (true, Some(file)) = (outcome.store_managed, outcome.file.as_ref()) {
                             // Start it from the app menu like anything else that is installed.
                             if install::add_menu_entry(&app.dirs, &id, &name, file).is_ok() {
@@ -601,5 +608,26 @@ impl App {
             .and_then(|id| std::fs::read_to_string(self.install_log_path(&id)).ok())
             .unwrap_or_default();
         store.set_install_log(log.trim_end().into());
+    }
+}
+
+impl App {
+    /// For an app that was found on the computer and taken on: put the AppImage just
+    /// downloaded over the file the person keeps, and say where that is. `None` when
+    /// this is no such app, or the file could not be written over (a folder the
+    /// person may not write in): then the new one stays where the store put it.
+    pub(crate) fn written_over_found(&self, id: &str, outcome: &install::Outcome) -> Option<PathBuf> {
+        let kept = self.state().installed(id).map(|a| a.found_at.clone()).filter(|at| !at.is_empty())?;
+        let kept = PathBuf::from(kept);
+        let new = outcome.file.as_ref().filter(|_| outcome.store_managed)?;
+        if bilby_core::needs::as_appimage(new).is_none() || !new.is_file() || *new == kept {
+            return None;
+        }
+        // Moved where that can be done; copied across to another disk where not.
+        if std::fs::rename(new, &kept).is_err() {
+            std::fs::copy(new, &kept).ok()?;
+            let _ = std::fs::remove_file(new);
+        }
+        Some(kept)
     }
 }

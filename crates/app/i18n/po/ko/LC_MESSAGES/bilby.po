@@ -649,6 +649,14 @@ msgid "Files that won't work on this device"
 msgstr "이 기기에서 작동하지 않는 파일"
 
 msgctxt "SettingsBody"
+msgid "Find apps"
+msgstr "앱 찾기"
+
+msgctxt "SettingsBody"
+msgid "Find apps already on this computer"
+msgstr "이 컴퓨터에 이미 있는 앱 찾기"
+
+msgctxt "SettingsBody"
 msgid "Flatpak"
 msgstr "Flatpak"
 
@@ -929,6 +937,14 @@ msgstr "라이선스"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "밝게"
+
+msgctxt "SettingsBody"
+msgid "Looking…"
+msgstr "찾는 중…"
+
+msgctxt "SettingsBody"
+msgid "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
+msgstr "Bilby가 설치하지 않은 AppImage를 폴더에서 찾습니다. 업데이트 출처를 알려 주는 것은 라이브러리에 추가됩니다. 파일은 그 자리에 남고, 업데이트는 그 위에 덮어씁니다."
 
 msgctxt "DetailsBody"
 msgid "Made by"

@@ -149,3 +149,51 @@ fn the_library_shows_the_device_the_store_and_what_was_installed_some_other_way(
     own.store().invoke_check_store_update();
     assert!(own.store().get_toast().contains("Bilby"), "{}", own.store().get_toast());
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn an_appimage_found_on_the_computer_joins_the_library_and_is_updated_where_it_is() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    // An old Tidewave in Downloads, which says where its updates are; and one that
+    // says nothing, which is left alone.
+    let appimage = |name: &str, said: &str| {
+        let mut bytes = b"\x7fELF\x02\x01\x01\x00AI\x02".to_vec();
+        bytes.extend(vec![0u8; 2000]);
+        bytes.extend(said.as_bytes());
+        bytes.extend(vec![0u8; 64]);
+        std::fs::create_dir_all(&s.dirs.downloads).unwrap();
+        let path = s.dirs.downloads.join(name);
+        std::fs::write(&path, bytes).unwrap();
+        path
+    };
+    let old = appimage(
+        "Tidewave-3.0.0-x86_64.AppImage",
+        "gh-releases-zsync|tidewave|tidewave|latest|Tidewave-*.AppImage.zsync",
+    );
+    let silent = appimage("Mystery.AppImage", "");
+    let before = std::fs::read(&old).unwrap();
+
+    s.store().set_page(3);
+    s.store().set_settings_section(5);
+    s.click("Find apps already on this computer");
+    assert_eq!(s.store().get_toast(), "1 app added to your library from this computer.");
+    let entry = s.saved().library.into_iter().find(|a| a.id == "github:tidewave/tidewave").expect("taken on");
+    assert_eq!((entry.version.as_str(), entry.found_at.as_str()), ("3.0.0", old.to_str().unwrap()));
+    assert_eq!(s.saved().library.len(), 1, "the one that says nothing is not guessed at");
+    // Looking again adds nothing twice.
+    s.app.find_apps(&s.ui);
+    assert_eq!(s.saved().library.len(), 1);
+
+    // It has an update, like anything else in the library, and can be opened where it is.
+    assert_eq!(s.store().get_updates_count(), 1);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    assert!(s.store().get_can_open());
+    s.app.update_app(&s.ui, "github:tidewave/tidewave");
+    let entry = s.saved().library.into_iter().find(|a| a.id == "github:tidewave/tidewave").unwrap();
+    assert_eq!(entry.version, "v3.4.0");
+    assert_eq!(entry.found_at, old.to_str().unwrap(), "still the person's own file");
+    assert_ne!(std::fs::read(&old).unwrap(), before, "written over with the new version");
+    let left: Vec<_> = std::fs::read_dir(&s.dirs.applications).map(|d| d.flatten().collect()).unwrap_or_default();
+    assert!(left.iter().all(|f| !f.file_name().to_string_lossy().contains("AppImage")), "no second copy: {left:?}");
+    assert!(silent.is_file());
+}

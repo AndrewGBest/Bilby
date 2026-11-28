@@ -1404,5 +1404,13 @@
  "Play video: {}": "تشغيل الفيديو: {}",
  "Works with a gamepad.": "يعمل مع ذراع التحكم.",
  "Works with a remote control and a gamepad.": "يعمل مع جهاز التحكم عن بُعد وذراع التحكم.",
- "Works with a remote control.": "يعمل مع جهاز التحكم عن بُعد."
+ "Works with a remote control.": "يعمل مع جهاز التحكم عن بُعد.",
+ "Find apps": "البحث عن تطبيقات",
+ "Find apps already on this computer": "البحث عن التطبيقات الموجودة مسبقًا على هذا الحاسوب",
+ "Looking…": "جارٍ البحث…",
+ "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.": "يبحث في مجلداتك عن ملفات AppImage التي لم يثبّتها Bilby. ما يذكر منها مصدر تحديثاته ينضم إلى مكتبتك. يبقى في مكانه، ويُكتب التحديث فوقه.",
+ "No apps were found that are not already in your library.": "لم يُعثر على تطبيقات غير موجودة في مكتبتك.",
+ "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "ملفات AppImage على هذا الحاسوب لا تذكر مصدر تحديثاتها، لذا لا يستطيع Bilby الاعتناء بها.",
+ "Updated where you keep it: {}": "حُدِّث في مكان حفظه: {}",
+ "{} added to your library from this computer.": "أُضيف {} إلى مكتبتك من هذا الحاسوب."
 }

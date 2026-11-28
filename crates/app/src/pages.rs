@@ -279,10 +279,11 @@ impl App {
         everything.extend(others.iter().map(|card| LibraryRow {
             detail: card.source.clone(),
             status: if card.has_update { 3 } else { 0 },
-            status_text: if card.has_update {
-                l(format!("Update available: {}", card.summary))
-            } else {
-                SharedString::new()
+            // What changes is said where the tool that looks after it said so.
+            status_text: match (card.has_update, card.summary.is_empty()) {
+                (true, false) => l(format!("Update available: {}", card.summary)),
+                (true, true) => l("Update available"),
+                (false, _) => SharedString::new(),
             },
             store_managed: false,
             outside: true,
