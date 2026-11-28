@@ -472,7 +472,10 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     let facts: Vec<SafetyFact> = s.store().get_safety().iter().collect();
     assert_eq!(facts.len(), 5);
     // Nobody checks GitHub (a risk); this file has a checksum beside it (a protection).
-    assert_eq!((facts[0].mark, facts[0].text.as_str()), (2, "Nobody reviews apps here. Anyone can publish."));
+    assert_eq!(
+        (facts[0].mark, facts[0].text.as_str()),
+        (2, "Nobody reviews the apps' source code here. Anyone can publish.")
+    );
     assert_eq!((facts[2].mark, facts[2].text.as_str()), (0, "Bilby checks that the download is the genuine file."));
     assert!(s.has("What to know about GitHub"));
     assert!(!s.has("Compare with the other sources"), "there is no other source to compare with");

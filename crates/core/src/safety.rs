@@ -53,8 +53,8 @@ pub fn of_source(kind: SourceKind) -> Vec<Fact> {
         S::Snap => (Note, "The Snap Store runs automatic checks. Few apps are reviewed by a person."),
         S::Recipe => (Note, "People review the recipe, but nobody reviews the app."),
         S::Web => (Note, "Nobody reviews it. It is a website like any other."),
-        S::GitHub | S::GitLab | S::Codeberg => (Risk, "Nobody reviews apps here. Anyone can publish."),
-        S::Aur => (Risk, "Nobody reviews packages here. Other users can report bad ones."),
+        S::GitHub | S::GitLab | S::Codeberg => (Risk, "Nobody reviews the apps' source code here. Anyone can publish."),
+        S::Aur => (Risk, "Nobody reviews the build scripts here. Other users can report bad ones."),
         S::Own => (Risk, "Only the person who runs this list decides what is on it."),
     };
     let builds = match kind {
@@ -80,7 +80,7 @@ pub fn of_source(kind: SourceKind) -> Vec<Fact> {
         S::GitHub | S::GitLab | S::Codeberg | S::Own | S::Recipe => {
             (Note, "Bilby checks that the download is genuine when a checksum is published for it.")
         }
-        S::Aur => (Note, "Checked only if the build script does it."),
+        S::Aur => (Note, "Downloads are checked only when the build script includes checksums."),
         S::Web => (Note, "Nothing is downloaded."),
     };
     let reach = match kind {
