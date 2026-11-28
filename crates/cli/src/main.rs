@@ -33,6 +33,8 @@ COMMANDS:
     recipe share <file>    Check a recipe and print the address that sends it to the shared list
     recipe index <folder> [file]
                            Put a folder of recipes together as the one list Bilby fetches
+    scan [folder]...       Find AppImages already on this computer and where each
+                           says its updates come from
 
     <id> is github:owner/repo or aur:package; a repository URL works too
 
@@ -129,6 +131,10 @@ fn main() -> ExitCode {
         }
         Some("updates") => {
             library(&catalog, &state_path, true);
+            Ok(())
+        }
+        Some("scan") => {
+            scan(&args[1..]);
             Ok(())
         }
         Some("recipe") if args.len() >= 3 && args[1] == "check" => recipe_check(&catalog, &args[2..]),
@@ -559,4 +565,25 @@ fn recipe_share(catalog: &Catalog, file: &str) -> Result<(), String> {
         bilby_core::http::url_encode(&text)
     );
     Ok(())
+}
+
+/// AppImages already on the computer, and where each says its updates come from.
+fn scan(folders: &[String]) {
+    let folders: Vec<std::path::PathBuf> = if folders.is_empty() {
+        let home = std::path::PathBuf::from(std::env::var("HOME").unwrap_or_default());
+        ["Applications", "Downloads", "Desktop", ".local/bin", "bin", "AppImages"]
+            .iter()
+            .map(|f| home.join(f))
+            .collect()
+    } else {
+        folders.iter().map(std::path::PathBuf::from).collect()
+    };
+    let found = bilby_core::found::appimages(&folders);
+    if found.is_empty() {
+        println!("No AppImages found.");
+    }
+    for app in found {
+        let from = app.id.map(|id| id.to_string()).unwrap_or_else(|| "does not say where its updates are".to_string());
+        println!("{}  {}  {}\n    {}", app.name, app.version, from, app.path.display());
+    }
 }
