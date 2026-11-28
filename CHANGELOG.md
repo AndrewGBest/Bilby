@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.1.47 (2026-11-28)
+
+- On a wide window, the mouse wheel scrolls the Library, Settings and system pages
+  wherever the pointer is, not only while it is over the list.
+
 - A Steam game's page no longer says to install Steam and come back, where the
   button that installs Steam is right there.
 
