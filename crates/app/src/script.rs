@@ -49,6 +49,11 @@ pub(crate) fn screenshot_after_script(
                             position,
                             button: PointerEventButton::Left,
                         });
+                    } else if let Some((x, y)) = other.strip_prefix("wheel:").and_then(|p| p.split_once(',')) {
+                        // The wheel turned down a good way, with the pointer here.
+                        let position = slint::LogicalPosition::new(x.parse().unwrap_or(0.0), y.parse().unwrap_or(0.0));
+                        window.dispatch_event(WindowEvent::PointerMoved { position });
+                        window.dispatch_event(WindowEvent::PointerScrolled { position, delta_x: 0.0, delta_y: -300.0 });
                     } else if let Some(index) = other.strip_prefix("video:") {
                         ui.global::<Store>().invoke_play_video(index.parse().unwrap_or(0));
                     } else if other == "find-apps" {

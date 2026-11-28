@@ -87,11 +87,15 @@ component SettingsCard inherits Rectangle {
 
 // Settings, including what the store detected about this device.
 export component SettingsBody inherits Rectangle {
+    // How wide what is on the page may be. The page itself fills the window, so the
+    // wheel scrolls it wherever the pointer is, also beside what it shows.
+    in property <length> widest: 100000px;
     in property <bool> compact;
     property <bool> token-saved: false;
     Flickable {
         VerticalLayout {
             padding: compact ? 16px : 32px;
+            padding-right: (compact ? 16px : 32px) + max(0px, root.width - root.widest);
             padding-top: compact ? 8px : 14px;
             spacing: 14px;
             alignment: start;

@@ -185,6 +185,9 @@ export component SystemCard inherits Rectangle {
 }
 
 export component SystemBody inherits Rectangle {
+    // How wide what is on the page may be. The page itself fills the window, so the
+    // wheel scrolls it wherever the pointer is, also beside what it shows.
+    in property <length> widest: 100000px;
     in property <bool> compact;
     property <bool> all-updates: false;
     property <bool> show-log: false;
@@ -192,6 +195,7 @@ export component SystemBody inherits Rectangle {
     Flickable {
         VerticalLayout {
             padding: compact ? 16px : 32px;
+            padding-right: (compact ? 16px : 32px) + max(0px, root.width - root.widest);
             padding-top: compact ? 8px : 14px;
             spacing: 16px;
             alignment: start;
@@ -323,6 +327,9 @@ export component SystemBody inherits Rectangle {
 }
 
 export component LibraryBody inherits Rectangle {
+    // How wide what is on the page may be. The page itself fills the window, so the
+    // wheel scrolls it wherever the pointer is, also beside what it shows.
+    in property <length> widest: 100000px;
     // The list of apps: the first of them, or all.
     property <bool> all-installed: false;
     in property <bool> compact;
@@ -337,6 +344,7 @@ export component LibraryBody inherits Rectangle {
     if Store.everything.length > 0 || Store.favourites.length > 0 || Store.system-supported : Flickable {
         VerticalLayout {
             padding: compact ? 16px : 32px;
+            padding-right: (compact ? 16px : 32px) + max(0px, root.width - root.widest);
             padding-top: compact ? 8px : 14px;
             spacing: 12px;
             alignment: start;

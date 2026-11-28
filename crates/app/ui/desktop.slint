@@ -503,15 +503,15 @@ export component DesktopShell inherits Rectangle {
 
                     Appear {
                         shown: !Store.details-open && Store.page == 2;
-                        LibraryBody { compact: false; x: 0; width: min(parent.width, 860px); }
+                        LibraryBody { compact: false; widest: 860px; }
                     }
                     Appear {
                         shown: !Store.details-open && Store.page == 3;
-                        SettingsBody { compact: false; x: 0; width: min(parent.width, 760px); }
+                        SettingsBody { compact: false; widest: 760px; }
                     }
                     Appear {
                         shown: !Store.details-open && Store.page == 4;
-                        SystemBody { compact: false; x: 0; width: min(parent.width, 760px); }
+                        SystemBody { compact: false; widest: 760px; }
                     }
                 }
             }
