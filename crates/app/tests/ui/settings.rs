@@ -485,7 +485,7 @@ fn settings_say_what_each_source_does_to_keep_the_person_safe() {
     );
     assert!(safety.iter().all(|source| source.facts.row_count() == 5));
     // Folded away until asked for.
-    assert!(!s.has("A risk: Nobody reviews the build scripts here. Other users can report bad ones."));
+    assert!(!s.has("A risk: The AUR has no review process. Other users can report bad packages."));
     s.click("How safe is AUR?");
-    assert!(s.has("A risk: Nobody reviews the build scripts here. Other users can report bad ones."));
+    assert!(s.has("A risk: The AUR has no review process. Other users can report bad packages."));
 }

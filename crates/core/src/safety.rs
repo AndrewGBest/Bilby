@@ -39,6 +39,8 @@ fn fact(mark: Mark, text: &str) -> Fact {
 pub fn of_source(kind: SourceKind) -> Vec<Fact> {
     use Mark::{Good, Note, Risk};
     use SourceKind as S;
+    // The place itself looks at nothing that is put on it: said of it by name.
+    let unreviewed = format!("{} has no review process. Anyone can publish there.", kind.label());
     let checks = match kind {
         S::Pacman | S::Apt | S::Dnf | S::Zypper => (Good, "Your system's packagers review every package."),
         S::Flathub => (Good, "Flathub reviews each app when it is first submitted."),
@@ -53,8 +55,8 @@ pub fn of_source(kind: SourceKind) -> Vec<Fact> {
         S::Snap => (Note, "The Snap Store runs automatic checks. Few apps are reviewed by a person."),
         S::Recipe => (Note, "People review the recipe, but nobody reviews the app."),
         S::Web => (Note, "Nobody reviews it. It is a website like any other."),
-        S::GitHub | S::GitLab | S::Codeberg => (Risk, "Nobody reviews the apps' source code here. Anyone can publish."),
-        S::Aur => (Risk, "Nobody reviews the build scripts here. Other users can report bad ones."),
+        S::GitHub | S::GitLab | S::Codeberg => (Risk, unreviewed.as_str()),
+        S::Aur => (Risk, "The AUR has no review process. Other users can report bad packages."),
         S::Own => (Risk, "Only the person who runs this list decides what is on it."),
     };
     let builds = match kind {
