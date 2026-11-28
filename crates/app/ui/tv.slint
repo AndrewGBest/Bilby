@@ -2028,7 +2028,7 @@ export component TvShell inherits Rectangle {
                     spacing: 24 * u;
                     alignment: start;
                     if Store.app.rating != "" : TvStat { u: root.u; value: "★ " + Store.app.rating; caption: Store.app.rating-count; }
-                    if Store.app.price != "" : TvStat { u: root.u; value: Store.app.price; caption: @tr("on {}", Store.app.source); }
+                    if Store.app.price != "" : TvStat { u: root.u; value: Store.app.price; caption: Store.app.was != "" ? (Store.app.discount != "" ? Store.app.discount + "  ·  " : "") + @tr("was {}", Store.app.was) : @tr("on {}", Store.app.source); }
                     if Store.app.downloads != "" : TvStat { u: root.u; value: Store.app.downloads; caption: Store.app.downloads-note; }
                     // The row has room for four: with a rating and downloads, the source's own count waits.
                     if Store.app.popularity != "" && !(Store.app.rating != "" && Store.app.downloads != "") : TvStat { u: root.u; value: Store.app.popularity; caption: @tr("on {}", Store.app.source); }
@@ -2273,7 +2273,7 @@ export component TvShell inherits Rectangle {
                 Text { text: @tr("Information"); color: root.sec == 4 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; }
                 if Store.app.source != "" : TvFact { u: root.u; name: @tr("From"); value: Store.app.source; }
                 if Store.app.author != "" && Store.app.author != Store.app.source : TvFact { u: root.u; name: @tr("Made by"); value: Store.app.author + (Store.app.verified ? " " + @tr("(confirmed by {})", Store.app.source) : ""); }
-                if Store.app.price != "" : TvFact { u: root.u; name: @tr("Price"); value: @tr("{0} on {1}", Store.app.price, Store.app.source); }
+                if Store.app.price != "" : TvFact { u: root.u; name: @tr("Price"); value: @tr("{0} on {1}", Store.app.price, Store.app.source) + (Store.app.was != "" ? "  ·  " + @tr("was {}", Store.app.was) : ""); }
                 if Store.app.downloads != "" : TvFact { u: root.u; name: @tr("Downloads"); value: Store.app.downloads + " " + Store.app.downloads-note; }
                 if Store.app.popularity != "" : TvFact { u: root.u; name: @tr("Popularity"); value: @tr("{0} on {1}", Store.app.popularity, Store.app.source); }
                 if Store.app.version != "" : TvFact { u: root.u; name: @tr("Version"); value: Store.app.version; }

@@ -170,6 +170,7 @@ pub fn summary_of(host: &str) -> AppSummary {
         verified: false,
         momentum: None,
         price: None,
+        discount: None,
         adult: known.is_some_and(|s| s.adult) || adult_host(host),
         restricted: restricted_host(host),
     }

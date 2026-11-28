@@ -12,7 +12,7 @@ use super::Source;
 use crate::asset::{AssetInfo, Format, TargetArch, TargetOs};
 use crate::error::{Error, Result};
 use crate::http::{url_encode, Http};
-use crate::model::{AppId, AppSummary, Asset, Release, SourceKind};
+use crate::model::{AppId, AppSummary, Asset, Discount, Release, SourceKind};
 use crate::platform::{FormFactor, Os, Platform};
 use serde::Deserialize;
 use std::path::{Path, PathBuf};
@@ -292,6 +292,12 @@ struct Price {
     #[serde(rename = "final", default)]
     amount: u64,
     final_formatted: Option<String>,
+    /// The usual price, where this one is a sale's.
+    #[serde(default)]
+    initial: u64,
+    #[serde(default)]
+    discount_percent: u8,
+    initial_formatted: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -372,6 +378,39 @@ fn price_text(price: Option<&Price>, free: bool) -> Option<String> {
     }
 }
 
+/// What is off the price right now, where Steam says it is on sale.
+fn discount_of(price: Option<&Price>) -> Option<Discount> {
+    let p = price?;
+    let was = p
+        .initial_formatted
+        .clone()
+        .filter(|t| !t.is_empty())
+        .unwrap_or_else(|| crate::region::money(p.initial, &p.currency));
+    Discount::between(p.initial, p.amount, p.discount_percent, was)
+}
+
+/// One of the games Steam has on sale, as its front page lists them.
+#[derive(Deserialize)]
+struct Special {
+    id: u64,
+    name: String,
+    #[serde(default)]
+    discount_percent: u8,
+    #[serde(default)]
+    original_price: Option<u64>,
+    #[serde(default)]
+    final_price: u64,
+    #[serde(default)]
+    currency: String,
+    #[serde(default)]
+    windows_available: bool,
+    #[serde(default)]
+    mac_available: bool,
+    #[serde(default)]
+    linux_available: bool,
+    header_image: Option<String>,
+}
+
 /// Only pictures Steam itself serves.
 fn own_picture(url: Option<String>) -> Option<String> {
     url.filter(|u| {
@@ -410,6 +449,7 @@ impl Source for Steam {
                 app.homepage = format!("https://store.steampowered.com/app/{}", hit.id);
                 // A search hit's price being absent means free to play.
                 app.price = price_text(hit.price.as_ref(), true);
+                app.discount = discount_of(hit.price.as_ref());
                 app.icon_url = own_picture(hit.tiny_image);
                 // What the search itself says about it, so its tile is not blank.
                 let mut on: Vec<&str> = Vec::new();
@@ -446,6 +486,7 @@ impl Source for Steam {
         app.homepage = format!("https://store.steampowered.com/app/{}", d.steam_appid);
         app.popularity = d.recommendations.as_ref().map(|r| r.total).filter(|n| *n > 0);
         app.price = price_text(d.price_overview.as_ref(), d.is_free);
+        app.discount = discount_of(d.price_overview.as_ref());
         app.icon_url = own_picture(d.header_image.clone());
         app.adult = adult_only(&d.content_descriptors.ids);
         // What the person should know before pressing the button, most important first.
@@ -469,6 +510,59 @@ impl Source for Steam {
             app.warning = Some(notices.join(" "));
         }
         Ok(self.mark_installed(app))
+    }
+
+    /// What Steam has on sale today that runs here, from its own front page.
+    fn collections(&self, limit: usize) -> Vec<(String, Vec<AppSummary>)> {
+        #[derive(Deserialize, Default)]
+        #[serde(default)]
+        struct Featured {
+            specials: Specials,
+        }
+        #[derive(Deserialize, Default)]
+        #[serde(default)]
+        struct Specials {
+            items: Vec<Special>,
+        }
+        let url = format!("{}/featuredcategories?l=english&cc={}", self.api, self.country);
+        let Ok(text) = self.http.get(&url) else { return Vec::new() };
+        let Ok(featured) = serde_json::from_str::<Featured>(&text) else { return Vec::new() };
+        let on_sale: Vec<Special> = featured
+            .specials
+            .items
+            .into_iter()
+            .filter(|special| {
+                let on = Platforms {
+                    windows: special.windows_available,
+                    mac: special.mac_available,
+                    linux: special.linux_available,
+                };
+                self.runs_here(&on).is_some()
+            })
+            .take(limit)
+            .collect();
+        let adult = self.adult_among(&on_sale.iter().map(|special| special.id).collect::<Vec<u64>>());
+        let apps: Vec<AppSummary> = on_sale
+            .into_iter()
+            .filter_map(|special| {
+                let usual = special.original_price?;
+                let was = crate::region::money(usual, &special.currency);
+                let discount = Discount::between(usual, special.final_price, special.discount_percent, was)?;
+                let mut app = AppSummary::new(AppId::new(SourceKind::Steam, special.id.to_string()), special.name);
+                app.price = Some(crate::region::money(special.final_price, &special.currency));
+                app.discount = Some(discount);
+                app.adult = adult.contains(&special.id);
+                app.homepage = format!("https://store.steampowered.com/app/{}", special.id);
+                app.icon_url = own_picture(special.header_image);
+                app.author = "Steam".to_string(); // (not shown)
+                app.category = Some("Games".to_string()); // (not shown)
+                Some(self.mark_installed(app))
+            })
+            .collect();
+        if apps.is_empty() {
+            return Vec::new();
+        }
+        vec![("On sale".to_string(), apps)]
     }
 
     fn search_hits_are_final(&self) -> Option<&'static str> {
@@ -580,11 +674,27 @@ mod tests {
     }
 
     #[test]
+    fn a_sale_is_read_from_a_price_and_from_the_front_page() {
+        let on_sale: Price =
+            serde_json::from_str(r#"{"currency":"USD","initial":5999,"final":1799,"discount_percent":70}"#).unwrap();
+        assert_eq!(discount_of(Some(&on_sale)), Some(Discount { percent: 70, was: "$59.99".into() }));
+        // A search hit gives the two prices and no figure: it is worked out.
+        let hit: Price = serde_json::from_str(r#"{"currency":"USD","initial":2000,"final":1500}"#).unwrap();
+        assert_eq!(discount_of(Some(&hit)).map(|d| d.percent), Some(25));
+        let usual: Price = serde_json::from_str(r#"{"currency":"USD","initial":999,"final":999}"#).unwrap();
+        assert_eq!(discount_of(Some(&usual)), None);
+        assert_eq!(discount_of(None), None);
+    }
+
+    #[test]
     fn prices_read_as_steam_words_them() {
         let price = |amount, formatted: Option<&str>| Price {
             currency: "USD".into(),
             amount,
             final_formatted: formatted.map(String::from),
+            initial: 0,
+            discount_percent: 0,
+            initial_formatted: None,
         };
         assert_eq!(price_text(Some(&price(999, Some("$9.99"))), false).as_deref(), Some("$9.99"));
         assert_eq!(price_text(Some(&price(999, None)), false).as_deref(), Some("$9.99"));

@@ -43,6 +43,11 @@ impl App {
                     // sources' own lists of what is popular.
                     let at = match bilby_core::essentials::is_kind_row(&section.title) {
                         true => featured.iter().position(|row| row.title == "Web apps").unwrap_or(featured.len()),
+                        // What a games store has on sale goes straight after the games.
+                        false if section.title == "On sale" => featured
+                            .iter()
+                            .position(|row| row.title == "Games")
+                            .map_or(featured.len(), |games| games + 1),
                         false => featured.len(),
                     };
                     featured.insert(at, section);

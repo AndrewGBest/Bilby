@@ -30,6 +30,10 @@ export struct AppCard {
     downloads-note: string,
     // What it costs where it is sold: "Free", "$9.99". "" where everything is free.
     price: string,
+    // On sale: how much is off ("−70%", or "" where the store gave no figure) and
+    // the usual price. `was` is "" when the price is the usual one.
+    discount: string,
+    was: string,
     // The one figure a tile has room for: downloads where known, else `popularity`.
     headline: string,
     // The source has confirmed who the developer is.

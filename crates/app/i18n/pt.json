@@ -1357,5 +1357,7 @@
  "Install log": "Registo da instalação",
  "Makers' websites": "Sites dos criadores",
  "There is no recipe for “{}” any more.": "Já não existe receita para “{}”.",
- "{} could not be found on its maker's website, which may have changed. Its recipe needs mending.": "Não foi possível encontrar {} no site do seu criador, que pode ter mudado. A receita precisa de ser corrigida."
+ "{} could not be found on its maker's website, which may have changed. Its recipe needs mending.": "Não foi possível encontrar {} no site do seu criador, que pode ter mudado. A receita precisa de ser corrigida.",
+ "On sale": "Em promoção",
+ "was {}": "antes {}"
 }

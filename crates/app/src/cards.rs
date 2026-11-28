@@ -134,8 +134,13 @@ impl App {
             Some(r) => format!("★ {}  ·  {}", bilby_core::ratings::stars_text(r), i18n::tr(&ratings_text(r.count))),
             None => headline.clone(),
         };
+        // On sale, unless it is already the person's: how much is off, and the usual price.
+        let sale = app.discount.as_ref().filter(|_| !self.owns(&app.id));
+        let discount = sale.filter(|d| d.percent > 0).map(|d| format!("−{}%", d.percent)).unwrap_or_default();
+        let was = sale.map(|d| d.was.clone()).unwrap_or_default();
         if !price.is_empty() {
-            stat = if stat.is_empty() { price.clone() } else { format!("{price}  ·  {stat}") };
+            let price = if discount.is_empty() { price.clone() } else { format!("{discount}  {price}") };
+            stat = if stat.is_empty() { price } else { format!("{price}  ·  {stat}") };
         }
         // Shown although it does not run here: that is the one thing its tile says.
         let not_here = app.install_label.as_deref() == Some(bilby_core::catalog::NOT_HERE);
@@ -173,6 +178,8 @@ impl App {
             downloads_note: l(if app.id.source == SourceKind::Flathub { "in total" } else { "of recent versions" }),
             downloads: downloads.into(),
             price: l(price),
+            discount: discount.into(),
+            was: was.into(),
             headline: if not_here { l(bilby_core::catalog::NOT_HERE) } else { l(headline) },
             rating: if not_here { SharedString::new() } else { rating_stars },
             verified: app.verified,
@@ -214,6 +221,8 @@ impl App {
             downloads: SharedString::new(),
             downloads_note: SharedString::new(),
             price: SharedString::new(),
+            discount: SharedString::new(),
+            was: SharedString::new(),
             headline: SharedString::new(),
             verified: false,
             adult: false,
@@ -245,6 +254,8 @@ impl App {
             downloads: SharedString::new(),
             downloads_note: SharedString::new(),
             price: SharedString::new(),
+            discount: SharedString::new(),
+            was: SharedString::new(),
             headline: SharedString::new(),
             verified: false,
             adult: false,

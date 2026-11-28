@@ -121,6 +121,7 @@ impl Index {
                         verified: false,
                         momentum: None,
                         price: None,
+                        discount: None,
                         adult: false,
                         restricted: false,
                     },

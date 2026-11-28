@@ -2450,6 +2450,14 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "موثَّق"
 
+msgctxt "DetailsBody"
+msgid "was {}"
+msgstr "كان {}"
+
+msgctxt "TvShell"
+msgid "was {}"
+msgstr "كان {}"
+
 msgctxt "WhatsNew"
 msgid "what is new"
 msgstr "ما الجديد"

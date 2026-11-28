@@ -90,7 +90,9 @@ export component AppTile inherits Rectangle {
                     // The score, and how many people gave one: the second is the popularity.
                     if app.rating != "" : Chip { text: "★ " + app.rating + "  ·  " + app.rating-count; }
                     if app.rating == "" && app.headline != "" : Chip { text: app.headline; }
-                    if app.rating == "" && app.headline == "" && app.price != "" : Chip { text: app.price; }
+                    // On sale: what is off and what it costs now, before anything else.
+                    if app.was != "" : Chip { text: (app.discount != "" ? app.discount + "  " : "") + app.price; tone: Theme.ok; }
+                    if app.rating == "" && app.headline == "" && app.price != "" && app.was == "" : Chip { text: app.price; }
                     if app.more-sources > 0 : Chip { text: @tr("{} sources", app.more-sources + 1); }
                 }
             }
@@ -137,7 +139,7 @@ export component AppRow inherits Rectangle {
             Text { text: app.name; color: Theme.text; font-size: 16px; font-weight: 600; overflow: elide; }
             Text { text: app.summary; color: Theme.text-dim; font-size: 13px; overflow: elide; }
             Text {
-                text: (app.has-update ? @tr("Update available") + " · " : app.installed ? @tr("Installed") + " · " : "") + (app.source == @tr("Web apps") ? @tr("Web app") + " · " : "") + (app.rating != "" ? "★ " + app.rating + " (" + app.rating-count + ") · " : app.headline != "" ? app.headline + " · " : "") + (app.author != "" ? app.author : app.source);
+                text: (app.has-update ? @tr("Update available") + " · " : app.installed ? @tr("Installed") + " · " : "") + (app.source == @tr("Web apps") ? @tr("Web app") + " · " : "") + (app.was != "" ? (app.discount != "" ? app.discount + " " : "") + app.price + " · " : "") + (app.rating != "" ? "★ " + app.rating + " (" + app.rating-count + ") · " : app.headline != "" ? app.headline + " · " : "") + (app.author != "" ? app.author : app.source);
                 color: app.has-update || app.installed ? Theme.accent : Theme.text-dim;
                 font-size: 11px;
                 font-weight: 600;

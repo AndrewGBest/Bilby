@@ -2441,6 +2441,14 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "проверен"
 
+msgctxt "DetailsBody"
+msgid "was {}"
+msgstr "раньше {}"
+
+msgctxt "TvShell"
+msgid "was {}"
+msgstr "раньше {}"
+
 msgctxt "WhatsNew"
 msgid "what is new"
 msgstr "что нового"

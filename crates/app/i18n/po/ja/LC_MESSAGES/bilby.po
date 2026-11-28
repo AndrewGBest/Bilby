@@ -2435,6 +2435,14 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "確認済み"
 
+msgctxt "DetailsBody"
+msgid "was {}"
+msgstr "通常 {}"
+
+msgctxt "TvShell"
+msgid "was {}"
+msgstr "通常 {}"
+
 msgctxt "WhatsNew"
 msgid "what is new"
 msgstr "新着情報"

@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- **A game on sale says so.** Its card shows how much is off beside the price, and
+  its page shows what it cost before. Read from Steam and GOG.
+- **An "On sale" row on the home page**, after Games, with what Steam has on sale
+  today that runs on this device.
+
 - **The Library is one list of every app on the device**, whoever installed it, with
   those that have an update waiting first. "Also installed here" is gone as a
   separate section, on a TV too.

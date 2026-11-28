@@ -223,6 +223,7 @@ impl Flathub {
             verified: false,
             momentum: None,
             price: None,
+            discount: None,
             adult: false,
             restricted: false,
             id: AppId::new(SourceKind::Flathub, id),

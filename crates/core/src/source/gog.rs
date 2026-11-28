@@ -89,6 +89,19 @@ struct Listed {
 struct ListedPrice {
     #[serde(rename = "final", default)]
     now: Option<String>,
+    /// The usual price, and "-20%" where this one is a sale's.
+    #[serde(default)]
+    base: Option<String>,
+    #[serde(default)]
+    discount: Option<String>,
+}
+
+/// What is off a listed price right now, where GOG says it is on sale.
+fn listed_discount(price: &ListedPrice) -> Option<crate::model::Discount> {
+    let percent: u8 =
+        price.discount.as_deref()?.chars().filter(char::is_ascii_digit).collect::<String>().parse().ok()?;
+    let was = price.base.as_deref().map(str::trim).filter(|base| !base.is_empty())?;
+    (1..=100).contains(&percent).then(|| crate::model::Discount { percent, was: was.to_string() })
 }
 
 /// A game's own record.
@@ -214,6 +227,7 @@ impl Listed {
         let first = |names: &Option<Vec<String>>| names.as_ref().and_then(|all| all.first().cloned());
         app.author = first(&self.developers).or_else(|| first(&self.publishers)).unwrap_or_default();
         app.price = self.price.as_ref().and_then(|price| price.now.as_deref()).and_then(price_text);
+        app.discount = self.price.as_ref().and_then(listed_discount);
         app.icon_url = self.cover_vertical.as_deref().and_then(own_picture);
         app.homepage = "https://www.gog.com/".to_string();
         app.category = Some("Games".to_string());

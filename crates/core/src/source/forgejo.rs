@@ -105,6 +105,7 @@ impl From<Repo> for AppSummary {
             verified: false,
             momentum: None,
             price: None,
+            discount: None,
             adult: false,
             restricted: false,
         }

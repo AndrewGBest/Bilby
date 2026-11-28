@@ -2435,6 +2435,14 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "已验证"
 
+msgctxt "DetailsBody"
+msgid "was {}"
+msgstr "原价 {}"
+
+msgctxt "TvShell"
+msgid "was {}"
+msgstr "原价 {}"
+
 msgctxt "WhatsNew"
 msgid "what is new"
 msgstr "更新内容"

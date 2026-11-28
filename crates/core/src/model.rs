@@ -366,9 +366,31 @@ impl AppSummary {
             verified: false,
             momentum: None,
             price: None,
+            discount: None,
             adult: false,
             restricted: false,
         }
+    }
+}
+
+/// A price cut: how much is off, and what it cost before.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Discount {
+    /// Out of a hundred. 0 where the store gave the old price and no figure.
+    pub percent: u8,
+    /// The usual price, as the store words it: "$59.99".
+    pub was: String,
+}
+
+impl Discount {
+    /// From a usual and a present price in hundredths, where the present one is less.
+    pub fn between(usual: u64, now: u64, said: u8, was: String) -> Option<Discount> {
+        if usual == 0 || now >= usual || was.is_empty() {
+            return None;
+        }
+        let worked_out = ((usual - now) * 100 + usual / 2) / usual;
+        let percent = if (1..=100).contains(&said) { said } else { worked_out.min(100) as u8 };
+        Some(Discount { percent, was })
     }
 }
 
@@ -409,6 +431,8 @@ pub struct AppSummary {
     /// What it costs where it is sold, as that store words it: "Free", "$9.99". `None`
     /// for sources where everything is free of charge.
     pub price: Option<String>,
+    /// Sold for less than usual right now, by its store's own word.
+    pub discount: Option<Discount>,
     /// For people of 18 or over, by its source's own word (Steam's "adult only"
     /// descriptors, an age rating of 18, a site listed as adult). Hidden unless the
     /// person has said to show such things.
