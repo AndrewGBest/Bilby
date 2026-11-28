@@ -11,6 +11,12 @@
 //!
 //! [Tried against Steam's trailers on Linux. Not on Windows or macOS, and never where
 //! there is a sound device: the machine it was written on has none.]
+//!
+//! Not part of the Android app, because no store shown there has videos: Steam's games
+//! do not run on it. [It was built for Android once, to see what it takes: the sound
+//! and decoder libraries moved out of the desktop-only part of Cargo.toml, and the
+//! oldest Android raised from 7 to 8 (`min_sdk_version = 26`), which is where the
+//! sound system they use begins. Never run there.]
 
 use crate::{App, AppWindow, Store};
 use bilby_core::http::Http;
