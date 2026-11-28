@@ -440,6 +440,10 @@ msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "닫기"
 
+msgctxt "VideoOverlay"
+msgid "Close"
+msgstr "닫기"
+
 msgctxt "DetailsBody"
 msgid "Comes from {}"
 msgstr "출처: {}"
@@ -937,6 +941,14 @@ msgstr "라이선스"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "밝게"
+
+msgctxt "TvShell"
+msgid "Loading the video…"
+msgstr "동영상을 불러오는 중…"
+
+msgctxt "VideoOverlay"
+msgid "Loading the video…"
+msgstr "동영상을 불러오는 중…"
 
 msgctxt "SettingsBody"
 msgid "Looking…"
@@ -2210,6 +2222,14 @@ msgstr "버전 {}"
 msgctxt "TvShell"
 msgid "Versions and files"
 msgstr "버전과 파일"
+
+msgctxt "TvShell"
+msgid "Video"
+msgstr "동영상"
+
+msgctxt "VideoOverlay"
+msgid "Video"
+msgstr "동영상"
 
 msgctxt "Spotlight"
 msgid "View"

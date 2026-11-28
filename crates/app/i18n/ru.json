@@ -869,7 +869,7 @@
  "Steam could not be reached to read your library.": "Не удалось связаться со Steam, чтобы прочитать вашу библиотеку.",
  "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away.": "Steam выдаёт Bilby ключ к вашему аккаунту. Bilby использует его один раз, чтобы прочитать список ваших игр, и сразу удаляет.",
  "Steam has nothing under number {}.": "В Steam ничего нет под номером {}.",
- "Steam is not installed on this device. Install Steam first, then come back.": "Steam не установлен на этом устройстве. Сначала установите Steam, затем возвращайтесь.",
+ "Steam is not installed on this device.": "Steam не установлен на этом устройстве.",
  "Steam would not give your library after you approved (it answered {}).": "Steam не выдал вашу библиотеку после подтверждения (ответ: {}).",
  "Steam would not give your library after you approved.": "Steam не выдал вашу библиотеку после подтверждения.",
  "Steam's answer could not be read.": "Не удалось прочитать ответ Steam.",
@@ -1382,5 +1382,6 @@
  "No apps were found that are not already in your library.": "Не найдено приложений, которых ещё нет в вашей библиотеке.",
  "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "Файлы AppImage на этом компьютере не сообщают, откуда берутся их обновления, поэтому Bilby не может за ними следить.",
  "Updated where you keep it: {}": "Обновлено там, где вы его храните: {}",
- "{} added to your library from this computer.": "{} добавлено в библиотеку с этого компьютера."
+ "{} added to your library from this computer.": "{} добавлено в библиотеку с этого компьютера.",
+ "Loading the video…": "Загрузка видео…"
 }

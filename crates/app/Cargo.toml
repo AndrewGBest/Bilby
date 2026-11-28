@@ -37,6 +37,12 @@ slint = { version = "1.19", default-features = false, features = ["unstable-wini
 # The quiet sounds that go with moving about. Playback only: the sounds are made in
 # code, so no decoders are needed.
 rodio = { version = "0.21", default-features = false, features = ["playback"] }
+# Playing a store's trailers in the store's own window (see src/video.rs): a decoder
+# for the pictures (H.264; Cisco's OpenH264, built from its source and carried in the
+# program) and one for the sound (AAC). Reading the stream itself is Bilby's own code.
+openh264 = { version = "0.9", default-features = false, features = ["source"] }
+symphonia-core = "0.5"
+symphonia-codec-aac = "0.5"
 
 # Asking a Wayland window system for leave to bring another program's window to the
 # front, with the serial of the press that asked for it (see src/activation.rs). The

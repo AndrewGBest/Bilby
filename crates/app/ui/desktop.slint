@@ -192,6 +192,13 @@ export component DesktopShell inherits Rectangle {
     keys := FocusScope {
         // Shortcuts work wherever the focus is, including inside the search field.
         capture-key-pressed(event) => {
+            // So has a video while it plays: any of these puts it away.
+            if (Store.video-open) {
+                if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Return || event.text == " ") {
+                    Store.stop-video();
+                }
+                return accept;
+            }
             // A picture opened large has the keys while it is up.
             if (Store.picture >= 0 && Store.details-open) {
                 if (event.text == Key.Escape || event.text == Key.Back) {

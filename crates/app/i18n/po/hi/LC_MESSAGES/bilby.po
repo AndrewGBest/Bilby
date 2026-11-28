@@ -440,6 +440,10 @@ msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "बंद करें"
 
+msgctxt "VideoOverlay"
+msgid "Close"
+msgstr "बंद करें"
+
 msgctxt "DetailsBody"
 msgid "Comes from {}"
 msgstr "स्रोत: {}"
@@ -939,6 +943,14 @@ msgstr "लाइसेंस"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "हल्का"
+
+msgctxt "TvShell"
+msgid "Loading the video…"
+msgstr "वीडियो लोड हो रहा है…"
+
+msgctxt "VideoOverlay"
+msgid "Loading the video…"
+msgstr "वीडियो लोड हो रहा है…"
 
 msgctxt "SettingsBody"
 msgid "Looking…"
@@ -2213,6 +2225,14 @@ msgstr "वर्शन {}"
 msgctxt "TvShell"
 msgid "Versions and files"
 msgstr "वर्शन और फ़ाइलें"
+
+msgctxt "TvShell"
+msgid "Video"
+msgstr "वीडियो"
+
+msgctxt "VideoOverlay"
+msgid "Video"
+msgstr "वीडियो"
 
 msgctxt "Spotlight"
 msgid "View"

@@ -440,6 +440,10 @@ msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "閉じる"
 
+msgctxt "VideoOverlay"
+msgid "Close"
+msgstr "閉じる"
+
 msgctxt "DetailsBody"
 msgid "Comes from {}"
 msgstr "提供元：{}"
@@ -937,6 +941,14 @@ msgstr "ライセンス"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "ライト"
+
+msgctxt "TvShell"
+msgid "Loading the video…"
+msgstr "動画を読み込み中…"
+
+msgctxt "VideoOverlay"
+msgid "Loading the video…"
+msgstr "動画を読み込み中…"
 
 msgctxt "SettingsBody"
 msgid "Looking…"
@@ -2210,6 +2222,14 @@ msgstr "バージョン {}"
 msgctxt "TvShell"
 msgid "Versions and files"
 msgstr "バージョンとファイル"
+
+msgctxt "TvShell"
+msgid "Video"
+msgstr "動画"
+
+msgctxt "VideoOverlay"
+msgid "Video"
+msgstr "動画"
 
 msgctxt "Spotlight"
 msgid "View"

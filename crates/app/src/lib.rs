@@ -54,6 +54,8 @@ mod outside;
 mod reviews;
 mod settings;
 mod updates;
+#[cfg(not(target_os = "android"))]
+mod video;
 
 // What the window needs from the system it runs on.
 #[cfg(target_os = "linux")]

@@ -863,7 +863,7 @@
  "Steam could not be reached to read your library.": "ライブラリを読み取るために Steam に接続できませんでした。",
  "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away.": "Steam は Bilby にアカウントのキーを渡します。Bilby はそれを一度だけ使って持っているものを読み取り、その後破棄します。",
  "Steam has nothing under number {}.": "Steam には番号 {} のものがありません。",
- "Steam is not installed on this device. Install Steam first, then come back.": "このデバイスに Steam がインストールされていません。先に Steam をインストールしてから戻ってきてください。",
+ "Steam is not installed on this device.": "このデバイスには Steam がインストールされていません。",
  "Steam would not give your library after you approved (it answered {}).": "承認後、Steam がライブラリを渡しませんでした（応答：{}）。",
  "Steam would not give your library after you approved.": "承認後、Steam がライブラリを渡しませんでした。",
  "Steam's answer could not be read.": "Steam の応答を読み取れませんでした。",
@@ -1048,7 +1048,7 @@
  "Version {}": "バージョン {}",
  "Versions and files": "バージョンとファイル",
  "Vesktop": "Vesktop",
- "Video": "ビデオ",
+ "Video": "動画",
  "Video meetings.": "ビデオ会議。",
  "Video player for Android based on libmpv.": "libmpv ベースの Android 用動画プレーヤー。",
  "Videos from around the world.": "世界中の動画。",
@@ -1362,5 +1362,6 @@
  "No apps were found that are not already in your library.": "ライブラリにないアプリは見つかりませんでした。",
  "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "このコンピューターの AppImage にはアップデートの入手先が書かれていないため、Bilby では管理できません。",
  "Updated where you keep it: {}": "保存場所でアップデートしました: {}",
- "{} added to your library from this computer.": "このコンピューターから{}をライブラリに追加しました。"
+ "{} added to your library from this computer.": "このコンピューターから{}をライブラリに追加しました。",
+ "Loading the video…": "動画を読み込み中…"
 }

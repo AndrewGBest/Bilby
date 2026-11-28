@@ -49,6 +49,8 @@ pub(crate) fn screenshot_after_script(
                             position,
                             button: PointerEventButton::Left,
                         });
+                    } else if let Some(index) = other.strip_prefix("video:") {
+                        ui.global::<Store>().invoke_play_video(index.parse().unwrap_or(0));
                     } else if other == "find-apps" {
                         ui.global::<Store>().invoke_find_apps();
                     } else if let Some(id) = other.strip_prefix("update:") {

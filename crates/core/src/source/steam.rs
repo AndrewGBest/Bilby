@@ -532,7 +532,7 @@ impl Source for Steam {
             notices.push("Not released yet.".to_string());
         }
         if !self.present {
-            notices.push("Steam is not installed on this device. Install Steam first, then come back.".to_string());
+            notices.push("Steam is not installed on this device.".to_string());
         }
         if self.runs_here(&d.platforms) == Some(false) {
             match self.on_linux(d.steam_appid) {

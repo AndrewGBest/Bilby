@@ -24,3 +24,14 @@ dbg_macro = "warn"
 [profile.release]
 lto = "thin"
 strip = true
+
+# The decoders behind the store's video player do real work on every frame: built
+# without optimising, as a development build otherwise is, they cannot keep up.
+[profile.dev.package.openh264-sys2]
+opt-level = 3
+[profile.dev.package.openh264]
+opt-level = 3
+[profile.dev.package.symphonia-core]
+opt-level = 3
+[profile.dev.package.symphonia-codec-aac]
+opt-level = 3

@@ -260,6 +260,10 @@ export global Store {
     // Trailers, shown ahead of the pictures. Playing one hands it to a video player.
     in property <[VideoRow]> videos;
     callback play-video(int);
+    // A video playing in the store's own window: the picture that is due now.
+    in property <bool> video-open;
+    in property <image> video-frame;
+    callback stop-video();
     // The picture of the open app that is being looked at large, counted from 0, or
     // -1 for none. On a computer or phone; the TV keeps its own.
     in-out property <int> picture: -1;

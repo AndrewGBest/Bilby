@@ -440,6 +440,10 @@ msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "إغلاق"
 
+msgctxt "VideoOverlay"
+msgid "Close"
+msgstr "إغلاق"
+
 msgctxt "DetailsBody"
 msgid "Comes from {}"
 msgstr "المصدر: {}"
@@ -947,6 +951,14 @@ msgstr "الترخيص"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "فاتح"
+
+msgctxt "TvShell"
+msgid "Loading the video…"
+msgstr "جارٍ تحميل الفيديو…"
+
+msgctxt "VideoOverlay"
+msgid "Loading the video…"
+msgstr "جارٍ تحميل الفيديو…"
 
 msgctxt "SettingsBody"
 msgid "Looking…"
@@ -2225,6 +2237,14 @@ msgstr "الإصدار {}"
 msgctxt "TvShell"
 msgid "Versions and files"
 msgstr "الإصدارات والملفات"
+
+msgctxt "TvShell"
+msgid "Video"
+msgstr "فيديو"
+
+msgctxt "VideoOverlay"
+msgid "Video"
+msgstr "فيديو"
 
 msgctxt "Spotlight"
 msgid "View"

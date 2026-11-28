@@ -440,6 +440,10 @@ msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "Fechar"
 
+msgctxt "VideoOverlay"
+msgid "Close"
+msgstr "Fechar"
+
 msgctxt "DetailsBody"
 msgid "Comes from {}"
 msgstr "Vem de {}"
@@ -939,6 +943,14 @@ msgstr "Licença"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "Claro"
+
+msgctxt "TvShell"
+msgid "Loading the video…"
+msgstr "Carregando o vídeo…"
+
+msgctxt "VideoOverlay"
+msgid "Loading the video…"
+msgstr "Carregando o vídeo…"
 
 msgctxt "SettingsBody"
 msgid "Looking…"
@@ -2213,6 +2225,14 @@ msgstr "Versão {}"
 msgctxt "TvShell"
 msgid "Versions and files"
 msgstr "Versões e arquivos"
+
+msgctxt "TvShell"
+msgid "Video"
+msgstr "Vídeo"
+
+msgctxt "VideoOverlay"
+msgid "Video"
+msgstr "Vídeo"
 
 msgctxt "Spotlight"
 msgid "View"

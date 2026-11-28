@@ -51,6 +51,7 @@ pub mod state;
 pub mod steam_account;
 pub mod steam_qr;
 pub mod version;
+pub mod video;
 pub mod winrun;
 
 pub use catalog::Catalog;

@@ -353,6 +353,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_toggle_favourite, |app, ui| { app.toggle_favourite(ui) });
     on!(on_launch, |app, ui| { app.launch(ui) });
     on!(on_play_video, |app, ui, index| { app.play_video(ui, index) });
+    on!(on_stop_video, |app, ui| { app.stop_video(ui) });
     on!(on_quick_install, |app, ui, id| { app.quick_install(ui, &id) });
     on!(on_download_hidden, |app, ui, index| { app.download_hidden(ui, index) });
     on!(on_set_theme, |app, ui, mode| {

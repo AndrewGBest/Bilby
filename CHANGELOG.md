@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- A Steam game's page no longer says to install Steam and come back, where the
+  button that installs Steam is right there.
+
 - **Bilby can take on AppImages that are already on the computer.** "Find apps
   already on this computer", under Updates in Settings, looks in your Applications,
   Downloads, AppImages, Apps and Desktop folders and the two `bin` folders. An
@@ -13,10 +16,11 @@ any release may change how something works.
   it is, and an update is written over it. One that does not say is left alone.
   [Only for projects on GitHub, and not yet on a TV or for Windows programs.]
 
-- **Trailers.** An app's page shows the videos its store publishes, ahead of the
-  pictures; Steam's for now. Pressing one plays it in a video player on the device
-  (mpv, VLC, Celluloid or Videos), or in the browser where there is none. Bilby
-  does not play video inside its own window.
+- **Trailers play inside Bilby.** An app's page shows the videos its store publishes,
+  ahead of the pictures; Steam's for now. Pressing one plays it over the page, with
+  its sound; pressing beside it, Escape or Back stops it. It plays from start to
+  end: there is no pause and no skipping about. On Android, and for a video Bilby
+  cannot read, a video player on the device is used instead.
 - **"Works with a remote control and a gamepad."** An app's page says so where it is
   known: a website on a TV (Longboard is what makes it so), a Steam game that plays
   fully with a controller, an app built for Android TV, and Bilby and Longboard

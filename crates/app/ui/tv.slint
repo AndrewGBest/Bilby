@@ -1045,6 +1045,13 @@ export component TvShell inherits Rectangle {
                 }
                 return accept;
             }
+            // A video playing has the remote: Back or OK stops it.
+            if (Store.video-open) {
+                if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace || event.text == Key.Return || event.text == " ") {
+                    Store.stop-video();
+                }
+                return accept;
+            }
             if (Store.details-open) {
                 if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace) {
                     // Back closes whatever is open on top first, then the page.
@@ -2496,6 +2503,32 @@ export component TvShell inherits Rectangle {
                 alignment: start;
                 Text { text: Store.app.name; color: Theme.text; font-size: 28 * u; font-weight: 800; wrap: word-wrap; }
                 Text { text: @tr("What people wrote") + (Store.app.rating != "" ? "   ★ " + Store.app.rating : ""); color: Theme.text-dim; font-size: 13 * u; }
+            }
+            // A video, playing over the whole screen.
+            if Store.video-open : Rectangle {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                height: parent.height;
+                background: black;
+                accessible-role: AccessibleRole.image;
+                accessible-label: @tr("Video");
+                TouchArea { clicked => { Store.stop-video(); } }
+                Image {
+                    width: parent.width;
+                    height: parent.height;
+                    source: Store.video-frame;
+                    image-fit: contain;
+                }
+                if Store.video-frame.width == 0 : Text {
+                    width: parent.width;
+                    height: parent.height;
+                    text: @tr("Loading the video…");
+                    color: white;
+                    font-size: 16 * u;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
             }
             if root.viewer && root.pic >= root.vids && root.pic < root.pics : Rectangle {
                 x: 0;

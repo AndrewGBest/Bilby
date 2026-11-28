@@ -178,6 +178,39 @@ component RoundButton inherits Rectangle {
     }
 }
 
+// A video of the open app, playing. Pressing beside it, the cross, Escape or Back
+// stops it. Until its first picture arrives it says that it is loading.
+export component VideoOverlay inherits Rectangle {
+    background: #000000f0;
+    TouchArea { clicked => { Store.stop-video(); } }
+    Image {
+        x: 0;
+        y: 56px;
+        width: parent.width;
+        height: parent.height - 112px;
+        source: Store.video-frame;
+        image-fit: contain;
+        accessible-role: AccessibleRole.image;
+        accessible-label: @tr("Video");
+    }
+    if Store.video-frame.width == 0 : Text {
+        width: parent.width;
+        height: parent.height;
+        text: @tr("Loading the video…");
+        color: white;
+        font-size: 15px;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    RoundButton {
+        x: parent.width - self.width - 14px;
+        y: 10px;
+        icon: @image-url("icons/close.svg");
+        label: @tr("Close");
+        clicked => { Store.stop-video(); }
+    }
+}
+
 // One of an app's pictures, as large as the window allows. Pressing beside it, the
 // cross, Escape or Back puts it away; the arrows, on screen or on the keyboard, go to
 // the picture before and after. The keys are read by the layout underneath, which

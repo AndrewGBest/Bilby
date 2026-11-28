@@ -866,7 +866,7 @@
  "Steam could not be reached to read your library.": "आपकी लाइब्रेरी पढ़ने के लिए Steam से संपर्क नहीं हो सका।",
  "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away.": "Steam Bilby को आपके खाते की एक चाबी देता है। Bilby उसे आपके गेम पढ़ने के लिए एक बार इस्तेमाल करता है, फिर फेंक देता है।",
  "Steam has nothing under number {}.": "Steam पर नंबर {} के तहत कुछ नहीं है।",
- "Steam is not installed on this device. Install Steam first, then come back.": "Steam इस डिवाइस पर इंस्टॉल नहीं है। पहले Steam इंस्टॉल करें, फिर वापस आएँ।",
+ "Steam is not installed on this device.": "इस डिवाइस पर Steam इंस्टॉल नहीं है।",
  "Steam would not give your library after you approved (it answered {}).": "आपकी मंज़ूरी के बाद भी Steam ने आपकी लाइब्रेरी नहीं दी (उसका जवाब था {})।",
  "Steam would not give your library after you approved.": "आपकी मंज़ूरी के बाद भी Steam ने आपकी लाइब्रेरी नहीं दी।",
  "Steam's answer could not be read.": "Steam का जवाब पढ़ा नहीं जा सका।",
@@ -1372,5 +1372,6 @@
  "No apps were found that are not already in your library.": "ऐसा कोई ऐप नहीं मिला जो पहले से आपकी लाइब्रेरी में न हो।",
  "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "इस कंप्यूटर के AppImage यह नहीं बताते कि उनके अपडेट कहाँ से आते हैं, इसलिए Bilby उनकी देखभाल नहीं कर सकता।",
  "Updated where you keep it: {}": "जहाँ आप इसे रखते हैं वहीं अपडेट किया गया: {}",
- "{} added to your library from this computer.": "{} इस कंप्यूटर से आपकी लाइब्रेरी में जोड़े गए।"
+ "{} added to your library from this computer.": "{} इस कंप्यूटर से आपकी लाइब्रेरी में जोड़े गए।",
+ "Loading the video…": "वीडियो लोड हो रहा है…"
 }

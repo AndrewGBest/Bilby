@@ -863,7 +863,7 @@
  "Steam could not be reached to read your library.": "라이브러리를 읽기 위해 Steam에 연결할 수 없습니다.",
  "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away.": "Steam이 Bilby에 계정 키를 줍니다. Bilby는 보유 목록을 읽는 데 한 번만 쓰고 버립니다.",
  "Steam has nothing under number {}.": "Steam에 {}번에 해당하는 항목이 없습니다.",
- "Steam is not installed on this device. Install Steam first, then come back.": "이 기기에 Steam이 설치되어 있지 않습니다. 먼저 Steam을 설치한 다음 돌아오세요.",
+ "Steam is not installed on this device.": "이 기기에 Steam이 설치되어 있지 않습니다.",
  "Steam would not give your library after you approved (it answered {}).": "승인 후에도 Steam이 라이브러리를 제공하지 않았습니다(응답: {}).",
  "Steam would not give your library after you approved.": "승인 후에도 Steam이 라이브러리를 제공하지 않았습니다.",
  "Steam's answer could not be read.": "Steam의 응답을 읽을 수 없습니다.",
@@ -1048,7 +1048,7 @@
  "Version {}": "버전 {}",
  "Versions and files": "버전과 파일",
  "Vesktop": "Vesktop",
- "Video": "비디오",
+ "Video": "동영상",
  "Video meetings.": "화상 회의.",
  "Video player for Android based on libmpv.": "libmpv 기반의 Android용 동영상 플레이어.",
  "Videos from around the world.": "전 세계의 동영상.",
@@ -1362,5 +1362,6 @@
  "No apps were found that are not already in your library.": "라이브러리에 없는 앱을 찾지 못했습니다.",
  "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "이 컴퓨터의 AppImage는 업데이트 출처를 알려 주지 않아 Bilby가 관리할 수 없습니다.",
  "Updated where you keep it: {}": "보관하던 위치에서 업데이트됨: {}",
- "{} added to your library from this computer.": "이 컴퓨터에서 {}을(를) 라이브러리에 추가했습니다."
+ "{} added to your library from this computer.": "이 컴퓨터에서 {}을(를) 라이브러리에 추가했습니다.",
+ "Loading the video…": "동영상을 불러오는 중…"
 }

@@ -866,7 +866,7 @@
  "Steam could not be reached to read your library.": "Impossible de joindre Steam pour lire votre bibliothèque.",
  "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away.": "Steam remet à Bilby une clé de votre compte. Bilby l’utilise une seule fois pour lire ce que vous possédez, puis la supprime.",
  "Steam has nothing under number {}.": "Steam n’a rien sous le numéro {}.",
- "Steam is not installed on this device. Install Steam first, then come back.": "Steam n’est pas installé sur cet appareil. Installez d’abord Steam, puis revenez.",
+ "Steam is not installed on this device.": "Steam n’est pas installé sur cet appareil.",
  "Steam would not give your library after you approved (it answered {}).": "Steam n’a pas fourni votre bibliothèque après votre approbation (sa réponse : {}).",
  "Steam would not give your library after you approved.": "Steam n’a pas fourni votre bibliothèque après votre approbation.",
  "Steam's answer could not be read.": "La réponse de Steam n’a pas pu être lue.",
@@ -1372,5 +1372,6 @@
  "No apps were found that are not already in your library.": "Aucune appli trouvée qui ne soit déjà dans votre bibliothèque.",
  "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "Les AppImages de cet ordinateur n’indiquent pas d’où viennent leurs mises à jour ; Bilby ne peut donc pas s’en occuper.",
  "Updated where you keep it: {}": "Mise à jour là où vous la gardez : {}",
- "{} added to your library from this computer.": "{} ajoutées à votre bibliothèque depuis cet ordinateur."
+ "{} added to your library from this computer.": "{} ajoutées à votre bibliothèque depuis cet ordinateur.",
+ "Loading the video…": "Chargement de la vidéo…"
 }

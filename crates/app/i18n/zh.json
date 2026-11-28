@@ -863,7 +863,7 @@
  "Steam could not be reached to read your library.": "无法连接 Steam 以读取你的库。",
  "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away.": "Steam 会给 Bilby 一把访问你账户的密钥。Bilby 只用它读取一次你拥有的内容，随后丢弃。",
  "Steam has nothing under number {}.": "Steam 上没有编号为 {} 的内容。",
- "Steam is not installed on this device. Install Steam first, then come back.": "此设备上未安装 Steam。请先安装 Steam，然后再回来。",
+ "Steam is not installed on this device.": "此设备上未安装 Steam。",
  "Steam would not give your library after you approved (it answered {}).": "你批准后 Steam 仍未提供你的库（它的回应是 {}）。",
  "Steam would not give your library after you approved.": "你批准后 Steam 仍未提供你的库。",
  "Steam's answer could not be read.": "无法读取 Steam 的回应。",
@@ -1362,5 +1362,6 @@
  "No apps were found that are not already in your library.": "没有找到尚未在资料库中的应用。",
  "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "这台电脑上的 AppImage 没有说明更新来源，因此 Bilby 无法管理它们。",
  "Updated where you keep it: {}": "已在原位置更新：{}",
- "{} added to your library from this computer.": "已从这台电脑将{}添加到你的资料库。"
+ "{} added to your library from this computer.": "已从这台电脑将{}添加到你的资料库。",
+ "Loading the video…": "正在加载视频…"
 }

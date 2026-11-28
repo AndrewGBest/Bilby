@@ -450,6 +450,7 @@ impl App {
         // Invalidate any details request still in flight.
         self.details_generation.fetch_add(1, Ordering::SeqCst);
         ui.global::<Store>().set_details_open(false);
+        self.stop_video(ui);
     }
 
     /// Add the open app to the favourites, or take it out.
@@ -473,14 +474,26 @@ impl App {
 }
 
 impl App {
-    /// Play one of the videos of the app on screen. The store shows no moving
-    /// pictures itself: a video player on the device is started on it, and where
-    /// there is none the address goes to the browser.
+    /// Play one of the videos of the app on screen: in the store's own window where
+    /// it can decode the stream, and in a player on the device where it cannot.
     pub fn play_video(self: &Arc<Self>, ui: &AppWindow, index: i32) {
         let Some(url) = usize::try_from(index).ok().and_then(|at| self.videos.lock().unwrap().get(at).cloned()) else {
             return;
         };
-        // A stream is what stores publish now, which a player reads and a browser may not.
+        // A stream in pieces is what the store's own player reads. [A plain file,
+        // as Steam once gave, goes to a player outside.]
+        #[cfg(not(target_os = "android"))]
+        if url.split('?').next().is_some_and(|path| path.ends_with(".m3u8")) {
+            return self.play_inside(ui, &url);
+        }
+        if let Err(e) = self.play_outside(&url) {
+            self.toast(ui, &format!("Couldn't play the video: {e}"), true);
+        }
+    }
+
+    /// Hand a video to a video player on the device, or to the browser where there
+    /// is none.
+    pub(crate) fn play_outside(&self, url: &str) -> bilby_core::Result<()> {
         // (Under the names their packages give them, and the ones Flatpak does.)
         const PLAYERS: [&str; 8] = [
             "mpv",       // (not shown)
@@ -492,15 +505,16 @@ impl App {
             "io.github.celluloid_player.Celluloid",
             "org.gnome.Totem",
         ];
-        let player = PLAYERS.iter().find_map(|name| on_path(name));
-        let started = match player {
-            Some(player) => (self.runner)(&player, &[url]),
-            None => (self.browser)(&url),
-        };
-        if let Err(e) = started {
-            self.toast(ui, &format!("Couldn't play the video: {e}"), true);
+        match PLAYERS.iter().find_map(|name| on_path(name)) {
+            Some(player) => (self.runner)(&player, &[url.to_string()]),
+            None => (self.browser)(url),
         }
     }
+
+    /// Stop the video and put the player away. [Nothing to stop on Android, where
+    /// videos are played outside the store.]
+    #[cfg(target_os = "android")]
+    pub fn stop_video(&self, _ui: &AppWindow) {}
 }
 
 /// A program by this name among the folders the system looks for programs in.

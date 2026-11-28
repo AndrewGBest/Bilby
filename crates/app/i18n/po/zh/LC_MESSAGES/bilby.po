@@ -440,6 +440,10 @@ msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "关闭"
 
+msgctxt "VideoOverlay"
+msgid "Close"
+msgstr "关闭"
+
 msgctxt "DetailsBody"
 msgid "Comes from {}"
 msgstr "来自 {}"
@@ -937,6 +941,14 @@ msgstr "许可证"
 msgctxt "SettingsBody"
 msgid "Light"
 msgstr "浅色"
+
+msgctxt "TvShell"
+msgid "Loading the video…"
+msgstr "正在加载视频…"
+
+msgctxt "VideoOverlay"
+msgid "Loading the video…"
+msgstr "正在加载视频…"
 
 msgctxt "SettingsBody"
 msgid "Looking…"
@@ -2210,6 +2222,14 @@ msgstr "版本 {}"
 msgctxt "TvShell"
 msgid "Versions and files"
 msgstr "版本和文件"
+
+msgctxt "TvShell"
+msgid "Video"
+msgstr "视频"
+
+msgctxt "VideoOverlay"
+msgid "Video"
+msgstr "视频"
 
 msgctxt "Spotlight"
 msgid "View"

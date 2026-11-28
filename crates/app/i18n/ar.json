@@ -878,7 +878,7 @@
  "Steam could not be reached to read your library.": "تعذّر الوصول إلى Steam لقراءة مكتبتك.",
  "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away.": "يعطي Steam لـ Bilby مفتاحًا لحسابك. يستخدمه Bilby مرة واحدة لقراءة ما تملكه، ثم يتخلص منه.",
  "Steam has nothing under number {}.": "لا يوجد شيء في Steam تحت الرقم {}.",
- "Steam is not installed on this device. Install Steam first, then come back.": "Steam غير مثبّت على هذا الجهاز. ثبّت Steam أولًا، ثم عُد.",
+ "Steam is not installed on this device.": "Steam غير مثبّت على هذا الجهاز.",
  "Steam would not give your library after you approved (it answered {}).": "رفض Steam إعطاء مكتبتك بعد موافقتك (كان ردّه {}).",
  "Steam would not give your library after you approved.": "رفض Steam إعطاء مكتبتك بعد موافقتك.",
  "Steam's answer could not be read.": "تعذّرت قراءة ردّ Steam.",
@@ -1063,7 +1063,7 @@
  "Version {}": "الإصدار {}",
  "Versions and files": "الإصدارات والملفات",
  "Vesktop": "Vesktop",
- "Video": "الفيديو",
+ "Video": "فيديو",
  "Video meetings.": "اجتماعات فيديو.",
  "Video player for Android based on libmpv.": "مشغّل فيديو لـ Android مبني على libmpv.",
  "Videos from around the world.": "فيديوهات من أنحاء العالم.",
@@ -1412,5 +1412,6 @@
  "No apps were found that are not already in your library.": "لم يُعثر على تطبيقات غير موجودة في مكتبتك.",
  "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.": "ملفات AppImage على هذا الحاسوب لا تذكر مصدر تحديثاتها، لذا لا يستطيع Bilby الاعتناء بها.",
  "Updated where you keep it: {}": "حُدِّث في مكان حفظه: {}",
- "{} added to your library from this computer.": "أُضيف {} إلى مكتبتك من هذا الحاسوب."
+ "{} added to your library from this computer.": "أُضيف {} إلى مكتبتك من هذا الحاسوب.",
+ "Loading the video…": "جارٍ تحميل الفيديو…"
 }
