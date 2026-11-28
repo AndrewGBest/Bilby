@@ -1180,6 +1180,10 @@ msgctxt "SettingsBody"
 msgid "Open its folder"
 msgstr "Ouvrir son dossier"
 
+msgctxt "SafetyPanel"
+msgid "Open its page on {}"
+msgstr "Ouvrir sa page sur {}"
+
 msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "Ouvrir le lien {}"
@@ -1609,6 +1613,14 @@ msgid "Searching…"
 msgstr "Recherche…"
 
 msgctxt "DetailsBody"
+msgid "See it on {}"
+msgstr "Voir sur {}"
+
+msgctxt "SafetyPanel"
+msgid "See it on {}"
+msgstr "Voir sur {}"
+
+msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "Voir sur {}"
 

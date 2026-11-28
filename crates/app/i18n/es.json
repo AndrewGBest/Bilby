@@ -1383,7 +1383,6 @@
  "How safe is it?": "¿Es seguro?",
  "How safe is {}?": "¿Es seguro {}?",
  "Install from {} instead": "Instalar mejor desde {}",
- "Install it": "Instalarla",
  "The AUR is not a store. It holds build scripts that Arch users share with each other, and nobody reviews them before they appear. The script runs on this computer and installs with administrator rights. Install only what you trust.": "El AUR no es una tienda. Contiene scripts de compilación que los usuarios de Arch comparten entre sí, y nadie los revisa antes de que aparezcan. El script se ejecuta en este ordenador e instala con permisos de administrador. Instala solo aquello en lo que confíes.",
  "This app is on a list you added yourself. Nobody but the list's keeper vouches for it, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.": "Esta aplicación está en una lista que añadiste tú. Nadie más que quien mantiene la lista responde por ella, y se ejecuta sin entorno aislado, así que puede hacer todo lo que puedes hacer tú. Instala solo aquello en lo que confíes.",
  "Use this source": "Usar esta fuente",
@@ -1447,5 +1446,13 @@
  "{} does not build it. The file comes straight from the developer.": "{} no la compila. El archivo llega directamente del desarrollador.",
  "{} has no review process. The file comes straight from the developer and runs without a sandbox, so it can do whatever you can. Install only what you trust.": "{} no tiene ningún proceso de revisión. El archivo llega directamente del desarrollador y se ejecuta sin entorno aislado, así que puede hacer todo lo que puedes hacer tú. Instala solo aquello en lo que confíes.",
  "{} updates it.": "{} la actualiza.",
- "{}'s packagers review every package.": "Los empaquetadores de {} revisan cada paquete."
+ "{}'s packagers review every package.": "Los empaquetadores de {} revisan cada paquete.",
+ "Bilby does not update it. You update it with your AUR helper.": "Bilby no la actualiza. La actualizas tú con tu ayudante de AUR.",
+ "Bilby downloads new versions. You unpack and run them yourself.": "Bilby descarga las versiones nuevas. Tú las descomprimes y las ejecutas.",
+ "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "Sin entorno aislado. Instalarla necesita permisos de administrador y puede cambiar todo el sistema.",
+ "Not sandboxed. This snap has full access to your system.": "Sin entorno aislado. Este snap tiene acceso completo a tu sistema.",
+ "Open its page on {}": "Abrir su página en {}",
+ "Sandboxed by Android. It can only access what you allow.": "Aislada por Android. Solo puede acceder a lo que tú permitas.",
+ "Sandboxed. This snap is confined to the access it declares.": "En un entorno aislado. Este snap está limitado a los accesos que declara.",
+ "Snap updates it by itself.": "Snap la actualiza por sí solo."
 }

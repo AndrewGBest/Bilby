@@ -11,6 +11,13 @@ any release may change how something works.
   checks it, who builds it, whether the download is checked, what it can touch and
   who updates it. A tick is a protection, a dash is worth knowing, a triangle is a
   risk. A Flathub app that asks for all your files or every device says so there.
+- The lines follow the file that would be installed: a `.deb` from GitHub says it
+  needs administrator rights, an archive that it is only downloaded, a snap whether
+  it is confined or has full access. Each other file on the page says what would
+  be different for it.
+- "See it on GitHub" (or wherever the app comes from) is in that block for every
+  source, so its code or build script is a press away. On a TV it is the last stop
+  of the app's page, and it opens in Longboard, as every link there now does.
 - Where the same app comes from several sources, "Compare with the other sources"
   sets their answers beside each other, with a button to switch.
 - Settings, under Stores, has "How safe is it?" beside every source.

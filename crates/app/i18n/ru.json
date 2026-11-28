@@ -1393,7 +1393,6 @@
  "How safe is it?": "Насколько это безопасно?",
  "How safe is {}?": "Насколько безопасен {}?",
  "Install from {} instead": "Установить из {}",
- "Install it": "Установить",
  "The AUR is not a store. It holds build scripts that Arch users share with each other, and nobody reviews them before they appear. The script runs on this computer and installs with administrator rights. Install only what you trust.": "AUR — не магазин. В нём хранятся сборочные скрипты, которыми делятся пользователи Arch, и никто не проверяет их до публикации. Скрипт выполняется на этом компьютере и устанавливает с правами администратора. Устанавливайте только то, чему доверяете.",
  "This app is on a list you added yourself. Nobody but the list's keeper vouches for it, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.": "Это приложение находится в списке, который вы добавили сами. За него не ручается никто, кроме владельца списка, и оно работает без песочницы, поэтому может делать всё, что можете вы. Устанавливайте только то, чему доверяете.",
  "Use this source": "Использовать этот источник",
@@ -1457,5 +1456,13 @@
  "{} does not build it. The file comes straight from the developer.": "{} его не собирает. Файл поступает прямо от разработчика.",
  "{} has no review process. The file comes straight from the developer and runs without a sandbox, so it can do whatever you can. Install only what you trust.": "В {} нет процедуры проверки. Файл поступает прямо от разработчика и работает без песочницы, поэтому может делать всё, что можете вы. Устанавливайте только то, чему доверяете.",
  "{} updates it.": "{} его обновляет.",
- "{}'s packagers review every package.": "Сопровождающие пакетов {} проверяют каждый пакет."
+ "{}'s packagers review every package.": "Сопровождающие пакетов {} проверяют каждый пакет.",
+ "Bilby does not update it. You update it with your AUR helper.": "Bilby его не обновляет. Вы обновляете его своим помощником AUR.",
+ "Bilby downloads new versions. You unpack and run them yourself.": "Bilby загружает новые версии. Вы распаковываете и запускаете их сами.",
+ "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "Без песочницы. Для установки нужны права администратора, и она может изменить всю систему.",
+ "Not sandboxed. This snap has full access to your system.": "Без песочницы. У этого снапа полный доступ к вашей системе.",
+ "Open its page on {}": "Открыть его страницу на {}",
+ "Sandboxed by Android. It can only access what you allow.": "В песочнице Android. Ему доступно только то, что вы разрешите.",
+ "Sandboxed. This snap is confined to the access it declares.": "В песочнице. Этот снап ограничен доступом, который он объявляет.",
+ "Snap updates it by itself.": "Snap обновляет его сам."
 }

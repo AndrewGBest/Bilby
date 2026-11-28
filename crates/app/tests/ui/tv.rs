@@ -729,3 +729,26 @@ fn on_tv_typing_with_the_search_bar_highlighted_goes_straight_into_it() {
     s.press(Key::Return);
     assert_eq!(s.store().get_page(), 1);
 }
+
+#[test]
+fn on_a_tv_an_apps_page_at_its_source_opens_in_longboard() {
+    let s = start("linux-tv", Shell::Tv);
+    s.app.open(&s.ui, "github:lumen-labs/lumen");
+    // The last stop of the page is where the app comes from; OK there opens its page.
+    for _ in 0..6 {
+        s.press(Key::DownArrow);
+    }
+    assert!(s.has("See it on GitHub  ↗"));
+    // Without Longboard on the TV it goes to whatever browser there is.
+    s.press(Key::Return);
+    assert_eq!(*s.opened.lock().unwrap(), [PathBuf::from("https://github.com/lumen-labs/lumen")]);
+    assert!(s.web_opened.lock().unwrap().is_empty());
+    // With Longboard there, that is what opens it: the browser a remote can work.
+    let longboard = s.dirs.applications.join("Longboard-x86_64.AppImage");
+    std::fs::create_dir_all(&s.dirs.applications).unwrap();
+    std::fs::write(&longboard, "").unwrap();
+    s.press(Key::Return);
+    let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Longboard was started");
+    assert_eq!((program, args.as_str()), (longboard, "--url=https://github.com/lumen-labs/lumen"));
+    assert_eq!(s.opened.lock().unwrap().len(), 1, "and not the other browser a second time");
+}

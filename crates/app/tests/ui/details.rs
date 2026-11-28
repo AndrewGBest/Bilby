@@ -490,3 +490,38 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     s.click(&format!("Install from {} instead", others[0].label));
     assert_eq!(s.store().get_app().id, others[0].id);
 }
+
+#[test]
+fn the_safety_lines_follow_the_file_and_the_source_is_a_press_away() {
+    let unwarned = Some(r#"{"settings":{"welcomed":true,"warned_sources":[]}}"#);
+    let s = start_with("linux-x64-fedora", Shell::Desktop, unwarned);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    assert_eq!(s.option_labels(), ["RPM package · x86_64", "AppImage · x86_64", "Portable archive · x86_64"]);
+    let said = |facts: slint::ModelRc<bilby::SafetyFact>| facts.iter().map(|f| f.text.to_string()).collect::<Vec<_>>();
+    // The page speaks of the file its button installs: a package for the system.
+    let page = said(s.store().get_safety());
+    assert!(page[3].starts_with("Not sandboxed. Installing it needs administrator rights"), "{page:?}");
+    // Each other file says only what would be different for it.
+    let options: Vec<bilby::OptionRow> = s.store().get_options().iter().collect();
+    assert!(said(options[0].safety.clone()).is_empty());
+    assert_eq!(said(options[1].safety.clone()), ["Not sandboxed. It can access your files and anything else you can."]);
+    assert_eq!(
+        said(options[2].safety.clone()),
+        [
+            "Not sandboxed. It can access your files and anything else you can.",
+            "Bilby downloads new versions. You unpack and run them yourself."
+        ]
+    );
+
+    // The word before a first install ends on the word of the button that was pressed.
+    s.store().invoke_install(2);
+    assert_eq!((s.store().get_gate(), s.store().get_gate_yes().as_str()), (1, "Download"));
+    s.store().invoke_gate_answer(false);
+    s.store().invoke_install(0);
+    assert_eq!(s.store().get_gate_yes(), "Install");
+    s.store().invoke_gate_answer(false);
+
+    // Its page at the source opens in the person's browser.
+    s.click("Open its page on GitHub");
+    assert_eq!(*s.opened.lock().unwrap(), [PathBuf::from("https://github.com/tidewave/tidewave")]);
+}

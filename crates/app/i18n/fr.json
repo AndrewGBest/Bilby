@@ -1383,7 +1383,6 @@
  "How safe is it?": "Est-ce sûr ?",
  "How safe is {}?": "{} est-il sûr ?",
  "Install from {} instead": "Installer plutôt depuis {}",
- "Install it": "L'installer",
  "The AUR is not a store. It holds build scripts that Arch users share with each other, and nobody reviews them before they appear. The script runs on this computer and installs with administrator rights. Install only what you trust.": "L'AUR n'est pas une boutique. Il contient des scripts de construction que les utilisateurs d'Arch partagent entre eux, et personne ne les relit avant leur parution. Le script s'exécute sur cet ordinateur et installe avec les droits d'administrateur. N'installez que ce en quoi vous avez confiance.",
  "This app is on a list you added yourself. Nobody but the list's keeper vouches for it, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.": "Cette application figure sur une liste que vous avez ajoutée vous-même. Personne d'autre que la personne qui tient la liste ne s'en porte garant, et elle s'exécute sans bac à sable : elle peut donc faire tout ce que vous pouvez faire. N'installez que ce en quoi vous avez confiance.",
  "Use this source": "Utiliser cette source",
@@ -1447,5 +1446,13 @@
  "{} does not build it. The file comes straight from the developer.": "{} ne la construit pas. Le fichier vient directement du développeur.",
  "{} has no review process. The file comes straight from the developer and runs without a sandbox, so it can do whatever you can. Install only what you trust.": "{} n'a aucun processus d'examen. Le fichier vient directement du développeur et s'exécute sans bac à sable : il peut donc faire tout ce que vous pouvez faire. N'installez que ce en quoi vous avez confiance.",
  "{} updates it.": "{} la met à jour.",
- "{}'s packagers review every package.": "Les empaqueteurs de {} examinent chaque paquet."
+ "{}'s packagers review every package.": "Les empaqueteurs de {} examinent chaque paquet.",
+ "Bilby does not update it. You update it with your AUR helper.": "Bilby ne la met pas à jour. Vous la mettez à jour avec votre assistant AUR.",
+ "Bilby downloads new versions. You unpack and run them yourself.": "Bilby télécharge les nouvelles versions. Vous les décompressez et les lancez vous-même.",
+ "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "Sans bac à sable. L'installation demande les droits d'administrateur et peut modifier tout le système.",
+ "Not sandboxed. This snap has full access to your system.": "Sans bac à sable. Ce snap a un accès complet à votre système.",
+ "Open its page on {}": "Ouvrir sa page sur {}",
+ "Sandboxed by Android. It can only access what you allow.": "Isolée dans un bac à sable par Android. Elle ne peut accéder qu'à ce que vous autorisez.",
+ "Sandboxed. This snap is confined to the access it declares.": "Dans un bac à sable. Ce snap est limité aux accès qu'il déclare.",
+ "Snap updates it by itself.": "Snap la met à jour tout seul."
 }

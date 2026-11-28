@@ -1373,7 +1373,6 @@
  "How safe is it?": "どのくらい安全ですか？",
  "How safe is {}?": "{} はどのくらい安全ですか？",
  "Install from {} instead": "代わりに {} からインストール",
- "Install it": "インストールする",
  "The AUR is not a store. It holds build scripts that Arch users share with each other, and nobody reviews them before they appear. The script runs on this computer and installs with administrator rights. Install only what you trust.": "AUR はストアではありません。Arch の利用者どうしが共有するビルドスクリプトの置き場であり、掲載前に誰も審査しません。スクリプトはこのコンピューターで実行され、管理者権限でインストールします。信頼できるものだけをインストールしてください。",
  "This app is on a list you added yourself. Nobody but the list's keeper vouches for it, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.": "このアプリは、あなた自身が追加したリストに載っています。リストの管理者のほかには誰も保証しておらず、サンドボックスなしで動作するため、あなたにできることは何でもできます。信頼できるものだけをインストールしてください。",
  "Use this source": "この提供元を使う",
@@ -1437,5 +1436,13 @@
  "{} does not build it. The file comes straight from the developer.": "{} はビルドしません。ファイルは開発者から直接届きます。",
  "{} has no review process. The file comes straight from the developer and runs without a sandbox, so it can do whatever you can. Install only what you trust.": "{} には審査の仕組みがありません。ファイルは開発者から直接届き、サンドボックスなしで動作するため、あなたにできることは何でもできます。信頼できるものだけをインストールしてください。",
  "{} updates it.": "{} が更新します。",
- "{}'s packagers review every package.": "{} のパッケージ担当者がすべてのパッケージを審査します。"
+ "{}'s packagers review every package.": "{} のパッケージ担当者がすべてのパッケージを審査します。",
+ "Bilby does not update it. You update it with your AUR helper.": "Bilby は更新しません。お使いの AUR ヘルパーで更新してください。",
+ "Bilby downloads new versions. You unpack and run them yourself.": "Bilby が新しいバージョンをダウンロードします。展開と実行はご自身で行います。",
+ "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "サンドボックスなし。インストールには管理者権限が必要で、システム全体を変更できます。",
+ "Not sandboxed. This snap has full access to your system.": "サンドボックスなし。この snap はシステムに完全にアクセスできます。",
+ "Open its page on {}": "{} のページを開く",
+ "Sandboxed by Android. It can only access what you allow.": "Android によりサンドボックス化されています。あなたが許可したものにしかアクセスできません。",
+ "Sandboxed. This snap is confined to the access it declares.": "サンドボックス内で動作。この snap は宣言したアクセスの範囲に制限されます。",
+ "Snap updates it by itself.": "Snap が自動で更新します。"
 }

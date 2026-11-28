@@ -59,6 +59,8 @@ pub(crate) fn option_row(o: &InstallOption) -> OptionRow {
         verb: l(&o.plan.verb),
         steps: ModelRc::new(VecModel::from(o.plan.steps.iter().map(l).collect::<Vec<_>>())),
         command: o.plan.command.clone().unwrap_or_default().into(),
+        // Filled in once the page knows what holds for the file its button installs.
+        safety: ModelRc::default(),
     }
 }
 

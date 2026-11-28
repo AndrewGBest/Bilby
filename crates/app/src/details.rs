@@ -449,6 +449,7 @@ impl App {
             current.selected = Some(index as usize);
         }
         self.show_release(ui);
+        self.show_safety(ui);
     }
 
     pub fn close_details(&self, ui: &AppWindow) {

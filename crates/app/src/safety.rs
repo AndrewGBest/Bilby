@@ -32,17 +32,37 @@ pub(crate) fn of_source(kind: SourceKind, id: &str, system: &str) -> SourceSafet
 }
 
 impl App {
-    /// The facts for the app on the page and the file its button installs.
+    /// The facts for the app on the page and the file its button installs; and for
+    /// each other file offered, the lines that would be different for that one.
     pub(crate) fn show_safety(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
-        let facts = {
+        let system = self.platform.read().unwrap().os_name.clone();
+        let (facts, others) = {
             let current = self.current.lock().unwrap();
             let Some(details) = current.details.as_ref() else { return };
-            let option = current.release().and_then(|release| release.options.first());
+            let options = current.release().map(|release| release.options.as_slice()).unwrap_or_default();
             let own = self.safety_own.lock().unwrap().clone();
-            safety::of_app(&details.summary, option, own, &self.platform.read().unwrap().os_name)
+            let facts = safety::of_app(&details.summary, options.first(), own.clone(), &system);
+            let others: Vec<Vec<Fact>> = options
+                .iter()
+                .skip(1)
+                .map(|option| {
+                    safety::of_app(&details.summary, Some(option), own.clone(), &system)
+                        .into_iter()
+                        .filter(|fact| !facts.contains(fact))
+                        .collect()
+                })
+                .collect();
+            (facts, others)
         };
         store.set_safety(rows(&facts));
+        let shown = store.get_options();
+        for (at, different) in others.iter().enumerate() {
+            if let Some(mut row) = shown.row_data(at + 1) {
+                row.safety = rows(different);
+                shown.set_row_data(at + 1, row);
+            }
+        }
     }
 
     /// Ask the source what it says of this one app (the files a Flatpak asks to
@@ -76,11 +96,17 @@ impl App {
     /// say what is different about it, once. True when the question was put and the
     /// install waits for the answer.
     pub(crate) fn warns_before_first_install(&self, ui: &AppWindow, index: i32) -> bool {
-        let (kind, installed) = {
+        let (kind, installed, verb) = {
             let current = self.current.lock().unwrap();
             let Some(details) = current.details.as_ref() else { return false };
             let id = &details.summary.id;
-            (id.source, self.state.lock().unwrap().installed(&id.to_string()).is_some())
+            // The word on the button that was pressed: "Install", "Download".
+            let verb = current
+                .release()
+                .and_then(|release| release.options.get(index.max(0) as usize))
+                .map(|option| option.plan.verb.clone())
+                .unwrap_or_else(|| "Install".to_string());
+            (id.source, self.state.lock().unwrap().installed(&id.to_string()).is_some(), verb)
         };
         // An update of something already here is not a first install.
         let known = self.state().settings.warned_sources.iter().any(|name| name == kind.prefix());
@@ -90,7 +116,23 @@ impl App {
         self.ask(ui, 1, &title, &text, Guarded::FirstFrom(index, kind.prefix().to_string()));
         let store = ui.global::<Store>();
         store.set_gate_no(l("Cancel"));
-        store.set_gate_yes(l("Install it"));
+        store.set_gate_yes(l(&verb));
         true
+    }
+}
+
+impl App {
+    /// Open an address for the person: in Longboard on a TV, where that is the
+    /// browser a remote can work, and in their usual browser anywhere else.
+    pub fn open_address(&self, ui: &AppWindow, url: &str) {
+        let longboard =
+            self.opens_sites_in_longboard().then(|| bilby_core::install::find_longboard(&self.dirs)).flatten();
+        let opened = match longboard {
+            Some(longboard) => (self.runner)(&longboard.program, &longboard.args(&[format!("--url={url}")])),
+            None => (self.browser)(url),
+        };
+        if let Err(e) = opened {
+            self.toast(ui, &e.to_string(), true);
+        }
     }
 }

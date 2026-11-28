@@ -1373,7 +1373,6 @@
  "How safe is it?": "它安全吗？",
  "How safe is {}?": "{} 安全吗？",
  "Install from {} instead": "改为从 {} 安装",
- "Install it": "安装",
  "The AUR is not a store. It holds build scripts that Arch users share with each other, and nobody reviews them before they appear. The script runs on this computer and installs with administrator rights. Install only what you trust.": "AUR 不是商店。它存放的是 Arch 用户彼此分享的构建脚本，在发布之前没有人审核。脚本在这台电脑上运行，并以管理员权限安装。只安装你信任的东西。",
  "This app is on a list you added yourself. Nobody but the list's keeper vouches for it, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.": "此应用在你自己添加的列表中。除了列表的维护者，没有人为它担保，而且它不在沙盒中运行，因此你能做的事它都能做。只安装你信任的东西。",
  "Use this source": "使用此来源",
@@ -1437,5 +1436,13 @@
  "{} does not build it. The file comes straight from the developer.": "{} 不构建它。文件直接来自开发者。",
  "{} has no review process. The file comes straight from the developer and runs without a sandbox, so it can do whatever you can. Install only what you trust.": "{} 没有审核流程。文件直接来自开发者，而且不在沙盒中运行，因此你能做的事它都能做。只安装你信任的东西。",
  "{} updates it.": "由 {} 更新。",
- "{}'s packagers review every package.": "{} 的打包者会审核每个软件包。"
+ "{}'s packagers review every package.": "{} 的打包者会审核每个软件包。",
+ "Bilby does not update it. You update it with your AUR helper.": "Bilby 不会更新它。你需要用自己的 AUR 助手更新。",
+ "Bilby downloads new versions. You unpack and run them yourself.": "Bilby 会下载新版本。你需要自己解压并运行。",
+ "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "没有沙盒。安装需要管理员权限，并且可以更改整个系统。",
+ "Not sandboxed. This snap has full access to your system.": "没有沙盒。此 snap 可以完全访问你的系统。",
+ "Open its page on {}": "打开它在 {} 上的页面",
+ "Sandboxed by Android. It can only access what you allow.": "由 Android 置于沙盒中。它只能访问你允许的内容。",
+ "Sandboxed. This snap is confined to the access it declares.": "在沙盒中运行。此 snap 仅限于它声明的访问权限。",
+ "Snap updates it by itself.": "Snap 会自行更新它。"
 }

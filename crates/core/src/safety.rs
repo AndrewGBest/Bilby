@@ -8,6 +8,7 @@
 //! [The lines are Bilby's own wording of how each source works, written from what
 //! the sources publish about themselves. Nobody at those sources has read them.]
 
+use crate::asset::Format;
 use crate::install::{self, Action};
 use crate::model::{AppSummary, InstallOption, SourceKind};
 
@@ -115,6 +116,11 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         S::Steam | S::MacAppStore | S::MicrosoftStore | S::GooglePlay => (Good, store_updates.as_str()),
         S::Web => (Good, "Always current. A website needs no updates."),
         S::Gog => (Note, "You update it yourself, from GOG."),
+        // Built in a terminal by the person's own helper: the store keeps no record
+        // of it, and the system's updates do not reach it.
+        S::Aur => (Note, "Bilby does not update it. You update it with your AUR helper."),
+        // snapd refreshes what it installed, several times a day.
+        S::Snap => (Good, "Snap updates it by itself."),
         _ => (Good, "Bilby updates it, based on your settings."),
     };
     vec![
@@ -142,6 +148,37 @@ pub fn of_app(app: &AppSummary, option: Option<&InstallOption>, own: Vec<Fact>, 
         if option.plan.action == Action::FlatpakBundle {
             facts[3] = fact(Mark::Good, "Sandboxed by Flatpak.");
         }
+    }
+    // What kind of file it is changes what installing it does, whatever the source.
+    if let Some(option) = option.filter(|_| {
+        !matches!(
+            kind,
+            SourceKind::Pacman
+                | SourceKind::Apt
+                | SourceKind::Dnf
+                | SourceKind::Zypper
+                | SourceKind::Aur
+                | SourceKind::Snap
+        )
+    }) {
+        let format = option.info.format;
+        if matches!(format, Format::Deb | Format::Rpm | Format::PacmanPkg | Format::Snap) {
+            facts[3] = fact(
+                Mark::Risk,
+                "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.",
+            );
+        } else if matches!(format, Format::Apk | Format::ApkBundle) {
+            facts[3] = fact(Mark::Good, "Sandboxed by Android. It can only access what you allow.");
+        }
+        // Only fetched, never installed: the next version is fetched the same way.
+        if option.plan.action == Action::Reveal {
+            facts[4] = fact(Mark::Note, "Bilby downloads new versions. You unpack and run them yourself.");
+        }
+    }
+    // A snap says for itself whether it is confined: that takes the general line's place.
+    let mut own = own;
+    if kind == SourceKind::Snap && !own.is_empty() {
+        facts[3] = own.remove(0);
     }
     // What this app may reach is known: the lines that follow say it.
     if kind == SourceKind::Flathub && !own.is_empty() {
@@ -195,6 +232,21 @@ pub fn of_flatpak(filesystems: &[String], devices: &[String], shared: &[String])
         facts.push(fact(Mark::Note, "This app asks to use every device, such as the camera."));
     }
     facts
+}
+
+/// Whether a snap is held in, from the `confinement` the Snap Store lists for it:
+/// "strict", or "classic" and "devmode", which are not held in at all.
+pub fn of_snap(confinement: &str) -> Vec<Fact> {
+    let held_in = match confinement {
+        "strict" => true,
+        "classic" | "devmode" => false,
+        _ => return Vec::new(),
+    };
+    vec![if held_in {
+        fact(Mark::Good, "Sandboxed. This snap is confined to the access it declares.")
+    } else {
+        fact(Mark::Risk, "Not sandboxed. This snap has full access to your system.")
+    }]
 }
 
 /// What to say before the first install from a source where nobody checks what is
@@ -272,6 +324,45 @@ mod tests {
             assert_eq!(before_first_install(kind).is_some(), unchecked && loose, "{kind:?}");
         }
         assert!(before_first_install(SourceKind::GitLab).unwrap().1.starts_with("GitLab has no review process."));
+    }
+
+    #[test]
+    fn the_lines_follow_the_file_that_would_be_installed() {
+        use crate::asset::{AssetInfo, TargetArch, TargetOs};
+        use crate::model::{AppId, Asset};
+        use crate::platform::{Os, Platform};
+        let platform = Platform::preset("linux-x64-debian").unwrap();
+        let said = |name: &str, format: Format, own: Vec<Fact>, source: SourceKind| -> Vec<String> {
+            let info = AssetInfo {
+                format,
+                os: TargetOs::Known(Os::Linux),
+                arch: TargetArch::Any,
+                libc: None,
+                tv: false,
+                debug: false,
+            };
+            let asset =
+                Asset { name: name.to_string(), size: 1, url: String::new(), digest: None, info: Some(info.clone()) };
+            let plan = install::plan(&asset, &info, &platform);
+            let verdict = crate::compat::evaluate(&info, &platform);
+            let option = InstallOption { asset, info, verdict, plan };
+            let app = AppSummary::new(AppId::new(source, "owner/app"), "App".to_string());
+            of_app(&app, Some(&option), own, "Debian").into_iter().map(|fact| fact.text).collect()
+        };
+        // A package for the system, from GitHub: administrator rights, the whole system.
+        let deb = said("app.deb", Format::Deb, Vec::new(), SourceKind::GitHub);
+        assert!(deb[3].starts_with("Not sandboxed. Installing it needs administrator rights"), "{deb:?}");
+        assert_eq!(deb[4], "Bilby updates it, based on your settings.");
+        // An archive is only fetched.
+        let archive = said("app.tar.gz", Format::Archive, Vec::new(), SourceKind::GitHub);
+        assert_eq!(archive[3], "Not sandboxed. It can access your files and anything else you can.");
+        assert_eq!(archive[4], "Bilby downloads new versions. You unpack and run them yourself.");
+        // A snap's own confinement takes the place of the Snap Store's general line.
+        let snap = said("app", Format::SnapStore, of_snap("classic"), SourceKind::Snap);
+        assert_eq!(snap.len(), 5);
+        assert_eq!(snap[3], "Not sandboxed. This snap has full access to your system.");
+        assert_eq!(snap[4], "Snap updates it by itself.");
+        assert!(of_snap("strict")[0].text.starts_with("Sandboxed.") && of_snap("").is_empty());
     }
 
     #[test]

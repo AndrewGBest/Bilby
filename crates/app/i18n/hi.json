@@ -1383,7 +1383,6 @@
  "How safe is it?": "यह कितना सुरक्षित है?",
  "How safe is {}?": "{} कितना सुरक्षित है?",
  "Install from {} instead": "इसके बजाय {} से इंस्टॉल करें",
- "Install it": "इंस्टॉल करें",
  "The AUR is not a store. It holds build scripts that Arch users share with each other, and nobody reviews them before they appear. The script runs on this computer and installs with administrator rights. Install only what you trust.": "AUR कोई स्टोर नहीं है। इसमें बिल्ड स्क्रिप्ट होती हैं जो Arch के उपयोगकर्ता आपस में साझा करते हैं, और उनके आने से पहले कोई उनकी समीक्षा नहीं करता। स्क्रिप्ट इसी कंप्यूटर पर चलती है और व्यवस्थापक अधिकारों से इंस्टॉल करती है। केवल वही इंस्टॉल करें जिस पर आपको भरोसा हो।",
  "This app is on a list you added yourself. Nobody but the list's keeper vouches for it, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.": "यह ऐप उस सूची में है जिसे आपने ख़ुद जोड़ा है। सूची रखने वाले के अलावा कोई इसकी ज़िम्मेदारी नहीं लेता, और यह बिना सैंडबॉक्स के चलता है, इसलिए यह वह सब कर सकता है जो आप कर सकते हैं। केवल वही इंस्टॉल करें जिस पर आपको भरोसा हो।",
  "Use this source": "यह स्रोत इस्तेमाल करें",
@@ -1447,5 +1446,13 @@
  "{} does not build it. The file comes straight from the developer.": "{} इसे नहीं बनाता। फ़ाइल सीधे डेवलपर से आती है।",
  "{} has no review process. The file comes straight from the developer and runs without a sandbox, so it can do whatever you can. Install only what you trust.": "{} में समीक्षा की कोई प्रक्रिया नहीं है। फ़ाइल सीधे डेवलपर से आती है और बिना सैंडबॉक्स के चलती है, इसलिए यह वह सब कर सकती है जो आप कर सकते हैं। केवल वही इंस्टॉल करें जिस पर आपको भरोसा हो।",
  "{} updates it.": "{} इसे अपडेट करता है।",
- "{}'s packagers review every package.": "{} के पैकेज बनाने वाले हर पैकेज की समीक्षा करते हैं।"
+ "{}'s packagers review every package.": "{} के पैकेज बनाने वाले हर पैकेज की समीक्षा करते हैं।",
+ "Bilby does not update it. You update it with your AUR helper.": "Bilby इसे अपडेट नहीं करता। आप इसे अपने AUR हेल्पर से अपडेट करते हैं।",
+ "Bilby downloads new versions. You unpack and run them yourself.": "Bilby नए संस्करण डाउनलोड करता है। उन्हें खोलना और चलाना आपको ख़ुद करना होता है।",
+ "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "सैंडबॉक्स नहीं। इंस्टॉल करने के लिए व्यवस्थापक अधिकार चाहिए, और यह पूरे सिस्टम को बदल सकता है।",
+ "Not sandboxed. This snap has full access to your system.": "सैंडबॉक्स नहीं। इस स्नैप को आपके सिस्टम तक पूरी पहुँच है।",
+ "Open its page on {}": "{} पर इसका पेज खोलें",
+ "Sandboxed by Android. It can only access what you allow.": "Android द्वारा सैंडबॉक्स में। यह केवल उसी तक पहुँच सकता है जिसकी आप अनुमति दें।",
+ "Sandboxed. This snap is confined to the access it declares.": "सैंडबॉक्स में। यह स्नैप उसी पहुँच तक सीमित है जिसकी यह घोषणा करता है।",
+ "Snap updates it by itself.": "Snap इसे अपने आप अपडेट करता है।"
 }

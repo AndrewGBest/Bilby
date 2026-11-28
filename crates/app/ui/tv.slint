@@ -1215,8 +1215,13 @@ export component TvShell inherits Rectangle {
                             root.reading = true;
                         }
                     }
-                } else if (root.sec >= 4) {
-                    // The details, and where the app comes from: nothing to press.
+                } else if (root.sec == 5) {
+                    // Where the app comes from: OK opens its page there, in Longboard.
+                    if ((event.text == Key.Return || event.text == " ") && Store.source-page != "") {
+                        Store.open-url(Store.source-page);
+                    }
+                } else if (root.sec == 4) {
+                    // The details: nothing to press.
                 } else if (event.text == Key.LeftArrow) {
                     if (root.act == 0) {
                         Store.close-details();
@@ -2338,6 +2343,18 @@ export component TvShell inherits Rectangle {
                 if Store.safety.length > 0 : Rectangle { height: 8 * u; }
                 if Store.safety.length > 0 : Text { text: @tr("What to know about {}", Store.app.source); color: root.sec == 5 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; wrap: word-wrap; }
                 if Store.safety.length > 0 : SafetyRows { facts: Store.safety; font-size: 12 * u; }
+                if Store.safety.length > 0 && Store.source-page != "" : HorizontalLayout {
+                    alignment: start;
+                    TvButton {
+                        u: root.u;
+                        text: @tr("See it on {}", Store.app.source) + "  ↗";
+                        focused: root.sec == 5 && !root.files && !root.reading && root.zone != 1;
+                        clicked => {
+                            root.sec = 5;
+                            Store.open-url(Store.source-page);
+                        }
+                    }
+                }
                 Rectangle { height: 20 * u; }
             }
            }

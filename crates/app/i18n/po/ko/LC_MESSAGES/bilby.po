@@ -1178,6 +1178,10 @@ msgctxt "SettingsBody"
 msgid "Open its folder"
 msgstr "폴더 열기"
 
+msgctxt "SafetyPanel"
+msgid "Open its page on {}"
+msgstr "{}에서 페이지 열기"
+
 msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "{} 링크 열기"
@@ -1607,6 +1611,14 @@ msgid "Searching…"
 msgstr "검색 중…"
 
 msgctxt "DetailsBody"
+msgid "See it on {}"
+msgstr "{}에서 보기"
+
+msgctxt "SafetyPanel"
+msgid "See it on {}"
+msgstr "{}에서 보기"
+
+msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "{}에서 보기"
 

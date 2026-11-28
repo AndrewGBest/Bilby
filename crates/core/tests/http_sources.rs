@@ -718,7 +718,7 @@ fn a_homebrew_cask_becomes_a_checked_download_for_this_mac() {
 #[test]
 fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     use bilby_core::source::snap::SnapStore;
-    let fields = "title,summary,description,publisher,version,media,download,license";
+    let fields = "title,summary,description,publisher,version,media,download,license,confinement";
     let find = format!("/snap/find?q=vlc&fields={fields}");
     let info = format!("/snap/info/vlc?fields={fields}");
     let server = Server::start(vec![
@@ -735,6 +735,9 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     assert!(!release.version.is_empty() && release.assets[0].size > 0);
     assert_eq!(release.assets[0].info.as_ref().unwrap().format, bilby_core::asset::Format::SnapStore);
     assert!(source.about("vlc").unwrap().unwrap().starts_with("VLC is"));
+    // Whether this snap is held in, as the store lists it for the stable channel.
+    let safety = source.safety("vlc");
+    assert_eq!(safety[0].text, "Sandboxed. This snap is confined to the access it declares.");
 }
 
 #[test]

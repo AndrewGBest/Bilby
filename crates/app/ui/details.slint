@@ -54,9 +54,19 @@ component SafetyPanel inherits Rectangle {
         }
         SafetyRows { facts: Store.safety; }
         SafetyLegend { }
-        if Store.other-sources.length > 0 : HorizontalLayout {
+        // The app's own page at its source is always a press away: its code, its
+        // build script, what others say of it.
+        if Store.source-page != "" || Store.other-sources.length > 0 : HorizontalLayout {
             alignment: start;
-            Button {
+            spacing: 8px;
+            if Store.source-page != "" : Button {
+                text: @tr("See it on {}", Store.app.source) + "  ↗";
+                primary: false;
+                font-size: 12px;
+                accessible-label: @tr("Open its page on {}", Store.app.source);
+                clicked => { Store.open-url(Store.source-page); }
+            }
+            if Store.other-sources.length > 0 : Button {
                 text: root.comparing ? @tr("Hide the other sources") : @tr("Compare with the other sources");
                 primary: false;
                 font-size: 12px;
@@ -197,6 +207,8 @@ export component OptionCard inherits Rectangle {
             Chip { text: @tr("Best for this device"); tone: Theme.accent; }
         }
         if option.note != "" : Text { text: option.note; color: Theme.warn; font-size: 12px; wrap: word-wrap; }
+        // What is different for this file from what the page says of the first one.
+        if option.safety.length > 0 : SafetyRows { facts: option.safety; font-size: 12px; }
         if option.command != "" && (!plain || Store.is-package) : CommandBox { command: option.command; }
         if option.verified : HorizontalLayout {
             spacing: 5px;

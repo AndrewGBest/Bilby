@@ -1178,6 +1178,10 @@ msgctxt "SettingsBody"
 msgid "Open its folder"
 msgstr "フォルダーを開く"
 
+msgctxt "SafetyPanel"
+msgid "Open its page on {}"
+msgstr "{} のページを開く"
+
 msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "リンク {} を開く"
@@ -1607,6 +1611,14 @@ msgid "Searching…"
 msgstr "検索中…"
 
 msgctxt "DetailsBody"
+msgid "See it on {}"
+msgstr "{} で見る"
+
+msgctxt "SafetyPanel"
+msgid "See it on {}"
+msgstr "{} で見る"
+
+msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "{} で見る"
 

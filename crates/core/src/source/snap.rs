@@ -14,7 +14,7 @@ use serde::Deserialize;
 use std::sync::Arc;
 
 pub const SNAP_API: &str = "https://api.snapcraft.io/v2/snaps";
-const FIELDS: &str = "title,summary,description,publisher,version,media,download,license";
+const FIELDS: &str = "title,summary,description,publisher,version,media,download,license,confinement";
 
 pub struct SnapStore {
     http: Arc<dyn Http>,
@@ -93,6 +93,8 @@ struct Info {
 #[derive(Deserialize)]
 struct Channel {
     channel: ChannelName,
+    /// "strict", or "classic" for a snap that is not held in at all.
+    confinement: Option<String>,
     version: Option<String>,
     download: Option<Download>,
 }
@@ -164,6 +166,14 @@ impl Source for SnapStore {
 
     fn about(&self, key: &str) -> Result<Option<String>> {
         Ok(self.info(key)?.snap.description.filter(|d| !d.trim().is_empty()))
+    }
+
+    fn safety(&self, key: &str) -> Vec<crate::safety::Fact> {
+        let Ok(info) = self.info(key) else { return Vec::new() };
+        // The channel that would be installed: the stable one, else the first.
+        let channel =
+            info.channels.iter().find(|c| c.channel.risk.as_deref() == Some("stable")).or(info.channels.first());
+        crate::safety::of_snap(channel.and_then(|c| c.confinement.as_deref()).unwrap_or_default())
     }
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {

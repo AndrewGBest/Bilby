@@ -54,6 +54,13 @@ export struct Section {
     apps: [AppCard],
 }
 
+// One thing a source does, or does not do, to keep the person safe.
+export struct SafetyFact {
+    // 0 a protection, 1 worth knowing, 2 a risk.
+    mark: int,
+    text: string,
+}
+
 export struct OptionRow {
     file: string,
     label: string,
@@ -66,6 +73,8 @@ export struct OptionRow {
     verb: string,
     steps: [string],
     command: string,
+    // What would be different for this file from what the page says of the first.
+    safety: [SafetyFact],
 }
 
 export struct HiddenRow {
@@ -153,13 +162,6 @@ export struct TvChoice {
     note: string,
     // Set on the first row of each group: what the group is.
     heading: string,
-}
-
-// One thing a source does, or does not do, to keep the person safe.
-export struct SafetyFact {
-    // 0 a protection, 1 worth knowing, 2 a risk.
-    mark: int,
-    text: string,
 }
 
 // The same five things about a source, under its name.
