@@ -13,7 +13,8 @@ component LibraryItem inherits Rectangle {
     property <bool> confirm: false;
     property <bool> updating: Store.updating-id == entry.card.id;
     // One update at a time; the others wait their turn.
-    property <bool> can-act: Store.updating-id == "" || updating;
+    // An app the store did not install waits for the system's tools to be free too.
+    property <bool> can-act: (Store.updating-id == "" || updating) && !(entry.outside && (Store.system-state == 1 || Store.system-state == 4));
     function act() {
         if (entry.status != 3) {
             Store.open(entry.card.id);
@@ -62,7 +63,7 @@ component LibraryItem inherits Rectangle {
                         clicked => { root.act(); }
                     }
                 }
-                if entry.status == 3 && !updating : VerticalLayout {
+                if entry.status == 3 && !updating && !entry.outside : VerticalLayout {
                     alignment: center;
                     Button {
                         text: @tr("Skip");
@@ -71,7 +72,7 @@ component LibraryItem inherits Rectangle {
                         clicked => { Store.skip-update(entry.card.id); }
                     }
                 }
-                VerticalLayout {
+                if !entry.outside : VerticalLayout {
                     alignment: center;
                     Button {
                         text: root.confirm ? @tr("Really remove?") : @tr("Remove");
@@ -98,7 +99,7 @@ component LibraryItem inherits Rectangle {
                 accessible-label: (entry.status != 3 ? @tr("Details of {}", entry.card.name) : updating ? @tr("Cancel updating {}", entry.card.name) : @tr("Update {}", entry.card.name));
                 clicked => { root.act(); }
             }
-            Button {
+            if !entry.outside : Button {
                 horizontal-stretch: 1;
                 text: root.confirm ? @tr("Really remove?") : @tr("Remove");
                 primary: false;
@@ -113,7 +114,7 @@ component LibraryItem inherits Rectangle {
             }
         }
         // Three buttons do not fit side by side on a narrow phone.
-        if compact && entry.status == 3 && !updating : Button {
+        if compact && entry.status == 3 && !updating && !entry.outside : Button {
             text: @tr("Skip this version");
             primary: false;
             accessible-label: @tr("Skip this update of {}", entry.card.name);
@@ -165,6 +166,17 @@ export component SystemCard inherits Rectangle {
             if !compact : VerticalLayout {
                 alignment: center;
                 Button { text: @tr("System details"); primary: false; clicked => { Store.system-from = 2; Store.page = 4; } }
+            }
+        }
+        // An update started from this page is seen to be going from this page.
+        if Store.system-state == 4 : VerticalLayout {
+            spacing: 6px;
+            ProgressBar { value: Store.system-progress; }
+            Text {
+                text: (Store.system-progress <= 0.01 ? "" : round(Store.system-progress * 100) + "%" + (Store.system-step != "" ? "  ·  " : "")) + Store.system-step;
+                color: Theme.text-dim;
+                font-size: 12px;
+                overflow: elide;
             }
         }
         if compact && Store.system-state == 3 : Button { text: @tr("Update system"); clicked => { Store.system-update(); } }
@@ -311,18 +323,18 @@ export component SystemBody inherits Rectangle {
 }
 
 export component LibraryBody inherits Rectangle {
-    // The apps the store did not install: a few, or all of them.
+    // The list of apps: the first of them, or all.
     property <bool> all-installed: false;
     in property <bool> compact;
     // One round of updates at a time, the store's own or the system's.
     property <bool> can-update: Store.updating-id == "" && Store.system-state != 1 && Store.system-state != 4;
-    if Store.library.length == 0 && Store.favourites.length == 0 && Store.also-installed.length == 0 && !Store.system-supported : EmptyState {
+    if Store.everything.length == 0 && Store.favourites.length == 0 && !Store.system-supported : EmptyState {
         title: @tr("Your library is empty");
         body: @tr("Apps you install from the store show up here, and the store can tell you when they have a new release. Favourites are kept here too.");
         action: @tr("Browse apps");
         acted => { Store.page = 0; }
     }
-    if Store.library.length > 0 || Store.favourites.length > 0 || Store.also-installed.length > 0 || Store.system-supported : Flickable {
+    if Store.everything.length > 0 || Store.favourites.length > 0 || Store.system-supported : Flickable {
         VerticalLayout {
             padding: compact ? 16px : 32px;
             padding-top: compact ? 8px : 14px;
@@ -330,26 +342,25 @@ export component LibraryBody inherits Rectangle {
             alignment: start;
             // The system itself comes first: it is the update that matters most.
             if Store.system-supported : SystemCard { compact: root.compact; }
-            if Store.library.length == 0 && Store.favourites.length == 0 : Text {
+            if Store.everything.length == 0 && Store.favourites.length == 0 : Text {
                 text: @tr("Apps you install from the store show up here, and the store can tell you when they have a new release.");
                 color: Theme.text-dim;
                 font-size: 13px;
                 wrap: word-wrap;
             }
-            if Store.library.length == 0 && Store.favourites.length == 0 : HorizontalLayout {
+            if Store.everything.length == 0 && Store.favourites.length == 0 : HorizontalLayout {
                 alignment: start;
                 Button { text: @tr("Browse apps"); primary: false; clicked => { Store.page = 0; } }
             }
-            // An update is an update, whoever installed the app: this counts those of
-            // apps the store did not install too, and is there with only those waiting.
-            if Store.library.length > 0 || Store.updates-waiting > 0 : HorizontalLayout {
+            // One list of every app here, whoever installed it, and one count of updates.
+            if Store.everything.length > 0 : HorizontalLayout {
                 spacing: 12px;
                 VerticalLayout {
                     alignment: center;
                     horizontal-stretch: 1;
                     spacing: 2px;
                     Text {
-                        text: Store.checking-updates ? @tr("Checking for updates…") : Store.updates-waiting == 0 ? (Store.last-checked != "" ? @tr("Everything is up to date") : @tr("{n} app" | "{n} apps" % Store.library.length)) : @tr("{n} update available" | "{n} updates available" % Store.updates-waiting);
+                        text: Store.checking-updates ? @tr("Checking for updates…") : Store.updates-waiting == 0 ? (Store.last-checked != "" ? @tr("Everything is up to date") : @tr("{n} app" | "{n} apps" % Store.everything.length)) : @tr("{n} update available" | "{n} updates available" % Store.updates-waiting);
                         color: Theme.text;
                         font-size: compact ? 16px : 20px;
                         font-weight: 700;
@@ -393,47 +404,31 @@ export component LibraryBody inherits Rectangle {
                 clicked => { Store.check-updates(); }
             }
             if Store.checking-updates : Busy { }
-            for item in Store.library : LibraryItem { entry: item; compact: root.compact; }
+            if Store.everything.length > 0 : VerticalLayout {
+                for item[i] in Store.everything : Rectangle {
+                    property <bool> shown: root.all-installed || i < 12;
+                    visible: self.shown;
+                    height: self.shown ? row.preferred-height + 12px : 0px;
+                    row := LibraryItem {
+                        y: 0px;
+                        width: parent.width;
+                        height: self.preferred-height;
+                        entry: item;
+                        compact: root.compact;
+                    }
+                }
+            }
+            if Store.everything.length > 12 : HorizontalLayout {
+                alignment: start;
+                Button {
+                    text: root.all-installed ? @tr("Show fewer") : @tr("Show all {}", Store.everything.length);
+                    primary: false;
+                    accessible-label: root.all-installed ? @tr("Show fewer installed apps") : @tr("Show all installed apps");
+                    clicked => { root.all-installed = !root.all-installed; }
+                }
+            }
             // What is on the device that the store did not install: opened from here
             // like any other app, to start, update or remove.
-            if Store.also-installed.length > 0 : HorizontalLayout {
-                spacing: 12px;
-                VerticalLayout {
-                    horizontal-stretch: 1;
-                    spacing: 2px;
-                    Text { text: @tr("Also installed here"); color: Theme.text; font-size: compact ? 16px : 20px; font-weight: 700; }
-                    Text {
-                        text: @tr("Apps on this device that Bilby did not install. Open one to start it, update it or remove it.");
-                        color: Theme.text-dim;
-                        font-size: 12px;
-                        wrap: word-wrap;
-                    }
-                }
-                if Store.also-installed.length > 8 : VerticalLayout {
-                    alignment: center;
-                    Button {
-                        text: root.all-installed ? @tr("Show fewer") : @tr("Show all {}", Store.also-installed.length);
-                        primary: false;
-                        accessible-label: root.all-installed ? @tr("Show fewer installed apps") : @tr("Show all installed apps");
-                        clicked => { root.all-installed = !root.all-installed; }
-                    }
-                }
-            }
-            if Store.also-installed.length > 0 : Rectangle {
-                border-radius: 12px;
-                background: Theme.surface;
-                border-width: 1px;
-                border-color: Theme.stroke;
-                clip: true;
-                VerticalLayout {
-                    for app[i] in Store.also-installed : AppRow {
-                        visible: root.all-installed || i < 8;
-                        height: self.visible ? 76px : 0px;
-                        app: app;
-                        clicked => { Store.open(app.id); }
-                    }
-                }
-            }
             if Store.favourites.length > 0 : Text {
                 text: @tr("Favourites");
                 color: Theme.text;

@@ -136,10 +136,6 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "전체"
 
-msgctxt "LibraryBody"
-msgid "Also installed here"
-msgstr "여기에도 설치됨"
-
 msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "이 기기에서 실행되지 않는 앱도 표시"
@@ -171,10 +167,6 @@ msgstr "내 서버나 저장소에 있는 목록에서도 앱을 가져올 수 �
 msgctxt "SettingsBody"
 msgid "Apps come from the sources listed above and are not reviewed by Bilby. Install software you trust. Made with Slint."
 msgstr "앱은 위에 나열된 소스에서 제공되며 Bilby가 검토하지 않습니다. 믿을 수 있는 소프트웨어만 설치하세요. Slint로 만들었습니다."
-
-msgctxt "LibraryBody"
-msgid "Apps on this device that Bilby did not install. Open one to start it, update it or remove it."
-msgstr "이 기기에 있지만 Bilby가 설치하지 않은 앱입니다. 하나를 열어 실행하거나 업데이트하거나 제거할 수 있습니다."
 
 msgctxt "LibraryBody"
 msgid "Apps you install from the store show up here, and the store can tell you when they have a new release."
@@ -2236,10 +2228,26 @@ msgid "Waiting to be installed"
 msgstr "설치 대기 중"
 
 msgctxt "AppRow"
+msgid "Web app"
+msgstr "웹 앱"
+
+msgctxt "AppTile"
+msgid "Web app"
+msgstr "웹 앱"
+
+msgctxt "TvTile"
+msgid "Web app"
+msgstr "웹 앱"
+
+msgctxt "AppRow"
 msgid "Web apps"
 msgstr "웹 앱"
 
 msgctxt "AppTile"
+msgid "Web apps"
+msgstr "웹 앱"
+
+msgctxt "TvTile"
 msgid "Web apps"
 msgstr "웹 앱"
 

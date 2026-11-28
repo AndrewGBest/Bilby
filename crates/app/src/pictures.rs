@@ -203,7 +203,7 @@ impl App {
         for section in store.get_sections().iter() {
             shown.extend(section.apps.iter().map(|c| c.id.to_string()));
         }
-        shown.extend(store.get_library().iter().map(|r| r.card.id.to_string()));
+        shown.extend(store.get_everything().iter().map(|r| r.card.id.to_string()));
         for section in store.get_tv_library_rows().iter() {
             shown.extend(section.apps.iter().map(|c| c.id.to_string()));
         }
@@ -342,6 +342,10 @@ impl App {
             if own.as_ref().is_some_and(|own| own.eq_ignore_ascii_case(card.id.as_str())) {
                 return None;
             }
+            // Something for adults keeps its logo covered in a list.
+            if card.adult {
+                return None;
+            }
             let icon = picture_for(&card.id);
             (icon != card.icon).then_some(icon)
         };
@@ -360,12 +364,13 @@ impl App {
             }
         }
         repaint(store.get_results());
-        let library = store.get_library();
-        for row in 0..library.row_count() {
-            let Some(mut entry) = library.row_data(row) else { continue };
-            if let Some(icon) = fresh(&entry.card) {
-                entry.card.icon = icon;
-                library.set_row_data(row, entry);
+        for library in [store.get_library(), store.get_everything()] {
+            for row in 0..library.row_count() {
+                let Some(mut entry) = library.row_data(row) else { continue };
+                if let Some(icon) = fresh(&entry.card) {
+                    entry.card.icon = icon;
+                    library.set_row_data(row, entry);
+                }
             }
         }
         for (card, set) in [

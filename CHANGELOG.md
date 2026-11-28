@@ -6,6 +6,19 @@ any release may change how something works.
 
 ## Unreleased
 
+- **The Library is one list of every app on the device**, whoever installed it, with
+  those that have an update waiting first. "Also installed here" is gone as a
+  separate section, on a TV too.
+- While the system or an app it looks after is being updated, the Library shows how
+  far it has got. Before, only the system's own page did.
+- The page of an app that is already installed another way offers to open it. Steam
+  from the system's packages, say, was marked "Installed" on its tile, but its page
+  from another source offered to install it again.
+- Something for adults is shown in a list as any other app is, but for its logo,
+  which is covered, and its description, which gives way to a warning until it is
+  chosen. Before, its name and everything else were hidden too.
+- A web app says "Web app" on its card, on the home page and in a search.
+
 ## 0.1.46 (2026-11-27)
 
 - On a computer and a phone too, "Update all" in the Library is there whenever more

@@ -167,6 +167,9 @@ export struct LibraryRow {
     status-text: string,
     // The store placed the file itself, so it can also delete it.
     store-managed: bool,
+    // On the device, but not installed by the store: the tool that installed it
+    // updates it, and its page is where it is removed.
+    outside: bool,
 }
 
 export global Store {
@@ -317,6 +320,9 @@ export global Store {
     // Apps on the device that the store did not install: Flatpaks, Steam games and
     // what the system's package manager put in the app menu.
     in property <[AppCard]> also-installed;
+    // Every app on the device the store can see, its own and the rest, in one list:
+    // those with an update waiting first.
+    in property <[LibraryRow]> everything;
     in property <int> updates-count;
     // Every app with an update waiting, whoever installed it: the library's own and
     // those the system's tools look after. A TV shows them in one row.

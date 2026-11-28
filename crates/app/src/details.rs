@@ -89,7 +89,8 @@ impl App {
         // Show what the list already knew while the releases load.
         let known = find_card(&store, id);
         store.set_is_favourite(self.state().is_favourite(id));
-        store.set_can_open(self.launchable(id).is_some());
+        let name = known.as_ref().map(|card| card.name.to_string()).unwrap_or_default();
+        store.set_can_open(self.to_start(id, &name).is_some());
         store.set_in_library(self.state.lock().unwrap().installed(id).is_some());
         store.set_can_uninstall(false);
         store.set_outside_update(false);

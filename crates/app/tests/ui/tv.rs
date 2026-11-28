@@ -133,11 +133,7 @@ fn the_tv_has_a_library_page_and_a_home_that_is_the_store() {
     s.app.check_updates(&s.ui, false);
     assert_eq!(s.store().get_toast(), "", "a start-up check stays quiet");
     let library: Vec<String> = s.store().get_tv_library_rows().iter().map(|row| row.title.to_string()).collect();
-    assert_eq!(
-        library,
-        ["This TV", "Updates available", "Installed with Bilby"],
-        "the device and the store itself come first"
-    );
+    assert_eq!(library, ["This TV", "Updates available", "Installed"], "the device and the store itself come first");
     assert!(s.has("Library  ·  1 update"), "the top bar says an update is waiting");
 
     // With the remote: Up to search, Up to the tabs, Right to Library, OK.

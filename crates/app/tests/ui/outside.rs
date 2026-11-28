@@ -41,7 +41,7 @@ fn an_app_the_system_installed_is_updated_by_itself_from_the_library() {
 
     // Its row has the button; apt is asked for that one package, behind the password.
     s.store().set_page(2);
-    s.activate("Update harbor now");
+    s.activate("Update harbor");
     assert_eq!(
         *host.streamed.lock().unwrap(),
         ["pkexec env DEBIAN_FRONTEND=noninteractive apt-get -y -o Dpkg::Options::=--force-confold install --only-upgrade harbor"]
@@ -49,7 +49,7 @@ fn an_app_the_system_installed_is_updated_by_itself_from_the_library() {
     assert_eq!(s.store().get_toast(), "harbor updated");
     assert!(!s.store().get_details_open(), "the Library stays where it was");
     assert!(also_installed(&s).iter().all(|(_, waiting, _)| !waiting), "and nothing is waiting for it now");
-    assert!(!s.has("Update harbor now"));
+    assert!(!s.has("Update harbor"));
     assert!(s.store().get_system_log().contains("Updating through apt"));
 }
 
@@ -81,7 +81,7 @@ fn where_packages_only_move_together_the_whole_system_is_offered() {
     let harbor = also_installed(&s).into_iter().find(|(id, _, _)| id == "pacman:harbor").unwrap();
     assert_eq!((harbor.1, harbor.2.as_str()), (true, "5.2.0-1 → 5.3.1-1"));
     s.store().set_page(2);
-    s.activate("Update harbor now");
+    s.activate("Update harbor");
     assert!(host.streamed.lock().unwrap().is_empty(), "nothing is run before the person agrees");
     assert_eq!(s.store().get_gate_title(), "Update the whole system?");
     assert!(s.store().get_gate_text().contains("harbor is updated together with everything else pacman looks after"));
@@ -89,7 +89,7 @@ fn where_packages_only_move_together_the_whole_system_is_offered() {
     // "Later" changes nothing; "Update everything" is the system's own update.
     s.store().invoke_gate_answer(false);
     assert!(host.streamed.lock().unwrap().is_empty());
-    s.activate("Update harbor now");
+    s.activate("Update harbor");
     s.store().invoke_gate_answer(true);
     assert_eq!(host.streamed.lock().unwrap()[0], "pkexec pacman -Syu --noconfirm");
     assert!(also_installed(&s).iter().all(|(_, waiting, _)| !waiting));
@@ -114,7 +114,7 @@ fn a_flatpak_from_somewhere_else_is_updated_from_its_page_on_a_tv() {
         .collect();
     let waiting = rows.iter().find(|(title, _)| title == "Updates available").expect("a row of updates");
     assert!(waiting.1.contains(&"Quillpad".to_string()), "{rows:?}");
-    let also = rows.iter().find(|(title, _)| title == "Also installed here").map(|(_, apps)| apps.clone());
+    let also = rows.iter().find(|(title, _)| title == "Installed").map(|(_, apps)| apps.clone());
     assert!(!also.unwrap_or_default().contains(&"Quillpad".to_string()), "and is listed once");
 
     // On its page the first button is Update, and Flatpak is asked for that app alone.
@@ -197,4 +197,47 @@ fn a_desktop_and_a_phone_offer_to_update_everything_too() {
         assert_eq!(s.store().get_updates_waiting(), 0, "and nothing is waiting afterwards");
         assert!(!s.has("Update all"));
     }
+}
+
+#[test]
+fn the_page_of_an_app_installed_another_way_opens_it() {
+    // Kestrel is here as a Flatpak. Its page from GitHub says so on its tile, and
+    // offers to open what is installed, not to install it a second time.
+    let host = machine("linux-x64-debian", |host| host);
+    let s = start_on("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true}}"#), Some(host));
+    let entries = s.dirs.flatpak_roots[0].join("app/sh.kestrel.Kestrel/current/active/export/share/applications");
+    std::fs::create_dir_all(&entries).unwrap();
+    std::fs::write(entries.join("sh.kestrel.Kestrel.desktop"), "[Desktop Entry]\nName=Kestrel\n").unwrap();
+    looked(&s);
+    s.app.open(&s.ui, "github:kestrel-sh/kestrel");
+    assert!(s.store().get_can_open());
+    s.click("Open");
+    let ran = s.web_opened.lock().unwrap().clone();
+    assert!(ran.iter().any(|(_, args)| args == "run sh.kestrel.Kestrel"), "{ran:?}");
+
+    // An app that is not here in any form is still offered to install.
+    s.app.open(&s.ui, "github:lumen-labs/lumen");
+    assert!(!s.store().get_can_open());
+}
+
+#[test]
+fn the_library_is_one_list_and_shows_a_system_update_going() {
+    let host = machine("linux-x64-debian", |host| host);
+    let seed = r#"{"settings":{"welcomed":true},"library":[{"id":"github:kestrel-sh/kestrel","name":"Kestrel","version":"1.0.0"}]}"#;
+    let s = start_on("linux-x64-debian", Shell::Desktop, Some(seed), Some(host));
+    looked(&s);
+    s.store().set_page(2);
+    // The store's own app and what apt installed are rows of the one list, the app
+    // with an update waiting first.
+    let rows: Vec<(String, bool)> =
+        s.store().get_everything().iter().map(|row| (row.card.id.to_string(), row.outside)).collect();
+    assert_eq!(rows[0], ("apt:harbor".to_string(), true), "{rows:?}");
+    assert!(rows.contains(&("github:kestrel-sh/kestrel".to_string(), false)), "{rows:?}");
+    assert!(s.has("Kestrel") && s.has("harbor") && !s.has("Also installed here"));
+
+    // While the system's tools are at work, how far they have got is on this page.
+    s.store().set_system_state(4);
+    s.store().set_system_progress(0.4);
+    s.store().set_system_step("harbor".into());
+    assert!(s.has("40%  ·  harbor"));
 }

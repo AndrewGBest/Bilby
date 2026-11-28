@@ -136,10 +136,6 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "सभी"
 
-msgctxt "LibraryBody"
-msgid "Also installed here"
-msgstr "यहाँ यह भी इंस्टॉल है"
-
 msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "वे ऐप भी दिखाएँ जो इस डिवाइस पर नहीं चलते"
@@ -171,10 +167,6 @@ msgstr "ऐप आपके अपने सर्वर या स्टोर�
 msgctxt "SettingsBody"
 msgid "Apps come from the sources listed above and are not reviewed by Bilby. Install software you trust. Made with Slint."
 msgstr "ऐप ऊपर दिए गए स्रोतों से आते हैं और Bilby उनकी जाँच नहीं करता। वही सॉफ़्टवेयर इंस्टॉल करें जिस पर आपको भरोसा हो। Slint से बना।"
-
-msgctxt "LibraryBody"
-msgid "Apps on this device that Bilby did not install. Open one to start it, update it or remove it."
-msgstr "इस डिवाइस के वे ऐप जिन्हें Bilby ने इंस्टॉल नहीं किया। किसी को शुरू करने, अपडेट करने या हटाने के लिए उसे खोलें।"
 
 msgctxt "LibraryBody"
 msgid "Apps you install from the store show up here, and the store can tell you when they have a new release."
@@ -2239,10 +2231,26 @@ msgid "Waiting to be installed"
 msgstr "इंस्टॉल होने का इंतज़ार है"
 
 msgctxt "AppRow"
+msgid "Web app"
+msgstr "वेब ऐप"
+
+msgctxt "AppTile"
+msgid "Web app"
+msgstr "वेब ऐप"
+
+msgctxt "TvTile"
+msgid "Web app"
+msgstr "वेब ऐप"
+
+msgctxt "AppRow"
 msgid "Web apps"
 msgstr "वेब ऐप"
 
 msgctxt "AppTile"
+msgid "Web apps"
+msgstr "वेब ऐप"
+
+msgctxt "TvTile"
 msgid "Web apps"
 msgstr "वेब ऐप"
 

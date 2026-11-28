@@ -55,10 +55,10 @@ fn the_desktop_library_lists_apps_the_store_did_not_install_and_opens_their_page
         s.store().get_also_installed().iter().map(|card| (card.id.to_string(), card.source.to_string())).collect();
     assert!(listed.contains(&("flathub:org.example.Paint".to_string(), "Flathub".to_string())), "{listed:?}");
     assert!(listed.iter().any(|(id, _)| id.starts_with("pacman:")), "the system's own packages too: {listed:?}");
-    assert!(s.has("Also installed here") && s.has("Paint Box"));
+    assert!(s.has("Paint Box"), "in the one list of apps");
 
     // Its page is where it is started, updated or removed, like any other app's.
-    s.activate("Paint Box");
+    s.activate("Details of Paint Box");
     assert_eq!(s.store().get_app().id, "flathub:org.example.Paint");
     assert!(s.store().get_can_uninstall() && !s.store().get_in_library());
 
@@ -120,8 +120,7 @@ fn the_library_shows_the_device_the_store_and_what_was_installed_some_other_way(
         .iter()
         .map(|row| (row.title.to_string(), row.apps.iter().map(|c| c.name.to_string()).collect()))
         .collect();
-    let also =
-        rows.iter().find(|(title, _)| title == "Also installed here").expect("a row for what came from elsewhere");
+    let also = rows.iter().find(|(title, _)| title == "Installed").expect("a row for what came from elsewhere");
     // With it, what the system's own package manager installed.
     assert_eq!(also.1, ["Paint Box", "harbor"]);
     // The same app is marked installed wherever the store shows it.

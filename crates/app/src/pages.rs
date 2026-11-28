@@ -108,6 +108,7 @@ impl App {
                     status,
                     status_text: l(status_text),
                     store_managed: app.store_managed,
+                    outside: false,
                 }
             })
             .collect();
@@ -115,11 +116,12 @@ impl App {
         rows.sort_by_key(|r| r.status != 3);
         let update_count = rows.iter().filter(|r| r.status == 3).count();
         store.set_updates_count(update_count as i32);
+        let mut everything = rows.clone();
         store.set_library(ModelRc::new(VecModel::from(rows)));
         let favourites: Vec<AppCard> = state.favourites.iter().map(|f| self.favourite_card(f)).collect();
         store.set_favourites(ModelRc::new(VecModel::from(favourites)));
         store.set_is_favourite(state.is_favourite(store.get_app().id.as_str()));
-        store.set_can_open(self.launchable(store.get_app().id.as_str()).is_some());
+        store.set_can_open(self.to_start(store.get_app().id.as_str(), store.get_app().name.as_str()).is_some());
         store.set_in_library(state.installed(store.get_app().id.as_str()).is_some());
         store.set_can_uninstall(self.can_uninstall(&state, &store));
         self.show_outside_update(&store);
@@ -266,8 +268,23 @@ impl App {
             }
         }
         others.sort_by_key(|card| !card.has_update);
-        // The desktop's and the phone's library list them too, under the store's own.
         store.set_also_installed(ModelRc::new(VecModel::from(others.clone())));
+        // The desktop's and the phone's library is one list of them all: those with
+        // an update first, then the store's own, then the rest.
+        everything.extend(others.iter().map(|card| LibraryRow {
+            detail: card.source.clone(),
+            status: if card.has_update { 3 } else { 0 },
+            status_text: if card.has_update {
+                l(format!("Update available: {}", card.summary))
+            } else {
+                SharedString::new()
+            },
+            store_managed: false,
+            outside: true,
+            card: card.clone(),
+        }));
+        everything.sort_by_key(|row| row.status != 3);
+        store.set_everything(ModelRc::new(VecModel::from(everything)));
         // On a TV an update is an update, whoever installed the app.
         let (others_waiting, others): (Vec<AppCard>, Vec<AppCard>) =
             others.into_iter().partition(|card| card.has_update);
@@ -277,11 +294,11 @@ impl App {
         if !waiting.is_empty() {
             tv_library.push(section("Updates available", waiting));
         }
+        // One row of what is installed, whoever installed it: the store's own first.
+        let mut current = current;
+        current.extend(others);
         if !current.is_empty() {
-            tv_library.push(section("Installed with Bilby", current));
-        }
-        if !others.is_empty() {
-            tv_library.push(section("Also installed here", others));
+            tv_library.push(section("Installed", current));
         }
         if !state.favourites.is_empty() {
             tv_library.push(section("Favourites", state.favourites.iter().map(|f| self.favourite_card(f)).collect()));

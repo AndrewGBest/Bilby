@@ -9,17 +9,17 @@ use bilby_core::model::{human_count, human_size, AppId, AppSummary, InstallOptio
 use bilby_core::state::{Favourite, InstalledApp};
 use slint::{Model, ModelRc, SharedString, VecModel};
 
-/// What a listing shows in place of something for adults: nothing of it but that it
-/// is there, until it is chosen.
-pub(crate) fn covered(id: &str) -> AppCard {
+/// How a listing shows something for adults: the card as it is, but for its logo,
+/// which is covered, and what it says about itself, which gives way to a warning
+/// until it is chosen.
+pub(crate) fn covered(card: AppCard) -> AppCard {
     AppCard {
-        id: id.into(),
-        name: l("Adult"),
-        summary: l("Select to view"),
-        initials: "A".into(),
+        summary: format!("{}. {}", i18n::tr("Adult content"), i18n::tr("Select to view")).into(),
+        initials: "A".into(), // (not shown)
         tint: slint::Color::from_rgb_u8(0x55, 0x5b, 0x68),
+        icon: Default::default(),
         adult: true,
-        ..Default::default()
+        ..card
     }
 }
 
@@ -95,7 +95,7 @@ impl App {
             state.settings.adult_uncovered && !state.settings.family_mode
         };
         if app.adult && !uncovered {
-            return covered(&app.id.to_string());
+            return covered(self.card_open(app));
         }
         // Shown as it is: then it is a card like any other.
         let mut card = self.card_open(app);

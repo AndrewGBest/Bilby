@@ -88,6 +88,39 @@ impl App {
         tail.chars().count() >= 3 && tail == plain(name) && known.packages.contains(&tail)
     }
 
+    /// The app on this device that is this one under another name for it: the system's
+    /// own steam package when the page open is Steam's from its maker's website or
+    /// from Flathub. Matched as `installed_elsewhere` matches, so that the page of an
+    /// app marked "Installed" can also open it.
+    pub(crate) fn same_app_here(&self, id: &str, name: &str) -> Option<String> {
+        let app = AppId::parse(id)?;
+        let tail_of = |key: &str| plain(key.rsplit(['/', '.']).next().unwrap_or(key));
+        let tail = tail_of(&app.key);
+        if tail.chars().count() < 3 || tail != plain(name) {
+            return None;
+        }
+        let known = self.elsewhere.read().unwrap();
+        known
+            .apps
+            .iter()
+            .filter(|(other, _)| !other.eq_ignore_ascii_case(id))
+            .find(|(other, other_name)| {
+                plain(other_name) == tail || AppId::parse(other).is_some_and(|other| tail_of(&other.key) == tail)
+            })
+            .map(|(other, _)| other.clone())
+    }
+
+    /// What to start for the app whose page is open, and the id it is on the device
+    /// under: its own, or that of the same app installed some other way.
+    pub(crate) fn to_start(&self, id: &str, name: &str) -> Option<(String, PathBuf)> {
+        if let Some(path) = self.launchable(id) {
+            return Some((id.to_string(), path));
+        }
+        let twin = self.same_app_here(id, name)?;
+        let path = self.launchable(&twin)?;
+        Some((twin, path))
+    }
+
     /// The file to run for an app the store placed itself, if it is still there.
     pub(crate) fn launchable(&self, id: &str) -> Option<PathBuf> {
         // The store itself is already open. Only a newer copy just placed can be
@@ -189,8 +222,8 @@ impl App {
 
     pub(crate) fn launch_now(self: &Arc<Self>, ui: &AppWindow) {
         let store = ui.global::<Store>();
-        let id = store.get_app().id.to_string();
-        let Some(path) = self.launchable(&id) else { return };
+        let page = store.get_app();
+        let Some((id, path)) = self.to_start(page.id.as_str(), page.name.as_str()) else { return };
         // The store's own newer copy: start it and leave, so the person is in the new
         // version at once.
         if self.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(&id)) {

@@ -136,10 +136,6 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "Todo"
 
-msgctxt "LibraryBody"
-msgid "Also installed here"
-msgstr "También instalada aquí"
-
 msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "Mostrar también apps que no funcionan en este dispositivo"
@@ -171,10 +167,6 @@ msgstr "Las apps también pueden venir de una lista en tu propio servidor o alma
 msgctxt "SettingsBody"
 msgid "Apps come from the sources listed above and are not reviewed by Bilby. Install software you trust. Made with Slint."
 msgstr "Las apps vienen de las fuentes indicadas arriba y Bilby no las revisa. Instala software en el que confíes. Hecho con Slint."
-
-msgctxt "LibraryBody"
-msgid "Apps on this device that Bilby did not install. Open one to start it, update it or remove it."
-msgstr "Apps de este dispositivo que Bilby no instaló. Abre una para iniciarla, actualizarla o quitarla."
 
 msgctxt "LibraryBody"
 msgid "Apps you install from the store show up here, and the store can tell you when they have a new release."
@@ -2239,10 +2231,26 @@ msgid "Waiting to be installed"
 msgstr "En espera de instalación"
 
 msgctxt "AppRow"
+msgid "Web app"
+msgstr "App web"
+
+msgctxt "AppTile"
+msgid "Web app"
+msgstr "App web"
+
+msgctxt "TvTile"
+msgid "Web app"
+msgstr "App web"
+
+msgctxt "AppRow"
 msgid "Web apps"
 msgstr "Apps web"
 
 msgctxt "AppTile"
+msgid "Web apps"
+msgstr "Apps web"
+
+msgctxt "TvTile"
 msgid "Web apps"
 msgstr "Apps web"
 

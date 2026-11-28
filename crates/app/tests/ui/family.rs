@@ -9,11 +9,15 @@ fn adult_things_have_a_covered_section_and_ask_before_opening() {
     let id = format!("web:{}", site.host);
     s.app.search(&s.ui, &site.name);
 
-    // In the results it is last, covered: nothing of it shows but that it is there.
+    // In the results it is last, covered: the card as it is, but for its logo and
+    // what it says about itself.
     let card = s.store().get_results().iter().find(|c| c.id == id.as_str()).expect("it is found, not hidden");
     assert!(card.adult);
-    assert_eq!((card.name.as_str(), card.summary.as_str(), card.stat.as_str()), ("Adult", "Select to view", ""));
-    assert!(!card.summary.contains(site.name.as_str()) && !card.author.contains(site.host.as_str()));
+    assert_eq!(
+        (card.name.as_str(), card.summary.as_str(), card.author.as_str()),
+        (site.name.as_str(), "Adult content. Select to view", site.host.as_str())
+    );
+    assert!(card.initials == "A" && card.icon.size().width == 0, "no logo, and no letters of its own");
     let last = s.store().get_results().iter().last().unwrap();
     assert!(last.adult, "after everything else");
     // On the TV it has a row of its own, named plainly, and is in no other row.
@@ -47,7 +51,11 @@ fn adult_things_have_a_covered_section_and_ask_before_opening() {
     assert_eq!(s.store().get_gate(), 0);
     assert!(s.store().get_details_open());
     // The tile in the list stays covered all the same.
-    assert!(s.store().get_results().iter().any(|c| c.id == id.as_str() && c.name == "Adult"));
+    assert!(s
+        .store()
+        .get_results()
+        .iter()
+        .any(|c| c.id == id.as_str() && c.adult && c.summary == "Adult content. Select to view"));
 
     // For those who want no cover at all: shown as itself, among everything else.
     s.store().set_details_open(false);
@@ -74,7 +82,7 @@ fn a_site_nobody_listed_by_hand_is_still_recognised_as_adult() {
     s.app.search(&s.ui, &typed);
     let card =
         s.store().get_results().iter().find(|c| c.id == format!("web:{typed}").as_str()).expect("offered as typed");
-    assert!(card.adult && card.name == "Adult");
+    assert!(card.adult && card.summary == "Adult content. Select to view");
     s.store().invoke_set_family_mode(true);
     s.app.search(&s.ui, &typed);
     assert!(!s.store().get_results().iter().any(|c| c.id.contains(typed.as_str())), "and gone in Family mode");
