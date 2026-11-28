@@ -1199,6 +1199,14 @@ msgid "Pictures"
 msgstr "사진"
 
 msgctxt "DetailsBody"
+msgid "Play video: {}"
+msgstr "동영상 재생: {}"
+
+msgctxt "TvShell"
+msgid "Play video: {}"
+msgstr "동영상 재생: {}"
+
+msgctxt "DetailsBody"
 msgid "Popularity"
 msgstr "인기도"
 

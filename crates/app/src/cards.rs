@@ -138,6 +138,16 @@ impl App {
         let sale = app.discount.as_ref().filter(|_| !self.owns(&app.id));
         let discount = sale.filter(|d| d.percent > 0).map(|d| format!("−{}%", d.percent)).unwrap_or_default();
         let was = sale.map(|d| d.was.clone()).unwrap_or_default();
+        // The store itself and Longboard are made to be driven from the sofa.
+        let made_for_it = self.store_app.as_ref().is_some_and(|own| own == &app.id)
+            || (app.id.source == SourceKind::GitHub
+                && app.id.key.eq_ignore_ascii_case(bilby_core::source::web::LONGBOARD));
+        let controls = match (app.controls.remote || made_for_it, app.controls.gamepad || made_for_it) {
+            (true, true) => "Works with a remote control and a gamepad.",
+            (true, false) => "Works with a remote control.",
+            (false, true) => "Works with a gamepad.",
+            (false, false) => "",
+        };
         if !price.is_empty() {
             let price = if discount.is_empty() { price.clone() } else { format!("{discount}  {price}") };
             stat = if stat.is_empty() { price } else { format!("{price}  ·  {stat}") };
@@ -180,6 +190,7 @@ impl App {
             price: l(price),
             discount: discount.into(),
             was: was.into(),
+            controls: l(controls),
             headline: if not_here { l(bilby_core::catalog::NOT_HERE) } else { l(headline) },
             rating: if not_here { SharedString::new() } else { rating_stars },
             verified: app.verified,
@@ -223,6 +234,7 @@ impl App {
             price: SharedString::new(),
             discount: SharedString::new(),
             was: SharedString::new(),
+            controls: SharedString::new(),
             headline: SharedString::new(),
             verified: false,
             adult: false,
@@ -256,6 +268,7 @@ impl App {
             price: SharedString::new(),
             discount: SharedString::new(),
             was: SharedString::new(),
+            controls: SharedString::new(),
             headline: SharedString::new(),
             verified: false,
             adult: false,

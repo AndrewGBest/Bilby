@@ -1209,6 +1209,14 @@ msgid "Pictures"
 msgstr "الصور"
 
 msgctxt "DetailsBody"
+msgid "Play video: {}"
+msgstr "تشغيل الفيديو: {}"
+
+msgctxt "TvShell"
+msgid "Play video: {}"
+msgstr "تشغيل الفيديو: {}"
+
+msgctxt "DetailsBody"
 msgid "Popularity"
 msgstr "الشعبية"
 

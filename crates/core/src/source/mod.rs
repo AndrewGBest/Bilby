@@ -78,6 +78,11 @@ pub trait Source: Send + Sync {
     }
 
     /// Addresses of screenshots the source itself publishes for the app.
+    /// Videos the source publishes for the app (Steam's trailers).
+    fn videos(&self, _key: &str) -> Vec<crate::model::Video> {
+        Vec::new()
+    }
+
     fn pictures(&self, _key: &str) -> Vec<String> {
         Vec::new()
     }

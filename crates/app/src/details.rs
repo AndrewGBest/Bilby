@@ -4,7 +4,7 @@ use crate::cards::{at_the_top, find_card, option_row, tint_for, CATEGORY_CARD, S
 use crate::gate::Guarded;
 use crate::pictures::{decode_picture, decode_screenshot, picture_for, picture_sizes, PICTURES};
 use crate::text::{initials, l, links_in, plain_about, plain_licence, plain_notes};
-use crate::{App, AppCard, AppWindow, Current, HiddenRow, ReviewRow, Store};
+use crate::{App, AppCard, AppWindow, Current, HiddenRow, ReviewRow, Store, VideoRow};
 use bilby_core::install::{self, Action};
 use bilby_core::model::{age_label, AppDetails, AppId, SourceKind};
 use bilby_core::state::{now_unix, Favourite};
@@ -18,6 +18,7 @@ use std::sync::Arc;
 pub(crate) type PageExtras = (
     String,
     Vec<slint::SharedPixelBuffer<slint::Rgba8Pixel>>,
+    Vec<(bilby_core::model::Video, slint::SharedPixelBuffer<slint::Rgba8Pixel>)>,
     Option<PathBuf>,
     Vec<bilby_core::ratings::Review>,
     Vec<bilby_core::reviewing::Place>,
@@ -103,6 +104,8 @@ impl App {
         store.set_about(SharedString::new());
         show_links(&store);
         store.set_screenshots(ModelRc::default());
+        store.set_videos(ModelRc::default());
+        self.videos.lock().unwrap().clear();
         store.set_picture(-1);
         store.set_reviews(ModelRc::default());
         self.show_review_places(ui, Vec::new());
@@ -210,6 +213,16 @@ impl App {
                     .filter_map(|url| bilby_core::screenshots::fetch(http.as_ref(), &dir, url).ok().flatten())
                     .filter_map(|path| decode_screenshot(&path))
                     .collect();
+                // A video is shown as its still; one whose still cannot be had is left out.
+                let videos = catalog
+                    .videos(&id)
+                    .into_iter()
+                    .filter_map(|video| {
+                        let still =
+                            bilby_core::screenshots::fetch(http.as_ref(), &dir, &video.thumbnail).ok().flatten()?;
+                        Some((video, decode_screenshot(&still)?))
+                    })
+                    .collect();
                 // The project's own logo: what its README shows, else the usual places.
                 let mut logo = None;
                 if !logo_known && id.source == SourceKind::GitHub {
@@ -242,9 +255,9 @@ impl App {
                 }
                 let reviews = catalog.reviews(&id);
                 let places = app.review_places_for(&catalog, &id);
-                (plain_about(&readme), pictures, logo, reviews, places)
+                (plain_about(&readme), pictures, videos, logo, reviews, places)
             },
-            move |app, ui, (about, pictures, logo, reviews, places): PageExtras| {
+            move |app, ui, (about, pictures, videos, logo, reviews, places): PageExtras| {
                 if let Some(image) = logo.as_deref().and_then(|path| decode_picture(path, picture_sizes(ui))) {
                     PICTURES.with(|p| p.borrow_mut().insert(key.clone(), image));
                     app.repaint_pictures(ui);
@@ -255,6 +268,15 @@ impl App {
                     show_links(&store);
                     let images: Vec<slint::Image> = pictures.into_iter().map(slint::Image::from_rgba8).collect();
                     store.set_screenshots(ModelRc::new(VecModel::from(images)));
+                    *app.videos.lock().unwrap() = videos.iter().map(|(video, _)| video.url.clone()).collect();
+                    let rows: Vec<VideoRow> = videos
+                        .into_iter()
+                        .map(|(video, still)| VideoRow {
+                            thumb: slint::Image::from_rgba8(still),
+                            name: video.name.into(),
+                        })
+                        .collect();
+                    store.set_videos(ModelRc::new(VecModel::from(rows)));
                     let rows: Vec<ReviewRow> = reviews
                         .iter()
                         .map(|r| {
@@ -448,4 +470,41 @@ impl App {
         let message = if added { "Added to favourites. Find them in your library." } else { "Removed from favourites" };
         self.toast(ui, message, false);
     }
+}
+
+impl App {
+    /// Play one of the videos of the app on screen. The store shows no moving
+    /// pictures itself: a video player on the device is started on it, and where
+    /// there is none the address goes to the browser.
+    pub fn play_video(self: &Arc<Self>, ui: &AppWindow, index: i32) {
+        let Some(url) = usize::try_from(index).ok().and_then(|at| self.videos.lock().unwrap().get(at).cloned()) else {
+            return;
+        };
+        // A stream is what stores publish now, which a player reads and a browser may not.
+        // (Under the names their packages give them, and the ones Flatpak does.)
+        const PLAYERS: [&str; 8] = [
+            "mpv",       // (not shown)
+            "vlc",       // (not shown)
+            "celluloid", // (not shown)
+            "totem",     // (not shown)
+            "io.mpv.Mpv",
+            "org.videolan.VLC",
+            "io.github.celluloid_player.Celluloid",
+            "org.gnome.Totem",
+        ];
+        let player = PLAYERS.iter().find_map(|name| on_path(name));
+        let started = match player {
+            Some(player) => (self.runner)(&player, &[url]),
+            None => (self.browser)(&url),
+        };
+        if let Err(e) = started {
+            self.toast(ui, &format!("Couldn't play the video: {e}"), true);
+        }
+    }
+}
+
+/// A program by this name among the folders the system looks for programs in.
+fn on_path(program: &str) -> Option<PathBuf> {
+    let folders = std::env::var_os("PATH")?;
+    std::env::split_paths(&folders).map(|folder| folder.join(program)).find(|path| path.is_file())
 }

@@ -229,6 +229,8 @@ pub struct App {
     /// A package the app on screen needs before it will run, which the store installs
     /// along with it.
     needed: Mutex<Option<AppId>>,
+    /// Where the videos of the app on screen are, in the order its page shows them.
+    videos: Mutex<Vec<String>>,
     /// The app on screen is an AppImage and this system lacks the FUSE it would use.
     lacks_fuse: std::sync::atomic::AtomicBool,
     /// The Steam account signed in to, kept beside the saved state for quick lookups.

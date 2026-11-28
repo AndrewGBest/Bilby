@@ -34,6 +34,8 @@ export struct AppCard {
     // the usual price. `was` is "" when the price is the usual one.
     discount: string,
     was: string,
+    // "Works with a remote control and a gamepad.", where that is known; else "".
+    controls: string,
     // The one figure a tile has room for: downloads where known, else `popularity`.
     headline: string,
     // The source has confirmed who the developer is.
@@ -162,6 +164,12 @@ export struct SourceChoice {
     count: int,
 }
 
+// A video a store publishes for an app: a still of it, and what it is called.
+export struct VideoRow {
+    thumb: image,
+    name: string,
+}
+
 export struct LibraryRow {
     card: AppCard,
     // "AppImage · x86_64  ·  installed 2026-11-19"
@@ -249,6 +257,9 @@ export global Store {
     in property <string> about;
     // Pictures of the app found in its README.
     in property <[image]> screenshots;
+    // Trailers, shown ahead of the pictures. Playing one hands it to a video player.
+    in property <[VideoRow]> videos;
+    callback play-video(int);
     // The picture of the open app that is being looked at large, counted from 0, or
     // -1 for none. On a computer or phone; the TV keeps its own.
     in-out property <int> picture: -1;

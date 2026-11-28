@@ -367,10 +367,28 @@ impl AppSummary {
             momentum: None,
             price: None,
             discount: None,
+            controls: Default::default(),
             adult: false,
             restricted: false,
         }
     }
+}
+
+/// What an app is known to work with besides a mouse and keyboard, by its source's
+/// word or because of what opens it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Controls {
+    pub remote: bool,
+    pub gamepad: bool,
+}
+
+/// A video a store publishes for an app: a trailer.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Video {
+    pub name: String,
+    /// A still picture of it, to show before it is played.
+    pub thumbnail: String,
+    pub url: String,
 }
 
 /// A price cut: how much is off, and what it cost before.
@@ -433,6 +451,9 @@ pub struct AppSummary {
     pub price: Option<String>,
     /// Sold for less than usual right now, by its store's own word.
     pub discount: Option<Discount>,
+    /// What it is known to be worked with from the sofa. Nothing set means "not
+    /// known", never "it does not".
+    pub controls: Controls,
     /// For people of 18 or over, by its source's own word (Steam's "adult only"
     /// descriptors, an age rating of 18, a site listed as adult). Hidden unless the
     /// person has said to show such things.

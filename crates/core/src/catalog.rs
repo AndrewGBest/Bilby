@@ -655,6 +655,11 @@ impl Catalog {
         self.source(id.source).map(|s| s.pictures(&id.key)).unwrap_or_default()
     }
 
+    /// Videos the source publishes for the app (Steam's trailers).
+    pub fn videos(&self, id: &AppId) -> Vec<crate::model::Video> {
+        self.source(id.source).map(|s| s.videos(&id.key)).unwrap_or_default()
+    }
+
     /// The app as its own source describes it, without its releases: a quick way to
     /// ask whether a source has something by that name.
     pub fn source_summary(&self, id: &AppId) -> Result<AppSummary> {
@@ -694,6 +699,10 @@ impl Catalog {
         if let Some(r) = &release {
             summary.version = Some(r.version.clone());
             summary.install_label = r.options.first().map(|o| o.label());
+            // Made for a TV (an Android TV build, a site in Longboard): a remote works it.
+            if r.options.first().is_some_and(|o| o.info.tv) {
+                summary.controls.remote = true;
+            }
         }
         summary.downloads = downloads_of(&releases).or(summary.downloads);
         summary.rating = summary.rating.or_else(|| self.rating_for(&summary.id));

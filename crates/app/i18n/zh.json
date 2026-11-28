@@ -1349,5 +1349,10 @@
  "There is no recipe for “{}” any more.": "已没有“{}”的配方。",
  "{} could not be found on its maker's website, which may have changed. Its recipe needs mending.": "在开发者网站上找不到 {}，网站可能已更改。其配方需要修正。",
  "On sale": "特惠",
- "was {}": "原价 {}"
+ "was {}": "原价 {}",
+ "Couldn't play the video: {}": "无法播放视频：{}",
+ "Play video: {}": "播放视频：{}",
+ "Works with a gamepad.": "支持游戏手柄。",
+ "Works with a remote control and a gamepad.": "支持遥控器和游戏手柄。",
+ "Works with a remote control.": "支持遥控器。"
 }

@@ -959,12 +959,41 @@ export component DetailsBody inherits Rectangle {
                 }
             }
             // Pictures first, as in any store: they say more than the description.
-            if Store.screenshots.length > 0 : Flickable {
+            if Store.screenshots.length > 0 || Store.videos.length > 0 : Flickable {
                 height: compact ? 180px : 240px;
                 content-width: shots.preferred-width;
                 shots := HorizontalLayout {
                     spacing: 12px;
                     alignment: start;
+                    // Videos come first. Pressing one plays it in the device's video player.
+                    for video[i] in Store.videos : Rectangle {
+                        height: compact ? 180px : 240px;
+                        width: self.height * 16 / 9;
+                        border-radius: 10px;
+                        clip: true;
+                        border-width: 1px;
+                        border-color: Theme.stroke;
+                        Image {
+                            source: video.thumb;
+                            width: parent.width;
+                            height: parent.height;
+                            image-fit: cover;
+                        }
+                        Rectangle {
+                            width: 56px;
+                            height: 56px;
+                            border-radius: 28px;
+                            background: #000000a8;
+                            Text { text: "▶"; color: white; font-size: 22px; horizontal-alignment: center; vertical-alignment: center; }
+                        }
+                        accessible-role: button;
+                        accessible-label: @tr("Play video: {}", video.name);
+                        accessible-action-default => { Store.play-video(i); }
+                        TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { Store.play-video(i); }
+                        }
+                    }
                     for shot[i] in Store.screenshots : Rectangle {
                         height: compact ? 180px : 240px;
                         width: self.height * shot.width / max(1, shot.height);
@@ -1041,6 +1070,7 @@ export component DetailsBody inherits Rectangle {
                 action: @tr("Try again");
                 acted => { Store.retry-details(); }
             }
+            if Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: 13px; font-weight: 600; wrap: word-wrap; }
             if Store.warning != "" : Text { text: Store.warning; color: Theme.warn; font-size: 13px; wrap: word-wrap; }
             if Store.need-note != "" : Text { text: Store.need-note; color: Theme.warn; font-size: 13px; wrap: word-wrap; }
             // Something else is needed first, and this store can install it.

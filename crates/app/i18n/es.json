@@ -1359,5 +1359,10 @@
  "There is no recipe for “{}” any more.": "Ya no hay receta para «{}».",
  "{} could not be found on its maker's website, which may have changed. Its recipe needs mending.": "No se encontró {} en el sitio web de su creador, que puede haber cambiado. Hay que corregir su receta.",
  "On sale": "En oferta",
- "was {}": "antes {}"
+ "was {}": "antes {}",
+ "Couldn't play the video: {}": "No se pudo reproducir el vídeo: {}",
+ "Play video: {}": "Reproducir vídeo: {}",
+ "Works with a gamepad.": "Funciona con un mando de juego.",
+ "Works with a remote control and a gamepad.": "Funciona con un mando a distancia y un mando de juego.",
+ "Works with a remote control.": "Funciona con un mando a distancia."
 }

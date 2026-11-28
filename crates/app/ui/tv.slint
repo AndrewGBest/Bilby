@@ -618,7 +618,10 @@ export component TvShell inherits Rectangle {
             root.zone = 0;
         }
     }
-    property <bool> has-pics: Store.screenshots.length > 0;
+    // The row of pictures starts with the app's videos: `pic` counts along both.
+    property <int> vids: Store.videos.length;
+    property <int> pics: Store.videos.length + Store.screenshots.length;
+    property <bool> has-pics: root.pics > 0;
     // The last install's log is read there too, at the end, so it also makes the row.
     property <bool> has-about: Store.about != "" || Store.notes != "" || Store.install-log != "";
     // Which picture and which review the highlight is on in their rows.
@@ -1063,9 +1066,9 @@ export component TvShell inherits Rectangle {
                 } else if (root.viewer) {
                     // A picture, large: sideways for the others, OK to go back.
                     if (event.text == Key.RightArrow || event.text == Key.DownArrow) {
-                        root.pic = min(Store.screenshots.length - 1, root.pic + 1);
+                        root.pic = min(root.pics - 1, root.pic + 1);
                     } else if (event.text == Key.LeftArrow || event.text == Key.UpArrow) {
-                        root.pic = max(0, root.pic - 1);
+                        root.pic = max(root.vids, root.pic - 1);
                     } else if (event.text == Key.Return || event.text == " ") {
                         root.viewer = false;
                     }
@@ -1171,11 +1174,16 @@ export component TvShell inherits Rectangle {
                 } else if (root.sec == 1) {
                     // The row of pictures: sideways along it, OK for the one highlighted, large.
                     if (event.text == Key.RightArrow) {
-                        root.pic = min(Store.screenshots.length - 1, root.pic + 1);
+                        root.pic = min(root.pics - 1, root.pic + 1);
                     } else if (event.text == Key.LeftArrow) {
                         root.pic = max(0, root.pic - 1);
                     } else if (event.text == Key.Return || event.text == " ") {
-                        root.viewer = true;
+                        // A video is played by the device's player; a picture is shown large.
+                        if (root.pic < root.vids) {
+                            Store.play-video(root.pic);
+                        } else {
+                            root.viewer = true;
+                        }
                     }
                 } else if (root.sec == 2) {
                     if (event.text == Key.Return || event.text == " ") {
@@ -2042,6 +2050,7 @@ export component TvShell inherits Rectangle {
                     font-weight: 700;
                     wrap: word-wrap;
                 }
+                if Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: 12 * u; font-weight: 700; wrap: word-wrap; }
                 if Store.warning != "" : Text { text: Store.warning; color: Theme.warn; font-size: 12 * u; wrap: word-wrap; }
                 if Store.need-note != "" : Text { text: Store.need-note; color: Theme.warn; font-size: 12 * u; wrap: word-wrap; }
                 if !Store.details-loading : HorizontalLayout {
@@ -2117,11 +2126,44 @@ export component TvShell inherits Rectangle {
                     clip: true;
                     Rectangle {
                         x: -max(0, root.pic - 3) * 212 * u;
-                        width: Store.screenshots.length * 212 * u;
+                        width: root.pics * 212 * u;
                         animate x { duration: Theme.smooth; easing: ease-out; }
-                        for shot[i] in Store.screenshots : Rectangle {
+                        for video[i] in Store.videos : Rectangle {
                             property <bool> focused: root.sec == 1 && root.pic == i;
                             x: i * 212 * u + 3 * u;
+                            y: 3 * u;
+                            width: 200 * u;
+                            height: 112 * u;
+                            border-radius: 8 * u;
+                            clip: true;
+                            background: Theme.surface;
+                            accessible-role: button;
+                            accessible-label: @tr("Play video: {}", video.name);
+                            accessible-action-default => {
+                                root.sec = 1;
+                                root.pic = i;
+                                Store.play-video(i);
+                            }
+                            Image { width: parent.width; height: parent.height; source: video.thumb; image-fit: cover; }
+                            Rectangle {
+                                width: 40 * u;
+                                height: 40 * u;
+                                border-radius: 20 * u;
+                                background: #000000a8;
+                                Text { text: "▶"; color: white; font-size: 16 * u; horizontal-alignment: center; vertical-alignment: center; }
+                            }
+                            Rectangle { border-radius: 8 * u; border-width: parent.focused ? 3 * u : 0.5 * u; border-color: parent.focused ? white : Theme.stroke; }
+                            TouchArea {
+                                clicked => {
+                                    root.sec = 1;
+                                    root.pic = i;
+                                    Store.play-video(i);
+                                }
+                            }
+                        }
+                        for shot[i] in Store.screenshots : Rectangle {
+                            property <bool> focused: root.sec == 1 && root.pic == i + root.vids;
+                            x: (i + root.vids) * 212 * u + 3 * u;
                             y: 3 * u;
                             width: 200 * u;
                             height: 112 * u;
@@ -2132,7 +2174,7 @@ export component TvShell inherits Rectangle {
                             accessible-label: @tr("Picture {0} of {1}", i + 1, Store.screenshots.length);
                             accessible-action-default => {
                                 root.sec = 1;
-                                root.pic = i;
+                                root.pic = i + root.vids;
                                 root.viewer = true;
                             }
                             Image { width: parent.width; height: parent.height; source: shot; image-fit: cover; }
@@ -2140,7 +2182,7 @@ export component TvShell inherits Rectangle {
                             TouchArea {
                                 clicked => {
                                     root.sec = 1;
-                                    root.pic = i;
+                                    root.pic = i + root.vids;
                                     root.viewer = true;
                                 }
                             }
@@ -2455,26 +2497,26 @@ export component TvShell inherits Rectangle {
                 Text { text: Store.app.name; color: Theme.text; font-size: 28 * u; font-weight: 800; wrap: word-wrap; }
                 Text { text: @tr("What people wrote") + (Store.app.rating != "" ? "   ★ " + Store.app.rating : ""); color: Theme.text-dim; font-size: 13 * u; }
             }
-            if root.viewer && root.pic < Store.screenshots.length : Rectangle {
+            if root.viewer && root.pic >= root.vids && root.pic < root.pics : Rectangle {
                 x: 0;
                 y: 0;
                 width: parent.width;
                 height: parent.height;
                 accessible-role: AccessibleRole.image;
-                accessible-label: @tr("Picture {0} of {1}, large", root.pic + 1, Store.screenshots.length);
+                accessible-label: @tr("Picture {0} of {1}, large", root.pic - root.vids + 1, Store.screenshots.length);
                 TouchArea { clicked => { root.viewer = false; } }
                 Image {
                     x: margin;
                     y: 30 * u;
                     width: parent.width - 2 * margin;
                     height: parent.height - 74 * u;
-                    source: Store.screenshots[root.pic];
+                    source: Store.screenshots[root.pic - root.vids];
                     image-fit: contain;
                 }
                 Text {
                     y: parent.height - 36 * u;
                     width: parent.width;
-                    text: (root.pic > 0 ? "‹      " : "") + @tr("{0} of {1}", root.pic + 1, Store.screenshots.length) + (root.pic < Store.screenshots.length - 1 ? "      ›" : "");
+                    text: (root.pic > root.vids ? "‹      " : "") + @tr("{0} of {1}", root.pic - root.vids + 1, Store.screenshots.length) + (root.pic < root.pics - 1 ? "      ›" : "");
                     color: Theme.text;
                     font-size: 14 * u;
                     font-weight: 700;

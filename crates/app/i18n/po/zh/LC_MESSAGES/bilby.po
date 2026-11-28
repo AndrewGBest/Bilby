@@ -1199,6 +1199,14 @@ msgid "Pictures"
 msgstr "图片"
 
 msgctxt "DetailsBody"
+msgid "Play video: {}"
+msgstr "播放视频：{}"
+
+msgctxt "TvShell"
+msgid "Play video: {}"
+msgstr "播放视频：{}"
+
+msgctxt "DetailsBody"
 msgid "Popularity"
 msgstr "热度"
 

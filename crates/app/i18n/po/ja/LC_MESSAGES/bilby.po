@@ -1199,6 +1199,14 @@ msgid "Pictures"
 msgstr "画像"
 
 msgctxt "DetailsBody"
+msgid "Play video: {}"
+msgstr "動画を再生: {}"
+
+msgctxt "TvShell"
+msgid "Play video: {}"
+msgstr "動画を再生: {}"
+
+msgctxt "DetailsBody"
 msgid "Popularity"
 msgstr "人気度"
 

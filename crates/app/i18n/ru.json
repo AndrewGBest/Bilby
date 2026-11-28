@@ -1369,5 +1369,10 @@
  "There is no recipe for “{}” any more.": "Рецепта для «{}» больше нет.",
  "{} could not be found on its maker's website, which may have changed. Its recipe needs mending.": "Не удалось найти {} на сайте разработчика. Возможно, сайт изменился. Рецепт нужно исправить.",
  "On sale": "Со скидкой",
- "was {}": "раньше {}"
+ "was {}": "раньше {}",
+ "Couldn't play the video: {}": "Не удалось воспроизвести видео: {}",
+ "Play video: {}": "Воспроизвести видео: {}",
+ "Works with a gamepad.": "Работает с геймпадом.",
+ "Works with a remote control and a gamepad.": "Работает с пультом и геймпадом.",
+ "Works with a remote control.": "Работает с пультом."
 }

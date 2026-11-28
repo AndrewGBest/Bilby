@@ -198,6 +198,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         offered: std::sync::atomic::AtomicBool::new(false),
         notified: Mutex::new(String::new()),
         needed: Mutex::new(None),
+        videos: Mutex::new(Vec::new()),
         lacks_fuse: std::sync::atomic::AtomicBool::new(false),
         steam: std::sync::RwLock::new(None),
         steam_generation: AtomicU64::new(0),
@@ -350,6 +351,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_skip_update, |app, ui, id| { app.skip_update(ui, &id) });
     on!(on_toggle_favourite, |app, ui| { app.toggle_favourite(ui) });
     on!(on_launch, |app, ui| { app.launch(ui) });
+    on!(on_play_video, |app, ui, index| { app.play_video(ui, index) });
     on!(on_quick_install, |app, ui, id| { app.quick_install(ui, &id) });
     on!(on_download_hidden, |app, ui, index| { app.download_hidden(ui, index) });
     on!(on_set_theme, |app, ui, mode| {

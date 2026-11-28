@@ -122,6 +122,7 @@ impl Index {
                         momentum: None,
                         price: None,
                         discount: None,
+                        controls: Default::default(),
                         adult: false,
                         restricted: false,
                     },

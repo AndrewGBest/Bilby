@@ -1399,5 +1399,10 @@
  "There is no recipe for “{}” any more.": "لم تعد هناك وصفة لـ «{}».",
  "{} could not be found on its maker's website, which may have changed. Its recipe needs mending.": "تعذّر العثور على {} في موقع مطوّره، وربما تغيّر الموقع. وصفته تحتاج إلى إصلاح.",
  "On sale": "عليها تخفيض",
- "was {}": "كان {}"
+ "was {}": "كان {}",
+ "Couldn't play the video: {}": "تعذّر تشغيل الفيديو: {}",
+ "Play video: {}": "تشغيل الفيديو: {}",
+ "Works with a gamepad.": "يعمل مع ذراع التحكم.",
+ "Works with a remote control and a gamepad.": "يعمل مع جهاز التحكم عن بُعد وذراع التحكم.",
+ "Works with a remote control.": "يعمل مع جهاز التحكم عن بُعد."
 }

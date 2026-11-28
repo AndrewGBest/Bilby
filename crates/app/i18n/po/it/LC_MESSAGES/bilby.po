@@ -1201,6 +1201,14 @@ msgid "Pictures"
 msgstr "Immagini"
 
 msgctxt "DetailsBody"
+msgid "Play video: {}"
+msgstr "Riproduci video: {}"
+
+msgctxt "TvShell"
+msgid "Play video: {}"
+msgstr "Riproduci video: {}"
+
+msgctxt "DetailsBody"
 msgid "Popularity"
 msgstr "Popolarità"
 

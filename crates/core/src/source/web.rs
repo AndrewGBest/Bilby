@@ -171,6 +171,7 @@ pub fn summary_of(host: &str) -> AppSummary {
         momentum: None,
         price: None,
         discount: None,
+        controls: Default::default(),
         adult: known.is_some_and(|s| s.adult) || adult_host(host),
         restricted: restricted_host(host),
     }
@@ -234,7 +235,12 @@ impl Source for Websites {
         if !valid_key(SourceKind::Web, key) {
             return Err(Error::NotFound(format!("\"{key}\" is not a website's address")));
         }
-        Ok(summary_of(key))
+        let mut site = summary_of(key);
+        // On a TV it opens in Longboard, which is made to be driven from the sofa.
+        if self.tv {
+            site.controls = crate::model::Controls { remote: true, gamepad: true };
+        }
+        Ok(site)
     }
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {
@@ -245,10 +251,18 @@ impl Source for Websites {
             published: String::new(),
             prerelease: false,
             downloads: None,
-            notes: format!(
-                "This is a website, not a program. Adding it puts {} among this device's apps; it opens in a browser (Longboard on a TV). Nothing is downloaded, and the site can be removed again from your library.",
-                site.name
-            ),
+            // Longboard is only spoken of where it is what opens the site.
+            notes: if self.tv {
+                format!(
+                    "This is a website, not a program. Adding it puts {} among this TV's apps; it opens in Longboard, a browser for TVs. Nothing is downloaded, and the site can be removed again from your library.",
+                    site.name
+                )
+            } else {
+                format!(
+                    "This is a website, not a program. Adding it puts {} among this device's apps; it opens in your browser. Nothing is downloaded, and the site can be removed again from your library.",
+                    site.name
+                )
+            },
             assets: vec![Asset {
                 name: site.name,
                 size: 0,
@@ -333,8 +347,16 @@ mod tests {
         let info = asset.info.clone().unwrap();
         assert!(crate::compat::evaluate(&info, &tv()).usable());
         assert!(info.tv, "on a TV it opens in Longboard");
+        // Longboard is spoken of there, where it is what opens the site and what makes
+        // the site work from the sofa. A computer hears of neither.
+        assert!(release.notes.contains("Longboard, a browser for TVs"));
+        let on_tv = ON_TV.summary("lichess.org").unwrap().controls;
+        assert!(on_tv.remote && on_tv.gamepad);
         // On a computer it is offered too, to open in the browser already there.
         let debian = Platform::preset("linux-x64-debian").unwrap();
+        let said = Websites::new(&debian).releases("lichess.org").unwrap().remove(0).notes;
+        assert!(said.contains("opens in your browser") && !said.contains("Longboard"), "{said}");
+        assert_eq!(Websites::new(&debian).summary("lichess.org").unwrap().controls, Default::default());
         let there = Websites::new(&debian).releases("lichess.org").unwrap()[0].assets[0].info.clone().unwrap();
         assert!(!there.tv && crate::compat::evaluate(&there, &debian).usable());
         let windows = Platform::preset("windows-x64").unwrap();

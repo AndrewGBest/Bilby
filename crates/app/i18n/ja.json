@@ -1349,5 +1349,10 @@
  "There is no recipe for “{}” any more.": "「{}」のレシピはもうありません。",
  "{} could not be found on its maker's website, which may have changed. Its recipe needs mending.": "開発元のウェブサイトで {} が見つかりませんでした。サイトが変更された可能性があります。レシピの修正が必要です。",
  "On sale": "セール中",
- "was {}": "通常 {}"
+ "was {}": "通常 {}",
+ "Couldn't play the video: {}": "動画を再生できませんでした: {}",
+ "Play video: {}": "動画を再生: {}",
+ "Works with a gamepad.": "ゲームパッドで操作できます。",
+ "Works with a remote control and a gamepad.": "リモコンとゲームパッドで操作できます。",
+ "Works with a remote control.": "リモコンで操作できます。"
 }

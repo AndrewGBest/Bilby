@@ -12,7 +12,7 @@ use super::Source;
 use crate::asset::{AssetInfo, Format, TargetArch, TargetOs};
 use crate::error::{Error, Result};
 use crate::http::{url_encode, Http};
-use crate::model::{AppId, AppSummary, Asset, Discount, Release, SourceKind};
+use crate::model::{AppId, AppSummary, Asset, Controls, Discount, Release, SourceKind, Video};
 use crate::platform::{FormFactor, Os, Platform};
 use serde::Deserialize;
 use std::path::{Path, PathBuf};
@@ -321,6 +321,11 @@ struct Details {
     price_overview: Option<Price>,
     release_date: Option<ReleaseDate>,
     header_image: Option<String>,
+    /// "full" or "partial", when the game says it works with a controller.
+    #[serde(default)]
+    controller_support: Option<String>,
+    #[serde(default)]
+    movies: Vec<Movie>,
     recommendations: Option<Recommendations>,
     /// Steam's own notes on what is in it; see [`adult_only`].
     #[serde(default)]
@@ -376,6 +381,36 @@ fn price_text(price: Option<&Price>, free: bool) -> Option<String> {
         None if free => Some("Free".to_string()),
         None => None,
     }
+}
+
+/// A trailer. Steam has given these as files, and now gives them as streams.
+#[derive(Deserialize)]
+struct Movie {
+    #[serde(default)]
+    name: String,
+    thumbnail: Option<String>,
+    hls_h264: Option<String>,
+    dash_h264: Option<String>,
+    mp4: Option<Sizes>,
+}
+
+#[derive(Deserialize)]
+struct Sizes {
+    max: Option<String>,
+}
+
+/// Only videos Steam itself serves.
+fn own_video(url: Option<String>) -> Option<String> {
+    url.map(|u| u.replacen("http://", "https://", 1)).filter(|u| {
+        u.strip_prefix("https://")
+            .and_then(|rest| rest.split('/').next())
+            .is_some_and(|host| host == "video.akamai.steamstatic.com" || host == "cdn.akamai.steamstatic.com")
+    })
+}
+
+/// A game Steam says plays fully with a controller is known to work with a gamepad.
+fn controls_of(support: Option<&str>) -> Controls {
+    Controls { remote: false, gamepad: support == Some("full") }
 }
 
 /// What is off the price right now, where Steam says it is on sale.
@@ -450,6 +485,7 @@ impl Source for Steam {
                 // A search hit's price being absent means free to play.
                 app.price = price_text(hit.price.as_ref(), true);
                 app.discount = discount_of(hit.price.as_ref());
+                app.controls = controls_of(hit.controller_support.as_deref());
                 app.icon_url = own_picture(hit.tiny_image);
                 // What the search itself says about it, so its tile is not blank.
                 let mut on: Vec<&str> = Vec::new();
@@ -487,6 +523,7 @@ impl Source for Steam {
         app.popularity = d.recommendations.as_ref().map(|r| r.total).filter(|n| *n > 0);
         app.price = price_text(d.price_overview.as_ref(), d.is_free);
         app.discount = discount_of(d.price_overview.as_ref());
+        app.controls = controls_of(d.controller_support.as_deref());
         app.icon_url = own_picture(d.header_image.clone());
         app.adult = adult_only(&d.content_descriptors.ids);
         // What the person should know before pressing the button, most important first.
@@ -567,6 +604,21 @@ impl Source for Steam {
 
     fn search_hits_are_final(&self) -> Option<&'static str> {
         Some("Steam")
+    }
+
+    fn videos(&self, key: &str) -> Vec<Video> {
+        let Ok(d) = self.details(key) else { return Vec::new() };
+        d.movies
+            .into_iter()
+            .filter_map(|movie| {
+                // A file plays anywhere; of the streams, HLS is the one most players read.
+                let url = own_video(movie.mp4.and_then(|sizes| sizes.max))
+                    .or_else(|| own_video(movie.hls_h264))
+                    .or_else(|| own_video(movie.dash_h264))?;
+                Some(Video { name: movie.name, thumbnail: own_picture(movie.thumbnail)?, url })
+            })
+            .take(4)
+            .collect()
     }
 
     fn pictures(&self, key: &str) -> Vec<String> {
@@ -671,6 +723,36 @@ mod tests {
         assert!(!is_installed(&[root], "../620"), "only numbers are looked up");
         assert_eq!(run_link("620").unwrap().to_str(), Some("steam://rungameid/620"));
         assert_eq!(run_link("620; rm"), None);
+    }
+
+    #[test]
+    fn trailers_are_read_whichever_way_steam_gives_them() {
+        // As now: streams. A file, as before, is preferred where there is one.
+        let stream: Movie = serde_json::from_str(
+            r#"{"name":"Launch","thumbnail":"https://shared.akamai.steamstatic.com/a/movie_600x337.jpg?t=1",
+                "hls_h264":"https://video.akamai.steamstatic.com/store_trailers/1/hls_264_master.m3u8?t=1",
+                "dash_h264":"https://video.akamai.steamstatic.com/store_trailers/1/dash_h264.mpd?t=1"}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            own_video(stream.hls_h264).as_deref(),
+            Some("https://video.akamai.steamstatic.com/store_trailers/1/hls_264_master.m3u8?t=1")
+        );
+        let file: Movie = serde_json::from_str(
+            r#"{"name":"Old","thumbnail":"x","mp4":{"480":"a","max":"http://cdn.akamai.steamstatic.com/steam/apps/1/movie_max.mp4"}}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            own_video(file.mp4.and_then(|sizes| sizes.max)).as_deref(),
+            Some("https://cdn.akamai.steamstatic.com/steam/apps/1/movie_max.mp4"),
+            "asked for safely"
+        );
+        // Nothing from anywhere else is handed to a player.
+        assert_eq!(own_video(Some("https://video.akamai.steamstatic.com.evil.example/x.m3u8".into())), None);
+        assert_eq!(own_video(Some("file:///etc/passwd".into())), None);
+        assert!(
+            controls_of(Some("full")).gamepad && !controls_of(Some("partial")).gamepad && !controls_of(None).gamepad
+        );
     }
 
     #[test]

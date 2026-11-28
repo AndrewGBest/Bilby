@@ -6,6 +6,16 @@ any release may change how something works.
 
 ## Unreleased
 
+- **Trailers.** An app's page shows the videos its store publishes, ahead of the
+  pictures; Steam's for now. Pressing one plays it in a video player on the device
+  (mpv, VLC, Celluloid or Videos), or in the browser where there is none. Bilby
+  does not play video inside its own window.
+- **"Works with a remote control and a gamepad."** An app's page says so where it is
+  known: a website on a TV (Longboard is what makes it so), a Steam game that plays
+  fully with a controller, an app built for Android TV, and Bilby and Longboard
+  themselves.
+- A web app's page only speaks of Longboard on a TV, where Longboard is what opens it.
+
 - **A game on sale says so.** Its card shows how much is off beside the price, and
   its page shows what it cost before. Read from Steam and GOG.
 - **An "On sale" row on the home page**, after Games, with what Steam has on sale
