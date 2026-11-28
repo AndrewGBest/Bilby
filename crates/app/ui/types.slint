@@ -159,12 +159,10 @@ export struct TvChoice {
 export struct SafetyFact {
     // 0 a protection, 1 worth knowing, 2 a risk.
     mark: int,
-    // The question it answers: "Who checks it". Empty for a fact about one app.
-    about: string,
     text: string,
 }
 
-// A source's answers to the same five questions, under its name.
+// The same five things about a source, under its name.
 export struct SourceSafety {
     id: string,
     label: string,

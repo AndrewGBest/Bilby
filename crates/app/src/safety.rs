@@ -20,14 +20,13 @@ pub(crate) fn rows(facts: &[Fact]) -> ModelRc<SafetyFact> {
                 Mark::Note => 1,
                 Mark::Risk => 2,
             },
-            about: l(fact.about),
             text: l(&fact.text),
         })
         .collect();
     ModelRc::new(VecModel::from(rows))
 }
 
-/// A source's five answers, under its name.
+/// The five things said of a source, under its name.
 pub(crate) fn of_source(kind: SourceKind, id: &str) -> SourceSafety {
     SourceSafety { id: id.into(), label: l(kind.label()), facts: rows(&safety::of_source(kind)) }
 }
@@ -60,7 +59,7 @@ impl App {
         );
     }
 
-    /// The same five answers for each other source the open app can come from, to
+    /// The same five things for each other source the open app can come from, to
     /// set beside the one chosen.
     pub(crate) fn show_source_comparison(&self, store: &Store) {
         let others: Vec<SourceSafety> = store

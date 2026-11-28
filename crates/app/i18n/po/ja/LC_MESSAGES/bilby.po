@@ -2363,6 +2363,14 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "みんなのレビュー"
 
+msgctxt "SafetyPanel"
+msgid "What to know about {}"
+msgstr "{} について知っておくこと"
+
+msgctxt "TvShell"
+msgid "What to know about {}"
+msgstr "{} について知っておくこと"
+
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "どうなりますか？"
@@ -2386,14 +2394,6 @@ msgstr "アプリの提供元"
 msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "アプリの提供元"
-
-msgctxt "SafetyPanel"
-msgid "Where this comes from: {}"
-msgstr "提供元: {}"
-
-msgctxt "TvShell"
-msgid "Where this comes from: {}"
-msgstr "提供元: {}"
 
 msgctxt "SettingsBody"
 msgid "Windows apps"

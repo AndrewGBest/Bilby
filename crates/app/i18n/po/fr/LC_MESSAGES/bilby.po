@@ -2366,6 +2366,14 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "Ce que les gens ont écrit"
 
+msgctxt "SafetyPanel"
+msgid "What to know about {}"
+msgstr "Ce qu'il faut savoir sur {}"
+
+msgctxt "TvShell"
+msgid "What to know about {}"
+msgstr "Ce qu'il faut savoir sur {}"
+
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "Que va-t-il se passer ?"
@@ -2389,14 +2397,6 @@ msgstr "D’où viennent les applications"
 msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "D’où viennent les applications"
-
-msgctxt "SafetyPanel"
-msgid "Where this comes from: {}"
-msgstr "D'où cela vient : {}"
-
-msgctxt "TvShell"
-msgid "Where this comes from: {}"
-msgstr "D'où cela vient : {}"
 
 msgctxt "SettingsBody"
 msgid "Windows apps"

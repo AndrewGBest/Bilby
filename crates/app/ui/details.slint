@@ -6,7 +6,7 @@ import { OptionRow, SourceSafety, Store } from "types.slint";
 import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyRows, SafetyLegend } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
-// Another source the same app can come from: its answers to the same questions, and
+// Another source the same app can come from: the same five things about it, and
 // the way over to it.
 component OtherSource inherits Rectangle {
     in property <SourceSafety> source;
@@ -46,7 +46,7 @@ component SafetyPanel inherits Rectangle {
         padding: 16px;
         spacing: 14px;
         Text {
-            text: @tr("Where this comes from: {}", Store.app.source);
+            text: @tr("What to know about {}", Store.app.source);
             color: Theme.text;
             font-size: 15px;
             font-weight: 700;

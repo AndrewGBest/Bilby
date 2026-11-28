@@ -6,8 +6,8 @@ any release may change how something works.
 
 ## Unreleased
 
-- **Each source says what it does to keep you safe.** An app's page has a "Where
-  this comes from" block answering the same five questions for every source: who
+- **Each source says what it does to keep you safe.** An app's page has a "What
+  to know about" block saying the same five things of every source: who
   checks it, who builds it, whether the download is checked, what it can touch and
   who updates it. A tick is a protection, a dash is worth knowing, a triangle is a
   risk. A Flathub app that asks for all your files or every device says so there.

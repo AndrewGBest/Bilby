@@ -2336,7 +2336,7 @@ export component TvShell inherits Rectangle {
                 if Store.options.length > 0 && Store.options[0].size != "" : TvFact { u: root.u; name: @tr("Download size"); value: Store.options[0].size; }
                 // What the source does to keep the person safe: read, not pressed.
                 if Store.safety.length > 0 : Rectangle { height: 8 * u; }
-                if Store.safety.length > 0 : Text { text: @tr("Where this comes from: {}", Store.app.source); color: root.sec == 5 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; wrap: word-wrap; }
+                if Store.safety.length > 0 : Text { text: @tr("What to know about {}", Store.app.source); color: root.sec == 5 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; wrap: word-wrap; }
                 if Store.safety.length > 0 : SafetyRows { facts: Store.safety; font-size: 12 * u; }
                 Rectangle { height: 20 * u; }
             }

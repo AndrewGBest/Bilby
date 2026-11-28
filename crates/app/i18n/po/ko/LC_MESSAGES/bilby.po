@@ -2363,6 +2363,14 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "사람들이 쓴 글"
 
+msgctxt "SafetyPanel"
+msgid "What to know about {}"
+msgstr "{}에 대해 알아 둘 점"
+
+msgctxt "TvShell"
+msgid "What to know about {}"
+msgstr "{}에 대해 알아 둘 점"
+
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "어떻게 되나요?"
@@ -2386,14 +2394,6 @@ msgstr "앱을 가져오는 곳"
 msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "앱을 가져오는 곳"
-
-msgctxt "SafetyPanel"
-msgid "Where this comes from: {}"
-msgstr "출처: {}"
-
-msgctxt "TvShell"
-msgid "Where this comes from: {}"
-msgstr "출처: {}"
 
 msgctxt "SettingsBody"
 msgid "Windows apps"

@@ -2363,6 +2363,14 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "用户评价"
 
+msgctxt "SafetyPanel"
+msgid "What to know about {}"
+msgstr "关于 {} 需要了解的事"
+
+msgctxt "TvShell"
+msgid "What to know about {}"
+msgstr "关于 {} 需要了解的事"
+
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "会发生什么？"
@@ -2386,14 +2394,6 @@ msgstr "应用来源"
 msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "应用来源"
-
-msgctxt "SafetyPanel"
-msgid "Where this comes from: {}"
-msgstr "来源：{}"
-
-msgctxt "TvShell"
-msgid "Where this comes from: {}"
-msgstr "来源：{}"
 
 msgctxt "SettingsBody"
 msgid "Windows apps"

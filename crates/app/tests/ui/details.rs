@@ -470,15 +470,11 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     let s = start("linux-x64-arch", Shell::Desktop);
     s.app.open(&s.ui, "github:tidewave/tidewave");
     let facts: Vec<SafetyFact> = s.store().get_safety().iter().collect();
-    let asked: Vec<&str> = facts.iter().map(|fact| fact.about.as_str()).collect();
-    assert_eq!(
-        asked,
-        ["Who checks it", "Who builds it", "Is the download checked", "What it can touch", "Who updates it"]
-    );
+    assert_eq!(facts.len(), 5);
     // Nobody checks GitHub (a risk); this file has a checksum beside it (a protection).
-    assert_eq!((facts[0].mark, facts[0].text.as_str()), (2, "Nobody. Anyone can publish here"));
-    assert_eq!((facts[2].mark, facts[2].text.as_str()), (0, "Against the checksum published with it"));
-    assert!(s.has("Where this comes from: GitHub"));
+    assert_eq!((facts[0].mark, facts[0].text.as_str()), (2, "Nobody reviews apps here. Anyone can publish."));
+    assert_eq!((facts[2].mark, facts[2].text.as_str()), (0, "Bilby checks that the download is the genuine file."));
+    assert!(s.has("What to know about GitHub"));
     assert!(!s.has("Compare with the other sources"), "there is no other source to compare with");
 
     // An app with a second source: the same questions for that one, a press away.
