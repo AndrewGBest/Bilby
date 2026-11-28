@@ -40,6 +40,22 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "Ein Gamecontroller ist verbunden. Bilby hat eine Ansicht mit großer Schrift fürs Sofa, bedient mit den Pfeiltasten einer Fernbedienung oder Tastatur. Du kannst das später in den Einstellungen ändern."
 
+msgctxt "SafetyLegend"
+msgid "A protection"
+msgstr "Ein Schutz"
+
+msgctxt "SafetyRows"
+msgid "A protection"
+msgstr "Ein Schutz"
+
+msgctxt "SafetyLegend"
+msgid "A risk"
+msgstr "Ein Risiko"
+
+msgctxt "SafetyRows"
+msgid "A risk"
+msgstr "Ein Risiko"
+
 msgctxt "ReviewForm"
 msgid "A short title"
 msgstr "Ein kurzer Titel"
@@ -452,6 +468,10 @@ msgctxt "CommandBox"
 msgid "Command"
 msgstr "Befehl"
 
+msgctxt "SafetyPanel"
+msgid "Compare with the other sources"
+msgstr "Mit den anderen Quellen vergleichen"
+
 msgctxt "OptionCard"
 msgid "Compatible"
 msgstr "Kompatibel"
@@ -600,6 +620,10 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "Downloads landen in"
 
+msgctxt "SettingsBody"
+msgid "Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere."
+msgstr "Jede Zeile ist eine Tatsache über den Ort, kein Urteil über eine einzelne App. Ein sorgfältiges Projekt kann überall sicher sein, ein nachlässiges nirgends."
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Alle Installationswege für {}"
@@ -720,6 +744,10 @@ msgctxt "Welcome"
 msgid "Got it"
 msgstr "Verstanden"
 
+msgctxt "SourceRow"
+msgid "Hide"
+msgstr "Ausblenden"
+
 msgctxt "DetailsBody"
 msgid "Hide other versions and files"
 msgstr "Andere Versionen und Dateien ausblenden"
@@ -731,6 +759,10 @@ msgstr "Schritte ausblenden"
 msgctxt "DetailsBody"
 msgid "Hide the install log"
 msgstr "Installationsprotokoll ausblenden"
+
+msgctxt "SafetyPanel"
+msgid "Hide the other sources"
+msgstr "Andere Quellen ausblenden"
 
 msgctxt "SystemBody"
 msgid "Hide what the updater said"
@@ -749,6 +781,14 @@ msgstr "Start"
 msgctxt "SettingsBody"
 msgid "How Windows apps run"
 msgstr "Wie Windows-Apps laufen"
+
+msgctxt "SourceRow"
+msgid "How safe is it?"
+msgstr "Wie sicher ist das?"
+
+msgctxt "SourceRow"
+msgid "How safe is {}?"
+msgstr "Wie sicher ist {}?"
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -789,6 +829,10 @@ msgstr "Installieren"
 msgctxt "TvShell"
 msgid "Install again"
 msgstr "Erneut installieren"
+
+msgctxt "OtherSource"
+msgid "Install from {} instead"
+msgstr "Stattdessen von {} installieren"
 
 msgctxt "DetailsBody"
 msgid "Install log"
@@ -1668,7 +1712,7 @@ msgctxt "SystemBody"
 msgid "Show all {}"
 msgstr "Alle {} anzeigen"
 
-msgctxt "SettingsBody"
+msgctxt "SourceRow"
 msgid "Show apps from {}"
 msgstr "Apps aus {} anzeigen"
 
@@ -2202,6 +2246,10 @@ msgctxt "SettingsBody"
 msgid "Use the usual folder"
 msgstr "Üblichen Ordner verwenden"
 
+msgctxt "OtherSource"
+msgid "Use this source"
+msgstr "Diese Quelle verwenden"
+
 msgctxt "SettingsBody"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "Verbraucht eine Anfrage pro App in deiner Bibliothek. Schalte es aus, wenn das GitHub-Kontingent knapp ist; auf der Bibliotheksseite kannst du weiterhin prüfen."
@@ -2342,6 +2390,14 @@ msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "Woher Apps kommen"
 
+msgctxt "SafetyPanel"
+msgid "Where this comes from: {}"
+msgstr "Woher das kommt: {}"
+
+msgctxt "TvShell"
+msgid "Where this comes from: {}"
+msgstr "Woher das kommt: {}"
+
 msgctxt "SettingsBody"
 msgid "Windows apps"
 msgstr "Windows-Apps"
@@ -2361,6 +2417,14 @@ msgstr "Läuft auf"
 msgctxt "TvShell"
 msgid "Works on"
 msgstr "Läuft auf"
+
+msgctxt "SafetyLegend"
+msgid "Worth knowing"
+msgstr "Gut zu wissen"
+
+msgctxt "SafetyRows"
+msgid "Worth knowing"
+msgstr "Gut zu wissen"
 
 msgctxt "ReviewForm"
 msgid "Write a review"

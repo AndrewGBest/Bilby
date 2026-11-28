@@ -87,7 +87,9 @@ fn drew_something(png: &Path) -> bool {
     bytes.starts_with(&[0x89, b'P', b'N', b'G']) && bytes.len() > 20_000
 }
 
-const RETURNING: &str = r#"{"settings":{"welcomed":true}}"#;
+// (Someone who has also had the word before a first install from GitHub: these tests
+// are about the threads, not about that word.)
+const RETURNING: &str = r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#;
 
 #[test]
 fn desktop_open_and_install_with_real_threads() {

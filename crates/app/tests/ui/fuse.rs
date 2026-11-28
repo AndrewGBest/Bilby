@@ -13,7 +13,11 @@ fn the_fuse_notice_is_only_for_an_appimage() {
     bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     std::fs::create_dir_all(&dirs.config).unwrap();
-    std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+    std::fs::write(
+        dirs.config.join("demo-state.json"),
+        r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#,
+    )
+    .unwrap();
     // A stand-in for Flatpak that installs the bundle as the real one does.
     let apps = dirs.flatpak_roots[0].join("app");
     std::fs::create_dir_all(dirs.flatpak.parent().unwrap()).unwrap();
@@ -63,7 +67,11 @@ fn an_appimage_on_a_system_without_fuse_has_it_installed_along_with_the_app() {
         bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
         let dirs = dirs_in(&temp_root());
         std::fs::create_dir_all(&dirs.config).unwrap();
-        std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+        std::fs::write(
+            dirs.config.join("demo-state.json"),
+            r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#,
+        )
+        .unwrap();
         // A stand-in for the password prompt: it notes what it was asked to run and succeeds.
         #[cfg(unix)]
         {
@@ -134,7 +142,11 @@ fn where_fuse_cannot_be_installed_the_app_is_unpacked_instead_of_asking_the_pers
     bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     std::fs::create_dir_all(&dirs.config).unwrap();
-    std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+    std::fs::write(
+        dirs.config.join("demo-state.json"),
+        r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#,
+    )
+    .unwrap();
     // A system whose repositories have no FUSE 2 package at all.
     let options = Options {
         demo: true,
@@ -179,7 +191,11 @@ fn on_a_read_only_system_fuse_is_added_and_a_restart_is_offered() {
     bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     std::fs::create_dir_all(&dirs.config).unwrap();
-    std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+    std::fs::write(
+        dirs.config.join("demo-state.json"),
+        r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#,
+    )
+    .unwrap();
     // A stand-in for rpm-ostree that notes what it was asked and succeeds.
     let tool = dirs.config.join("rpm-ostree");
     let asked = dirs.config.join("asked");
@@ -269,7 +285,11 @@ fn bilby_updating_itself_is_never_unpacked_or_made_to_wait_on_fuse() {
         bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
         let dirs = dirs_in(&temp_root());
         std::fs::create_dir_all(&dirs.config).unwrap();
-        std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+        std::fs::write(
+            dirs.config.join("demo-state.json"),
+            r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#,
+        )
+        .unwrap();
         let options = Options {
             demo: true,
             inline: true,

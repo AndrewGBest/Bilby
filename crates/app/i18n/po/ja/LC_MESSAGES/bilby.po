@@ -40,6 +40,22 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "ゲームコントローラーが接続されています。Bilby には、ソファから使いやすい大きな文字のレイアウトがあり、リモコンやキーボードの矢印キーで操作できます。あとで「設定」から変更できます。"
 
+msgctxt "SafetyLegend"
+msgid "A protection"
+msgstr "保護"
+
+msgctxt "SafetyRows"
+msgid "A protection"
+msgstr "保護"
+
+msgctxt "SafetyLegend"
+msgid "A risk"
+msgstr "リスク"
+
+msgctxt "SafetyRows"
+msgid "A risk"
+msgstr "リスク"
+
 msgctxt "ReviewForm"
 msgid "A short title"
 msgstr "短いタイトル"
@@ -452,6 +468,10 @@ msgctxt "CommandBox"
 msgid "Command"
 msgstr "コマンド"
 
+msgctxt "SafetyPanel"
+msgid "Compare with the other sources"
+msgstr "ほかの提供元と比べる"
+
 msgctxt "OptionCard"
 msgid "Compatible"
 msgstr "互換"
@@ -600,6 +620,10 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "ダウンロードの保存先"
 
+msgctxt "SettingsBody"
+msgid "Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere."
+msgstr "各行はその提供元についての事実であり、個々のアプリへの評価ではありません。丁寧なプロジェクトはどこにあっても安全でありえますし、ずさんなプロジェクトはどこにあっても安全ではありません。"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{} にインストールするすべての方法"
@@ -720,6 +744,10 @@ msgctxt "Welcome"
 msgid "Got it"
 msgstr "OK"
 
+msgctxt "SourceRow"
+msgid "Hide"
+msgstr "隠す"
+
 msgctxt "DetailsBody"
 msgid "Hide other versions and files"
 msgstr "ほかのバージョンとファイルを隠す"
@@ -731,6 +759,10 @@ msgstr "手順を隠す"
 msgctxt "DetailsBody"
 msgid "Hide the install log"
 msgstr "インストールログを隠す"
+
+msgctxt "SafetyPanel"
+msgid "Hide the other sources"
+msgstr "ほかの提供元を隠す"
 
 msgctxt "SystemBody"
 msgid "Hide what the updater said"
@@ -748,6 +780,14 @@ msgstr "ホーム"
 msgctxt "SettingsBody"
 msgid "How Windows apps run"
 msgstr "Windows アプリの動かし方"
+
+msgctxt "SourceRow"
+msgid "How safe is it?"
+msgstr "どのくらい安全ですか？"
+
+msgctxt "SourceRow"
+msgid "How safe is {}?"
+msgstr "{} はどのくらい安全ですか？"
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -788,6 +828,10 @@ msgstr "インストール"
 msgctxt "TvShell"
 msgid "Install again"
 msgstr "再インストール"
+
+msgctxt "OtherSource"
+msgid "Install from {} instead"
+msgstr "代わりに {} からインストール"
 
 msgctxt "DetailsBody"
 msgid "Install log"
@@ -1666,7 +1710,7 @@ msgctxt "SystemBody"
 msgid "Show all {}"
 msgstr "{} をすべて表示"
 
-msgctxt "SettingsBody"
+msgctxt "SourceRow"
 msgid "Show apps from {}"
 msgstr "{} のアプリを表示"
 
@@ -2199,6 +2243,10 @@ msgctxt "SettingsBody"
 msgid "Use the usual folder"
 msgstr "通常のフォルダーを使う"
 
+msgctxt "OtherSource"
+msgid "Use this source"
+msgstr "この提供元を使う"
+
 msgctxt "SettingsBody"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "ライブラリのアプリ 1 つにつき 1 回のリクエストを使います。GitHub の利用枠が厳しいときはオフにしてください。ライブラリのページからはいつでも確認できます。"
@@ -2339,6 +2387,14 @@ msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "アプリの提供元"
 
+msgctxt "SafetyPanel"
+msgid "Where this comes from: {}"
+msgstr "提供元: {}"
+
+msgctxt "TvShell"
+msgid "Where this comes from: {}"
+msgstr "提供元: {}"
+
 msgctxt "SettingsBody"
 msgid "Windows apps"
 msgstr "Windows アプリ"
@@ -2358,6 +2414,14 @@ msgstr "対応環境"
 msgctxt "TvShell"
 msgid "Works on"
 msgstr "対応環境"
+
+msgctxt "SafetyLegend"
+msgid "Worth knowing"
+msgstr "知っておくとよいこと"
+
+msgctxt "SafetyRows"
+msgid "Worth knowing"
+msgstr "知っておくとよいこと"
 
 msgctxt "ReviewForm"
 msgid "Write a review"

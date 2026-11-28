@@ -52,6 +52,7 @@ mod keyboard;
 mod library;
 mod outside;
 mod reviews;
+mod safety;
 mod settings;
 mod updates;
 #[cfg(not(target_os = "android"))]
@@ -233,6 +234,8 @@ pub struct App {
     needed: Mutex<Option<AppId>>,
     /// Where the videos of the app on screen are, in the order its page shows them.
     videos: Mutex<Vec<String>>,
+    /// What the source of the app on screen says of that one app's safety.
+    safety_own: Mutex<Vec<bilby_core::safety::Fact>>,
     /// The app on screen is an AppImage and this system lacks the FUSE it would use.
     lacks_fuse: std::sync::atomic::AtomicBool,
     /// The Steam account signed in to, kept beside the saved state for quick lookups.

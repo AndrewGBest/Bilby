@@ -14,6 +14,9 @@ pub(crate) enum Guarded {
     OpenAdult(String),
     Setting(Change),
     Install(i32),
+    /// Not a guard: the first install from a source where nobody checks what is
+    /// published, and its short name. The question is whether to go on.
+    FirstFrom(i32, String),
     Remove(String),
     /// Not a guard: FUSE was added and the question is whether to restart now.
     Restart,
@@ -107,6 +110,20 @@ impl App {
                     self.toast(ui, &format!("Couldn't restart from here ({e}). Restart from your system's menu."), true)
                 }
                 None => self.toast(ui, "It will run after the next restart.", false),
+            }
+            return;
+        }
+        let first = match &*self.pending.lock().unwrap() {
+            Some(Guarded::FirstFrom(index, source)) => Some((*index, source.clone())),
+            _ => None,
+        };
+        if let Some((index, source)) = first {
+            *self.pending.lock().unwrap() = None;
+            self.close_gate(ui);
+            if yes {
+                // Said once for each source: it is not news the second time.
+                self.update_state(ui, |state| state.settings.warned_sources.push(source));
+                self.install(ui, index);
             }
             return;
         }
@@ -212,7 +229,11 @@ impl App {
                 self.remove_from_library(ui, &id);
             }
             Guarded::Setting(change) => self.apply_setting(ui, change),
-            Guarded::Restart | Guarded::RestartBilby | Guarded::FinishUpdates | Guarded::UpdateSystem => {}
+            Guarded::Restart
+            | Guarded::RestartBilby
+            | Guarded::FinishUpdates
+            | Guarded::UpdateSystem
+            | Guarded::FirstFrom(..) => {}
         }
     }
 }

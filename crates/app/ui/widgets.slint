@@ -2,7 +2,7 @@
 // field, progress and the marks that say something is happening or done.
 
 import { Theme } from "theme.slint";
-import { Store } from "types.slint";
+import { Store, SafetyFact } from "types.slint";
 
 export component AppIcon inherits Rectangle {
     in property <string> initials;
@@ -406,5 +406,68 @@ export component EmptyState inherits VerticalLayout {
         alignment: center;
         padding-top: 6px;
         Button { text: action; primary: false; clicked => { root.acted(); } }
+    }
+}
+
+// How one safety fact reads, as a mark that differs in shape as well as colour: a tick
+// for a protection, a dash for something worth knowing, a triangle for a risk.
+export component SafetyMark inherits Rectangle {
+    in property <int> mark;
+    in property <length> size: 22px;
+    property <color> tone: mark == 0 ? Theme.ok : mark == 2 ? Theme.warn : Theme.text-dim;
+    width: size;
+    height: size;
+    border-radius: size / 2;
+    background: tone.with-alpha(0.14);
+    Image {
+        source: mark == 0 ? @image-url("icons/check.svg") : mark == 2 ? @image-url("icons/caution.svg") : @image-url("icons/dash.svg");
+        colorize: root.tone;
+        width: root.size * 0.62;
+        height: root.size * 0.62;
+    }
+}
+
+// A source's safety facts, one to a line: the question in small letters where there
+// is one, and the answer.
+export component SafetyRows inherits VerticalLayout {
+    in property <[SafetyFact]> facts;
+    in property <length> font-size: 13px;
+    spacing: font-size * 0.7;
+    for fact in facts : HorizontalLayout {
+        spacing: root.font-size * 0.8;
+        accessible-role: text;
+        accessible-label: (fact.mark == 0 ? @tr("A protection") : fact.mark == 2 ? @tr("A risk") : @tr("Worth knowing")) + ": " + (fact.about != "" ? fact.about + ": " : "") + fact.text;
+        VerticalLayout {
+            alignment: start;
+            SafetyMark { mark: fact.mark; size: root.font-size * 1.7; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 1px;
+            if fact.about != "" : Text { text: fact.about; color: Theme.text-dim; font-size: root.font-size * 0.85; font-weight: 600; wrap: word-wrap; }
+            Text { text: fact.text; color: Theme.text; font-size: root.font-size; wrap: word-wrap; }
+        }
+    }
+}
+
+// What the three marks mean, in a line under a list of them.
+export component SafetyLegend inherits HorizontalLayout {
+    in property <length> font-size: 11px;
+    alignment: start;
+    spacing: font-size * 1.4;
+    for kind in [0, 1, 2] : HorizontalLayout {
+        spacing: root.font-size * 0.5;
+        VerticalLayout {
+            alignment: center;
+            SafetyMark { mark: kind; size: root.font-size * 1.5; }
+        }
+        Text {
+            text: kind == 0 ? @tr("A protection") : kind == 2 ? @tr("A risk") : @tr("Worth knowing");
+            color: Theme.text-dim;
+            font-size: root.font-size;
+            vertical-alignment: center;
+            // On the narrowest phone the three may not all fit in full.
+            overflow: elide;
+        }
     }
 }

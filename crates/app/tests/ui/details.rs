@@ -432,3 +432,65 @@ fn an_installs_log_is_on_the_apps_page_folded_away_until_asked_for() {
     assert!(s.store().get_install_log().contains("\nDone: "));
     assert!(!s.store().get_log_open());
 }
+
+#[test]
+fn the_first_install_from_a_source_nobody_checks_is_explained_once() {
+    let unwarned = Some(r#"{"settings":{"welcomed":true,"warned_sources":[]}}"#);
+    for shell in [Shell::Desktop, Shell::Tv] {
+        let s = start_with("linux-x64-fedora", shell, unwarned);
+        s.app.open(&s.ui, "github:tidewave/tidewave");
+        s.store().invoke_install(0);
+        // Nothing starts until the person has read what is different about GitHub.
+        assert_eq!(s.store().get_gate(), 1, "{shell:?}");
+        assert_eq!(s.store().get_gate_title(), "Your first install from GitHub");
+        assert!(s.store().get_gate_text().contains("Nobody checks what projects publish on GitHub."));
+        assert_eq!(s.store().get_install_state(), 0);
+
+        // Stepping back installs nothing and remembers nothing: it is said again.
+        s.store().invoke_gate_answer(false);
+        assert_eq!((s.store().get_gate(), s.store().get_install_state()), (0, 0));
+        assert!(s.saved().settings.warned_sources.is_empty());
+        s.store().invoke_install(0);
+        assert_eq!(s.store().get_gate(), 1);
+
+        // Going on installs it, and GitHub is not explained a second time.
+        s.store().invoke_gate_answer(true);
+        assert_eq!(s.store().get_gate(), 0);
+        assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
+        assert_eq!(s.saved().settings.warned_sources, ["github"]);
+        s.app.open(&s.ui, "github:lumen-labs/lumen");
+        s.store().invoke_install(0);
+        assert_eq!(s.store().get_gate(), 0, "{shell:?}");
+    }
+}
+
+#[test]
+fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
+    use bilby::SafetyFact;
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    let facts: Vec<SafetyFact> = s.store().get_safety().iter().collect();
+    let asked: Vec<&str> = facts.iter().map(|fact| fact.about.as_str()).collect();
+    assert_eq!(
+        asked,
+        ["Who checks it", "Who builds it", "Is the download checked", "What it can touch", "Who updates it"]
+    );
+    // Nobody checks GitHub (a risk); this file has a checksum beside it (a protection).
+    assert_eq!((facts[0].mark, facts[0].text.as_str()), (2, "Nobody. Anyone can publish here"));
+    assert_eq!((facts[2].mark, facts[2].text.as_str()), (0, "Against the checksum published with it"));
+    assert!(s.has("Where this comes from: GitHub"));
+    assert!(!s.has("Compare with the other sources"), "there is no other source to compare with");
+
+    // An app with a second source: the same questions for that one, a press away.
+    s.store().invoke_search("relay".into());
+    let lead = s.store().get_results().iter().find(|card| card.more_sources >= 1).expect("relay has two sources");
+    s.app.open(&s.ui, &lead.id);
+    let others: Vec<bilby::SourceSafety> = s.store().get_other_sources().iter().collect();
+    assert_eq!(others.len(), s.store().get_app_sources().row_count() - 1);
+    assert_eq!(others[0].facts.row_count(), 5);
+    assert!(!s.has("Use this source"));
+    s.click("Compare with the other sources");
+    assert!(s.has(&format!("Install from {} instead", others[0].label)));
+    s.click(&format!("Install from {} instead", others[0].label));
+    assert_eq!(s.store().get_app().id, others[0].id);
+}

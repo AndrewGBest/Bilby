@@ -86,6 +86,10 @@ impl App {
         // An update the store installs by itself asks nothing: the person agreed to
         // that once, in Settings (with the PIN, where there is one).
         let quiet = self.quiet_install.swap(false, Ordering::SeqCst);
+        // A source where nobody checks what is published: said once, before the PIN.
+        if !quiet && self.warns_before_first_install(ui, index) {
+            return;
+        }
         if !quiet && self.needs_pin_to_install() {
             let why = "A PIN is needed to install or remove apps on this device.";
             self.ask(ui, 2, "Enter the PIN", why, Guarded::Install(index));

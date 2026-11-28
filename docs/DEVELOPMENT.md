@@ -135,6 +135,7 @@ crates/core     bilby-core    everything Bilby knows and decides, with no interf
   src/merge.rs, rank.rs         one app from several sources; search order
   src/install/, needs.rs        planning an install and carrying it out
   src/winrun.rs                 Windows programs on Linux
+  src/safety.rs                 what each source does to keep the person safe
   src/os.rs                     the operating system's own updates
   src/state.rs                  settings and the library, one file on disk
   src/demo.rs                   the made-up catalog behind --demo and the tests

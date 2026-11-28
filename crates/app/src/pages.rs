@@ -400,6 +400,7 @@ impl App {
             })
             .unwrap_or_default();
         store.set_app_sources(ModelRc::new(VecModel::from(choices)));
+        self.show_source_comparison(&store);
 
         // The app as one version of a service (VacuumTube, of YouTube): the versions
         // this device can use, to choose between.
@@ -452,6 +453,7 @@ impl App {
                 .collect();
             if same.len() > 1 {
                 store.set_app_sources(ModelRc::new(VecModel::from(same)));
+                self.show_source_comparison(&store);
             }
         }
         store.set_app_family_name(family.map(|f| f.name.as_str()).unwrap_or_default().into());

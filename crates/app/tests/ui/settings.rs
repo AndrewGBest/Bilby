@@ -280,7 +280,11 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
     let root = temp_root();
     let dirs = dirs_in(&root);
     std::fs::create_dir_all(&dirs.config).unwrap();
-    std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+    std::fs::write(
+        dirs.config.join("demo-state.json"),
+        r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#,
+    )
+    .unwrap();
     let state_file = dirs.config.join("demo-state.json");
     // The folder chooser: answers with whatever the test last put here.
     let answer: Arc<Mutex<bilby::Picked>> = Arc::new(Mutex::new(bilby::Picked::Cancelled));
@@ -465,4 +469,23 @@ fn the_kind_of_app_offered_first_can_be_chosen_in_settings() {
     store.invoke_set_prefer_kind(0);
     s.app.open(&s.ui, id);
     assert_eq!(store.get_options().row_data(0).unwrap().label, first.as_str());
+}
+
+#[test]
+fn settings_say_what_each_source_does_to_keep_the_person_safe() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().set_page(3);
+    s.store().set_settings_section(1);
+    let sources: Vec<bilby::SourceChoice> = s.store().get_sources().iter().collect();
+    let safety: Vec<bilby::SourceSafety> = s.store().get_sources_safety().iter().collect();
+    // One set of answers for each source, in the same order as the switches.
+    assert_eq!(
+        sources.iter().map(|source| source.id.to_string()).collect::<Vec<_>>(),
+        safety.iter().map(|source| source.id.to_string()).collect::<Vec<_>>()
+    );
+    assert!(safety.iter().all(|source| source.facts.row_count() == 5));
+    // Folded away until asked for.
+    assert!(!s.has("A risk: Who checks it: Nobody. Other users may flag a bad one"));
+    s.click("How safe is AUR?");
+    assert!(s.has("A risk: Who checks it: Nobody. Other users may flag a bad one"));
 }

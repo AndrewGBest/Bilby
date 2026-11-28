@@ -40,6 +40,22 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "Une manette de jeu est connectée. Bilby propose une interface à gros caractères pour le canapé, pilotée avec les flèches d’une télécommande ou d’un clavier. Vous pourrez changer cela plus tard dans les Réglages."
 
+msgctxt "SafetyLegend"
+msgid "A protection"
+msgstr "Une protection"
+
+msgctxt "SafetyRows"
+msgid "A protection"
+msgstr "Une protection"
+
+msgctxt "SafetyLegend"
+msgid "A risk"
+msgstr "Un risque"
+
+msgctxt "SafetyRows"
+msgid "A risk"
+msgstr "Un risque"
+
 msgctxt "ReviewForm"
 msgid "A short title"
 msgstr "Un titre court"
@@ -452,6 +468,10 @@ msgctxt "CommandBox"
 msgid "Command"
 msgstr "Commande"
 
+msgctxt "SafetyPanel"
+msgid "Compare with the other sources"
+msgstr "Comparer avec les autres sources"
+
 msgctxt "OptionCard"
 msgid "Compatible"
 msgstr "Compatible"
@@ -600,6 +620,10 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "Les téléchargements vont dans"
 
+msgctxt "SettingsBody"
+msgid "Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere."
+msgstr "Chaque ligne est un fait sur l'endroit, pas un jugement sur une application. Un projet soigneux peut être sûr partout, et un projet négligent nulle part."
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Toutes les façons d’installer sur {}"
@@ -720,6 +744,10 @@ msgctxt "Welcome"
 msgid "Got it"
 msgstr "Compris"
 
+msgctxt "SourceRow"
+msgid "Hide"
+msgstr "Masquer"
+
 msgctxt "DetailsBody"
 msgid "Hide other versions and files"
 msgstr "Masquer les autres versions et fichiers"
@@ -731,6 +759,10 @@ msgstr "Masquer les étapes"
 msgctxt "DetailsBody"
 msgid "Hide the install log"
 msgstr "Masquer le journal d'installation"
+
+msgctxt "SafetyPanel"
+msgid "Hide the other sources"
+msgstr "Masquer les autres sources"
 
 msgctxt "SystemBody"
 msgid "Hide what the updater said"
@@ -749,6 +781,14 @@ msgstr "Accueil"
 msgctxt "SettingsBody"
 msgid "How Windows apps run"
 msgstr "Comment fonctionnent les applications Windows"
+
+msgctxt "SourceRow"
+msgid "How safe is it?"
+msgstr "Est-ce sûr ?"
+
+msgctxt "SourceRow"
+msgid "How safe is {}?"
+msgstr "{} est-il sûr ?"
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -789,6 +829,10 @@ msgstr "Installer"
 msgctxt "TvShell"
 msgid "Install again"
 msgstr "Réinstaller"
+
+msgctxt "OtherSource"
+msgid "Install from {} instead"
+msgstr "Installer plutôt depuis {}"
 
 msgctxt "DetailsBody"
 msgid "Install log"
@@ -1668,7 +1712,7 @@ msgctxt "SystemBody"
 msgid "Show all {}"
 msgstr "Tout afficher ({})"
 
-msgctxt "SettingsBody"
+msgctxt "SourceRow"
 msgid "Show apps from {}"
 msgstr "Afficher les applications de {}"
 
@@ -2202,6 +2246,10 @@ msgctxt "SettingsBody"
 msgid "Use the usual folder"
 msgstr "Utiliser le dossier habituel"
 
+msgctxt "OtherSource"
+msgid "Use this source"
+msgstr "Utiliser cette source"
+
 msgctxt "SettingsBody"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "Utilise une requête par application de votre bibliothèque. Désactivez-le si le quota de GitHub est serré ; vous pourrez toujours vérifier depuis la page Bibliothèque."
@@ -2342,6 +2390,14 @@ msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "D’où viennent les applications"
 
+msgctxt "SafetyPanel"
+msgid "Where this comes from: {}"
+msgstr "D'où cela vient : {}"
+
+msgctxt "TvShell"
+msgid "Where this comes from: {}"
+msgstr "D'où cela vient : {}"
+
 msgctxt "SettingsBody"
 msgid "Windows apps"
 msgstr "Applications Windows"
@@ -2361,6 +2417,14 @@ msgstr "Fonctionne sur"
 msgctxt "TvShell"
 msgid "Works on"
 msgstr "Fonctionne sur"
+
+msgctxt "SafetyLegend"
+msgid "Worth knowing"
+msgstr "Bon à savoir"
+
+msgctxt "SafetyRows"
+msgid "Worth knowing"
+msgstr "Bon à savoir"
 
 msgctxt "ReviewForm"
 msgid "Write a review"

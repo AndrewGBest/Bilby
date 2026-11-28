@@ -660,6 +660,11 @@ impl Catalog {
         self.source(id.source).map(|s| s.videos(&id.key)).unwrap_or_default()
     }
 
+    /// What the app's source says of this one app's safety.
+    pub fn safety(&self, id: &AppId) -> Vec<crate::safety::Fact> {
+        self.source(id.source).map(|s| s.safety(&id.key)).unwrap_or_default()
+    }
+
     /// The app as its own source describes it, without its releases: a quick way to
     /// ask whether a source has something by that name.
     pub fn source_summary(&self, id: &AppId) -> Result<AppSummary> {

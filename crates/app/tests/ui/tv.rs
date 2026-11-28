@@ -256,11 +256,13 @@ fn on_a_tv_a_review_is_written_with_the_remote_and_the_on_screen_keyboard() {
     s.app.load_ratings(&s.ui);
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_review_places().row_count(), 1);
-    // Down to the foot of the page and one back up is the row of reviews; Left of
-    // the first review is the button to write one.
-    for _ in 0..5 {
+    // Down to the foot of the page (where the app comes from, under its details) and
+    // two back up is the row of reviews; Left of the first review is the button to
+    // write one.
+    for _ in 0..6 {
         s.press(Key::DownArrow);
     }
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     assert!(s.has("Write a review"), "offered beside the reviews");
     let type_out = |words: &str| {
@@ -437,10 +439,12 @@ fn a_tv_remote_reads_reviews_and_picks_an_older_version() {
     // An app with reviews: they are a row on its page, and OK on one reads it in full.
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_reviews().row_count(), 3);
-    // Down to the foot of the page and one back up is the row of reviews; OK reads the first.
-    for _ in 0..5 {
+    // Down to the foot of the page (where the app comes from, under its details) and
+    // two back up is the row of reviews; OK reads the first.
+    for _ in 0..6 {
         s.press(Key::DownArrow);
     }
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     assert!(s.has("Review: Exactly what I wanted"), "the reviews are on the page");
     s.press(Key::Return);

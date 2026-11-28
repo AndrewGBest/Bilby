@@ -155,6 +155,22 @@ export struct TvChoice {
     heading: string,
 }
 
+// One thing a source does, or does not do, to keep the person safe.
+export struct SafetyFact {
+    // 0 a protection, 1 worth knowing, 2 a risk.
+    mark: int,
+    // The question it answers: "Who checks it". Empty for a fact about one app.
+    about: string,
+    text: string,
+}
+
+// A source's answers to the same five questions, under its name.
+export struct SourceSafety {
+    id: string,
+    label: string,
+    facts: [SafetyFact],
+}
+
 export struct SourceChoice {
     // Its short name: "flathub", "steam".
     id: string,
@@ -236,6 +252,12 @@ export global Store {
     // The other ways to use the service this app belongs to, that work on this device
     // ("YouTube": VacuumTube, FreeTube, ...). On the service's own app, everything
     // else; on an app someone else made, the service's own.
+    // What the open app's source does to keep the person safe, and the same for the
+    // other sources it can come from.
+    in property <[SafetyFact]> safety;
+    in property <[SourceSafety]> other-sources;
+    // The same for every source in Settings, in the order of `sources`.
+    in property <[SourceSafety]> sources-safety;
     in property <[VersionChoice]> app-family;
     in property <string> app-family-name;
     // An app that is needed first (Steam, for a Steam game), which this store can

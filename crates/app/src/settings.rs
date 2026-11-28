@@ -261,6 +261,13 @@ impl App {
                 })
                 .collect::<Vec<_>>(),
         )));
+        store.set_sources_safety(ModelRc::new(VecModel::from(
+            self.catalog()
+                .available_sources()
+                .into_iter()
+                .map(|kind| crate::safety::of_source(kind, kind.prefix()))
+                .collect::<Vec<_>>(),
+        )));
         ui.global::<Theme>().set_reduce_motion(settings.reduce_motion);
         store.set_can_register(self.self_program.is_some());
         store.set_in_menu(self.self_program.is_some() && install::self_entry_path(&self.dirs).is_file());

@@ -1,8 +1,8 @@
 // The Settings page, shared by the desktop and phone layouts.
 
 import { Theme } from "theme.slint";
-import { VersionChoice, Store } from "types.slint";
-import { ChoiceChip, Button, Busy, Toggle } from "widgets.slint";
+import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
+import { ChoiceChip, Button, Busy, Toggle, SafetyRows, SafetyLegend } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
 // One app out of several for the same service, chosen from a list that drops down.
@@ -68,6 +68,45 @@ export component FamilyPanel inherits VerticalLayout {
     for other in others : FamilyRow {
         choice: other;
         clicked => { root.chosen(other.id); }
+    }
+}
+
+// One source in Settings: its switch, and under it, on request, what it does to keep
+// the person safe.
+component SourceRow inherits VerticalLayout {
+    in property <SourceChoice> source;
+    in property <SourceSafety> safety;
+    property <bool> open: false;
+    spacing: 8px;
+    HorizontalLayout {
+        spacing: 12px;
+        Text { horizontal-stretch: 1; text: source.label; color: Theme.text; font-size: 14px; vertical-alignment: center; overflow: elide; }
+        VerticalLayout {
+            alignment: center;
+            Button {
+                text: root.open ? @tr("Hide") : @tr("How safe is it?");
+                primary: false;
+                font-size: 12px;
+                accessible-label: @tr("How safe is {}?", source.label);
+                clicked => { root.open = !root.open; }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Toggle {
+                label: @tr("Show apps from {}", source.label);
+                checked: source.on;
+                toggled(on) => { Store.set-source(source.id, on); }
+            }
+        }
+    }
+    if root.open : Rectangle {
+        border-radius: 10px;
+        background: Theme.bg;
+        VerticalLayout {
+            padding: 14px;
+            SafetyRows { facts: safety.facts; }
+        }
     }
 }
 
@@ -280,18 +319,14 @@ export component SettingsBody inherits Rectangle {
                     font-size: 13px;
                     wrap: word-wrap;
                 }
-                for source in Store.sources : HorizontalLayout {
-                    spacing: 12px;
-                    Text { horizontal-stretch: 1; text: source.label; color: Theme.text; font-size: 14px; vertical-alignment: center; overflow: elide; }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Show apps from {}", source.label);
-                            checked: source.on;
-                            toggled(on) => { Store.set-source(source.id, on); }
-                        }
-                    }
+                for source[i] in Store.sources : SourceRow { source: source; safety: Store.sources-safety[i]; }
+                Text {
+                    text: @tr("Each line is a fact about the place, not a verdict on any one app. A careful project can be safe anywhere, and a careless one nowhere.");
+                    color: Theme.text-dim;
+                    font-size: 12px;
+                    wrap: word-wrap;
                 }
+                SafetyLegend { }
             }
 
             if Store.settings-section == 1 : SettingsCard {

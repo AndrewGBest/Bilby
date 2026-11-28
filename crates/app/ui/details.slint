@@ -2,9 +2,78 @@
 // button that installs it, its files and versions, ratings, and writing a review.
 
 import { Theme } from "theme.slint";
-import { OptionRow, Store } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState } from "widgets.slint";
+import { OptionRow, SourceSafety, Store } from "types.slint";
+import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyRows, SafetyLegend } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
+
+// Another source the same app can come from: its answers to the same questions, and
+// the way over to it.
+component OtherSource inherits Rectangle {
+    in property <SourceSafety> source;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Theme.stroke;
+    background: Theme.bg;
+    VerticalLayout {
+        padding: 14px;
+        spacing: 12px;
+        alignment: start;
+        Text { text: source.label; color: Theme.text; font-size: 14px; font-weight: 700; overflow: elide; }
+        SafetyRows { facts: source.facts; font-size: 12px; }
+        HorizontalLayout {
+            alignment: start;
+            Button {
+                text: @tr("Use this source");
+                primary: false;
+                font-size: 12px;
+                accessible-label: @tr("Install from {} instead", source.label);
+                clicked => { Store.open(source.id); }
+            }
+        }
+    }
+}
+
+// What the app's source does, and does not do, to keep the person safe; and the same
+// for the other sources it can come from, to set side by side.
+component SafetyPanel inherits Rectangle {
+    in property <bool> compact;
+    property <bool> comparing: false;
+    border-radius: 12px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: Theme.stroke;
+    VerticalLayout {
+        padding: 16px;
+        spacing: 14px;
+        Text {
+            text: @tr("Where this comes from: {}", Store.app.source);
+            color: Theme.text;
+            font-size: 15px;
+            font-weight: 700;
+            wrap: word-wrap;
+        }
+        SafetyRows { facts: Store.safety; }
+        SafetyLegend { }
+        if Store.other-sources.length > 0 : HorizontalLayout {
+            alignment: start;
+            Button {
+                text: root.comparing ? @tr("Hide the other sources") : @tr("Compare with the other sources");
+                primary: false;
+                font-size: 12px;
+                clicked => { root.comparing = !root.comparing; }
+            }
+        }
+        // Side by side where there is room for it; one under another on a phone.
+        if root.comparing && !compact && Store.other-sources.length <= 3 : HorizontalLayout {
+            spacing: 12px;
+            for source in Store.other-sources : OtherSource { source: source; horizontal-stretch: 1; }
+        }
+        if root.comparing && (compact || Store.other-sources.length > 3) : VerticalLayout {
+            spacing: 12px;
+            for source in Store.other-sources : OtherSource { source: source; }
+        }
+    }
+}
 
 // A terminal command with a copy button.
 component CommandBox inherits Rectangle {
@@ -1094,6 +1163,8 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
+
+            if Store.safety.length > 0 && !Store.details-loading : SafetyPanel { compact: root.compact; }
 
             // Someone who already has the app wants to know what changed, as in any store.
             if Store.notes != "" && Store.installed-version != "" : WhatsNew { }

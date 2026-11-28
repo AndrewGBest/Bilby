@@ -42,6 +42,9 @@ pub struct Settings {
     pub reduce_motion: bool,
     /// Sources switched off, by their short names (`flathub`, `steam`, ...).
     pub disabled_sources: Vec<String>,
+    /// Sources the person has been told about before a first install from them (that
+    /// nobody checks what is published there), by the same short names.
+    pub warned_sources: Vec<String>,
     /// No sounds as the person moves about. They are on, and quiet, unless this is set.
     pub mute_sounds: bool,
     /// Lists of apps on the person's own servers or storage, added by address.

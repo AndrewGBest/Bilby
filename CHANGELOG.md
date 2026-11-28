@@ -6,6 +6,18 @@ any release may change how something works.
 
 ## Unreleased
 
+- **Each source says what it does to keep you safe.** An app's page has a "Where
+  this comes from" block answering the same five questions for every source: who
+  checks it, who builds it, whether the download is checked, what it can touch and
+  who updates it. A tick is a protection, a dash is worth knowing, a triangle is a
+  risk. A Flathub app that asks for all your files or every device says so there.
+- Where the same app comes from several sources, "Compare with the other sources"
+  sets their answers beside each other, with a button to switch.
+- Settings, under Stores, has "How safe is it?" beside every source.
+- **The first install from GitHub, GitLab, Codeberg, the AUR, your own lists or a
+  recipe** is preceded, once for each, by a short word on what is different there:
+  nobody checks what is published, and nothing holds the app in.
+
 ## 0.1.47 (2026-11-28)
 
 - On a wide window, the mouse wheel scrolls the Library, Settings and system pages

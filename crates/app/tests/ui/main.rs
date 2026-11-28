@@ -104,6 +104,19 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
         std::fs::create_dir_all(&dirs.config).unwrap();
         std::fs::write(&state_file, json).unwrap();
     }
+    // The word before a first install from GitHub, the AUR and the like has been had,
+    // so that tests about installing are about installing. A test of that word seeds
+    // `warned_sources` itself.
+    // (A state file that cannot be read is some test's subject: it is left as it is.)
+    let written = std::fs::read_to_string(&state_file).unwrap_or_else(|_| "{}".to_string());
+    let mut state: serde_json::Value = serde_json::from_str(&written).unwrap_or_default();
+    if state.is_object() && state.pointer("/settings/warned_sources").is_none() {
+        let told = serde_json::json!(["github", "gitlab", "codeberg", "aur", "own", "recipe"]);
+        let settings = state.as_object_mut().unwrap().entry("settings").or_insert_with(|| serde_json::json!({}));
+        settings.as_object_mut().unwrap().insert("warned_sources".to_string(), told);
+        std::fs::create_dir_all(&dirs.config).unwrap();
+        std::fs::write(&state_file, state.to_string()).unwrap();
+    }
     // A stand-in for the password prompt: it notes what it was asked to run and succeeds.
     #[cfg(unix)]
     {

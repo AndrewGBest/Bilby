@@ -187,6 +187,23 @@ struct Summary {
     download_size: Option<u64>,
     #[serde(default)]
     arches: Vec<String>,
+    #[serde(default)]
+    metadata: Option<Metadata>,
+}
+
+#[derive(Deserialize, Default)]
+struct Metadata {
+    #[serde(default)]
+    permissions: Permissions,
+}
+
+/// What the app asks to reach outside its sandbox. Only the two lists Bilby reads.
+#[derive(Deserialize, Default)]
+struct Permissions {
+    #[serde(default)]
+    filesystems: Vec<String>,
+    #[serde(default)]
+    devices: Vec<String>,
 }
 
 /// Flathub serves pictures from its own media host; nothing else is ever fetched.
@@ -464,6 +481,16 @@ impl Source for Flathub {
 
     fn pictures(&self, key: &str) -> Vec<String> {
         self.screenshots(key)
+    }
+
+    fn safety(&self, key: &str) -> Vec<crate::safety::Fact> {
+        let summary: Option<Summary> = self
+            .http
+            .get(&format!("{}/summary/{key}", self.api))
+            .ok()
+            .and_then(|body| serde_json::from_str(&body).ok());
+        let asked = summary.and_then(|summary| summary.metadata).unwrap_or_default().permissions;
+        crate::safety::of_flatpak(&asked.filesystems, &asked.devices)
     }
 
     fn search_hits_are_final(&self) -> Option<&'static str> {

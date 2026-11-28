@@ -112,7 +112,7 @@ impl Session {
     }
 }
 
-const WELCOMED: &str = r#"{"settings":{"welcomed":true}}"#;
+const WELCOMED: &str = r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#;
 
 #[test]
 fn offline_browsing_still_works_and_lookups_explain_themselves() {

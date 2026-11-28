@@ -106,6 +106,9 @@ impl App {
         store.set_screenshots(ModelRc::default());
         store.set_videos(ModelRc::default());
         self.videos.lock().unwrap().clear();
+        store.set_safety(ModelRc::default());
+        store.set_other_sources(ModelRc::default());
+        self.safety_own.lock().unwrap().clear();
         store.set_picture(-1);
         store.set_reviews(ModelRc::default());
         self.show_review_places(ui, Vec::new());
@@ -167,6 +170,7 @@ impl App {
                     Ok(details) => {
                         let id = details.summary.id.to_string();
                         app.show_details(ui, details);
+                        app.load_safety(about_id.clone(), generation);
                         app.load_about(about_id, generation);
                         // Asked for from a list: carry on to the install.
                         let direct = {
@@ -379,6 +383,7 @@ impl App {
             current.selected = selected;
         }
         self.show_release(ui);
+        self.show_safety(ui);
     }
 
     /// Fill the page from the release that is currently selected.

@@ -77,12 +77,18 @@ pub trait Source: Send + Sync {
         Ok(None)
     }
 
-    /// Addresses of screenshots the source itself publishes for the app.
     /// Videos the source publishes for the app (Steam's trailers).
     fn videos(&self, _key: &str) -> Vec<crate::model::Video> {
         Vec::new()
     }
 
+    /// What the source says of this one app's safety, beyond what holds for
+    /// everything it carries (the files a Flatpak asks to reach).
+    fn safety(&self, _key: &str) -> Vec<crate::safety::Fact> {
+        Vec::new()
+    }
+
+    /// Addresses of screenshots the source itself publishes for the app.
     fn pictures(&self, _key: &str) -> Vec<String> {
         Vec::new()
     }

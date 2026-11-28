@@ -45,6 +45,7 @@ pub mod recipe;
 pub mod region;
 pub mod related;
 pub mod reviewing;
+pub mod safety;
 pub mod screenshots;
 pub mod source;
 pub mod state;
