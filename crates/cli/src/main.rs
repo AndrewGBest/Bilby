@@ -610,10 +610,12 @@ fn scan(folders: &[String]) {
 /// Speak to the person's qBittorrent from a terminal: to see that the address, name
 /// and password are right, and to try what the app does with it.
 ///
+/// ```text
 ///   bilby-cli qbittorrent <address> <name> <password> version
 ///   bilby-cli qbittorrent <address> <name> <password> add <magnet link>
 ///   bilby-cli qbittorrent <address> <name> <password> progress <hash>
 ///   bilby-cli qbittorrent <address> <name> <password> search <words>...
+/// ```
 fn qbittorrent(catalog: &Catalog, args: &[String]) -> Result<(), String> {
     use bilby_core::qbittorrent::{sign_in, Connection};
     let connection = Connection { address: args[0].clone(), name: args[1].clone(), password: args[2].clone() };
@@ -656,7 +658,9 @@ fn qbittorrent(catalog: &Catalog, args: &[String]) -> Result<(), String> {
 /// Fetch a torrent with Bilby's own client into a folder, saying how far it is
 /// until all of it is here: to try the client without the app.
 ///
+/// ```text
 ///   bilby-cli torrent <magnet link, address or .torrent file> <folder>
+/// ```
 fn fetch_torrent(link: &str, folder: &str) -> Result<(), String> {
     use bilby_core::torrent::Client;
     let folder = std::path::Path::new(folder);
@@ -684,7 +688,9 @@ fn fetch_torrent(link: &str, folder: &str) -> Result<(), String> {
 /// Ask the person's Prowlarr or Jackett from a terminal: which it is, and, given
 /// words, what it finds for them.
 ///
+/// ```text
 ///   bilby-cli indexers <address> <API key> [words...]
+/// ```
 fn indexers(catalog: &Catalog, args: &[String]) -> Result<(), String> {
     use bilby_core::indexers::{check, search, Connection};
     let connection = Connection { address: args[0].clone(), key: args[1].clone() };
