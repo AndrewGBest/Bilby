@@ -1608,5 +1608,13 @@
  "Given to others: {}": "Отдано другим: {}",
  "Less than a minute left": "Осталось меньше минуты",
  "People connected: {}": "Подключено людей: {}",
- "{} leechers": "{} качают"
+ "{} leechers": "{} качают",
+ "Bilby will restart when what is being installed has finished.": "Bilby перезапустится, когда закончится текущая установка.",
+ "Earlier logs": "Прежние журналы",
+ "Open the file with everything the updater said": "Открыть файл со всем, что сообщила программа обновления",
+ "Open the folder of update logs": "Открыть папку журналов обновлений",
+ "Open the full log": "Открыть полный журнал",
+ "Something is still being installed. Close Bilby when it has finished.": "Что-то ещё устанавливается. Закройте Bilby, когда это закончится.",
+ "Something is still being installed. Quit Bilby when it has finished.": "Что-то ещё устанавливается. Выйдите из Bilby, когда это закончится.",
+ "Something is still being installed. Restart when it has finished.": "Что-то ещё устанавливается. Перезагрузите, когда это закончится."
 }

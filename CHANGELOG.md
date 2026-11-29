@@ -23,6 +23,14 @@ any release may change how something works.
   fast it is coming, about how long is left, how many people it is connected to,
   and how much has been given to others. A torrent a search found also says how
   many were still downloading it, beside its seeders, and when it was published.
+- **A system update keeps everything it says.** What the updater prints shows on
+  the system's page while the update is still going, and all of it is written to a
+  file as it comes: "Open the full log" opens it, and "Earlier logs" opens the
+  folder with the last ten.
+- **Restarting or closing no longer cuts an update off.** When Bilby updates itself
+  while other things are still being installed, it asks about restarting once they
+  have finished; say yes earlier and it restarts then. Quitting Bilby, closing its
+  last window, and restarting the device from Bilby are held back the same way.
 - **Bilby is offered for opening torrents.** On Linux it is listed under "Open
   with" for `.torrent` files and magnet links, without replacing the program you
   already use, and opening one shows its page. `bilby <magnet link or file>` does

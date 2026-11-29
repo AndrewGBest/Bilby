@@ -1580,5 +1580,13 @@
  "Given to others: {}": "他の人に渡した量：{}",
  "Less than a minute left": "残り 1 分未満",
  "People connected: {}": "接続中の人数：{}",
- "{} leechers": "{} 人がダウンロード中"
+ "{} leechers": "{} 人がダウンロード中",
+ "Bilby will restart when what is being installed has finished.": "インストール中のものが終わったら Bilby を再起動します。",
+ "Earlier logs": "以前のログ",
+ "Open the file with everything the updater said": "アップデーターの出力をすべて含むファイルを開く",
+ "Open the folder of update logs": "更新ログのフォルダーを開く",
+ "Open the full log": "完全なログを開く",
+ "Something is still being installed. Close Bilby when it has finished.": "まだインストール中のものがあります。終わってから Bilby を閉じてください。",
+ "Something is still being installed. Quit Bilby when it has finished.": "まだインストール中のものがあります。終わってから Bilby を終了してください。",
+ "Something is still being installed. Restart when it has finished.": "まだインストール中のものがあります。終わってから再起動してください。"
 }

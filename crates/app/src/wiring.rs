@@ -211,6 +211,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),
         aur_queue: Mutex::default(),
+        restart_to_ask: Mutex::default(),
+        restart_when_idle: std::sync::atomic::AtomicBool::new(false),
         torrents: own_torrent_client(pretend, &torrent_folders, torrent_share),
         late_results: Mutex::default(),
         plugins_asked: std::sync::atomic::AtomicUsize::new(0),
@@ -365,6 +367,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_stop_video, |app, ui| { app.stop_video(ui) });
     on!(on_add_torrent_plugin, |app, ui, from| { app.add_torrent_plugin(ui, &from) });
     on!(on_set_torrent_client, |app, ui, which| { app.set_torrent_client(ui, which) });
+    on!(on_open_system_log, |app, ui| { app.open_system_log(ui) });
+    on!(on_open_system_logs, |app, ui| { app.open_system_logs(ui) });
     on!(on_set_torrent_share, |app, ui, share| { app.set_torrent_share(ui, share) });
     on!(on_show_torrent_files, |app, ui| { app.show_torrent_files(ui) });
     on!(on_connect_qbittorrent, |app, ui, address, name, password| {

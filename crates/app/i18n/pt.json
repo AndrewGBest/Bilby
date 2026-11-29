@@ -1594,5 +1594,13 @@
  "Given to others: {}": "Enviado a outros: {}",
  "Less than a minute left": "Menos de um minuto restante",
  "People connected: {}": "Pessoas conectadas: {}",
- "{} leechers": "{} baixando"
+ "{} leechers": "{} baixando",
+ "Bilby will restart when what is being installed has finished.": "O Bilby vai reiniciar quando o que está sendo instalado terminar.",
+ "Earlier logs": "Registros anteriores",
+ "Open the file with everything the updater said": "Abrir o arquivo com tudo o que o atualizador disse",
+ "Open the folder of update logs": "Abrir a pasta de registros de atualização",
+ "Open the full log": "Abrir o registro completo",
+ "Something is still being installed. Close Bilby when it has finished.": "Algo ainda está sendo instalado. Feche o Bilby quando terminar.",
+ "Something is still being installed. Quit Bilby when it has finished.": "Algo ainda está sendo instalado. Saia do Bilby quando terminar.",
+ "Something is still being installed. Restart when it has finished.": "Algo ainda está sendo instalado. Reinicie quando terminar."
 }

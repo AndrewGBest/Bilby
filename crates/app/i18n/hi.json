@@ -1594,5 +1594,13 @@
  "Given to others: {}": "दूसरों को दिया: {}",
  "Less than a minute left": "एक मिनट से कम बाकी",
  "People connected: {}": "जुड़े हुए लोग: {}",
- "{} leechers": "{} डाउनलोड कर रहे हैं"
+ "{} leechers": "{} डाउनलोड कर रहे हैं",
+ "Bilby will restart when what is being installed has finished.": "जो इंस्टॉल हो रहा है उसके पूरा होने पर Bilby फिर से शुरू होगा।",
+ "Earlier logs": "पिछले लॉग",
+ "Open the file with everything the updater said": "वह फ़ाइल खोलें जिसमें अपडेटर की पूरी बात है",
+ "Open the folder of update logs": "अपडेट लॉग का फ़ोल्डर खोलें",
+ "Open the full log": "पूरा लॉग खोलें",
+ "Something is still being installed. Close Bilby when it has finished.": "अभी कुछ इंस्टॉल हो रहा है। पूरा होने पर Bilby बंद करें।",
+ "Something is still being installed. Quit Bilby when it has finished.": "अभी कुछ इंस्टॉल हो रहा है। पूरा होने पर Bilby से बाहर निकलें।",
+ "Something is still being installed. Restart when it has finished.": "अभी कुछ इंस्टॉल हो रहा है। पूरा होने पर रीस्टार्ट करें।"
 }

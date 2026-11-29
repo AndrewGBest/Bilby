@@ -672,6 +672,10 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "ダウンロードの保存先"
 
+msgctxt "SystemBody"
+msgid "Earlier logs"
+msgstr "以前のログ"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{} にインストールするすべての方法"
@@ -1273,6 +1277,18 @@ msgstr "そのページを開く"
 msgctxt "TvShell"
 msgid "Open the Steam app on your phone, scan this code and approve the sign-in there."
 msgstr "スマートフォンで Steam アプリを開き、このコードを読み取ってサインインを承認してください。"
+
+msgctxt "SystemBody"
+msgid "Open the file with everything the updater said"
+msgstr "アップデーターの出力をすべて含むファイルを開く"
+
+msgctxt "SystemBody"
+msgid "Open the folder of update logs"
+msgstr "更新ログのフォルダーを開く"
+
+msgctxt "SystemBody"
+msgid "Open the full log"
+msgstr "完全なログを開く"
 
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"

@@ -672,6 +672,10 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "Загрузки сохраняются в"
 
+msgctxt "SystemBody"
+msgid "Earlier logs"
+msgstr "Прежние журналы"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Все способы установки на {}"
@@ -1277,6 +1281,18 @@ msgstr "Открыть эту страницу"
 msgctxt "TvShell"
 msgid "Open the Steam app on your phone, scan this code and approve the sign-in there."
 msgstr "Откройте приложение Steam на телефоне, отсканируйте этот код и подтвердите вход."
+
+msgctxt "SystemBody"
+msgid "Open the file with everything the updater said"
+msgstr "Открыть файл со всем, что сообщила программа обновления"
+
+msgctxt "SystemBody"
+msgid "Open the folder of update logs"
+msgstr "Открыть папку журналов обновлений"
+
+msgctxt "SystemBody"
+msgid "Open the full log"
+msgstr "Открыть полный журнал"
 
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"

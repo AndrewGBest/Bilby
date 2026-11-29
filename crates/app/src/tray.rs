@@ -52,7 +52,15 @@ pub(crate) fn set_up_tray(ui: &AppWindow, app: &Arc<App>) {
             checking.check_everything(&ui);
         }
     });
-    tray.on_quit(|| {
+    let (leaving, weak) = (app.clone(), ui.as_weak());
+    tray.on_quit(move || {
+        // Not while something is being installed: quitting would cut it off. The
+        // window comes back and says so instead.
+        if let Some(ui) = weak.upgrade().filter(|ui| leaving.working(ui)) {
+            bring_back(&ui, &leaving);
+            leaving.toast(&ui, "Something is still being installed. Quit Bilby when it has finished.", true);
+            return;
+        }
         show_tray(false);
         let _ = slint::quit_event_loop();
     });
@@ -61,10 +69,17 @@ pub(crate) fn set_up_tray(ui: &AppWindow, app: &Arc<App>) {
     ui.global::<Store>().set_tray_available(true);
     // Closing the window hides it either way. With the icon in the tray the store
     // goes on running there; without it, nothing is left and the program ends.
-    let closing = app.clone();
+    let (closing, weak) = (app.clone(), ui.as_weak());
     ui.window().on_close_requested(move || {
         if tray_showing() {
             closing.window_closed_to_tray();
+            return slint::CloseRequestResponse::HideWindow;
+        }
+        // With no icon in the tray, closing ends the program: not while something
+        // is being installed, which that would cut off.
+        if let Some(ui) = weak.upgrade().filter(|ui| closing.working(ui)) {
+            closing.toast(&ui, "Something is still being installed. Close Bilby when it has finished.", true);
+            return slint::CloseRequestResponse::KeepWindowShown;
         }
         slint::CloseRequestResponse::HideWindow
     });

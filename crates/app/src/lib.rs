@@ -298,6 +298,11 @@ pub struct App {
     plugins_asked: std::sync::atomic::AtomicUsize,
     /// How many more matched the search and do not work on this device.
     search_hidden: std::sync::atomic::AtomicUsize,
+    /// A newer Bilby is in place and the person has yet to be asked about
+    /// restarting into it (its version), or has said yes while something was still
+    /// being installed: both wait until nothing is.
+    restart_to_ask: Mutex<Option<String>>,
+    restart_when_idle: std::sync::atomic::AtomicBool,
     /// Bilby's own torrent client, where it has one (not on Android).
     torrents: Option<Arc<dyn bilby_core::torrent::Client>>,
     /// AUR packages waiting to be updated one after another ("Update all").
@@ -464,6 +469,20 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
                     app.search(&ui, query);
                 }
             });
+        });
+    }
+    // Closing the window ends the program, and that must not cut off something
+    // that is being installed: then the window stays, and says why. (Where there
+    // is a tray, set up next, closing only hides the window.)
+    #[cfg(not(target_os = "android"))]
+    if real {
+        let (closing, weak) = (app.clone(), ui.as_weak());
+        ui.window().on_close_requested(move || match weak.upgrade().filter(|ui| closing.working(ui)) {
+            Some(ui) => {
+                closing.toast(&ui, "Something is still being installed. Close Bilby when it has finished.", true);
+                slint::CloseRequestResponse::KeepWindowShown
+            }
+            None => slint::CloseRequestResponse::HideWindow,
         });
     }
     // On a desktop the store stays in the system tray when its window is closed,

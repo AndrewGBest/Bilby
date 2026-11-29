@@ -205,6 +205,8 @@ impl App {
                 if self.unattended.swap(false, Ordering::SeqCst) {
                     self.offer_to_finish(ui);
                 }
+                // A restart into a newer Bilby waited for the round to be over.
+                self.when_idle(ui);
                 return;
             };
             self.update_app(ui, &id);
@@ -452,8 +454,58 @@ impl App {
         self.toast(ui, &format!("Skipping {name} {version}. You'll hear about the next one."), false);
     }
 
-    /// Start the newer copy of the store that was just placed, and leave.
+    /// Is something being installed, updated or waiting its turn? Leaving now would
+    /// cut it off: a system update stopped half way can leave the system broken.
+    pub(crate) fn working(&self, ui: &AppWindow) -> bool {
+        let store = ui.global::<Store>();
+        store.get_system_state() == 4
+            || store.get_install_state() == 1
+            || !store.get_updating_id().is_empty()
+            || self.installing.lock().unwrap().is_some()
+            || !self.update_queue.lock().unwrap().is_empty()
+            || !self.aur_queue.lock().unwrap().is_empty()
+            || self.install_when_loaded.lock().unwrap().is_some()
+    }
+
+    /// Everything that was being installed has finished: what waited for that has
+    /// its turn. A restart into the new Bilby the person already said yes to
+    /// happens now, and one they have yet to be asked about is asked now.
+    pub(crate) fn when_idle(&self, ui: &AppWindow) {
+        if self.working(ui) {
+            return;
+        }
+        if self.restart_when_idle.swap(false, Ordering::SeqCst) {
+            *self.restart_to_ask.lock().unwrap() = None;
+            return self.restart_into_new(ui);
+        }
+        let asked = self.restart_to_ask.lock().unwrap().take();
+        if let Some(version) = asked {
+            // Another question is on screen: this one waits for it.
+            if ui.global::<Store>().get_gate() != 0 {
+                *self.restart_to_ask.lock().unwrap() = Some(version);
+                return;
+            }
+            self.ask(
+                ui,
+                1,
+                "Bilby is updated",
+                &format!("Bilby {version} is installed. Restart Bilby to start using it."),
+                Guarded::RestartBilby,
+            );
+            let store = ui.global::<Store>();
+            store.set_gate_no(l("Later"));
+            store.set_gate_yes(l("Restart Bilby now"));
+        }
+    }
+
+    /// Start the newer copy of the store that was just placed, and leave. Not while
+    /// something is being installed: then it happens when that has finished.
     pub(crate) fn restart_into_new(&self, ui: &AppWindow) {
+        if self.working(ui) {
+            self.restart_when_idle.store(true, Ordering::SeqCst);
+            self.toast(ui, "Bilby will restart when what is being installed has finished.", false);
+            return;
+        }
         let Some(path) = self.self_new.lock().unwrap().clone() else { return };
         // The new copy must start as the store, not be taken for a second one of this.
         let _ = std::fs::remove_file(instance::note(&self.dirs.cache));
@@ -468,17 +520,10 @@ impl App {
         }
     }
 
-    /// A newer Bilby is in place: restart into it now, or later?
+    /// A newer Bilby is in place: restart into it now, or later? Asked once nothing
+    /// else is being installed, so that the answer cannot cut an update off.
     pub(crate) fn ask_restart_bilby(&self, ui: &AppWindow, version: &str) {
-        self.ask(
-            ui,
-            1,
-            "Bilby is updated",
-            &format!("Bilby {version} is installed. Restart Bilby to start using it."),
-            Guarded::RestartBilby,
-        );
-        let store = ui.global::<Store>();
-        store.set_gate_no(l("Later"));
-        store.set_gate_yes(l("Restart Bilby now"));
+        *self.restart_to_ask.lock().unwrap() = Some(version.to_string());
+        self.when_idle(ui);
     }
 }

@@ -301,11 +301,30 @@ export component SystemBody inherits Rectangle {
                 spacing: 8px;
                 HorizontalLayout {
                     alignment: start;
+                    spacing: 8px;
                     Button {
                         text: root.show-log ? @tr("Hide what the updater said") : @tr("Show what the updater said");
                         primary: false;
                         clicked => { root.show-log = !root.show-log; }
                     }
+                    if Store.system-log-file != "" : Button {
+                        text: @tr("Open the full log");
+                        primary: false;
+                        accessible-label: @tr("Open the file with everything the updater said");
+                        clicked => { Store.open-system-log(); }
+                    }
+                    Button {
+                        text: @tr("Earlier logs");
+                        primary: false;
+                        accessible-label: @tr("Open the folder of update logs");
+                        clicked => { Store.open-system-logs(); }
+                    }
+                }
+                if Store.system-log-file != "" : Text {
+                    text: Store.system-log-file;
+                    color: Theme.text-dim;
+                    font-size: 12px;
+                    wrap: word-wrap;
                 }
                 if root.show-log : Rectangle {
                     border-radius: 10px;

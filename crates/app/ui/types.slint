@@ -464,6 +464,10 @@ export global Store {
     in property <string> system-step;
     // What the updater printed the last time it ran.
     in property <string> system-log;
+    // The file all of it is written to, as it comes ("" where there is none).
+    in property <string> system-log-file;
+    callback open-system-log();
+    callback open-system-logs();
 
     // --- settings ---------------------------------------------------------------
     in property <int> theme-mode;

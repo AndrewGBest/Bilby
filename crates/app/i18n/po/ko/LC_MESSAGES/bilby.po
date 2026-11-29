@@ -672,6 +672,10 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "다운로드 위치"
 
+msgctxt "SystemBody"
+msgid "Earlier logs"
+msgstr "이전 로그"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{}에 설치하는 모든 방법"
@@ -1273,6 +1277,18 @@ msgstr "해당 페이지 열기"
 msgctxt "TvShell"
 msgid "Open the Steam app on your phone, scan this code and approve the sign-in there."
 msgstr "휴대폰에서 Steam 앱을 열고 이 코드를 스캔한 다음 앱에서 로그인을 승인하세요."
+
+msgctxt "SystemBody"
+msgid "Open the file with everything the updater said"
+msgstr "업데이트 프로그램의 출력 전체가 담긴 파일 열기"
+
+msgctxt "SystemBody"
+msgid "Open the folder of update logs"
+msgstr "업데이트 로그 폴더 열기"
+
+msgctxt "SystemBody"
+msgid "Open the full log"
+msgstr "전체 로그 열기"
 
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"

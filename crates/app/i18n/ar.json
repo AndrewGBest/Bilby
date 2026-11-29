@@ -1650,5 +1650,13 @@
  "Given to others: {}": "ما أُعطي للآخرين: {}",
  "Less than a minute left": "بقي أقل من دقيقة",
  "People connected: {}": "المتصلون: {}",
- "{} leechers": "{} ينزّلونه"
+ "{} leechers": "{} ينزّلونه",
+ "Bilby will restart when what is being installed has finished.": "سيُعاد تشغيل Bilby عند انتهاء ما يُثبَّت الآن.",
+ "Earlier logs": "السجلات السابقة",
+ "Open the file with everything the updater said": "افتح الملف الذي يحوي كل ما قاله برنامج التحديث",
+ "Open the folder of update logs": "افتح مجلد سجلات التحديث",
+ "Open the full log": "افتح السجل الكامل",
+ "Something is still being installed. Close Bilby when it has finished.": "ما زال هناك ما يُثبَّت. أغلق Bilby عند انتهائه.",
+ "Something is still being installed. Quit Bilby when it has finished.": "ما زال هناك ما يُثبَّت. اخرج من Bilby عند انتهائه.",
+ "Something is still being installed. Restart when it has finished.": "ما زال هناك ما يُثبَّت. أعد التشغيل عند انتهائه."
 }

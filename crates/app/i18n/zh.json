@@ -1580,5 +1580,13 @@
  "Given to others: {}": "已分享给他人：{}",
  "Less than a minute left": "剩余不到一分钟",
  "People connected: {}": "已连接人数：{}",
- "{} leechers": "{} 人下载中"
+ "{} leechers": "{} 人下载中",
+ "Bilby will restart when what is being installed has finished.": "正在安装的内容完成后，Bilby 会重新启动。",
+ "Earlier logs": "以前的日志",
+ "Open the file with everything the updater said": "打开包含更新程序全部输出的文件",
+ "Open the folder of update logs": "打开更新日志文件夹",
+ "Open the full log": "打开完整日志",
+ "Something is still being installed. Close Bilby when it has finished.": "仍有内容正在安装。完成后再关闭 Bilby。",
+ "Something is still being installed. Quit Bilby when it has finished.": "仍有内容正在安装。完成后再退出 Bilby。",
+ "Something is still being installed. Restart when it has finished.": "仍有内容正在安装。完成后再重新启动。"
 }

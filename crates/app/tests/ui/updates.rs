@@ -362,9 +362,15 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
     store.invoke_gate_answer(false);
     assert!(store.get_gate() == 0 && started.lock().unwrap().is_empty());
 
-    // Open now means: restart into the new copy.
+    // While the system is being updated, saying yes does not leave: that would cut
+    // the update off. It restarts when the update has finished.
+    store.set_system_state(4);
     assert!(store.get_can_open());
     store.invoke_launch();
+    assert!(started.lock().unwrap().is_empty(), "nothing is started in the middle of an update");
+    assert_eq!(store.get_toast(), "Bilby will restart when what is being installed has finished.");
+    store.set_system_state(0);
+    store.invoke_update_all();
     let launched = started.lock().unwrap().clone();
     assert_eq!(launched.len(), 1);
     assert!(launched[0].starts_with(&dirs.applications), "{launched:?}");

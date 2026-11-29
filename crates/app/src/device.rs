@@ -192,11 +192,12 @@ impl App {
         let (weak, inline) = (self.ui.clone(), self.inline);
         self.job(
             move |app| {
-                let mut log = Vec::new();
+                let what = "Updating the system"; // (not shown)
+                let mut log = UpdateLog::start(&app.dirs, what, inline, weak.clone());
                 let mut progress = bilby_core::os::Progress::new(waiting);
                 let mut shown = (-1, String::new());
                 let result = bilby_core::os::update_waiting(app.host.as_ref(), &app.system, &pending, &mut |line| {
-                    log.push(line.to_string());
+                    log.line(line);
                     // How far it has got and what it is on, sent to the screen when
                     // either changes.
                     let percent = (progress.line(line) * 100.0) as i32;
@@ -228,9 +229,8 @@ impl App {
                         });
                     }
                 });
-                // Long output is cut from the top: the end is where a failure explains itself.
-                let from = log.len().saturating_sub(300);
-                (result, log[from..].join("\n"), bilby_core::os::check(app.host.as_ref(), &app.system))
+                log.end(&result);
+                (result, log.tail(), bilby_core::os::check(app.host.as_ref(), &app.system))
             },
             |app, ui, (result, log, check)| {
                 let restart = check.restart_needed;
@@ -258,6 +258,8 @@ impl App {
                 // What came from the AUR waited for the system's own updates: both
                 // work through pacman, one at a time.
                 app.update_next_aur(ui);
+                // And a restart into a newer Bilby waited for all of it.
+                app.when_idle(ui);
             },
         );
     }
@@ -274,5 +276,138 @@ impl App {
         let store = ui.global::<Store>();
         store.set_gate_no(l("Restart later"));
         store.set_gate_yes(l("Restart now"));
+    }
+}
+
+/// What a system update prints, kept as it comes: all of it in a file of its own,
+/// for the person to open or send to someone, and the end of it on the system's
+/// page while the update is still going.
+pub(crate) struct UpdateLog {
+    lines: Vec<String>,
+    file: Option<std::fs::File>,
+    path: std::path::PathBuf,
+    shown: std::time::Instant,
+    inline: bool,
+    ui: slint::Weak<AppWindow>,
+}
+
+/// How many of the last lines the page shows. The file has them all.
+const SHOWN_LINES: usize = 300;
+
+impl UpdateLog {
+    /// Begin a log, in a new file named for the moment. Older ones are kept, up to
+    /// ten. Where the file cannot be made, the update goes on without one.
+    pub(crate) fn start(
+        dirs: &bilby_core::install::Dirs,
+        what: &str,
+        inline: bool,
+        ui: slint::Weak<AppWindow>,
+    ) -> UpdateLog {
+        use std::io::Write;
+        let folder = dirs.cache.join("logs");
+        let now = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|since| since.as_secs() as i64)
+            .unwrap_or(0);
+        let day = bilby_core::model::date_from_unix(now);
+        let clock = now.rem_euclid(86_400);
+        let (hours, minutes, seconds) = (clock / 3600, clock % 3600 / 60, clock % 60);
+        let path = folder.join(format!("system-update-{day}-{hours:02}{minutes:02}{seconds:02}.log")); // (not shown)
+        let _ = std::fs::create_dir_all(&folder);
+        let mut kept: Vec<_> = std::fs::read_dir(&folder)
+            .into_iter()
+            .flatten()
+            .flatten()
+            .map(|file| file.path())
+            .filter(|file| file.file_name().is_some_and(|name| name.to_string_lossy().starts_with("system-update-")))
+            .collect();
+        kept.sort();
+        for old in kept.iter().rev().skip(9) {
+            let _ = std::fs::remove_file(old);
+        }
+        let mut file = std::fs::File::create(&path).ok();
+        if let Some(file) = file.as_mut() {
+            let version = env!("CARGO_PKG_VERSION");
+            let time = format!("{hours:02}:{minutes:02}:{seconds:02}"); // (not shown)
+            let head = format!("{what}. {day} {time} UTC. Bilby {version}"); // (not shown)
+            let _ = writeln!(file, "{head}"); // (not shown)
+        }
+        let log = UpdateLog { lines: Vec::new(), file, path, shown: std::time::Instant::now(), inline, ui };
+        log.show(String::from(" "));
+        log
+    }
+
+    /// One more line the updater printed.
+    pub(crate) fn line(&mut self, text: &str) {
+        use std::io::Write;
+        if let Some(file) = self.file.as_mut() {
+            // Written through at once: it is there to read if the update stops badly.
+            let _ = writeln!(file, "{text}");
+            let _ = file.flush();
+        }
+        self.lines.push(text.to_string());
+        // The page follows along, a couple of times a second at most.
+        if self.inline || self.shown.elapsed() >= std::time::Duration::from_millis(400) {
+            self.shown = std::time::Instant::now();
+            self.show(self.tail());
+        }
+    }
+
+    /// How it ended, as the file's last line.
+    pub(crate) fn end(&mut self, result: &bilby_core::Result<()>) {
+        use std::io::Write;
+        if let Some(file) = self.file.as_mut() {
+            let _ = match result {
+                Ok(()) => writeln!(file, "[finished]"),    // (not shown)
+                Err(e) => writeln!(file, "[stopped] {e}"), // (not shown)
+            };
+        }
+    }
+
+    /// The end of it: where a failure explains itself.
+    pub(crate) fn tail(&self) -> String {
+        let from = self.lines.len().saturating_sub(SHOWN_LINES);
+        self.lines[from..].join("\n")
+    }
+
+    fn show(&self, text: String) {
+        let file = if self.file.is_some() { self.path.to_string_lossy().into_owned() } else { String::new() };
+        let set = move |ui: AppWindow| {
+            let store = ui.global::<Store>();
+            store.set_system_log(text.as_str().into());
+            store.set_system_log_file(file.as_str().into());
+        };
+        if self.inline {
+            if let Some(ui) = self.ui.upgrade() {
+                set(ui);
+            }
+        } else {
+            let weak = self.ui.clone();
+            let _ = slint::invoke_from_event_loop(move || {
+                if let Some(ui) = weak.upgrade() {
+                    set(ui);
+                }
+            });
+        }
+    }
+}
+
+impl App {
+    /// Open the file with everything the last system update printed.
+    pub fn open_system_log(&self, ui: &AppWindow) {
+        let file = ui.global::<Store>().get_system_log_file().to_string();
+        if let Err(e) = (self.opener)(std::path::Path::new(&file)) {
+            self.toast(ui, &e.to_string(), true);
+        }
+    }
+
+    /// Open the folder the logs of system updates are kept in.
+    pub fn open_system_logs(&self, ui: &AppWindow) {
+        let folder = self.dirs.cache.join("logs");
+        let opened =
+            std::fs::create_dir_all(&folder).map_err(bilby_core::Error::from).and_then(|_| (self.opener)(&folder));
+        if let Err(e) = opened {
+            self.toast(ui, &e.to_string(), true);
+        }
     }
 }

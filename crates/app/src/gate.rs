@@ -104,6 +104,12 @@ impl App {
         if matches!(*self.pending.lock().unwrap(), Some(Guarded::Restart)) {
             *self.pending.lock().unwrap() = None;
             self.close_gate(ui);
+            // Not in the middle of an update: the device going off then can leave
+            // the system half changed.
+            if yes && self.working(ui) {
+                self.toast(ui, "Something is still being installed. Restart when it has finished.", true);
+                return;
+            }
             match yes.then(|| (self.restart)()) {
                 Some(Ok(())) => self.toast(ui, "Restarting…", false),
                 Some(Err(e)) => {

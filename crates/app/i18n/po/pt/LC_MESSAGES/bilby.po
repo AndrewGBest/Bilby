@@ -672,6 +672,10 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "Os downloads vão para"
 
+msgctxt "SystemBody"
+msgid "Earlier logs"
+msgstr "Registros anteriores"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Todas as formas de instalar em {}"
@@ -1275,6 +1279,18 @@ msgstr "Abrir essa página"
 msgctxt "TvShell"
 msgid "Open the Steam app on your phone, scan this code and approve the sign-in there."
 msgstr "Abra o app Steam no celular, escaneie este código e aprove o login por lá."
+
+msgctxt "SystemBody"
+msgid "Open the file with everything the updater said"
+msgstr "Abrir o arquivo com tudo o que o atualizador disse"
+
+msgctxt "SystemBody"
+msgid "Open the folder of update logs"
+msgstr "Abrir a pasta de registros de atualização"
+
+msgctxt "SystemBody"
+msgid "Open the full log"
+msgstr "Abrir o registro completo"
 
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"

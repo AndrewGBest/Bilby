@@ -672,6 +672,10 @@ msgctxt "SettingsBody"
 msgid "Downloads go to"
 msgstr "تُحفظ التنزيلات في"
 
+msgctxt "SystemBody"
+msgid "Earlier logs"
+msgstr "السجلات السابقة"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "كل طرق التثبيت على {}"
@@ -1283,6 +1287,18 @@ msgstr "فتح تلك الصفحة"
 msgctxt "TvShell"
 msgid "Open the Steam app on your phone, scan this code and approve the sign-in there."
 msgstr "افتح تطبيق Steam على هاتفك، وامسح هذا الرمز ووافق على تسجيل الدخول هناك."
+
+msgctxt "SystemBody"
+msgid "Open the file with everything the updater said"
+msgstr "افتح الملف الذي يحوي كل ما قاله برنامج التحديث"
+
+msgctxt "SystemBody"
+msgid "Open the folder of update logs"
+msgstr "افتح مجلد سجلات التحديث"
+
+msgctxt "SystemBody"
+msgid "Open the full log"
+msgstr "افتح السجل الكامل"
 
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"

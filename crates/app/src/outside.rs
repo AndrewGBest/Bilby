@@ -98,13 +98,14 @@ impl App {
         store.set_system_step(name.as_str().into());
         self.toast(ui, &format!("Updating {name}…"), false);
         let id = id.to_string();
+        let (weak, inline) = (self.ui.clone(), self.inline);
         self.job(
             move |app| {
-                let mut log = Vec::new();
-                let result = os::update_one(app.host.as_ref(), &pending, &mut |line| log.push(line.to_string()));
-                // Long output is cut from the top: the end is where a failure explains itself.
-                let from = log.len().saturating_sub(300);
-                (result, log[from..].join("\n"), os::check(app.host.as_ref(), &app.system))
+                let what = format!("Updating {}", pending.name); // (not shown)
+                let mut log = crate::device::UpdateLog::start(&app.dirs, &what, inline, weak.clone());
+                let result = os::update_one(app.host.as_ref(), &pending, &mut |line| log.line(line));
+                log.end(&result);
+                (result, log.tail(), os::check(app.host.as_ref(), &app.system))
             },
             move |app, ui, (result, log, check)| {
                 *app.system_check.lock().unwrap() = Some(check);
@@ -122,6 +123,7 @@ impl App {
                     Err(e) => app.toast(ui, &format!("{name} was not updated. {e}"), true),
                 }
                 app.offer_to_finish(ui);
+                app.when_idle(ui);
             },
         );
     }

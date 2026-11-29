@@ -29,6 +29,16 @@ fn the_system_s_updates_are_in_the_library_and_on_their_own_page() {
     assert_eq!(s.store().get_toast(), "The system is up to date.");
     assert!(s.store().get_system_log().contains("Updating through pacman"));
     assert!(!s.has("Update now"), "nothing left to press");
+    // All of what the updater said is in a file of its own, which a button opens.
+    let file = std::path::PathBuf::from(s.store().get_system_log_file().to_string());
+    assert!(file.starts_with(s.dirs.cache.join("logs")), "{file:?}");
+    let written = std::fs::read_to_string(&file).unwrap();
+    assert!(written.starts_with("Updating the system. ") && written.contains("Updating through pacman"), "{written}");
+    assert!(written.trim_end().ends_with("[finished]"), "{written}");
+    s.click("Open the file with everything the updater said");
+    assert_eq!(s.opened.lock().unwrap().last(), Some(&file));
+    s.click("Open the folder of update logs");
+    assert_eq!(s.opened.lock().unwrap().last(), Some(&s.dirs.cache.join("logs")));
     s.store().set_page(2);
     assert!(!s.has("Update system") && s.has("Up to date"));
 }
