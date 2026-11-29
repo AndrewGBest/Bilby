@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- Where a search found an app at several sources, the page of the one shown first
+  says why it was that one: it matched best, it installs the app where another
+  would hand you a file, or Bilby's own list names it for your system.
 - Your list of apps moves between devices. Settings, under "Storage and about",
   saves your apps and favourites to a file and brings such a file in on another
   device, of any system: what exists for that device becomes a favourite there,

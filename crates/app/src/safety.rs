@@ -167,7 +167,14 @@ impl App {
                 (!differs.is_empty()).then(|| format!("{}: {}", source.label, differs.join(", ")))
             })
             .collect();
-        store.set_source_notes(notes.join("   ·   ").into());
+        // And, on the source the search showed first, why it was that one.
+        let why = self.lead_why.lock().unwrap().get(store.get_app().id.as_str()).cloned();
+        let why = why.filter(|_| store.get_app_sources().iter().any(|source| !source.on));
+        let mut said: Vec<String> = why.iter().map(|why| crate::i18n::tr(why)).collect();
+        if !notes.is_empty() {
+            said.push(notes.join("   ·   "));
+        }
+        store.set_source_notes(said.join("\n").into());
     }
 
     /// Before the first install from a source where nobody checks what is published:

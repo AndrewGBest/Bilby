@@ -16,7 +16,35 @@ use crate::model::{AppSummary, SourceKind};
 pub struct Group {
     pub lead: AppSummary,
     pub others: Vec<AppSummary>,
+    /// Why `lead` is the one shown, kept as the choice is made so that the page
+    /// can say it and not guess at it afterwards.
+    pub why: Why,
 }
+
+/// Why one source of an app is shown ahead of its others.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Why {
+    /// It stood highest in the search's ranking.
+    #[default]
+    Ranked,
+    /// It stood lower, but installs the app, where the one above it would have
+    /// left the person a file to unpack and set up.
+    Easier,
+}
+
+impl Why {
+    /// The reason in a sentence, for the page of the app.
+    pub fn sentence(self) -> &'static str {
+        match self {
+            Why::Ranked => "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.",
+            Why::Easier => "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.",
+        }
+    }
+}
+
+/// What is said instead where the store's own list of well-known apps names this
+/// source as the one for a system like this.
+pub const RECOMMENDED: &str = "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.";
 
 impl Group {
     /// Every entry, the one shown first.
@@ -90,7 +118,7 @@ pub fn group(apps: Vec<AppSummary>) -> Vec<Group> {
             groups.iter_mut().find(|g| g.members().all(|m| m.id.source != app.id.source) && same_app(&g.lead, &app));
         match home {
             Some(group) => group.others.push(app),
-            None => groups.push(Group { lead: app, others: Vec::new() }),
+            None => groups.push(Group { lead: app, others: Vec::new(), why: Why::Ranked }),
         }
     }
     // An entry that only hands over a file to unpack and set up by hand does not lead
@@ -100,6 +128,7 @@ pub fn group(apps: Vec<AppSummary>) -> Vec<Group> {
         if by_hand(&group.lead) {
             if let Some(easier) = group.others.iter().position(|other| !by_hand(other) && runs_here(other)) {
                 std::mem::swap(&mut group.lead, &mut group.others[easier]);
+                group.why = Why::Easier;
             }
         }
     }
@@ -168,11 +197,14 @@ mod tests {
         assert_eq!(groups.len(), 1);
         assert_eq!(groups[0].lead.id.to_string(), "flathub:org.jellyfin.JellyfinDesktop");
         assert_eq!(groups[0].others[0].id.to_string(), "github:jellyfin/jellyfin-desktop");
+        assert_eq!(groups[0].why, Why::Easier, "and why it leads is kept");
         // Not for one that does not run here, and not when the first entry installs itself.
         let elsewhere = labelled("flathub:org.jellyfin.JellyfinDesktop", "Jellyfin Desktop", crate::catalog::NOT_HERE);
         assert_eq!(group(vec![zip, elsewhere])[0].lead.id.to_string(), "github:jellyfin/jellyfin-desktop");
         let appimage = labelled("github:jellyfin/jellyfin-desktop", "jellyfin-desktop", "AppImage · x86_64");
-        assert_eq!(group(vec![appimage, flatpak])[0].lead.id.to_string(), "github:jellyfin/jellyfin-desktop");
+        let ranked = group(vec![appimage, flatpak]);
+        assert_eq!(ranked[0].lead.id.to_string(), "github:jellyfin/jellyfin-desktop");
+        assert_eq!(ranked[0].why, Why::Ranked);
     }
 
     #[test]

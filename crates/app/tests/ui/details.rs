@@ -600,7 +600,13 @@ fn another_source_of_an_app_says_what_would_be_different() {
     s.app.open(&s.ui, &lead.id);
     let notes = s.store().get_source_notes().to_string();
     let other = s.store().get_app_sources().iter().find(|source| !source.on).unwrap();
-    assert!(notes.starts_with(&format!("{}: ", other.label)), "{notes}");
+    // Why this one is shown first, as it was decided; then how the other differs.
+    let (why, differs) = notes.split_once('\n').expect("two lines");
+    assert!(why.starts_with("This source is shown first because it matched your search best"), "{why}");
+    assert!(differs.starts_with(&format!("{}: ", other.label)), "{notes}");
+    // On the other source's page nothing is claimed about first place.
+    s.app.open(&s.ui, &other.id);
+    assert!(!s.store().get_source_notes().contains("shown first"), "{}", s.store().get_source_notes());
     // An app with one source has nothing to set it against.
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_source_notes(), "");

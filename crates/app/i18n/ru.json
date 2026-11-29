@@ -1800,5 +1800,8 @@
  "There is no list to bring in. Put the saved file at {}": "Нет списка для загрузки. Положите сохранённый файл сюда: {}",
  "Your list of apps": "Ваш список приложений",
  "Your list of apps was saved to {}": "Ваш список приложений сохранён в {}",
- "{} from your list are now in your favourites. Open each to install it here.": "{} из вашего списка теперь в избранном. Откройте каждое, чтобы установить его здесь."
+ "{} from your list are now in your favourites. Open each to install it here.": "{} из вашего списка теперь в избранном. Откройте каждое, чтобы установить его здесь.",
+ "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "Этот источник показан первым, потому что лучше всего подошёл под ваш запрос: по близости названия и по числу тех, кто пользуется им там. Это порядок, а не оценка остальных.",
+ "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "Этот источник показан первым, потому что устанавливает приложение за вас. Другой оказался в поиске выше, но оставил бы вам файл, который нужно распаковать и настроить самостоятельно.",
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Этот источник показан первым, потому что именно его называет для такой системы собственный список известных приложений Bilby."
 }

@@ -346,6 +346,9 @@ pub struct App {
     /// For each app the last search found at several sources: every source's entry
     /// for it, as (app id, what to call the source).
     alternates: Mutex<HashMap<String, Vec<(String, String)>>>,
+    /// Why the entry the search showed for such an app is the one it showed, by
+    /// that entry's id: the reason kept as the choice was made.
+    lead_why: Mutex<HashMap<String, String>>,
     /// The version each of those entries had when the search found it, by app id.
     alternate_versions: Mutex<HashMap<String, String>>,
 }

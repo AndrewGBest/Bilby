@@ -1786,5 +1786,8 @@
  "There is no list to bring in. Put the saved file at {}": "लाने के लिए कोई सूची नहीं है। सहेजी गई फ़ाइल यहाँ रखें: {}",
  "Your list of apps": "आपकी ऐप्स की सूची",
  "Your list of apps was saved to {}": "आपकी ऐप्स की सूची {} में सहेजी गई",
- "{} from your list are now in your favourites. Open each to install it here.": "आपकी सूची के {} अब आपके पसंदीदा में हैं। यहाँ इंस्टॉल करने के लिए हर एक को खोलें।"
+ "{} from your list are now in your favourites. Open each to install it here.": "आपकी सूची के {} अब आपके पसंदीदा में हैं। यहाँ इंस्टॉल करने के लिए हर एक को खोलें।",
+ "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "यह स्रोत पहले इसलिए दिखाया गया है क्योंकि यह आपकी खोज से सबसे अच्छा मेल खाता है: इसका नाम कितना मिलता है और वहाँ कितने लोग इसे इस्तेमाल करते हैं। यह एक क्रम है, बाक़ी स्रोतों पर कोई फ़ैसला नहीं।",
+ "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "यह स्रोत पहले इसलिए दिखाया गया है क्योंकि यह ऐप को आपके लिए इंस्टॉल कर देता है। खोज में एक और स्रोत ऊपर था, पर वह आपको एक फ़ाइल थमा देता जिसे खुद खोलना और सेट करना पड़ता।",
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "यह स्रोत पहले इसलिए दिखाया गया है क्योंकि Bilby की जानी-मानी ऐप्स की अपनी सूची ऐसे सिस्टम के लिए इसी का नाम देती है।"
 }

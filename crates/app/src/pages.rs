@@ -174,6 +174,22 @@ impl App {
             }
         }
         *self.alternates.lock().unwrap() = alternates;
+        // Why each such app's first source is its first: the store's own list
+        // names it for this system, or what the grouping itself found.
+        let device = self.platform.read().unwrap().clone();
+        // (Not in the demo, whose apps are made up, nor with that list switched off.)
+        let recommends = !store.get_demo() && !state.settings.hide_essentials;
+        *self.lead_why.lock().unwrap() = groups
+            .iter()
+            .filter(|g| !g.others.is_empty())
+            .map(|g| {
+                let named = recommends
+                    && g.why == bilby_core::merge::Why::Ranked
+                    && bilby_core::essentials::is_essential(&g.lead.id, &device);
+                let why = if named { bilby_core::merge::RECOMMENDED } else { g.why.sentence() };
+                (g.lead.id.to_string(), why.to_string())
+            })
+            .collect();
         *self.alternate_versions.lock().unwrap() = groups
             .iter()
             .filter(|g| !g.others.is_empty())

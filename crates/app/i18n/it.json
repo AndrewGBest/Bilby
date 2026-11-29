@@ -1786,5 +1786,8 @@
  "There is no list to bring in. Put the saved file at {}": "Non c’è nessun elenco da importare. Metti il file salvato in {}",
  "Your list of apps": "Il tuo elenco di app",
  "Your list of apps was saved to {}": "Il tuo elenco di app è stato salvato in {}",
- "{} from your list are now in your favourites. Open each to install it here.": "{} del tuo elenco sono ora nei preferiti. Apri ciascuna per installarla qui."
+ "{} from your list are now in your favourites. Open each to install it here.": "{} del tuo elenco sono ora nei preferiti. Apri ciascuna per installarla qui.",
+ "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "Questa fonte è mostrata per prima perché corrisponde meglio alla tua ricerca: quanto è vicino il nome e quante persone la usano lì. È un ordine, non un giudizio sulle altre.",
+ "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "Questa fonte è mostrata per prima perché installa l’app per te. Un’altra era più in alto nella ricerca, ma ti avrebbe lasciato un file da estrarre e configurare da solo.",
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Questa fonte è mostrata per prima perché è quella che l’elenco di app note di Bilby indica per un sistema come questo."
 }

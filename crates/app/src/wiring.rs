@@ -175,6 +175,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         result_filter: Mutex::new(None),
         alternates: Mutex::new(HashMap::new()),
         alternate_versions: Mutex::new(HashMap::new()),
+        lead_why: Mutex::new(HashMap::new()),
         signin: options.signin.clone().unwrap_or_else(|| Arc::new(signin_window)),
         // The demo is a made-up device with everything in place, unless told otherwise.
         fuse: std::sync::RwLock::new(options.fuse.unwrap_or_else(|| match options.demo {

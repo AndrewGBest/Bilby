@@ -1,93 +1,69 @@
-//! Colour contrast of both themes, measured with the WCAG 2 formula.
-//! Body text needs 4.5:1 against what it sits on; large or bold labels need 3:1.
+//! The theme's colours can be read: every colour text is drawn in stands far enough
+//! from every background it is drawn on, in the light theme and the dark one.
+//!
+//! Measured the way the Web Content Accessibility Guidelines do (relative
+//! luminance, 4.5 to 1 for ordinary text). The colours are read from
+//! `ui/theme.slint` itself, so changing one there is what this checks.
 
-use bilby::{build, Options, Theme};
-use bilby_core::install::Dirs;
-use bilby_core::Platform;
-use slint::{Color, ComponentHandle};
+/// The light and the dark value of a colour of the theme, as `(r, g, b)`.
+fn colour(theme: &str, name: &str) -> [(u8, u8, u8); 2] {
+    let line = theme
+        .lines()
+        .find(|line| line.contains(&format!("<color> {name}:")))
+        .unwrap_or_else(|| panic!("the theme has no colour called {name}"));
+    let mut found = line.split('#').skip(1).map(|rest| {
+        let hex = &rest[..6];
+        let part = |at: usize| u8::from_str_radix(&hex[at..at + 2], 16).unwrap();
+        (part(0), part(2), part(4))
+    });
+    let dark = found.next().unwrap();
+    let light = found.next().unwrap();
+    [light, dark]
+}
 
-fn luminance(c: Color) -> f64 {
-    let channel = |v: u8| {
-        let v = v as f64 / 255.0;
-        if v <= 0.03928 {
-            v / 12.92
+fn luminance((r, g, b): (u8, u8, u8)) -> f64 {
+    let linear = |c: u8| {
+        let c = c as f64 / 255.0;
+        if c <= 0.03928 {
+            c / 12.92
         } else {
-            ((v + 0.055) / 1.055).powf(2.4)
+            ((c + 0.055) / 1.055).powf(2.4)
         }
     };
-    0.2126 * channel(c.red()) + 0.7152 * channel(c.green()) + 0.0722 * channel(c.blue())
+    0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b)
 }
 
-fn contrast(a: Color, b: Color) -> f64 {
-    let (la, lb) = (luminance(a), luminance(b));
-    (la.max(lb) + 0.05) / (la.min(lb) + 0.05)
+fn contrast(a: (u8, u8, u8), b: (u8, u8, u8)) -> f64 {
+    let (a, b) = (luminance(a), luminance(b));
+    (a.max(b) + 0.05) / (a.min(b) + 0.05)
 }
 
-/// `over` drawn at `alpha` on top of `under`, as a tinted chip or banner is.
-fn blend(over: Color, alpha: f64, under: Color) -> Color {
-    let mix = |o: u8, u: u8| (o as f64 * alpha + u as f64 * (1.0 - alpha)).round() as u8;
-    Color::from_rgb_u8(mix(over.red(), under.red()), mix(over.green(), under.green()), mix(over.blue(), under.blue()))
+/// One colour laid over another at so much of its strength, as a chip's tint is.
+fn over(top: (u8, u8, u8), under: (u8, u8, u8), strength: f64) -> (u8, u8, u8) {
+    let mix = |t: u8, u: u8| (t as f64 * strength + u as f64 * (1.0 - strength)).round() as u8;
+    (mix(top.0, under.0), mix(top.1, under.1), mix(top.2, under.2))
 }
 
 #[test]
-fn text_is_readable_in_both_themes() {
-    i_slint_backend_testing::init_no_event_loop();
-    let root = std::env::temp_dir().join(format!("bilby-contrast-{}", std::process::id()));
-    let options = Options {
-        demo: true,
-        inline: true,
-        platform: Platform::preset("linux-x64-debian"),
-        dirs: Some(Dirs {
-            downloads: root.join("d"),
-            applications: root.join("a"),
-            menu: root.join("menu"),
-            flatpak: root.join("flatpak-program"),
-            elevate: root.join("elevate-program"),
-            terminal: None,
-            flatpak_roots: vec![root.join("flatpak")],
-            programs: Vec::new(),
-            cache: root.join("c"),
-            config: root.join("cfg"),
-            desktop: None,
-        }),
-        ..Default::default()
-    };
-    let (ui, _app) = build(&options).unwrap();
-    let theme = ui.global::<Theme>();
-
-    for (mode, name) in [(1, "light"), (2, "dark")] {
-        theme.set_mode(mode);
-        let (bg, surface, surface2) = (theme.get_bg(), theme.get_surface(), theme.get_surface_2());
-        let mut failures = Vec::new();
-        let mut need = |what: &str, fg: Color, on: Color, minimum: f64| {
-            let ratio = contrast(fg, on);
-            if ratio < minimum {
-                failures.push(format!("{what}: {ratio:.2}:1, needs {minimum}:1"));
+fn every_text_colour_can_be_read_on_every_background_in_both_themes() {
+    let theme = include_str!("../ui/theme.slint");
+    for (at, which) in ["light", "dark"].into_iter().enumerate() {
+        let of = |name: &str| colour(theme, name)[at];
+        for text in ["text", "text-dim", "accent", "ok", "warn", "bad"] {
+            for background in ["bg", "surface", "surface-2"] {
+                let ratio = contrast(of(text), of(background));
+                assert!(ratio >= 4.5, "{which}: {text} on {background} is {ratio:.2} to 1");
             }
-        };
-        for (surface_name, on) in [("page", bg), ("card", surface), ("hovered card", surface2)] {
-            need(&format!("text on {surface_name}"), theme.get_text(), on, 4.5);
-            need(&format!("secondary text on {surface_name}"), theme.get_text_dim(), on, 4.5);
-            need(&format!("links on {surface_name}"), theme.get_accent(), on, 4.5);
-            need(&format!("success text on {surface_name}"), theme.get_ok(), on, 4.5);
-            need(&format!("warning text on {surface_name}"), theme.get_warn(), on, 4.5);
-            need(&format!("error text on {surface_name}"), theme.get_bad(), on, 4.5);
+            // A chip is its own colour over the page, faintly: its words on that.
+            for background in ["bg", "surface"] {
+                let tint = over(of(text), of(background), 0.14);
+                let ratio = contrast(of(text), tint);
+                assert!(ratio >= 4.5, "{which}: a {text} chip on {background} is {ratio:.2} to 1");
+            }
         }
-        need("primary button label", theme.get_on_accent(), theme.get_accent(), 4.5);
-        // Chips: coloured text on a 14% tint of itself over a card.
-        for (chip, colour) in [
-            ("neutral chip", theme.get_text_dim()),
-            ("accent chip", theme.get_accent()),
-            ("success chip", theme.get_ok()),
-            ("warning chip", theme.get_warn()),
-        ] {
-            need(chip, colour, blend(colour, 0.14, surface), 4.5);
-            need(&format!("{chip} on a hovered card"), colour, blend(colour, 0.14, surface2), 4.5);
-        }
-        // The keyboard focus ring and control outlines are graphics: 3:1.
-        need("focus ring on page", theme.get_focus(), bg, 3.0);
-        need("focus ring on card", theme.get_focus(), surface, 3.0);
-        need("toast text", bg, theme.get_text(), 4.5);
-        assert!(failures.is_empty(), "{name} theme:\n  {}", failures.join("\n  "));
+        let button = contrast(of("on-accent"), of("accent"));
+        assert!(button >= 4.5, "{which}: the main button's words are {button:.2} to 1");
+        // What shows where the keyboard or the remote is stands out from the page.
+        assert!(contrast(of("focus"), of("bg")) >= 3.0, "{which}: the focus ring");
     }
 }

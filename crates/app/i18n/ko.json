@@ -1772,5 +1772,8 @@
  "There is no list to bring in. Put the saved file at {}": "가져올 목록이 없습니다. 저장한 파일을 다음 위치에 두세요: {}",
  "Your list of apps": "내 앱 목록",
  "Your list of apps was saved to {}": "앱 목록을 {}에 저장했습니다",
- "{} from your list are now in your favourites. Open each to install it here.": "목록의 {}이(가) 즐겨찾기에 추가되었습니다. 각각 열어 여기에 설치하세요."
+ "{} from your list are now in your favourites. Open each to install it here.": "목록의 {}이(가) 즐겨찾기에 추가되었습니다. 각각 열어 여기에 설치하세요.",
+ "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "이 출처가 먼저 표시되는 것은 검색어와 가장 잘 맞았기 때문입니다. 이름이 얼마나 가까운지, 그곳에서 얼마나 많이 쓰이는지를 본 것입니다. 순서일 뿐, 다른 출처에 대한 평가가 아닙니다.",
+ "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "이 출처가 먼저 표시되는 것은 앱을 대신 설치해 주기 때문입니다. 검색에서는 다른 출처가 더 위였지만, 직접 풀고 설정해야 하는 파일만 남겼을 것입니다.",
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "이 출처가 먼저 표시되는 것은 Bilby의 잘 알려진 앱 목록이 이런 시스템용으로 지정한 출처이기 때문입니다."
 }

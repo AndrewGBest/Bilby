@@ -1772,5 +1772,8 @@
  "There is no list to bring in. Put the saved file at {}": "取り込めるリストがありません。保存したファイルを次の場所に置いてください：{}",
  "Your list of apps": "アプリのリスト",
  "Your list of apps was saved to {}": "アプリのリストを {} に保存しました",
- "{} from your list are now in your favourites. Open each to install it here.": "リストの {} がお気に入りに入りました。それぞれ開くと、ここにインストールできます。"
+ "{} from your list are now in your favourites. Open each to install it here.": "リストの {} がお気に入りに入りました。それぞれ開くと、ここにインストールできます。",
+ "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "この入手元が最初に表示されるのは、検索に最もよく一致したためです。名前の近さと、そこで使っている人の多さによります。これは順番であり、ほかの入手元への評価ではありません。",
+ "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "この入手元が最初に表示されるのは、アプリを代わりにインストールしてくれるためです。検索では別の入手元が上位でしたが、そちらは自分で展開して設定するファイルが残るだけでした。",
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "この入手元が最初に表示されるのは、Bilby の有名アプリの一覧が、このようなシステム向けに指定しているためです。"
 }
