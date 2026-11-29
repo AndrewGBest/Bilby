@@ -27,6 +27,12 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     let mut platform = options.platform.clone().unwrap_or_else(Platform::detect);
     let detected = platform.form_factor;
     let mut dirs = options.dirs.clone().unwrap_or_else(Dirs::for_current_user);
+    // The made-up catalog and a preview of another device never look at what is
+    // really on this computer: not at its Flatpaks either, which would otherwise
+    // turn up in a made-up library, even a phone's. (A test brings folders of its own.)
+    if (options.demo || options.platform.is_some()) && options.dirs.is_none() {
+        dirs.flatpak_roots = vec![dirs.cache.join("no-flatpaks")]; // (not shown)
+    }
     // On a real Linux device, what needs the system's password goes through a
     // stand-in that asks for it on screen when the TV layout is showing (see
     // `askpass`), since nobody can type in the system's own prompt with a remote.

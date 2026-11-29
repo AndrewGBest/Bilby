@@ -6,6 +6,8 @@ any release may change how something works.
 
 ## Unreleased
 
+- The demo and a preview of another device (`--demo`, `--as`) no longer list the
+  Flatpaks that are really installed on the computer.
 - Settings, under "Storage and about", says what Bilby's own things take on the
   device: its downloads, the apps it placed, Windows apps and its cache, with
   the largest apps named. It also finds installers still lying in the downloads
