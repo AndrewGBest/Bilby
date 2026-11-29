@@ -72,6 +72,7 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         S::GitHub | S::GitLab | S::Codeberg => (Risk, unreviewed.as_str()),
         S::Aur => (Risk, "The AUR has no review process. Other users can report bad packages."),
         S::Own => (Risk, "This list has no review process. Whoever runs it decides what is on it."),
+        S::Torrent => (Risk, "Nobody reviews a torrent. Anyone can make one and name it anything."),
     };
     let builds = match kind {
         S::Pacman | S::Apt | S::Dnf | S::Zypper => (Good, from_source.as_str()),
@@ -80,6 +81,7 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         S::Aur => (Note, "Your computer builds it, using a script written by a volunteer."),
         S::Web => (Note, "Nothing is installed. The website runs in a browser."),
         S::Own => (Note, "The list's owner decides where the files come from."),
+        S::Torrent => (Risk, "Whoever made the torrent put the files in it. That may not be the developer."),
         S::GitHub | S::GitLab | S::Codeberg => (Note, unbuilt.as_str()),
         _ => (Note, "The developer builds it."),
     };
@@ -91,6 +93,10 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
             (Note, "Bilby verifies the download when the developer publishes a checksum.")
         }
         S::Aur => (Note, "Downloads are checked only when the build script includes checksums."),
+        S::Torrent => (
+            Note,
+            "Every piece is checked against the torrent. That does not prove the files are what their names say.",
+        ),
         S::Web => (Note, "Nothing is downloaded."),
     };
     let reach = match kind {
@@ -108,7 +114,7 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         }
         S::Homebrew | S::Steam | S::Gog => (Note, LOOSE),
         S::Winget => (Note, "Not sandboxed. Many installers ask for administrator rights."),
-        S::GitHub | S::GitLab | S::Codeberg | S::Own | S::Recipe => (Risk, LOOSE),
+        S::GitHub | S::GitLab | S::Codeberg | S::Own | S::Recipe | S::Torrent => (Risk, LOOSE),
         S::Aur => (Risk, "Not sandboxed. The build script can change the whole system while it installs."),
     };
     let updates = match kind {
@@ -116,6 +122,7 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         S::Steam | S::MacAppStore | S::MicrosoftStore | S::GooglePlay => (Good, store_updates.as_str()),
         S::Web => (Good, "Always current. A website needs no updates."),
         S::Gog => (Note, "You update it yourself, from GOG."),
+        S::Torrent => (Note, "Bilby cannot update it. A newer version is another torrent."),
         // snapd refreshes what it installed, several times a day, and asks nobody.
         S::Snap => (Good, "Updates by itself in the background. You do not need to do anything."),
         _ => (Good, "Bilby updates it, based on your settings."),
@@ -256,18 +263,24 @@ pub fn before_first_install(kind: SourceKind) -> Option<(String, String)> {
             "{} has no review process. The file comes straight from the developer and runs without a sandbox, so it can do whatever you can. Install only what you trust.",
             kind.label()
         ),
+        SourceKind::Torrent => "Nobody reviews a torrent, and anyone can make one and name it anything. The download is checked against the torrent, which does not prove the files are what their names say. Programs from torrents are a common way for malware to spread. Open only what you trust.".to_string(),
         SourceKind::Own => "This app is on a list you added yourself. Nobody but the list's keeper vouches for it, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.".to_string(),
         SourceKind::Recipe => "Bilby fetches this app from its maker's website by following a shared recipe. Nobody checks the app itself, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.".to_string(),
         _ => return None,
     };
-    Some((format!("Your first install from {}", kind.label()), text))
+    let title = match kind {
+        SourceKind::Torrent => "Your first torrent".to_string(),
+        _ => format!("Your first install from {}", kind.label()),
+    };
+    Some((title, text))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    const ALL: [SourceKind; 21] = [
+    const ALL: [SourceKind; 22] = [
+        SourceKind::Torrent,
         SourceKind::GitHub,
         SourceKind::Flathub,
         SourceKind::Codeberg,

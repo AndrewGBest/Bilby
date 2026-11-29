@@ -42,6 +42,8 @@ pub enum Format {
     StoreApp,
     /// An app in the Flathub repository, installed by Flatpak itself.
     FlathubApp,
+    /// A torrent, downloaded by a torrent client.
+    Torrent,
 }
 
 impl Format {
@@ -70,6 +72,7 @@ impl Format {
             Format::WingetPackage => "winget package",
             Format::StoreApp => "Installed by its store",
             Format::FlathubApp => "Flatpak",
+            Format::Torrent => "Torrent",
         }
     }
 
@@ -91,7 +94,7 @@ impl Format {
             | Format::FlathubApp => Os::Linux,
             Format::Dmg | Format::MacPkg => Os::MacOs,
             Format::Ipa => Os::Ios,
-            Format::Archive | Format::Binary | Format::StoreApp => return None,
+            Format::Archive | Format::Binary | Format::StoreApp | Format::Torrent => return None,
         })
     }
 }

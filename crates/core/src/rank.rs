@@ -192,6 +192,7 @@ fn liked(app: &AppSummary) -> f32 {
         | SourceKind::Winget
         | SourceKind::Snap
         | SourceKind::FDroid
+        | SourceKind::Torrent
         | SourceKind::Own
         | SourceKind::Recipe => return UNKNOWN_POPULARITY,
     };

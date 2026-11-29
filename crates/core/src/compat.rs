@@ -37,6 +37,11 @@ pub const VIA_PROTON: &str =
     "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.";
 
 pub fn evaluate(info: &AssetInfo, p: &Platform) -> Verdict {
+    // A torrent can be downloaded on any system. Whether what is in it runs here is
+    // not something its link says.
+    if info.format == Format::Torrent {
+        return Verdict { level: Level::Compatible, note: None, score: 1 };
+    }
     // 0. A Windows installer on a Linux where the store can set Windows programs up
     //    (see `winrun`): usable, said plainly, and below anything made for Linux.
     if p.runs_windows() && info.os == TargetOs::Known(Os::Windows) && info.format == Format::Exe {

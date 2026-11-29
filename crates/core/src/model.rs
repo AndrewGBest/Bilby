@@ -47,6 +47,8 @@ pub enum SourceKind {
     Own,
     /// Apps fetched from their makers' websites, by following a shared recipe.
     Recipe,
+    /// Torrents the person brought: a pasted magnet link, an opened `.torrent` file.
+    Torrent,
 }
 
 impl SourceKind {
@@ -77,6 +79,7 @@ impl SourceKind {
             SourceKind::GooglePlay => "Google Play",
             SourceKind::Own => "Your own sources",
             SourceKind::Recipe => "Makers' websites",
+            SourceKind::Torrent => "Torrents",
         }
     }
     pub fn prefix(self) -> &'static str {
@@ -102,6 +105,7 @@ impl SourceKind {
             SourceKind::GooglePlay => "play",
             SourceKind::Own => "own",
             SourceKind::Recipe => "recipe",
+            SourceKind::Torrent => "torrent",
         }
     }
 }
@@ -142,6 +146,7 @@ impl AppId {
             "play" => SourceKind::GooglePlay,
             "own" => SourceKind::Own,
             "recipe" => SourceKind::Recipe,
+            "torrent" => SourceKind::Torrent,
             _ => return None,
         };
         (!key.is_empty()).then(|| AppId::new(source, key))
@@ -158,6 +163,12 @@ impl AppId {
         }
         if let Some(id) = AppId::parse(input) {
             return valid_key(id.source, &id.key).then_some(id);
+        }
+        // A magnet link: the torrent is kept, so that it has a page to show.
+        if let Some(torrent) = crate::torrent::from_magnet(input) {
+            let id = AppId::new(SourceKind::Torrent, torrent.hash.clone());
+            crate::torrent::remember(torrent);
+            return Some(id);
         }
         let stripped = input.trim_start_matches("https://").trim_start_matches("http://").trim_start_matches("www.");
         if let Some(rest) = stripped.strip_prefix("aur.archlinux.org/packages/") {
@@ -271,7 +282,8 @@ pub fn source_page(id: &AppId, distro: &str) -> Option<String> {
         // GOG's pages go by a name, which the game's entry carries; a list someone
         // added themselves has no page. An app from its maker's website has that
         // website, which its entry carries as its homepage.
-        SourceKind::Gog | SourceKind::Own | SourceKind::Recipe => return None,
+        // A torrent has no page anywhere: it is only its own description.
+        SourceKind::Gog | SourceKind::Own | SourceKind::Recipe | SourceKind::Torrent => return None,
     })
 }
 
@@ -287,6 +299,7 @@ pub fn valid_key(source: SourceKind, key: &str) -> bool {
             matches!(key.split_once('/'), Some((owner, repo)) if ok(owner, &[]) && ok(repo, &[]))
         }
         SourceKind::Recipe => crate::recipe::valid_id(key),
+        SourceKind::Torrent => crate::torrent::valid_hash(key) && key == key.to_ascii_lowercase(),
         // The person's source, then the app's id within it.
         SourceKind::Own => {
             matches!(key.split_once('/'), Some((source, app)) if ok(source, &[]) && ok(app, &[]) && key.len() <= 120)

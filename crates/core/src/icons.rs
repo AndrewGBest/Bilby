@@ -37,6 +37,7 @@ pub fn icon_key(id: &AppId) -> Option<String> {
         | SourceKind::Winget
         | SourceKind::Snap
         | SourceKind::FDroid
+        | SourceKind::Torrent
         | SourceKind::Steam
         | SourceKind::MacAppStore
         | SourceKind::MicrosoftStore

@@ -360,7 +360,7 @@ impl App {
                         }
                         // A command to run, or another store taking over: nothing was
                         // installed by this store, so nothing goes in its library.
-                        if matches!(option.plan.action, Action::ShowCommand | Action::OpenStore)
+                        if matches!(option.plan.action, Action::ShowCommand | Action::OpenStore | Action::Torrent)
                         {
                             app.start_queued(ui);
                             return app.update_next(ui);

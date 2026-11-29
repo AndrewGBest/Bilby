@@ -233,6 +233,8 @@ impl Catalog {
         catalog.sources.push(Arc::new(crate::source::msstore::MicrosoftStore::new(shared.clone()).in_country(country)));
         catalog.sources.push(Arc::new(crate::source::gog::Gog::new(shared.clone(), &platform).in_country(country)));
         catalog.sources.push(Arc::new(crate::source::play::GooglePlay::new(shared).in_country(country)));
+        // Torrents the person brings: a pasted magnet link, an opened file.
+        catalog.sources.push(Arc::new(crate::source::torrent::Torrents));
         // Apps on no store, fetched from their makers' websites by following recipes:
         // the shared ones, and any in the person's own folder.
         let (own, _) = crate::recipe::read_folder(&crate::install::Dirs::for_current_user().config.join("recipes"));
@@ -609,6 +611,7 @@ impl Catalog {
             | SourceKind::Winget
             | SourceKind::Snap
             | SourceKind::FDroid
+            | SourceKind::Torrent
             | SourceKind::Steam
             | SourceKind::MacAppStore
             | SourceKind::MicrosoftStore

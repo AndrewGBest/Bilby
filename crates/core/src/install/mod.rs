@@ -66,6 +66,8 @@ pub enum Action {
     OpenStore,
     /// Set a Windows installer up to run on Linux through Proton (see `winrun`).
     WindowsApp,
+    /// Hand a torrent's link to a torrent client, which does the downloading.
+    Torrent,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -245,6 +247,18 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
                 )),
             };
         }
+        Format::Torrent => {
+            return InstallPlan {
+                action: Action::Torrent,
+                verb: "Download".to_string(),
+                steps: vec![
+                    "Bilby hands the torrent to your torrent client".to_string(),
+                    "The client downloads it from other people and checks every piece".to_string(),
+                    "Nothing in it is opened or run by Bilby".to_string(),
+                ],
+                command: None,
+            };
+        }
         Format::AurBuild => {
             let name = asset.name.split_whitespace().next().unwrap_or(&asset.name).to_string();
             // What a person would type, for those who would sooner do it themselves.
@@ -388,6 +402,24 @@ fn execute_step(
     if plan.action == Action::BuildFromAur {
         let name = asset.name.split_whitespace().next().unwrap_or(&asset.name);
         return aur::carry_out(&crate::os::RealHost, http, dirs, name, progress);
+    }
+
+    if plan.action == Action::Torrent {
+        // Only ever a magnet link this store wrote out itself (see `torrent`).
+        if crate::torrent::from_magnet(&asset.url).is_none() {
+            return Err(Error::Unsupported("That is not a torrent's link.".to_string()));
+        }
+        open(Path::new(&asset.url)).map_err(|e| {
+            Error::Unsupported(format!(
+                "No torrent client on this device took the link ({e}). Install one, then try again."
+            ))
+        })?;
+        return Ok(Outcome {
+            message: "Your torrent client is taking it from here.".to_string(),
+            file: None,
+            store_managed: false,
+            flatpak_app: None,
+        });
     }
 
     if plan.action == Action::OpenStore {
@@ -582,6 +614,7 @@ fn execute_step(
         | Action::BuildFromAur
         | Action::WebApp
         | Action::Flatpak
+        | Action::Torrent
         | Action::OpenStore => unreachable!("handled above"),
     }
 }

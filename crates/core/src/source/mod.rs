@@ -17,6 +17,7 @@ pub mod recipes;
 pub mod snap;
 pub mod steam;
 pub mod system;
+pub mod torrent;
 pub mod web;
 pub mod winget;
 pub mod winget_index;
