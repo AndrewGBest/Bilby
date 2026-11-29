@@ -1442,6 +1442,14 @@ msgctxt "Clamped"
 msgid "Read more"
 msgstr "続きを読む"
 
+msgctxt "DetailsBody"
+msgid "Read the full review"
+msgstr "レビューの全文を読む"
+
+msgctxt "DetailsBody"
+msgid "Read the full review {}"
+msgstr "レビュー {} の全文を読む"
+
 msgctxt "TvShell"
 msgid "Reading"
 msgstr "本文"

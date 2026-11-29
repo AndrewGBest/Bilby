@@ -209,6 +209,9 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),
         aur_queue: Mutex::default(),
+        late_results: Mutex::default(),
+        plugins_asked: std::sync::atomic::AtomicUsize::new(0),
+        search_hidden: std::sync::atomic::AtomicUsize::new(0),
         heard: options.heard.clone(),
         #[cfg(not(target_os = "android"))]
         player: std::sync::OnceLock::new(),

@@ -1551,5 +1551,8 @@
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Para buscar torrents, añade plugins de búsqueda hechos para qBittorrent: cada uno es un pequeño programa para un sitio, escrito por otra persona. Un plugin se ejecuta en este dispositivo cuando buscas. Añade solo aquellos en los que confíes.",
  "Torrents": "Torrents",
  "{} added. Torrents it finds now show when you search.": "{} añadido. Los torrents que encuentre aparecen ahora cuando buscas.",
- "{} seeders": "{} fuentes completas"
+ "{} seeders": "{} fuentes completas",
+ "Read the full review": "Leer la reseña completa",
+ "Read the full review {}": "Leer la reseña completa {}",
+ "Your torrent plugins are still looking…": "Tus plugins de torrents siguen buscando…"
 }

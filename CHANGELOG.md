@@ -15,8 +15,10 @@ any release may change how something works.
   search plugins made for qBittorrent, by file or address: each is a small program
   for one site, written by somebody else. What they find shows in a search beside
   everything else, with its size and how many people have it. They need Python; on
-  Linux they are run shut in, with the network and none of your files. Bilby
-  carries no plugins. [A client of Bilby's own comes next.]
+  Linux they are run shut in, with the network and none of your files. A slow
+  plugin holds nothing up: the rest of the results show at once, and its own join
+  them when it answers. Bilby carries no plugins. [A client of Bilby's own comes
+  next.]
 - A long link in the search box no longer pushes the page wider than the window.
 - **The security details card is redrawn.** It is headed "Flathub security details"
   with a count of its protections, risks and things to know; each line has a short
@@ -27,8 +29,9 @@ any release may change how something works.
   pauses, Left and Right step ten seconds, Up and Down change the sound, Escape or
   Back closes.
 - **Steam games show their reviews**: whether each recommends the game, how long its
-  writer has played, and when. Where a Steam account is not connected, the reviews
-  say so, with a button to connect it.
+  writer has played, and when. A long one shows its opening, with "Read the full
+  review" leading to it on Steam. Where a Steam account is not connected, the
+  reviews say so, with a button to connect it.
 - A Steam game's ways to install are named for what they do ("Install with Steam",
   "Its page in Steam") and no longer offer an "Update" that Bilby cannot do.
 - The banner on the home page never shows something that is already installed.

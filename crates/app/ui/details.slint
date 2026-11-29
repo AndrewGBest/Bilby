@@ -1235,7 +1235,7 @@ export component DetailsBody inherits Rectangle {
                         spacing: 5px;
                         HorizontalLayout {
                             spacing: 10px;
-                            Text { text: review.stars; color: Theme.warn; font-size: 13px; vertical-alignment: center; }
+                            if review.stars != "" : Text { text: review.stars; color: Theme.warn; font-size: 13px; vertical-alignment: center; }
                             Text {
                                 horizontal-stretch: 1;
                                 text: review.title;
@@ -1247,6 +1247,28 @@ export component DetailsBody inherits Rectangle {
                             }
                         }
                         if review.text != "" : Text { text: review.text; color: Theme.text; font-size: 13px; wrap: word-wrap; }
+                        // Only its opening is here: the rest is where it was written.
+                        if review.link != "" : HorizontalLayout {
+                            alignment: start;
+                            Rectangle {
+                                height: 22px;
+                                width: whole.preferred-width;
+                                accessible-role: button;
+                                accessible-label: @tr("Read the full review {}", i + 1);
+                                accessible-action-default => { Store.open-url(review.link); }
+                                TouchArea {
+                                    mouse-cursor: pointer;
+                                    clicked => { Store.open-url(review.link); }
+                                }
+                                whole := Text {
+                                    text: @tr("Read the full review") + "  ↗";
+                                    color: Theme.accent;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
                         if review.meta != "" : Text { text: review.meta; color: Theme.text-dim; font-size: 11px; overflow: elide; }
                     }
                 }

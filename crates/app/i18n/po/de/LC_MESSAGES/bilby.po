@@ -1444,6 +1444,14 @@ msgctxt "Clamped"
 msgid "Read more"
 msgstr "Mehr lesen"
 
+msgctxt "DetailsBody"
+msgid "Read the full review"
+msgstr "Ganze Rezension lesen"
+
+msgctxt "DetailsBody"
+msgid "Read the full review {}"
+msgstr "Ganze Rezension {} lesen"
+
 msgctxt "TvShell"
 msgid "Reading"
 msgstr "Lesen"

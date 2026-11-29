@@ -365,8 +365,9 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
     assert_eq!(said[0], "Nobody reviews a torrent. Anyone can make one and name it anything.");
     assert_eq!(said[4], "Bilby cannot update it. A newer version is another torrent.");
     // It is written down, so the page is there the next time too.
-    assert_eq!(s.saved().torrents.len(), 1);
-    assert_eq!(s.saved().torrents[0].trackers, ["udp://tracker.example.org:1337"]);
+    // (Among whatever other tests running beside this one have brought.)
+    let kept = s.saved().torrents.into_iter().find(|torrent| torrent.hash == hash).expect("written down");
+    assert_eq!(kept.trackers, ["udp://tracker.example.org:1337"]);
 
     // The first time, a word on what torrents are; then the link goes to a client.
     s.store().invoke_install(0);

@@ -218,6 +218,7 @@ impl Source for MacAppStore {
                     author: text(entry.author.and_then(|author| author.name)),
                     date: text(entry.updated).chars().take(10).collect(),
                     version: text(entry.version),
+                    link: String::new(),
                 })
             })
             .take(20)

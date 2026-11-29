@@ -11,7 +11,7 @@ use crate::error::{Error, Result};
 use crate::model::{human_size, AppId, AppSummary, Asset, Release, SourceKind};
 use crate::platform::{Os, Platform};
 use crate::torrent::Torrent;
-use std::path::PathBuf;
+use std::path::Path;
 
 /// A torrent as a card and a page show it.
 fn summary_of(torrent: &Torrent) -> AppSummary {
@@ -29,11 +29,29 @@ fn summary_of(torrent: &Torrent) -> AppSummary {
     app
 }
 
-#[derive(Default)]
-pub struct Torrents {
-    /// The folder of search plugins the person added, and a folder for the files
-    /// that stand in for qBittorrent's. `None`: nothing is searched.
-    pub plugins: Option<(PathBuf, PathBuf)>,
+pub struct Torrents;
+
+/// Ask one of the person's search plugins, and keep what it finds so that each
+/// result has a page. The ones most people have come first.
+pub fn search_with(folder: &Path, helpers: &Path, plugin: &str, query: &str, limit: usize) -> Vec<AppSummary> {
+    if query.trim().chars().count() < 3 {
+        return Vec::new();
+    }
+    let (site, found) = crate::torrent_search::search(folder, helpers, plugin, query).unwrap_or_default();
+    let mut found: Vec<Torrent> =
+        found.iter().filter_map(|one| crate::torrent_search::torrent_of(one, &site)).collect();
+    found.sort_by_key(|torrent| std::cmp::Reverse(torrent.seeds.unwrap_or(0)));
+    found.dedup_by(|a, b| a.hash == b.hash);
+    found.truncate(limit.max(1));
+    found
+        .into_iter()
+        .map(|torrent| {
+            let mut app = summary_of(&torrent);
+            app.install_label = Some(Format::Torrent.label().to_string());
+            crate::torrent::remember(torrent);
+            app
+        })
+        .collect()
 }
 
 impl Source for Torrents {
@@ -46,39 +64,11 @@ impl Source for Torrents {
         matches!(platform.os, Os::Linux | Os::Windows | Os::MacOs)
     }
 
-    /// The store knows of no place that lists torrents: only the person's own
-    /// plugins are asked, each at the same time as the others.
-    fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>> {
-        let Some((folder, helpers)) = &self.plugins else { return Ok(Vec::new()) };
-        if query.trim().chars().count() < 3 {
-            return Ok(Vec::new());
-        }
-        let found: Vec<Torrent> = std::thread::scope(|scope| {
-            let asked: Vec<_> = crate::torrent_search::plugins(folder)
-                .into_iter()
-                .map(|plugin| {
-                    scope.spawn(move || {
-                        let (site, found) =
-                            crate::torrent_search::search(folder, helpers, &plugin, query).unwrap_or_default();
-                        found.iter().filter_map(|one| crate::torrent_search::torrent_of(one, &site)).collect::<Vec<_>>()
-                    })
-                })
-                .collect();
-            asked.into_iter().flat_map(|plugin| plugin.join().unwrap_or_default()).collect()
-        });
-        // The ones most people have come first; each is kept, so that it has a page.
-        let mut found = found;
-        found.sort_by_key(|torrent| std::cmp::Reverse(torrent.seeds.unwrap_or(0)));
-        found.dedup_by(|a, b| a.hash == b.hash);
-        found.truncate(limit.max(1));
-        Ok(found
-            .into_iter()
-            .map(|torrent| {
-                let app = summary_of(&torrent);
-                crate::torrent::remember(torrent);
-                app
-            })
-            .collect())
+    /// Nothing here: the store knows of no place that lists torrents. The person's
+    /// own search plugins are asked apart from this (see `search_with`), each by
+    /// itself, so that a slow one holds nothing else up.
+    fn search(&self, _query: &str, _limit: usize) -> Result<Vec<AppSummary>> {
+        Ok(Vec::new())
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

@@ -1565,5 +1565,8 @@
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Чтобы искать торренты, добавьте поисковые плагины, созданные для qBittorrent: каждый — небольшая программа для одного сайта, написанная кем-то другим. Плагин запускается на этом устройстве, когда вы ищете. Добавляйте только те, которым доверяете.",
  "Torrents": "Торренты",
  "{} added. Torrents it finds now show when you search.": "{} добавлен. Найденные им торренты теперь показываются в поиске.",
- "{} seeders": "{} сидов"
+ "{} seeders": "{} сидов",
+ "Read the full review": "Читать обзор полностью",
+ "Read the full review {}": "Читать обзор {} полностью",
+ "Your torrent plugins are still looking…": "Ваши торрент-плагины ещё ищут…"
 }

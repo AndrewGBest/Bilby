@@ -109,35 +109,100 @@ impl App {
         store.set_search_error(SharedString::new());
         self.update_state(ui, |state| state.add_search(&query));
         let generation = self.search_generation.fetch_add(1, Ordering::SeqCst) + 1;
+        *self.late_results.lock().unwrap() = (generation, Vec::new());
         let work_query = query.clone();
+        let shown_query = query.clone();
         self.job(
             move |app| app.catalog().search(&work_query),
             move |app, ui, outcome| {
                 if app.search_generation.load(Ordering::SeqCst) == generation {
-                    app.show_search(ui, &query, &outcome);
+                    app.show_search(ui, &shown_query, &outcome);
                 }
             },
         );
+        // The person's torrent search plugins are asked apart, each by itself: a
+        // plugin can be slow, and what the rest found does not wait for it. Its
+        // results join the page when they come.
+        let plugins = if query.chars().count() >= 3 { self.catalog().torrent_plugins() } else { Vec::new() };
+        self.plugins_asked.store(plugins.len(), Ordering::SeqCst);
+        for plugin in plugins {
+            let (asked, shown) = (query.clone(), query.clone());
+            self.job(
+                move |app| app.catalog().search_torrents_with(&plugin, &asked),
+                move |app, ui, found| {
+                    if app.search_generation.load(Ordering::SeqCst) == generation {
+                        app.add_late_results(ui, &shown, found);
+                    }
+                },
+            );
+        }
+    }
+
+    /// What a torrent search plugin found, arriving after the rest: added to the
+    /// results, at their end, if the page is still showing that search.
+    fn add_late_results(&self, ui: &AppWindow, query: &str, found: Vec<bilby_core::model::AppSummary>) {
+        let store = ui.global::<Store>();
+        // (Counted down on the interface's own thread, where every answer arrives.)
+        let left = self.plugins_asked.load(Ordering::SeqCst);
+        self.plugins_asked.store(left.saturating_sub(1), Ordering::SeqCst);
+        self.late_results.lock().unwrap().1.extend(found.iter().cloned());
+        // Before the rest has come in, they wait: `show_search` puts them in then.
+        let shown = {
+            let mut results = self.results.lock().unwrap();
+            if results.0 != query || store.get_searching() {
+                return;
+            }
+            for app in found {
+                if !results.1.iter().any(|known| known.id == app.id) {
+                    results.1.push(app);
+                }
+            }
+            results.1.len()
+        };
+        store.set_search_note(l(self.search_note(query, shown)));
+        self.refresh(ui);
+    }
+
+    /// "3 apps for “harbor”.", and how many more matched that do not work here.
+    fn search_note(&self, query: &str, shown: usize) -> String {
+        let mut note = if shown == 0 { String::new() } else { format!("{} for “{query}”.", plural(shown, "app")) };
+        let hidden = self.search_hidden.load(Ordering::SeqCst);
+        if hidden > 0 {
+            if !note.is_empty() {
+                note.push(' ');
+            }
+            note.push_str(&format!("{hidden} more matched but do not work on this device."));
+        }
+        // Said in every layout the same way: the note is what they all show.
+        if self.plugins_asked.load(Ordering::SeqCst) > 0 {
+            if !note.is_empty() {
+                note.push(' ');
+            }
+            note.push_str("Your torrent plugins are still looking…");
+        }
+        note
     }
 
     pub(crate) fn show_search(&self, ui: &AppWindow, query: &str, outcome: &SearchOutcome) {
         let store = ui.global::<Store>();
         store.set_searching(false);
         store.set_searched(true);
-        let mut note = if outcome.apps.is_empty() {
-            String::new()
-        } else {
-            format!("{} for “{query}”.", plural(outcome.apps.len(), "app"))
-        };
-        if outcome.hidden > 0 {
-            if !note.is_empty() {
-                note.push(' ');
+        // With what the torrent plugins have found so far, if they were quicker.
+        let mut apps = outcome.apps.clone();
+        {
+            let late = self.late_results.lock().unwrap();
+            if late.0 == self.search_generation.load(Ordering::SeqCst) {
+                for app in &late.1 {
+                    if !apps.iter().any(|known| known.id == app.id) {
+                        apps.push(app.clone());
+                    }
+                }
             }
-            note.push_str(&format!("{} more matched but do not work on this device.", outcome.hidden));
         }
-        store.set_search_note(l(note));
+        self.search_hidden.store(outcome.hidden, Ordering::SeqCst);
+        store.set_search_note(l(self.search_note(query, apps.len())));
         store.set_search_error(l(outcome.errors.join("\n")));
-        *self.results.lock().unwrap() = (query.to_string(), outcome.apps.clone());
+        *self.results.lock().unwrap() = (query.to_string(), apps);
         self.refresh(ui);
     }
 }

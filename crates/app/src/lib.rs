@@ -291,6 +291,13 @@ pub struct App {
     /// The AUR's packages on this computer: what is installed, and which of them the
     /// AUR has a newer version of. As the last look at what is installed found them.
     aur: Mutex<Aur>,
+    /// What the torrent search plugins have found for the search that is running,
+    /// which is numbered: they answer after the rest, each in its own time.
+    late_results: Mutex<(u64, Vec<bilby_core::model::AppSummary>)>,
+    /// How many of them have yet to answer.
+    plugins_asked: std::sync::atomic::AtomicUsize,
+    /// How many more matched the search and do not work on this device.
+    search_hidden: std::sync::atomic::AtomicUsize,
     /// AUR packages waiting to be updated one after another ("Update all").
     aur_queue: Mutex<VecDeque<String>>,
     /// Icon addresses the sources gave, by app id.

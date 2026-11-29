@@ -1442,6 +1442,14 @@ msgctxt "Clamped"
 msgid "Read more"
 msgstr "더 보기"
 
+msgctxt "DetailsBody"
+msgid "Read the full review"
+msgstr "리뷰 전체 읽기"
+
+msgctxt "DetailsBody"
+msgid "Read the full review {}"
+msgstr "리뷰 {} 전체 읽기"
+
 msgctxt "TvShell"
 msgid "Reading"
 msgstr "읽는 중"

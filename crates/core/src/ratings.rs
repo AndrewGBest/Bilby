@@ -40,6 +40,8 @@ pub struct Review {
     pub date: String,
     /// The app's version the review is about, or empty.
     pub version: String,
+    /// Where the whole of it can be read, when only its opening is given here.
+    pub link: String,
 }
 
 #[derive(Deserialize)]
@@ -94,6 +96,7 @@ pub fn parse_reviews(json: &str) -> Result<Vec<Review>> {
                     .map(|secs| crate::model::date_from_unix(secs as i64))
                     .unwrap_or_default(),
                 version: tidy(r.version, 30).trim_start_matches("unknown").to_string(),
+                link: String::new(),
             })
         })
         .take(REVIEWS_SHOWN)
@@ -269,6 +272,7 @@ mod tests {
                 author: "Ana".into(),
                 date: "2026-11-04".into(),
                 version: "4.2.0".into(),
+                link: String::new(),
             }
         );
         assert_eq!((reviews[1].stars, reviews[1].title.as_str(), reviews[1].author.as_str()), (2, "Crashed  once", ""));

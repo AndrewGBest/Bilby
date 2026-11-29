@@ -1537,5 +1537,8 @@
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "トレントを検索するには、qBittorrent 用の検索プラグインを追加してください。各プラグインは、ほかの人が書いた、1 つのサイト向けの小さなプログラムです。検索するとプラグインがこのデバイスで実行されます。信頼できるものだけを追加してください。",
  "Torrents": "トレント",
  "{} added. Torrents it finds now show when you search.": "{} を追加しました。見つかったトレントが検索に表示されるようになります。",
- "{} seeders": "シーダー {} 人"
+ "{} seeders": "シーダー {} 人",
+ "Read the full review": "レビューの全文を読む",
+ "Read the full review {}": "レビュー {} の全文を読む",
+ "Your torrent plugins are still looking…": "トレントプラグインがまだ検索中です…"
 }

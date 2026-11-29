@@ -312,6 +312,7 @@ impl App {
                                 title: l(r.title.as_str()),
                                 text: r.text.as_str().into(),
                                 meta: meta.join("  ·  ").into(),
+                                link: r.link.as_str().into(),
                             }
                         })
                         .collect();

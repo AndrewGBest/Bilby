@@ -1537,5 +1537,8 @@
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "要搜索种子，请添加为 qBittorrent 制作的搜索插件：每个插件都是由他人编写、针对某个网站的小程序。搜索时插件会在此设备上运行。只添加你信任的插件。",
  "Torrents": "种子",
  "{} added. Torrents it finds now show when you search.": "已添加 {}。它找到的种子现在会出现在搜索中。",
- "{} seeders": "{} 个做种者"
+ "{} seeders": "{} 个做种者",
+ "Read the full review": "阅读完整评测",
+ "Read the full review {}": "阅读完整评测 {}",
+ "Your torrent plugins are still looking…": "你的种子插件仍在搜索…"
 }

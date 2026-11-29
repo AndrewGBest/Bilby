@@ -449,6 +449,19 @@ struct Special {
 }
 
 /// Only pictures Steam itself serves.
+/// The opening of a long review: up to 700 letters, ending where a sentence or a
+/// paragraph does when one ends in the last part of that, and not mid-word.
+fn opening(whole: &str) -> String {
+    let cut: String = whole.chars().take(700).collect();
+    let mut ends =
+        cut.char_indices().filter(|(_, c)| matches!(c, '.' | '!' | '?' | '\n')).map(|(at, c)| at + c.len_utf8());
+    let kept = match ends.rfind(|at| *at >= cut.len() / 2) {
+        Some(at) => &cut[..at],
+        None => cut.rsplit_once(char::is_whitespace).map_or(cut.as_str(), |(before, _)| before),
+    };
+    format!("{} …", kept.trim_end())
+}
+
 fn own_picture(url: Option<String>) -> Option<String> {
     url.filter(|u| {
         u.starts_with("https://shared.akamai.steamstatic.com/") || u.starts_with("https://cdn.akamai.steamstatic.com/")
@@ -644,6 +657,9 @@ impl Source for Steam {
         }
         #[derive(Deserialize, Default)]
         struct Player {
+            /// Who wrote it, as Steam numbers its accounts.
+            #[serde(default)]
+            steamid: String,
             /// Minutes played, all told.
             #[serde(default)]
             playtime_forever: u64,
@@ -662,14 +678,18 @@ impl Source for Steam {
             .filter(|written| !written.review.trim().is_empty())
             .map(|written| {
                 let hours = written.author.playtime_forever / 60;
+                let whole = written.review.trim();
+                // People write at length on Steam: the opening of a long one is
+                // shown, with the way to the whole of it on Steam's own page.
+                let long = whole.chars().count() > 700;
+                let account = &written.author.steamid;
+                let numbered = !account.is_empty() && account.bytes().all(|b| b.is_ascii_digit());
                 crate::ratings::Review {
                     stars: 0,
                     title: if written.voted_up { "Recommended" } else { "Not recommended" }.to_string(),
-                    // People write at length on Steam: the opening of each is shown,
-                    // and the whole of it is on Steam's own page.
-                    text: match written.review.trim().chars().count() {
-                        0..=700 => written.review.trim().to_string(),
-                        _ => format!("{}…", written.review.trim().chars().take(700).collect::<String>().trim_end()),
+                    text: match long {
+                        true => opening(whole),
+                        false => whole.to_string(),
                     },
                     author: match hours {
                         0 => String::new(),
@@ -678,6 +698,10 @@ impl Source for Steam {
                     },
                     date: crate::model::date_from_unix(written.timestamp_created),
                     version: String::new(),
+                    link: match long && numbered {
+                        true => format!("https://steamcommunity.com/profiles/{account}/recommended/{key}/"),
+                        false => String::new(),
+                    },
                 }
             })
             .collect()
@@ -763,6 +787,17 @@ pub fn run_link(id: &str) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_long_review_is_cut_where_a_sentence_ends() {
+        let long = format!("{} The end is far off. {}", "Good game.".repeat(60), "word ".repeat(40));
+        let cut = opening(&long);
+        assert!(cut.ends_with(". …"), "{cut}");
+        assert!(cut.chars().count() <= 702);
+        // Without a sentence to end on, it ends between two words.
+        let cut = opening(&"word ".repeat(300));
+        assert!(cut.ends_with("word …"), "{cut}");
+    }
 
     #[test]
     fn library_folders_on_other_drives_are_read() {

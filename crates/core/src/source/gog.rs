@@ -508,6 +508,7 @@ impl Source for Gog {
                     author: item.reviewer.and_then(|r| r.username).unwrap_or_default(),
                     date: item.date.unwrap_or_default().chars().take(10).collect(),
                     version: String::new(),
+                    link: String::new(),
                 })
             })
             .collect()

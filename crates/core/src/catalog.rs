@@ -32,6 +32,9 @@ pub struct Catalog {
     /// How many search hits per source get their releases checked. Each check is one
     /// API request, so this is the knob that trades completeness for rate limit.
     pub check_limit: usize,
+    /// The folder of torrent search plugins the person added, and a folder of the
+    /// store's own for what runs them. `None`: no plugin is ever asked.
+    torrent_plugins: Option<(std::path::PathBuf, std::path::PathBuf)>,
     /// Treat pre-releases like stable releases (a user setting).
     pub include_prereleases: bool,
     /// Also find what does not run on this device (a user setting): projects with no
@@ -126,7 +129,7 @@ impl Catalog {
             Arc::new(Aur::new(http.clone())),
             Arc::new(crate::source::web::Websites::new(&platform)),
             // Torrents the person brings: a pasted magnet link, an opened file.
-            Arc::new(crate::source::torrent::Torrents::default()),
+            Arc::new(crate::source::torrent::Torrents),
         ];
         Catalog {
             platform,
@@ -134,6 +137,7 @@ impl Catalog {
             index,
             http,
             check_limit: 8,
+            torrent_plugins: None,
             include_prereleases: false,
             show_everything: false,
             disabled: Vec::new(),
@@ -173,6 +177,7 @@ impl Catalog {
             index,
             http,
             check_limit: 8,
+            torrent_plugins: None,
             include_prereleases: false,
             show_everything: false,
             disabled: Vec::new(),
@@ -368,8 +373,23 @@ impl Catalog {
     /// Search for torrents with the plugins in `folder`, which the person added.
     /// `helpers` is a folder of the store's own to keep what runs them in.
     pub fn use_torrent_plugins(&mut self, folder: std::path::PathBuf, helpers: std::path::PathBuf) {
-        self.sources.retain(|source| source.kind() != SourceKind::Torrent);
-        self.sources.push(Arc::new(crate::source::torrent::Torrents { plugins: Some((folder, helpers)) }));
+        self.torrent_plugins = Some((folder, helpers));
+    }
+
+    /// The search plugins to ask, by name: none where torrents are switched off.
+    pub fn torrent_plugins(&self) -> Vec<String> {
+        let on = self.sources.iter().any(|s| s.kind() == SourceKind::Torrent && self.searched(s.as_ref()));
+        match (&self.torrent_plugins, on) {
+            (Some((folder, _)), true) => crate::torrent_search::plugins(folder),
+            _ => Vec::new(),
+        }
+    }
+
+    /// What one search plugin finds. It may take a while: each is asked apart from
+    /// the search of everything else, and shown when it answers.
+    pub fn search_torrents_with(&self, plugin: &str, query: &str) -> Vec<AppSummary> {
+        let Some((folder, helpers)) = &self.torrent_plugins else { return Vec::new() };
+        crate::source::torrent::search_with(folder, helpers, plugin, query, 20)
     }
 
     /// Add the sources the person set up themselves (see `source::own`).
