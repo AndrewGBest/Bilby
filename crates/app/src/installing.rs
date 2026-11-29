@@ -467,7 +467,9 @@ impl App {
                         } else if let (true, Some(file)) = (outcome.store_managed, outcome.file.as_ref()) {
                             // Start it from the app menu like anything else that is installed.
                             if install::add_menu_entry(&app.dirs, &id, &name, file).is_ok() {
-                                say(format!("{} It is in your app menu.", outcome.message));
+                                // (The message ends in where the file is, with no full stop.)
+                                let said = outcome.message.trim_end_matches('.');
+                                say(format!("{said}. It is in your app menu."));
                             }
                             // The version this replaces was a different file: do not leave it behind.
                             let previous =

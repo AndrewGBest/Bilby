@@ -165,9 +165,11 @@ impl Source for GitHub {
             .into_iter()
             .filter(|r| !r.draft)
             .map(|r| Release {
+                // A tag that is a word and no number ("continuous", "nightly",
+                // "latest") is a build of whatever is newest, not a release.
+                prerelease: r.prerelease || !r.tag_name.chars().any(|c| c.is_ascii_digit()),
                 version: r.tag_name,
                 published: r.published_at.unwrap_or_default().chars().take(10).collect(),
-                prerelease: r.prerelease,
                 downloads: super::counted(r.assets.iter().map(|a| a.download_count)),
                 notes: r.body.unwrap_or_default(),
                 assets: r

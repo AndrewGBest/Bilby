@@ -61,6 +61,9 @@ pub(crate) fn screenshot_after_script(
                         let title: slint::SharedString = title.replace('_', " ").into();
                         ui.global::<Store>().set_category(title.clone());
                         ui.global::<Store>().invoke_browse_category(title);
+                    } else if let Some(id) = other.strip_prefix("remove:") {
+                        // Uninstall, as the Library's button does once it is confirmed.
+                        ui.global::<Store>().invoke_remove_from_library(id.into());
                     } else if other == "find-apps" {
                         ui.global::<Store>().invoke_find_apps();
                     } else if let Some(id) = other.strip_prefix("update:") {
