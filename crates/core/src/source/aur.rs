@@ -148,6 +148,22 @@ impl Source for Aur {
         Ok(self.info(key)?.summary())
     }
 
+    /// Many names in one question, as the AUR allows: a computer may have dozens of
+    /// its packages.
+    fn versions(&self, keys: &[String]) -> Vec<(String, String)> {
+        let asked: Vec<&String> = keys.iter().filter(|key| crate::model::valid_key(SourceKind::Aur, key)).collect();
+        let mut found = Vec::new();
+        for names in asked.chunks(60) {
+            let args: Vec<String> = names.iter().map(|name| format!("arg[]={}", url_encode(name))).collect();
+            let url = format!("{}/info?{}", self.rpc, args.join("&"));
+            let answer: Option<RpcResponse> =
+                self.http.get(&url).ok().and_then(|body| serde_json::from_str(&body).ok());
+            let packages = answer.and_then(|answer| answer.into_results().ok()).unwrap_or_default();
+            found.extend(packages.into_iter().map(|package| (package.name, package.version)));
+        }
+        found
+    }
+
     fn search_hits_are_final(&self) -> Option<&'static str> {
         // Every AUR package builds on every Arch system (as far as the RPC can tell),
         // and the search result already has the version.

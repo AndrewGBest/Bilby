@@ -180,23 +180,6 @@ fn failed_lookups_can_be_retried() {
 }
 
 #[test]
-fn aur_packages_show_a_command_and_are_not_tracked() {
-    let s = start("linux-x64-arch", Shell::Desktop);
-    s.app.open(&s.ui, "aur:lumen-bin");
-    let option = s.store().get_options().row_data(0).unwrap();
-    assert_eq!(option.verb, "Build and install");
-    assert_eq!(option.command, "paru -S lumen-bin");
-    assert!(!option.verified);
-    // Building asks questions, so it happens in a terminal. This machine has none
-    // (the test says so), and then the command is what can be offered.
-    s.app.install(&s.ui, 0);
-    assert_eq!(s.store().get_install_state(), 2);
-    assert!(s.store().get_install_message().contains("No terminal was found"));
-    assert!(s.store().get_install_message().contains("paru -S lumen-bin"));
-    assert!(s.saved().library.is_empty(), "the store did not install it, so it does not claim to");
-}
-
-#[test]
 fn a_download_asked_for_while_another_is_going_waits_its_turn() {
     let s = start("linux-x64-arch", Shell::Desktop);
     let names = |s: &Session| -> Vec<String> { s.saved().library.iter().map(|a| a.name.clone()).collect() };

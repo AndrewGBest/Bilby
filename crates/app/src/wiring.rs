@@ -207,6 +207,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         gog_generation: AtomicU64::new(0),
         review_places: Mutex::new(Vec::new()),
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
+        aur: Mutex::default(),
+        aur_queue: Mutex::default(),
         heard: options.heard.clone(),
         #[cfg(not(target_os = "android"))]
         player: std::sync::OnceLock::new(),

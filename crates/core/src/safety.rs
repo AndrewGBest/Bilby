@@ -116,11 +116,8 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         S::Steam | S::MacAppStore | S::MicrosoftStore | S::GooglePlay => (Good, store_updates.as_str()),
         S::Web => (Good, "Always current. A website needs no updates."),
         S::Gog => (Note, "You update it yourself, from GOG."),
-        // Built in a terminal by the person's own helper: the store keeps no record
-        // of it, and the system's updates do not reach it.
-        S::Aur => (Note, "Bilby does not update it. You update it with your AUR helper."),
-        // snapd refreshes what it installed, several times a day.
-        S::Snap => (Good, "Snap updates it by itself."),
+        // snapd refreshes what it installed, several times a day, and asks nobody.
+        S::Snap => (Good, "Updates by itself in the background. You do not need to do anything."),
         _ => (Good, "Bilby updates it, based on your settings."),
     };
     vec![
@@ -361,7 +358,7 @@ mod tests {
         let snap = said("app", Format::SnapStore, of_snap("classic"), SourceKind::Snap);
         assert_eq!(snap.len(), 5);
         assert_eq!(snap[3], "Not sandboxed. This snap has full access to your system.");
-        assert_eq!(snap[4], "Snap updates it by itself.");
+        assert_eq!(snap[4], "Updates by itself in the background. You do not need to do anything.");
         assert!(of_snap("strict")[0].text.starts_with("Sandboxed.") && of_snap("").is_empty());
     }
 

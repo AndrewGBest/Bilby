@@ -660,6 +660,11 @@ impl Catalog {
         self.source(id.source).map(|s| s.videos(&id.key)).unwrap_or_default()
     }
 
+    /// The newest version a source has of each of these keys, for the ones it knows.
+    pub fn versions(&self, kind: SourceKind, keys: &[String]) -> Vec<(String, String)> {
+        self.source(kind).map(|s| s.versions(keys)).unwrap_or_default()
+    }
+
     /// What the app's source says of this one app's safety.
     pub fn safety(&self, id: &AppId) -> Vec<crate::safety::Fact> {
         self.source(id.source).map(|s| s.safety(&id.key)).unwrap_or_default()

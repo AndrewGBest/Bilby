@@ -39,6 +39,10 @@ impl App {
         }
         self.outside_name(id)?;
         let app = AppId::parse(id)?;
+        // The AUR's are found by comparing what is installed with what the AUR has.
+        if app.source == SourceKind::Aur {
+            return self.aur.lock().unwrap().pending.iter().find(|p| p.name == app.key).cloned();
+        }
         let manager = match app.source {
             SourceKind::Flathub => Manager::Flatpak,
             SourceKind::Pacman => Manager::Pacman,
@@ -67,6 +71,12 @@ impl App {
     /// the person is asked whether to do that.
     pub(crate) fn update_outside(self: &Arc<Self>, ui: &AppWindow, id: &str, pending: Pending) {
         let store = ui.global::<Store>();
+        // From the AUR: built again from its newer script, on its own page, where
+        // the progress and the log of the build are.
+        if id.starts_with("aur:") {
+            *self.install_when_loaded.lock().unwrap() = Some(id.to_string());
+            return self.open(ui, id);
+        }
         let name = self.outside_name(id).unwrap_or_else(|| pending.name.clone());
         // One change to the system at a time: two would wait on each other's lock.
         if matches!(store.get_system_state(), 1 | 4) {
@@ -114,6 +124,35 @@ impl App {
                 app.offer_to_finish(ui);
             },
         );
+    }
+
+    /// The version of an AUR package that is on this computer, on its page: so the
+    /// page can say it is installed, update it and take it off again.
+    pub(crate) fn show_aur_installed(&self, store: &Store) {
+        let Some(name) = store.get_app().id.strip_prefix("aur:").map(str::to_string) else { return };
+        let have = self.aur.lock().unwrap().installed.iter().find(|(known, _)| *known == name).map(|(_, v)| v.clone());
+        if let Some(version) = have {
+            store.set_installed_version(version.as_str().into());
+            store.set_can_uninstall(self.can_uninstall(&self.state(), store));
+        }
+    }
+
+    /// Every AUR package with an update waiting, one build after another.
+    pub(crate) fn update_aur_packages(self: &Arc<Self>, ui: &AppWindow) {
+        let waiting: Vec<String> = self.aur.lock().unwrap().pending.iter().map(|p| format!("aur:{}", p.name)).collect();
+        *self.aur_queue.lock().unwrap() = waiting.into();
+        self.update_next_aur(ui);
+    }
+
+    /// The next AUR package in line, once nothing else is being installed.
+    pub(crate) fn update_next_aur(self: &Arc<Self>, ui: &AppWindow) {
+        let system_busy = matches!(ui.global::<Store>().get_system_state(), 1 | 4);
+        if system_busy || self.installing.lock().unwrap().is_some() {
+            return;
+        }
+        let Some(id) = self.aur_queue.lock().unwrap().pop_front() else { return };
+        *self.install_when_loaded.lock().unwrap() = Some(id.clone());
+        self.open(ui, &id);
     }
 
     /// The app-menu entry of an app the system's package manager installed.

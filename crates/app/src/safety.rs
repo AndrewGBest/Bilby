@@ -106,7 +106,16 @@ impl App {
                 .and_then(|release| release.options.get(index.max(0) as usize))
                 .map(|option| option.plan.verb.clone())
                 .unwrap_or_else(|| "Install".to_string());
-            (id.source, self.state.lock().unwrap().installed(&id.to_string()).is_some(), verb)
+            // Already here, through the store or not: this is an update of it.
+            let here = self.state.lock().unwrap().installed(&id.to_string()).is_some()
+                || self
+                    .elsewhere
+                    .read()
+                    .unwrap()
+                    .apps
+                    .iter()
+                    .any(|(known, _)| known.eq_ignore_ascii_case(&id.to_string()));
+            (id.source, here, verb)
         };
         // An update of something already here is not a first install.
         let known = self.state().settings.warned_sources.iter().any(|name| name == kind.prefix());

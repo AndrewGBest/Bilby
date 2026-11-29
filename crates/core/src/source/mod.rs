@@ -82,6 +82,12 @@ pub trait Source: Send + Sync {
         Vec::new()
     }
 
+    /// The newest version the source has of each of these, for the ones it knows.
+    /// One at a time unless the source can be asked about several at once.
+    fn versions(&self, keys: &[String]) -> Vec<(String, String)> {
+        keys.iter().filter_map(|key| Some((key.clone(), self.summary(key).ok()?.version?))).collect()
+    }
+
     /// What the source says of this one app's safety, beyond what holds for
     /// everything it carries (the files a Flatpak asks to reach).
     fn safety(&self, _key: &str) -> Vec<crate::safety::Fact> {

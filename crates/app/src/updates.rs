@@ -66,6 +66,7 @@ impl App {
         if system {
             self.update_system(ui);
         }
+        self.update_aur_packages(ui);
     }
 
     /// With "update apps automatically" on: install what the last check found, with

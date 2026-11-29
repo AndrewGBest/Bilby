@@ -304,7 +304,7 @@ fn install_cmd(
         option.plan.action,
         install::Action::ShowCommand
             | install::Action::RunCommand
-            | install::Action::RunInTerminal
+            | install::Action::BuildFromAur
             | install::Action::OpenStore
     ) {
         let mut state = State::load(state_path);

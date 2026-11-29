@@ -1004,6 +1004,15 @@ impl Http for DemoHttp {
             std::fs::write(dest, &bytes)?;
             return Ok(hex(&Sha256::digest(&bytes)));
         }
+        // A build script from the AUR: an archive with nothing in it, which is all
+        // a made-up machine's `tar` needs.
+        if url.contains("/cgit/aur.git/snapshot/") {
+            if let Some(parent) = dest.parent() {
+                std::fs::create_dir_all(parent)?;
+            }
+            std::fs::write(dest, b"")?;
+            return Ok(hex(&Sha256::digest(b"")));
+        }
         // Icons: Flathub's, and the logo a fictional project's README shows.
         if url.ends_with("/icon.png") || url.ends_with("/logo.png") {
             let seed = url.bytes().fold(7u32, |h, b| h.wrapping_mul(31).wrapping_add(b as u32));

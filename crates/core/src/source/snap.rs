@@ -4,13 +4,14 @@
 //! Snaps are installed by snapd, which needs administrator rights, so the store shows
 //! the command rather than running it, as it does for distribution packages.
 
-use super::Source;
+use super::{OnDevice, Source};
 use crate::asset::{AssetInfo, Format, TargetArch, TargetOs};
 use crate::error::{Error, Result};
 use crate::http::{url_encode, Http};
 use crate::model::{AppId, AppSummary, Asset, Release, SourceKind};
 use crate::platform::{Os, Platform};
 use serde::Deserialize;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 pub const SNAP_API: &str = "https://api.snapcraft.io/v2/snaps";
@@ -19,6 +20,12 @@ const FIELDS: &str = "title,summary,description,publisher,version,media,download
 pub struct SnapStore {
     http: Arc<dyn Http>,
     api: String,
+    /// Where snapd keeps what it installed: one folder per snap, with `current`
+    /// pointing at the revision in use. `/snap` on most systems, under `/var/lib`
+    /// on those that keep `/` for the system (Arch, Fedora).
+    roots: Vec<PathBuf>,
+    /// Where snapd puts the app-menu entries of its snaps, as `snap_app.desktop`.
+    entries: PathBuf,
 }
 
 impl SnapStore {
@@ -27,7 +34,34 @@ impl SnapStore {
     }
 
     pub fn with_api(http: Arc<dyn Http>, api: &str) -> SnapStore {
-        SnapStore { http, api: api.trim_end_matches('/').to_string() }
+        SnapStore {
+            http,
+            api: api.trim_end_matches('/').to_string(),
+            roots: vec![PathBuf::from("/snap"), PathBuf::from("/var/lib/snapd/snap")],
+            entries: PathBuf::from("/var/lib/snapd/desktop/applications"),
+        }
+    }
+
+    /// Look for installed snaps somewhere else (a test's folders).
+    pub fn installed_under(mut self, root: &Path, entries: &Path) -> SnapStore {
+        self.roots = vec![root.to_path_buf()];
+        self.entries = entries.to_path_buf();
+        self
+    }
+
+    /// The version of a snap that is on this device, from the description it
+    /// carries. `None` when it is not installed.
+    ///
+    /// [Written from how snapd lays its folders out. Not run against a real snapd:
+    /// the machine this was written on has none.]
+    fn installed_version(&self, name: &str) -> Option<String> {
+        let described = self
+            .roots
+            .iter()
+            .find_map(|root| std::fs::read_to_string(root.join(name).join("current/meta/snap.yaml")).ok())?; // (not shown)
+        let version = described.lines().find_map(|line| line.strip_prefix("version:"))?; // (not shown)
+        let version = version.trim().trim_matches(['\'', '"']);
+        Some(if version.is_empty() { "installed".to_string() } else { version.to_string() })
     }
 
     fn info(&self, key: &str) -> Result<Info> {
@@ -137,6 +171,37 @@ impl Source for SnapStore {
         SourceKind::Snap
     }
 
+    /// The snaps on this device that have an entry in the app menu: apps a person
+    /// opens, not the runtimes and the snapd that came along with them.
+    fn installed_apps(&self) -> Vec<OnDevice> {
+        let mut found: Vec<OnDevice> = Vec::new();
+        let mut entries: Vec<PathBuf> =
+            std::fs::read_dir(&self.entries).into_iter().flatten().flatten().map(|entry| entry.path()).collect();
+        entries.sort();
+        for entry in entries {
+            let file = entry.file_name().and_then(|name| name.to_str()).unwrap_or_default().to_string();
+            let Some((snap, app)) = file.strip_suffix(".desktop").and_then(|stem| stem.split_once('_')) else {
+                continue;
+            }; // (not shown)
+            if !crate::model::valid_key(SourceKind::Snap, snap) || self.installed_version(snap).is_none() {
+                continue;
+            }
+            let Some(name) =
+                std::fs::read_to_string(&entry).ok().and_then(|text| super::system::menu_entry_name(&text))
+            else {
+                continue;
+            };
+            let device = OnDevice { key: snap.to_string(), name, offered: true, entry: Some(entry.clone()) };
+            match found.iter_mut().find(|known| known.key == snap) {
+                // A snap with several entries is known by the one named after it.
+                Some(known) if app == snap => *known = device,
+                Some(_) => {}
+                None => found.push(device),
+            }
+        }
+        found
+    }
+
     /// Wherever snapd is set up.
     fn available_on(&self, platform: &Platform) -> bool {
         platform.os == Os::Linux && platform.linux.as_ref().is_some_and(|l| l.snap)
@@ -150,14 +215,20 @@ impl Source for SnapStore {
             .into_iter()
             .filter(|hit| crate::model::valid_key(SourceKind::Snap, &hit.name))
             .take(limit)
-            .map(|hit| summary_of(&hit.name, &hit.snap, hit.revision.and_then(|r| r.version)))
+            .map(|hit| {
+                let mut app = summary_of(&hit.name, &hit.snap, hit.revision.and_then(|r| r.version));
+                app.installed_version = self.installed_version(&hit.name);
+                app
+            })
             .collect())
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {
         let info = self.info(key)?;
         let stable = info.channels.iter().find(|c| c.channel.risk.as_deref() == Some("stable"));
-        Ok(summary_of(&info.name, &info.snap, stable.and_then(|c| c.version.clone())))
+        let mut app = summary_of(&info.name, &info.snap, stable.and_then(|c| c.version.clone()));
+        app.installed_version = self.installed_version(&info.name);
+        Ok(app)
     }
 
     fn search_hits_are_final(&self) -> Option<&'static str> {

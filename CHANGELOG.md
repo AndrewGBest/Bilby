@@ -6,6 +6,19 @@ any release may change how something works.
 
 ## Unreleased
 
+- **Bilby builds AUR packages itself, with no terminal.** "Build and install"
+  fetches the build script, installs what the build needs, builds the package and
+  installs it, saying which step it is at; the only thing to answer is your
+  system's password. What a script needs from the AUR is built first. The build's
+  own words are kept in the install log.
+- **AUR packages are updated from Bilby.** Every package from the AUR on the
+  computer is in the Library, also a tool with no entry in the app menu. One the
+  AUR has a newer version of says "Update available", and "Update" or "Update all"
+  builds it again. Its page says which version is installed and can uninstall it.
+- **Snaps that are installed show in the Library**, with their version on their
+  page, where they can be opened and uninstalled. [Written from how snapd keeps its
+  folders; not yet tried on a computer with snaps.]
+
 - **Each source says what it does to keep you safe.** An app's page has a "What
   to know about" block saying the same five things of every source: who
   checks it, who builds it, whether the download is checked, what it can touch and

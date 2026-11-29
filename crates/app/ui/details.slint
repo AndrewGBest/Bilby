@@ -907,6 +907,12 @@ export component DetailsBody inherits Rectangle {
             }
 
             if root.mine && root.busy : ProgressBar { value: Store.install-progress; }
+            if root.mine && root.busy && Store.install-step != "" : Text {
+                text: Store.install-step;
+                color: Theme.text-dim;
+                font-size: 13px;
+                wrap: word-wrap;
+            }
             if root.mine && !root.busy && !root.more : HorizontalLayout {
                 spacing: 8px;
                 VerticalLayout {

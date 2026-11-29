@@ -372,6 +372,7 @@ impl App {
         if store.get_installed_version().is_empty() {
             store.set_installed_version(details.summary.installed_version.clone().unwrap_or_default().into());
         }
+        self.show_aur_installed(&store);
         store.set_can_uninstall(self.can_uninstall(&self.state(), &store));
         self.show_outside_update(&store);
         // Start on the release the catalog picked (the newest stable one that fits).

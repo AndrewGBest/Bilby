@@ -255,6 +255,9 @@ impl App {
                     Err(e) => app.toast(ui, &e.to_string(), true),
                 }
                 app.offer_to_finish(ui);
+                // What came from the AUR waited for the system's own updates: both
+                // work through pacman, one at a time.
+                app.update_next_aur(ui);
             },
         );
     }

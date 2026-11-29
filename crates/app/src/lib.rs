@@ -20,7 +20,7 @@ use bilby_core::platform::FormFactor;
 use bilby_core::state::{InstalledApp, State};
 use bilby_core::{Catalog, Platform};
 use slint::{ComponentHandle, SharedString};
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, RwLock};
@@ -84,6 +84,13 @@ use tray::set_up_tray;
 use updates::{newer_own_copy, HANDED_OVER};
 #[cfg(not(target_os = "android"))]
 use wiring::translate_remote_keys;
+
+/// The AUR's packages on this computer.
+#[derive(Default)]
+struct Aur {
+    installed: Vec<(String, String)>,
+    pending: Vec<bilby_core::os::Pending>,
+}
 
 /// Apps on the device that were installed some other way than through the store.
 #[derive(Default)]
@@ -280,6 +287,11 @@ pub struct App {
     /// What is on this device that the store did not put there: Flatpaks and Steam
     /// games as (app id, name), and the names of the system's installed packages.
     elsewhere: std::sync::RwLock<Elsewhere>,
+    /// The AUR's packages on this computer: what is installed, and which of them the
+    /// AUR has a newer version of. As the last look at what is installed found them.
+    aur: Mutex<Aur>,
+    /// AUR packages waiting to be updated one after another ("Update all").
+    aur_queue: Mutex<VecDeque<String>>,
     /// Icon addresses the sources gave, by app id.
     icon_urls: Mutex<HashMap<String, String>>,
     catalog_factory: CatalogFactory,

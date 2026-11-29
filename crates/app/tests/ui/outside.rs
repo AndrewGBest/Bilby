@@ -241,3 +241,100 @@ fn the_library_is_one_list_and_shows_a_system_update_going() {
     s.store().set_system_step("harbor".into());
     assert!(s.has("40%  ·  harbor"));
 }
+
+/// An Arch machine with one package from the AUR on it, which builds whatever it is
+/// asked to: every command a build runs is answered, and the ones that change the
+/// machine are kept, in order.
+struct ArchBox {
+    inner: FakeHost,
+    /// What `pacman -Qm` says: the AUR's packages here, and their versions.
+    foreign: Mutex<String>,
+    changed: Mutex<Vec<String>>,
+}
+
+impl bilby_core::os::Host for ArchBox {
+    fn read(&self, path: &str) -> Option<String> {
+        self.inner.read(path)
+    }
+    fn exists(&self, path: &str) -> bool {
+        self.inner.exists(path)
+    }
+    fn modified(&self, path: &str) -> Option<u64> {
+        self.inner.modified(path)
+    }
+    fn env(&self, name: &str) -> Option<String> {
+        self.inner.env(name)
+    }
+    fn has(&self, program: &str) -> bool {
+        self.inner.has(program)
+    }
+    fn run(&self, program: &str, args: &[&str]) -> bilby_core::Result<bilby_core::os::Output> {
+        let said = |code: i32, stdout: String| Ok(bilby_core::os::Output { code, stdout });
+        match (program, args) {
+            ("pacman", ["-Qm"]) => said(0, self.foreign.lock().unwrap().clone()),
+            // Nothing is missing for the build.
+            ("pacman", ["-T", ..]) => said(0, String::new()),
+            // The old one is older than anything; what was just built is the newest.
+            ("vercmp", [have, _]) => said(0, if have.starts_with("0.") { "-1" } else { "1" }.to_string()),
+            ("tar", _) => said(0, String::new()),
+            ("env", [.., "--packagelist"]) => said(0, format!("{}/lumen-bin-9.9-1-x86_64.pkg.tar.zst\n", args[1])),
+            _ => self.inner.run(program, args),
+        }
+    }
+    fn stream(&self, program: &str, args: &[&str], line: &mut dyn FnMut(&str)) -> bilby_core::Result<i32> {
+        let whole = std::iter::once(program).chain(args.iter().copied()).collect::<Vec<_>>().join(" ");
+        line("==> Making package: lumen-bin");
+        // Once pacman has installed what was built, that is the version here.
+        if whole.contains("pacman -U") {
+            *self.foreign.lock().unwrap() = "lumen-bin 9.9-1\n".to_string();
+        }
+        self.changed.lock().unwrap().push(whole);
+        Ok(0)
+    }
+}
+
+#[test]
+fn a_package_from_the_aur_is_updated_from_the_library_with_no_terminal() {
+    let host = Arc::new(ArchBox {
+        inner: bilby_core::os::demo_host(&Platform::preset("linux-x64-arch").unwrap()),
+        foreign: Mutex::new("lumen-bin 0.1.0-1\n".to_string()),
+        changed: Mutex::default(),
+    });
+    let s = start_on("linux-x64-arch", Shell::Desktop, Some(r#"{"settings":{"welcomed":true}}"#), Some(host.clone()));
+    looked(&s);
+    // It is in the Library with the others, and says an update is waiting.
+    let listed = also_installed(&s);
+    let (id, waiting, change) = listed.iter().find(|(id, _, _)| id == "aur:lumen-bin").expect("in the Library").clone();
+    assert!(waiting && change.starts_with("0.1.0-1 → "), "{change}");
+    let before = s.store().get_updates_waiting();
+
+    // Its page says it is installed, and how it would be built.
+    s.app.open(&s.ui, &id);
+    assert_eq!(s.store().get_installed_version(), "0.1.0-1");
+    assert!(s.store().get_outside_update() && s.store().get_can_uninstall());
+    let option = s.store().get_options().row_data(0).unwrap();
+    assert_eq!((option.verb.as_str(), option.command.as_str()), ("Build and install", "paru -S lumen-bin"));
+    s.click("Back");
+
+    // Update, from the Library: Bilby builds it itself and installs what it built.
+    s.store().invoke_update_app(id.as_str().into());
+    assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
+    assert_eq!(s.store().get_install_message(), "Built and installed.");
+    let changed = host.changed.lock().unwrap().clone();
+    assert_eq!(changed.len(), 2, "{changed:?}");
+    assert!(changed[0].starts_with("env -C ") && changed[0].ends_with(" makepkg -f --noconfirm"), "{changed:?}");
+    assert!(!changed[0].contains("elevate"), "the build is never run as administrator");
+    assert!(
+        changed[1].contains(" pacman -U --noconfirm ") && changed[1].ends_with("lumen-bin-9.9-1-x86_64.pkg.tar.zst")
+    );
+    assert!(s.opened.lock().unwrap().is_empty(), "no terminal and nothing else was opened");
+    // What the build said is in the install's log.
+    assert!(s.store().get_install_log().contains("==> Making package: lumen-bin"));
+
+    // Nothing is waiting for it any more, and the store keeps no second record of it.
+    s.app.refresh(&s.ui);
+    assert_eq!(s.store().get_updates_waiting(), before - 1);
+    assert_eq!(s.store().get_installed_version(), "9.9-1");
+    assert!(!s.store().get_outside_update());
+    assert!(s.saved().library.is_empty());
+}

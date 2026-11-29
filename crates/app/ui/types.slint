@@ -351,6 +351,9 @@ export global Store {
     in property <int> install-index;
     in property <float> install-progress;
     in property <string> install-message;
+    // What an install that goes in steps is doing right now ("Building it…"). Empty
+    // for a plain download.
+    in property <string> install-step;
     // What the open app's last install did, step by step. The page folds it away
     // until asked (`log-open`).
     in property <string> install-log;

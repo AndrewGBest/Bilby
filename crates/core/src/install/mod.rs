@@ -19,6 +19,7 @@ use crate::platform::{LinuxFamily, Platform};
 use std::path::{Path, PathBuf};
 
 mod appimage;
+pub mod aur;
 mod browser;
 mod dirs;
 mod flatpak;
@@ -51,9 +52,9 @@ pub enum Action {
     /// The store runs the plan's command itself. One that starts with `sudo` is run
     /// through the desktop's own password prompt instead.
     RunCommand,
-    /// The store opens a terminal on the plan's command, for installs that ask
-    /// questions as they go (building from the AUR).
-    RunInTerminal,
+    /// The store builds a package from the AUR and installs it, step by step, with
+    /// nothing to answer on the way but the system's password (see `aur`).
+    BuildFromAur,
     /// Put a website in the app list, to open in Longboard.
     WebApp,
     /// Have Flatpak install the app from Flathub.
@@ -246,15 +247,18 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
         }
         Format::AurBuild => {
             let name = asset.name.split_whitespace().next().unwrap_or(&asset.name).to_string();
+            // What a person would type, for those who would sooner do it themselves.
             let command = match p.linux.as_ref().and_then(|l| l.aur_helper.clone()) {
                 Some(helper) => format!("{helper} -S {name}"),
                 None => format!("git clone https://aur.archlinux.org/{name}.git && cd {name} && makepkg -si"),
             };
             steps = vec![
-                "AUR recipes are written by other users and run on your machine".to_string(),
-                "A terminal opens and builds it; it asks for your password there".to_string(),
+                "Bilby fetches the build script, which another user wrote, from the AUR".to_string(),
+                "It installs what the build needs, and your system asks for your password".to_string(),
+                "It builds the package on this computer, which can take a while".to_string(),
+                "It installs the package, and your system asks for your password again".to_string(),
             ];
-            (Action::RunInTerminal, "Build and install", Some(command))
+            (Action::BuildFromAur, "Build and install", Some(command))
         }
     };
     InstallPlan { action, verb: verb.to_string(), steps, command }
@@ -381,31 +385,9 @@ fn execute_step(
         run_program(&program, &rest, if command.starts_with("sudo ") { what } else { "The installer" }, progress)?;
         return Ok(Outcome { message: "Installed.".to_string(), file: None, store_managed: false, flatpak_app: None });
     }
-    if plan.action == Action::RunInTerminal {
-        let command = plan.command.clone().unwrap_or_default();
-        let Some((terminal, flag)) = &dirs.terminal else {
-            // No terminal to open: the command is all that can be offered.
-            return Ok(Outcome {
-                message: format!("No terminal was found. Run this in one: {command}"),
-                file: None,
-                store_managed: false,
-                flatpak_app: None,
-            });
-        };
-        // Keep the window open afterwards, so the result can be read.
-        let script = format!("{command}; echo; echo 'Done. Press Enter to close.'; read _");
-        std::process::Command::new(terminal)
-            .arg(flag)
-            .args(["sh", "-c", &script])
-            .stdin(std::process::Stdio::null())
-            .spawn()
-            .map_err(|e| Error::Unsupported(format!("The terminal could not be opened ({e}). Run: {command}")))?;
-        return Ok(Outcome {
-            message: "A terminal has opened to build it. Come back when it has finished.".to_string(),
-            file: None,
-            store_managed: false,
-            flatpak_app: None,
-        });
+    if plan.action == Action::BuildFromAur {
+        let name = asset.name.split_whitespace().next().unwrap_or(&asset.name);
+        return aur::carry_out(&crate::os::RealHost, http, dirs, name, progress);
     }
 
     if plan.action == Action::OpenStore {
@@ -588,7 +570,7 @@ fn execute_step(
         }
         Action::ShowCommand
         | Action::RunCommand
-        | Action::RunInTerminal
+        | Action::BuildFromAur
         | Action::WebApp
         | Action::Flatpak
         | Action::OpenStore => unreachable!("handled above"),

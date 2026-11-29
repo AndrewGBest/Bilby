@@ -246,14 +246,45 @@ impl App {
                         let _ = bilby_core::icons::fetch_site(http.as_ref(), &app.dirs.cache.join("icons"), &key, &id.key);
                     }
                 }
-                let mut outcome = install::execute(
-                    &work_option.plan,
-                    &work_option.asset,
-                    http.as_ref(),
-                    &app.dirs_for_download(),
-                    app.opener.as_ref(),
-                    &mut progress,
-                )?;
+                // A build from the AUR runs on the computer the store looks at (a
+                // made-up one in tests), through the same password prompt as the rest.
+                let mut outcome = if work_option.plan.action == Action::BuildFromAur {
+                    let name = work_option.asset.name.split_whitespace().next().unwrap_or_default();
+                    // Said in words as it goes: a build has no size to count down.
+                    let weak = weak.clone();
+                    let mut stepping = |done: u64, total: Option<u64>| {
+                        let doing = match done {
+                            0 => "Fetching the build script…",
+                            1 => "Checking what the build needs. Your system may ask for your password…",
+                            2 => "Building it. This can take a while…",
+                            _ => "Installing it. Your system asks for your password…",
+                        };
+                        let say = move |ui: AppWindow| ui.global::<Store>().set_install_step(l(doing));
+                        if inline {
+                            if let Some(ui) = weak.upgrade() {
+                                say(ui);
+                            }
+                        } else {
+                            let weak = weak.clone();
+                            let _ = slint::invoke_from_event_loop(move || {
+                                if let Some(ui) = weak.upgrade() {
+                                    say(ui);
+                                }
+                            });
+                        }
+                        progress(done, total)
+                    };
+                    install::aur::carry_out(app.host.as_ref(), http.as_ref(), &app.dirs, name, &mut stepping)?
+                } else {
+                    install::execute(
+                        &work_option.plan,
+                        &work_option.asset,
+                        http.as_ref(),
+                        &app.dirs_for_download(),
+                        app.opener.as_ref(),
+                        &mut progress,
+                    )?
+                };
                 // On a read-only system, once the file is here and is seen to need it:
                 // FUSE is added on top of the image, to work from the next restart.
                 if let (Some(tool), Some(file)) = (&layering, outcome.file.as_ref()) {
@@ -287,6 +318,7 @@ impl App {
                 result
             },
             move |app, ui, result| {
+                ui.global::<Store>().set_install_step(SharedString::new());
                 app.show_install_log(ui);
                 if app.fuse_just_staged.swap(false, Ordering::SeqCst) {
                     app.ask_restart(ui);
@@ -311,14 +343,23 @@ impl App {
                         }
                         // A command to run, or another store taking over: nothing was
                         // installed by this store, so nothing goes in its library.
-                        if matches!(option.plan.action, Action::ShowCommand | Action::OpenStore | Action::RunInTerminal)
+                        if matches!(option.plan.action, Action::ShowCommand | Action::OpenStore)
                         {
                             app.start_queued(ui);
                             return app.update_next(ui);
                         }
                         // The system's package manager installed it and keeps track of
                         // it; the page says so, and the store's own library stays as it is.
-                        if option.plan.action == Action::RunCommand {
+                        if matches!(option.plan.action, Action::RunCommand | Action::BuildFromAur) {
+                            // Built from the AUR: what is installed is looked at
+                            // again, and the next one waiting has its turn.
+                            if option.plan.action == Action::BuildFromAur {
+                                app.scan_installed(ui);
+                                app.toast(ui, &format!("{} is installed", details.summary.name), false);
+                                app.start_queued(ui);
+                                app.update_next(ui);
+                                return app.update_next_aur(ui);
+                            }
                             if on_page {
                                 store.set_installed_version(if version.is_empty() {
                                     "installed".into()

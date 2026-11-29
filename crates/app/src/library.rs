@@ -46,12 +46,37 @@ impl App {
                     }
                 }
                 let packages = catalog.installed_packages().iter().map(|name| plain(name)).collect();
+                // What came from the AUR, and which of it the AUR has a newer version
+                // of. Every one of them belongs in the Library, also a tool with no
+                // entry in the app menu: it is there to be updated and removed.
+                let mut aur = crate::Aur::default();
+                if catalog.available_sources().contains(&SourceKind::Aur) {
+                    let installed = install::aur::foreign(app.host.as_ref());
+                    let names: Vec<String> = installed.iter().map(|(name, _)| name.clone()).collect();
+                    let newest = catalog.versions(SourceKind::Aur, &names);
+                    aur.pending = install::aur::pending(app.host.as_ref(), &installed, &newest);
+                    aur.installed =
+                        installed.into_iter().filter(|(name, _)| newest.iter().any(|(n, _)| n == name)).collect();
+                    for (name, _) in &aur.installed {
+                        let id = format!("aur:{name}");
+                        if !apps.iter().any(|(known, _)| known.eq_ignore_ascii_case(&id)) {
+                            apps.push((id, name.clone()));
+                        }
+                    }
+                }
                 app.give_web_apps_their_own_windows();
-                Elsewhere { apps, packages, entries }
+                (Elsewhere { apps, packages, entries }, aur)
             },
-            |app, ui, found| {
+            |app, ui, (found, aur)| {
                 *app.elsewhere.write().unwrap() = found;
+                *app.aur.lock().unwrap() = aur;
                 app.refresh(ui);
+                // A page that is open may be one of them: it says so now.
+                let store = ui.global::<Store>();
+                if store.get_details_open() {
+                    app.show_aur_installed(&store);
+                    app.show_outside_update(&store);
+                }
             },
         );
     }
