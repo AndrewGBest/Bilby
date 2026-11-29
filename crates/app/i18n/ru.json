@@ -1674,5 +1674,10 @@
  "Checking what is already here…": "Проверяем то, что уже скачано…",
  "Install a program from a torrent?": "Установить программу из торрента?",
  "That file is not in your downloads folder any more.": "Этого файла больше нет в вашей папке загрузок.",
- "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} получен из торрента. Его никто не проверял, и после установки он сможет делать всё, что можете вы. Устанавливайте, только если доверяете источнику торрента."
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} получен из торрента. Его никто не проверял, и после установки он сможет делать всё, что можете вы. Устанавливайте, только если доверяете источнику торрента.",
+ "Deprecated": "Устарело",
+ "No longer maintained": "Больше не поддерживается",
+ "No maintainer": "Нет сопровождающего",
+ "Not released yet": "Ещё не вышло",
+ "Out of date": "Устаревшая версия"
 }

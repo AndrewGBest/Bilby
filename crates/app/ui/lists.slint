@@ -92,8 +92,13 @@ export component AppTile inherits Rectangle {
                     if app.rating == "" && app.headline != "" : Chip { text: app.headline; }
                     // On sale: what is off and what it costs now, before anything else.
                     if app.was != "" : Chip { text: (app.discount != "" ? app.discount + "  " : "") + app.price; tone: Theme.ok; }
-                    if app.rating == "" && app.headline == "" && app.price != "" && app.was == "" : Chip { text: app.price; }
-                    if app.more-sources > 0 : Chip { text: @tr("{} sources", app.more-sources + 1); }
+                    // What it costs, always: beside the stars, not in place of them.
+                    if app.price != "" && app.was == "" : Chip { text: app.price; }
+                    // And a word when something about it should be known first.
+                    if app.alert != "" : Chip { text: app.alert; tone: Theme.warn; }
+                    // (Left out where the stars and the price already fill the row: with
+                    // all three the button was pushed past the tile's edge.)
+                    if app.more-sources > 0 && !(app.rating != "" && app.price != "") && app.alert == "" : Chip { text: @tr("{} sources", app.more-sources + 1); }
                 }
             }
             Rectangle { horizontal-stretch: 1; }
@@ -139,7 +144,7 @@ export component AppRow inherits Rectangle {
             Text { text: app.name; color: Theme.text; font-size: 16px; font-weight: 600; overflow: elide; }
             Text { text: app.summary; color: Theme.text-dim; font-size: 13px; overflow: elide; }
             Text {
-                text: (app.has-update ? @tr("Update available") + " · " : app.installed ? @tr("Installed") + " · " : "") + (app.source == @tr("Web apps") ? @tr("Web app") + " · " : "") + (app.was != "" ? (app.discount != "" ? app.discount + " " : "") + app.price + " · " : "") + (app.rating != "" ? "★ " + app.rating + " (" + app.rating-count + ") · " : app.headline != "" ? app.headline + " · " : "") + (app.author != "" ? app.author : app.source);
+                text: (app.has-update ? @tr("Update available") + " · " : app.installed ? @tr("Installed") + " · " : "") + (app.source == @tr("Web apps") ? @tr("Web app") + " · " : "") + (app.alert != "" ? app.alert + " · " : "") + (app.was != "" ? (app.discount != "" ? app.discount + " " : "") + app.price + " · " : app.price != "" ? app.price + " · " : "") + (app.rating != "" ? "★ " + app.rating + " (" + app.rating-count + ") · " : app.headline != "" ? app.headline + " · " : "") + (app.author != "" ? app.author : app.source);
                 color: app.has-update || app.installed ? Theme.accent : Theme.text-dim;
                 font-size: 11px;
                 font-weight: 600;

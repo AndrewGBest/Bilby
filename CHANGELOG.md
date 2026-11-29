@@ -26,6 +26,12 @@ any release may change how something works.
   having something removed. What its uploader stated no rights for shows too,
   marked "Uploader stated no rights". Settings, under Stores, switches either off. In
   family mode the Archive is not searched: it does not say what is for adults.
+- **Tiles say what an app costs, and warn when something is wrong.** A price shows
+  beside the stars on every tile, not only when there is no rating, and a tile
+  says "No longer maintained", "No maintainer", "Out of date", "Deprecated" or
+  "Not released yet" where its source does.
+- A Steam game's page has its full description, where Steam's is written in words.
+- A snap's page shows its screenshots. [Not seen in the app yet.]
 - **A Steam game has a rating at a glance.** The share of players who recommend it
   is shown on the same five-star scale as every other store, with how many
   answered, beside its price.

@@ -1646,5 +1646,10 @@
  "Checking what is already here…": "正在检查已有的内容…",
  "Install a program from a torrent?": "安装来自种子的程序？",
  "That file is not in your downloads folder any more.": "该文件已不在你的下载文件夹中。",
- "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} 来自种子。没有人检查过它，安装后它能做你能做的一切。只有信任该种子的来源时才安装。"
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} 来自种子。没有人检查过它，安装后它能做你能做的一切。只有信任该种子的来源时才安装。",
+ "Deprecated": "已弃用",
+ "No longer maintained": "不再维护",
+ "No maintainer": "无维护者",
+ "Not released yet": "尚未发布",
+ "Out of date": "版本过旧"
 }

@@ -1660,5 +1660,10 @@
  "Checking what is already here…": "जो पहले से है उसकी जाँच हो रही है…",
  "Install a program from a torrent?": "टॉरेंट से आया प्रोग्राम इंस्टॉल करें?",
  "That file is not in your downloads folder any more.": "वह फ़ाइल अब आपके डाउनलोड फ़ोल्डर में नहीं है।",
- "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} टॉरेंट से आया है। किसी ने इसे जाँचा नहीं है, और इंस्टॉल होने के बाद यह वह सब कर सकता है जो आप कर सकते हैं। तभी इंस्टॉल करें जब आपको टॉरेंट के स्रोत पर भरोसा हो।"
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} टॉरेंट से आया है। किसी ने इसे जाँचा नहीं है, और इंस्टॉल होने के बाद यह वह सब कर सकता है जो आप कर सकते हैं। तभी इंस्टॉल करें जब आपको टॉरेंट के स्रोत पर भरोसा हो।",
+ "Deprecated": "अप्रचलित",
+ "No longer maintained": "अब रखरखाव नहीं होता",
+ "No maintainer": "कोई रखरखावकर्ता नहीं",
+ "Not released yet": "अभी जारी नहीं हुआ",
+ "Out of date": "पुराना संस्करण"
 }

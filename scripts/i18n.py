@@ -40,6 +40,8 @@ PUT_TOGETHER = [
     # What a review on Steam says of a game, in place of stars.
     "Recommended",
     "Installed",
+    # A word on a tile for an app its source calls deprecated.
+    "Deprecated",
     "today", "yesterday", "1 day ago", "{} days ago", "1 month ago", "{} months ago", "1 year ago", "{} years ago",
     "1 rating",
     # The on-screen keyboard's wide keys.

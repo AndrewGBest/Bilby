@@ -1660,5 +1660,10 @@
  "Checking what is already here…": "Controllo ciò che c'è già…",
  "Install a program from a torrent?": "Installare un programma proveniente da un torrent?",
  "That file is not in your downloads folder any more.": "Quel file non è più nella tua cartella dei download.",
- "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} proviene da un torrent. Nessuno lo ha controllato e, una volta installato, può fare tutto ciò che puoi fare tu. Installalo solo se ti fidi della provenienza del torrent."
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} proviene da un torrent. Nessuno lo ha controllato e, una volta installato, può fare tutto ciò che puoi fare tu. Installalo solo se ti fidi della provenienza del torrent.",
+ "Deprecated": "Deprecato",
+ "No longer maintained": "Non più mantenuto",
+ "No maintainer": "Senza manutentore",
+ "Not released yet": "Non ancora uscito",
+ "Out of date": "Non aggiornato"
 }

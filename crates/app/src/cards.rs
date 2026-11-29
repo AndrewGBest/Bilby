@@ -231,6 +231,7 @@ impl App {
             headline: if not_here { l(bilby_core::catalog::NOT_HERE) } else { l(headline) },
             rating: if not_here { SharedString::new() } else { rating_stars },
             verified: app.verified,
+            alert: l(alert_of(app.warning.as_deref().unwrap_or(""))),
             more_sources: 0,
             has_update: installed && has_update,
         }
@@ -275,6 +276,7 @@ impl App {
             controls: SharedString::new(),
             headline: SharedString::new(),
             verified: false,
+            alert: SharedString::new(),
             adult: false,
             stat: SharedString::new(),
             more_sources: 0,
@@ -310,11 +312,37 @@ impl App {
             controls: SharedString::new(),
             headline: SharedString::new(),
             verified: false,
+            alert: SharedString::new(),
             adult: false,
             stat: SharedString::new(),
             more_sources: 0,
             has_update: false,
         }
+    }
+}
+
+/// A source's warning, in the few words a tile has room for. Only for what says
+/// the app itself may be a poor choice: a note on how it runs here is not one.
+fn alert_of(warning: &str) -> &'static str {
+    let small = warning.to_lowercase();
+    let says = |words: &[&str]| words.iter().any(|word| small.contains(word));
+    let archived = says(&["archived", "no longer maintained"]); // (not shown)
+    let orphaned = says(&["orphan", "no maintainer"]); // (not shown)
+    let stale = says(&["out of date", "out-of-date"]); // (not shown)
+    let deprecated = says(&["deprecated", "disabled"]); // (not shown)
+    let unreleased = says(&["not released", "coming soon"]); // (not shown)
+    if archived {
+        "No longer maintained"
+    } else if orphaned {
+        "No maintainer"
+    } else if stale {
+        "Out of date"
+    } else if deprecated {
+        "Deprecated"
+    } else if unreleased {
+        "Not released yet"
+    } else {
+        ""
     }
 }
 

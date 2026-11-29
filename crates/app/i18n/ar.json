@@ -1716,5 +1716,10 @@
  "Checking what is already here…": "جارٍ فحص ما هو موجود بالفعل…",
  "Install a program from a torrent?": "تثبيت برنامج جاء من تورنت؟",
  "That file is not in your downloads folder any more.": "لم يعد هذا الملف في مجلد التنزيلات لديك.",
- "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} جاء من تورنت. لم يفحصه أحد، وبعد تثبيته يستطيع فعل كل ما تستطيعه أنت. ثبّته فقط إن كنت تثق بمصدر التورنت."
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} جاء من تورنت. لم يفحصه أحد، وبعد تثبيته يستطيع فعل كل ما تستطيعه أنت. ثبّته فقط إن كنت تثق بمصدر التورنت.",
+ "Deprecated": "مهمَل",
+ "No longer maintained": "لم يعد يُصان",
+ "No maintainer": "بلا مشرف",
+ "Not released yet": "لم يصدر بعد",
+ "Out of date": "غير محدَّث"
 }

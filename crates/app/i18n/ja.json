@@ -1646,5 +1646,10 @@
  "Checking what is already here…": "すでにあるものを確認しています…",
  "Install a program from a torrent?": "トレントから来たプログラムをインストールしますか？",
  "That file is not in your downloads folder any more.": "そのファイルはもうダウンロードフォルダーにありません。",
- "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} はトレントから来たものです。誰も確認しておらず、インストールするとあなたにできることは何でもできます。トレントの入手元を信頼できる場合だけインストールしてください。"
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} はトレントから来たものです。誰も確認しておらず、インストールするとあなたにできることは何でもできます。トレントの入手元を信頼できる場合だけインストールしてください。",
+ "Deprecated": "非推奨",
+ "No longer maintained": "メンテナンス終了",
+ "No maintainer": "メンテナーなし",
+ "Not released yet": "未リリース",
+ "Out of date": "古いバージョン"
 }

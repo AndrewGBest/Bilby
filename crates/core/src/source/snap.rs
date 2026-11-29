@@ -258,6 +258,28 @@ impl Source for SnapStore {
         Ok(self.info(key)?.snap.description.filter(|d| !d.trim().is_empty()))
     }
 
+    /// The app's screenshots, which the Snap Store serves beside its icon: only
+    /// from the store's own host, and only still pictures.
+    /// [The store's answer was read for one real snap, whose banner pictures come
+    /// as screenshots too. Not seen in the app: this machine has no snapd, so a
+    /// snap's page does not open here.]
+    fn pictures(&self, key: &str) -> Vec<String> {
+        let Ok(info) = self.info(key) else { return Vec::new() };
+        info.snap
+            .media
+            .iter()
+            .filter(|m| m.kind == "screenshot" && m.url.starts_with("https://dashboard.snapcraft.io/")) // (not shown)
+            .filter(|m| {
+                let small = m.url.to_lowercase();
+                // A "banner" is a strip or a logo for the store's own page, not a picture of the app.
+                let banner = small.rsplit('/').next().is_some_and(|name| name.starts_with("banner"));
+                (small.ends_with(".png") || small.ends_with(".jpg") || small.ends_with(".jpeg")) && !banner
+            })
+            .map(|m| m.url.clone())
+            .take(crate::screenshots::MAX_PICTURES)
+            .collect()
+    }
+
     fn safety(&self, key: &str) -> Vec<crate::safety::Fact> {
         let Ok(info) = self.info(key) else { return Vec::new() };
         // The channel that would be installed: the stable one, else the first.

@@ -316,6 +316,9 @@ struct Details {
     #[serde(default)]
     is_free: bool,
     short_description: Option<String>,
+    /// What the game is, at length, as its page on Steam says it (HTML).
+    #[serde(default)]
+    about_the_game: Option<String>,
     #[serde(default)]
     developers: Vec<String>,
     #[serde(default)]
@@ -471,8 +474,7 @@ fn own_picture(url: Option<String>) -> Option<String> {
 impl Steam {
     /// What players make of a game, all told. Steam asks each only whether they
     /// recommend it, so the share who do is put on the five-star scale every other
-    /// store uses (nine in ten is four and a half stars), with how many answered,
-    /// and how many said yes and no where a page shows the spread.
+    /// store uses (nine in ten is four and a half stars), with how many answered.
     /// [Read from the same answer the written reviews come from; seen for one game.]
     fn verdict(&self, key: &str) -> Option<Rating> {
         #[derive(Deserialize)]
@@ -495,7 +497,9 @@ impl Steam {
         let answer: Answer = serde_json::from_str(&self.http.get(&url).ok()?).ok()?;
         let (yes, no) = (answer.query_summary.total_positive, answer.query_summary.total_negative);
         let all = yes.checked_add(no).filter(|all| *all >= 5)?;
-        Some(Rating { stars: 5.0 * yes as f32 / all as f32, count: all, spread: [no, 0, 0, 0, yes] })
+        // No spread: "five stars" and "one star" are not what players were asked.
+        let _ = no;
+        Some(Rating { stars: 5.0 * yes as f32 / all as f32, count: all, spread: [0; 5] })
     }
 }
 
@@ -737,6 +741,16 @@ impl Source for Steam {
                 }
             })
             .collect()
+    }
+
+    /// The game's own description, from the answer its page is already made of.
+    fn about(&self, key: &str) -> Result<Option<String>> {
+        let d = self.details(key)?;
+        let text = super::flathub::strip_html(d.about_the_game.as_deref().unwrap_or(""));
+        let text = text.trim();
+        // Not the short line over again.
+        let short = super::flathub::strip_html(d.short_description.as_deref().unwrap_or(""));
+        Ok((text.chars().count() > short.trim().chars().count() + 40).then(|| text.to_string()))
     }
 
     fn pictures(&self, key: &str) -> Vec<String> {
