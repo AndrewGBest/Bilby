@@ -343,6 +343,34 @@
       }
     },
     {
+      "author": "The Fedora Project",
+      "category": "Operating systems",
+      "files": [
+        {
+          "name": "Fedora-Workstation-Live-x86_64-{version}.iso.torrent",
+          "url": "https://torrent.fedoraproject.org/torrents/Fedora-Workstation-Live-x86_64-{version}.torrent"
+        },
+        {
+          "name": "Fedora-Workstation-Live-aarch64-{version}.iso.torrent",
+          "url": "https://torrent.fedoraproject.org/torrents/Fedora-Workstation-Live-aarch64-{version}.torrent"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://fedoraproject.org/workstation/",
+      "hosts": [
+        "fedoraproject.org"
+      ],
+      "id": "fedora-workstation",
+      "license": "MIT",
+      "name": "Fedora Workstation",
+      "summary": "The Fedora operating system for desktops and laptops, as an image to install from.",
+      "version": {
+        "find": "Fedora-Workstation-Live-x86_64-([0-9]+)\\.torrent",
+        "page": "https://torrent.fedoraproject.org/torrents/",
+        "pick": "newest"
+      }
+    },
+    {
       "author": "Mozilla",
       "files": [
         {
@@ -529,6 +557,61 @@
         "find": "kodi-([0-9.]+)-[A-Za-z]+-arm64-v8a\\.apk",
         "page": "https://mirrors.kodi.tv/releases/android/arm64-v8a/",
         "pick": "newest"
+      }
+    },
+    {
+      "author": "The Document Foundation",
+      "category": "Office",
+      "files": [
+        {
+          "url": "https://download.documentfoundation.org/libreoffice/stable/{version}/win/x86_64/LibreOffice_{version}_Win_x86-64.msi.torrent"
+        },
+        {
+          "url": "https://download.documentfoundation.org/libreoffice/stable/{version}/deb/x86_64/LibreOffice_{version}_Linux_x86-64_deb.tar.gz.torrent"
+        },
+        {
+          "url": "https://download.documentfoundation.org/libreoffice/stable/{version}/rpm/x86_64/LibreOffice_{version}_Linux_x86-64_rpm.tar.gz.torrent"
+        },
+        {
+          "url": "https://download.documentfoundation.org/libreoffice/stable/{version}/mac/aarch64/LibreOffice_{version}_MacOS_aarch64.dmg.torrent"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://www.libreoffice.org/download/download-libreoffice/",
+      "hosts": [
+        "libreoffice.org",
+        "documentfoundation.org"
+      ],
+      "id": "libreoffice-torrent",
+      "license": "MPL-2.0",
+      "name": "LibreOffice (by torrent)",
+      "summary": "The free office suite, fetched through its makers' own torrents.",
+      "version": {
+        "find": "href=\"([0-9]+\\.[0-9]+\\.[0-9]+)/\"",
+        "page": "https://download.documentfoundation.org/libreoffice/stable/",
+        "pick": "newest"
+      }
+    },
+    {
+      "author": "Linux Mint",
+      "category": "Operating systems",
+      "files": [
+        {
+          "url": "https://www.linuxmint.com/torrents/linuxmint-{version}-cinnamon-64bit.iso.torrent"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://www.linuxmint.com/download.php",
+      "hosts": [
+        "linuxmint.com"
+      ],
+      "id": "linux-mint",
+      "license": "GPL-2.0-or-later",
+      "name": "Linux Mint",
+      "summary": "The Linux Mint operating system with the Cinnamon desktop, as an image to install from.",
+      "version": {
+        "find": "Linux Mint ([0-9]+\\.[0-9]+)",
+        "page": "https://www.linuxmint.com/download.php"
       }
     },
     {

@@ -329,6 +329,10 @@ impl App {
             })
             .collect();
         ui.global::<Store>().set_downloads(ModelRc::new(VecModel::from(rows)));
+        // The TV's Library has them as a row of its own, made with its other rows.
+        if ui.global::<Store>().get_shell() == crate::Shell::Tv {
+            self.refresh(ui);
+        }
         // One look every couple of seconds, however many asked for it.
         if arriving && !self.inline && !self.watching_downloads.swap(true, std::sync::atomic::Ordering::SeqCst) {
             let (app, weak) = (self.clone(), ui.as_weak());

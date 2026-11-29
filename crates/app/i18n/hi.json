@@ -1665,5 +1665,8 @@
  "No longer maintained": "अब रखरखाव नहीं होता",
  "No maintainer": "कोई रखरखावकर्ता नहीं",
  "Not released yet": "अभी जारी नहीं हुआ",
- "Out of date": "पुराना संस्करण"
+ "Out of date": "पुराना संस्करण",
+ "Downloaded": "डाउनलोड हो गया",
+ "Starting…": "शुरू हो रहा है…",
+ "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "{} नहीं बन सका: इसकी फ़ाइलें ऐसी कुंजी से हस्ताक्षरित हैं जिसे यह कंप्यूटर नहीं जानता ({})। Bilby अपने आप कोई हस्ताक्षर कुंजी नहीं जोड़ता। AUR पर पैकेज के पेज में आमतौर पर बताया होता है कि इसे कैसे जोड़ें।"
 }

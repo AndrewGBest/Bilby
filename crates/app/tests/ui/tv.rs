@@ -752,3 +752,31 @@ fn on_a_tv_an_apps_page_at_its_source_opens_in_longboard() {
     assert_eq!((program, args.as_str()), (longboard, "--url=https://github.com/lumen-labs/lumen"));
     assert_eq!(s.opened.lock().unwrap().len(), 1, "and not the other browser a second time");
 }
+
+/// On a TV a torrent's download shows on its page and as a row of the Library.
+#[test]
+fn a_torrent_download_shows_on_a_tv() {
+    let s = start("linux-x64-arch", Shell::Tv);
+    let hash = "00000000000000000000000000000000000000d9";
+    s.app.open(&s.ui, &format!("torrent:{hash}"));
+    assert!(!s.store().get_details_open() || s.store().get_details_error() != "", "not known until it is given");
+    s.store().invoke_search(format!("magnet:?xt=urn:btih:{hash}&dn=Tv%20Pack").into());
+    assert!(s.store().get_details_open(), "{}", s.store().get_toast());
+    s.store().invoke_install(0);
+    if s.store().get_gate() != 0 {
+        s.store().invoke_gate_answer(true);
+    }
+    assert_eq!(s.store().get_torrent_status(), "Downloading: 50%");
+    assert!(s.store().get_torrent_detail().contains("People connected: 7"));
+    // The Library has it in a row of downloads.
+    let rows: Vec<(String, Vec<String>)> = s
+        .store()
+        .get_tv_library_rows()
+        .iter()
+        .map(|row| {
+            (row.title.to_string(), row.apps.iter().map(|app| format!("{}: {}", app.name, app.summary)).collect())
+        })
+        .collect();
+    let downloads = rows.iter().find(|(title, _)| title == "Downloads").expect("a row of downloads");
+    assert_eq!(downloads.1, ["A torrent: Downloading: 50%"]);
+}

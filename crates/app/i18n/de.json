@@ -1665,5 +1665,8 @@
  "No longer maintained": "Wird nicht mehr gepflegt",
  "No maintainer": "Kein Betreuer",
  "Not released yet": "Noch nicht erschienen",
- "Out of date": "Nicht aktuell"
+ "Out of date": "Nicht aktuell",
+ "Downloaded": "Heruntergeladen",
+ "Starting…": "Startet…",
+ "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "{} konnte nicht gebaut werden: Seine Dateien sind mit einem Schlüssel signiert, den dieser Computer nicht kennt ({}). Bilby fügt von sich aus keine Signaturschlüssel hinzu. Auf der AUR-Seite des Pakets steht meist, wie man ihn hinzufügt."
 }

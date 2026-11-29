@@ -1721,5 +1721,8 @@
  "No longer maintained": "لم يعد يُصان",
  "No maintainer": "بلا مشرف",
  "Not released yet": "لم يصدر بعد",
- "Out of date": "غير محدَّث"
+ "Out of date": "غير محدَّث",
+ "Downloaded": "تم التنزيل",
+ "Starting…": "جارٍ البدء…",
+ "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "تعذر بناء {}: ملفاته موقّعة بمفتاح لا يعرفه هذا الحاسوب ({}). لا يضيف Bilby مفاتيح التوقيع من تلقاء نفسه. صفحة الحزمة على AUR تذكر عادةً كيفية إضافته."
 }

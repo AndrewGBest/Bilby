@@ -1679,5 +1679,8 @@
  "No longer maintained": "Больше не поддерживается",
  "No maintainer": "Нет сопровождающего",
  "Not released yet": "Ещё не вышло",
- "Out of date": "Устаревшая версия"
+ "Out of date": "Устаревшая версия",
+ "Downloaded": "Скачано",
+ "Starting…": "Запуск…",
+ "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "Не удалось собрать {}: его файлы подписаны ключом, которого этот компьютер не знает ({}). Bilby сам не добавляет ключи подписи. На странице пакета в AUR обычно сказано, как его добавить."
 }

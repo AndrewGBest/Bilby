@@ -309,6 +309,35 @@ impl App {
         if !current.is_empty() {
             tv_library.push(section("Installed", current));
         }
+        // Torrents the store's own client is fetching or has fetched: each a tile
+        // that says how far it is, and opens its page.
+        let downloads: Vec<AppCard> = self
+            .torrents
+            .as_ref()
+            .map(|client| client.all())
+            .unwrap_or_default()
+            .into_iter()
+            .map(|(id, progress)| {
+                let said = match (progress.finished, progress.waiting || progress.checking) {
+                    (true, _) => "Downloaded".to_string(),
+                    (_, true) => "Starting…".to_string(),
+                    _ => format!("Downloading: {}%", (progress.done * 100.0).floor() as u32),
+                };
+                let name = if progress.name.is_empty() { id.clone() } else { progress.name };
+                AppCard {
+                    initials: crate::text::initials(&name).into(),
+                    tint: tint_for(&id),
+                    name: name.into(),
+                    summary: l(said),
+                    id: id.into(),
+                    download_only: true,
+                    ..Default::default()
+                }
+            })
+            .collect();
+        if !downloads.is_empty() {
+            tv_library.push(section("Downloads", downloads));
+        }
         if !state.favourites.is_empty() {
             tv_library.push(section("Favourites", state.favourites.iter().map(|f| self.favourite_card(f)).collect()));
         }

@@ -213,13 +213,25 @@ impl<'a> Build<'a> {
         step(2)?;
         journal::note(format!("Building {name}. This can take a while."));
         let out = format!("PKGDEST={dir}");
-        let built = self
-            .host
-            .stream("env", &["-C", &dir, &out, "makepkg", "-f", "--noconfirm"], &mut |line| journal::note(line))?;
+        // What the build says is kept in the log, and looked over for the one
+        // failure that has a plain reason: a signature by a key not known here.
+        let mut unknown_key = None;
+        let built = self.host.stream("env", &["-C", &dir, &out, "makepkg", "-f", "--noconfirm"], &mut |line| {
+            journal::note(line);
+            // "... FAILED (unknown public key 3FEF9748469ADBE15DA7CA80AC2D62742012EA22)"
+            if let Some((_, rest)) = line.split_once("unknown public key ") {
+                // (not shown)
+                let key: String = rest.chars().take_while(char::is_ascii_hexdigit).take(40).collect();
+                unknown_key = Some(key);
+            }
+        })?;
         if built != 0 {
-            return Err(Error::Unsupported(format!(
-                "{name} could not be built. The install log shows what the build said."
-            )));
+            return Err(Error::Unsupported(match unknown_key {
+                Some(key) => format!(
+                    "{name} could not be built: its files are signed with a key this computer does not know ({key}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it."
+                ),
+                None => format!("{name} could not be built. The install log shows what the build said."),
+            }));
         }
         // 4. What it made. One script can make several packages; only the one asked
         //    for is installed, and never the ones that only help find faults.
@@ -379,6 +391,14 @@ mod tests {
         let said = build.package("lumen", &mut |_, _| true).unwrap_err().to_string();
         assert!(said.contains("lumen could not be built"), "{said}");
         assert_eq!(host.streamed.lock().unwrap().len(), 1);
+        // One that stops at a signature by a key not known here says that, and which key.
+        let signed = "    lumen-1.0.tar.gz ... FAILED (unknown public key 3FEF9748469ADBE1)".to_string();
+        let host =
+            FakeHost { install_code: 1, install_lines: vec![signed], ..FakeHost::default().command(&tar, 0, "") };
+        let build =
+            Build { host: &host, http: &Hands, work: &dir, elevate: "pkexec", aur: "https://aur.test", arch: "x86_64" };
+        let said = build.package("lumen", &mut |_, _| true).unwrap_err().to_string();
+        assert!(said.contains("a key this computer does not know (3FEF9748469ADBE1)"), "{said}");
         assert!(build.package("../etc", &mut |_, _| true).is_err(), "only a package's name is ever put in a path");
         let _ = std::fs::remove_dir_all(&dir);
     }
