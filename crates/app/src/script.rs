@@ -134,6 +134,8 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
         format!("installed_version={}", store.get_installed_version()),
         format!("install_state={}", store.get_install_state()),
         format!("install_message={}", store.get_install_message()),
+        format!("release_date={}", store.get_release_date()),
+        format!("release_age={}", store.get_release_age()),
         format!("torrent_status={}", store.get_torrent_status()),
         format!("torrent_offer={}", store.get_torrent_offer()),
         format!("results={}", store.get_results().row_count()),

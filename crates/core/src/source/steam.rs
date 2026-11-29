@@ -360,6 +360,29 @@ pub fn adult_only(descriptors: &[u32]) -> bool {
 struct ReleaseDate {
     #[serde(default)]
     coming_soon: bool,
+    /// In words, as Steam shows it in English: "26 Feb, 2016" or "Feb 26, 2016".
+    #[serde(default)]
+    date: String,
+}
+
+/// The day a game came out, as `YYYY-MM-DD`, from Steam's words for it. Empty for
+/// what is not a day ("Q1 2027", "Coming soon", a year alone).
+fn day_of(words: &str) -> String {
+    const MONTHS: [&str; 12] = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]; // (not shown)
+    let parts: Vec<String> = words.replace(',', " ").split_whitespace().map(str::to_lowercase).collect();
+    let [a, b, year] = parts.as_slice() else { return String::new() };
+    let month_of = |word: &str| MONTHS.iter().position(|m| word.len() >= 3 && word.starts_with(m)).map(|at| at + 1);
+    let (day, month) = match (a.parse::<u32>(), month_of(b), month_of(a), b.parse::<u32>()) {
+        (Ok(day), Some(month), _, _) => (day, month),
+        (_, _, Some(month), Ok(day)) => (day, month),
+        _ => return String::new(),
+    };
+    match year.parse::<u32>() {
+        Ok(year) if (1980..=2100).contains(&year) && (1..=31).contains(&day) => {
+            format!("{year:04}-{month:02}-{day:02}")
+        }
+        _ => String::new(),
+    }
 }
 
 #[derive(Deserialize)]
@@ -794,10 +817,11 @@ impl Source for Steam {
         } else {
             vec![link("Its page on Steam's website", format!("https://store.steampowered.com/app/{id}"))]
         };
-        // Steam keeps games up to date itself and publishes no version here.
+        // Steam keeps games up to date itself and publishes no version here. The
+        // day is the one the game came out, not the day it last changed.
         Ok(vec![Release {
             version: String::new(),
-            published: String::new(),
+            published: d.release_date.as_ref().map(|r| day_of(&r.date)).unwrap_or_default(),
             prerelease: false,
             downloads: None,
             notes: String::new(),
@@ -896,6 +920,16 @@ mod tests {
         assert!(
             controls_of(Some("full")).gamepad && !controls_of(Some("partial")).gamepad && !controls_of(None).gamepad
         );
+    }
+
+    #[test]
+    fn the_day_a_game_came_out_is_read_from_steams_words() {
+        assert_eq!(day_of("26 Feb, 2016"), "2016-02-26");
+        assert_eq!(day_of("Feb 26, 2016"), "2016-02-26");
+        assert_eq!(day_of("9 December, 2020"), "2020-12-09");
+        for none in ["", "Coming soon", "Q1 2027", "2027", "To be announced", "40 Feb, 2016", "Feb 2016"] {
+            assert_eq!(day_of(none), "", "{none}");
+        }
     }
 
     #[test]

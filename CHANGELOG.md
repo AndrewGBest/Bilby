@@ -35,6 +35,10 @@ any release may change how something works.
   question asked every time.
 - A Flathub app's page has buttons to where its makers take reports of problems,
   to their donations page, their source code and their help, where they name them.
+- A Steam game's page says the day it came out. A game from Steam or GOG no
+  longer shows that day as "last updated".
+- After a torrent has arrived, the line under the button says "Downloaded"
+  rather than still saying it is downloading.
 - A package from the system's repositories says how much room it takes once
   installed, beside its download size. [Read from pacman's lists and seen there;
   apt's is read the same way and not tried.]

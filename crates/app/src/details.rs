@@ -507,7 +507,10 @@ impl App {
             warnings.push(format!("The latest release is {years} years old. The project may no longer be maintained."));
         }
         store.set_warning(l(warnings.join("\n")));
-        store.set_release_age(l(age));
+        // A shop says when a game came out, which is not when it last changed:
+        // the day is shown, and nothing is said of how long ago it was "updated".
+        let a_shop = matches!(details.summary.id.source, SourceKind::Gog | SourceKind::Steam);
+        store.set_release_age(if a_shop { SharedString::new() } else { l(age) });
         store.set_release_date(date.into());
     }
 
