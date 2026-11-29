@@ -81,6 +81,12 @@ Which device a file suits is worked out from its name, as for any release file:
 a `name` where the address does not end in a telling one (`…/latest/deb`,
 `Discord.deb`). `bilby-cli classify <file name>` says how a name is read.
 
+A file whose name ends in `.torrent` is a torrent the maker publishes, of the file
+it is named after: `tide-3.2.1-x86_64.AppImage.torrent`, or a whole system's image,
+`tide-os-3.2-amd64.iso.torrent`. Bilby fetches it with the torrent client the person
+chose and opens none of it. A recipe with `"category": "Operating systems"` is listed
+in that row of a computer's home page.
+
 `{version}` in an address, a name or a pattern stands for the version that was found.
 
 Looking something up:

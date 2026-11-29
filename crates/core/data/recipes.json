@@ -2,6 +2,62 @@
   "format": 1,
   "recipes": [
     {
+      "author": "Wildfire Games",
+      "category": "Games",
+      "files": [
+        {
+          "url": "https://releases.wildfiregames.com/0ad-{version}-x86_64.AppImage.torrent"
+        },
+        {
+          "url": "https://releases.wildfiregames.com/0ad-{version}-win64.exe.torrent"
+        },
+        {
+          "url": "https://releases.wildfiregames.com/0ad-{version}-macos-aarch64.dmg.torrent"
+        },
+        {
+          "url": "https://releases.wildfiregames.com/0ad-{version}-macos-x86_64.dmg.torrent"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://play0ad.com/",
+      "hosts": [
+        "wildfiregames.com",
+        "play0ad.com"
+      ],
+      "id": "0ad-torrent",
+      "license": "GPL-2.0-or-later",
+      "name": "0 A.D. (by torrent)",
+      "summary": "A free strategy game of ancient warfare, fetched through its makers' own torrents.",
+      "version": {
+        "find": "0ad-(0\\.[0-9.]+)-x86_64\\.AppImage\\.torrent",
+        "page": "https://releases.wildfiregames.com/",
+        "pick": "newest"
+      }
+    },
+    {
+      "author": "Arch Linux",
+      "category": "Operating systems",
+      "files": [
+        {
+          "name": "archlinux-{version}-x86_64.iso.torrent",
+          "url": "https://archlinux.org/releng/releases/{version}/torrent/"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://archlinux.org/download/",
+      "hosts": [
+        "archlinux.org"
+      ],
+      "id": "arch-linux",
+      "license": "GPL-2.0-or-later",
+      "name": "Arch Linux",
+      "summary": "The Arch Linux operating system, as an image to install from.",
+      "version": {
+        "find": "releng/releases/([0-9.]+)/torrent/",
+        "page": "https://archlinux.org/download/"
+      }
+    },
+    {
       "author": "Automattic",
       "files": [
         {
@@ -156,12 +212,43 @@
       }
     },
     {
+      "author": "The Debian Project",
+      "category": "Operating systems",
+      "files": [
+        {
+          "url": "https://cdimage.debian.org/debian-cd/current/amd64/bt-cd/debian-{version}-amd64-netinst.iso.torrent"
+        },
+        {
+          "url": "https://cdimage.debian.org/debian-cd/current/arm64/bt-cd/debian-{version}-arm64-netinst.iso.torrent"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://www.debian.org/",
+      "hosts": [
+        "debian.org"
+      ],
+      "id": "debian",
+      "license": "GPL-2.0-or-later",
+      "name": "Debian",
+      "summary": "The Debian operating system, as a small image that installs from the network.",
+      "version": {
+        "find": "debian-([0-9.]+)-amd64-netinst\\.iso\\.torrent",
+        "page": "https://cdimage.debian.org/debian-cd/current/amd64/bt-cd/"
+      }
+    },
+    {
       "author": "Discord",
       "files": [
         {
           "name": "discord-{version}-amd64.deb",
           "url": {
             "redirect": "https://discord.com/api/download?platform=linux&format=deb"
+          }
+        },
+        {
+          "name": "discord-{version}.x86_64.rpm",
+          "url": {
+            "redirect": "https://discord.com/api/download?platform=linux&format=rpm"
           }
         },
         {
@@ -227,6 +314,59 @@
       "version": {
         "find": "dropbox_([0-9.]+)_amd64\\.deb",
         "page": "https://linux.dropbox.com/packages/ubuntu/",
+        "pick": "newest"
+      }
+    },
+    {
+      "author": "Element",
+      "files": [
+        {
+          "url": "https://packages.element.io/debian/pool/main/e/element-desktop/element-desktop_{version}_amd64.deb"
+        },
+        {
+          "url": "https://packages.element.io/debian/pool/main/e/element-desktop/element-desktop_{version}_arm64.deb"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://element.io/download",
+      "hosts": [
+        "element.io"
+      ],
+      "id": "element",
+      "license": "AGPL-3.0-only",
+      "name": "Element",
+      "summary": "Chat and calls on the Matrix network, with end-to-end encryption.",
+      "version": {
+        "find": "element-desktop_([0-9.]+)_amd64\\.deb",
+        "page": "https://packages.element.io/debian/pool/main/e/element-desktop/",
+        "pick": "newest"
+      }
+    },
+    {
+      "author": "Mozilla",
+      "files": [
+        {
+          "url": "https://ftp.mozilla.org/pub/fenix/releases/{version}/android/fenix-{version}-android-arm64-v8a/fenix-{version}.multi.android-arm64-v8a.apk"
+        },
+        {
+          "url": "https://ftp.mozilla.org/pub/fenix/releases/{version}/android/fenix-{version}-android-armeabi-v7a/fenix-{version}.multi.android-armeabi-v7a.apk"
+        },
+        {
+          "url": "https://ftp.mozilla.org/pub/fenix/releases/{version}/android/fenix-{version}-android-x86_64/fenix-{version}.multi.android-x86_64.apk"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://www.mozilla.org/firefox/browsers/mobile/android/",
+      "hosts": [
+        "mozilla.org"
+      ],
+      "id": "firefox-android",
+      "license": "MPL-2.0",
+      "name": "Firefox",
+      "summary": "Mozilla's web browser, with add-ons. The version from Mozilla's own server, for phones without Google Play.",
+      "version": {
+        "find": "releases/([0-9.]+)/",
+        "page": "https://ftp.mozilla.org/pub/fenix/releases/",
         "pick": "newest"
       }
     },
@@ -333,6 +473,31 @@
       "version": {
         "at": "IIU.0.version",
         "json": "https://data.services.jetbrains.com/products/releases?code=IIU&latest=true&type=release"
+      }
+    },
+    {
+      "author": "OffSec",
+      "category": "Operating systems",
+      "files": [
+        {
+          "url": "https://cdimage.kali.org/current/kali-linux-{version}-installer-amd64.iso.torrent"
+        },
+        {
+          "url": "https://cdimage.kali.org/current/kali-linux-{version}-installer-arm64.iso.torrent"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://www.kali.org/get-kali/",
+      "hosts": [
+        "kali.org"
+      ],
+      "id": "kali-linux",
+      "license": "GPL-3.0-or-later",
+      "name": "Kali Linux",
+      "summary": "The Kali Linux operating system for security testing, as an image to install from.",
+      "version": {
+        "find": "kali-linux-([0-9.a-z]+)-installer-amd64\\.iso\\.torrent",
+        "page": "https://cdimage.kali.org/current/"
       }
     },
     {
@@ -467,6 +632,30 @@
       }
     },
     {
+      "author": "Nord Security",
+      "files": [
+        {
+          "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_{version}_amd64.deb"
+        },
+        {
+          "url": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/nordvpn_{version}_arm64.deb"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://nordvpn.com/download/linux/",
+      "hosts": [
+        "nordvpn.com"
+      ],
+      "id": "nordvpn",
+      "name": "NordVPN",
+      "summary": "A VPN by subscription. On Linux it is used from a terminal.",
+      "version": {
+        "find": "nordvpn_([0-9.]+)_amd64\\.deb",
+        "page": "https://repo.nordvpn.com/deb/nordvpn/debian/pool/main/n/nordvpn/",
+        "pick": "newest"
+      }
+    },
+    {
       "author": "Opera",
       "files": [
         {
@@ -527,6 +716,41 @@
       "version": {
         "at": "PS.0.version",
         "json": "https://data.services.jetbrains.com/products/releases?code=PS&latest=true&type=release"
+      }
+    },
+    {
+      "author": "Plex",
+      "files": [
+        {
+          "url": {
+            "at": "computer.Linux.releases.1.url",
+            "json": "https://plex.tv/api/downloads/5.json"
+          }
+        },
+        {
+          "url": {
+            "at": "computer.Linux.releases.2.url",
+            "json": "https://plex.tv/api/downloads/5.json"
+          }
+        },
+        {
+          "url": {
+            "at": "computer.Linux.releases.5.url",
+            "json": "https://plex.tv/api/downloads/5.json"
+          }
+        }
+      ],
+      "format": 1,
+      "homepage": "https://www.plex.tv/media-server-downloads/",
+      "hosts": [
+        "plex.tv"
+      ],
+      "id": "plex-media-server",
+      "name": "Plex Media Server",
+      "summary": "Serves your own films, series and music to Plex apps on your other devices.",
+      "version": {
+        "at": "computer.Linux.version",
+        "json": "https://plex.tv/api/downloads/5.json"
       }
     },
     {
@@ -794,6 +1018,51 @@
       }
     },
     {
+      "author": "Spotify",
+      "files": [
+        {
+          "url": {
+            "find": "href=\"(spotify-client_{version}\\.g[0-9a-f]+(?:-[0-9]+)?_amd64\\.deb)\"",
+            "page": "https://repository.spotify.com/pool/non-free/s/spotify-client/"
+          }
+        }
+      ],
+      "format": 1,
+      "homepage": "https://www.spotify.com/download/linux/",
+      "hosts": [
+        "spotify.com"
+      ],
+      "id": "spotify",
+      "name": "Spotify",
+      "summary": "Music and podcasts by subscription or with adverts, as the package Spotify itself publishes.",
+      "version": {
+        "find": "spotify-client_([0-9.]+)\\.g[0-9a-f]+(?:-[0-9]+)?_amd64\\.deb",
+        "page": "https://repository.spotify.com/pool/non-free/s/spotify-client/",
+        "pick": "newest"
+      }
+    },
+    {
+      "author": "Valve",
+      "files": [
+        {
+          "url": "https://repo.steampowered.com/steam/archive/stable/steam-launcher_{version}_all.deb"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://store.steampowered.com/about/",
+      "hosts": [
+        "steampowered.com"
+      ],
+      "id": "steam",
+      "name": "Steam",
+      "summary": "Valve's game store and launcher, as the package Valve itself publishes.",
+      "version": {
+        "find": "steam-launcher_([0-9.]+)_all\\.deb",
+        "page": "https://repo.steampowered.com/steam/archive/stable/",
+        "pick": "newest"
+      }
+    },
+    {
       "author": "Sublime HQ",
       "files": [
         {
@@ -915,6 +1184,29 @@
       "version": {
         "at": "version",
         "json": "https://aus1.torproject.org/torbrowser/update_3/release/download-linux-x86_64.json"
+      }
+    },
+    {
+      "author": "Canonical",
+      "category": "Operating systems",
+      "files": [
+        {
+          "url": "https://releases.ubuntu.com/{version}/ubuntu-{version}-desktop-amd64.iso.torrent"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://ubuntu.com/download/desktop",
+      "hosts": [
+        "ubuntu.com"
+      ],
+      "id": "ubuntu",
+      "license": "GPL-2.0-or-later",
+      "name": "Ubuntu",
+      "summary": "The Ubuntu operating system for desktops and laptops, as an image to install from.",
+      "version": {
+        "find": "href=\"([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)/\"",
+        "page": "https://releases.ubuntu.com/",
+        "pick": "newest"
       }
     },
     {
@@ -1144,6 +1436,28 @@
       "version": {
         "find": "Version ([0-9.]+)",
         "page": "https://www.whatsapp.com/android"
+      }
+    },
+    {
+      "author": "WireGuard",
+      "files": [
+        {
+          "url": "https://download.wireguard.com/android-client/com.wireguard.android-{version}.apk"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://www.wireguard.com/install/",
+      "hosts": [
+        "wireguard.com"
+      ],
+      "id": "wireguard-android",
+      "license": "Apache-2.0",
+      "name": "WireGuard",
+      "summary": "Connect to a WireGuard VPN. The version from WireGuard's own server.",
+      "version": {
+        "find": "com\\.wireguard\\.android-([0-9.]+)\\.apk",
+        "page": "https://download.wireguard.com/android-client/",
+        "pick": "newest"
       }
     },
     {

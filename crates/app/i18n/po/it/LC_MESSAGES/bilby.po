@@ -2342,14 +2342,6 @@ msgctxt "SettingsBody"
 msgid "Torrent client"
 msgstr "Client torrent"
 
-msgctxt "AppRow"
-msgid "Torrents"
-msgstr "Torrent"
-
-msgctxt "AppTile"
-msgid "Torrents"
-msgstr "Torrent"
-
 msgctxt "SettingsBody"
 msgid "Torrents"
 msgstr "Torrent"

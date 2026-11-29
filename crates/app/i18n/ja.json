@@ -1626,5 +1626,11 @@
  "Stop downloading {}": "{} のダウンロードを停止",
  "Take {} off the list": "{} を一覧から外す",
  "Taken off the list. What was downloaded is still in its folder.": "一覧から外しました。ダウンロードしたものはフォルダーに残っています。",
- "What it brought": "ダウンロードされたもの"
+ "What it brought": "ダウンロードされたもの",
+ "A torrent of a file built for {}": "{} 向けに作られたファイルのトレント",
+ "A torrent of a file built for {} processors": "{} プロセッサ向けに作られたファイルのトレント",
+ "Bilby cannot update it. A newer version is another download.": "Bilby では更新できません。新しいバージョンは別のダウンロードになります。",
+ "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby はダウンロードするだけです。中身を開いたりインストールしたりはしません。",
+ "Operating systems": "オペレーティングシステム",
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "トレントは {} から提供され、届いたピースはすべてそれと照合されます。"
 }

@@ -56,6 +56,11 @@ pub(crate) fn screenshot_after_script(
                         window.dispatch_event(WindowEvent::PointerScrolled { position, delta_x: 0.0, delta_y: -300.0 });
                     } else if let Some(index) = other.strip_prefix("video:") {
                         ui.global::<Store>().invoke_play_video(index.parse().unwrap_or(0));
+                    } else if let Some(title) = other.strip_prefix("category:") {
+                        // A category by its name, with `_` for the spaces in it.
+                        let title: slint::SharedString = title.replace('_', " ").into();
+                        ui.global::<Store>().set_category(title.clone());
+                        ui.global::<Store>().invoke_browse_category(title);
                     } else if other == "find-apps" {
                         ui.global::<Store>().invoke_find_apps();
                     } else if let Some(id) = other.strip_prefix("update:") {

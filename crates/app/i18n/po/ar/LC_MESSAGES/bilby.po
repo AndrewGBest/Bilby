@@ -2354,14 +2354,6 @@ msgctxt "SettingsBody"
 msgid "Torrent client"
 msgstr "عميل التورنت"
 
-msgctxt "AppRow"
-msgid "Torrents"
-msgstr "تورنت"
-
-msgctxt "AppTile"
-msgid "Torrents"
-msgstr "تورنت"
-
 msgctxt "SettingsBody"
 msgid "Torrents"
 msgstr "تورنت"

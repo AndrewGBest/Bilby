@@ -373,8 +373,9 @@ pub struct Progress {
 pub trait Client: Send + Sync {
     /// Start fetching a torrent, given by its magnet link, or by the address or
     /// the place of its `.torrent` file. One it already has is left as it is.
-    /// `key` is what the store knows it by (see `Torrent::hash`), which is what
-    /// the other questions are asked with.
+    /// `key` is what the store knows it by, which is what the other questions are
+    /// asked with: the id of the page it was started from (`torrent:<hash>` for a
+    /// torrent's own page, `github:owner/project` for a torrent a project offers).
     fn add(&self, key: &str, link: &str) -> crate::error::Result<()>;
     /// How far that torrent has got; `None` when it is not here.
     fn progress(&self, key: &str) -> Option<Progress>;

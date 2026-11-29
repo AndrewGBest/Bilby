@@ -2339,14 +2339,6 @@ msgctxt "SettingsBody"
 msgid "Torrent client"
 msgstr "토렌트 클라이언트"
 
-msgctxt "AppRow"
-msgid "Torrents"
-msgstr "토렌트"
-
-msgctxt "AppTile"
-msgid "Torrents"
-msgstr "토렌트"
-
 msgctxt "SettingsBody"
 msgid "Torrents"
 msgstr "토렌트"

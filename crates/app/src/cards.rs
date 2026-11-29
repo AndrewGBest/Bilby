@@ -199,6 +199,8 @@ impl App {
             summary: i18n::exact(&app.summary).into(),
             // A repository package says which repository; the rest say which service.
             source: l(app.origin.clone().unwrap_or_else(|| app.id.source.label().to_string())),
+            download_only: app.id.source == SourceKind::Torrent
+                || app.category.as_deref() == Some(bilby_core::catalog::OPERATING_SYSTEMS),
             badge: l(app.install_label.clone().unwrap_or_default()),
             version: app.version.clone().unwrap_or_default().into(),
             popularity: l(popularity),
@@ -237,6 +239,7 @@ impl App {
             author: app.author.as_str().into(),
             summary: i18n::exact(&app.summary).into(),
             source: l(AppId::parse(&app.id).map(|id| id.source.label()).unwrap_or("")),
+            download_only: false,
             badge: l(&app.label),
             version: version.into(),
             popularity: SharedString::new(),
@@ -275,6 +278,7 @@ impl App {
             author: favourite.author.as_str().into(),
             summary: i18n::exact(&favourite.summary).into(),
             source: l(AppId::parse(&favourite.id).map(|id| id.source.label()).unwrap_or("")),
+            download_only: false,
             badge: SharedString::new(),
             version: installed.map(|a| a.version.clone()).unwrap_or_default().into(),
             popularity: SharedString::new(),

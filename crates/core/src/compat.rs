@@ -40,7 +40,15 @@ pub fn evaluate(info: &AssetInfo, p: &Platform) -> Verdict {
     // A torrent can be downloaded on any system. Whether what is in it runs here is
     // not something its link says.
     if info.format == Format::Torrent {
-        return Verdict { level: Level::Compatible, note: None, score: 1 };
+        // Unless its name says it is of a program for another system or processor.
+        return match (&info.os, &info.arch) {
+            (TargetOs::Known(os), _) if *os != p.os => Verdict::no(format!("A torrent of a file built for {os}")),
+            (TargetOs::Foreign(name), _) => Verdict::no(format!("A torrent of a file built for {name}")),
+            (_, TargetArch::One(arch)) if *arch != p.arch => {
+                Verdict::no(format!("A torrent of a file built for {arch} processors"))
+            }
+            _ => Verdict { level: Level::Compatible, note: None, score: 1 },
+        };
     }
     // 0. A Windows installer on a Linux where the store can set Windows programs up
     //    (see `winrun`): usable, said plainly, and below anything made for Linux.

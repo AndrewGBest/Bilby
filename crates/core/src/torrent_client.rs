@@ -54,7 +54,7 @@ impl Own {
             folder: folder.to_path_buf(),
             notes: notes.to_path_buf(),
             share: Arc::new(AtomicBool::new(false)),
-            asked: Arc::default(),
+            asked: Arc::new(Mutex::new(pages_kept(notes))),
             first_peers: Vec::new(),
             alone: false,
             running: Mutex::new(None),
@@ -162,7 +162,8 @@ impl Own {
     fn id(&self, key: &str) -> Option<Id20> {
         match self.asked.lock().unwrap_or_else(|e| e.into_inner()).get(key) {
             Some(known) => *known,
-            None => Id20::from_str(key).ok(),
+            // A torrent's own page is known by its hash (`torrent:<hash>`).
+            None => Id20::from_str(key.strip_prefix("torrent:").unwrap_or(key)).ok(), // (not shown)
         }
     }
 }
@@ -181,6 +182,7 @@ impl Client for Own {
             ),
         };
         let (key, link, asked) = (key.to_string(), link.to_string(), self.asked.clone());
+        let notes = self.notes.clone();
         self.with(|runtime, session| {
             asked.lock().unwrap_or_else(|e| e.into_inner()).entry(key.clone()).or_insert(None);
             // Over what is there already: a download that was begun goes on.
@@ -196,7 +198,9 @@ impl Client for Own {
                 match session.add_torrent(torrent, Some(options)).await {
                     Ok(added) => {
                         if let Some(handle) = added.into_handle() {
-                            asked.lock().unwrap_or_else(|e| e.into_inner()).insert(key, Some(handle.info_hash()));
+                            let mut asked = asked.lock().unwrap_or_else(|e| e.into_inner());
+                            asked.insert(key, Some(handle.info_hash()));
+                            keep_pages(&notes, &asked);
                         }
                     }
                     Err(e) => {
@@ -231,7 +235,8 @@ impl Client for Own {
                     // By what the store asked for it as, where that was not its own hash.
                     let own = torrent.info_hash();
                     let key = asked.iter().find(|(_, id)| **id == Some(own)).map(|(key, _)| key.clone());
-                    (key.unwrap_or_else(|| own.as_string()), progress_of(torrent))
+                    (key.unwrap_or_else(|| format!("torrent:{}", own.as_string())), progress_of(torrent))
+                    // (not shown)
                 })
                 .collect()
         });
@@ -247,7 +252,11 @@ impl Client for Own {
 
     fn forget(&self, key: &str) {
         let id = self.id(key);
-        self.asked.lock().unwrap_or_else(|e| e.into_inner()).remove(key);
+        {
+            let mut asked = self.asked.lock().unwrap_or_else(|e| e.into_inner());
+            asked.remove(key);
+            keep_pages(&self.notes, &asked);
+        }
         let running = self.running.lock().unwrap_or_else(|e| e.into_inner());
         if let (Some(id), Some(running)) = (id, running.as_ref()) {
             let _ = running.runtime.block_on(running.session.delete(TorrentIdOrHash::Hash(id), false));
@@ -268,6 +277,27 @@ impl Client for Own {
                 let _ = running.runtime.block_on(running.session.unpause(&torrent));
             }
         }
+    }
+}
+
+/// Which page each torrent was started from, kept beside the session's own notes
+/// so that the list of downloads still leads to the right page after a restart.
+const PAGES: &str = "pages.json"; // (not shown)
+
+fn pages_kept(notes: &Path) -> std::collections::HashMap<String, Option<Id20>> {
+    let kept: std::collections::HashMap<String, String> = std::fs::read_to_string(notes.join(PAGES))
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default();
+    kept.into_iter().filter_map(|(page, hash)| Some((page, Some(Id20::from_str(&hash).ok()?)))).collect()
+}
+
+fn keep_pages(notes: &Path, asked: &std::collections::HashMap<String, Option<Id20>>) {
+    let known: std::collections::HashMap<&String, String> =
+        asked.iter().filter_map(|(page, hash)| Some((page, hash.as_ref()?.as_string()))).collect();
+    if let Ok(text) = serde_json::to_string(&known) {
+        let _ = std::fs::create_dir_all(notes);
+        let _ = std::fs::write(notes.join(PAGES), text);
     }
 }
 
@@ -372,6 +402,21 @@ mod tests {
             std::thread::sleep(Duration::from_millis(100));
         }
         assert!(stopped());
+        // Started from an app's page, it is known by that page, also to a client
+        // started afresh on the same notes.
+        taker.forget(&hash);
+        taker.add("recipe:harbor", &magnet).unwrap();
+        for _ in 0..100 {
+            if taker.progress("recipe:harbor").is_some_and(|progress| progress.finished) {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        assert!(taker.progress("recipe:harbor").is_some_and(|progress| progress.finished));
+        assert_eq!(taker.all()[0].0, "recipe:harbor");
+        let again = Own::new(&root.join("fetched"), &root.join("taker-notes"));
+        assert!(again.id("recipe:harbor").is_some(), "the page it came from is remembered");
+        let hash = "recipe:harbor".to_string();
         // Let go, it is no longer known, and what arrived stays.
         taker.forget(&hash);
         assert_eq!(taker.progress(&hash), None);

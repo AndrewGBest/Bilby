@@ -286,7 +286,8 @@ impl App {
         let rows: Vec<Download> = all
             .into_iter()
             .map(|(key, progress)| {
-                let known = torrent::remembered(&key).map(|known| known.name).filter(|name| !name.is_empty());
+                let hash = key.strip_prefix("torrent:").unwrap_or(&key); // (not shown)
+                let known = torrent::remembered(hash).map(|known| known.name).filter(|name| !name.is_empty());
                 let percent = (progress.done * 100.0).floor() as u32;
                 let (said, bar) = match (progress.trouble, progress.finished, progress.waiting) {
                     (true, _, _) => ("Something went wrong with this download.".to_string(), -1.0),
@@ -297,8 +298,9 @@ impl App {
                 let figures = torrent_figures(&progress);
                 let status = l(said).to_string();
                 Download {
-                    id: format!("torrent:{key}").into(), // (not shown)
-                    name: if progress.name.is_empty() { known.unwrap_or(key) } else { progress.name.clone() }.into(),
+                    name: if progress.name.is_empty() { known.unwrap_or(key.clone()) } else { progress.name.clone() }
+                        .into(),
+                    id: key.into(),
                     status: if figures.is_empty() { status } else { format!("{status}  ·  {figures}") }.into(),
                     progress: bar,
                     place: if progress.finished { progress.path.as_str().into() } else { SharedString::new() },
@@ -321,8 +323,8 @@ impl App {
     /// Take a torrent off the list of downloads: nothing more of it is fetched or
     /// shared. What has arrived stays where it is.
     pub fn forget_download(self: &Arc<Self>, ui: &AppWindow, id: &str) {
-        if let (Some(client), Some(key)) = (&self.torrents, id.strip_prefix("torrent:")) {
-            client.forget(key);
+        if let Some(client) = &self.torrents {
+            client.forget(id);
         }
         self.show_downloads(ui);
         self.toast(ui, "Taken off the list. What was downloaded is still in its folder.", false);
@@ -385,6 +387,7 @@ impl App {
     /// Say on a torrent's page how far the chosen client has got with it (Bilby's
     /// own, or the person's qBittorrent), and look again every few seconds for as
     /// long as that page is open.
+    /// `id` is the page's: a torrent's own, or an app's that offers one.
     pub(crate) fn watch_torrent(self: &Arc<Self>, ui: &AppWindow, hash: &str) {
         let _ = ui;
         let (own, qbittorrent) = (self.own_torrents(), self.qbittorrent());
@@ -400,8 +403,10 @@ impl App {
                 (Some(client), _) => client.progress(&asked),
                 (None, Some(connection)) => {
                     let http = app.catalog().http();
+                    // qBittorrent knows a torrent by its hash alone.
+                    let hash = asked.strip_prefix("torrent:").unwrap_or(&asked).to_string(); // (not shown)
                     bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
-                        .and_then(|session| session.progress(&asked))
+                        .and_then(|session| session.progress(&hash))
                         .ok()
                         .flatten()
                 }

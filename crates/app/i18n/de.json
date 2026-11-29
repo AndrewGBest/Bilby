@@ -1640,5 +1640,11 @@
  "Stop downloading {}": "Download von {} stoppen",
  "Take {} off the list": "{} aus der Liste nehmen",
  "Taken off the list. What was downloaded is still in its folder.": "Aus der Liste genommen. Das Heruntergeladene liegt weiter in seinem Ordner.",
- "What it brought": "Was es enthält"
+ "What it brought": "Was es enthält",
+ "A torrent of a file built for {}": "Ein Torrent einer Datei für {}",
+ "A torrent of a file built for {} processors": "Ein Torrent einer Datei für {}-Prozessoren",
+ "Bilby cannot update it. A newer version is another download.": "Bilby kann es nicht aktualisieren. Eine neuere Version ist ein weiterer Download.",
+ "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby lädt es nur herunter. Nichts davon wird geöffnet oder installiert.",
+ "Operating systems": "Betriebssysteme",
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "Der Torrent kommt von {}, und jedes Stück wird beim Eintreffen dagegen geprüft."
 }

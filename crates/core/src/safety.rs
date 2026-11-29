@@ -202,6 +202,19 @@ pub fn of_app(app: &AppSummary, option: Option<&InstallOption>, own: Vec<Fact>, 
             facts[4] = fact(Mark::Note, "Bilby downloads new versions. You unpack and run them yourself.");
         }
     }
+    // A torrent its maker offers (an image, a large download): the torrent comes
+    // from the maker, so its check of every piece is a real one. Nothing in it is
+    // installed, opened or kept up to date by the store.
+    if let Some(option) = option.filter(|option| kind != SourceKind::Torrent && option.info.format == Format::Torrent) {
+        let from = app.origin.clone().filter(|origin| !origin.is_empty()).unwrap_or_else(|| kind.label().to_string());
+        facts[2] = fact(
+            Mark::Good,
+            &format!("The torrent comes from {from}, and every piece is checked against it as it arrives."),
+        );
+        facts[3] = fact(Mark::Note, "Bilby only downloads it. Nothing in it is opened or installed.");
+        facts[4] = fact(Mark::Note, "Bilby cannot update it. A newer version is another download.");
+        let _ = option;
+    }
     // A snap says for itself whether it is confined, and a Flatpak what it asks to
     // reach: that takes the place of what is said of the source in general.
     let mut own = own;

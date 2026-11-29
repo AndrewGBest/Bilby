@@ -186,8 +186,10 @@ impl App {
                         let id = details.summary.id.to_string();
                         app.show_details(ui, details);
                         // A torrent the chosen client already has: how far it has got.
-                        if let Some(hash) = id.strip_prefix("torrent:") {
-                            app.watch_torrent(ui, hash);
+                        // (Its own page, or a project's that offers one Bilby is fetching.)
+                        let fetching = app.torrents.as_ref().is_some_and(|client| client.progress(&id).is_some());
+                        if id.starts_with("torrent:") || fetching {
+                            app.watch_torrent(ui, &id);
                         }
                         app.load_safety(about_id.clone(), generation);
                         app.load_about(about_id, generation);

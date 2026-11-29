@@ -2339,14 +2339,6 @@ msgctxt "SettingsBody"
 msgid "Torrent client"
 msgstr "种子客户端"
 
-msgctxt "AppRow"
-msgid "Torrents"
-msgstr "种子"
-
-msgctxt "AppTile"
-msgid "Torrents"
-msgstr "种子"
-
 msgctxt "SettingsBody"
 msgid "Torrents"
 msgstr "种子"

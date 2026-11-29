@@ -1626,5 +1626,11 @@
  "Stop downloading {}": "停止下载 {}",
  "Take {} off the list": "将 {} 移出列表",
  "Taken off the list. What was downloaded is still in its folder.": "已移出列表。下载的内容仍在其文件夹中。",
- "What it brought": "下载内容"
+ "What it brought": "下载内容",
+ "A torrent of a file built for {}": "为 {} 构建的文件的种子",
+ "A torrent of a file built for {} processors": "为 {} 处理器构建的文件的种子",
+ "Bilby cannot update it. A newer version is another download.": "Bilby 无法更新它。更新的版本需要另行下载。",
+ "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby 只下载它，不会打开或安装其中任何内容。",
+ "Operating systems": "操作系统",
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "种子来自 {}，每一块到达时都会据此校验。"
 }

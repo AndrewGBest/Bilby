@@ -1696,5 +1696,11 @@
  "Stop downloading {}": "إيقاف تنزيل {}",
  "Take {} off the list": "إزالة {} من القائمة",
  "Taken off the list. What was downloaded is still in its folder.": "أُزيل من القائمة. ما تم تنزيله ما زال في مجلده.",
- "What it brought": "ما الذي جاء به"
+ "What it brought": "ما الذي جاء به",
+ "A torrent of a file built for {}": "تورنت لملف مبني لنظام {}",
+ "A torrent of a file built for {} processors": "تورنت لملف مبني لمعالجات {}",
+ "Bilby cannot update it. A newer version is another download.": "لا يستطيع Bilby تحديثه. الإصدار الأحدث تنزيل آخر.",
+ "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby ينزّله فقط. لا يُفتح ولا يُثبَّت أي شيء منه.",
+ "Operating systems": "أنظمة التشغيل",
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "التورنت يأتي من {}، وتُفحص كل قطعة مقابله عند وصولها."
 }

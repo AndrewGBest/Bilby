@@ -28,6 +28,14 @@ any release may change how something works.
   Library, with their progress, a button to show them in their folder, and Stop or
   Clear. A finished torrent's page names its files and says in plain words what
   each is (a disc image, a program for Windows, an archive). Bilby opens none of it.
+- **Operating systems, by their makers' own torrents.** A computer's home page
+  has an "Operating systems" row: Debian, Ubuntu, Arch Linux and Kali Linux, each
+  fetched as an image through the torrent its maker publishes. The torrent comes
+  from the maker's own site, so the check of every piece is a real one, and the
+  page says so. Recipes can now name `.torrent` files, and a `.torrent` file in a
+  project's releases is offered as a torrent of what it is named after.
+- A `.torrent` file among a project's release files is no longer taken for a
+  program to install.
 - **A download says more than a percentage.** Under its bar: how much is here, how
   fast it is coming, about how long is left, how many people it is connected to,
   and how much has been given to others. A torrent a search found also says how

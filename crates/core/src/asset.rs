@@ -487,6 +487,28 @@ fn detect_arch(norm: &str) -> TargetArch {
 /// Classify a release file by name. `None` means "not something a person installs".
 pub fn classify(name: &str) -> Option<AssetInfo> {
     let lower = name.to_ascii_lowercase();
+    // A `.torrent` file is a torrent of the file it is named after, never a program
+    // to run: `tool-linux-x86_64.AppImage.torrent` is for the system and processor
+    // its name says, and one of a disc image or anything else is for any.
+    if let Some(of) = lower.strip_suffix(".torrent").filter(|of| !of.is_empty()) {
+        let inner = classify(&name[..of.len()]);
+        return Some(AssetInfo {
+            format: Format::Torrent,
+            os: inner.as_ref().map_or(TargetOs::Unknown, |inner| inner.os.clone()),
+            // An image says which processor it is for even though it is no program
+            // to install: the one for this device is offered first.
+            arch: inner.as_ref().map_or_else(
+                || match detect_arch(&normalize(&name[..of.len()])) {
+                    TargetArch::Unknown => TargetArch::Any,
+                    named => named,
+                },
+                |inner| inner.arch.clone(),
+            ),
+            libc: None,
+            tv: false,
+            debug: false,
+        });
+    }
     let norm = normalize(name);
 
     if any(&norm, NOT_INSTALLABLE_TOKENS) || NOT_INSTALLABLE_SUFFIX.iter().any(|suffix| lower.ends_with(suffix)) {
@@ -544,6 +566,21 @@ mod tests {
     }
     fn arch(name: &str) -> TargetArch {
         c(name).arch
+    }
+
+    #[test]
+    fn a_torrent_file_is_a_torrent_of_what_it_is_named_after() {
+        // Never a program to run, whatever else its name says.
+        let image = c("debian-13.8.0-amd64-netinst.iso.torrent");
+        assert_eq!((image.format, image.os), (Format::Torrent, TargetOs::Unknown));
+        assert_eq!(image.arch, TargetArch::One(Arch::X86_64));
+        assert_eq!(arch("archlinux-2026.11.01.iso.torrent"), TargetArch::Any);
+        let app = c("Tool-2.1-linux-x86_64.AppImage.torrent");
+        assert_eq!(app.format, Format::Torrent);
+        assert_eq!((app.os, app.arch), (TargetOs::Known(Os::Linux), TargetArch::One(Arch::X86_64)));
+        assert_eq!(os("Tool-2.1-setup-x64.exe.torrent"), TargetOs::Known(Os::Windows));
+        assert_eq!(c("LibreOffice_25.8.3_Linux_x86-64_deb.tar.gz.torrent").format, Format::Torrent);
+        assert!(classify(".torrent").is_none());
     }
 
     #[test]

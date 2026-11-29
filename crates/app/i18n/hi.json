@@ -1640,5 +1640,11 @@
  "Stop downloading {}": "{} का डाउनलोड रोकें",
  "Take {} off the list": "{} को सूची से हटाएँ",
  "Taken off the list. What was downloaded is still in its folder.": "सूची से हटा दिया। जो डाउनलोड हुआ वह अपने फ़ोल्डर में ही है।",
- "What it brought": "इसमें क्या आया"
+ "What it brought": "इसमें क्या आया",
+ "A torrent of a file built for {}": "{} के लिए बनी फ़ाइल का टॉरेंट",
+ "A torrent of a file built for {} processors": "{} प्रोसेसर के लिए बनी फ़ाइल का टॉरेंट",
+ "Bilby cannot update it. A newer version is another download.": "Bilby इसे अपडेट नहीं कर सकता। नया संस्करण एक और डाउनलोड है।",
+ "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby इसे सिर्फ़ डाउनलोड करता है। इसकी कोई चीज़ खोली या इंस्टॉल नहीं की जाती।",
+ "Operating systems": "ऑपरेटिंग सिस्टम",
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "टॉरेंट {} से आता है, और हर टुकड़ा आते ही उससे जाँचा जाता है।"
 }

@@ -137,6 +137,16 @@ impl App {
             let current = self.current.lock().unwrap();
             let Some(details) = current.details.as_ref() else { return false };
             let id = &details.summary.id;
+            // A torrent the maker offers is only downloaded: nothing of it runs, so
+            // there is nothing here to be warned of. (A torrent from anywhere is
+            // another matter, and has its own notice.)
+            let only_fetched = current
+                .release()
+                .and_then(|release| release.options.get(index.max(0) as usize))
+                .is_some_and(|option| option.info.format == bilby_core::asset::Format::Torrent);
+            if only_fetched && id.source != bilby_core::model::SourceKind::Torrent {
+                return false;
+            }
             // The word on the button that was pressed: "Install", "Download".
             let verb = current
                 .release()

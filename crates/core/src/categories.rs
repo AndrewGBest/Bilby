@@ -26,7 +26,7 @@ pub struct Category {
 
 /// Every category, in the order they are shown: what people watch, hear and play
 /// first, then what they do, then what they work with.
-pub const ALL: [Category; 12] = [
+pub const ALL: [Category; 13] = [
     Category {
         title: "Video",
         key: "video",
@@ -64,6 +64,9 @@ pub const ALL: [Category; 12] = [
     },
     Category { title: "Developer tools", key: "develop", flathub: &["category/Development?"], tv: false },
     Category { title: "Utilities", key: "utilities", flathub: &["category/Utility?", "category/System?"], tv: true },
+    // Whole systems to put on a computer, which their makers give away as images:
+    // filled by recipes, and fetched by torrent from the makers' own sites.
+    Category { title: "Operating systems", key: "systems", flathub: &[], tv: false },
 ];
 
 /// Every key a hand-kept list may file an app under.

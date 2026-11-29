@@ -11,6 +11,9 @@ export struct AppCard {
     source: string,
     // What would be installed here, e.g. "AppImage · x86_64". Empty until checked.
     badge: string,
+    // Only downloaded, never installed (a torrent, an operating system's image):
+    // its button says "Download".
+    download-only: bool,
     version: string,
     popularity: string,
     initials: string,

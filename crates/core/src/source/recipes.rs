@@ -62,18 +62,23 @@ impl Recipes {
     }
 
     fn summary_of(&self, recipe: &Recipe) -> AppSummary {
-        let mut summary = AppSummary::new(AppId::new(SourceKind::Recipe, recipe.id.clone()), recipe.name.trim());
-        summary.summary = recipe.summary.trim().to_string();
-        summary.author = recipe.author.trim().to_string();
-        summary.homepage = recipe.homepage.clone();
-        summary.license = recipe.license.clone();
-        summary.category = recipe.category.clone();
-        summary.icon_url = recipe.icon.clone();
-        // The maker's site, for the app's page and its tile: it is where the files
-        // come from, which is what the person is trusting.
-        summary.origin = recipe::host_of(&recipe.homepage).map(|host| host.trim_start_matches("www.").to_string());
-        summary
+        summary_of(recipe)
     }
+}
+
+/// A recipe as a card and a page show it.
+pub fn summary_of(recipe: &Recipe) -> AppSummary {
+    let mut summary = AppSummary::new(AppId::new(SourceKind::Recipe, recipe.id.clone()), recipe.name.trim());
+    summary.summary = recipe.summary.trim().to_string();
+    summary.author = recipe.author.trim().to_string();
+    summary.homepage = recipe.homepage.clone();
+    summary.license = recipe.license.clone();
+    summary.category = recipe.category.clone();
+    summary.icon_url = recipe.icon.clone();
+    // The maker's site, for the app's page and its tile: it is where the files
+    // come from, which is what the person is trusting.
+    summary.origin = recipe::host_of(&recipe.homepage).map(|host| host.trim_start_matches("www.").to_string());
+    summary
 }
 
 impl Source for Recipes {
@@ -83,6 +88,13 @@ impl Source for Recipes {
 
     fn available_on(&self, _platform: &Platform) -> bool {
         true
+    }
+
+    /// The recipes filed under a category, by its name.
+    fn collection(&self, title: &str, limit: usize) -> Vec<AppSummary> {
+        let all = self.all();
+        let filed = all.iter().filter(|recipe| recipe.category.as_deref() == Some(title));
+        filed.take(limit.max(1)).map(|recipe| self.summary_of(recipe)).collect()
     }
 
     fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>> {

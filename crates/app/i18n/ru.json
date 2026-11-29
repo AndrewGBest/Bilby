@@ -1654,5 +1654,11 @@
  "Stop downloading {}": "Остановить загрузку {}",
  "Take {} off the list": "Убрать {} из списка",
  "Taken off the list. What was downloaded is still in its folder.": "Убрано из списка. Скачанное осталось в своей папке.",
- "What it brought": "Что скачалось"
+ "What it brought": "Что скачалось",
+ "A torrent of a file built for {}": "Торрент файла, собранного для {}",
+ "A torrent of a file built for {} processors": "Торрент файла, собранного для процессоров {}",
+ "Bilby cannot update it. A newer version is another download.": "Bilby не может обновить его. Более новая версия — это другая загрузка.",
+ "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby только скачивает его. Ничего из него не открывается и не устанавливается.",
+ "Operating systems": "Операционные системы",
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "Торрент получен от {}, и каждая часть сверяется с ним по мере поступления."
 }

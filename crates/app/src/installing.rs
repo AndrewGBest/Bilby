@@ -294,7 +294,7 @@ impl App {
                     install::aur::carry_out(app.host.as_ref(), http.as_ref(), &app.dirs, name, &mut stepping)?
                 } else if let (Action::Torrent, Some(client)) = (&work_option.plan.action, app.own_torrents()) {
                     // Bilby's own client fetches it, unless the person chose another.
-                    client.add(&log_id.key, &work_option.asset.url)?;
+                    client.add(&log_id.to_string(), &work_option.asset.url)?;
                     install::Outcome {
                         message: "Bilby is downloading it.".to_string(),
                         file: None,
@@ -382,7 +382,7 @@ impl App {
                         {
                             // How far the client has got with it is said on the page.
                             if option.plan.action == Action::Torrent && on_page {
-                                app.watch_torrent(ui, &details.summary.id.key);
+                                app.watch_torrent(ui, &details.summary.id.to_string());
                             }
                             app.start_queued(ui);
                             return app.update_next(ui);

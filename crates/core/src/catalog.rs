@@ -24,6 +24,9 @@ pub struct SearchOutcome {
     pub errors: Vec<String>,
 }
 
+/// The row and the category of whole systems (see `categories::ALL`).
+pub const OPERATING_SYSTEMS: &str = "Operating systems";
+
 pub struct Catalog {
     pub platform: Platform,
     sources: Vec<Arc<dyn Source>>,
@@ -337,6 +340,18 @@ impl Catalog {
             let at = usize::from(sections.first().is_some_and(|s| s.title == "Made for TV"));
             sections.splice(at..at, picked);
         }
+        // Whole systems to put on a computer, which their makers give away: a row
+        // of its own on a computer, from the recipes that came with the store.
+        if active.contains(&SourceKind::Recipe) && self.platform.form_factor == crate::platform::FormFactor::Desktop {
+            let systems: Vec<AppSummary> = crate::recipe::bundled()
+                .iter()
+                .filter(|recipe| recipe.category.as_deref() == Some(OPERATING_SYSTEMS))
+                .map(crate::source::recipes::summary_of)
+                .collect();
+            if !systems.is_empty() {
+                sections.push(Section { title: OPERATING_SYSTEMS.to_string(), apps: systems });
+            }
+        }
         // Websites are among the apps of their kind above; one row is only websites.
         if active.contains(&SourceKind::Web) {
             sections.push(Section { title: "Web apps".to_string(), apps: crate::source::web::featured() });
@@ -461,6 +476,9 @@ impl Catalog {
             .filter(|category| {
                 (active.contains(&SourceKind::Flathub) && !category.flathub.is_empty())
                     || (self.essentials && !category.known(&active, &self.platform).is_empty())
+                    // Or a recipe that came with the store is filed under it.
+                    || (active.contains(&SourceKind::Recipe)
+                        && crate::recipe::bundled().iter().any(|r| r.category.as_deref() == Some(category.title)))
             })
             .map(|category| category.title.to_string())
             .collect()

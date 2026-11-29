@@ -1626,5 +1626,11 @@
  "Stop downloading {}": "{} 다운로드 중지",
  "Take {} off the list": "{}을(를) 목록에서 빼기",
  "Taken off the list. What was downloaded is still in its folder.": "목록에서 뺐습니다. 내려받은 것은 폴더에 그대로 있습니다.",
- "What it brought": "내려받은 내용"
+ "What it brought": "내려받은 내용",
+ "A torrent of a file built for {}": "{}용으로 만든 파일의 토렌트",
+ "A torrent of a file built for {} processors": "{} 프로세서용으로 만든 파일의 토렌트",
+ "Bilby cannot update it. A newer version is another download.": "Bilby는 이것을 업데이트할 수 없습니다. 새 버전은 다시 내려받아야 합니다.",
+ "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby는 내려받기만 합니다. 그 안의 어떤 것도 열거나 설치하지 않습니다.",
+ "Operating systems": "운영 체제",
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "토렌트는 {}에서 제공하며, 도착하는 모든 조각을 그것과 대조해 확인합니다."
 }
