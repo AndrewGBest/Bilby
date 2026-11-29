@@ -1045,7 +1045,6 @@
  "Videos from independent creators, by subscription.": "订阅观看独立创作者的视频。",
  "Videos, anime and live streams, mostly in Chinese.": "视频、动画和直播，以中文为主。",
  "View": "查看",
- "View in Steam": "在 Steam 中查看",
  "View the store's update": "查看商店的更新",
  "View update": "查看更新",
  "View {}": "查看 {}",
@@ -1798,5 +1797,6 @@
  "See what takes room": "查看占用情况",
  "The largest apps Bilby placed": "Bilby 放置的最大应用",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "这是 Bilby 自己放在此设备上的内容。由系统或 Flatpak 安装的应用由它们各自统计；来源提供大小时，每个此类应用的页面会注明。",
- "What takes room": "占用空间的内容"
+ "What takes room": "占用空间的内容",
+ "See it in Steam": "在 Steam 中查看"
 }

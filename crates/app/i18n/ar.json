@@ -1060,7 +1060,6 @@
  "Videos from independent creators, by subscription.": "فيديوهات من صنّاع محتوى مستقلين، باشتراك.",
  "Videos, anime and live streams, mostly in Chinese.": "فيديوهات وأنمي وبث مباشر، أغلبها بالصينية.",
  "View": "عرض",
- "View in Steam": "عرض في Steam",
  "View the store's update": "عرض تحديث المتجر",
  "View update": "عرض التحديث",
  "View {}": "عرض {}",
@@ -1868,5 +1867,6 @@
  "See what takes room": "عرض ما يشغل المساحة",
  "The largest apps Bilby placed": "أكبر التطبيقات التي وضعها Bilby",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "ما وضعه Bilby نفسه على هذا الجهاز. التطبيقات التي ثبّتها نظامك أو Flatpak يحصيانها هما؛ وصفحة كل تطبيق منها تذكر حجمه حيث يذكره مصدره.",
- "What takes room": "ما يشغل المساحة"
+ "What takes room": "ما يشغل المساحة",
+ "See it in Steam": "عرضه في Steam"
 }

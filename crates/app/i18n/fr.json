@@ -1048,7 +1048,6 @@
  "Videos from independent creators, by subscription.": "Des vidéos de créateurs indépendants, sur abonnement.",
  "Videos, anime and live streams, mostly in Chinese.": "Vidéos, animes et diffusions en direct, surtout en chinois.",
  "View": "Voir",
- "View in Steam": "Voir dans Steam",
  "View the store's update": "Voir la mise à jour de la boutique",
  "View update": "Voir la mise à jour",
  "View {}": "Voir {}",
@@ -1812,5 +1811,6 @@
  "See what takes room": "Voir ce qui prend de la place",
  "The largest apps Bilby placed": "Les plus grosses applications placées par Bilby",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Ce que Bilby lui-même a placé sur cet appareil. Les applications installées par votre système ou par Flatpak sont comptées par eux ; la page de chacune indique sa taille lorsque sa source la donne.",
- "What takes room": "Ce qui prend de la place"
+ "What takes room": "Ce qui prend de la place",
+ "See it in Steam": "Le voir dans Steam"
 }

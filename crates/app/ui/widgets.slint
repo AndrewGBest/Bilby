@@ -110,9 +110,9 @@ export component Button inherits Rectangle {
     height: font-size * 2.9;
     border-radius: 10px;
     clip: root.progress >= 0;
-    // Pressing gives a little, as a real button does.
-    transform-scale: ta.pressed && root.enabled ? 0.96 : 1;
-    animate transform-scale { duration: Theme.quick; easing: ease-out; }
+    // A press shows in the button's colour, not its size. Drawn a little smaller
+    // (as it once was while pressed), a button is drawn through a scaled layer, and
+    // on some screens its words came out smeared, pressed or not.
     if root.progress >= 0 : Rectangle {
         x: 0;
         width: parent.width * clamp(root.progress, 0.03, 1.0);
@@ -120,7 +120,7 @@ export component Button inherits Rectangle {
         background: Theme.accent.with-alpha(0.32);
         animate width { duration: Theme.smooth; easing: ease-out; }
     }
-    background: !enabled ? Theme.surface-2 : primary ? (ta.pressed ? Theme.accent.darker(15%) : ta.has-hover ? Theme.accent.brighter(8%) : Theme.accent) : (ta.has-hover ? Theme.surface-2 : Theme.surface);
+    background: !enabled ? Theme.surface-2 : primary ? (ta.pressed ? Theme.accent.darker(15%) : ta.has-hover ? Theme.accent.brighter(8%) : Theme.accent) : (ta.pressed ? Theme.stroke : ta.has-hover ? Theme.surface-2 : Theme.surface);
     border-width: fs.has-focus ? 2px : primary ? 0px : 1px;
     border-color: fs.has-focus ? Theme.focus : Theme.stroke;
     accessible-role: button;

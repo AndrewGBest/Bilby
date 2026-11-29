@@ -400,6 +400,10 @@ impl App {
                     Err(bilby_core::Error::Cancelled) => {}
                     Err(e) => app.note_ended(&whose.0, &whose.1, &e.to_string(), true),
                 }
+                // Said in the Activity list at once, whichever way the rest of this
+                // goes: a hand-over to another store ends here with nothing more to
+                // redraw, and its row would otherwise stand there as still starting.
+                app.show_activity(ui);
                 match result {
                     Ok(mut outcome) => {
                         if fetched {

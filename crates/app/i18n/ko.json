@@ -1045,7 +1045,6 @@
  "Videos from independent creators, by subscription.": "독립 크리에이터의 동영상 구독 서비스.",
  "Videos, anime and live streams, mostly in Chinese.": "동영상, 애니메이션, 실시간 방송, 대부분 중국어.",
  "View": "보기",
- "View in Steam": "Steam에서 보기",
  "View the store's update": "스토어 업데이트 보기",
  "View update": "업데이트 보기",
  "View {}": "{} 보기",
@@ -1798,5 +1797,6 @@
  "See what takes room": "공간을 차지하는 항목 보기",
  "The largest apps Bilby placed": "Bilby가 배치한 가장 큰 앱",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Bilby가 직접 이 기기에 둔 것들입니다. 시스템이나 Flatpak이 설치한 앱은 그쪽에서 집계하며, 출처가 크기를 알려 주면 각 앱의 페이지에 표시됩니다.",
- "What takes room": "공간을 차지하는 항목"
+ "What takes room": "공간을 차지하는 항목",
+ "See it in Steam": "Steam에서 보기"
 }

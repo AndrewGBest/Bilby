@@ -9,18 +9,16 @@ export component AppTile inherits Rectangle {
     in property <AppCard> app;
     callback clicked;
     border-radius: 14px;
-    background: ta.has-hover ? Theme.surface-2 : Theme.surface;
+    background: ta.pressed ? Theme.stroke : ta.has-hover ? Theme.surface-2 : Theme.surface;
     border-width: fs.has-focus ? 2px : 1px;
     border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : Theme.stroke;
     accessible-role: button;
     accessible-label: app.name;
     accessible-description: app.summary;
     accessible-action-default => { root.clicked(); }
-    // Under the pointer the tile changes colour and edge, not size: drawn a little
-    // larger, its words were stretched and came out smeared for as long as it was hovered.
-    transform-scale: ta.pressed ? 0.985 : 1;
+    // Under the pointer or a press the tile changes colour and edge, never size:
+    // drawn larger or smaller, its words were stretched and came out smeared.
     animate background, border-color { duration: Theme.quick; }
-    animate transform-scale { duration: Theme.quick; easing: ease-out; }
     fs := FocusScope {
         focus-on-click: false;
         key-pressed(event) => {

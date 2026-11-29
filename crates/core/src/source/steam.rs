@@ -248,6 +248,39 @@ impl Steam {
     }
 }
 
+/// The same page inside the Steam app, for a link to one player's review of a game
+/// as this store builds it (`https://steamcommunity.com/profiles/<number>/recommended/<number>/`):
+/// someone with Steam installed is signed in there, and can answer or rate the
+/// review. `None` for any other address, which is opened as it is.
+pub fn in_steam(url: &str) -> Option<String> {
+    let rest = url.strip_prefix("https://steamcommunity.com/profiles/")?;
+    let (profile, rest) = rest.split_once("/recommended/")?;
+    let game = rest.trim_end_matches('/');
+    let number = |text: &str| (1..=20).contains(&text.len()) && text.bytes().all(|b| b.is_ascii_digit());
+    (number(profile) && number(game)).then(|| format!("steam://openurl/{url}"))
+}
+
+/// Put a game's page in Steam ahead of "Install with Steam", for a game that costs
+/// money and is not known to be the person's. Asked to install a game its account
+/// does not own, Steam only answers with an error; its page there is where the
+/// game is bought, and says "Play" or "Install" for one that is owned after all.
+/// A free game, and one known to be owned, are installed straight away as before.
+pub fn lead_with_its_page(details: &mut crate::model::AppDetails, owned: bool) {
+    let app = &details.summary;
+    let free = app.price.as_deref() == Some("Free");
+    if app.id.source != SourceKind::Steam || owned || free || app.installed_version.is_some() {
+        return;
+    }
+    let reorder = |release: &mut crate::model::ResolvedRelease| {
+        if let Some(at) = release.options.iter().position(|option| option.asset.url.starts_with("steam://store/")) {
+            let page = release.options.remove(at);
+            release.options.insert(0, page);
+        }
+    };
+    details.release.iter_mut().for_each(reorder);
+    details.versions.iter_mut().for_each(reorder);
+}
+
 /// What is said of a Windows game on Linux, by how well players say Steam's Proton
 /// runs it: perfectly, well, with small problems, badly, not at all; and last,
 /// what is said when nobody has reported on it. A page shows these as its answer
@@ -786,7 +819,9 @@ impl Source for Steam {
             .filter(|written| !written.review.trim().is_empty())
             .map(|written| {
                 let hours = written.author.playtime_forever / 60;
-                let whole = written.review.trim();
+                // Written with BBCode marks ([h1], [list], [spoiler]): read as plain text.
+                let whole = crate::bbcode::plain(&written.review);
+                let whole = whole.as_str();
                 // People write at length on Steam: the opening of a long one is
                 // shown, with the way to the whole of it on Steam's own page.
                 let long = whole.chars().count() > 700;
@@ -969,6 +1004,73 @@ mod tests {
         assert!(
             controls_of(Some("full")).gamepad && !controls_of(Some("partial")).gamepad && !controls_of(None).gamepad
         );
+    }
+
+    #[test]
+    fn a_players_review_opens_inside_steam_and_nothing_else_does() {
+        let review = "https://steamcommunity.com/profiles/76561198000000001/recommended/413150/";
+        assert_eq!(in_steam(review), Some(format!("steam://openurl/{review}")));
+        for other in [
+            "https://steamcommunity.com/profiles/someone/recommended/413150/",
+            "https://steamcommunity.com/profiles/7656/recommended/413150/../x",
+            "https://example.com/profiles/7656/recommended/413150/",
+            "https://store.steampowered.com/app/413150",
+        ] {
+            assert_eq!(in_steam(other), None, "{other}");
+        }
+    }
+
+    #[test]
+    fn a_game_that_costs_money_and_is_not_owned_leads_with_its_page_in_steam() {
+        use crate::model::{AppDetails, AppId, AppSummary, Asset, InstallOption, ResolvedRelease};
+        let option = |url: &str| {
+            let info = crate::asset::AssetInfo {
+                format: Format::StoreApp,
+                os: TargetOs::Known(Os::Linux),
+                arch: TargetArch::Unknown,
+                libc: None,
+                tv: false,
+                debug: false,
+            };
+            let asset =
+                Asset { name: url.to_string(), size: 0, url: url.to_string(), digest: None, info: Some(info.clone()) };
+            let platform = crate::platform::Platform::preset("linux-x64-arch").unwrap();
+            let plan = crate::install::plan(&asset, &info, &platform);
+            let verdict = crate::compat::evaluate(&info, &platform);
+            InstallOption { asset, info, verdict, plan }
+        };
+        let game = |price: Option<&str>| {
+            let mut summary = AppSummary::new(AppId::parse("steam:413150").unwrap(), "Stardew Valley");
+            summary.price = price.map(str::to_string);
+            let release = ResolvedRelease {
+                version: String::new(),
+                published: String::new(),
+                prerelease: false,
+                notes: String::new(),
+                options: vec![option("steam://install/413150"), option("steam://store/413150")],
+                hidden: Vec::new(),
+            };
+            AppDetails {
+                summary,
+                release: Some(release.clone()),
+                unavailable_reason: None,
+                versions: vec![release],
+                history: Vec::new(),
+            }
+        };
+        let first = |details: &AppDetails| details.release.as_ref().unwrap().options[0].plan.verb.clone();
+        // Not known to be owned, and it costs money: its page, where it is bought.
+        let mut paid = game(Some("$14.99"));
+        lead_with_its_page(&mut paid, false);
+        assert_eq!(first(&paid), "See it in Steam");
+        assert_eq!(paid.versions[0].options[1].plan.verb, "Install with Steam", "still there, second");
+        // Owned, or free: installed straight away.
+        let mut owned = game(Some("$14.99"));
+        lead_with_its_page(&mut owned, true);
+        assert_eq!(first(&owned), "Install with Steam");
+        let mut free = game(Some("Free"));
+        lead_with_its_page(&mut free, false);
+        assert_eq!(first(&free), "Install with Steam");
     }
 
     #[test]

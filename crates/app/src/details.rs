@@ -384,6 +384,12 @@ impl App {
 
     pub(crate) fn show_details(&self, ui: &AppWindow, details: AppDetails) {
         let store = ui.global::<Store>();
+        // A Steam game that costs money and is not known to be the person's leads
+        // with its page in Steam, where it is bought, not with an install that
+        // Steam would refuse.
+        let mut details = details;
+        let owned = self.owns(&details.summary.id);
+        bilby_core::source::steam::lead_with_its_page(&mut details, owned);
         store.set_details_loading(false);
         // The list's display name ("Tidewave") reads better than the repository's ("tidewave").
         // Something for adults that was opened by its link, not chosen from a covered

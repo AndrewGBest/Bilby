@@ -6,6 +6,19 @@ any release may change how something works.
 
 ## Unreleased
 
+- A Steam game that costs money and is not known to be yours leads with "See it
+  in Steam", its page there, where it is bought. "Install with Steam" was first
+  before, and Steam answered it with an error for a game the account does not own.
+  A free game, and one Bilby knows you own, install as before.
+- An install that hands over to another store (Steam, the Microsoft Store) no
+  longer leaves a "Starting…" entry standing in the Activity list.
+- Reviews from Steam are shown as plain text: their square-bracket marks for
+  headings, lists, links, tables and spoilers are read, not shown.
+- "Read the full review" of a Steam review opens in the Steam app where it is
+  installed. Writing a review comes before the list of reviews, not after it.
+- Buttons and tiles no longer change size when pressed, which smeared their words
+  on some screens.
+
 - On a computer, the top of an app's page no longer has an empty stretch in the
   middle: what the app is sits on the left under its name, and where it comes from
   and its other versions sit on the right under the button.

@@ -261,6 +261,15 @@ impl App {
     /// Open an address for the person: in Longboard on a TV, where that is the
     /// browser a remote can work, and in their usual browser anywhere else.
     pub fn open_address(&self, ui: &AppWindow, url: &str) {
+        // A player's review on Steam opens in the Steam app where that is installed:
+        // the person is signed in there. Failing that, in the browser like the rest.
+        if !self.lacks_steam() && !self.opens_sites_in_longboard() {
+            if let Some(inside) = bilby_core::source::steam::in_steam(url) {
+                if (self.opener)(std::path::Path::new(&inside)).is_ok() {
+                    return;
+                }
+            }
+        }
         let longboard =
             self.opens_sites_in_longboard().then(|| bilby_core::install::find_longboard(&self.dirs)).flatten();
         let opened = match longboard {

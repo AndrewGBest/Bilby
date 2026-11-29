@@ -200,7 +200,7 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
             let scheme = asset.url.split("://").next().unwrap_or("");
             let (store, verb) = match scheme {
                 "steam" if asset.url.starts_with("steam://install/") => ("Steam", "Install with Steam"),
-                "steam" => ("Steam", "View in Steam"),
+                "steam" => ("Steam", "See it in Steam"),
                 "macappstore" => ("the App Store", "Get on the App Store"),
                 "ms-windows-store" => ("the Microsoft Store", "Get from the Microsoft Store"),
                 "https" if asset.url.starts_with("https://www.gog.com/") => ("GOG's website", "Get it on GOG"),

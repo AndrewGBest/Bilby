@@ -1045,7 +1045,6 @@
  "Videos from independent creators, by subscription.": "インディーズクリエイターの動画をサブスクリプションで。",
  "Videos, anime and live streams, mostly in Chinese.": "動画、アニメ、ライブ配信。主に中国語です。",
  "View": "表示",
- "View in Steam": "Steam で表示",
  "View the store's update": "ストアのアップデートを表示",
  "View update": "アップデートを表示",
  "View {}": "{} を表示",
@@ -1798,5 +1797,6 @@
  "See what takes room": "容量の内訳を見る",
  "The largest apps Bilby placed": "Bilby が配置した中で大きいアプリ",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Bilby 自身がこのデバイスに置いたものです。システムや Flatpak がインストールしたアプリはそれぞれが管理しており、入手元がサイズを示す場合は各アプリのページに表示されます。",
- "What takes room": "容量を使っているもの"
+ "What takes room": "容量を使っているもの",
+ "See it in Steam": "Steam で見る"
 }
