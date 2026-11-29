@@ -139,6 +139,7 @@ fn main() -> ExitCode {
         }
         Some("qbittorrent") if args.len() >= 5 => qbittorrent(&catalog, &args[1..]),
         Some("torrent") if args.len() == 3 => fetch_torrent(&args[1], &args[2]),
+        Some("indexers") if args.len() >= 3 => indexers(&catalog, &args[1..]),
         Some("recipe") if args.len() >= 3 && args[1] == "check" => recipe_check(&catalog, &args[2..]),
         Some("recipe") if args.len() == 3 && args[1] == "share" => recipe_share(&catalog, &args[2]),
         Some("recipe") if (3..=4).contains(&args.len()) && args[1] == "index" => recipe_index(&args[2], args.get(3)),
@@ -662,4 +663,31 @@ fn fetch_torrent(link: &str, folder: &str) -> Result<(), String> {
             None => return Err("the client does not have it".to_string()),
         }
     }
+}
+
+/// Ask the person's Prowlarr or Jackett from a terminal: which it is, and, given
+/// words, what it finds for them.
+///
+///   bilby-cli indexers <address> <API key> [words...]
+fn indexers(catalog: &Catalog, args: &[String]) -> Result<(), String> {
+    use bilby_core::indexers::{check, search, Connection};
+    let connection = Connection { address: args[0].clone(), key: args[1].clone() };
+    let http = catalog.http();
+    let (kind, what) = check(http.as_ref(), &connection).map_err(|e| e.to_string())?;
+    println!("{what}");
+    if args.len() > 2 {
+        let found = search(http.as_ref(), &connection, kind, &args[2..].join(" ")).map_err(|e| e.to_string())?;
+        for (site, one) in found.iter().take(12) {
+            let (seeds, leech) = (one.seeds.unwrap_or(0), one.leech.unwrap_or(0));
+            let day = one.published.map(bilby_core::model::date_from_unix).unwrap_or_default();
+            println!(
+                "{seeds:>5} seeds {leech:>4} leech  {:>12}  {day:10}  {site}: {}",
+                one.size.unwrap_or(0),
+                one.name
+            );
+            println!("      {}  |  {}", one.link.chars().take(70).collect::<String>(), one.page);
+        }
+        println!("{} found", found.len());
+    }
+    Ok(())
 }

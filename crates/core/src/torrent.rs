@@ -277,6 +277,16 @@ pub fn remember(torrent: Torrent) {
                 old.files = torrent.files;
                 old.size = old.size.max(torrent.size);
             }
+            // What a search says of it is newer each time: who has it now.
+            old.seeds = torrent.seeds.or(old.seeds);
+            old.leech = torrent.leech.or(old.leech);
+            old.published = torrent.published.or(old.published);
+            if old.site.is_empty() {
+                old.site = torrent.site;
+            }
+            if old.page.is_empty() {
+                old.page = torrent.page;
+            }
             for tracker in torrent.trackers {
                 if !old.trackers.contains(&tracker) && old.trackers.len() < 40 {
                     old.trackers.push(tracker);

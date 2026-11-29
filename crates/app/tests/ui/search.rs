@@ -427,6 +427,23 @@ fn a_torrent_file_is_read_and_shown_with_what_is_in_it() {
     assert_eq!(s.store().get_app().name, "My App");
     assert_eq!(s.store().get_app().summary, "A torrent of 2 files, 1000 B in all.");
     assert!(s.store().get_about().contains("docs/README") && s.store().get_about().contains("setup.exe"));
+    // Reached through a search result that gave only the file's address, the page
+    // keeps what the search said of it: who has it, and where it was found.
+    s.click("Back");
+    let result = bilby_core::torrent::Torrent {
+        hash: "00000000000000000000000000000000000000ab".to_string(),
+        name: "My App".to_string(),
+        file: file.to_string_lossy().into_owned(),
+        seeds: Some(42),
+        leech: Some(3),
+        site: "Site Example".to_string(),
+        ..Default::default()
+    };
+    bilby_core::torrent::remember(result);
+    s.app.open(&s.ui, "torrent:00000000000000000000000000000000000000ab");
+    assert_eq!(s.store().get_app().name, "My App");
+    assert_eq!(s.store().get_app().popularity, "42 seeders · 3 leechers");
+    assert_eq!(s.store().get_app().author, "Site Example");
     // A file that is no torrent says so and opens nothing.
     s.click("Back");
     std::fs::write(&file, "not one").unwrap();

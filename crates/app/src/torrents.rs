@@ -55,8 +55,21 @@ impl App {
                 if size > LARGEST {
                     return Err("That is not a torrent file.".to_string());
                 }
-                let found =
+                let mut found =
                     torrent::from_file(&std::fs::read(&file).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
+                // What a search said of it (who has it, where it was found) is not in
+                // the file: it is carried over from the result that led here.
+                if let Some(result) = torrent::all_remembered().into_iter().find(|known| known.file == input) {
+                    found.seeds = found.seeds.or(result.seeds);
+                    found.leech = found.leech.or(result.leech);
+                    found.published = found.published.or(result.published);
+                    if found.site.is_empty() {
+                        found.site = result.site;
+                    }
+                    if found.page.is_empty() {
+                        found.page = result.page;
+                    }
+                }
                 let id = AppId::new(SourceKind::Torrent, found.hash.clone());
                 torrent::remember(found);
                 Ok(id)

@@ -43,7 +43,14 @@ impl Http for Pretend {
     fn get_private(&self, url: &str) -> Result<String> {
         self.asked.lock().unwrap().push(url.to_string());
         if !url.contains("apikey=right%20key") {
-            return Err(Error::Status { code: 401, url: url.to_string() });
+            // Prowlarr refuses the request; Jackett answers it, with an error inside.
+            return match self.prowlarr {
+                true => Err(Error::Status { code: 401, url: url.to_string() }),
+                false if url.contains("/api/v1/") => Err(Error::NotFound(url.to_string())),
+                false => {
+                    Ok("<?xml version=\"1.0\"?>\n<error code=\"100\" description=\"Invalid API Key\" />".to_string())
+                }
+            };
         }
         let path = url.split('?').next().unwrap_or("");
         match (self.prowlarr, path) {
@@ -62,7 +69,7 @@ impl Http for Pretend {
             .to_string()),
             (false, p) if p.ends_with("/torznab/api") && url.contains("t=caps") => Ok("<caps><server title=\"Jackett\"/></caps>".to_string()),
             (false, p) if p.ends_with("/torznab/api") && url.contains("q=nothing%20allowed") => {
-                Ok(r#"<error code="100" description="Invalid API Key" />"#.to_string())
+                Ok(r#"<error code="201" description="Incorrect parameter" />"#.to_string())
             }
             (false, p) if p.ends_with("/torznab/api") => Ok(FEED.to_string()),
             _ => Err(Error::NotFound(url.to_string())),
@@ -129,7 +136,7 @@ fn jackett_is_recognised_and_its_torznab_feed_is_read() {
     assert_eq!(search(&jackett, &full, Kind::Torznab, "harbor").unwrap().len(), 2);
     // What it says when it will not search is passed on.
     let refused = search(&jackett, &here, Kind::Jackett, "nothing allowed").unwrap_err().to_string();
-    assert_eq!(refused, "It would not search: Invalid API Key");
+    assert_eq!(refused, "It would not search: Incorrect parameter");
 }
 
 #[test]

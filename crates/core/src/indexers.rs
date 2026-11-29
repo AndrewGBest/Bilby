@@ -13,9 +13,11 @@
 //! - Any Torznab address given in full (one ending in `/api`), for one site in
 //!   either program or for anything else that speaks Torznab.
 //!
-//! [Written from Prowlarr's published API description, Jackett's README and the
-//! Torznab specification, and run only against stand-ins that answer as those say:
-//! neither program has been asked for real.]
+//! [Run against Jackett 0.25.57 and Prowlarr 3.1.0 on Linux, each with one site set
+//! up: telling which of the two it is, a wrong key, a search, a Torznab address
+//! given in full (Jackett's for one site, Prowlarr's for one site), and results that
+//! come with only the address of a torrent file. Not tried: a result whose
+//! address leads on to a magnet link instead of a file.]
 
 use crate::error::{Error, Result};
 use crate::http::{url_encode, Http};
@@ -201,6 +203,13 @@ fn refused(said: &str) -> Result<()> {
     match error.captures(said) {
         Some(why) => {
             let why: String = unescape(&why[1]).chars().filter(|c| !c.is_control()).take(120).collect();
+            // Jackett answers a wrong key this way, not by refusing the request.
+            // [Seen from Jackett 0.25.57: "Invalid API Key".]
+            let small = why.to_lowercase().replace(' ', "");
+            let about_the_key = small.contains("apikey"); // (not shown)
+            if about_the_key {
+                return Err(trouble(Error::Status { code: 401, url: String::new() }, "Jackett"));
+            }
             Err(Error::Unsupported(format!("It would not search: {why}")))
         }
         None => Ok(()),
