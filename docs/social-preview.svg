@@ -18,6 +18,6 @@
 <rect width="256" height="256" rx="58" fill="url(#g0)"/><ellipse cx="96" cy="74" rx="17" ry="52" transform="rotate(-12 96 74)" fill="#fff"/><ellipse cx="160" cy="74" rx="17" ry="52" transform="rotate(12 160 74)" fill="#fff"/><ellipse cx="97" cy="78" rx="7.1" ry="34.3" transform="rotate(-12 97 78)" fill="#c9b6ff"/><ellipse cx="159" cy="78" rx="7.1" ry="34.3" transform="rotate(12 159 78)" fill="#c9b6ff"/><path d="M58 104 H198 L210 204 Q211 220 194 220 H62 Q45 220 46 204 Z" fill="#fff"/><circle cx="104" cy="150" r="8" fill="#2a2d55"/><circle cx="152" cy="150" r="8" fill="#2a2d55"/><path d="M117 172 h22 l-11 12 z" fill="#2a2d55"/>
 </g>
 <text x="208" y="214" font-family="Noto Sans" font-weight="700" font-size="84" fill="#ffffff">Bilby</text>
-<text font-family="Noto Sans" font-weight="600" font-size="38" fill="#e8eaf6"><tspan x="80" y="322">An app store that only</tspan><tspan x="80" y="372">shows what runs on</tspan><tspan x="80" y="422">your device.</tspan></text>
-<text font-family="Noto Sans" font-size="23" fill="#9aa3c7"><tspan x="80" y="486">Linux · Windows · macOS · Android</tspan><tspan x="80" y="520">Desktop, phone or TV</tspan><tspan x="80" y="554">No account, no server, no tracking</tspan></text>
+<text font-family="Noto Sans" font-weight="600" font-size="38" fill="#e8eaf6"><tspan x="80" y="322">One store for all your</tspan><tspan x="80" y="372">software, wherever it</tspan><tspan x="80" y="422">comes from.</tspan></text>
+<text font-family="Noto Sans" font-size="23" fill="#9aa3c7"><tspan x="80" y="486">Stores · packages · releases · torrents</tspan><tspan x="80" y="520">Tells you how safe each source is</tspan><tspan x="80" y="554">Linux · Windows · macOS · Android · TV</tspan></text>
 </svg>

@@ -185,8 +185,12 @@ pub fn of_app(app: &AppSummary, option: Option<&InstallOption>, own: Vec<Fact>, 
         facts[3] = own.remove(0);
     }
     // What this app may reach is known: the lines that follow say it.
-    if kind == SourceKind::Flathub && !own.is_empty() {
-        facts[3] = fact(Mark::Good, "Sandboxed. This app's permissions are listed below.");
+    // On the app's own page, "shown on its page" would send the person in a circle.
+    if kind == SourceKind::Flathub {
+        facts[3] = match own.is_empty() {
+            true => fact(Mark::Good, "Sandboxed by Flatpak."),
+            false => fact(Mark::Good, "Sandboxed. This app's permissions are listed below."),
+        };
     }
     // What this one app asks to reach goes right under what its source allows.
     facts.splice(4..4, own);

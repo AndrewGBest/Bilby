@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/social-preview.png" width="880" alt="Banner: Bilby, an app store that only shows what runs on your device, beside its Discover page">
+  <img src="docs/social-preview.png" width="880" alt="Banner: Bilby, one store for all your software, wherever it comes from, beside its Discover page">
 </p>
 
 <h1 align="center">
@@ -7,7 +7,9 @@
 </h1>
 
 <p align="center">
-  Every kind of app: free and paid, open source and not, games included.<br>
+  <b>One store for all your software, wherever it comes from.</b><br>
+  Stores, package managers, developers' release pages and torrents, in one place,<br>
+  with a plain word on how far each of them can be trusted.<br>
   For Linux, Windows, macOS and Android, on a desktop, a phone or a TV.<br>
   No Bilby account. No server of ours. No tracking.
 </p>
@@ -21,6 +23,7 @@
 <p align="center">
   <a href="#download">Download</a> ·
   <a href="#what-you-can-do">What it does</a> ·
+  <a href="#know-what-you-are-installing">Safety</a> ·
   <a href="#where-apps-come-from">Sources</a> ·
   <a href="#how-ready-is-it">Status</a> ·
   <a href="docs/DEVELOPMENT.md">Build it</a> ·
@@ -31,21 +34,27 @@
 
 ## The idea
 
-Apps are scattered. One is in your system's package manager, another on a store, a
-third is a page of 18 download files where you have to work out which one is yours.
+Software is scattered. One app is in your system's package manager, another on a
+store, a third is a page of 18 download files where you have to work out which one is
+yours, a fourth is a torrent somebody linked to.
 
-**Bilby puts them in one place and works out what fits.** It looks at your system
-(Windows, macOS, or which kind of Linux), your processor and the kind of device you
-are on, shows only what runs there, and gives each app one **Install** button.
+**Bilby is one store over all of them.** It does not keep a list of approved apps of
+its own. It searches the places your device can install from, live, and shows what it
+finds as one catalog:
 
-The catalog is as big as the sources themselves. Bilby does not keep its own list of
-approved apps; it searches each source's whole catalog live.
+- **Package managers**: winget, Homebrew, Flathub, the Snap Store, your Linux
+  distribution's repositories, the AUR.
+- **Other stores**: Steam, GOG, the Mac App Store, the Microsoft Store, Google Play,
+  F-Droid.
+- **Developers' own release pages**: GitHub, GitLab, Codeberg, and apps fetched from
+  their makers' websites.
+- **What you bring yourself**: a list of apps on your own server, a website added
+  like an app, a magnet link or a `.torrent` file.
 
-It is not limited to one kind of app or one kind of source. It searches the places
-your device can install from: package managers (winget, Homebrew, Flathub, the Snap
-Store, your Linux distribution's repositories), other stores (Steam, the Mac App
-Store) and developers' own release pages (GitHub, GitLab, Codeberg). The
-[full list](#where-apps-come-from) is below.
+For each app it works out what fits your system, your processor and the kind of
+device you are on, shows only what runs there, and gives it one **Install** button.
+One app is one result, however many sources have it. The
+[full list of sources](#where-apps-come-from) is below.
 
 | On a desktop | On a phone | On a TV |
 |:---:|:---:|:---:|
@@ -53,6 +62,34 @@ Store) and developers' own release pages (GitHub, GitLab, Codeberg). The
 | Mouse and keyboard | Touch | Remote only |
 
 <sub>The screenshots show the built-in demo catalog. The apps in it are made up.</sub>
+
+## Know what you are installing
+
+Sources are not equally careful, and a store that mixes them should say so. Every
+app's page has a short card about the source it comes from, in plain sentences and
+always in the same order: who reviews what is published there, who builds it, how the
+download is checked, what the app can reach once installed, and who keeps it up to
+date. A tick is a protection, a dash is worth knowing, a triangle is a risk.
+
+![The cards for Flathub, GitHub and a torrent](docs/screenshots/desktop-safety.png)
+
+- **It follows the file, not only the source.** A system package from GitHub says it
+  installs with administrator rights; an AppImage says it is not sandboxed; a Flathub
+  app lists what it asks to reach (all your files, the network, every device); a snap
+  says whether it is confined.
+- **Sources can be compared.** Where the same app comes from several, their cards
+  open side by side, with a button to switch.
+- **Settings has the same cards** for every source, next to the switch that turns
+  the source off.
+- **The first install from a source nobody reviews** (GitHub, GitLab, Codeberg, the
+  AUR, a list of your own, a recipe, a torrent) is preceded, once, by a short word on
+  what is different there.
+- **The source's own page is one press away**, so the code or the build script can be
+  read before it runs. On a TV it opens in Longboard.
+
+Each line is a fact about the place or the file, written by Bilby from how each
+source describes itself. It is not a verdict on any one app, and nobody at those
+sources has reviewed the wording.
 
 ## Download
 
@@ -117,8 +154,15 @@ Each release lists a `SHA256SUMS` file to check a download against, and
   `.dmg` or `.pkg` on macOS, a package, AppImage or Flatpak on Linux. For a package
   from winget, the Snap Store or your distribution, it runs the install itself, and
   your system asks for your password when one is needed.
-- The one exception is the AUR, where building asks questions as it goes: Bilby opens
-  a terminal on the build, and shows the command only if it cannot find a terminal.
+- Packages from the AUR are built by Bilby itself, with no terminal: it fetches the
+  build script, installs what the build needs, builds the package and installs it,
+  saying which step it is at. The only thing to answer is your system's password.
+  What a script needs from the AUR is built first.
+- A torrent you bring (a pasted magnet link, or a `.torrent` file by its place or
+  address) gets a page like any app's, and **Download** hands it to the torrent
+  client on your computer. Bilby lists no torrents and knows of no place that does;
+  nothing in one is opened or run by it. [A first step: searching, and a client of
+  Bilby's own, are being built.]
 - Downloads are checked against the checksum the source publishes, when there is one.
 - Bilby checks what an app needs before you download it. An AppImage on a Linux system
   without FUSE 2 says so on its page, and Bilby deals with it: it installs the missing
@@ -159,6 +203,9 @@ Each release lists a `SHA256SUMS` file to check a download against, and
   newer is out. On a desktop it also lists the apps that got onto the device some
   other way, and can remove them.
 - Update one app or all of them, or skip a version you do not want.
+- That includes what came from the AUR: every AUR package on the computer is in the
+  Library, and one with a newer version there is rebuilt from the Update button.
+  Snaps are listed too, and update themselves.
 - On Linux, Bilby can update the system itself too, through pacman, apt, dnf and Flatpak.
 
 **Use it from the sofa**
@@ -184,7 +231,7 @@ Each source only appears on devices it applies to. A Windows user never sees the
 | **Homebrew** | macOS | Thousands of Mac apps. Bilby downloads each from its publisher and checks it; Homebrew itself is not needed |
 | **Flathub** | Linux with Flatpak | Its whole catalog, with ratings, reviews and install counts |
 | **Your distribution** | Arch (pacman), Debian and Ubuntu (apt), Fedora (dnf) and openSUSE (zypper) families | Every package your system is already set up to install |
-| **The AUR** | Arch-based systems | Community build recipes |
+| **The AUR** | Arch-based systems | Community build scripts, built and updated by Bilby without a terminal |
 | **Snap Store** | Linux with snapd | Its whole catalog |
 | **F-Droid** | Android | Its catalog of free Android apps |
 | **Steam** | Windows, macOS, Linux | Games and apps, free and paid, with their prices. Bilby hands over to the Steam app, which sells, installs and runs them |
@@ -194,6 +241,7 @@ Each source only appears on devices it applies to. A Windows user never sees the
 | **Google Play** | Android | An app's own page: rating, installs and price, for a pasted link and for about 75 well-known apps found by name. Google forbids programs from using its search, so Bilby does not search Google Play. Bilby hands over to Google Play |
 | **Codeberg** | Windows, macOS, Linux | Projects by link and from the home page. Codeberg is turning away searches at the moment |
 | **Makers' websites** | Everywhere | Apps that are on no store, fetched from where their maker publishes them by following a shared recipe ([how recipes work, and how to write one](docs/RECIPES.md)) |
+| **Torrents** | Windows, macOS, Linux | Only the ones you bring: a magnet link or a `.torrent` file. Handed to your torrent client |
 | **Your own sources** | Everywhere | A list of apps on your own server or storage, added by its address ([how to publish one](docs/OWN-SOURCES.md)) |
 | **Web apps** | Everywhere | Websites added like apps: about ninety well-known ones recommended, a thousand more found by name, and any address you type. They open in your own browser, or in Longboard on a Linux TV |
 
@@ -224,9 +272,10 @@ is written and tested but not yet tried on a real machine. Plainly:
 
 | | State |
 |---|---|
-| **Linux** | Works. Tried on Debian 13: real searches on GitHub, GitLab, Flathub, apt and Steam, and a real install from Flathub. Search and package details also run for real on Fedora and openSUSE |
-| **Installing distribution packages** | The install commands were run for real on Fedora and openSUSE. Doing it through the system's password prompt has not been tried on a real desktop, nor has any of it on Arch |
-| **Snap Store, AUR** | Written and tested against stand-ins. Not tried end to end |
+| **Linux** | Works. Tried on Debian 13 and on Arch: real searches on GitHub, GitLab, Flathub, apt and Steam, and real installs. Search and package details also run for real on Fedora and openSUSE |
+| **Arch** | Installed for real through the app from every source it has there: the repositories, the AUR (plain builds, ones that need other packages, a long build, updates, "Update all"), Flathub, the Snap Store, GitHub (AppImage, archive, Flatpak bundle, pacman package), GitLab, Codeberg, a recipe, a list of one's own and a web app. The password prompt was answered by a stand-in, so the prompt itself has not been exercised |
+| **Installing distribution packages** | Run for real on Arch; the install commands were run for real on Fedora and openSUSE. Through the system's own password prompt it has not been tried on a real desktop |
+| **Torrents** | Pages for a real magnet link and a real `.torrent` file work. Handing over to a torrent client has not been tried on a machine that has one |
 | **Steam, Mac App Store, Microsoft Store** | Searching Steam and the Microsoft Store works for real. Handing over to the Steam, App Store or Microsoft Store app has not been tried on a machine that has them. The Microsoft Store is read through the service its own app uses, which Microsoft does not document for others and may change |
 | **Signing in to Steam** | Nobody has completed a sign-in yet, by QR code or browser. On a TV, the browser way also waits on a Longboard release |
 | **Windows, macOS** | Downloads are published and the tests pass on both. Nobody has checked the window by eye yet, so expect rough edges |
@@ -237,13 +286,13 @@ is written and tested but not yet tried on a real machine. Plainly:
 | **Writing reviews, signing in to GOG** | Written and tested against stand-ins. Nobody has yet sent a real review or completed a GOG sign-in |
 | **iOS** | Could only ever browse, not install ([why](docs/DESIGN.md#ios)) |
 | **System updates** | Finds updates correctly on Debian. Installing them has not been run on a real system. Not available on openSUSE yet |
-| **Arch** | Written from documentation and tested against stand-ins, not on a real system |
 | **TV** | Works with arrow keys, OK and Back. Used on a Linux TV with a physical remote by the project's owner, whose reports shaped the layout; not tried on other TVs or remotes |
 
 Bilby does not review apps itself. Some sources do (Flathub, Steam, the Mac App Store,
-your distribution); a release page on GitHub is checked by nobody. Bilby says which
-source an app comes from and warns about test versions, abandoned projects and
-out-of-date packages, but an app is only as trustworthy as whoever published it.
+your distribution); a release page on GitHub and a torrent are checked by nobody.
+Bilby [says which is which](#know-what-you-are-installing) on every app's page, and
+warns about test versions, abandoned projects and out-of-date packages, but an app is
+only as trustworthy as whoever published it.
 
 ## Good to know
 
