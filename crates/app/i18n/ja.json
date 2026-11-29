@@ -1654,5 +1654,6 @@
  "Out of date": "古いバージョン",
  "Downloaded": "ダウンロード済み",
  "Starting…": "開始中…",
- "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "{} をビルドできませんでした。ファイルが、このコンピューターの知らない鍵（{}）で署名されています。Bilby が署名鍵を自分で追加することはありません。追加方法はたいてい AUR のパッケージページに書かれています。"
+ "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "{} をビルドできませんでした。ファイルが、このコンピューターの知らない鍵（{}）で署名されています。Bilby が署名鍵を自分で追加することはありません。追加方法はたいてい AUR のパッケージページに書かれています。",
+ "Size once installed": "インストール後のサイズ"
 }

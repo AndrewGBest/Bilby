@@ -1377,6 +1377,7 @@ export component DetailsBody inherits Rectangle {
                 if root.has-option : InfoRow { name: @tr("Works on"); value: Store.platform-title; }
                 if root.has-option : InfoRow { name: @tr("Kind of file"); value: root.best.label; }
                 if root.has-option && root.best.size != "" : InfoRow { name: @tr("Download size"); value: root.best.size; }
+                if Store.app.installed-size != "" : InfoRow { name: @tr("Size once installed"); value: Store.app.installed-size; }
             }
 
             if !compact : HorizontalLayout {

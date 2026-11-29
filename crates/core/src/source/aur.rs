@@ -107,6 +107,7 @@ impl Package {
             },
             origin: None,
             installed_version: None,
+            installed_size: None,
             rating: None,
             icon_url: None,
             downloads: None,

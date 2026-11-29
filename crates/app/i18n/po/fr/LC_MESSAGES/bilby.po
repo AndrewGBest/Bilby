@@ -2134,6 +2134,10 @@ msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "Connexion à GitHub…"
 
+msgctxt "DetailsBody"
+msgid "Size once installed"
+msgstr "Taille une fois installé"
+
 msgctxt "LibraryItem"
 msgid "Skip"
 msgstr "Ignorer"

@@ -1256,6 +1256,7 @@ pub fn system_repos() -> Vec<crate::source::system::Backend> {
         homepage: format!("https://example.invalid/{name}"),
         license: "GPL-3.0-or-later".to_string(),
         size: 18 * 1024 * 1024,
+        installed: 64 * 1024 * 1024,
         built: "2026-11-08".to_string(),
     };
     vec![

@@ -1668,5 +1668,6 @@
  "Out of date": "Non aggiornato",
  "Downloaded": "Scaricato",
  "Starting…": "Avvio…",
- "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "Impossibile compilare {}: i suoi file sono firmati con una chiave che questo computer non conosce ({}). Bilby non aggiunge chiavi di firma da solo. La pagina del pacchetto sull'AUR di solito spiega come aggiungerla."
+ "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "Impossibile compilare {}: i suoi file sono firmati con una chiave che questo computer non conosce ({}). Bilby non aggiunge chiavi di firma da solo. La pagina del pacchetto sull'AUR di solito spiega come aggiungerla.",
+ "Size once installed": "Dimensione una volta installato"
 }

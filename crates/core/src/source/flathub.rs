@@ -236,6 +236,7 @@ impl Flathub {
             warning: None,
             origin: None,
             installed_version: self.installed(&id).then(|| "installed".to_string()),
+            installed_size: None,
             rating: None,
             icon_url: None,
             downloads: None,

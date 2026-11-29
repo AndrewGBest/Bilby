@@ -232,6 +232,7 @@ impl App {
             rating: if not_here { SharedString::new() } else { rating_stars },
             verified: app.verified,
             alert: l(alert_of(app.warning.as_deref().unwrap_or(""))),
+            installed_size: app.installed_size.map(bilby_core::model::human_size).unwrap_or_default().into(),
             more_sources: 0,
             has_update: installed && has_update,
         }
@@ -277,6 +278,7 @@ impl App {
             headline: SharedString::new(),
             verified: false,
             alert: SharedString::new(),
+            installed_size: SharedString::new(),
             adult: false,
             stat: SharedString::new(),
             more_sources: 0,
@@ -313,6 +315,7 @@ impl App {
             headline: SharedString::new(),
             verified: false,
             alert: SharedString::new(),
+            installed_size: SharedString::new(),
             adult: false,
             stat: SharedString::new(),
             more_sources: 0,

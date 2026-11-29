@@ -373,6 +373,7 @@ impl AppSummary {
             warning: None,
             origin: None,
             installed_version: None,
+            installed_size: None,
             rating: None,
             icon_url: None,
             downloads: None,
@@ -448,6 +449,8 @@ pub struct AppSummary {
     pub origin: Option<String>,
     /// The version the system's package manager already has installed, if any.
     pub installed_version: Option<String>,
+    /// How much room it takes once installed, in bytes, where the source says.
+    pub installed_size: Option<u64>,
     /// Star rating from people who use it, where a ratings service knows the app.
     pub rating: Option<Rating>,
     /// Address of the app's own icon, when the source gives one.

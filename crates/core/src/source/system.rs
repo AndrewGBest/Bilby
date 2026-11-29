@@ -42,6 +42,8 @@ pub struct SystemPackage {
     pub license: String,
     /// Download size in bytes, 0 when unknown.
     pub size: u64,
+    /// The room it takes once installed, in bytes, 0 when unknown.
+    pub installed: u64,
     /// `YYYY-MM-DD` build date, when the database has one.
     pub built: String,
 }
@@ -494,6 +496,7 @@ pub fn parse_dnf_list(text: &str) -> Vec<SystemPackage> {
                 homepage: url.to_string(),
                 license: license.to_string(),
                 size: size.parse().unwrap_or(0),
+                installed: 0,
                 built: String::new(),
             })
         })
@@ -530,6 +533,7 @@ pub fn read_rpm_primary(path: &Path, repo: &str) -> Result<Vec<SystemPackage>> {
                 homepage: String::new(),
                 license: String::new(),
                 size: 0,
+                installed: 0,
                 built: String::new(),
             });
             continue;
@@ -658,6 +662,7 @@ pub fn parse_pacman_desc(text: &str, repo: &str) -> Option<SystemPackage> {
         homepage: first("URL"),
         license: fields.get("LICENSE").map(|l| l.join(", ")).unwrap_or_default(),
         size: first("CSIZE").parse().unwrap_or(0),
+        installed: first("ISIZE").parse().unwrap_or(0),
         built: first("BUILDDATE").parse::<i64>().map(date_from_unix).unwrap_or_default(),
     })
 }
@@ -681,6 +686,8 @@ pub fn parse_apt_packages(text: &str, repo: &str) -> Vec<SystemPackage> {
                 "Description" => package.summary = value.to_string(),
                 "Homepage" => package.homepage = value.to_string(),
                 "Size" => package.size = value.parse().unwrap_or(0),
+                // Counted in units of 1024 bytes. [Not run against a real apt list.]
+                "Installed-Size" => package.installed = value.parse::<u64>().unwrap_or(0).saturating_mul(1024),
                 _ => {}
             }
         }
@@ -806,6 +813,7 @@ impl SystemRepos {
             warning: None,
             origin: Some(package.repo.clone()),
             installed_version: None,
+            installed_size: (package.installed > 0).then_some(package.installed),
             rating: None,
             icon_url: None,
             downloads: None,
@@ -1023,6 +1031,7 @@ mod tests {
                 homepage: "https://example.invalid/ripgrep".into(),
                 license: "MIT, Apache-2.0".into(),
                 size: 1_048_576,
+                installed: 4_194_304,
                 built: "2023-11-14".into(),
             }
         );

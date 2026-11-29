@@ -2131,6 +2131,10 @@ msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "GitHub에 로그인 중…"
 
+msgctxt "DetailsBody"
+msgid "Size once installed"
+msgstr "설치 후 크기"
+
 msgctxt "LibraryItem"
 msgid "Skip"
 msgstr "건너뛰기"

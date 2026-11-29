@@ -30,6 +30,9 @@ any release may change how something works.
   beside the stars on every tile, not only when there is no rating, and a tile
   says "No longer maintained", "No maintainer", "Out of date", "Deprecated" or
   "Not released yet" where its source does.
+- A package from the system's repositories says how much room it takes once
+  installed, beside its download size. [Read from pacman's lists and seen there;
+  apt's is read the same way and not tried.]
 - A Steam game's page has its full description, where Steam's is written in words.
 - A snap's page shows its screenshots. [Not seen in the app yet.]
 - **A Steam game has a rating at a glance.** The share of players who recommend it

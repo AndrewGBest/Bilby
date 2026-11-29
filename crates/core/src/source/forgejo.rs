@@ -99,6 +99,7 @@ impl From<Repo> for AppSummary {
             warning: r.archived.then(|| "Its owner has archived this project: it is no longer maintained.".to_string()),
             origin: None,
             installed_version: None,
+            installed_size: None,
             rating: None,
             icon_url: None,
             downloads: None,
