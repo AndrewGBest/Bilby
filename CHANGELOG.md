@@ -19,6 +19,11 @@ any release may change how something works.
   downloads and no longer once it is here, unless you switch on "Keep sharing" in
   Settings. Settings also lets you hand torrents to the torrent app on your device
   instead. Not on Android yet, where they go to the device's torrent app.
+- **A search can ask your Prowlarr or Jackett.** Settings, under Stores, takes its
+  address and API key; a search then also shows what the torrent sites you set up
+  there have, each under its site's name. Which sites those are is decided in that
+  program: Bilby adds none. [Written from their published descriptions and tried
+  only against stand-ins, not a real Prowlarr or Jackett.]
 - **A download says more than a percentage.** Under its bar: how much is here, how
   fast it is coming, about how long is left, how many people it is connected to,
   and how much has been given to others. A torrent a search found also says how

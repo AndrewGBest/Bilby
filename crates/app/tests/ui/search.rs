@@ -555,3 +555,51 @@ fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
     s.app.open(&s.ui, &found.id);
     assert_eq!(s.store().get_torrent_status(), "");
 }
+
+/// The person's own Prowlarr or Jackett: Settings says what answered, a search
+/// also shows what the sites set up in it have, and forgetting it stops that.
+#[test]
+fn prowlarr_or_jackett_is_asked_when_searching() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().set_page(3);
+    s.store().set_settings_section(1);
+    let names = |s: &Session| -> Vec<String> {
+        s.store().invoke_search("harbor".into());
+        let results: Vec<AppCard> = s.store().get_results().iter().collect();
+        let found = results.iter().filter(|card| card.source == "Torrents");
+        found.map(|card| format!("{} ({})", card.name, card.author)).collect()
+    };
+    assert!(names(&s).is_empty(), "nothing is asked until one is given");
+
+    // A wrong key is told so, and nothing is searched with it.
+    s.store().invoke_connect_indexers(bilby_core::demo::PROWLARR.into(), "wrong".into());
+    assert!(
+        s.store().get_indexers_status().starts_with("Prowlarr turned the key away."),
+        "{}",
+        s.store().get_indexers_status()
+    );
+    assert!(!s.store().get_indexers_connected() && names(&s).is_empty());
+
+    s.store().invoke_connect_indexers(bilby_core::demo::PROWLARR.into(), "a-key".into());
+    assert_eq!(s.store().get_indexers_status(), "Connected to Prowlarr 1.30.2. A search now also asks it.");
+    assert!(s.store().get_indexers_connected() && s.store().get_indexers_has_key());
+    assert_eq!(s.saved().settings.indexers_kind, "prowlarr");
+    assert_eq!(names(&s), ["Harbor Atlas 3 (Atlas Example)"]);
+    let found = s.store().get_results().iter().find(|card| card.name == "Harbor Atlas 3").unwrap();
+    s.app.open(&s.ui, &found.id);
+    assert_eq!(s.store().get_app().popularity, "58 seeders · 6 leechers");
+
+    // Jackett at another address, with the key typed again.
+    s.store().invoke_connect_indexers(bilby_core::demo::JACKETT.into(), "another".into());
+    assert_eq!(s.store().get_indexers_status(), "Connected to Jackett. A search now also asks it.");
+    assert_eq!(names(&s), ["Harbor Pilot 9 (Pilot Example)"]);
+
+    // Forgotten, the key goes with it and searches ask it no more.
+    s.app.leave_search(&s.ui);
+    s.store().set_page(3);
+    s.store().set_settings_section(1);
+    s.click("Forget this Prowlarr or Jackett");
+    let kept = s.saved().settings;
+    assert!(kept.indexers_address.is_empty() && kept.indexers_key.is_empty() && kept.indexers_kind.is_empty());
+    assert!(names(&s).is_empty());
+}

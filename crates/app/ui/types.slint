@@ -287,6 +287,13 @@ export global Store {
     // it last said.
     in property <int> torrent-client;
     in property <bool> torrent-client-built-in;
+    // The person's Prowlarr or Jackett, which a search also asks: where it is,
+    // whether its key is saved, whether it has answered, and what it last said.
+    in property <string> indexers-address;
+    in property <bool> indexers-has-key;
+    in property <bool> indexers-connected;
+    in property <string> indexers-status;
+    callback connect-indexers(string, string);
     // Bilby's own client keeps sharing a torrent once all of it is here.
     in property <bool> torrent-share;
     callback set-torrent-share(bool);

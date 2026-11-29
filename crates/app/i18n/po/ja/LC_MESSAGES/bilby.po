@@ -60,6 +60,18 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "短いタイトル"
 
+msgctxt "SettingsBody"
+msgid "API key"
+msgstr "API キー"
+
+msgctxt "SettingsBody"
+msgid "API key (saved)"
+msgstr "API キー（保存済み）"
+
+msgctxt "SettingsBody"
+msgid "API key of Prowlarr or Jackett"
+msgstr "Prowlarr または Jackett の API キー"
+
 msgctxt "DetailsBody"
 msgid "About"
 msgstr "概要"
@@ -123,6 +135,10 @@ msgstr "この提供元を追加"
 msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "お気に入りに追加"
+
+msgctxt "SettingsBody"
+msgid "Address of Prowlarr or Jackett"
+msgstr "Prowlarr または Jackett のアドレス"
 
 msgctxt "SettingsBody"
 msgid "Address of a list of apps"
@@ -517,6 +533,10 @@ msgid "Connect Steam"
 msgstr "Steam を接続"
 
 msgctxt "SettingsBody"
+msgid "Connect to Prowlarr or Jackett"
+msgstr "Prowlarr または Jackett に接続"
+
+msgctxt "SettingsBody"
 msgid "Connect to qBittorrent"
 msgstr "qBittorrent に接続"
 
@@ -749,6 +769,14 @@ msgid "For those who want no cover at all: adult things are shown as they are, a
 msgstr "隠さずに表示したい方向けです。成人向けのものもほかのものと並んでそのまま表示され、確認なしで開きます。"
 
 msgctxt "SettingsBody"
+msgid "Forget"
+msgstr "削除"
+
+msgctxt "SettingsBody"
+msgid "Forget this Prowlarr or Jackett"
+msgstr "この Prowlarr または Jackett を削除"
+
+msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "4 桁の数字です。PIN を設定すると、このカードの設定を変更するときや成人向けコンテンツを開くときに、成人かどうかの質問の代わりに PIN を求められます。"
 
@@ -848,6 +876,10 @@ msgstr "どのくらい安全ですか？"
 msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "{} はどのくらい安全ですか？"
+
+msgctxt "SettingsBody"
+msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
+msgstr "Prowlarr または Jackett を使っている場合、検索でそれにも問い合わせることができ、そこに設定したすべてのトレントサイトが対象になります。そのアドレスと、その設定にある API キーを入力してください。どのサイトを検索するかはそちらで決まり、Bilby が追加することはありません。キーはこのデバイスの Bilby の設定ファイルに保存されます。"
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -1465,6 +1497,10 @@ msgstr "Proton のバージョン"
 msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Windows アプリ用の Proton バージョン"
+
+msgctxt "SettingsBody"
+msgid "Prowlarr or Jackett"
+msgstr "Prowlarr または Jackett"
 
 msgctxt "SafetyRows"
 msgid "Publisher"

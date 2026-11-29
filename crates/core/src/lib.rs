@@ -32,6 +32,7 @@ pub mod gog_account;
 pub mod http;
 pub mod icons;
 pub mod index;
+pub mod indexers;
 pub mod install;
 pub mod merge;
 pub mod model;

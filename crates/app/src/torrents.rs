@@ -155,6 +155,71 @@ impl App {
         })
     }
 
+    /// The person's Prowlarr or Jackett, once it has answered to its key.
+    pub(crate) fn indexers(&self) -> Option<(bilby_core::indexers::Connection, bilby_core::indexers::Kind)> {
+        let settings = self.state().settings;
+        let kind = bilby_core::indexers::Kind::named(&settings.indexers_kind)?;
+        if settings.indexers_address.trim().is_empty() {
+            return None;
+        }
+        let connection =
+            bilby_core::indexers::Connection { address: settings.indexers_address, key: settings.indexers_key };
+        Some((connection, kind))
+    }
+
+    /// Show in Settings where the person's Prowlarr or Jackett is.
+    pub(crate) fn show_indexers(&self, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let settings = self.state().settings;
+        store.set_indexers_address(settings.indexers_address.as_str().into());
+        store.set_indexers_has_key(!settings.indexers_key.is_empty());
+        store.set_indexers_connected(self.indexers().is_some());
+    }
+
+    /// Keep where the person's Prowlarr or Jackett is and its key, and ask it at
+    /// once which it is: Settings says what answered. It is searched only once it
+    /// has. An empty key keeps the one that is saved; an empty address forgets both.
+    pub fn connect_indexers(self: &Arc<Self>, ui: &AppWindow, address: &str, key: &str) {
+        let (address, key) = (address.trim().to_string(), key.trim().to_string());
+        let forget = address.is_empty();
+        self.update_state(ui, |state| {
+            state.settings.indexers_kind = String::new();
+            state.settings.indexers_address = address;
+            if forget {
+                state.settings.indexers_key = String::new();
+            } else if !key.is_empty() {
+                state.settings.indexers_key = key;
+            }
+        });
+        self.show_indexers(ui);
+        let store = ui.global::<Store>();
+        if forget {
+            store.set_indexers_status(SharedString::new());
+            return;
+        }
+        let settings = self.state().settings;
+        let connection =
+            bilby_core::indexers::Connection { address: settings.indexers_address, key: settings.indexers_key };
+        store.set_indexers_status(l("Asking it…"));
+        self.job(
+            move |app| {
+                let http = app.catalog().http();
+                bilby_core::indexers::check(http.as_ref(), &connection).map_err(|e| e.to_string())
+            },
+            |app, ui, answered| {
+                let said = match answered {
+                    Ok((kind, what)) => {
+                        app.update_state(ui, |state| state.settings.indexers_kind = kind.name().to_string());
+                        format!("Connected to {what}. A search now also asks it.")
+                    }
+                    Err(why) => why,
+                };
+                app.show_indexers(ui);
+                ui.global::<Store>().set_indexers_status(l(said));
+            },
+        );
+    }
+
     /// Bilby's own torrent client, where it is the one chosen: it is, unless the
     /// person chose another, wherever Bilby has one (not on Android).
     pub(crate) fn own_torrents(&self) -> Option<Arc<dyn bilby_core::torrent::Client>> {

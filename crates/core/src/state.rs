@@ -23,6 +23,11 @@ pub struct Settings {
     /// magnet links with, or `qbittorrent` for the person's qBittorrent, at the
     /// address and with the name and password that follow.
     pub torrent_client: String,
+    /// The person's Prowlarr or Jackett, which a search also asks: where it is,
+    /// its API key, and which of them it turned out to be (see `indexers::Kind`).
+    pub indexers_address: String,
+    pub indexers_key: String,
+    pub indexers_kind: String,
     /// Bilby's own client keeps sharing a torrent after all of it is here.
     pub torrent_share: bool,
     pub qbittorrent_address: String,

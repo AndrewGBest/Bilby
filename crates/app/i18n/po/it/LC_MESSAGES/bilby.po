@@ -60,6 +60,18 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "Un titolo breve"
 
+msgctxt "SettingsBody"
+msgid "API key"
+msgstr "Chiave API"
+
+msgctxt "SettingsBody"
+msgid "API key (saved)"
+msgstr "Chiave API (salvata)"
+
+msgctxt "SettingsBody"
+msgid "API key of Prowlarr or Jackett"
+msgstr "Chiave API di Prowlarr o Jackett"
+
 msgctxt "DetailsBody"
 msgid "About"
 msgstr "Informazioni"
@@ -123,6 +135,10 @@ msgstr "Aggiungi questa sorgente"
 msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "Aggiungi ai preferiti"
+
+msgctxt "SettingsBody"
+msgid "Address of Prowlarr or Jackett"
+msgstr "Indirizzo di Prowlarr o Jackett"
 
 msgctxt "SettingsBody"
 msgid "Address of a list of apps"
@@ -517,6 +533,10 @@ msgid "Connect Steam"
 msgstr "Collega Steam"
 
 msgctxt "SettingsBody"
+msgid "Connect to Prowlarr or Jackett"
+msgstr "Connetti a Prowlarr o Jackett"
+
+msgctxt "SettingsBody"
 msgid "Connect to qBittorrent"
 msgstr "Connetti a qBittorrent"
 
@@ -749,6 +769,14 @@ msgid "For those who want no cover at all: adult things are shown as they are, a
 msgstr "Per chi non vuole alcuna copertura: i contenuti per adulti sono mostrati così come sono, in mezzo a tutto il resto, e si aprono senza domande."
 
 msgctxt "SettingsBody"
+msgid "Forget"
+msgstr "Dimentica"
+
+msgctxt "SettingsBody"
+msgid "Forget this Prowlarr or Jackett"
+msgstr "Dimentica questo Prowlarr o Jackett"
+
+msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "Quattro cifre. Con un PIN impostato, viene chiesto per modificare qualsiasi cosa in questa scheda e per aprire i contenuti per adulti, al posto della domanda sulla maggiore età."
 
@@ -849,6 +877,10 @@ msgstr "È sicuro?"
 msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "{} è sicuro?"
+
+msgctxt "SettingsBody"
+msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
+msgstr "Se usi Prowlarr o Jackett, una ricerca può interrogare anche lui, e con lui tutti i siti di torrent che hai configurato lì. Indica il suo indirizzo e la chiave API dalle sue impostazioni. Quali siti vengono cercati si decide lì: Bilby non ne aggiunge nessuno. La chiave è conservata nel file delle impostazioni di Bilby su questo dispositivo."
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -1467,6 +1499,10 @@ msgstr "Versione di Proton"
 msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Versione di Proton per le app Windows"
+
+msgctxt "SettingsBody"
+msgid "Prowlarr or Jackett"
+msgstr "Prowlarr o Jackett"
 
 msgctxt "SafetyRows"
 msgid "Publisher"

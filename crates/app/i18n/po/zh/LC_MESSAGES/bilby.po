@@ -60,6 +60,18 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "简短的标题"
 
+msgctxt "SettingsBody"
+msgid "API key"
+msgstr "API 密钥"
+
+msgctxt "SettingsBody"
+msgid "API key (saved)"
+msgstr "API 密钥（已保存）"
+
+msgctxt "SettingsBody"
+msgid "API key of Prowlarr or Jackett"
+msgstr "Prowlarr 或 Jackett 的 API 密钥"
+
 msgctxt "DetailsBody"
 msgid "About"
 msgstr "关于"
@@ -123,6 +135,10 @@ msgstr "添加此来源"
 msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "添加到收藏"
+
+msgctxt "SettingsBody"
+msgid "Address of Prowlarr or Jackett"
+msgstr "Prowlarr 或 Jackett 的地址"
 
 msgctxt "SettingsBody"
 msgid "Address of a list of apps"
@@ -517,6 +533,10 @@ msgid "Connect Steam"
 msgstr "连接 Steam"
 
 msgctxt "SettingsBody"
+msgid "Connect to Prowlarr or Jackett"
+msgstr "连接到 Prowlarr 或 Jackett"
+
+msgctxt "SettingsBody"
 msgid "Connect to qBittorrent"
 msgstr "连接到 qBittorrent"
 
@@ -749,6 +769,14 @@ msgid "For those who want no cover at all: adult things are shown as they are, a
 msgstr "适合完全不想遮盖的人：成人内容会原样显示在其他内容之中，打开时也不再询问。"
 
 msgctxt "SettingsBody"
+msgid "Forget"
+msgstr "移除"
+
+msgctxt "SettingsBody"
+msgid "Forget this Prowlarr or Jackett"
+msgstr "移除这个 Prowlarr 或 Jackett"
+
+msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "四位数字。设置 PIN 后，更改此卡片中的任何设置或打开成人内容时都需要输入它，不再询问你是否成年。"
 
@@ -848,6 +876,10 @@ msgstr "它安全吗？"
 msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "{} 安全吗？"
+
+msgctxt "SettingsBody"
+msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
+msgstr "如果你在运行 Prowlarr 或 Jackett，搜索时也可以询问它，以及你在其中设置的所有种子站点。请填写它的地址和它自己设置中的 API 密钥。搜索哪些站点由它决定：Bilby 不会添加任何站点。密钥保存在此设备上 Bilby 的设置文件中。"
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -1465,6 +1497,10 @@ msgstr "Proton 版本"
 msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Windows 应用使用的 Proton 版本"
+
+msgctxt "SettingsBody"
+msgid "Prowlarr or Jackett"
+msgstr "Prowlarr 或 Jackett"
 
 msgctxt "SafetyRows"
 msgid "Publisher"

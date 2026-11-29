@@ -129,7 +129,26 @@ impl App {
         let torrents_on = self.catalog().available_sources().contains(&bilby_core::model::SourceKind::Torrent)
             && !self.state().settings.disabled_sources.iter().any(|name| name == "torrent"); // (not shown)
         let qbittorrent = qbittorrent.filter(|_| torrents_on);
-        self.plugins_asked.store(plugins.len() + usize::from(qbittorrent.is_some()), Ordering::SeqCst);
+        // And so does the person's Prowlarr or Jackett, with the sites set up in it.
+        let indexers = self.indexers().filter(|_| torrents_on && query.chars().count() >= 3);
+        let asked = plugins.len() + usize::from(qbittorrent.is_some()) + usize::from(indexers.is_some());
+        self.plugins_asked.store(asked, Ordering::SeqCst);
+        if let Some((connection, kind)) = indexers {
+            let (asked, shown) = (query.clone(), query.clone());
+            self.job(
+                move |app| {
+                    let http = app.catalog().http();
+                    let found =
+                        bilby_core::indexers::search(http.as_ref(), &connection, kind, &asked).unwrap_or_default();
+                    bilby_core::source::torrent::found_by_site_as_apps(&found, 20)
+                },
+                move |app, ui, found| {
+                    if app.search_generation.load(Ordering::SeqCst) == generation {
+                        app.add_late_results(ui, &shown, found);
+                    }
+                },
+            );
+        }
         if let Some(connection) = qbittorrent {
             let (asked, shown) = (query.clone(), query.clone());
             self.job(
@@ -200,7 +219,7 @@ impl App {
             if !note.is_empty() {
                 note.push(' ');
             }
-            note.push_str("Your torrent plugins are still looking…");
+            note.push_str("Still looking for torrents…");
         }
         note
     }

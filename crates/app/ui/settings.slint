@@ -594,6 +594,84 @@ export component SettingsBody inherits Rectangle {
                         }
                     }
                 }
+                // The person's own Prowlarr or Jackett, searched as well.
+                Text { text: @tr("Prowlarr or Jackett"); color: Theme.text; font-size: 14px; font-weight: 600; }
+                Text {
+                    text: @tr("If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device.");
+                    color: Theme.text-dim;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Rectangle {
+                        horizontal-stretch: 2;
+                        height: 36px;
+                        border-radius: 8px;
+                        background: Theme.bg;
+                        border-width: 1px;
+                        border-color: indexers-address.has-focus ? Theme.focus : Theme.stroke;
+                        clip: true;
+                        indexers-address := TextInput {
+                            x: 10px;
+                            width: parent.width - 20px;
+                            height: 100%;
+                            text: Store.indexers-address;
+                            color: Theme.text;
+                            font-size: 13px;
+                            single-line: true;
+                            vertical-alignment: center;
+                            accessible-label: @tr("Address of Prowlarr or Jackett");
+                        }
+                        if indexers-address.text == "" : Text { x: 10px; text: "http://localhost:9696"; color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                    }
+                    Rectangle {
+                        horizontal-stretch: 2;
+                        height: 36px;
+                        border-radius: 8px;
+                        background: Theme.bg;
+                        border-width: 1px;
+                        border-color: indexers-key.has-focus ? Theme.focus : Theme.stroke;
+                        clip: true;
+                        indexers-key := TextInput {
+                            x: 10px;
+                            width: parent.width - 20px;
+                            height: 100%;
+                            color: Theme.text;
+                            font-size: 13px;
+                            single-line: true;
+                            input-type: password;
+                            vertical-alignment: center;
+                            accessible-label: @tr("API key of Prowlarr or Jackett");
+                            accepted => { Store.connect-indexers(indexers-address.text, self.text); self.text = ""; }
+                        }
+                        if indexers-key.text == "" : Text { x: 10px; text: Store.indexers-has-key ? @tr("API key (saved)") : @tr("API key"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                    }
+                    Button {
+                        text: @tr("Connect");
+                        accessible-label: @tr("Connect to Prowlarr or Jackett");
+                        clicked => {
+                            Store.connect-indexers(indexers-address.text, indexers-key.text);
+                            indexers-key.text = "";
+                        }
+                    }
+                    if Store.indexers-address != "" : Button {
+                        text: @tr("Forget");
+                        primary: false;
+                        accessible-label: @tr("Forget this Prowlarr or Jackett");
+                        clicked => {
+                            Store.connect-indexers("", "");
+                            indexers-address.text = "";
+                            indexers-key.text = "";
+                        }
+                    }
+                }
+                if Store.indexers-status != "" : Text {
+                    text: Store.indexers-status;
+                    color: Theme.text-dim;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
             }
 
             if Store.settings-section == 1 : SettingsCard {

@@ -60,6 +60,18 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "짧은 제목"
 
+msgctxt "SettingsBody"
+msgid "API key"
+msgstr "API 키"
+
+msgctxt "SettingsBody"
+msgid "API key (saved)"
+msgstr "API 키(저장됨)"
+
+msgctxt "SettingsBody"
+msgid "API key of Prowlarr or Jackett"
+msgstr "Prowlarr 또는 Jackett의 API 키"
+
 msgctxt "DetailsBody"
 msgid "About"
 msgstr "정보"
@@ -123,6 +135,10 @@ msgstr "이 소스 추가"
 msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "즐겨찾기에 추가"
+
+msgctxt "SettingsBody"
+msgid "Address of Prowlarr or Jackett"
+msgstr "Prowlarr 또는 Jackett의 주소"
 
 msgctxt "SettingsBody"
 msgid "Address of a list of apps"
@@ -517,6 +533,10 @@ msgid "Connect Steam"
 msgstr "Steam 연결"
 
 msgctxt "SettingsBody"
+msgid "Connect to Prowlarr or Jackett"
+msgstr "Prowlarr 또는 Jackett에 연결"
+
+msgctxt "SettingsBody"
 msgid "Connect to qBittorrent"
 msgstr "qBittorrent에 연결"
 
@@ -749,6 +769,14 @@ msgid "For those who want no cover at all: adult things are shown as they are, a
 msgstr "아무것도 가리고 싶지 않은 분을 위한 설정입니다. 성인용 항목이 다른 항목과 함께 그대로 표시되고, 묻지 않고 열립니다."
 
 msgctxt "SettingsBody"
+msgid "Forget"
+msgstr "지우기"
+
+msgctxt "SettingsBody"
+msgid "Forget this Prowlarr or Jackett"
+msgstr "이 Prowlarr 또는 Jackett 지우기"
+
+msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "숫자 네 자리입니다. PIN을 설정하면 이 카드의 설정을 바꾸거나 성인 콘텐츠를 열 때 성인인지 묻는 대신 PIN을 묻습니다."
 
@@ -848,6 +876,10 @@ msgstr "얼마나 안전한가요?"
 msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "{}은(는) 얼마나 안전한가요?"
+
+msgctxt "SettingsBody"
+msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
+msgstr "Prowlarr 또는 Jackett을 사용 중이라면 검색할 때 거기에도 물을 수 있고, 거기에 설정한 모든 토렌트 사이트가 함께 검색됩니다. 주소와 그 프로그램 설정에 있는 API 키를 입력하세요. 어떤 사이트를 검색할지는 거기서 정해지며 Bilby는 아무것도 추가하지 않습니다. 키는 이 기기의 Bilby 설정 파일에 보관됩니다."
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -1465,6 +1497,10 @@ msgstr "Proton 버전"
 msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Windows 앱용 Proton 버전"
+
+msgctxt "SettingsBody"
+msgid "Prowlarr or Jackett"
+msgstr "Prowlarr 또는 Jackett"
 
 msgctxt "SafetyRows"
 msgid "Publisher"

@@ -802,6 +802,10 @@ impl crate::torrent::Client for PretendTorrents {
     }
 }
 
+/// Where the demo's made-up Prowlarr and Jackett answer.
+pub const PROWLARR: &str = "http://prowlarr.example:9696";
+pub const JACKETT: &str = "http://jackett.example:9117";
+
 /// Where the demo's made-up qBittorrent answers.
 pub const QBITTORRENT: &str = "http://qbittorrent.example:8080";
 
@@ -1030,6 +1034,38 @@ impl Http for DemoHttp {
     }
 
     fn get_private(&self, url: &str) -> Result<String> {
+        // A made-up Prowlarr and a made-up Jackett, for trying those offline: each
+        // takes any key but "wrong", and finds one torrent for any search.
+        if url.starts_with(PROWLARR) || url.starts_with(JACKETT) {
+            if url.contains("apikey=wrong") {
+                return Err(Error::Status { code: 401, url: "that address".to_string() });
+            }
+            let path = url.split('?').next().unwrap_or("");
+            return match path.strip_prefix(PROWLARR).or_else(|| path.strip_prefix(JACKETT)).unwrap_or("") {
+                "/api/v1/system/status" if url.starts_with(PROWLARR) => {
+                    Ok(json!({ "appName": "Prowlarr", "version": "1.30.2" }).to_string())
+                }
+                "/api/v1/search" if url.starts_with(PROWLARR) => Ok(json!([{
+                    "title": "Harbor Atlas 3", "size": 314572800, "seeders": 58, "leechers": 6, "protocol": "torrent",
+                    "magnetUrl": "magnet:?xt=urn:btih:00000000000000000000000000000000000000ee&dn=Harbor%20Atlas%203",
+                    "infoUrl": "https://atlas.example/3", "indexer": "Atlas Example", "publishDate": "2026-10-02T08:00:00Z",
+                }])
+                .to_string()),
+                "/api/v2.0/indexers/all/results/torznab/api" if url.starts_with(JACKETT) && url.contains("t=caps") => {
+                    Ok("<caps><server title=\"Jackett\"/></caps>".to_string())
+                }
+                "/api/v2.0/indexers/all/results/torznab/api" if url.starts_with(JACKETT) => Ok(concat!(
+                    "<rss><channel><item><title>Harbor Pilot 9</title>",
+                    "<jackettindexer id=\"pilot\">Pilot Example</jackettindexer>",
+                    "<comments>https://pilot.example/9</comments><size>20971520</size>",
+                    "<torznab:attr name=\"seeders\" value=\"14\" /><torznab:attr name=\"peers\" value=\"15\" />",
+                    "<torznab:attr name=\"infohash\" value=\"00000000000000000000000000000000000000ff\" />",
+                    "</item></channel></rss>"
+                )
+                .to_string()),
+                _ => Err(Error::NotFound("that address".to_string())),
+            };
+        }
         // Signing in to the fictional GOG: its one-time code is swapped for a key.
         if url.starts_with(crate::gog_account::TOKEN_URL) && url.contains("code=one-time-code-1") {
             return Ok(json!({ "access_token": "demo-gog-key", "user_id": "48628349957132247" }).to_string());

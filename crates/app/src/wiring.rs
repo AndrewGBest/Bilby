@@ -369,6 +369,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_set_torrent_client, |app, ui, which| { app.set_torrent_client(ui, which) });
     on!(on_open_system_log, |app, ui| { app.open_system_log(ui) });
     on!(on_open_system_logs, |app, ui| { app.open_system_logs(ui) });
+    on!(on_connect_indexers, |app, ui, address, key| { app.connect_indexers(ui, &address, &key) });
     on!(on_set_torrent_share, |app, ui, share| { app.set_torrent_share(ui, share) });
     on!(on_show_torrent_files, |app, ui| { app.show_torrent_files(ui) });
     on!(on_connect_qbittorrent, |app, ui, address, name, password| {
