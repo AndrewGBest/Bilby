@@ -52,6 +52,10 @@ msgctxt "SafetyRows"
 msgid "A risk"
 msgstr "एक जोखिम"
 
+msgctxt "SettingsBody"
+msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
+msgstr "खोज में वह सॉफ़्टवेयर भी शामिल है जो Internet Archive टॉरेंट से देता है, जहाँ अपलोड करने वाले ने उस पर साझा करने का लाइसेंस टैग किया हो। Bilby हर एक पर \"अपलोड करने वाले ने साझा करने योग्य टैग किया\" लिखता है: इस टैग को कोई नहीं जाँचता, और उसमें से कुछ अपलोड करने वाले का अपना नहीं है।"
+
 msgctxt "ReviewForm"
 msgid "A short title"
 msgstr "छोटा सा शीर्षक"
@@ -175,10 +179,6 @@ msgstr "सभी"
 msgctxt "SourceFilter"
 msgid "All"
 msgstr "सभी"
-
-msgctxt "SettingsBody"
-msgid "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share."
-msgstr "वह सॉफ़्टवेयर भी खोजें जो Internet Archive टॉरेंट से देता है, जहाँ अपलोड करने वाले ने साझा करने का लाइसेंस बताया हो। Bilby बताता है कि कौन सा, पर अपलोड करने वाले की बात कोई नहीं जाँचता: उसमें से कुछ उसका अपना नहीं है।"
 
 msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"

@@ -837,6 +837,11 @@ impl Http for DemoHttp {
         // A made-up Internet Archive: one thing whose uploader names a licence, and
         // one that names none, which is only given where it was asked for.
         if url.starts_with("https://archive.org/advancedsearch.php") {
+            // (Only for one word, so that the demo's other searches are not all
+            // joined by the same two results.)
+            if !url.contains("almanac") {
+                return Ok(json!({ "response": { "numFound": 0, "docs": [] } }).to_string());
+            }
             let mut docs = vec![json!({
                 "identifier": "harbor-almanac", "title": "Harbor Almanac", "item_size": 7340032,
                 "licenseurl": "http://creativecommons.org/licenses/by-sa/4.0/", "publicdate": "2019-03-02T10:00:00Z",

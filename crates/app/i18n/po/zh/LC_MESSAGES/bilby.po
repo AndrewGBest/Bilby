@@ -52,6 +52,10 @@ msgctxt "SafetyRows"
 msgid "A risk"
 msgstr "一项风险"
 
+msgctxt "SettingsBody"
+msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
+msgstr "搜索也会涵盖 Internet Archive 通过种子提供的软件（仅限上传者标注了共享许可的）。Bilby 把每一项标为“上传者标注为可自由分享”：没有人核实这一标注，其中有些并不属于上传者。"
+
 msgctxt "ReviewForm"
 msgid "A short title"
 msgstr "简短的标题"
@@ -175,10 +179,6 @@ msgstr "全部"
 msgctxt "SourceFilter"
 msgid "All"
 msgstr "全部"
-
-msgctxt "SettingsBody"
-msgid "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share."
-msgstr "同时搜索 Internet Archive 通过种子提供的软件（仅限上传者注明了共享许可的）。Bilby 会说明是哪种许可，但没有人核实上传者的说法：其中有些并不属于上传者。"
 
 msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"

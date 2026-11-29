@@ -1631,7 +1631,6 @@
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby는 내려받기만 합니다. 그 안의 어떤 것도 열거나 설치하지 않습니다.",
  "Operating systems": "운영 체제",
  "The torrent comes from {}, and every piece is checked against it as it arrives.": "토렌트는 {}에서 제공하며, 도착하는 모든 조각을 그것과 대조해 확인합니다.",
- "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.": "Internet Archive가 토렌트로 제공하는 소프트웨어 중 올린 사람이 공유 라이선스를 밝힌 것도 검색합니다. Bilby는 어떤 라이선스인지 알려 주지만, 올린 사람의 말을 확인하는 사람은 없습니다. 일부는 그 사람의 것이 아닙니다.",
  "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "라이선스를 전혀 밝히지 않은 것도 표시합니다. 각각 \"권리 표시 없음\"으로 표시됩니다. 상당수는 누군가의 재산이며, Archive가 도서관처럼 보관하는 것입니다.",
  "How to ask the Internet Archive to remove this": "Internet Archive에 삭제를 요청하는 방법",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "검색하는 곳에 마그넷 링크나 토렌트 파일의 주소를 붙여 넣으면 그 토렌트의 페이지가 생깁니다. 제작자가 자기 소프트웨어용으로 공개한 토렌트 외에는 Bilby가 어떤 토렌트도 나열하지 않습니다. 검색으로 찾는 것은 여기서 추가하거나 켠 것에서 옵니다.",
@@ -1639,8 +1638,9 @@
  "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "권리 표시 없음. 공유해도 된다고 말한 사람이 없습니다. Bilby가 아니라 Internet Archive가 보관합니다.",
  "Search the Internet Archive": "Internet Archive 검색",
  "Show what names no licence": "라이선스 표시가 없는 것 보기",
- "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "올린 사람은 공유할 수 있다고 합니다: {}. 아무도 확인하지 않았습니다. Bilby가 아니라 Internet Archive가 보관합니다.",
- "Uploader says: {}": "올린 사람의 표시: {}",
  "Yours? Ask the Internet Archive to remove it": "내 것인가요? Internet Archive에 삭제 요청",
- "{}. It is in your app menu.": "{}. 앱 메뉴에 있습니다."
+ "{}. It is in your app menu.": "{}. 앱 메뉴에 있습니다.",
+ "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.": "검색은 Internet Archive가 토렌트로 제공하는 소프트웨어 중 올린 사람이 공유 라이선스를 표시한 것도 포함합니다. Bilby는 각각을 \"올린 사람이 자유 공유로 표시\"라고 표시합니다. 이 표시는 아무도 확인하지 않으며, 일부는 올린 사람의 것이 아닙니다.",
+ "Its uploader tagged it as free to share ({}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby.": "올린 사람이 자유롭게 공유할 수 있다고 표시했습니다({}). 이 표시는 아무도 확인하지 않았습니다. Bilby가 아니라 Internet Archive가 보관합니다.",
+ "Uploader-tagged free to share": "올린 사람이 자유 공유로 표시"
 }

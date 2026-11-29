@@ -28,9 +28,10 @@ pub struct Settings {
     pub indexers_address: String,
     pub indexers_key: String,
     pub indexers_kind: String,
-    /// A search also asks the Internet Archive for software whose uploader names a
-    /// licence (off until the person switches it on), and for what names none.
-    pub archive_search: bool,
+    /// A search also asks the Internet Archive for software whose uploader tagged
+    /// it with a licence to share it under, unless the person switched that off;
+    /// and, only where they asked, for what is tagged with none.
+    pub archive_off: bool,
     pub archive_unstated: bool,
     /// Bilby's own client keeps sharing a torrent after all of it is here.
     pub torrent_share: bool,

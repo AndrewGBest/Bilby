@@ -85,7 +85,7 @@ pub fn rights_note(torrent: &Torrent) -> String {
     match torrent.rights.as_str() {
         "" => String::new(),
         crate::archive::UNSTATED => "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.".to_string(),
-        licence => format!("The uploader says it may be shared: {licence}. Nobody has checked that. It is held by the Internet Archive, not by Bilby."),
+        licence => format!("Its uploader tagged it as free to share ({licence}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby."),
     }
 }
 

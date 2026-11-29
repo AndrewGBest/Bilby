@@ -144,7 +144,8 @@ impl App {
             match known.as_ref().map(|torrent| torrent.rights.as_str()).unwrap_or("") {
                 "" => {}
                 bilby_core::archive::UNSTATED => popularity = i18n::tr("Rights not stated"),
-                licence => popularity = i18n::tr(&format!("Uploader says: {licence}")),
+                // Whose word it is comes first: the tag is the uploader's, and unchecked.
+                _ => popularity = i18n::tr("Uploader-tagged free to share"),
             }
             let leech = known.and_then(|torrent| torrent.leech);
             if let Some(n) = leech.filter(|n| *n > 0) {

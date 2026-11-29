@@ -19,13 +19,13 @@ any release may change how something works.
   downloads and no longer once it is here, unless you switch on "Keep sharing" in
   Settings. Settings also lets you hand torrents to the torrent app on your device
   instead. Not on Android yet, where they go to the device's torrent app.
-- **The Internet Archive can be searched, if you switch it on.** Settings, under
-  Stores, has a switch for the software the Archive offers by torrent where its
-  uploader names a licence, and a second for what names none. Each result says
-  "Uploader says: CC BY-SA 4.0" or "Rights not stated", its page says that nobody
-  has checked that, and a button leads to the Archive's own page for having
-  something removed. It is off until you switch it on: what uploaders say is not
-  always true.
+- **A search covers the Internet Archive's software.** What the Archive offers by
+  torrent, and whose uploader tagged it with a licence to share it under, shows in
+  a search marked "Uploader-tagged free to share". Its page names the licence, says
+  that nobody has checked the tag, and has a button to the Archive's own page for
+  having something removed. Settings, under Stores, switches this off, and has a
+  second switch for what names no licence at all, marked "Rights not stated". In
+  family mode the Archive is not searched: it does not say what is for adults.
 - **A Steam game has a rating at a glance.** The share of players who recommend it
   is shown on the same five-star scale as every other store, with how many
   answered, beside its price.

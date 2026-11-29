@@ -131,10 +131,11 @@ impl App {
         let qbittorrent = qbittorrent.filter(|_| torrents_on);
         // And so does the person's Prowlarr or Jackett, with the sites set up in it.
         let indexers = self.indexers().filter(|_| torrents_on && query.chars().count() >= 3);
-        // And the Internet Archive, where the person switched that on.
+        // And the Internet Archive, unless the person switched that off.
         let settings = self.state().settings;
         let archive =
-            (settings.archive_search && torrents_on && query.chars().count() >= 3).then_some(settings.archive_unstated);
+            // (Not in family mode: the Archive does not say what is for adults.)
+            (!settings.archive_off && !settings.family_mode && torrents_on && query.chars().count() >= 3).then_some(settings.archive_unstated);
         let asked = plugins.len()
             + usize::from(qbittorrent.is_some())
             + usize::from(indexers.is_some())

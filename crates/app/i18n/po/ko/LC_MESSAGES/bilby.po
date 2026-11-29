@@ -52,6 +52,10 @@ msgctxt "SafetyRows"
 msgid "A risk"
 msgstr "위험"
 
+msgctxt "SettingsBody"
+msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
+msgstr "검색은 Internet Archive가 토렌트로 제공하는 소프트웨어 중 올린 사람이 공유 라이선스를 표시한 것도 포함합니다. Bilby는 각각을 \"올린 사람이 자유 공유로 표시\"라고 표시합니다. 이 표시는 아무도 확인하지 않으며, 일부는 올린 사람의 것이 아닙니다."
+
 msgctxt "ReviewForm"
 msgid "A short title"
 msgstr "짧은 제목"
@@ -175,10 +179,6 @@ msgstr "전체"
 msgctxt "SourceFilter"
 msgid "All"
 msgstr "전체"
-
-msgctxt "SettingsBody"
-msgid "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share."
-msgstr "Internet Archive가 토렌트로 제공하는 소프트웨어 중 올린 사람이 공유 라이선스를 밝힌 것도 검색합니다. Bilby는 어떤 라이선스인지 알려 주지만, 올린 사람의 말을 확인하는 사람은 없습니다. 일부는 그 사람의 것이 아닙니다."
 
 msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
