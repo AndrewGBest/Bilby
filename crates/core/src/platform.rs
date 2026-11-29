@@ -449,7 +449,22 @@ pub fn couch_session(env: &dyn Fn(&str) -> Option<String>, commands: &[String]) 
 
 /// A game controller is plugged in or paired: a hint, not proof, that this is a TV.
 pub fn controller_attached() -> bool {
-    cfg!(target_os = "linux") && (0..4).any(|n| std::path::Path::new(&format!("/dev/input/js{n}")).exists())
+    // The system lists drawing tablets, some mice and virtual pointers as
+    // "joysticks" too: only one with a controller's buttons counts.
+    cfg!(target_os = "linux")
+        && (0..4).any(|n| {
+            std::fs::read_to_string(format!("/sys/class/input/js{n}/device/capabilities/key")) // (not shown)
+                .is_ok_and(|keys| has_controller_buttons(&keys))
+        })
+}
+
+/// Does a device's list of keys (as `/sys/class/input/*/device/capabilities/key`
+/// gives it: words in hexadecimal, the highest first) hold any of a joystick's or a
+/// gamepad's buttons? Those are numbered 0x120 to 0x13f; a mouse's sit just below.
+pub fn has_controller_buttons(keys: &str) -> bool {
+    let bits = usize::BITS as usize;
+    let words: Vec<u64> = keys.split_whitespace().rev().filter_map(|word| u64::from_str_radix(word, 16).ok()).collect();
+    (0x120..=0x13f_usize).any(|button| words.get(button / bits).is_some_and(|word| word >> (button % bits) & 1 == 1))
 }
 
 /// Parse the contents of `/etc/os-release` into (pretty name, family).
@@ -560,6 +575,19 @@ mod android {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_a_device_with_a_controllers_buttons_is_a_controller() {
+        // A virtual pointer that the system also lists as a joystick (seen on a
+        // virtual machine): it has a mouse's buttons and nothing else.
+        assert!(!has_controller_buttons("1f0000 0 0 0 0"));
+        // A gamepad: its A button (0x130) and the ones after it.
+        if usize::BITS == 64 {
+            assert!(has_controller_buttons("7cdb000000000000 0 0 0 0"));
+            assert!(has_controller_buttons("100000000 0 0 0 0"), "a joystick's trigger alone");
+        }
+        assert!(!has_controller_buttons("") && !has_controller_buttons("not hex"));
+    }
 
     #[test]
     fn os_release_families() {

@@ -26,6 +26,13 @@ any release may change how something works.
   has checked that, and a button leads to the Archive's own page for having
   something removed. It is off until you switch it on: what uploaders say is not
   always true.
+- A drawing tablet or a virtual pointer is no longer taken for a game controller, so
+  the home page no longer asks "Are you using this on a TV?" because of one.
+- Settings no longer runs off the side of a narrow phone, and its language choices
+  line up.
+- A GOG game that is on sale says so on its page too, not only in a search.
+- An archived project on Codeberg says it is archived when opened by its link.
+- A torrent's page no longer shows a piece of its hash as its version.
 - A game in a shop, and a torrent, are no longer said to be "no longer maintained"
   because they are old.
 - **A search can ask your Prowlarr or Jackett.** Settings, under Stores, takes its

@@ -415,12 +415,26 @@ impl Source for Gog {
         struct Price {
             #[serde(default)]
             final_price: String,
+            #[serde(default)]
+            base_price: String,
         }
         let prices = self.http.get(&format!("{}/products/{key}/prices?countryCode={}", self.api, self.country));
-        app.price = prices
+        let price = prices
             .ok()
             .and_then(|text| serde_json::from_str::<Prices>(&text).ok())
-            .and_then(|prices| prices.embedded.prices.first().and_then(|price| cents_text(&price.final_price)));
+            .and_then(|prices| prices.embedded.prices.into_iter().next());
+        app.price = price.as_ref().and_then(|price| cents_text(&price.final_price));
+        // On sale: the page says so as the search did, with what it usually costs.
+        // ("999 USD" and "149 USD" are cents and the money they are in.)
+        let cents = |text: &str| text.split(' ').next().and_then(|amount| amount.parse::<u64>().ok());
+        if let Some((now, usual, was)) = price.as_ref().and_then(|price| {
+            Some((cents(&price.final_price)?, cents(&price.base_price)?, cents_text(&price.base_price)?))
+        }) {
+            if usual > now && usual > 0 {
+                let percent = (((usual - now) * 100 + usual / 2) / usual).min(100) as u8;
+                app.discount = Some(crate::model::Discount { percent, was });
+            }
+        }
         let average = self.http.get(&format!("{}/products/{key}/averageRating", self.reviews));
         if let Some(average) = average.ok().and_then(|text| serde_json::from_str::<Average>(&text).ok()) {
             if let Some(rating) = stars(average.value, average.count) {

@@ -433,6 +433,11 @@ impl App {
         store.set_selected_version(current.selected.unwrap_or(0) as i32);
         let mut card = store.get_app();
         card.version = release.map(|r| r.version.as_str()).unwrap_or_default().into();
+        // A torrent has no version: the piece of its hash that stands in for one in
+        // the store's own records means nothing to anybody.
+        if details.summary.id.source == SourceKind::Torrent {
+            card.version = SharedString::new();
+        }
         card.badge = options.first().map(|o| o.label()).unwrap_or_default().into();
         store.set_app(at_the_top(card));
         let shown = store.get_app().id.to_string();

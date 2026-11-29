@@ -50,6 +50,19 @@ struct Session {
     notified: Arc<Mutex<Vec<String>>>,
 }
 
+/// A session's folder goes with it: a few hundred of them, left behind by every
+/// run, filled the temporary folder of the machine the tests are written on.
+impl Drop for Session {
+    fn drop(&mut self) {
+        let root = self.dirs.downloads.parent().map(std::path::Path::to_path_buf);
+        let ours =
+            |root: &PathBuf| root.file_name().is_some_and(|name| name.to_string_lossy().starts_with("bilby-ui-"));
+        if let Some(root) = root.filter(ours) {
+            let _ = std::fs::remove_dir_all(root);
+        }
+    }
+}
+
 static COUNTER: AtomicU32 = AtomicU32::new(0);
 
 fn temp_root() -> PathBuf {

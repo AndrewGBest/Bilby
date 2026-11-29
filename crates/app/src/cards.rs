@@ -216,7 +216,12 @@ impl App {
             rating_count: l(rating.map(|r| ratings_text(r.count)).unwrap_or_default()),
             rating_spread: rating.map(spread_shares).unwrap_or_default(),
             // A forge counts the files of the releases it listed; Flathub counts every install.
-            downloads_note: l(if app.id.source == SourceKind::Flathub { "in total" } else { "of recent versions" }),
+            // What the figure counts: every install there has been, or the files of
+            // the last few releases.
+            downloads_note: l(match app.id.source {
+                SourceKind::Flathub | SourceKind::GooglePlay => "in total",
+                _ => "of recent versions",
+            }),
             downloads: downloads.into(),
             price: l(price),
             discount: discount.into(),

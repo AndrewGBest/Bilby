@@ -864,16 +864,20 @@ export component SettingsBody inherits Rectangle {
                 // In English as well, always: findable by someone who cannot read
                 // the language Bilby is in.
                 title: @tr("Language") == "Language" ? "Language" : @tr("Language") + "  ·  Language";
-                property <int> per-row: compact ? 3 : 5;
+                // Two to a row where three long names would not fit (a narrow phone).
+                property <int> per-row: compact ? (root.width < 450px ? 2 : 3) : 5;
                 for r in Math.ceil(Store.languages.length / self.per-row) : HorizontalLayout {
                     spacing: 8px;
                     alignment: start;
-                    for choice[i] in Store.languages : ChoiceChip {
-                        visible: Math.floor(i / per-row) == r;
+                    // Only this row's own: one that is hidden still takes its share
+                    // of the spacing, which pushed each row further in than the last.
+                    for i in per-row : ChoiceChip {
+                        property <int> at: r * per-row + i;
+                        visible: self.at < Store.languages.length;
                         width: self.visible ? self.preferred-width : 0;
-                        text: choice.label;
-                        selected: choice.on;
-                        clicked => { Store.set-language(choice.id); }
+                        text: self.visible ? Store.languages[self.at].label : "";
+                        selected: self.visible && Store.languages[self.at].on;
+                        clicked => { Store.set-language(Store.languages[self.at].id); }
                     }
                 }
             }
@@ -1360,7 +1364,7 @@ export component SettingsBody inherits Rectangle {
 
             if Store.settings-section == 0 : SettingsCard {
                 title: @tr("Country for prices");
-                property <int> per-row: compact ? 3 : 6;
+                property <int> per-row: compact ? (root.width < 450px ? 2 : 3) : 6;
                 Text { text: @tr("Stores are asked for this country's prices, in its own money."); color: Theme.text-dim; font-size: 13px; wrap: word-wrap; }
                 for r in Math.ceil(Store.countries.length / self.per-row) : HorizontalLayout {
                     spacing: 8px;
