@@ -1588,5 +1588,11 @@
  "Show the downloaded files in their folder": "Die heruntergeladenen Dateien in ihrem Ordner anzeigen",
  "Something went wrong with this download.": "Bei diesem Download ist etwas schiefgegangen.",
  "That torrent file could not be read. ({})": "Diese Torrent-Datei konnte nicht gelesen werden. ({})",
- "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "Der in den Einstellungen gewählte Torrent-Client übernimmt ihn: Bilbys eigener, sofern du das nicht geändert hast"
+ "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "Der in den Einstellungen gewählte Torrent-Client übernimmt ihn: Bilbys eigener, sofern du das nicht geändert hast",
+ "About {} h {} min left": "Noch etwa {} h {} min",
+ "About {} min left": "Noch etwa {} min",
+ "Given to others: {}": "An andere gegeben: {}",
+ "Less than a minute left": "Weniger als eine Minute",
+ "People connected: {}": "Verbundene Personen: {}",
+ "{} leechers": "{} laden noch"
 }

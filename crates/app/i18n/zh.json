@@ -1574,5 +1574,11 @@
  "Show the downloaded files in their folder": "在所在文件夹中显示已下载的文件",
  "Something went wrong with this download.": "此下载出了问题。",
  "That torrent file could not be read. ({})": "无法读取该种子文件。（{}）",
- "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "由“设置”中选择的种子客户端接手：默认是 Bilby 自己的，除非你改过"
+ "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "由“设置”中选择的种子客户端接手：默认是 Bilby 自己的，除非你改过",
+ "About {} h {} min left": "大约还剩 {} 小时 {} 分钟",
+ "About {} min left": "大约还剩 {} 分钟",
+ "Given to others: {}": "已分享给他人：{}",
+ "Less than a minute left": "剩余不到一分钟",
+ "People connected: {}": "已连接人数：{}",
+ "{} leechers": "{} 人下载中"
 }

@@ -135,7 +135,16 @@ impl App {
             Some(n) if n > 0 => format!("{} downloads", human_count(n)),
             _ => String::new(),
         };
-        let (popularity, downloads) = (i18n::tr(&popularity), i18n::tr(&downloads));
+        let (mut popularity, downloads) = (i18n::tr(&popularity), i18n::tr(&downloads));
+        // A torrent a search found: how many were still fetching it, beside how
+        // many had all of it.
+        if app.id.source == SourceKind::Torrent {
+            let leech = bilby_core::torrent::remembered(&app.id.key).and_then(|torrent| torrent.leech);
+            if let Some(n) = leech.filter(|n| *n > 0) {
+                let fetching = i18n::tr(&format!("{} leechers", human_count(n)));
+                popularity = if popularity.is_empty() { fetching } else { format!("{popularity} · {fetching}") };
+            }
+        }
         // Downloads say "people use this" in words everyone knows; stars need explaining.
         let headline = if downloads.is_empty() { popularity.clone() } else { downloads.clone() };
         let rating = app.rating.or_else(|| self.catalog().rating_for(&app.id));

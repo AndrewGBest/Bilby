@@ -1602,5 +1602,11 @@
  "Show the downloaded files in their folder": "Показать скачанные файлы в их папке",
  "Something went wrong with this download.": "С этой загрузкой что-то пошло не так.",
  "That torrent file could not be read. ({})": "Не удалось прочитать этот торрент-файл. ({})",
- "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "Его берёт торрент-клиент, выбранный в настройках: собственный клиент Bilby, если вы это не меняли"
+ "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "Его берёт торрент-клиент, выбранный в настройках: собственный клиент Bilby, если вы это не меняли",
+ "About {} h {} min left": "Осталось около {} ч {} мин",
+ "About {} min left": "Осталось около {} мин",
+ "Given to others: {}": "Отдано другим: {}",
+ "Less than a minute left": "Осталось меньше минуты",
+ "People connected: {}": "Подключено людей: {}",
+ "{} leechers": "{} качают"
 }

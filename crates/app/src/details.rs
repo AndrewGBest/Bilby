@@ -118,6 +118,7 @@ impl App {
         store.set_torrent_status(SharedString::new());
         store.set_torrent_progress(-1.0);
         store.set_torrent_place(SharedString::new());
+        store.set_torrent_detail(SharedString::new());
         store.set_safety(ModelRc::default());
         store.set_other_sources(ModelRc::default());
         self.safety_own.lock().unwrap().clear();

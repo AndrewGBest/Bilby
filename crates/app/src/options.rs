@@ -12,6 +12,9 @@ use std::sync::Arc;
 pub(crate) const USAGE: &str = "\
 Bilby - an app store that only shows what runs on your device
 
+USAGE:
+    bilby [OPTIONS] [a magnet link, or a .torrent file, to show the page of]
+
 OPTIONS:
     --ui <desktop|mobile|tv>   Force an interface (default: detected; desktop and mobile
                                also switch with the window width)
@@ -212,11 +215,32 @@ impl Options {
                     o.settle_ms = value("--settle")?.parse().map_err(|_| "--settle expects milliseconds".to_string())?
                 }
                 "-h" | "--help" => return Err(USAGE.to_string()),
+                // A torrent the system hands over ("Open with Bilby"): its page.
+                other if opens(other) => o.search = Some(handed(other)),
                 other => return Err(format!("unknown option \"{other}\"\n\n{USAGE}")),
             }
         }
         Ok(o)
     }
+}
+
+/// Is this something handed to Bilby to open, and not an option: a magnet link,
+/// or a torrent file by its place or its `file://` address?
+fn opens(argument: &str) -> bool {
+    let small = argument.to_lowercase();
+    small.starts_with("magnet:?") || (!small.starts_with('-') && small.ends_with(".torrent"))
+    // (not shown)
+}
+
+/// What was handed over, as the search box takes it. A file is named in full: a
+/// Bilby that is already running, and is told of it, may be in another folder.
+fn handed(argument: &str) -> String {
+    if argument.to_lowercase().starts_with("magnet:?") {
+        // (not shown)
+        return argument.to_string();
+    }
+    let path = std::path::Path::new(argument.strip_prefix("file://").unwrap_or(argument)); // (not shown)
+    std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf()).to_string_lossy().into_owned()
 }
 
 #[cfg(test)]
@@ -234,5 +258,20 @@ mod tests {
         assert!(Options::from_args(["--ui", "watch"].map(String::from).into_iter()).is_err());
         assert!(Options::from_args(["--theme", "pink"].map(String::from).into_iter()).is_err());
         assert!(Options::from_args(["--page", "nowhere"].map(String::from).into_iter()).is_err());
+    }
+
+    /// What the system hands over when the person picks "Open with Bilby".
+    #[test]
+    fn a_torrent_handed_over_is_shown() {
+        let magnet = "magnet:?xt=urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a&dn=Some%20Image";
+        let o = Options::from_args([magnet].map(String::from).into_iter()).unwrap();
+        assert_eq!(o.search.as_deref(), Some(magnet));
+        // A file is named in full, wherever Bilby was started from.
+        let o = Options::from_args(["--demo", "Some Image.TORRENT"].map(String::from).into_iter()).unwrap();
+        let named = std::path::PathBuf::from(o.search.unwrap());
+        assert!(named.is_absolute() && named.ends_with("Some Image.TORRENT"), "{named:?}");
+        // Anything else that is no option is still turned away.
+        assert!(Options::from_args(["notes.txt"].map(String::from).into_iter()).is_err());
+        assert!(Options::from_args(["--x.torrent"].map(String::from).into_iter()).is_err());
     }
 }

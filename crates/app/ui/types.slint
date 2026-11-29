@@ -303,6 +303,8 @@ export global Store {
     // words and from 0 to 1 (-1 when it is not downloading).
     in property <string> torrent-status;
     in property <float> torrent-progress: -1;
+    // Its figures, already in words: how much, how fast, how long, how many.
+    in property <string> torrent-detail;
     in property <[string]> torrent-plugins;
     in property <bool> torrent-search-ready: true;
     callback add-torrent-plugin(string);

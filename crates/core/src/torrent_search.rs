@@ -143,6 +143,8 @@ pub fn torrent_of(found: &Found, site: &str) -> Option<Torrent> {
     torrent.name = found.name.clone();
     torrent.size = found.size.unwrap_or(torrent.size);
     torrent.seeds = found.seeds;
+    torrent.leech = found.leech;
+    torrent.published = found.published.filter(|at| *at > 0);
     torrent.site = site.chars().filter(|c| !c.is_control()).take(80).collect();
     torrent.page = found.page.clone();
     Some(torrent)

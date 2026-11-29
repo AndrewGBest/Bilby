@@ -105,6 +105,20 @@ impl Session<'_> {
             content_path: String,
             #[serde(default)]
             save_path: String,
+            #[serde(default)]
+            size: i64,
+            #[serde(default)]
+            dlspeed: i64,
+            /// Seconds left, or a very large number for "cannot say".
+            #[serde(default)]
+            eta: i64,
+            /// Connected to now: those with all of it, and those still fetching.
+            #[serde(default)]
+            num_seeds: i64,
+            #[serde(default)]
+            num_leechs: i64,
+            #[serde(default)]
+            uploaded: i64,
         }
         let listed: Vec<Listed> =
             serde_json::from_str(&self.ask("torrents/info", &format!("hashes={}", url_encode(hash)))?)?;
@@ -115,6 +129,11 @@ impl Session<'_> {
             path: if torrent.content_path.is_empty() { torrent.save_path } else { torrent.content_path },
             trouble: torrent.state == "error" || torrent.state == "missingFiles", // (not shown)
             waiting: torrent.state.to_lowercase().contains("meta"),               // (not shown)
+            size: torrent.size.max(0) as u64,
+            speed: torrent.dlspeed.max(0) as u64,
+            left: (torrent.eta > 0 && torrent.eta < 8_640_000 && torrent.dlspeed > 0).then_some(torrent.eta as u64),
+            people: Some((torrent.num_seeds.max(0) + torrent.num_leechs.max(0)) as u32),
+            uploaded: torrent.uploaded.max(0) as u64,
             name: torrent.name,
         }))
     }
@@ -242,7 +261,7 @@ mod tests {
                 "app/version" => Ok(("v5.3.0\n".to_string(), None)),
                 "torrents/add" => Ok(("Ok.".to_string(), None)),
                 "torrents/info" => Ok((
-                    r#"[{"name":"Some Image","progress":0.5,"state":"downloading","content_path":"/home/me/Downloads/Some Image","save_path":"/home/me/Downloads"}]"#.to_string(),
+                    r#"[{"name":"Some Image","progress":0.5,"state":"downloading","size":2048,"dlspeed":512,"eta":2,"num_seeds":3,"num_leechs":1,"uploaded":100,"content_path":"/home/me/Downloads/Some Image","save_path":"/home/me/Downloads"}]"#.to_string(),
                     None,
                 )),
                 "search/start" => Ok((r#"{"id":7}"#.to_string(), None)),
@@ -289,6 +308,10 @@ mod tests {
         let progress = session.progress("c12fe1c06bba254a9dc9f519b335aa7c1367a88a").unwrap().unwrap();
         assert_eq!((progress.done, progress.finished, progress.trouble), (0.5, false, false));
         assert_eq!(progress.path, "/home/me/Downloads/Some Image");
+        assert_eq!(
+            (progress.size, progress.speed, progress.left, progress.people, progress.uploaded),
+            (2048, 512, Some(2), Some(4), 100)
+        );
         // What its plugins find, cleaned the way a plugin's own lines are.
         let found = session.search("some image", Duration::from_secs(2)).unwrap();
         assert_eq!(found.len(), 1, "the same result from both categories is one, and a link that is none is dropped");

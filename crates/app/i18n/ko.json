@@ -1574,5 +1574,11 @@
  "Show the downloaded files in their folder": "내려받은 파일을 폴더에서 보기",
  "Something went wrong with this download.": "이 다운로드에 문제가 생겼습니다.",
  "That torrent file could not be read. ({})": "그 토렌트 파일을 읽을 수 없습니다. ({})",
- "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "설정에서 고른 토렌트 클라이언트가 받습니다. 바꾸지 않았다면 Bilby 자체 클라이언트입니다"
+ "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "설정에서 고른 토렌트 클라이언트가 받습니다. 바꾸지 않았다면 Bilby 자체 클라이언트입니다",
+ "About {} h {} min left": "약 {}시간 {}분 남음",
+ "About {} min left": "약 {}분 남음",
+ "Given to others: {}": "다른 사람에게 보낸 양: {}",
+ "Less than a minute left": "1분 미만 남음",
+ "People connected: {}": "연결된 사람: {}",
+ "{} leechers": "{}명 내려받는 중"
 }

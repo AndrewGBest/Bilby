@@ -31,6 +31,10 @@ pub struct Torrent {
     pub file: String,
     /// How many people had the whole of it, where a search said.
     pub seeds: Option<u64>,
+    /// How many were fetching it then, and when it was published (in seconds
+    /// since 1970), where a search said.
+    pub leech: Option<u64>,
+    pub published: Option<i64>,
     /// The name of the site a search found it on, and its page there.
     pub site: String,
     pub page: String,
@@ -310,6 +314,16 @@ pub struct Progress {
     /// Nothing has arrived yet: it is still looking for others who have it.
     pub waiting: bool,
     pub name: String,
+    /// How big all of it is, in bytes (0 while that is not known).
+    pub size: u64,
+    /// How fast it is arriving, in bytes a second.
+    pub speed: u64,
+    /// How long the rest will take at that speed, in seconds, where that can be said.
+    pub left: Option<u64>,
+    /// How many others it is connected to, where the client says.
+    pub people: Option<u32>,
+    /// How much of it has been given to others, in bytes.
+    pub uploaded: u64,
 }
 
 /// A torrent client the store drives itself, without another program: it is given

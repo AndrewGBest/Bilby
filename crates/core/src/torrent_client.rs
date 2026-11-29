@@ -224,7 +224,14 @@ impl Client for Own {
         // One file sits in the folder under its own name; several have the folder.
         let single = folder.join(&name);
         let path = if !name.is_empty() && single.is_file() { single } else { folder };
+        let speed = stats.live.as_ref().map(|live| live.download_speed.as_bytes()).unwrap_or(0);
+        let rest = stats.total_bytes.saturating_sub(stats.progress_bytes);
         Some(Progress {
+            size: stats.total_bytes,
+            speed,
+            left: (speed > 0 && rest > 0 && !stats.finished).then(|| rest / speed),
+            people: stats.live.as_ref().map(|live| live.snapshot.peer_stats.live),
+            uploaded: stats.uploaded_bytes,
             done: match stats.total_bytes {
                 0 => 0.0,
                 total => (stats.progress_bytes as f64 / total as f64).clamp(0.0, 1.0) as f32,

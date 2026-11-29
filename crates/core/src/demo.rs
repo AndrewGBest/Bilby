@@ -784,6 +784,11 @@ impl crate::torrent::Client for PretendTorrents {
             finished: *asked > 1,
             path: "/home/you/Downloads/bilby/A torrent".to_string(),
             name: "A torrent".to_string(),
+            size: 200 << 20,
+            speed: if *asked > 1 { 0 } else { 2 << 20 },
+            left: (*asked <= 1).then_some(4000),
+            people: Some(if *asked > 1 { 0 } else { 7 }),
+            uploaded: if *asked > 1 { 3 << 20 } else { 0 },
             ..Default::default()
         })
     }
@@ -943,7 +948,8 @@ impl Http for DemoHttp {
             "torrents/info" => {
                 let hash = form.trim_start_matches("hashes=").to_lowercase();
                 match TAKEN.lock().unwrap().iter().any(|link| link.contains(&hash)) {
-                    true => json!([{ "name": "A torrent", "progress": 0.5, "state": "downloading", "content_path": "/home/you/Downloads/A torrent" }])
+                    true => json!([{ "name": "A torrent", "progress": 0.5, "state": "downloading", "content_path": "/home/you/Downloads/A torrent",
+                        "size": 104857600, "dlspeed": 1048576, "eta": 50, "num_seeds": 5, "num_leechs": 2, "uploaded": 0 }])
                         .to_string(),
                     false => "[]".to_string(),
                 }

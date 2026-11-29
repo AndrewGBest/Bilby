@@ -270,6 +270,11 @@ pub fn self_entry_path(dirs: &Dirs) -> PathBuf {
     dirs.menu.join("bilby.desktop")
 }
 
+/// What the store offers to open, beside whatever program the person already has
+/// for it: torrent files and magnet links, each of which gets its page. It is
+/// offered, in "Open with", and never made the one that opens them unasked.
+pub const OPENS: &str = "application/x-bittorrent;x-scheme-handler/magnet;"; // (not shown)
+
 /// Put the store itself in the app menu, so a downloaded AppImage shows up among the
 /// system's apps (and on a TV launcher such as Plasma Bigscreen) after its first run.
 /// `program` is the file to start and `icon` its picture as a PNG. Safe to call on every
@@ -303,8 +308,9 @@ pub fn register_self(dirs: &Dirs, program: &Path, icon: &[u8]) -> Result<bool> {
     let entry = format!(
         "[Desktop Entry]\nType=Application\nName=Bilby\nGenericName=App Store\n\
          Comment=Apps from GitHub Releases, Codeberg and other repositories that run on this device\n\
-         Exec={}\nIcon={}\nTerminal=false\nCategories=System;PackageManager;\n\
-         Keywords=apps;store;install;update;software;\nStartupWMClass=bilby\nX-Bilby-Self=true\n",
+         Exec={} %u\nIcon={}\nTerminal=false\nCategories=System;PackageManager;\n\
+         Keywords=apps;store;install;update;software;torrent;\nMimeType={OPENS}\n\
+         StartupWMClass=bilby\nX-Bilby-Self=true\n",
         quoted(&program.display().to_string()),
         icon_path.display().to_string().chars().filter(|c| !c.is_control()).collect::<String>(),
     );
@@ -328,6 +334,14 @@ pub fn register_self(dirs: &Dirs, program: &Path, icon: &[u8]) -> Result<bool> {
         std::fs::create_dir_all(&dirs.menu)?;
         std::fs::write(&path, entry)?;
         changed = true;
+        // Desktops read which programs open what from a list made of the entries,
+        // not from the entries themselves: have it made again, where the tool that
+        // does it is there. Without it Bilby is only missing from "Open with".
+        let _ = std::process::Command::new("update-desktop-database") // (not shown)
+            .arg(&dirs.menu)
+            .stdout(std::process::Stdio::null())
+            .stderr(std::process::Stdio::null())
+            .status();
     }
     Ok(changed)
 }

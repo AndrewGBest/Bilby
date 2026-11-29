@@ -240,7 +240,9 @@ mod planning_and_installing {
         assert!(register_self(&dirs, program, b"png").unwrap(), "the first run writes the entry");
         let entry = std::fs::read_to_string(self_entry_path(&dirs)).unwrap();
         assert!(entry.contains("\nName=Bilby\n"));
-        assert!(entry.contains("\nExec=\"/home/someone/My Apps/bilby-v0.1.3-x86_64.AppImage\"\n"), "{entry}");
+        // What it is asked to open comes after it, and it says it opens torrents.
+        assert!(entry.contains("\nExec=\"/home/someone/My Apps/bilby-v0.1.3-x86_64.AppImage\" %u\n"), "{entry}");
+        assert!(entry.contains("\nMimeType=application/x-bittorrent;x-scheme-handler/magnet;\n"), "{entry}");
         // Joined piece by piece, as the code does, so the separators agree on every system.
         let icons = ["icons", "hicolor", "512x512", "apps"]
             .iter()

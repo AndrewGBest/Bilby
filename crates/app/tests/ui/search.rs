@@ -380,11 +380,17 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
     assert_eq!(s.store().get_install_message(), "Bilby is downloading it.");
     assert_eq!(s.store().get_torrent_status(), "Downloading: 50%");
     assert_eq!(s.store().get_torrent_progress(), 0.5);
+    // With how much is here, how fast it comes, how long is left and how many give it.
+    assert_eq!(
+        s.store().get_torrent_detail(),
+        "100 MB / 200 MB  ·  2.0 MB/s  ·  About 1 h 7 min left  ·  People connected: 7"
+    );
     assert!(!s.has("Show the downloaded files in their folder"));
     assert!(s.opened.lock().unwrap().is_empty(), "no other program is asked");
     // All here, the page says where, and shows the folder: it opens nothing in it.
     s.app.open(&s.ui, &format!("torrent:{hash}"));
     assert_eq!(s.store().get_torrent_status(), "Downloaded to /home/you/Downloads/bilby/A torrent");
+    assert_eq!(s.store().get_torrent_detail(), "Given to others: 3.0 MB");
     assert!(s.store().get_torrent_progress() < 0.0);
     s.click("Show the downloaded files in their folder");
     assert_eq!(*s.opened.lock().unwrap(), [std::path::PathBuf::from("/home/you/Downloads/bilby")]);
@@ -486,7 +492,7 @@ class made_up(object):
     // Its page is a torrent's page like any other.
     s.app.open(&s.ui, &found.id);
     assert_eq!(s.option_labels(), ["Torrent · any CPU"]);
-    assert_eq!(s.store().get_app().popularity, "120 seeders");
+    assert_eq!(s.store().get_app().popularity, "120 seeders · 4 leechers");
 
     // Removed, it is asked no more.
     s.store().invoke_remove_torrent_plugin("made_up".into());
@@ -537,6 +543,12 @@ fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
     }
     assert_eq!(s.store().get_install_message(), "qBittorrent has it, and is downloading it.");
     assert_eq!(s.store().get_torrent_status(), "qBittorrent is downloading it: 50%");
+    assert_eq!(
+        s.store().get_torrent_detail(),
+        "50.0 MB / 100 MB  ·  1.0 MB/s  ·  Less than a minute left  ·  People connected: 7"
+    );
+    // When it was published and how many were fetching it come from the search.
+    assert_eq!(s.store().get_app().popularity, "31 seeders · 2 leechers");
     assert_eq!(s.store().get_torrent_progress(), 0.5);
     // Back with the device's own torrent app, nothing is asked of qBittorrent.
     s.store().invoke_set_torrent_client(1);

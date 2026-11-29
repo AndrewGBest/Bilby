@@ -94,12 +94,7 @@ impl Source for Torrents {
         let torrent = crate::torrent::remembered(key).ok_or_else(|| {
             Error::NotFound("Bilby has not been given that torrent. Paste its magnet link.".to_string())
         })?;
-        let mut app = AppSummary::new(AppId::new(SourceKind::Torrent, torrent.hash.clone()), torrent.name.clone());
-        app.summary = match (torrent.files.len(), torrent.size) {
-            (0, _) => "A torrent. Its files are known once a client has fetched its description.".to_string(),
-            (1, size) => format!("A torrent of one file, {}.", human_size(size)),
-            (files, size) => format!("A torrent of {files} files, {} in all.", human_size(size)),
-        };
+        let app = summary_of(&torrent);
         Ok(app)
     }
 
@@ -110,7 +105,8 @@ impl Source for Torrents {
         Ok(vec![Release {
             // A torrent is one fixed thing: its hash is the only version it has.
             version: torrent.hash[..8].to_string(),
-            published: String::new(),
+            // When the site it was found on says it was put there.
+            published: torrent.published.map(crate::model::date_from_unix).unwrap_or_default(),
             prerelease: false,
             downloads: None,
             notes: String::new(),

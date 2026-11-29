@@ -1175,6 +1175,7 @@ export component DetailsBody inherits Rectangle {
                 spacing: 6px;
                 Text { text: Store.torrent-status; color: Theme.text; font-size: 13px; font-weight: 600; wrap: word-wrap; }
                 if Store.torrent-progress >= 0 : ProgressBar { value: Store.torrent-progress; }
+                if Store.torrent-detail != "" : Text { text: Store.torrent-detail; color: Theme.text-dim; font-size: 13px; wrap: word-wrap; }
                 if Store.torrent-place != "" : HorizontalLayout {
                     alignment: start;
                     Button {

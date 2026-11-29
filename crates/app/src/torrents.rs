@@ -277,6 +277,7 @@ impl App {
                 let store = ui.global::<Store>();
                 let Some(progress) = progress else {
                     store.set_torrent_status(SharedString::new());
+                    store.set_torrent_detail(SharedString::new());
                     store.set_torrent_place(SharedString::new());
                     return;
                 };
@@ -291,6 +292,7 @@ impl App {
                     (_, _, false) => (false, format!("qBittorrent is downloading it: {percent}%")),
                 };
                 store.set_torrent_status(l(said));
+                store.set_torrent_detail(torrent_figures(&progress).as_str().into());
                 store.set_torrent_progress(if done || progress.waiting { -1.0 } else { progress.done });
                 // Bilby's own files are on this device, and can be shown in their folder.
                 let here = by_bilby && progress.finished && !progress.trouble;
@@ -307,4 +309,38 @@ impl App {
             },
         );
     }
+}
+
+/// The figures under a torrent's progress, in the person's language: how much is
+/// here, how fast it comes, how long the rest takes, how many it is connected to,
+/// and what has been given to others. Each only where there is something to say.
+fn torrent_figures(progress: &bilby_core::torrent::Progress) -> String {
+    use bilby_core::model::human_size;
+    let tr = |text: String| crate::i18n::tr(&text);
+    let mut parts = Vec::new();
+    let fetching = !progress.finished && !progress.waiting && !progress.trouble;
+    if fetching && progress.size > 0 {
+        let here = (progress.size as f64 * progress.done as f64) as u64;
+        // Figures and signs only, the same in every language.
+        parts.push(format!("{} / {}", human_size(here), human_size(progress.size)));
+        // (not shown)
+    }
+    if fetching && progress.speed > 0 {
+        parts.push(format!("{}/s", human_size(progress.speed))); // (not shown)
+    }
+    if let (true, Some(left)) = (fetching, progress.left) {
+        let minutes = left.div_ceil(60);
+        parts.push(tr(match (left < 60, minutes / 60) {
+            (true, _) => "Less than a minute left".to_string(),
+            (_, 0) => format!("About {minutes} min left"),
+            (_, hours) => format!("About {hours} h {} min left", minutes % 60),
+        }));
+    }
+    if let (false, Some(people)) = (progress.finished, progress.people) {
+        parts.push(tr(format!("People connected: {people}")));
+    }
+    if progress.uploaded > 0 {
+        parts.push(tr(format!("Given to others: {}", human_size(progress.uploaded))));
+    }
+    parts.join("  ·  ")
 }

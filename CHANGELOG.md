@@ -19,6 +19,14 @@ any release may change how something works.
   downloads and no longer once it is here, unless you switch on "Keep sharing" in
   Settings. Settings also lets you hand torrents to the torrent app on your device
   instead. Not on Android yet, where they go to the device's torrent app.
+- **A download says more than a percentage.** Under its bar: how much is here, how
+  fast it is coming, about how long is left, how many people it is connected to,
+  and how much has been given to others. A torrent a search found also says how
+  many were still downloading it, beside its seeders, and when it was published.
+- **Bilby is offered for opening torrents.** On Linux it is listed under "Open
+  with" for `.torrent` files and magnet links, without replacing the program you
+  already use, and opening one shows its page. `bilby <magnet link or file>` does
+  the same from a terminal. [Windows and macOS do not list it yet.]
 - **Torrents can be searched with plugins you add.** Settings, under Stores, takes
   search plugins made for qBittorrent, by file or address: each is a small program
   for one site, written by somebody else. What they find shows in a search beside

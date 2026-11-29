@@ -1644,5 +1644,11 @@
  "Show the downloaded files in their folder": "إظهار الملفات المنزّلة في مجلدها",
  "Something went wrong with this download.": "حدث خطأ في هذا التنزيل.",
  "That torrent file could not be read. ({})": "تعذرت قراءة ملف التورنت هذا. ({})",
- "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "يتولاه عميل التورنت المختار في الإعدادات: عميل Bilby نفسه، ما لم تغيّر ذلك"
+ "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "يتولاه عميل التورنت المختار في الإعدادات: عميل Bilby نفسه، ما لم تغيّر ذلك",
+ "About {} h {} min left": "بقي نحو {} س {} د",
+ "About {} min left": "بقي نحو {} د",
+ "Given to others: {}": "ما أُعطي للآخرين: {}",
+ "Less than a minute left": "بقي أقل من دقيقة",
+ "People connected: {}": "المتصلون: {}",
+ "{} leechers": "{} ينزّلونه"
 }

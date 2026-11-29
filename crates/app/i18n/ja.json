@@ -1574,5 +1574,11 @@
  "Show the downloaded files in their folder": "ダウンロードしたファイルをフォルダーで表示",
  "Something went wrong with this download.": "このダウンロードで問題が起きました。",
  "That torrent file could not be read. ({})": "そのトレントファイルを読み込めませんでした。（{}）",
- "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "設定で選んだトレントクライアントが受け取ります。変更していなければ Bilby 自身のものです"
+ "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "設定で選んだトレントクライアントが受け取ります。変更していなければ Bilby 自身のものです",
+ "About {} h {} min left": "残り約 {} 時間 {} 分",
+ "About {} min left": "残り約 {} 分",
+ "Given to others: {}": "他の人に渡した量：{}",
+ "Less than a minute left": "残り 1 分未満",
+ "People connected: {}": "接続中の人数：{}",
+ "{} leechers": "{} 人がダウンロード中"
 }

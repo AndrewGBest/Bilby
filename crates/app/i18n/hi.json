@@ -1588,5 +1588,11 @@
  "Show the downloaded files in their folder": "डाउनलोड की गई फ़ाइलें उनके फ़ोल्डर में दिखाएँ",
  "Something went wrong with this download.": "इस डाउनलोड में कुछ गड़बड़ हुई।",
  "That torrent file could not be read. ({})": "वह टॉरेंट फ़ाइल पढ़ी नहीं जा सकी। ({})",
- "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "सेटिंग में चुना गया टॉरेंट क्लाइंट इसे लेता है: Bilby का अपना, जब तक आपने बदला न हो"
+ "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that": "सेटिंग में चुना गया टॉरेंट क्लाइंट इसे लेता है: Bilby का अपना, जब तक आपने बदला न हो",
+ "About {} h {} min left": "लगभग {} घं {} मि बाकी",
+ "About {} min left": "लगभग {} मि बाकी",
+ "Given to others: {}": "दूसरों को दिया: {}",
+ "Less than a minute left": "एक मिनट से कम बाकी",
+ "People connected: {}": "जुड़े हुए लोग: {}",
+ "{} leechers": "{} डाउनलोड कर रहे हैं"
 }
