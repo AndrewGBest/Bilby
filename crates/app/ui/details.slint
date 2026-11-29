@@ -942,6 +942,76 @@ component Figures inherits HorizontalLayout {
     if Store.license != "" : StatCell { value: Store.license-kind != "" ? Store.license-kind : Store.license; caption: @tr("licence"); }
 }
 
+// Which source the button installs from: always said, with a link to the app's own
+// page there, and the other sources to switch to when there is a choice.
+component SourceRow inherits HorizontalLayout {
+    spacing: 8px;
+    Text { text: @tr("From"); color: Theme.text-dim; font-size: 12px; vertical-alignment: center; }
+    if Store.app-sources.length <= 1 : Text {
+        text: Store.app.source;
+        color: Theme.text;
+        font-size: 13px;
+        font-weight: 600;
+        vertical-alignment: center;
+        accessible-role: text;
+        accessible-label: @tr("Comes from {}", Store.app.source);
+    }
+    for source in Store.app-sources.length > 1 ? Store.app-sources : [] : ChoiceChip {
+        text: source.label;
+        selected: source.on;
+        accessible-label: source.on ? @tr("Installing from {}", source.label) : @tr("Switch to {}", source.label);
+        clicked => {
+            if (!source.on) {
+                Store.open(source.id);
+            }
+        }
+    }
+    if Store.source-page != "" : Rectangle {
+        height: 26px;
+        width: page-link.preferred-width;
+        accessible-role: button;
+        accessible-label: @tr("See it on {}", Store.app.source);
+        accessible-action-default => { Store.open-url(Store.source-page); }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { Store.open-url(Store.source-page); }
+        }
+        page-link := Text {
+            text: @tr("See it there") + "  ↗";
+            color: Theme.accent;
+            font-size: 13px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
+// The way to every version and every file: always within reach of the main
+// button, never competing with it.
+component MoreLink inherits HorizontalLayout {
+    in-out property <bool> more;
+    Rectangle {
+        height: 26px;
+        width: more-label.preferred-width;
+        accessible-role: button;
+        accessible-label: @tr("Other versions and files");
+        accessible-expandable: true;
+        accessible-expanded: root.more;
+        accessible-action-default => { root.more = !root.more; }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { root.more = !root.more; }
+        }
+        more-label := Text {
+            text: root.more ? @tr("Hide other versions and files") + "  ▴" : @tr("Other versions and files") + "  ▾";
+            color: Theme.accent;
+            font-size: 13px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+}
+
 export component DetailsBody inherits Rectangle {
     in property <bool> compact;
     property <bool> show-hidden: false;
@@ -1053,51 +1123,35 @@ export component DetailsBody inherits Rectangle {
                 others: Store.app-family;
                 chosen(id) => { Store.open(id); }
             }
-            // Which source the button installs from, right beside it: always said, with
-            // a link to the app's own page there, and the other sources to switch to
-            // when there is a choice.
-            if Store.app.source != "" && !Store.details-loading : HorizontalLayout {
-                alignment: compact ? center : end;
-                spacing: 8px;
-                Text { text: @tr("From"); color: Theme.text-dim; font-size: 12px; vertical-alignment: center; }
-                if Store.app-sources.length <= 1 : Text {
-                    text: Store.app.source;
-                    color: Theme.text;
-                    font-size: 13px;
-                    font-weight: 600;
-                    vertical-alignment: center;
-                    accessible-role: text;
-                    accessible-label: @tr("Comes from {}", Store.app.source);
-                }
-                for source in Store.app-sources.length > 1 ? Store.app-sources : [] : ChoiceChip {
-                    text: source.label;
-                    selected: source.on;
-                    accessible-label: source.on ? @tr("Installing from {}", source.label) : @tr("Switch to {}", source.label);
-                    clicked => {
-                        if (!source.on) {
-                            Store.open(source.id);
-                        }
+            // On a computer, what the app is stands beside where it comes from: the
+            // description on the left under its name, and on the right, under the
+            // button they belong to, the source and the way to its other versions.
+            // Nothing is left empty between them.
+            if !compact : HorizontalLayout {
+                spacing: 32px;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: start;
+                    padding-top: 4px;
+                    if Store.app.summary != "" : Text {
+                        text: Store.app.summary;
+                        color: Theme.text;
+                        font-size: 15px;
+                        wrap: word-wrap;
                     }
                 }
-                if Store.source-page != "" : Rectangle {
-                    height: 26px;
-                    width: page-link.preferred-width;
-                    accessible-role: button;
-                    accessible-label: @tr("See it on {}", Store.app.source);
-                    accessible-action-default => { Store.open-url(Store.source-page); }
-                    TouchArea {
-                        mouse-cursor: pointer;
-                        clicked => { Store.open-url(Store.source-page); }
-                    }
-                    page-link := Text {
-                        text: @tr("See it there") + "  ↗";
-                        color: Theme.accent;
-                        font-size: 13px;
-                        font-weight: 600;
-                        vertical-alignment: center;
+                VerticalLayout {
+                    alignment: start;
+                    spacing: 4px;
+                    if Store.app.source != "" && !Store.details-loading : SourceRow { alignment: end; }
+                    if (root.has-option || Store.hidden.length > 0 || Store.versions.length > 1) && !Store.is-website : MoreLink {
+                        alignment: end;
+                        more <=> root.more;
                     }
                 }
             }
+            // On a phone they follow the button, one under another.
+            if compact && Store.app.source != "" && !Store.details-loading : SourceRow { alignment: center; }
             // What would be different from another source, so that the choice made
             // for the person can be seen and overruled.
             if Store.source-notes != "" && !Store.details-loading : Text {
@@ -1107,29 +1161,9 @@ export component DetailsBody inherits Rectangle {
                 wrap: word-wrap;
                 horizontal-alignment: compact ? center : right;
             }
-            // Always within reach of the main button, never competing with it.
-            if (root.has-option || Store.hidden.length > 0 || Store.versions.length > 1) && !Store.is-website : HorizontalLayout {
-                alignment: compact ? center : end;
-                Rectangle {
-                    height: 26px;
-                    width: more-label.preferred-width;
-                    accessible-role: button;
-                    accessible-label: @tr("Other versions and files");
-                    accessible-expandable: true;
-                    accessible-expanded: root.more;
-                    accessible-action-default => { root.more = !root.more; }
-                    TouchArea {
-                        mouse-cursor: pointer;
-                        clicked => { root.more = !root.more; }
-                    }
-                    more-label := Text {
-                        text: root.more ? @tr("Hide other versions and files") + "  ▴" : @tr("Other versions and files") + "  ▾";
-                        color: Theme.accent;
-                        font-size: 13px;
-                        font-weight: 600;
-                        vertical-alignment: center;
-                    }
-                }
+            if compact && (root.has-option || Store.hidden.length > 0 || Store.versions.length > 1) && !Store.is-website : MoreLink {
+                alignment: center;
+                more <=> root.more;
             }
             if root.more && Store.versions.length > 1 : Flickable {
                 height: 32px;
@@ -1319,7 +1353,7 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
-            if Store.app.summary != "" : Text {
+            if compact && Store.app.summary != "" : Text {
                 text: Store.app.summary;
                 color: Theme.text;
                 font-size: 15px;
@@ -1345,6 +1379,9 @@ export component DetailsBody inherits Rectangle {
             // Is it safe, and does anyone still look after it: the answers in view,
             // what they rest on one press below.
             if Store.verdict.length > 0 && !Store.details-loading : VerdictLine { compact: root.compact; }
+            // The details open right under the line that stands for them, ahead of
+            // the pictures: what was pressed and what it opened stay together.
+            if Store.safety.length > 0 && Store.safety-open && !Store.details-loading : SafetyPanel { compact: root.compact; }
             // Will it run here: said in the colour of its answer, so that green,
             // amber and red each mean something.
             if Store.runs != "" && !Store.details-loading : HorizontalLayout {
@@ -1592,7 +1629,6 @@ export component DetailsBody inherits Rectangle {
             // Not for this device: what does the same job comes right after saying so.
             if Store.similar.length > 0 && Store.unavailable != "" : SimilarPanel { compact: root.compact; }
 
-            if Store.safety.length > 0 && Store.safety-open && !Store.details-loading : SafetyPanel { compact: root.compact; }
 
             // Someone who already has the app wants to know what changed, as in any store.
             if Store.notes != "" && Store.installed-version != "" : WhatsNew { }

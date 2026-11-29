@@ -552,7 +552,7 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "Chiudi"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "Proviene da {}"
 
@@ -872,6 +872,10 @@ msgctxt "SimilarPanel"
 msgid "From"
 msgstr "Da"
 
+msgctxt "SourceRow"
+msgid "From"
+msgstr "Da"
+
 msgctxt "TvShell"
 msgid "From"
 msgstr "Da"
@@ -920,7 +924,7 @@ msgctxt "SourceRow"
 msgid "Hide"
 msgstr "Nascondi"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Hide other versions and files"
 msgstr "Nascondi altre versioni e file"
 
@@ -1094,7 +1098,7 @@ msgctxt "SettingsBody"
 msgid "Installers and other files Bilby downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "I programmi di installazione e gli altri file scaricati da Bilby vengono salvati qui. Le app composte da un solo file (AppImage) vengono poi spostate nella cartella Applications della tua cartella home; pacchetti, Flatpak e app degli store vanno dove li mette il sistema."
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Installing from {}"
 msgstr "Installazione da {}"
 
@@ -1504,7 +1508,7 @@ msgctxt "TvShell"
 msgid "Other devices"
 msgstr "Altri dispositivi"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Other versions and files"
 msgstr "Altre versioni e file"
 
@@ -1992,11 +1996,11 @@ msgctxt "VerdictLine"
 msgid "Security details"
 msgstr "Dettagli di sicurezza"
 
-msgctxt "DetailsBody"
+msgctxt "SafetyPanel"
 msgid "See it on {}"
 msgstr "Vedi su {}"
 
-msgctxt "SafetyPanel"
+msgctxt "SourceRow"
 msgid "See it on {}"
 msgstr "Vedi su {}"
 
@@ -2004,7 +2008,7 @@ msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "Vedi su {}"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "See it there"
 msgstr "Vedi la pagina"
 
@@ -2430,7 +2434,7 @@ msgctxt "SettingsBody"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "Disattiva i luoghi da cui non vuoi ricevere app. Vengono esclusi dalle ricerche e dalla pagina iniziale; un'app che ne proviene può comunque essere aperta dal suo link."
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Switch to {}"
 msgstr "Passa a {}"
 

@@ -552,7 +552,7 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "Cerrar"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "Viene de {}"
 
@@ -872,6 +872,10 @@ msgctxt "SimilarPanel"
 msgid "From"
 msgstr "De"
 
+msgctxt "SourceRow"
+msgid "From"
+msgstr "De"
+
 msgctxt "TvShell"
 msgid "From"
 msgstr "De"
@@ -920,7 +924,7 @@ msgctxt "SourceRow"
 msgid "Hide"
 msgstr "Ocultar"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Hide other versions and files"
 msgstr "Ocultar otras versiones y archivos"
 
@@ -1094,7 +1098,7 @@ msgctxt "SettingsBody"
 msgid "Installers and other files Bilby downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Los instaladores y otros archivos que Bilby descarga se guardan aquí. Las apps que funcionan como un solo archivo (AppImage) se mueven después a la carpeta Applications de tu carpeta personal; los paquetes, los Flatpak y las apps de tiendas van adonde los pone tu sistema."
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Installing from {}"
 msgstr "Instalando desde {}"
 
@@ -1504,7 +1508,7 @@ msgctxt "TvShell"
 msgid "Other devices"
 msgstr "Otros dispositivos"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Other versions and files"
 msgstr "Otras versiones y archivos"
 
@@ -1992,11 +1996,11 @@ msgctxt "VerdictLine"
 msgid "Security details"
 msgstr "Detalles de seguridad"
 
-msgctxt "DetailsBody"
+msgctxt "SafetyPanel"
 msgid "See it on {}"
 msgstr "Verla en {}"
 
-msgctxt "SafetyPanel"
+msgctxt "SourceRow"
 msgid "See it on {}"
 msgstr "Verla en {}"
 
@@ -2004,7 +2008,7 @@ msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "Verla en {}"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "See it there"
 msgstr "Verla allí"
 
@@ -2430,7 +2434,7 @@ msgctxt "SettingsBody"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "Desactiva cualquier lugar del que no quieras apps. Así queda fuera de las búsquedas y de la página de inicio; una app de ese lugar aún se puede abrir con su enlace."
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Switch to {}"
 msgstr "Cambiar a {}"
 

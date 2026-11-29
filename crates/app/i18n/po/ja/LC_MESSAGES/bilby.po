@@ -552,7 +552,7 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "閉じる"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "提供元：{}"
 
@@ -872,6 +872,10 @@ msgctxt "SimilarPanel"
 msgid "From"
 msgstr "提供元"
 
+msgctxt "SourceRow"
+msgid "From"
+msgstr "提供元"
+
 msgctxt "TvShell"
 msgid "From"
 msgstr "提供元"
@@ -920,7 +924,7 @@ msgctxt "SourceRow"
 msgid "Hide"
 msgstr "隠す"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Hide other versions and files"
 msgstr "ほかのバージョンとファイルを隠す"
 
@@ -1093,7 +1097,7 @@ msgctxt "SettingsBody"
 msgid "Installers and other files Bilby downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Bilby がダウンロードするインストーラーなどのファイルはここに保存されます。1 つのファイルで動くアプリ（AppImage）はその後ホームフォルダーの Applications フォルダーに移動され、パッケージ、Flatpak、ストアのアプリはシステムが決めた場所に入ります。"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Installing from {}"
 msgstr "{} からインストール中"
 
@@ -1502,7 +1506,7 @@ msgctxt "TvShell"
 msgid "Other devices"
 msgstr "ほかのデバイス"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Other versions and files"
 msgstr "ほかのバージョンとファイル"
 
@@ -1990,11 +1994,11 @@ msgctxt "VerdictLine"
 msgid "Security details"
 msgstr "セキュリティの詳細"
 
-msgctxt "DetailsBody"
+msgctxt "SafetyPanel"
 msgid "See it on {}"
 msgstr "{} で見る"
 
-msgctxt "SafetyPanel"
+msgctxt "SourceRow"
 msgid "See it on {}"
 msgstr "{} で見る"
 
@@ -2002,7 +2006,7 @@ msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "{} で見る"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "See it there"
 msgstr "ページを見る"
 
@@ -2427,7 +2431,7 @@ msgctxt "SettingsBody"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "アプリを入手したくない提供元はオフにしてください。オフにした提供元は検索とホームから除外されますが、その提供元のアプリはリンクから開くことができます。"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Switch to {}"
 msgstr "{} に切り替え"
 

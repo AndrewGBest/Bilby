@@ -552,7 +552,7 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "बंद करें"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "स्रोत: {}"
 
@@ -872,6 +872,10 @@ msgctxt "SimilarPanel"
 msgid "From"
 msgstr "स्रोत"
 
+msgctxt "SourceRow"
+msgid "From"
+msgstr "स्रोत"
+
 msgctxt "TvShell"
 msgid "From"
 msgstr "स्रोत"
@@ -920,7 +924,7 @@ msgctxt "SourceRow"
 msgid "Hide"
 msgstr "छिपाएँ"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Hide other versions and files"
 msgstr "अन्य वर्शन और फ़ाइलें छिपाएँ"
 
@@ -1094,7 +1098,7 @@ msgctxt "SettingsBody"
 msgid "Installers and other files Bilby downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Bilby जो इंस्टॉलर और अन्य फ़ाइलें डाउनलोड करता है, वे यहाँ सेव होती हैं। एक फ़ाइल के रूप में चलने वाले ऐप (AppImage) फिर आपके होम फ़ोल्डर के Applications फ़ोल्डर में चले जाते हैं; पैकेज, Flatpak और स्टोर के ऐप वहाँ जाते हैं जहाँ आपका सिस्टम उन्हें रखता है।"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Installing from {}"
 msgstr "{} से इंस्टॉल हो रहा है"
 
@@ -1504,7 +1508,7 @@ msgctxt "TvShell"
 msgid "Other devices"
 msgstr "दूसरे डिवाइस"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Other versions and files"
 msgstr "अन्य वर्शन और फ़ाइलें"
 
@@ -1992,11 +1996,11 @@ msgctxt "VerdictLine"
 msgid "Security details"
 msgstr "सुरक्षा विवरण"
 
-msgctxt "DetailsBody"
+msgctxt "SafetyPanel"
 msgid "See it on {}"
 msgstr "{} पर देखें"
 
-msgctxt "SafetyPanel"
+msgctxt "SourceRow"
 msgid "See it on {}"
 msgstr "{} पर देखें"
 
@@ -2004,7 +2008,7 @@ msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "{} पर देखें"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "See it there"
 msgstr "वहाँ देखें"
 
@@ -2430,7 +2434,7 @@ msgctxt "SettingsBody"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "जिस जगह से आपको ऐप नहीं चाहिए, उसे बंद कर दें। फिर वह खोज और होम पेज में शामिल नहीं होती; उसका ऐप लिंक से अब भी खोला जा सकता है।"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Switch to {}"
 msgstr "{} पर जाएँ"
 

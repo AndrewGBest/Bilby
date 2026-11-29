@@ -552,7 +552,7 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "Schließen"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "Stammt von {}"
 
@@ -872,6 +872,10 @@ msgctxt "SimilarPanel"
 msgid "From"
 msgstr "Quelle"
 
+msgctxt "SourceRow"
+msgid "From"
+msgstr "Quelle"
+
 msgctxt "TvShell"
 msgid "From"
 msgstr "Quelle"
@@ -920,7 +924,7 @@ msgctxt "SourceRow"
 msgid "Hide"
 msgstr "Ausblenden"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Hide other versions and files"
 msgstr "Andere Versionen und Dateien ausblenden"
 
@@ -1094,7 +1098,7 @@ msgctxt "SettingsBody"
 msgid "Installers and other files Bilby downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Installer und andere Dateien, die Bilby herunterlädt, werden hier gespeichert. Apps, die als einzelne Datei laufen (AppImages), werden danach in den Ordner „Applications“ in deinem Benutzerordner verschoben; Pakete, Flatpaks und Store-Apps landen dort, wo dein System sie ablegt."
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Installing from {}"
 msgstr "Installation über {}"
 
@@ -1504,7 +1508,7 @@ msgctxt "TvShell"
 msgid "Other devices"
 msgstr "Andere Geräte"
 
-msgctxt "DetailsBody"
+msgctxt "MoreLink"
 msgid "Other versions and files"
 msgstr "Andere Versionen und Dateien"
 
@@ -1992,11 +1996,11 @@ msgctxt "VerdictLine"
 msgid "Security details"
 msgstr "Sicherheitsdetails"
 
-msgctxt "DetailsBody"
+msgctxt "SafetyPanel"
 msgid "See it on {}"
 msgstr "Auf {} ansehen"
 
-msgctxt "SafetyPanel"
+msgctxt "SourceRow"
 msgid "See it on {}"
 msgstr "Auf {} ansehen"
 
@@ -2004,7 +2008,7 @@ msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "Auf {} ansehen"
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "See it there"
 msgstr "Dort ansehen"
 
@@ -2430,7 +2434,7 @@ msgctxt "SettingsBody"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "Schalte jede Quelle aus, von der du keine Apps möchtest. Sie wird dann in der Suche und auf der Startseite ausgelassen; eine App von dort lässt sich weiterhin über ihren Link öffnen."
 
-msgctxt "DetailsBody"
+msgctxt "SourceRow"
 msgid "Switch to {}"
 msgstr "Zu {} wechseln"
 

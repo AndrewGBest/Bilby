@@ -6,6 +6,12 @@ any release may change how something works.
 
 ## Unreleased
 
+- On a computer, the top of an app's page no longer has an empty stretch in the
+  middle: what the app is sits on the left under its name, and where it comes from
+  and its other versions sit on the right under the button.
+- The security details open right under the line that is pressed for them, ahead of
+  the pictures, not below them.
+
 ## 0.2.0 (2026-11-29)
 
 - **Torrents you bring have a page.** Paste a magnet link, or the place or address
