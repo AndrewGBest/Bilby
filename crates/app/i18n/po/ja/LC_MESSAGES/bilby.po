@@ -508,11 +508,11 @@ msgctxt "TvShell"
 msgid "Choose enter when it is typed. Back cancels."
 msgstr "入力が終わったら「確定」を選んでください。戻るボタンでキャンセルします。"
 
-msgctxt "GateOverlay"
+msgctxt "ActivityBox"
 msgid "Clear"
 msgstr "消去"
 
-msgctxt "LibraryBody"
+msgctxt "GateOverlay"
 msgid "Clear"
 msgstr "消去"
 
@@ -680,17 +680,9 @@ msgctxt "TvShell"
 msgid "Desktop layout"
 msgstr "デスクトップレイアウト"
 
-msgctxt "LibraryBody"
-msgid "Details"
-msgstr "詳細"
-
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "詳細"
-
-msgctxt "LibraryBody"
-msgid "Details of the download {}"
-msgstr "ダウンロード {} の詳細"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -759,10 +751,6 @@ msgstr "ダウンロードサイズ"
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "ダウンロード中…  {}%"
-
-msgctxt "LibraryBody"
-msgid "Downloads"
-msgstr "ダウンロード"
 
 msgctxt "TvShell"
 msgid "Downloads"
@@ -2082,11 +2070,11 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "インストール済みのアプリの表示を減らす"
 
-msgctxt "DetailsBody"
+msgctxt "ActivityBox"
 msgid "Show in folder"
 msgstr "フォルダーで表示"
 
-msgctxt "LibraryBody"
+msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "フォルダーで表示"
 
@@ -2135,7 +2123,7 @@ msgid "Show {n} file for other devices"
 msgid_plural "Show {n} files for other devices"
 msgstr[0] "ほかのデバイス用のファイル {n} 件を表示"
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Show {} in its folder"
 msgstr "{} をフォルダーで表示"
 
@@ -2327,11 +2315,7 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "停止"
 
-msgctxt "LibraryBody"
-msgid "Stop"
-msgstr "停止"
-
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "{} のダウンロードを停止"
 
@@ -2419,7 +2403,7 @@ msgctxt "SettingsBody"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "お持ちのアプリとお気に入りを、どんなシステムの別のデバイスにも持っていけます。リストはダウンロードフォルダーに bilby-apps.json として保存されます。別のデバイスでは、そのファイルをそちらのダウンロードフォルダーに置いて取り込んでください。そのデバイス向けにあるアプリがお気に入りに入り、ワンタッチでインストールできます。設定やアカウントはファイルに含まれません。"
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Take {} off the list"
 msgstr "{} を一覧から外す"
 

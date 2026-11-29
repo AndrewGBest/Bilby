@@ -20,8 +20,9 @@ any release may change how something works.
 - A language written in other letters is also named in Latin ones ("日本語 ·
   Japanese"), so its choice can be read on a device with no font for it.
 - The Library starts with an Activity list: what is being installed (with a Stop
-  button), what waits its turn, the system's update, downloads still arriving,
-  and how the last few installs ended. On a computer, what is under way also
+  button), what waits its turn, the system's update, every download with its
+  folder, and how the last few installs ended. It takes the place of the
+  separate Downloads box. On a computer, what is under way also
   shows at the foot of the sidebar on every page.
 - Tiles are a little shorter, without the empty line they nearly always had, and
   their figures keep one order: rating or use, price, a word of caution, then

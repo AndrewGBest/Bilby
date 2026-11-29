@@ -1611,7 +1611,6 @@
  "An archive. Unpack it to see what is inside.": "アーカイブ。展開すると中身を確認できます。",
  "And {} more in the folder.": "フォルダーにあと {} 個あります。",
  "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby はどれも開いていません。何かを開く前に、期待どおりのものか確認してください。",
- "Details of the download {}": "ダウンロード {} の詳細",
  "Show {} in its folder": "{} をフォルダーで表示",
  "Stop": "停止",
  "Stop downloading {}": "{} のダウンロードを停止",

@@ -508,11 +508,11 @@ msgctxt "TvShell"
 msgid "Choose enter when it is typed. Back cancels."
 msgstr "اختر «إدخال» بعد كتابتها. زر الرجوع يلغي."
 
-msgctxt "GateOverlay"
+msgctxt "ActivityBox"
 msgid "Clear"
 msgstr "مسح"
 
-msgctxt "LibraryBody"
+msgctxt "GateOverlay"
 msgid "Clear"
 msgstr "مسح"
 
@@ -680,17 +680,9 @@ msgctxt "TvShell"
 msgid "Desktop layout"
 msgstr "تخطيط سطح المكتب"
 
-msgctxt "LibraryBody"
-msgid "Details"
-msgstr "التفاصيل"
-
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "التفاصيل"
-
-msgctxt "LibraryBody"
-msgid "Details of the download {}"
-msgstr "تفاصيل التنزيل {}"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -759,10 +751,6 @@ msgstr "حجم التنزيل"
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "جارٍ التنزيل…  {}%"
-
-msgctxt "LibraryBody"
-msgid "Downloads"
-msgstr "التنزيلات"
 
 msgctxt "TvShell"
 msgid "Downloads"
@@ -2092,11 +2080,11 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "عرض تطبيقات مثبّتة أقل"
 
-msgctxt "DetailsBody"
+msgctxt "ActivityBox"
 msgid "Show in folder"
 msgstr "إظهار في المجلد"
 
-msgctxt "LibraryBody"
+msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "إظهار في المجلد"
 
@@ -2150,7 +2138,7 @@ msgstr[3] "إظهار {n} ملفات لأجهزة أخرى"
 msgstr[4] "إظهار {n} ملفًا لأجهزة أخرى"
 msgstr[5] "إظهار {n} ملف لأجهزة أخرى"
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Show {} in its folder"
 msgstr "إظهار {} في مجلده"
 
@@ -2342,11 +2330,7 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "إيقاف"
 
-msgctxt "LibraryBody"
-msgid "Stop"
-msgstr "إيقاف"
-
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "إيقاف تنزيل {}"
 
@@ -2434,7 +2418,7 @@ msgctxt "SettingsBody"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "خذ تطبيقاتك ومفضلاتك إلى جهاز آخر أيًّا كان نظامه. تُحفظ القائمة باسم bilby-apps.json في مجلد التنزيلات. على الجهاز الآخر، ضع ذلك الملف في مجلد التنزيلات فيه وأحضره: التطبيقات المتوفرة لذلك الجهاز تصبح مفضلات هناك، وكل منها على بُعد ضغطة من التثبيت. إعداداتك وحساباتك ليست في الملف."
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Take {} off the list"
 msgstr "إزالة {} من القائمة"
 

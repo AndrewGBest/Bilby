@@ -1681,7 +1681,6 @@
  "An archive. Unpack it to see what is inside.": "أرشيف. فك ضغطه لترى ما بداخله.",
  "And {} more in the folder.": "و{} أخرى في المجلد.",
  "Bilby has opened none of it. Check that it is what you expected before you open anything.": "لم يفتح Bilby أيًّا منها. تأكد أنها ما كنت تتوقعه قبل أن تفتح أي شيء.",
- "Details of the download {}": "تفاصيل التنزيل {}",
  "Show {} in its folder": "إظهار {} في مجلده",
  "Stop": "إيقاف",
  "Stop downloading {}": "إيقاف تنزيل {}",

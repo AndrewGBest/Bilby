@@ -1611,7 +1611,6 @@
  "An archive. Unpack it to see what is inside.": "압축 파일입니다. 풀면 내용을 볼 수 있습니다.",
  "And {} more in the folder.": "폴더에 {}개 더 있습니다.",
  "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby는 아무것도 열지 않았습니다. 무엇이든 열기 전에 기대한 것이 맞는지 확인하세요.",
- "Details of the download {}": "다운로드 {} 자세히 보기",
  "Show {} in its folder": "{}을(를) 폴더에서 보기",
  "Stop": "중지",
  "Stop downloading {}": "{} 다운로드 중지",

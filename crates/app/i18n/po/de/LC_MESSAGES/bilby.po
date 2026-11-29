@@ -508,11 +508,11 @@ msgctxt "TvShell"
 msgid "Choose enter when it is typed. Back cancels."
 msgstr "Wähle „eingabe“, wenn es eingetippt ist. Zurück bricht ab."
 
-msgctxt "GateOverlay"
+msgctxt "ActivityBox"
 msgid "Clear"
 msgstr "Löschen"
 
-msgctxt "LibraryBody"
+msgctxt "GateOverlay"
 msgid "Clear"
 msgstr "Löschen"
 
@@ -680,17 +680,9 @@ msgctxt "TvShell"
 msgid "Desktop layout"
 msgstr "Desktop-Ansicht"
 
-msgctxt "LibraryBody"
-msgid "Details"
-msgstr "Details"
-
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "Details"
-
-msgctxt "LibraryBody"
-msgid "Details of the download {}"
-msgstr "Details zum Download {}"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -759,10 +751,6 @@ msgstr "Download-Größe"
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "Lade herunter…  {}%"
-
-msgctxt "LibraryBody"
-msgid "Downloads"
-msgstr "Downloads"
 
 msgctxt "TvShell"
 msgid "Downloads"
@@ -2084,11 +2072,11 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Weniger installierte Apps anzeigen"
 
-msgctxt "DetailsBody"
+msgctxt "ActivityBox"
 msgid "Show in folder"
 msgstr "Im Ordner anzeigen"
 
-msgctxt "LibraryBody"
+msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "Im Ordner anzeigen"
 
@@ -2138,7 +2126,7 @@ msgid_plural "Show {n} files for other devices"
 msgstr[0] "{n} Datei für andere Geräte einblenden"
 msgstr[1] "{n} Dateien für andere Geräte einblenden"
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Show {} in its folder"
 msgstr "{} im Ordner anzeigen"
 
@@ -2330,11 +2318,7 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "Stoppen"
 
-msgctxt "LibraryBody"
-msgid "Stop"
-msgstr "Stoppen"
-
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "Download von {} stoppen"
 
@@ -2422,7 +2406,7 @@ msgctxt "SettingsBody"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "Nehmen Sie Ihre Apps und Favoriten auf ein anderes Gerät mit, egal mit welchem System. Die Liste wird als bilby-apps.json im Download-Ordner gespeichert. Legen Sie die Datei auf dem anderen Gerät in dessen Download-Ordner und übernehmen Sie sie: Die Apps, die es für dieses Gerät gibt, werden dort zu Favoriten, jeweils einen Klick von der Installation entfernt. Ihre Einstellungen und Konten stehen nicht in der Datei."
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Take {} off the list"
 msgstr "{} aus der Liste nehmen"
 

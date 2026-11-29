@@ -1611,7 +1611,6 @@
  "An archive. Unpack it to see what is inside.": "压缩包。解压后可查看内容。",
  "And {} more in the folder.": "文件夹中还有 {} 个。",
  "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby 没有打开其中任何文件。打开之前，请确认它是你想要的。",
- "Details of the download {}": "下载 {} 的详情",
  "Show {} in its folder": "在文件夹中显示 {}",
  "Stop": "停止",
  "Stop downloading {}": "停止下载 {}",

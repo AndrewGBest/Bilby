@@ -508,11 +508,11 @@ msgctxt "TvShell"
 msgid "Choose enter when it is typed. Back cancels."
 msgstr "Когда пароль набран, выберите «ввод». «Назад» — отмена."
 
-msgctxt "GateOverlay"
+msgctxt "ActivityBox"
 msgid "Clear"
 msgstr "Очистить"
 
-msgctxt "LibraryBody"
+msgctxt "GateOverlay"
 msgid "Clear"
 msgstr "Очистить"
 
@@ -680,17 +680,9 @@ msgctxt "TvShell"
 msgid "Desktop layout"
 msgstr "Интерфейс для компьютера"
 
-msgctxt "LibraryBody"
-msgid "Details"
-msgstr "Подробнее"
-
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "Подробнее"
-
-msgctxt "LibraryBody"
-msgid "Details of the download {}"
-msgstr "Сведения о загрузке {}"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -759,10 +751,6 @@ msgstr "Размер загрузки"
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "Загрузка…  {}%"
-
-msgctxt "LibraryBody"
-msgid "Downloads"
-msgstr "Загрузки"
 
 msgctxt "TvShell"
 msgid "Downloads"
@@ -2086,11 +2074,11 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Показать меньше установленных приложений"
 
-msgctxt "DetailsBody"
+msgctxt "ActivityBox"
 msgid "Show in folder"
 msgstr "Показать в папке"
 
-msgctxt "LibraryBody"
+msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "Показать в папке"
 
@@ -2141,7 +2129,7 @@ msgstr[0] "Показать {n} файл для других устройств"
 msgstr[1] "Показать {n} файла для других устройств"
 msgstr[2] "Показать {n} файлов для других устройств"
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Show {} in its folder"
 msgstr "Показать {} в папке"
 
@@ -2333,11 +2321,7 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "Остановить"
 
-msgctxt "LibraryBody"
-msgid "Stop"
-msgstr "Остановить"
-
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "Остановить загрузку {}"
 
@@ -2425,7 +2409,7 @@ msgctxt "SettingsBody"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "Перенесите свои приложения и избранное на другое устройство, какая бы система на нём ни стояла. Список сохраняется как bilby-apps.json в папке загрузок. На другом устройстве положите этот файл в его папку загрузок и загрузите его: приложения, которые есть для того устройства, попадут там в избранное, в одном нажатии от установки. Ваших настроек и учётных записей в файле нет."
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Take {} off the list"
 msgstr "Убрать {} из списка"
 

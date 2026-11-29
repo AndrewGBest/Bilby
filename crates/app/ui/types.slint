@@ -124,6 +124,11 @@ export struct ActivityRow {
     status: string,
     progress: float,
     state: int,
+    // What it is: 0 an app being installed, 1 the system's update, 2 a download
+    // of Bilby's own torrent client.
+    kind: int,
+    // For a download that is all here: where it is.
+    place: string,
 }
 
 // One thing a sandboxed app asks leave for, under the fact that says it is sandboxed.

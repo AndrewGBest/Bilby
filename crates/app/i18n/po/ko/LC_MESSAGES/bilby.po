@@ -508,11 +508,11 @@ msgctxt "TvShell"
 msgid "Choose enter when it is typed. Back cancels."
 msgstr "다 입력했으면 '확인'을 선택하세요. 뒤로 버튼을 누르면 취소됩니다."
 
-msgctxt "GateOverlay"
+msgctxt "ActivityBox"
 msgid "Clear"
 msgstr "지우기"
 
-msgctxt "LibraryBody"
+msgctxt "GateOverlay"
 msgid "Clear"
 msgstr "지우기"
 
@@ -680,17 +680,9 @@ msgctxt "TvShell"
 msgid "Desktop layout"
 msgstr "데스크톱 레이아웃"
 
-msgctxt "LibraryBody"
-msgid "Details"
-msgstr "세부 정보"
-
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "세부 정보"
-
-msgctxt "LibraryBody"
-msgid "Details of the download {}"
-msgstr "다운로드 {} 자세히 보기"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -759,10 +751,6 @@ msgstr "다운로드 크기"
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "다운로드 중…  {}%"
-
-msgctxt "LibraryBody"
-msgid "Downloads"
-msgstr "다운로드"
 
 msgctxt "TvShell"
 msgid "Downloads"
@@ -2082,11 +2070,11 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "설치된 앱 적게 보기"
 
-msgctxt "DetailsBody"
+msgctxt "ActivityBox"
 msgid "Show in folder"
 msgstr "폴더에서 보기"
 
-msgctxt "LibraryBody"
+msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "폴더에서 보기"
 
@@ -2135,7 +2123,7 @@ msgid "Show {n} file for other devices"
 msgid_plural "Show {n} files for other devices"
 msgstr[0] "다른 기기용 파일 {n}개 표시"
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Show {} in its folder"
 msgstr "{}을(를) 폴더에서 보기"
 
@@ -2327,11 +2315,7 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "중지"
 
-msgctxt "LibraryBody"
-msgid "Stop"
-msgstr "중지"
-
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "{} 다운로드 중지"
 
@@ -2419,7 +2403,7 @@ msgctxt "SettingsBody"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "가지고 있는 앱과 즐겨찾기를 어떤 시스템의 다른 기기로든 가져가세요. 목록은 다운로드 폴더에 bilby-apps.json으로 저장됩니다. 다른 기기에서 그 파일을 그 기기의 다운로드 폴더에 넣고 가져오면, 그 기기에서 쓸 수 있는 앱이 즐겨찾기에 들어가 한 번만 누르면 설치할 수 있습니다. 설정과 계정은 파일에 들어 있지 않습니다."
 
-msgctxt "LibraryBody"
+msgctxt "ActivityBox"
 msgid "Take {} off the list"
 msgstr "{}을(를) 목록에서 빼기"
 

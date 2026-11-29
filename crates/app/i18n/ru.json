@@ -1639,7 +1639,6 @@
  "An archive. Unpack it to see what is inside.": "Архив. Распакуйте его, чтобы увидеть содержимое.",
  "And {} more in the folder.": "И ещё {} в папке.",
  "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby ничего из этого не открывал. Убедитесь, что это то, чего вы ждали, прежде чем что-либо открывать.",
- "Details of the download {}": "Сведения о загрузке {}",
  "Show {} in its folder": "Показать {} в папке",
  "Stop": "Остановить",
  "Stop downloading {}": "Остановить загрузку {}",

@@ -47,9 +47,18 @@ impl App {
         ended.truncate(KEPT);
     }
 
-    /// Forget how earlier installs ended. What is under way stays.
-    pub fn clear_activity(&self, ui: &AppWindow) {
+    /// Put away everything that has finished. What is under way stays.
+    pub fn clear_activity(self: &std::sync::Arc<Self>, ui: &AppWindow) {
         self.ended.lock().unwrap().clear();
+        // A download that is all here is taken off the list too: what it brought
+        // stays in its folder.
+        if let Some(client) = &self.torrents {
+            let store = ui.global::<Store>();
+            for download in store.get_downloads().iter().filter(|download| !download.place.is_empty()) {
+                client.forget(download.id.as_str());
+            }
+            self.show_downloads(ui);
+        }
         self.show_activity(ui);
     }
 
@@ -68,7 +77,15 @@ impl App {
             } else {
                 l("Starting…")
             };
-            rows.push(ActivityRow { id: id.into(), name: name.into(), status, progress, state: 0 });
+            rows.push(ActivityRow {
+                id: id.into(),
+                name: name.into(),
+                status,
+                progress,
+                state: 0,
+                kind: 0,
+                place: Default::default(),
+            });
         }
         // The system's own update.
         if store.get_system_state() == 4 {
@@ -79,16 +96,21 @@ impl App {
                 status: if step.is_empty() { l("Installing updates…") } else { step },
                 progress: store.get_system_progress(),
                 state: 0,
+                kind: 1,
+                place: Default::default(),
             });
         }
         // Torrents still arriving.
-        for download in store.get_downloads().iter().filter(|download| download.place.is_empty()) {
+        let downloads: Vec<crate::Download> = store.get_downloads().iter().collect();
+        for download in downloads.iter().filter(|download| download.place.is_empty()) {
             rows.push(ActivityRow {
-                id: download.id,
-                name: download.name,
-                status: download.status,
+                id: download.id.clone(),
+                name: download.name.clone(),
+                status: download.status.clone(),
                 progress: download.progress,
                 state: 0,
+                kind: 2,
+                place: Default::default(),
             });
         }
         // What waits its turn behind the install under way.
@@ -99,10 +121,24 @@ impl App {
                 status: l("Waiting its turn"),
                 progress: -1.0,
                 state: 1,
+                kind: 0,
+                place: Default::default(),
             });
         }
         let under_way = rows.len() as i32;
-        // And how the last few ended.
+        // The downloads that are all here: where each is, until it is cleared.
+        for download in downloads.into_iter().filter(|download| !download.place.is_empty()) {
+            rows.push(ActivityRow {
+                id: download.id,
+                name: download.name,
+                status: download.status,
+                progress: -1.0,
+                state: 2,
+                kind: 2,
+                place: download.place,
+            });
+        }
+        // And how the last few installs ended.
         for ended in self.ended.lock().unwrap().iter() {
             // (Not one that has since been started again.)
             if rows.iter().any(|row| row.id.as_str().eq_ignore_ascii_case(&ended.id)) {
@@ -114,6 +150,8 @@ impl App {
                 status: l(ended.said.as_str()),
                 progress: -1.0,
                 state: if ended.failed { 3 } else { 2 },
+                kind: 0,
+                place: Default::default(),
             });
         }
         store.set_activity_install(self.installing.lock().unwrap().is_some());
