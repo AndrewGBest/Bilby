@@ -6,6 +6,8 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.1.48 (2026-11-28)
+
 - **Bilby builds AUR packages itself, with no terminal.** "Build and install"
   fetches the build script, installs what the build needs, builds the package and
   installs it, saying which step it is at; the only thing to answer is your
