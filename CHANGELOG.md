@@ -6,6 +6,8 @@ any release may change how something works.
 
 ## Unreleased
 
+- A recipe that offers a torrent is written in form 2, which Bilby before this
+  version leaves out. An older Bilby took such a torrent for a program to run.
 - The demo and a preview of another device (`--demo`, `--as`) no longer list the
   Flatpaks that are really installed on the computer.
 - Settings, under "Storage and about", says what Bilby's own things take on the

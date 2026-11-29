@@ -591,13 +591,14 @@ An app's page follows the order of the App Store and Google Play:
 | Part of the page | App Store / Google Play | Bilby |
 |---|---|---|
 | Top | Icon, name, developer, one button | The same. The button says Install, Update or Open |
-| Key facts | Rating, size, age rating, chart position | Rating, downloads, size, last updated, licence |
-| Reassurance | "Works on this iPhone" | That Bilby checks the download is the genuine file; "Not for this device" where it is not |
+| Key facts | Rating, size, age rating, chart position | Rating, price, downloads, size, last updated, and the licence as "Open source" or "Proprietary" |
+| Reassurance | "Works on this iPhone" | The security details in a few words ("Reviewed by Flathub · Sandboxed"), which open the full card; one line on whether the app is still looked after; for a Windows game, whether it runs here; "Not for this device" where it is not |
 | Screenshots | Up to ten | The source's own (Flathub), else up to four from the project's README, fetched only from the project's own host |
 | Description | First lines, then "more" | The start of the description, with "Read more" |
 | What's New | On the page and in Updates | Release notes, shown above the description once the app is installed |
 | Ratings and reviews | Yes | Star ratings and written reviews for every app the ratings service knows |
-| Information | A plain table at the bottom | The same: from, made by, version, released, licence, works on, kind of file, size |
+| Similar apps | "You might also like" | Other apps that do the same job, each with rating, price, licence and its source's safety in a few words, and a side-by-side comparison on a computer (`similar.rs`) |
+| Information | A plain table at the bottom | The same, in words for everyone: from, made by, price, released, licence, works on, size. The exact licence, the file, its checksum and where it is filed are under *Technical details* |
 | Everything technical | Not shown | Under *Other versions and files*: every file with its steps, older versions, and the hidden files with the reason for each |
 
 Lists show the icon, name, one line and one figure, plus whether the app is installed
@@ -866,6 +867,12 @@ no Slint dependency and could be licensed separately if that were ever wanted.
   distributions review what they carry; a release page is its author's own. Each
   app's page names its source, author, popularity and licence, and marks test
   versions, abandoned projects and out-of-date packages.
+- **A change of hands is noticed** (`guard.rs`). With each install Bilby keeps who
+  published the app and, for a package built here, the hosts its build script
+  downloads from and whether it runs a script on install. Before the next install
+  these are set against what was kept; a difference is said on the page, asked about
+  before going on, and never installed by an automatic update. It judges nothing: it
+  makes sure the person is told.
 - **Bilby never runs as administrator.** What needs those rights goes through the
   system's own password prompt, and Bilby never sees the password.
 - **Names are not trusted.** File names are made safe before touching the file

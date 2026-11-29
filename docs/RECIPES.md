@@ -66,7 +66,7 @@ A recipe is a JSON file named after its id, `tide.json`:
 
 | Field | |
 |---|---|
-| `format` | `1`. A Bilby that meets a recipe in a newer form leaves it out |
+| `format` | `1`, or `2` for a recipe that offers a torrent (see below). A Bilby that meets a recipe in a newer form than it reads leaves it out |
 | `id` | Lower-case letters, digits and hyphens. The app is `recipe:<id>` |
 | `name`, `summary`, `author` | As the store shows them. The summary is one plain sentence |
 | `homepage` | The maker's page for the app, at one of the hosts |
@@ -86,6 +86,12 @@ it is named after: `tide-3.2.1-x86_64.AppImage.torrent`, or a whole system's ima
 `tide-os-3.2-amd64.iso.torrent`. Bilby fetches it with the torrent client the person
 chose and opens none of it. A recipe with `"category": "Operating systems"` is listed
 in that row of a computer's home page.
+
+A recipe with a torrent among its files says `"format": 2`. Bilby before 0.2.0 knew
+nothing of torrents and took such a file for a program to run; it reads up to form 1,
+so it leaves a form 2 recipe out, and the rest of the list still works for it.
+`bilby-cli recipe check` refuses a torrent in a form 1 recipe. Give each torrent a
+`name` ending in `.torrent` where its address does not end that way.
 
 `{version}` in an address, a name or a pattern stands for the version that was found.
 

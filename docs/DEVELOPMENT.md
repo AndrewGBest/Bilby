@@ -133,6 +133,11 @@ crates/core     bilby-core    everything Bilby knows and decides, with no interf
   src/recipe.rs                 recipes: getting an app from its maker's website
   src/catalog.rs                search, browse and details across the sources
   src/merge.rs, rank.rs         one app from several sources; search order
+  src/spelling.rs, alike.rs     a misspelt search set right; apps of a kind, kept by hand
+  src/similar.rs                other apps that do the same job, from each source's tags
+  src/advice.rs                 an app's page in short: verdict, health, licence kind
+  src/guard.rs                  noticing when an installed app changes hands
+  src/storage.rs                what the store's own files take up
   src/install/, needs.rs        planning an install and carrying it out
   src/winrun.rs                 Windows programs on Linux
   src/safety.rs                 what each source does to keep the person safe
@@ -147,7 +152,8 @@ crates/app      bilby         the window
   ui/overlays.slint             what the desktop and phone layouts share
   src/lib.rs                    `App`, the controller, and its state
   src/wiring.rs                 connects each callback of `Store` to a method of `App`
-  src/search.rs, details.rs, installing.rs, library.rs, updates.rs, settings.rs, ...
+  src/search.rs, details.rs, installing.rs, library.rs, updates.rs, settings.rs,
+  src/activity.rs, ...
                                 what `App` does, one file per part of the store
   i18n/                         the translations (see CONTRIBUTING.md)
   tests/                        the interface tests

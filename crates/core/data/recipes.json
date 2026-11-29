@@ -18,7 +18,7 @@
           "url": "https://releases.wildfiregames.com/0ad-{version}-macos-x86_64.dmg.torrent"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://play0ad.com/",
       "hosts": [
         "wildfiregames.com",
@@ -43,7 +43,7 @@
           "url": "https://archlinux.org/releng/releases/{version}/torrent/"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://archlinux.org/download/",
       "hosts": [
         "archlinux.org"
@@ -222,7 +222,7 @@
           "url": "https://cdimage.debian.org/debian-cd/current/arm64/bt-cd/debian-{version}-arm64-netinst.iso.torrent"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://www.debian.org/",
       "hosts": [
         "debian.org"
@@ -355,7 +355,7 @@
           "url": "https://torrent.fedoraproject.org/torrents/Fedora-Workstation-Live-aarch64-{version}.torrent"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://fedoraproject.org/workstation/",
       "hosts": [
         "fedoraproject.org"
@@ -514,7 +514,7 @@
           "url": "https://cdimage.kali.org/current/kali-linux-{version}-installer-arm64.iso.torrent"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://www.kali.org/get-kali/",
       "hosts": [
         "kali.org"
@@ -576,7 +576,7 @@
           "url": "https://download.documentfoundation.org/libreoffice/stable/{version}/mac/aarch64/LibreOffice_{version}_MacOS_aarch64.dmg.torrent"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://www.libreoffice.org/download/download-libreoffice/",
       "hosts": [
         "libreoffice.org",
@@ -600,7 +600,7 @@
           "url": "https://www.linuxmint.com/torrents/linuxmint-{version}-cinnamon-64bit.iso.torrent"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://www.linuxmint.com/download.php",
       "hosts": [
         "linuxmint.com"
@@ -972,7 +972,7 @@
           "url": "https://mirrors.edge.kernel.org/qubes/iso/Qubes-R{version}-x86_64.torrent"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://www.qubes-os.org/downloads/",
       "hosts": [
         "qubes-os.org",
@@ -1301,7 +1301,7 @@
           "url": "https://releases.ubuntu.com/{version}/ubuntu-{version}-desktop-amd64.iso.torrent"
         }
       ],
-      "format": 1,
+      "format": 2,
       "homepage": "https://ubuntu.com/download/desktop",
       "hosts": [
         "ubuntu.com"

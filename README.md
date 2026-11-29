@@ -87,6 +87,14 @@ the card's heading counts each.
   what is different there.
 - **The source's own page is one press away**, so the code or the build script can be
   read before it runs. On a TV it opens in Longboard.
+- **The verdict is in view, the evidence one press below.** Under an app's figures a
+  line says the card in a few words ("Reviewed by Flathub · Sandboxed", "Not reviewed
+  · Not sandboxed"), and pressing it opens the card. For a torrent, an AUR package, a
+  maker's website and your own lists the card starts open.
+- **A change of hands does not pass unnoticed.** Bilby remembers who published each
+  app it installs and, for an AUR package, where its build downloads from and
+  whether it runs a script on install. If that is different at the next update, the
+  page says so, the update asks first, and Bilby does not make it by itself.
 
 Each line is a fact about the place or the file, written by Bilby from how each
 source describes itself. It is not a verdict on any one app, and nobody at those
@@ -119,6 +127,21 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 
 ## What you can do
 
+**Choose between apps**
+
+- Every app's page lists **similar apps**: others that do the same job, found from
+  each source's own tags (Flathub's categories and keywords, a GitHub project's
+  topics, the AUR's keywords, the Snap Store's categories, GOG's genres, Steam's
+  "more like this") and from groups of apps of a kind that Bilby keeps. Each says
+  its rating, price, licence and how its source keeps you safe, and on a computer
+  they can be set side by side with the app on the page.
+- One line says whether anyone still looks after an app: actively maintained and
+  how often versions come, quiet, or no longer maintained.
+- Where an app has several sources, its page says why the one shown was shown
+  first and what would be different from each of the others.
+- A Windows game on Steam says whether it runs on Linux, in green, amber or red,
+  by what players report.
+
 **Find an app**
 
 - Search whole catalogs at once, not a hand-made list: everything in winget and the
@@ -136,6 +159,9 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 - Different ways to use the same service are gathered on one page: for YouTube,
   Spotify, Discord and ten or so others, the website as a web app, the service's own
   app and the best-known ones by others, so you can pick what suits your device.
+- A search forgives a slip of the fingers and says which name it used instead, and
+  one that describes a job ("edit a pdf") starts with the apps known for it. Every
+  kind of app can be browsed from the Search page.
 - Narrow a search to one source, or switch off in Settings the sources you never
   want. The app with exactly the name you typed comes first; after that, how many
   people use an app counts for more than how its name is spelt. On a TV a search
@@ -217,7 +243,15 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 - The Library lists what you installed through Bilby and tells you when something
   newer is out. On a desktop it also lists the apps that got onto the device some
   other way, and can remove them.
-- Update one app or all of them, or skip a version you do not want.
+- Update one app or all of them, skip a version you do not want, or keep an app at
+  the version you have: with "Other versions and files" that is the way back to one
+  that worked.
+- The Library starts with an Activity list: what is being installed, what waits its
+  turn, the system's update, your downloads, and how the last installs ended. On a
+  computer, what is under way shows at the foot of the sidebar on every page.
+- Settings says what Bilby's own files take up, clears installers left behind once
+  their apps are installed, and saves your list of apps to carry to another device
+  of any system, where they arrive as favourites.
 - That includes what came from the AUR: every AUR package on the computer is in the
   Library, and one with a newer version there is rebuilt from the Update button.
   Snaps are listed too, and update themselves.

@@ -153,7 +153,17 @@ fn what_is_wrong_with_a_recipe_is_said_without_fetching_anything() {
     assert!(wrong("Version ([0-9.]+) is out", "Version ([0-9.+ is out").contains("regular expression"));
     assert!(wrong(r#""at": "files.1.url""#, r#""find": "(x)""#).contains("needs \"at\""));
     assert!(wrong(r#""name": "tide_{version}_amd64.deb""#, r#""name": "../tide.deb""#).contains("plain file name"));
-    assert!(wrong(r#""id": "tide""#, r#""id": "tide", "format": 2"#).contains("form 2"));
+    assert!(wrong(r#""id": "tide""#, r#""id": "tide", "format": 3"#).contains("form 3"));
+    // A torrent in a recipe an older Bilby would read is refused: that Bilby would
+    // take the torrent for a program. In form 2, which it leaves out, it is fine.
+    let with_torrent = r#""name": "tide_{version}_amd64.deb.torrent""#;
+    assert!(wrong(r#""name": "tide_{version}_amd64.deb""#, with_torrent).contains("must say \"format\": 2"));
+    let in_form_two = TIDE.replacen(r#""name": "tide_{version}_amd64.deb""#, with_torrent, 1).replacen(
+        r#""id": "tide""#,
+        r#""id": "tide", "format": 2"#,
+        1,
+    );
+    assert_eq!(serde_json::from_str::<Recipe>(&in_form_two).unwrap().problem(), None);
     // A lookup with a word this Bilby does not know is not a recipe at all, so that a
     // step added later is never quietly skipped.
     assert!(
@@ -174,11 +184,22 @@ fn a_published_list_keeps_what_this_bilby_can_read_and_drops_the_rest() {
     assert!(shelf("<html>Not found</html>").is_none());
     // What is written out is read back the same.
     assert_eq!(shelf(&as_shelf(&read)).unwrap(), read);
+    // The list's own layout is the first one still, whatever its recipes say, so
+    // that a Bilby from before form 2 reads everything in it that it can.
+    assert!(as_shelf(&read).starts_with("{\n  \"format\": 1,"));
     // The list that comes with Bilby is all usable, and each id is there once.
     let bundled = bundled();
     let raw: Shelf = serde_json::from_str(include_str!("../../data/recipes.json")).unwrap();
     assert_eq!(bundled.len(), raw.recipes.len());
     assert!(!bundled.is_empty());
+    // Every recipe in it that offers a torrent is in the form older Bilbys skip.
+    let torrents = bundled.iter().filter(|recipe| {
+        recipe.files.iter().any(|file| {
+            file.name.as_deref().is_some_and(|name| name.ends_with(".torrent"))
+                || matches!(&file.url, Where::Fixed(address) if address.ends_with(".torrent"))
+        })
+    });
+    assert!(torrents.clone().count() >= 9 && torrents.clone().all(|recipe| recipe.format == FORMAT_WITH_TORRENTS));
 }
 
 #[test]

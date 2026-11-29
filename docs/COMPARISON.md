@@ -35,6 +35,8 @@ Sources:
 | TV interface | Yes, remote-only | None mentions one |
 | No server of its own | Yes: talks only to the sources | Komi has relied on its own service for sign-in, discovery and caching since 1.8.0, with live GitHub as fallback |
 | Says why a file is hidden | Yes, per file | Not described elsewhere |
+| Notices an app changing hands | Yes: a new publisher, or an AUR build that starts running an install script or downloading from a new host, is said on the page and asked about before the update | Not described elsewhere |
+| Similar apps from every source's own tags, set side by side | Yes | GNOME Software and Discover suggest within one catalog; none read compares across sources |
 | Linux package format, libc and emulation in the match | Yes | Komi describes CPU and OS matching |
 | Command-line twin | `bilby-cli` | UniGetUI, Gear Lever, AM have one; Komi and Obtainium do not describe one |
 
@@ -66,6 +68,8 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 | Filters by language and sort order | Komi | Not yet |
 | Paste a link to open a project | Komi (clipboard detection) | Yes (pasted into search; the clipboard is not read unasked) |
 | Hide projects you have seen or do not want | Komi | Not yet |
+| A misspelt search is set right; a search for a job finds the apps for it | Google Play, Microsoft Store | **New**: from names and groups Bilby already holds, with no service asked |
+| Similar apps on an app's page | Play, App Store, GNOME Software | **New**: from each source's own tags and Bilby's groups of apps of a kind, with a side-by-side comparison |
 
 ### App page
 
@@ -78,6 +82,8 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 | Screenshots | GNOME Software, Discover | Yes: Flathub's for Flathub apps, and up to four found in a GitHub project's README |
 | Download counts, installs, verified developer | Komi (downloads), Flathub, Play, App Store | Yes, wherever the source publishes them; each is labelled with what it counts |
 | Rating breakdown by stars | Play, App Store, Flathub | Yes |
+| Whether the app is still maintained, in one line | not described elsewhere | **New**: actively maintained, quiet or no longer maintained, from its releases and what its source says |
+| Why this source, and how the others differ | not described elsewhere | **New** |
 | Updating the operating system | GNOME Software, Discover | Yes on pacman, apt and dnf systems, and for Flatpak. No distribution release upgrades, no updates applied during a restart |
 | Ratings | GNOME Software, Discover | Yes, from the same service they use (ODRS), for Flathub apps and distribution packages. One file a day; the service never learns which apps are viewed |
 | Written reviews | GNOME Software, Discover | Yes, read-only, for the apps that have them. Opening such an app's page tells the ratings service which app it was; no user id is sent. Writing reviews is not there |
@@ -104,7 +110,7 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 | Feature | Who has it | Bilby |
 |---|---|---|
 | Check for updates, update one or all | most | Yes |
-| Skip a version / ignore updates | Komi, Obtainium, UniGetUI | **New**: skip the waiting version. Ignoring an app for good is not there yet |
+| Skip a version / ignore updates | Komi, Obtainium, UniGetUI | Yes: skip the waiting version, or keep an app at the version installed until told otherwise |
 | Pre-release channel | Komi, Obtainium | Yes, as one setting (Komi also has it per app) |
 | Checks in the background with notifications | Komi, Obtainium, UniGetUI, Gear Lever, GNOME Software | Yes: Bilby can wait in the system tray, check on its own and say what is waiting |
 | Updates installed without asking | Komi, Obtainium, UniGetUI, Zapstore | Yes, when switched on in Settings; what needs the person is left for them |
@@ -116,7 +122,9 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 |---|---|---|
 | Favourites kept on the device | Komi | **New** |
 | Starred repositories from an account | Komi | **By design**: needs sign-in |
-| Export and import | Komi, Obtainium, UniGetUI | **New**, from `bilby-cli`; not yet a button in the app, and not Obtainium's format |
+| Export and import | Komi, Obtainium, UniGetUI | Yes, in Settings and from `bilby-cli`. A list brought in becomes favourites, not "installed". Not Obtainium's format |
+| One list of what is being installed, queued and done | UniGetUI | **New**: Activity, at the top of the Library |
+| What the store's files take up, and leftovers | Warehouse (Flatpak data) | **New**, for what Bilby itself placed; spent installers are removed when asked |
 | Adopt apps that are already installed | Komi | Partly: Flatpaks, Steam games and the system's packages are listed, and can be opened, updated and removed. Snaps and loose AppImages are not found yet |
 | Recently viewed, categories | Komi, Obtainium | Categories: yes. Recently viewed: not yet |
 

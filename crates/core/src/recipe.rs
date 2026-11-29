@@ -22,7 +22,12 @@ use serde::{Deserialize, Serialize};
 
 /// The newest form of recipe this version of Bilby reads. A recipe that says it is
 /// newer is left out, so the list can move on without breaking older Bilbys.
-pub const FORMAT: u32 = 1;
+pub const FORMAT: u32 = 2;
+
+/// The form a recipe that offers a torrent is written in at the least. A Bilby from
+/// before torrents reads up to form 1 and took a `.torrent` for a program to run:
+/// in form 2 it leaves the whole recipe out, which is what it should do.
+pub const FORMAT_WITH_TORRENTS: u32 = 2;
 
 /// Where the shared recipes are published as one list.
 pub const SHARED: &str = "https://raw.githubusercontent.com/AndrewGBest/bilby-recipes/published/index.json";
@@ -232,6 +237,16 @@ impl Recipe {
         }
         for (at, file) in self.files.iter().enumerate() {
             let what = format!("file {}", at + 1);
+            // A torrent, by its name or by where its address ends.
+            let ends_as_torrent =
+                |text: &str| text.split(['?', '#']).next().unwrap_or("").to_lowercase().ends_with(".torrent");
+            let torrent = file.name.as_deref().is_some_and(ends_as_torrent)
+                || matches!(&file.url, Where::Fixed(address) if ends_as_torrent(address));
+            if torrent && self.format < FORMAT_WITH_TORRENTS {
+                return Some(format!(
+                    "{what} is a torrent, so the recipe must say \"format\": {FORMAT_WITH_TORRENTS}: an older Bilby would take the torrent for a program"
+                ));
+            }
             if let Some(problem) = self.value_problem(&format!("the address of {what}"), &file.url, true) {
                 return Some(problem);
             }
@@ -507,7 +522,9 @@ pub fn read_folder(folder: &std::path::Path) -> (Vec<Recipe>, Vec<(std::path::Pa
 /// Recipes as the one list that is published.
 pub fn as_shelf(recipes: &[Recipe]) -> String {
     let shelf = Shelf {
-        format: FORMAT,
+        // The list itself is laid out as it always was: what is newer is said by
+        // each recipe, so that an older Bilby still reads the rest of the list.
+        format: first_format(),
         recipes: recipes.iter().filter_map(|recipe| serde_json::to_value(recipe).ok()).collect(),
     };
     serde_json::to_string_pretty(&shelf).unwrap_or_default() + "\n"
