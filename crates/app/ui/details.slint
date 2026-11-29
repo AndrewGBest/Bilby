@@ -1519,6 +1519,8 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
+            // Not for this device: what does the same job comes right after saying so.
+            if Store.similar.length > 0 && Store.unavailable != "" : SimilarPanel { compact: root.compact; }
 
             if Store.safety.length > 0 && Store.safety-open && !Store.details-loading : SafetyPanel { compact: root.compact; }
 
@@ -1637,7 +1639,7 @@ export component DetailsBody inherits Rectangle {
             }
 
             // What else does the same job, for whoever is still choosing.
-            if Store.similar.length > 0 : SimilarPanel { compact: root.compact; }
+            if Store.similar.length > 0 && Store.unavailable == "" : SimilarPanel { compact: root.compact; }
 
             // Everything else, where the stores put it: a plain table at the bottom,
             // in words for everyone. What only some people ask for (the exact

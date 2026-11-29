@@ -53,6 +53,7 @@ pub mod safety;
 pub mod screenshots;
 pub mod similar;
 pub mod source;
+pub mod spelling;
 pub mod state;
 pub mod steam_account;
 pub mod steam_qr;

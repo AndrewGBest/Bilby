@@ -151,6 +151,9 @@ def data_strings():
         data = json.load(open(os.path.join(ROOT, "crates/core/data", name + ".json"), encoding="utf-8"))
         data.pop("_comment", None) if isinstance(data, dict) else None
         walk(data, keys)
+    # What each group of apps of a kind is called ("Video players"), not its members' names.
+    alike = json.load(open(os.path.join(ROOT, "crates/core/data", "alike.json"), encoding="utf-8"))
+    found += [group["name"] for group in alike.get("groups", [])]
     return found
 
 

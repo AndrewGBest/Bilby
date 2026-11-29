@@ -484,6 +484,24 @@ export component DesktopShell inherits Rectangle {
                                         wrap: word-wrap;
                                     }
                                 }
+                                // Every kind of app, for whoever would sooner look than type:
+                                // before a search, and after one that found nothing.
+                                if Store.tv-categories.length > 0 && !Store.searching && Store.results.length == 0 : VerticalLayout {
+                                    spacing: 8px;
+                                    Text { text: @tr("Browse by kind"); color: Theme.text-dim; font-size: 12px; font-weight: 700; }
+                                    Flickable {
+                                        height: 32px;
+                                        HorizontalLayout {
+                                            spacing: 8px;
+                                            alignment: start;
+                                            for kind in Store.tv-categories : ChoiceChip {
+                                                text: kind.name;
+                                                accessible-label: @tr("Browse {}", kind.name);
+                                                clicked => { Store.open(kind.id); }
+                                            }
+                                        }
+                                    }
+                                }
                                 if Store.recent.length > 0 && !Store.searching : Flickable {
                                     height: 32px;
                                     HorizontalLayout {

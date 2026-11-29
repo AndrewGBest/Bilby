@@ -340,6 +340,18 @@ msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "ऐप देखें"
 
+msgctxt "DesktopShell"
+msgid "Browse by kind"
+msgstr "प्रकार के अनुसार देखें"
+
+msgctxt "DesktopShell"
+msgid "Browse {}"
+msgstr "{} देखें"
+
+msgctxt "MobileShell"
+msgid "Browse {}"
+msgstr "{} देखें"
+
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "बिल्ड और इंस्टॉल करें"

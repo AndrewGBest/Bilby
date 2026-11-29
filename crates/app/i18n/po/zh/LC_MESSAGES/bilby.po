@@ -340,6 +340,18 @@ msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "浏览应用"
 
+msgctxt "DesktopShell"
+msgid "Browse by kind"
+msgstr "按类别浏览"
+
+msgctxt "DesktopShell"
+msgid "Browse {}"
+msgstr "浏览{}"
+
+msgctxt "MobileShell"
+msgid "Browse {}"
+msgstr "浏览{}"
+
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "构建并安装"

@@ -83,6 +83,47 @@ pub fn named<'a>(list: &'a [Group], query: &str) -> Option<(&'a Group, usize)> {
     })
 }
 
+/// How a word begins, which is enough to know "player" and "play", "editors" and
+/// "edit" for the same thing.
+fn stem(word: &str) -> String {
+    word.chars().take(4).collect()
+}
+
+/// The group a search describes without naming any of its members: "edit a pdf",
+/// "play music". Each word of the search that a group's own words begin like counts
+/// for that group, and counts for more the fewer groups share it ("pdf" says more
+/// than "edit"). A group is meant when one stands clear of the rest; a search of
+/// one word, or one that fits several groups alike, means none.
+pub fn for_task<'a>(list: &'a [Group], query: &str) -> Option<&'a Group> {
+    let asked: Vec<String> = crate::similar::telling_words(query).iter().map(|word| stem(word)).collect();
+    if query.split_whitespace().count() < 2 || asked.is_empty() {
+        return None;
+    }
+    let spoken: Vec<Vec<String>> = list
+        .iter()
+        .map(|group| {
+            let mut words = group.name.clone();
+            for member in &group.members {
+                words.push(' ');
+                words.push_str(&member.words.join(" "));
+            }
+            crate::similar::telling_words(&words).iter().map(|word| stem(word)).collect()
+        })
+        .collect();
+    let shared_by = |word: &String| spoken.iter().filter(|words| words.contains(word)).count() as f32;
+    let mut scores: Vec<(f32, usize)> = spoken
+        .iter()
+        .enumerate()
+        .map(|(at, words)| {
+            (asked.iter().filter(|word| words.contains(word)).map(|word| 1.0 / shared_by(word)).sum(), at)
+        })
+        .collect();
+    scores.sort_by(|a, b| b.0.total_cmp(&a.0));
+    let (best, at) = *scores.first()?;
+    let next = scores.get(1).map(|(score, _)| *score).unwrap_or(0.0);
+    (best >= 1.0 && best > next).then(|| &list[at])
+}
+
 impl Member {
     /// Is this app the member, at any of its sources?
     pub fn is(&self, id: &AppId) -> bool {
@@ -123,6 +164,17 @@ mod tests {
                 assert!(!member.summary.is_empty(), "{} says nothing about itself", member.name);
             }
         }
+    }
+
+    #[test]
+    fn a_search_that_describes_a_job_means_the_group_that_does_it() {
+        let meant = |query: &str| for_task(groups(), query).map(|group| group.name.as_str());
+        assert_eq!(meant("edit a pdf"), Some("PDF readers"));
+        assert_eq!(meant("play my music"), Some("Music players"));
+        assert_eq!(meant("take a screenshot"), Some("Screenshot tools"));
+        // One word is a name to look up, not a job; and words no group has mean none.
+        assert_eq!(meant("pdf"), None);
+        assert_eq!(meant("knit a scarf"), None);
     }
 
     #[test]

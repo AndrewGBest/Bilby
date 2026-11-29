@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- A search forgives a slip of the fingers: when the words typed find nothing and a
+  known name is a letter or two away, that name is searched for and the page says
+  so. A search that describes a job ("edit a pdf", "play my music") is led by the
+  apps Bilby knows for it.
+- The Search page on a computer and a phone offers every kind of app to browse,
+  as the TV's Categories page does. An app that is not for this device is followed
+  right away by the ones that do the same job.
 - An app's page lists similar apps: others that do the same job, found from each
   source's own tags (Flathub's categories and keywords, a GitHub project's topics,
   the AUR's keywords, the Snap Store's categories, GOG's genres, Steam's "more like

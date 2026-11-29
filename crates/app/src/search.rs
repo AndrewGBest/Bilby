@@ -41,6 +41,19 @@ impl App {
                 // Only if this is still the category that is wanted.
                 let mut browsing = app.browsing.lock().unwrap();
                 let wanted = browsing.as_ref().is_some_and(|(now, _)| *now == title);
+                // On a computer or a phone the category fills the search page as a
+                // search's results do; a TV lays it out in rows of its own.
+                let store = ui.global::<Store>();
+                let listed = wanted && as_page && store.get_shell() != crate::Shell::Tv;
+                if listed {
+                    store.set_searched(true);
+                    store.set_search_note(l(format!(
+                        "What Bilby has under {}: {}.",
+                        i18n::tr(&title),
+                        plural(apps.len(), "app")
+                    )));
+                    *app.results.lock().unwrap() = (String::new(), apps.clone());
+                }
                 if wanted {
                     *browsing = Some((title, apps));
                 }
@@ -229,7 +242,19 @@ impl App {
 
     /// "3 apps for “harbor”.", and how many more matched that do not work here.
     fn search_note(&self, query: &str, shown: usize) -> String {
-        let mut note = if shown == 0 { String::new() } else { format!("{} for “{query}”.", plural(shown, "app")) };
+        let (meant, about) = self.search_said.lock().unwrap().clone();
+        let mut note = match (&meant, shown) {
+            (_, 0) => String::new(),
+            // The words typed found nothing, and a known name was a slip away.
+            (Some(meant), _) => {
+                format!("Nothing was found for “{query}”. {} for “{meant}” instead.", plural(shown, "app"))
+            }
+            (None, _) => format!("{} for “{query}”.", plural(shown, "app")),
+        };
+        // A search that described a job: the apps kept on record for it lead.
+        if let Some(kind) = about.filter(|_| shown > 0) {
+            note.push_str(&format!(" The first are what Bilby knows for this: {kind}."));
+        }
         let hidden = self.search_hidden.load(Ordering::SeqCst);
         if hidden > 0 {
             if !note.is_empty() {
@@ -264,6 +289,7 @@ impl App {
             }
         }
         self.search_hidden.store(outcome.hidden, Ordering::SeqCst);
+        *self.search_said.lock().unwrap() = (outcome.meant.clone(), outcome.about.clone());
         store.set_search_note(l(self.search_note(query, apps.len())));
         store.set_search_error(l(outcome.errors.join("\n")));
         *self.results.lock().unwrap() = (query.to_string(), apps);

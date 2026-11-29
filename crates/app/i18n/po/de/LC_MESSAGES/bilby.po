@@ -340,6 +340,18 @@ msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "Apps entdecken"
 
+msgctxt "DesktopShell"
+msgid "Browse by kind"
+msgstr "Nach Art stöbern"
+
+msgctxt "DesktopShell"
+msgid "Browse {}"
+msgstr "{} durchstöbern"
+
+msgctxt "MobileShell"
+msgid "Browse {}"
+msgstr "{} durchstöbern"
+
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "Bauen und installieren"

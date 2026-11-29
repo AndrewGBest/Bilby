@@ -775,3 +775,33 @@ fn a_torrent_from_a_projects_page_leads_to_installing_what_it_brought() {
     s.app.open(&s.ui, "github:skyline-tv/atlas");
     assert_eq!(s.store().get_torrent_offer(), "");
 }
+
+#[test]
+fn a_misspelt_search_says_which_name_it_used_instead() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().invoke_search("kestral".into());
+    assert!(s.store().get_results().iter().any(|card| card.id == "github:kestrel-sh/kestrel"));
+    let note = s.store().get_search_note().to_string();
+    assert!(note.starts_with("Nothing was found for “kestral”. ") && note.contains("for “Kestrel” instead."), "{note}");
+    // Spelt right, nothing of the kind is said.
+    s.store().invoke_search("kestrel".into());
+    assert!(!s.store().get_search_note().contains("instead"), "{}", s.store().get_search_note());
+}
+
+#[test]
+fn the_search_page_offers_every_kind_of_app_to_browse() {
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("linux-x64-arch", shell);
+        s.store().set_page(1);
+        let kinds: Vec<String> = s.store().get_tv_categories().iter().map(|kind| kind.name.to_string()).collect();
+        assert!(kinds.contains(&"Games".to_string()) && kinds.contains(&"Utilities".to_string()), "{kinds:?}");
+        // (One near the start of the row: the test only sees what is in view.)
+        s.click("Browse Games");
+        // The category has the page to itself, as a search's results would.
+        assert_eq!(s.store().get_page(), 1);
+        // A kind the made-up catalog has something of: the chips give way to it.
+        s.store().invoke_open("category:Utilities".into());
+        assert!(s.store().get_results().row_count() > 0, "{shell:?}");
+        assert!(!s.has("Browse Games"), "{shell:?}: the chips give way to what was found");
+    }
+}

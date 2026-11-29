@@ -296,6 +296,22 @@ export component MobileShell inherits Rectangle {
                                 padding-bottom: 8px;
                                 Text { text: Store.search-error; color: Theme.bad; font-size: 13px; wrap: word-wrap; }
                             }
+                            // Every kind of app, for whoever would sooner look than type.
+                            if Store.tv-categories.length > 0 && !Store.searching && Store.results.length == 0 : Flickable {
+                                height: 44px;
+                                HorizontalLayout {
+                                    padding-left: 16px;
+                                    padding-right: 16px;
+                                    padding-bottom: 12px;
+                                    spacing: 8px;
+                                    alignment: start;
+                                    for kind in Store.tv-categories : ChoiceChip {
+                                        text: kind.name;
+                                        accessible-label: @tr("Browse {}", kind.name);
+                                        clicked => { Store.open(kind.id); }
+                                    }
+                                }
+                            }
                             if Store.recent.length > 0 && !Store.searching && Store.results.length == 0 : Flickable {
                                 height: 44px;
                                 HorizontalLayout {

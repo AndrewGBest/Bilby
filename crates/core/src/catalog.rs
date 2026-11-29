@@ -22,6 +22,12 @@ pub struct SearchOutcome {
     pub hidden: usize,
     /// One message per source that failed; the other sources' results are still shown.
     pub errors: Vec<String>,
+    /// What was searched for instead, when the words typed found nothing and a
+    /// known name lies a slip of the fingers away (see `spelling`).
+    pub meant: Option<String>,
+    /// The kind of app the search described without naming one ("PDF readers"
+    /// for "edit a pdf"), whose apps then come first.
+    pub about: Option<String>,
 }
 
 /// The row and the category of whole systems (see `categories::ALL`).
@@ -838,7 +844,48 @@ impl Catalog {
         }
     }
 
+    /// Search every source. A search that describes a job without naming an app
+    /// ("edit a pdf") is led by the apps kept on record for that job; one that
+    /// finds nothing, with a known name a slip of the fingers away, is made again
+    /// for that name.
     pub fn search(&self, query: &str) -> SearchOutcome {
+        let mut outcome = self.search_as_typed(query);
+        // Part of recommending what everyone knows, so it goes with that setting.
+        let groups = crate::alike::groups();
+        let job = crate::alike::for_task(groups, query)
+            .filter(|_| self.essentials && crate::alike::named(groups, query).is_none());
+        if let Some(group) = job {
+            let sources = self.active_sources();
+            let mut first: Vec<AppSummary> = Vec::new();
+            for member in &group.members {
+                // What a source said about it is kept, where one found it.
+                let found = outcome.apps.iter().position(|app| member.is(&app.id)).map(|at| outcome.apps.remove(at));
+                first.extend(found.or_else(|| member.here(&sources, &self.platform)));
+            }
+            if !first.is_empty() {
+                outcome.about = Some(group.name.clone());
+                outcome.apps.splice(0..0, first);
+            }
+        }
+        if outcome.apps.is_empty() && outcome.errors.is_empty() {
+            // The names known without asking anyone: what the store lists itself,
+            // the apps it keeps together by kind, and its categories.
+            let featured = self.featured();
+            let listed = featured.iter().flat_map(|row| row.apps.iter().map(|app| app.name.as_str()));
+            let kept = groups.iter().flat_map(|group| group.members.iter().map(|member| member.name.as_str()));
+            let everyone = crate::essentials::all().iter().map(|app| app.name.as_str());
+            let kinds = crate::categories::ALL.iter().map(|category| category.title);
+            if let Some(meant) = crate::spelling::nearest(query, listed.chain(kept).chain(everyone).chain(kinds)) {
+                let again = self.search_as_typed(&meant);
+                if !again.apps.is_empty() {
+                    outcome = SearchOutcome { meant: Some(meant), ..again };
+                }
+            }
+        }
+        outcome
+    }
+
+    fn search_as_typed(&self, query: &str) -> SearchOutcome {
         let query = query.trim();
         let mut outcome = SearchOutcome::default();
         if query.is_empty() {
@@ -1075,6 +1122,31 @@ mod tests {
         // It is a recommendation, and goes when those are switched off.
         catalog.essentials = false;
         assert!(catalog.search("chrome").apps.iter().all(|app| app.name != "Chromium"));
+    }
+
+    #[test]
+    fn a_misspelt_search_is_made_again_for_the_name_that_was_meant() {
+        let catalog = demo("linux-x64-debian");
+        let outcome = catalog.search("kestral");
+        assert_eq!(outcome.meant.as_deref(), Some("Kestrel"));
+        assert!(outcome.apps.iter().any(|app| app.id.to_string() == "github:kestrel-sh/kestrel"));
+        // Spelt right, nothing is second-guessed; and nonsense finds nothing.
+        assert_eq!(catalog.search("kestrel").meant, None);
+        let nothing = catalog.search("qzxjvwpk");
+        assert!(nothing.apps.is_empty() && nothing.meant.is_none());
+    }
+
+    #[test]
+    fn a_search_that_describes_a_job_is_led_by_the_apps_for_it() {
+        let mut catalog = demo("linux-x64-debian");
+        catalog.essentials = true;
+        let outcome = catalog.search("edit a pdf");
+        assert_eq!(outcome.about.as_deref(), Some("PDF readers"));
+        let names: Vec<&str> = outcome.apps.iter().take(2).map(|app| app.name.as_str()).collect();
+        assert!(names.contains(&"Okular") || names.contains(&"Evince"), "{names:?}");
+        // A recommendation, like the rest: gone when those are switched off.
+        catalog.essentials = false;
+        assert_eq!(catalog.search("edit a pdf").about, None);
     }
 
     #[test]
