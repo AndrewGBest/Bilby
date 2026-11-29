@@ -88,6 +88,7 @@ impl App {
         let detail =
             [problems, age.unwrap_or_default()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
         store.set_system_state(state);
+        self.show_activity(ui);
         store.set_system_headline(l(headline));
         store.set_system_detail(l(detail));
     }

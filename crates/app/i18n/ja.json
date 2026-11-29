@@ -1753,5 +1753,12 @@
  "Its package has no maintainer now. It was {} when you installed it.": "パッケージには現在メンテナーがいません。インストール時は {} でした。",
  "Its publisher is now listed as {}. It was {} when you installed it.": "発行元が {} と表示されるようになりました。インストール時は {} でした。",
  "This has changed since you installed it": "インストールしたときから変わっています",
- "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} は自動更新されませんでした。インストールしたときから変わっています。ページを開いて判断してください。"
+ "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} は自動更新されませんでした。インストールしたときから変わっています。ページを開いて判断してください。",
+ "+{} more": "ほか {} 件",
+ "Activity": "アクティビティ",
+ "Activity: {}": "アクティビティ：{}",
+ "Clear finished": "完了したものを消す",
+ "Clear what has finished": "完了したものを一覧から消す",
+ "Stop {}": "{}を停止",
+ "Waiting its turn": "順番待ち"
 }

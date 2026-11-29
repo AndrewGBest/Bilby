@@ -115,6 +115,17 @@ export struct Weighed {
     line: string,
 }
 
+// One thing the store is doing, or has just done: whose it is, what is being done
+// right now, how far along (0 to 1, or -1 where that is not known), and whether
+// it is under way (0), waiting its turn (1), done (2) or failed (3).
+export struct ActivityRow {
+    id: string,
+    name: string,
+    status: string,
+    progress: float,
+    state: int,
+}
+
 // One thing a sandboxed app asks leave for, under the fact that says it is sandboxed.
 export struct SafetyPermission {
     // 0 a protection, 1 worth knowing, 2 a risk.
@@ -535,6 +546,15 @@ export global Store {
     // until asked (`log-open`).
     in property <string> install-log;
     in-out property <bool> log-open;
+
+    // --- activity ---------------------------------------------------------------
+    // Everything the store is doing and how the last few installs ended; and how
+    // many of them are under way or waiting.
+    in property <[ActivityRow]> activity;
+    in property <int> activity-running;
+    // The first of them is an install, which can be stopped.
+    in property <bool> activity-install;
+    callback clear-activity();
 
     // --- library ----------------------------------------------------------------
     in property <[LibraryRow]> library;

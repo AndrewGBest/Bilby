@@ -3,7 +3,7 @@
 // Ctrl+K or Ctrl+F jumps to search, Escape goes back, Tab walks through everything.
 import { Theme } from "theme.slint";
 import { AppCard, Section, Store } from "types.slint";
-import { AppIcon, Button, Busy, Chip, ChoiceChip, EmptyState, SearchField, Appear, FadeIn } from "widgets.slint";
+import { AppIcon, Button, Busy, Chip, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn } from "widgets.slint";
 import { AppTile, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody, SystemBody } from "library.slint";
@@ -74,7 +74,9 @@ component CardGrid inherits Rectangle {
     property <length> gap: 14px;
     property <int> cols: max(1, floor((self.width + gap) / (264px + gap)));
     property <length> tile-w: (self.width - (cols - 1) * gap) / cols;
-    property <length> tile-h: 176px;
+    // Room for the name, two lines of what it is, and the row of figures: a third
+    // line was nearly always empty.
+    property <length> tile-h: 164px;
     // How many lines of tiles to show at most; 0 for all of them. A page of many
     // sections shows the start of each, and the section's own page the whole of it.
     in property <int> max-rows: 0;
@@ -300,6 +302,38 @@ export component DesktopShell inherits Rectangle {
                         clicked => { root.go(3); }
                     }
                     Rectangle { vertical-stretch: 1; }
+                    // What the store is doing, in view from every page: the first
+                    // thing under way, and the way to the whole list.
+                    if Store.activity-running > 0 : Rectangle {
+                        height: 62px;
+                        border-radius: 12px;
+                        background: act-ta.has-hover ? Theme.surface-2 : Theme.surface;
+                        border-width: 1px;
+                        border-color: Theme.stroke;
+                        accessible-role: button;
+                        accessible-label: @tr("Activity: {}", Store.activity[0].name);
+                        accessible-action-default => { root.go(2); }
+                        act-ta := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { root.go(2); }
+                        }
+                        VerticalLayout {
+                            padding: 10px;
+                            padding-left: 12px;
+                            padding-right: 12px;
+                            spacing: 4px;
+                            alignment: center;
+                            Text {
+                                text: Store.activity[0].name + (Store.activity-running > 1 ? "  " + @tr("+{} more", Store.activity-running - 1) : "");
+                                color: Theme.text;
+                                font-size: 12px;
+                                font-weight: 600;
+                                overflow: elide;
+                            }
+                            Text { text: Store.activity[0].status; color: Theme.text-dim; font-size: 11px; overflow: elide; }
+                            ProgressBar { value: Store.activity[0].progress; height: 4px; }
+                        }
+                    }
                     if Store.demo : Rectangle {
                         height: 30px;
                         border-radius: 8px;

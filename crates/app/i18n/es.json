@@ -1767,5 +1767,12 @@
  "Its package has no maintainer now. It was {} when you installed it.": "Su paquete ya no tiene mantenedor. Era {} cuando lo instalaste.",
  "Its publisher is now listed as {}. It was {} when you installed it.": "Su editor figura ahora como {}. Era {} cuando la instalaste.",
  "This has changed since you installed it": "Esto ha cambiado desde que lo instalaste",
- "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} no se actualizó sola: ha cambiado desde que la instalaste. Abre su página para decidir."
+ "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} no se actualizó sola: ha cambiado desde que la instalaste. Abre su página para decidir.",
+ "+{} more": "+{} más",
+ "Activity": "Actividad",
+ "Activity: {}": "Actividad: {}",
+ "Clear finished": "Quitar lo terminado",
+ "Clear what has finished": "Quitar lo que ha terminado",
+ "Stop {}": "Detener {}",
+ "Waiting its turn": "Esperando su turno"
 }

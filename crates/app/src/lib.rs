@@ -62,6 +62,7 @@ mod video;
 // What the window needs from the system it runs on.
 #[cfg(target_os = "linux")]
 mod activation;
+mod activity;
 #[cfg(target_os = "android")]
 mod android;
 mod askpass;
@@ -309,6 +310,8 @@ pub struct App {
     /// The person has just said yes to installing a program a torrent brought:
     /// good for that one install.
     program_confirmed: std::sync::atomic::AtomicBool,
+    /// How the last few installs of this sitting ended, newest first.
+    ended: Mutex<VecDeque<activity::Ended>>,
     /// For the app on the page: what is true of its publisher and build now, and
     /// what of that is different from when the person last installed it (see
     /// `bilby_core::guard`). By the app's id.

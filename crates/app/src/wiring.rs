@@ -215,6 +215,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         restart_to_ask: Mutex::default(),
         watching_downloads: std::sync::atomic::AtomicBool::new(false),
         program_confirmed: std::sync::atomic::AtomicBool::new(false),
+        ended: Mutex::new(std::collections::VecDeque::new()),
         guard: Mutex::new(None),
         change_accepted: std::sync::atomic::AtomicBool::new(false),
         restart_when_idle: std::sync::atomic::AtomicBool::new(false),
@@ -506,6 +507,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_remove_own_source, |app, ui, url| { app.remove_own_source(ui, &url) });
     on!(on_choose_downloads, |app, ui| { app.choose_downloads(ui) });
     on!(on_set_downloads, |app, ui, path| { app.set_downloads(ui, &path) });
+    on!(on_clear_activity, |app, ui| { app.clear_activity(ui) });
     on!(on_set_ask_where, |app, ui, on| {
         app.update_state(ui, |state| state.settings.ask_where = on);
         app.refresh_settings(ui);

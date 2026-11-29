@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- The Library starts with an Activity list: what is being installed (with a Stop
+  button), what waits its turn, the system's update, downloads still arriving,
+  and how the last few installs ended. On a computer, what is under way also
+  shows at the foot of the sidebar on every page.
+- Tiles are a little shorter, without the empty line they nearly always had, and
+  their figures keep one order: rating or use, price, a word of caution, then
+  whether it is installed.
 - Bilby notices when an app you installed changes hands. It remembers who
   published each app it installs and, for an AUR package, where its build
   downloads from and whether it runs a script on install. If any of that is

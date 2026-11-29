@@ -329,6 +329,7 @@ impl App {
             })
             .collect();
         ui.global::<Store>().set_downloads(ModelRc::new(VecModel::from(rows)));
+        self.show_activity(ui);
         // The TV's Library has them as a row of its own, made with its other rows.
         if ui.global::<Store>().get_shell() == crate::Shell::Tv {
             self.refresh(ui);

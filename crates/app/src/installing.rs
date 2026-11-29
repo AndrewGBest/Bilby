@@ -86,6 +86,7 @@ impl App {
         };
         if let Some(gone) = gone {
             store.set_queued(false);
+            self.show_activity(ui);
             self.toast(ui, &format!("{} is no longer queued", gone.name), false);
             return;
         }
@@ -157,6 +158,7 @@ impl App {
             let name = waiting.name.clone();
             self.download_queue.lock().unwrap().push_back(waiting);
             store.set_queued(true);
+            self.show_activity(ui);
             self.toast(ui, &format!("{name} is queued. It starts when {busy} has finished."), false);
             return;
         }
@@ -173,6 +175,7 @@ impl App {
             self.start_queued(ui);
             self.update_next(ui);
         }
+        self.show_activity(ui);
     }
 
     /// An app's name as its page gives it, when that page is the one open.
@@ -219,6 +222,7 @@ impl App {
         }
         *self.installing.lock().unwrap() = Some((details.summary.id.to_string(), asked_name.clone()));
         self.cancel_install.store(false, Ordering::SeqCst);
+        self.show_activity(ui);
 
         let cancel = self.cancel_install.clone();
         let inline = self.inline;
@@ -248,8 +252,11 @@ impl App {
                         // One UI update per percent is plenty.
                         if percent != last_percent {
                             last_percent = percent;
-                            let set =
-                                move |ui: AppWindow| ui.global::<Store>().set_install_progress(percent as f32 / 100.0);
+                            let set = move |ui: AppWindow| {
+                                ui.global::<Store>().set_install_progress(percent as f32 / 100.0);
+                                // The same in the Activity list, whatever page is open.
+                                crate::activity::tick(&ui);
+                            };
                             if inline {
                                 if let Some(ui) = weak.upgrade() {
                                     set(ui);
@@ -385,6 +392,14 @@ impl App {
                 // Is its page the one that is open? If the person has moved on to
                 // another app's, that page is not the place to say how this one went.
                 let on_page = store.get_app().id.as_str().eq_ignore_ascii_case(&details.summary.id.to_string());
+                // How it ended is kept for the Activity list, whatever page is open.
+                // (One the person stopped is not an ending worth keeping.)
+                let whose = (details.summary.id.to_string(), app.name_on_page(&store, &details.summary));
+                match &result {
+                    Ok(outcome) => app.note_ended(&whose.0, &whose.1, &outcome.message, false),
+                    Err(bilby_core::Error::Cancelled) => {}
+                    Err(e) => app.note_ended(&whose.0, &whose.1, &e.to_string(), true),
+                }
                 match result {
                     Ok(mut outcome) => {
                         if fetched {

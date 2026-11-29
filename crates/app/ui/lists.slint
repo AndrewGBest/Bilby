@@ -84,18 +84,18 @@ export component AppTile inherits Rectangle {
                 HorizontalLayout {
                     spacing: 6px;
                     alignment: start;
+                    // Always in this order, so that the eye finds each in its place:
+                    // what people think of it (or how many use it), what it costs,
+                    // a word of caution, then what is already true of it here.
+                    if app.rating != "" : Chip { text: "★ " + app.rating + "  ·  " + app.rating-count; }
+                    if app.rating == "" && app.headline != "" : Chip { text: app.headline; }
+                    // On sale: what is off and what it costs now.
+                    if app.was != "" : Chip { text: (app.discount != "" ? app.discount + "  " : "") + app.price; tone: Theme.ok; }
+                    if app.price != "" && app.was == "" : Chip { text: app.price; }
+                    if app.alert != "" : Chip { text: app.alert; tone: Theme.warn; }
                     if app.installed && !app.has-update : Chip { text: @tr("Installed"); tone: Theme.accent; }
                     // A website opened like an app says so: nothing of it is downloaded.
                     if app.source == @tr("Web apps") : Chip { text: @tr("Web app"); }
-                    // The score, and how many people gave one: the second is the popularity.
-                    if app.rating != "" : Chip { text: "★ " + app.rating + "  ·  " + app.rating-count; }
-                    if app.rating == "" && app.headline != "" : Chip { text: app.headline; }
-                    // On sale: what is off and what it costs now, before anything else.
-                    if app.was != "" : Chip { text: (app.discount != "" ? app.discount + "  " : "") + app.price; tone: Theme.ok; }
-                    // What it costs, always: beside the stars, not in place of them.
-                    if app.price != "" && app.was == "" : Chip { text: app.price; }
-                    // And a word when something about it should be known first.
-                    if app.alert != "" : Chip { text: app.alert; tone: Theme.warn; }
                     // (Left out where the stars and the price already fill the row: with
                     // all three the button was pushed past the tile's edge.)
                     if app.more-sources > 0 && !(app.rating != "" && app.price != "") && app.alert == "" : Chip { text: @tr("{} sources", app.more-sources + 1); }

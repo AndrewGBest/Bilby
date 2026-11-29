@@ -408,6 +408,7 @@ impl App {
             }
         }
         store.set_tv_rows(ModelRc::new(VecModel::from(tv)));
+        self.show_activity(ui);
     }
 
     /// Show how much of GitHub's hourly allowance is left, once GitHub has told us.

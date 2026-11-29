@@ -197,3 +197,35 @@ fn an_appimage_found_on_the_computer_joins_the_library_and_is_updated_where_it_i
     assert!(left.iter().all(|f| !f.file_name().to_string_lossy().contains("AppImage")), "no second copy: {left:?}");
     assert!(silent.is_file());
 }
+
+#[test]
+fn everything_the_store_is_doing_is_in_one_list() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let rows = |s: &Session| -> Vec<(String, i32, String)> {
+        s.store().get_activity().iter().map(|row| (row.name.to_string(), row.state, row.status.to_string())).collect()
+    };
+    assert!(rows(&s).is_empty() && !s.has("Activity: Kestrel"));
+    // One is downloading and another is asked for: under way, and waiting its turn.
+    s.app.hold_download(&s.ui, Some(("github:kestrel-sh/kestrel".into(), "Kestrel".into())));
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.app.install(&s.ui, 0);
+    let listed = rows(&s);
+    assert_eq!((listed[0].0.as_str(), listed[0].1), ("Kestrel", 0));
+    assert_eq!(listed[1], ("Tidewave".to_string(), 1, "Waiting its turn".to_string()));
+    assert_eq!(s.store().get_activity_running(), 2);
+    // It is in view from the page that is open, and leads to the whole list.
+    assert!(s.has("Activity: Kestrel"));
+    s.click("Activity: Kestrel");
+    assert_eq!((s.store().get_page(), s.store().get_details_open()), (2, false));
+    assert!(s.has("Stop Kestrel"));
+    // The first finishes and the second is installed: how it ended is kept.
+    s.app.hold_download(&s.ui, None);
+    let listed = rows(&s);
+    assert_eq!(s.store().get_activity_running(), 0);
+    assert_eq!((listed[0].0.as_str(), listed[0].1), ("Tidewave", 2));
+    assert!(listed[0].2.contains("Installed to"), "{}", listed[0].2);
+    assert!(!s.has("Activity: Kestrel"), "nothing is under way any more");
+    // And is put away when the person says so.
+    s.click("Clear what has finished");
+    assert!(rows(&s).is_empty());
+}
