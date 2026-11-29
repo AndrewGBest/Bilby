@@ -69,6 +69,12 @@ impl App {
                     if found.page.is_empty() {
                         found.page = result.page;
                     }
+                    found.rights = result.rights;
+                    // The name it was found under is the one people know it by:
+                    // the file's own is often a folder's name.
+                    if !result.name.trim().is_empty() {
+                        found.name = result.name;
+                    }
                 }
                 let id = AppId::new(SourceKind::Torrent, found.hash.clone());
                 torrent::remember(found);
@@ -168,6 +174,18 @@ impl App {
         })
     }
 
+    /// The Internet Archive is searched too (and what names no licence with it).
+    pub fn set_archive_search(&self, ui: &AppWindow, on: bool, unstated: bool) {
+        self.update_state(ui, |state| {
+            state.settings.archive_search = on;
+            state.settings.archive_unstated = on && unstated;
+        });
+        let store = ui.global::<Store>();
+        let settings = self.state().settings;
+        store.set_archive_search(settings.archive_search);
+        store.set_archive_unstated(settings.archive_unstated);
+    }
+
     /// The person's Prowlarr or Jackett, once it has answered to its key.
     pub(crate) fn indexers(&self) -> Option<(bilby_core::indexers::Connection, bilby_core::indexers::Kind)> {
         let settings = self.state().settings;
@@ -184,9 +202,11 @@ impl App {
     pub(crate) fn show_indexers(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
         let settings = self.state().settings;
-        store.set_indexers_address(settings.indexers_address.as_str().into());
+        store.set_indexers_address(settings.indexers_address.clone().as_str().into());
         store.set_indexers_has_key(!settings.indexers_key.is_empty());
         store.set_indexers_connected(self.indexers().is_some());
+        store.set_archive_search(settings.archive_search);
+        store.set_archive_unstated(settings.archive_unstated);
     }
 
     /// Keep where the person's Prowlarr or Jackett is and its key, and ask it at

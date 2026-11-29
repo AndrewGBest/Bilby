@@ -1543,7 +1543,6 @@
  "A torrent, {} in all.": "Un torrent, {} en total.",
  "Add this plugin": "Añadir este plugin",
  "Couldn't add that plugin: {}": "No se pudo añadir ese plugin: {}",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "Pega un enlace magnet, o la dirección de un archivo torrent, donde buscas, y el torrent tendrá su propia página. Bilby no lista ningún torrent ni conoce ningún sitio que lo haga.",
  "Plugins need Python, which is not installed on this device.": "Los plugins necesitan Python, que no está instalado en este dispositivo.",
  "Remove the plugin {}": "Quitar el plugin {}",
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Para buscar torrents, añade plugins de búsqueda hechos para qBittorrent: cada uno es un pequeño programa para un sitio, escrito por otra persona. Un plugin se ejecuta en este dispositivo cuando buscas. Añade solo aquellos en los que confíes.",
@@ -1646,5 +1645,16 @@
  "Bilby cannot update it. A newer version is another download.": "Bilby no puede actualizarlo. Una versión más nueva es otra descarga.",
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby solo lo descarga. No se abre ni se instala nada de su contenido.",
  "Operating systems": "Sistemas operativos",
- "The torrent comes from {}, and every piece is checked against it as it arrives.": "El torrent viene de {}, y cada pieza se comprueba con él al llegar."
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "El torrent viene de {}, y cada pieza se comprueba con él al llegar.",
+ "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.": "Buscar también el software que Internet Archive ofrece por torrent, cuando quien lo subió indica una licencia para compartirlo. Bilby dice cuál, pero nadie comprueba lo que afirma quien lo subió: parte de ello no es suyo.",
+ "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "Mostrar también lo que no indica ninguna licencia. Cada elemento lleva «Derechos no indicados»: gran parte es propiedad de alguien, y el Archive lo guarda como una biblioteca.",
+ "How to ask the Internet Archive to remove this": "Cómo pedir a Internet Archive que retire esto",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "Pega un enlace magnet, o la dirección de un archivo torrent, donde buscas, y el torrent tendrá su propia página. Aparte de los torrents que los autores publican para su propio software, Bilby no lista ninguno: lo que encuentra una búsqueda viene de lo que añades o activas aquí.",
+ "Rights not stated": "Derechos no indicados",
+ "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "Derechos no indicados. Nadie ha dicho que esto se pueda compartir. Lo guarda Internet Archive, no Bilby.",
+ "Search the Internet Archive": "Buscar en Internet Archive",
+ "Show what names no licence": "Mostrar lo que no indica licencia",
+ "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "Quien lo subió dice que se puede compartir: {}. Nadie lo ha comprobado. Lo guarda Internet Archive, no Bilby.",
+ "Uploader says: {}": "Según quien lo subió: {}",
+ "Yours? Ask the Internet Archive to remove it": "¿Es tuyo? Pide a Internet Archive que lo retire"
 }

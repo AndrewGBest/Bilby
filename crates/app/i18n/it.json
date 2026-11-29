@@ -1543,7 +1543,6 @@
  "A torrent, {} in all.": "Un torrent, {} in tutto.",
  "Add this plugin": "Aggiungi questo plugin",
  "Couldn't add that plugin: {}": "Impossibile aggiungere quel plugin: {}",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "Incolla un link magnet, o l'indirizzo di un file torrent, dove cerchi, e il torrent avrà una pagina tutta sua. Bilby non elenca alcun torrent e non conosce siti che lo facciano.",
  "Plugins need Python, which is not installed on this device.": "I plugin hanno bisogno di Python, che non è installato su questo dispositivo.",
  "Remove the plugin {}": "Rimuovi il plugin {}",
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Per cercare torrent, aggiungi plugin di ricerca fatti per qBittorrent: ognuno è un piccolo programma per un sito, scritto da qualcun altro. Un plugin viene eseguito su questo dispositivo quando cerchi. Aggiungi solo quelli di cui ti fidi.",
@@ -1646,5 +1645,16 @@
  "Bilby cannot update it. A newer version is another download.": "Bilby non può aggiornarlo. Una versione più recente è un altro download.",
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby lo scarica soltanto. Niente del suo contenuto viene aperto o installato.",
  "Operating systems": "Sistemi operativi",
- "The torrent comes from {}, and every piece is checked against it as it arrives.": "Il torrent proviene da {}, e ogni pezzo viene verificato rispetto a esso all'arrivo."
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "Il torrent proviene da {}, e ogni pezzo viene verificato rispetto a esso all'arrivo.",
+ "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.": "Cerca anche il software che l'Internet Archive offre via torrent, quando chi l'ha caricato indica una licenza per condividerlo. Bilby dice quale, ma nessuno controlla ciò che dichiara chi carica: parte di esso non è suo.",
+ "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "Mostra anche ciò che non indica alcuna licenza. Ogni elemento è segnato come \"Diritti non indicati\": gran parte è proprietà di qualcuno, conservata dall'Archive come fa una biblioteca.",
+ "How to ask the Internet Archive to remove this": "Come chiedere all'Internet Archive di rimuoverlo",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "Incolla un link magnet, o l'indirizzo di un file torrent, dove cerchi, e il torrent avrà una pagina tutta sua. A parte i torrent che gli autori pubblicano per il proprio software, Bilby non ne elenca nessuno: ciò che una ricerca trova viene da ciò che aggiungi o attivi qui.",
+ "Rights not stated": "Diritti non indicati",
+ "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "Diritti non indicati. Nessuno ha detto che si possa condividere. È conservato dall'Internet Archive, non da Bilby.",
+ "Search the Internet Archive": "Cerca nell'Internet Archive",
+ "Show what names no licence": "Mostra ciò che non indica una licenza",
+ "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "Chi l'ha caricato dice che si può condividere: {}. Nessuno l'ha verificato. È conservato dall'Internet Archive, non da Bilby.",
+ "Uploader says: {}": "Secondo chi l'ha caricato: {}",
+ "Yours? Ask the Internet Archive to remove it": "È tuo? Chiedi all'Internet Archive di rimuoverlo"
 }

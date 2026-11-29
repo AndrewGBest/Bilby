@@ -1557,7 +1557,6 @@
  "A torrent, {} in all.": "Торрент, всего {}.",
  "Add this plugin": "Добавить этот плагин",
  "Couldn't add that plugin: {}": "Не удалось добавить этот плагин: {}",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "Вставьте магнет-ссылку или адрес торрент-файла в строку поиска, и у торрента появится своя страница. Bilby не ведёт списков торрентов и не знает сайтов, которые их ведут.",
  "Plugins need Python, which is not installed on this device.": "Плагинам нужен Python, который не установлен на этом устройстве.",
  "Remove the plugin {}": "Удалить плагин {}",
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Чтобы искать торренты, добавьте поисковые плагины, созданные для qBittorrent: каждый — небольшая программа для одного сайта, написанная кем-то другим. Плагин запускается на этом устройстве, когда вы ищете. Добавляйте только те, которым доверяете.",
@@ -1660,5 +1659,16 @@
  "Bilby cannot update it. A newer version is another download.": "Bilby не может обновить его. Более новая версия — это другая загрузка.",
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby только скачивает его. Ничего из него не открывается и не устанавливается.",
  "Operating systems": "Операционные системы",
- "The torrent comes from {}, and every piece is checked against it as it arrives.": "Торрент получен от {}, и каждая часть сверяется с ним по мере поступления."
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "Торрент получен от {}, и каждая часть сверяется с ним по мере поступления.",
+ "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.": "Искать также программы, которые Internet Archive раздаёт через торренты, если загрузивший указал лицензию на распространение. Bilby говорит, какую, но слова загрузившего никто не проверяет: часть этого ему не принадлежит.",
+ "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "Показывать и то, для чего лицензия не указана вовсе. Каждый такой результат помечен «Права не указаны»: многое из этого — чья-то собственность, которую Archive хранит, как библиотека.",
+ "How to ask the Internet Archive to remove this": "Как попросить Internet Archive удалить это",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "Вставьте магнет-ссылку или адрес торрент-файла в поиск, и у торрента появится своя страница. Кроме торрентов, которые авторы публикуют для своих программ, Bilby не содержит никаких: то, что находит поиск, берётся из того, что вы добавили или включили здесь.",
+ "Rights not stated": "Права не указаны",
+ "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "Права не указаны. Никто не говорил, что этим можно делиться. Это хранит Internet Archive, а не Bilby.",
+ "Search the Internet Archive": "Искать в Internet Archive",
+ "Show what names no licence": "Показывать то, для чего лицензия не указана",
+ "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "Загрузивший говорит, что этим можно делиться: {}. Этого никто не проверял. Это хранит Internet Archive, а не Bilby.",
+ "Uploader says: {}": "По словам загрузившего: {}",
+ "Yours? Ask the Internet Archive to remove it": "Это ваше? Попросите Internet Archive удалить"
 }

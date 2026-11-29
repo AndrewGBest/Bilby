@@ -19,6 +19,7 @@
 
 pub mod alike;
 pub mod appstream;
+pub mod archive;
 pub mod asset;
 pub mod catalog;
 pub mod categories;

@@ -177,12 +177,20 @@ msgid "All"
 msgstr "सभी"
 
 msgctxt "SettingsBody"
+msgid "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share."
+msgstr "वह सॉफ़्टवेयर भी खोजें जो Internet Archive टॉरेंट से देता है, जहाँ अपलोड करने वाले ने साझा करने का लाइसेंस बताया हो। Bilby बताता है कि कौन सा, पर अपलोड करने वाले की बात कोई नहीं जाँचता: उसमें से कुछ उसका अपना नहीं है।"
+
+msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "वे ऐप भी दिखाएँ जो इस डिवाइस पर नहीं चलते"
 
 msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "वे ऐप भी दिखाएँ जो इस डिवाइस पर नहीं चलते"
+
+msgctxt "SettingsBody"
+msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "वह भी दिखाएँ जिस पर कोई लाइसेंस नहीं बताया गया। हर एक पर \"अधिकार नहीं बताए गए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।"
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -902,6 +910,10 @@ msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "{} कितना सुरक्षित है?"
 
+msgctxt "DetailsBody"
+msgid "How to ask the Internet Archive to remove this"
+msgstr "Internet Archive से इसे हटाने को कैसे कहें"
+
 msgctxt "SettingsBody"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
 msgstr "अगर आप Prowlarr या Jackett चलाते हैं, तो खोज उससे भी पूछ सकती है, और उसके साथ उन सभी टॉरेंट साइटों से जो आपने वहाँ सेट की हैं। उसका पता और उसकी अपनी सेटिंग में मौजूद API कुंजी दें। कौन सी साइटें खोजी जाएँ, यह वहीं तय होता है: Bilby कोई नहीं जोड़ता। कुंजी इस डिवाइस पर Bilby की सेटिंग फ़ाइल में रखी जाती है।"
@@ -1401,8 +1413,8 @@ msgid "Password to sign in to qBittorrent with"
 msgstr "qBittorrent में साइन इन करने का पासवर्ड"
 
 msgctxt "SettingsBody"
-msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
-msgstr "जहाँ आप खोजते हैं वहाँ मैग्नेट लिंक या टॉरेंट फ़ाइल का पता चिपकाएँ, और उस टॉरेंट का अपना पेज बन जाता है। Bilby कोई टॉरेंट सूचीबद्ध नहीं करता और ऐसी किसी साइट को नहीं जानता जो करती हो।"
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here."
+msgstr "जहाँ आप खोजते हैं वहाँ मैग्नेट लिंक या टॉरेंट फ़ाइल का पता चिपकाएँ, और टॉरेंट का अपना पेज बन जाएगा। निर्माताओं द्वारा अपने सॉफ़्टवेयर के लिए प्रकाशित टॉरेंट को छोड़कर Bilby कोई टॉरेंट सूचीबद्ध नहीं करता: खोज में जो मिलता है वह यहाँ आपके जोड़े या चालू किए स्रोतों से आता है।"
 
 msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"
@@ -1804,6 +1816,10 @@ msgctxt "TvShell"
 msgid "Search for apps and games"
 msgstr "ऐप और गेम खोजें"
 
+msgctxt "SettingsBody"
+msgid "Search the Internet Archive"
+msgstr "Internet Archive में खोजें"
+
 msgctxt "MobileShell"
 msgid "Search, or paste a project link"
 msgstr "खोजें, या प्रोजेक्ट का लिंक पेस्ट करें"
@@ -1987,6 +2003,10 @@ msgstr "इंस्टॉल का लॉग दिखाएँ"
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "अपडेट दिखाएँ"
+
+msgctxt "SettingsBody"
+msgid "Show what names no licence"
+msgstr "बिना लाइसेंस वाली चीज़ें दिखाएँ"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"
@@ -2757,6 +2777,10 @@ msgstr "{} पर आपकी समीक्षा"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "{} पर आपकी समीक्षा"
+
+msgctxt "DetailsBody"
+msgid "Yours? Ask the Internet Archive to remove it"
+msgstr "आपका है? Internet Archive से हटाने को कहें"
 
 msgctxt "TvShell"
 msgid "an older one"

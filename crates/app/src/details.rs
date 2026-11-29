@@ -121,6 +121,13 @@ impl App {
         store.set_torrent_detail(SharedString::new());
         store.set_torrent_files(ModelRc::default());
         store.set_torrent_files_more(0);
+        // One from the Internet Archive leads to the Archive's page for having
+        // something removed, for whoever holds the rights to it.
+        let archived = id
+            .strip_prefix("torrent:")
+            .and_then(bilby_core::torrent::remembered)
+            .is_some_and(|torrent| !torrent.rights.is_empty());
+        store.set_removal_link(if archived { bilby_core::archive::REMOVAL.into() } else { SharedString::new() });
         store.set_safety(ModelRc::default());
         store.set_other_sources(ModelRc::default());
         self.safety_own.lock().unwrap().clear();
@@ -458,7 +465,20 @@ impl App {
         if release.is_some_and(|r| r.prerelease && !r.options.is_empty()) {
             warnings.push("This is a pre-release. It may be unfinished or unstable.".to_string());
         }
-        if let (true, Some(years)) = (is_newest, age.strip_suffix(" years ago").and_then(|n| n.parse::<u32>().ok())) {
+        // Only of a project that puts out releases. A game in a shop is finished, not
+        // abandoned, and a torrent or an old item in a library was never "maintained".
+        let a_project = !matches!(
+            details.summary.id.source,
+            SourceKind::Torrent
+                | SourceKind::Gog
+                | SourceKind::Steam
+                | SourceKind::MicrosoftStore
+                | SourceKind::MacAppStore
+                | SourceKind::GooglePlay
+        );
+        if let (true, true, Some(years)) =
+            (a_project, is_newest, age.strip_suffix(" years ago").and_then(|n| n.parse::<u32>().ok()))
+        {
             warnings.push(format!("The latest release is {years} years old. The project may no longer be maintained."));
         }
         store.set_warning(l(warnings.join("\n")));

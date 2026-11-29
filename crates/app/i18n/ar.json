@@ -1599,7 +1599,6 @@
  "A torrent, {} in all.": "تورنت، {} إجمالًا.",
  "Add this plugin": "أضف هذه الإضافة",
  "Couldn't add that plugin: {}": "تعذّرت إضافة تلك الإضافة: {}",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "الصق رابط مغناطيس أو عنوان ملف تورنت حيث تبحث، فيحصل التورنت على صفحة خاصة به. لا يسرد Bilby أي تورنت ولا يعرف أي موقع يفعل ذلك.",
  "Plugins need Python, which is not installed on this device.": "الإضافات تحتاج إلى Python، وهو غير مثبَّت على هذا الجهاز.",
  "Remove the plugin {}": "إزالة الإضافة {}",
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "للبحث عن التورنت، أضف إضافات بحث مصنوعة لـ qBittorrent: كل واحدة برنامج صغير لموقع واحد كتبه شخص آخر. تعمل الإضافة على هذا الجهاز عندما تبحث. أضف فقط ما تثق به.",
@@ -1702,5 +1701,16 @@
  "Bilby cannot update it. A newer version is another download.": "لا يستطيع Bilby تحديثه. الإصدار الأحدث تنزيل آخر.",
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby ينزّله فقط. لا يُفتح ولا يُثبَّت أي شيء منه.",
  "Operating systems": "أنظمة التشغيل",
- "The torrent comes from {}, and every piece is checked against it as it arrives.": "التورنت يأتي من {}، وتُفحص كل قطعة مقابله عند وصولها."
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "التورنت يأتي من {}، وتُفحص كل قطعة مقابله عند وصولها.",
+ "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.": "ابحث أيضًا في البرامج التي يقدمها Internet Archive عبر التورنت، حيث يذكر من رفعها ترخيصًا لمشاركتها. يذكر Bilby أي ترخيص، لكن لا أحد يتحقق مما يقوله الرافع: بعضها ليس ملكه.",
+ "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "اعرض أيضًا ما لا يذكر أي ترخيص. كل عنصر يُعلَّم بعبارة «الحقوق غير مذكورة»: كثير منه ملك لآخرين، يحتفظ به Archive كما تحتفظ المكتبة بالأشياء.",
+ "How to ask the Internet Archive to remove this": "كيف تطلب من Internet Archive إزالة هذا",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "الصق رابط مغناطيس أو عنوان ملف تورنت حيث تبحث، وسيحصل التورنت على صفحته الخاصة. عدا ملفات التورنت التي ينشرها المطورون لبرامجهم، لا يسرد Bilby أيًّا منها: ما يجده البحث يأتي مما تضيفه أو تفعّله هنا.",
+ "Rights not stated": "الحقوق غير مذكورة",
+ "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "الحقوق غير مذكورة. لم يقل أحد إنه يمكن مشاركة هذا. يحتفظ به Internet Archive وليس Bilby.",
+ "Search the Internet Archive": "البحث في Internet Archive",
+ "Show what names no licence": "إظهار ما لا يذكر ترخيصًا",
+ "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "يقول الرافع إنه يمكن مشاركته: {}. لم يتحقق أحد من ذلك. يحتفظ به Internet Archive وليس Bilby.",
+ "Uploader says: {}": "حسب الرافع: {}",
+ "Yours? Ask the Internet Archive to remove it": "هل هو ملكك؟ اطلب من Internet Archive إزالته"
 }

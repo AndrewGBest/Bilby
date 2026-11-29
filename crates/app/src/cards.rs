@@ -139,7 +139,14 @@ impl App {
         // A torrent a search found: how many were still fetching it, beside how
         // many had all of it.
         if app.id.source == SourceKind::Torrent {
-            let leech = bilby_core::torrent::remembered(&app.id.key).and_then(|torrent| torrent.leech);
+            let known = bilby_core::torrent::remembered(&app.id.key);
+            // One from the Internet Archive says what is known of its rights there.
+            match known.as_ref().map(|torrent| torrent.rights.as_str()).unwrap_or("") {
+                "" => {}
+                bilby_core::archive::UNSTATED => popularity = i18n::tr("Rights not stated"),
+                licence => popularity = i18n::tr(&format!("Uploader says: {licence}")),
+            }
+            let leech = known.and_then(|torrent| torrent.leech);
             if let Some(n) = leech.filter(|n| *n > 0) {
                 let fetching = i18n::tr(&format!("{} leechers", human_count(n)));
                 popularity = if popularity.is_empty() { fetching } else { format!("{popularity} · {fetching}") };

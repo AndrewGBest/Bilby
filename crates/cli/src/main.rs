@@ -140,6 +140,22 @@ fn main() -> ExitCode {
         Some("qbittorrent") if args.len() >= 5 => qbittorrent(&catalog, &args[1..]),
         Some("torrent") if args.len() == 3 => fetch_torrent(&args[1], &args[2]),
         Some("indexers") if args.len() >= 3 => indexers(&catalog, &args[1..]),
+        Some("archive") if args.len() >= 2 => {
+            // bilby-cli archive [--unstated] <words>: what the Internet Archive search finds.
+            let unstated = args[1] == "--unstated";
+            let words = args[1 + usize::from(unstated)..].join(" ");
+            let http = catalog.http();
+            match bilby_core::archive::search(http.as_ref(), &words, unstated) {
+                Ok(found) => {
+                    for (one, rights) in found.iter().take(12) {
+                        println!("{:>14}  {:16}  {}", one.size.unwrap_or(0), rights, one.name);
+                    }
+                    println!("{} found", found.len());
+                    Ok(())
+                }
+                Err(e) => Err(e.to_string()),
+            }
+        }
         Some("recipe") if args.len() >= 3 && args[1] == "check" => recipe_check(&catalog, &args[2..]),
         Some("recipe") if args.len() == 3 && args[1] == "share" => recipe_share(&catalog, &args[2]),
         Some("recipe") if (3..=4).contains(&args.len()) && args[1] == "index" => recipe_index(&args[2], args.get(3)),

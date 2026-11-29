@@ -834,6 +834,18 @@ pub const OWN_SOURCE: &str = "https://workshop.example/apps/index.json";
 
 impl Http for DemoHttp {
     fn get(&self, url: &str) -> Result<String> {
+        // A made-up Internet Archive: one thing whose uploader names a licence, and
+        // one that names none, which is only given where it was asked for.
+        if url.starts_with("https://archive.org/advancedsearch.php") {
+            let mut docs = vec![json!({
+                "identifier": "harbor-almanac", "title": "Harbor Almanac", "item_size": 7340032,
+                "licenseurl": "http://creativecommons.org/licenses/by-sa/4.0/", "publicdate": "2019-03-02T10:00:00Z",
+            })];
+            if !url.contains("licenseurl%3A") {
+                docs.push(json!({ "identifier": "harbor-quest", "title": "Harbor Quest", "item_size": 52428800 }));
+            }
+            return Ok(json!({ "response": { "numFound": docs.len(), "docs": docs } }).to_string());
+        }
         if url == OWN_SOURCE {
             return Ok(json!({
                 "name": "Workshop apps",

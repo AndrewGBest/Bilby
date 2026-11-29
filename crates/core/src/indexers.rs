@@ -375,7 +375,7 @@ fn unescape(text: &str) -> String {
 
 /// A date as these programs write it, in seconds since 1970 (to the day): either
 /// "2026-11-14T10:00:00Z" or "Sat, 14 Nov 2026 10:00:00 +0000".
-fn unix_of_date(text: &str) -> Option<i64> {
+pub(crate) fn unix_of_date(text: &str) -> Option<i64> {
     let text = text.trim();
     let (year, month, day) = if text.len() >= 10 && text.as_bytes()[4] == b'-' && text.as_bytes()[7] == b'-' {
         (text[..4].parse::<i64>().ok()?, text[5..7].parse::<i64>().ok()?, text[8..10].parse::<i64>().ok()?)

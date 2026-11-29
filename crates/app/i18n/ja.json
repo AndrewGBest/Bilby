@@ -1529,7 +1529,6 @@
  "A torrent, {} in all.": "トレント、合計 {}。",
  "Add this plugin": "このプラグインを追加",
  "Couldn't add that plugin: {}": "そのプラグインを追加できませんでした: {}",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "検索欄にマグネットリンクかトレントファイルのアドレスを貼り付けると、そのトレントの専用ページが表示されます。Bilby はトレントを一覧にせず、一覧にしているサイトも知りません。",
  "Plugins need Python, which is not installed on this device.": "プラグインには Python が必要ですが、このデバイスにはインストールされていません。",
  "Remove the plugin {}": "プラグイン {} を削除",
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "トレントを検索するには、qBittorrent 用の検索プラグインを追加してください。各プラグインは、ほかの人が書いた、1 つのサイト向けの小さなプログラムです。検索するとプラグインがこのデバイスで実行されます。信頼できるものだけを追加してください。",
@@ -1632,5 +1631,16 @@
  "Bilby cannot update it. A newer version is another download.": "Bilby では更新できません。新しいバージョンは別のダウンロードになります。",
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby はダウンロードするだけです。中身を開いたりインストールしたりはしません。",
  "Operating systems": "オペレーティングシステム",
- "The torrent comes from {}, and every piece is checked against it as it arrives.": "トレントは {} から提供され、届いたピースはすべてそれと照合されます。"
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "トレントは {} から提供され、届いたピースはすべてそれと照合されます。",
+ "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.": "Internet Archive がトレントで提供しているソフトウェアのうち、アップロードした人が共有のためのライセンスを示しているものも検索します。Bilby はどのライセンスかを表示しますが、アップロードした人の言うことを確認する人はいません。中にはその人のものではないものもあります。",
+ "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "ライセンスをまったく示していないものも表示します。それぞれ「権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。",
+ "How to ask the Internet Archive to remove this": "Internet Archive に削除を依頼する方法",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "検索欄にマグネットリンクかトレントファイルのアドレスを貼り付けると、そのトレントのページができます。作者が自分のソフトウェア用に公開しているトレントを除き、Bilby はトレントを一切掲載しません。検索で見つかるものは、ここであなたが追加または有効にしたものから来ます。",
+ "Rights not stated": "権利の記載なし",
+ "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "権利の記載なし。共有してよいとは誰も言っていません。保管しているのは Internet Archive で、Bilby ではありません。",
+ "Search the Internet Archive": "Internet Archive を検索",
+ "Show what names no licence": "ライセンスの記載がないものを表示",
+ "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "アップロードした人は共有できるとしています：{}。誰も確認していません。保管しているのは Internet Archive で、Bilby ではありません。",
+ "Uploader says: {}": "アップロード者の記載：{}",
+ "Yours? Ask the Internet Archive to remove it": "あなたのものですか？Internet Archive に削除を依頼"
 }

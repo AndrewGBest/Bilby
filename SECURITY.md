@@ -44,6 +44,14 @@ Things that are not Bilby's to fix:
 - A problem that needs someone who already controls the device or the person's
   account on it.
 
+## If something of yours shows up in Bilby
+
+Bilby hosts no apps, files or torrents. What it shows comes from the stores,
+repositories and sites named on each page, and it is removed by asking them: each
+page says where it comes from and links there. For anything from the Internet
+Archive, which Bilby searches only where the person switched that on, the page has
+a button to the Archive's own instructions for having an item removed.
+
 ## How Bilby is built to be safe
 
 The [design notes](docs/DESIGN.md#11-safety) describe the rules the code follows:

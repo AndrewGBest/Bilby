@@ -1543,7 +1543,6 @@
  "A torrent, {} in all.": "एक टॉरेंट, कुल {}।",
  "Add this plugin": "यह प्लगइन जोड़ें",
  "Couldn't add that plugin: {}": "वह प्लगइन जोड़ा नहीं जा सका: {}",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "जहाँ आप खोजते हैं वहाँ मैग्नेट लिंक या टॉरेंट फ़ाइल का पता चिपकाएँ, और उस टॉरेंट का अपना पेज बन जाता है। Bilby कोई टॉरेंट सूचीबद्ध नहीं करता और ऐसी किसी साइट को नहीं जानता जो करती हो।",
  "Plugins need Python, which is not installed on this device.": "प्लगइन को Python चाहिए, जो इस डिवाइस पर इंस्टॉल नहीं है।",
  "Remove the plugin {}": "प्लगइन {} हटाएँ",
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "टॉरेंट खोजने के लिए qBittorrent के लिए बने खोज प्लगइन जोड़ें: हर एक किसी और का लिखा, एक साइट के लिए छोटा प्रोग्राम है। खोजते समय प्लगइन इसी डिवाइस पर चलता है। केवल वही जोड़ें जिन पर आपको भरोसा हो।",
@@ -1646,5 +1645,16 @@
  "Bilby cannot update it. A newer version is another download.": "Bilby इसे अपडेट नहीं कर सकता। नया संस्करण एक और डाउनलोड है।",
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby इसे सिर्फ़ डाउनलोड करता है। इसकी कोई चीज़ खोली या इंस्टॉल नहीं की जाती।",
  "Operating systems": "ऑपरेटिंग सिस्टम",
- "The torrent comes from {}, and every piece is checked against it as it arrives.": "टॉरेंट {} से आता है, और हर टुकड़ा आते ही उससे जाँचा जाता है।"
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "टॉरेंट {} से आता है, और हर टुकड़ा आते ही उससे जाँचा जाता है।",
+ "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.": "वह सॉफ़्टवेयर भी खोजें जो Internet Archive टॉरेंट से देता है, जहाँ अपलोड करने वाले ने साझा करने का लाइसेंस बताया हो। Bilby बताता है कि कौन सा, पर अपलोड करने वाले की बात कोई नहीं जाँचता: उसमें से कुछ उसका अपना नहीं है।",
+ "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "वह भी दिखाएँ जिस पर कोई लाइसेंस नहीं बताया गया। हर एक पर \"अधिकार नहीं बताए गए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।",
+ "How to ask the Internet Archive to remove this": "Internet Archive से इसे हटाने को कैसे कहें",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "जहाँ आप खोजते हैं वहाँ मैग्नेट लिंक या टॉरेंट फ़ाइल का पता चिपकाएँ, और टॉरेंट का अपना पेज बन जाएगा। निर्माताओं द्वारा अपने सॉफ़्टवेयर के लिए प्रकाशित टॉरेंट को छोड़कर Bilby कोई टॉरेंट सूचीबद्ध नहीं करता: खोज में जो मिलता है वह यहाँ आपके जोड़े या चालू किए स्रोतों से आता है।",
+ "Rights not stated": "अधिकार नहीं बताए गए",
+ "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "अधिकार नहीं बताए गए। किसी ने नहीं कहा कि इसे साझा किया जा सकता है। इसे Internet Archive रखता है, Bilby नहीं।",
+ "Search the Internet Archive": "Internet Archive में खोजें",
+ "Show what names no licence": "बिना लाइसेंस वाली चीज़ें दिखाएँ",
+ "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "अपलोड करने वाले के अनुसार इसे साझा किया जा सकता है: {}। किसी ने इसे जाँचा नहीं है। इसे Internet Archive रखता है, Bilby नहीं।",
+ "Uploader says: {}": "अपलोड करने वाले के अनुसार: {}",
+ "Yours? Ask the Internet Archive to remove it": "आपका है? Internet Archive से हटाने को कहें"
 }

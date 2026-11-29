@@ -177,12 +177,20 @@ msgid "All"
 msgstr "すべて"
 
 msgctxt "SettingsBody"
+msgid "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share."
+msgstr "Internet Archive がトレントで提供しているソフトウェアのうち、アップロードした人が共有のためのライセンスを示しているものも検索します。Bilby はどのライセンスかを表示しますが、アップロードした人の言うことを確認する人はいません。中にはその人のものではないものもあります。"
+
+msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "このデバイスで動作しないアプリも表示する"
 
 msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "このデバイスで動作しないアプリも表示する"
+
+msgctxt "SettingsBody"
+msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "ライセンスをまったく示していないものも表示します。それぞれ「権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。"
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -901,6 +909,10 @@ msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "{} はどのくらい安全ですか？"
 
+msgctxt "DetailsBody"
+msgid "How to ask the Internet Archive to remove this"
+msgstr "Internet Archive に削除を依頼する方法"
+
 msgctxt "SettingsBody"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
 msgstr "Prowlarr または Jackett を使っている場合、検索でそれにも問い合わせることができ、そこに設定したすべてのトレントサイトが対象になります。そのアドレスと、その設定にある API キーを入力してください。どのサイトを検索するかはそちらで決まり、Bilby が追加することはありません。キーはこのデバイスの Bilby の設定ファイルに保存されます。"
@@ -1399,8 +1411,8 @@ msgid "Password to sign in to qBittorrent with"
 msgstr "qBittorrent にサインインするパスワード"
 
 msgctxt "SettingsBody"
-msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
-msgstr "検索欄にマグネットリンクかトレントファイルのアドレスを貼り付けると、そのトレントの専用ページが表示されます。Bilby はトレントを一覧にせず、一覧にしているサイトも知りません。"
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here."
+msgstr "検索欄にマグネットリンクかトレントファイルのアドレスを貼り付けると、そのトレントのページができます。作者が自分のソフトウェア用に公開しているトレントを除き、Bilby はトレントを一切掲載しません。検索で見つかるものは、ここであなたが追加または有効にしたものから来ます。"
 
 msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"
@@ -1802,6 +1814,10 @@ msgctxt "TvShell"
 msgid "Search for apps and games"
 msgstr "アプリやゲームを検索"
 
+msgctxt "SettingsBody"
+msgid "Search the Internet Archive"
+msgstr "Internet Archive を検索"
+
 msgctxt "MobileShell"
 msgid "Search, or paste a project link"
 msgstr "検索、またはプロジェクトのリンクを貼り付け"
@@ -1985,6 +2001,10 @@ msgstr "インストールログを表示"
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "アップデートを表示"
+
+msgctxt "SettingsBody"
+msgid "Show what names no licence"
+msgstr "ライセンスの記載がないものを表示"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"
@@ -2754,6 +2774,10 @@ msgstr "{} のレビュー"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "{} のレビュー"
+
+msgctxt "DetailsBody"
+msgid "Yours? Ask the Internet Archive to remove it"
+msgstr "あなたのものですか？Internet Archive に削除を依頼"
 
 msgctxt "TvShell"
 msgid "an older one"

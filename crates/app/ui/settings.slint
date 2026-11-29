@@ -389,7 +389,7 @@ export component SettingsBody inherits Rectangle {
             if Store.settings-section == 1 : SettingsCard {
                 title: @tr("Torrents");
                 Text {
-                    text: @tr("Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.");
+                    text: @tr("Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.");
                     color: Theme.text-dim;
                     font-size: 13px;
                     wrap: word-wrap;
@@ -591,6 +591,46 @@ export component SettingsBody inherits Rectangle {
                         clicked => {
                             Store.add-torrent-plugin(plugin-input.text);
                             plugin-input.text = "";
+                        }
+                    }
+                }
+                // The Internet Archive, for whoever wants it searched.
+                Text { text: "Internet Archive"; color: Theme.text; font-size: 14px; font-weight: 600; }
+                HorizontalLayout {
+                    spacing: 12px;
+                    Text {
+                        horizontal-stretch: 1;
+                        text: @tr("Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.");
+                        color: Theme.text-dim;
+                        font-size: 13px;
+                        wrap: word-wrap;
+                        vertical-alignment: center;
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Toggle {
+                            label: @tr("Search the Internet Archive");
+                            checked: Store.archive-search;
+                            toggled(on) => { Store.set-archive-search(on, Store.archive-unstated); }
+                        }
+                    }
+                }
+                if Store.archive-search : HorizontalLayout {
+                    spacing: 12px;
+                    Text {
+                        horizontal-stretch: 1;
+                        text: @tr("Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.");
+                        color: Theme.text-dim;
+                        font-size: 13px;
+                        wrap: word-wrap;
+                        vertical-alignment: center;
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Toggle {
+                            label: @tr("Show what names no licence");
+                            checked: Store.archive-unstated;
+                            toggled(on) => { Store.set-archive-search(true, on); }
                         }
                     }
                 }

@@ -25,6 +25,11 @@ fn summary_of(torrent: &Torrent) -> AppSummary {
     // Found by a search: the site it was found on, and how many people have all of it.
     app.author = torrent.site.clone();
     app.popularity = torrent.seeds;
+    // The Archive's: what is and is not known of its rights is said first.
+    let note = rights_note(torrent);
+    if !note.is_empty() {
+        app.warning = Some(note);
+    }
     app.homepage = torrent.page.clone();
     app
 }
@@ -57,6 +62,31 @@ pub fn found_as_apps(found: &[crate::torrent_search::Found], site: &str, limit: 
             app
         })
         .collect()
+}
+
+/// What the Internet Archive has, each marked with what its uploader says of its
+/// rights (see `archive`).
+pub fn archive_as_apps(found: &[(crate::torrent_search::Found, String)], limit: usize) -> Vec<AppSummary> {
+    let mut apps = Vec::new();
+    for (one, rights) in found.iter().take(limit.max(1)) {
+        let Some(mut torrent) = crate::torrent_search::torrent_of(one, crate::archive::SITE) else { continue };
+        torrent.rights = rights.clone();
+        let mut app = summary_of(&torrent);
+        app.install_label = Some(Format::Torrent.label().to_string());
+        crate::torrent::remember(torrent);
+        apps.push(app);
+    }
+    apps
+}
+
+/// What is said of a torrent's rights, on its page: empty for one that is not from
+/// the Internet Archive.
+pub fn rights_note(torrent: &Torrent) -> String {
+    match torrent.rights.as_str() {
+        "" => String::new(),
+        crate::archive::UNSTATED => "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.".to_string(),
+        licence => format!("The uploader says it may be shared: {licence}. Nobody has checked that. It is held by the Internet Archive, not by Bilby."),
+    }
 }
 
 /// The same for what was found on several sites at once (by the person's

@@ -1543,7 +1543,6 @@
  "A torrent, {} in all.": "Ein Torrent, insgesamt {}.",
  "Add this plugin": "Dieses Plugin hinzufügen",
  "Couldn't add that plugin: {}": "Dieses Plugin konnte nicht hinzugefügt werden: {}",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "Füge dort, wo du suchst, einen Magnet-Link oder die Adresse einer Torrent-Datei ein, und der Torrent bekommt eine eigene Seite. Bilby listet keine Torrents und kennt keine Seite, die das tut.",
  "Plugins need Python, which is not installed on this device.": "Plugins brauchen Python, das auf diesem Gerät nicht installiert ist.",
  "Remove the plugin {}": "Plugin {} entfernen",
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Um nach Torrents zu suchen, füge Such-Plugins hinzu, die für qBittorrent gemacht sind: Jedes ist ein kleines Programm für eine Seite, geschrieben von jemand anderem. Ein Plugin läuft auf diesem Gerät, wenn du suchst. Füge nur solche hinzu, denen du vertraust.",
@@ -1646,5 +1645,16 @@
  "Bilby cannot update it. A newer version is another download.": "Bilby kann es nicht aktualisieren. Eine neuere Version ist ein weiterer Download.",
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby lädt es nur herunter. Nichts davon wird geöffnet oder installiert.",
  "Operating systems": "Betriebssysteme",
- "The torrent comes from {}, and every piece is checked against it as it arrives.": "Der Torrent kommt von {}, und jedes Stück wird beim Eintreffen dagegen geprüft."
+ "The torrent comes from {}, and every piece is checked against it as it arrives.": "Der Torrent kommt von {}, und jedes Stück wird beim Eintreffen dagegen geprüft.",
+ "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share.": "Auch die Software durchsuchen, die das Internet Archive per Torrent anbietet, sofern der Hochladende eine Lizenz zum Teilen nennt. Bilby sagt, welche, aber niemand prüft, was ein Hochladender angibt: Manches davon gehört ihm nicht.",
+ "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "Auch zeigen, was gar keine Lizenz nennt. Jedes ist mit „Rechte nicht angegeben“ gekennzeichnet: Vieles davon ist jemandes Eigentum, das das Archive wie eine Bibliothek aufbewahrt.",
+ "How to ask the Internet Archive to remove this": "Wie man das Internet Archive bittet, dies zu entfernen",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "Füge einen Magnet-Link oder die Adresse einer Torrent-Datei dort ein, wo du suchst, und der Torrent bekommt eine eigene Seite. Außer den Torrents, die Hersteller für ihre eigene Software veröffentlichen, führt Bilby keine auf: Was eine Suche findet, kommt von dem, was du hier hinzufügst oder einschaltest.",
+ "Rights not stated": "Rechte nicht angegeben",
+ "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "Rechte nicht angegeben. Niemand hat gesagt, dass dies geteilt werden darf. Es liegt beim Internet Archive, nicht bei Bilby.",
+ "Search the Internet Archive": "Das Internet Archive durchsuchen",
+ "Show what names no licence": "Zeigen, was keine Lizenz nennt",
+ "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "Der Hochladende sagt, es darf geteilt werden: {}. Das hat niemand geprüft. Es liegt beim Internet Archive, nicht bei Bilby.",
+ "Uploader says: {}": "Laut Hochladendem: {}",
+ "Yours? Ask the Internet Archive to remove it": "Deins? Bitte das Internet Archive, es zu entfernen"
 }

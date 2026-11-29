@@ -19,6 +19,15 @@ any release may change how something works.
   downloads and no longer once it is here, unless you switch on "Keep sharing" in
   Settings. Settings also lets you hand torrents to the torrent app on your device
   instead. Not on Android yet, where they go to the device's torrent app.
+- **The Internet Archive can be searched, if you switch it on.** Settings, under
+  Stores, has a switch for the software the Archive offers by torrent where its
+  uploader names a licence, and a second for what names none. Each result says
+  "Uploader says: CC BY-SA 4.0" or "Rights not stated", its page says that nobody
+  has checked that, and a button leads to the Archive's own page for having
+  something removed. It is off until you switch it on: what uploaders say is not
+  always true.
+- A game in a shop, and a torrent, are no longer said to be "no longer maintained"
+  because they are old.
 - **A search can ask your Prowlarr or Jackett.** Settings, under Stores, takes its
   address and API key; a search then also shows what the torrent sites you set up
   there have, each under its site's name. Which sites those are is decided in that

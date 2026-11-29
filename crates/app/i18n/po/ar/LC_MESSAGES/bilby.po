@@ -177,12 +177,20 @@ msgid "All"
 msgstr "الكل"
 
 msgctxt "SettingsBody"
+msgid "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share."
+msgstr "ابحث أيضًا في البرامج التي يقدمها Internet Archive عبر التورنت، حيث يذكر من رفعها ترخيصًا لمشاركتها. يذكر Bilby أي ترخيص، لكن لا أحد يتحقق مما يقوله الرافع: بعضها ليس ملكه."
+
+msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "إظهار التطبيقات التي لا تعمل على هذا الجهاز أيضًا"
 
 msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "إظهار التطبيقات التي لا تعمل على هذا الجهاز أيضًا"
+
+msgctxt "SettingsBody"
+msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "اعرض أيضًا ما لا يذكر أي ترخيص. كل عنصر يُعلَّم بعبارة «الحقوق غير مذكورة»: كثير منه ملك لآخرين، يحتفظ به Archive كما تحتفظ المكتبة بالأشياء."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -906,6 +914,10 @@ msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "ما مدى أمان {}؟"
 
+msgctxt "DetailsBody"
+msgid "How to ask the Internet Archive to remove this"
+msgstr "كيف تطلب من Internet Archive إزالة هذا"
+
 msgctxt "SettingsBody"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
 msgstr "إذا كنت تشغّل Prowlarr أو Jackett، يمكن للبحث أن يسأله أيضًا، ومعه كل مواقع التورنت التي أعددتها فيه. أدخل عنوانه ومفتاح API من إعداداته. المواقع التي يُبحث فيها تُحدَّد هناك: لا يضيف Bilby أي موقع. يُحفظ المفتاح في ملف إعدادات Bilby على هذا الجهاز."
@@ -1409,8 +1421,8 @@ msgid "Password to sign in to qBittorrent with"
 msgstr "كلمة مرور تسجيل الدخول إلى qBittorrent"
 
 msgctxt "SettingsBody"
-msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
-msgstr "الصق رابط مغناطيس أو عنوان ملف تورنت حيث تبحث، فيحصل التورنت على صفحة خاصة به. لا يسرد Bilby أي تورنت ولا يعرف أي موقع يفعل ذلك."
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here."
+msgstr "الصق رابط مغناطيس أو عنوان ملف تورنت حيث تبحث، وسيحصل التورنت على صفحته الخاصة. عدا ملفات التورنت التي ينشرها المطورون لبرامجهم، لا يسرد Bilby أيًّا منها: ما يجده البحث يأتي مما تضيفه أو تفعّله هنا."
 
 msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"
@@ -1812,6 +1824,10 @@ msgctxt "TvShell"
 msgid "Search for apps and games"
 msgstr "ابحث عن تطبيقات وألعاب"
 
+msgctxt "SettingsBody"
+msgid "Search the Internet Archive"
+msgstr "البحث في Internet Archive"
+
 msgctxt "MobileShell"
 msgid "Search, or paste a project link"
 msgstr "ابحث، أو الصق رابط مشروع"
@@ -1995,6 +2011,10 @@ msgstr "إظهار سجل التثبيت"
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "عرض التحديثات"
+
+msgctxt "SettingsBody"
+msgid "Show what names no licence"
+msgstr "إظهار ما لا يذكر ترخيصًا"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"
@@ -2769,6 +2789,10 @@ msgstr "مراجعتك لـ {}"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "مراجعتك لـ {}"
+
+msgctxt "DetailsBody"
+msgid "Yours? Ask the Internet Archive to remove it"
+msgstr "هل هو ملكك؟ اطلب من Internet Archive إزالته"
 
 msgctxt "TvShell"
 msgid "an older one"

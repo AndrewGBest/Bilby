@@ -315,6 +315,14 @@ export global Store {
     in property <bool> indexers-connected;
     in property <string> indexers-status;
     callback connect-indexers(string, string);
+    // A search also asks the Internet Archive (for what names a licence), and for
+    // what names none.
+    in property <bool> archive-search;
+    in property <bool> archive-unstated;
+    callback set-archive-search(bool, bool);
+    // On the page of something the Internet Archive holds: where the Archive says
+    // how to have it removed ("" for anything else).
+    in property <string> removal-link;
     // Bilby's own client keeps sharing a torrent once all of it is here.
     in property <bool> torrent-share;
     callback set-torrent-share(bool);

@@ -177,12 +177,20 @@ msgid "All"
 msgstr "Alle"
 
 msgctxt "SettingsBody"
+msgid "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share."
+msgstr "Auch die Software durchsuchen, die das Internet Archive per Torrent anbietet, sofern der Hochladende eine Lizenz zum Teilen nennt. Bilby sagt, welche, aber niemand prüft, was ein Hochladender angibt: Manches davon gehört ihm nicht."
+
+msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "Auch Apps anzeigen, die auf diesem Gerät nicht laufen"
 
 msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "Auch Apps anzeigen, die auf diesem Gerät nicht laufen"
+
+msgctxt "SettingsBody"
+msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "Auch zeigen, was gar keine Lizenz nennt. Jedes ist mit „Rechte nicht angegeben“ gekennzeichnet: Vieles davon ist jemandes Eigentum, das das Archive wie eine Bibliothek aufbewahrt."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -902,6 +910,10 @@ msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "Wie sicher ist {}?"
 
+msgctxt "DetailsBody"
+msgid "How to ask the Internet Archive to remove this"
+msgstr "Wie man das Internet Archive bittet, dies zu entfernen"
+
 msgctxt "SettingsBody"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
 msgstr "Wenn du Prowlarr oder Jackett betreibst, kann eine Suche auch dort nachfragen, und damit bei jeder Torrent-Seite, die du dort eingerichtet hast. Gib die Adresse und den API-Schlüssel aus dessen eigenen Einstellungen an. Welche Seiten durchsucht werden, wird dort festgelegt: Bilby fügt keine hinzu. Der Schlüssel liegt in Bilbys Einstellungsdatei auf diesem Gerät."
@@ -1401,8 +1413,8 @@ msgid "Password to sign in to qBittorrent with"
 msgstr "Passwort für die Anmeldung bei qBittorrent"
 
 msgctxt "SettingsBody"
-msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
-msgstr "Füge dort, wo du suchst, einen Magnet-Link oder die Adresse einer Torrent-Datei ein, und der Torrent bekommt eine eigene Seite. Bilby listet keine Torrents und kennt keine Seite, die das tut."
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here."
+msgstr "Füge einen Magnet-Link oder die Adresse einer Torrent-Datei dort ein, wo du suchst, und der Torrent bekommt eine eigene Seite. Außer den Torrents, die Hersteller für ihre eigene Software veröffentlichen, führt Bilby keine auf: Was eine Suche findet, kommt von dem, was du hier hinzufügst oder einschaltest."
 
 msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"
@@ -1804,6 +1816,10 @@ msgctxt "TvShell"
 msgid "Search for apps and games"
 msgstr "Apps und Spiele suchen"
 
+msgctxt "SettingsBody"
+msgid "Search the Internet Archive"
+msgstr "Das Internet Archive durchsuchen"
+
 msgctxt "MobileShell"
 msgid "Search, or paste a project link"
 msgstr "Suchen oder Projektlink einfügen"
@@ -1987,6 +2003,10 @@ msgstr "Installationsprotokoll anzeigen"
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "Updates anzeigen"
+
+msgctxt "SettingsBody"
+msgid "Show what names no licence"
+msgstr "Zeigen, was keine Lizenz nennt"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"
@@ -2757,6 +2777,10 @@ msgstr "Deine Rezension zu {}"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "Deine Rezension zu {}"
+
+msgctxt "DetailsBody"
+msgid "Yours? Ask the Internet Archive to remove it"
+msgstr "Deins? Bitte das Internet Archive, es zu entfernen"
 
 msgctxt "TvShell"
 msgid "an older one"

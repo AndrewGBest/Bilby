@@ -167,6 +167,9 @@ Each release lists a `SHA256SUMS` file to check a download against, and
   is a small program for one site, written by somebody else and chosen by you. What
   they find shows in a search beside everything else. They need Python, and on Linux
   they are run shut in, with the network and none of your files.
+- The Internet Archive's software can be searched too, once you switch that on. Each
+  result says which licence its uploader names, or that none is named. Nobody checks
+  what an uploader says, so Bilby does not call any of it free to share.
 - If you run Prowlarr or Jackett, give Settings its address and API key and a search
   also asks it, with every site you set up there.
 - Another client can take them instead: the torrent app on the device, or your own

@@ -371,6 +371,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_open_system_log, |app, ui| { app.open_system_log(ui) });
     on!(on_open_system_logs, |app, ui| { app.open_system_logs(ui) });
     on!(on_connect_indexers, |app, ui, address, key| { app.connect_indexers(ui, &address, &key) });
+    on!(on_set_archive_search, |app, ui, on, unstated| { app.set_archive_search(ui, on, unstated) });
     on!(on_set_torrent_share, |app, ui, share| { app.set_torrent_share(ui, share) });
     on!(on_show_torrent_files, |app, ui| { app.show_torrent_files(ui) });
     on!(on_show_download_files, |app, ui, place| { app.show_download_files(ui, &place) });

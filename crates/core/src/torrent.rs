@@ -35,6 +35,9 @@ pub struct Torrent {
     /// since 1970), where a search said.
     pub leech: Option<u64>,
     pub published: Option<i64>,
+    /// For one from the Internet Archive: the licence its uploader names, or
+    /// `archive::UNSTATED` where none is named. Empty for any other torrent.
+    pub rights: String,
     /// The name of the site a search found it on, and its page there.
     pub site: String,
     pub page: String,
@@ -283,6 +286,9 @@ pub fn remember(torrent: Torrent) {
             old.published = torrent.published.or(old.published);
             if old.site.is_empty() {
                 old.site = torrent.site;
+            }
+            if old.rights.is_empty() {
+                old.rights = torrent.rights;
             }
             if old.page.is_empty() {
                 old.page = torrent.page;

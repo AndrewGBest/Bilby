@@ -177,12 +177,20 @@ msgid "All"
 msgstr "Все"
 
 msgctxt "SettingsBody"
+msgid "Also search the software the Internet Archive offers by torrent, where its uploader names a licence to share it under. Bilby says which licence, but nobody checks what an uploader says: some of it is not theirs to share."
+msgstr "Искать также программы, которые Internet Archive раздаёт через торренты, если загрузивший указал лицензию на распространение. Bilby говорит, какую, но слова загрузившего никто не проверяет: часть этого ему не принадлежит."
+
+msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "Показывать и приложения, которые не работают на этом устройстве"
 
 msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "Показывать и приложения, которые не работают на этом устройстве"
+
+msgctxt "SettingsBody"
+msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "Показывать и то, для чего лицензия не указана вовсе. Каждый такой результат помечен «Права не указаны»: многое из этого — чья-то собственность, которую Archive хранит, как библиотека."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -903,6 +911,10 @@ msgctxt "SourceRow"
 msgid "How safe is {}?"
 msgstr "Насколько безопасен {}?"
 
+msgctxt "DetailsBody"
+msgid "How to ask the Internet Archive to remove this"
+msgstr "Как попросить Internet Archive удалить это"
+
 msgctxt "SettingsBody"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
 msgstr "Если у вас работает Prowlarr или Jackett, поиск может спрашивать и его, а с ним все торрент-сайты, которые вы там настроили. Укажите его адрес и ключ API из его собственных настроек. Какие сайты просматриваются, решается там: Bilby не добавляет ни одного. Ключ хранится в файле настроек Bilby на этом устройстве."
@@ -1403,8 +1415,8 @@ msgid "Password to sign in to qBittorrent with"
 msgstr "Пароль для входа в qBittorrent"
 
 msgctxt "SettingsBody"
-msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
-msgstr "Вставьте магнет-ссылку или адрес торрент-файла в строку поиска, и у торрента появится своя страница. Bilby не ведёт списков торрентов и не знает сайтов, которые их ведут."
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here."
+msgstr "Вставьте магнет-ссылку или адрес торрент-файла в поиск, и у торрента появится своя страница. Кроме торрентов, которые авторы публикуют для своих программ, Bilby не содержит никаких: то, что находит поиск, берётся из того, что вы добавили или включили здесь."
 
 msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"
@@ -1806,6 +1818,10 @@ msgctxt "TvShell"
 msgid "Search for apps and games"
 msgstr "Поиск приложений и игр"
 
+msgctxt "SettingsBody"
+msgid "Search the Internet Archive"
+msgstr "Искать в Internet Archive"
+
 msgctxt "MobileShell"
 msgid "Search, or paste a project link"
 msgstr "Поиск или ссылка на проект"
@@ -1989,6 +2005,10 @@ msgstr "Показать журнал установки"
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "Показать обновления"
+
+msgctxt "SettingsBody"
+msgid "Show what names no licence"
+msgstr "Показывать то, для чего лицензия не указана"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"
@@ -2760,6 +2780,10 @@ msgstr "Ваш отзыв: {}"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "Ваш отзыв: {}"
+
+msgctxt "DetailsBody"
+msgid "Yours? Ask the Internet Archive to remove it"
+msgstr "Это ваше? Попросите Internet Archive удалить"
 
 msgctxt "TvShell"
 msgid "an older one"
