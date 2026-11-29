@@ -309,6 +309,13 @@ pub struct App {
     /// The person has just said yes to installing a program a torrent brought:
     /// good for that one install.
     program_confirmed: std::sync::atomic::AtomicBool,
+    /// For the app on the page: what is true of its publisher and build now, and
+    /// what of that is different from when the person last installed it (see
+    /// `bilby_core::guard`). By the app's id.
+    guard: Mutex<Option<(String, bilby_core::guard::Seen, Vec<String>)>>,
+    /// The person has just said to go on although the app changed hands: good
+    /// for that one install.
+    change_accepted: std::sync::atomic::AtomicBool,
     /// The list of downloads is being looked at again in a moment.
     watching_downloads: std::sync::atomic::AtomicBool,
     /// Bilby's own torrent client, where it has one (not on Android).

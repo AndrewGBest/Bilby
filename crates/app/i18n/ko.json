@@ -1742,5 +1742,16 @@
  "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "플레이어들에 따르면 Linux에서 잘 실행됩니다. Windows용으로 만들어졌으며 Steam이 Proton으로 실행합니다.",
  "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "플레이어들에 따르면 Linux에서 작은 문제가 있지만 실행됩니다. Windows용으로 만들어졌으며 Steam이 Proton으로 실행합니다.",
  "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "플레이어들에 따르면 Linux에서 잘 실행되지 않습니다. Windows용으로 만들어졌으며 Steam이 Proton으로 실행합니다.",
- "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "플레이어들에 따르면 Linux에서 실행되지 않습니다. Windows용으로 만들어졌으며 Steam의 Proton으로도 실행되지 않습니다."
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "플레이어들에 따르면 Linux에서 실행되지 않습니다. Windows용으로 만들어졌으며 Steam의 Proton으로도 실행되지 않습니다.",
+ "Changed since you installed it.": "설치한 뒤로 달라졌습니다.",
+ "Go on only if you trust the change.": "이 변경을 신뢰할 때만 계속하세요.",
+ "Install anyway": "그래도 설치",
+ "Its build now downloads from somewhere it did not before: {}.": "빌드가 이제 전에는 없던 곳에서 내려받습니다: {}.",
+ "Its build now runs a script of its own while it installs, which it did not before.": "빌드가 이제 설치 중에 자체 스크립트를 실행합니다. 전에는 그러지 않았습니다.",
+ "Its package has a new maintainer, {}. It had none when you installed it.": "패키지에 새 관리자 {}이(가) 생겼습니다. 설치할 때는 관리자가 없었습니다.",
+ "Its package has a new maintainer, {}. It was {} when you installed it.": "패키지에 새 관리자 {}이(가) 생겼습니다. 설치할 때는 {}이었습니다.",
+ "Its package has no maintainer now. It was {} when you installed it.": "패키지에 이제 관리자가 없습니다. 설치할 때는 {}이었습니다.",
+ "Its publisher is now listed as {}. It was {} when you installed it.": "게시자가 이제 {}(으)로 표시됩니다. 설치할 때는 {}이었습니다.",
+ "This has changed since you installed it": "설치한 뒤로 달라졌습니다",
+ "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{}은(는) 자동으로 업데이트되지 않았습니다. 설치한 뒤로 달라졌습니다. 페이지를 열어 결정하세요."
 }

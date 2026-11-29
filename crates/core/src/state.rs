@@ -153,6 +153,10 @@ pub struct InstalledApp {
     /// install: where it is kept, and where its updates are written over it.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub found_at: String,
+    /// Who published it and what its build did when it was installed, so that a
+    /// change of hands is noticed before the next install (see `guard`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub seen: Option<crate::guard::Seen>,
 }
 
 /// An app marked to come back to. Enough is kept to show it without the network.
@@ -387,6 +391,7 @@ impl InstalledApp {
             installed_at: now,
             skipped_version: String::new(),
             found_at: String::new(),
+            seen: None,
         }
     }
 }
@@ -448,6 +453,7 @@ mod tests {
             installed_at: 1,
             skipped_version: String::new(),
             found_at: String::new(),
+            seen: None,
         }
     }
 

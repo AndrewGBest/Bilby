@@ -1756,5 +1756,16 @@
  "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "Fonctionne bien sous Linux, d’après les joueurs. Il est conçu pour Windows et Steam le lance avec Proton.",
  "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "Fonctionne sous Linux avec de petits problèmes, d’après les joueurs. Il est conçu pour Windows et Steam le lance avec Proton.",
  "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "Fonctionne mal sous Linux, d’après les joueurs. Il est conçu pour Windows et Steam le lance avec Proton.",
- "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "Ne fonctionne pas sous Linux, d’après les joueurs. Il est conçu pour Windows et le Proton de Steam n’y parvient pas."
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "Ne fonctionne pas sous Linux, d’après les joueurs. Il est conçu pour Windows et le Proton de Steam n’y parvient pas.",
+ "Changed since you installed it.": "A changé depuis que vous l’avez installée.",
+ "Go on only if you trust the change.": "Ne continuez que si vous faites confiance à ce changement.",
+ "Install anyway": "Installer quand même",
+ "Its build now downloads from somewhere it did not before: {}.": "Sa compilation télécharge désormais depuis un endroit nouveau : {}.",
+ "Its build now runs a script of its own while it installs, which it did not before.": "Sa compilation exécute désormais son propre script à l’installation, ce qu’elle ne faisait pas avant.",
+ "Its package has a new maintainer, {}. It had none when you installed it.": "Son paquet a un nouveau mainteneur, {}. Il n’en avait aucun quand vous l’avez installé.",
+ "Its package has a new maintainer, {}. It was {} when you installed it.": "Son paquet a un nouveau mainteneur, {}. C’était {} quand vous l’avez installé.",
+ "Its package has no maintainer now. It was {} when you installed it.": "Son paquet n’a plus de mainteneur. C’était {} quand vous l’avez installé.",
+ "Its publisher is now listed as {}. It was {} when you installed it.": "Son éditeur est désormais indiqué comme {}. C’était {} quand vous l’avez installée.",
+ "This has changed since you installed it": "Ceci a changé depuis votre installation",
+ "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} n’a pas été mise à jour automatiquement : elle a changé depuis votre installation. Ouvrez sa page pour décider."
 }

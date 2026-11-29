@@ -1742,5 +1742,16 @@
  "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "玩家表示在 Linux 上运行良好。它是为 Windows 制作的，Steam 通过 Proton 运行它。",
  "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "玩家表示在 Linux 上运行时有小问题。它是为 Windows 制作的，Steam 通过 Proton 运行它。",
  "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "玩家表示在 Linux 上运行不佳。它是为 Windows 制作的，Steam 通过 Proton 运行它。",
- "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "玩家表示无法在 Linux 上运行。它是为 Windows 制作的，Steam 的 Proton 无法运行它。"
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "玩家表示无法在 Linux 上运行。它是为 Windows 制作的，Steam 的 Proton 无法运行它。",
+ "Changed since you installed it.": "自您安装以来已发生变化。",
+ "Go on only if you trust the change.": "仅在您信任此变化时继续。",
+ "Install anyway": "仍然安装",
+ "Its build now downloads from somewhere it did not before: {}.": "它的构建现在会从以前没有的地方下载：{}。",
+ "Its build now runs a script of its own while it installs, which it did not before.": "它的构建现在会在安装时运行自己的脚本，以前没有。",
+ "Its package has a new maintainer, {}. It had none when you installed it.": "它的软件包有了新的维护者 {}。您安装时它无人维护。",
+ "Its package has a new maintainer, {}. It was {} when you installed it.": "它的软件包有了新的维护者 {}。您安装时的维护者是 {}。",
+ "Its package has no maintainer now. It was {} when you installed it.": "它的软件包现在无人维护。您安装时的维护者是 {}。",
+ "Its publisher is now listed as {}. It was {} when you installed it.": "它的发布者现在显示为 {}。您安装时是 {}。",
+ "This has changed since you installed it": "自您安装以来它已发生变化",
+ "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} 未自动更新：自您安装以来它已发生变化。请打开其页面再作决定。"
 }

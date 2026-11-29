@@ -1756,5 +1756,16 @@
  "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "खिलाड़ियों के अनुसार Linux पर अच्छी तरह चलता है। यह Windows के लिए बना है और Steam इसे Proton से चलाता है।",
  "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "खिलाड़ियों के अनुसार Linux पर छोटी-मोटी दिक्कतों के साथ चलता है। यह Windows के लिए बना है और Steam इसे Proton से चलाता है।",
  "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "खिलाड़ियों के अनुसार Linux पर ठीक से नहीं चलता। यह Windows के लिए बना है और Steam इसे Proton से चलाता है।",
- "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "खिलाड़ियों के अनुसार Linux पर नहीं चलता। यह Windows के लिए बना है और Steam का Proton इसे नहीं चला पाता।"
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "खिलाड़ियों के अनुसार Linux पर नहीं चलता। यह Windows के लिए बना है और Steam का Proton इसे नहीं चला पाता।",
+ "Changed since you installed it.": "आपके इंस्टॉल करने के बाद से यह बदल गया है।",
+ "Go on only if you trust the change.": "तभी आगे बढ़ें जब आपको इस बदलाव पर भरोसा हो।",
+ "Install anyway": "फिर भी इंस्टॉल करें",
+ "Its build now downloads from somewhere it did not before: {}.": "इसका बिल्ड अब ऐसी जगह से डाउनलोड करता है जहाँ से पहले नहीं करता था: {}।",
+ "Its build now runs a script of its own while it installs, which it did not before.": "इसका बिल्ड अब इंस्टॉल होते समय अपनी एक स्क्रिप्ट चलाता है, जो पहले नहीं चलाता था।",
+ "Its package has a new maintainer, {}. It had none when you installed it.": "इसके पैकेज का नया रखरखावकर्ता {} है। जब आपने इसे इंस्टॉल किया था तब कोई नहीं था।",
+ "Its package has a new maintainer, {}. It was {} when you installed it.": "इसके पैकेज का नया रखरखावकर्ता {} है। जब आपने इसे इंस्टॉल किया था तब {} था।",
+ "Its package has no maintainer now. It was {} when you installed it.": "इसके पैकेज का अब कोई रखरखावकर्ता नहीं है। जब आपने इसे इंस्टॉल किया था तब {} था।",
+ "Its publisher is now listed as {}. It was {} when you installed it.": "इसका प्रकाशक अब {} दिखाया जा रहा है। जब आपने इसे इंस्टॉल किया था तब {} था।",
+ "This has changed since you installed it": "आपके इंस्टॉल करने के बाद से यह बदल गया है",
+ "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} अपने आप अपडेट नहीं हुआ: आपके इंस्टॉल करने के बाद से यह बदल गया है। फ़ैसला करने के लिए इसका पेज खोलें।"
 }

@@ -153,6 +153,17 @@ impl Source for Aur {
         self.info(key).map(|pkg| pkg.keywords).unwrap_or_default()
     }
 
+    /// The package's build script as the AUR serves it, read for what it downloads
+    /// from and whether it runs a script on install.
+    /// [Run against aur.archlinux.org for a real package.]
+    fn build(&self, key: &str) -> Option<crate::guard::Build> {
+        let pkg = self.info(key).ok()?;
+        let base = pkg.package_base.clone().unwrap_or_else(|| pkg.name.clone());
+        let site = self.rpc.split("/rpc").next().unwrap_or(&self.rpc); // (not shown)
+        let script = self.http.get(&format!("{site}/cgit/aur.git/plain/PKGBUILD?h={}", url_encode(&base))).ok()?;
+        Some(crate::guard::of_pkgbuild(&script))
+    }
+
     /// Packages filed under the same keyword, most voted first.
     /// [Run against aur.archlinux.org: `by=keywords` answered for "editor".]
     fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {

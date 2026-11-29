@@ -215,6 +215,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         restart_to_ask: Mutex::default(),
         watching_downloads: std::sync::atomic::AtomicBool::new(false),
         program_confirmed: std::sync::atomic::AtomicBool::new(false),
+        guard: Mutex::new(None),
+        change_accepted: std::sync::atomic::AtomicBool::new(false),
         restart_when_idle: std::sync::atomic::AtomicBool::new(false),
         torrents: own_torrent_client(pretend, &torrent_folders, torrent_share),
         late_results: Mutex::default(),

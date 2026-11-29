@@ -201,14 +201,26 @@ impl App {
         // Taken now, so it applies to this opening only and never to a later visit.
         let auto_install = self.install_when_loaded.lock().unwrap().take();
         self.job(
-            move |app| app.catalog().details(&app_id).map_err(|e| e.to_string()),
+            move |app| {
+                let catalog = app.catalog();
+                let details = catalog.details(&app_id).map_err(|e| e.to_string())?;
+                // Who publishes it and what its build does, now: kept at an install,
+                // and set against what was kept at the last one.
+                let seen = catalog.seen_now(&details.summary);
+                Ok::<_, String>((details, seen))
+            },
             move |app, ui, result| {
                 if app.details_generation.load(Ordering::SeqCst) != generation {
                     return;
                 }
                 match result {
-                    Ok(details) => {
+                    Ok((details, seen)) => {
                         let id = details.summary.id.to_string();
+                        let before = app.state().installed(&id).and_then(|installed| installed.seen.clone());
+                        let changes = before
+                            .map(|before| bilby_core::guard::changes(details.summary.id.source, &before, &seen))
+                            .unwrap_or_default();
+                        *app.guard.lock().unwrap() = Some((id.clone(), seen, changes));
                         app.show_details(ui, details);
                         // A torrent the chosen client already has: how far it has got.
                         // (Its own page, or a project's that offers one Bilby is fetching.)
@@ -513,6 +525,18 @@ impl App {
             && install::find_longboard(&self.dirs).is_none()
         {
             warnings.push("Websites open in Longboard, a browser for TVs. It is not on this TV yet, so Bilby installs it along with this.".to_string());
+        }
+        // What is no longer as it was when the person installed it comes first.
+        let shown_id = details.summary.id.to_string();
+        if let Some((_, _, changes)) = self.guard.lock().unwrap().as_ref().filter(|(id, _, _)| *id == shown_id) {
+            if !changes.is_empty() {
+                // (Each sentence is put into the person's language by itself.)
+                let said: Vec<String> = std::iter::once("Changed since you installed it.")
+                    .chain(changes.iter().map(String::as_str))
+                    .map(crate::i18n::tr)
+                    .collect();
+                warnings.insert(0, said.join(" "));
+            }
         }
         let newest = details.versions.first().map(|r| r.version.as_str());
         let is_newest = release.map(|r| r.version.as_str()) == newest;

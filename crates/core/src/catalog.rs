@@ -734,6 +734,13 @@ impl Catalog {
         self.source(id.source).map(|s| s.safety(&id.key)).unwrap_or_default()
     }
 
+    /// What is true of the app now that is worth keeping an eye on between one
+    /// install and the next: who publishes it, and what its build does (see `guard`).
+    pub fn seen_now(&self, app: &AppSummary) -> crate::guard::Seen {
+        let build = self.source(app.id.source).ok().and_then(|source| source.build(&app.id.key));
+        crate::guard::now(app, build)
+    }
+
     /// The app as its own source describes it, without its releases: a quick way to
     /// ask whether a source has something by that name.
     pub fn source_summary(&self, id: &AppId) -> Result<AppSummary> {

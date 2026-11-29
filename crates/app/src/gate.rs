@@ -18,6 +18,9 @@ pub(crate) enum Guarded {
     /// published, and its short name. The question is whether to go on.
     FirstFrom(i32, String),
     Remove(String),
+    /// Not a guard: the app changed hands since it was installed, and the question
+    /// is whether to install it all the same.
+    Changed(i32),
     /// Not a guard: FUSE was added and the question is whether to restart now.
     Restart,
     /// Not a guard: a newer Bilby is in place and the question is whether to restart
@@ -138,6 +141,20 @@ impl App {
             }
             return;
         }
+        let changed = match &*self.pending.lock().unwrap() {
+            Some(Guarded::Changed(index)) => Some(*index),
+            _ => None,
+        };
+        if let Some(index) = changed {
+            *self.pending.lock().unwrap() = None;
+            self.close_gate(ui);
+            if yes {
+                // Asked again at the next install, if it is still not what was seen.
+                self.change_accepted.store(true, Ordering::SeqCst);
+                self.install(ui, index);
+            }
+            return;
+        }
         if matches!(*self.pending.lock().unwrap(), Some(Guarded::FinishUpdates)) {
             *self.pending.lock().unwrap() = None;
             self.close_gate(ui);
@@ -244,6 +261,7 @@ impl App {
             | Guarded::RestartBilby
             | Guarded::FinishUpdates
             | Guarded::UpdateSystem
+            | Guarded::Changed(..)
             | Guarded::FirstFrom(..) => {}
         }
     }

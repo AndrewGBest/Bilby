@@ -96,6 +96,24 @@ impl App {
         if !quiet && self.warns_before_first_install(ui, index) {
             return;
         }
+        // It changed hands since it was installed: never installed without a word.
+        // An update the store was making by itself is left for the person.
+        let changed = self.guard.lock().unwrap().as_ref().filter(|(id, _, _)| *id == here).map(|(_, _, c)| c.clone());
+        if let Some(changes) = changed.filter(|changes| !changes.is_empty()) {
+            let name = store.get_app().name.to_string();
+            if quiet {
+                self.toast(ui, &format!("{name} was not updated by itself: it has changed since you installed it. Open its page to decide."), true);
+                return;
+            }
+            if !self.change_accepted.swap(false, Ordering::SeqCst) {
+                let said: Vec<String> = changes.iter().map(|change| crate::i18n::tr(change)).collect();
+                let text = format!("{} {}", said.join(" "), crate::i18n::tr("Go on only if you trust the change."));
+                self.ask(ui, 1, "This has changed since you installed it", &text, Guarded::Changed(index));
+                store.set_gate_no(l("Not now"));
+                store.set_gate_yes(l("Install anyway"));
+                return;
+            }
+        }
         if !quiet && self.needs_pin_to_install() {
             let why = "A PIN is needed to install or remove apps on this device.";
             self.ask(ui, 2, "Enter the PIN", why, Guarded::Install(index));
@@ -480,6 +498,10 @@ impl App {
                                 }
                             }
                         }
+                        // Who published it and what its build did, as of this install: what
+                        // the next one is set against.
+                        let seen = app.guard.lock().unwrap().take().filter(|(known, _, _)| *known == id);
+                        entry.seen = seen.map(|(_, seen, _)| seen);
                         app.update_state(ui, |state| state.record_install(entry));
                         // Installing an older version on purpose leaves an update pending.
                         // Against the release the store would offer, not the first in

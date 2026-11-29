@@ -1770,5 +1770,16 @@
  "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "По словам игроков, хорошо работает в Linux. Игра сделана для Windows, и Steam запускает её через Proton.",
  "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "По словам игроков, работает в Linux с небольшими проблемами. Игра сделана для Windows, и Steam запускает её через Proton.",
  "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "По словам игроков, плохо работает в Linux. Игра сделана для Windows, и Steam запускает её через Proton.",
- "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "По словам игроков, не работает в Linux. Игра сделана для Windows, и Proton из Steam с ней не справляется."
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "По словам игроков, не работает в Linux. Игра сделана для Windows, и Proton из Steam с ней не справляется.",
+ "Changed since you installed it.": "Изменилось с момента установки.",
+ "Go on only if you trust the change.": "Продолжайте, только если доверяете этому изменению.",
+ "Install anyway": "Всё равно установить",
+ "Its build now downloads from somewhere it did not before: {}.": "Сборка теперь скачивает файлы оттуда, откуда раньше не скачивала: {}.",
+ "Its build now runs a script of its own while it installs, which it did not before.": "Сборка теперь запускает при установке собственный скрипт, чего раньше не было.",
+ "Its package has a new maintainer, {}. It had none when you installed it.": "У пакета новый сопровождающий, {}. Когда вы его устанавливали, сопровождающего не было.",
+ "Its package has a new maintainer, {}. It was {} when you installed it.": "У пакета новый сопровождающий, {}. Когда вы его устанавливали, это был {}.",
+ "Its package has no maintainer now. It was {} when you installed it.": "У пакета теперь нет сопровождающего. Когда вы его устанавливали, это был {}.",
+ "Its publisher is now listed as {}. It was {} when you installed it.": "Издателем теперь указан {}. Когда вы устанавливали приложение, это был {}.",
+ "This has changed since you installed it": "Это изменилось с момента установки",
+ "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} не обновлено автоматически: оно изменилось с момента установки. Откройте его страницу, чтобы решить."
 }

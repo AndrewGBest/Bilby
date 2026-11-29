@@ -605,3 +605,45 @@ fn another_source_of_an_app_says_what_would_be_different() {
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_source_notes(), "");
 }
+
+#[test]
+#[cfg(unix)]
+fn an_app_that_changed_hands_says_so_and_asks_before_it_is_installed_again() {
+    // In the library from an earlier install, when someone else published it.
+    let seed = r#"{"settings":{"welcomed":true},"library":[{"id":"flathub:io.quillpad.Quillpad","name":"Quillpad",
+        "version":"4.1.0","seen":{"publisher":"Somebody Else"}}]}"#;
+    let s = start_with("linux-x64-arch", Shell::Desktop, Some(seed));
+    fake_flatpak(&s);
+    s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
+    let change = "Its publisher is now listed as Quillpad contributors. It was Somebody Else when you installed it.";
+    assert_eq!(s.store().get_warning(), format!("Changed since you installed it. {change}"));
+    // The update waits for a word from the person.
+    s.store().invoke_install(0);
+    assert_eq!((s.store().get_gate(), s.store().get_gate_yes().as_str()), (1, "Install anyway"));
+    assert!(s.store().get_gate_text().starts_with(change), "{}", s.store().get_gate_text());
+    s.store().invoke_gate_answer(false);
+    assert_eq!(s.store().get_install_state(), 0, "nothing is installed on a no");
+    assert_eq!(s.saved().library[0].version, "4.1.0");
+    // Going on installs it, and who publishes it now is what is kept.
+    s.store().invoke_install(0);
+    s.store().invoke_gate_answer(true);
+    assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
+    let kept = s.saved().library[0].clone();
+    assert_eq!((kept.version.as_str(), kept.seen.unwrap().publisher.as_str()), ("4.2.0", "Quillpad contributors"));
+    // It is not news the next time.
+    s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
+    assert_eq!(s.store().get_warning(), "");
+    s.store().invoke_install(0);
+    assert_eq!(s.store().get_gate(), 0);
+}
+
+#[test]
+#[cfg(unix)]
+fn a_first_install_keeps_who_published_it_and_asks_nothing() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    fake_flatpak(&s);
+    s.app.open(&s.ui, "flathub:org.sundial.Sundial");
+    s.store().invoke_install(0);
+    assert_eq!((s.store().get_gate(), s.store().get_install_state()), (0, 2), "{}", s.store().get_install_message());
+    assert_eq!(s.saved().library[0].seen.clone().unwrap().publisher, "Sundial project");
+}

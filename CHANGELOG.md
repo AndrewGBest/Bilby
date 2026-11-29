@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Bilby notices when an app you installed changes hands. It remembers who
+  published each app it installs and, for an AUR package, where its build
+  downloads from and whether it runs a script on install. If any of that is
+  different at the next install or update, the app's page says so, the update asks
+  first, and Bilby does not make it by itself.
 - A Windows game on Steam answers "will it run here?" in one line under its
   figures, green, amber or red by what players report, in place of an amber
   paragraph. Where Steam has to be installed first, that is the page's one main

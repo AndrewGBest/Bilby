@@ -59,6 +59,12 @@ pub trait Source: Send + Sync {
 
     fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>>;
 
+    /// What its build script downloads from and runs, for a package that is built
+    /// on this computer (see `guard`). `None` for everything else.
+    fn build(&self, _key: &str) -> Option<crate::guard::Build> {
+        None
+    }
+
     /// What the source files this app under, in its own words: categories, topics,
     /// keywords, genres. Empty where it says nothing of the kind.
     fn tags(&self, _key: &str) -> Vec<String> {

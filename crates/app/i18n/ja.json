@@ -1742,5 +1742,16 @@
  "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "プレイヤーによると Linux で快適に動作します。Windows 向けのゲームで、Steam が Proton を使って動かします。",
  "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "プレイヤーによると Linux では小さな問題がありつつ動作します。Windows 向けのゲームで、Steam が Proton を使って動かします。",
  "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "プレイヤーによると Linux ではうまく動作しません。Windows 向けのゲームで、Steam が Proton を使って動かします。",
- "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "プレイヤーによると Linux では動作しません。Windows 向けのゲームで、Steam の Proton でも動かせません。"
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "プレイヤーによると Linux では動作しません。Windows 向けのゲームで、Steam の Proton でも動かせません。",
+ "Changed since you installed it.": "インストールしたときから変わっています。",
+ "Go on only if you trust the change.": "この変更を信頼できる場合のみ続けてください。",
+ "Install anyway": "それでもインストール",
+ "Its build now downloads from somewhere it did not before: {}.": "ビルド時に、以前はなかった場所からダウンロードするようになりました：{}。",
+ "Its build now runs a script of its own while it installs, which it did not before.": "インストール時に独自のスクリプトを実行するようになりました。以前はありませんでした。",
+ "Its package has a new maintainer, {}. It had none when you installed it.": "パッケージに新しいメンテナー {} が付きました。インストール時にはメンテナーがいませんでした。",
+ "Its package has a new maintainer, {}. It was {} when you installed it.": "パッケージのメンテナーが {} に変わりました。インストール時は {} でした。",
+ "Its package has no maintainer now. It was {} when you installed it.": "パッケージには現在メンテナーがいません。インストール時は {} でした。",
+ "Its publisher is now listed as {}. It was {} when you installed it.": "発行元が {} と表示されるようになりました。インストール時は {} でした。",
+ "This has changed since you installed it": "インストールしたときから変わっています",
+ "{} was not updated by itself: it has changed since you installed it. Open its page to decide.": "{} は自動更新されませんでした。インストールしたときから変わっています。ページを開いて判断してください。"
 }
