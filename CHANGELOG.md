@@ -23,8 +23,8 @@ any release may change how something works.
   torrent, and whose uploader tagged it with a licence to share it under, shows in
   a search marked "Uploader-tagged free to share". Its page names the licence, says
   that nobody has checked the tag, and has a button to the Archive's own page for
-  having something removed. Settings, under Stores, switches this off, and has a
-  second switch for what names no licence at all, marked "Rights not stated". In
+  having something removed. What its uploader stated no rights for shows too,
+  marked "Uploader stated no rights". Settings, under Stores, switches either off. In
   family mode the Archive is not searched: it does not say what is for adults.
 - **A Steam game has a rating at a glance.** The share of players who recommend it
   is shown on the same five-star scale as every other store, with how many

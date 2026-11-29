@@ -619,7 +619,7 @@ export component SettingsBody inherits Rectangle {
                     spacing: 12px;
                     Text {
                         horizontal-stretch: 1;
-                        text: @tr("Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.");
+                        text: @tr("Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.");
                         color: Theme.text-dim;
                         font-size: 13px;
                         wrap: word-wrap;
@@ -628,7 +628,7 @@ export component SettingsBody inherits Rectangle {
                     VerticalLayout {
                         alignment: center;
                         Toggle {
-                            label: @tr("Show what names no licence");
+                            label: @tr("Show what has no rights stated");
                             checked: Store.archive-unstated;
                             toggled(on) => { Store.set-archive-search(true, on); }
                         }

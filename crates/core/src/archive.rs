@@ -10,9 +10,9 @@
 //! So the store never says of anything there that it is free to share: it says
 //! "Uploader-tagged free to share", and on the page which licence the uploader
 //! named and that nobody has checked the tag. What is tagged this way is searched
-//! unless the person switches that off (the maintainer's choice, 2026-11-29). What
-//! names no licence is searched only where the person asked for that too, and
-//! each is marked "Rights not stated". Every
+//! unless the person switches that off. What names no licence is searched too,
+//! each marked "Uploader stated no rights", unless the person switches that part
+//! off (both are the maintainer's choices, 2026-11-29). Every
 //! result's page leads to the Archive's own page for having something removed. The
 //! store hosts none of it: the files are the Archive's.
 //!

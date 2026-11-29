@@ -84,7 +84,7 @@ pub fn archive_as_apps(found: &[(crate::torrent_search::Found, String)], limit: 
 pub fn rights_note(torrent: &Torrent) -> String {
     match torrent.rights.as_str() {
         "" => String::new(),
-        crate::archive::UNSTATED => "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.".to_string(),
+        crate::archive::UNSTATED => "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.".to_string(),
         licence => format!("Its uploader tagged it as free to share ({licence}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby."),
     }
 }

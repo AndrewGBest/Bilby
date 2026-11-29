@@ -189,8 +189,8 @@ msgid "Also show apps that do not run on this device"
 msgstr "Mostra anche le app che non funzionano su questo dispositivo"
 
 msgctxt "SettingsBody"
-msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
-msgstr "Mostra anche ciò che non indica alcuna licenza. Ogni elemento è segnato come \"Diritti non indicati\": gran parte è proprietà di qualcuno, conservata dall'Archive come fa una biblioteca."
+msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "Mostra anche ciò per cui chi l'ha caricato non ha indicato diritti. Ogni elemento è segnato come \"Chi l'ha caricato non ha indicato diritti\": gran parte è proprietà di qualcuno, conservata dall'Archive come fa una biblioteca."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -2005,8 +2005,8 @@ msgid "Show updates"
 msgstr "Mostra aggiornamenti"
 
 msgctxt "SettingsBody"
-msgid "Show what names no licence"
-msgstr "Mostra ciò che non indica una licenza"
+msgid "Show what has no rights stated"
+msgstr "Mostra ciò che non ha diritti indicati"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"

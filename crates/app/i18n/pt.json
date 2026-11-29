@@ -1645,16 +1645,16 @@
  "Bilby only downloads it. Nothing in it is opened or installed.": "O Bilby apenas o baixa. Nada dele é aberto ou instalado.",
  "Operating systems": "Sistemas operacionais",
  "The torrent comes from {}, and every piece is checked against it as it arrives.": "O torrent vem de {}, e cada pedaço é conferido com ele ao chegar.",
- "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "Mostrar também o que não indica licença nenhuma. Cada item é marcado como \"Direitos não informados\": muito disso é propriedade de alguém, guardada pelo Archive como uma biblioteca guarda.",
  "How to ask the Internet Archive to remove this": "Como pedir ao Internet Archive para remover isto",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "Cole um link magnet, ou o endereço de um arquivo torrent, onde você busca, e o torrent ganha uma página própria. Fora os torrents que os criadores publicam para o próprio software, o Bilby não lista nenhum: o que uma busca encontra vem do que você adiciona ou ativa aqui.",
- "Rights not stated": "Direitos não informados",
- "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "Direitos não informados. Ninguém disse que isto pode ser compartilhado. Quem guarda é o Internet Archive, não o Bilby.",
  "Search the Internet Archive": "Buscar no Internet Archive",
- "Show what names no licence": "Mostrar o que não indica licença",
  "Yours? Ask the Internet Archive to remove it": "É seu? Peça ao Internet Archive para remover",
  "{}. It is in your app menu.": "{}. Está no seu menu de apps.",
  "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.": "Uma busca também cobre o software que o Internet Archive oferece por torrent, quando quem enviou o marcou com uma licença para compartilhar. O Bilby marca cada um como \"Marcado como livre para compartilhar por quem enviou\": ninguém confere a marcação, e parte disso não pertence a quem enviou.",
  "Its uploader tagged it as free to share ({}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby.": "Quem enviou o marcou como livre para compartilhar ({}). Ninguém conferiu essa marcação. Quem guarda é o Internet Archive, não o Bilby.",
- "Uploader-tagged free to share": "Marcado como livre para compartilhar por quem enviou"
+ "Uploader-tagged free to share": "Marcado como livre para compartilhar por quem enviou",
+ "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "Mostrar também aquilo para o qual quem enviou não informou direitos. Cada item é marcado como \"Quem enviou não informou direitos\": muito disso é propriedade de alguém, guardada pelo Archive como uma biblioteca guarda.",
+ "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "Quem enviou não informou direitos para isto: ninguém disse que pode ser compartilhado. Quem guarda é o Internet Archive, não o Bilby.",
+ "Show what has no rights stated": "Mostrar o que não tem direitos informados",
+ "Uploader stated no rights": "Quem enviou não informou direitos"
 }

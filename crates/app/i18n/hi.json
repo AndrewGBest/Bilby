@@ -1645,16 +1645,16 @@
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby इसे सिर्फ़ डाउनलोड करता है। इसकी कोई चीज़ खोली या इंस्टॉल नहीं की जाती।",
  "Operating systems": "ऑपरेटिंग सिस्टम",
  "The torrent comes from {}, and every piece is checked against it as it arrives.": "टॉरेंट {} से आता है, और हर टुकड़ा आते ही उससे जाँचा जाता है।",
- "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "वह भी दिखाएँ जिस पर कोई लाइसेंस नहीं बताया गया। हर एक पर \"अधिकार नहीं बताए गए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।",
  "How to ask the Internet Archive to remove this": "Internet Archive से इसे हटाने को कैसे कहें",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "जहाँ आप खोजते हैं वहाँ मैग्नेट लिंक या टॉरेंट फ़ाइल का पता चिपकाएँ, और टॉरेंट का अपना पेज बन जाएगा। निर्माताओं द्वारा अपने सॉफ़्टवेयर के लिए प्रकाशित टॉरेंट को छोड़कर Bilby कोई टॉरेंट सूचीबद्ध नहीं करता: खोज में जो मिलता है वह यहाँ आपके जोड़े या चालू किए स्रोतों से आता है।",
- "Rights not stated": "अधिकार नहीं बताए गए",
- "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "अधिकार नहीं बताए गए। किसी ने नहीं कहा कि इसे साझा किया जा सकता है। इसे Internet Archive रखता है, Bilby नहीं।",
  "Search the Internet Archive": "Internet Archive में खोजें",
- "Show what names no licence": "बिना लाइसेंस वाली चीज़ें दिखाएँ",
  "Yours? Ask the Internet Archive to remove it": "आपका है? Internet Archive से हटाने को कहें",
  "{}. It is in your app menu.": "{}। यह आपके ऐप मेन्यू में है।",
  "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.": "खोज में वह सॉफ़्टवेयर भी शामिल है जो Internet Archive टॉरेंट से देता है, जहाँ अपलोड करने वाले ने उस पर साझा करने का लाइसेंस टैग किया हो। Bilby हर एक पर \"अपलोड करने वाले ने साझा करने योग्य टैग किया\" लिखता है: इस टैग को कोई नहीं जाँचता, और उसमें से कुछ अपलोड करने वाले का अपना नहीं है।",
  "Its uploader tagged it as free to share ({}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby.": "अपलोड करने वाले ने इसे साझा करने योग्य टैग किया है ({})। इस टैग को किसी ने जाँचा नहीं है। इसे Internet Archive रखता है, Bilby नहीं।",
- "Uploader-tagged free to share": "अपलोड करने वाले ने साझा करने योग्य टैग किया"
+ "Uploader-tagged free to share": "अपलोड करने वाले ने साझा करने योग्य टैग किया",
+ "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "वह भी दिखाएँ जिसके लिए अपलोड करने वाले ने कोई अधिकार नहीं बताए। हर एक पर \"अपलोड करने वाले ने अधिकार नहीं बताए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।",
+ "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "अपलोड करने वाले ने इसके लिए कोई अधिकार नहीं बताए: किसी ने नहीं कहा कि इसे साझा किया जा सकता है। इसे Internet Archive रखता है, Bilby नहीं।",
+ "Show what has no rights stated": "बिना बताए अधिकार वाली चीज़ें दिखाएँ",
+ "Uploader stated no rights": "अपलोड करने वाले ने अधिकार नहीं बताए"
 }

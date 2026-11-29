@@ -189,8 +189,8 @@ msgid "Also show apps that do not run on this device"
 msgstr "이 기기에서 실행되지 않는 앱도 표시"
 
 msgctxt "SettingsBody"
-msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
-msgstr "라이선스를 전혀 밝히지 않은 것도 표시합니다. 각각 \"권리 표시 없음\"으로 표시됩니다. 상당수는 누군가의 재산이며, Archive가 도서관처럼 보관하는 것입니다."
+msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "올린 사람이 권리를 밝히지 않은 것도 표시합니다. 각각 \"올린 사람이 권리를 밝히지 않음\"으로 표시됩니다. 상당수는 누군가의 재산이며, Archive가 도서관처럼 보관하는 것입니다."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -2003,8 +2003,8 @@ msgid "Show updates"
 msgstr "업데이트 표시"
 
 msgctxt "SettingsBody"
-msgid "Show what names no licence"
-msgstr "라이선스 표시가 없는 것 보기"
+msgid "Show what has no rights stated"
+msgstr "권리 표시가 없는 것 보기"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"

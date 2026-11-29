@@ -1631,16 +1631,16 @@
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby はダウンロードするだけです。中身を開いたりインストールしたりはしません。",
  "Operating systems": "オペレーティングシステム",
  "The torrent comes from {}, and every piece is checked against it as it arrives.": "トレントは {} から提供され、届いたピースはすべてそれと照合されます。",
- "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "ライセンスをまったく示していないものも表示します。それぞれ「権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。",
  "How to ask the Internet Archive to remove this": "Internet Archive に削除を依頼する方法",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "検索欄にマグネットリンクかトレントファイルのアドレスを貼り付けると、そのトレントのページができます。作者が自分のソフトウェア用に公開しているトレントを除き、Bilby はトレントを一切掲載しません。検索で見つかるものは、ここであなたが追加または有効にしたものから来ます。",
- "Rights not stated": "権利の記載なし",
- "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "権利の記載なし。共有してよいとは誰も言っていません。保管しているのは Internet Archive で、Bilby ではありません。",
  "Search the Internet Archive": "Internet Archive を検索",
- "Show what names no licence": "ライセンスの記載がないものを表示",
  "Yours? Ask the Internet Archive to remove it": "あなたのものですか？Internet Archive に削除を依頼",
  "{}. It is in your app menu.": "{}。 アプリメニューにあります。",
  "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.": "検索は、Internet Archive がトレントで提供しているソフトウェアのうち、アップロードした人が共有用のライセンスを付けたものも対象にします。Bilby はそれぞれに「アップロード者が共有自由と表示」と表示します。この表示を確認する人はおらず、中にはアップロードした人のものではないものもあります。",
  "Its uploader tagged it as free to share ({}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby.": "アップロードした人が共有自由と表示しています（{}）。この表示は誰も確認していません。保管しているのは Internet Archive で、Bilby ではありません。",
- "Uploader-tagged free to share": "アップロード者が共有自由と表示"
+ "Uploader-tagged free to share": "アップロード者が共有自由と表示",
+ "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "アップロードした人が権利を示していないものも表示します。それぞれ「アップロード者による権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。",
+ "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "アップロードした人は権利を示していません。共有してよいとは誰も言っていません。保管しているのは Internet Archive で、Bilby ではありません。",
+ "Show what has no rights stated": "権利の記載がないものを表示",
+ "Uploader stated no rights": "アップロード者による権利の記載なし"
 }

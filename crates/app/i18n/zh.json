@@ -1631,16 +1631,16 @@
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby 只下载它，不会打开或安装其中任何内容。",
  "Operating systems": "操作系统",
  "The torrent comes from {}, and every piece is checked against it as it arrives.": "种子来自 {}，每一块到达时都会据此校验。",
- "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "同时显示完全没有注明许可的内容。每一项都标为“未注明权利”：其中很多是别人的财产，由 Archive 像图书馆一样保存。",
  "How to ask the Internet Archive to remove this": "如何请求 Internet Archive 移除此内容",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "在搜索处粘贴磁力链接或种子文件的地址，该种子就会有自己的页面。除了软件作者为自己的软件发布的种子外，Bilby 不列出任何种子：搜索到的内容来自你在这里添加或开启的来源。",
- "Rights not stated": "未注明权利",
- "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "未注明权利。没有人说过这可以共享。它由 Internet Archive 保存，而不是 Bilby。",
  "Search the Internet Archive": "搜索 Internet Archive",
- "Show what names no licence": "显示未注明许可的内容",
  "Yours? Ask the Internet Archive to remove it": "这是你的？请 Internet Archive 移除它",
  "{}. It is in your app menu.": "{}。 它在你的应用菜单中。",
  "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.": "搜索也会涵盖 Internet Archive 通过种子提供的软件（仅限上传者标注了共享许可的）。Bilby 把每一项标为“上传者标注为可自由分享”：没有人核实这一标注，其中有些并不属于上传者。",
  "Its uploader tagged it as free to share ({}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby.": "上传者将其标注为可自由分享（{}）。没有人核实过这一标注。它由 Internet Archive 保存，而不是 Bilby。",
- "Uploader-tagged free to share": "上传者标注为可自由分享"
+ "Uploader-tagged free to share": "上传者标注为可自由分享",
+ "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "同时显示上传者未注明权利的内容。每一项都标为“上传者未注明权利”：其中很多是别人的财产，由 Archive 像图书馆一样保存。",
+ "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "上传者没有为它注明任何权利：没有人说过它可以共享。它由 Internet Archive 保存，而不是 Bilby。",
+ "Show what has no rights stated": "显示未注明权利的内容",
+ "Uploader stated no rights": "上传者未注明权利"
 }

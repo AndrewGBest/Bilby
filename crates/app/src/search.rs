@@ -135,7 +135,7 @@ impl App {
         let settings = self.state().settings;
         let archive =
             // (Not in family mode: the Archive does not say what is for adults.)
-            (!settings.archive_off && !settings.family_mode && torrents_on && query.chars().count() >= 3).then_some(settings.archive_unstated);
+            (!settings.archive_off && !settings.family_mode && torrents_on && query.chars().count() >= 3).then_some(!settings.archive_stated_only);
         let asked = plugins.len()
             + usize::from(qbittorrent.is_some())
             + usize::from(indexers.is_some())

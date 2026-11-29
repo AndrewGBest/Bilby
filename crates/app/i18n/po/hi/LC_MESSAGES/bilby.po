@@ -189,8 +189,8 @@ msgid "Also show apps that do not run on this device"
 msgstr "वे ऐप भी दिखाएँ जो इस डिवाइस पर नहीं चलते"
 
 msgctxt "SettingsBody"
-msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
-msgstr "वह भी दिखाएँ जिस पर कोई लाइसेंस नहीं बताया गया। हर एक पर \"अधिकार नहीं बताए गए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।"
+msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "वह भी दिखाएँ जिसके लिए अपलोड करने वाले ने कोई अधिकार नहीं बताए। हर एक पर \"अपलोड करने वाले ने अधिकार नहीं बताए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।"
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -2005,8 +2005,8 @@ msgid "Show updates"
 msgstr "अपडेट दिखाएँ"
 
 msgctxt "SettingsBody"
-msgid "Show what names no licence"
-msgstr "बिना लाइसेंस वाली चीज़ें दिखाएँ"
+msgid "Show what has no rights stated"
+msgstr "बिना बताए अधिकार वाली चीज़ें दिखाएँ"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"

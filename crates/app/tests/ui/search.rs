@@ -652,9 +652,16 @@ fn the_internet_archive_is_searched_and_says_whose_word_the_tag_is() {
         let archive = results.iter().filter(|card| card.author == "Internet Archive");
         archive.map(|card| (card.name.to_string(), card.popularity.to_string())).collect()
     };
-    // From the start: only what its uploader tagged with a licence, said as that.
-    assert!(s.store().get_archive_search() && !s.store().get_archive_unstated());
-    assert_eq!(found(&s), [("Harbor Almanac".to_string(), "Uploader-tagged free to share".to_string())]);
+    // From the start: what its uploader tagged with a licence, and what its
+    // uploader stated no rights for, each said as which it is.
+    assert!(s.store().get_archive_search() && s.store().get_archive_unstated());
+    assert_eq!(
+        found(&s),
+        [
+            ("Harbor Almanac".to_string(), "Uploader-tagged free to share".to_string()),
+            ("Harbor Quest".to_string(), "Uploader stated no rights".to_string())
+        ]
+    );
     // Its page says which licence, that nobody checked the tag, and how to have it removed.
     let id = s.store().get_results().iter().find(|card| card.name == "Harbor Almanac").unwrap().id;
     let known = bilby_core::torrent::remembered(id.strip_prefix("torrent:").unwrap()).unwrap();
@@ -662,9 +669,16 @@ fn the_internet_archive_is_searched_and_says_whose_word_the_tag_is() {
         bilby_core::source::torrent::rights_note(&known),
         "Its uploader tagged it as free to share (CC BY-SA 4.0). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby."
     );
-    // With the rest asked for too, each of those is marked as saying nothing.
+    let silent = s.store().get_results().iter().find(|card| card.name == "Harbor Quest").unwrap().id;
+    let silent = bilby_core::torrent::remembered(silent.strip_prefix("torrent:").unwrap()).unwrap();
+    assert_eq!(
+        bilby_core::source::torrent::rights_note(&silent),
+        "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby."
+    );
+    // That part can be switched off by itself.
+    s.store().invoke_set_archive_search(true, false);
+    assert!(s.saved().settings.archive_stated_only && found(&s).len() == 1);
     s.store().invoke_set_archive_search(true, true);
-    assert_eq!(found(&s).last().unwrap(), &("Harbor Quest".to_string(), "Rights not stated".to_string()));
     // In family mode it is not asked at all: it does not say what is for adults.
     s.store().invoke_set_family_mode(true);
     assert!(s.saved().settings.family_mode && found(&s).is_empty());
@@ -675,7 +689,7 @@ fn the_internet_archive_is_searched_and_says_whose_word_the_tag_is() {
     }
     assert!(!s.saved().settings.family_mode);
     assert_eq!(found(&s).len(), 2);
-    // Switched off, nothing is asked of it, and the second switch goes with the first.
+    // Switched off, nothing is asked of it.
     s.store().invoke_set_archive_search(false, true);
-    assert!(s.saved().settings.archive_off && !s.saved().settings.archive_unstated && found(&s).is_empty());
+    assert!(s.saved().settings.archive_off && found(&s).is_empty());
 }

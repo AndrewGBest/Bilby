@@ -1701,16 +1701,16 @@
  "Bilby only downloads it. Nothing in it is opened or installed.": "Bilby ينزّله فقط. لا يُفتح ولا يُثبَّت أي شيء منه.",
  "Operating systems": "أنظمة التشغيل",
  "The torrent comes from {}, and every piece is checked against it as it arrives.": "التورنت يأتي من {}، وتُفحص كل قطعة مقابله عند وصولها.",
- "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things.": "اعرض أيضًا ما لا يذكر أي ترخيص. كل عنصر يُعلَّم بعبارة «الحقوق غير مذكورة»: كثير منه ملك لآخرين، يحتفظ به Archive كما تحتفظ المكتبة بالأشياء.",
  "How to ask the Internet Archive to remove this": "كيف تطلب من Internet Archive إزالة هذا",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "الصق رابط مغناطيس أو عنوان ملف تورنت حيث تبحث، وسيحصل التورنت على صفحته الخاصة. عدا ملفات التورنت التي ينشرها المطورون لبرامجهم، لا يسرد Bilby أيًّا منها: ما يجده البحث يأتي مما تضيفه أو تفعّله هنا.",
- "Rights not stated": "الحقوق غير مذكورة",
- "Rights not stated. Nobody has said this may be shared. It is held by the Internet Archive, not by Bilby.": "الحقوق غير مذكورة. لم يقل أحد إنه يمكن مشاركة هذا. يحتفظ به Internet Archive وليس Bilby.",
  "Search the Internet Archive": "البحث في Internet Archive",
- "Show what names no licence": "إظهار ما لا يذكر ترخيصًا",
  "Yours? Ask the Internet Archive to remove it": "هل هو ملكك؟ اطلب من Internet Archive إزالته",
  "{}. It is in your app menu.": "{}. تجده في قائمة التطبيقات.",
  "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.": "يشمل البحث أيضًا البرامج التي يقدمها Internet Archive عبر التورنت، حيث وسمها من رفعها بترخيص لمشاركتها. يعلّم Bilby كل واحد منها بعبارة «وسمه الرافع بأنه حر المشاركة»: لا أحد يتحقق من هذا الوسم، وبعضها ليس ملك الرافع.",
  "Its uploader tagged it as free to share ({}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby.": "وسمه الرافع بأنه حر المشاركة ({}). لم يتحقق أحد من هذا الوسم. يحتفظ به Internet Archive وليس Bilby.",
- "Uploader-tagged free to share": "وسمه الرافع بأنه حر المشاركة"
+ "Uploader-tagged free to share": "وسمه الرافع بأنه حر المشاركة",
+ "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "اعرض أيضًا ما لم يذكر رافعه أي حقوق له. كل عنصر يُعلَّم بعبارة «لم يذكر الرافع أي حقوق»: كثير منه ملك لآخرين، يحتفظ به Archive كما تحتفظ المكتبة بالأشياء.",
+ "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "لم يذكر رافعه أي حقوق له: لم يقل أحد إنه يمكن مشاركته. يحتفظ به Internet Archive وليس Bilby.",
+ "Show what has no rights stated": "إظهار ما لم تُذكر له حقوق",
+ "Uploader stated no rights": "لم يذكر الرافع أي حقوق"
 }

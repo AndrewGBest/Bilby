@@ -143,7 +143,7 @@ impl App {
             // One from the Internet Archive says what is known of its rights there.
             match known.as_ref().map(|torrent| torrent.rights.as_str()).unwrap_or("") {
                 "" => {}
-                bilby_core::archive::UNSTATED => popularity = i18n::tr("Rights not stated"),
+                bilby_core::archive::UNSTATED => popularity = i18n::tr("Uploader stated no rights"),
                 // Whose word it is comes first: the tag is the uploader's, and unchecked.
                 _ => popularity = i18n::tr("Uploader-tagged free to share"),
             }

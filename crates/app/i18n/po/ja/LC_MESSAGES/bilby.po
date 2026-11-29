@@ -189,8 +189,8 @@ msgid "Also show apps that do not run on this device"
 msgstr "このデバイスで動作しないアプリも表示する"
 
 msgctxt "SettingsBody"
-msgid "Also show what names no licence at all. Each is marked \"Rights not stated\": much of it is somebody's property, kept by the Archive as a library keeps things."
-msgstr "ライセンスをまったく示していないものも表示します。それぞれ「権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。"
+msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
+msgstr "アップロードした人が権利を示していないものも表示します。それぞれ「アップロード者による権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。"
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -2003,8 +2003,8 @@ msgid "Show updates"
 msgstr "アップデートを表示"
 
 msgctxt "SettingsBody"
-msgid "Show what names no licence"
-msgstr "ライセンスの記載がないものを表示"
+msgid "Show what has no rights stated"
+msgstr "権利の記載がないものを表示"
 
 msgctxt "SystemBody"
 msgid "Show what the updater said"
