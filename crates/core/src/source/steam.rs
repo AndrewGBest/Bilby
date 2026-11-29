@@ -219,19 +219,14 @@ impl Steam {
         let text = self.http.get(&format!("{}/reports/summaries/{id}.json", self.protondb)).ok()?;
         let reports: Reports = serde_json::from_str(&text).ok()?;
         let verdict = match reports.tier.as_str() {
-            "native" | "platinum" => {
-                "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs perfectly."
-            }
-            "gold" => "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs well.",
-            "silver" => {
-                "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs with small problems."
-            }
-            "bronze" => "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs badly.",
-            "borked" => "Made for Windows. Players say it does not run on Linux, even through Steam's Proton.",
+            "native" | "platinum" => PROTON[0],
+            "gold" => PROTON[1],
+            "silver" => PROTON[2],
+            "bronze" => PROTON[3],
+            "borked" => PROTON[4],
             _ => return None,
         };
-        (reports.total >= 5)
-            .then(|| [verdict.to_string(), format!("{} players reported on it at ProtonDB.", reports.total)])
+        (reports.total >= 5).then(|| [verdict.to_string(), format!("{}{REPORTED}", reports.total)])
     }
 
     /// Does Steam run it on this system? Windows games run on Linux through Proton.
@@ -252,6 +247,22 @@ impl Steam {
         app
     }
 }
+
+/// What is said of a Windows game on Linux, by how well players say Steam's Proton
+/// runs it: perfectly, well, with small problems, badly, not at all; and last,
+/// what is said when nobody has reported on it. A page shows these as its answer
+/// to "will it run here?" (see `advice::runs_here`).
+pub const PROTON: [&str; 6] = [
+    "Runs perfectly on Linux, players say. It is made for Windows, and Steam runs it through Proton.",
+    "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.",
+    "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.",
+    "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.",
+    "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.",
+    "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.",
+];
+
+/// How the count of reports those rest on is worded, after the number.
+pub const REPORTED: &str = " players reported on it at ProtonDB."; // (not shown)
 
 #[derive(Deserialize)]
 struct Found {
@@ -652,10 +663,7 @@ impl Source for Steam {
         if self.runs_here(&d.platforms) == Some(false) {
             match self.on_linux(d.steam_appid) {
                 Some(reported) => notices.extend(reported),
-                None => notices.push(
-                    "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all."
-                        .to_string(),
-                ),
+                None => notices.push(PROTON[5].to_string()),
             }
         }
         if !notices.is_empty() {

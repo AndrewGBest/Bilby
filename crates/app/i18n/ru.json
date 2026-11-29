@@ -482,12 +482,7 @@
  "Made by": "Разработчик",
  "Made for TV": "Создано для ТВ",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Сделано для Windows. Bilby настраивает его для работы здесь через Proton. Большинство программ работает, но не все.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs badly.": "Сделано для Windows. В Linux Steam запускает его через Proton, и игроки говорят, что работает плохо.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs perfectly.": "Сделано для Windows. В Linux Steam запускает его через Proton, и игроки говорят, что работает отлично.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs well.": "Сделано для Windows. В Linux Steam запускает его через Proton, и игроки говорят, что работает хорошо.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs with small problems.": "Сделано для Windows. В Linux Steam запускает его через Proton, и игроки говорят, что работает с небольшими проблемами.",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Создано для Windows. В Linux Steam запускает его через Proton: он подходит для большинства игр, но не для всех.",
- "Made for Windows. Players say it does not run on Linux, even through Steam's Proton.": "Сделано для Windows. Игроки говорят, что в Linux оно не работает даже через Proton от Steam.",
  "Make 3D models and animation.": "Создание 3D-моделей и анимации.",
  "Make a bootable USB stick, for Windows.": "Создание загрузочной флешки, для Windows.",
  "Make and open archives, for Mac.": "Создание и распаковка архивов, для Mac.",
@@ -1770,5 +1765,10 @@
  "VPNs": "VPN",
  "Video editors": "Видеоредакторы",
  "Video players": "Видеоплееры",
- "Virtual machines": "Виртуальные машины"
+ "Virtual machines": "Виртуальные машины",
+ "Runs perfectly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "По словам игроков, отлично работает в Linux. Игра сделана для Windows, и Steam запускает её через Proton.",
+ "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "По словам игроков, хорошо работает в Linux. Игра сделана для Windows, и Steam запускает её через Proton.",
+ "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "По словам игроков, работает в Linux с небольшими проблемами. Игра сделана для Windows, и Steam запускает её через Proton.",
+ "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "По словам игроков, плохо работает в Linux. Игра сделана для Windows, и Steam запускает её через Proton.",
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "По словам игроков, не работает в Linux. Игра сделана для Windows, и Proton из Steam с ней не справляется."
 }

@@ -860,9 +860,9 @@ fn steam_apps_are_found_and_handed_to_steam() {
     let gold = notice(Some(
         r#"{"bestReportedTier":"platinum","confidence":"strong","score":0.79,"tier":"gold","total":2109}"#,
     ));
-    assert!(gold.contains("players say it runs well") && gold.contains("2109 players reported"), "{gold}");
+    assert!(gold.contains("Runs well on Linux, players say.") && gold.contains("2109 players reported"), "{gold}");
     let borked = notice(Some(r#"{"tier":"borked","total":412}"#));
-    assert!(borked.contains("does not run on Linux"), "{borked}");
+    assert!(borked.contains("Does not run on Linux, players say."), "{borked}");
     for unsure in
         [None, Some(r#"{"tier":"pending","total":2}"#), Some(r#"{"tier":"platinum","total":1}"#), Some("not json")]
     {

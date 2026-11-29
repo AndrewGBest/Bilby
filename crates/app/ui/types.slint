@@ -350,6 +350,10 @@ export global Store {
     // 2 quiet, 3 no longer.
     in property <int> health-state;
     in property <string> health;
+    // Will it run here, for a game made for another system: 0 not said, 1 well,
+    // 2 with problems or not known, 3 badly or not at all; and the line saying so.
+    in property <int> runs-state;
+    in property <string> runs;
     // "Open source" or "Proprietary", where the licence's name says ("" otherwise).
     in property <string> license-kind;
     // What only some people ask for: the exact licence, the file, its checksum.

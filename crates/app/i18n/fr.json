@@ -480,12 +480,7 @@
  "Made by": "Créé par",
  "Made for TV": "Conçu pour la TV",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Conçu pour Windows. Bilby le configure pour fonctionner ici via Proton. La plupart des programmes fonctionnent, pas tous.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs badly.": "Conçu pour Windows. Sous Linux, Steam le lance via Proton, et les joueurs disent qu’il fonctionne mal.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs perfectly.": "Conçu pour Windows. Sous Linux, Steam le lance via Proton, et les joueurs disent qu’il fonctionne parfaitement.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs well.": "Conçu pour Windows. Sous Linux, Steam le lance via Proton, et les joueurs disent qu’il fonctionne bien.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs with small problems.": "Conçu pour Windows. Sous Linux, Steam le lance via Proton, et les joueurs disent qu’il fonctionne avec de petits problèmes.",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Conçu pour Windows. Sous Linux, Steam le lance via Proton, qui fonctionne avec la plupart des jeux mais pas tous.",
- "Made for Windows. Players say it does not run on Linux, even through Steam's Proton.": "Conçu pour Windows. Les joueurs disent qu’il ne fonctionne pas sous Linux, même avec Proton de Steam.",
  "Make 3D models and animation.": "Créez des modèles 3D et des animations.",
  "Make a bootable USB stick, for Windows.": "Créez une clé USB amorçable, pour Windows.",
  "Make and open archives, for Mac.": "Créez et ouvrez des archives, pour Mac.",
@@ -1756,5 +1751,10 @@
  "VPNs": "VPN",
  "Video editors": "Montage vidéo",
  "Video players": "Lecteurs vidéo",
- "Virtual machines": "Machines virtuelles"
+ "Virtual machines": "Machines virtuelles",
+ "Runs perfectly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "Fonctionne parfaitement sous Linux, d’après les joueurs. Il est conçu pour Windows et Steam le lance avec Proton.",
+ "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "Fonctionne bien sous Linux, d’après les joueurs. Il est conçu pour Windows et Steam le lance avec Proton.",
+ "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "Fonctionne sous Linux avec de petits problèmes, d’après les joueurs. Il est conçu pour Windows et Steam le lance avec Proton.",
+ "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "Fonctionne mal sous Linux, d’après les joueurs. Il est conçu pour Windows et Steam le lance avec Proton.",
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "Ne fonctionne pas sous Linux, d’après les joueurs. Il est conçu pour Windows et le Proton de Steam n’y parvient pas."
 }

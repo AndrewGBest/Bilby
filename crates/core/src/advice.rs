@@ -145,6 +145,40 @@ pub fn health(kind: SourceKind, warning: Option<&str>, dates: &[String], now_uni
 /// How a work nobody holds rights in is said, in words.
 const UNOWNED: &str = "public domain"; // (not shown)
 
+/// How well something made for another system runs on this one.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Runs {
+    Well,
+    /// With problems, or nobody has said.
+    Partly,
+    Badly,
+}
+
+/// The answer to "will it run here?" for a game made for another system, taken
+/// out of what its source says of it: how well, the sentences that say so, and what
+/// is left of the source's words without that line. `None` where the source says
+/// nothing of the kind (a game made for this system, an app).
+pub fn runs_here(warning: &str) -> Option<(Runs, Vec<String>, String)> {
+    use crate::source::steam::{PROTON, REPORTED};
+    let (at, said) = PROTON.iter().enumerate().find(|(_, said)| warning.contains(**said))?;
+    let runs = match at {
+        0 | 1 => Runs::Well,
+        2 | 5 => Runs::Partly,
+        _ => Runs::Badly,
+    };
+    let mut rest = warning.replacen(said, "", 1);
+    let mut line = vec![said.to_string()];
+    // How many players that rests on, where it is said, stays with it.
+    if let Some(end) = rest.find(REPORTED) {
+        let start = rest[..end].rfind(|c: char| !c.is_ascii_digit()).map(|at| at + 1).unwrap_or(0);
+        if start < end {
+            line.push(format!("{}{REPORTED}", &rest[start..end]));
+            rest.replace_range(start..end + REPORTED.len(), "");
+        }
+    }
+    Some((runs, line, rest.split_whitespace().collect::<Vec<_>>().join(" ")))
+}
+
 /// A licence's kind in two words, for everyone who does not know licences by
 /// name: "Open source" or "Proprietary". Empty where the name does not say.
 pub fn licence_kind(licence: &str) -> &'static str {
@@ -339,6 +373,20 @@ mod tests {
         for unknown in ["", "custom", "LicenseRef-something", "Mitsubishi"] {
             assert_eq!(licence_kind(unknown), "", "{unknown}");
         }
+    }
+
+    #[test]
+    fn whether_a_game_runs_here_is_taken_out_of_what_its_shop_says() {
+        use crate::source::steam::PROTON;
+        let said =
+            format!("Steam is not installed on this device. {} 812 players reported on it at ProtonDB.", PROTON[1]);
+        let (runs, line, rest) = runs_here(&said).unwrap();
+        assert_eq!(runs, Runs::Well);
+        assert_eq!(line, [PROTON[1].to_string(), "812 players reported on it at ProtonDB.".to_string()]);
+        assert_eq!(rest, "Steam is not installed on this device.");
+        assert_eq!(runs_here(PROTON[4]).map(|(runs, _, rest)| (runs, rest)), Some((Runs::Badly, String::new())));
+        assert_eq!(runs_here(PROTON[5]).map(|(runs, _, _)| runs), Some(Runs::Partly));
+        assert_eq!(runs_here("Not released yet."), None);
     }
 
     #[test]

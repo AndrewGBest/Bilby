@@ -138,6 +138,8 @@ impl App {
         store.set_source_notes(SharedString::new());
         store.set_health(SharedString::new());
         store.set_health_state(0);
+        store.set_runs(SharedString::new());
+        store.set_runs_state(0);
         store.set_license_kind(SharedString::new());
         store.set_technical(ModelRc::default());
         store.set_similar(ModelRc::default());
@@ -491,7 +493,21 @@ impl App {
         show_links(&store);
         // Things worth knowing before installing, most important first.
         let age = age_label(&date, now_unix());
-        let mut warnings: Vec<String> = details.summary.warning.clone().into_iter().collect();
+        // "Will it run here?" has a line of its own, in the colour of its answer:
+        // it is taken out of the source's other words, which stay a warning.
+        let said = details.summary.warning.clone().unwrap_or_default();
+        let runs = advice::runs_here(&said);
+        store.set_runs_state(match runs.as_ref().map(|(runs, _, _)| *runs) {
+            None => 0,
+            Some(advice::Runs::Well) => 1,
+            Some(advice::Runs::Partly) => 2,
+            Some(advice::Runs::Badly) => 3,
+        });
+        let line: Vec<String> =
+            runs.iter().flat_map(|(_, line, _)| line.iter().map(|sentence| crate::i18n::tr(sentence))).collect();
+        store.set_runs(line.join(" ").into());
+        let said = runs.map(|(_, _, rest)| rest).unwrap_or(said);
+        let mut warnings: Vec<String> = Some(said).filter(|said| !said.is_empty()).into_iter().collect();
         if details.summary.id.source == SourceKind::Web
             && self.opens_sites_in_longboard()
             && install::find_longboard(&self.dirs).is_none()

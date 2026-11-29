@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- A Windows game on Steam answers "will it run here?" in one line under its
+  figures, green, amber or red by what players report, in place of an amber
+  paragraph. Where Steam has to be installed first, that is the page's one main
+  button.
 - A search forgives a slip of the fingers: when the words typed find nothing and a
   known name is a letter or two away, that name is searched for and the page says
   so. A search that describes a job ("edit a pdf", "play my music") is led by the

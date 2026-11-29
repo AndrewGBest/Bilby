@@ -996,7 +996,8 @@ export component DetailsBody inherits Rectangle {
                             font-size: 15px;
                             text: root.action;
                             progress: root.mine && root.busy ? Store.install-progress : -1;
-                            primary: !(root.mine && root.busy);
+                            // One main button at a time: where something else is needed first, that is it.
+                            primary: !(root.mine && root.busy) && Store.helper-id == "";
                             enabled: !root.busy || root.mine;
                             accessible-label: (root.mine && root.busy ? @tr("Cancel") : root.outside ? @tr("Update") : root.open-instead ? @tr("Open") : root.best.verb) + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label);
                             clicked => { root.act(); }
@@ -1011,7 +1012,8 @@ export component DetailsBody inherits Rectangle {
                     font-size: 15px;
                     text: root.action;
                     progress: root.mine && root.busy ? Store.install-progress : -1;
-                    primary: !(root.mine && root.busy);
+                    // One main button at a time: where something else is needed first, that is it.
+                            primary: !(root.mine && root.busy) && Store.helper-id == "";
                     enabled: !root.busy || root.mine;
                     accessible-label: (root.mine && root.busy ? @tr("Cancel") : root.outside ? @tr("Update") : root.open-instead ? @tr("Open") : root.best.verb) + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label);
                     clicked => { root.act(); }
@@ -1325,6 +1327,27 @@ export component DetailsBody inherits Rectangle {
             // Is it safe, and does anyone still look after it: the answers in view,
             // what they rest on one press below.
             if Store.verdict.length > 0 && !Store.details-loading : VerdictLine { compact: root.compact; }
+            // Will it run here: said in the colour of its answer, so that green,
+            // amber and red each mean something.
+            if Store.runs != "" && !Store.details-loading : HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                accessible-role: text;
+                accessible-label: Store.runs;
+                VerticalLayout {
+                    alignment: start;
+                    padding-top: 5px;
+                    Rectangle { width: 8px; height: 8px; border-radius: 4px; background: Store.runs-state == 1 ? Theme.ok : Store.runs-state == 3 ? Theme.bad : Theme.warn; }
+                }
+                Text {
+                    horizontal-stretch: 1;
+                    text: Store.runs;
+                    color: Store.runs-state == 1 ? Theme.ok : Store.runs-state == 3 ? Theme.bad : Theme.warn;
+                    font-size: 13px;
+                    font-weight: 600;
+                    wrap: word-wrap;
+                }
+            }
             if Store.health != "" && !Store.details-loading : HealthLine { }
             // Pictures first, as in any store: they say more than the description.
             if Store.screenshots.length > 0 || Store.videos.length > 0 : Flickable {

@@ -478,12 +478,7 @@
  "Made by": "开发者",
  "Made for TV": "专为电视打造",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "为 Windows 制作。Bilby 会将其设置为通过 Proton 在此运行。大多数程序可用，但不是全部。",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs badly.": "为 Windows 制作。在 Linux 上，Steam 通过 Proton 运行它，玩家反映运行效果差。",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs perfectly.": "为 Windows 制作。在 Linux 上，Steam 通过 Proton 运行它，玩家反映运行完美。",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs well.": "为 Windows 制作。在 Linux 上，Steam 通过 Proton 运行它，玩家反映运行良好。",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs with small problems.": "为 Windows 制作。在 Linux 上，Steam 通过 Proton 运行它，玩家反映有些小问题。",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "专为 Windows 打造。在 Linux 上，Steam 通过 Proton 运行它，多数游戏可用，但并非全部。",
- "Made for Windows. Players say it does not run on Linux, even through Steam's Proton.": "为 Windows 制作。玩家反映即使通过 Steam 的 Proton 也无法在 Linux 上运行。",
  "Make 3D models and animation.": "制作 3D 模型和动画。",
  "Make a bootable USB stick, for Windows.": "制作可启动 U 盘，适用于 Windows。",
  "Make and open archives, for Mac.": "创建和打开压缩包，适用于 Mac。",
@@ -1742,5 +1737,10 @@
  "VPNs": "VPN",
  "Video editors": "视频编辑器",
  "Video players": "视频播放器",
- "Virtual machines": "虚拟机"
+ "Virtual machines": "虚拟机",
+ "Runs perfectly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "玩家表示在 Linux 上运行完美。它是为 Windows 制作的，Steam 通过 Proton 运行它。",
+ "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "玩家表示在 Linux 上运行良好。它是为 Windows 制作的，Steam 通过 Proton 运行它。",
+ "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "玩家表示在 Linux 上运行时有小问题。它是为 Windows 制作的，Steam 通过 Proton 运行它。",
+ "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "玩家表示在 Linux 上运行不佳。它是为 Windows 制作的，Steam 通过 Proton 运行它。",
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "玩家表示无法在 Linux 上运行。它是为 Windows 制作的，Steam 的 Proton 无法运行它。"
 }

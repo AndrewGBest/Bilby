@@ -2093,6 +2093,13 @@ export component TvShell inherits Rectangle {
                         font-weight: 700;
                     }
                 }
+                if Store.runs != "" && !Store.details-loading : Text {
+                    text: Store.runs;
+                    color: Store.runs-state == 1 ? Theme.ok : Store.runs-state == 3 ? Theme.bad : Theme.warn;
+                    font-size: 12 * u;
+                    font-weight: 700;
+                    wrap: word-wrap;
+                }
                 if Store.health != "" && !Store.details-loading : Text {
                     text: Store.health;
                     color: Store.health-state == 3 ? Theme.warn : Theme.text-dim;

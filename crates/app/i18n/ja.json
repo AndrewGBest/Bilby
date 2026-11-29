@@ -478,12 +478,7 @@
  "Made by": "作成者",
  "Made for TV": "テレビ向け",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Windows 向けです。Bilby が Proton を使ってここで動くように設定します。ほとんどのプログラムは動きますが、すべてではありません。",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs badly.": "Windows 向けです。Linux では Steam が Proton を使って動かしますが、プレイヤーによると動作はよくありません。",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs perfectly.": "Windows 向けです。Linux では Steam が Proton を使って動かし、プレイヤーによると完璧に動作します。",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs well.": "Windows 向けです。Linux では Steam が Proton を使って動かし、プレイヤーによるとよく動作します。",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs with small problems.": "Windows 向けです。Linux では Steam が Proton を使って動かし、プレイヤーによると小さな問題はあるものの動作します。",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Windows 向けです。Linux では Steam が Proton を使って実行します。ほとんどのゲームは動きますが、すべてではありません。",
- "Made for Windows. Players say it does not run on Linux, even through Steam's Proton.": "Windows 向けです。プレイヤーによると、Steam の Proton を使っても Linux では動作しません。",
  "Make 3D models and animation.": "3D モデルとアニメーションを作成。",
  "Make a bootable USB stick, for Windows.": "起動可能な USB メモリを作成、Windows 用。",
  "Make and open archives, for Mac.": "アーカイブを作成・展開、Mac 用。",
@@ -1742,5 +1737,10 @@
  "VPNs": "VPN",
  "Video editors": "動画編集",
  "Video players": "動画プレーヤー",
- "Virtual machines": "仮想マシン"
+ "Virtual machines": "仮想マシン",
+ "Runs perfectly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "プレイヤーによると Linux で完璧に動作します。Windows 向けのゲームで、Steam が Proton を使って動かします。",
+ "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "プレイヤーによると Linux で快適に動作します。Windows 向けのゲームで、Steam が Proton を使って動かします。",
+ "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "プレイヤーによると Linux では小さな問題がありつつ動作します。Windows 向けのゲームで、Steam が Proton を使って動かします。",
+ "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "プレイヤーによると Linux ではうまく動作しません。Windows 向けのゲームで、Steam が Proton を使って動かします。",
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "プレイヤーによると Linux では動作しません。Windows 向けのゲームで、Steam の Proton でも動かせません。"
 }

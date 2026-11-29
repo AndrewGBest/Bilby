@@ -478,12 +478,7 @@
  "Made by": "제작",
  "Made for TV": "TV용으로 제작됨",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Windows용입니다. Bilby가 Proton으로 여기서 실행되도록 설정합니다. 대부분의 프로그램은 작동하지만 전부는 아닙니다.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs badly.": "Windows용입니다. Linux에서는 Steam이 Proton으로 실행하며, 플레이어들은 잘 돌아가지 않는다고 말합니다.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs perfectly.": "Windows용입니다. Linux에서는 Steam이 Proton으로 실행하며, 플레이어들은 완벽하게 돌아간다고 말합니다.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs well.": "Windows용입니다. Linux에서는 Steam이 Proton으로 실행하며, 플레이어들은 잘 돌아간다고 말합니다.",
- "Made for Windows. On Linux, Steam runs it through Proton, and players say it runs with small problems.": "Windows용입니다. Linux에서는 Steam이 Proton으로 실행하며, 플레이어들은 작은 문제가 있지만 돌아간다고 말합니다.",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Windows용으로 제작되었습니다. Linux에서는 Steam이 Proton으로 실행하며, 대부분의 게임에서 작동하지만 전부는 아닙니다.",
- "Made for Windows. Players say it does not run on Linux, even through Steam's Proton.": "Windows용입니다. 플레이어들은 Steam의 Proton으로도 Linux에서 실행되지 않는다고 말합니다.",
  "Make 3D models and animation.": "3D 모델과 애니메이션을 만듭니다.",
  "Make a bootable USB stick, for Windows.": "Windows에서 부팅 가능한 USB를 만듭니다.",
  "Make and open archives, for Mac.": "Mac에서 압축 파일을 만들고 엽니다.",
@@ -1742,5 +1737,10 @@
  "VPNs": "VPN",
  "Video editors": "동영상 편집기",
  "Video players": "동영상 플레이어",
- "Virtual machines": "가상 머신"
+ "Virtual machines": "가상 머신",
+ "Runs perfectly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "플레이어들에 따르면 Linux에서 완벽하게 실행됩니다. Windows용으로 만들어졌으며 Steam이 Proton으로 실행합니다.",
+ "Runs well on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "플레이어들에 따르면 Linux에서 잘 실행됩니다. Windows용으로 만들어졌으며 Steam이 Proton으로 실행합니다.",
+ "Runs on Linux with small problems, players say. It is made for Windows, and Steam runs it through Proton.": "플레이어들에 따르면 Linux에서 작은 문제가 있지만 실행됩니다. Windows용으로 만들어졌으며 Steam이 Proton으로 실행합니다.",
+ "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.": "플레이어들에 따르면 Linux에서 잘 실행되지 않습니다. Windows용으로 만들어졌으며 Steam이 Proton으로 실행합니다.",
+ "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.": "플레이어들에 따르면 Linux에서 실행되지 않습니다. Windows용으로 만들어졌으며 Steam의 Proton으로도 실행되지 않습니다."
 }
