@@ -16,9 +16,18 @@ any release may change how something works.
   AUR has a newer version of says "Update available", and "Update" or "Update all"
   builds it again. Its page says which version is installed and can uninstall it.
 - An AUR package that is already installed says "Reinstall" on its button.
-- **Snaps that are installed show in the Library**, with their version on their
-  page, where they can be opened and uninstalled. [Written from how snapd keeps its
-  folders; not yet tried on a computer with snaps.]
+- **Snaps that are installed show in the Library**, also ones that run in a
+  terminal, with their version on their page, where they can be uninstalled.
+- A project's own build for Linux is offered before its Windows installer, where
+  Bilby could run that through Proton.
+- A package file for pacman (from a project's releases) is installed by pacman,
+  through the password prompt. It used to be "opened", which on Arch does nothing.
+- Installing a Windows program no longer makes Bilby think Steam is installed.
+- A Steam game on a device without Steam takes you to Steam's page, in place of
+  saying Steam had taken over.
+- An app installed in its stable version no longer says a nightly build is an
+  update for it.
+- A Flatpak bundle or package file Bilby installed is listed once in the Library.
 
 - **Each source says what it does to keep you safe.** An app's page has a "What
   to know about" block saying the same five things of every source: who

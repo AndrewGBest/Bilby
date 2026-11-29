@@ -51,7 +51,9 @@ pub fn default_libraries(os: Os) -> Vec<PathBuf> {
         }
         _ => Vec::new(),
     };
-    roots.retain(|root| root.is_dir());
+    // Only where Steam keeps games. The folder alone is not Steam: Proton, fetched to
+    // run a Windows program, puts its files in a folder of the same name.
+    roots.retain(|root| root.join("steamapps").is_dir()); // (not shown)
     let mut libraries: Vec<PathBuf> = Vec::new();
     for root in &roots {
         libraries.push(root.join("steamapps"));

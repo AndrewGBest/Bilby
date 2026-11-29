@@ -21,9 +21,13 @@ impl App {
         self.job(
             |app| {
                 let os = app.platform.read().unwrap().os;
+                // (A Flatpak the store installed from a bundle is in its library
+                // under the project it came from, and is not listed again here.)
+                let bundles: Vec<String> = app.state().library.iter().map(|entry| entry.flatpak.clone()).collect();
                 let mut apps: Vec<(String, String)> =
                     bilby_core::source::flathub::installed_apps(&app.dirs.flatpak_roots)
                         .into_iter()
+                        .filter(|(id, _)| !bundles.iter().any(|bundle| bundle == id))
                         .map(|(id, name)| (format!("flathub:{id}"), name))
                         .collect();
                 let libraries =
@@ -36,7 +40,22 @@ impl App {
                 // What the system's package manager installed and shows in the app menu.
                 let catalog = app.catalog();
                 let mut entries = std::collections::HashMap::new();
+                // Package files the store installed itself (a project's own build
+                // from GitHub) have their place in the library already: the system's
+                // package of that name is not listed a second time.
+                let own_files: Vec<String> = app
+                    .state()
+                    .library
+                    .iter()
+                    .filter_map(|entry| entry.path.as_deref())
+                    .filter_map(|path| Path::new(path).file_name().map(|name| name.to_string_lossy().into_owned()))
+                    .filter(|file| file.contains(".pkg.tar")) // (not shown)
+                    .collect();
+                let own_package = |name: &str| own_files.iter().any(|file| file.starts_with(&format!("{name}-")));
                 for (id, name, entry) in catalog.installed_programs() {
+                    if own_package(&id.key) {
+                        continue;
+                    }
                     let id = id.to_string();
                     if !apps.iter().any(|(known, _)| known.eq_ignore_ascii_case(&id)) {
                         if let Some(entry) = entry {
@@ -51,7 +70,8 @@ impl App {
                 // entry in the app menu: it is there to be updated and removed.
                 let mut aur = crate::Aur::default();
                 if catalog.available_sources().contains(&SourceKind::Aur) {
-                    let installed = install::aur::foreign(app.host.as_ref());
+                    let mut installed = install::aur::foreign(app.host.as_ref());
+                    installed.retain(|(name, _)| !own_package(name));
                     let names: Vec<String> = installed.iter().map(|(name, _)| name.clone()).collect();
                     let newest = catalog.versions(SourceKind::Aur, &names);
                     aur.pending = install::aur::pending(app.host.as_ref(), &installed, &newest);

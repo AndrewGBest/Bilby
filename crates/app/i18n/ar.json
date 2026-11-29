@@ -415,7 +415,6 @@
  "Install Steam": "تثبيت Steam",
  "Install again": "إعادة التثبيت",
  "Install the helpers Steam uses to run Windows games.": "ثبّت الأدوات المساعدة التي يستخدمها Steam لتشغيل ألعاب Windows.",
- "Install the package with pacman": "تثبيت الحزمة باستخدام pacman",
  "Install the snap": "تثبيت snap",
  "Install with Steam": "التثبيت عبر Steam",
  "Install {} now": "تثبيت {} الآن",
@@ -1511,5 +1510,9 @@
  "{} could not be built. The install log shows what the build said.": "تعذّر بناء {}. سجل التثبيت يُظهر ما قاله البناء.",
  "{} needs {}, which could not be found for this computer.": "{} يحتاج إلى {}، ولم يُعثر عليه لهذا الحاسوب.",
  "{} needs {}, which is also from the AUR. Building that first.": "{} يحتاج إلى {}، وهو من AUR أيضًا. يُبنى ذاك أولًا.",
- "{} was built, but could not be installed.": "بُني {}، لكن تعذّر تثبيته."
+ "{} was built, but could not be installed.": "بُني {}، لكن تعذّر تثبيته.",
+ "Installing {} with pacman": "جارٍ تثبيت {} باستخدام pacman",
+ "Steam is not installed on this device. Install it first.": "Steam غير مثبَّت على هذا الجهاز. ثبّته أولًا.",
+ "Your system asks for your password, and pacman installs the package": "يطلب نظامك كلمة المرور، ثم يثبّت pacman الحزمة",
+ "{}Installed.": "{}تم التثبيت."
 }

@@ -171,32 +171,51 @@ impl Source for SnapStore {
         SourceKind::Snap
     }
 
-    /// The snaps on this device that have an entry in the app menu: apps a person
-    /// opens, not the runtimes and the snapd that came along with them.
+    /// The snaps on this device that a person installed: apps, also ones that run
+    /// in a terminal, and not the runtimes and the snapd that came along with them.
+    /// Each is there to be opened where it has a menu entry, and to be removed.
     fn installed_apps(&self) -> Vec<OnDevice> {
         let mut found: Vec<OnDevice> = Vec::new();
-        let mut entries: Vec<PathBuf> =
-            std::fs::read_dir(&self.entries).into_iter().flatten().flatten().map(|entry| entry.path()).collect();
-        entries.sort();
-        for entry in entries {
-            let file = entry.file_name().and_then(|name| name.to_str()).unwrap_or_default().to_string();
-            let Some((snap, app)) = file.strip_suffix(".desktop").and_then(|stem| stem.split_once('_')) else {
-                continue;
-            }; // (not shown)
-            if !crate::model::valid_key(SourceKind::Snap, snap) || self.installed_version(snap).is_none() {
-                continue;
-            }
-            let Some(name) =
-                std::fs::read_to_string(&entry).ok().and_then(|text| super::system::menu_entry_name(&text))
-            else {
-                continue;
-            };
-            let device = OnDevice { key: snap.to_string(), name, offered: true, entry: Some(entry.clone()) };
-            match found.iter_mut().find(|known| known.key == snap) {
-                // A snap with several entries is known by the one named after it.
-                Some(known) if app == snap => *known = device,
-                Some(_) => {}
-                None => found.push(device),
+        for root in &self.roots {
+            let mut snaps: Vec<PathBuf> =
+                std::fs::read_dir(root).into_iter().flatten().flatten().map(|entry| entry.path()).collect();
+            snaps.sort();
+            for folder in snaps {
+                let snap = folder.file_name().and_then(|name| name.to_str()).unwrap_or_default().to_string();
+                let Ok(described) = std::fs::read_to_string(folder.join("current/meta/snap.yaml")) else { continue }; // (not shown)
+                let said = |key: &str| {
+                    described
+                        .lines()
+                        .find_map(|line| line.strip_prefix(key))
+                        .map(|v| v.trim().trim_matches(['\'', '"']).to_string())
+                };
+                // A snap says what it is when it is not an app: "base", "snapd", "core".
+                let kind = said("type:").unwrap_or_else(|| "app".to_string()); // (not shown)
+                if kind != "app"
+                    || !crate::model::valid_key(SourceKind::Snap, &snap)
+                    || found.iter().any(|known| known.key == snap)
+                {
+                    continue;
+                }
+                // Its menu entries are `snap_app.desktop`; the one named after the
+                // snap itself is the one it is known by.
+                let entries = [format!("{snap}_{snap}.desktop")].into_iter().chain(
+                    std::fs::read_dir(&self.entries)
+                        .into_iter()
+                        .flatten()
+                        .flatten()
+                        .filter_map(|entry| entry.file_name().into_string().ok())
+                        .filter(|file| file.starts_with(&format!("{snap}_")) && file.ends_with(".desktop")), // (not shown)
+                );
+                let entry = entries.map(|file| self.entries.join(file)).find(|path| {
+                    std::fs::read_to_string(path).is_ok_and(|text| super::system::menu_entry_name(&text).is_some())
+                });
+                let shown = entry
+                    .as_ref()
+                    .and_then(|path| std::fs::read_to_string(path).ok())
+                    .and_then(|text| super::system::menu_entry_name(&text));
+                let name = shown.or_else(|| said("title:")).unwrap_or_else(|| snap.clone()); // (not shown)
+                found.push(OnDevice { key: snap, name, offered: true, entry });
             }
         }
         found

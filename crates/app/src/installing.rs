@@ -61,6 +61,12 @@ impl App {
         );
     }
 
+    /// Is Steam missing from this device? (It has no library of games anywhere.)
+    pub(crate) fn lacks_steam(&self) -> bool {
+        let os = self.platform.read().unwrap().os;
+        self.steam_libraries.clone().unwrap_or_else(|| bilby_core::source::steam::default_libraries(os)).is_empty()
+    }
+
     /// Is this the app being downloaded right now?
     pub(crate) fn installing_is(&self, id: &str) -> bool {
         self.installing.lock().unwrap().as_ref().is_some_and(|(busy, _)| busy.eq_ignore_ascii_case(id))
@@ -100,6 +106,17 @@ impl App {
             let current = self.current.lock().unwrap();
             current.release().and_then(|r| r.options.get(index.max(0) as usize).map(|o| o.plan.action.clone()))
         };
+        // Handing over to a store that is not on this device would hand over to
+        // nothing: the person is taken to the page that installs that store instead.
+        if action == Some(Action::OpenStore) && store.get_app().id.starts_with("steam:") && self.lacks_steam() {
+            self.toast(ui, "Steam is not installed on this device. Install it first.", true);
+            // Where this device can get Steam from, its page is opened.
+            let needed = store.get_helper_id().to_string();
+            if !needed.is_empty() {
+                self.open(ui, &needed);
+            }
+            return;
+        }
         if !quiet && action.is_some_and(|action| !self.ask_where_to_save(&action)) {
             return;
         }
@@ -441,9 +458,14 @@ impl App {
                         }
                         app.update_state(ui, |state| state.record_install(entry));
                         // Installing an older version on purpose leaves an update pending.
-                        let newest = details.versions.first().map(|r| r.version.clone()).unwrap_or_default();
-                        let status = if bilby_core::version::is_newer(&newest, &version) {
-                            let label = details.versions[0].options.first().map(|o| o.label()).unwrap_or_default();
+                        // Against the release the store would offer, not the first in
+                        // the list: that may be a nightly build, which is no update to
+                        // someone on the stable version.
+                        let offered = details.release.as_ref();
+                        let newest = offered.map(|r| r.version.clone()).unwrap_or_default();
+                        let status = if !newest.is_empty() && bilby_core::version::is_newer(&newest, &version) {
+                            let label =
+                                offered.and_then(|r| r.options.first()).map(|o| o.label()).unwrap_or_default();
                             UpdateStatus::Available { version: newest, label }
                         } else {
                             UpdateStatus::UpToDate

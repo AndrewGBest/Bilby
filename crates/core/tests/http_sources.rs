@@ -735,8 +735,12 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     assert!(!release.version.is_empty() && release.assets[0].size > 0);
     assert_eq!(release.assets[0].info.as_ref().unwrap().format, bilby_core::asset::Format::SnapStore);
     assert!(source.about("vlc").unwrap().unwrap().starts_with("VLC is"));
-    // Nothing is installed on a machine without snapd's folders.
-    assert!(source.installed_apps().is_empty() && source.summary("vlc").unwrap().installed_version.is_none());
+    // Nothing is installed where snapd has no folders. (Asked of an empty folder, not
+    // of the computer the test runs on, which may well have snaps.)
+    let nowhere = std::env::temp_dir().join(format!("bilby-no-snaps-{}", std::process::id()));
+    let bare =
+        SnapStore::with_api(Arc::new(client(&server, None)), &server.url("/snap")).installed_under(&nowhere, &nowhere);
+    assert!(bare.installed_apps().is_empty() && bare.summary("vlc").unwrap().installed_version.is_none());
     // With VLC installed by snapd: it is one of the device's apps, by the name its
     // menu entry gives, and its page knows the version that is here.
     let root = std::env::temp_dir().join(format!("bilby-snaps-{}", std::process::id()));
@@ -746,7 +750,11 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     std::fs::create_dir_all(snaps.join("core22/current/meta")).unwrap();
     std::fs::create_dir_all(&menu).unwrap();
     std::fs::write(snaps.join("vlc/current/meta/snap.yaml"), "name: vlc\nversion: '3.0.20'\n").unwrap();
-    std::fs::write(snaps.join("core22/current/meta/snap.yaml"), "name: core22\nversion: '20240111'\n").unwrap();
+    std::fs::write(snaps.join("core22/current/meta/snap.yaml"), "name: core22\nversion: '20240111'\ntype: base\n")
+        .unwrap();
+    // A terminal program has no menu entry of the kind that opens it, and is still listed.
+    std::fs::create_dir_all(snaps.join("htop/current/meta")).unwrap();
+    std::fs::write(snaps.join("htop/current/meta/snap.yaml"), "name: htop\nversion: 3.5.3\n").unwrap();
     std::fs::write(
         menu.join("vlc_vlc.desktop"),
         "[Desktop Entry]\nType=Application\nName=VLC media player\nExec=/snap/bin/vlc %U\n",
@@ -755,9 +763,10 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     let source =
         SnapStore::with_api(Arc::new(client(&server, None)), &server.url("/snap")).installed_under(&snaps, &menu);
     let here = source.installed_apps();
-    assert_eq!(here.len(), 1, "the runtime that came with it is not an app: {here:?}");
-    assert_eq!((here[0].key.as_str(), here[0].name.as_str()), ("vlc", "VLC media player"));
-    assert_eq!(here[0].entry.as_deref(), Some(menu.join("vlc_vlc.desktop").as_path()));
+    assert_eq!(here.len(), 2, "the runtime that came with them is not an app: {here:?}");
+    assert_eq!((here[0].key.as_str(), here[0].name.as_str(), &here[0].entry), ("htop", "htop", &None));
+    assert_eq!((here[1].key.as_str(), here[1].name.as_str()), ("vlc", "VLC media player"));
+    assert_eq!(here[1].entry.as_deref(), Some(menu.join("vlc_vlc.desktop").as_path()));
     assert_eq!(source.summary("vlc").unwrap().installed_version.as_deref(), Some("3.0.20"));
     let _ = std::fs::remove_dir_all(&root);
     // Whether this snap is held in, as the store lists it for the stable channel.

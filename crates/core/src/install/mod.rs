@@ -119,7 +119,7 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
             (Action::OpenFile, "Install", Some(format!("sudo {tool} install ./{file}")))
         }
         Format::PacmanPkg => {
-            steps.push("Install the package with pacman".to_string());
+            steps.push("Your system asks for your password, and pacman installs the package".to_string());
             (Action::OpenFile, "Install", Some(format!("sudo pacman -U ./{file}")))
         }
         Format::Flatpak => {
@@ -515,6 +515,15 @@ fn execute_step(
                 std::fs::remove_file(&dest)?;
             }
             Ok(Outcome { message: format!("{verified}Installed to {}", target.display()), file: Some(target), store_managed: true, flatpak_app: None })
+        }
+        // A package for pacman: Arch has no installer that opens one, so pacman is
+        // asked directly, through the password prompt. It brings in what the
+        // package needs from the repositories.
+        Action::OpenFile if dest.to_string_lossy().contains(".pkg.tar") => { // (not shown)
+            let file = dest.to_string_lossy().into_owned();
+            journal::note(format!("Installing {file} with pacman"));
+            run_program(&dirs.elevate, &["pacman", "-U", "--noconfirm", &file], "pacman", progress)?;
+            Ok(Outcome { message: format!("{verified}Installed."), file: Some(dest), store_managed: false, flatpak_app: None })
         }
         Action::OpenFile => {
             // The download succeeded either way; a missing handler is not a failure.

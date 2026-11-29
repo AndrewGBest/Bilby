@@ -411,7 +411,6 @@
  "Install Steam": "Steam इंस्टॉल करें",
  "Install again": "फिर से इंस्टॉल करें",
  "Install the helpers Steam uses to run Windows games.": "वे हेल्पर इंस्टॉल करें जिनसे Steam Windows गेम चलाता है।",
- "Install the package with pacman": "पैकेज को pacman से इंस्टॉल करें",
  "Install the snap": "snap इंस्टॉल करें",
  "Install with Steam": "Steam से इंस्टॉल करें",
  "Install {} now": "{} अभी इंस्टॉल करें",
@@ -1471,5 +1470,9 @@
  "{} could not be built. The install log shows what the build said.": "{} बिल्ड नहीं हो सका। इंस्टॉल लॉग दिखाता है कि बिल्ड ने क्या कहा।",
  "{} needs {}, which could not be found for this computer.": "{} को {} चाहिए, जो इस कंप्यूटर के लिए नहीं मिला।",
  "{} needs {}, which is also from the AUR. Building that first.": "{} को {} चाहिए, जो AUR से ही आता है। पहले उसे बनाया जा रहा है।",
- "{} was built, but could not be installed.": "{} बन गया, पर इंस्टॉल नहीं हो सका।"
+ "{} was built, but could not be installed.": "{} बन गया, पर इंस्टॉल नहीं हो सका।",
+ "Installing {} with pacman": "pacman से {} इंस्टॉल हो रहा है",
+ "Steam is not installed on this device. Install it first.": "इस डिवाइस पर Steam इंस्टॉल नहीं है। पहले इसे इंस्टॉल करें।",
+ "Your system asks for your password, and pacman installs the package": "आपका सिस्टम पासवर्ड माँगता है, और pacman पैकेज इंस्टॉल करता है",
+ "{}Installed.": "{}इंस्टॉल हो गया।"
 }

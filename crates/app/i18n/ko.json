@@ -410,7 +410,6 @@
  "Install Steam": "Steam 설치",
  "Install again": "다시 설치",
  "Install the helpers Steam uses to run Windows games.": "Steam이 Windows 게임을 실행하는 데 쓰는 도우미를 설치합니다.",
- "Install the package with pacman": "pacman으로 패키지를 설치합니다",
  "Install the snap": "snap을 설치합니다",
  "Install with Steam": "Steam으로 설치",
  "Install {} now": "지금 {} 설치",
@@ -1461,5 +1460,9 @@
  "{} could not be built. The install log shows what the build said.": "{}을(를) 빌드할 수 없습니다. 빌드의 출력은 설치 로그에서 볼 수 있습니다.",
  "{} needs {}, which could not be found for this computer.": "{}에는 {}이(가) 필요하지만, 이 컴퓨터용으로 찾을 수 없습니다.",
  "{} needs {}, which is also from the AUR. Building that first.": "{}에는 {}이(가) 필요하며, 이것도 AUR에 있습니다. 먼저 그것을 빌드합니다.",
- "{} was built, but could not be installed.": "{}은(는) 빌드되었지만 설치할 수 없습니다."
+ "{} was built, but could not be installed.": "{}은(는) 빌드되었지만 설치할 수 없습니다.",
+ "Installing {} with pacman": "pacman으로 {} 설치 중",
+ "Steam is not installed on this device. Install it first.": "이 기기에 Steam이 설치되어 있지 않습니다. 먼저 설치하세요.",
+ "Your system asks for your password, and pacman installs the package": "시스템이 비밀번호를 묻고, pacman이 패키지를 설치합니다",
+ "{}Installed.": "{}설치했습니다."
 }

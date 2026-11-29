@@ -410,7 +410,6 @@
  "Install Steam": "Steam をインストール",
  "Install again": "再インストール",
  "Install the helpers Steam uses to run Windows games.": "Steam が Windows ゲームの実行に使う補助ツールをインストールします。",
- "Install the package with pacman": "pacman でパッケージをインストールします",
  "Install the snap": "snap をインストールします",
  "Install with Steam": "Steam でインストール",
  "Install {} now": "{} を今すぐインストール",
@@ -1461,5 +1460,9 @@
  "{} could not be built. The install log shows what the build said.": "{} をビルドできませんでした。ビルドの出力はインストールログで確認できます。",
  "{} needs {}, which could not be found for this computer.": "{} には {} が必要ですが、このコンピューター向けには見つかりませんでした。",
  "{} needs {}, which is also from the AUR. Building that first.": "{} には {} が必要で、これも AUR のものです。先にそちらをビルドします。",
- "{} was built, but could not be installed.": "{} はビルドできましたが、インストールできませんでした。"
+ "{} was built, but could not be installed.": "{} はビルドできましたが、インストールできませんでした。",
+ "Installing {} with pacman": "pacman で {} をインストールしています",
+ "Steam is not installed on this device. Install it first.": "このデバイスには Steam がインストールされていません。先にインストールしてください。",
+ "Your system asks for your password, and pacman installs the package": "システムがパスワードを求め、pacman がパッケージをインストールします",
+ "{}Installed.": "{}インストールしました。"
 }

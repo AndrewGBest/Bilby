@@ -504,9 +504,14 @@ impl Catalog {
             use crate::asset::Format;
             matches!(o.info.format, Format::Archive | Format::Binary | Format::ApkBundle)
         };
+        // But a program made for this system comes before one made for Windows and
+        // set up to run here, even where the first is a file to unpack: its own
+        // build is the one that is known to work.
+        let borrowed = |o: &InstallOption| o.verdict.note.as_deref() == Some(crate::compat::VIA_PROTON);
         options.sort_by(|a, b| {
-            by_hand(a)
-                .cmp(&by_hand(b))
+            borrowed(a)
+                .cmp(&borrowed(b))
+                .then_with(|| by_hand(a).cmp(&by_hand(b)))
                 .then_with(|| b.verdict.score.cmp(&a.verdict.score))
                 .then_with(|| a.asset.name.cmp(&b.asset.name))
         });
@@ -917,6 +922,34 @@ mod tests {
     fn best(preset: &str, app: &str) -> String {
         let d = demo(preset).details(&id(app)).unwrap();
         d.release.unwrap().options.first().map(|o| o.asset.name.clone()).unwrap_or_default()
+    }
+
+    #[test]
+    fn a_build_for_this_system_comes_before_a_windows_one_run_through_proton() {
+        // As GitLab's own command-line tool publishes them: a Windows installer and
+        // an archive for Linux. The archive has to be unpacked by hand, and is still
+        // the one to offer first on Linux.
+        let mut platform = Platform::preset("linux-x64-arch").unwrap();
+        platform.linux.as_mut().unwrap().windows = true;
+        let catalog = Catalog::demo(platform);
+        let file = |name: &str| crate::model::Asset {
+            name: name.to_string(),
+            size: 1,
+            url: String::new(),
+            digest: None,
+            info: None,
+        };
+        let release = Release {
+            version: "1.0".to_string(),
+            published: String::new(),
+            prerelease: false,
+            downloads: None,
+            notes: String::new(),
+            assets: vec![file("glab_1.0_Windows_x86_64_installer.exe"), file("glab_1.0_linux_amd64.tar.gz")],
+        };
+        let offered: Vec<String> =
+            catalog.resolve_release(&release).options.iter().map(|o| o.asset.name.clone()).collect();
+        assert_eq!(offered, ["glab_1.0_linux_amd64.tar.gz", "glab_1.0_Windows_x86_64_installer.exe"]);
     }
 
     #[test]

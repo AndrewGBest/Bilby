@@ -412,7 +412,6 @@
  "Install Steam": "Установить Steam",
  "Install again": "Установить снова",
  "Install the helpers Steam uses to run Windows games.": "Установить компоненты, с помощью которых Steam запускает игры для Windows.",
- "Install the package with pacman": "Установить пакет через pacman",
  "Install the snap": "Установить snap",
  "Install with Steam": "Установить через Steam",
  "Install {} now": "Установить {} сейчас",
@@ -1481,5 +1480,9 @@
  "{} could not be built. The install log shows what the build said.": "Не удалось собрать {}. В журнале установки видно, что сообщила сборка.",
  "{} needs {}, which could not be found for this computer.": "Для {} нужен {}, который не найден для этого компьютера.",
  "{} needs {}, which is also from the AUR. Building that first.": "Для {} нужен {}, который тоже из AUR. Сначала собирается он.",
- "{} was built, but could not be installed.": "{} собран, но установить его не удалось."
+ "{} was built, but could not be installed.": "{} собран, но установить его не удалось.",
+ "Installing {} with pacman": "Установка {} с помощью pacman",
+ "Steam is not installed on this device. Install it first.": "Steam не установлен на этом устройстве. Сначала установите его.",
+ "Your system asks for your password, and pacman installs the package": "Система запрашивает ваш пароль, и pacman устанавливает пакет",
+ "{}Installed.": "{}Установлено."
 }

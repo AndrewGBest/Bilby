@@ -411,7 +411,6 @@
  "Install Steam": "Installer Steam",
  "Install again": "Réinstaller",
  "Install the helpers Steam uses to run Windows games.": "Installez les outils dont Steam se sert pour lancer les jeux Windows.",
- "Install the package with pacman": "Installer le paquet avec pacman",
  "Install the snap": "Installer le snap",
  "Install with Steam": "Installer avec Steam",
  "Install {} now": "Installer {} maintenant",
@@ -1471,5 +1470,9 @@
  "{} could not be built. The install log shows what the build said.": "{} n'a pas pu être construit. Le journal d'installation montre ce que la construction a répondu.",
  "{} needs {}, which could not be found for this computer.": "{} a besoin de {}, introuvable pour cet ordinateur.",
  "{} needs {}, which is also from the AUR. Building that first.": "{} a besoin de {}, qui vient aussi de l'AUR. Construction de celui-ci d'abord.",
- "{} was built, but could not be installed.": "{} a été construit, mais n'a pas pu être installé."
+ "{} was built, but could not be installed.": "{} a été construit, mais n'a pas pu être installé.",
+ "Installing {} with pacman": "Installation de {} avec pacman",
+ "Steam is not installed on this device. Install it first.": "Steam n'est pas installé sur cet appareil. Installez-le d'abord.",
+ "Your system asks for your password, and pacman installs the package": "Votre système demande votre mot de passe, et pacman installe le paquet",
+ "{}Installed.": "{}Installé."
 }

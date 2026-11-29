@@ -410,7 +410,6 @@
  "Install Steam": "安装 Steam",
  "Install again": "再次安装",
  "Install the helpers Steam uses to run Windows games.": "安装 Steam 运行 Windows 游戏所用的辅助组件。",
- "Install the package with pacman": "用 pacman 安装软件包",
  "Install the snap": "安装 snap",
  "Install with Steam": "用 Steam 安装",
  "Install {} now": "立即安装 {}",
@@ -1461,5 +1460,9 @@
  "{} could not be built. The install log shows what the build said.": "无法构建 {}。安装日志显示了构建过程的输出。",
  "{} needs {}, which could not be found for this computer.": "{} 需要 {}，但在这台电脑上找不到它。",
  "{} needs {}, which is also from the AUR. Building that first.": "{} 需要 {}，它同样来自 AUR。先构建它。",
- "{} was built, but could not be installed.": "{} 已构建，但无法安装。"
+ "{} was built, but could not be installed.": "{} 已构建，但无法安装。",
+ "Installing {} with pacman": "正在用 pacman 安装 {}",
+ "Steam is not installed on this device. Install it first.": "此设备上未安装 Steam。请先安装它。",
+ "Your system asks for your password, and pacman installs the package": "系统会要求输入密码，然后 pacman 安装软件包",
+ "{}Installed.": "{}已安装。"
 }
