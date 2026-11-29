@@ -735,3 +735,43 @@ fn a_program_a_torrent_brought_is_installed_only_when_asked_and_confirmed() {
     assert_eq!(s.saved().library.len(), 1);
     assert!(folder.join("Tool-2.0-x86_64.AppImage").is_file(), "the downloaded copy stays where it was");
 }
+
+/// A torrent started from a project's page: once it is here, that page leads to
+/// the torrent's own, where what it brought can be installed.
+#[cfg(unix)]
+#[test]
+fn a_torrent_from_a_projects_page_leads_to_installing_what_it_brought() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let id = "github:mapstack/mapstack";
+    let folder = s.dirs.downloads.join("Mapstack");
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("Mapstack-5.0.0-x86_64.AppImage"), b"\x7fELF pretend").unwrap();
+    let files = [("Mapstack-5.0.0-x86_64.AppImage".to_string(), 12u64)];
+    bilby_core::demo::pretend_arrival(id, &folder.to_string_lossy(), &files);
+
+    s.app.open(&s.ui, id);
+    assert_eq!(s.option_labels(), ["Torrent · x86_64"]);
+    assert_eq!(s.store().get_torrent_offer(), "");
+    s.store().invoke_install(0);
+    if s.store().get_gate() != 0 {
+        s.store().invoke_gate_answer(true);
+    }
+    assert!(s.store().get_torrent_status().starts_with("Downloaded to "), "{}", s.store().get_torrent_status());
+    let offer = s.store().get_torrent_offer().to_string();
+    assert!(offer.starts_with("torrent:") && offer.len() == 48, "{offer}");
+    assert!(s.saved().library.is_empty(), "nothing is installed by the download itself");
+    // Its own page offers the program, behind the question asked every time.
+    s.store().invoke_open(offer.into());
+    assert_eq!(s.option_labels(), ["AppImage · x86_64", "Torrent · any CPU"]);
+    s.store().invoke_install(0);
+    assert_eq!(s.store().get_gate_title(), "Install a program from a torrent?");
+    s.store().invoke_gate_answer(true);
+    assert!(
+        s.dirs.applications.join("Mapstack-5.0.0-x86_64.AppImage").is_file(),
+        "{}",
+        s.store().get_install_message()
+    );
+    // Another page's download offers nothing of this one's.
+    s.app.open(&s.ui, "github:skyline-tv/atlas");
+    assert_eq!(s.store().get_torrent_offer(), "");
+}

@@ -448,6 +448,7 @@ impl App {
                     store.set_torrent_files(ModelRc::default());
                     store.set_torrent_files_more(0);
                     store.set_torrent_place(SharedString::new());
+                    store.set_torrent_offer(SharedString::new());
                     return;
                 };
                 let percent = (progress.done * 100.0).floor() as u32;
@@ -488,6 +489,21 @@ impl App {
                         app.keep_torrents(ui);
                         return app.open(ui, &hash);
                     }
+                }
+                // Started from a project's or a recipe's page: the torrent has a
+                // page of its own, which is where what it brought is installed from.
+                let offer = match by_bilby && !progress.trouble && !hash.starts_with("torrent:") {
+                    // (not shown)
+                    true => bilby_core::source::torrent::offer_from(&progress).unwrap_or_default(),
+                    false => String::new(),
+                };
+                if !offer.is_empty() {
+                    app.keep_torrents(ui);
+                }
+                store.set_torrent_offer(offer.as_str().into());
+                // The line under the button said it was on its way: now it is here.
+                if by_bilby && progress.finished && store.get_install_message() == l("Bilby is downloading it.") {
+                    store.set_install_message(l("Downloaded"));
                 }
                 store.set_torrent_files_more(more as i32);
                 app.show_downloads(ui);

@@ -1203,11 +1203,18 @@ export component DetailsBody inherits Rectangle {
                 }
                 if Store.torrent-place != "" : HorizontalLayout {
                     alignment: start;
+                    spacing: 8px;
                     Button {
                         text: @tr("Show in folder");
                         primary: false;
                         accessible-label: @tr("Show the downloaded files in their folder");
                         clicked => { Store.show-torrent-files(); }
+                    }
+                    if Store.torrent-offer != "" : Button {
+                        text: @tr("Install from what it brought");
+                        primary: false;
+                        accessible-label: @tr("See what this download brought that can be installed");
+                        clicked => { Store.open(Store.torrent-offer); }
                     }
                 }
             }
@@ -1388,6 +1395,11 @@ export component DetailsBody inherits Rectangle {
                     primary: false;
                     clicked => { Store.open-url(Store.homepage); }
                 }
+                for link in Store.links : Button {
+                    text: link.label;
+                    primary: false;
+                    clicked => { Store.open-url(link.url); }
+                }
             }
 
             // Side by side they are wider than a small phone.
@@ -1395,6 +1407,14 @@ export component DetailsBody inherits Rectangle {
                 text: @tr("Project page");
                 primary: false;
                 clicked => { Store.open-url(Store.homepage); }
+            }
+            if compact : VerticalLayout {
+                spacing: 8px;
+                for link in Store.links : Button {
+                    text: link.label;
+                    primary: false;
+                    clicked => { Store.open-url(link.url); }
+                }
             }
 
         }

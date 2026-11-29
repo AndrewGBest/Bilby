@@ -156,6 +156,27 @@ fn brought(torrent: &Torrent) -> Vec<Asset> {
     assets
 }
 
+/// A torrent started from another page (a project's, a recipe's) is all here:
+/// keep it as a torrent of its own, and say which page offers to install what it
+/// brought. `None` when it brought nothing the store installs, or the client did
+/// not say which torrent it is.
+pub fn offer_from(progress: &crate::torrent::Progress) -> Option<String> {
+    let hash = progress.hash.to_ascii_lowercase();
+    if !progress.finished || hash.len() != 40 || !hash.chars().all(|c| c.is_ascii_hexdigit()) {
+        return None;
+    }
+    crate::torrent::remember(Torrent {
+        hash: hash.clone(),
+        name: progress.name.clone(),
+        files: progress.files.clone(),
+        size: progress.files.iter().map(|(_, size)| size).sum(),
+        ..Torrent::default()
+    });
+    crate::torrent::arrived(&hash, &progress.path, &progress.files);
+    let torrent = crate::torrent::remembered(&hash)?;
+    (!brought(&torrent).is_empty()).then(|| AppId::new(SourceKind::Torrent, hash).to_string())
+}
+
 impl Source for Torrents {
     fn kind(&self) -> SourceKind {
         SourceKind::Torrent

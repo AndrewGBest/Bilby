@@ -957,6 +957,10 @@ msgctxt "TvShell"
 msgid "Install again"
 msgstr "再次安装"
 
+msgctxt "DetailsBody"
+msgid "Install from what it brought"
+msgstr "从下载到的内容安装"
+
 msgctxt "OtherSource"
 msgid "Install from {} instead"
 msgstr "改为从 {} 安装"
@@ -1853,6 +1857,10 @@ msgstr "在 {} 上查看"
 msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "前往查看"
+
+msgctxt "DetailsBody"
+msgid "See what this download brought that can be installed"
+msgstr "查看这次下载带来的可安装内容"
 
 msgctxt "ReviewForm"
 msgid "Send review"

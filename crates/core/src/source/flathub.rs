@@ -180,6 +180,10 @@ struct ScreenshotSize {
 #[derive(Deserialize)]
 struct Urls {
     homepage: Option<String>,
+    bugtracker: Option<String>,
+    donation: Option<String>,
+    vcs_browser: Option<String>,
+    help: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -237,6 +241,7 @@ impl Flathub {
             origin: None,
             installed_version: self.installed(&id).then(|| "installed".to_string()),
             installed_size: None,
+            links: Vec::new(),
             rating: None,
             icon_url: None,
             downloads: None,
@@ -431,8 +436,24 @@ impl Source for Flathub {
         }
         app.license = a.project_license;
         app.icon_url = own_media(a.icon);
-        if let Some(homepage) = a.urls.and_then(|u| u.homepage).filter(|u| u.starts_with("https://")) {
-            app.homepage = homepage;
+        if let Some(urls) = a.urls {
+            let safe = |url: Option<String>| url.filter(|u| u.starts_with("https://") && u.len() < 400);
+            if let Some(homepage) = safe(urls.homepage) {
+                app.homepage = homepage;
+            }
+            // The other pages its makers name, for whoever wants to say something is
+            // broken, give something, read the code, or read how it is used.
+            let named = [
+                ("bugs", urls.bugtracker),    // (not shown)
+                ("donate", urls.donation),    // (not shown)
+                ("source", urls.vcs_browser), // (not shown)
+                ("help", urls.help),          // (not shown)
+            ];
+            for (kind, url) in named {
+                if let Some(url) = safe(url) {
+                    app.links.push((kind, url));
+                }
+            }
         }
         Ok(app)
     }

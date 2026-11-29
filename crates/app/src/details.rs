@@ -4,7 +4,7 @@ use crate::cards::{at_the_top, find_card, option_row, tint_for, CATEGORY_CARD, S
 use crate::gate::Guarded;
 use crate::pictures::{decode_picture, decode_screenshot, picture_for, picture_sizes, PICTURES};
 use crate::text::{initials, l, links_in, plain_about, plain_licence, plain_notes};
-use crate::{App, AppCard, AppWindow, Current, HiddenRow, ReviewRow, Store, VideoRow};
+use crate::{App, AppCard, AppWindow, Current, HiddenRow, PageLink, ReviewRow, Store, VideoRow};
 use bilby_core::install::{self, Action};
 use bilby_core::model::{age_label, AppDetails, AppId, SourceKind};
 use bilby_core::state::{now_unix, Favourite};
@@ -118,6 +118,7 @@ impl App {
         store.set_torrent_status(SharedString::new());
         store.set_torrent_progress(-1.0);
         store.set_torrent_place(SharedString::new());
+        store.set_torrent_offer(SharedString::new());
         store.set_torrent_detail(SharedString::new());
         store.set_torrent_files(ModelRc::default());
         store.set_torrent_files_more(0);
@@ -138,6 +139,7 @@ impl App {
         store.set_release_age(SharedString::new());
         store.set_license(SharedString::new());
         store.set_homepage(SharedString::new());
+        store.set_links(ModelRc::default());
         store.set_source_page(SharedString::new());
         store.set_options(ModelRc::default());
         store.set_hidden(ModelRc::default());
@@ -374,6 +376,22 @@ impl App {
         store.set_app(at_the_top(card));
         store.set_license(plain_licence(details.summary.license.as_deref().unwrap_or_default()).into());
         store.set_homepage(details.summary.homepage.as_str().into());
+        let links: Vec<PageLink> = details
+            .summary
+            .links
+            .iter()
+            .filter_map(|(kind, url)| {
+                let label = match *kind {
+                    "bugs" => "Report a problem",
+                    "donate" => "Donate",
+                    "source" => "Source code",
+                    "help" => "Help",
+                    _ => return None,
+                };
+                Some(PageLink { label: l(label), url: url.as_str().into() })
+            })
+            .collect();
+        store.set_links(ModelRc::new(VecModel::from(links)));
         // The app's own page where it is downloaded from, always a press away.
         let distro = self.platform.read().unwrap().linux.as_ref().map(|linux| linux.distro.clone()).unwrap_or_default();
         let source_page = bilby_core::model::source_page(&details.summary.id, &distro).or_else(|| {

@@ -127,7 +127,7 @@ fn pictures_appear_are_cached_and_their_absence_is_harmless() {
     assert_eq!(icon_width(&s, "Lumen"), 0);
     assert_eq!(icon_width(&s, "Kestrel"), 0);
     let first_round = s.downloads.load(Ordering::SeqCst);
-    assert_eq!(first_round, 8, "one request per owner on screen");
+    assert_eq!(first_round, 9, "one request per owner on screen");
 
     // An app's page shows the same logo.
     s.app.open(&s.ui, "github:tidewave/tidewave");

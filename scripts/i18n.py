@@ -35,6 +35,8 @@ LANGUAGES = {
 # Messages the code puts together from parts, which no one literal holds.
 PUT_TOGETHER = [
     "Makers' websites",
+    # Buttons to the other pages an app's makers name.
+    "Donate", "Help",
     # What an app's permissions are about, on its security details.
     "Files", "Network", "Devices",
     # What a review on Steam says of a game, in place of stars.

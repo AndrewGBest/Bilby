@@ -30,6 +30,11 @@ any release may change how something works.
   beside the stars on every tile, not only when there is no rating, and a tile
   says "No longer maintained", "No maintainer", "Out of date", "Deprecated" or
   "Not released yet" where its source does.
+- A torrent started from a project's or a recipe's page leads, once it is here,
+  to installing what it brought ("Install from what it brought"), with the same
+  question asked every time.
+- A Flathub app's page has buttons to where its makers take reports of problems,
+  to their donations page, their source code and their help, where they name them.
 - A package from the system's repositories says how much room it takes once
   installed, beside its download size. [Read from pacman's lists and seen there;
   apt's is read the same way and not tried.]

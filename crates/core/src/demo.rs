@@ -289,6 +289,20 @@ const APPS: &[DemoApp] = &[
             &["atlas-4.0.2-leanback-arm64-v8a.apk", "atlas-4.0.2-leanback-armeabi-v7a.apk"],
         )],
     },
+    // One whose makers hand it out by torrent only: for what a torrent started
+    // from a project's page leads to.
+    DemoApp {
+        owner: "mapstack",
+        repo: "mapstack",
+        name: "Mapstack",
+        summary: "Offline maps of the whole world, handed out by torrent.",
+        stars: 2_140,
+        license: "GPL-3.0",
+        category: "Utilities",
+        tv: false,
+        os: &["linux"],
+        releases: &[("v5.0.0", "2026-10-02", &["Mapstack-5.0.0-x86_64.AppImage.torrent"])],
+    },
     DemoApp {
         owner: "winspect",
         repo: "winspect",
@@ -798,6 +812,12 @@ impl crate::torrent::Client for PretendTorrents {
                 path: place,
                 name,
                 files,
+                // A page's own, or a made-up one for a torrent an app's page offered.
+                hash: match key.strip_prefix("torrent:") {
+                    // (not shown)
+                    Some(hash) => hash.to_string(),
+                    None => format!("{:040x}", key.bytes().map(u128::from).sum::<u128>()),
+                },
                 ..Default::default()
             });
         }

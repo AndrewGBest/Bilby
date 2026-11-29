@@ -354,14 +354,16 @@ fn progress_of(torrent: &librqbit::ManagedTorrent, arrived: &std::collections::H
             files.map(|file| (file.relative_filename.to_string_lossy().into_owned(), file.len)).collect()
         })
         .unwrap_or_default();
+    let hash = torrent.info_hash().as_string();
     // All of it arrived before, it was stopped from sharing, and it is still there.
-    if !stats.finished && torrent.is_paused() && arrived.contains(&torrent.info_hash().as_string()) && path.exists() {
+    if !stats.finished && torrent.is_paused() && arrived.contains(&hash) && path.exists() {
         return Progress {
             done: 1.0,
             finished: true,
             path: path.to_string_lossy().into_owned(),
             name,
             files,
+            hash,
             ..Progress::default()
         };
     }
@@ -382,6 +384,7 @@ fn progress_of(torrent: &librqbit::ManagedTorrent, arrived: &std::collections::H
         waiting: !checking && (stats.total_bytes == 0 || (stats.progress_bytes == 0 && stats.live.is_none())),
         name,
         files,
+        hash,
     }
 }
 

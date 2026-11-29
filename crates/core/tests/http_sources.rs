@@ -609,7 +609,7 @@ fn flathub_search_and_details_parse_the_shapes_its_source_code_describes() {
       "screenshots":[{"sizes":[{"width":"224","src":"https://dl.flathub.org/media/a-small.png"},{"width":752,"src":"https://dl.flathub.org/media/a.png"}]},
                      {"sizes":[{"width":"1504","src":"https://dl.flathub.org/media/b.webp"}]},
                      {"sizes":[{"width":"752","src":"https://elsewhere.example/c.png"}]}],
-      "urls":{"homepage":"https://example.org/notes","vcs_browser":"https://github.com/example/notes"},
+      "urls":{"homepage":"https://example.org/notes","vcs_browser":"https://github.com/example/notes","donation":"http://plain.example/give","bugtracker":"https://example.org/notes/issues","help":null},
       "metadata":{"flathub::verification::verified":"true","flathub::verification::method":"website"}}"#;
     let server = Server::start(vec![
         ("/fh/search?locale=en", Reply::json(search)),
@@ -642,6 +642,14 @@ fn flathub_search_and_details_parse_the_shapes_its_source_code_describes() {
 
     let summary = source.summary("org.example.Notes").unwrap();
     assert_eq!(summary.homepage, "https://example.org/notes");
+    // The other pages its makers name, the safe ones only.
+    assert_eq!(
+        summary.links,
+        [
+            ("bugs", "https://example.org/notes/issues".to_string()),
+            ("source", "https://github.com/example/notes".to_string())
+        ]
+    );
     assert_eq!((summary.popularity, summary.downloads, summary.verified), (Some(1234), Some(98765), true));
     assert_eq!(summary.icon_url, None, "an icon served from somewhere else is not fetched");
 

@@ -374,6 +374,7 @@ impl AppSummary {
             origin: None,
             installed_version: None,
             installed_size: None,
+            links: Vec::new(),
             rating: None,
             icon_url: None,
             downloads: None,
@@ -451,6 +452,9 @@ pub struct AppSummary {
     pub installed_version: Option<String>,
     /// How much room it takes once installed, in bytes, where the source says.
     pub installed_size: Option<u64>,
+    /// Other pages its makers name, each by what it is for (`bugs`, `donate`,
+    /// `source`, `help`) and its address. Only `https` ones are kept.
+    pub links: Vec<(&'static str, String)>,
     /// Star rating from people who use it, where a ratings service knows the app.
     pub rating: Option<Rating>,
     /// Address of the app's own icon, when the source gives one.

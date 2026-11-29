@@ -397,6 +397,9 @@ pub struct Progress {
     pub uploaded: u64,
     /// Its files and their sizes, once the client knows them.
     pub files: Vec<(String, u64)>,
+    /// The torrent's own hash, where the client says it: what its page in the
+    /// store goes by, whichever page it was started from.
+    pub hash: String,
 }
 
 /// A torrent client the store drives itself, without another program: it is given

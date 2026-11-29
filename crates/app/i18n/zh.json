@@ -1655,5 +1655,10 @@
  "Downloaded": "已下载",
  "Starting…": "正在开始…",
  "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "无法构建 {}：它的文件由这台电脑不认识的密钥签名（{}）。Bilby 不会自行添加签名密钥。该软件包在 AUR 上的页面通常会说明如何添加。",
- "Size once installed": "安装后的大小"
+ "Size once installed": "安装后的大小",
+ "Install from what it brought": "从下载到的内容安装",
+ "See what this download brought that can be installed": "查看这次下载带来的可安装内容",
+ "Donate": "捐助",
+ "Help": "帮助",
+ "Source code": "源代码"
 }

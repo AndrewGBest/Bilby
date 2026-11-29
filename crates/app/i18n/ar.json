@@ -1725,5 +1725,10 @@
  "Downloaded": "تم التنزيل",
  "Starting…": "جارٍ البدء…",
  "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "تعذر بناء {}: ملفاته موقّعة بمفتاح لا يعرفه هذا الحاسوب ({}). لا يضيف Bilby مفاتيح التوقيع من تلقاء نفسه. صفحة الحزمة على AUR تذكر عادةً كيفية إضافته.",
- "Size once installed": "الحجم بعد التثبيت"
+ "Size once installed": "الحجم بعد التثبيت",
+ "Install from what it brought": "التثبيت مما جلبه",
+ "See what this download brought that can be installed": "عرض ما جلبه هذا التنزيل ويمكن تثبيته",
+ "Donate": "تبرّع",
+ "Help": "مساعدة",
+ "Source code": "الشيفرة المصدرية"
 }

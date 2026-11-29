@@ -138,6 +138,7 @@ impl Session<'_> {
             name: torrent.name,
             // (Not asked of it: the page says where they are.)
             files: Vec::new(),
+            hash: hash.to_string(),
         }))
     }
 

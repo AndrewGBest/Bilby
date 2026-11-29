@@ -958,6 +958,10 @@ msgctxt "TvShell"
 msgid "Install again"
 msgstr "Instalar de novo"
 
+msgctxt "DetailsBody"
+msgid "Install from what it brought"
+msgstr "Instalar do que ele trouxe"
+
 msgctxt "OtherSource"
 msgid "Install from {} instead"
 msgstr "Instalar de {} em vez disso"
@@ -1855,6 +1859,10 @@ msgstr "Ver em {}"
 msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "Ver lá"
+
+msgctxt "DetailsBody"
+msgid "See what this download brought that can be installed"
+msgstr "Ver o que este download trouxe que pode ser instalado"
 
 msgctxt "ReviewForm"
 msgid "Send review"

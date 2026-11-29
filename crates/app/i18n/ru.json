@@ -1683,5 +1683,10 @@
  "Downloaded": "Скачано",
  "Starting…": "Запуск…",
  "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "Не удалось собрать {}: его файлы подписаны ключом, которого этот компьютер не знает ({}). Bilby сам не добавляет ключи подписи. На странице пакета в AUR обычно сказано, как его добавить.",
- "Size once installed": "Размер после установки"
+ "Size once installed": "Размер после установки",
+ "Install from what it brought": "Установить из скачанного",
+ "See what this download brought that can be installed": "Посмотреть, что из скачанного можно установить",
+ "Donate": "Пожертвовать",
+ "Help": "Справка",
+ "Source code": "Исходный код"
 }

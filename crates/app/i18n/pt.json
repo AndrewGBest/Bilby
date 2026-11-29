@@ -1669,5 +1669,10 @@
  "Downloaded": "Baixado",
  "Starting…": "Iniciando…",
  "{} could not be built: its files are signed with a key this computer does not know ({}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it.": "{} não pôde ser compilado: os arquivos dele são assinados com uma chave que este computador não conhece ({}). O Bilby não adiciona chaves de assinatura por conta própria. A página do pacote no AUR costuma dizer como adicioná-la.",
- "Size once installed": "Tamanho depois de instalado"
+ "Size once installed": "Tamanho depois de instalado",
+ "Install from what it brought": "Instalar do que ele trouxe",
+ "See what this download brought that can be installed": "Ver o que este download trouxe que pode ser instalado",
+ "Donate": "Doar",
+ "Help": "Ajuda",
+ "Source code": "Código-fonte"
 }

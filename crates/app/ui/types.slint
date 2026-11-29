@@ -62,6 +62,12 @@ export struct Section {
     apps: [AppCard],
 }
 
+// Another page an app's makers name: what the button says and where it leads.
+export struct PageLink {
+    label: string,
+    url: string,
+}
+
 // One file a finished torrent brought: its name, what it is in plain words (""
 // where nothing useful can be said) and its size.
 export struct TorrentFile {
@@ -334,6 +340,9 @@ export global Store {
     // Where a torrent Bilby fetched is, once all of it is here ("" otherwise).
     in property <string> torrent-place;
     callback show-torrent-files();
+    // The page that offers to install what a torrent started from this one
+    // brought ("" when there is nothing of the kind).
+    in property <string> torrent-offer;
     in property <string> qbittorrent-address;
     in property <string> qbittorrent-name;
     in property <bool> qbittorrent-has-password;
@@ -424,6 +433,8 @@ export global Store {
     in property <string> review-result;
     in property <string> warning;
     in property <string> homepage;
+    // The other pages its makers name: for reporting a problem, giving, the code, help.
+    in property <[PageLink]> links;
     // The open app's own page at the source it is downloaded from. Empty when the
     // source has none.
     in property <string> source-page;
