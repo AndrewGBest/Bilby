@@ -241,6 +241,27 @@ impl App {
         let (waiting, current): (Vec<AppCard>, Vec<AppCard>) =
             state.library.iter().map(|a| self.library_card(a)).partition(|card| card.has_update);
         let mut tv_library = Vec::new();
+        // What the store is doing right now, and how the last installs ended, as
+        // a row of its own: each tile says what is happening to it and opens its
+        // page. (Downloads have their row further down.)
+        self.show_activity(ui);
+        let doing: Vec<AppCard> = store
+            .get_activity()
+            .iter()
+            .filter(|row| row.kind != 2)
+            .map(|row| AppCard {
+                initials: crate::text::initials(row.name.as_str()).into(),
+                tint: tint_for(row.id.as_str()),
+                icon: crate::pictures::picture_for(row.id.as_str()),
+                name: row.name,
+                summary: row.status,
+                id: row.id,
+                ..Default::default()
+            })
+            .collect();
+        if !doing.is_empty() {
+            tv_library.push(section("Activity", doing));
+        }
         // The device itself and the store come first: what they run and whether
         // either has an update, whoever installed what.
         let mut device = Vec::new();

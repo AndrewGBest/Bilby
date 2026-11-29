@@ -9,7 +9,7 @@ use bilby_core::advice;
 use bilby_core::install::{self, Action};
 use bilby_core::model::{age_label, AppDetails, AppId, AppSummary, SourceKind};
 use bilby_core::state::{now_unix, Favourite};
-use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
@@ -27,7 +27,12 @@ pub(crate) type PageExtras = (
 
 /// Put the links of what is being shown where a remote can pick them.
 pub(crate) fn show_links(store: &Store) {
-    let text = format!("{}\n{}", store.get_about(), store.get_notes());
+    // The project's own page and the other pages its makers name come first: on a
+    // TV this list is the way to them.
+    let named: Vec<String> = std::iter::once(store.get_homepage().to_string())
+        .chain(store.get_links().iter().map(|link| link.url.to_string()))
+        .collect();
+    let text = format!("{}\n{}\n{}", named.join("\n"), store.get_about(), store.get_notes());
     let links: Vec<SharedString> = links_in(&text).into_iter().map(SharedString::from).collect();
     store.set_about_links(ModelRc::new(VecModel::from(links)));
 }

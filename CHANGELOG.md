@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- On a TV, the Library has an Activity row for what is being installed, what
+  waits and how the last installs ended; and an app's links, picked with the
+  remote from its description, start with its makers' own page.
 - Where a search found an app at several sources, the page of the one shown first
   says why it was that one: it matched best, it installs the app where another
   would hand you a file, or Bilby's own list names it for your system.

@@ -780,3 +780,38 @@ fn a_torrent_download_shows_on_a_tv() {
     let downloads = rows.iter().find(|(title, _)| title == "Downloads").expect("a row of downloads");
     assert_eq!(downloads.1, ["A torrent: Downloading: 50%"]);
 }
+
+#[test]
+fn a_tv_library_has_a_row_for_what_the_store_is_doing() {
+    let s = start("linux-x64-arch", Shell::Tv);
+    let row = |s: &Session| -> Vec<(String, String)> {
+        s.store()
+            .get_tv_library_rows()
+            .iter()
+            .find(|section| section.title == "Activity")
+            .map(|section| section.apps.iter().map(|card| (card.name.to_string(), card.summary.to_string())).collect())
+            .unwrap_or_default()
+    };
+    assert!(row(&s).is_empty(), "no row while nothing is going on");
+    // One is downloading and another waits behind it.
+    s.app.hold_download(&s.ui, Some(("github:kestrel-sh/kestrel".into(), "Kestrel".into())));
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.app.install(&s.ui, 0);
+    s.app.refresh(&s.ui);
+    let doing = row(&s);
+    assert_eq!(doing[0].0, "Kestrel");
+    assert_eq!(doing[1], ("Tidewave".to_string(), "Waiting its turn".to_string()));
+    // Finished: the row says how it ended.
+    s.app.hold_download(&s.ui, None);
+    s.app.refresh(&s.ui);
+    let ended = row(&s);
+    assert!(ended[0].0 == "Tidewave" && ended[0].1.contains("Installed to"), "{ended:?}");
+}
+
+#[test]
+fn a_tv_can_reach_the_projects_own_page() {
+    let s = start("linux-x64-arch", Shell::Tv);
+    s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
+    let links: Vec<String> = s.store().get_about_links().iter().map(|link| link.to_string()).collect();
+    assert_eq!(links.first().map(String::as_str), Some("https://example.invalid/quillpad"), "{links:?}");
+}
