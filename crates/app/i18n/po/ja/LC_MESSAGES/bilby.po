@@ -2679,6 +2679,10 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "みんなのレビュー"
 
+msgctxt "TvShell"
+msgid "What the updater said is kept in {}"
+msgstr "アップデーターの出力は {} に保存されています"
+
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "どうなりますか？"

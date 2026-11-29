@@ -1730,5 +1730,6 @@
  "See what this download brought that can be installed": "عرض ما جلبه هذا التنزيل ويمكن تثبيته",
  "Donate": "تبرّع",
  "Help": "مساعدة",
- "Source code": "الشيفرة المصدرية"
+ "Source code": "الشيفرة المصدرية",
+ "What the updater said is kept in {}": "ما قاله برنامج التحديث محفوظ في {}"
 }

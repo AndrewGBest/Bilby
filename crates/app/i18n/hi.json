@@ -1674,5 +1674,6 @@
  "See what this download brought that can be installed": "देखें कि इस डाउनलोड में क्या आया है जिसे इंस्टॉल किया जा सकता है",
  "Donate": "दान करें",
  "Help": "सहायता",
- "Source code": "स्रोत कोड"
+ "Source code": "स्रोत कोड",
+ "What the updater said is kept in {}": "अपडेटर ने जो कहा वह {} में रखा गया है"
 }

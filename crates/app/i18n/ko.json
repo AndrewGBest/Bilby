@@ -1660,5 +1660,6 @@
  "See what this download brought that can be installed": "이 다운로드로 받은 것 중 설치할 수 있는 것 보기",
  "Donate": "후원",
  "Help": "도움말",
- "Source code": "소스 코드"
+ "Source code": "소스 코드",
+ "What the updater said is kept in {}": "업데이트 프로그램이 출력한 내용은 {}에 보관됩니다"
 }

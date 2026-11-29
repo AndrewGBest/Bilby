@@ -1674,5 +1674,6 @@
  "See what this download brought that can be installed": "Ver o que este download trouxe que pode ser instalado",
  "Donate": "Doar",
  "Help": "Ajuda",
- "Source code": "Código-fonte"
+ "Source code": "Código-fonte",
+ "What the updater said is kept in {}": "O que o atualizador disse fica guardado em {}"
 }

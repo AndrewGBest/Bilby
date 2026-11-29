@@ -1660,5 +1660,6 @@
  "See what this download brought that can be installed": "查看这次下载带来的可安装内容",
  "Donate": "捐助",
  "Help": "帮助",
- "Source code": "源代码"
+ "Source code": "源代码",
+ "What the updater said is kept in {}": "更新程序输出的内容保存在 {}"
 }

@@ -2682,6 +2682,10 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "Ce que les gens ont écrit"
 
+msgctxt "TvShell"
+msgid "What the updater said is kept in {}"
+msgstr "Ce que le programme de mise à jour a dit est conservé dans {}"
+
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "Que va-t-il se passer ?"

@@ -2679,6 +2679,10 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "사람들이 쓴 글"
 
+msgctxt "TvShell"
+msgid "What the updater said is kept in {}"
+msgstr "업데이트 프로그램이 출력한 내용은 {}에 보관됩니다"
+
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "어떻게 되나요?"

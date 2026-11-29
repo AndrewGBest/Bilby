@@ -2682,6 +2682,10 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "लोगों ने क्या लिखा"
 
+msgctxt "TvShell"
+msgid "What the updater said is kept in {}"
+msgstr "अपडेटर ने जो कहा वह {} में रखा गया है"
+
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "क्या होगा?"

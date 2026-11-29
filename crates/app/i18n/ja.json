@@ -1660,5 +1660,6 @@
  "See what this download brought that can be installed": "このダウンロードで届いたもののうち、インストールできるものを見る",
  "Donate": "寄付",
  "Help": "ヘルプ",
- "Source code": "ソースコード"
+ "Source code": "ソースコード",
+ "What the updater said is kept in {}": "アップデーターの出力は {} に保存されています"
 }

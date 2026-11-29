@@ -85,6 +85,8 @@ any release may change how something works.
   program to install.
 - On a TV, a torrent's page shows how far its download is, and the Library has a
   row of downloads.
+- On a TV, the system page says where the file with everything the updater said
+  is kept.
 - An AUR build that stops because its files are signed with a key this computer
   does not know says so, and which key, instead of only "could not be built".
 - **A download says more than a percentage.** Under its bar: how much is here, how

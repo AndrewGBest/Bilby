@@ -1688,5 +1688,6 @@
  "See what this download brought that can be installed": "Посмотреть, что из скачанного можно установить",
  "Donate": "Пожертвовать",
  "Help": "Справка",
- "Source code": "Исходный код"
+ "Source code": "Исходный код",
+ "What the updater said is kept in {}": "То, что сообщила программа обновления, сохранено в {}"
 }
