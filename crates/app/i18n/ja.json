@@ -1215,7 +1215,6 @@
  ],
  "{}  Press OK to try again.": "{}  OK を押すともう一度試します。",
  "{} FUSE, which it needs, has been added to this system and starts working after a restart.": "{} 必要な FUSE をこのシステムに追加しました。再起動後に使えるようになります。",
- "{} It is in your app menu.": "{} アプリメニューにあります。",
  "{} LTS": "{} LTS",
  "{} Longboard was installed for it.": "{} そのために Longboard をインストールしました。",
  "{} Unpacked, so it runs here without FUSE.": "{} 展開したので、FUSE なしでここで動きます。",
@@ -1642,5 +1641,6 @@
  "Show what names no licence": "ライセンスの記載がないものを表示",
  "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "アップロードした人は共有できるとしています：{}。誰も確認していません。保管しているのは Internet Archive で、Bilby ではありません。",
  "Uploader says: {}": "アップロード者の記載：{}",
- "Yours? Ask the Internet Archive to remove it": "あなたのものですか？Internet Archive に削除を依頼"
+ "Yours? Ask the Internet Archive to remove it": "あなたのものですか？Internet Archive に削除を依頼",
+ "{}. It is in your app menu.": "{}。 アプリメニューにあります。"
 }

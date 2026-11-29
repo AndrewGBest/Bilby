@@ -1225,7 +1225,6 @@
  ],
  "{}  Press OK to try again.": "{}  Appuyez sur OK pour réessayer.",
  "{} FUSE, which it needs, has been added to this system and starts working after a restart.": "{} FUSE, dont l’application a besoin, a été ajouté à ce système et sera actif après un redémarrage.",
- "{} It is in your app menu.": "{} Disponible dans votre menu des applications.",
  "{} LTS": "{} LTS",
  "{} Longboard was installed for it.": "{} Longboard a été installé pour l’ouvrir.",
  "{} Unpacked, so it runs here without FUSE.": "{} Décompressé, pour fonctionner ici sans FUSE.",
@@ -1656,5 +1655,6 @@
  "Show what names no licence": "Afficher ce qui n'indique aucune licence",
  "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "La personne qui l'a déposé dit qu'il peut être partagé : {}. Personne ne l'a vérifié. C'est l'Internet Archive qui le conserve, pas Bilby.",
  "Uploader says: {}": "Selon le déposant : {}",
- "Yours? Ask the Internet Archive to remove it": "C'est à vous ? Demandez à l'Internet Archive de le retirer"
+ "Yours? Ask the Internet Archive to remove it": "C'est à vous ? Demandez à l'Internet Archive de le retirer",
+ "{}. It is in your app menu.": "{}. Disponible dans votre menu des applications."
 }

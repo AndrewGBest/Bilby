@@ -1215,7 +1215,6 @@
  ],
  "{}  Press OK to try again.": "{}  OK를 눌러 다시 시도하세요.",
  "{} FUSE, which it needs, has been added to this system and starts working after a restart.": "{} 필요한 FUSE가 이 시스템에 추가되었으며, 다시 시작한 후부터 작동합니다.",
- "{} It is in your app menu.": "{} 앱 메뉴에 있습니다.",
  "{} LTS": "{} LTS",
  "{} Longboard was installed for it.": "{} 이를 위해 Longboard를 설치했습니다.",
  "{} Unpacked, so it runs here without FUSE.": "{} 압축을 풀었으므로 FUSE 없이 실행됩니다.",
@@ -1642,5 +1641,6 @@
  "Show what names no licence": "라이선스 표시가 없는 것 보기",
  "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "올린 사람은 공유할 수 있다고 합니다: {}. 아무도 확인하지 않았습니다. Bilby가 아니라 Internet Archive가 보관합니다.",
  "Uploader says: {}": "올린 사람의 표시: {}",
- "Yours? Ask the Internet Archive to remove it": "내 것인가요? Internet Archive에 삭제 요청"
+ "Yours? Ask the Internet Archive to remove it": "내 것인가요? Internet Archive에 삭제 요청",
+ "{}. It is in your app menu.": "{}. 앱 메뉴에 있습니다."
 }

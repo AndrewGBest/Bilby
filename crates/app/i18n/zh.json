@@ -1215,7 +1215,6 @@
  ],
  "{}  Press OK to try again.": "{}  按 OK 重试。",
  "{} FUSE, which it needs, has been added to this system and starts working after a restart.": "{} 它所需的 FUSE 已添加到此系统，重启后生效。",
- "{} It is in your app menu.": "{} 它在你的应用菜单中。",
  "{} LTS": "{} LTS",
  "{} Longboard was installed for it.": "{} 已为它安装 Longboard。",
  "{} Unpacked, so it runs here without FUSE.": "{} 已解包，无需 FUSE 即可在此运行。",
@@ -1642,5 +1641,6 @@
  "Show what names no licence": "显示未注明许可的内容",
  "The uploader says it may be shared: {}. Nobody has checked that. It is held by the Internet Archive, not by Bilby.": "上传者称可以共享：{}。没有人核实过。它由 Internet Archive 保存，而不是 Bilby。",
  "Uploader says: {}": "上传者称：{}",
- "Yours? Ask the Internet Archive to remove it": "这是你的？请 Internet Archive 移除它"
+ "Yours? Ask the Internet Archive to remove it": "这是你的？请 Internet Archive 移除它",
+ "{}. It is in your app menu.": "{}。 它在你的应用菜单中。"
 }
