@@ -308,6 +308,9 @@ mod tests {
         assert_eq!(package_of("/w/lumen/paru-bin-2.0.4-1-x86_64.pkg.tar.zst"), "paru-bin");
     }
 
+    // (The commands are compared as written, with the paths of a Unix system: the
+    // only kind this ever runs on.)
+    #[cfg(unix)]
     #[test]
     fn a_package_is_fetched_built_and_installed_without_a_question() {
         let dir = work("build");
@@ -349,6 +352,9 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
+    // (The commands are compared as written, with the paths of a Unix system: the
+    // only kind this ever runs on.)
+    #[cfg(unix)]
     #[test]
     fn stopping_or_a_failed_build_installs_nothing() {
         let dir = work("stop");
