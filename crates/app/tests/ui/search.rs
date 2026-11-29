@@ -348,3 +348,61 @@ fn a_service_with_several_apps_leads_its_results_and_its_page_offers_the_others(
     s.app.open(&s.ui, "github:lumen-labs/lumen");
     assert_eq!(s.store().get_app_family().row_count(), 0);
 }
+
+#[test]
+fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
+    let hash = "c12fe1c06bba254a9dc9f519b335aa7c1367a88a";
+    let link = format!("magnet:?xt=urn:btih:{hash}&dn=Example+Image&tr=udp%3A%2F%2Ftracker.example.org%3A1337");
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().invoke_search(link.as_str().into());
+    // It has a page of its own, under the name the link gave it.
+    assert!(s.store().get_details_open());
+    assert_eq!(s.store().get_app().id, format!("torrent:{hash}").as_str());
+    assert_eq!((s.store().get_app().name.as_str(), s.store().get_app().source.as_str()), ("Example Image", "Torrents"));
+    assert_eq!(s.option_labels(), ["Torrent · any CPU"]);
+    // The page says what a torrent is and is not.
+    let said: Vec<String> = s.store().get_safety().iter().map(|fact| fact.text.to_string()).collect();
+    assert_eq!(said[0], "Nobody reviews a torrent. Anyone can make one and name it anything.");
+    assert_eq!(said[4], "Bilby cannot update it. A newer version is another torrent.");
+    // It is written down, so the page is there the next time too.
+    assert_eq!(s.saved().torrents.len(), 1);
+    assert_eq!(s.saved().torrents[0].trackers, ["udp://tracker.example.org:1337"]);
+
+    // The first time, a word on what torrents are; then the link goes to a client.
+    s.store().invoke_install(0);
+    assert_eq!((s.store().get_gate(), s.store().get_gate_title().as_str()), (1, "Your first torrent"));
+    assert_eq!(s.store().get_gate_yes(), "Download");
+    assert!(s.opened.lock().unwrap().is_empty(), "nothing is handed over before the answer");
+    s.store().invoke_gate_answer(true);
+    assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
+    assert_eq!(s.store().get_install_message(), "Your torrent client is taking it from here.");
+    let opened = s.opened.lock().unwrap().clone();
+    assert_eq!(opened.len(), 1);
+    assert!(
+        opened[0].to_string_lossy().starts_with(&format!("magnet:?xt=urn:btih:{hash}&dn=Example%20Image")),
+        "{opened:?}"
+    );
+    // Bilby did not download it, so it is not in its library, and nothing was run.
+    assert!(s.saved().library.is_empty());
+    assert_eq!(s.saved().settings.warned_sources.iter().filter(|name| *name == "torrent").count(), 1);
+}
+
+#[test]
+fn a_torrent_file_is_read_and_shown_with_what_is_in_it() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let info = "d5:filesld6:lengthi300e4:pathl4:docs6:READMEeed6:lengthi700e4:pathl9:setup.exeeee4:name6:My App12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaae";
+    let file = s.dirs.cache.join("my app.torrent");
+    std::fs::create_dir_all(&s.dirs.cache).unwrap();
+    std::fs::write(&file, format!("d8:announce30:udp://tracker.example.org:13374:info{info}e")).unwrap();
+    s.store().invoke_search(file.to_string_lossy().as_ref().into());
+    assert!(s.store().get_details_open(), "{}", s.store().get_toast());
+    assert_eq!(s.store().get_app().name, "My App");
+    assert_eq!(s.store().get_app().summary, "A torrent of 2 files, 1000 B in all.");
+    assert!(s.store().get_about().contains("docs/README") && s.store().get_about().contains("setup.exe"));
+    // A file that is no torrent says so and opens nothing.
+    s.click("Back");
+    std::fs::write(&file, "not one").unwrap();
+    s.store().invoke_search(file.to_string_lossy().as_ref().into());
+    assert!(!s.store().get_details_open());
+    assert_eq!(s.store().get_toast(), "Couldn't read that torrent file: That is not a torrent file.");
+}

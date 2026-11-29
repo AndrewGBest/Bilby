@@ -183,6 +183,9 @@ pub struct State {
     pub library: Vec<InstalledApp>,
     pub recent_searches: Vec<String>,
     pub favourites: Vec<Favourite>,
+    /// Torrents the person has brought (a pasted link, an opened file), so that
+    /// their pages are still there the next time.
+    pub torrents: Vec<crate::torrent::Torrent>,
 }
 
 impl State {
@@ -195,6 +198,13 @@ impl State {
         };
         match serde_json::from_str::<State>(&text) {
             Ok(mut state) => {
+                // At most what a person would ever bring by hand; then known again.
+                state.torrents.truncate(500);
+                for torrent in &state.torrents {
+                    if crate::torrent::valid_hash(&torrent.hash) {
+                        crate::torrent::remember(torrent.clone());
+                    }
+                }
                 state.merge_duplicates();
                 state
             }

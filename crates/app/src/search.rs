@@ -81,6 +81,10 @@ impl App {
         // A pasted link or owner/repo goes straight to that app.
         // A new search starts unfiltered.
         *self.result_filter.lock().unwrap() = None;
+        // A `.torrent` file, by where it is or by its address: read, then shown.
+        if crate::torrents::names_a_file(&query) {
+            return self.open_torrent_file(ui, &query);
+        }
         if let Some(id) = AppId::from_user_input(&query) {
             // A link opens even when its source is switched off: the person asked for it.
             if self.catalog().available_sources().contains(&id.source) {

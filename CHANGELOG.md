@@ -6,6 +6,14 @@ any release may change how something works.
 
 ## Unreleased
 
+- **Torrents you bring have a page.** Paste a magnet link, or the place or address
+  of a `.torrent` file, where you search, and the torrent gets a page with what is
+  in it (where its file says) and what a torrent is and is not checked for.
+  "Download" hands it to the torrent client on your computer. Bilby lists no
+  torrents and knows of no place that does; nothing in one is opened or run by it.
+  [The first step of several: searching, and a client of Bilby's own, come next.]
+- A long link in the search box no longer pushes the page wider than the window.
+
 ## 0.1.48 (2026-11-28)
 
 - **Bilby builds AUR packages itself, with no terminal.** "Build and install"

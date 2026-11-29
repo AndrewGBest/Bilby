@@ -210,7 +210,7 @@ fn value(data: &[u8], at: usize, depth: usize) -> Option<(Value<'_>, usize)> {
 
 /// A `.torrent` file, read.
 pub fn from_file(data: &[u8]) -> Result<Torrent> {
-    let not_one = || Error::Parse("That is not a torrent file.".to_string());
+    let not_one = || Error::Unsupported("That is not a torrent file.".to_string());
     let (whole, _) = value(data, 0, 0).ok_or_else(not_one)?;
     let Value::Dict(entries) = &whole else { return Err(not_one()) };
     let (_, info, written) = entries.iter().find(|(key, _, _)| *key == b"info").ok_or_else(not_one)?;

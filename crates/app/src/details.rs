@@ -52,6 +52,10 @@ impl App {
             store.set_page(4);
             return;
         }
+        // A torrent just brought to the store is written down before it is shown.
+        if id.starts_with("torrent:") {
+            self.keep_torrents(ui);
+        }
         if let Some(title) = id.strip_prefix(CATEGORY_CARD) {
             return self.browse_category(ui, title, true);
         }

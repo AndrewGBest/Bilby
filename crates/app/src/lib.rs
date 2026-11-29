@@ -54,6 +54,7 @@ mod outside;
 mod reviews;
 mod safety;
 mod settings;
+mod torrents;
 mod updates;
 #[cfg(not(target_os = "android"))]
 mod video;
@@ -443,6 +444,9 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
                 let Some(ui) = weak.upgrade() else { return };
                 bring_back(&ui, &app);
                 if let Some(target) = message.strip_prefix("open ") {
+                    if torrents::names_a_file(target) {
+                        return app.open_torrent_file(&ui, target);
+                    }
                     let id =
                         AppId::from_user_input(target).map(|id| id.to_string()).unwrap_or_else(|| target.to_string());
                     app.open(&ui, &id);
@@ -470,8 +474,13 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
         app.search(&ui, query);
     }
     if let Some(target) = &options.open {
-        let id = AppId::from_user_input(target).map(|id| id.to_string()).unwrap_or_else(|| target.clone());
-        app.open(&ui, &id);
+        // A `.torrent` file opened with the store is read, then shown.
+        if torrents::names_a_file(target) {
+            app.open_torrent_file(&ui, target);
+        } else {
+            let id = AppId::from_user_input(target).map(|id| id.to_string()).unwrap_or_else(|| target.clone());
+            app.open(&ui, &id);
+        }
     }
     app.load_ratings(&ui);
     // Quietly look for updates at start-up (unless turned off): it is the reason to open
