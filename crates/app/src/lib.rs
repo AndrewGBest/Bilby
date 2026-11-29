@@ -333,6 +333,8 @@ pub struct App {
     /// For each app the last search found at several sources: every source's entry
     /// for it, as (app id, what to call the source).
     alternates: Mutex<HashMap<String, Vec<(String, String)>>>,
+    /// The version each of those entries had when the search found it, by app id.
+    alternate_versions: Mutex<HashMap<String, String>>,
 }
 
 /// The store's icon, written beside its app-menu entry.

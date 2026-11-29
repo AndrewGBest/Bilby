@@ -17,6 +17,7 @@
 //! * [`version`]  – is this release newer than the installed one?
 //! * [`demo`]     – fictional offline catalog for demos and tests
 
+pub mod advice;
 pub mod alike;
 pub mod appstream;
 pub mod archive;
@@ -50,6 +51,7 @@ pub mod related;
 pub mod reviewing;
 pub mod safety;
 pub mod screenshots;
+pub mod similar;
 pub mod source;
 pub mod state;
 pub mod steam_account;

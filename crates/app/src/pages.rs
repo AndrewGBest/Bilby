@@ -174,6 +174,12 @@ impl App {
             }
         }
         *self.alternates.lock().unwrap() = alternates;
+        *self.alternate_versions.lock().unwrap() = groups
+            .iter()
+            .filter(|g| !g.others.is_empty())
+            .flat_map(|g| g.members())
+            .filter_map(|m| Some((m.id.to_string(), m.version.clone()?)))
+            .collect();
         let cards: Vec<AppCard> = match filter {
             // Narrowed to one source, each entry is shown as that source has it.
             Some(kind) => results.iter().filter(|app| app.id.source == kind).map(|app| self.card(app)).collect(),
@@ -583,6 +589,17 @@ impl App {
                 name: format!("From {}", source.label).into(),
                 note: l(format!("The same {name}, from another source")),
                 heading: if n == 0 { format!("Other places to get {name}").into() } else { SharedString::new() },
+            });
+        }
+        // And the apps that do the same job, each with what people choose by.
+        let weighed = store.get_weighed();
+        for (n, other) in store.get_similar().iter().enumerate() {
+            let line = weighed.row_data(n + 1).map(|facts| facts.line).unwrap_or_default();
+            rows.push(TvChoice {
+                id: other.id,
+                name: other.name,
+                note: if line.is_empty() { other.summary } else { line },
+                heading: if n == 0 { l("Similar apps") } else { SharedString::new() },
             });
         }
         store.set_tv_choices(ModelRc::new(VecModel::from(rows)));

@@ -284,10 +284,6 @@ msgctxt "SettingsBody"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "При первом запуске Bilby добавляет себя в список приложений этого устройства, чтобы его можно было запускать, как любое другое приложение. Если вы переместите его файл, запустите его один раз с нового места."
 
-msgctxt "DetailsBody"
-msgid "Bilby checks the download is the genuine file"
-msgstr "Bilby проверяет подлинность загруженного файла"
-
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "Bilby проверяет подлинность загруженного файла"
@@ -524,6 +520,14 @@ msgctxt "CommandBox"
 msgid "Command"
 msgstr "Команда"
 
+msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "Сравнить рядом"
+
+msgctxt "SimilarPanel"
+msgid "Compare these apps side by side"
+msgstr "Сравнить эти приложения рядом"
+
 msgctxt "SafetyPanel"
 msgid "Compare with the other sources"
 msgstr "Сравнить с другими источниками"
@@ -568,7 +572,15 @@ msgctxt "CommandBox"
 msgid "Copied"
 msgstr "Скопировано"
 
+msgctxt "DetailRow"
+msgid "Copied"
+msgstr "Скопировано"
+
 msgctxt "CommandBox"
+msgid "Copy"
+msgstr "Копировать"
+
+msgctxt "DetailRow"
 msgid "Copy"
 msgstr "Копировать"
 
@@ -587,6 +599,10 @@ msgstr "Копировать команду"
 msgctxt "DetailsBody"
 msgid "Copy the log"
 msgstr "Скопировать журнал"
+
+msgctxt "DetailRow"
+msgid "Copy {}"
+msgstr "Копировать: {}"
 
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
@@ -704,10 +720,6 @@ msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "Загрузка…  {}%"
 
-msgctxt "DetailsBody"
-msgid "Downloads"
-msgstr "Загрузки"
-
 msgctxt "LibraryBody"
 msgid "Downloads"
 msgstr "Загрузки"
@@ -808,6 +820,10 @@ msgctxt "SettingsBody"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "Забыть этот Prowlarr или Jackett"
 
+msgctxt "SimilarPanel"
+msgid "Found by what they say they do. Not all of them may be alternatives."
+msgstr "Найдены по их собственным описаниям. Не все они могут быть заменой."
+
 msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "Четыре цифры. Если PIN задан, он запрашивается для любых изменений в этой карточке и для открытия контента для взрослых — вместо вопроса о возрасте."
@@ -817,6 +833,10 @@ msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "Кадры в секунду и температуры, которые MangoHud рисует поверх приложения."
 
 msgctxt "DetailsBody"
+msgid "From"
+msgstr "Источник"
+
+msgctxt "SimilarPanel"
 msgid "From"
 msgstr "Источник"
 
@@ -864,9 +884,21 @@ msgctxt "DetailsBody"
 msgid "Hide other versions and files"
 msgstr "Скрыть другие версии и файлы"
 
+msgctxt "VerdictLine"
+msgid "Hide security details"
+msgstr "Скрыть сведения о безопасности"
+
 msgctxt "OptionCard"
 msgid "Hide steps"
 msgstr "Скрыть шаги"
+
+msgctxt "DetailsBody"
+msgid "Hide technical details"
+msgstr "Скрыть технические сведения"
+
+msgctxt "SimilarPanel"
+msgid "Hide the comparison"
+msgstr "Скрыть сравнение"
 
 msgctxt "DetailsBody"
 msgid "Hide the install log"
@@ -875,6 +907,10 @@ msgstr "Скрыть журнал установки"
 msgctxt "SafetyPanel"
 msgid "Hide the other sources"
 msgstr "Скрыть другие источники"
+
+msgctxt "VerdictLine"
+msgid "Hide the security details"
+msgstr "Скрыть сведения о безопасности"
 
 msgctxt "SystemBody"
 msgid "Hide what the updater said"
@@ -995,6 +1031,10 @@ msgctxt "DetailsBody"
 msgid "Installed"
 msgstr "Установлено"
 
+msgctxt "SimilarPanel"
+msgid "Installed"
+msgstr "Установлено"
+
 msgctxt "TvShell"
 msgid "Installed"
 msgstr "Установлено"
@@ -1050,10 +1090,6 @@ msgstr "Оставить этот интерфейс"
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
 msgstr "Какой тип приложения предлагать первым, если есть выбор"
-
-msgctxt "DetailsBody"
-msgid "Kind of file"
-msgstr "Тип файла"
 
 msgctxt "TvShell"
 msgid "Kind of file"
@@ -1119,6 +1155,10 @@ msgstr[1] "Библиотека  ·  {n} обновления"
 msgstr[2] "Библиотека  ·  {n} обновлений"
 
 msgctxt "DetailsBody"
+msgid "Licence"
+msgstr "Лицензия"
+
+msgctxt "SimilarPanel"
 msgid "Licence"
 msgstr "Лицензия"
 
@@ -1366,6 +1406,10 @@ msgctxt "SystemBody"
 msgid "Open the full log"
 msgstr "Открыть полный журнал"
 
+msgctxt "SimilarPanel"
+msgid "Open {}"
+msgstr "Открыть {}"
+
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "Открывается в Longboard, управляется пультом"
@@ -1482,10 +1526,6 @@ msgctxt "SettingsBody"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "Плагинам нужен Python, который не установлен на этом устройстве."
 
-msgctxt "DetailsBody"
-msgid "Popularity"
-msgstr "Популярность"
-
 msgctxt "TvShell"
 msgid "Popularity"
 msgstr "Популярность"
@@ -1523,6 +1563,10 @@ msgid "Previous picture"
 msgstr "Предыдущее изображение"
 
 msgctxt "DetailsBody"
+msgid "Price"
+msgstr "Цена"
+
+msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "Цена"
 
@@ -1569,6 +1613,10 @@ msgstr "В очереди"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "Выйти из Bilby"
+
+msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "Оценка"
 
 msgctxt "DetailsBody"
 msgid "Ratings"
@@ -1846,6 +1894,14 @@ msgctxt "TvShell"
 msgid "Searching…"
 msgstr "Поиск…"
 
+msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "Безопасность"
+
+msgctxt "VerdictLine"
+msgid "Security details"
+msgstr "Сведения о безопасности"
+
 msgctxt "DetailsBody"
 msgid "See it on {}"
 msgstr "Открыть страницу: {}"
@@ -2010,6 +2066,10 @@ msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "Показать журнал установки"
 
+msgctxt "VerdictLine"
+msgid "Show the security details"
+msgstr "Показать сведения о безопасности"
+
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "Показать обновления"
@@ -2144,6 +2204,10 @@ msgstr "Вход выполнен. В вашей библиотеке Steam — 
 msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "Вход в GitHub…"
+
+msgctxt "SimilarPanel"
+msgid "Similar apps"
+msgstr "Похожие приложения"
 
 msgctxt "DetailsBody"
 msgid "Size once installed"
@@ -2301,6 +2365,10 @@ msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "Убрать {} из списка"
 
+msgctxt "DetailsBody"
+msgid "Technical details"
+msgstr "Технические сведения"
+
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "Неверный пароль. Попробуйте ещё раз."
@@ -2332,6 +2400,10 @@ msgstr "Торрент-приложение на этом устройстве"
 msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "Они применяются ко всем приложениям Windows, если для приложения ниже не указано иное."
+
+msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "Эти делают то же самое"
 
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
@@ -2564,6 +2636,10 @@ msgstr "Использовать обычную папку"
 msgctxt "OtherSource"
 msgid "Use this source"
 msgstr "Использовать этот источник"
+
+msgctxt "SimilarPanel"
+msgid "Used by"
+msgstr "Используют"
 
 msgctxt "SettingsBody"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."

@@ -742,6 +742,15 @@ fn flatpak_hit(a: &DemoFlatpak) -> Value {
     })
 }
 
+/// What kind of thing the made-up Flathub files each app as: a broad kind, then a
+/// narrow one of its own making, so that the lists of real kinds stay as they were.
+fn flatpak_kinds(id: &str) -> [&'static str; 2] {
+    match id {
+        "org.reelstudio.Reel" => ["AudioVideo", "HomeVideo"],
+        _ => ["Office", "Organiser"],
+    }
+}
+
 fn flatpak_appstream(app: &DemoFlatpak) -> Value {
     let media = format!("https://dl.flathub.org/media/{}", app.id);
     json!({
@@ -760,6 +769,7 @@ fn flatpak_appstream(app: &DemoFlatpak) -> Value {
         ],
         "urls": { "homepage": format!("https://example.invalid/{}", app.name.to_lowercase()) },
         "metadata": { "flathub::verification::verified": if app.installs > 10_000 { "true" } else { "false" } },
+        "categories": flatpak_kinds(app.id),
     })
 }
 
@@ -952,6 +962,14 @@ impl Http for DemoHttp {
         if let Some(rest) = url.strip_prefix("https://flathub.org/api/v2/collection/") {
             // The made-up Flathub files one app by kind, its least installed, as a handy
             // tool; the other kinds have nothing.
+            // What is of the same narrow kind as an app, for its page's similar apps.
+            if let Some(narrow) = rest.split("subcategories?subcategory=").nth(1).and_then(|r| r.split('&').next()) {
+                let hits: Vec<Value> =
+                    FLATPAKS.iter().filter(|a| flatpak_kinds(a.id)[1] == narrow).map(flatpak_hit).collect();
+                if !hits.is_empty() {
+                    return Ok(json!({ "hits": hits, "totalHits": hits.len() }).to_string());
+                }
+            }
             if rest.starts_with("category/") {
                 let tool = FLATPAKS.iter().min_by_key(|a| a.installs).filter(|_| rest.starts_with("category/Utility"));
                 let hits: Vec<Value> = tool.into_iter().map(flatpak_hit).collect();

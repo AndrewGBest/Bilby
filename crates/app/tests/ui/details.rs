@@ -111,11 +111,14 @@ fn the_app_page_warns_about_what_matters() {
     // The AUR's own "out of date" flag is passed on.
     let arch = start("linux-x64-arch", Shell::Desktop);
     arch.app.open(&arch.ui, "aur:quillfeed");
-    assert!(arch.store().get_warning().contains("out of date"), "{}", arch.store().get_warning());
+    // It is said once, in the line on whether the app is looked after.
+    assert_eq!(arch.store().get_health(), "Its package is behind the app's newest version.");
+    assert_eq!((arch.store().get_health_state(), arch.store().get_warning().as_str()), (2, ""));
 
     // An abandoned project says so; so does a pre-release.
     arch.app.open(&arch.ui, "github:oldtimer/relic");
-    assert!(arch.store().get_warning().contains("years old"), "{}", arch.store().get_warning());
+    assert!(arch.store().get_health().starts_with("No new version in "), "{}", arch.store().get_health());
+    assert_eq!(arch.store().get_health_state(), 3);
     assert!(arch.store().get_release_age().ends_with("years ago"));
     arch.app.open(&arch.ui, "github:edge-labs/nightjar");
     assert!(arch.store().get_warning().contains("pre-release"), "{}", arch.store().get_warning());
@@ -460,8 +463,23 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     // Nobody checks GitHub (a risk); this file has a checksum beside it (a protection).
     assert_eq!((facts[0].mark, facts[0].text.as_str()), (2, "GitHub has no review process. Anyone can publish there."));
     assert_eq!((facts[2].mark, facts[2].text.as_str()), (0, "Bilby checks that the download is the genuine file."));
+    // The verdict is in view in a few words; the facts are one press below it.
+    let verdict: Vec<(i32, String)> = s.store().get_verdict().iter().map(|b| (b.mark, b.text.to_string())).collect();
+    assert_eq!(
+        verdict,
+        [(2, "Not reviewed".to_string()), (2, "Not sandboxed".to_string()), (0, "Download checked".to_string())]
+    );
+    assert!(!s.has("GitHub security details"), "folded away until asked for");
+    s.click("Show the security details");
     assert!(s.has("GitHub security details"));
     assert!(!s.has("Compare with the other sources"), "there is no other source to compare with");
+    s.click("Hide the security details");
+    assert!(!s.has("GitHub security details"));
+    // Where the facts are the point, they start open: a build script from the AUR.
+    s.app.open(&s.ui, "aur:quillfeed");
+    assert!(s.store().get_safety_open() && s.has("AUR security details"));
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    assert!(!s.store().get_safety_open());
 
     // An app with a second source: the same questions for that one, a press away.
     s.store().invoke_search("relay".into());
@@ -471,6 +489,7 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     assert_eq!(others.len(), s.store().get_app_sources().row_count() - 1);
     assert_eq!(others[0].facts.row_count(), 5);
     assert!(!s.has("Use this source"));
+    s.click("Show the security details");
     s.click("Compare with the other sources");
     assert!(s.has(&format!("Install from {} instead", others[0].label)));
     s.click(&format!("Install from {} instead", others[0].label));
@@ -508,6 +527,81 @@ fn the_safety_lines_follow_the_file_and_the_source_is_a_press_away() {
     s.store().invoke_gate_answer(false);
 
     // Its page at the source opens in the person's browser.
+    s.click("Show the security details");
     s.click("Open its page on GitHub");
     assert_eq!(*s.opened.lock().unwrap(), [PathBuf::from("https://github.com/tidewave/tidewave")]);
+}
+
+#[test]
+fn an_apps_page_says_whether_it_is_looked_after_and_keeps_the_fine_print_a_press_away() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
+    // One line on its health, and its licence in words everyone knows.
+    assert!(s.store().get_health().starts_with("Actively maintained: new version "), "{}", s.store().get_health());
+    assert_eq!(s.store().get_health_state(), 1);
+    assert_eq!(
+        (s.store().get_license_kind().as_str(), s.store().get_license().as_str()),
+        ("Open source", "GPL-3.0-or-later")
+    );
+    // The exact licence and what the store knows it as are one press below.
+    assert!(!s.has("Exact licence: GPL-3.0-or-later") && !s.has("Exact licence"));
+    s.click("Technical details");
+    let rows: Vec<(String, String, bool)> =
+        s.store().get_technical().iter().map(|d| (d.name.to_string(), d.value.to_string(), d.copy)).collect();
+    assert!(rows.contains(&("Exact licence".to_string(), "GPL-3.0-or-later".to_string(), false)), "{rows:?}");
+    assert!(rows.contains(&("Known to Bilby as".to_string(), "flathub:io.quillpad.Quillpad".to_string(), true)));
+    assert!(s.has("Copy Known to Bilby as"));
+    // A file with a published checksum shows it, to be copied.
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    let checksum = s.store().get_technical().iter().find(|d| d.name == "Checksum (SHA-256)").expect("a checksum");
+    assert!(checksum.copy && checksum.value.len() == 64, "{}", checksum.value);
+}
+
+#[test]
+fn an_apps_page_lists_similar_apps_to_weigh_against_it() {
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("linux-x64-arch", shell);
+        s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
+        let similar: Vec<String> = s.store().get_similar().iter().map(|card| card.name.to_string()).collect();
+        assert_eq!(similar, ["Sundial"], "{shell:?}: what Flathub files under the same kind");
+        // This app first, then the other, by the same few facts.
+        let weighed: Vec<bilby::Weighed> = s.store().get_weighed().iter().collect();
+        assert_eq!((weighed[0].name.as_str(), weighed[1].name.as_str()), ("Quillpad", "Sundial"));
+        assert_eq!((weighed[1].licence.as_str(), weighed[1].price.as_str()), ("Open source", "Free"));
+        assert_eq!(weighed[1].safety, "Reviewed by Flathub, Sandboxed");
+        assert!(
+            weighed[1].line.contains("Open source") && weighed[1].line.contains("Sandboxed"),
+            "{}",
+            weighed[1].line
+        );
+        // Side by side, where there is room for a table.
+        // (Pressed on the desktop layout; the phone's page is longer than the
+        // test's window, and its rows are the same ones.)
+        if shell == Shell::Desktop {
+            s.click("Compare these apps side by side");
+            assert!(s.has("Hide the comparison"));
+            // Choosing one opens its page, which lists this one in turn.
+            s.click("Open Sundial");
+        } else {
+            assert!(!s.has("Compare these apps side by side"));
+            s.app.open(&s.ui, "flathub:org.sundial.Sundial");
+        }
+        assert_eq!(s.store().get_app().id, "flathub:org.sundial.Sundial");
+        let back: Vec<String> = s.store().get_similar().iter().map(|card| card.name.to_string()).collect();
+        assert_eq!(back, ["Quillpad"]);
+    }
+}
+
+#[test]
+fn another_source_of_an_app_says_what_would_be_different() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().invoke_search("relay".into());
+    let lead = s.store().get_results().iter().find(|card| card.more_sources >= 1).expect("relay has two sources");
+    s.app.open(&s.ui, &lead.id);
+    let notes = s.store().get_source_notes().to_string();
+    let other = s.store().get_app_sources().iter().find(|source| !source.on).unwrap();
+    assert!(notes.starts_with(&format!("{}: ", other.label)), "{notes}");
+    // An app with one source has nothing to set it against.
+    s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
+    assert_eq!(s.store().get_source_notes(), "");
 }

@@ -83,6 +83,16 @@ struct Listed {
     product_type: Option<String>,
     #[serde(default)]
     operating_systems: Option<Vec<String>>,
+    /// What kind of game it is ("rpg") and what players say of it ("story-rich").
+    #[serde(default)]
+    genres: Vec<Filed>,
+    #[serde(default)]
+    tags: Vec<Filed>,
+}
+
+#[derive(Deserialize)]
+struct Filed {
+    slug: String,
 }
 
 #[derive(Deserialize)]
@@ -307,6 +317,22 @@ impl Gog {
         listed.operating_systems.as_ref().is_none_or(|all| all.is_empty() || all.iter().any(|os| os == named))
     }
 
+    /// The game as the catalog lists it, which is where its genres and tags are.
+    /// The catalog cannot be asked for a game by its number, so it is asked for
+    /// the game's title and the one with that number is picked out.
+    fn listed(&self, key: &str) -> Option<Listed> {
+        let title = self.lookup(key).ok()?.title?;
+        let url = format!(
+            "{}/catalog?limit=8&query=like:{}&order=desc:score&productType=in:game,pack&countryCode={}&locale=en-US&currencyCode={}",
+            self.catalog,
+            url_encode(title.trim()),
+            self.country,
+            crate::region::currency_of(&self.country)
+        );
+        let found: Found = serde_json::from_str(&self.http.get(&url).ok()?).ok()?;
+        found.products.into_iter().find(|listed| listed.key().as_deref() == Some(key))
+    }
+
     fn lookup(&self, key: &str) -> Result<Product> {
         if !crate::model::valid_key(SourceKind::Gog, key) {
             return Err(Error::NotFound(format!("\"{key}\" is not a GOG product number")));
@@ -355,6 +381,42 @@ impl Source for Gog {
             .filter_map(Listed::summary)
             .take(limit.max(1))
             .collect())
+    }
+
+    fn tags(&self, key: &str) -> Vec<String> {
+        self.listed(key)
+            .map(|game| game.genres.iter().chain(&game.tags).map(|f| f.slug.clone()).collect())
+            .unwrap_or_default()
+    }
+
+    /// GOG's best-selling games of the same kind: the first two genres it files
+    /// the game under. [Run against catalog.gog.com with `genres=in:rpg`.]
+    fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
+        let Some(game) = self.listed(key) else { return Vec::new() };
+        let plain = |filed: &&Filed| {
+            !filed.slug.is_empty() && filed.slug.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+        };
+        let genres: Vec<&str> = game.genres.iter().filter(plain).take(2).map(|f| f.slug.as_str()).collect();
+        if genres.is_empty() {
+            return Vec::new();
+        }
+        let url = format!(
+            "{}/catalog?limit={}&genres=in:{}&order=desc:bestselling&productType=in:game,pack&countryCode={}&locale=en-US&currencyCode={}",
+            self.catalog,
+            (limit * 3).clamp(3, 48),
+            genres.join(","),
+            self.country,
+            crate::region::currency_of(&self.country)
+        );
+        let found = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Found>(&text).ok());
+        found
+            .map(|found| found.products)
+            .unwrap_or_default()
+            .iter()
+            .filter(|listed| self.made_for_here(listed) && listed.key().as_deref() != Some(key))
+            .filter_map(Listed::summary)
+            .take(limit)
+            .collect()
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

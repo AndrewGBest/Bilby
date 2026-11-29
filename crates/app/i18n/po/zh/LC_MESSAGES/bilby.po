@@ -284,10 +284,6 @@ msgctxt "SettingsBody"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "Bilby 首次运行时会把自己添加到此设备的应用列表，这样就能像其他应用一样启动。如果你移动了它的文件，请从新位置启动一次。"
 
-msgctxt "DetailsBody"
-msgid "Bilby checks the download is the genuine file"
-msgstr "Bilby 会检查下载的是否为正版文件"
-
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "Bilby 会检查下载的是否为正版文件"
@@ -524,6 +520,14 @@ msgctxt "CommandBox"
 msgid "Command"
 msgstr "命令"
 
+msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "并排比较"
+
+msgctxt "SimilarPanel"
+msgid "Compare these apps side by side"
+msgstr "并排比较这些应用"
+
 msgctxt "SafetyPanel"
 msgid "Compare with the other sources"
 msgstr "与其他来源比较"
@@ -568,7 +572,15 @@ msgctxt "CommandBox"
 msgid "Copied"
 msgstr "已复制"
 
+msgctxt "DetailRow"
+msgid "Copied"
+msgstr "已复制"
+
 msgctxt "CommandBox"
+msgid "Copy"
+msgstr "复制"
+
+msgctxt "DetailRow"
 msgid "Copy"
 msgstr "复制"
 
@@ -587,6 +599,10 @@ msgstr "复制命令"
 msgctxt "DetailsBody"
 msgid "Copy the log"
 msgstr "复制日志"
+
+msgctxt "DetailRow"
+msgid "Copy {}"
+msgstr "复制{}"
 
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
@@ -704,10 +720,6 @@ msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "正在下载…  {}%"
 
-msgctxt "DetailsBody"
-msgid "Downloads"
-msgstr "下载"
-
 msgctxt "LibraryBody"
 msgid "Downloads"
 msgstr "下载"
@@ -808,6 +820,10 @@ msgctxt "SettingsBody"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "移除这个 Prowlarr 或 Jackett"
 
+msgctxt "SimilarPanel"
+msgid "Found by what they say they do. Not all of them may be alternatives."
+msgstr "根据它们的自述找到。不一定都能作为替代。"
+
 msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "四位数字。设置 PIN 后，更改此卡片中的任何设置或打开成人内容时都需要输入它，不再询问你是否成年。"
@@ -817,6 +833,10 @@ msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "由 MangoHud 在应用上显示每秒帧数和温度。"
 
 msgctxt "DetailsBody"
+msgid "From"
+msgstr "来自"
+
+msgctxt "SimilarPanel"
 msgid "From"
 msgstr "来自"
 
@@ -864,9 +884,21 @@ msgctxt "DetailsBody"
 msgid "Hide other versions and files"
 msgstr "隐藏其他版本和文件"
 
+msgctxt "VerdictLine"
+msgid "Hide security details"
+msgstr "隐藏安全详情"
+
 msgctxt "OptionCard"
 msgid "Hide steps"
 msgstr "隐藏步骤"
+
+msgctxt "DetailsBody"
+msgid "Hide technical details"
+msgstr "隐藏技术详情"
+
+msgctxt "SimilarPanel"
+msgid "Hide the comparison"
+msgstr "隐藏比较"
 
 msgctxt "DetailsBody"
 msgid "Hide the install log"
@@ -875,6 +907,10 @@ msgstr "隐藏安装日志"
 msgctxt "SafetyPanel"
 msgid "Hide the other sources"
 msgstr "隐藏其他来源"
+
+msgctxt "VerdictLine"
+msgid "Hide the security details"
+msgstr "隐藏安全详情"
 
 msgctxt "SystemBody"
 msgid "Hide what the updater said"
@@ -993,6 +1029,10 @@ msgctxt "DetailsBody"
 msgid "Installed"
 msgstr "已安装"
 
+msgctxt "SimilarPanel"
+msgid "Installed"
+msgstr "已安装"
+
 msgctxt "TvShell"
 msgid "Installed"
 msgstr "已安装"
@@ -1048,10 +1088,6 @@ msgstr "保留此布局"
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
 msgstr "有多种选择时优先提供的应用类型"
-
-msgctxt "DetailsBody"
-msgid "Kind of file"
-msgstr "文件类型"
 
 msgctxt "TvShell"
 msgid "Kind of file"
@@ -1115,6 +1151,10 @@ msgid_plural "Library  ·  {n} updates"
 msgstr[0] "应用库  ·  {n} 个更新"
 
 msgctxt "DetailsBody"
+msgid "Licence"
+msgstr "许可证"
+
+msgctxt "SimilarPanel"
 msgid "Licence"
 msgstr "许可证"
 
@@ -1362,6 +1402,10 @@ msgctxt "SystemBody"
 msgid "Open the full log"
 msgstr "打开完整日志"
 
+msgctxt "SimilarPanel"
+msgid "Open {}"
+msgstr "打开{}"
+
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "在 Longboard 中打开，用遥控器操作"
@@ -1478,10 +1522,6 @@ msgctxt "SettingsBody"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "插件需要 Python，而此设备上未安装。"
 
-msgctxt "DetailsBody"
-msgid "Popularity"
-msgstr "热度"
-
 msgctxt "TvShell"
 msgid "Popularity"
 msgstr "热度"
@@ -1519,6 +1559,10 @@ msgid "Previous picture"
 msgstr "上一张图片"
 
 msgctxt "DetailsBody"
+msgid "Price"
+msgstr "价格"
+
+msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "价格"
 
@@ -1565,6 +1609,10 @@ msgstr "已排队"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "退出 Bilby"
+
+msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "评分"
 
 msgctxt "DetailsBody"
 msgid "Ratings"
@@ -1842,6 +1890,14 @@ msgctxt "TvShell"
 msgid "Searching…"
 msgstr "正在搜索…"
 
+msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "安全"
+
+msgctxt "VerdictLine"
+msgid "Security details"
+msgstr "安全详情"
+
 msgctxt "DetailsBody"
 msgid "See it on {}"
 msgstr "在 {} 上查看"
@@ -2006,6 +2062,10 @@ msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "显示安装日志"
 
+msgctxt "VerdictLine"
+msgid "Show the security details"
+msgstr "显示安全详情"
+
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "显示更新"
@@ -2138,6 +2198,10 @@ msgstr "已登录。Bilby 已知你的 Steam 库中有 {}，并将它们标记�
 msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "正在登录 GitHub…"
+
+msgctxt "SimilarPanel"
+msgid "Similar apps"
+msgstr "类似应用"
 
 msgctxt "DetailsBody"
 msgid "Size once installed"
@@ -2295,6 +2359,10 @@ msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "将 {} 移出列表"
 
+msgctxt "DetailsBody"
+msgid "Technical details"
+msgstr "技术详情"
+
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "密码不正确。请重试。"
@@ -2326,6 +2394,10 @@ msgstr "此设备上的种子应用"
 msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "这些设置适用于所有 Windows 应用，除非下面的某个应用另有设定。"
+
+msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "这些应用能做同样的事"
 
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
@@ -2558,6 +2630,10 @@ msgstr "使用默认文件夹"
 msgctxt "OtherSource"
 msgid "Use this source"
 msgstr "使用此来源"
+
+msgctxt "SimilarPanel"
+msgid "Used by"
+msgstr "使用情况"
 
 msgctxt "SettingsBody"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."

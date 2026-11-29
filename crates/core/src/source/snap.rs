@@ -99,6 +99,14 @@ struct Snap {
     publisher: Option<Publisher>,
     #[serde(default)]
     media: Vec<Media>,
+    /// What the Snap Store files it under: "photo-and-video".
+    #[serde(default)]
+    categories: Vec<Category>,
+}
+
+#[derive(Deserialize)]
+struct Category {
+    name: String,
 }
 
 #[derive(Deserialize)]
@@ -240,6 +248,29 @@ impl Source for SnapStore {
                 app
             })
             .collect())
+    }
+
+    fn tags(&self, key: &str) -> Vec<String> {
+        let filed = self.info(key).map(|info| info.snap.categories).unwrap_or_default();
+        // "featured" is the store's shop window, not a kind of app.
+        filed.into_iter().map(|category| category.name).filter(|name| name != "featured").collect()
+    }
+
+    /// What the Snap Store files under the same category, in its own order.
+    /// [Run against api.snapcraft.io: `find?category=photo-and-video` answered.]
+    fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
+        let plain = |name: &String| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-');
+        let Some(category) = self.tags(key).into_iter().find(plain) else { return Vec::new() };
+        let url = format!("{}/find?category={category}&fields={FIELDS}", self.api);
+        let found = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Found>(&text).ok());
+        found
+            .map(|found| found.results)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|hit| hit.name != key && crate::model::valid_key(SourceKind::Snap, &hit.name))
+            .take(limit)
+            .map(|hit| summary_of(&hit.name, &hit.snap, hit.revision.and_then(|r| r.version)))
+            .collect()
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

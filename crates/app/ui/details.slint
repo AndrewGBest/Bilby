@@ -2,8 +2,8 @@
 // button that installs it, its files and versions, ratings, and writing a review.
 
 import { Theme } from "theme.slint";
-import { OptionRow, SourceSafety, Store } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyRows, SafetyTally } from "widgets.slint";
+import { Detail, OptionRow, SourceSafety, Store, Weighed } from "types.slint";
+import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
 // Another source the same app can come from: the same five things about it, and
@@ -658,6 +658,272 @@ component ReviewForm inherits Rectangle {
     }
 }
 
+// The security details in a few words, under the figures: the verdict in view,
+// the evidence one press below. Pressing it opens the full details where they
+// stand, further down the page.
+component VerdictLine inherits Rectangle {
+    in property <bool> compact;
+    height: line.preferred-height;
+    accessible-role: button;
+    accessible-label: Store.safety-open ? @tr("Hide the security details") : @tr("Show the security details");
+    accessible-expandable: true;
+    accessible-expanded: Store.safety-open;
+    accessible-action-default => { Store.safety-open = !Store.safety-open; }
+    TouchArea {
+        mouse-cursor: pointer;
+        clicked => { Store.safety-open = !Store.safety-open; }
+    }
+    line := VerticalLayout {
+        spacing: 6px;
+        // Side by side where there is room; one under another on a phone.
+        if !compact : HorizontalLayout {
+            spacing: 16px;
+            alignment: start;
+            for brief in Store.verdict : HorizontalLayout {
+                spacing: 6px;
+                VerticalLayout { alignment: center; SafetyMark { mark: brief.mark; size: 16px; } }
+                Text {
+                    text: brief.text;
+                    color: brief.mark == 0 ? Theme.ok : brief.mark == 2 ? Theme.warn : Theme.text-dim;
+                    font-size: 13px;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                }
+            }
+            Text {
+                text: (Store.safety-open ? @tr("Hide security details") + "  ▴" : @tr("Security details") + "  ▾");
+                color: Theme.accent;
+                font-size: 13px;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+        }
+        if compact : VerticalLayout {
+            spacing: 6px;
+            for brief in Store.verdict : HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                VerticalLayout { alignment: center; SafetyMark { mark: brief.mark; size: 16px; } }
+                Text {
+                    text: brief.text;
+                    color: brief.mark == 0 ? Theme.ok : brief.mark == 2 ? Theme.warn : Theme.text-dim;
+                    font-size: 13px;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                }
+            }
+            Text {
+                text: (Store.safety-open ? @tr("Hide security details") + "  ▴" : @tr("Security details") + "  ▾");
+                color: Theme.accent;
+                font-size: 13px;
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+// Whether anyone still looks after the app, in one line.
+component HealthLine inherits HorizontalLayout {
+    property <color> tone: Store.health-state == 1 ? Theme.ok : Store.health-state == 3 ? Theme.warn : Theme.text-dim;
+    spacing: 8px;
+    alignment: start;
+    accessible-role: text;
+    accessible-label: Store.health;
+    VerticalLayout {
+        alignment: start;
+        padding-top: 5px;
+        Rectangle { width: 8px; height: 8px; border-radius: 4px; background: root.tone; }
+    }
+    Text {
+        horizontal-stretch: 1;
+        text: Store.health;
+        color: Store.health-state == 3 ? Theme.warn : Store.health-state == 1 ? Theme.text : Theme.text-dim;
+        font-size: 13px;
+        wrap: word-wrap;
+    }
+}
+
+// One cell of the comparison of similar apps.
+component WeighCell inherits Rectangle {
+    in property <string> text;
+    in property <bool> heading;
+    in property <bool> label;
+    height: 46px;
+    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.stroke; }
+    Text {
+        x: 8px;
+        width: parent.width - 16px;
+        height: parent.height;
+        text: root.text == "" && !root.label && !root.heading ? "–" : root.text;
+        color: root.label || (root.text == "" && !root.heading) ? Theme.text-dim : Theme.text;
+        font-size: root.heading ? 13px : 12px;
+        font-weight: root.heading ? 700 : 400;
+        wrap: word-wrap;
+        overflow: elide;
+        vertical-alignment: center;
+    }
+}
+
+// Other apps that do the same job: each with the few facts people choose by, and
+// all of them side by side with this one for whoever wants to compare.
+component SimilarPanel inherits VerticalLayout {
+    in property <bool> compact;
+    property <bool> comparing: false;
+    spacing: 10px;
+    Text {
+        text: Store.unavailable != "" ? @tr("These do the same job") : @tr("Similar apps");
+        color: Theme.text;
+        font-size: 17px;
+        font-weight: 700;
+    }
+    if Store.similar-guessed || Store.similar-kind != "" : Text {
+        text: Store.similar-guessed ? @tr("Found by what they say they do. Not all of them may be alternatives.") : Store.similar-kind;
+        color: Theme.text-dim;
+        font-size: 12px;
+        wrap: word-wrap;
+    }
+    for card[i] in Store.similar : Rectangle {
+        height: max(64px, row.preferred-height);
+        border-radius: 12px;
+        background: touch.has-hover ? Theme.surface-2 : Theme.surface;
+        border-width: 1px;
+        border-color: Theme.stroke;
+        accessible-role: button;
+        accessible-label: @tr("Open {}", card.name);
+        accessible-action-default => { Store.open(card.id); }
+        touch := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { Store.open(card.id); }
+        }
+        row := HorizontalLayout {
+            padding: 10px;
+            padding-left: 12px;
+            padding-right: 14px;
+            spacing: 12px;
+            VerticalLayout { alignment: center; AppIcon { initials: card.initials; tint: card.tint; icon: card.icon; size: 44px; } }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: center;
+                spacing: 2px;
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    Text { text: card.name; color: Theme.text; font-size: 14px; font-weight: 700; overflow: elide; vertical-alignment: center; }
+                    if card.installed : Chip { text: @tr("Installed"); tone: Theme.ok; font-size: 10px; }
+                    if card.alert != "" : Chip { text: card.alert; tone: Theme.warn; font-size: 10px; }
+                }
+                Text { text: card.summary; color: Theme.text-dim; font-size: 12px; overflow: elide; }
+                // On a phone it takes the lines it needs: these are what people choose by.
+                if Store.weighed[i + 1].line != "" : Text { text: Store.weighed[i + 1].line; color: Theme.text; font-size: 12px; overflow: elide; wrap: root.compact ? word-wrap : no-wrap; }
+            }
+            VerticalLayout {
+                alignment: center;
+                Text { text: card.source; color: Theme.text-dim; font-size: 11px; horizontal-alignment: right; }
+            }
+        }
+    }
+    if !compact && Store.weighed.length > 1 : HorizontalLayout {
+        alignment: start;
+        Button {
+            text: root.comparing ? @tr("Hide the comparison") : @tr("Compare side by side");
+            primary: false;
+            font-size: 12px;
+            accessible-label: root.comparing ? @tr("Hide the comparison") : @tr("Compare these apps side by side");
+            clicked => { root.comparing = !root.comparing; }
+        }
+    }
+    if root.comparing && !compact : Rectangle {
+        border-radius: 12px;
+        background: Theme.surface;
+        border-width: 1px;
+        border-color: Theme.stroke;
+        clip: true;
+        height: 7 * 46px;
+        Flickable {
+            content-width: max(parent.width, 110px + Store.weighed.length * 150px);
+            HorizontalLayout {
+                width: max(root.width, 110px + Store.weighed.length * 150px);
+                VerticalLayout {
+                    width: 110px;
+                    WeighCell { label: true; text: ""; }
+                    WeighCell { label: true; text: @tr("Rating"); }
+                    WeighCell { label: true; text: @tr("Price"); }
+                    WeighCell { label: true; text: @tr("Licence"); }
+                    WeighCell { label: true; text: @tr("Security"); }
+                    WeighCell { label: true; text: @tr("From"); }
+                    WeighCell { label: true; text: @tr("Used by"); }
+                }
+                for one[i] in Store.weighed : Rectangle {
+                    horizontal-stretch: 1;
+                    // The app on the page stands out from the ones set against it.
+                    background: i == 0 ? Theme.accent.with-alpha(0.08) : transparent;
+                    VerticalLayout {
+                        WeighCell { heading: true; text: one.name; }
+                        WeighCell { text: one.rating; }
+                        WeighCell { text: one.price; }
+                        WeighCell { text: one.licence; }
+                        WeighCell { text: one.safety; }
+                        WeighCell { text: one.source; }
+                        WeighCell { text: one.used; }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// A line of the technical details: like the Information table's, with a way to
+// copy what someone would paste elsewhere (a checksum).
+component DetailRow inherits Rectangle {
+    in property <Detail> detail;
+    property <bool> copied;
+    height: max(34px, value.preferred-height + 14px);
+    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.stroke; }
+    Text { x: 0; width: 130px; height: parent.height; text: detail.name; color: Theme.text-dim; font-size: 13px; vertical-alignment: center; wrap: word-wrap; }
+    value := TextInput {
+        x: 140px;
+        width: parent.width - 140px - (detail.copy ? 64px : 0px);
+        y: 7px;
+        text: detail.value;
+        read-only: true;
+        color: Theme.text;
+        font-size: 13px;
+        wrap: char-wrap;
+        single-line: false;
+        horizontal-alignment: right;
+        accessible-label: detail.name;
+    }
+    if detail.copy : Rectangle {
+        x: parent.width - 56px;
+        width: 56px;
+        accessible-role: button;
+        accessible-label: @tr("Copy {}", detail.name);
+        accessible-action-default => {
+            value.select-all();
+            value.copy();
+            value.clear-selection();
+            root.copied = true;
+        }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                value.select-all();
+                value.copy();
+                value.clear-selection();
+                root.copied = true;
+            }
+        }
+        Text {
+            text: root.copied ? @tr("Copied") : @tr("Copy");
+            color: root.copied ? Theme.ok : Theme.accent;
+            font-size: 12px;
+            font-weight: 600;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+        }
+    }
+}
+
 export component DetailsBody inherits Rectangle {
     in property <bool> compact;
     property <bool> show-hidden: false;
@@ -665,9 +931,12 @@ export component DetailsBody inherits Rectangle {
     // away, right under the main button.
     property <bool> more: false;
     property <string> shown-id: Store.app.id;
+    // The exact licence, the file, its checksum: one press below the Information.
+    property <bool> technical-open: false;
     changed shown-id => {
         root.more = false;
         root.show-hidden = false;
+        root.technical-open = false;
     }
     property <length> pad: compact ? 16px : 32px;
     property <bool> has-option: Store.options.length > 0;
@@ -808,6 +1077,15 @@ export component DetailsBody inherits Rectangle {
                         vertical-alignment: center;
                     }
                 }
+            }
+            // What would be different from another source, so that the choice made
+            // for the person can be seen and overruled.
+            if Store.source-notes != "" && !Store.details-loading : Text {
+                text: Store.source-notes;
+                color: Theme.text-dim;
+                font-size: 12px;
+                wrap: word-wrap;
+                horizontal-alignment: compact ? center : right;
             }
             // Always within reach of the main button, never competing with it.
             if (root.has-option || Store.hidden.length > 0 || Store.versions.length > 1) && !Store.is-website : HorizontalLayout {
@@ -1039,25 +1317,15 @@ export component DetailsBody inherits Rectangle {
                 if root.has-option && root.best.size != "" : StatCell { value: root.best.size; caption: @tr("download"); }
                 // On a phone the row holds three facts; the date is under "What's new" too.
                 if Store.release-age != "" && !(compact && Store.app.rating != "" && (Store.app.downloads != "" || Store.app.popularity != "")) : StatCell { value: Store.release-age; caption: @tr("last updated"); }
-                if Store.license != "" && !compact : StatCell { value: Store.license; caption: @tr("licence"); }
+                // What kind of licence, in words everyone knows; its exact name is
+                // in the technical details.
+                if Store.license != "" && !compact : StatCell { value: Store.license-kind != "" ? Store.license-kind : Store.license; caption: @tr("licence"); }
             }
 
-            if root.has-option && root.best.verified : HorizontalLayout {
-                spacing: 6px;
-                alignment: start;
-                VerticalLayout {
-                    alignment: center;
-                    Image { source: @image-url("icons/shield.svg"); colorize: Theme.ok; width: 14px; height: 14px; }
-                }
-                Text {
-                    text: @tr("Bilby checks the download is the genuine file");
-                    color: Theme.ok;
-                    font-size: 12px;
-                    font-weight: 600;
-                    vertical-alignment: center;
-                    wrap: word-wrap;
-                }
-            }
+            // Is it safe, and does anyone still look after it: the answers in view,
+            // what they rest on one press below.
+            if Store.verdict.length > 0 && !Store.details-loading : VerdictLine { compact: root.compact; }
+            if Store.health != "" && !Store.details-loading : HealthLine { }
             // Pictures first, as in any store: they say more than the description.
             if Store.screenshots.length > 0 || Store.videos.length > 0 : Flickable {
                 height: compact ? 180px : 240px;
@@ -1252,7 +1520,7 @@ export component DetailsBody inherits Rectangle {
             }
 
 
-            if Store.safety.length > 0 && !Store.details-loading : SafetyPanel { compact: root.compact; }
+            if Store.safety.length > 0 && Store.safety-open && !Store.details-loading : SafetyPanel { compact: root.compact; }
 
             // Someone who already has the app wants to know what changed, as in any store.
             if Store.notes != "" && Store.installed-version != "" : WhatsNew { }
@@ -1368,7 +1636,12 @@ export component DetailsBody inherits Rectangle {
                 if Store.review-places.length > 0 : ReviewForm { compact: root.compact; }
             }
 
-            // Everything else, where the stores put it: a plain table at the bottom.
+            // What else does the same job, for whoever is still choosing.
+            if Store.similar.length > 0 : SimilarPanel { compact: root.compact; }
+
+            // Everything else, where the stores put it: a plain table at the bottom,
+            // in words for everyone. What only some people ask for (the exact
+            // licence, the file, its checksum) is one press below it.
             if root.has-option || Store.license != "" || Store.app.source != "" : VerticalLayout {
                 spacing: 0px;
                 Text { text: @tr("Information"); color: Theme.text; font-size: 17px; font-weight: 700; }
@@ -1376,15 +1649,34 @@ export component DetailsBody inherits Rectangle {
                 if Store.app.source != "" : InfoRow { name: @tr("From"); value: Store.app.source; }
                 if Store.app.author != "" && Store.app.author != Store.app.source : InfoRow { name: @tr("Made by"); value: Store.app.author + (Store.app.verified ? " " + @tr("(confirmed by {})", Store.app.source) : ""); }
                 if Store.app.price != "" : InfoRow { name: @tr("Price"); value: @tr("{0} on {1}", Store.app.price, Store.app.source) + (Store.app.was != "" ? "  ·  " + @tr("was {}", Store.app.was) : ""); }
-                if Store.app.downloads != "" : InfoRow { name: @tr("Downloads"); value: Store.app.downloads + " " + Store.app.downloads-note; }
-                if Store.app.popularity != "" : InfoRow { name: @tr("Popularity"); value: @tr("{0} on {1}", Store.app.popularity, Store.app.source); }
-                if Store.app.version != "" : InfoRow { name: @tr("Version"); value: Store.app.version; }
                 if Store.release-date != "" : InfoRow { name: @tr("Released"); value: Store.release-date; }
-                if Store.license != "" : InfoRow { name: @tr("Licence"); value: Store.license; }
+                if Store.license != "" : InfoRow { name: @tr("Licence"); value: Store.license-kind != "" ? Store.license-kind : Store.license; }
                 if root.has-option : InfoRow { name: @tr("Works on"); value: Store.platform-title; }
-                if root.has-option : InfoRow { name: @tr("Kind of file"); value: root.best.label; }
                 if root.has-option && root.best.size != "" : InfoRow { name: @tr("Download size"); value: root.best.size; }
                 if Store.app.installed-size != "" : InfoRow { name: @tr("Size once installed"); value: Store.app.installed-size; }
+                if Store.technical.length > 0 : Rectangle {
+                    height: 38px;
+                    accessible-role: button;
+                    accessible-label: @tr("Technical details");
+                    accessible-expandable: true;
+                    accessible-expanded: root.technical-open;
+                    accessible-action-default => { root.technical-open = !root.technical-open; }
+                    TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { root.technical-open = !root.technical-open; }
+                    }
+                    Text {
+                        x: 0;
+                        text: root.technical-open ? @tr("Hide technical details") + "  ▴" : @tr("Technical details") + "  ▾";
+                        color: Theme.accent;
+                        font-size: 13px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                }
+                if root.technical-open : VerticalLayout {
+                    for detail in Store.technical : DetailRow { detail: detail; }
+                }
             }
 
             if !compact : HorizontalLayout {

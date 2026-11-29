@@ -2081,6 +2081,24 @@ export component TvShell inherits Rectangle {
                 }
                 if Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: 12 * u; font-weight: 700; wrap: word-wrap; }
                 if Store.warning != "" : Text { text: Store.warning; color: Theme.warn; font-size: 12 * u; wrap: word-wrap; }
+                // Is it safe, and is it looked after: a few words each. The facts
+                // behind them are further down the page, under "security details".
+                if Store.verdict.length > 0 && !Store.details-loading : HorizontalLayout {
+                    spacing: 14 * u;
+                    alignment: start;
+                    for brief in Store.verdict : Text {
+                        text: (brief.mark == 0 ? "✓ " : brief.mark == 2 ? "⚠ " : "") + brief.text;
+                        color: brief.mark == 0 ? Theme.ok : brief.mark == 2 ? Theme.warn : Theme.text-dim;
+                        font-size: 12 * u;
+                        font-weight: 700;
+                    }
+                }
+                if Store.health != "" && !Store.details-loading : Text {
+                    text: Store.health;
+                    color: Store.health-state == 3 ? Theme.warn : Theme.text-dim;
+                    font-size: 12 * u;
+                    wrap: word-wrap;
+                }
                 if Store.need-note != "" : Text { text: Store.need-note; color: Theme.warn; font-size: 12 * u; wrap: word-wrap; }
                 if !Store.details-loading : HorizontalLayout {
                     padding-top: 4 * u;

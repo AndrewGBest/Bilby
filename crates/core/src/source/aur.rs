@@ -78,6 +78,9 @@ struct Package {
     #[serde(default)]
     popularity: f32,
     maintainer: Option<String>,
+    /// What its packager filed it under, where they did.
+    #[serde(default)]
+    keywords: Vec<String>,
     out_of_date: Option<i64>,
     #[serde(default)]
     last_modified: i64,
@@ -144,6 +147,25 @@ impl Source for Aur {
         // The RPC has no ranking; most-voted first is what the AUR website defaults to.
         packages.sort_by_key(|p| std::cmp::Reverse(p.num_votes));
         Ok(packages.iter().take(limit).map(Package::summary).collect())
+    }
+
+    fn tags(&self, key: &str) -> Vec<String> {
+        self.info(key).map(|pkg| pkg.keywords).unwrap_or_default()
+    }
+
+    /// Packages filed under the same keyword, most voted first.
+    /// [Run against aur.archlinux.org: `by=keywords` answered for "editor".]
+    fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
+        let Ok(pkg) = self.info(key) else { return Vec::new() };
+        let base = pkg.package_base.clone().unwrap_or_else(|| pkg.name.clone());
+        let Some(keyword) = pkg.keywords.iter().find(|word| word.chars().count() >= 3) else { return Vec::new() };
+        let url = format!("{}/search/{}?by=keywords", self.rpc, url_encode(keyword));
+        let found = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<RpcResponse>(&text).ok());
+        let mut packages = found.and_then(|resp| resp.into_results().ok()).unwrap_or_default();
+        // Not itself, nor the other packages made from the same build script.
+        packages.retain(|other| other.name != key && other.package_base.as_deref() != Some(base.as_str()));
+        packages.sort_by_key(|p| std::cmp::Reverse(p.num_votes));
+        packages.iter().take(limit).map(Package::summary).collect()
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

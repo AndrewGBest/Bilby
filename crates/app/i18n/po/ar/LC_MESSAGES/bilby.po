@@ -284,10 +284,6 @@ msgctxt "SettingsBody"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "يضيف Bilby نفسه إلى قائمة تطبيقات هذا الجهاز عند أول تشغيل، ليمكن فتحه مثل أي تطبيق آخر. إذا نقلت ملفه، شغّله مرة واحدة من المكان الجديد."
 
-msgctxt "DetailsBody"
-msgid "Bilby checks the download is the genuine file"
-msgstr "يتحقق Bilby من أن التنزيل هو الملف الأصلي"
-
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "يتحقق Bilby من أن التنزيل هو الملف الأصلي"
@@ -524,6 +520,14 @@ msgctxt "CommandBox"
 msgid "Command"
 msgstr "الأمر"
 
+msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "قارن جنبًا إلى جنب"
+
+msgctxt "SimilarPanel"
+msgid "Compare these apps side by side"
+msgstr "قارن هذه التطبيقات جنبًا إلى جنب"
+
 msgctxt "SafetyPanel"
 msgid "Compare with the other sources"
 msgstr "قارن بالمصادر الأخرى"
@@ -568,7 +572,15 @@ msgctxt "CommandBox"
 msgid "Copied"
 msgstr "تم النسخ"
 
+msgctxt "DetailRow"
+msgid "Copied"
+msgstr "تم النسخ"
+
 msgctxt "CommandBox"
+msgid "Copy"
+msgstr "نسخ"
+
+msgctxt "DetailRow"
 msgid "Copy"
 msgstr "نسخ"
 
@@ -587,6 +599,10 @@ msgstr "نسخ الأمر"
 msgctxt "DetailsBody"
 msgid "Copy the log"
 msgstr "نسخ السجل"
+
+msgctxt "DetailRow"
+msgid "Copy {}"
+msgstr "انسخ {}"
 
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
@@ -704,10 +720,6 @@ msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "جارٍ التنزيل…  {}%"
 
-msgctxt "DetailsBody"
-msgid "Downloads"
-msgstr "التنزيلات"
-
 msgctxt "LibraryBody"
 msgid "Downloads"
 msgstr "التنزيلات"
@@ -808,6 +820,10 @@ msgctxt "SettingsBody"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "نسيان Prowlarr أو Jackett هذا"
 
+msgctxt "SimilarPanel"
+msgid "Found by what they say they do. Not all of them may be alternatives."
+msgstr "عُثر عليها بحسب ما تقوله عن نفسها. قد لا تكون كلها بدائل."
+
 msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "أربعة أرقام. عند تعيين رمز PIN، يُطلب لتغيير أي شيء في هذه البطاقة ولفتح محتوى البالغين، بدلًا من السؤال عن كونك بالغًا."
@@ -817,6 +833,10 @@ msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "الإطارات في الثانية ودرجات الحرارة، يرسمها MangoHud فوق التطبيق."
 
 msgctxt "DetailsBody"
+msgid "From"
+msgstr "من"
+
+msgctxt "SimilarPanel"
 msgid "From"
 msgstr "من"
 
@@ -864,9 +884,21 @@ msgctxt "DetailsBody"
 msgid "Hide other versions and files"
 msgstr "إخفاء الإصدارات والملفات الأخرى"
 
+msgctxt "VerdictLine"
+msgid "Hide security details"
+msgstr "إخفاء تفاصيل الأمان"
+
 msgctxt "OptionCard"
 msgid "Hide steps"
 msgstr "إخفاء الخطوات"
+
+msgctxt "DetailsBody"
+msgid "Hide technical details"
+msgstr "إخفاء التفاصيل التقنية"
+
+msgctxt "SimilarPanel"
+msgid "Hide the comparison"
+msgstr "إخفاء المقارنة"
 
 msgctxt "DetailsBody"
 msgid "Hide the install log"
@@ -875,6 +907,10 @@ msgstr "إخفاء سجل التثبيت"
 msgctxt "SafetyPanel"
 msgid "Hide the other sources"
 msgstr "إخفاء المصادر الأخرى"
+
+msgctxt "VerdictLine"
+msgid "Hide the security details"
+msgstr "إخفاء تفاصيل الأمان"
 
 msgctxt "SystemBody"
 msgid "Hide what the updater said"
@@ -998,6 +1034,10 @@ msgctxt "DetailsBody"
 msgid "Installed"
 msgstr "مثبّت"
 
+msgctxt "SimilarPanel"
+msgid "Installed"
+msgstr "مثبّت"
+
 msgctxt "TvShell"
 msgid "Installed"
 msgstr "مثبّت"
@@ -1053,10 +1093,6 @@ msgstr "الإبقاء على هذا التخطيط"
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
 msgstr "نوع التطبيق الذي يُعرض أولًا عند وجود خيار"
-
-msgctxt "DetailsBody"
-msgid "Kind of file"
-msgstr "نوع الملف"
 
 msgctxt "TvShell"
 msgid "Kind of file"
@@ -1125,6 +1161,10 @@ msgstr[4] "المكتبة  ·  {n} تحديثًا"
 msgstr[5] "المكتبة  ·  {n} تحديث"
 
 msgctxt "DetailsBody"
+msgid "Licence"
+msgstr "الترخيص"
+
+msgctxt "SimilarPanel"
 msgid "Licence"
 msgstr "الترخيص"
 
@@ -1372,6 +1412,10 @@ msgctxt "SystemBody"
 msgid "Open the full log"
 msgstr "افتح السجل الكامل"
 
+msgctxt "SimilarPanel"
+msgid "Open {}"
+msgstr "افتح {}"
+
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "يُفتح في Longboard، ويُتحكَّم فيه بجهاز التحكم عن بُعد"
@@ -1488,10 +1532,6 @@ msgctxt "SettingsBody"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "الإضافات تحتاج إلى Python، وهو غير مثبَّت على هذا الجهاز."
 
-msgctxt "DetailsBody"
-msgid "Popularity"
-msgstr "الشعبية"
-
 msgctxt "TvShell"
 msgid "Popularity"
 msgstr "الشعبية"
@@ -1529,6 +1569,10 @@ msgid "Previous picture"
 msgstr "الصورة السابقة"
 
 msgctxt "DetailsBody"
+msgid "Price"
+msgstr "السعر"
+
+msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "السعر"
 
@@ -1575,6 +1619,10 @@ msgstr "في قائمة الانتظار"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "إنهاء Bilby"
+
+msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "التقييم"
 
 msgctxt "DetailsBody"
 msgid "Ratings"
@@ -1852,6 +1900,14 @@ msgctxt "TvShell"
 msgid "Searching…"
 msgstr "جارٍ البحث…"
 
+msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "الأمان"
+
+msgctxt "VerdictLine"
+msgid "Security details"
+msgstr "تفاصيل الأمان"
+
 msgctxt "DetailsBody"
 msgid "See it on {}"
 msgstr "عرض على {}"
@@ -2016,6 +2072,10 @@ msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "إظهار سجل التثبيت"
 
+msgctxt "VerdictLine"
+msgid "Show the security details"
+msgstr "إظهار تفاصيل الأمان"
+
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "عرض التحديثات"
@@ -2153,6 +2213,10 @@ msgstr "تم تسجيل الدخول. يعرف Bilby {} في مكتبتك على
 msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "جارٍ تسجيل الدخول إلى GitHub…"
+
+msgctxt "SimilarPanel"
+msgid "Similar apps"
+msgstr "تطبيقات مشابهة"
 
 msgctxt "DetailsBody"
 msgid "Size once installed"
@@ -2310,6 +2374,10 @@ msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "إزالة {} من القائمة"
 
+msgctxt "DetailsBody"
+msgid "Technical details"
+msgstr "التفاصيل التقنية"
+
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "كلمة المرور غير صحيحة. حاول مجددًا."
@@ -2341,6 +2409,10 @@ msgstr "تطبيق التورنت على هذا الجهاز"
 msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "تنطبق على كل تطبيقات Windows، ما لم يحدد تطبيق أدناه غير ذلك."
+
+msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "هذه تؤدي العمل نفسه"
 
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
@@ -2573,6 +2645,10 @@ msgstr "استخدام المجلد المعتاد"
 msgctxt "OtherSource"
 msgid "Use this source"
 msgstr "استخدم هذا المصدر"
+
+msgctxt "SimilarPanel"
+msgid "Used by"
+msgstr "الاستخدام"
 
 msgctxt "SettingsBody"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."

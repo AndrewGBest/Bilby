@@ -4,8 +4,9 @@
 
 use crate::gate::Guarded;
 use crate::text::l;
-use crate::{App, AppWindow, SafetyFact, SafetyPermission, SourceSafety, Store};
-use bilby_core::model::{AppId, SourceKind};
+use crate::{App, AppWindow, Brief, SafetyFact, SafetyPermission, SourceSafety, Store};
+use bilby_core::advice;
+use bilby_core::model::{AppId, AppSummary, SourceKind};
 use bilby_core::safety::{self, About, Fact, Mark};
 use slint::{ComponentHandle, Model, ModelRc, VecModel};
 use std::sync::atomic::Ordering;
@@ -93,6 +94,15 @@ impl App {
         };
         store.set_safety(rows(&facts));
         store.set_safety_tally(tally(&facts));
+        // The same in a few words each, for the line that stands for them.
+        if let Some(kind) = AppId::parse(store.get_app().id.as_str()).map(|id| id.source) {
+            let said: Vec<Brief> = advice::verdict(&facts, kind, &system)
+                .into_iter()
+                .map(|brief| Brief { mark: mark(brief.mark), text: l(&brief.text) })
+                .collect();
+            store.set_verdict(ModelRc::new(VecModel::from(said)));
+        }
+        self.show_source_notes(&store, &facts);
         let shown = store.get_options();
         for (at, different) in others.iter().enumerate() {
             if let Some(mut row) = shown.row_data(at + 1) {
@@ -127,6 +137,37 @@ impl App {
             .filter_map(|source| Some(of_source(AppId::parse(&source.id)?.source, &source.id, &system)))
             .collect();
         store.set_other_sources(ModelRc::new(VecModel::from(others)));
+    }
+
+    /// How each other source of the open app differs from the one on the page, in
+    /// one line: "Flathub: sandboxed, reviewed". Only what differs is said.
+    fn show_source_notes(&self, store: &Store, chosen: &[Fact]) {
+        let system = self.platform.read().unwrap().os_name.clone();
+        let versions = self.alternate_versions.lock().unwrap();
+        let entry = |id: &str| -> Option<AppSummary> {
+            let mut app = AppSummary::new(AppId::parse(id)?, "");
+            app.version = versions.get(id).cloned();
+            Some(app)
+        };
+        let Some(mut here) = entry(store.get_app().id.as_str()) else { return };
+        // The page knows the version it shows better than the search did.
+        let shown = store.get_app().version.to_string();
+        if !shown.is_empty() {
+            here.version = Some(shown);
+        }
+        let notes: Vec<String> = store
+            .get_app_sources()
+            .iter()
+            .filter(|source| !source.on)
+            .filter_map(|source| {
+                let other = entry(source.id.as_str())?;
+                let theirs = safety::of_source(other.id.source, &system);
+                let differs: Vec<String> =
+                    advice::differs(chosen, &here, &theirs, &other).iter().map(|what| crate::i18n::tr(what)).collect();
+                (!differs.is_empty()).then(|| format!("{}: {}", source.label, differs.join(", ")))
+            })
+            .collect();
+        store.set_source_notes(notes.join("   ·   ").into());
     }
 
     /// Before the first install from a source where nobody checks what is published:

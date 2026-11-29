@@ -125,6 +125,15 @@ struct Appstream {
     developer_name: Option<String>,
     icon: Option<String>,
     project_license: Option<String>,
+    /// What kind of thing it is, as desktops file apps: "AudioVideo", "Player".
+    #[serde(default)]
+    categories: Vec<String>,
+    /// The words its makers expect it to be searched by: "Player", "DVD".
+    #[serde(default)]
+    keywords: Option<Vec<String>>,
+    /// Flathub says it is at the end of its life: no more updates come.
+    #[serde(default)]
+    is_eol: bool,
     #[serde(default)]
     releases: Vec<AppRelease>,
     #[serde(default)]
@@ -345,6 +354,50 @@ impl Source for Flathub {
         Ok(self.summaries_of(resp.hits))
     }
 
+    fn tags(&self, key: &str) -> Vec<String> {
+        let Ok(app) = self.appstream(key) else { return Vec::new() };
+        app.categories.into_iter().chain(app.keywords.unwrap_or_default()).collect()
+    }
+
+    /// What Flathub files under the same kind as this app, most installed first:
+    /// its narrowest kind where it names one ("Player"), else its broad one.
+    /// [Run against flathub.org for VLC: Spotify, FreeTube, Kodi and mpv came back.]
+    fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
+        const BROAD: [&str; 10] = [
+            "AudioVideo",
+            "Development",
+            "Education",
+            "Game",
+            "Graphics",
+            "Network",
+            "Office",
+            "Science",
+            "System",
+            "Utility",
+        ]; // (not shown)
+        let Ok(app) = self.appstream(key) else { return Vec::new() };
+        let plain = |name: &&String| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric());
+        let Some(broad) = app.categories.iter().filter(plain).find(|name| BROAD.contains(&name.as_str())) else {
+            return Vec::new();
+        };
+        let narrow = app.categories.iter().filter(plain).find(|name| !BROAD.contains(&name.as_str()));
+        let path = match narrow {
+            Some(narrow) => format!("category/{broad}/subcategories?subcategory={narrow}&"),
+            None => format!("category/{broad}?"),
+        };
+        let url = format!(
+            "{}/collection/{path}page=1&per_page={}&locale={}",
+            self.api,
+            (limit + 1).clamp(2, 50),
+            self.locale
+        );
+        let hits = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<SearchResponse>(&text).ok());
+        let mut apps = hits.map(|resp| self.summaries_of(resp.hits)).unwrap_or_default();
+        apps.retain(|other| other.id.key != key);
+        apps.truncate(limit);
+        apps
+    }
+
     /// Flathub's own lists, for a home page with more on it than the bundled few.
     fn collections(&self, limit: usize) -> Vec<(String, Vec<AppSummary>)> {
         let fetch = |path: &str| -> Result<Vec<AppSummary>> {
@@ -424,9 +477,13 @@ impl Source for Flathub {
         let a = self.appstream(key)?;
         let verified = a.verified();
         let adult = a.adult();
+        let ended = a.is_eol;
         let mut app = self.summary_from(a.id, a.name, a.summary, a.developer_name);
         app.verified = verified;
         app.adult = adult;
+        if ended {
+            app.warning = Some("Flathub says this app is at the end of its life. It gets no more updates.".to_string());
+        }
         // How much it is installed comes from a separate small document. Without it the
         // page simply has no such figures.
         let stats = self.http.get(&format!("{}/stats/{key}", self.api)).ok();
@@ -476,7 +533,25 @@ impl Source for Flathub {
         // Many releases say nothing about what changed. Then there is no "What's new":
         // repeating the app's description under that heading would be untrue.
         let notes = strip_html(latest.and_then(|r| r.description.as_deref()).unwrap_or(""));
-        Ok(vec![Release {
+        // The versions before it, by name and day only: Flathub installs the newest,
+        // but when the others came out says how often the app is worked on.
+        let earlier: Vec<Release> = app
+            .releases
+            .iter()
+            .skip(1)
+            .take(12)
+            .filter_map(|r| {
+                Some(Release {
+                    version: r.version.clone()?,
+                    published: crate::model::date_from_unix(number(&r.timestamp)? as i64),
+                    prerelease: false,
+                    downloads: None,
+                    notes: String::new(),
+                    assets: Vec::new(),
+                })
+            })
+            .collect();
+        let mut releases = vec![Release {
             version: latest.and_then(|r| r.version.clone()).unwrap_or_else(|| "latest".to_string()),
             published,
             prerelease: false,
@@ -496,7 +571,9 @@ impl Source for Flathub {
                     debug: false,
                 }),
             }],
-        }])
+        }];
+        releases.extend(earlier);
+        Ok(releases)
     }
 
     fn about(&self, key: &str) -> Result<Option<String>> {

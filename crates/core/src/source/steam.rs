@@ -337,6 +337,14 @@ struct Details {
     content_descriptors: Descriptors,
     #[serde(default)]
     screenshots: Vec<Screenshot>,
+    /// What kind of game it is, in Steam's words: "RPG", "Simulation".
+    #[serde(default)]
+    genres: Vec<Genre>,
+}
+
+#[derive(Deserialize)]
+struct Genre {
+    description: String,
 }
 
 #[derive(Deserialize, Default)]
@@ -585,6 +593,39 @@ impl Source for Steam {
                 self.mark_installed(app)
             })
             .collect())
+    }
+
+    fn tags(&self, key: &str) -> Vec<String> {
+        self.details(key).map(|d| d.genres.into_iter().map(|genre| genre.description).collect()).unwrap_or_default()
+    }
+
+    /// Steam's own "more like this": the games its players tagged most alike. Read
+    /// from the page Steam shows for it, which lists them by number; each is then
+    /// asked for by that number. One that does not run here is left out.
+    /// [Run against store.steampowered.com for Stardew Valley. The page is made
+    /// for people, not programs, and may change: then there are simply none.]
+    fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
+        if key.is_empty() || !key.chars().all(|c| c.is_ascii_digit()) {
+            return Vec::new();
+        }
+        let store = self.api.trim_end_matches("/api"); // (not shown)
+        let Ok(page) = self.http.get(&format!("{store}/recommended/morelike/app/{key}/")) else { return Vec::new() };
+        let mark = "data-ds-appid=\""; // (not shown)
+        let mut ids: Vec<String> = Vec::new();
+        for piece in page.split(mark).skip(1) {
+            let id: String = piece.chars().take_while(char::is_ascii_digit).collect();
+            if !id.is_empty() && id != key && id.len() <= 10 && !ids.contains(&id) {
+                ids.push(id);
+            }
+            if ids.len() >= limit + 2 {
+                break;
+            }
+        }
+        let found: Vec<AppSummary> = std::thread::scope(|scope| {
+            let asked: Vec<_> = ids.iter().map(|id| scope.spawn(move || self.summary(id).ok())).collect();
+            asked.into_iter().filter_map(|answer| answer.join().ok().flatten()).collect()
+        });
+        found.into_iter().take(limit).collect()
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

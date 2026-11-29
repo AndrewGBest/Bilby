@@ -59,6 +59,19 @@ pub trait Source: Send + Sync {
 
     fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>>;
 
+    /// What the source files this app under, in its own words: categories, topics,
+    /// keywords, genres. Empty where it says nothing of the kind.
+    fn tags(&self, _key: &str) -> Vec<String> {
+        Vec::new()
+    }
+
+    /// Other apps the source files under the same kind as this one, most used
+    /// first: what someone weighing this app might choose instead. Empty for a
+    /// source that does not say what kind of thing an app is.
+    fn similar(&self, _key: &str, _limit: usize) -> Vec<AppSummary> {
+        Vec::new()
+    }
+
     fn summary(&self, key: &str) -> Result<AppSummary>;
 
     /// Newest first.

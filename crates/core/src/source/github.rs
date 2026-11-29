@@ -54,6 +54,40 @@ struct Repo {
     /// The owner has marked the project as no longer maintained.
     #[serde(default)]
     archived: bool,
+    /// What the owner files it under: "terminal", "syntax-highlighting".
+    #[serde(default)]
+    topics: Vec<String>,
+}
+
+/// Topics that say nothing of what a project is for: the language it is written
+/// in, an event it took part in.
+const EMPTY_TOPICS: [&str; 22] = [
+    "hacktoberfest",
+    "rust",
+    "python",
+    "go",
+    "golang",
+    "javascript",
+    "typescript",
+    "cpp",
+    "c",
+    "java",
+    "kotlin", // (not shown)
+    "electron",
+    "qt",
+    "gtk",
+    "linux",
+    "windows",
+    "macos",
+    "android",
+    "awesome",
+    "open-source",
+    "opensource",
+    "app", // (not shown)
+];
+
+fn telling_topics(topics: Vec<String>) -> Vec<String> {
+    topics.into_iter().filter(|topic| !EMPTY_TOPICS.contains(&topic.as_str())).collect()
 }
 
 #[derive(Deserialize)]
@@ -147,6 +181,42 @@ impl Source for GitHub {
         let url = format!("{}/search/repositories?q={}&per_page={}", self.api, url_encode(&q), limit.clamp(1, 100));
         let resp: SearchResponse = serde_json::from_str(&self.http.get(&url)?)?;
         Ok(resp.items.into_iter().map(AppSummary::from).collect())
+    }
+
+    /// The topics its owner filed it under, without the ones that say nothing.
+    fn tags(&self, key: &str) -> Vec<String> {
+        if !valid_key(key) {
+            return Vec::new();
+        }
+        let repo = self.http.get(&format!("{}/repos/{key}", self.api)).ok();
+        repo.and_then(|text| serde_json::from_str::<Repo>(&text).ok())
+            .map(|repo| telling_topics(repo.topics))
+            .unwrap_or_default()
+    }
+
+    /// Projects filed under the same two topics, most starred first. One search.
+    /// Whether each has a file for this device is for the catalog to check.
+    /// [Run against api.github.com for sharkdp/bat.]
+    fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
+        let topics = self.tags(key);
+        let plain = |topic: &&String| topic.chars().all(|c| c.is_ascii_alphanumeric() || c == '-');
+        let asked: Vec<String> = topics.iter().filter(plain).take(2).map(|topic| format!("topic:{topic}")).collect();
+        if asked.is_empty() {
+            return Vec::new();
+        }
+        let q = format!("{} fork:false archived:false", asked.join(" ")); // (not shown)
+        let url = format!(
+            "{}/search/repositories?q={}&sort=stars&order=desc&per_page={}",
+            self.api,
+            url_encode(&q),
+            (limit + 1).clamp(2, 30)
+        );
+        let found = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<SearchResponse>(&text).ok());
+        let mut apps: Vec<AppSummary> =
+            found.map(|resp| resp.items.into_iter().map(AppSummary::from).collect()).unwrap_or_default();
+        apps.retain(|app| !app.id.key.eq_ignore_ascii_case(key));
+        apps.truncate(limit);
+        apps
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

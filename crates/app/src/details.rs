@@ -4,9 +4,10 @@ use crate::cards::{at_the_top, find_card, option_row, tint_for, CATEGORY_CARD, S
 use crate::gate::Guarded;
 use crate::pictures::{decode_picture, decode_screenshot, picture_for, picture_sizes, PICTURES};
 use crate::text::{initials, l, links_in, plain_about, plain_licence, plain_notes};
-use crate::{App, AppCard, AppWindow, Current, HiddenRow, PageLink, ReviewRow, Store, VideoRow};
+use crate::{App, AppCard, AppWindow, Current, Detail, HiddenRow, PageLink, ReviewRow, Store, VideoRow, Weighed};
+use bilby_core::advice;
 use bilby_core::install::{self, Action};
-use bilby_core::model::{age_label, AppDetails, AppId, SourceKind};
+use bilby_core::model::{age_label, AppDetails, AppId, AppSummary, SourceKind};
 use bilby_core::state::{now_unix, Favourite};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::PathBuf;
@@ -130,6 +131,19 @@ impl App {
             .is_some_and(|torrent| !torrent.rights.is_empty());
         store.set_removal_link(if archived { bilby_core::archive::REMOVAL.into() } else { SharedString::new() });
         store.set_safety(ModelRc::default());
+        store.set_verdict(ModelRc::default());
+        // Folded behind their short line, but where the facts are the point (a
+        // torrent, a build script): there they start open.
+        store.set_safety_open(AppId::parse(id).is_some_and(|id| advice::details_start_open(id.source)));
+        store.set_source_notes(SharedString::new());
+        store.set_health(SharedString::new());
+        store.set_health_state(0);
+        store.set_license_kind(SharedString::new());
+        store.set_technical(ModelRc::default());
+        store.set_similar(ModelRc::default());
+        store.set_similar_kind(SharedString::new());
+        store.set_similar_guessed(false);
+        store.set_weighed(ModelRc::default());
         store.set_other_sources(ModelRc::default());
         self.safety_own.lock().unwrap().clear();
         store.set_picture(-1);
@@ -201,6 +215,7 @@ impl App {
                             app.watch_torrent(ui, &id);
                         }
                         app.load_safety(about_id.clone(), generation);
+                        app.load_similar(generation);
                         app.load_about(about_id, generation);
                         // Asked for from a list: carry on to the install.
                         let direct = {
@@ -375,6 +390,7 @@ impl App {
         }
         store.set_app(at_the_top(card));
         store.set_license(plain_licence(details.summary.license.as_deref().unwrap_or_default()).into());
+        store.set_license_kind(l(advice::licence_kind(details.summary.license.as_deref().unwrap_or_default())));
         store.set_homepage(details.summary.homepage.as_str().into());
         let links: Vec<PageLink> = details
             .summary
@@ -490,28 +506,116 @@ impl App {
         if release.is_some_and(|r| r.prerelease && !r.options.is_empty()) {
             warnings.push("This is a pre-release. It may be unfinished or unstable.".to_string());
         }
-        // Only of a project that puts out releases. A game in a shop is finished, not
-        // abandoned, and a torrent or an old item in a library was never "maintained".
-        let a_project = !matches!(
-            details.summary.id.source,
-            SourceKind::Torrent
-                | SourceKind::Gog
-                | SourceKind::Steam
-                | SourceKind::MicrosoftStore
-                | SourceKind::MacAppStore
-                | SourceKind::GooglePlay
-        );
-        if let (true, true, Some(years)) =
-            (a_project, is_newest, age.strip_suffix(" years ago").and_then(|n| n.parse::<u32>().ok()))
-        {
-            warnings.push(format!("The latest release is {years} years old. The project may no longer be maintained."));
+        // Whether anyone still looks after it, in one line. Where its source says so
+        // outright (archived, no maintainer), the line says it and the warning that
+        // said the same is not repeated above it.
+        let health =
+            advice::health(details.summary.id.source, details.summary.warning.as_deref(), &details.history, now_unix())
+                .filter(|_| is_newest || release.is_none());
+        let dated = advice::health(details.summary.id.source, None, &details.history, now_unix());
+        if health.is_some() && health != dated {
+            warnings.retain(|warning| Some(warning) != details.summary.warning.as_ref());
         }
+        store.set_health_state(match health.as_ref().map(|line| line.state) {
+            None => 0,
+            Some(advice::Health::Active) => 1,
+            Some(advice::Health::Quiet) => 2,
+            Some(advice::Health::Ended) => 3,
+        });
+        store.set_health(l(health.map(|line| line.text).unwrap_or_default()));
+        store.set_technical(ModelRc::new(VecModel::from(technical(&details.summary, release, &store))));
         store.set_warning(l(warnings.join("\n")));
         // A shop says when a game came out, which is not when it last changed:
         // the day is shown, and nothing is said of how long ago it was "updated".
         let a_shop = matches!(details.summary.id.source, SourceKind::Gog | SourceKind::Steam);
         store.set_release_age(if a_shop { SharedString::new() } else { l(age) });
         store.set_release_date(date.into());
+    }
+
+    /// Look for other apps that do the same job, once the page is usable. Extra:
+    /// without an answer the page has no such section.
+    pub(crate) fn load_similar(self: &Arc<Self>, generation: u64) {
+        let Some(summary) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.clone()) else { return };
+        let id = summary.id.to_string();
+        let also: Vec<AppId> = self
+            .alternates
+            .lock()
+            .unwrap()
+            .get(&id)
+            .map(|members| members.iter().filter_map(|(other, _)| AppId::parse(other)).collect())
+            .unwrap_or_default();
+        self.job(
+            move |app| {
+                let catalog = app.catalog();
+                // Which apps have ratings comes from the ratings file: read first.
+                if !app.state().settings.hide_ratings {
+                    catalog.load_ratings(&app.dirs.cache);
+                }
+                let found = catalog.similar(&summary, &also, 6);
+                (summary, found)
+            },
+            move |app, ui, (summary, found)| {
+                if app.details_generation.load(Ordering::SeqCst) != generation {
+                    return;
+                }
+                let store = ui.global::<Store>();
+                let system = app.platform.read().unwrap().os_name.clone();
+                // This app first, then each of the others, by the same few facts.
+                let mut this = app.weighed(&summary, &system);
+                this.name = store.get_app().name;
+                let weighed: Vec<Weighed> =
+                    std::iter::once(this).chain(found.apps.iter().map(|other| app.weighed(other, &system))).collect();
+                store.set_similar(app.cards(&found.apps));
+                store.set_similar_kind(l(found.group.as_str()));
+                store.set_similar_guessed(found.guessed);
+                store.set_weighed(ModelRc::new(VecModel::from(if found.apps.is_empty() {
+                    Vec::new()
+                } else {
+                    weighed
+                })));
+                // The TV lists them among its other choices.
+                app.show_app_sources(ui);
+            },
+        );
+    }
+
+    /// The few facts one app is weighed against another by, in words.
+    fn weighed(&self, app: &AppSummary, system: &str) -> Weighed {
+        let card = self.card_open(app);
+        let facts = bilby_core::safety::of_app(app, None, Vec::new(), system);
+        let safety: Vec<String> = advice::verdict(&facts, app.id.source, system)
+            .iter()
+            .filter(|brief| brief.text != "Download checked") // (not shown)
+            .map(|brief| crate::i18n::tr(&brief.text))
+            .collect();
+        let licence = app.license.as_deref().unwrap_or_default();
+        let kind = advice::licence_kind(licence);
+        let rating: SharedString = if card.rating.is_empty() {
+            SharedString::new()
+        } else {
+            format!("★ {}  ·  {}", card.rating, card.rating_count).into()
+        };
+        let licence: SharedString = if kind.is_empty() { plain_licence(licence).into() } else { l(kind) };
+        let safety = safety.join(", ");
+        // Under its name in the list: what people think of it, what it costs, and
+        // what sets its source apart.
+        let line = [rating.as_str(), card.price.as_str(), licence.as_str(), safety.as_str()]
+            .iter()
+            .filter(|part| !part.is_empty())
+            .cloned()
+            .collect::<Vec<_>>()
+            .join("  ·  ");
+        Weighed {
+            line: line.into(),
+            name: card.name.clone(),
+            rating,
+            // No price at a source means nothing there costs anything.
+            price: if card.price.is_empty() { l("Free") } else { card.price.clone() },
+            licence,
+            safety: safety.into(),
+            source: card.source.clone(),
+            used: card.headline.clone(),
+        }
     }
 
     pub fn select_version(&self, ui: &AppWindow, index: i32) {
@@ -596,6 +700,35 @@ impl App {
     /// videos are played outside the store.]
     #[cfg(target_os = "android")]
     pub fn stop_video(&self, _ui: &AppWindow) {}
+}
+
+/// What only some people ask of an app, as rows for the page's technical details:
+/// the exact version and licence, the file and its checksum, where it is filed.
+fn technical(summary: &AppSummary, release: Option<&bilby_core::model::ResolvedRelease>, store: &Store) -> Vec<Detail> {
+    let mut rows = Vec::new();
+    let mut row = |name: &str, value: String, copy: bool| {
+        if !value.is_empty() {
+            rows.push(Detail { name: l(name), value: value.into(), copy });
+        }
+    };
+    let card = store.get_app();
+    let version = release.map(|r| r.version.clone()).filter(|_| !card.version.is_empty()).unwrap_or_default();
+    row("Version", version, false);
+    row("Exact licence", plain_licence(summary.license.as_deref().unwrap_or_default()), false);
+    if let Some(option) = release.and_then(|r| r.options.first()) {
+        row("Kind of file", option.label(), false);
+        // A package is known by its name, said below; a file by what it is called.
+        if option.asset.name != summary.id.key {
+            row("File", option.asset.name.clone(), false);
+        }
+        let digest = option.asset.digest.clone().unwrap_or_default();
+        row("Checksum (SHA-256)", digest.strip_prefix("sha256:").unwrap_or(&digest).to_string(), true);
+    }
+    row("Repository", summary.origin.clone().unwrap_or_default(), false);
+    row("Downloads", [card.downloads.as_str(), card.downloads_note.as_str()].join(" ").trim().to_string(), false);
+    row("Popularity", card.popularity.to_string(), false);
+    row("Known to Bilby as", summary.id.to_string(), true);
+    rows
 }
 
 /// A program by this name among the folders the system looks for programs in.

@@ -208,6 +208,7 @@ impl App {
             shown.extend(section.apps.iter().map(|c| c.id.to_string()));
         }
         shown.push(store.get_app().id.to_string());
+        shown.extend(store.get_similar().iter().map(|c| c.id.to_string()));
         // The home page, the library and the open app: few enough that a project's
         // own logo is looked for. A page of search results is not.
         let few: HashSet<String> = shown.iter().cloned().collect();
@@ -364,6 +365,7 @@ impl App {
             }
         }
         repaint(store.get_results());
+        repaint(store.get_similar());
         for library in [store.get_library(), store.get_everything()] {
             for row in 0..library.row_count() {
                 let Some(mut entry) = library.row_data(row) else { continue };

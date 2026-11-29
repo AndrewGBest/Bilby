@@ -303,6 +303,11 @@ impl Catalog {
         self.uses(source) || (self.show_everything && anywhere && !self.disabled.contains(&source.kind()))
     }
 
+    /// The sources the person has switched on, for this device.
+    pub(crate) fn sources_in_use(&self) -> Vec<&Arc<dyn Source>> {
+        self.sources.iter().filter(|source| self.uses(source.as_ref())).collect()
+    }
+
     /// Every source that applies to this device, switched off or not.
     pub fn available_sources(&self) -> Vec<SourceKind> {
         self.sources.iter().filter(|s| s.available_on(&self.platform)).map(|s| s.kind()).collect()
@@ -742,7 +747,13 @@ impl Catalog {
             summary.install_label = Some(NOT_HERE.to_string());
             summary.rating = summary.rating.or_else(|| self.rating_for(&summary.id));
             let reason = format!("{} is not available on {}", id.source.label(), self.platform.os_name);
-            return Ok(AppDetails { summary, release: None, unavailable_reason: Some(reason), versions: Vec::new() });
+            return Ok(AppDetails {
+                summary,
+                release: None,
+                unavailable_reason: Some(reason),
+                versions: Vec::new(),
+                history: Vec::new(),
+            });
         }
         let source = self.source(id.source)?;
         // "Not found" in a person's terms, not as the URL that was asked for.
@@ -771,7 +782,10 @@ impl Catalog {
         summary.rating = summary.rating.or_else(|| self.rating_for(&summary.id));
         let versions: Vec<ResolvedRelease> =
             releases.iter().map(|r| self.resolve_release(r)).filter(|r| !r.options.is_empty()).collect();
-        Ok(AppDetails { summary, release, unavailable_reason, versions })
+        // Test builds come and go at their own pace: the pace is of real versions.
+        let history: Vec<String> =
+            releases.iter().filter(|r| !r.prerelease && !r.published.is_empty()).map(|r| r.published.clone()).collect();
+        Ok(AppDetails { summary, release, unavailable_reason, versions, history })
     }
 
     /// Is there a newer release than `installed_version` with a file for this machine?
@@ -797,6 +811,11 @@ impl Catalog {
                 apps.iter().map(|(id, version)| scope.spawn(move || self.check_update(id, version))).collect();
             handles.into_iter().map(|h| h.join().expect("update check panicked")).collect()
         })
+    }
+
+    /// The same check, for the other parts of the catalog (see `similar`).
+    pub(crate) fn check_here(&self, source: &dyn Source, app: AppSummary) -> Result<Option<AppSummary>> {
+        self.check(source, app)
     }
 
     /// Check one search hit against this machine. `Ok(None)` means "nothing for you here".

@@ -284,10 +284,6 @@ msgctxt "SettingsBody"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "Bilby는 처음 실행될 때 이 기기의 앱 목록에 자신을 추가하므로 다른 앱처럼 실행할 수 있습니다. 파일을 옮겼다면 새 위치에서 한 번 실행하세요."
 
-msgctxt "DetailsBody"
-msgid "Bilby checks the download is the genuine file"
-msgstr "Bilby가 다운로드한 파일이 정품인지 확인합니다"
-
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "Bilby가 다운로드한 파일이 정품인지 확인합니다"
@@ -524,6 +520,14 @@ msgctxt "CommandBox"
 msgid "Command"
 msgstr "명령어"
 
+msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "나란히 비교"
+
+msgctxt "SimilarPanel"
+msgid "Compare these apps side by side"
+msgstr "이 앱들을 나란히 비교"
+
 msgctxt "SafetyPanel"
 msgid "Compare with the other sources"
 msgstr "다른 출처와 비교"
@@ -568,7 +572,15 @@ msgctxt "CommandBox"
 msgid "Copied"
 msgstr "복사됨"
 
+msgctxt "DetailRow"
+msgid "Copied"
+msgstr "복사됨"
+
 msgctxt "CommandBox"
+msgid "Copy"
+msgstr "복사"
+
+msgctxt "DetailRow"
 msgid "Copy"
 msgstr "복사"
 
@@ -587,6 +599,10 @@ msgstr "명령어 복사"
 msgctxt "DetailsBody"
 msgid "Copy the log"
 msgstr "로그 복사"
+
+msgctxt "DetailRow"
+msgid "Copy {}"
+msgstr "{} 복사"
 
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
@@ -704,10 +720,6 @@ msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "다운로드 중…  {}%"
 
-msgctxt "DetailsBody"
-msgid "Downloads"
-msgstr "다운로드"
-
 msgctxt "LibraryBody"
 msgid "Downloads"
 msgstr "다운로드"
@@ -808,6 +820,10 @@ msgctxt "SettingsBody"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "이 Prowlarr 또는 Jackett 지우기"
 
+msgctxt "SimilarPanel"
+msgid "Found by what they say they do. Not all of them may be alternatives."
+msgstr "앱이 스스로 밝힌 기능으로 찾았습니다. 모두가 대안은 아닐 수 있습니다."
+
 msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "숫자 네 자리입니다. PIN을 설정하면 이 카드의 설정을 바꾸거나 성인 콘텐츠를 열 때 성인인지 묻는 대신 PIN을 묻습니다."
@@ -817,6 +833,10 @@ msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "MangoHud가 앱 위에 초당 프레임 수와 온도를 표시합니다."
 
 msgctxt "DetailsBody"
+msgid "From"
+msgstr "제공"
+
+msgctxt "SimilarPanel"
 msgid "From"
 msgstr "제공"
 
@@ -864,9 +884,21 @@ msgctxt "DetailsBody"
 msgid "Hide other versions and files"
 msgstr "다른 버전과 파일 숨기기"
 
+msgctxt "VerdictLine"
+msgid "Hide security details"
+msgstr "보안 세부 정보 숨기기"
+
 msgctxt "OptionCard"
 msgid "Hide steps"
 msgstr "단계 숨기기"
+
+msgctxt "DetailsBody"
+msgid "Hide technical details"
+msgstr "기술 세부 정보 숨기기"
+
+msgctxt "SimilarPanel"
+msgid "Hide the comparison"
+msgstr "비교 숨기기"
 
 msgctxt "DetailsBody"
 msgid "Hide the install log"
@@ -875,6 +907,10 @@ msgstr "설치 로그 숨기기"
 msgctxt "SafetyPanel"
 msgid "Hide the other sources"
 msgstr "다른 출처 숨기기"
+
+msgctxt "VerdictLine"
+msgid "Hide the security details"
+msgstr "보안 세부 정보 숨기기"
 
 msgctxt "SystemBody"
 msgid "Hide what the updater said"
@@ -993,6 +1029,10 @@ msgctxt "DetailsBody"
 msgid "Installed"
 msgstr "설치됨"
 
+msgctxt "SimilarPanel"
+msgid "Installed"
+msgstr "설치됨"
+
 msgctxt "TvShell"
 msgid "Installed"
 msgstr "설치됨"
@@ -1048,10 +1088,6 @@ msgstr "이 레이아웃 유지"
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
 msgstr "선택할 수 있을 때 먼저 제안할 앱 종류"
-
-msgctxt "DetailsBody"
-msgid "Kind of file"
-msgstr "파일 종류"
 
 msgctxt "TvShell"
 msgid "Kind of file"
@@ -1115,6 +1151,10 @@ msgid_plural "Library  ·  {n} updates"
 msgstr[0] "라이브러리  ·  업데이트 {n}개"
 
 msgctxt "DetailsBody"
+msgid "Licence"
+msgstr "라이선스"
+
+msgctxt "SimilarPanel"
 msgid "Licence"
 msgstr "라이선스"
 
@@ -1362,6 +1402,10 @@ msgctxt "SystemBody"
 msgid "Open the full log"
 msgstr "전체 로그 열기"
 
+msgctxt "SimilarPanel"
+msgid "Open {}"
+msgstr "{} 열기"
+
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "Longboard에서 열리며 리모컨으로 조작합니다"
@@ -1478,10 +1522,6 @@ msgctxt "SettingsBody"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "플러그인에는 Python이 필요한데, 이 기기에 설치되어 있지 않습니다."
 
-msgctxt "DetailsBody"
-msgid "Popularity"
-msgstr "인기도"
-
 msgctxt "TvShell"
 msgid "Popularity"
 msgstr "인기도"
@@ -1519,6 +1559,10 @@ msgid "Previous picture"
 msgstr "이전 사진"
 
 msgctxt "DetailsBody"
+msgid "Price"
+msgstr "가격"
+
+msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "가격"
 
@@ -1565,6 +1609,10 @@ msgstr "대기 중"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "Bilby 종료"
+
+msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "평점"
 
 msgctxt "DetailsBody"
 msgid "Ratings"
@@ -1842,6 +1890,14 @@ msgctxt "TvShell"
 msgid "Searching…"
 msgstr "검색 중…"
 
+msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "보안"
+
+msgctxt "VerdictLine"
+msgid "Security details"
+msgstr "보안 세부 정보"
+
 msgctxt "DetailsBody"
 msgid "See it on {}"
 msgstr "{}에서 보기"
@@ -2006,6 +2062,10 @@ msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "설치 로그 보기"
 
+msgctxt "VerdictLine"
+msgid "Show the security details"
+msgstr "보안 세부 정보 보기"
+
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "업데이트 표시"
@@ -2138,6 +2198,10 @@ msgstr "로그인했습니다. Bilby가 Steam 라이브러리의 {}을(를) 확�
 msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "GitHub에 로그인 중…"
+
+msgctxt "SimilarPanel"
+msgid "Similar apps"
+msgstr "비슷한 앱"
 
 msgctxt "DetailsBody"
 msgid "Size once installed"
@@ -2295,6 +2359,10 @@ msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "{}을(를) 목록에서 빼기"
 
+msgctxt "DetailsBody"
+msgid "Technical details"
+msgstr "기술 세부 정보"
+
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "비밀번호가 맞지 않습니다. 다시 시도하세요."
@@ -2326,6 +2394,10 @@ msgstr "이 기기의 토렌트 앱"
 msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "아래 앱에서 다르게 지정하지 않는 한 모든 Windows 앱에 적용됩니다."
+
+msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "같은 일을 하는 앱"
 
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
@@ -2558,6 +2630,10 @@ msgstr "기본 폴더 사용"
 msgctxt "OtherSource"
 msgid "Use this source"
 msgstr "이 출처 사용"
+
+msgctxt "SimilarPanel"
+msgid "Used by"
+msgstr "사용 현황"
 
 msgctxt "SettingsBody"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."

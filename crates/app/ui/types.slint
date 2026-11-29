@@ -86,6 +86,35 @@ export struct Download {
     place: string,
 }
 
+// A few words of an app's security details: "Sandboxed", "Not reviewed".
+export struct Brief {
+    // 0 a protection, 1 worth knowing, 2 a risk.
+    mark: int,
+    text: string,
+}
+
+// One line of an app's technical details, for those who ask: what it is and its
+// value, which can be copied where someone would want to paste it elsewhere.
+export struct Detail {
+    name: string,
+    value: string,
+    copy: bool,
+}
+
+// What an app that does the same job has to set against the one on the page,
+// each in a few words ("" where nothing is known).
+export struct Weighed {
+    name: string,
+    rating: string,
+    price: string,
+    licence: string,
+    safety: string,
+    source: string,
+    used: string,
+    // The most telling of those in one line, for under its name in a list.
+    line: string,
+}
+
 // One thing a sandboxed app asks leave for, under the fact that says it is sandboxed.
 export struct SafetyPermission {
     // 0 a protection, 1 worth knowing, 2 a risk.
@@ -310,6 +339,29 @@ export global Store {
     // How many of them are protections, things worth knowing, and risks.
     in property <[int]> safety-tally: [0, 0, 0];
     in property <[SourceSafety]> other-sources;
+    // The security details in a few words each, for the line under the figures;
+    // and whether the full details under it are open.
+    in property <[Brief]> verdict;
+    in-out property <bool> safety-open;
+    // How each other source of this app differs from the one shown, in one line
+    // ("Flathub: sandboxed, reviewed"). "" when there is no other or no difference.
+    in property <string> source-notes;
+    // Whether anyone still looks after it, in one line: 0 not said, 1 actively,
+    // 2 quiet, 3 no longer.
+    in property <int> health-state;
+    in property <string> health;
+    // "Open source" or "Proprietary", where the licence's name says ("" otherwise).
+    in property <string> license-kind;
+    // What only some people ask for: the exact licence, the file, its checksum.
+    in property <[Detail]> technical;
+    // Other apps that do the same job, to weigh against this one: what they have
+    // in common ("Video players", or ""), whether they were only guessed at from
+    // what the app says of itself, and for each the same few facts, with this
+    // app's own first.
+    in property <[AppCard]> similar;
+    in property <string> similar-kind;
+    in property <bool> similar-guessed;
+    in property <[Weighed]> weighed;
     // The same for every source in Settings, in the order of `sources`.
     in property <[SourceSafety]> sources-safety;
     // The search plugins for torrents the person added, by name; and whether this

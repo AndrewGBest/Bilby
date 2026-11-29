@@ -6,6 +6,24 @@ any release may change how something works.
 
 ## Unreleased
 
+- An app's page lists similar apps: others that do the same job, found from each
+  source's own tags (Flathub's categories and keywords, a GitHub project's topics,
+  the AUR's keywords, the Snap Store's categories, GOG's genres, Steam's "more like
+  this") and from Bilby's own groups of apps of a kind. Each says its rating, price,
+  licence and how its source keeps you safe, and on a computer they can be compared
+  side by side with the app on the page. On a TV they are under "More choices".
+- An app's page says in a few words, under its figures, how safe its source is
+  ("Reviewed by Flathub", "Sandboxed", "Not reviewed"). The full security details
+  open from that line, and start open for a torrent, an AUR package, a maker's
+  website and your own lists.
+- One line says whether anyone still looks after an app: actively maintained (and
+  how often versions come), quiet, or no longer maintained.
+- Where an app has several sources, the page says what would be different from
+  each of the others: reviewed or not, sandboxed or not, a newer or older version.
+- The licence is said as "Open source" or "Proprietary" where its name tells. Its
+  exact name, the file, its checksum (which can be copied) and where it is filed
+  are under "Technical details" at the end of the Information.
+- A Flathub app that has reached the end of its life says so.
 - **Torrents you bring have a page.** Paste a magnet link, or the place or address
   of a `.torrent` file, where you search, and the torrent gets a page with what is
   in it (where its file says) and what a torrent is and is not checked for.

@@ -561,6 +561,9 @@ pub struct AppDetails {
     /// Every recent release that has something for this machine, newest first, so an
     /// older version can be chosen. Includes `release`.
     pub versions: Vec<ResolvedRelease>,
+    /// The days its versions came out, newest first, whether or not each has a
+    /// file for this machine: how often it is worked on (see `advice::health`).
+    pub history: Vec<String>,
 }
 
 pub fn human_size(bytes: u64) -> String {
@@ -612,6 +615,13 @@ fn days_from_date(date: &str) -> Option<i64> {
     let doy = (153 * (if m > 2 { m - 3 } else { m + 9 }) + 2) / 5 + d - 1;
     let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
     Some(era * 146_097 + doe - 719_468)
+}
+
+/// How many days ago a `YYYY-MM-DD` date was. `None` when it cannot be read or
+/// lies in the future.
+pub fn days_since(date: &str, now_unix: u64) -> Option<i64> {
+    let days = (now_unix / 86_400) as i64 - days_from_date(date)?;
+    (days >= 0).then_some(days)
 }
 
 /// "today", "3 days ago", "5 months ago", "2 years ago" for a `YYYY-MM-DD` date.

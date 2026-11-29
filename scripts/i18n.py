@@ -35,6 +35,10 @@ LANGUAGES = {
 # Messages the code puts together from parts, which no one literal holds.
 PUT_TOGETHER = [
     "Makers' websites",
+    # How another source of an app differs, and what an app costs where nothing does.
+    "reviewed", "sandboxed", "Free", "newer version ({})", "older version ({})", "Checksum (SHA-256)",
+    # The security details in a word, and a licence's kind.
+    "Sandboxed", "Proprietary",
     # Buttons to the other pages an app's makers name.
     "Donate", "Help",
     # What an app's permissions are about, on its security details.

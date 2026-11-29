@@ -284,10 +284,6 @@ msgctxt "SettingsBody"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "Bilby पहली बार चलने पर खुद को इस डिवाइस के ऐप की सूची में जोड़ लेता है, ताकि इसे किसी भी दूसरे ऐप की तरह खोला जा सके। अगर आप इसकी फ़ाइल कहीं और ले जाएँ, तो एक बार नई जगह से इसे खोलें।"
 
-msgctxt "DetailsBody"
-msgid "Bilby checks the download is the genuine file"
-msgstr "Bilby जाँचता है कि डाउनलोड असली फ़ाइल है"
-
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "Bilby जाँचता है कि डाउनलोड असली फ़ाइल है"
@@ -524,6 +520,14 @@ msgctxt "CommandBox"
 msgid "Command"
 msgstr "कमांड"
 
+msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "साथ-साथ तुलना करें"
+
+msgctxt "SimilarPanel"
+msgid "Compare these apps side by side"
+msgstr "इन ऐप्स की साथ-साथ तुलना करें"
+
 msgctxt "SafetyPanel"
 msgid "Compare with the other sources"
 msgstr "अन्य स्रोतों से तुलना करें"
@@ -568,7 +572,15 @@ msgctxt "CommandBox"
 msgid "Copied"
 msgstr "कॉपी हुआ"
 
+msgctxt "DetailRow"
+msgid "Copied"
+msgstr "कॉपी हुआ"
+
 msgctxt "CommandBox"
+msgid "Copy"
+msgstr "कॉपी करें"
+
+msgctxt "DetailRow"
 msgid "Copy"
 msgstr "कॉपी करें"
 
@@ -587,6 +599,10 @@ msgstr "कमांड कॉपी करें"
 msgctxt "DetailsBody"
 msgid "Copy the log"
 msgstr "लॉग कॉपी करें"
+
+msgctxt "DetailRow"
+msgid "Copy {}"
+msgstr "{} कॉपी करें"
 
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
@@ -704,10 +720,6 @@ msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "डाउनलोड हो रहा है…  {}%"
 
-msgctxt "DetailsBody"
-msgid "Downloads"
-msgstr "डाउनलोड"
-
 msgctxt "LibraryBody"
 msgid "Downloads"
 msgstr "डाउनलोड"
@@ -808,6 +820,10 @@ msgctxt "SettingsBody"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "यह Prowlarr या Jackett हटाएँ"
 
+msgctxt "SimilarPanel"
+msgid "Found by what they say they do. Not all of them may be alternatives."
+msgstr "ये इनके अपने विवरण से मिले हैं। हो सकता है सभी विकल्प न हों।"
+
 msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "चार अंक। PIN सेट होने पर इस कार्ड में कुछ भी बदलने और वयस्क सामग्री खोलने के लिए यही माँगा जाता है, वयस्क होने के सवाल की जगह।"
@@ -817,6 +833,10 @@ msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "फ़्रेम प्रति सेकंड और तापमान, जिन्हें MangoHud ऐप के ऊपर दिखाता है।"
 
 msgctxt "DetailsBody"
+msgid "From"
+msgstr "स्रोत"
+
+msgctxt "SimilarPanel"
 msgid "From"
 msgstr "स्रोत"
 
@@ -864,9 +884,21 @@ msgctxt "DetailsBody"
 msgid "Hide other versions and files"
 msgstr "अन्य वर्शन और फ़ाइलें छिपाएँ"
 
+msgctxt "VerdictLine"
+msgid "Hide security details"
+msgstr "सुरक्षा विवरण छिपाएँ"
+
 msgctxt "OptionCard"
 msgid "Hide steps"
 msgstr "चरण छिपाएँ"
+
+msgctxt "DetailsBody"
+msgid "Hide technical details"
+msgstr "तकनीकी विवरण छिपाएँ"
+
+msgctxt "SimilarPanel"
+msgid "Hide the comparison"
+msgstr "तुलना छिपाएँ"
 
 msgctxt "DetailsBody"
 msgid "Hide the install log"
@@ -875,6 +907,10 @@ msgstr "इंस्टॉल का लॉग छिपाएँ"
 msgctxt "SafetyPanel"
 msgid "Hide the other sources"
 msgstr "अन्य स्रोत छिपाएँ"
+
+msgctxt "VerdictLine"
+msgid "Hide the security details"
+msgstr "सुरक्षा विवरण छिपाएँ"
 
 msgctxt "SystemBody"
 msgid "Hide what the updater said"
@@ -994,6 +1030,10 @@ msgctxt "DetailsBody"
 msgid "Installed"
 msgstr "इंस्टॉल है"
 
+msgctxt "SimilarPanel"
+msgid "Installed"
+msgstr "इंस्टॉल है"
+
 msgctxt "TvShell"
 msgid "Installed"
 msgstr "इंस्टॉल है"
@@ -1049,10 +1089,6 @@ msgstr "यही लेआउट रखें"
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
 msgstr "विकल्प होने पर पहले किस तरह का ऐप दिखाया जाए"
-
-msgctxt "DetailsBody"
-msgid "Kind of file"
-msgstr "फ़ाइल का प्रकार"
 
 msgctxt "TvShell"
 msgid "Kind of file"
@@ -1117,6 +1153,10 @@ msgstr[0] "लाइब्रेरी  ·  {n} अपडेट"
 msgstr[1] "लाइब्रेरी  ·  {n} अपडेट"
 
 msgctxt "DetailsBody"
+msgid "Licence"
+msgstr "लाइसेंस"
+
+msgctxt "SimilarPanel"
 msgid "Licence"
 msgstr "लाइसेंस"
 
@@ -1364,6 +1404,10 @@ msgctxt "SystemBody"
 msgid "Open the full log"
 msgstr "पूरा लॉग खोलें"
 
+msgctxt "SimilarPanel"
+msgid "Open {}"
+msgstr "{} खोलें"
+
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "Longboard में खुलता है, रिमोट से चलता है"
@@ -1480,10 +1524,6 @@ msgctxt "SettingsBody"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "प्लगइन को Python चाहिए, जो इस डिवाइस पर इंस्टॉल नहीं है।"
 
-msgctxt "DetailsBody"
-msgid "Popularity"
-msgstr "लोकप्रियता"
-
 msgctxt "TvShell"
 msgid "Popularity"
 msgstr "लोकप्रियता"
@@ -1521,6 +1561,10 @@ msgid "Previous picture"
 msgstr "पिछला चित्र"
 
 msgctxt "DetailsBody"
+msgid "Price"
+msgstr "कीमत"
+
+msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "कीमत"
 
@@ -1567,6 +1611,10 @@ msgstr "कतार में"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "Bilby बंद करें"
+
+msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "रेटिंग"
 
 msgctxt "DetailsBody"
 msgid "Ratings"
@@ -1844,6 +1892,14 @@ msgctxt "TvShell"
 msgid "Searching…"
 msgstr "खोज हो रही है…"
 
+msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "सुरक्षा"
+
+msgctxt "VerdictLine"
+msgid "Security details"
+msgstr "सुरक्षा विवरण"
+
 msgctxt "DetailsBody"
 msgid "See it on {}"
 msgstr "{} पर देखें"
@@ -2008,6 +2064,10 @@ msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "इंस्टॉल का लॉग दिखाएँ"
 
+msgctxt "VerdictLine"
+msgid "Show the security details"
+msgstr "सुरक्षा विवरण दिखाएँ"
+
 msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "अपडेट दिखाएँ"
@@ -2141,6 +2201,10 @@ msgstr "साइन इन हो गया। Bilby आपकी Steam ला�
 msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "GitHub में साइन इन हो रहा है…"
+
+msgctxt "SimilarPanel"
+msgid "Similar apps"
+msgstr "मिलते-जुलते ऐप"
 
 msgctxt "DetailsBody"
 msgid "Size once installed"
@@ -2298,6 +2362,10 @@ msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "{} को सूची से हटाएँ"
 
+msgctxt "DetailsBody"
+msgid "Technical details"
+msgstr "तकनीकी विवरण"
+
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "वह पासवर्ड सही नहीं था। फिर कोशिश करें।"
@@ -2329,6 +2397,10 @@ msgstr "इस डिवाइस का टॉरेंट ऐप"
 msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "ये हर Windows ऐप पर लागू होते हैं, जब तक नीचे कोई ऐप कुछ और न कहे।"
+
+msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "ये वही काम करते हैं"
 
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
@@ -2561,6 +2633,10 @@ msgstr "सामान्य फ़ोल्डर इस्तेमाल क
 msgctxt "OtherSource"
 msgid "Use this source"
 msgstr "यह स्रोत इस्तेमाल करें"
+
+msgctxt "SimilarPanel"
+msgid "Used by"
+msgstr "उपयोग"
 
 msgctxt "SettingsBody"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
