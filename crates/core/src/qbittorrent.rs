@@ -41,19 +41,7 @@ impl Connection {
     }
 }
 
-/// How far a torrent has got in qBittorrent.
-#[derive(Debug, Clone, PartialEq, Default)]
-pub struct Progress {
-    /// From 0 to 1.
-    pub done: f32,
-    /// Everything is here.
-    pub finished: bool,
-    /// Where its files are, or will be.
-    pub path: String,
-    /// What qBittorrent says is wrong, when something is.
-    pub trouble: bool,
-    pub name: String,
-}
+pub use crate::torrent::Progress;
 
 /// A signed-in session.
 pub struct Session<'a> {
@@ -126,6 +114,7 @@ impl Session<'_> {
             finished: torrent.progress >= 1.0 || torrent.state.ends_with("UP") || torrent.state == "uploading", // (not shown)
             path: if torrent.content_path.is_empty() { torrent.save_path } else { torrent.content_path },
             trouble: torrent.state == "error" || torrent.state == "missingFiles", // (not shown)
+            waiting: torrent.state.to_lowercase().contains("meta"),               // (not shown)
             name: torrent.name,
         }))
     }

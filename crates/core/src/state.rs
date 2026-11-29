@@ -18,10 +18,13 @@ pub struct Settings {
     pub github_token: String,
     /// Offer pre-releases (betas, release candidates) as if they were stable.
     pub include_prereleases: bool,
-    /// Which torrent client torrents are handed to: empty for whichever one the
-    /// computer opens magnet links with, or `qbittorrent` for the person's
-    /// qBittorrent, at the address and with the name and password that follow.
+    /// Which torrent client torrents go to: empty for Bilby's own (where it has
+    /// one: not on Android), `system` for whichever program the device opens
+    /// magnet links with, or `qbittorrent` for the person's qBittorrent, at the
+    /// address and with the name and password that follow.
     pub torrent_client: String,
+    /// Bilby's own client keeps sharing a torrent after all of it is here.
+    pub torrent_share: bool,
     pub qbittorrent_address: String,
     pub qbittorrent_name: String,
     pub qbittorrent_password: String,

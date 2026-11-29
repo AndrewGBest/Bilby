@@ -9,19 +9,26 @@ any release may change how something works.
 - **Torrents you bring have a page.** Paste a magnet link, or the place or address
   of a `.torrent` file, where you search, and the torrent gets a page with what is
   in it (where its file says) and what a torrent is and is not checked for.
-  "Download" hands it to the torrent client on your computer. Bilby lists no
-  torrents and knows of no place that does; nothing in one is opened or run by it.
+  Bilby lists no torrents and knows of no place that does; nothing in one is
+  opened or run by it.
+- **Bilby downloads torrents itself.** "Download" on a torrent's page fetches it
+  with a client of Bilby's own, into your downloads folder: no other program is
+  needed. The page says how far it has got and, once all of it is here, where it
+  is, with a button to show it in its folder. It downloads while Bilby is open and
+  goes on where it stopped the next time. A torrent is shared with others while it
+  downloads and no longer once it is here, unless you switch on "Keep sharing" in
+  Settings. Settings also lets you hand torrents to the torrent app on your device
+  instead. Not on Android yet, where they go to the device's torrent app.
 - **Torrents can be searched with plugins you add.** Settings, under Stores, takes
   search plugins made for qBittorrent, by file or address: each is a small program
   for one site, written by somebody else. What they find shows in a search beside
   everything else, with its size and how many people have it. They need Python; on
   Linux they are run shut in, with the network and none of your files. A slow
   plugin holds nothing up: the rest of the results show at once, and its own join
-  them when it answers. Bilby carries no plugins. [A client of Bilby's own comes
-  next.]
+  them when it answers. Bilby carries no plugins.
 - **qBittorrent can be your torrent client.** Settings, under Stores, has a choice
-  of torrent client: the torrent app on the device, or your own qBittorrent,
-  through the web interface you switch on in it. Chosen, "Download" hands the
+  of torrent client: Bilby's own, the torrent app on the device, or your own
+  qBittorrent, through the web interface you switch on in it. Chosen, "Download" hands the
   torrent straight to it, the torrent's page shows how far it has got and where
   the files went, and a search also asks the search plugins installed in it.
 - A long link in the search box no longer pushes the page wider than the window.

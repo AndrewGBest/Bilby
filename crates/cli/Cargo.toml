@@ -16,4 +16,4 @@ name = "bilby-cli"
 path = "src/main.rs"
 
 [dependencies]
-bilby-core = { path = "../core" }
+bilby-core = { path = "../core", features = ["torrents"] }

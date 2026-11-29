@@ -298,6 +298,8 @@ pub struct App {
     plugins_asked: std::sync::atomic::AtomicUsize,
     /// How many more matched the search and do not work on this device.
     search_hidden: std::sync::atomic::AtomicUsize,
+    /// Bilby's own torrent client, where it has one (not on Android).
+    torrents: Option<Arc<dyn bilby_core::torrent::Client>>,
     /// AUR packages waiting to be updated one after another ("Update all").
     aur_queue: Mutex<VecDeque<String>>,
     /// Icon addresses the sources gave, by app id.

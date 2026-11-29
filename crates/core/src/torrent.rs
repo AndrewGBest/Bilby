@@ -296,6 +296,38 @@ pub fn all_remembered() -> Vec<Torrent> {
     all
 }
 
+/// How far a torrent client has got with a torrent.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Progress {
+    /// From 0 to 1.
+    pub done: f32,
+    /// Everything is here.
+    pub finished: bool,
+    /// Where its files are, or will be.
+    pub path: String,
+    /// The client says something is wrong.
+    pub trouble: bool,
+    /// Nothing has arrived yet: it is still looking for others who have it.
+    pub waiting: bool,
+    pub name: String,
+}
+
+/// A torrent client the store drives itself, without another program: it is given
+/// torrents, asked how far each has got, and told to let one go.
+pub trait Client: Send + Sync {
+    /// Start fetching a torrent, given by its magnet link, or by the address or
+    /// the place of its `.torrent` file. One it already has is left as it is.
+    /// `key` is what the store knows it by (see `Torrent::hash`), which is what
+    /// the other questions are asked with.
+    fn add(&self, key: &str, link: &str) -> crate::error::Result<()>;
+    /// How far that torrent has got; `None` when it is not here.
+    fn progress(&self, key: &str) -> Option<Progress>;
+    /// Let a torrent go: no more is fetched or shared. What has arrived stays.
+    fn forget(&self, key: &str);
+    /// Keep sharing a torrent with others once all of it is here, or stop then.
+    fn share_when_done(&self, share: bool);
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

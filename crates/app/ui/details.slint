@@ -1175,6 +1175,15 @@ export component DetailsBody inherits Rectangle {
                 spacing: 6px;
                 Text { text: Store.torrent-status; color: Theme.text; font-size: 13px; font-weight: 600; wrap: word-wrap; }
                 if Store.torrent-progress >= 0 : ProgressBar { value: Store.torrent-progress; }
+                if Store.torrent-place != "" : HorizontalLayout {
+                    alignment: start;
+                    Button {
+                        text: @tr("Show in folder");
+                        primary: false;
+                        accessible-label: @tr("Show the downloaded files in their folder");
+                        clicked => { Store.show-torrent-files(); }
+                    }
+                }
             }
             if Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: 13px; font-weight: 600; wrap: word-wrap; }
             if Store.warning != "" : Text { text: Store.warning; color: Theme.warn; font-size: 13px; wrap: word-wrap; }

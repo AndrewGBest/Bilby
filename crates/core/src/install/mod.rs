@@ -252,8 +252,8 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
                 action: Action::Torrent,
                 verb: "Download".to_string(),
                 steps: vec![
-                    "Bilby hands the torrent to your torrent client".to_string(),
-                    "The client downloads it from other people and checks every piece".to_string(),
+                    "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that".to_string(),
+                    "It is downloaded from other people, and every piece is checked".to_string(),
                     "Nothing in it is opened or run by Bilby".to_string(),
                 ],
                 command: None,

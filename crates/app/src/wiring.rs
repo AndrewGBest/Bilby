@@ -121,6 +121,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         system.note = format!("This is a preview of another device, so these details are made up. {}", system.note);
     }
 
+    let torrent_folders = (dirs.downloads.clone(), dirs.config.join("torrent-client"));
+    let torrent_share = state.settings.torrent_share;
     let app = Arc::new(App {
         ui: ui.as_weak(),
         catalog: RwLock::new(catalog),
@@ -209,6 +211,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),
         aur_queue: Mutex::default(),
+        torrents: own_torrent_client(pretend, &torrent_folders, torrent_share),
         late_results: Mutex::default(),
         plugins_asked: std::sync::atomic::AtomicUsize::new(0),
         search_hidden: std::sync::atomic::AtomicUsize::new(0),
@@ -362,6 +365,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_stop_video, |app, ui| { app.stop_video(ui) });
     on!(on_add_torrent_plugin, |app, ui, from| { app.add_torrent_plugin(ui, &from) });
     on!(on_set_torrent_client, |app, ui, which| { app.set_torrent_client(ui, which) });
+    on!(on_set_torrent_share, |app, ui, share| { app.set_torrent_share(ui, share) });
+    on!(on_show_torrent_files, |app, ui| { app.show_torrent_files(ui) });
     on!(on_connect_qbittorrent, |app, ui, address, name, password| {
         app.connect_qbittorrent(ui, &address, &name, &password)
     });
@@ -703,4 +708,33 @@ pub(crate) fn translate_remote_keys(ui: &AppWindow, app: &Arc<App>) {
         });
         EventResult::PreventDefault
     });
+}
+
+/// Bilby's own torrent client: the real one, which fetches into the person's
+/// downloads folder, or one that fetches nothing for a demo or a preview of
+/// another device. There is none on Android. [Not built there yet.]
+fn own_torrent_client(
+    pretend: bool,
+    folders: &(std::path::PathBuf, std::path::PathBuf),
+    share: bool,
+) -> Option<Arc<dyn bilby_core::torrent::Client>> {
+    if pretend {
+        return Some(Arc::new(bilby_core::demo::PretendTorrents::default()));
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        use bilby_core::torrent::Client;
+        let client = Arc::new(bilby_core::torrent_client::Own::new(&folders.0, &folders.1));
+        client.share_when_done(share);
+        // What was being fetched when Bilby was last closed goes on, apart from
+        // the window opening: where there was nothing, nothing is started.
+        let resumed = client.clone();
+        std::thread::spawn(move || resumed.resume());
+        Some(client)
+    }
+    #[cfg(target_os = "android")]
+    {
+        let _ = (folders, share);
+        None
+    }
 }

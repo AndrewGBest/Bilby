@@ -269,6 +269,10 @@ msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "Bilby vérifie que le téléchargement est le fichier authentique avant de l’installer"
 
 msgctxt "SettingsBody"
+msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
+msgstr "Bilby télécharge lui-même les torrents, dans votre dossier de téléchargements, et indique sur la page d'un torrent où il en est. Il télécharge tant que Bilby est ouvert, et reprend là où il s'était arrêté la fois suivante. Rien dans un torrent n'est ouvert ni lancé par Bilby."
+
+msgctxt "SettingsBody"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Bilby se fie à ce qu’indiquent ses sources : les mentions « réservé aux adultes » de Steam, la classification d’âge de l’application et sa propre liste de sites pour adultes connus. Un site qu’il ne connaît pas n’est pas reconnu, et la plupart des sources ne disent rien sur l’âge."
 
@@ -636,6 +640,10 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "Vérification du téléchargement"
 
+msgctxt "SettingsBody"
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
+msgstr "Télécharger remet le torrent au programme avec lequel cet appareil ouvre les liens magnet. Bilby ne peut pas dire où en est ce programme."
+
 msgctxt "DetailsBody"
 msgid "Download size"
 msgstr "Taille du téléchargement"
@@ -949,6 +957,14 @@ msgstr "Il est envoyé à :"
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "Garder Bilby dans la zone de notification quand sa fenêtre est fermée"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
+msgstr "Continuer à partager un torrent avec les autres une fois téléchargé. Désactivé, il n'est partagé que pendant son téléchargement, comme tout torrent."
+
+msgctxt "SettingsBody"
+msgid "Keep sharing after a download"
+msgstr "Continuer à partager après un téléchargement"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1860,6 +1876,10 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Afficher moins d'applications installées"
 
+msgctxt "DetailsBody"
+msgid "Show in folder"
+msgstr "Afficher dans le dossier"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "Afficher moins"
@@ -1875,6 +1895,10 @@ msgstr "Afficher les chiffres de performance"
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "Afficher les notes et avis"
+
+msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "Afficher les fichiers téléchargés dans leur dossier"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"

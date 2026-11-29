@@ -282,16 +282,24 @@ export global Store {
     in property <[SourceSafety]> sources-safety;
     // The search plugins for torrents the person added, by name; and whether this
     // device can run them (it has Python).
-    // Which torrent client torrents go to: 0 the computer's own torrent app, 1 the
-    // person's qBittorrent, with where it is and what it last said.
+    // Which torrent client torrents go to: 0 Bilby's own (where it has one), 1 the
+    // device's torrent app, 2 the person's qBittorrent, with where that is and what
+    // it last said.
     in property <int> torrent-client;
+    in property <bool> torrent-client-built-in;
+    // Bilby's own client keeps sharing a torrent once all of it is here.
+    in property <bool> torrent-share;
+    callback set-torrent-share(bool);
+    // Where a torrent Bilby fetched is, once all of it is here ("" otherwise).
+    in property <string> torrent-place;
+    callback show-torrent-files();
     in property <string> qbittorrent-address;
     in property <string> qbittorrent-name;
     in property <bool> qbittorrent-has-password;
     in property <string> qbittorrent-status;
     callback set-torrent-client(int);
     callback connect-qbittorrent(string, string, string);
-    // On a torrent's page: how far the person's qBittorrent has got with it, in
+    // On a torrent's page: how far the chosen client has got with it, in
     // words and from 0 to 1 (-1 when it is not downloading).
     in property <string> torrent-status;
     in property <float> torrent-progress: -1;

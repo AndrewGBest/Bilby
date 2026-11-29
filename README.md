@@ -160,17 +160,17 @@ Each release lists a `SHA256SUMS` file to check a download against, and
   saying which step it is at. The only thing to answer is your system's password.
   What a script needs from the AUR is built first.
 - A torrent you bring (a pasted magnet link, or a `.torrent` file by its place or
-  address) gets a page like any app's, and **Download** hands it to the torrent
-  client on your computer. Bilby lists no torrents and knows of no place that does;
-  nothing in one is opened or run by it.
+  address) gets a page like any app's, and **Download** fetches it with Bilby's own
+  torrent client into your downloads folder, saying how far it has got. Bilby lists
+  no torrents and knows of no place that does; nothing in one is opened or run by it.
 - To search for torrents, add search plugins made for qBittorrent in Settings: each
   is a small program for one site, written by somebody else and chosen by you. What
   they find shows in a search beside everything else. They need Python, and on Linux
   they are run shut in, with the network and none of your files.
-- qBittorrent can be the torrent client: give Settings the address, name and password
-  of its web interface, and torrents go straight to it, their pages show how far
-  they have got, and a search also asks the plugins installed in it. [A client of
-  Bilby's own, so that no other is needed, is being built.]
+- Another client can take them instead: the torrent app on the device, or your own
+  qBittorrent. Give Settings the address, name and password of its web interface, and
+  torrents go straight to it, their pages show how far they have got, and a search
+  also asks the plugins installed in it. [Bilby's own client is not on Android yet.]
 - Downloads are checked against the checksum the source publishes, when there is one.
 - Bilby checks what an app needs before you download it. An AppImage on a Linux system
   without FUSE 2 says so on its page, and Bilby deals with it: it installs the missing

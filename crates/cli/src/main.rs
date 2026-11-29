@@ -138,6 +138,7 @@ fn main() -> ExitCode {
             Ok(())
         }
         Some("qbittorrent") if args.len() >= 5 => qbittorrent(&catalog, &args[1..]),
+        Some("torrent") if args.len() == 3 => fetch_torrent(&args[1], &args[2]),
         Some("recipe") if args.len() >= 3 && args[1] == "check" => recipe_check(&catalog, &args[2..]),
         Some("recipe") if args.len() == 3 && args[1] == "share" => recipe_share(&catalog, &args[2]),
         Some("recipe") if (3..=4).contains(&args.len()) && args[1] == "index" => recipe_index(&args[2], args.get(3)),
@@ -633,4 +634,32 @@ fn qbittorrent(catalog: &Catalog, args: &[String]) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// Fetch a torrent with Bilby's own client into a folder, saying how far it is
+/// until all of it is here: to try the client without the app.
+///
+///   bilby-cli torrent <magnet link, address or .torrent file> <folder>
+fn fetch_torrent(link: &str, folder: &str) -> Result<(), String> {
+    use bilby_core::torrent::Client;
+    let folder = std::path::Path::new(folder);
+    let hash = match bilby_core::torrent::from_magnet(link) {
+        Some(torrent) => torrent.hash,
+        None => return Err("give a magnet link: the hash in it is what progress is asked by".to_string()),
+    };
+    let client = bilby_core::torrent_client::Own::new(folder, &folder.join(".bilby-torrent-notes"));
+    client.add(&hash, link).map_err(|e| e.to_string())?;
+    loop {
+        std::thread::sleep(std::time::Duration::from_secs(2));
+        match client.progress(&hash) {
+            Some(p) if p.finished => {
+                println!("All here: {}", p.path);
+                return Ok(());
+            }
+            Some(p) if p.trouble => return Err("the client reports a problem".to_string()),
+            Some(p) if p.waiting => println!("looking for others who have it…"),
+            Some(p) => println!("{:5.1}%  {}", p.done * 100.0, p.name),
+            None => return Err("the client does not have it".to_string()),
+        }
+    }
 }

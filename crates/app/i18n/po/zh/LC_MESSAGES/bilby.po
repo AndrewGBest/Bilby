@@ -269,6 +269,10 @@ msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "Bilby 会在安装前检查下载的是否为正版文件"
 
 msgctxt "SettingsBody"
+msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
+msgstr "Bilby 自己下载种子，保存到你的下载文件夹，并在种子的页面上显示进度。Bilby 打开时才会下载，下次打开时从上次停下的地方继续。Bilby 不会打开或运行种子里的任何东西。"
+
+msgctxt "SettingsBody"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Bilby 依据来源提供的信息判断：Steam 的仅限成人标记、应用自身的年龄分级，以及它收录的知名成人网站列表。它没听说过的网站无法识别，而且大多数来源根本不提供年龄信息。"
 
@@ -636,6 +640,10 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "下载检查"
 
+msgctxt "SettingsBody"
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
+msgstr "“下载”会把种子交给此设备用来打开磁力链接的程序。Bilby 无法得知该程序的下载进度。"
+
 msgctxt "DetailsBody"
 msgid "Download size"
 msgstr "下载大小"
@@ -948,6 +956,14 @@ msgstr "它会发送到："
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "关闭窗口后让 Bilby 留在系统托盘"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
+msgstr "下载完成后继续与他人分享种子。关闭时，只在下载期间分享，所有种子都是如此。"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing after a download"
+msgstr "下载后继续分享"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1858,6 +1874,10 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "显示较少已安装的应用"
 
+msgctxt "DetailsBody"
+msgid "Show in folder"
+msgstr "在文件夹中显示"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "收起"
@@ -1873,6 +1893,10 @@ msgstr "显示性能数据"
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "显示评分和评价"
+
+msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "在所在文件夹中显示已下载的文件"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"

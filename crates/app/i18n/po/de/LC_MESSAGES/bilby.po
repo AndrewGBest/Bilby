@@ -269,6 +269,10 @@ msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "Bilby prüft vor der Installation, ob der Download die echte Datei ist"
 
 msgctxt "SettingsBody"
+msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
+msgstr "Bilby lädt Torrents selbst herunter, in deinen Download-Ordner, und sagt auf der Seite eines Torrents, wie weit es ist. Es lädt, solange Bilby geöffnet ist, und macht beim nächsten Mal dort weiter, wo es aufgehört hat. Nichts aus einem Torrent wird von Bilby geöffnet oder ausgeführt."
+
+msgctxt "SettingsBody"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Bilby richtet sich nach den Angaben seiner Quellen: den Kennzeichnungen „nur für Erwachsene“ von Steam, der Altersfreigabe der App selbst und seiner Liste bekannter Websites für Erwachsene. Eine Website, die Bilby nicht kennt, wird nicht erkannt, und die meisten Quellen machen gar keine Altersangaben."
 
@@ -636,6 +640,10 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "Download-Prüfung"
 
+msgctxt "SettingsBody"
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
+msgstr "Herunterladen übergibt den Torrent an das Programm, mit dem dieses Gerät Magnet-Links öffnet. Bilby kann nicht sagen, wie weit dieses Programm ist."
+
 msgctxt "DetailsBody"
 msgid "Download size"
 msgstr "Download-Größe"
@@ -949,6 +957,14 @@ msgstr "Sie geht an:"
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "Bilby im Infobereich behalten, wenn das Fenster geschlossen wird"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
+msgstr "Einen Torrent nach dem Herunterladen weiter mit anderen teilen. Aus: Er wird nur geteilt, während er lädt, wie jeder Torrent."
+
+msgctxt "SettingsBody"
+msgid "Keep sharing after a download"
+msgstr "Nach einem Download weiter teilen"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1860,6 +1876,10 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Weniger installierte Apps anzeigen"
 
+msgctxt "DetailsBody"
+msgid "Show in folder"
+msgstr "Im Ordner anzeigen"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "Weniger anzeigen"
@@ -1875,6 +1895,10 @@ msgstr "Leistungswerte anzeigen"
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "Bewertungen und Rezensionen anzeigen"
+
+msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "Die heruntergeladenen Dateien in ihrem Ordner anzeigen"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"

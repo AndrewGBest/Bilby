@@ -17,7 +17,12 @@ targets = [
 # users upstream (wry, tao) can replace.
 unmaintained = "workspace"
 # An entry here needs a reason.
-ignore = []
+ignore = [
+  # ringbuf 0.4: dropping what a buffer holds twice, if dropping one item panics. It
+  # comes with the torrent library (librqbit-utp), whose only such buffer holds plain
+  # bytes, which have nothing to drop. Remove this once librqbit moves to ringbuf 0.5.2.
+  { id = "RUSTSEC-2026-0293", reason = "only a buffer of bytes is used, and bytes have no Drop to panic" },
+]
 
 [licenses]
 # Licences that may be combined with Bilby's own (GPL-3.0-only). A dependency under

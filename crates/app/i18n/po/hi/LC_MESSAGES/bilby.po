@@ -269,6 +269,10 @@ msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "Bilby इंस्टॉल करने से पहले जाँचता है कि डाउनलोड असली फ़ाइल है"
 
 msgctxt "SettingsBody"
+msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
+msgstr "Bilby टॉरेंट खुद आपके डाउनलोड फ़ोल्डर में डाउनलोड करता है, और टॉरेंट के पेज पर बताता है कि कितना हो चुका है। जब तक Bilby खुला है तब तक डाउनलोड चलता है, और अगली बार वहीं से आगे बढ़ता है जहाँ रुका था। टॉरेंट की कोई भी चीज़ Bilby न खोलता है न चलाता है।"
+
+msgctxt "SettingsBody"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Bilby वही मानता है जो उसके स्रोत बताते हैं: Steam के केवल-वयस्क चिह्न, ऐप की अपनी आयु रेटिंग, और जानी-मानी वयस्क साइटों की उसकी सूची। जिस साइट के बारे में उसने कभी नहीं सुना, उसे वह नहीं पहचानता, और ज़्यादातर स्रोत आयु के बारे में कुछ बताते ही नहीं।"
 
@@ -636,6 +640,10 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "डाउनलोड की जाँच"
 
+msgctxt "SettingsBody"
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
+msgstr "डाउनलोड दबाने पर टॉरेंट उस प्रोग्राम को सौंपा जाता है जिससे यह डिवाइस मैग्नेट लिंक खोलता है। वह प्रोग्राम कहाँ तक पहुँचा, यह Bilby नहीं बता सकता।"
+
 msgctxt "DetailsBody"
 msgid "Download size"
 msgstr "डाउनलोड का आकार"
@@ -949,6 +957,14 @@ msgstr "यह यहाँ जाती है:"
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "विंडो बंद होने पर Bilby को सिस्टम ट्रे में रखें"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
+msgstr "डाउनलोड हो जाने के बाद भी टॉरेंट दूसरों के साथ साझा करते रहें। बंद होने पर यह सिर्फ़ डाउनलोड के दौरान साझा होता है, जैसा हर टॉरेंट में होता है।"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing after a download"
+msgstr "डाउनलोड के बाद साझा करते रहें"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1860,6 +1876,10 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "कम इंस्टॉल किए गए ऐप दिखाएँ"
 
+msgctxt "DetailsBody"
+msgid "Show in folder"
+msgstr "फ़ोल्डर में दिखाएँ"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "कम दिखाएँ"
@@ -1875,6 +1895,10 @@ msgstr "प्रदर्शन के आँकड़े दिखाएँ"
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "रेटिंग और समीक्षाएँ दिखाएँ"
+
+msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "डाउनलोड की गई फ़ाइलें उनके फ़ोल्डर में दिखाएँ"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"

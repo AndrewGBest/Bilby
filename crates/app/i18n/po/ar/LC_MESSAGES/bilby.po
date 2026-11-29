@@ -269,6 +269,10 @@ msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "يتحقق Bilby من أن التنزيل هو الملف الأصلي قبل تثبيته"
 
 msgctxt "SettingsBody"
+msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
+msgstr "ينزّل Bilby ملفات التورنت بنفسه إلى مجلد التنزيلات لديك، ويذكر في صفحة التورنت مدى تقدمه. ينزّل ما دام Bilby مفتوحًا، ويكمل من حيث توقف في المرة التالية. لا يفتح Bilby ولا يشغّل أي شيء من التورنت."
+
+msgctxt "SettingsBody"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "يعتمد Bilby على ما تقوله مصادره: علامات «للبالغين فقط» في Steam، والتصنيف العمري للتطبيق نفسه، وقائمته لمواقع البالغين المعروفة. الموقع الذي لم يسمع به من قبل لا يتعرف عليه، ومعظم المصادر لا تذكر شيئًا عن العمر إطلاقًا."
 
@@ -636,6 +640,10 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "فحص التنزيل"
 
+msgctxt "SettingsBody"
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
+msgstr "زر التنزيل يسلّم التورنت إلى البرنامج الذي يفتح به هذا الجهاز روابط المغناطيس. لا يستطيع Bilby معرفة مدى تقدم ذلك البرنامج."
+
 msgctxt "DetailsBody"
 msgid "Download size"
 msgstr "حجم التنزيل"
@@ -953,6 +961,14 @@ msgstr "تُرسَل إلى:"
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "إبقاء Bilby في علبة النظام عند إغلاق نافذته"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
+msgstr "الاستمرار في مشاركة التورنت مع الآخرين بعد تنزيله. عند الإيقاف، يُشارَك فقط أثناء تنزيله، كما هو حال كل تورنت."
+
+msgctxt "SettingsBody"
+msgid "Keep sharing after a download"
+msgstr "الاستمرار في المشاركة بعد التنزيل"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1868,6 +1884,10 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "عرض تطبيقات مثبّتة أقل"
 
+msgctxt "DetailsBody"
+msgid "Show in folder"
+msgstr "إظهار في المجلد"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "عرض أقل"
@@ -1883,6 +1903,10 @@ msgstr "إظهار أرقام الأداء"
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "إظهار التقييمات والمراجعات"
+
+msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "إظهار الملفات المنزّلة في مجلدها"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"

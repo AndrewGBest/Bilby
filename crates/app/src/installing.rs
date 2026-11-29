@@ -292,6 +292,15 @@ impl App {
                         progress(done, total)
                     };
                     install::aur::carry_out(app.host.as_ref(), http.as_ref(), &app.dirs, name, &mut stepping)?
+                } else if let (Action::Torrent, Some(client)) = (&work_option.plan.action, app.own_torrents()) {
+                    // Bilby's own client fetches it, unless the person chose another.
+                    client.add(&log_id.key, &work_option.asset.url)?;
+                    install::Outcome {
+                        message: "Bilby is downloading it.".to_string(),
+                        file: None,
+                        store_managed: false,
+                        flatpak_app: None,
+                    }
                 } else if let (Action::Torrent, Some(qbittorrent)) = (&work_option.plan.action, app.qbittorrent()) {
                     // The person's own qBittorrent takes it, where they chose that.
                     bilby_core::qbittorrent::sign_in(http.as_ref(), &qbittorrent)?.add(&work_option.asset.url)?;
@@ -371,7 +380,7 @@ impl App {
                         // installed by this store, so nothing goes in its library.
                         if matches!(option.plan.action, Action::ShowCommand | Action::OpenStore | Action::Torrent)
                         {
-                            // How far the person's qBittorrent has got is said on the page.
+                            // How far the client has got with it is said on the page.
                             if option.plan.action == Action::Torrent && on_page {
                                 app.watch_torrent(ui, &details.summary.id.key);
                             }

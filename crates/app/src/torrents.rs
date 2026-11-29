@@ -155,22 +155,61 @@ impl App {
         })
     }
 
-    /// Show in Settings which torrent client is chosen.
+    /// Bilby's own torrent client, where it is the one chosen: it is, unless the
+    /// person chose another, wherever Bilby has one (not on Android).
+    pub(crate) fn own_torrents(&self) -> Option<Arc<dyn bilby_core::torrent::Client>> {
+        self.state().settings.torrent_client.is_empty().then(|| self.torrents.clone()).flatten()
+    }
+
+    /// Show in Settings which torrent client is chosen: 0 Bilby's own, 1 the
+    /// device's torrent app, 2 the person's qBittorrent.
     pub(crate) fn show_torrent_client(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
         let settings = self.state().settings;
-        store.set_torrent_client(if settings.torrent_client == "qbittorrent" { 1 } else { 0 }); // (not shown)
+        store.set_torrent_client_built_in(self.torrents.is_some());
+        store.set_torrent_client(match settings.torrent_client.as_str() {
+            "qbittorrent" => 2, // (not shown)
+            "" if self.torrents.is_some() => 0,
+            _ => 1,
+        });
+        store.set_torrent_share(settings.torrent_share);
         store.set_qbittorrent_address(settings.qbittorrent_address.as_str().into());
         store.set_qbittorrent_name(settings.qbittorrent_name.as_str().into());
         store.set_qbittorrent_has_password(!settings.qbittorrent_password.is_empty());
     }
 
-    /// Hand torrents to the computer's own torrent app (0) or to qBittorrent (1).
+    /// Torrents go to Bilby's own client (0), the device's torrent app (1) or the
+    /// person's qBittorrent (2).
     pub fn set_torrent_client(&self, ui: &AppWindow, which: i32) {
-        let name = if which == 1 { "qbittorrent" } else { "" }; // (not shown)
+        let name = match which {
+            0 => "",
+            2 => "qbittorrent", // (not shown)
+            _ => "system",      // (not shown)
+        };
         self.update_state(ui, |state| state.settings.torrent_client = name.to_string());
         ui.global::<Store>().set_qbittorrent_status(SharedString::new());
         self.show_torrent_client(ui);
+    }
+
+    /// Bilby's own client keeps sharing a torrent once all of it is here, or stops.
+    pub fn set_torrent_share(&self, ui: &AppWindow, share: bool) {
+        self.update_state(ui, |state| state.settings.torrent_share = share);
+        if let Some(client) = &self.torrents {
+            client.share_when_done(share);
+        }
+        self.show_torrent_client(ui);
+    }
+
+    /// Open the folder a finished torrent's files are in.
+    pub fn show_torrent_files(&self, ui: &AppWindow) {
+        let place = ui.global::<Store>().get_torrent_place().to_string();
+        let path = std::path::Path::new(&place);
+        // A single file is shown in the folder it is in, never opened: nothing
+        // from a torrent is run by the store.
+        let folder = if path.is_dir() { path } else { path.parent().unwrap_or(path) };
+        if let Err(e) = (self.opener)(folder) {
+            self.toast(ui, &e.to_string(), true);
+        }
     }
 
     /// Keep where the person's qBittorrent is and how to sign in, and try it at
@@ -206,21 +245,30 @@ impl App {
         );
     }
 
-    /// Say on a torrent's page how far the person's qBittorrent has got with it,
-    /// and look again every few seconds for as long as that page is open.
+    /// Say on a torrent's page how far the chosen client has got with it (Bilby's
+    /// own, or the person's qBittorrent), and look again every few seconds for as
+    /// long as that page is open.
     pub(crate) fn watch_torrent(self: &Arc<Self>, ui: &AppWindow, hash: &str) {
         let _ = ui;
-        let Some(connection) = self.qbittorrent() else { return };
+        let (own, qbittorrent) = (self.own_torrents(), self.qbittorrent());
+        if own.is_none() && qbittorrent.is_none() {
+            return;
+        }
+        let by_bilby = own.is_some();
         let generation = self.details_generation.load(std::sync::atomic::Ordering::SeqCst);
         let hash = hash.to_string();
         let asked = hash.clone();
         self.job(
-            move |app| {
-                let http = app.catalog().http();
-                bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
-                    .and_then(|session| session.progress(&asked))
-                    .ok()
-                    .flatten()
+            move |app| match (own, qbittorrent) {
+                (Some(client), _) => client.progress(&asked),
+                (None, Some(connection)) => {
+                    let http = app.catalog().http();
+                    bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
+                        .and_then(|session| session.progress(&asked))
+                        .ok()
+                        .flatten()
+                }
+                (None, None) => None,
             },
             move |app, ui, progress| {
                 if app.details_generation.load(std::sync::atomic::Ordering::SeqCst) != generation {
@@ -229,15 +277,24 @@ impl App {
                 let store = ui.global::<Store>();
                 let Some(progress) = progress else {
                     store.set_torrent_status(SharedString::new());
+                    store.set_torrent_place(SharedString::new());
                     return;
                 };
-                let (done, said) = match (progress.trouble, progress.finished) {
-                    (true, _) => (true, "qBittorrent reports a problem with this download.".to_string()),
-                    (_, true) => (true, format!("Downloaded by qBittorrent to {}", progress.path)),
-                    _ => (false, format!("qBittorrent is downloading it: {}%", (progress.done * 100.0).round() as u32)),
+                let percent = (progress.done * 100.0).floor() as u32;
+                let (done, said) = match (progress.trouble, progress.finished, by_bilby) {
+                    (true, _, true) => (true, "Something went wrong with this download.".to_string()),
+                    (true, _, false) => (true, "qBittorrent reports a problem with this download.".to_string()),
+                    (_, true, true) => (true, format!("Downloaded to {}", progress.path)),
+                    (_, true, false) => (true, format!("Downloaded by qBittorrent to {}", progress.path)),
+                    _ if progress.waiting => (false, "Looking for others who have it…".to_string()),
+                    (_, _, true) => (false, format!("Downloading: {percent}%")),
+                    (_, _, false) => (false, format!("qBittorrent is downloading it: {percent}%")),
                 };
                 store.set_torrent_status(l(said));
-                store.set_torrent_progress(if done { -1.0 } else { progress.done });
+                store.set_torrent_progress(if done || progress.waiting { -1.0 } else { progress.done });
+                // Bilby's own files are on this device, and can be shown in their folder.
+                let here = by_bilby && progress.finished && !progress.trouble;
+                store.set_torrent_place(if here { progress.path.as_str().into() } else { SharedString::new() });
                 // Looked at again in a moment, until it is all here. (A test asks once.)
                 if !done && !app.inline {
                     let (app, weak, hash) = (app.clone(), ui.as_weak(), hash.clone());

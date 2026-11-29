@@ -269,6 +269,10 @@ msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "Bilby проверяет подлинность загруженного файла перед установкой"
 
 msgctxt "SettingsBody"
+msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
+msgstr "Bilby сам скачивает торренты в вашу папку загрузок и показывает на странице торрента, сколько уже скачано. Он скачивает, пока Bilby открыт, а в следующий раз продолжает с того места, где остановился. Bilby ничего из торрента не открывает и не запускает."
+
+msgctxt "SettingsBody"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Bilby опирается на то, что сообщают источники: пометки «только для взрослых» в Steam, возрастной рейтинг самого приложения и собственный список известных сайтов для взрослых. Сайт, о котором он не знает, распознан не будет, а большинство источников вообще ничего не сообщает о возрасте."
 
@@ -636,6 +640,10 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "Проверка загрузки"
 
+msgctxt "SettingsBody"
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
+msgstr "Кнопка «Скачать» передаёт торрент программе, которой это устройство открывает магнет-ссылки. Bilby не может сказать, сколько эта программа уже скачала."
+
 msgctxt "DetailsBody"
 msgid "Download size"
 msgstr "Размер загрузки"
@@ -950,6 +958,14 @@ msgstr "Он отправится сюда:"
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "Оставлять Bilby в системном трее при закрытии окна"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
+msgstr "Продолжать раздавать торрент другим после того, как он скачан. Если выключено, он раздаётся только во время скачивания, как и любой торрент."
+
+msgctxt "SettingsBody"
+msgid "Keep sharing after a download"
+msgstr "Продолжать раздавать после скачивания"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1862,6 +1878,10 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Показать меньше установленных приложений"
 
+msgctxt "DetailsBody"
+msgid "Show in folder"
+msgstr "Показать в папке"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "Свернуть"
@@ -1877,6 +1897,10 @@ msgstr "Показывать показатели производительно
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "Показывать оценки и отзывы"
+
+msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "Показать скачанные файлы в их папке"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"

@@ -269,6 +269,10 @@ msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "Bilby がインストール前にダウンロードしたファイルが本物か確認します"
 
 msgctxt "SettingsBody"
+msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
+msgstr "Bilby が自分でトレントをダウンロードフォルダーにダウンロードし、トレントのページに進み具合を表示します。Bilby を開いている間だけダウンロードし、次に開いたときは止まったところから続けます。トレントの中身を Bilby が開いたり実行したりすることはありません。"
+
+msgctxt "SettingsBody"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Bilby は提供元の情報をもとに判断します。Steam の成人向け表示、アプリ自身の年齢区分、そしてよく知られた成人向けサイトの一覧です。Bilby が知らないサイトは判別できず、ほとんどの提供元は年齢について何も示していません。"
 
@@ -636,6 +640,10 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "ダウンロードの確認"
 
+msgctxt "SettingsBody"
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
+msgstr "「ダウンロード」は、このデバイスがマグネットリンクを開くのに使うプログラムにトレントを渡します。そのプログラムの進み具合は Bilby にはわかりません。"
+
 msgctxt "DetailsBody"
 msgid "Download size"
 msgstr "ダウンロードサイズ"
@@ -948,6 +956,14 @@ msgstr "送信先："
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "ウィンドウを閉じても Bilby をシステムトレイに残す"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
+msgstr "ダウンロードが終わった後もトレントを他の人と共有し続けます。オフの場合、どのトレントもそうであるように、ダウンロード中だけ共有されます。"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing after a download"
+msgstr "ダウンロード後も共有を続ける"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1858,6 +1874,10 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "インストール済みのアプリの表示を減らす"
 
+msgctxt "DetailsBody"
+msgid "Show in folder"
+msgstr "フォルダーで表示"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "表示を減らす"
@@ -1873,6 +1893,10 @@ msgstr "パフォーマンス表示を出す"
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "評価とレビューを表示"
+
+msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "ダウンロードしたファイルをフォルダーで表示"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"

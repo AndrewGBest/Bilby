@@ -16,6 +16,9 @@ default = ["net"]
 # Real HTTP (rustls). Without it the crate is pure Rust: classification, compatibility,
 # planning and the demo catalog still work, which is what the cross-target checks use.
 net = ["dep:ureq"]
+# Bilby's own torrent client (the `librqbit` library, which needs an async runtime).
+# Apart from `net` so that what only reads and plans stays small.
+torrents = ["dep:librqbit", "dep:tokio"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -32,6 +35,8 @@ lz4_flex = { version = "0.14", default-features = false, features = ["std", "fra
 regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-perl", "unicode-case"] }
 qrcode = { version = "0.14", default-features = false }
 ureq = { version = "2", default-features = false, features = ["tls", "gzip"], optional = true }
+librqbit = { version = "9.1", default-features = false, features = ["rust-tls"], optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "time"], optional = true }
 sha1 = "0.11"
 
 [target.'cfg(target_os = "android")'.dependencies]

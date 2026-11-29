@@ -269,6 +269,10 @@ msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "Bilby가 설치하기 전에 다운로드한 파일이 정품인지 확인합니다"
 
 msgctxt "SettingsBody"
+msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
+msgstr "Bilby가 직접 토렌트를 다운로드 폴더에 내려받고, 토렌트 페이지에 진행 상황을 알려 줍니다. Bilby가 열려 있는 동안 내려받으며, 다음에 열면 멈춘 곳에서 이어서 받습니다. Bilby는 토렌트 안의 어떤 것도 열거나 실행하지 않습니다."
+
+msgctxt "SettingsBody"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Bilby는 소스가 알려 주는 정보를 따릅니다. Steam의 성인 전용 표시, 앱 자체의 연령 등급, 그리고 잘 알려진 성인 사이트 목록입니다. 처음 보는 사이트는 알아보지 못하며, 대부분의 소스는 연령 정보를 전혀 제공하지 않습니다."
 
@@ -636,6 +640,10 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "다운로드 확인"
 
+msgctxt "SettingsBody"
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
+msgstr "다운로드를 누르면 이 기기가 마그넷 링크를 여는 프로그램에 토렌트를 넘깁니다. 그 프로그램의 진행 상황은 Bilby가 알 수 없습니다."
+
 msgctxt "DetailsBody"
 msgid "Download size"
 msgstr "다운로드 크기"
@@ -948,6 +956,14 @@ msgstr "보내는 곳:"
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "창을 닫아도 Bilby를 시스템 트레이에 유지"
+
+msgctxt "SettingsBody"
+msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
+msgstr "내려받은 뒤에도 토렌트를 다른 사람과 계속 공유합니다. 끄면 모든 토렌트가 그렇듯 내려받는 동안에만 공유됩니다."
+
+msgctxt "SettingsBody"
+msgid "Keep sharing after a download"
+msgstr "다운로드 후 계속 공유"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1858,6 +1874,10 @@ msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "설치된 앱 적게 보기"
 
+msgctxt "DetailsBody"
+msgid "Show in folder"
+msgstr "폴더에서 보기"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "접기"
@@ -1873,6 +1893,10 @@ msgstr "성능 수치 표시"
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "평점 및 리뷰 표시"
+
+msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "내려받은 파일을 폴더에서 보기"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"

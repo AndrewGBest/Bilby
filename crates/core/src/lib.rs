@@ -53,6 +53,8 @@ pub mod state;
 pub mod steam_account;
 pub mod steam_qr;
 pub mod torrent;
+#[cfg(feature = "torrents")]
+pub mod torrent_client;
 pub mod torrent_search;
 pub mod version;
 pub mod video;

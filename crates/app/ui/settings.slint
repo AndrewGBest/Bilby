@@ -405,18 +405,57 @@ export component SettingsBody inherits Rectangle {
                 HorizontalLayout {
                     alignment: start;
                     spacing: 8px;
-                    ChoiceChip {
-                        text: @tr("The torrent app on this device");
+                    if Store.torrent-client-built-in : ChoiceChip {
+                        text: "Bilby";
                         selected: Store.torrent-client == 0;
                         clicked => { Store.set-torrent-client(0); }
                     }
                     ChoiceChip {
-                        text: "qBittorrent";
+                        text: @tr("The torrent app on this device");
                         selected: Store.torrent-client == 1;
                         clicked => { Store.set-torrent-client(1); }
                     }
+                    ChoiceChip {
+                        text: "qBittorrent";
+                        selected: Store.torrent-client == 2;
+                        clicked => { Store.set-torrent-client(2); }
+                    }
                 }
-                if Store.torrent-client == 1 : VerticalLayout {
+                if Store.torrent-client == 0 : VerticalLayout {
+                    spacing: 8px;
+                    Text {
+                        text: @tr("Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby.");
+                        color: Theme.text-dim;
+                        font-size: 13px;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        spacing: 12px;
+                        Text {
+                            horizontal-stretch: 1;
+                            text: @tr("Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is.");
+                            color: Theme.text-dim;
+                            font-size: 13px;
+                            wrap: word-wrap;
+                            vertical-alignment: center;
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Toggle {
+                                label: @tr("Keep sharing after a download");
+                                checked: Store.torrent-share;
+                                toggled(on) => { Store.set-torrent-share(on); }
+                            }
+                        }
+                    }
+                }
+                if Store.torrent-client == 1 : Text {
+                    text: @tr("Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got.");
+                    color: Theme.text-dim;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+                if Store.torrent-client == 2 : VerticalLayout {
                     spacing: 8px;
                     Text {
                         text: @tr("Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device.");

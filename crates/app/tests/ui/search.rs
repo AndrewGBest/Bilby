@@ -369,13 +369,34 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
     let kept = s.saved().torrents.into_iter().find(|torrent| torrent.hash == hash).expect("written down");
     assert_eq!(kept.trackers, ["udp://tracker.example.org:1337"]);
 
-    // The first time, a word on what torrents are; then the link goes to a client.
+    // The first time, a word on what torrents are; then Bilby's own client has it,
+    // and the page says how far it has got.
     s.store().invoke_install(0);
     assert_eq!((s.store().get_gate(), s.store().get_gate_title().as_str()), (1, "Your first torrent"));
     assert_eq!(s.store().get_gate_yes(), "Download");
-    assert!(s.opened.lock().unwrap().is_empty(), "nothing is handed over before the answer");
+    assert_eq!(s.store().get_torrent_status(), "", "nothing is fetched before the answer");
     s.store().invoke_gate_answer(true);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
+    assert_eq!(s.store().get_install_message(), "Bilby is downloading it.");
+    assert_eq!(s.store().get_torrent_status(), "Downloading: 50%");
+    assert_eq!(s.store().get_torrent_progress(), 0.5);
+    assert!(!s.has("Show the downloaded files in their folder"));
+    assert!(s.opened.lock().unwrap().is_empty(), "no other program is asked");
+    // All here, the page says where, and shows the folder: it opens nothing in it.
+    s.app.open(&s.ui, &format!("torrent:{hash}"));
+    assert_eq!(s.store().get_torrent_status(), "Downloaded to /home/you/Downloads/bilby/A torrent");
+    assert!(s.store().get_torrent_progress() < 0.0);
+    s.click("Show the downloaded files in their folder");
+    assert_eq!(*s.opened.lock().unwrap(), [std::path::PathBuf::from("/home/you/Downloads/bilby")]);
+    s.opened.lock().unwrap().clear();
+
+    // With the device's own torrent app chosen instead, the link is handed to it,
+    // and Bilby has nothing to say about how far that has got.
+    s.store().invoke_set_torrent_client(1);
+    assert_eq!(s.saved().settings.torrent_client, "system");
+    s.app.open(&s.ui, &format!("torrent:{hash}"));
+    assert_eq!(s.store().get_torrent_status(), "");
+    s.store().invoke_install(0);
     assert_eq!(s.store().get_install_message(), "Your torrent client is taking it from here.");
     let opened = s.opened.lock().unwrap().clone();
     assert_eq!(opened.len(), 1);
@@ -482,13 +503,18 @@ fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
     let s = start("linux-x64-arch", Shell::Desktop);
     s.store().set_page(3);
     s.store().set_settings_section(1);
-    assert_eq!(s.store().get_torrent_client(), 0);
+    assert_eq!(s.store().get_torrent_client(), 0, "Bilby's own client, until another is chosen");
+    assert!(s.store().get_torrent_client_built_in());
+    // Sharing after a download is off until asked for.
+    assert!(!s.store().get_torrent_share());
+    s.store().invoke_set_torrent_share(true);
+    assert!(s.store().get_torrent_share() && s.saved().settings.torrent_share);
     // A wrong name is told so, in the place it was typed.
     s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "nobody".into(), "x".into());
     assert!(s.store().get_qbittorrent_status().starts_with("qBittorrent turned the sign-in away."));
     s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "me".into(), "secret".into());
     assert_eq!(s.store().get_qbittorrent_status(), "Connected to qBittorrent v5.3.0.");
-    assert_eq!(s.store().get_torrent_client(), 1);
+    assert_eq!(s.store().get_torrent_client(), 2);
     assert!(s.store().get_qbittorrent_has_password());
     assert_eq!(s.saved().settings.qbittorrent_name, "me");
     // Connecting again with no password typed keeps the saved one.
@@ -512,8 +538,8 @@ fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
     assert_eq!(s.store().get_install_message(), "qBittorrent has it, and is downloading it.");
     assert_eq!(s.store().get_torrent_status(), "qBittorrent is downloading it: 50%");
     assert_eq!(s.store().get_torrent_progress(), 0.5);
-    // Back with the computer's own torrent app, nothing is asked of qBittorrent.
-    s.store().invoke_set_torrent_client(0);
+    // Back with the device's own torrent app, nothing is asked of qBittorrent.
+    s.store().invoke_set_torrent_client(1);
     s.app.open(&s.ui, &found.id);
     assert_eq!(s.store().get_torrent_status(), "");
 }

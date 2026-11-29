@@ -754,6 +754,49 @@ pub static DOWNLOAD_STEP_MS: std::sync::atomic::AtomicU64 = std::sync::atomic::A
 
 pub struct DemoHttp;
 
+/// A torrent client that fetches nothing, for trying the store's own offline: what
+/// it is given is half here the first time it is asked, and all here the next.
+#[derive(Default)]
+pub struct PretendTorrents {
+    taken: std::sync::Mutex<Vec<(String, u32)>>,
+    /// Whether it was last told to keep sharing (a test reads it).
+    pub sharing: std::sync::atomic::AtomicBool,
+}
+
+impl crate::torrent::Client for PretendTorrents {
+    fn add(&self, key: &str, link: &str) -> Result<()> {
+        if link.contains("unreadable") {
+            return Err(Error::Unsupported("That torrent file could not be read.".to_string()));
+        }
+        let mut taken = self.taken.lock().unwrap();
+        if !taken.iter().any(|(known, _)| known == key) {
+            taken.push((key.to_string(), 0));
+        }
+        Ok(())
+    }
+
+    fn progress(&self, key: &str) -> Option<crate::torrent::Progress> {
+        let mut taken = self.taken.lock().unwrap();
+        let (_, asked) = taken.iter_mut().find(|(known, _)| known == key)?;
+        *asked += 1;
+        Some(crate::torrent::Progress {
+            done: if *asked > 1 { 1.0 } else { 0.5 },
+            finished: *asked > 1,
+            path: "/home/you/Downloads/bilby/A torrent".to_string(),
+            name: "A torrent".to_string(),
+            ..Default::default()
+        })
+    }
+
+    fn forget(&self, key: &str) {
+        self.taken.lock().unwrap().retain(|(known, _)| known != key);
+    }
+
+    fn share_when_done(&self, share: bool) {
+        self.sharing.store(share, std::sync::atomic::Ordering::SeqCst);
+    }
+}
+
 /// Where the demo's made-up qBittorrent answers.
 pub const QBITTORRENT: &str = "http://qbittorrent.example:8080";
 
