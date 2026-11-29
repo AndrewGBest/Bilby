@@ -179,6 +179,9 @@ fn failed_lookups_can_be_retried() {
     assert!(s.store().get_details_error().contains("not an app id"));
 }
 
+// (One of the two is a package for pacman, installed through the stand-in for the
+// password prompt, which the tests only have on Unix.)
+#[cfg(unix)]
 #[test]
 fn a_download_asked_for_while_another_is_going_waits_its_turn() {
     let s = start("linux-x64-arch", Shell::Desktop);
