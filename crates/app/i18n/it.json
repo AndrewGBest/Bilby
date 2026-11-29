@@ -1796,5 +1796,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Mantenuta a questa versione. Bilby non proporrà né installerà una versione più recente finché non lo dici tu.",
  "Kept at this version. Newer ones are not offered or installed.": "Mantenuta a questa versione. Le più recenti non vengono proposte né installate.",
  "Kept at {}": "Mantenuta a {}",
- "Updates for it are offered again.": "I suoi aggiornamenti vengono di nuovo proposti."
+ "Updates for it are offered again.": "I suoi aggiornamenti vengono di nuovo proposti.",
+ "Bilby's cache": "Cache di Bilby",
+ "Apps that run as one file": "App che funzionano come un unico file",
+ "Confirm removing the installers": "Conferma la rimozione degli installer",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "Nella cartella dei download ci sono ancora installer di app già installate: {}, che occupano {}.",
+ "Installers removed: {}. Room given back: {}.": "Installer rimossi: {}. Spazio recuperato: {}.",
+ "Measure again": "Misura di nuovo",
+ "Measure what Bilby's files take up": "Misura quanto occupano i file di Bilby",
+ "Measuring…": "Misurazione…",
+ "Nothing of Bilby's takes any room yet.": "Niente di Bilby occupa ancora spazio.",
+ "Really remove them?": "Rimuoverli davvero?",
+ "Remove the installers of apps that are installed": "Rimuovi gli installer delle app già installate",
+ "Remove those installers": "Rimuovi quegli installer",
+ "See what takes room": "Vedi cosa occupa spazio",
+ "The largest apps Bilby placed": "Le app più grandi collocate da Bilby",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Ciò che Bilby stesso ha messo su questo dispositivo. Le app installate dal sistema o da Flatpak le contano loro; la pagina di ciascuna ne indica la dimensione quando la fonte la fornisce.",
+ "What takes room": "Cosa occupa spazio"
 }

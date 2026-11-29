@@ -529,6 +529,65 @@ impl App {
         self.toast(ui, "Source removed", false);
     }
 
+    /// Measure what the store's own things take on the device, off the
+    /// interface's thread: a large downloads folder takes a moment to add up.
+    pub fn measure_storage(self: &Arc<Self>, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        if store.get_storage_measuring() {
+            return;
+        }
+        store.set_storage_measuring(true);
+        let (downloads, library) = (self.downloads_folder(), self.state().library);
+        self.job(
+            move |app| bilby_core::storage::measure(&app.dirs, &downloads, &library),
+            |app, ui, report| {
+                let store = ui.global::<Store>();
+                let size = bilby_core::model::human_size;
+                let rooms: Vec<crate::Fact> = report
+                    .rooms
+                    .iter()
+                    .map(|room| crate::Fact {
+                        name: l(room.what),
+                        value: format!("{}  ·  {}", size(room.bytes), room.place.display()).into(),
+                    })
+                    .collect();
+                let apps: Vec<crate::Fact> = report
+                    .largest
+                    .iter()
+                    .map(|(name, bytes)| crate::Fact { name: name.as_str().into(), value: size(*bytes).into() })
+                    .collect();
+                let spent: u64 = report.leftovers.iter().map(|(_, bytes)| bytes).sum();
+                store.set_storage_left(if report.leftovers.is_empty() {
+                    SharedString::new()
+                } else {
+                    l(format!(
+                        "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.",
+                        report.leftovers.len(),
+                        size(spent)
+                    ))
+                });
+                store.set_storage_left_count(report.leftovers.len() as i32);
+                *app.leftovers.lock().unwrap() = report.leftovers;
+                store.set_storage_rooms(ModelRc::new(VecModel::from(rooms)));
+                store.set_storage_apps(ModelRc::new(VecModel::from(apps)));
+                store.set_storage_measuring(false);
+                store.set_storage_measured(true);
+            },
+        );
+    }
+
+    /// Remove the installers the last look found left behind, and look again.
+    pub fn remove_leftovers(self: &Arc<Self>, ui: &AppWindow) {
+        let found = std::mem::take(&mut *self.leftovers.lock().unwrap());
+        if found.is_empty() {
+            return;
+        }
+        let (gone, bytes) = bilby_core::storage::remove_leftovers(&found);
+        let room = bilby_core::model::human_size(bytes);
+        self.toast(ui, &format!("Installers removed: {gone}. Room given back: {room}."), false);
+        self.measure_storage(ui);
+    }
+
     /// Write the person's apps and favourites to a file in the downloads folder,
     /// to carry to another device. Nothing of the settings goes with it.
     pub fn save_app_list(&self, ui: &AppWindow) {

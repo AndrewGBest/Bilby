@@ -1782,5 +1782,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "이 버전으로 유지됩니다. 따로 말씀하시기 전까지 Bilby는 더 새로운 버전을 제안하거나 설치하지 않습니다.",
  "Kept at this version. Newer ones are not offered or installed.": "이 버전으로 유지됩니다. 더 새로운 버전은 제안되거나 설치되지 않습니다.",
  "Kept at {}": "{}(으)로 유지",
- "Updates for it are offered again.": "업데이트가 다시 제안됩니다."
+ "Updates for it are offered again.": "업데이트가 다시 제안됩니다.",
+ "Bilby's cache": "Bilby 캐시",
+ "Apps that run as one file": "파일 하나로 실행되는 앱",
+ "Confirm removing the installers": "설치 파일 삭제 확인",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "이미 설치된 앱의 설치 파일이 다운로드 폴더에 남아 있습니다: {}개, {} 차지.",
+ "Installers removed: {}. Room given back: {}.": "삭제한 설치 파일: {}개. 확보한 공간: {}.",
+ "Measure again": "다시 측정",
+ "Measure what Bilby's files take up": "Bilby 파일이 차지하는 공간 측정",
+ "Measuring…": "측정 중…",
+ "Nothing of Bilby's takes any room yet.": "Bilby의 것은 아직 공간을 차지하지 않습니다.",
+ "Really remove them?": "정말 삭제할까요?",
+ "Remove the installers of apps that are installed": "이미 설치된 앱의 설치 파일 삭제",
+ "Remove those installers": "그 설치 파일 삭제",
+ "See what takes room": "공간을 차지하는 항목 보기",
+ "The largest apps Bilby placed": "Bilby가 배치한 가장 큰 앱",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Bilby가 직접 이 기기에 둔 것들입니다. 시스템이나 Flatpak이 설치한 앱은 그쪽에서 집계하며, 출처가 크기를 알려 주면 각 앱의 페이지에 표시됩니다.",
+ "What takes room": "공간을 차지하는 항목"
 }

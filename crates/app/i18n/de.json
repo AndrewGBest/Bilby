@@ -1796,5 +1796,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Bleibt bei dieser Version. Bilby bietet keine neuere an und installiert keine, bis Sie es sagen.",
  "Kept at this version. Newer ones are not offered or installed.": "Bleibt bei dieser Version. Neuere werden weder angeboten noch installiert.",
  "Kept at {}": "Bleibt bei {}",
- "Updates for it are offered again.": "Updates dafür werden wieder angeboten."
+ "Updates for it are offered again.": "Updates dafür werden wieder angeboten.",
+ "Bilby's cache": "Bilbys Cache",
+ "Apps that run as one file": "Apps, die als einzelne Datei laufen",
+ "Confirm removing the installers": "Entfernen der Installationsdateien bestätigen",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "Im Download-Ordner liegen noch Installationsdateien bereits installierter Apps: {}, sie belegen {}.",
+ "Installers removed: {}. Room given back: {}.": "Entfernte Installationsdateien: {}. Freigegebener Platz: {}.",
+ "Measure again": "Erneut messen",
+ "Measure what Bilby's files take up": "Messen, wie viel Platz Bilbys Dateien belegen",
+ "Measuring…": "Wird gemessen…",
+ "Nothing of Bilby's takes any room yet.": "Noch belegt nichts von Bilby Platz.",
+ "Really remove them?": "Wirklich entfernen?",
+ "Remove the installers of apps that are installed": "Installationsdateien bereits installierter Apps entfernen",
+ "Remove those installers": "Diese Installationsdateien entfernen",
+ "See what takes room": "Anzeigen, was Platz belegt",
+ "The largest apps Bilby placed": "Die größten von Bilby abgelegten Apps",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Was Bilby selbst auf diesem Gerät abgelegt hat. Apps, die Ihr System oder Flatpak installiert hat, zählen diese selbst; die Seite jeder solchen App nennt ihre Größe, wenn ihre Quelle sie angibt.",
+ "What takes room": "Was Platz belegt"
 }

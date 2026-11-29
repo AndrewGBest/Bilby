@@ -310,6 +310,9 @@ pub struct App {
     /// The person has just said yes to installing a program a torrent brought:
     /// good for that one install.
     program_confirmed: std::sync::atomic::AtomicBool,
+    /// The spent installers the last look at storage found, which "remove them"
+    /// then removes: those files and no others.
+    leftovers: Mutex<Vec<(PathBuf, u64)>>,
     /// How the last few installs of this sitting ended, newest first.
     ended: Mutex<VecDeque<activity::Ended>>,
     /// For the app on the page: what is true of its publisher and build now, and

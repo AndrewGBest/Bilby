@@ -580,6 +580,10 @@ msgctxt "TvShell"
 msgid "Confirm"
 msgstr "확인"
 
+msgctxt "SettingsBody"
+msgid "Confirm removing the installers"
+msgstr "설치 파일 삭제 확인"
+
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "{} 제거 확인"
@@ -1246,6 +1250,18 @@ msgctxt "SettingsBody"
 msgid "Match system"
 msgstr "시스템 설정 따르기"
 
+msgctxt "SettingsBody"
+msgid "Measure again"
+msgstr "다시 측정"
+
+msgctxt "SettingsBody"
+msgid "Measure what Bilby's files take up"
+msgstr "Bilby 파일이 차지하는 공간 측정"
+
+msgctxt "SettingsBody"
+msgid "Measuring…"
+msgstr "측정 중…"
+
 msgctxt "TvShell"
 msgid "More choices"
 msgstr "다른 선택지"
@@ -1333,6 +1349,10 @@ msgstr "성인용 항목은 가려진 상태로도 어디에도 표시되지 않
 msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "아직 이 TV용 항목이 없습니다. 위쪽 버튼을 눌러 검색하세요."
+
+msgctxt "SettingsBody"
+msgid "Nothing of Bilby's takes any room yet."
+msgstr "Bilby의 것은 아직 공간을 차지하지 않습니다."
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -1698,6 +1718,10 @@ msgctxt "TvShell"
 msgid "Reading"
 msgstr "읽는 중"
 
+msgctxt "SettingsBody"
+msgid "Really remove them?"
+msgstr "정말 삭제할까요?"
+
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "정말 제거할까요?"
@@ -1775,12 +1799,20 @@ msgid "Remove the PIN"
 msgstr "PIN 제거"
 
 msgctxt "SettingsBody"
+msgid "Remove the installers of apps that are installed"
+msgstr "이미 설치된 앱의 설치 파일 삭제"
+
+msgctxt "SettingsBody"
 msgid "Remove the plugin {}"
 msgstr "플러그인 {} 제거"
 
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
 msgstr "소스 {} 제거"
+
+msgctxt "SettingsBody"
+msgid "Remove those installers"
+msgstr "그 설치 파일 삭제"
 
 msgctxt "LibraryItem"
 msgid "Remove {}"
@@ -1973,6 +2005,10 @@ msgstr "{}에서 보기"
 msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "페이지 보기"
+
+msgctxt "SettingsBody"
+msgid "See what takes room"
+msgstr "공간을 차지하는 항목 보기"
 
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
@@ -2443,6 +2479,10 @@ msgctxt "SettingsBody"
 msgid "The code refreshes by itself."
 msgstr "코드는 자동으로 새로 고쳐집니다."
 
+msgctxt "SettingsBody"
+msgid "The largest apps Bilby placed"
+msgstr "Bilby가 배치한 가장 큰 앱"
+
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
 msgstr "옆에 표시할 이름"
@@ -2803,6 +2843,10 @@ msgctxt "Welcome"
 msgid "Welcome to Bilby"
 msgstr "Bilby에 오신 것을 환영합니다"
 
+msgctxt "SettingsBody"
+msgid "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
+msgstr "Bilby가 직접 이 기기에 둔 것들입니다. 시스템이나 Flatpak이 설치한 앱은 그쪽에서 집계하며, 출처가 크기를 알려 주면 각 앱의 페이지에 표시됩니다."
+
 msgctxt "ReviewForm"
 msgid "What do you think of it?"
 msgstr "어떻게 생각하시나요?"
@@ -2822,6 +2866,10 @@ msgstr "내려받은 내용"
 msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "사람들이 쓴 글"
+
+msgctxt "SettingsBody"
+msgid "What takes room"
+msgstr "공간을 차지하는 항목"
 
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"

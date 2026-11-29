@@ -1852,5 +1852,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "أُبقي على هذا الإصدار. لن يعرض Bilby إصدارًا أحدث ولن يثبّته حتى تطلب ذلك.",
  "Kept at this version. Newer ones are not offered or installed.": "مُبقى على هذا الإصدار. لا تُعرض الإصدارات الأحدث ولا تُثبَّت.",
  "Kept at {}": "مُبقى على {}",
- "Updates for it are offered again.": "عادت تحديثاته تُعرض."
+ "Updates for it are offered again.": "عادت تحديثاته تُعرض.",
+ "Bilby's cache": "ذاكرة Bilby المؤقتة",
+ "Apps that run as one file": "تطبيقات تعمل كملف واحد",
+ "Confirm removing the installers": "تأكيد إزالة ملفات التثبيت",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "ما زالت ملفات تثبيت تطبيقات مثبّتة في مجلد التنزيلات: {}، وتشغل {}.",
+ "Installers removed: {}. Room given back: {}.": "ملفات التثبيت المُزالة: {}. المساحة المستعادة: {}.",
+ "Measure again": "قِس من جديد",
+ "Measure what Bilby's files take up": "قياس ما تشغله ملفات Bilby",
+ "Measuring…": "جارٍ القياس…",
+ "Nothing of Bilby's takes any room yet.": "لا شيء يخص Bilby يشغل مساحة بعد.",
+ "Really remove them?": "هل تريد إزالتها حقًا؟",
+ "Remove the installers of apps that are installed": "إزالة ملفات تثبيت التطبيقات المثبّتة",
+ "Remove those installers": "إزالة ملفات التثبيت تلك",
+ "See what takes room": "عرض ما يشغل المساحة",
+ "The largest apps Bilby placed": "أكبر التطبيقات التي وضعها Bilby",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "ما وضعه Bilby نفسه على هذا الجهاز. التطبيقات التي ثبّتها نظامك أو Flatpak يحصيانها هما؛ وصفحة كل تطبيق منها تذكر حجمه حيث يذكره مصدره.",
+ "What takes room": "ما يشغل المساحة"
 }

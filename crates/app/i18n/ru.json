@@ -1810,5 +1810,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Оставлено на этой версии. Bilby не будет предлагать или устанавливать более новую, пока вы не скажете.",
  "Kept at this version. Newer ones are not offered or installed.": "Оставлено на этой версии. Более новые не предлагаются и не устанавливаются.",
  "Kept at {}": "Оставлено на {}",
- "Updates for it are offered again.": "Обновления для него снова предлагаются."
+ "Updates for it are offered again.": "Обновления для него снова предлагаются.",
+ "Bilby's cache": "Кэш Bilby",
+ "Apps that run as one file": "Приложения в виде одного файла",
+ "Confirm removing the installers": "Подтвердить удаление установщиков",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "В папке загрузок остались установщики уже установленных приложений: {}, они занимают {}.",
+ "Installers removed: {}. Room given back: {}.": "Удалено установщиков: {}. Освобождено места: {}.",
+ "Measure again": "Измерить снова",
+ "Measure what Bilby's files take up": "Измерить, сколько места занимают файлы Bilby",
+ "Measuring…": "Измерение…",
+ "Nothing of Bilby's takes any room yet.": "Пока ничто из файлов Bilby не занимает места.",
+ "Really remove them?": "Точно удалить их?",
+ "Remove the installers of apps that are installed": "Удалить установщики уже установленных приложений",
+ "Remove those installers": "Удалить эти установщики",
+ "See what takes room": "Показать, что занимает место",
+ "The largest apps Bilby placed": "Самые большие приложения, размещённые Bilby",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "То, что сам Bilby разместил на этом устройстве. Приложения, установленные системой или Flatpak, учитывают они сами; на странице каждого такого приложения указан его размер, если источник его сообщает.",
+ "What takes room": "Что занимает место"
 }

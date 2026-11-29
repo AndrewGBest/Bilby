@@ -1796,5 +1796,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Mantido nesta versão. O Bilby não vai oferecer nem instalar uma mais nova até você pedir.",
  "Kept at this version. Newer ones are not offered or installed.": "Mantido nesta versão. Versões mais novas não são oferecidas nem instaladas.",
  "Kept at {}": "Mantido em {}",
- "Updates for it are offered again.": "As atualizações dele voltam a ser oferecidas."
+ "Updates for it are offered again.": "As atualizações dele voltam a ser oferecidas.",
+ "Bilby's cache": "Cache do Bilby",
+ "Apps that run as one file": "Apps que rodam como um único arquivo",
+ "Confirm removing the installers": "Confirmar a remoção dos instaladores",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "Ainda há instaladores de apps já instalados na pasta de downloads: {}, ocupando {}.",
+ "Installers removed: {}. Room given back: {}.": "Instaladores removidos: {}. Espaço liberado: {}.",
+ "Measure again": "Medir de novo",
+ "Measure what Bilby's files take up": "Medir quanto os arquivos do Bilby ocupam",
+ "Measuring…": "Medindo…",
+ "Nothing of Bilby's takes any room yet.": "Nada do Bilby ocupa espaço ainda.",
+ "Really remove them?": "Remover mesmo?",
+ "Remove the installers of apps that are installed": "Remover os instaladores de apps já instalados",
+ "Remove those installers": "Remover esses instaladores",
+ "See what takes room": "Ver o que ocupa espaço",
+ "The largest apps Bilby placed": "Os maiores apps colocados pelo Bilby",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "O que o próprio Bilby colocou neste dispositivo. Os apps instalados pelo seu sistema ou pelo Flatpak são contados por eles; a página de cada um diz o tamanho quando a fonte informa.",
+ "What takes room": "O que ocupa espaço"
 }

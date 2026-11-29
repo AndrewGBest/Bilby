@@ -1796,5 +1796,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Conservée à cette version. Bilby ne proposera ni n’installera de version plus récente tant que vous ne le direz pas.",
  "Kept at this version. Newer ones are not offered or installed.": "Conservée à cette version. Les versions plus récentes ne sont ni proposées ni installées.",
  "Kept at {}": "Conservée à {}",
- "Updates for it are offered again.": "Ses mises à jour sont de nouveau proposées."
+ "Updates for it are offered again.": "Ses mises à jour sont de nouveau proposées.",
+ "Bilby's cache": "Cache de Bilby",
+ "Apps that run as one file": "Applications tenant en un seul fichier",
+ "Confirm removing the installers": "Confirmer la suppression des installateurs",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "Des installateurs d’applications déjà installées sont encore dans le dossier des téléchargements : {}, occupant {}.",
+ "Installers removed: {}. Room given back: {}.": "Installateurs supprimés : {}. Espace récupéré : {}.",
+ "Measure again": "Mesurer à nouveau",
+ "Measure what Bilby's files take up": "Mesurer la place prise par les fichiers de Bilby",
+ "Measuring…": "Mesure en cours…",
+ "Nothing of Bilby's takes any room yet.": "Rien de ce qui appartient à Bilby n’occupe encore de place.",
+ "Really remove them?": "Vraiment les supprimer ?",
+ "Remove the installers of apps that are installed": "Supprimer les installateurs des applications déjà installées",
+ "Remove those installers": "Supprimer ces installateurs",
+ "See what takes room": "Voir ce qui prend de la place",
+ "The largest apps Bilby placed": "Les plus grosses applications placées par Bilby",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Ce que Bilby lui-même a placé sur cet appareil. Les applications installées par votre système ou par Flatpak sont comptées par eux ; la page de chacune indique sa taille lorsque sa source la donne.",
+ "What takes room": "Ce qui prend de la place"
 }

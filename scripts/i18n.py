@@ -35,6 +35,8 @@ LANGUAGES = {
 # Messages the code puts together from parts, which no one literal holds.
 PUT_TOGETHER = [
     "Makers' websites",
+    # One of the things that take room, in Settings.
+    "Bilby's cache",
     # How many players a game's "runs on Linux" answer rests on.
     "{} players reported on it at ProtonDB.",
     # How another source of an app differs, and what an app costs where nothing does.

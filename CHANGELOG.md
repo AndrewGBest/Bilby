@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- Settings, under "Storage and about", says what Bilby's own things take on the
+  device: its downloads, the apps it placed, Windows apps and its cache, with
+  the largest apps named. It also finds installers still lying in the downloads
+  folder after their apps were installed, and removes them when asked.
 - An app can be kept at the version that is installed: "Keep this version" on its
   page stops newer ones being offered or installed, also by "update all" and by
   automatic updates, until you say otherwise. With "Other versions and files"

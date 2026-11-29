@@ -562,6 +562,17 @@ export global Store {
     callback clear-activity();
     // The person's apps and favourites as a file to carry to another device, and
     // such a file brought in here. Both in the downloads folder.
+    // What the store's own things take on the device, once asked for: each kind
+    // with its size, the largest apps it placed, and the installers left in the
+    // downloads folder by apps that are installed (in words, and how many).
+    in property <[Fact]> storage-rooms;
+    in property <[Fact]> storage-apps;
+    in property <string> storage-left;
+    in property <int> storage-left-count;
+    in property <bool> storage-measuring;
+    in property <bool> storage-measured;
+    callback measure-storage();
+    callback remove-leftovers();
     callback save-app-list();
     callback bring-in-app-list();
 

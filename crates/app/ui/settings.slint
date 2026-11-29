@@ -1382,6 +1382,53 @@ export component SettingsBody inherits Rectangle {
             }
 
             if Store.settings-section == 6 : SettingsCard {
+                title: @tr("What takes room");
+                Text {
+                    text: @tr("What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.");
+                    color: Theme.text-dim;
+                    font-size: 12px;
+                    wrap: word-wrap;
+                }
+                for room in Store.storage-rooms : HorizontalLayout {
+                    spacing: 12px;
+                    Text { width: compact ? 110px : 190px; text: room.name; color: Theme.text; font-size: 13px; font-weight: 600; wrap: word-wrap; }
+                    Text { horizontal-stretch: 1; text: room.value; color: Theme.text-dim; font-size: 13px; wrap: char-wrap; }
+                }
+                if Store.storage-apps.length > 0 : Text { text: @tr("The largest apps Bilby placed"); color: Theme.text-dim; font-size: 12px; font-weight: 700; }
+                for one in Store.storage-apps : HorizontalLayout {
+                    spacing: 12px;
+                    Text { width: compact ? 110px : 190px; text: one.name; color: Theme.text; font-size: 13px; overflow: elide; }
+                    Text { horizontal-stretch: 1; text: one.value; color: Theme.text-dim; font-size: 13px; }
+                }
+                if Store.storage-measured && Store.storage-rooms.length == 0 : Text { text: @tr("Nothing of Bilby's takes any room yet."); color: Theme.text-dim; font-size: 13px; }
+                if Store.storage-left != "" : Text { text: Store.storage-left; color: Theme.text; font-size: 13px; wrap: word-wrap; }
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    Button {
+                        text: Store.storage-measuring ? @tr("Measuring…") : Store.storage-measured ? @tr("Measure again") : @tr("See what takes room");
+                        primary: false;
+                        enabled: !Store.storage-measuring;
+                        accessible-label: @tr("Measure what Bilby's files take up");
+                        clicked => { Store.measure-storage(); }
+                    }
+                    if Store.storage-left-count > 0 : Button {
+                        property <bool> armed;
+                        // Asked twice: these are files in the person's own folder.
+                        text: self.armed ? @tr("Really remove them?") : @tr("Remove those installers");
+                        primary: false;
+                        danger: true;
+                        accessible-label: self.armed ? @tr("Confirm removing the installers") : @tr("Remove the installers of apps that are installed");
+                        clicked => {
+                            if (self.armed) {
+                                Store.remove-leftovers();
+                            }
+                            self.armed = !self.armed;
+                        }
+                    }
+                }
+            }
+            if Store.settings-section == 6 : SettingsCard {
                 title: @tr("Your list of apps");
                 Text {
                     text: @tr("Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.");

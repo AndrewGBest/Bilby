@@ -580,6 +580,10 @@ msgctxt "TvShell"
 msgid "Confirm"
 msgstr "确认"
 
+msgctxt "SettingsBody"
+msgid "Confirm removing the installers"
+msgstr "确认删除这些安装包"
+
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "确认移除 {}"
@@ -1246,6 +1250,18 @@ msgctxt "SettingsBody"
 msgid "Match system"
 msgstr "跟随系统"
 
+msgctxt "SettingsBody"
+msgid "Measure again"
+msgstr "重新测量"
+
+msgctxt "SettingsBody"
+msgid "Measure what Bilby's files take up"
+msgstr "测量 Bilby 的文件占用了多少空间"
+
+msgctxt "SettingsBody"
+msgid "Measuring…"
+msgstr "正在测量…"
+
 msgctxt "TvShell"
 msgid "More choices"
 msgstr "更多选项"
@@ -1333,6 +1349,10 @@ msgstr "任何地方都不显示成人内容，连遮盖的也没有，而且都
 msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "暂时没有适合这台电视的内容。按上键搜索。"
+
+msgctxt "SettingsBody"
+msgid "Nothing of Bilby's takes any room yet."
+msgstr "Bilby 的内容尚未占用任何空间。"
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -1698,6 +1718,10 @@ msgctxt "TvShell"
 msgid "Reading"
 msgstr "阅读"
 
+msgctxt "SettingsBody"
+msgid "Really remove them?"
+msgstr "确定删除它们吗？"
+
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "确定要移除吗？"
@@ -1775,12 +1799,20 @@ msgid "Remove the PIN"
 msgstr "移除 PIN"
 
 msgctxt "SettingsBody"
+msgid "Remove the installers of apps that are installed"
+msgstr "删除已安装应用的安装包"
+
+msgctxt "SettingsBody"
 msgid "Remove the plugin {}"
 msgstr "移除插件 {}"
 
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
 msgstr "移除来源 {}"
+
+msgctxt "SettingsBody"
+msgid "Remove those installers"
+msgstr "删除这些安装包"
 
 msgctxt "LibraryItem"
 msgid "Remove {}"
@@ -1973,6 +2005,10 @@ msgstr "在 {} 上查看"
 msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "前往查看"
+
+msgctxt "SettingsBody"
+msgid "See what takes room"
+msgstr "查看占用情况"
 
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
@@ -2443,6 +2479,10 @@ msgctxt "SettingsBody"
 msgid "The code refreshes by itself."
 msgstr "二维码会自动刷新。"
 
+msgctxt "SettingsBody"
+msgid "The largest apps Bilby placed"
+msgstr "Bilby 放置的最大应用"
+
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
 msgstr "显示在它旁边的名字"
@@ -2803,6 +2843,10 @@ msgctxt "Welcome"
 msgid "Welcome to Bilby"
 msgstr "欢迎使用 Bilby"
 
+msgctxt "SettingsBody"
+msgid "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
+msgstr "这是 Bilby 自己放在此设备上的内容。由系统或 Flatpak 安装的应用由它们各自统计；来源提供大小时，每个此类应用的页面会注明。"
+
 msgctxt "ReviewForm"
 msgid "What do you think of it?"
 msgstr "你觉得它怎么样？"
@@ -2822,6 +2866,10 @@ msgstr "下载内容"
 msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "用户评价"
+
+msgctxt "SettingsBody"
+msgid "What takes room"
+msgstr "占用空间的内容"
 
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"

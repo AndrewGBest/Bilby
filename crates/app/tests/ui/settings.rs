@@ -524,3 +524,28 @@ fn a_list_of_apps_goes_to_another_device_and_becomes_favourites_there() {
     second.store().invoke_bring_in_app_list();
     assert_eq!(second.store().get_toast(), "That file is not a list of apps saved by Bilby.");
 }
+
+#[test]
+fn settings_say_what_takes_room_and_clear_spent_installers_when_asked() {
+    // A package was installed from a file that is still in the downloads folder.
+    let seed = r#"{"settings":{"welcomed":true},"library":[{"id":"github:harbor/harbor","name":"Harbor",
+        "version":"2.1","file":"harbor_2.1_amd64.deb"}]}"#;
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
+    std::fs::create_dir_all(&s.dirs.downloads).unwrap();
+    std::fs::write(s.dirs.downloads.join("harbor_2.1_amd64.deb"), vec![0u8; 2_000_000]).unwrap();
+    std::fs::write(s.dirs.downloads.join("mine.txt"), "kept").unwrap();
+    assert!(!s.store().get_storage_measured());
+    s.store().invoke_measure_storage();
+    let rooms: Vec<String> = s.store().get_storage_rooms().iter().map(|room| room.name.to_string()).collect();
+    assert!(rooms.contains(&"Downloads".to_string()), "{rooms:?}");
+    assert_eq!(
+        s.store().get_storage_left(),
+        "Installers of apps that are already installed are still in the downloads folder: 1, taking 1.9 MB."
+    );
+    // Removed only when asked, and only that file.
+    s.store().invoke_remove_leftovers();
+    assert_eq!(s.store().get_toast(), "Installers removed: 1. Room given back: 1.9 MB.");
+    assert!(!s.dirs.downloads.join("harbor_2.1_amd64.deb").exists());
+    assert_eq!(std::fs::read_to_string(s.dirs.downloads.join("mine.txt")).unwrap(), "kept");
+    assert_eq!((s.store().get_storage_left().as_str(), s.store().get_storage_left_count()), ("", 0));
+}

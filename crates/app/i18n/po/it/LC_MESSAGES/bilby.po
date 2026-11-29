@@ -580,6 +580,10 @@ msgctxt "TvShell"
 msgid "Confirm"
 msgstr "Conferma"
 
+msgctxt "SettingsBody"
+msgid "Confirm removing the installers"
+msgstr "Conferma la rimozione degli installer"
+
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "Conferma la rimozione di {}"
@@ -1248,6 +1252,18 @@ msgctxt "SettingsBody"
 msgid "Match system"
 msgstr "Come il sistema"
 
+msgctxt "SettingsBody"
+msgid "Measure again"
+msgstr "Misura di nuovo"
+
+msgctxt "SettingsBody"
+msgid "Measure what Bilby's files take up"
+msgstr "Misura quanto occupano i file di Bilby"
+
+msgctxt "SettingsBody"
+msgid "Measuring…"
+msgstr "Misurazione…"
+
 msgctxt "TvShell"
 msgid "More choices"
 msgstr "Altre opzioni"
@@ -1335,6 +1351,10 @@ msgstr "I contenuti per adulti non compaiono da nessuna parte, nemmeno oscurati,
 msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "Ancora niente per questa TV. Premi Su per cercare."
+
+msgctxt "SettingsBody"
+msgid "Nothing of Bilby's takes any room yet."
+msgstr "Niente di Bilby occupa ancora spazio."
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -1700,6 +1720,10 @@ msgctxt "TvShell"
 msgid "Reading"
 msgstr "Lettura"
 
+msgctxt "SettingsBody"
+msgid "Really remove them?"
+msgstr "Rimuoverli davvero?"
+
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "Rimuovere davvero?"
@@ -1777,12 +1801,20 @@ msgid "Remove the PIN"
 msgstr "Rimuovi il PIN"
 
 msgctxt "SettingsBody"
+msgid "Remove the installers of apps that are installed"
+msgstr "Rimuovi gli installer delle app già installate"
+
+msgctxt "SettingsBody"
 msgid "Remove the plugin {}"
 msgstr "Rimuovi il plugin {}"
 
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
 msgstr "Rimuovi la sorgente {}"
+
+msgctxt "SettingsBody"
+msgid "Remove those installers"
+msgstr "Rimuovi quegli installer"
 
 msgctxt "LibraryItem"
 msgid "Remove {}"
@@ -1975,6 +2007,10 @@ msgstr "Vedi su {}"
 msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "Vedi la pagina"
+
+msgctxt "SettingsBody"
+msgid "See what takes room"
+msgstr "Vedi cosa occupa spazio"
 
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
@@ -2446,6 +2482,10 @@ msgctxt "SettingsBody"
 msgid "The code refreshes by itself."
 msgstr "Il codice si aggiorna da solo."
 
+msgctxt "SettingsBody"
+msgid "The largest apps Bilby placed"
+msgstr "Le app più grandi collocate da Bilby"
+
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
 msgstr "Il nome da mostrare accanto"
@@ -2806,6 +2846,10 @@ msgctxt "Welcome"
 msgid "Welcome to Bilby"
 msgstr "Ti diamo il benvenuto in Bilby"
 
+msgctxt "SettingsBody"
+msgid "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
+msgstr "Ciò che Bilby stesso ha messo su questo dispositivo. Le app installate dal sistema o da Flatpak le contano loro; la pagina di ciascuna ne indica la dimensione quando la fonte la fornisce."
+
 msgctxt "ReviewForm"
 msgid "What do you think of it?"
 msgstr "Che cosa ne pensi?"
@@ -2825,6 +2869,10 @@ msgstr "Cosa contiene"
 msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "Cosa dicono gli utenti"
+
+msgctxt "SettingsBody"
+msgid "What takes room"
+msgstr "Cosa occupa spazio"
 
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"

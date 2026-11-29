@@ -1796,5 +1796,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "इसी संस्करण पर रखा गया। जब तक आप न कहें, Bilby कोई नया संस्करण न तो सुझाएगा और न इंस्टॉल करेगा।",
  "Kept at this version. Newer ones are not offered or installed.": "इसी संस्करण पर रखा गया है। नए संस्करण न सुझाए जाते हैं, न इंस्टॉल होते हैं।",
  "Kept at {}": "{} पर रखा गया",
- "Updates for it are offered again.": "इसके अपडेट फिर से सुझाए जाएँगे।"
+ "Updates for it are offered again.": "इसके अपडेट फिर से सुझाए जाएँगे।",
+ "Bilby's cache": "Bilby का कैश",
+ "Apps that run as one file": "एक फ़ाइल के रूप में चलने वाले ऐप्स",
+ "Confirm removing the installers": "इंस्टॉलर हटाने की पुष्टि करें",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "पहले से इंस्टॉल ऐप्स के इंस्टॉलर अब भी डाउनलोड फ़ोल्डर में हैं: {}, जो {} जगह ले रहे हैं।",
+ "Installers removed: {}. Room given back: {}.": "हटाए गए इंस्टॉलर: {}। खाली हुई जगह: {}।",
+ "Measure again": "फिर से मापें",
+ "Measure what Bilby's files take up": "मापें कि Bilby की फ़ाइलें कितनी जगह लेती हैं",
+ "Measuring…": "मापा जा रहा है…",
+ "Nothing of Bilby's takes any room yet.": "Bilby की कोई चीज़ अभी जगह नहीं ले रही।",
+ "Really remove them?": "क्या सच में हटाएँ?",
+ "Remove the installers of apps that are installed": "इंस्टॉल हो चुके ऐप्स के इंस्टॉलर हटाएँ",
+ "Remove those installers": "वे इंस्टॉलर हटाएँ",
+ "See what takes room": "देखें क्या जगह लेता है",
+ "The largest apps Bilby placed": "Bilby द्वारा रखे गए सबसे बड़े ऐप्स",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "जो Bilby ने खुद इस डिवाइस पर रखा है। आपके सिस्टम या Flatpak द्वारा इंस्टॉल किए गए ऐप्स का हिसाब वे खुद रखते हैं; जहाँ स्रोत आकार बताता है, वहाँ ऐसे हर ऐप के पेज पर उसका आकार लिखा होता है।",
+ "What takes room": "क्या जगह लेता है"
 }

@@ -580,6 +580,10 @@ msgctxt "TvShell"
 msgid "Confirm"
 msgstr "Подтвердить"
 
+msgctxt "SettingsBody"
+msgid "Confirm removing the installers"
+msgstr "Подтвердить удаление установщиков"
+
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "Подтвердить удаление {}"
@@ -1250,6 +1254,18 @@ msgctxt "SettingsBody"
 msgid "Match system"
 msgstr "Как в системе"
 
+msgctxt "SettingsBody"
+msgid "Measure again"
+msgstr "Измерить снова"
+
+msgctxt "SettingsBody"
+msgid "Measure what Bilby's files take up"
+msgstr "Измерить, сколько места занимают файлы Bilby"
+
+msgctxt "SettingsBody"
+msgid "Measuring…"
+msgstr "Измерение…"
+
 msgctxt "TvShell"
 msgid "More choices"
 msgstr "Другие варианты"
@@ -1337,6 +1353,10 @@ msgstr "Контент для взрослых не показывается н�
 msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "Для этого телевизора пока ничего нет. Нажмите «Вверх», чтобы искать."
+
+msgctxt "SettingsBody"
+msgid "Nothing of Bilby's takes any room yet."
+msgstr "Пока ничто из файлов Bilby не занимает места."
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -1702,6 +1722,10 @@ msgctxt "TvShell"
 msgid "Reading"
 msgstr "Чтение"
 
+msgctxt "SettingsBody"
+msgid "Really remove them?"
+msgstr "Точно удалить их?"
+
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "Точно удалить?"
@@ -1779,12 +1803,20 @@ msgid "Remove the PIN"
 msgstr "Удалить PIN"
 
 msgctxt "SettingsBody"
+msgid "Remove the installers of apps that are installed"
+msgstr "Удалить установщики уже установленных приложений"
+
+msgctxt "SettingsBody"
 msgid "Remove the plugin {}"
 msgstr "Удалить плагин {}"
 
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
 msgstr "Удалить источник {}"
+
+msgctxt "SettingsBody"
+msgid "Remove those installers"
+msgstr "Удалить эти установщики"
 
 msgctxt "LibraryItem"
 msgid "Remove {}"
@@ -1977,6 +2009,10 @@ msgstr "Открыть страницу: {}"
 msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "Открыть страницу"
+
+msgctxt "SettingsBody"
+msgid "See what takes room"
+msgstr "Показать, что занимает место"
 
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
@@ -2449,6 +2485,10 @@ msgctxt "SettingsBody"
 msgid "The code refreshes by itself."
 msgstr "Код обновляется сам."
 
+msgctxt "SettingsBody"
+msgid "The largest apps Bilby placed"
+msgstr "Самые большие приложения, размещённые Bilby"
+
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
 msgstr "Имя, которое будет показано рядом с ним"
@@ -2809,6 +2849,10 @@ msgctxt "Welcome"
 msgid "Welcome to Bilby"
 msgstr "Добро пожаловать в Bilby"
 
+msgctxt "SettingsBody"
+msgid "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
+msgstr "То, что сам Bilby разместил на этом устройстве. Приложения, установленные системой или Flatpak, учитывают они сами; на странице каждого такого приложения указан его размер, если источник его сообщает."
+
 msgctxt "ReviewForm"
 msgid "What do you think of it?"
 msgstr "Что вы об этом думаете?"
@@ -2828,6 +2872,10 @@ msgstr "Что скачалось"
 msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "Что пишут люди"
+
+msgctxt "SettingsBody"
+msgid "What takes room"
+msgstr "Что занимает место"
 
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"

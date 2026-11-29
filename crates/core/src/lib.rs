@@ -58,6 +58,7 @@ pub mod spelling;
 pub mod state;
 pub mod steam_account;
 pub mod steam_qr;
+pub mod storage;
 pub mod torrent;
 #[cfg(feature = "torrents")]
 pub mod torrent_client;

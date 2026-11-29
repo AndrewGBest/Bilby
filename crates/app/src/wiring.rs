@@ -217,6 +217,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         watching_downloads: std::sync::atomic::AtomicBool::new(false),
         program_confirmed: std::sync::atomic::AtomicBool::new(false),
         ended: Mutex::new(std::collections::VecDeque::new()),
+        leftovers: Mutex::new(Vec::new()),
         guard: Mutex::new(None),
         change_accepted: std::sync::atomic::AtomicBool::new(false),
         restart_when_idle: std::sync::atomic::AtomicBool::new(false),
@@ -511,6 +512,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_set_downloads, |app, ui, path| { app.set_downloads(ui, &path) });
     on!(on_clear_activity, |app, ui| { app.clear_activity(ui) });
     on!(on_save_app_list, |app, ui| { app.save_app_list(ui) });
+    on!(on_measure_storage, |app, ui| { app.measure_storage(ui) });
+    on!(on_remove_leftovers, |app, ui| { app.remove_leftovers(ui) });
     on!(on_bring_in_app_list, |app, ui| { app.bring_in_app_list(ui) });
     on!(on_set_ask_where, |app, ui, on| {
         app.update_state(ui, |state| state.settings.ask_where = on);

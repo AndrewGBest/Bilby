@@ -1782,5 +1782,21 @@
  "Kept at this version. Bilby will not offer or install a newer one until you say so.": "このバージョンのままにします。指示があるまで、Bilby は新しいバージョンを提案もインストールもしません。",
  "Kept at this version. Newer ones are not offered or installed.": "このバージョンのままです。新しいバージョンは提案もインストールもされません。",
  "Kept at {}": "{} のまま",
- "Updates for it are offered again.": "アップデートが再び提案されます。"
+ "Updates for it are offered again.": "アップデートが再び提案されます。",
+ "Bilby's cache": "Bilby のキャッシュ",
+ "Apps that run as one file": "1 つのファイルで動くアプリ",
+ "Confirm removing the installers": "インストーラーの削除を確認",
+ "Installers of apps that are already installed are still in the downloads folder: {}, taking {}.": "インストール済みアプリのインストーラーがダウンロードフォルダーに残っています：{} 個、{} を使用。",
+ "Installers removed: {}. Room given back: {}.": "削除したインストーラー：{} 個。空いた容量：{}。",
+ "Measure again": "もう一度測る",
+ "Measure what Bilby's files take up": "Bilby のファイルが使っている容量を測る",
+ "Measuring…": "測定中…",
+ "Nothing of Bilby's takes any room yet.": "Bilby のものはまだ容量を使っていません。",
+ "Really remove them?": "本当に削除しますか？",
+ "Remove the installers of apps that are installed": "インストール済みアプリのインストーラーを削除",
+ "Remove those installers": "それらのインストーラーを削除",
+ "See what takes room": "容量の内訳を見る",
+ "The largest apps Bilby placed": "Bilby が配置した中で大きいアプリ",
+ "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Bilby 自身がこのデバイスに置いたものです。システムや Flatpak がインストールしたアプリはそれぞれが管理しており、入手元がサイズを示す場合は各アプリのページに表示されます。",
+ "What takes room": "容量を使っているもの"
 }
