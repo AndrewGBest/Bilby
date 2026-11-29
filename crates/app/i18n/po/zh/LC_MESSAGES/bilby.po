@@ -40,6 +40,10 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "已连接游戏手柄。Bilby 有适合在沙发上使用的大字布局，可用遥控器或键盘的方向键操作。之后可在“设置”中更改。"
 
+msgctxt "SettingsBody"
+msgid "A plugin's file or address"
+msgstr "插件的文件或地址"
+
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "一项保护"
@@ -107,6 +111,10 @@ msgstr "添加"
 msgctxt "SettingsBody"
 msgid "Add"
 msgstr "添加"
+
+msgctxt "SettingsBody"
+msgid "Add this plugin"
+msgstr "添加此插件"
 
 msgctxt "SettingsBody"
 msgid "Add this source"
@@ -587,6 +595,14 @@ msgstr "发现"
 msgctxt "TvShell"
 msgid "Done"
 msgstr "完成"
+
+msgctxt "AppRow"
+msgid "Download"
+msgstr "下载"
+
+msgctxt "AppTile"
+msgid "Download"
+msgstr "下载"
 
 msgctxt "DetailsBody"
 msgid "Download"
@@ -1259,6 +1275,10 @@ msgid "PIN"
 msgstr "PIN"
 
 msgctxt "SettingsBody"
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
+msgstr "在搜索处粘贴磁力链接或种子文件的地址，该种子就会有自己的页面。Bilby 不列出任何种子，也不知道任何列出种子的网站。"
+
+msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"
 msgstr "粘贴新令牌以替换"
 
@@ -1313,6 +1333,10 @@ msgstr "播放视频：{}"
 msgctxt "TvShell"
 msgid "Play video: {}"
 msgstr "播放视频：{}"
+
+msgctxt "SettingsBody"
+msgid "Plugins need Python, which is not installed on this device."
+msgstr "插件需要 Python，而此设备上未安装。"
 
 msgctxt "DetailsBody"
 msgid "Popularity"
@@ -1497,6 +1521,10 @@ msgstr "取消收藏"
 msgctxt "TvShell"
 msgid "Remove the PIN"
 msgstr "移除 PIN"
+
+msgctxt "SettingsBody"
+msgid "Remove the plugin {}"
+msgstr "移除插件 {}"
 
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
@@ -2134,6 +2162,22 @@ msgstr "评价的标题"
 msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "评价的标题"
+
+msgctxt "SettingsBody"
+msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
+msgstr "要搜索种子，请添加为 qBittorrent 制作的搜索插件：每个插件都是由他人编写、针对某个网站的小程序。搜索时插件会在此设备上运行。只添加你信任的插件。"
+
+msgctxt "AppRow"
+msgid "Torrents"
+msgstr "种子"
+
+msgctxt "AppTile"
+msgid "Torrents"
+msgstr "种子"
+
+msgctxt "SettingsBody"
+msgid "Torrents"
+msgstr "种子"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."

@@ -406,3 +406,69 @@ fn a_torrent_file_is_read_and_shown_with_what_is_in_it() {
     assert!(!s.store().get_details_open());
     assert_eq!(s.store().get_toast(), "Couldn't read that torrent file: That is not a torrent file.");
 }
+
+/// A plugin of the person's own is run by a real Python, and what it finds shows in
+/// a search beside everything else.
+#[cfg(unix)]
+#[test]
+fn a_search_plugin_the_person_added_finds_torrents() {
+    if bilby_core::torrent_search::python().is_none() {
+        return;
+    }
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().set_page(3);
+    s.store().set_settings_section(1);
+    assert_eq!(s.store().get_torrent_plugins().row_count(), 0);
+    // A plugin that needs no network: it answers every search with two torrents,
+    // one by its magnet link and one by the address of its file.
+    let plugin = r#"
+from novaprinter import prettyPrinter
+
+class made_up(object):
+    url = 'https://made-up.example'
+    name = 'Made Up Site'
+    supported_categories = {'all': '0', 'software': '1', 'games': '2'}
+
+    def search(self, what, cat='all'):
+        if cat != 'software':
+            return
+        prettyPrinter({'link': 'magnet:?xt=urn:btih:00000000000000000000000000000000000000bb', 'name': 'Harbor Image 5',
+                       'size': '700 MB', 'seeds': 120, 'leech': 4, 'engine_url': self.url, 'desc_link': self.url + '/1'})
+        prettyPrinter({'link': 'https://made-up.example/harbor.torrent', 'name': 'Harbor Image 4',
+                       'size': -1, 'seeds': 3, 'leech': 0, 'engine_url': self.url})
+"#;
+    let file = s.dirs.cache.join("made_up.py");
+    std::fs::create_dir_all(&s.dirs.cache).unwrap();
+    std::fs::write(&file, plugin).unwrap();
+    s.store().invoke_add_torrent_plugin(file.to_string_lossy().as_ref().into());
+    assert_eq!(s.store().get_toast(), "made_up added. Torrents it finds now show when you search.");
+    let listed: Vec<String> = s.store().get_torrent_plugins().iter().map(|name| name.to_string()).collect();
+    assert_eq!(listed, ["made_up"]);
+    assert!(s.has("Remove the plugin made_up"));
+    // Something that is no plugin is turned away, and says why.
+    std::fs::write(&file, "print('hello')").unwrap();
+    s.store().invoke_add_torrent_plugin(file.to_string_lossy().as_ref().into());
+    assert!(
+        s.store().get_toast().starts_with("Couldn't add that plugin: That is not a search plugin."),
+        "{}",
+        s.store().get_toast()
+    );
+
+    // A search now also asks the plugin.
+    s.store().invoke_search("harbor".into());
+    let results: Vec<AppCard> = s.store().get_results().iter().collect();
+    let found = results.iter().find(|card| card.name == "Harbor Image 5").expect("the plugin's result is listed");
+    assert_eq!(found.id, "torrent:00000000000000000000000000000000000000bb");
+    assert_eq!((found.source.as_str(), found.author.as_str()), ("Torrents", "Made Up Site"));
+    assert!(results.iter().any(|card| card.name == "Harbor Image 4"));
+    // Its page is a torrent's page like any other.
+    s.app.open(&s.ui, &found.id);
+    assert_eq!(s.option_labels(), ["Torrent · any CPU"]);
+    assert_eq!(s.store().get_app().popularity, "120 seeders");
+
+    // Removed, it is asked no more.
+    s.store().invoke_remove_torrent_plugin("made_up".into());
+    assert_eq!(s.store().get_torrent_plugins().row_count(), 0);
+    s.store().invoke_search("harbor".into());
+    assert!(!s.store().get_results().iter().any(|card| card.source == "Torrents"));
+}

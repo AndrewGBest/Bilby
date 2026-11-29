@@ -1,16 +1,40 @@
 //! Torrents the person brought to the store (see `crate::torrent`).
 //!
-//! This source lists nothing by itself and is asked nothing over the network: it
-//! only knows the torrents whose links were pasted or whose files were opened, and
-//! gives each a page. Downloading is a torrent client's work.
+//! This source lists nothing of its own: it knows the torrents whose links were
+//! pasted or whose files were opened, and gives each a page. Where the person has
+//! added search plugins (see `crate::torrent_search`), a search also asks those,
+//! and what they find is shown the same way. Downloading is a torrent client's work.
 
 use super::Source;
 use crate::asset::{AssetInfo, Format, TargetArch, TargetOs};
 use crate::error::{Error, Result};
 use crate::model::{human_size, AppId, AppSummary, Asset, Release, SourceKind};
 use crate::platform::{Os, Platform};
+use crate::torrent::Torrent;
+use std::path::PathBuf;
 
-pub struct Torrents;
+/// A torrent as a card and a page show it.
+fn summary_of(torrent: &Torrent) -> AppSummary {
+    let mut app = AppSummary::new(AppId::new(SourceKind::Torrent, torrent.hash.clone()), torrent.name.clone());
+    app.summary = match (torrent.files.len(), torrent.size) {
+        (0, 0) => "A torrent. Its files are known once a client has fetched its description.".to_string(),
+        (0, size) => format!("A torrent, {} in all.", human_size(size)),
+        (1, size) => format!("A torrent of one file, {}.", human_size(size)),
+        (files, size) => format!("A torrent of {files} files, {} in all.", human_size(size)),
+    };
+    // Found by a search: the site it was found on, and how many people have all of it.
+    app.author = torrent.site.clone();
+    app.popularity = torrent.seeds;
+    app.homepage = torrent.page.clone();
+    app
+}
+
+#[derive(Default)]
+pub struct Torrents {
+    /// The folder of search plugins the person added, and a folder for the files
+    /// that stand in for qBittorrent's. `None`: nothing is searched.
+    pub plugins: Option<(PathBuf, PathBuf)>,
+}
 
 impl Source for Torrents {
     fn kind(&self) -> SourceKind {
@@ -22,9 +46,39 @@ impl Source for Torrents {
         matches!(platform.os, Os::Linux | Os::Windows | Os::MacOs)
     }
 
-    /// Nothing to search: the store knows of no place that lists torrents.
-    fn search(&self, _query: &str, _limit: usize) -> Result<Vec<AppSummary>> {
-        Ok(Vec::new())
+    /// The store knows of no place that lists torrents: only the person's own
+    /// plugins are asked, each at the same time as the others.
+    fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>> {
+        let Some((folder, helpers)) = &self.plugins else { return Ok(Vec::new()) };
+        if query.trim().chars().count() < 3 {
+            return Ok(Vec::new());
+        }
+        let found: Vec<Torrent> = std::thread::scope(|scope| {
+            let asked: Vec<_> = crate::torrent_search::plugins(folder)
+                .into_iter()
+                .map(|plugin| {
+                    scope.spawn(move || {
+                        let (site, found) =
+                            crate::torrent_search::search(folder, helpers, &plugin, query).unwrap_or_default();
+                        found.iter().filter_map(|one| crate::torrent_search::torrent_of(one, &site)).collect::<Vec<_>>()
+                    })
+                })
+                .collect();
+            asked.into_iter().flat_map(|plugin| plugin.join().unwrap_or_default()).collect()
+        });
+        // The ones most people have come first; each is kept, so that it has a page.
+        let mut found = found;
+        found.sort_by_key(|torrent| std::cmp::Reverse(torrent.seeds.unwrap_or(0)));
+        found.dedup_by(|a, b| a.hash == b.hash);
+        found.truncate(limit.max(1));
+        Ok(found
+            .into_iter()
+            .map(|torrent| {
+                let app = summary_of(&torrent);
+                crate::torrent::remember(torrent);
+                app
+            })
+            .collect())
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

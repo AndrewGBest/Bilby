@@ -115,6 +115,7 @@ pub(crate) fn make_catalog(platform: &Platform, demo: bool, settings: &Settings,
             .map(|own| bilby_core::source::own::Added { name: own.name.clone(), url: own.url.clone() })
             .collect(),
     );
+    catalog.use_torrent_plugins(crate::torrents::plugins_folder(dirs), dirs.cache.join("qbt"));
     // (The made-up demo catalog has it off already: the list names real apps.)
     catalog.essentials = catalog.essentials && !settings.hide_essentials;
     catalog.prefer = bilby_core::compat::Prefer::named(&settings.prefer_kind);
@@ -268,6 +269,7 @@ impl App {
                 .map(|kind| crate::safety::of_source(kind, kind.prefix(), &self.platform.read().unwrap().os_name))
                 .collect::<Vec<_>>(),
         )));
+        self.show_torrent_plugins(ui);
         ui.global::<Theme>().set_reduce_motion(settings.reduce_motion);
         store.set_can_register(self.self_program.is_some());
         store.set_in_menu(self.self_program.is_some() && install::self_entry_path(&self.dirs).is_file());

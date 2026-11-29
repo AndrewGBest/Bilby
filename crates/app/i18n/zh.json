@@ -1526,5 +1526,16 @@
  ],
  "{n} to know": [
   "{n} 项须知"
- ]
+ ],
+ "A plugin's file or address": "插件的文件或地址",
+ "A torrent, {} in all.": "一个种子，共 {}。",
+ "Add this plugin": "添加此插件",
+ "Couldn't add that plugin: {}": "无法添加该插件：{}",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "在搜索处粘贴磁力链接或种子文件的地址，该种子就会有自己的页面。Bilby 不列出任何种子，也不知道任何列出种子的网站。",
+ "Plugins need Python, which is not installed on this device.": "插件需要 Python，而此设备上未安装。",
+ "Remove the plugin {}": "移除插件 {}",
+ "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "要搜索种子，请添加为 qBittorrent 制作的搜索插件：每个插件都是由他人编写、针对某个网站的小程序。搜索时插件会在此设备上运行。只添加你信任的插件。",
+ "Torrents": "种子",
+ "{} added. Torrents it finds now show when you search.": "已添加 {}。它找到的种子现在会出现在搜索中。",
+ "{} seeders": "{} 个做种者"
 }

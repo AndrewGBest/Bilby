@@ -278,6 +278,12 @@ export global Store {
     in property <[SourceSafety]> other-sources;
     // The same for every source in Settings, in the order of `sources`.
     in property <[SourceSafety]> sources-safety;
+    // The search plugins for torrents the person added, by name; and whether this
+    // device can run them (it has Python).
+    in property <[string]> torrent-plugins;
+    in property <bool> torrent-search-ready: true;
+    callback add-torrent-plugin(string);
+    callback remove-torrent-plugin(string);
     in property <[VersionChoice]> app-family;
     in property <string> app-family-name;
     // An app that is needed first (Steam, for a Steam game), which this store can

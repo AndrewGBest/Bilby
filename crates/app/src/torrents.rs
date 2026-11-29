@@ -2,15 +2,23 @@
 //! file given by its place on the computer or its address. Each gets a page; a
 //! torrent client does the downloading.
 
-use crate::{App, AppWindow};
+use crate::{App, AppWindow, Store};
+use bilby_core::install::Dirs;
 use bilby_core::model::{AppId, SourceKind};
 use bilby_core::torrent;
+use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::Path;
+use std::path::PathBuf;
 use std::sync::Arc;
 
 /// The most a `.torrent` file is read up to. They are small; one that is not is
 /// something else with that ending.
 const LARGEST: u64 = 8 * 1024 * 1024;
+
+/// Where the search plugins the person added are kept.
+pub(crate) fn plugins_folder(dirs: &Dirs) -> PathBuf {
+    dirs.config.join("torrent-plugins")
+}
 
 /// Does this look like a `.torrent` file's place or address, not search words?
 pub(crate) fn names_a_file(input: &str) -> bool {
@@ -66,5 +74,69 @@ impl App {
         if self.state().torrents != known {
             self.update_state(ui, |state| state.torrents = known);
         }
+    }
+
+    /// A torrent a search found by the address of its file is not known until that
+    /// file is read: do that, and show the torrent it really is. True when this was
+    /// such a one, and its page is on the way.
+    pub(crate) fn reads_torrent_first(self: &Arc<Self>, ui: &AppWindow, id: &str) -> bool {
+        let unread = id
+            .strip_prefix("torrent:")
+            .and_then(torrent::remembered)
+            .map(|found| found.file)
+            .filter(|file| !file.is_empty());
+        match unread {
+            Some(file) => {
+                self.open_torrent_file(ui, &file);
+                true
+            }
+            None => false,
+        }
+    }
+
+    /// Show in Settings which search plugins there are, and whether they can run.
+    pub(crate) fn show_torrent_plugins(&self, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let names: Vec<SharedString> = bilby_core::torrent_search::plugins(&plugins_folder(&self.dirs))
+            .into_iter()
+            .map(SharedString::from)
+            .collect();
+        store.set_torrent_plugins(ModelRc::new(VecModel::from(names)));
+        store.set_torrent_search_ready(bilby_core::torrent_search::python().is_some());
+    }
+
+    /// Keep a search plugin the person chose: a file on the computer, or the address
+    /// of one. It is fetched and looked at away from the interface.
+    pub fn add_torrent_plugin(self: &Arc<Self>, ui: &AppWindow, from: &str) {
+        let _ = ui;
+        let from = from.trim().to_string();
+        if from.is_empty() {
+            return;
+        }
+        self.job(
+            move |app| -> Result<String, String> {
+                let text = if from.starts_with("https://") || from.starts_with("http://") {
+                    app.catalog().http().get(&from).map_err(|e| e.to_string())?
+                } else {
+                    let file = Path::new(from.strip_prefix("file://").unwrap_or(&from));
+                    std::fs::read_to_string(file).map_err(|e| e.to_string())?
+                };
+                bilby_core::torrent_search::add(&plugins_folder(&app.dirs), &from, &text).map_err(|e| e.to_string())
+            },
+            |app, ui, added| {
+                match added {
+                    Ok(name) => {
+                        app.toast(ui, &format!("{name} added. Torrents it finds now show when you search."), false)
+                    }
+                    Err(e) => app.toast(ui, &format!("Couldn't add that plugin: {e}"), true),
+                }
+                app.show_torrent_plugins(ui);
+            },
+        );
+    }
+
+    pub fn remove_torrent_plugin(&self, ui: &AppWindow, name: &str) {
+        bilby_core::torrent_search::remove(&plugins_folder(&self.dirs), name);
+        self.show_torrent_plugins(ui);
     }
 }

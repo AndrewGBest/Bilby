@@ -128,6 +128,7 @@ impl App {
             (Some(n), SourceKind::Flathub | SourceKind::Homebrew) => format!("{} installs a month", human_count(n)),
             (Some(n), SourceKind::Aur) => format!("{} votes", human_count(n)),
             (Some(n), SourceKind::Steam) => format!("{} recommendations", human_count(n)),
+            (Some(n), SourceKind::Torrent) => format!("{} seeders", human_count(n)),
             _ => String::new(),
         };
         let downloads = match app.downloads {

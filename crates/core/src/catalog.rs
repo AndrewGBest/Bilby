@@ -126,7 +126,7 @@ impl Catalog {
             Arc::new(Aur::new(http.clone())),
             Arc::new(crate::source::web::Websites::new(&platform)),
             // Torrents the person brings: a pasted magnet link, an opened file.
-            Arc::new(crate::source::torrent::Torrents),
+            Arc::new(crate::source::torrent::Torrents::default()),
         ];
         Catalog {
             platform,
@@ -365,6 +365,13 @@ impl Catalog {
 
     /// Lists the sources themselves keep, such as what is popular on Flathub. Unlike
     /// [`Catalog::featured`] this uses the network, so call it off the UI thread.
+    /// Search for torrents with the plugins in `folder`, which the person added.
+    /// `helpers` is a folder of the store's own to keep what runs them in.
+    pub fn use_torrent_plugins(&mut self, folder: std::path::PathBuf, helpers: std::path::PathBuf) {
+        self.sources.retain(|source| source.kind() != SourceKind::Torrent);
+        self.sources.push(Arc::new(crate::source::torrent::Torrents { plugins: Some((folder, helpers)) }));
+    }
+
     /// Add the sources the person set up themselves (see `source::own`).
     pub fn use_own_sources(&mut self, added: Vec<crate::source::own::Added>) {
         self.sources.retain(|source| source.kind() != SourceKind::Own);

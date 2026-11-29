@@ -66,17 +66,18 @@ One app is one result, however many sources have it. The
 ## Know what you are installing
 
 Sources are not equally careful, and a store that mixes them should say so. Every
-app's page has a short card about the source it comes from, in plain sentences and
-always in the same order: who reviews what is published there, who builds it, how the
-download is checked, what the app can reach once installed, and who keeps it up to
-date. A tick is a protection, a dash is worth knowing, a triangle is a risk.
+app's page has a card of security details about the source it comes from, in plain
+sentences and always in the same order: its review process, how the app is built, how
+the download is checked, what the app can reach once installed, and who keeps it up
+to date. A tick is a protection, a dash is worth knowing, a triangle is a risk, and
+the card's heading counts each.
 
-![The cards for Flathub, GitHub and a torrent](docs/screenshots/desktop-safety.png)
+![The security details of a Flathub app, with what it asks to reach, and of an app from GitHub](docs/screenshots/desktop-safety.png)
 
 - **It follows the file, not only the source.** A system package from GitHub says it
   installs with administrator rights; an AppImage says it is not sandboxed; a Flathub
-  app lists what it asks to reach (all your files, the network, every device); a snap
-  says whether it is confined.
+  app lists its permissions under Access (Files, Network, Devices); a snap says
+  whether it is confined.
 - **Sources can be compared.** Where the same app comes from several, their cards
   open side by side, with a button to switch.
 - **Settings has the same cards** for every source, next to the switch that turns
@@ -161,8 +162,12 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 - A torrent you bring (a pasted magnet link, or a `.torrent` file by its place or
   address) gets a page like any app's, and **Download** hands it to the torrent
   client on your computer. Bilby lists no torrents and knows of no place that does;
-  nothing in one is opened or run by it. [A first step: searching, and a client of
-  Bilby's own, are being built.]
+  nothing in one is opened or run by it.
+- To search for torrents, add search plugins made for qBittorrent in Settings: each
+  is a small program for one site, written by somebody else and chosen by you. What
+  they find shows in a search beside everything else. They need Python, and on Linux
+  they are run shut in, with the network and none of your files. [A client of Bilby's
+  own, so that no other is needed, is being built.]
 - Downloads are checked against the checksum the source publishes, when there is one.
 - Bilby checks what an app needs before you download it. An AppImage on a Linux system
   without FUSE 2 says so on its page, and Bilby deals with it: it installs the missing
@@ -241,7 +246,7 @@ Each source only appears on devices it applies to. A Windows user never sees the
 | **Google Play** | Android | An app's own page: rating, installs and price, for a pasted link and for about 75 well-known apps found by name. Google forbids programs from using its search, so Bilby does not search Google Play. Bilby hands over to Google Play |
 | **Codeberg** | Windows, macOS, Linux | Projects by link and from the home page. Codeberg is turning away searches at the moment |
 | **Makers' websites** | Everywhere | Apps that are on no store, fetched from where their maker publishes them by following a shared recipe ([how recipes work, and how to write one](docs/RECIPES.md)) |
-| **Torrents** | Windows, macOS, Linux | Only the ones you bring: a magnet link or a `.torrent` file. Handed to your torrent client |
+| **Torrents** | Windows, macOS, Linux | The ones you bring (a magnet link or a `.torrent` file) and what search plugins you add find. Handed to your torrent client |
 | **Your own sources** | Everywhere | A list of apps on your own server or storage, added by its address ([how to publish one](docs/OWN-SOURCES.md)) |
 | **Web apps** | Everywhere | Websites added like apps: about ninety well-known ones recommended, a thousand more found by name, and any address you type. They open in your own browser, or in Longboard on a Linux TV |
 
@@ -275,7 +280,7 @@ is written and tested but not yet tried on a real machine. Plainly:
 | **Linux** | Works. Tried on Debian 13 and on Arch: real searches on GitHub, GitLab, Flathub, apt and Steam, and real installs. Search and package details also run for real on Fedora and openSUSE |
 | **Arch** | Installed for real through the app from every source it has there: the repositories, the AUR (plain builds, ones that need other packages, a long build, updates, "Update all"), Flathub, the Snap Store, GitHub (AppImage, archive, Flatpak bundle, pacman package), GitLab, Codeberg, a recipe, a list of one's own and a web app. The password prompt was answered by a stand-in, so the prompt itself has not been exercised |
 | **Installing distribution packages** | Run for real on Arch; the install commands were run for real on Fedora and openSUSE. Through the system's own password prompt it has not been tried on a real desktop |
-| **Torrents** | Pages for a real magnet link and a real `.torrent` file work. Handing over to a torrent client has not been tried on a machine that has one |
+| **Torrents** | Pages for a real magnet link and a real `.torrent` file work. Search plugins were run for real with a plugin written for the test, not yet with ones other people publish. Handing over to a torrent client has not been tried on a machine that has one |
 | **Steam, Mac App Store, Microsoft Store** | Searching Steam and the Microsoft Store works for real. Handing over to the Steam, App Store or Microsoft Store app has not been tried on a machine that has them. The Microsoft Store is read through the service its own app uses, which Microsoft does not document for others and may change |
 | **Signing in to Steam** | Nobody has completed a sign-in yet, by QR code or browser. On a TV, the browser way also waits on a Longboard release |
 | **Windows, macOS** | Downloads are published and the tests pass on both. Nobody has checked the window by eye yet, so expect rough edges |

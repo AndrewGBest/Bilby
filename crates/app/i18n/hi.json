@@ -1540,5 +1540,16 @@
  "{n} to know": [
   "{n} जानने योग्य",
   "{n} जानने योग्य"
- ]
+ ],
+ "A plugin's file or address": "प्लगइन की फ़ाइल या पता",
+ "A torrent, {} in all.": "एक टॉरेंट, कुल {}।",
+ "Add this plugin": "यह प्लगइन जोड़ें",
+ "Couldn't add that plugin: {}": "वह प्लगइन जोड़ा नहीं जा सका: {}",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "जहाँ आप खोजते हैं वहाँ मैग्नेट लिंक या टॉरेंट फ़ाइल का पता चिपकाएँ, और उस टॉरेंट का अपना पेज बन जाता है। Bilby कोई टॉरेंट सूचीबद्ध नहीं करता और ऐसी किसी साइट को नहीं जानता जो करती हो।",
+ "Plugins need Python, which is not installed on this device.": "प्लगइन को Python चाहिए, जो इस डिवाइस पर इंस्टॉल नहीं है।",
+ "Remove the plugin {}": "प्लगइन {} हटाएँ",
+ "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "टॉरेंट खोजने के लिए qBittorrent के लिए बने खोज प्लगइन जोड़ें: हर एक किसी और का लिखा, एक साइट के लिए छोटा प्रोग्राम है। खोजते समय प्लगइन इसी डिवाइस पर चलता है। केवल वही जोड़ें जिन पर आपको भरोसा हो।",
+ "Torrents": "टॉरेंट",
+ "{} added. Torrents it finds now show when you search.": "{} जोड़ा गया। इसे मिलने वाले टॉरेंट अब खोज में दिखते हैं।",
+ "{} seeders": "{} सीडर"
 }

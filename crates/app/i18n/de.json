@@ -1540,5 +1540,16 @@
  "{n} to know": [
   "{n} Hinweis",
   "{n} Hinweise"
- ]
+ ],
+ "A plugin's file or address": "Datei oder Adresse eines Plugins",
+ "A torrent, {} in all.": "Ein Torrent, insgesamt {}.",
+ "Add this plugin": "Dieses Plugin hinzufügen",
+ "Couldn't add that plugin: {}": "Dieses Plugin konnte nicht hinzugefügt werden: {}",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "Füge dort, wo du suchst, einen Magnet-Link oder die Adresse einer Torrent-Datei ein, und der Torrent bekommt eine eigene Seite. Bilby listet keine Torrents und kennt keine Seite, die das tut.",
+ "Plugins need Python, which is not installed on this device.": "Plugins brauchen Python, das auf diesem Gerät nicht installiert ist.",
+ "Remove the plugin {}": "Plugin {} entfernen",
+ "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Um nach Torrents zu suchen, füge Such-Plugins hinzu, die für qBittorrent gemacht sind: Jedes ist ein kleines Programm für eine Seite, geschrieben von jemand anderem. Ein Plugin läuft auf diesem Gerät, wenn du suchst. Füge nur solche hinzu, denen du vertraust.",
+ "Torrents": "Torrents",
+ "{} added. Torrents it finds now show when you search.": "{} hinzugefügt. Torrents, die es findet, erscheinen jetzt in der Suche.",
+ "{} seeders": "{} Seeder"
 }

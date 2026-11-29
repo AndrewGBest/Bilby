@@ -40,6 +40,10 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "Une manette de jeu est connectée. Bilby propose une interface à gros caractères pour le canapé, pilotée avec les flèches d’une télécommande ou d’un clavier. Vous pourrez changer cela plus tard dans les Réglages."
 
+msgctxt "SettingsBody"
+msgid "A plugin's file or address"
+msgstr "Fichier ou adresse d'un plugin"
+
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "Une protection"
@@ -107,6 +111,10 @@ msgstr "Ajouter"
 msgctxt "SettingsBody"
 msgid "Add"
 msgstr "Ajouter"
+
+msgctxt "SettingsBody"
+msgid "Add this plugin"
+msgstr "Ajouter ce plugin"
 
 msgctxt "SettingsBody"
 msgid "Add this source"
@@ -587,6 +595,14 @@ msgstr "Découvrir"
 msgctxt "TvShell"
 msgid "Done"
 msgstr "Terminé"
+
+msgctxt "AppRow"
+msgid "Download"
+msgstr "Télécharger"
+
+msgctxt "AppTile"
+msgid "Download"
+msgstr "Télécharger"
 
 msgctxt "DetailsBody"
 msgid "Download"
@@ -1261,6 +1277,10 @@ msgid "PIN"
 msgstr "PIN"
 
 msgctxt "SettingsBody"
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
+msgstr "Collez un lien magnet, ou l'adresse d'un fichier torrent, là où vous cherchez, et le torrent obtient sa propre page. Bilby ne répertorie aucun torrent et ne connaît aucun site qui le fasse."
+
+msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"
 msgstr "Collez un nouveau jeton pour le remplacer"
 
@@ -1315,6 +1335,10 @@ msgstr "Lire la vidéo : {}"
 msgctxt "TvShell"
 msgid "Play video: {}"
 msgstr "Lire la vidéo : {}"
+
+msgctxt "SettingsBody"
+msgid "Plugins need Python, which is not installed on this device."
+msgstr "Les plugins ont besoin de Python, qui n'est pas installé sur cet appareil."
 
 msgctxt "DetailsBody"
 msgid "Popularity"
@@ -1499,6 +1523,10 @@ msgstr "Retirer des favoris"
 msgctxt "TvShell"
 msgid "Remove the PIN"
 msgstr "Supprimer le PIN"
+
+msgctxt "SettingsBody"
+msgid "Remove the plugin {}"
+msgstr "Supprimer le plugin {}"
 
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
@@ -2137,6 +2165,22 @@ msgstr "Titre de votre avis"
 msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "Titre de votre avis"
+
+msgctxt "SettingsBody"
+msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
+msgstr "Pour chercher des torrents, ajoutez des plugins de recherche conçus pour qBittorrent : chacun est un petit programme pour un site, écrit par quelqu'un d'autre. Un plugin s'exécute sur cet appareil lorsque vous cherchez. N'ajoutez que ceux en qui vous avez confiance."
+
+msgctxt "AppRow"
+msgid "Torrents"
+msgstr "Torrents"
+
+msgctxt "AppTile"
+msgid "Torrents"
+msgstr "Torrents"
+
+msgctxt "SettingsBody"
+msgid "Torrents"
+msgstr "Torrents"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."

@@ -11,7 +11,12 @@ any release may change how something works.
   in it (where its file says) and what a torrent is and is not checked for.
   "Download" hands it to the torrent client on your computer. Bilby lists no
   torrents and knows of no place that does; nothing in one is opened or run by it.
-  [The first step of several: searching, and a client of Bilby's own, come next.]
+- **Torrents can be searched with plugins you add.** Settings, under Stores, takes
+  search plugins made for qBittorrent, by file or address: each is a small program
+  for one site, written by somebody else. What they find shows in a search beside
+  everything else, with its size and how many people have it. They need Python; on
+  Linux they are run shut in, with the network and none of your files. Bilby
+  carries no plugins. [A client of Bilby's own comes next.]
 - A long link in the search box no longer pushes the page wider than the window.
 - **The security details card is redrawn.** It is headed "Flathub security details"
   with a count of its protections, risks and things to know; each line has a short

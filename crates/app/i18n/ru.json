@@ -1554,5 +1554,16 @@
   "{n} к сведению",
   "{n} к сведению",
   "{n} к сведению"
- ]
+ ],
+ "A plugin's file or address": "Файл или адрес плагина",
+ "A torrent, {} in all.": "Торрент, всего {}.",
+ "Add this plugin": "Добавить этот плагин",
+ "Couldn't add that plugin: {}": "Не удалось добавить этот плагин: {}",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "Вставьте магнет-ссылку или адрес торрент-файла в строку поиска, и у торрента появится своя страница. Bilby не ведёт списков торрентов и не знает сайтов, которые их ведут.",
+ "Plugins need Python, which is not installed on this device.": "Плагинам нужен Python, который не установлен на этом устройстве.",
+ "Remove the plugin {}": "Удалить плагин {}",
+ "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Чтобы искать торренты, добавьте поисковые плагины, созданные для qBittorrent: каждый — небольшая программа для одного сайта, написанная кем-то другим. Плагин запускается на этом устройстве, когда вы ищете. Добавляйте только те, которым доверяете.",
+ "Torrents": "Торренты",
+ "{} added. Torrents it finds now show when you search.": "{} добавлен. Найденные им торренты теперь показываются в поиске.",
+ "{} seeders": "{} сидов"
 }

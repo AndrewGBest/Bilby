@@ -387,6 +387,71 @@ export component SettingsBody inherits Rectangle {
             }
 
             if Store.settings-section == 1 : SettingsCard {
+                title: @tr("Torrents");
+                Text {
+                    text: @tr("Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.");
+                    color: Theme.text-dim;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: @tr("To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.");
+                    color: Theme.text-dim;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+                if !Store.torrent-search-ready : Text {
+                    text: @tr("Plugins need Python, which is not installed on this device.");
+                    color: Theme.warn;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+                for plugin in Store.torrent-plugins : HorizontalLayout {
+                    spacing: 12px;
+                    Text { horizontal-stretch: 1; text: plugin; color: Theme.text; font-size: 14px; vertical-alignment: center; overflow: elide; }
+                    VerticalLayout {
+                        alignment: center;
+                        Button { text: @tr("Remove"); primary: false; accessible-label: @tr("Remove the plugin {}", plugin); clicked => { Store.remove-torrent-plugin(plugin); } }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        height: 36px;
+                        border-radius: 8px;
+                        background: Theme.bg;
+                        border-width: 1px;
+                        border-color: plugin-input.has-focus ? Theme.focus : Theme.stroke;
+                        clip: true;
+                        plugin-input := TextInput {
+                            x: 10px;
+                            width: parent.width - 20px;
+                            height: 100%;
+                            color: Theme.text;
+                            font-size: 13px;
+                            single-line: true;
+                            vertical-alignment: center;
+                            accessible-label: @tr("A plugin's file or address");
+                            accepted => {
+                                Store.add-torrent-plugin(self.text);
+                                self.text = "";
+                            }
+                        }
+                        if plugin-input.text == "" : Text { x: 10px; text: "https://…/plugin.py"; color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                    }
+                    Button {
+                        text: @tr("Add");
+                        accessible-label: @tr("Add this plugin");
+                        clicked => {
+                            Store.add-torrent-plugin(plugin-input.text);
+                            plugin-input.text = "";
+                        }
+                    }
+                }
+            }
+
+            if Store.settings-section == 1 : SettingsCard {
                 title: @tr("Recommendations");
                 HorizontalLayout {
                     spacing: 12px;

@@ -1526,5 +1526,16 @@
  ],
  "{n} to know": [
   "注意点 {n} 件"
- ]
+ ],
+ "A plugin's file or address": "プラグインのファイルまたはアドレス",
+ "A torrent, {} in all.": "トレント、合計 {}。",
+ "Add this plugin": "このプラグインを追加",
+ "Couldn't add that plugin: {}": "そのプラグインを追加できませんでした: {}",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does.": "検索欄にマグネットリンクかトレントファイルのアドレスを貼り付けると、そのトレントの専用ページが表示されます。Bilby はトレントを一覧にせず、一覧にしているサイトも知りません。",
+ "Plugins need Python, which is not installed on this device.": "プラグインには Python が必要ですが、このデバイスにはインストールされていません。",
+ "Remove the plugin {}": "プラグイン {} を削除",
+ "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "トレントを検索するには、qBittorrent 用の検索プラグインを追加してください。各プラグインは、ほかの人が書いた、1 つのサイト向けの小さなプログラムです。検索するとプラグインがこのデバイスで実行されます。信頼できるものだけを追加してください。",
+ "Torrents": "トレント",
+ "{} added. Torrents it finds now show when you search.": "{} を追加しました。見つかったトレントが検索に表示されるようになります。",
+ "{} seeders": "シーダー {} 人"
 }

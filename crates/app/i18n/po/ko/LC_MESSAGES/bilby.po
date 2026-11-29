@@ -40,6 +40,10 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "게임 컨트롤러가 연결되어 있습니다. Bilby에는 소파에서 보기 좋게 글자가 큰 레이아웃이 있으며, 리모컨이나 키보드의 방향키로 조작합니다. 나중에 설정에서 바꿀 수 있습니다."
 
+msgctxt "SettingsBody"
+msgid "A plugin's file or address"
+msgstr "플러그인 파일 또는 주소"
+
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "보호"
@@ -107,6 +111,10 @@ msgstr "추가"
 msgctxt "SettingsBody"
 msgid "Add"
 msgstr "추가"
+
+msgctxt "SettingsBody"
+msgid "Add this plugin"
+msgstr "이 플러그인 추가"
 
 msgctxt "SettingsBody"
 msgid "Add this source"
@@ -587,6 +595,14 @@ msgstr "둘러보기"
 msgctxt "TvShell"
 msgid "Done"
 msgstr "완료"
+
+msgctxt "AppRow"
+msgid "Download"
+msgstr "다운로드"
+
+msgctxt "AppTile"
+msgid "Download"
+msgstr "다운로드"
 
 msgctxt "DetailsBody"
 msgid "Download"
@@ -1259,6 +1275,10 @@ msgid "PIN"
 msgstr "PIN"
 
 msgctxt "SettingsBody"
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
+msgstr "검색하는 곳에 마그넷 링크나 토렌트 파일의 주소를 붙여 넣으면 그 토렌트의 페이지가 생깁니다. Bilby는 토렌트를 나열하지 않으며, 나열하는 사이트도 알지 못합니다."
+
+msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"
 msgstr "바꾸려면 새 토큰을 붙여 넣으세요"
 
@@ -1313,6 +1333,10 @@ msgstr "동영상 재생: {}"
 msgctxt "TvShell"
 msgid "Play video: {}"
 msgstr "동영상 재생: {}"
+
+msgctxt "SettingsBody"
+msgid "Plugins need Python, which is not installed on this device."
+msgstr "플러그인에는 Python이 필요한데, 이 기기에 설치되어 있지 않습니다."
 
 msgctxt "DetailsBody"
 msgid "Popularity"
@@ -1497,6 +1521,10 @@ msgstr "즐겨찾기에서 제거"
 msgctxt "TvShell"
 msgid "Remove the PIN"
 msgstr "PIN 제거"
+
+msgctxt "SettingsBody"
+msgid "Remove the plugin {}"
+msgstr "플러그인 {} 제거"
 
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
@@ -2134,6 +2162,22 @@ msgstr "리뷰 제목"
 msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "리뷰 제목"
+
+msgctxt "SettingsBody"
+msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
+msgstr "토렌트를 검색하려면 qBittorrent용으로 만든 검색 플러그인을 추가하세요. 각 플러그인은 다른 사람이 작성한, 사이트 하나를 위한 작은 프로그램입니다. 검색할 때 플러그인이 이 기기에서 실행됩니다. 신뢰하는 것만 추가하세요."
+
+msgctxt "AppRow"
+msgid "Torrents"
+msgstr "토렌트"
+
+msgctxt "AppTile"
+msgid "Torrents"
+msgstr "토렌트"
+
+msgctxt "SettingsBody"
+msgid "Torrents"
+msgstr "토렌트"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."

@@ -183,6 +183,8 @@ fn liked(app: &AppSummary) -> f32 {
         // Installs in the last month.
         SourceKind::Flathub => 100_000.0,
         SourceKind::Aur => 1_500.0,
+        // People who have the whole of a torrent.
+        SourceKind::Torrent => 2_000.0,
         // Distribution repositories publish no such number.
         SourceKind::Pacman
         | SourceKind::Apt
@@ -192,7 +194,6 @@ fn liked(app: &AppSummary) -> f32 {
         | SourceKind::Winget
         | SourceKind::Snap
         | SourceKind::FDroid
-        | SourceKind::Torrent
         | SourceKind::Own
         | SourceKind::Recipe => return UNKNOWN_POPULARITY,
     };
