@@ -348,6 +348,14 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}। सब कुछ इसी डिवाइस पर चलता है: न कोई खाता है, न हमारा कोई सर्वर। स्टोर सीधे उन जगहों से बात करता है जहाँ से ऐप आते हैं, और आपकी लाइब्रेरी और सेटिंग्स इसी डिवाइस पर एक फ़ाइल में रखता है।"
 
+msgctxt "SettingsBody"
+msgid "Bring in a list"
+msgstr "सूची लाएँ"
+
+msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "फ़ाइल से ऐप्स की सूची लाएँ"
+
 msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "ऐप देखें"
@@ -1841,6 +1849,14 @@ msgid "Save"
 msgstr "सेव करें"
 
 msgctxt "SettingsBody"
+msgid "Save my list"
+msgstr "मेरी सूची सहेजें"
+
+msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "मेरी ऐप्स की सूची फ़ाइल में सहेजें"
+
+msgctxt "SettingsBody"
 msgid "Save token"
 msgstr "टोकन सेव करें"
 
@@ -2402,6 +2418,10 @@ msgctxt "SettingsBody"
 msgid "TV"
 msgstr "TV"
 
+msgctxt "SettingsBody"
+msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
+msgstr "अपने ऐप्स और पसंदीदा किसी दूसरे डिवाइस पर ले जाएँ, चाहे उस पर कोई भी सिस्टम हो। सूची डाउनलोड फ़ोल्डर में bilby-apps.json नाम से सहेजी जाती है। दूसरे डिवाइस पर उस फ़ाइल को उसके डाउनलोड फ़ोल्डर में रखें और उसे लाएँ: जो ऐप्स उस डिवाइस के लिए मौजूद हैं वे वहाँ पसंदीदा बन जाते हैं, इंस्टॉल होने से बस एक दबाव दूर। आपकी सेटिंग्स और खाते फ़ाइल में नहीं होते।"
+
 msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "{} को सूची से हटाएँ"
@@ -2889,6 +2909,10 @@ msgstr "आपके Windows ऐप"
 msgctxt "LibraryBody"
 msgid "Your library is empty"
 msgstr "आपकी लाइब्रेरी खाली है"
+
+msgctxt "SettingsBody"
+msgid "Your list of apps"
+msgstr "आपकी ऐप्स की सूची"
 
 msgctxt "SettingsBody"
 msgid "Your own sources"

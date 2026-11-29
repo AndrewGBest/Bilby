@@ -1774,5 +1774,17 @@
  "Clear finished": "Effacer ce qui est terminé",
  "Clear what has finished": "Effacer ce qui est terminé",
  "Stop {}": "Arrêter {}",
- "Waiting its turn": "En attente de son tour"
+ "Waiting its turn": "En attente de son tour",
+ "Bring in a list": "Importer une liste",
+ "Bring in a list of apps from a file": "Importer une liste d’applications depuis un fichier",
+ "Everything on that list is already here.": "Tout ce qui figure sur cette liste est déjà ici.",
+ "Save my list": "Enregistrer ma liste",
+ "Save my list of apps to a file": "Enregistrer ma liste d’applications dans un fichier",
+ "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.": "Emportez vos applications et vos favoris sur un autre appareil, quel que soit son système. La liste est enregistrée sous le nom bilby-apps.json dans le dossier des téléchargements. Sur l’autre appareil, placez ce fichier dans son dossier des téléchargements et importez-le : les applications qui existent pour cet appareil y deviennent des favoris, à un appui de l’installation. Vos réglages et vos comptes ne sont pas dans le fichier.",
+ "That file is not a list of apps saved by Bilby.": "Ce fichier n’est pas une liste d’applications enregistrée par Bilby.",
+ "The list could not be saved: {}": "La liste n’a pas pu être enregistrée : {}",
+ "There is no list to bring in. Put the saved file at {}": "Il n’y a pas de liste à importer. Placez le fichier enregistré ici : {}",
+ "Your list of apps": "Votre liste d’applications",
+ "Your list of apps was saved to {}": "Votre liste d’applications a été enregistrée dans {}",
+ "{} from your list are now in your favourites. Open each to install it here.": "{} de votre liste sont maintenant dans vos favoris. Ouvrez chacune pour l’installer ici."
 }

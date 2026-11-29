@@ -348,6 +348,14 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}. كل شيء يعمل على هذا الجهاز: لا حساب ولا خادم تابع لنا. يتصل المتجر مباشرة بالأماكن التي تأتي منها التطبيقات، ويحفظ مكتبتك وإعداداتك في ملف على هذا الجهاز."
 
+msgctxt "SettingsBody"
+msgid "Bring in a list"
+msgstr "إحضار قائمة"
+
+msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "إحضار قائمة تطبيقات من ملف"
+
 msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "تصفح التطبيقات"
@@ -1849,6 +1857,14 @@ msgid "Save"
 msgstr "حفظ"
 
 msgctxt "SettingsBody"
+msgid "Save my list"
+msgstr "حفظ قائمتي"
+
+msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "حفظ قائمة تطبيقاتي في ملف"
+
+msgctxt "SettingsBody"
 msgid "Save token"
 msgstr "حفظ الرمز"
 
@@ -2414,6 +2430,10 @@ msgctxt "SettingsBody"
 msgid "TV"
 msgstr "التلفاز"
 
+msgctxt "SettingsBody"
+msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
+msgstr "خذ تطبيقاتك ومفضلاتك إلى جهاز آخر أيًّا كان نظامه. تُحفظ القائمة باسم bilby-apps.json في مجلد التنزيلات. على الجهاز الآخر، ضع ذلك الملف في مجلد التنزيلات فيه وأحضره: التطبيقات المتوفرة لذلك الجهاز تصبح مفضلات هناك، وكل منها على بُعد ضغطة من التثبيت. إعداداتك وحساباتك ليست في الملف."
+
 msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "إزالة {} من القائمة"
@@ -2901,6 +2921,10 @@ msgstr "تطبيقات Windows الخاصة بك"
 msgctxt "LibraryBody"
 msgid "Your library is empty"
 msgstr "مكتبتك فارغة"
+
+msgctxt "SettingsBody"
+msgid "Your list of apps"
+msgstr "قائمة تطبيقاتك"
 
 msgctxt "SettingsBody"
 msgid "Your own sources"

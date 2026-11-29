@@ -3,7 +3,7 @@
 
 use crate::gate::Guarded;
 use crate::options::Picked;
-use crate::text::l;
+use crate::text::{l, plural};
 use crate::{i18n, sound, App, AppWindow, Shell, SourceChoice, Store, Theme, WindowsApp, ICON_PNG};
 use bilby_core::install::{self, Dirs};
 use bilby_core::model::{AppId, SourceKind};
@@ -125,6 +125,9 @@ pub(crate) fn make_catalog(platform: &Platform, demo: bool, settings: &Settings,
     catalog.use_flatpak(dirs.flatpak_roots.clone(), i18n::language());
     Arc::new(catalog)
 }
+
+/// The file a list of apps is saved to and brought in from, in the downloads folder.
+pub(crate) const APP_LIST: &str = "bilby-apps.json"; // (not shown)
 
 impl App {
     pub(crate) fn refresh_settings(&self, ui: &AppWindow) {
@@ -524,6 +527,74 @@ impl App {
         self.refresh_settings(ui);
         self.refresh(ui);
         self.toast(ui, "Source removed", false);
+    }
+
+    /// Write the person's apps and favourites to a file in the downloads folder,
+    /// to carry to another device. Nothing of the settings goes with it.
+    pub fn save_app_list(&self, ui: &AppWindow) {
+        let folder = self.downloads_folder();
+        let file = folder.join(APP_LIST);
+        let written = std::fs::create_dir_all(&folder)
+            .map_err(|e| e.to_string())
+            .and_then(|_| self.state().backup_json().map_err(|e| e.to_string()))
+            .and_then(|text| std::fs::write(&file, text).map_err(|e| e.to_string()));
+        match written {
+            Ok(()) => self.toast(ui, &format!("Your list of apps was saved to {}", file.display()), false),
+            Err(e) => self.toast(ui, &format!("The list could not be saved: {e}"), true),
+        }
+    }
+
+    /// Read a list saved on another device from the downloads folder. Its apps
+    /// become favourites here, not library entries: they are not installed on
+    /// this device, and each is one press from being so.
+    pub fn bring_in_app_list(&self, ui: &AppWindow) {
+        let file = self.downloads_folder().join(APP_LIST);
+        let text = match std::fs::read_to_string(&file) {
+            Ok(text) => text,
+            Err(_) => {
+                return self.toast(
+                    ui,
+                    &format!("There is no list to bring in. Put the saved file at {}", file.display()),
+                    true,
+                )
+            }
+        };
+        let Ok(list) = serde_json::from_str::<bilby_core::state::Backup>(&text) else {
+            return self.toast(ui, "That file is not a list of apps saved by Bilby.", true);
+        };
+        if list.bilby_backup == 0 {
+            return self.toast(ui, "That file is not a list of apps saved by Bilby.", true);
+        }
+        let wanted: Vec<bilby_core::state::Favourite> = list
+            .library
+            .iter()
+            .map(|app| bilby_core::state::Favourite {
+                id: app.id.clone(),
+                name: app.name.clone(),
+                author: app.author.clone(),
+                summary: app.summary.clone(),
+            })
+            .chain(list.favourites)
+            .filter(|app| AppId::parse(&app.id).is_some_and(|id| bilby_core::model::valid_key(id.source, &id.key)))
+            .collect();
+        let mut added = 0;
+        self.update_state(ui, |state| {
+            for app in wanted {
+                // What is already here, installed or marked, stays as it is.
+                if state.installed(&app.id).is_none() && !state.is_favourite(&app.id) {
+                    state.favourites.push(app);
+                    added += 1;
+                }
+            }
+        });
+        self.refresh(ui);
+        let said = match added {
+            0 => "Everything on that list is already here.".to_string(),
+            n => {
+                format!("{} from your list are now in your favourites. Open each to install it here.", plural(n, "app"))
+            }
+        };
+        self.toast(ui, &said, false);
     }
 
     /// Choose the folder downloads go to, with the system's own dialog.

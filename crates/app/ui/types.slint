@@ -555,6 +555,10 @@ export global Store {
     // The first of them is an install, which can be stopped.
     in property <bool> activity-install;
     callback clear-activity();
+    // The person's apps and favourites as a file to carry to another device, and
+    // such a file brought in here. Both in the downloads folder.
+    callback save-app-list();
+    callback bring-in-app-list();
 
     // --- library ----------------------------------------------------------------
     in property <[LibraryRow]> library;

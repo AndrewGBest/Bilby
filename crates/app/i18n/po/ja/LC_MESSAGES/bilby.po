@@ -348,6 +348,14 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}。すべてがこのデバイス上で動作します。アカウントも、私たちのサーバーもありません。ストアはアプリの提供元と直接やり取りし、ライブラリと設定はこのデバイス上のファイルに保存します。"
 
+msgctxt "SettingsBody"
+msgid "Bring in a list"
+msgstr "リストを取り込む"
+
+msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "ファイルからアプリのリストを取り込む"
+
 msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "アプリを探す"
@@ -1839,6 +1847,14 @@ msgid "Save"
 msgstr "保存"
 
 msgctxt "SettingsBody"
+msgid "Save my list"
+msgstr "自分のリストを保存"
+
+msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "自分のアプリのリストをファイルに保存"
+
+msgctxt "SettingsBody"
 msgid "Save token"
 msgstr "トークンを保存"
 
@@ -2399,6 +2415,10 @@ msgctxt "SettingsBody"
 msgid "TV"
 msgstr "テレビ"
 
+msgctxt "SettingsBody"
+msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
+msgstr "お持ちのアプリとお気に入りを、どんなシステムの別のデバイスにも持っていけます。リストはダウンロードフォルダーに bilby-apps.json として保存されます。別のデバイスでは、そのファイルをそちらのダウンロードフォルダーに置いて取り込んでください。そのデバイス向けにあるアプリがお気に入りに入り、ワンタッチでインストールできます。設定やアカウントはファイルに含まれません。"
+
 msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "{} を一覧から外す"
@@ -2886,6 +2906,10 @@ msgstr "あなたの Windows アプリ"
 msgctxt "LibraryBody"
 msgid "Your library is empty"
 msgstr "ライブラリは空です"
+
+msgctxt "SettingsBody"
+msgid "Your list of apps"
+msgstr "アプリのリスト"
 
 msgctxt "SettingsBody"
 msgid "Your own sources"

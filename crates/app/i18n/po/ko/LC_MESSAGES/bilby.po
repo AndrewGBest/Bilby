@@ -348,6 +348,14 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}. 모든 것이 이 기기에서 실행됩니다. 계정도 없고 저희 서버도 없습니다. 스토어는 앱을 제공하는 곳과 직접 통신하며, 라이브러리와 설정을 이 기기의 파일에 보관합니다."
 
+msgctxt "SettingsBody"
+msgid "Bring in a list"
+msgstr "목록 가져오기"
+
+msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "파일에서 앱 목록 가져오기"
+
 msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "앱 둘러보기"
@@ -1839,6 +1847,14 @@ msgid "Save"
 msgstr "저장"
 
 msgctxt "SettingsBody"
+msgid "Save my list"
+msgstr "내 목록 저장"
+
+msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "내 앱 목록을 파일로 저장"
+
+msgctxt "SettingsBody"
 msgid "Save token"
 msgstr "토큰 저장"
 
@@ -2399,6 +2415,10 @@ msgctxt "SettingsBody"
 msgid "TV"
 msgstr "TV"
 
+msgctxt "SettingsBody"
+msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
+msgstr "가지고 있는 앱과 즐겨찾기를 어떤 시스템의 다른 기기로든 가져가세요. 목록은 다운로드 폴더에 bilby-apps.json으로 저장됩니다. 다른 기기에서 그 파일을 그 기기의 다운로드 폴더에 넣고 가져오면, 그 기기에서 쓸 수 있는 앱이 즐겨찾기에 들어가 한 번만 누르면 설치할 수 있습니다. 설정과 계정은 파일에 들어 있지 않습니다."
+
 msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "{}을(를) 목록에서 빼기"
@@ -2886,6 +2906,10 @@ msgstr "내 Windows 앱"
 msgctxt "LibraryBody"
 msgid "Your library is empty"
 msgstr "라이브러리가 비어 있습니다"
+
+msgctxt "SettingsBody"
+msgid "Your list of apps"
+msgstr "내 앱 목록"
 
 msgctxt "SettingsBody"
 msgid "Your own sources"

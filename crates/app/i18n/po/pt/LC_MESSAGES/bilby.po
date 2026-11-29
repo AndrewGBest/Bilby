@@ -348,6 +348,14 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}. Tudo roda neste dispositivo: não há conta nem servidor nosso. A loja fala diretamente com os lugares de onde os apps vêm e guarda sua biblioteca e suas configurações em um arquivo neste dispositivo."
 
+msgctxt "SettingsBody"
+msgid "Bring in a list"
+msgstr "Trazer uma lista"
+
+msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "Trazer uma lista de apps de um arquivo"
+
 msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "Explorar apps"
@@ -1841,6 +1849,14 @@ msgid "Save"
 msgstr "Salvar"
 
 msgctxt "SettingsBody"
+msgid "Save my list"
+msgstr "Salvar minha lista"
+
+msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "Salvar minha lista de apps em um arquivo"
+
+msgctxt "SettingsBody"
 msgid "Save token"
 msgstr "Salvar token"
 
@@ -2402,6 +2418,10 @@ msgctxt "SettingsBody"
 msgid "TV"
 msgstr "TV"
 
+msgctxt "SettingsBody"
+msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
+msgstr "Leve os apps que você tem e seus favoritos para outro dispositivo, seja qual for o sistema dele. A lista é salva como bilby-apps.json na pasta de downloads. No outro dispositivo, coloque esse arquivo na pasta de downloads dele e traga-o: os apps que existem para aquele dispositivo viram favoritos lá, a um toque de serem instalados. Suas configurações e contas não vão no arquivo."
+
 msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "Tirar {} da lista"
@@ -2889,6 +2909,10 @@ msgstr "Seus apps do Windows"
 msgctxt "LibraryBody"
 msgid "Your library is empty"
 msgstr "Sua biblioteca está vazia"
+
+msgctxt "SettingsBody"
+msgid "Your list of apps"
+msgstr "Sua lista de apps"
 
 msgctxt "SettingsBody"
 msgid "Your own sources"

@@ -1760,5 +1760,17 @@
  "Clear finished": "完了したものを消す",
  "Clear what has finished": "完了したものを一覧から消す",
  "Stop {}": "{}を停止",
- "Waiting its turn": "順番待ち"
+ "Waiting its turn": "順番待ち",
+ "Bring in a list": "リストを取り込む",
+ "Bring in a list of apps from a file": "ファイルからアプリのリストを取り込む",
+ "Everything on that list is already here.": "そのリストにあるものはすべて、すでにここにあります。",
+ "Save my list": "自分のリストを保存",
+ "Save my list of apps to a file": "自分のアプリのリストをファイルに保存",
+ "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.": "お持ちのアプリとお気に入りを、どんなシステムの別のデバイスにも持っていけます。リストはダウンロードフォルダーに bilby-apps.json として保存されます。別のデバイスでは、そのファイルをそちらのダウンロードフォルダーに置いて取り込んでください。そのデバイス向けにあるアプリがお気に入りに入り、ワンタッチでインストールできます。設定やアカウントはファイルに含まれません。",
+ "That file is not a list of apps saved by Bilby.": "そのファイルは Bilby が保存したアプリのリストではありません。",
+ "The list could not be saved: {}": "リストを保存できませんでした：{}",
+ "There is no list to bring in. Put the saved file at {}": "取り込めるリストがありません。保存したファイルを次の場所に置いてください：{}",
+ "Your list of apps": "アプリのリスト",
+ "Your list of apps was saved to {}": "アプリのリストを {} に保存しました",
+ "{} from your list are now in your favourites. Open each to install it here.": "リストの {} がお気に入りに入りました。それぞれ開くと、ここにインストールできます。"
 }

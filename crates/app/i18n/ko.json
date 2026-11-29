@@ -1760,5 +1760,17 @@
  "Clear finished": "완료된 항목 지우기",
  "Clear what has finished": "완료된 항목 지우기",
  "Stop {}": "{} 중지",
- "Waiting its turn": "차례를 기다리는 중"
+ "Waiting its turn": "차례를 기다리는 중",
+ "Bring in a list": "목록 가져오기",
+ "Bring in a list of apps from a file": "파일에서 앱 목록 가져오기",
+ "Everything on that list is already here.": "그 목록의 모든 항목이 이미 여기에 있습니다.",
+ "Save my list": "내 목록 저장",
+ "Save my list of apps to a file": "내 앱 목록을 파일로 저장",
+ "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.": "가지고 있는 앱과 즐겨찾기를 어떤 시스템의 다른 기기로든 가져가세요. 목록은 다운로드 폴더에 bilby-apps.json으로 저장됩니다. 다른 기기에서 그 파일을 그 기기의 다운로드 폴더에 넣고 가져오면, 그 기기에서 쓸 수 있는 앱이 즐겨찾기에 들어가 한 번만 누르면 설치할 수 있습니다. 설정과 계정은 파일에 들어 있지 않습니다.",
+ "That file is not a list of apps saved by Bilby.": "그 파일은 Bilby가 저장한 앱 목록이 아닙니다.",
+ "The list could not be saved: {}": "목록을 저장하지 못했습니다: {}",
+ "There is no list to bring in. Put the saved file at {}": "가져올 목록이 없습니다. 저장한 파일을 다음 위치에 두세요: {}",
+ "Your list of apps": "내 앱 목록",
+ "Your list of apps was saved to {}": "앱 목록을 {}에 저장했습니다",
+ "{} from your list are now in your favourites. Open each to install it here.": "목록의 {}이(가) 즐겨찾기에 추가되었습니다. 각각 열어 여기에 설치하세요."
 }

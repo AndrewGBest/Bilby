@@ -1760,5 +1760,17 @@
  "Clear finished": "清除已完成",
  "Clear what has finished": "清除已完成的项目",
  "Stop {}": "停止{}",
- "Waiting its turn": "正在排队等待"
+ "Waiting its turn": "正在排队等待",
+ "Bring in a list": "导入列表",
+ "Bring in a list of apps from a file": "从文件导入应用列表",
+ "Everything on that list is already here.": "该列表中的内容这里都已有了。",
+ "Save my list": "保存我的列表",
+ "Save my list of apps to a file": "将我的应用列表保存到文件",
+ "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.": "把您已有的应用和收藏带到另一台设备，无论它运行什么系统。列表会以 bilby-apps.json 保存在下载文件夹中。在另一台设备上，把该文件放进它的下载文件夹并导入：适用于那台设备的应用会成为那里的收藏，一按即可安装。文件中不包含您的设置和账户。",
+ "That file is not a list of apps saved by Bilby.": "该文件不是 Bilby 保存的应用列表。",
+ "The list could not be saved: {}": "无法保存列表：{}",
+ "There is no list to bring in. Put the saved file at {}": "没有可导入的列表。请把保存的文件放到 {}",
+ "Your list of apps": "您的应用列表",
+ "Your list of apps was saved to {}": "您的应用列表已保存到 {}",
+ "{} from your list are now in your favourites. Open each to install it here.": "列表中的 {} 已加入您的收藏。打开每一个即可在此安装。"
 }

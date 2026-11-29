@@ -1830,5 +1830,17 @@
  "Clear finished": "إزالة المنتهي",
  "Clear what has finished": "إزالة ما انتهى",
  "Stop {}": "أوقف {}",
- "Waiting its turn": "بانتظار دوره"
+ "Waiting its turn": "بانتظار دوره",
+ "Bring in a list": "إحضار قائمة",
+ "Bring in a list of apps from a file": "إحضار قائمة تطبيقات من ملف",
+ "Everything on that list is already here.": "كل ما في تلك القائمة موجود هنا بالفعل.",
+ "Save my list": "حفظ قائمتي",
+ "Save my list of apps to a file": "حفظ قائمة تطبيقاتي في ملف",
+ "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.": "خذ تطبيقاتك ومفضلاتك إلى جهاز آخر أيًّا كان نظامه. تُحفظ القائمة باسم bilby-apps.json في مجلد التنزيلات. على الجهاز الآخر، ضع ذلك الملف في مجلد التنزيلات فيه وأحضره: التطبيقات المتوفرة لذلك الجهاز تصبح مفضلات هناك، وكل منها على بُعد ضغطة من التثبيت. إعداداتك وحساباتك ليست في الملف.",
+ "That file is not a list of apps saved by Bilby.": "ذلك الملف ليس قائمة تطبيقات حفظها Bilby.",
+ "The list could not be saved: {}": "تعذّر حفظ القائمة: {}",
+ "There is no list to bring in. Put the saved file at {}": "لا توجد قائمة لإحضارها. ضع الملف المحفوظ في {}",
+ "Your list of apps": "قائمة تطبيقاتك",
+ "Your list of apps was saved to {}": "حُفظت قائمة تطبيقاتك في {}",
+ "{} from your list are now in your favourites. Open each to install it here.": "{} من قائمتك صارت في مفضلاتك. افتح كلًّا منها لتثبيته هنا."
 }

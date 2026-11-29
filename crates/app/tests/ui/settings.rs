@@ -489,3 +489,38 @@ fn settings_say_what_each_source_does_to_keep_the_person_safe() {
     s.click("How safe is AUR?");
     assert!(s.has("A risk: The AUR has no review process. Other users can report bad packages."));
 }
+
+#[test]
+fn a_list_of_apps_goes_to_another_device_and_becomes_favourites_there() {
+    // One device has an app installed and one marked.
+    let first = start_with("linux-x64-debian", Shell::Desktop, Some(OLD_KESTREL));
+    first.app.open(&first.ui, "github:tidewave/tidewave");
+    first.store().invoke_toggle_favourite();
+    first.store().invoke_save_app_list();
+    let saved = first.dirs.downloads.join("bilby-apps.json");
+    assert!(first.store().get_toast().starts_with("Your list of apps was saved to "), "{}", first.store().get_toast());
+    let text = std::fs::read_to_string(&saved).unwrap();
+    assert!(text.contains("github:kestrel-sh/kestrel") && !text.contains("warned_sources"), "no settings go with it");
+
+    // Another device, of another kind, with nothing on it.
+    let second = start("windows-x64", Shell::Desktop);
+    second.store().invoke_bring_in_app_list();
+    assert!(second.store().get_toast().starts_with("There is no list to bring in."), "{}", second.store().get_toast());
+    std::fs::create_dir_all(&second.dirs.downloads).unwrap();
+    std::fs::write(second.dirs.downloads.join("bilby-apps.json"), &text).unwrap();
+    second.store().invoke_bring_in_app_list();
+    assert_eq!(
+        second.store().get_toast(),
+        "2 apps from your list are now in your favourites. Open each to install it here."
+    );
+    let state = second.saved();
+    let marked: Vec<&str> = state.favourites.iter().map(|app| app.id.as_str()).collect();
+    assert!(marked.contains(&"github:kestrel-sh/kestrel") && marked.contains(&"github:tidewave/tidewave"));
+    assert!(state.library.is_empty(), "nothing is called installed that is not");
+    // Brought in again, nothing is doubled; and a file of something else is refused.
+    second.store().invoke_bring_in_app_list();
+    assert_eq!(second.store().get_toast(), "Everything on that list is already here.");
+    std::fs::write(second.dirs.downloads.join("bilby-apps.json"), "{\"something\": 1}").unwrap();
+    second.store().invoke_bring_in_app_list();
+    assert_eq!(second.store().get_toast(), "That file is not a list of apps saved by Bilby.");
+}

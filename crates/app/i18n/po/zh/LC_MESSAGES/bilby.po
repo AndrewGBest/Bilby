@@ -348,6 +348,14 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}。一切都在此设备上运行：没有账户，也没有我们的服务器。商店直接与应用的来源通信，并把你的应用库和设置保存在此设备的一个文件中。"
 
+msgctxt "SettingsBody"
+msgid "Bring in a list"
+msgstr "导入列表"
+
+msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "从文件导入应用列表"
+
 msgctxt "LibraryBody"
 msgid "Browse apps"
 msgstr "浏览应用"
@@ -1839,6 +1847,14 @@ msgid "Save"
 msgstr "保存"
 
 msgctxt "SettingsBody"
+msgid "Save my list"
+msgstr "保存我的列表"
+
+msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "将我的应用列表保存到文件"
+
+msgctxt "SettingsBody"
 msgid "Save token"
 msgstr "保存令牌"
 
@@ -2399,6 +2415,10 @@ msgctxt "SettingsBody"
 msgid "TV"
 msgstr "电视"
 
+msgctxt "SettingsBody"
+msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
+msgstr "把您已有的应用和收藏带到另一台设备，无论它运行什么系统。列表会以 bilby-apps.json 保存在下载文件夹中。在另一台设备上，把该文件放进它的下载文件夹并导入：适用于那台设备的应用会成为那里的收藏，一按即可安装。文件中不包含您的设置和账户。"
+
 msgctxt "LibraryBody"
 msgid "Take {} off the list"
 msgstr "将 {} 移出列表"
@@ -2886,6 +2906,10 @@ msgstr "你的 Windows 应用"
 msgctxt "LibraryBody"
 msgid "Your library is empty"
 msgstr "你的应用库是空的"
+
+msgctxt "SettingsBody"
+msgid "Your list of apps"
+msgstr "您的应用列表"
 
 msgctxt "SettingsBody"
 msgid "Your own sources"

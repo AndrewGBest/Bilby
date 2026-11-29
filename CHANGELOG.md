@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- Your list of apps moves between devices. Settings, under "Storage and about",
+  saves your apps and favourites to a file and brings such a file in on another
+  device, of any system: what exists for that device becomes a favourite there,
+  one press from installed. Settings and accounts are not in the file.
 - On a phone, an app's figures are all there in a row that slides (the licence
   and "last updated" were left out), and the Library's "Details" and "Remove"
   are small buttons. On a TV, an app's page says why each file for another device

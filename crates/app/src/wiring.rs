@@ -508,6 +508,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_choose_downloads, |app, ui| { app.choose_downloads(ui) });
     on!(on_set_downloads, |app, ui, path| { app.set_downloads(ui, &path) });
     on!(on_clear_activity, |app, ui| { app.clear_activity(ui) });
+    on!(on_save_app_list, |app, ui| { app.save_app_list(ui) });
+    on!(on_bring_in_app_list, |app, ui| { app.bring_in_app_list(ui) });
     on!(on_set_ask_where, |app, ui, on| {
         app.update_state(ui, |state| state.settings.ask_where = on);
         app.refresh_settings(ui);

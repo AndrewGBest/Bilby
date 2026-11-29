@@ -1788,5 +1788,17 @@
  "Clear finished": "Убрать завершённое",
  "Clear what has finished": "Убрать то, что завершилось",
  "Stop {}": "Остановить {}",
- "Waiting its turn": "Ждёт своей очереди"
+ "Waiting its turn": "Ждёт своей очереди",
+ "Bring in a list": "Загрузить список",
+ "Bring in a list of apps from a file": "Загрузить список приложений из файла",
+ "Everything on that list is already here.": "Всё из этого списка уже есть здесь.",
+ "Save my list": "Сохранить мой список",
+ "Save my list of apps to a file": "Сохранить мой список приложений в файл",
+ "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.": "Перенесите свои приложения и избранное на другое устройство, какая бы система на нём ни стояла. Список сохраняется как bilby-apps.json в папке загрузок. На другом устройстве положите этот файл в его папку загрузок и загрузите его: приложения, которые есть для того устройства, попадут там в избранное, в одном нажатии от установки. Ваших настроек и учётных записей в файле нет.",
+ "That file is not a list of apps saved by Bilby.": "Этот файл не является списком приложений, сохранённым Bilby.",
+ "The list could not be saved: {}": "Не удалось сохранить список: {}",
+ "There is no list to bring in. Put the saved file at {}": "Нет списка для загрузки. Положите сохранённый файл сюда: {}",
+ "Your list of apps": "Ваш список приложений",
+ "Your list of apps was saved to {}": "Ваш список приложений сохранён в {}",
+ "{} from your list are now in your favourites. Open each to install it here.": "{} из вашего списка теперь в избранном. Откройте каждое, чтобы установить его здесь."
 }

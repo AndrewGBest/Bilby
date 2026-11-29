@@ -1774,5 +1774,17 @@
  "Clear finished": "Limpar concluídos",
  "Clear what has finished": "Limpar o que já terminou",
  "Stop {}": "Parar {}",
- "Waiting its turn": "Aguardando a vez"
+ "Waiting its turn": "Aguardando a vez",
+ "Bring in a list": "Trazer uma lista",
+ "Bring in a list of apps from a file": "Trazer uma lista de apps de um arquivo",
+ "Everything on that list is already here.": "Tudo o que está nessa lista já está aqui.",
+ "Save my list": "Salvar minha lista",
+ "Save my list of apps to a file": "Salvar minha lista de apps em um arquivo",
+ "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.": "Leve os apps que você tem e seus favoritos para outro dispositivo, seja qual for o sistema dele. A lista é salva como bilby-apps.json na pasta de downloads. No outro dispositivo, coloque esse arquivo na pasta de downloads dele e traga-o: os apps que existem para aquele dispositivo viram favoritos lá, a um toque de serem instalados. Suas configurações e contas não vão no arquivo.",
+ "That file is not a list of apps saved by Bilby.": "Esse arquivo não é uma lista de apps salva pelo Bilby.",
+ "The list could not be saved: {}": "Não foi possível salvar a lista: {}",
+ "There is no list to bring in. Put the saved file at {}": "Não há lista para trazer. Coloque o arquivo salvo em {}",
+ "Your list of apps": "Sua lista de apps",
+ "Your list of apps was saved to {}": "Sua lista de apps foi salva em {}",
+ "{} from your list are now in your favourites. Open each to install it here.": "{} da sua lista agora estão nos seus favoritos. Abra cada um para instalá-lo aqui."
 }
