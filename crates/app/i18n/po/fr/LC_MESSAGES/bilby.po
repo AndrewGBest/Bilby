@@ -297,6 +297,10 @@ msgid "Browse apps"
 msgstr "Parcourir les applications"
 
 msgctxt "DetailsBody"
+msgid "Build and install"
+msgstr "Compiler et installer"
+
+msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "Annuler"
 

@@ -297,6 +297,10 @@ msgid "Browse apps"
 msgstr "앱 둘러보기"
 
 msgctxt "DetailsBody"
+msgid "Build and install"
+msgstr "빌드 및 설치"
+
+msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "취소"
 

@@ -297,6 +297,10 @@ msgid "Browse apps"
 msgstr "تصفح التطبيقات"
 
 msgctxt "DetailsBody"
+msgid "Build and install"
+msgstr "بناء وتثبيت"
+
+msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "إلغاء"
 

@@ -7,12 +7,12 @@
 //! installs what was built. The two installs go through the system's password prompt.
 //! What the script needs from the AUR itself is built first, in the same way.
 //!
-//! [Fetching, unpacking, reading what is needed and the build itself were run for
-//! real on Arch Linux, with one small package whose needs were all installed. The
-//! two steps behind the password prompt were not: installing what a build needs,
-//! and installing what was built. Nor was a package that needs another from the
-//! AUR. A package that asks for a signing key the person does not have fails at the
-//! build, with makepkg's own words in the log.]
+//! [Run for real on Arch Linux, through the app, with the password prompt answered:
+//! a package with nothing missing, one that needed a package from the system's
+//! repositories, one that needed another package from the AUR, and an update of an
+//! older build. Not tried: a package that asks for a signing key the person does not
+//! have (it fails at the build, with makepkg's own words in the log), and a build
+//! that takes a long time or a great deal of room.]
 
 use crate::error::{Error, Result};
 use crate::http::Http;
@@ -149,13 +149,24 @@ impl<'a> Build<'a> {
         let archive = self.work.join(format!("{name}.tar.gz"));
         let from = format!("{}/cgit/aur.git/snapshot/{name}.tar.gz", self.aur);
         journal::note(format!("Fetching the build script from {from}"));
-        self.http
-            .download(&from, &archive, &mut |_, _| true)
-            .map_err(|e| Error::Unsupported(format!("The build script for {name} could not be fetched. {e}")))?;
-        let (archive, work, dir) =
-            (archive.to_string_lossy(), self.work.to_string_lossy(), folder.to_string_lossy().into_owned());
-        let unpacked = self.host.run("tar", &["-xzf", &archive, "-C", &work])?;
-        if unpacked.code != 0 {
+        let dir = folder.to_string_lossy().into_owned();
+        let (packed, work) = (archive.to_string_lossy().into_owned(), self.work.to_string_lossy().into_owned());
+        // The AUR makes the archive when it is first asked for, and now and then
+        // hands over an empty one while it does: asked once more, a moment later.
+        let mut unpacked = false;
+        for attempt in 0..2 {
+            if attempt > 0 {
+                std::thread::sleep(std::time::Duration::from_secs(2));
+            }
+            self.http
+                .download(&from, &archive, &mut |_, _| true)
+                .map_err(|e| Error::Unsupported(format!("The build script for {name} could not be fetched. {e}")))?;
+            unpacked = self.host.run("tar", &["-xzf", &packed, "-C", &work]).is_ok_and(|out| out.code == 0);
+            if unpacked {
+                break;
+            }
+        }
+        if !unpacked {
             return Err(Error::Unsupported(format!("The build script for {name} could not be unpacked.")));
         }
         // 2. What the build needs and this computer lacks.
@@ -349,6 +360,12 @@ mod tests {
             Build { host: &host, http: &Hands, work: &dir, elevate: "pkexec", aur: "https://aur.test", arch: "x86_64" };
         assert!(matches!(build.package("lumen", &mut |done, _| done < 2), Err(Error::Cancelled)));
         assert!(host.streamed.lock().unwrap().is_empty());
+        // (An archive that will not unpack is fetched once more before giving up.)
+        let host = FakeHost::default().command(&tar, 1, "");
+        let build =
+            Build { host: &host, http: &Hands, work: &dir, elevate: "pkexec", aur: "https://aur.test", arch: "x86_64" };
+        let said = build.package("lumen", &mut |_, _| true).unwrap_err().to_string();
+        assert_eq!(said, "The build script for lumen could not be unpacked.");
         // A build that fails says so, and pacman is never asked to install.
         let host = FakeHost { install_code: 1, ..FakeHost::default().command(&tar, 0, "") };
         let build =

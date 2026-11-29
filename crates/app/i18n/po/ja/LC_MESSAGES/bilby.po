@@ -297,6 +297,10 @@ msgid "Browse apps"
 msgstr "アプリを探す"
 
 msgctxt "DetailsBody"
+msgid "Build and install"
+msgstr "ビルドしてインストール"
+
+msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "キャンセル"
 

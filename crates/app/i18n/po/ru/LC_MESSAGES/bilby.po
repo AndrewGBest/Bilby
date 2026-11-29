@@ -297,6 +297,10 @@ msgid "Browse apps"
 msgstr "Смотреть приложения"
 
 msgctxt "DetailsBody"
+msgid "Build and install"
+msgstr "Собрать и установить"
+
+msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "Отмена"
 

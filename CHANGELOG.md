@@ -15,6 +15,7 @@ any release may change how something works.
   computer is in the Library, also a tool with no entry in the app menu. One the
   AUR has a newer version of says "Update available", and "Update" or "Update all"
   builds it again. Its page says which version is installed and can uninstall it.
+- An AUR package that is already installed says "Reinstall" on its button.
 - **Snaps that are installed show in the Library**, with their version on their
   page, where they can be opened and uninstalled. [Written from how snapd keeps its
   folders; not yet tried on a computer with snaps.]
