@@ -278,6 +278,28 @@ mod planning_and_installing {
         assert!(self_entry_path(&dirs).exists());
     }
 
+    #[test]
+    fn a_downloaded_file_is_taken_only_from_the_downloads_folder() {
+        let dirs = temp_dirs("downloaded");
+        std::fs::create_dir_all(dirs.downloads.join("pack")).unwrap();
+        let inside = dirs.downloads.join("pack").join("tool.AppImage");
+        std::fs::write(&inside, b"abc").unwrap();
+        let to = dirs.cache.join("copy.AppImage");
+        let sum = crate::install::copy_downloaded(&inside, &to, &dirs).unwrap();
+        assert_eq!(sum, "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+        assert_eq!(std::fs::read(&to).unwrap(), b"abc");
+        // Already where it is wanted: left as it is, and still summed.
+        assert_eq!(crate::install::copy_downloaded(&inside, &inside, &dirs).unwrap(), sum);
+        assert_eq!(std::fs::read(&inside).unwrap(), b"abc");
+        // Anywhere else on the device, by any spelling: refused.
+        let outside = dirs.cache.join("secret");
+        std::fs::write(&outside, b"no").unwrap();
+        assert!(crate::install::copy_downloaded(&outside, &to, &dirs).is_err());
+        let sneaky = dirs.downloads.join("pack").join("..").join("..").join("cache").join("secret");
+        assert!(crate::install::copy_downloaded(&sneaky, &to, &dirs).is_err());
+        assert!(crate::install::copy_downloaded(&dirs.downloads.join("missing"), &to, &dirs).is_err());
+    }
+
     fn temp_dirs(tag: &str) -> Dirs {
         let root = std::env::temp_dir().join(format!("bilby-install-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);

@@ -1642,5 +1642,9 @@
  "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "アップロードした人が権利を示していないものも表示します。それぞれ「アップロード者による権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。",
  "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "アップロードした人は権利を示していません。共有してよいとは誰も言っていません。保管しているのは Internet Archive で、Bilby ではありません。",
  "Show what has no rights stated": "権利の記載がないものを表示",
- "Uploader stated no rights": "アップロード者による権利の記載なし"
+ "Uploader stated no rights": "アップロード者による権利の記載なし",
+ "Checking what is already here…": "すでにあるものを確認しています…",
+ "Install a program from a torrent?": "トレントから来たプログラムをインストールしますか？",
+ "That file is not in your downloads folder any more.": "そのファイルはもうダウンロードフォルダーにありません。",
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} はトレントから来たものです。誰も確認しておらず、インストールするとあなたにできることは何でもできます。トレントの入手元を信頼できる場合だけインストールしてください。"
 }

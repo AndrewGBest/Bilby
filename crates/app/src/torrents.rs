@@ -312,6 +312,7 @@ impl App {
                 let (said, bar) = match (progress.trouble, progress.finished, progress.waiting) {
                     (true, _, _) => ("Something went wrong with this download.".to_string(), -1.0),
                     (_, true, _) => (format!("Downloaded to {}", progress.path), -1.0),
+                    _ if progress.checking => ("Checking what is already here…".to_string(), -1.0),
                     (_, _, true) => ("Looking for others who have it…".to_string(), -1.0),
                     _ => (format!("Downloading: {percent}%"), progress.done),
                 };
@@ -451,6 +452,7 @@ impl App {
                     (true, _, false) => (true, "qBittorrent reports a problem with this download.".to_string()),
                     (_, true, true) => (true, format!("Downloaded to {}", progress.path)),
                     (_, true, false) => (true, format!("Downloaded by qBittorrent to {}", progress.path)),
+                    _ if progress.checking => (false, "Checking what is already here…".to_string()),
                     _ if progress.waiting => (false, "Looking for others who have it…".to_string()),
                     (_, _, true) => (false, format!("Downloading: {percent}%")),
                     (_, _, false) => (false, format!("qBittorrent is downloading it: {percent}%")),
@@ -474,9 +476,22 @@ impl App {
                 };
                 let more = if brought.is_empty() { 0 } else { progress.files.len().saturating_sub(brought.len()) };
                 store.set_torrent_files(ModelRc::new(VecModel::from(brought)));
+                // All here, and the store's own client fetched it: what it brought
+                // that can be installed is offered on its page, which is shown
+                // again once so that the offer is there.
+                if let (true, true, Some(key)) = (by_bilby, progress.finished, hash.strip_prefix("torrent:")) {
+                    if torrent::arrived(key, &progress.path, &progress.files) {
+                        app.keep_torrents(ui);
+                        return app.open(ui, &hash);
+                    }
+                }
                 store.set_torrent_files_more(more as i32);
                 app.show_downloads(ui);
-                store.set_torrent_progress(if done || progress.waiting { -1.0 } else { progress.done });
+                store.set_torrent_progress(if done || progress.waiting || progress.checking {
+                    -1.0
+                } else {
+                    progress.done
+                });
                 // Bilby's own files are on this device, and can be shown in their folder.
                 let here = by_bilby && progress.finished && !progress.trouble;
                 store.set_torrent_place(if here { progress.path.as_str().into() } else { SharedString::new() });
@@ -501,7 +516,7 @@ fn torrent_figures(progress: &bilby_core::torrent::Progress) -> String {
     use bilby_core::model::human_size;
     let tr = |text: String| crate::i18n::tr(&text);
     let mut parts = Vec::new();
-    let fetching = !progress.finished && !progress.waiting && !progress.trouble;
+    let fetching = !progress.finished && !progress.waiting && !progress.checking && !progress.trouble;
     if fetching && progress.size > 0 {
         let here = (progress.size as f64 * progress.done as f64) as u64;
         // Figures and signs only, the same in every language.

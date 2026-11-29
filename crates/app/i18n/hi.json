@@ -1656,5 +1656,9 @@
  "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "वह भी दिखाएँ जिसके लिए अपलोड करने वाले ने कोई अधिकार नहीं बताए। हर एक पर \"अपलोड करने वाले ने अधिकार नहीं बताए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।",
  "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "अपलोड करने वाले ने इसके लिए कोई अधिकार नहीं बताए: किसी ने नहीं कहा कि इसे साझा किया जा सकता है। इसे Internet Archive रखता है, Bilby नहीं।",
  "Show what has no rights stated": "बिना बताए अधिकार वाली चीज़ें दिखाएँ",
- "Uploader stated no rights": "अपलोड करने वाले ने अधिकार नहीं बताए"
+ "Uploader stated no rights": "अपलोड करने वाले ने अधिकार नहीं बताए",
+ "Checking what is already here…": "जो पहले से है उसकी जाँच हो रही है…",
+ "Install a program from a torrent?": "टॉरेंट से आया प्रोग्राम इंस्टॉल करें?",
+ "That file is not in your downloads folder any more.": "वह फ़ाइल अब आपके डाउनलोड फ़ोल्डर में नहीं है।",
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} टॉरेंट से आया है। किसी ने इसे जाँचा नहीं है, और इंस्टॉल होने के बाद यह वह सब कर सकता है जो आप कर सकते हैं। तभी इंस्टॉल करें जब आपको टॉरेंट के स्रोत पर भरोसा हो।"
 }

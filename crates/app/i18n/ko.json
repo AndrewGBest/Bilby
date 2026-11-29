@@ -1642,5 +1642,9 @@
  "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "올린 사람이 권리를 밝히지 않은 것도 표시합니다. 각각 \"올린 사람이 권리를 밝히지 않음\"으로 표시됩니다. 상당수는 누군가의 재산이며, Archive가 도서관처럼 보관하는 것입니다.",
  "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "올린 사람이 권리를 밝히지 않았습니다. 공유해도 된다고 말한 사람이 없습니다. Bilby가 아니라 Internet Archive가 보관합니다.",
  "Show what has no rights stated": "권리 표시가 없는 것 보기",
- "Uploader stated no rights": "올린 사람이 권리를 밝히지 않음"
+ "Uploader stated no rights": "올린 사람이 권리를 밝히지 않음",
+ "Checking what is already here…": "이미 있는 것을 확인하는 중…",
+ "Install a program from a torrent?": "토렌트에서 온 프로그램을 설치할까요?",
+ "That file is not in your downloads folder any more.": "그 파일은 더 이상 다운로드 폴더에 없습니다.",
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{}은(는) 토렌트에서 왔습니다. 아무도 확인하지 않았으며, 설치하면 내가 할 수 있는 모든 것을 할 수 있습니다. 토렌트의 출처를 믿을 때만 설치하세요."
 }

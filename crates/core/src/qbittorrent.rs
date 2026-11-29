@@ -134,6 +134,7 @@ impl Session<'_> {
             left: (torrent.eta > 0 && torrent.eta < 8_640_000 && torrent.dlspeed > 0).then_some(torrent.eta as u64),
             people: Some((torrent.num_seeds.max(0) + torrent.num_leechs.max(0)) as u32),
             uploaded: torrent.uploaded.max(0) as u64,
+            checking: torrent.state.starts_with("checking"), // (not shown)
             name: torrent.name,
             // (Not asked of it: the page says where they are.)
             files: Vec::new(),

@@ -103,6 +103,59 @@ pub fn found_by_site_as_apps(found: &[(String, crate::torrent_search::Found)], l
     apps
 }
 
+/// The version a name carries: the first run of numbers joined by dots that has
+/// at least one dot and is not an architecture's ("x86_64" has none).
+fn version_in(name: &str) -> Option<String> {
+    let found =
+        regex::Regex::new(r"(?:^|[^0-9A-Za-z.])v?(\d+(?:\.\d+){1,3})").expect("a fixed pattern").captures(name)?;
+    Some(found[1].to_string())
+}
+
+/// The files a downloaded torrent brought that the store can install: a package,
+/// an AppImage, an installer. Archives, images and everything else are only shown
+/// in their folder.
+fn brought(torrent: &Torrent) -> Vec<Asset> {
+    if torrent.place.is_empty() {
+        return Vec::new();
+    }
+    let place = Path::new(&torrent.place);
+    let mut assets = Vec::new();
+    for (name, size) in torrent.files.iter().take(2000) {
+        let file_name = name.rsplit(['/', '\\']).next().unwrap_or(name);
+        let Some(info) = crate::asset::classify(file_name) else { continue };
+        let installs = matches!(
+            info.format,
+            Format::AppImage
+                | Format::Deb
+                | Format::Rpm
+                | Format::PacmanPkg
+                | Format::Flatpak
+                | Format::Apk
+                | Format::Exe
+                | Format::Msi
+        );
+        if !installs {
+            continue;
+        }
+        // One file is the place itself; several lie under it.
+        let path = if place.is_file() { place.to_path_buf() } else { place.join(name) };
+        if !path.is_file() {
+            continue;
+        }
+        assets.push(Asset {
+            name: file_name.to_string(),
+            size: *size,
+            url: format!("{}{}", crate::torrent::DOWNLOADED, path.display()),
+            digest: None,
+            info: Some(info),
+        });
+        if assets.len() >= 12 {
+            break;
+        }
+    }
+    assets
+}
+
 impl Source for Torrents {
     fn kind(&self) -> SourceKind {
         SourceKind::Torrent
@@ -132,29 +185,36 @@ impl Source for Torrents {
         let torrent = crate::torrent::remembered(key).ok_or_else(|| {
             Error::NotFound("Bilby has not been given that torrent. Paste its magnet link.".to_string())
         })?;
+        // The torrent itself, to download. Once it has been, also each file it
+        // brought that the store knows how to install, to be installed from where
+        // it lies: offered, never done unasked.
+        let mut assets = vec![Asset {
+            name: torrent.name.clone(),
+            size: torrent.size,
+            url: torrent.magnet(),
+            digest: None,
+            info: Some(AssetInfo {
+                format: Format::Torrent,
+                // What is inside decides where it runs, and that is not known yet.
+                os: TargetOs::Unknown,
+                arch: TargetArch::Any,
+                libc: None,
+                tv: false,
+                debug: false,
+            }),
+        }];
+        assets.extend(brought(&torrent));
         Ok(vec![Release {
-            // A torrent is one fixed thing: its hash is the only version it has.
-            version: torrent.hash[..8].to_string(),
+            // A torrent is one fixed thing. Where its name carries a version
+            // ("tool-2.1.0-x86_64"), that is it; else the start of its hash stands
+            // in for one, which the page does not show.
+            version: version_in(&torrent.name).unwrap_or_else(|| torrent.hash[..8].to_string()),
             // When the site it was found on says it was put there.
             published: torrent.published.map(crate::model::date_from_unix).unwrap_or_default(),
             prerelease: false,
             downloads: None,
             notes: String::new(),
-            assets: vec![Asset {
-                name: torrent.name.clone(),
-                size: torrent.size,
-                url: torrent.magnet(),
-                digest: None,
-                info: Some(AssetInfo {
-                    format: Format::Torrent,
-                    // What is inside decides where it runs, and that is not known yet.
-                    os: TargetOs::Unknown,
-                    arch: TargetArch::Any,
-                    libc: None,
-                    tv: false,
-                    debug: false,
-                }),
-            }],
+            assets,
         }])
     }
 

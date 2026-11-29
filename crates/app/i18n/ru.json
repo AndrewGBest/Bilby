@@ -1670,5 +1670,9 @@
  "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "Показывать и то, для чего загрузивший не указал прав. Каждый такой результат помечен «Загрузивший не указал прав»: многое из этого — чья-то собственность, которую Archive хранит, как библиотека.",
  "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "Загрузивший не указал для этого прав: никто не говорил, что этим можно делиться. Это хранит Internet Archive, а не Bilby.",
  "Show what has no rights stated": "Показывать то, для чего права не указаны",
- "Uploader stated no rights": "Загрузивший не указал прав"
+ "Uploader stated no rights": "Загрузивший не указал прав",
+ "Checking what is already here…": "Проверяем то, что уже скачано…",
+ "Install a program from a torrent?": "Установить программу из торрента?",
+ "That file is not in your downloads folder any more.": "Этого файла больше нет в вашей папке загрузок.",
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} получен из торрента. Его никто не проверял, и после установки он сможет делать всё, что можете вы. Устанавливайте, только если доверяете источнику торрента."
 }

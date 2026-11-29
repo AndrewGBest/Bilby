@@ -303,6 +303,9 @@ pub struct App {
     /// being installed: both wait until nothing is.
     restart_to_ask: Mutex<Option<String>>,
     restart_when_idle: std::sync::atomic::AtomicBool,
+    /// The person has just said yes to installing a program a torrent brought:
+    /// good for that one install.
+    program_confirmed: std::sync::atomic::AtomicBool,
     /// The list of downloads is being looked at again in a moment.
     watching_downloads: std::sync::atomic::AtomicBool,
     /// Bilby's own torrent client, where it has one (not on Android).

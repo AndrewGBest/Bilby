@@ -435,7 +435,9 @@ impl App {
         card.version = release.map(|r| r.version.as_str()).unwrap_or_default().into();
         // A torrent has no version: the piece of its hash that stands in for one in
         // the store's own records means nothing to anybody.
-        if details.summary.id.source == SourceKind::Torrent {
+        // (One whose name carries a real version shows that.)
+        let stand_in = details.summary.id.key.starts_with(card.version.as_str());
+        if details.summary.id.source == SourceKind::Torrent && stand_in {
             card.version = SharedString::new();
         }
         card.badge = options.first().map(|o| o.label()).unwrap_or_default().into();

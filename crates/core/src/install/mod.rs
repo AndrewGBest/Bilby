@@ -285,6 +285,40 @@ pub fn checkable_digest(asset: &Asset) -> Option<&str> {
 }
 
 /// A file name that cannot escape the downloads folder, whatever the release calls it.
+/// Copy a file out of the person's downloads folder to where an install expects
+/// its download, and give its SHA-256. Refused for a file anywhere else: such an
+/// address must never be a way to reach other files on the device.
+fn copy_downloaded(from: &Path, to: &Path, dirs: &Dirs) -> Result<String> {
+    use sha2::{Digest, Sha256};
+    use std::io::{Read, Write};
+    let no = || Error::Unsupported("That file is not in your downloads folder any more.".to_string());
+    let inside = dirs.downloads.canonicalize().map_err(|_| no())?;
+    let from = from.canonicalize().map_err(|_| no())?;
+    if !from.starts_with(&inside) || !from.is_file() {
+        return Err(no());
+    }
+    if let Some(folder) = to.parent() {
+        std::fs::create_dir_all(folder)?;
+    }
+    // Already where it is wanted (a torrent of one file): read, not copied onto itself.
+    let same = to.canonicalize().is_ok_and(|to| to == from);
+    let mut reader = std::fs::File::open(&from)?;
+    let mut writer = if same { None } else { Some(std::fs::File::create(to)?) };
+    let mut hash = Sha256::new();
+    let mut buffer = vec![0u8; 1 << 16];
+    loop {
+        let read = reader.read(&mut buffer)?;
+        if read == 0 {
+            break;
+        }
+        hash.update(&buffer[..read]);
+        if let Some(writer) = writer.as_mut() {
+            writer.write_all(&buffer[..read])?;
+        }
+    }
+    Ok(crate::http::hex(&hash.finalize()))
+}
+
 pub fn safe_file_name(name: &str) -> String {
     let cleaned: String =
         name.chars()
@@ -515,7 +549,12 @@ fn execute_step(
     let dest = folder.join(safe_file_name(&asset.name));
     journal::note(format!("Fetching {}", asset.url)); // (not shown)
     journal::note(format!("to {}", dest.display())); // (not shown)
-    let actual = http.download(&asset.url, &dest, progress)?;
+    let actual = match asset.url.strip_prefix(crate::torrent::DOWNLOADED) {
+        // A file a torrent brought, already on this device: copied from where it
+        // lies, which must be the person's downloads folder and nowhere else.
+        Some(lying) => copy_downloaded(Path::new(lying), &dest, dirs)?,
+        None => http.download(&asset.url, &dest, progress)?,
+    };
     let size = std::fs::metadata(&dest).map(|file| file.len()).unwrap_or(0);
     journal::note(format!("Fetched {size} bytes, SHA-256 {actual}")); // (not shown)
     let expected = checkable_digest(asset);

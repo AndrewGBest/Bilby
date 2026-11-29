@@ -127,8 +127,13 @@ impl App {
             *self.pending.lock().unwrap() = None;
             self.close_gate(ui);
             if yes {
-                // Said once for each source: it is not news the second time.
-                self.update_state(ui, |state| state.settings.warned_sources.push(source));
+                if source == crate::safety::FROM_TORRENT {
+                    // Asked again the next time: only this one install goes ahead.
+                    self.program_confirmed.store(true, Ordering::SeqCst);
+                } else {
+                    // Said once for each source: it is not news the second time.
+                    self.update_state(ui, |state| state.settings.warned_sources.push(source));
+                }
                 self.install(ui, index);
             }
             return;

@@ -763,6 +763,17 @@ pub struct PretendTorrents {
     pub sharing: std::sync::atomic::AtomicBool,
 }
 
+/// Where a pretend download "arrived" and what it brought, by what the store
+/// knows the torrent by: for a trial of what happens after a download, with real
+/// files a test puts there. Without one, a made-up place is said.
+pub fn pretend_arrival(key: &str, place: &str, files: &[(String, u64)]) {
+    ARRIVALS.lock().unwrap().insert(key.to_string(), (place.to_string(), files.to_vec()));
+}
+
+type Arrival = (String, Vec<(String, u64)>);
+static ARRIVALS: std::sync::Mutex<std::collections::BTreeMap<String, Arrival>> =
+    std::sync::Mutex::new(std::collections::BTreeMap::new());
+
 impl crate::torrent::Client for PretendTorrents {
     fn add(&self, key: &str, link: &str) -> Result<()> {
         if link.contains("unreadable") {
@@ -779,6 +790,17 @@ impl crate::torrent::Client for PretendTorrents {
         let mut taken = self.taken.lock().unwrap();
         let (_, asked) = taken.iter_mut().find(|(known, _)| known == key)?;
         *asked += 1;
+        if let Some((place, files)) = ARRIVALS.lock().unwrap().get(key).cloned() {
+            let name = "A torrent".to_string();
+            return Some(crate::torrent::Progress {
+                done: 1.0,
+                finished: true,
+                path: place,
+                name,
+                files,
+                ..Default::default()
+            });
+        }
         Some(crate::torrent::Progress {
             done: if *asked > 1 { 1.0 } else { 0.5 },
             finished: *asked > 1,

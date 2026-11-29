@@ -44,6 +44,13 @@ any release may change how something works.
   address and API key; a search then also shows what the torrent sites you set up
   there have, each under its site's name. Which sites those are is decided in that
   program: Bilby adds none.
+- **A program a torrent brought can be installed from its page.** Once a torrent
+  has downloaded, a file in it that Bilby knows how to install (an AppImage, a
+  package, an installer) is offered on the torrent's page, and installed from where
+  it lies in your downloads folder. Bilby asks first, every time: nobody has
+  checked such a program. Nothing is ever installed or opened by the download
+  itself.
+- A download that had finished still says so after Bilby is closed and opened again.
 - **The Library lists your downloads, and a finished one says what it brought.**
   Torrents Bilby is fetching, or has fetched, are in a Downloads section of the
   Library, with their progress, a button to show them in their folder, and Stop or

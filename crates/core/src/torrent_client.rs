@@ -33,6 +33,10 @@ pub struct Own {
     /// What was asked for since the app started, by what the store knows each
     /// by: the torrent's own hash once its description has arrived, `None` until.
     asked: Arc<Mutex<std::collections::HashMap<String, Option<Id20>>>>,
+    /// The torrents all of which arrived, by hash: kept beside the session's notes,
+    /// because one that was stopped from sharing is not looked over again when the
+    /// client starts, and would read as not begun.
+    arrived: Arc<Mutex<std::collections::HashSet<String>>>,
     /// Peers to try first, besides those the torrent's trackers name (a test's).
     first_peers: Vec<std::net::SocketAddr>,
     /// Find peers only among `first_peers`: no trackers, no DHT (a test's).
@@ -55,6 +59,7 @@ impl Own {
             notes: notes.to_path_buf(),
             share: Arc::new(AtomicBool::new(false)),
             asked: Arc::new(Mutex::new(pages_kept(notes))),
+            arrived: Arc::new(Mutex::new(arrived_kept(notes))),
             first_peers: Vec::new(),
             alone: false,
             running: Mutex::new(None),
@@ -136,6 +141,7 @@ impl Own {
         // Once all of a torrent is here it is no longer shared, unless the person
         // asked for that: looked at every few seconds, for as long as the app runs.
         let (watched, share) = (session.clone(), self.share.clone());
+        let (arrived, notes) = (self.arrived.clone(), self.notes.clone());
         runtime.spawn(async move {
             loop {
                 tokio::time::sleep(Duration::from_secs(3)).await;
@@ -148,6 +154,12 @@ impl Own {
                         .collect()
                 });
                 for torrent in done {
+                    {
+                        let mut arrived = arrived.lock().unwrap_or_else(|e| e.into_inner());
+                        if arrived.insert(torrent.info_hash().as_string()) {
+                            keep_arrived(&notes, &arrived);
+                        }
+                    }
                     let _ = watched.pause(&torrent).await;
                 }
             }
@@ -219,7 +231,7 @@ impl Client for Own {
         let running = self.running.lock().unwrap_or_else(|e| e.into_inner());
         let found = self.id(key).and_then(|id| running.as_ref()?.session.get(TorrentIdOrHash::Hash(id)));
         match found {
-            Some(torrent) => Some(progress_of(&torrent)),
+            Some(torrent) => Some(progress_of(&torrent, &self.arrived.lock().unwrap_or_else(|e| e.into_inner()))),
             // Asked for, and its description has yet to arrive from others.
             None => asked.then_some(waiting),
         }
@@ -227,6 +239,7 @@ impl Client for Own {
 
     fn all(&self) -> Vec<(String, Progress)> {
         let asked = self.asked.lock().unwrap_or_else(|e| e.into_inner()).clone();
+        let arrived = self.arrived.lock().unwrap_or_else(|e| e.into_inner()).clone();
         let running = self.running.lock().unwrap_or_else(|e| e.into_inner());
         let Some(running) = running.as_ref() else { return Vec::new() };
         let mut all: Vec<(String, Progress)> = running.session.with_torrents(|torrents| {
@@ -235,7 +248,7 @@ impl Client for Own {
                     // By what the store asked for it as, where that was not its own hash.
                     let own = torrent.info_hash();
                     let key = asked.iter().find(|(_, id)| **id == Some(own)).map(|(key, _)| key.clone());
-                    (key.unwrap_or_else(|| format!("torrent:{}", own.as_string())), progress_of(torrent))
+                    (key.unwrap_or_else(|| format!("torrent:{}", own.as_string())), progress_of(torrent, &arrived))
                     // (not shown)
                 })
                 .collect()
@@ -252,6 +265,12 @@ impl Client for Own {
 
     fn forget(&self, key: &str) {
         let id = self.id(key);
+        if let Some(id) = &id {
+            let mut arrived = self.arrived.lock().unwrap_or_else(|e| e.into_inner());
+            if arrived.remove(&id.as_string()) {
+                keep_arrived(&self.notes, &arrived);
+            }
+        }
         {
             let mut asked = self.asked.lock().unwrap_or_else(|e| e.into_inner());
             asked.remove(key);
@@ -280,6 +299,22 @@ impl Client for Own {
     }
 }
 
+const ARRIVED: &str = "arrived.json"; // (not shown)
+
+fn arrived_kept(notes: &Path) -> std::collections::HashSet<String> {
+    std::fs::read_to_string(notes.join(ARRIVED))
+        .ok()
+        .and_then(|text| serde_json::from_str(&text).ok())
+        .unwrap_or_default()
+}
+
+fn keep_arrived(notes: &Path, arrived: &std::collections::HashSet<String>) {
+    if let Ok(text) = serde_json::to_string(arrived) {
+        let _ = std::fs::create_dir_all(notes);
+        let _ = std::fs::write(notes.join(ARRIVED), text);
+    }
+}
+
 /// Which page each torrent was started from, kept beside the session's own notes
 /// so that the list of downloads still leads to the right page after a restart.
 const PAGES: &str = "pages.json"; // (not shown)
@@ -302,13 +337,15 @@ fn keep_pages(notes: &Path, asked: &std::collections::HashMap<String, Option<Id2
 }
 
 /// How far one torrent is, with its figures and its files.
-fn progress_of(torrent: &librqbit::ManagedTorrent) -> Progress {
+fn progress_of(torrent: &librqbit::ManagedTorrent, arrived: &std::collections::HashSet<String>) -> Progress {
     let stats = torrent.stats();
     let name = torrent.name().unwrap_or_default();
     let folder = torrent.output_folder().to_path_buf();
     // One file sits in the folder under its own name; several have the folder.
     let single = folder.join(&name);
     let path = if !name.is_empty() && single.is_file() { single } else { folder };
+    // Started afresh, it first looks over what is already there.
+    let checking = stats.state.to_string() == "initializing"; // (not shown)
     let speed = stats.live.as_ref().map(|live| live.download_speed.as_bytes()).unwrap_or(0);
     let rest = stats.total_bytes.saturating_sub(stats.progress_bytes);
     let files = torrent
@@ -317,6 +354,17 @@ fn progress_of(torrent: &librqbit::ManagedTorrent) -> Progress {
             files.map(|file| (file.relative_filename.to_string_lossy().into_owned(), file.len)).collect()
         })
         .unwrap_or_default();
+    // All of it arrived before, it was stopped from sharing, and it is still there.
+    if !stats.finished && torrent.is_paused() && arrived.contains(&torrent.info_hash().as_string()) && path.exists() {
+        return Progress {
+            done: 1.0,
+            finished: true,
+            path: path.to_string_lossy().into_owned(),
+            name,
+            files,
+            ..Progress::default()
+        };
+    }
     Progress {
         size: stats.total_bytes,
         speed,
@@ -330,7 +378,8 @@ fn progress_of(torrent: &librqbit::ManagedTorrent) -> Progress {
         finished: stats.finished,
         path: path.to_string_lossy().into_owned(),
         trouble: stats.error.is_some(),
-        waiting: stats.total_bytes == 0 || (stats.progress_bytes == 0 && stats.live.is_none()),
+        checking,
+        waiting: !checking && (stats.total_bytes == 0 || (stats.progress_bytes == 0 && stats.live.is_none())),
         name,
         files,
     }
@@ -414,8 +463,28 @@ mod tests {
         }
         assert!(taker.progress("recipe:harbor").is_some_and(|progress| progress.finished));
         assert_eq!(taker.all()[0].0, "recipe:harbor");
+        // Stopped from sharing, it is noted as arrived, so that a client started
+        // afresh on the same notes still says it is all here.
+        for _ in 0..80 {
+            if arrived_kept(&root.join("taker-notes")).len() == 1 {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        drop(taker);
         let again = Own::new(&root.join("fetched"), &root.join("taker-notes"));
         assert!(again.id("recipe:harbor").is_some(), "the page it came from is remembered");
+        again.resume();
+        let mut after = None;
+        for _ in 0..100 {
+            after = again.progress("recipe:harbor");
+            if after.as_ref().is_some_and(|progress| progress.finished) {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        assert!(after.is_some_and(|progress| progress.finished && !progress.waiting), "still all here after a restart");
+        let taker = again;
         let hash = "recipe:harbor".to_string();
         // Let go, it is no longer known, and what arrived stays.
         taker.forget(&hash);

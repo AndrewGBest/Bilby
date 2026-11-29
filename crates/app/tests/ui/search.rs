@@ -693,3 +693,45 @@ fn the_internet_archive_is_searched_and_says_whose_word_the_tag_is() {
     s.store().invoke_set_archive_search(false, true);
     assert!(s.saved().settings.archive_off && found(&s).is_empty());
 }
+
+/// After a torrent has downloaded, a file in it that the store can install is
+/// offered on its page: installed from where it lies, and only after a question
+/// that is asked every time.
+#[cfg(unix)]
+#[test]
+fn a_program_a_torrent_brought_is_installed_only_when_asked_and_confirmed() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let hash = "00000000000000000000000000000000000000c7";
+    let id = format!("torrent:{hash}");
+    // What the pretend client will say it brought: two real files in the downloads folder.
+    let folder = s.dirs.downloads.join("Tool pack");
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("Tool-2.0-x86_64.AppImage"), b"\x7fELF pretend").unwrap();
+    std::fs::write(folder.join("readme.txt"), b"hello").unwrap();
+    let files = [("Tool-2.0-x86_64.AppImage".to_string(), 12u64), ("readme.txt".to_string(), 5u64)];
+    bilby_core::demo::pretend_arrival(&id, &folder.to_string_lossy(), &files);
+
+    s.store().invoke_search(format!("magnet:?xt=urn:btih:{hash}&dn=Tool%20pack").into());
+    assert_eq!(s.option_labels(), ["Torrent · any CPU"], "before it is downloaded, only the torrent");
+    s.store().invoke_install(0);
+    if s.store().get_gate() != 0 {
+        s.store().invoke_gate_answer(true);
+    }
+    // All here: the page now also offers the program, first, and names it.
+    assert_eq!(s.option_labels(), ["AppImage · x86_64", "Torrent · any CPU"]);
+    assert!(s.saved().library.is_empty(), "nothing is installed by the download itself");
+    // Installing asks first, every time; "Cancel" installs nothing.
+    s.store().invoke_install(0);
+    assert_eq!(s.store().get_gate_title(), "Install a program from a torrent?");
+    assert!(s.store().get_gate_text().starts_with("Tool-2.0-x86_64.AppImage came from a torrent."));
+    s.store().invoke_gate_answer(false);
+    assert!(s.saved().library.is_empty());
+    s.store().invoke_install(0);
+    assert_eq!(s.store().get_gate_title(), "Install a program from a torrent?", "asked again, not remembered");
+    s.store().invoke_gate_answer(true);
+    assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
+    let placed = s.dirs.applications.join("Tool-2.0-x86_64.AppImage");
+    assert!(placed.is_file(), "{}", s.store().get_install_message());
+    assert_eq!(s.saved().library.len(), 1);
+    assert!(folder.join("Tool-2.0-x86_64.AppImage").is_file(), "the downloaded copy stays where it was");
+}

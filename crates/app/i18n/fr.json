@@ -1656,5 +1656,9 @@
  "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "Afficher aussi ce pour quoi le déposant n'a indiqué aucun droit. Chaque élément porte la mention « Aucun droit indiqué par le déposant » : une bonne part appartient à quelqu'un, et l'Archive le conserve comme une bibliothèque.",
  "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "Le déposant n'a indiqué aucun droit pour ceci : personne n'a dit que cela pouvait être partagé. C'est l'Internet Archive qui le conserve, pas Bilby.",
  "Show what has no rights stated": "Afficher ce qui n'a aucun droit indiqué",
- "Uploader stated no rights": "Aucun droit indiqué par le déposant"
+ "Uploader stated no rights": "Aucun droit indiqué par le déposant",
+ "Checking what is already here…": "Vérification de ce qui est déjà là…",
+ "Install a program from a torrent?": "Installer un programme venant d'un torrent ?",
+ "That file is not in your downloads folder any more.": "Ce fichier n'est plus dans votre dossier de téléchargements.",
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} vient d'un torrent. Personne ne l'a vérifié, et une fois installé il peut faire tout ce que vous pouvez faire. Ne l'installez que si vous faites confiance à la provenance du torrent."
 }

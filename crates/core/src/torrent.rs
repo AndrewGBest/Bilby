@@ -35,6 +35,9 @@ pub struct Torrent {
     /// since 1970), where a search said.
     pub leech: Option<u64>,
     pub published: Option<i64>,
+    /// Where it was downloaded to, once all of it is here: the file itself for a
+    /// torrent of one file, else the folder its files are in. Empty until then.
+    pub place: String,
     /// For one from the Internet Archive: the licence its uploader names, or
     /// `archive::UNSTATED` where none is named. Empty for any other torrent.
     pub rights: String,
@@ -305,6 +308,26 @@ pub fn remember(torrent: Torrent) {
     }
 }
 
+/// All of a torrent has arrived: note where it is and what its files are, so that
+/// its page can offer to install what the store knows how to. True when that was
+/// news (the page is then worth showing again).
+pub fn arrived(hash: &str, place: &str, files: &[(String, u64)]) -> bool {
+    let mut all = known().lock().unwrap();
+    let Some(torrent) = all.get_mut(&hash.to_ascii_lowercase()) else { return false };
+    if torrent.place == place {
+        return false;
+    }
+    torrent.place = place.to_string();
+    if torrent.files.is_empty() {
+        torrent.files = files.to_vec();
+    }
+    true
+}
+
+/// The start of an address that stands for a file a torrent brought, already in
+/// the person's downloads folder (see `install::execute`).
+pub const DOWNLOADED: &str = "bilby-downloaded:"; // (not shown)
+
 pub fn remembered(hash: &str) -> Option<Torrent> {
     known().lock().unwrap().get(&hash.to_ascii_lowercase()).cloned()
 }
@@ -359,6 +382,8 @@ pub struct Progress {
     pub trouble: bool,
     /// Nothing has arrived yet: it is still looking for others who have it.
     pub waiting: bool,
+    /// The client is looking over what is already on the disk (after a restart).
+    pub checking: bool,
     pub name: String,
     /// How big all of it is, in bytes (0 while that is not known).
     pub size: u64,

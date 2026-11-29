@@ -147,6 +147,34 @@ impl App {
             if only_fetched && id.source != bilby_core::model::SourceKind::Torrent {
                 return false;
             }
+            // A program a torrent brought is asked about every time, not once:
+            // nobody has checked it, and it is about to be let loose.
+            let from_torrent = id.source == bilby_core::model::SourceKind::Torrent && !only_fetched;
+            if from_torrent {
+                if self.program_confirmed.swap(false, std::sync::atomic::Ordering::SeqCst) {
+                    return false;
+                }
+                let name = current
+                    .release()
+                    .and_then(|release| release.options.get(index.max(0) as usize))
+                    .map(|option| option.asset.name.clone())
+                    .unwrap_or_default();
+                drop(current);
+                let text = format!(
+                    "{name} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from."
+                );
+                self.ask(
+                    ui,
+                    1,
+                    "Install a program from a torrent?",
+                    &text,
+                    Guarded::FirstFrom(index, FROM_TORRENT.to_string()),
+                );
+                let store = ui.global::<Store>();
+                store.set_gate_no(l("Cancel"));
+                store.set_gate_yes(l("Install"));
+                return true;
+            }
             // The word on the button that was pressed: "Install", "Download".
             let verb = current
                 .release()
@@ -176,6 +204,10 @@ impl App {
         true
     }
 }
+
+/// Stands in for a source's name in the question asked before a program from a
+/// torrent is installed: that one is asked every time, and never remembered.
+pub(crate) const FROM_TORRENT: &str = "a program from a torrent"; // (not shown)
 
 impl App {
     /// Open an address for the person: in Longboard on a TV, where that is the

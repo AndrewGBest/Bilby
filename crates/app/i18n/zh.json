@@ -1642,5 +1642,9 @@
  "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "同时显示上传者未注明权利的内容。每一项都标为“上传者未注明权利”：其中很多是别人的财产，由 Archive 像图书馆一样保存。",
  "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "上传者没有为它注明任何权利：没有人说过它可以共享。它由 Internet Archive 保存，而不是 Bilby。",
  "Show what has no rights stated": "显示未注明权利的内容",
- "Uploader stated no rights": "上传者未注明权利"
+ "Uploader stated no rights": "上传者未注明权利",
+ "Checking what is already here…": "正在检查已有的内容…",
+ "Install a program from a torrent?": "安装来自种子的程序？",
+ "That file is not in your downloads folder any more.": "该文件已不在你的下载文件夹中。",
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} 来自种子。没有人检查过它，安装后它能做你能做的一切。只有信任该种子的来源时才安装。"
 }

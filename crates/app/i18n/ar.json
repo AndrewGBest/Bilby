@@ -1712,5 +1712,9 @@
  "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.": "اعرض أيضًا ما لم يذكر رافعه أي حقوق له. كل عنصر يُعلَّم بعبارة «لم يذكر الرافع أي حقوق»: كثير منه ملك لآخرين، يحتفظ به Archive كما تحتفظ المكتبة بالأشياء.",
  "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.": "لم يذكر رافعه أي حقوق له: لم يقل أحد إنه يمكن مشاركته. يحتفظ به Internet Archive وليس Bilby.",
  "Show what has no rights stated": "إظهار ما لم تُذكر له حقوق",
- "Uploader stated no rights": "لم يذكر الرافع أي حقوق"
+ "Uploader stated no rights": "لم يذكر الرافع أي حقوق",
+ "Checking what is already here…": "جارٍ فحص ما هو موجود بالفعل…",
+ "Install a program from a torrent?": "تثبيت برنامج جاء من تورنت؟",
+ "That file is not in your downloads folder any more.": "لم يعد هذا الملف في مجلد التنزيلات لديك.",
+ "{} came from a torrent. Nobody has checked it, and once installed it can do whatever you can. Install it only if you trust where the torrent came from.": "{} جاء من تورنت. لم يفحصه أحد، وبعد تثبيته يستطيع فعل كل ما تستطيعه أنت. ثبّته فقط إن كنت تثق بمصدر التورنت."
 }
