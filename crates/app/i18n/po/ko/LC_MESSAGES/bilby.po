@@ -2927,7 +2927,7 @@ msgctxt "TvShell"
 msgid "best for this TV"
 msgstr "이 TV에 가장 적합"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "download"
 msgstr "다운로드"
 
@@ -2935,7 +2935,7 @@ msgctxt "TvShell"
 msgid "download"
 msgstr "다운로드"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "last updated"
 msgstr "마지막 업데이트"
 
@@ -2943,7 +2943,7 @@ msgctxt "TvShell"
 msgid "last updated"
 msgstr "마지막 업데이트"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "licence"
 msgstr "라이선스"
 
@@ -2951,7 +2951,7 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "최신"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "on {}"
 msgstr "{} 기준"
 
@@ -2980,6 +2980,10 @@ msgid "verified"
 msgstr "확인됨"
 
 msgctxt "DetailsBody"
+msgid "was {}"
+msgstr "정가 {}"
+
+msgctxt "Figures"
 msgid "was {}"
 msgstr "정가 {}"
 

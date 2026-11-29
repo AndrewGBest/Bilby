@@ -2930,7 +2930,7 @@ msgctxt "TvShell"
 msgid "best for this TV"
 msgstr "lo mejor para este televisor"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "download"
 msgstr "descarga"
 
@@ -2938,7 +2938,7 @@ msgctxt "TvShell"
 msgid "download"
 msgstr "descarga"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "last updated"
 msgstr "última actualización"
 
@@ -2946,7 +2946,7 @@ msgctxt "TvShell"
 msgid "last updated"
 msgstr "última actualización"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "licence"
 msgstr "licencia"
 
@@ -2954,7 +2954,7 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "la más reciente"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "on {}"
 msgstr "en {}"
 
@@ -2983,6 +2983,10 @@ msgid "verified"
 msgstr "verificado"
 
 msgctxt "DetailsBody"
+msgid "was {}"
+msgstr "antes {}"
+
+msgctxt "Figures"
 msgid "was {}"
 msgstr "antes {}"
 

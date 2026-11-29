@@ -2566,6 +2566,22 @@ export component TvShell inherits Rectangle {
                 alignment: start;
                 Text { text: Store.app.name; color: Theme.text; font-size: 28 * u; font-weight: 800; wrap: word-wrap; }
                 Text { text: @tr("What people wrote") + (Store.app.rating != "" ? "   ★ " + Store.app.rating : ""); color: Theme.text-dim; font-size: 13 * u; }
+                // How the stars are spread: an average says little until that is seen.
+                for share[i] in Store.app.rating-spread : HorizontalLayout {
+                    spacing: 6 * u;
+                    Text { width: 22 * u; text: (5 - i) + " ★"; color: Theme.text-dim; font-size: 10 * u; vertical-alignment: center; }
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        Rectangle {
+                            height: 4 * u;
+                            border-radius: 2 * u;
+                            background: Theme.stroke;
+                            Rectangle { x: 0; width: parent.width * share; height: parent.height; border-radius: 2 * u; background: Theme.warn; }
+                        }
+                    }
+                    Text { width: 30 * u; text: round(share * 100) + "%"; color: Theme.text-dim; font-size: 10 * u; vertical-alignment: center; }
+                }
             }
             // A video, playing over the whole screen.
             if Store.video-open : Rectangle {
@@ -2954,6 +2970,18 @@ export component TvShell inherits Rectangle {
                     text: @tr("{n} file for other devices is not listed." | "{n} files for other devices are not listed." % Store.hidden.length);
                     color: Theme.text-dim;
                     font-size: 12 * u;
+                }
+                // And why each was left out, for the first few of them.
+                if Store.hidden.length > 0 && !root.ver-open : VerticalLayout {
+                    spacing: 2 * u;
+                    for left-out[i] in Store.hidden : Text {
+                        visible: i < 4;
+                        height: i < 4 ? self.preferred-height : 0;
+                        text: left-out.file + ":  " + left-out.reason;
+                        color: Theme.text-dim;
+                        font-size: 10 * u;
+                        overflow: elide;
+                    }
                 }
             }
         }

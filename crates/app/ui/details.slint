@@ -924,6 +924,24 @@ component DetailRow inherits Rectangle {
     }
 }
 
+// The facts people look for first, as the big stores show them, always in the
+// same order: what people think of it, what it costs, how many use it, how big
+// it is, when it last changed, and what kind of licence it has.
+component Figures inherits HorizontalLayout {
+    // The size of the download, where there is one to say.
+    in property <string> size;
+    alignment: start;
+    if Store.app.rating != "" : StatCell { value: "★ " + Store.app.rating; caption: Store.app.rating-count; }
+    if Store.app.price != "" : StatCell { value: Store.app.price; caption: Store.app.was != "" ? (Store.app.discount != "" ? Store.app.discount + "  ·  " : "") + @tr("was {}", Store.app.was) : @tr("on {}", Store.app.source); }
+    if Store.app.downloads != "" : StatCell { value: Store.app.downloads; caption: Store.app.downloads-note; }
+    if Store.app.popularity != "" : StatCell { value: Store.app.popularity; caption: @tr("on {}", Store.app.source); }
+    if root.size != "" : StatCell { value: root.size; caption: @tr("download"); }
+    if Store.release-age != "" : StatCell { value: Store.release-age; caption: @tr("last updated"); }
+    // What kind of licence, in words everyone knows; its exact name is in the
+    // technical details.
+    if Store.license != "" : StatCell { value: Store.license-kind != "" ? Store.license-kind : Store.license; caption: @tr("licence"); }
+}
+
 export component DetailsBody inherits Rectangle {
     in property <bool> compact;
     property <bool> show-hidden: false;
@@ -1309,19 +1327,19 @@ export component DetailsBody inherits Rectangle {
             }
 
             // The facts people look for first, as the big stores show them.
-            if root.has-option || Store.app.popularity != "" || Store.app.rating != "" || Store.app.downloads != "" : HorizontalLayout {
-                spacing: compact ? 16px : 36px;
-                alignment: start;
-                if Store.app.rating != "" : StatCell { value: "★ " + Store.app.rating; caption: Store.app.rating-count; }
-                if Store.app.price != "" : StatCell { value: Store.app.price; caption: Store.app.was != "" ? (Store.app.discount != "" ? Store.app.discount + "  ·  " : "") + @tr("was {}", Store.app.was) : @tr("on {}", Store.app.source); }
-                if Store.app.downloads != "" : StatCell { value: Store.app.downloads; caption: Store.app.downloads-note; }
-                if Store.app.popularity != "" && !(compact && Store.app.downloads != "") : StatCell { value: Store.app.popularity; caption: @tr("on {}", Store.app.source); }
-                if root.has-option && root.best.size != "" : StatCell { value: root.best.size; caption: @tr("download"); }
-                // On a phone the row holds three facts; the date is under "What's new" too.
-                if Store.release-age != "" && !(compact && Store.app.rating != "" && (Store.app.downloads != "" || Store.app.popularity != "")) : StatCell { value: Store.release-age; caption: @tr("last updated"); }
-                // What kind of licence, in words everyone knows; its exact name is
-                // in the technical details.
-                if Store.license != "" && !compact : StatCell { value: Store.license-kind != "" ? Store.license-kind : Store.license; caption: @tr("licence"); }
+            if !compact && (root.has-option || Store.app.popularity != "" || Store.app.rating != "" || Store.app.downloads != "") : Figures {
+                spacing: 36px;
+                size: root.has-option ? root.best.size : "";
+            }
+            // On a phone the same figures, all of them, in a row that slides: none
+            // is left out for want of room.
+            if compact && (root.has-option || Store.app.popularity != "" || Store.app.rating != "" || Store.app.downloads != "") : Flickable {
+                height: figures.preferred-height;
+                content-width: max(self.width, figures.preferred-width);
+                figures := Figures {
+                    spacing: 18px;
+                    size: root.has-option ? root.best.size : "";
+                }
             }
 
             // Is it safe, and does anyone still look after it: the answers in view,

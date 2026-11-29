@@ -89,10 +89,13 @@ component LibraryItem inherits Rectangle {
                 }
             }
         }
+        // An update is the one thing here worth the width of the screen. "Details"
+        // and "Remove" are there for whoever looks for them, and no heavier than that.
         if compact : HorizontalLayout {
             spacing: 8px;
             Button {
-                horizontal-stretch: 1;
+                horizontal-stretch: entry.status == 3 ? 1 : 0;
+                font-size: entry.status == 3 ? 14px : 12px;
                 text: entry.status != 3 ? @tr("Details") : updating ? @tr("Cancel") : @tr("Update");
                 primary: entry.status == 3 && !updating;
                 enabled: root.can-act;
@@ -100,7 +103,8 @@ component LibraryItem inherits Rectangle {
                 clicked => { root.act(); }
             }
             if !entry.outside : Button {
-                horizontal-stretch: 1;
+                horizontal-stretch: 0;
+                font-size: 12px;
                 text: root.confirm ? @tr("Really remove?") : @tr("Remove");
                 primary: false;
                 danger: true;
@@ -112,6 +116,8 @@ component LibraryItem inherits Rectangle {
                     root.confirm = !root.confirm;
                 }
             }
+            // The two small ones keep to the left; an update fills the row.
+            if entry.status != 3 : Rectangle { horizontal-stretch: 1; }
         }
         // Three buttons do not fit side by side on a narrow phone.
         if compact && entry.status == 3 && !updating && !entry.outside : Button {

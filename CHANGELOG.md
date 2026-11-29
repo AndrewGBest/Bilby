@@ -6,6 +6,12 @@ any release may change how something works.
 
 ## Unreleased
 
+- On a phone, an app's figures are all there in a row that slides (the licence
+  and "last updated" were left out), and the Library's "Details" and "Remove"
+  are small buttons. On a TV, an app's page says why each file for another device
+  was left out and shows how its stars are spread.
+- A language written in other letters is also named in Latin ones ("日本語 ·
+  Japanese"), so its choice can be read on a device with no font for it.
 - The Library starts with an Activity list: what is being installed (with a Stop
   button), what waits its turn, the system's update, downloads still arriving,
   and how the last few installs ended. On a computer, what is under way also

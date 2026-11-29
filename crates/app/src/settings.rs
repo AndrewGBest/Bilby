@@ -222,9 +222,21 @@ impl App {
             on: settings.language.is_empty(),
             count: 0,
         }];
+        // A language written in letters this device may have no font for is also
+        // named in Latin ones, so that its choice is never a row of empty boxes.
+        // (Those names are for whoever cannot read the language yet: not translated.)
+        let in_latin = |code: &str| match code {
+            "ru" => " · Russian",  // (not shown)
+            "zh" => " · Chinese",  // (not shown)
+            "ja" => " · Japanese", // (not shown)
+            "ko" => " · Korean",   // (not shown)
+            "hi" => " · Hindi",    // (not shown)
+            "ar" => " · Arabic",   // (not shown)
+            _ => "",
+        };
         languages.extend(i18n::languages().into_iter().map(|(code, name)| SourceChoice {
             id: code.into(),
-            label: name.into(),
+            label: format!("{name}{}", in_latin(code)).into(),
             on: settings.language == code,
             count: 0,
         }));

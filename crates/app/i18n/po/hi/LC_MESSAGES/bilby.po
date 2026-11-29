@@ -2930,7 +2930,7 @@ msgctxt "TvShell"
 msgid "best for this TV"
 msgstr "इस TV के लिए सबसे अच्छा"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "download"
 msgstr "डाउनलोड"
 
@@ -2938,7 +2938,7 @@ msgctxt "TvShell"
 msgid "download"
 msgstr "डाउनलोड"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "last updated"
 msgstr "पिछला अपडेट"
 
@@ -2946,7 +2946,7 @@ msgctxt "TvShell"
 msgid "last updated"
 msgstr "पिछला अपडेट"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "licence"
 msgstr "लाइसेंस"
 
@@ -2954,7 +2954,7 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "सबसे नया"
 
-msgctxt "DetailsBody"
+msgctxt "Figures"
 msgid "on {}"
 msgstr "{} पर"
 
@@ -2983,6 +2983,10 @@ msgid "verified"
 msgstr "सत्यापित"
 
 msgctxt "DetailsBody"
+msgid "was {}"
+msgstr "पहले {}"
+
+msgctxt "Figures"
 msgid "was {}"
 msgstr "पहले {}"
 

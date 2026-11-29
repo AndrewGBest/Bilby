@@ -143,7 +143,7 @@ fn every_language_says_everything_and_the_interface_follows_the_one_chosen() {
     assert!(
         choices[0].starts_with("System")
             && choices.contains(&"Français".to_string())
-            && choices.contains(&"日本語".to_string())
+            && choices.contains(&"日本語 · Japanese".to_string())
     );
 
     // Chosen in Settings: the interface changes at once, and so does what the code says.
