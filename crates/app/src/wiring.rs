@@ -357,6 +357,19 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_launch, |app, ui| { app.launch(ui) });
     on!(on_play_video, |app, ui, index| { app.play_video(ui, index) });
     on!(on_stop_video, |app, ui| { app.stop_video(ui) });
+    on!(on_connect_steam, |app, ui| {
+        app.close_details(ui);
+        let store = ui.global::<Store>();
+        store.set_settings_section(2);
+        store.set_page(3);
+    });
+    #[cfg(not(target_os = "android"))]
+    {
+        on!(on_toggle_video, |app, ui| { app.toggle_video(ui) });
+        on!(on_seek_video, |app, ui, to| { app.seek_video(ui, to) });
+        on!(on_skip_video, |app, ui, seconds| { app.skip_video(ui, seconds) });
+        on!(on_set_video_volume, |app, ui, volume| { app.set_video_volume(ui, volume) });
+    }
     on!(on_quick_install, |app, ui, id| { app.quick_install(ui, &id) });
     on!(on_download_hidden, |app, ui, index| { app.download_hidden(ui, index) });
     on!(on_set_theme, |app, ui, mode| {

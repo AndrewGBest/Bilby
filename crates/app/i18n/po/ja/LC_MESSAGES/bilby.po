@@ -40,17 +40,9 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "ゲームコントローラーが接続されています。Bilby には、ソファから使いやすい大きな文字のレイアウトがあり、リモコンやキーボードの矢印キーで操作できます。あとで「設定」から変更できます。"
 
-msgctxt "SafetyLegend"
-msgid "A protection"
-msgstr "保護"
-
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "保護"
-
-msgctxt "SafetyLegend"
-msgid "A risk"
-msgstr "リスク"
 
 msgctxt "SafetyRows"
 msgid "A risk"
@@ -91,6 +83,10 @@ msgstr "このウェブサイトについて"
 msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "このウェブサイトについて"
+
+msgctxt "SafetyRows"
+msgid "Access"
+msgstr "アクセス"
 
 msgctxt "SettingsBody"
 msgid "Accounts"
@@ -492,6 +488,14 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "{} のアンインストールを確認"
 
+msgctxt "DetailsBody"
+msgid "Connect Steam"
+msgstr "Steam を接続"
+
+msgctxt "DetailsBody"
+msgid "Connect your Steam account"
+msgstr "Steam アカウントを接続"
+
 msgctxt "CommandBox"
 msgid "Copied"
 msgstr "コピーしました"
@@ -595,6 +599,10 @@ msgstr "それでもダウンロード"
 msgctxt "DetailsBody"
 msgid "Download anyway: {}"
 msgstr "それでもダウンロード：{}"
+
+msgctxt "SafetyRows"
+msgid "Download check"
+msgstr "ダウンロードの確認"
 
 msgctxt "DetailsBody"
 msgid "Download size"
@@ -780,6 +788,14 @@ msgstr "ホーム"
 msgctxt "SettingsBody"
 msgid "How Windows apps run"
 msgstr "Windows アプリの動かし方"
+
+msgctxt "SafetyRows"
+msgid "How it is built"
+msgstr "ビルド方法"
+
+msgctxt "VideoControls"
+msgid "How loud the video is"
+msgstr "動画の音量"
 
 msgctxt "SourceRow"
 msgid "How safe is it?"
@@ -1098,6 +1114,10 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "このテレビ向けのものはまだありません。上を押して検索できます。"
 
+msgctxt "TvShell"
+msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
+msgstr "OK で一時停止 · 左右で移動 · 上下で音量 · 戻るで閉じる"
+
 msgctxt "SettingsBody"
 msgid "Off"
 msgstr "オフ"
@@ -1246,9 +1266,17 @@ msgctxt "SettingsBody"
 msgid "Paste a token"
 msgstr "トークンを貼り付け"
 
+msgctxt "VideoControls"
+msgid "Pause"
+msgstr "一時停止"
+
 msgctxt "SettingsBody"
 msgid "Performance figures"
 msgstr "パフォーマンス表示"
+
+msgctxt "SafetyRows"
+msgid "Permissions it asks for"
+msgstr "要求している権限"
 
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
@@ -1273,6 +1301,10 @@ msgstr "画像 {0} / {1}、拡大表示"
 msgctxt "TvShell"
 msgid "Pictures"
 msgstr "画像"
+
+msgctxt "VideoControls"
+msgid "Play"
+msgstr "再生"
 
 msgctxt "DetailsBody"
 msgid "Play video: {}"
@@ -1341,6 +1373,10 @@ msgstr "Proton のバージョン"
 msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Windows アプリ用の Proton バージョン"
+
+msgctxt "SafetyRows"
+msgid "Publisher"
+msgstr "公開元"
 
 msgctxt "SettingsBody"
 msgid "QR code to scan with the Steam app"
@@ -1494,6 +1530,10 @@ msgctxt "TvShell"
 msgid "Review"
 msgstr "レビュー"
 
+msgctxt "SafetyRows"
+msgid "Review process"
+msgstr "審査の仕組み"
+
 msgctxt "TvShell"
 msgid "Review {0} of {1}"
 msgstr "レビュー {0} / {1}"
@@ -1521,6 +1561,10 @@ msgstr "レビューはほかの人が書いたもので、GNOME と KDE のア�
 msgctxt "TvShell"
 msgid "Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use."
 msgstr "レビューはほかの人が書いたもので、GNOME と KDE のアプリストアが使っている評価サービスから取得しています。"
+
+msgctxt "DetailsBody"
+msgid "Reviews are written by people who own the game, on Steam."
+msgstr "レビューは、このゲームを所有している人が Steam で書いたものです。"
 
 msgctxt "SettingsBody"
 msgid "Same as the others"
@@ -1943,6 +1987,10 @@ msgctxt "TvShell"
 msgid "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away."
 msgstr "Steam は Bilby にアカウントのキーを渡します。Bilby はそれを一度だけ使って持っているものを読み取り、その後破棄します。"
 
+msgctxt "DetailsBody"
+msgid "Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours."
+msgstr "Steam はゲームを所有している人のレビューを受け付けます。Steam アカウントを接続すると、Bilby がどのゲームをお持ちか把握できます。"
+
 msgctxt "SettingsBody"
 msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
 msgstr "Steam のサインインページが小さなウィンドウで開きます。一覧はブラウザーが Steam に問い合わせるので、キーが Bilby に渡ることはありません。"
@@ -2103,6 +2151,14 @@ msgctxt "TvShell"
 msgid "Try again"
 msgstr "もう一度試す"
 
+msgctxt "VideoControls"
+msgid "Turn the sound off"
+msgstr "音を消す"
+
+msgctxt "VideoControls"
+msgid "Turn the sound on"
+msgstr "音を出す"
+
 msgctxt "DesktopShell"
 msgid "Type a name and press Enter, or paste a link to a project. Only apps that work on this device are listed."
 msgstr "名前を入力して Enter キーを押すか、プロジェクトのリンクを貼り付けてください。このデバイスで使えるアプリだけが表示されます。"
@@ -2226,6 +2282,10 @@ msgstr "{} を今すぐアップデート"
 msgctxt "AppTile"
 msgid "Update {} now"
 msgstr "{} を今すぐアップデート"
+
+msgctxt "SafetyRows"
+msgid "Updates"
+msgstr "アップデート"
 
 msgctxt "SettingsBody"
 msgid "Updates"
@@ -2375,14 +2435,6 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "みんなのレビュー"
 
-msgctxt "SafetyPanel"
-msgid "What to know about {}"
-msgstr "{} について知っておくこと"
-
-msgctxt "TvShell"
-msgid "What to know about {}"
-msgstr "{} について知っておくこと"
-
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "どうなりますか？"
@@ -2407,6 +2459,10 @@ msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "アプリの提供元"
 
+msgctxt "VideoControls"
+msgid "Where the video is"
+msgstr "動画の位置"
+
 msgctxt "SettingsBody"
 msgid "Windows apps"
 msgstr "Windows アプリ"
@@ -2426,10 +2482,6 @@ msgstr "対応環境"
 msgctxt "TvShell"
 msgid "Works on"
 msgstr "対応環境"
-
-msgctxt "SafetyLegend"
-msgid "Worth knowing"
-msgstr "知っておくとよいこと"
 
 msgctxt "SafetyRows"
 msgid "Worth knowing"
@@ -2616,6 +2668,26 @@ msgid "{n} link"
 msgid_plural "{n} links"
 msgstr[0] "{n} 件のリンク"
 
+msgctxt "SafetyTally"
+msgid "{n} protection"
+msgid_plural "{n} protections"
+msgstr[0] "保護 {n} 件"
+
+msgctxt "SafetyTally"
+msgid "{n} risk"
+msgid_plural "{n} risks"
+msgstr[0] "リスク {n} 件"
+
+msgctxt "SafetyTally"
+msgid "{n} thing worth knowing"
+msgid_plural "{n} things worth knowing"
+msgstr[0] "注意点 {n} 件"
+
+msgctxt "SafetyTally"
+msgid "{n} to know"
+msgid_plural "{n} to know"
+msgstr[0] "注意点 {n} 件"
+
 msgctxt "LibraryBody"
 msgid "{n} update available"
 msgid_plural "{n} updates available"
@@ -2628,6 +2700,14 @@ msgstr "{}  OK を押すともう一度試します。"
 msgctxt "OptionCard"
 msgid "{} download"
 msgstr "{} ダウンロード"
+
+msgctxt "SafetyPanel"
+msgid "{} security details"
+msgstr "{} のセキュリティの詳細"
+
+msgctxt "TvShell"
+msgid "{} security details"
+msgstr "{} のセキュリティの詳細"
 
 msgctxt "AppTile"
 msgid "{} sources"

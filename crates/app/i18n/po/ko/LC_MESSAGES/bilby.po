@@ -40,17 +40,9 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "게임 컨트롤러가 연결되어 있습니다. Bilby에는 소파에서 보기 좋게 글자가 큰 레이아웃이 있으며, 리모컨이나 키보드의 방향키로 조작합니다. 나중에 설정에서 바꿀 수 있습니다."
 
-msgctxt "SafetyLegend"
-msgid "A protection"
-msgstr "보호"
-
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "보호"
-
-msgctxt "SafetyLegend"
-msgid "A risk"
-msgstr "위험"
 
 msgctxt "SafetyRows"
 msgid "A risk"
@@ -91,6 +83,10 @@ msgstr "이 웹사이트 정보"
 msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "이 웹사이트 정보"
+
+msgctxt "SafetyRows"
+msgid "Access"
+msgstr "접근"
 
 msgctxt "SettingsBody"
 msgid "Accounts"
@@ -492,6 +488,14 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "{} 설치 제거 확인"
 
+msgctxt "DetailsBody"
+msgid "Connect Steam"
+msgstr "Steam 연결"
+
+msgctxt "DetailsBody"
+msgid "Connect your Steam account"
+msgstr "Steam 계정 연결"
+
 msgctxt "CommandBox"
 msgid "Copied"
 msgstr "복사됨"
@@ -595,6 +599,10 @@ msgstr "그래도 다운로드"
 msgctxt "DetailsBody"
 msgid "Download anyway: {}"
 msgstr "그래도 다운로드: {}"
+
+msgctxt "SafetyRows"
+msgid "Download check"
+msgstr "다운로드 확인"
 
 msgctxt "DetailsBody"
 msgid "Download size"
@@ -780,6 +788,14 @@ msgstr "홈"
 msgctxt "SettingsBody"
 msgid "How Windows apps run"
 msgstr "Windows 앱 실행 방식"
+
+msgctxt "SafetyRows"
+msgid "How it is built"
+msgstr "빌드 방식"
+
+msgctxt "VideoControls"
+msgid "How loud the video is"
+msgstr "동영상 음량"
 
 msgctxt "SourceRow"
 msgid "How safe is it?"
@@ -1098,6 +1114,10 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "아직 이 TV용 항목이 없습니다. 위쪽 버튼을 눌러 검색하세요."
 
+msgctxt "TvShell"
+msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
+msgstr "OK 일시정지 · 좌우 이동 · 상하 음량 · 뒤로 닫기"
+
 msgctxt "SettingsBody"
 msgid "Off"
 msgstr "끔"
@@ -1246,9 +1266,17 @@ msgctxt "SettingsBody"
 msgid "Paste a token"
 msgstr "토큰 붙여 넣기"
 
+msgctxt "VideoControls"
+msgid "Pause"
+msgstr "일시정지"
+
 msgctxt "SettingsBody"
 msgid "Performance figures"
 msgstr "성능 수치"
+
+msgctxt "SafetyRows"
+msgid "Permissions it asks for"
+msgstr "요청하는 권한"
 
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
@@ -1273,6 +1301,10 @@ msgstr "사진 {0}/{1}, 크게 보기"
 msgctxt "TvShell"
 msgid "Pictures"
 msgstr "사진"
+
+msgctxt "VideoControls"
+msgid "Play"
+msgstr "재생"
 
 msgctxt "DetailsBody"
 msgid "Play video: {}"
@@ -1341,6 +1373,10 @@ msgstr "Proton 버전"
 msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Windows 앱용 Proton 버전"
+
+msgctxt "SafetyRows"
+msgid "Publisher"
+msgstr "게시자"
 
 msgctxt "SettingsBody"
 msgid "QR code to scan with the Steam app"
@@ -1494,6 +1530,10 @@ msgctxt "TvShell"
 msgid "Review"
 msgstr "리뷰"
 
+msgctxt "SafetyRows"
+msgid "Review process"
+msgstr "검토 절차"
+
 msgctxt "TvShell"
 msgid "Review {0} of {1}"
 msgstr "리뷰 {0}/{1}"
@@ -1521,6 +1561,10 @@ msgstr "리뷰는 다른 사람들이 작성한 것이며 GNOME과 KDE 앱 스�
 msgctxt "TvShell"
 msgid "Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use."
 msgstr "리뷰는 다른 사람들이 작성한 것이며 GNOME과 KDE 앱 스토어가 사용하는 평점 서비스에서 가져옵니다."
+
+msgctxt "DetailsBody"
+msgid "Reviews are written by people who own the game, on Steam."
+msgstr "리뷰는 게임을 보유한 사람들이 Steam에서 작성한 것입니다."
 
 msgctxt "SettingsBody"
 msgid "Same as the others"
@@ -1943,6 +1987,10 @@ msgctxt "TvShell"
 msgid "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away."
 msgstr "Steam이 Bilby에 계정 키를 줍니다. Bilby는 보유 목록을 읽는 데 한 번만 쓰고 버립니다."
 
+msgctxt "DetailsBody"
+msgid "Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours."
+msgstr "Steam은 게임을 보유한 사람의 리뷰만 받습니다. Steam 계정을 연결하면 Bilby가 어떤 게임이 사용자의 것인지 알 수 있습니다."
+
 msgctxt "SettingsBody"
 msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
 msgstr "Steam의 로그인 페이지가 작은 창에서 열립니다. 브라우저가 Steam에 목록을 요청하므로 키가 Bilby에 전달되지 않습니다."
@@ -2103,6 +2151,14 @@ msgctxt "TvShell"
 msgid "Try again"
 msgstr "다시 시도"
 
+msgctxt "VideoControls"
+msgid "Turn the sound off"
+msgstr "소리 끄기"
+
+msgctxt "VideoControls"
+msgid "Turn the sound on"
+msgstr "소리 켜기"
+
 msgctxt "DesktopShell"
 msgid "Type a name and press Enter, or paste a link to a project. Only apps that work on this device are listed."
 msgstr "이름을 입력하고 Enter를 누르거나 프로젝트 링크를 붙여 넣으세요. 이 기기에서 작동하는 앱만 표시됩니다."
@@ -2226,6 +2282,10 @@ msgstr "지금 {} 업데이트"
 msgctxt "AppTile"
 msgid "Update {} now"
 msgstr "지금 {} 업데이트"
+
+msgctxt "SafetyRows"
+msgid "Updates"
+msgstr "업데이트"
 
 msgctxt "SettingsBody"
 msgid "Updates"
@@ -2375,14 +2435,6 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "사람들이 쓴 글"
 
-msgctxt "SafetyPanel"
-msgid "What to know about {}"
-msgstr "{}에 대해 알아 둘 점"
-
-msgctxt "TvShell"
-msgid "What to know about {}"
-msgstr "{}에 대해 알아 둘 점"
-
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "어떻게 되나요?"
@@ -2407,6 +2459,10 @@ msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "앱을 가져오는 곳"
 
+msgctxt "VideoControls"
+msgid "Where the video is"
+msgstr "동영상 위치"
+
 msgctxt "SettingsBody"
 msgid "Windows apps"
 msgstr "Windows 앱"
@@ -2426,10 +2482,6 @@ msgstr "지원 기기"
 msgctxt "TvShell"
 msgid "Works on"
 msgstr "지원 기기"
-
-msgctxt "SafetyLegend"
-msgid "Worth knowing"
-msgstr "알아 두면 좋은 점"
 
 msgctxt "SafetyRows"
 msgid "Worth knowing"
@@ -2616,6 +2668,26 @@ msgid "{n} link"
 msgid_plural "{n} links"
 msgstr[0] "링크 {n}개"
 
+msgctxt "SafetyTally"
+msgid "{n} protection"
+msgid_plural "{n} protections"
+msgstr[0] "보호 {n}개"
+
+msgctxt "SafetyTally"
+msgid "{n} risk"
+msgid_plural "{n} risks"
+msgstr[0] "위험 {n}개"
+
+msgctxt "SafetyTally"
+msgid "{n} thing worth knowing"
+msgid_plural "{n} things worth knowing"
+msgstr[0] "참고 {n}개"
+
+msgctxt "SafetyTally"
+msgid "{n} to know"
+msgid_plural "{n} to know"
+msgstr[0] "참고 {n}개"
+
 msgctxt "LibraryBody"
 msgid "{n} update available"
 msgid_plural "{n} updates available"
@@ -2628,6 +2700,14 @@ msgstr "{}  OK를 눌러 다시 시도하세요."
 msgctxt "OptionCard"
 msgid "{} download"
 msgstr "다운로드 {}"
+
+msgctxt "SafetyPanel"
+msgid "{} security details"
+msgstr "{} 보안 세부 정보"
+
+msgctxt "TvShell"
+msgid "{} security details"
+msgstr "{} 보안 세부 정보"
 
 msgctxt "AppTile"
 msgid "{} sources"

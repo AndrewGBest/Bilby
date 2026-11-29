@@ -49,9 +49,19 @@ pub(crate) fn spread_shares(rating: bilby_core::model::Rating) -> ModelRc<f32> {
 }
 
 pub(crate) fn option_row(o: &InstallOption) -> OptionRow {
+    // Something another store installs is not a file: it goes by what pressing it
+    // does ("Install with Steam"), with a line on what that means.
+    let handover = o.info.format == bilby_core::asset::Format::StoreApp;
+    let (label, file) = match (handover, o.plan.verb.starts_with("Install")) {
+        // (not shown)
+        (false, _) => (l(o.label()), o.asset.name.clone().into()),
+        (true, true) => (l(&o.asset.name), l("The store downloads it, installs it and keeps it up to date.")),
+        (true, false) => (l(&o.asset.name), l("Opens its page there, where it can be bought or looked at.")),
+    };
     OptionRow {
-        file: o.asset.name.clone().into(),
-        label: l(o.label()),
+        handover,
+        file,
+        label,
         size: human_size(o.asset.size).into(),
         note: l(o.verdict.note.clone().unwrap_or_default()),
         native: o.verdict.level == bilby_core::compat::Level::Native,

@@ -460,7 +460,7 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     // Nobody checks GitHub (a risk); this file has a checksum beside it (a protection).
     assert_eq!((facts[0].mark, facts[0].text.as_str()), (2, "GitHub has no review process. Anyone can publish there."));
     assert_eq!((facts[2].mark, facts[2].text.as_str()), (0, "Bilby checks that the download is the genuine file."));
-    assert!(s.has("What to know about GitHub"));
+    assert!(s.has("GitHub security details"));
     assert!(!s.has("Compare with the other sources"), "there is no other source to compare with");
 
     // An app with a second source: the same questions for that one, a press away.

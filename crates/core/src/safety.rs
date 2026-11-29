@@ -21,16 +21,44 @@ pub enum Mark {
     Risk,
 }
 
+/// What a fact is about. The five that every source has come in this order.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum About {
+    Review,
+    Build,
+    Download,
+    Access,
+    Updates,
+    /// Who publishes this one app, where the source has confirmed it.
+    Publisher,
+    Other,
+}
+
+const IN_ORDER: [About; 5] = [About::Review, About::Build, About::Download, About::Access, About::Updates];
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Fact {
     pub mark: Mark,
+    pub about: About,
+    pub text: String,
+    /// What a sandboxed app asks to reach beyond its sandbox, under the fact that
+    /// says it is sandboxed: each with what it is about ("Files") and what it asks.
+    pub permissions: Vec<Permission>,
+}
+
+/// One thing an app asks leave for.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Permission {
+    pub mark: Mark,
+    /// What it is about: "Files", "Network", "Devices".
+    pub about: &'static str,
     pub text: String,
 }
 
 const LOOSE: &str = "Not sandboxed. It can access your files and anything else you can.";
 
 fn fact(mark: Mark, text: &str) -> Fact {
-    Fact { mark, text: text.to_string() }
+    Fact { mark, about: About::Other, text: text.to_string(), permissions: Vec::new() }
 }
 
 /// Five things about a source, always in this order: who reviews what it carries,
@@ -127,13 +155,8 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         S::Snap => (Good, "Updates by itself in the background. You do not need to do anything."),
         _ => (Good, "Bilby updates it, based on your settings."),
     };
-    vec![
-        fact(checks.0, checks.1),
-        fact(builds.0, builds.1),
-        fact(download.0, download.1),
-        fact(reach.0, reach.1),
-        fact(updates.0, updates.1),
-    ]
+    let five = [checks, builds, download, reach, updates];
+    five.into_iter().zip(IN_ORDER).map(|((mark, text), about)| Fact { about, ..fact(mark, text) }).collect()
 }
 
 /// The answers for one app and the file that would be installed: its source's, made
@@ -179,32 +202,33 @@ pub fn of_app(app: &AppSummary, option: Option<&InstallOption>, own: Vec<Fact>, 
             facts[4] = fact(Mark::Note, "Bilby downloads new versions. You unpack and run them yourself.");
         }
     }
-    // A snap says for itself whether it is confined: that takes the general line's place.
+    // A snap says for itself whether it is confined, and a Flatpak what it asks to
+    // reach: that takes the place of what is said of the source in general.
     let mut own = own;
-    if kind == SourceKind::Snap && !own.is_empty() {
+    if matches!(kind, SourceKind::Snap | SourceKind::Flathub) && !own.is_empty() {
         facts[3] = own.remove(0);
+    } else if kind == SourceKind::Flathub {
+        // On the app's own page, "shown on its page" would send the person in a circle.
+        facts[3] = fact(Mark::Good, "Sandboxed by Flatpak.");
     }
-    // What this app may reach is known: the lines that follow say it.
-    // On the app's own page, "shown on its page" would send the person in a circle.
-    if kind == SourceKind::Flathub {
-        facts[3] = match own.is_empty() {
-            true => fact(Mark::Good, "Sandboxed by Flatpak."),
-            false => fact(Mark::Good, "Sandboxed. This app's permissions are listed below."),
-        };
+    // Whatever was put in their places, the five are still about the same five things.
+    for (fact, about) in facts.iter_mut().zip(IN_ORDER) {
+        fact.about = about;
     }
-    // What this one app asks to reach goes right under what its source allows.
+    // Anything else the source says of this one app goes right under that.
     facts.splice(4..4, own);
     if app.verified {
         let said = format!("{} has confirmed that the developer publishes this app.", kind.label());
-        facts.insert(1, Fact { mark: Mark::Good, text: said });
+        facts.insert(1, Fact { about: About::Publisher, ..fact(Mark::Good, &said) });
     }
     facts
 }
 
 /// What a Flatpak may reach beyond its sandbox, from the permissions Flathub lists:
 /// `filesystems` ("host", "home:ro", "xdg-download"), `devices` ("all", "dri") and
-/// `shared` ("network", "ipc"). Always says something of the person's files and of
-/// the network, so that "its permissions" is never left for them to look up.
+/// `shared` ("network", "ipc"). One fact, that it is sandboxed, with what it asks
+/// for under it: always its files and the network, so that "its permissions" is
+/// never left for the person to look up.
 pub fn of_flatpak(filesystems: &[String], devices: &[String], shared: &[String]) -> Vec<Fact> {
     let place = |entry: &String| entry.split(':').next().unwrap_or("").to_string();
     let everything = |entry: &&String| matches!(place(entry).as_str(), "host" | "home" | "~"); // (not shown)
@@ -216,31 +240,35 @@ pub fn of_flatpak(filesystems: &[String], devices: &[String], shared: &[String])
             .any(|known| place == *known || place.starts_with(&format!("{known}/")))
             || place.starts_with("~/") // (not shown)
     };
+    let asks = |mark: Mark, about: &'static str, text: &str| Permission { mark, about, text: text.to_string() };
     let all: Vec<&String> = filesystems.iter().filter(everything).collect();
-    let mut facts = Vec::new();
-    if !all.is_empty() {
-        let only_reads = all.iter().all(|entry| entry.ends_with(":ro")); // (not shown)
-        let text = if only_reads {
-            "This app asks to read all your files."
-        } else {
-            "This app asks to read and change all your files."
-        };
-        facts.push(fact(Mark::Risk, text));
+    let mut permissions = Vec::new();
+    permissions.push(if !all.is_empty() {
+        match all.iter().all(|entry| entry.ends_with(":ro")) {
+            // (not shown)
+            true => asks(Mark::Risk, FILES, "It can read all your files."),
+            false => asks(Mark::Risk, FILES, "It can read and change all your files."),
+        }
     } else if filesystems.iter().any(|entry| folder(&entry)) {
-        facts.push(fact(Mark::Note, "This app asks for some of your folders, such as Downloads or Pictures."));
+        asks(Mark::Note, FILES, "It can reach some of your folders, such as Downloads or Pictures.")
     } else {
-        facts.push(fact(Mark::Good, "This app can only open the files you choose."));
-    }
-    if shared.iter().any(|what| what == "network") {
-        facts.push(fact(Mark::Note, "This app can use the network."));
-    } else {
-        facts.push(fact(Mark::Good, "This app cannot use the network."));
-    }
+        asks(Mark::Good, FILES, "It can only open the files you choose.")
+    });
+    permissions.push(match shared.iter().any(|what| what == "network") {
+        true => asks(Mark::Note, NETWORK, "It can use the network."),
+        false => asks(Mark::Good, NETWORK, "It cannot use the network."),
+    });
     if devices.iter().any(|device| device == "all") {
-        facts.push(fact(Mark::Note, "This app asks to use every device, such as the camera."));
+        permissions.push(asks(Mark::Note, DEVICES, "It can use every device, such as the camera."));
     }
-    facts
+    // Sandboxed all the same, but a sandbox with all the person's files in it holds little.
+    let mark = if permissions.iter().any(|p| p.mark == Mark::Risk) { Mark::Note } else { Mark::Good };
+    vec![Fact { permissions, ..fact(mark, "Sandboxed. It can reach only what it has permission for.") }]
 }
+
+pub const FILES: &str = "Files";
+pub const NETWORK: &str = "Network";
+pub const DEVICES: &str = "Devices";
 
 /// Whether a snap is held in, from the `confinement` the Snap Store lists for it:
 /// "strict", or "classic" and "devmode", which are not held in at all.
@@ -381,27 +409,35 @@ mod tests {
 
     #[test]
     fn a_flatpak_says_what_it_may_reach() {
-        let asks = |files: &[&str], devices: &[&str], shared: &[&str]| -> Vec<String> {
+        let asks = |files: &[&str], devices: &[&str], shared: &[&str]| -> (Mark, Vec<(Mark, &'static str, String)>) {
             let owned = |list: &[&str]| list.iter().map(|s| s.to_string()).collect::<Vec<String>>();
-            of_flatpak(&owned(files), &owned(devices), &owned(shared)).into_iter().map(|fact| fact.text).collect()
+            let mut facts = of_flatpak(&owned(files), &owned(devices), &owned(shared));
+            assert_eq!(facts.len(), 1, "one fact, with the permissions under it");
+            let fact = facts.remove(0);
+            assert_eq!(fact.text, "Sandboxed. It can reach only what it has permission for.");
+            (fact.mark, fact.permissions.into_iter().map(|p| (p.mark, p.about, p.text)).collect())
         };
+        // All files and every device: sandboxed in name, and said to be worth a look.
+        let (mark, wide) = asks(&["xdg-config/GIMP:create", "host"], &["all"], &["ipc", "network"]);
+        assert_eq!(mark, Mark::Note);
         assert_eq!(
-            asks(&["xdg-config/GIMP:create", "host"], &["all"], &["ipc", "network"]),
+            wide,
             [
-                "This app asks to read and change all your files.",
-                "This app can use the network.",
-                "This app asks to use every device, such as the camera."
+                (Mark::Risk, "Files", "It can read and change all your files.".to_string()),
+                (Mark::Note, "Network", "It can use the network.".to_string()),
+                (Mark::Note, "Devices", "It can use every device, such as the camera.".to_string()),
             ]
         );
-        assert_eq!(asks(&["home:ro"], &["dri"], &[])[0], "This app asks to read all your files.");
+        assert_eq!(asks(&["home:ro"], &["dri"], &[]).1[0].2, "It can read all your files.");
+        // Some folders, no network.
+        let (mark, some) = asks(&["xdg-download", "/tmp"], &[], &[]);
+        assert_eq!(mark, Mark::Good);
         assert_eq!(
-            asks(&["xdg-download", "/tmp"], &[], &[]),
-            [
-                "This app asks for some of your folders, such as Downloads or Pictures.",
-                "This app cannot use the network."
-            ]
+            some[0],
+            (Mark::Note, "Files", "It can reach some of your folders, such as Downloads or Pictures.".to_string())
         );
+        assert_eq!(some[1], (Mark::Good, "Network", "It cannot use the network.".to_string()));
         // Its own settings folder is not one of the person's.
-        assert_eq!(asks(&["xdg-config/app:create"], &["dri"], &[])[0], "This app can only open the files you choose.");
+        assert_eq!(asks(&["xdg-config/app:create"], &["dri"], &[]).1[0].2, "It can only open the files you choose.");
     }
 }

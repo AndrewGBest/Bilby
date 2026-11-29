@@ -5,9 +5,9 @@
 //! pictures wait in a short queue; a timer on the interface's side shows each one when
 //! its moment comes, by a clock that starts with the first picture and the sound.
 //!
-//! This is a player for trailers, not a media player: it plays from the start to the
-//! end, or until it is closed. There is no seeking and no pause. Pictures are decoded
-//! on the processor, at 720 lines at most.
+//! It can be paused, moved about in (a stream comes in pieces a few seconds long, and
+//! playing starts again from the piece that holds the moment asked for) and made
+//! louder or quieter. Pictures are decoded on the processor, at 720 lines at most.
 //!
 //! [Tried against Steam's trailers on Linux. Not on Windows or macOS, and never where
 //! there is a sound device: the machine it was written on has none.]
@@ -42,8 +42,17 @@ struct Player {
     frames: Receiver<Frame>,
     /// The next picture, taken from the queue and not yet due.
     waiting: Option<Frame>,
-    /// When the first picture was shown: the clock everything else goes by.
-    started: Option<Instant>,
+    /// Has a picture been shown since playing started, or started again from
+    /// somewhere else?
+    started: bool,
+    /// The clock everything goes by: where in the video it stood when it was last
+    /// set going, and when that was. Not going while paused.
+    stood: Duration,
+    going: Option<Instant>,
+    paused: bool,
+    /// How long the whole video is, in thousandths of a second, once its list is read.
+    length: Arc<AtomicU64>,
+    volume: f32,
     /// Why the pictures stopped, when they stopped for a fault.
     failed: Arc<Mutex<Option<String>>>,
     sound: Option<Sound>,
@@ -56,6 +65,19 @@ struct Sound {
     // Dropping the stream ends the sound.
     _stream: rodio::OutputStream,
     sink: Arc<rodio::Sink>,
+}
+
+impl Player {
+    /// Where in the video it is now.
+    fn at(&self) -> Duration {
+        self.stood + self.going.map(|since| since.elapsed()).unwrap_or_default()
+    }
+}
+
+/// "1:05" for sixty-five seconds.
+fn clock(seconds: f32) -> String {
+    let whole = seconds.max(0.0) as u64;
+    format!("{}:{:02}", whole / 60, whole % 60)
 }
 
 thread_local! {
@@ -82,6 +104,7 @@ fn pictures(
     http: &dyn Http,
     folder: &Path,
     list: &video::Playlist,
+    (first_piece, starts): (usize, Duration),
     frames: &SyncSender<Frame>,
     stop: &AtomicBool,
 ) -> Result<(), String> {
@@ -107,12 +130,12 @@ fn pictures(
         let (width, height) = yuv.dimensions();
         let mut pixels = SharedPixelBuffer::<Rgba8Pixel>::new(width as u32, height as u32);
         yuv.write_rgba8(pixels.make_mut_bytes());
-        let at = Duration::from_micros(ticks * 1_000_000 / track.timescale.max(1) as u64);
+        let at = starts + Duration::from_micros(ticks * 1_000_000 / track.timescale.max(1) as u64);
         ticks += lasts as u64;
         frames.send(Frame { at, pixels }).is_ok()
     };
     let mut lasts = 0;
-    for piece in &list.segments {
+    for piece in &list.segments[first_piece.min(list.segments.len())..] {
         let bytes = fetch(http, folder, piece, stop)?;
         let mut first = true;
         for (range, duration) in video::samples(&track, &bytes) {
@@ -145,6 +168,7 @@ fn sound(
     http: &dyn Http,
     folder: &Path,
     list: &video::Playlist,
+    first_piece: usize,
     sink: &rodio::Sink,
     stop: &AtomicBool,
 ) -> Result<(), String> {
@@ -161,7 +185,7 @@ fn sound(
     let mut decoder =
         symphonia_codec_aac::AacDecoder::try_new(&settings, &DecoderOptions::default()).map_err(|e| e.to_string())?;
     let mut ticks = 0u64;
-    for piece in &list.segments {
+    for piece in &list.segments[first_piece.min(list.segments.len())..] {
         while sink.len() > 4 && !stop.load(Ordering::SeqCst) {
             std::thread::sleep(Duration::from_millis(100));
         }
@@ -196,7 +220,18 @@ impl App {
         let store = ui.global::<Store>();
         store.set_video_frame(slint::Image::default());
         store.set_video_open(true);
+        self.play_from(ui, url, Duration::ZERO, false, 1.0);
+    }
+
+    /// Start playing `url` from `from` in it: at first, and again whenever the
+    /// person moves to another moment. What was playing is stopped; the picture on
+    /// screen stays until the new one arrives.
+    fn play_from(self: &Arc<Self>, ui: &AppWindow, url: &str, from: Duration, paused: bool, volume: f32) {
+        if let Some(old) = PLAYER.with(|p| p.borrow_mut().take()) {
+            old.stop.store(true, Ordering::SeqCst);
+        }
         let (stop, failed) = (Arc::new(AtomicBool::new(false)), Arc::new(Mutex::new(None)));
+        let length = Arc::new(AtomicU64::new(0));
         let (send, frames) = sync_channel::<Frame>(6);
         let http = self.catalog().http();
         let folder: PathBuf = self.dirs.cache.join("video");
@@ -207,11 +242,12 @@ impl App {
             stream.log_on_drop(false);
             let sink = Arc::new(rodio::Sink::connect_new(stream.mixer()));
             sink.pause();
+            sink.set_volume(volume);
             Sound { _stream: stream, sink }
         });
         let sink = sound_out.as_ref().map(|s| s.sink.clone());
 
-        let (list, stop_too, failed_too) = (url.to_string(), stop.clone(), failed.clone());
+        let (list, stop_too, failed_too, length_too) = (url.to_string(), stop.clone(), failed.clone(), length.clone());
         std::thread::spawn(move || {
             let outcome = (|| -> Result<(), String> {
                 let text = http.get(&list).map_err(|e| e.to_string())?;
@@ -222,14 +258,19 @@ impl App {
                     video::playlist(&text, url).ok_or_else(|| "it is not a stream Bilby can play".to_string())
                 };
                 let seen = read(&size.url)?;
+                length_too.store((seen.length() * 1000.0) as u64, Ordering::SeqCst);
+                // From the piece that holds the moment asked for: each starts with a
+                // whole picture, so playing can begin at any of them.
+                let (piece, starts) = seen.piece_at(from.as_secs_f32());
                 // The sound goes its own way: without it the video is silent, not stopped.
                 if let (Some(sink), Some(heard)) = (sink, master.audio.as_deref().and_then(|url| read(url).ok())) {
                     let (http, folder, stop) = (http.clone(), folder.clone(), stop_too.clone());
+                    let piece = heard.piece_at(starts + 0.01).0;
                     std::thread::spawn(move || {
-                        let _ = sound(http.as_ref(), &folder, &heard, &sink, &stop);
+                        let _ = sound(http.as_ref(), &folder, &heard, piece, &sink, &stop);
                     });
                 }
-                pictures(http.as_ref(), &folder, &seen, &send, &stop_too)
+                pictures(http.as_ref(), &folder, &seen, (piece, Duration::from_secs_f32(starts)), &send, &stop_too)
             })();
             if let Err(why) = outcome {
                 *failed_too.lock().unwrap() = Some(why);
@@ -247,13 +288,94 @@ impl App {
             stop,
             frames,
             waiting: None,
-            started: None,
+            started: false,
+            stood: from,
+            going: None,
+            paused,
+            length,
+            volume,
             failed,
             sound: sound_out,
             url: url.to_string(),
             _timer: timer,
         };
         PLAYER.with(|p| *p.borrow_mut() = Some(player));
+        let store = ui.global::<Store>();
+        store.set_video_paused(paused);
+        store.set_video_volume(volume);
+    }
+
+    /// Pause, or carry on.
+    pub fn toggle_video(&self, ui: &AppWindow) {
+        let paused = PLAYER.with(|p| {
+            let mut player = p.borrow_mut();
+            let player = player.as_mut()?;
+            player.paused = !player.paused;
+            match player.paused {
+                true => {
+                    player.stood = player.at();
+                    player.going = None;
+                }
+                // (Before the first picture there is no clock to set going yet.)
+                false if player.started => player.going = Some(Instant::now()),
+                false => {}
+            }
+            if let Some(sound) = &player.sound {
+                match player.paused || !player.started {
+                    true => sound.sink.pause(),
+                    false => sound.sink.play(),
+                }
+            }
+            Some(player.paused)
+        });
+        if let Some(paused) = paused {
+            ui.global::<Store>().set_video_paused(paused);
+        }
+    }
+
+    /// Move to another moment: `to` is how far through, from 0 to 1.
+    pub fn seek_video(self: &Arc<Self>, ui: &AppWindow, to: f32) {
+        let length = PLAYER.with(|p| p.borrow().as_ref().map(|player| player.length.load(Ordering::SeqCst)));
+        if let Some(length) = length.filter(|length| *length > 0) {
+            self.move_video_to(ui, Duration::from_millis((length as f32 * to.clamp(0.0, 1.0)) as u64));
+        }
+    }
+
+    /// Step back or forward by so many seconds.
+    pub fn skip_video(self: &Arc<Self>, ui: &AppWindow, seconds: i32) {
+        let now = PLAYER.with(|p| p.borrow().as_ref().map(|player| player.at()));
+        if let Some(now) = now {
+            let to = now.as_secs_f32() + seconds as f32;
+            self.move_video_to(ui, Duration::from_secs_f32(to.max(0.0)));
+        }
+    }
+
+    fn move_video_to(self: &Arc<Self>, ui: &AppWindow, to: Duration) {
+        let kept = PLAYER.with(|p| {
+            let player = p.borrow();
+            let player = player.as_ref()?;
+            let length = Duration::from_millis(player.length.load(Ordering::SeqCst));
+            // Never past the end: the last second is as far as it goes.
+            let to = to.min(length.saturating_sub(Duration::from_secs(1)));
+            Some((player.url.clone(), to, player.paused, player.volume))
+        });
+        if let Some((url, to, paused, volume)) = kept {
+            self.play_from(ui, &url, to, paused, volume);
+        }
+    }
+
+    /// Louder or quieter: from 0, silent, to 1.
+    pub fn set_video_volume(&self, ui: &AppWindow, volume: f32) {
+        let volume = volume.clamp(0.0, 1.0);
+        PLAYER.with(|p| {
+            if let Some(player) = p.borrow_mut().as_mut() {
+                player.volume = volume;
+                if let Some(sound) = &player.sound {
+                    sound.sink.set_volume(volume);
+                }
+            }
+        });
+        ui.global::<Store>().set_video_volume(volume);
     }
 
     /// Put the picture that is due on screen, and close the player when the video
@@ -262,6 +384,7 @@ impl App {
         let mut due = None;
         let mut over = false;
         let mut failed = None;
+        let mut where_it_is = None;
         PLAYER.with(|p| {
             let mut player = p.borrow_mut();
             let Some(player) = player.as_mut() else { return };
@@ -277,27 +400,45 @@ impl App {
                         }
                     }
                 }
-                // The clock starts with the first picture, and the sound with it.
-                let sound = player.sound.as_ref();
-                let started = *player.started.get_or_insert_with(|| {
-                    if let Some(sound) = sound {
-                        sound.sink.play();
+                // The clock starts with the first picture, at that picture's own
+                // moment, and the sound with it. Paused, the picture is still shown,
+                // so that moving about while paused shows where one has got to.
+                if !player.started {
+                    player.started = true;
+                    player.stood = player.waiting.as_ref().map_or(player.stood, |frame| frame.at);
+                    if !player.paused {
+                        player.going = Some(Instant::now());
+                        if let Some(sound) = &player.sound {
+                            sound.sink.play();
+                        }
                     }
-                    Instant::now()
-                });
-                if player.waiting.as_ref().is_some_and(|frame| frame.at <= started.elapsed()) {
+                    due = player.waiting.take();
+                    continue;
+                }
+                if player.waiting.as_ref().is_some_and(|frame| frame.at <= player.at()) {
                     due = player.waiting.take();
                 } else {
                     break;
                 }
             }
+            where_it_is = Some((player.at().as_secs_f32(), player.length.load(Ordering::SeqCst) as f32 / 1000.0));
         });
+        let store = ui.global::<Store>();
         if let Some(frame) = due {
-            ui.global::<Store>().set_video_frame(slint::Image::from_rgba8(frame.pixels));
+            store.set_video_frame(slint::Image::from_rgba8(frame.pixels));
+        }
+        if let Some((at, length)) = where_it_is {
+            let at = if length > 0.0 { at.min(length) } else { at };
+            // Only when the second changes: the words are not redrawn sixty times in each.
+            let said = if length > 0.0 { format!("{} / {}", clock(at), clock(length)) } else { clock(at) };
+            if store.get_video_time() != said.as_str() {
+                store.set_video_time(said.into());
+            }
+            store.set_video_progress(if length > 0.0 { at / length } else { 0.0 });
         }
         if over {
             // Nothing was ever shown: another player may manage what this one could not.
-            let never_started = PLAYER.with(|p| p.borrow().as_ref().is_some_and(|player| player.started.is_none()));
+            let never_started = PLAYER.with(|p| p.borrow().as_ref().is_some_and(|player| !player.started));
             self.stop_video(ui);
             if let (true, Some((why, url))) = (never_started, failed) {
                 if self.play_outside(&url).is_err() {
@@ -315,5 +456,7 @@ impl App {
         let store = ui.global::<Store>();
         store.set_video_open(false);
         store.set_video_frame(slint::Image::default());
+        store.set_video_time(slint::SharedString::new());
+        store.set_video_progress(0.0);
     }
 }

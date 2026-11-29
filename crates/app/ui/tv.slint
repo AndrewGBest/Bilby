@@ -5,6 +5,7 @@
 import { Theme } from "theme.slint";
 import { AppCard, Section, Store } from "types.slint";
 import { AppIcon, Busy, FadeIn, ProgressBar, SafetyRows } from "widgets.slint";
+import { VideoControls } from "overlays.slint";
 
 // Sizes follow Android TV's guidance: content stays inside a 48dp side and 27dp
 // top/bottom margin, body text is 12dp or larger, and the focused item grows a little
@@ -1048,10 +1049,21 @@ export component TvShell inherits Rectangle {
                 }
                 return accept;
             }
-            // A video playing has the remote: Back or OK stops it.
+            // A video playing has the remote: OK pauses it and carries on, Left and
+            // Right step through it, Up and Down change how loud it is, Back ends it.
             if (Store.video-open) {
-                if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace || event.text == Key.Return || event.text == " ") {
+                if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace) {
                     Store.stop-video();
+                } else if (event.text == Key.Return || event.text == " ") {
+                    Store.toggle-video();
+                } else if (event.text == Key.LeftArrow) {
+                    Store.skip-video(-10);
+                } else if (event.text == Key.RightArrow) {
+                    Store.skip-video(10);
+                } else if (event.text == Key.UpArrow) {
+                    Store.set-video-volume(min(1, Store.video-volume + 0.1));
+                } else if (event.text == Key.DownArrow) {
+                    Store.set-video-volume(max(0, Store.video-volume - 0.1));
                 }
                 return accept;
             }
@@ -2341,7 +2353,7 @@ export component TvShell inherits Rectangle {
                 if Store.options.length > 0 && Store.options[0].size != "" : TvFact { u: root.u; name: @tr("Download size"); value: Store.options[0].size; }
                 // What the source does to keep the person safe: read, not pressed.
                 if Store.safety.length > 0 : Rectangle { height: 8 * u; }
-                if Store.safety.length > 0 : Text { text: @tr("What to know about {}", Store.app.source); color: root.sec == 5 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; wrap: word-wrap; }
+                if Store.safety.length > 0 : Text { text: @tr("{} security details", Store.app.source); color: root.sec == 5 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; wrap: word-wrap; }
                 if Store.safety.length > 0 : SafetyRows { facts: Store.safety; font-size: 12 * u; }
                 if Store.safety.length > 0 && Store.source-page != "" : HorizontalLayout {
                     alignment: start;
@@ -2537,12 +2549,28 @@ export component TvShell inherits Rectangle {
                 background: black;
                 accessible-role: AccessibleRole.image;
                 accessible-label: @tr("Video");
-                TouchArea { clicked => { Store.stop-video(); } }
+                TouchArea { clicked => { Store.toggle-video(); } }
                 Image {
                     width: parent.width;
                     height: parent.height;
                     source: Store.video-frame;
                     image-fit: contain;
+                }
+                // The remote works it by its keys; the bar says where it is.
+                VideoControls {
+                    u: root.u;
+                    x: (parent.width - self.width) / 2;
+                    y: parent.height - self.height - 22 * u;
+                    width: min(parent.width - 80 * u, 900 * u);
+                }
+                Text {
+                    x: 0;
+                    y: parent.height - 18 * u;
+                    width: parent.width;
+                    text: @tr("OK pauses · Left and Right move · Up and Down for sound · Back closes");
+                    color: #ffffffa0;
+                    font-size: 10 * u;
+                    horizontal-alignment: center;
                 }
                 if Store.video-frame.width == 0 : Text {
                     width: parent.width;

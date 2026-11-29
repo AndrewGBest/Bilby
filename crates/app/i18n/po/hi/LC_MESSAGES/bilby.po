@@ -40,17 +40,9 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "गेम कंट्रोलर जुड़ा है। Bilby में सोफ़े से इस्तेमाल के लिए बड़े अक्षरों वाला लेआउट है, जो रिमोट या कीबोर्ड के तीर बटनों से चलता है। इसे बाद में सेटिंग्स में बदल सकते हैं।"
 
-msgctxt "SafetyLegend"
-msgid "A protection"
-msgstr "एक सुरक्षा"
-
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "एक सुरक्षा"
-
-msgctxt "SafetyLegend"
-msgid "A risk"
-msgstr "एक जोखिम"
 
 msgctxt "SafetyRows"
 msgid "A risk"
@@ -91,6 +83,10 @@ msgstr "इस वेबसाइट के बारे में"
 msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "इस वेबसाइट के बारे में"
+
+msgctxt "SafetyRows"
+msgid "Access"
+msgstr "पहुँच"
 
 msgctxt "SettingsBody"
 msgid "Accounts"
@@ -492,6 +488,14 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "{} अनइंस्टॉल करने की पुष्टि करें"
 
+msgctxt "DetailsBody"
+msgid "Connect Steam"
+msgstr "Steam जोड़ें"
+
+msgctxt "DetailsBody"
+msgid "Connect your Steam account"
+msgstr "अपना Steam खाता जोड़ें"
+
 msgctxt "CommandBox"
 msgid "Copied"
 msgstr "कॉपी हुआ"
@@ -595,6 +599,10 @@ msgstr "फिर भी डाउनलोड करें"
 msgctxt "DetailsBody"
 msgid "Download anyway: {}"
 msgstr "फिर भी डाउनलोड करें: {}"
+
+msgctxt "SafetyRows"
+msgid "Download check"
+msgstr "डाउनलोड की जाँच"
 
 msgctxt "DetailsBody"
 msgid "Download size"
@@ -781,6 +789,14 @@ msgstr "होम"
 msgctxt "SettingsBody"
 msgid "How Windows apps run"
 msgstr "Windows ऐप कैसे चलते हैं"
+
+msgctxt "SafetyRows"
+msgid "How it is built"
+msgstr "यह कैसे बनता है"
+
+msgctxt "VideoControls"
+msgid "How loud the video is"
+msgstr "वीडियो की आवाज़"
 
 msgctxt "SourceRow"
 msgid "How safe is it?"
@@ -1100,6 +1116,10 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "इस TV के लिए अभी कुछ नहीं है। खोजने के लिए ऊपर दबाएँ।"
 
+msgctxt "TvShell"
+msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
+msgstr "OK से रोकें · बाएँ और दाएँ से आगे-पीछे · ऊपर और नीचे से आवाज़ · वापस से बंद"
+
 msgctxt "SettingsBody"
 msgid "Off"
 msgstr "बंद"
@@ -1248,9 +1268,17 @@ msgctxt "SettingsBody"
 msgid "Paste a token"
 msgstr "टोकन पेस्ट करें"
 
+msgctxt "VideoControls"
+msgid "Pause"
+msgstr "रोकें"
+
 msgctxt "SettingsBody"
 msgid "Performance figures"
 msgstr "प्रदर्शन के आँकड़े"
+
+msgctxt "SafetyRows"
+msgid "Permissions it asks for"
+msgstr "यह जो अनुमतियाँ माँगता है"
 
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
@@ -1275,6 +1303,10 @@ msgstr "चित्र {1} में से {0}, बड़ा"
 msgctxt "TvShell"
 msgid "Pictures"
 msgstr "चित्र"
+
+msgctxt "VideoControls"
+msgid "Play"
+msgstr "चलाएँ"
 
 msgctxt "DetailsBody"
 msgid "Play video: {}"
@@ -1343,6 +1375,10 @@ msgstr "Proton संस्करण"
 msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Windows ऐप के लिए Proton संस्करण"
+
+msgctxt "SafetyRows"
+msgid "Publisher"
+msgstr "प्रकाशक"
 
 msgctxt "SettingsBody"
 msgid "QR code to scan with the Steam app"
@@ -1496,6 +1532,10 @@ msgctxt "TvShell"
 msgid "Review"
 msgstr "समीक्षा"
 
+msgctxt "SafetyRows"
+msgid "Review process"
+msgstr "समीक्षा प्रक्रिया"
+
 msgctxt "TvShell"
 msgid "Review {0} of {1}"
 msgstr "समीक्षा {1} में से {0}"
@@ -1523,6 +1563,10 @@ msgstr "समीक्षाएँ दूसरे लोगों ने ल�
 msgctxt "TvShell"
 msgid "Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use."
 msgstr "समीक्षाएँ दूसरे लोगों ने लिखी हैं और उसी रेटिंग सेवा से आती हैं जिसे GNOME और KDE के ऐप स्टोर इस्तेमाल करते हैं।"
+
+msgctxt "DetailsBody"
+msgid "Reviews are written by people who own the game, on Steam."
+msgstr "समीक्षाएँ Steam पर उन लोगों ने लिखी हैं जिनके पास यह गेम है।"
 
 msgctxt "SettingsBody"
 msgid "Same as the others"
@@ -1946,6 +1990,10 @@ msgctxt "TvShell"
 msgid "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away."
 msgstr "Steam Bilby को आपके खाते की एक चाबी देता है। Bilby उसे आपके गेम पढ़ने के लिए एक बार इस्तेमाल करता है, फिर फेंक देता है।"
 
+msgctxt "DetailsBody"
+msgid "Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours."
+msgstr "Steam उन्हीं की समीक्षाएँ लेता है जिनके पास गेम है। अपना Steam खाता जोड़ें ताकि Bilby जान सके कि कौन-से गेम आपके हैं।"
+
 msgctxt "SettingsBody"
 msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
 msgstr "Steam का अपना साइन-इन पेज एक छोटी विंडो में खुलता है। सूची ब्राउज़र ही Steam से माँगता है, इसलिए कोई चाबी Bilby तक पहुँचती ही नहीं।"
@@ -2106,6 +2154,14 @@ msgctxt "TvShell"
 msgid "Try again"
 msgstr "फिर कोशिश करें"
 
+msgctxt "VideoControls"
+msgid "Turn the sound off"
+msgstr "आवाज़ बंद करें"
+
+msgctxt "VideoControls"
+msgid "Turn the sound on"
+msgstr "आवाज़ चालू करें"
+
 msgctxt "DesktopShell"
 msgid "Type a name and press Enter, or paste a link to a project. Only apps that work on this device are listed."
 msgstr "नाम लिखें और Enter दबाएँ, या किसी प्रोजेक्ट का लिंक पेस्ट करें। सिर्फ़ वही ऐप दिखते हैं जो इस डिवाइस पर चलते हैं।"
@@ -2229,6 +2285,10 @@ msgstr "{} अभी अपडेट करें"
 msgctxt "AppTile"
 msgid "Update {} now"
 msgstr "{} अभी अपडेट करें"
+
+msgctxt "SafetyRows"
+msgid "Updates"
+msgstr "अपडेट"
 
 msgctxt "SettingsBody"
 msgid "Updates"
@@ -2378,14 +2438,6 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "लोगों ने क्या लिखा"
 
-msgctxt "SafetyPanel"
-msgid "What to know about {}"
-msgstr "{} के बारे में जानने योग्य बातें"
-
-msgctxt "TvShell"
-msgid "What to know about {}"
-msgstr "{} के बारे में जानने योग्य बातें"
-
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "क्या होगा?"
@@ -2410,6 +2462,10 @@ msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "ऐप कहाँ से आते हैं"
 
+msgctxt "VideoControls"
+msgid "Where the video is"
+msgstr "वीडियो में जगह"
+
 msgctxt "SettingsBody"
 msgid "Windows apps"
 msgstr "Windows ऐप"
@@ -2429,10 +2485,6 @@ msgstr "इन पर चलता है"
 msgctxt "TvShell"
 msgid "Works on"
 msgstr "इन पर चलता है"
-
-msgctxt "SafetyLegend"
-msgid "Worth knowing"
-msgstr "जानने योग्य"
 
 msgctxt "SafetyRows"
 msgid "Worth knowing"
@@ -2624,6 +2676,30 @@ msgid_plural "{n} links"
 msgstr[0] "{n} लिंक"
 msgstr[1] "{n} लिंक"
 
+msgctxt "SafetyTally"
+msgid "{n} protection"
+msgid_plural "{n} protections"
+msgstr[0] "{n} सुरक्षा"
+msgstr[1] "{n} सुरक्षाएँ"
+
+msgctxt "SafetyTally"
+msgid "{n} risk"
+msgid_plural "{n} risks"
+msgstr[0] "{n} जोखिम"
+msgstr[1] "{n} जोखिम"
+
+msgctxt "SafetyTally"
+msgid "{n} thing worth knowing"
+msgid_plural "{n} things worth knowing"
+msgstr[0] "{n} जानने योग्य बात"
+msgstr[1] "{n} जानने योग्य बातें"
+
+msgctxt "SafetyTally"
+msgid "{n} to know"
+msgid_plural "{n} to know"
+msgstr[0] "{n} जानने योग्य"
+msgstr[1] "{n} जानने योग्य"
+
 msgctxt "LibraryBody"
 msgid "{n} update available"
 msgid_plural "{n} updates available"
@@ -2637,6 +2713,14 @@ msgstr "{}  फिर कोशिश करने के लिए OK दबा
 msgctxt "OptionCard"
 msgid "{} download"
 msgstr "{} डाउनलोड"
+
+msgctxt "SafetyPanel"
+msgid "{} security details"
+msgstr "{} की सुरक्षा का विवरण"
+
+msgctxt "TvShell"
+msgid "{} security details"
+msgstr "{} की सुरक्षा का विवरण"
 
 msgctxt "AppTile"
 msgid "{} sources"

@@ -192,10 +192,21 @@ export component DesktopShell inherits Rectangle {
     keys := FocusScope {
         // Shortcuts work wherever the focus is, including inside the search field.
         capture-key-pressed(event) => {
-            // So has a video while it plays: any of these puts it away.
+            // So has a video while it plays: Space or Enter pauses it and carries on,
+            // the arrows step through it and change how loud it is, Escape ends it.
             if (Store.video-open) {
-                if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Return || event.text == " ") {
+                if (event.text == Key.Escape || event.text == Key.Back) {
                     Store.stop-video();
+                } else if (event.text == Key.Return || event.text == " ") {
+                    Store.toggle-video();
+                } else if (event.text == Key.LeftArrow) {
+                    Store.skip-video(-10);
+                } else if (event.text == Key.RightArrow) {
+                    Store.skip-video(10);
+                } else if (event.text == Key.UpArrow) {
+                    Store.set-video-volume(min(1, Store.video-volume + 0.1));
+                } else if (event.text == Key.DownArrow) {
+                    Store.set-video-volume(max(0, Store.video-volume - 0.1));
                 }
                 return accept;
             }

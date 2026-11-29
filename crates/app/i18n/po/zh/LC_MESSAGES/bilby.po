@@ -40,17 +40,9 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "已连接游戏手柄。Bilby 有适合在沙发上使用的大字布局，可用遥控器或键盘的方向键操作。之后可在“设置”中更改。"
 
-msgctxt "SafetyLegend"
-msgid "A protection"
-msgstr "一项保护"
-
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "一项保护"
-
-msgctxt "SafetyLegend"
-msgid "A risk"
-msgstr "一项风险"
 
 msgctxt "SafetyRows"
 msgid "A risk"
@@ -91,6 +83,10 @@ msgstr "关于此网站"
 msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "关于此网站"
+
+msgctxt "SafetyRows"
+msgid "Access"
+msgstr "访问权限"
 
 msgctxt "SettingsBody"
 msgid "Accounts"
@@ -492,6 +488,14 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "确认卸载 {}"
 
+msgctxt "DetailsBody"
+msgid "Connect Steam"
+msgstr "连接 Steam"
+
+msgctxt "DetailsBody"
+msgid "Connect your Steam account"
+msgstr "连接你的 Steam 账户"
+
 msgctxt "CommandBox"
 msgid "Copied"
 msgstr "已复制"
@@ -595,6 +599,10 @@ msgstr "仍然下载"
 msgctxt "DetailsBody"
 msgid "Download anyway: {}"
 msgstr "仍然下载：{}"
+
+msgctxt "SafetyRows"
+msgid "Download check"
+msgstr "下载检查"
 
 msgctxt "DetailsBody"
 msgid "Download size"
@@ -780,6 +788,14 @@ msgstr "首页"
 msgctxt "SettingsBody"
 msgid "How Windows apps run"
 msgstr "Windows 应用的运行方式"
+
+msgctxt "SafetyRows"
+msgid "How it is built"
+msgstr "构建方式"
+
+msgctxt "VideoControls"
+msgid "How loud the video is"
+msgstr "视频音量"
 
 msgctxt "SourceRow"
 msgid "How safe is it?"
@@ -1098,6 +1114,10 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "暂时没有适合这台电视的内容。按上键搜索。"
 
+msgctxt "TvShell"
+msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
+msgstr "OK 暂停 · 左右键移动 · 上下键调节音量 · 返回键关闭"
+
 msgctxt "SettingsBody"
 msgid "Off"
 msgstr "关"
@@ -1246,9 +1266,17 @@ msgctxt "SettingsBody"
 msgid "Paste a token"
 msgstr "粘贴令牌"
 
+msgctxt "VideoControls"
+msgid "Pause"
+msgstr "暂停"
+
 msgctxt "SettingsBody"
 msgid "Performance figures"
 msgstr "性能数据"
+
+msgctxt "SafetyRows"
+msgid "Permissions it asks for"
+msgstr "它申请的权限"
 
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
@@ -1273,6 +1301,10 @@ msgstr "第 {0} 张图片，共 {1} 张，大图"
 msgctxt "TvShell"
 msgid "Pictures"
 msgstr "图片"
+
+msgctxt "VideoControls"
+msgid "Play"
+msgstr "播放"
 
 msgctxt "DetailsBody"
 msgid "Play video: {}"
@@ -1341,6 +1373,10 @@ msgstr "Proton 版本"
 msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Windows 应用使用的 Proton 版本"
+
+msgctxt "SafetyRows"
+msgid "Publisher"
+msgstr "发布者"
 
 msgctxt "SettingsBody"
 msgid "QR code to scan with the Steam app"
@@ -1494,6 +1530,10 @@ msgctxt "TvShell"
 msgid "Review"
 msgstr "评价"
 
+msgctxt "SafetyRows"
+msgid "Review process"
+msgstr "审核流程"
+
 msgctxt "TvShell"
 msgid "Review {0} of {1}"
 msgstr "第 {0} 条评价，共 {1} 条"
@@ -1521,6 +1561,10 @@ msgstr "评价由其他用户撰写，来自 GNOME 和 KDE 应用商店使用的
 msgctxt "TvShell"
 msgid "Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use."
 msgstr "评价由其他用户撰写，来自 GNOME 和 KDE 应用商店使用的评分服务。"
+
+msgctxt "DetailsBody"
+msgid "Reviews are written by people who own the game, on Steam."
+msgstr "评测由在 Steam 上拥有该游戏的人撰写。"
 
 msgctxt "SettingsBody"
 msgid "Same as the others"
@@ -1943,6 +1987,10 @@ msgctxt "TvShell"
 msgid "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away."
 msgstr "Steam 会给 Bilby 一把访问你账户的密钥。Bilby 只用它读取一次你拥有的内容，随后丢弃。"
 
+msgctxt "DetailsBody"
+msgid "Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours."
+msgstr "Steam 只接受拥有该游戏的人的评测。连接你的 Steam 账户，让 Bilby 知道哪些游戏是你的。"
+
 msgctxt "SettingsBody"
 msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
 msgstr "Steam 自己的登录页面会在一个小窗口中打开。由浏览器向 Steam 请求列表，因此密钥不会到达 Bilby。"
@@ -2103,6 +2151,14 @@ msgctxt "TvShell"
 msgid "Try again"
 msgstr "重试"
 
+msgctxt "VideoControls"
+msgid "Turn the sound off"
+msgstr "关闭声音"
+
+msgctxt "VideoControls"
+msgid "Turn the sound on"
+msgstr "打开声音"
+
 msgctxt "DesktopShell"
 msgid "Type a name and press Enter, or paste a link to a project. Only apps that work on this device are listed."
 msgstr "输入名称并按 Enter，或粘贴项目链接。仅列出能在此设备上使用的应用。"
@@ -2226,6 +2282,10 @@ msgstr "立即更新 {}"
 msgctxt "AppTile"
 msgid "Update {} now"
 msgstr "立即更新 {}"
+
+msgctxt "SafetyRows"
+msgid "Updates"
+msgstr "更新"
 
 msgctxt "SettingsBody"
 msgid "Updates"
@@ -2375,14 +2435,6 @@ msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "用户评价"
 
-msgctxt "SafetyPanel"
-msgid "What to know about {}"
-msgstr "关于 {} 需要了解的事"
-
-msgctxt "TvShell"
-msgid "What to know about {}"
-msgstr "关于 {} 需要了解的事"
-
 msgctxt "OptionCard"
 msgid "What will happen?"
 msgstr "会发生什么？"
@@ -2407,6 +2459,10 @@ msgctxt "TvShell"
 msgid "Where apps come from"
 msgstr "应用来源"
 
+msgctxt "VideoControls"
+msgid "Where the video is"
+msgstr "视频位置"
+
 msgctxt "SettingsBody"
 msgid "Windows apps"
 msgstr "Windows 应用"
@@ -2426,10 +2482,6 @@ msgstr "适用于"
 msgctxt "TvShell"
 msgid "Works on"
 msgstr "适用于"
-
-msgctxt "SafetyLegend"
-msgid "Worth knowing"
-msgstr "值得了解"
 
 msgctxt "SafetyRows"
 msgid "Worth knowing"
@@ -2616,6 +2668,26 @@ msgid "{n} link"
 msgid_plural "{n} links"
 msgstr[0] "{n} 个链接"
 
+msgctxt "SafetyTally"
+msgid "{n} protection"
+msgid_plural "{n} protections"
+msgstr[0] "{n} 项保护"
+
+msgctxt "SafetyTally"
+msgid "{n} risk"
+msgid_plural "{n} risks"
+msgstr[0] "{n} 项风险"
+
+msgctxt "SafetyTally"
+msgid "{n} thing worth knowing"
+msgid_plural "{n} things worth knowing"
+msgstr[0] "{n} 项须知"
+
+msgctxt "SafetyTally"
+msgid "{n} to know"
+msgid_plural "{n} to know"
+msgstr[0] "{n} 项须知"
+
 msgctxt "LibraryBody"
 msgid "{n} update available"
 msgid_plural "{n} updates available"
@@ -2628,6 +2700,14 @@ msgstr "{}  按 OK 重试。"
 msgctxt "OptionCard"
 msgid "{} download"
 msgstr "{} 下载"
+
+msgctxt "SafetyPanel"
+msgid "{} security details"
+msgstr "{} 的安全详情"
+
+msgctxt "TvShell"
+msgid "{} security details"
+msgstr "{} 的安全详情"
 
 msgctxt "AppTile"
 msgid "{} sources"

@@ -173,3 +173,17 @@ fn the_home_page_adds_the_lists_a_source_keeps() {
     let windows = start("windows-x64", Shell::Desktop);
     assert!(windows.store().get_sections().iter().all(|section| !section.title.contains("Flathub")));
 }
+
+#[test]
+fn the_banner_never_offers_what_is_already_installed() {
+    // To begin with it shows the first featured app.
+    let fresh = start("linux-x64-fedora", Shell::Desktop);
+    let first = fresh.store().get_spotlight().id.to_string();
+    assert!(!first.is_empty());
+    // With that one installed, the banner moves on to the next.
+    let seed =
+        format!(r#"{{"settings":{{"welcomed":true}},"library":[{{"id":"{first}","name":"It","version":"v1"}}]}}"#);
+    let s = start_with("linux-x64-fedora", Shell::Desktop, Some(&seed));
+    let now = s.store().get_spotlight();
+    assert!(!now.id.is_empty() && now.id != first.as_str() && !now.installed, "{} after {first}", now.id);
+}

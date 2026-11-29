@@ -3,7 +3,7 @@
 
 import { Theme } from "theme.slint";
 import { OptionRow, SourceSafety, Store } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyRows, SafetyLegend } from "widgets.slint";
+import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyRows, SafetyTally } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
 // Another source the same app can come from: the same five things about it, and
@@ -18,8 +18,12 @@ component OtherSource inherits Rectangle {
         padding: 14px;
         spacing: 12px;
         alignment: start;
-        Text { text: source.label; color: Theme.text; font-size: 14px; font-weight: 700; overflow: elide; }
-        SafetyRows { facts: source.facts; font-size: 12px; }
+        HorizontalLayout {
+            spacing: 8px;
+            Text { horizontal-stretch: 1; text: source.label; color: Theme.text; font-size: 15px; font-weight: 700; vertical-alignment: center; overflow: elide; }
+            SafetyTally { counts: source.tally; font-size: 11px; }
+        }
+        SafetyRows { facts: source.facts; font-size: 13px; }
         HorizontalLayout {
             alignment: start;
             Button {
@@ -43,17 +47,26 @@ component SafetyPanel inherits Rectangle {
     border-width: 1px;
     border-color: Theme.stroke;
     VerticalLayout {
-        padding: 16px;
-        spacing: 14px;
-        Text {
-            text: @tr("What to know about {}", Store.app.source);
-            color: Theme.text;
-            font-size: 15px;
-            font-weight: 700;
-            wrap: word-wrap;
+        padding: compact ? 16px : 20px;
+        spacing: 6px;
+        // What it is, and at a glance how much of each kind it holds.
+        HorizontalLayout {
+            spacing: 12px;
+            Text {
+                horizontal-stretch: 1;
+                text: @tr("{} security details", Store.app.source);
+                color: Theme.text;
+                font-size: 17px;
+                font-weight: 700;
+                vertical-alignment: center;
+                wrap: word-wrap;
+            }
+            if !compact : SafetyTally { counts: Store.safety-tally; }
         }
+        // Smaller on a phone, where the three have to share a narrow line.
+        if compact : SafetyTally { counts: Store.safety-tally; alignment: start; font-size: 10px; }
         SafetyRows { facts: Store.safety; }
-        SafetyLegend { }
+        Rectangle { height: 4px; }
         // The app's own page at its source is always a press away: its code, its
         // build script, what others say of it.
         if Store.source-page != "" || Store.other-sources.length > 0 : HorizontalLayout {
@@ -188,7 +201,7 @@ export component OptionCard inherits Rectangle {
             VerticalLayout {
                 alignment: center;
                 Button {
-                    text: mine && busy ? @tr("Cancel") : recommended && Store.installed-version != "" && Store.installed-version != Store.app.version ? @tr("Update") : recommended && Store.installed-version != "" && option.verb == @tr("Install") ? @tr("Reinstall") : option.verb;
+                    text: mine && busy ? @tr("Cancel") : option.handover ? option.verb : recommended && Store.installed-version != "" && Store.installed-version != Store.app.version ? @tr("Update") : recommended && Store.installed-version != "" && option.verb == @tr("Install") ? @tr("Reinstall") : option.verb;
                     primary: recommended && !(mine && busy);
                     enabled: !busy || mine;
                     accessible-label: (mine && busy ? @tr("Cancel") : option.verb) + " " + option.label;
@@ -1197,7 +1210,7 @@ export component DetailsBody inherits Rectangle {
             if Store.notes != "" && Store.installed-version == "" : WhatsNew { }
 
             // What people who use it wrote. Only apps a ratings service knows have any.
-            if Store.reviews.length > 0 || Store.app.rating-spread.length > 0 || Store.review-places.length > 0 : VerticalLayout {
+            if Store.reviews.length > 0 || Store.app.rating-spread.length > 0 || Store.review-places.length > 0 || Store.is-steam : VerticalLayout {
                 spacing: 10px;
                 Text { text: Store.reviews.length > 0 || Store.review-places.length > 0 ? @tr("Ratings and reviews") : @tr("Ratings"); color: Theme.text; font-size: 17px; font-weight: 700; }
                 // The score with how the stars are spread, as the big stores show it: an
@@ -1238,10 +1251,40 @@ export component DetailsBody inherits Rectangle {
                     }
                 }
                 if Store.reviews.length > 0 || Store.app.rating-spread.length > 0 : Text {
-                    text: Store.reviews.length > 0 ? @tr("Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use.") : @tr("Ratings come from the ratings service the GNOME and KDE app stores use.");
+                    text: Store.is-steam ? @tr("Reviews are written by people who own the game, on Steam.") : Store.reviews.length > 0 ? @tr("Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use.") : @tr("Ratings come from the ratings service the GNOME and KDE app stores use.");
                     color: Theme.text-dim;
                     font-size: 11px;
                     wrap: word-wrap;
+                }
+                // Steam only takes a review from someone who owns the game, and Bilby
+                // only knows that once the person's Steam account is connected.
+                if Store.is-steam && !Store.steam-signed-in : Rectangle {
+                    border-radius: 10px;
+                    background: Theme.surface;
+                    border-width: 1px;
+                    border-color: Theme.stroke;
+                    HorizontalLayout {
+                        padding: 14px;
+                        spacing: 12px;
+                        Text {
+                            horizontal-stretch: 1;
+                            text: @tr("Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours.");
+                            color: Theme.text-dim;
+                            font-size: 13px;
+                            wrap: word-wrap;
+                            vertical-alignment: center;
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Button {
+                                text: @tr("Connect Steam");
+                                primary: false;
+                                font-size: 13px;
+                                accessible-label: @tr("Connect your Steam account");
+                                clicked => { Store.connect-steam(); }
+                            }
+                        }
+                    }
                 }
                 if Store.review-places.length > 0 : ReviewForm { compact: root.compact; }
             }

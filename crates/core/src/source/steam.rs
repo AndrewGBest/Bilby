@@ -623,6 +623,66 @@ impl Source for Steam {
             .collect()
     }
 
+    /// What people who own the game wrote of it. Steam has no stars: a review either
+    /// recommends the game or does not, which is its title here.
+    fn reviews(&self, key: &str) -> Vec<crate::ratings::Review> {
+        #[derive(Deserialize)]
+        struct Answer {
+            #[serde(default)]
+            reviews: Vec<Written>,
+        }
+        #[derive(Deserialize)]
+        struct Written {
+            #[serde(default)]
+            review: String,
+            #[serde(default)]
+            voted_up: bool,
+            #[serde(default)]
+            timestamp_created: i64,
+            #[serde(default)]
+            author: Player,
+        }
+        #[derive(Deserialize, Default)]
+        struct Player {
+            /// Minutes played, all told.
+            #[serde(default)]
+            playtime_forever: u64,
+        }
+        if !crate::model::valid_key(SourceKind::Steam, key) {
+            return Vec::new();
+        }
+        // Beside the store's other answers, not under "/api".
+        let store = self.api.trim_end_matches("/api"); // (not shown)
+        let url = format!("{store}/ajaxappreviews/{key}?json=1&language=english&num_per_page=20&filter=all");
+        let answer: Option<Answer> = self.http.get(&url).ok().and_then(|body| serde_json::from_str(&body).ok());
+        answer
+            .map(|answer| answer.reviews)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|written| !written.review.trim().is_empty())
+            .map(|written| {
+                let hours = written.author.playtime_forever / 60;
+                crate::ratings::Review {
+                    stars: 0,
+                    title: if written.voted_up { "Recommended" } else { "Not recommended" }.to_string(),
+                    // People write at length on Steam: the opening of each is shown,
+                    // and the whole of it is on Steam's own page.
+                    text: match written.review.trim().chars().count() {
+                        0..=700 => written.review.trim().to_string(),
+                        _ => format!("{}…", written.review.trim().chars().take(700).collect::<String>().trim_end()),
+                    },
+                    author: match hours {
+                        0 => String::new(),
+                        1 => "1 hour played".to_string(),
+                        hours => format!("{hours} hours played"),
+                    },
+                    date: crate::model::date_from_unix(written.timestamp_created),
+                    version: String::new(),
+                }
+            })
+            .collect()
+    }
+
     fn pictures(&self, key: &str) -> Vec<String> {
         let Ok(d) = self.details(key) else { return Vec::new() };
         d.screenshots

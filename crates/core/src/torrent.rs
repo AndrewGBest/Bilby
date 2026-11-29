@@ -26,6 +26,14 @@ pub struct Torrent {
     /// Its files and their sizes, when a `.torrent` file said. A magnet link does not.
     pub files: Vec<(String, u64)>,
     pub size: u64,
+    /// The address of its `.torrent` file, for one a search found that has not been
+    /// read yet: until then `hash` is a stand-in made from this address.
+    pub file: String,
+    /// How many people had the whole of it, where a search said.
+    pub seeds: Option<u64>,
+    /// The name of the site a search found it on, and its page there.
+    pub site: String,
+    pub page: String,
 }
 
 impl Torrent {
@@ -238,7 +246,7 @@ pub fn from_file(data: &[u8]) -> Result<Torrent> {
         }
     }
     // Through the same door as a pasted link, so the same things are refused.
-    let link = Torrent { hash, name, trackers, files: Vec::new(), size: 0 }.magnet();
+    let link = Torrent { hash, name, trackers, ..Torrent::default() }.magnet();
     let mut torrent = from_magnet(&link).ok_or_else(not_one)?;
     torrent.size = files.iter().map(|(_, size)| size).sum();
     torrent.files = files;
@@ -347,6 +355,7 @@ mod tests {
             trackers: vec!["udp://t.example:1".to_string()],
             files: vec![("a".to_string(), 5)],
             size: 5,
+            ..Torrent::default()
         };
         remember(fuller);
         let now = remembered(&hash.to_uppercase()).unwrap();

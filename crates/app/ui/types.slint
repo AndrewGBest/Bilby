@@ -54,14 +54,30 @@ export struct Section {
     apps: [AppCard],
 }
 
+// One thing a sandboxed app asks leave for, under the fact that says it is sandboxed.
+export struct SafetyPermission {
+    // 0 a protection, 1 worth knowing, 2 a risk.
+    mark: int,
+    // What it is about: "Files", "Network".
+    about: string,
+    text: string,
+}
+
 // One thing a source does, or does not do, to keep the person safe.
 export struct SafetyFact {
     // 0 a protection, 1 worth knowing, 2 a risk.
     mark: int,
+    // What it is about, for its caption: 0 the source's review, 1 who builds it,
+    // 2 how the download is checked, 3 what the app can reach, 4 who updates it,
+    // 5 who publishes it, 6 anything else.
+    about: int,
     text: string,
+    permissions: [SafetyPermission],
 }
 
 export struct OptionRow {
+    // Another store installs it: nothing is downloaded or updated by Bilby.
+    handover: bool,
     file: string,
     label: string,
     size: string,
@@ -169,6 +185,8 @@ export struct SourceSafety {
     id: string,
     label: string,
     facts: [SafetyFact],
+    // How many of what is said are protections, things worth knowing, and risks.
+    tally: [int],
 }
 
 export struct SourceChoice {
@@ -255,6 +273,8 @@ export global Store {
     // What the open app's source does to keep the person safe, and the same for the
     // other sources it can come from.
     in property <[SafetyFact]> safety;
+    // How many of them are protections, things worth knowing, and risks.
+    in property <[int]> safety-tally: [0, 0, 0];
     in property <[SourceSafety]> other-sources;
     // The same for every source in Settings, in the order of `sources`.
     in property <[SourceSafety]> sources-safety;
@@ -286,6 +306,17 @@ export global Store {
     in property <bool> video-open;
     in property <image> video-frame;
     callback stop-video();
+    // Where it is in the video, in words ("0:12 / 1:30") and from 0 to 1; whether it
+    // is paused; and how loud it is, from 0 to 1.
+    in property <string> video-time;
+    in property <float> video-progress;
+    in property <bool> video-paused;
+    in property <float> video-volume: 1;
+    callback toggle-video();
+    // Move to how far through, from 0 to 1; or step by so many seconds.
+    callback seek-video(float);
+    callback skip-video(int);
+    callback set-video-volume(float);
     // The picture of the open app that is being looked at large, counted from 0, or
     // -1 for none. On a computer or phone; the TV keeps its own.
     in-out property <int> picture: -1;
@@ -420,6 +451,10 @@ export global Store {
     in property <bool> steam-qr-scanned;
     in property <bool> steam-available;
     in property <bool> steam-signed-in;
+    // The app on the page is a Steam game.
+    in property <bool> is-steam;
+    // Go to where the Steam account is connected (Settings, Accounts).
+    callback connect-steam();
     // "312 games and tools", when signed in.
     in property <string> steam-summary;
     // GOG: 0 idle, 1 waiting for the sign-in window.

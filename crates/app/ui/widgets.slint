@@ -2,7 +2,7 @@
 // field, progress and the marks that say something is happening or done.
 
 import { Theme } from "theme.slint";
-import { Store, SafetyFact } from "types.slint";
+import { Store, SafetyFact, SafetyPermission } from "types.slint";
 
 export component AppIcon inherits Rectangle {
     in property <string> initials;
@@ -432,44 +432,116 @@ export component SafetyMark inherits Rectangle {
     }
 }
 
-// A source's safety facts, one sentence to a line beside its mark.
+// The facts on a security card: each under a short caption saying what it is
+// about, with its mark, and a hairline between one and the next. What a sandboxed
+// app asks leave for sits under its own fact, set in and labelled.
 export component SafetyRows inherits VerticalLayout {
     in property <[SafetyFact]> facts;
-    in property <length> font-size: 13px;
-    spacing: font-size * 0.7;
-    for fact in facts : HorizontalLayout {
-        spacing: root.font-size * 0.8;
-        accessible-role: text;
-        accessible-label: (fact.mark == 0 ? @tr("A protection") : fact.mark == 2 ? @tr("A risk") : @tr("Worth knowing")) + ": " + fact.text;
-        VerticalLayout {
-            alignment: start;
-            SafetyMark { mark: fact.mark; size: root.font-size * 1.7; }
-        }
-        VerticalLayout {
-            alignment: center;
-            Text { text: fact.text; color: Theme.text; font-size: root.font-size; wrap: word-wrap; }
+    in property <length> font-size: 14px;
+    spacing: 0px;
+    for fact[i] in facts : VerticalLayout {
+        if i > 0 : Rectangle { height: 1px; background: Theme.stroke; }
+        HorizontalLayout {
+            padding-top: root.font-size * 0.75;
+            padding-bottom: root.font-size * 0.75;
+            spacing: root.font-size * 0.9;
+            accessible-role: text;
+            accessible-label: (fact.mark == 0 ? @tr("A protection") : fact.mark == 2 ? @tr("A risk") : @tr("Worth knowing")) + ": " + fact.text;
+            VerticalLayout {
+                alignment: start;
+                SafetyMark { mark: fact.mark; size: root.font-size * 1.9; }
+            }
+            VerticalLayout {
+                alignment: center;
+                spacing: root.font-size * 0.15;
+                if fact.about < 6 : Text {
+                    text: fact.about == 0 ? @tr("Review process") : fact.about == 1 ? @tr("How it is built") : fact.about == 2 ? @tr("Download check") : fact.about == 3 ? @tr("Access") : fact.about == 4 ? @tr("Updates") : @tr("Publisher");
+                    color: Theme.text-dim;
+                    font-size: root.font-size * 0.78;
+                    font-weight: 700;
+                    letter-spacing: root.font-size * 0.03;
+                    wrap: word-wrap;
+                }
+                Text { text: fact.text; color: Theme.text; font-size: root.font-size; wrap: word-wrap; }
+                if fact.permissions.length > 0 : Rectangle { height: root.font-size * 0.45; }
+                if fact.permissions.length > 0 : Rectangle {
+                    border-radius: root.font-size * 0.6;
+                    background: Theme.surface-2.with-alpha(0.6);
+                    VerticalLayout {
+                        padding: root.font-size * 0.8;
+                        spacing: root.font-size * 0.55;
+                        Text {
+                            text: @tr("Permissions it asks for");
+                            color: Theme.text-dim;
+                            font-size: root.font-size * 0.78;
+                            font-weight: 700;
+                            letter-spacing: root.font-size * 0.03;
+                        }
+                        for asked in fact.permissions : HorizontalLayout {
+                            spacing: root.font-size * 0.7;
+                            accessible-role: text;
+                            accessible-label: asked.about + ": " + asked.text;
+                            VerticalLayout {
+                                alignment: start;
+                                SafetyMark { mark: asked.mark; size: root.font-size * 1.35; }
+                            }
+                            Text {
+                                width: root.font-size * 5.2;
+                                text: asked.about;
+                                color: Theme.text;
+                                font-size: root.font-size * 0.92;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                                overflow: elide;
+                            }
+                            Text {
+                                horizontal-stretch: 1;
+                                text: asked.text;
+                                color: Theme.text;
+                                font-size: root.font-size * 0.92;
+                                vertical-alignment: center;
+                                wrap: word-wrap;
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
 
-// What the three marks mean, in a line under a list of them.
-export component SafetyLegend inherits HorizontalLayout {
-    in property <length> font-size: 11px;
-    alignment: start;
-    spacing: font-size * 1.4;
-    for kind in [0, 1, 2] : HorizontalLayout {
-        spacing: root.font-size * 0.5;
-        VerticalLayout {
-            alignment: center;
-            SafetyMark { mark: kind; size: root.font-size * 1.5; }
-        }
-        Text {
-            text: kind == 0 ? @tr("A protection") : kind == 2 ? @tr("A risk") : @tr("Worth knowing");
-            color: Theme.text-dim;
-            font-size: root.font-size;
-            vertical-alignment: center;
-            // On the narrowest phone the three may not all fit in full.
-            overflow: elide;
+// How many protections, things worth knowing and risks a card holds: its summary
+// at a glance, and the key to its three marks.
+export component SafetyTally inherits HorizontalLayout {
+    in property <[int]> counts: [0, 0, 0];
+    in property <length> font-size: 12px;
+    alignment: end;
+    spacing: font-size * 0.6;
+    for kind in [0, 2, 1] : pill := Rectangle {
+        property <color> tone: kind == 0 ? Theme.ok : kind == 2 ? Theme.warn : Theme.text-dim;
+        property <int> count: root.counts[kind];
+        visible: self.count > 0;
+        width: self.count > 0 ? chip.preferred-width : 0px;
+        height: root.font-size * 2.1;
+        border-radius: self.height / 2;
+        background: self.tone.with-alpha(0.12);
+        accessible-role: text;
+        accessible-label: kind == 0 ? @tr("{n} protection" | "{n} protections" % self.count) : kind == 2 ? @tr("{n} risk" | "{n} risks" % self.count) : @tr("{n} thing worth knowing" | "{n} things worth knowing" % self.count);
+        chip := HorizontalLayout {
+            padding-left: root.font-size * 0.5;
+            padding-right: root.font-size * 0.8;
+            spacing: root.font-size * 0.4;
+            VerticalLayout {
+                alignment: center;
+                SafetyMark { mark: kind; size: root.font-size * 1.45; }
+            }
+            Text {
+                text: kind == 0 ? @tr("{n} protection" | "{n} protections" % pill.count) : kind == 2 ? @tr("{n} risk" | "{n} risks" % pill.count) : @tr("{n} to know" | "{n} to know" % pill.count);
+                color: pill.tone;
+                font-size: root.font-size;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
         }
     }
 }

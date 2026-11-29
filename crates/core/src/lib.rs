@@ -52,6 +52,7 @@ pub mod state;
 pub mod steam_account;
 pub mod steam_qr;
 pub mod torrent;
+pub mod torrent_search;
 pub mod version;
 pub mod video;
 pub mod winrun;

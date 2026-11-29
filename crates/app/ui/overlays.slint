@@ -178,20 +178,145 @@ component RoundButton inherits Rectangle {
     }
 }
 
-// A video of the open app, playing. Pressing beside it, the cross, Escape or Back
-// stops it. Until its first picture arrives it says that it is loading.
+// The bar under a playing video: pause or carry on, where it is and how long it is,
+// a line to press to move about in it, and how loud it is. `u` is the size it is
+// drawn at (larger on a TV, where the remote's keys work it and the bar shows it).
+export component VideoControls inherits Rectangle {
+    in property <length> u: 1px;
+    height: 56 * u;
+    border-radius: 14 * u;
+    background: #14161ce8;
+    HorizontalLayout {
+        padding-left: 10 * u;
+        padding-right: 14 * u;
+        spacing: 10 * u;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 40 * u;
+                height: 40 * u;
+                border-radius: 20 * u;
+                background: play-ta.has-hover ? #ffffff40 : #ffffff22;
+                accessible-role: button;
+                accessible-label: Store.video-paused ? @tr("Play") : @tr("Pause");
+                accessible-action-default => { Store.toggle-video(); }
+                Image {
+                    width: 20 * u;
+                    height: 20 * u;
+                    source: Store.video-paused ? @image-url("icons/play.svg") : @image-url("icons/pause.svg");
+                    colorize: white;
+                }
+                play-ta := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { Store.toggle-video(); }
+                }
+            }
+        }
+        Text {
+            text: Store.video-time;
+            color: white;
+            font-size: 13 * u;
+            font-weight: 600;
+            vertical-alignment: center;
+            min-width: 76 * u;
+        }
+        // Where it is: pressed anywhere along it, the video moves there.
+        line := Rectangle {
+            horizontal-stretch: 1;
+            accessible-role: slider;
+            accessible-label: @tr("Where the video is");
+            accessible-value: Store.video-time;
+            Rectangle {
+                y: (parent.height - self.height) / 2;
+                height: 5 * u;
+                border-radius: self.height / 2;
+                background: #ffffff38;
+                Rectangle {
+                    x: 0;
+                    width: parent.width * Store.video-progress;
+                    border-radius: parent.border-radius;
+                    background: Theme.accent;
+                }
+            }
+            Rectangle {
+                x: line.width * Store.video-progress - self.width / 2;
+                y: (parent.height - self.height) / 2;
+                width: 13 * u;
+                height: 13 * u;
+                border-radius: self.width / 2;
+                background: white;
+            }
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => { Store.seek-video(self.mouse-x / self.width); }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 36 * u;
+                height: 36 * u;
+                border-radius: 18 * u;
+                background: mute-ta.has-hover ? #ffffff40 : transparent;
+                accessible-role: button;
+                accessible-label: Store.video-volume == 0 ? @tr("Turn the sound on") : @tr("Turn the sound off");
+                accessible-action-default => { Store.set-video-volume(Store.video-volume == 0 ? 1 : 0); }
+                Image {
+                    width: 20 * u;
+                    height: 20 * u;
+                    source: Store.video-volume == 0 ? @image-url("icons/muted.svg") : @image-url("icons/volume.svg");
+                    colorize: white;
+                }
+                mute-ta := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { Store.set-video-volume(Store.video-volume == 0 ? 1 : 0); }
+                }
+            }
+        }
+        // How loud: pressed anywhere along it.
+        loud := Rectangle {
+            width: 70 * u;
+            accessible-role: slider;
+            accessible-label: @tr("How loud the video is");
+            accessible-value: round(Store.video-volume * 100) + "%";
+            Rectangle {
+                y: (parent.height - self.height) / 2;
+                height: 5 * u;
+                border-radius: self.height / 2;
+                background: #ffffff38;
+                Rectangle {
+                    x: 0;
+                    width: parent.width * Store.video-volume;
+                    border-radius: parent.border-radius;
+                    background: white;
+                }
+            }
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => { Store.set-video-volume(self.mouse-x / self.width); }
+            }
+        }
+    }
+}
+
+// A video of the open app, playing. A press on the picture pauses it or carries on;
+// the bar under it moves about in it and changes how loud it is. The cross, Escape
+// or Back stops it. Until its first picture arrives it says that it is loading.
 export component VideoOverlay inherits Rectangle {
     background: #000000f0;
-    TouchArea { clicked => { Store.stop-video(); } }
+    // (A press beside the picture does nothing: closing is the cross's work, so a
+    // press that misses the bar by a little does not end the video.)
+    TouchArea { }
     Image {
         x: 0;
         y: 56px;
         width: parent.width;
-        height: parent.height - 112px;
+        height: parent.height - 56px - 92px;
         source: Store.video-frame;
         image-fit: contain;
         accessible-role: AccessibleRole.image;
         accessible-label: @tr("Video");
+        TouchArea { clicked => { Store.toggle-video(); } }
     }
     if Store.video-frame.width == 0 : Text {
         width: parent.width;
@@ -201,6 +326,11 @@ export component VideoOverlay inherits Rectangle {
         font-size: 15px;
         horizontal-alignment: center;
         vertical-alignment: center;
+    }
+    VideoControls {
+        x: (parent.width - self.width) / 2;
+        y: parent.height - self.height - 18px;
+        width: min(parent.width - 24px, 760px);
     }
     RoundButton {
         x: parent.width - self.width - 14px;

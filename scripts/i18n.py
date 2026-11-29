@@ -35,6 +35,10 @@ LANGUAGES = {
 # Messages the code puts together from parts, which no one literal holds.
 PUT_TOGETHER = [
     "Makers' websites",
+    # What an app's permissions are about, on its security details.
+    "Files", "Network", "Devices",
+    # What a review on Steam says of a game, in place of stars.
+    "Recommended",
     "Installed",
     "today", "yesterday", "1 day ago", "{} days ago", "1 month ago", "{} months ago", "1 year ago", "{} years ago",
     "1 rating",

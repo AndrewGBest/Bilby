@@ -13,6 +13,20 @@ any release may change how something works.
   torrents and knows of no place that does; nothing in one is opened or run by it.
   [The first step of several: searching, and a client of Bilby's own, come next.]
 - A long link in the search box no longer pushes the page wider than the window.
+- **The security details card is redrawn.** It is headed "Flathub security details"
+  with a count of its protections, risks and things to know; each line has a short
+  caption (Review process, How it is built, Download check, Access, Updates); and
+  what a sandboxed app asks for is listed under Access as Files, Network and Devices.
+- **The video player has controls**: pause and carry on, a line to press to move
+  about in the video with the time beside it, and how loud it is. Space or OK
+  pauses, Left and Right step ten seconds, Up and Down change the sound, Escape or
+  Back closes.
+- **Steam games show their reviews**: whether each recommends the game, how long its
+  writer has played, and when. Where a Steam account is not connected, the reviews
+  say so, with a button to connect it.
+- A Steam game's ways to install are named for what they do ("Install with Steam",
+  "Its page in Steam") and no longer offer an "Update" that Bilby cannot do.
+- The banner on the home page never shows something that is already installed.
 
 ## 0.1.48 (2026-11-28)
 

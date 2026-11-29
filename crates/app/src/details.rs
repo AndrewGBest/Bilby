@@ -110,6 +110,7 @@ impl App {
         store.set_screenshots(ModelRc::default());
         store.set_videos(ModelRc::default());
         self.videos.lock().unwrap().clear();
+        store.set_is_steam(id.starts_with("steam:"));
         store.set_safety(ModelRc::default());
         store.set_other_sources(ModelRc::default());
         self.safety_own.lock().unwrap().clear();
@@ -299,8 +300,11 @@ impl App {
                                 meta.push(format!("version {}", r.version));
                             }
                             ReviewRow {
-                                stars: format!("{}{}", "★".repeat(r.stars as usize), "☆".repeat(5 - r.stars as usize))
-                                    .into(),
+                                // (A store without stars gives none: its verdict is the title.)
+                                stars: match r.stars {
+                                    0 => SharedString::new(),
+                                    n => format!("{}{}", "★".repeat(n as usize), "☆".repeat(5 - n as usize)).into(),
+                                },
                                 title: l(r.title.as_str()),
                                 text: r.text.as_str().into(),
                                 meta: meta.join("  ·  ").into(),
@@ -372,6 +376,7 @@ impl App {
                 | SourceKind::Winget
         ));
         store.set_is_website(details.summary.id.source == SourceKind::Web);
+        store.set_is_steam(details.summary.id.source == SourceKind::Steam);
         // What the system's package manager has, when the store's own library has nothing.
         if store.get_installed_version().is_empty() {
             store.set_installed_version(details.summary.installed_version.clone().unwrap_or_default().into());

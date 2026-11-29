@@ -28,10 +28,31 @@ pub struct Master {
 }
 
 /// One version's list: its opening piece and the rest, in order.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct Playlist {
     pub init: String,
     pub segments: Vec<String>,
+    /// How long each piece lasts, in seconds, as the list says. As many as `segments`.
+    pub lengths: Vec<f32>,
+}
+
+impl Playlist {
+    /// How long the whole of it lasts, in seconds.
+    pub fn length(&self) -> f32 {
+        self.lengths.iter().sum()
+    }
+
+    /// The piece that is playing `seconds` in, and how far in that piece starts.
+    pub fn piece_at(&self, seconds: f32) -> (usize, f32) {
+        let mut starts = 0.0;
+        for (at, length) in self.lengths.iter().enumerate() {
+            if seconds < starts + length || at + 1 == self.lengths.len() {
+                return (at, starts);
+            }
+            starts += length;
+        }
+        (0, 0.0)
+    }
 }
 
 /// An address in a list is usually given beside the list's own.
@@ -75,15 +96,21 @@ pub fn master(text: &str, list: &str) -> Master {
 
 pub fn playlist(text: &str, list: &str) -> Option<Playlist> {
     let mut init = None;
-    let mut segments = Vec::new();
+    let (mut segments, mut lengths) = (Vec::new(), Vec::new());
+    // The line before each piece says how long it lasts: "#EXTINF:4.004,".
+    let mut lasts = 0.0;
     for line in text.lines().map(str::trim) {
         if line.starts_with("#EXT-X-MAP:") {
             init = quoted(line, "URI").map(|address| beside(list, address));
+        } else if let Some(said) = line.strip_prefix("#EXTINF:") {
+            lasts =
+                said.split(',').next().and_then(|n| n.trim().parse::<f32>().ok()).filter(|n| *n > 0.0).unwrap_or(0.0);
         } else if !line.is_empty() && !line.starts_with('#') {
             segments.push(beside(list, line));
+            lengths.push(std::mem::take(&mut lasts));
         }
     }
-    (!segments.is_empty()).then_some(Playlist { init: init?, segments })
+    (!segments.is_empty()).then_some(Playlist { init: init?, segments, lengths })
 }
 
 /// The size to play in a view this tall: the largest that is not wasted on it, and
@@ -340,6 +367,18 @@ mod tests {
         assert_eq!(one.init, "https://video.example/trailers/1/v/init.m4s");
         assert_eq!(one.segments, ["https://video.example/trailers/1/v/1.m4s", "https://other.example/2.m4s"]);
         assert_eq!(playlist("#EXTM3U\n#EXTINF:3\n1.ts\n", LIST), None, "no opening piece: not this kind of stream");
+        // How long it is, and which piece is playing at a moment in it.
+        let timed = playlist(
+            "#EXTM3U\n#EXT-X-MAP:URI=\"i.m4s\"\n#EXTINF:4.0,\n1.m4s\n#EXTINF:4.0,\n2.m4s\n#EXTINF:2.5,\n3.m4s\n",
+            LIST,
+        )
+        .unwrap();
+        assert_eq!((timed.lengths.clone(), timed.length()), (vec![4.0, 4.0, 2.5], 10.5));
+        assert_eq!(
+            [timed.piece_at(0.0), timed.piece_at(3.9), timed.piece_at(4.0), timed.piece_at(9.0)],
+            [(0, 0.0), (0, 0.0), (1, 4.0), (2, 8.0)]
+        );
+        assert_eq!(timed.piece_at(99.0), (2, 8.0), "past the end is the last piece");
     }
 
     fn boxed(name: &[u8; 4], body: &[u8]) -> Vec<u8> {

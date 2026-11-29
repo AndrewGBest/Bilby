@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
-import { ChoiceChip, Button, Busy, Toggle, SafetyRows, SafetyLegend } from "widgets.slint";
+import { ChoiceChip, Button, Busy, Toggle, SafetyRows, SafetyTally } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
 // One app out of several for the same service, chosen from a list that drops down.
@@ -105,7 +105,13 @@ component SourceRow inherits VerticalLayout {
         background: Theme.bg;
         VerticalLayout {
             padding: 14px;
-            SafetyRows { facts: safety.facts; }
+            padding-top: 10px;
+            padding-bottom: 6px;
+            HorizontalLayout {
+                alignment: start;
+                SafetyTally { counts: safety.tally; alignment: start; }
+            }
+            SafetyRows { facts: safety.facts; font-size: 13px; }
         }
     }
 }
@@ -320,7 +326,6 @@ export component SettingsBody inherits Rectangle {
                     wrap: word-wrap;
                 }
                 for source[i] in Store.sources : SourceRow { source: source; safety: Store.sources-safety[i]; }
-                SafetyLegend { }
             }
 
             if Store.settings-section == 1 : SettingsCard {

@@ -4,31 +4,67 @@
 
 use crate::gate::Guarded;
 use crate::text::l;
-use crate::{App, AppWindow, SafetyFact, SourceSafety, Store};
+use crate::{App, AppWindow, SafetyFact, SafetyPermission, SourceSafety, Store};
 use bilby_core::model::{AppId, SourceKind};
-use bilby_core::safety::{self, Fact, Mark};
+use bilby_core::safety::{self, About, Fact, Mark};
 use slint::{ComponentHandle, Model, ModelRc, VecModel};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
+
+fn mark(mark: Mark) -> i32 {
+    match mark {
+        Mark::Good => 0,
+        Mark::Note => 1,
+        Mark::Risk => 2,
+    }
+}
 
 pub(crate) fn rows(facts: &[Fact]) -> ModelRc<SafetyFact> {
     let rows: Vec<SafetyFact> = facts
         .iter()
         .map(|fact| SafetyFact {
-            mark: match fact.mark {
-                Mark::Good => 0,
-                Mark::Note => 1,
-                Mark::Risk => 2,
+            mark: mark(fact.mark),
+            about: match fact.about {
+                About::Review => 0,
+                About::Build => 1,
+                About::Download => 2,
+                About::Access => 3,
+                About::Updates => 4,
+                About::Publisher => 5,
+                About::Other => 6,
             },
             text: l(&fact.text),
+            permissions: ModelRc::new(VecModel::from(
+                fact.permissions
+                    .iter()
+                    .map(|asked| SafetyPermission {
+                        mark: mark(asked.mark),
+                        about: l(asked.about),
+                        text: l(&asked.text),
+                    })
+                    .collect::<Vec<_>>(),
+            )),
         })
         .collect();
     ModelRc::new(VecModel::from(rows))
 }
 
+/// How many of what is said are protections, things worth knowing, and risks:
+/// every fact, and every permission under one.
+pub(crate) fn tally(facts: &[Fact]) -> ModelRc<i32> {
+    let mut counts = [0; 3];
+    for said in
+        facts.iter().map(|fact| fact.mark).chain(facts.iter().flat_map(|fact| fact.permissions.iter().map(|p| p.mark)))
+    {
+        counts[mark(said) as usize] += 1;
+    }
+    ModelRc::new(VecModel::from(counts.to_vec()))
+}
+
 /// The five things said of a source, under its name.
 pub(crate) fn of_source(kind: SourceKind, id: &str, system: &str) -> SourceSafety {
-    SourceSafety { id: id.into(), label: l(kind.label()), facts: rows(&safety::of_source(kind, system)) }
+    let facts = safety::of_source(kind, system);
+    SourceSafety { id: id.into(), label: l(kind.label()), facts: rows(&facts), tally: tally(&facts) }
 }
 
 impl App {
@@ -56,6 +92,7 @@ impl App {
             (facts, others)
         };
         store.set_safety(rows(&facts));
+        store.set_safety_tally(tally(&facts));
         let shown = store.get_options();
         for (at, different) in others.iter().enumerate() {
             if let Some(mut row) = shown.row_data(at + 1) {

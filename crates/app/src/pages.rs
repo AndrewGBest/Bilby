@@ -76,9 +76,12 @@ impl App {
         if !featured.iter().any(|s| i18n::tr(&s.title) == store.get_category().as_str()) {
             store.set_category(SharedString::new());
         }
-        store.set_spotlight(at_the_top(
-            featured.first().and_then(|s| s.apps.first()).map(|a| self.card(a)).unwrap_or_default(),
-        ));
+        // The banner offers something new: the first featured app that is not on the
+        // device already. Only when everything featured is installed does it fall
+        // back to the first of all.
+        let offered = || featured.iter().flat_map(|s| s.apps.iter()).map(|a| self.card(a));
+        let spotlight = offered().find(|card| !card.installed).or_else(|| offered().next()).unwrap_or_default();
+        store.set_spotlight(at_the_top(spotlight));
 
         let state = self.state();
         let updates = self.updates.lock().unwrap().clone();
