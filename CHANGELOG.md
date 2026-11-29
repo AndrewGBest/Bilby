@@ -75,8 +75,8 @@ any release may change how something works.
   Clear. A finished torrent's page names its files and says in plain words what
   each is (a disc image, a program for Windows, an archive). Bilby opens none of it.
 - **Operating systems, by their makers' own torrents.** A computer's home page
-  has an "Operating systems" row: Debian, Ubuntu, Fedora, Linux Mint, Arch Linux
-  and Kali Linux, each
+  has an "Operating systems" row: Debian, Ubuntu, Fedora, Linux Mint, Arch Linux,
+  Kali Linux and Qubes OS, each
   fetched as an image through the torrent its maker publishes. The torrent comes
   from the maker's own site, so the check of every piece is a real one, and the
   page says so. Recipes can now name `.torrent` files, and a `.torrent` file in a
