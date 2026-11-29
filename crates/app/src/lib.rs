@@ -303,6 +303,8 @@ pub struct App {
     /// being installed: both wait until nothing is.
     restart_to_ask: Mutex<Option<String>>,
     restart_when_idle: std::sync::atomic::AtomicBool,
+    /// The list of downloads is being looked at again in a moment.
+    watching_downloads: std::sync::atomic::AtomicBool,
     /// Bilby's own torrent client, where it has one (not on Android).
     torrents: Option<Arc<dyn bilby_core::torrent::Client>>,
     /// AUR packages waiting to be updated one after another ("Update all").
@@ -469,6 +471,17 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
                     app.search(&ui, query);
                 }
             });
+        });
+    }
+    // Downloads that were going when Bilby was last closed go on by themselves
+    // (see `own_torrent_client`): once they have had a moment to start, the
+    // Library lists them. (Also when a picture of the window is being taken.)
+    if !options.demo && options.platform.is_none() && !options.inline {
+        let (listing, weak) = (app.clone(), ui.as_weak());
+        slint::Timer::single_shot(std::time::Duration::from_secs(4), move || {
+            if let Some(ui) = weak.upgrade() {
+                listing.show_downloads(&ui);
+            }
         });
     }
     // Closing the window ends the program, and that must not cut off something

@@ -1637,5 +1637,22 @@
  "That is not an address Prowlarr or Jackett can be at.": "По такому адресу Prowlarr или Jackett находиться не может.",
  "{} answered with an error ({}).": "{} ответил ошибкой ({}).",
  "{} could not be reached at that address. Is it running?": "Не удалось связаться с {} по этому адресу. Он запущен?",
- "{} turned the key away. Copy the API key from its settings.": "{} отклонил ключ. Скопируйте ключ API из его настроек."
+ "{} turned the key away. Copy the API key from its settings.": "{} отклонил ключ. Скопируйте ключ API из его настроек.",
+ "A checksum or signature, for checking the other files against.": "Контрольная сумма или подпись для проверки остальных файлов.",
+ "A disc image. Write it to a USB stick, or open it in a virtual machine.": "Образ диска. Запишите его на флешку или откройте в виртуальной машине.",
+ "A package for Linux. Installing it changes the system: do so only if you trust where it came from.": "Пакет для Linux. Его установка меняет систему: делайте это, только если доверяете источнику.",
+ "A program for Linux. It runs with everything you can reach: open it only if you trust where it came from.": "Программа для Linux. Она работает со всем, к чему есть доступ у вас: открывайте, только если доверяете источнику.",
+ "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from.": "Программа для Windows. Она работает со всем, к чему есть доступ у вас: открывайте, только если доверяете источнику.",
+ "A program for macOS. Open it only if you trust where it came from.": "Программа для macOS. Открывайте, только если доверяете источнику.",
+ "An app for Android. Install it only if you trust where it came from.": "Приложение для Android. Устанавливайте, только если доверяете источнику.",
+ "An archive. Unpack it to see what is inside.": "Архив. Распакуйте его, чтобы увидеть содержимое.",
+ "And {} more in the folder.": "И ещё {} в папке.",
+ "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby ничего из этого не открывал. Убедитесь, что это то, чего вы ждали, прежде чем что-либо открывать.",
+ "Details of the download {}": "Сведения о загрузке {}",
+ "Show {} in its folder": "Показать {} в папке",
+ "Stop": "Остановить",
+ "Stop downloading {}": "Остановить загрузку {}",
+ "Take {} off the list": "Убрать {} из списка",
+ "Taken off the list. What was downloaded is still in its folder.": "Убрано из списка. Скачанное осталось в своей папке.",
+ "What it brought": "Что скачалось"
 }

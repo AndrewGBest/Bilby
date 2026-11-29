@@ -54,6 +54,24 @@ export struct Section {
     apps: [AppCard],
 }
 
+// One file a finished torrent brought: its name, what it is in plain words (""
+// where nothing useful can be said) and its size.
+export struct TorrentFile {
+    name: string,
+    kind: string,
+    size: string,
+}
+
+// One torrent Bilby's own client has: what it is, how far it is in words, from 0
+// to 1 (-1 when it is not arriving), and where it is once all of it is here.
+export struct Download {
+    id: string,
+    name: string,
+    status: string,
+    progress: float,
+    place: string,
+}
+
 // One thing a sandboxed app asks leave for, under the fact that says it is sandboxed.
 export struct SafetyPermission {
     // 0 a protection, 1 worth knowing, 2 a risk.
@@ -310,6 +328,13 @@ export global Store {
     // words and from 0 to 1 (-1 when it is not downloading).
     in property <string> torrent-status;
     in property <float> torrent-progress: -1;
+    // What it brought, once all of it is here, and how many more files than listed.
+    in property <[TorrentFile]> torrent-files;
+    in property <int> torrent-files-more;
+    // Every torrent Bilby's own client has, for the Library.
+    in property <[Download]> downloads;
+    callback show-download-files(string);
+    callback forget-download(string);
     // Its figures, already in words: how much, how fast, how long, how many.
     in property <string> torrent-detail;
     in property <[string]> torrent-plugins;

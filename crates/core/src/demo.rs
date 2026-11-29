@@ -789,12 +789,32 @@ impl crate::torrent::Client for PretendTorrents {
             left: (*asked <= 1).then_some(4000),
             people: Some(if *asked > 1 { 0 } else { 7 }),
             uploaded: if *asked > 1 { 3 << 20 } else { 0 },
+            files: vec![("A torrent/setup.exe".to_string(), 150 << 20), ("A torrent/readme.txt".to_string(), 2000)],
             ..Default::default()
         })
     }
 
     fn forget(&self, key: &str) {
         self.taken.lock().unwrap().retain(|(known, _)| known != key);
+    }
+
+    /// As they stand, without moving any of them on.
+    fn all(&self) -> Vec<(String, crate::torrent::Progress)> {
+        let taken = self.taken.lock().unwrap().clone();
+        taken
+            .into_iter()
+            .map(|(key, asked)| {
+                let progress = crate::torrent::Progress {
+                    done: if asked > 1 { 1.0 } else { 0.5 },
+                    finished: asked > 1,
+                    path: "/home/you/Downloads/bilby/A torrent".to_string(),
+                    name: "A torrent".to_string(),
+                    size: 200 << 20,
+                    ..Default::default()
+                };
+                (key, progress)
+            })
+            .collect()
     }
 
     fn share_when_done(&self, share: bool) {

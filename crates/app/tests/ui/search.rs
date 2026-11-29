@@ -395,6 +395,26 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
     s.click("Show the downloaded files in their folder");
     assert_eq!(*s.opened.lock().unwrap(), [std::path::PathBuf::from("/home/you/Downloads/bilby")]);
     s.opened.lock().unwrap().clear();
+    // What it brought is named and said in plain words, and none of it is opened.
+    let brought: Vec<(String, String)> =
+        s.store().get_torrent_files().iter().map(|f| (f.name.to_string(), f.kind.to_string())).collect();
+    assert_eq!(brought[0].0, "setup.exe");
+    assert!(brought[0].1.starts_with("A program for Windows."), "{}", brought[0].1);
+    assert_eq!(brought[1], ("readme.txt".to_string(), "A document.".to_string()));
+    // The Library lists it among the downloads, from where it can be cleared:
+    // what arrived stays.
+    s.click("Back");
+    s.app.leave_search(&s.ui);
+    s.store().set_page(2);
+    let downloads: Vec<(String, String)> =
+        s.store().get_downloads().iter().map(|d| (d.name.to_string(), d.status.to_string())).collect();
+    assert_eq!(downloads, [("A torrent".to_string(), "Downloaded to /home/you/Downloads/bilby/A torrent".to_string())]);
+    s.click("Show A torrent in its folder");
+    assert_eq!(s.opened.lock().unwrap().len(), 1);
+    s.opened.lock().unwrap().clear();
+    s.click("Take A torrent off the list");
+    assert_eq!(s.store().get_downloads().row_count(), 0);
+    assert_eq!(s.store().get_toast(), "Taken off the list. What was downloaded is still in its folder.");
 
     // With the device's own torrent app chosen instead, the link is handed to it,
     // and Bilby has nothing to say about how far that has got.

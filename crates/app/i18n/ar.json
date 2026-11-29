@@ -1679,5 +1679,22 @@
  "That is not an address Prowlarr or Jackett can be at.": "هذا ليس عنوانًا يمكن أن يكون Prowlarr أو Jackett عليه.",
  "{} answered with an error ({}).": "ردّ {} بخطأ ({}).",
  "{} could not be reached at that address. Is it running?": "تعذر الوصول إلى {} على ذلك العنوان. هل يعمل؟",
- "{} turned the key away. Copy the API key from its settings.": "رفض {} المفتاح. انسخ مفتاح API من إعداداته."
+ "{} turned the key away. Copy the API key from its settings.": "رفض {} المفتاح. انسخ مفتاح API من إعداداته.",
+ "A checksum or signature, for checking the other files against.": "مجموع اختباري أو توقيع، للتحقق من بقية الملفات.",
+ "A disc image. Write it to a USB stick, or open it in a virtual machine.": "صورة قرص. اكتبها على ذاكرة USB أو افتحها في آلة افتراضية.",
+ "A package for Linux. Installing it changes the system: do so only if you trust where it came from.": "حزمة لنظام Linux. تثبيتها يغيّر النظام: افعل ذلك فقط إن كنت تثق بمصدرها.",
+ "A program for Linux. It runs with everything you can reach: open it only if you trust where it came from.": "برنامج لنظام Linux. يعمل بصلاحية الوصول إلى كل ما تصل إليه أنت: افتحه فقط إن كنت تثق بمصدره.",
+ "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from.": "برنامج لنظام Windows. يعمل بصلاحية الوصول إلى كل ما تصل إليه أنت: افتحه فقط إن كنت تثق بمصدره.",
+ "A program for macOS. Open it only if you trust where it came from.": "برنامج لنظام macOS. افتحه فقط إن كنت تثق بمصدره.",
+ "An app for Android. Install it only if you trust where it came from.": "تطبيق لنظام Android. ثبّته فقط إن كنت تثق بمصدره.",
+ "An archive. Unpack it to see what is inside.": "أرشيف. فك ضغطه لترى ما بداخله.",
+ "And {} more in the folder.": "و{} أخرى في المجلد.",
+ "Bilby has opened none of it. Check that it is what you expected before you open anything.": "لم يفتح Bilby أيًّا منها. تأكد أنها ما كنت تتوقعه قبل أن تفتح أي شيء.",
+ "Details of the download {}": "تفاصيل التنزيل {}",
+ "Show {} in its folder": "إظهار {} في مجلده",
+ "Stop": "إيقاف",
+ "Stop downloading {}": "إيقاف تنزيل {}",
+ "Take {} off the list": "إزالة {} من القائمة",
+ "Taken off the list. What was downloaded is still in its folder.": "أُزيل من القائمة. ما تم تنزيله ما زال في مجلده.",
+ "What it brought": "ما الذي جاء به"
 }

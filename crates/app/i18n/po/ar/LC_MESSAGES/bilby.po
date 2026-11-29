@@ -184,6 +184,10 @@ msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "إظهار التطبيقات التي لا تعمل على هذا الجهاز أيضًا"
 
+msgctxt "DetailsBody"
+msgid "And {} more in the folder."
+msgstr "و{} أخرى في المجلد."
+
 msgctxt "SettingsBody"
 msgid "App menu"
 msgstr "قائمة التطبيقات"
@@ -295,6 +299,10 @@ msgstr "يعتمد Bilby على ما تقوله مصادره: علامات «ل�
 msgctxt "SettingsBody"
 msgid "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby."
 msgstr "يواصل Bilby البحث عن التحديثات من هناك. أيقونته في علبة النظام تعيد فتح النافذة أو تنهي Bilby."
+
+msgctxt "DetailsBody"
+msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
+msgstr "لم يفتح Bilby أيًّا منها. تأكد أنها ما كنت تتوقعه قبل أن تفتح أي شيء."
 
 msgctxt "SettingsBody"
 msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
@@ -468,6 +476,10 @@ msgctxt "GateOverlay"
 msgid "Clear"
 msgstr "مسح"
 
+msgctxt "LibraryBody"
+msgid "Clear"
+msgstr "مسح"
+
 msgctxt "TvShell"
 msgid "Clear"
 msgstr "مسح"
@@ -604,9 +616,17 @@ msgctxt "TvShell"
 msgid "Desktop layout"
 msgstr "تخطيط سطح المكتب"
 
+msgctxt "LibraryBody"
+msgid "Details"
+msgstr "التفاصيل"
+
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "التفاصيل"
+
+msgctxt "LibraryBody"
+msgid "Details of the download {}"
+msgstr "تفاصيل التنزيل {}"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -677,6 +697,10 @@ msgid "Downloading…  {}%"
 msgstr "جارٍ التنزيل…  {}%"
 
 msgctxt "DetailsBody"
+msgid "Downloads"
+msgstr "التنزيلات"
+
+msgctxt "LibraryBody"
 msgid "Downloads"
 msgstr "التنزيلات"
 
@@ -1940,6 +1964,10 @@ msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "إظهار في المجلد"
 
+msgctxt "LibraryBody"
+msgid "Show in folder"
+msgstr "إظهار في المجلد"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "عرض أقل"
@@ -1981,6 +2009,10 @@ msgstr[2] "إظهار {n} ملفان لأجهزة أخرى"
 msgstr[3] "إظهار {n} ملفات لأجهزة أخرى"
 msgstr[4] "إظهار {n} ملفًا لأجهزة أخرى"
 msgstr[5] "إظهار {n} ملف لأجهزة أخرى"
+
+msgctxt "LibraryBody"
+msgid "Show {} in its folder"
+msgstr "إظهار {} في مجلده"
 
 msgctxt "TvShell"
 msgid "Sign in"
@@ -2158,6 +2190,14 @@ msgctxt "SettingsBody"
 msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
 msgstr "تُفتح صفحة تسجيل الدخول الخاصة بـ Steam في نافذة صغيرة. المتصفح هو من يطلب القائمة من Steam، فلا يصل أي مفتاح إلى Bilby."
 
+msgctxt "LibraryBody"
+msgid "Stop"
+msgstr "إيقاف"
+
+msgctxt "LibraryBody"
+msgid "Stop downloading {}"
+msgstr "إيقاف تنزيل {}"
+
 msgctxt "SettingsBody"
 msgid "Stop waiting"
 msgstr "إيقاف الانتظار"
@@ -2233,6 +2273,10 @@ msgstr "حزم النظام"
 msgctxt "SettingsBody"
 msgid "TV"
 msgstr "التلفاز"
+
+msgctxt "LibraryBody"
+msgid "Take {} off the list"
+msgstr "إزالة {} من القائمة"
 
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
@@ -2617,6 +2661,10 @@ msgstr "ما رأيك فيه؟"
 msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "ماذا يحدث عند تثبيت {}"
+
+msgctxt "DetailsBody"
+msgid "What it brought"
+msgstr "ما الذي جاء به"
 
 msgctxt "TvShell"
 msgid "What people wrote"

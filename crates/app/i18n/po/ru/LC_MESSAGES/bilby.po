@@ -184,6 +184,10 @@ msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "Показывать и приложения, которые не работают на этом устройстве"
 
+msgctxt "DetailsBody"
+msgid "And {} more in the folder."
+msgstr "И ещё {} в папке."
+
 msgctxt "SettingsBody"
 msgid "App menu"
 msgstr "Меню приложений"
@@ -295,6 +299,10 @@ msgstr "Bilby опирается на то, что сообщают источн
 msgctxt "SettingsBody"
 msgid "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby."
 msgstr "Bilby продолжает искать обновления оттуда. Его значок в трее снова открывает окно или завершает Bilby."
+
+msgctxt "DetailsBody"
+msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
+msgstr "Bilby ничего из этого не открывал. Убедитесь, что это то, чего вы ждали, прежде чем что-либо открывать."
 
 msgctxt "SettingsBody"
 msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
@@ -468,6 +476,10 @@ msgctxt "GateOverlay"
 msgid "Clear"
 msgstr "Очистить"
 
+msgctxt "LibraryBody"
+msgid "Clear"
+msgstr "Очистить"
+
 msgctxt "TvShell"
 msgid "Clear"
 msgstr "Очистить"
@@ -604,9 +616,17 @@ msgctxt "TvShell"
 msgid "Desktop layout"
 msgstr "Интерфейс для компьютера"
 
+msgctxt "LibraryBody"
+msgid "Details"
+msgstr "Подробнее"
+
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "Подробнее"
+
+msgctxt "LibraryBody"
+msgid "Details of the download {}"
+msgstr "Сведения о загрузке {}"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -677,6 +697,10 @@ msgid "Downloading…  {}%"
 msgstr "Загрузка…  {}%"
 
 msgctxt "DetailsBody"
+msgid "Downloads"
+msgstr "Загрузки"
+
+msgctxt "LibraryBody"
 msgid "Downloads"
 msgstr "Загрузки"
 
@@ -1934,6 +1958,10 @@ msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "Показать в папке"
 
+msgctxt "LibraryBody"
+msgid "Show in folder"
+msgstr "Показать в папке"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "Свернуть"
@@ -1972,6 +2000,10 @@ msgid_plural "Show {n} files for other devices"
 msgstr[0] "Показать {n} файл для других устройств"
 msgstr[1] "Показать {n} файла для других устройств"
 msgstr[2] "Показать {n} файлов для других устройств"
+
+msgctxt "LibraryBody"
+msgid "Show {} in its folder"
+msgstr "Показать {} в папке"
 
 msgctxt "TvShell"
 msgid "Sign in"
@@ -2149,6 +2181,14 @@ msgctxt "SettingsBody"
 msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
 msgstr "Страница входа Steam открывается в небольшом окне. Список у Steam запрашивает браузер, поэтому никакой ключ в Bilby не попадает."
 
+msgctxt "LibraryBody"
+msgid "Stop"
+msgstr "Остановить"
+
+msgctxt "LibraryBody"
+msgid "Stop downloading {}"
+msgstr "Остановить загрузку {}"
+
 msgctxt "SettingsBody"
 msgid "Stop waiting"
 msgstr "Не ждать"
@@ -2224,6 +2264,10 @@ msgstr "Системные пакеты"
 msgctxt "SettingsBody"
 msgid "TV"
 msgstr "ТВ"
+
+msgctxt "LibraryBody"
+msgid "Take {} off the list"
+msgstr "Убрать {} из списка"
 
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
@@ -2608,6 +2652,10 @@ msgstr "Что вы об этом думаете?"
 msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "Что произойдёт при установке {}"
+
+msgctxt "DetailsBody"
+msgid "What it brought"
+msgstr "Что скачалось"
 
 msgctxt "TvShell"
 msgid "What people wrote"

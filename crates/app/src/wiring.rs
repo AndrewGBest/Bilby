@@ -212,6 +212,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         aur: Mutex::default(),
         aur_queue: Mutex::default(),
         restart_to_ask: Mutex::default(),
+        watching_downloads: std::sync::atomic::AtomicBool::new(false),
         restart_when_idle: std::sync::atomic::AtomicBool::new(false),
         torrents: own_torrent_client(pretend, &torrent_folders, torrent_share),
         late_results: Mutex::default(),
@@ -372,6 +373,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_connect_indexers, |app, ui, address, key| { app.connect_indexers(ui, &address, &key) });
     on!(on_set_torrent_share, |app, ui, share| { app.set_torrent_share(ui, share) });
     on!(on_show_torrent_files, |app, ui| { app.show_torrent_files(ui) });
+    on!(on_show_download_files, |app, ui, place| { app.show_download_files(ui, &place) });
+    on!(on_forget_download, |app, ui, id| { app.forget_download(ui, &id) });
     on!(on_connect_qbittorrent, |app, ui, address, name, password| {
         app.connect_qbittorrent(ui, &address, &name, &password)
     });

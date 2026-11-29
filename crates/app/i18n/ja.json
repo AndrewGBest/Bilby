@@ -1609,5 +1609,22 @@
  "That is not an address Prowlarr or Jackett can be at.": "それは Prowlarr または Jackett があり得るアドレスではありません。",
  "{} answered with an error ({}).": "{} がエラーを返しました（{}）。",
  "{} could not be reached at that address. Is it running?": "そのアドレスの {} に接続できませんでした。動いていますか？",
- "{} turned the key away. Copy the API key from its settings.": "{} がキーを拒否しました。その設定から API キーをコピーしてください。"
+ "{} turned the key away. Copy the API key from its settings.": "{} がキーを拒否しました。その設定から API キーをコピーしてください。",
+ "A checksum or signature, for checking the other files against.": "チェックサムまたは署名。他のファイルの確認に使います。",
+ "A disc image. Write it to a USB stick, or open it in a virtual machine.": "ディスクイメージ。USB メモリに書き込むか、仮想マシンで開きます。",
+ "A package for Linux. Installing it changes the system: do so only if you trust where it came from.": "Linux 用のパッケージ。インストールするとシステムが変わります。入手元を信頼できる場合だけにしてください。",
+ "A program for Linux. It runs with everything you can reach: open it only if you trust where it came from.": "Linux 用のプログラム。あなたがアクセスできるものすべてにアクセスして動きます。入手元を信頼できる場合だけ開いてください。",
+ "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from.": "Windows 用のプログラム。あなたがアクセスできるものすべてにアクセスして動きます。入手元を信頼できる場合だけ開いてください。",
+ "A program for macOS. Open it only if you trust where it came from.": "macOS 用のプログラム。入手元を信頼できる場合だけ開いてください。",
+ "An app for Android. Install it only if you trust where it came from.": "Android 用のアプリ。入手元を信頼できる場合だけインストールしてください。",
+ "An archive. Unpack it to see what is inside.": "アーカイブ。展開すると中身を確認できます。",
+ "And {} more in the folder.": "フォルダーにあと {} 個あります。",
+ "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby はどれも開いていません。何かを開く前に、期待どおりのものか確認してください。",
+ "Details of the download {}": "ダウンロード {} の詳細",
+ "Show {} in its folder": "{} をフォルダーで表示",
+ "Stop": "停止",
+ "Stop downloading {}": "{} のダウンロードを停止",
+ "Take {} off the list": "{} を一覧から外す",
+ "Taken off the list. What was downloaded is still in its folder.": "一覧から外しました。ダウンロードしたものはフォルダーに残っています。",
+ "What it brought": "ダウンロードされたもの"
 }

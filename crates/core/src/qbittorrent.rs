@@ -135,6 +135,8 @@ impl Session<'_> {
             people: Some((torrent.num_seeds.max(0) + torrent.num_leechs.max(0)) as u32),
             uploaded: torrent.uploaded.max(0) as u64,
             name: torrent.name,
+            // (Not asked of it: the page says where they are.)
+            files: Vec::new(),
         }))
     }
 

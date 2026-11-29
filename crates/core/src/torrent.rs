@@ -310,6 +310,36 @@ pub fn all_remembered() -> Vec<Torrent> {
     all
 }
 
+/// What a downloaded file is, in a few plain words, going by its name alone: for
+/// telling the person what a torrent brought, since the store opens none of it.
+/// Empty for what it cannot say anything useful about.
+pub fn what_is(name: &str) -> &'static str {
+    let small = name.to_lowercase();
+    let ends = |endings: &[&str]| endings.iter().any(|end| small.ends_with(end));
+    if ends(&[".iso", ".img", ".img.xz", ".img.gz", ".raw.xz"]) {
+        "A disc image. Write it to a USB stick, or open it in a virtual machine."
+    } else if ends(&[".exe", ".msi", ".msix", ".bat", ".cmd", ".scr", ".com"]) {
+        "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from."
+    } else if ends(&[".appimage", ".run", ".sh", ".bin"]) {
+        "A program for Linux. It runs with everything you can reach: open it only if you trust where it came from."
+    } else if ends(&[".deb", ".rpm", ".pkg.tar.zst", ".pkg.tar.xz", ".flatpak", ".snap"]) {
+        "A package for Linux. Installing it changes the system: do so only if you trust where it came from."
+    } else if ends(&[".dmg", ".pkg", ".app.zip"]) {
+        "A program for macOS. Open it only if you trust where it came from."
+    } else if ends(&[".apk", ".xapk", ".apks"]) {
+        "An app for Android. Install it only if you trust where it came from."
+    } else if ends(&[".zip", ".7z", ".rar", ".tar", ".tar.gz", ".tgz", ".tar.xz", ".tar.zst", ".tar.bz2", ".gz", ".xz"])
+    {
+        "An archive. Unpack it to see what is inside."
+    } else if ends(&[".txt", ".nfo", ".md", ".pdf", ".html", ".htm", ".rtf"]) {
+        "A document."
+    } else if ends(&[".sha256", ".sha256sum", ".sha512", ".md5", ".sig", ".asc", ".sfv"]) {
+        "A checksum or signature, for checking the other files against."
+    } else {
+        ""
+    }
+}
+
 /// How far a torrent client has got with a torrent.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Progress {
@@ -334,6 +364,8 @@ pub struct Progress {
     pub people: Option<u32>,
     /// How much of it has been given to others, in bytes.
     pub uploaded: u64,
+    /// Its files and their sizes, once the client knows them.
+    pub files: Vec<(String, u64)>,
 }
 
 /// A torrent client the store drives itself, without another program: it is given
@@ -348,6 +380,8 @@ pub trait Client: Send + Sync {
     fn progress(&self, key: &str) -> Option<Progress>;
     /// Let a torrent go: no more is fetched or shared. What has arrived stays.
     fn forget(&self, key: &str);
+    /// Every torrent it has, by what the store knows each by, with how far it is.
+    fn all(&self) -> Vec<(String, Progress)>;
     /// Keep sharing a torrent with others once all of it is here, or stop then.
     fn share_when_done(&self, share: bool);
 }

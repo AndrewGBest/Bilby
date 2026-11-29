@@ -1623,5 +1623,22 @@
  "That is not an address Prowlarr or Jackett can be at.": "Esa no es una dirección en la que pueda estar Prowlarr o Jackett.",
  "{} answered with an error ({}).": "{} respondió con un error ({}).",
  "{} could not be reached at that address. Is it running?": "No se pudo llegar a {} en esa dirección. ¿Está en marcha?",
- "{} turned the key away. Copy the API key from its settings.": "{} rechazó la clave. Copia la clave de API de sus ajustes."
+ "{} turned the key away. Copy the API key from its settings.": "{} rechazó la clave. Copia la clave de API de sus ajustes.",
+ "A checksum or signature, for checking the other files against.": "Una suma de comprobación o firma, para comprobar los demás archivos.",
+ "A disc image. Write it to a USB stick, or open it in a virtual machine.": "Una imagen de disco. Grábala en una memoria USB o ábrela en una máquina virtual.",
+ "A package for Linux. Installing it changes the system: do so only if you trust where it came from.": "Un paquete para Linux. Instalarlo cambia el sistema: hazlo solo si confías en su origen.",
+ "A program for Linux. It runs with everything you can reach: open it only if you trust where it came from.": "Un programa para Linux. Se ejecuta con todo lo que tú puedes alcanzar: ábrelo solo si confías en su origen.",
+ "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from.": "Un programa para Windows. Se ejecuta con todo lo que tú puedes alcanzar: ábrelo solo si confías en su origen.",
+ "A program for macOS. Open it only if you trust where it came from.": "Un programa para macOS. Ábrelo solo si confías en su origen.",
+ "An app for Android. Install it only if you trust where it came from.": "Una app para Android. Instálala solo si confías en su origen.",
+ "An archive. Unpack it to see what is inside.": "Un archivo comprimido. Descomprímelo para ver qué contiene.",
+ "And {} more in the folder.": "Y {} más en la carpeta.",
+ "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby no ha abierto nada. Comprueba que es lo que esperabas antes de abrir nada.",
+ "Details of the download {}": "Detalles de la descarga {}",
+ "Show {} in its folder": "Mostrar {} en su carpeta",
+ "Stop": "Detener",
+ "Stop downloading {}": "Detener la descarga de {}",
+ "Take {} off the list": "Quitar {} de la lista",
+ "Taken off the list. What was downloaded is still in its folder.": "Quitado de la lista. Lo descargado sigue en su carpeta.",
+ "What it brought": "Lo que ha traído"
 }

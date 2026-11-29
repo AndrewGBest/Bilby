@@ -23,6 +23,11 @@ any release may change how something works.
   address and API key; a search then also shows what the torrent sites you set up
   there have, each under its site's name. Which sites those are is decided in that
   program: Bilby adds none.
+- **The Library lists your downloads, and a finished one says what it brought.**
+  Torrents Bilby is fetching, or has fetched, are in a Downloads section of the
+  Library, with their progress, a button to show them in their folder, and Stop or
+  Clear. A finished torrent's page names its files and says in plain words what
+  each is (a disc image, a program for Windows, an archive). Bilby opens none of it.
 - **A download says more than a percentage.** Under its bar: how much is here, how
   fast it is coming, about how long is left, how many people it is connected to,
   and how much has been given to others. A torrent a search found also says how

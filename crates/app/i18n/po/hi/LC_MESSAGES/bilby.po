@@ -184,6 +184,10 @@ msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "वे ऐप भी दिखाएँ जो इस डिवाइस पर नहीं चलते"
 
+msgctxt "DetailsBody"
+msgid "And {} more in the folder."
+msgstr "और {} फ़ोल्डर में हैं।"
+
 msgctxt "SettingsBody"
 msgid "App menu"
 msgstr "ऐप मेन्यू"
@@ -295,6 +299,10 @@ msgstr "Bilby वही मानता है जो उसके स्रो�
 msgctxt "SettingsBody"
 msgid "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby."
 msgstr "Bilby वहीं से अपडेट खोजता रहता है। ट्रे का आइकन विंडो फिर खोलता है या Bilby बंद करता है।"
+
+msgctxt "DetailsBody"
+msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
+msgstr "Bilby ने इनमें से कुछ नहीं खोला है। कुछ भी खोलने से पहले जाँच लें कि यह वही है जो आपने सोचा था।"
 
 msgctxt "SettingsBody"
 msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
@@ -468,6 +476,10 @@ msgctxt "GateOverlay"
 msgid "Clear"
 msgstr "साफ़ करें"
 
+msgctxt "LibraryBody"
+msgid "Clear"
+msgstr "साफ़ करें"
+
 msgctxt "TvShell"
 msgid "Clear"
 msgstr "साफ़ करें"
@@ -604,9 +616,17 @@ msgctxt "TvShell"
 msgid "Desktop layout"
 msgstr "डेस्कटॉप लेआउट"
 
+msgctxt "LibraryBody"
+msgid "Details"
+msgstr "ब्योरा"
+
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "ब्योरा"
+
+msgctxt "LibraryBody"
+msgid "Details of the download {}"
+msgstr "डाउनलोड {} का विवरण"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -677,6 +697,10 @@ msgid "Downloading…  {}%"
 msgstr "डाउनलोड हो रहा है…  {}%"
 
 msgctxt "DetailsBody"
+msgid "Downloads"
+msgstr "डाउनलोड"
+
+msgctxt "LibraryBody"
 msgid "Downloads"
 msgstr "डाउनलोड"
 
@@ -1932,6 +1956,10 @@ msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "फ़ोल्डर में दिखाएँ"
 
+msgctxt "LibraryBody"
+msgid "Show in folder"
+msgstr "फ़ोल्डर में दिखाएँ"
+
 msgctxt "Clamped"
 msgid "Show less"
 msgstr "कम दिखाएँ"
@@ -1969,6 +1997,10 @@ msgid "Show {n} file for other devices"
 msgid_plural "Show {n} files for other devices"
 msgstr[0] "अन्य डिवाइस की {n} फ़ाइल दिखाएँ"
 msgstr[1] "अन्य डिवाइस की {n} फ़ाइलें दिखाएँ"
+
+msgctxt "LibraryBody"
+msgid "Show {} in its folder"
+msgstr "{} को उसके फ़ोल्डर में दिखाएँ"
 
 msgctxt "TvShell"
 msgid "Sign in"
@@ -2146,6 +2178,14 @@ msgctxt "SettingsBody"
 msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
 msgstr "Steam का अपना साइन-इन पेज एक छोटी विंडो में खुलता है। सूची ब्राउज़र ही Steam से माँगता है, इसलिए कोई चाबी Bilby तक पहुँचती ही नहीं।"
 
+msgctxt "LibraryBody"
+msgid "Stop"
+msgstr "रोकें"
+
+msgctxt "LibraryBody"
+msgid "Stop downloading {}"
+msgstr "{} का डाउनलोड रोकें"
+
 msgctxt "SettingsBody"
 msgid "Stop waiting"
 msgstr "इंतज़ार बंद करें"
@@ -2221,6 +2261,10 @@ msgstr "सिस्टम पैकेज"
 msgctxt "SettingsBody"
 msgid "TV"
 msgstr "TV"
+
+msgctxt "LibraryBody"
+msgid "Take {} off the list"
+msgstr "{} को सूची से हटाएँ"
 
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
@@ -2605,6 +2649,10 @@ msgstr "आपको यह कैसा लगा?"
 msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "{} इंस्टॉल करने पर क्या होता है"
+
+msgctxt "DetailsBody"
+msgid "What it brought"
+msgstr "इसमें क्या आया"
 
 msgctxt "TvShell"
 msgid "What people wrote"

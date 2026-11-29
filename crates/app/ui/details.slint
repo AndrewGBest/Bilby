@@ -1176,6 +1176,31 @@ export component DetailsBody inherits Rectangle {
                 Text { text: Store.torrent-status; color: Theme.text; font-size: 13px; font-weight: 600; wrap: word-wrap; }
                 if Store.torrent-progress >= 0 : ProgressBar { value: Store.torrent-progress; }
                 if Store.torrent-detail != "" : Text { text: Store.torrent-detail; color: Theme.text-dim; font-size: 13px; wrap: word-wrap; }
+                // What it brought, said in plain words. None of it is opened here.
+                if Store.torrent-files.length > 0 : VerticalLayout {
+                    spacing: 6px;
+                    Text { text: @tr("What it brought"); color: Theme.text; font-size: 13px; font-weight: 700; }
+                    for file in Store.torrent-files : VerticalLayout {
+                        spacing: 1px;
+                        HorizontalLayout {
+                            spacing: 10px;
+                            Text { horizontal-stretch: 1; text: file.name; color: Theme.text; font-size: 13px; overflow: elide; }
+                            Text { text: file.size; color: Theme.text-dim; font-size: 12px; vertical-alignment: center; }
+                        }
+                        if file.kind != "" : Text { text: file.kind; color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
+                    }
+                    if Store.torrent-files-more > 0 : Text {
+                        text: @tr("And {} more in the folder.", Store.torrent-files-more);
+                        color: Theme.text-dim;
+                        font-size: 12px;
+                    }
+                    Text {
+                        text: @tr("Bilby has opened none of it. Check that it is what you expected before you open anything.");
+                        color: Theme.text-dim;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
                 if Store.torrent-place != "" : HorizontalLayout {
                     alignment: start;
                     Button {

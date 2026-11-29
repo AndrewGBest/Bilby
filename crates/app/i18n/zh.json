@@ -1609,5 +1609,22 @@
  "That is not an address Prowlarr or Jackett can be at.": "这不是 Prowlarr 或 Jackett 可能所在的地址。",
  "{} answered with an error ({}).": "{} 返回了错误（{}）。",
  "{} could not be reached at that address. Is it running?": "无法在该地址连接到 {}。它在运行吗？",
- "{} turned the key away. Copy the API key from its settings.": "{} 拒绝了密钥。请从它的设置中复制 API 密钥。"
+ "{} turned the key away. Copy the API key from its settings.": "{} 拒绝了密钥。请从它的设置中复制 API 密钥。",
+ "A checksum or signature, for checking the other files against.": "校验和或签名，用于核对其他文件。",
+ "A disc image. Write it to a USB stick, or open it in a virtual machine.": "光盘映像。可写入 U 盘，或在虚拟机中打开。",
+ "A package for Linux. Installing it changes the system: do so only if you trust where it came from.": "Linux 软件包。安装会更改系统：只有信任其来源时才安装。",
+ "A program for Linux. It runs with everything you can reach: open it only if you trust where it came from.": "Linux 程序。它能访问你能访问的一切：只有信任其来源时才打开。",
+ "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from.": "Windows 程序。它能访问你能访问的一切：只有信任其来源时才打开。",
+ "A program for macOS. Open it only if you trust where it came from.": "macOS 程序。只有信任其来源时才打开。",
+ "An app for Android. Install it only if you trust where it came from.": "Android 应用。只有信任其来源时才安装。",
+ "An archive. Unpack it to see what is inside.": "压缩包。解压后可查看内容。",
+ "And {} more in the folder.": "文件夹中还有 {} 个。",
+ "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby 没有打开其中任何文件。打开之前，请确认它是你想要的。",
+ "Details of the download {}": "下载 {} 的详情",
+ "Show {} in its folder": "在文件夹中显示 {}",
+ "Stop": "停止",
+ "Stop downloading {}": "停止下载 {}",
+ "Take {} off the list": "将 {} 移出列表",
+ "Taken off the list. What was downloaded is still in its folder.": "已移出列表。下载的内容仍在其文件夹中。",
+ "What it brought": "下载内容"
 }

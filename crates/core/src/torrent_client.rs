@@ -214,34 +214,35 @@ impl Client for Own {
         // Asking must not start the client: before anything was added, nothing is here.
         let running = self.running.lock().unwrap_or_else(|e| e.into_inner());
         let found = self.id(key).and_then(|id| running.as_ref()?.session.get(TorrentIdOrHash::Hash(id)));
-        let Some(torrent) = found else {
+        match found {
+            Some(torrent) => Some(progress_of(&torrent)),
             // Asked for, and its description has yet to arrive from others.
-            return asked.then_some(waiting);
-        };
-        let stats = torrent.stats();
-        let name = torrent.name().unwrap_or_default();
-        let folder = torrent.output_folder().to_path_buf();
-        // One file sits in the folder under its own name; several have the folder.
-        let single = folder.join(&name);
-        let path = if !name.is_empty() && single.is_file() { single } else { folder };
-        let speed = stats.live.as_ref().map(|live| live.download_speed.as_bytes()).unwrap_or(0);
-        let rest = stats.total_bytes.saturating_sub(stats.progress_bytes);
-        Some(Progress {
-            size: stats.total_bytes,
-            speed,
-            left: (speed > 0 && rest > 0 && !stats.finished).then(|| rest / speed),
-            people: stats.live.as_ref().map(|live| live.snapshot.peer_stats.live),
-            uploaded: stats.uploaded_bytes,
-            done: match stats.total_bytes {
-                0 => 0.0,
-                total => (stats.progress_bytes as f64 / total as f64).clamp(0.0, 1.0) as f32,
-            },
-            finished: stats.finished,
-            path: path.to_string_lossy().into_owned(),
-            trouble: stats.error.is_some(),
-            waiting: stats.total_bytes == 0 || (stats.progress_bytes == 0 && stats.live.is_none()),
-            name,
-        })
+            None => asked.then_some(waiting),
+        }
+    }
+
+    fn all(&self) -> Vec<(String, Progress)> {
+        let asked = self.asked.lock().unwrap_or_else(|e| e.into_inner()).clone();
+        let running = self.running.lock().unwrap_or_else(|e| e.into_inner());
+        let Some(running) = running.as_ref() else { return Vec::new() };
+        let mut all: Vec<(String, Progress)> = running.session.with_torrents(|torrents| {
+            torrents
+                .map(|(_, torrent)| {
+                    // By what the store asked for it as, where that was not its own hash.
+                    let own = torrent.info_hash();
+                    let key = asked.iter().find(|(_, id)| **id == Some(own)).map(|(key, _)| key.clone());
+                    (key.unwrap_or_else(|| own.as_string()), progress_of(torrent))
+                })
+                .collect()
+        });
+        // And what was asked for and has yet to be found.
+        for (key, id) in &asked {
+            if id.is_none() {
+                all.push((key.clone(), Progress { waiting: true, ..Progress::default() }));
+            }
+        }
+        all.sort_by(|a, b| a.1.name.to_lowercase().cmp(&b.1.name.to_lowercase()).then(a.0.cmp(&b.0)));
+        all
     }
 
     fn forget(&self, key: &str) {
@@ -267,6 +268,41 @@ impl Client for Own {
                 let _ = running.runtime.block_on(running.session.unpause(&torrent));
             }
         }
+    }
+}
+
+/// How far one torrent is, with its figures and its files.
+fn progress_of(torrent: &librqbit::ManagedTorrent) -> Progress {
+    let stats = torrent.stats();
+    let name = torrent.name().unwrap_or_default();
+    let folder = torrent.output_folder().to_path_buf();
+    // One file sits in the folder under its own name; several have the folder.
+    let single = folder.join(&name);
+    let path = if !name.is_empty() && single.is_file() { single } else { folder };
+    let speed = stats.live.as_ref().map(|live| live.download_speed.as_bytes()).unwrap_or(0);
+    let rest = stats.total_bytes.saturating_sub(stats.progress_bytes);
+    let files = torrent
+        .with_metadata(|known| {
+            let files = known.file_infos.iter().take(2000);
+            files.map(|file| (file.relative_filename.to_string_lossy().into_owned(), file.len)).collect()
+        })
+        .unwrap_or_default();
+    Progress {
+        size: stats.total_bytes,
+        speed,
+        left: (speed > 0 && rest > 0 && !stats.finished).then(|| rest / speed),
+        people: stats.live.as_ref().map(|live| live.snapshot.peer_stats.live),
+        uploaded: stats.uploaded_bytes,
+        done: match stats.total_bytes {
+            0 => 0.0,
+            total => (stats.progress_bytes as f64 / total as f64).clamp(0.0, 1.0) as f32,
+        },
+        finished: stats.finished,
+        path: path.to_string_lossy().into_owned(),
+        trouble: stats.error.is_some(),
+        waiting: stats.total_bytes == 0 || (stats.progress_bytes == 0 && stats.live.is_none()),
+        name,
+        files,
     }
 }
 
@@ -317,6 +353,11 @@ mod tests {
         let progress = last.expect("the torrent is known");
         assert!(progress.finished && progress.done == 1.0 && !progress.trouble && !progress.waiting, "{progress:?}");
         assert_eq!(progress.name, "harbor.img");
+        assert_eq!(progress.files, [("harbor.img".to_string(), 3_000_000)]);
+        assert_eq!(
+            taker.all().iter().map(|(key, p)| (key.as_str(), p.finished)).collect::<Vec<_>>(),
+            [(hash.as_str(), true)]
+        );
         assert_eq!(std::fs::read(&progress.path).unwrap(), contents, "{}", progress.path);
         // All here, it is soon no longer shared: that is how the store is set.
         let stopped = || {

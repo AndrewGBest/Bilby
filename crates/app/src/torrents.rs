@@ -3,7 +3,7 @@
 //! torrent client does the downloading.
 
 use crate::text::l;
-use crate::{App, AppWindow, Store};
+use crate::{App, AppWindow, Download, Store, TorrentFile};
 use bilby_core::install::Dirs;
 use bilby_core::model::{AppId, SourceKind};
 use bilby_core::torrent;
@@ -278,6 +278,65 @@ impl App {
         self.show_torrent_client(ui);
     }
 
+    /// Show in the Library every torrent Bilby's own client has, and look again in
+    /// a moment for as long as one of them is still arriving.
+    pub(crate) fn show_downloads(self: &Arc<Self>, ui: &AppWindow) {
+        let all = self.torrents.as_ref().map(|client| client.all()).unwrap_or_default();
+        let arriving = all.iter().any(|(_, progress)| !progress.finished && !progress.trouble);
+        let rows: Vec<Download> = all
+            .into_iter()
+            .map(|(key, progress)| {
+                let known = torrent::remembered(&key).map(|known| known.name).filter(|name| !name.is_empty());
+                let percent = (progress.done * 100.0).floor() as u32;
+                let (said, bar) = match (progress.trouble, progress.finished, progress.waiting) {
+                    (true, _, _) => ("Something went wrong with this download.".to_string(), -1.0),
+                    (_, true, _) => (format!("Downloaded to {}", progress.path), -1.0),
+                    (_, _, true) => ("Looking for others who have it…".to_string(), -1.0),
+                    _ => (format!("Downloading: {percent}%"), progress.done),
+                };
+                let figures = torrent_figures(&progress);
+                let status = l(said).to_string();
+                Download {
+                    id: format!("torrent:{key}").into(), // (not shown)
+                    name: if progress.name.is_empty() { known.unwrap_or(key) } else { progress.name.clone() }.into(),
+                    status: if figures.is_empty() { status } else { format!("{status}  ·  {figures}") }.into(),
+                    progress: bar,
+                    place: if progress.finished { progress.path.as_str().into() } else { SharedString::new() },
+                }
+            })
+            .collect();
+        ui.global::<Store>().set_downloads(ModelRc::new(VecModel::from(rows)));
+        // One look every couple of seconds, however many asked for it.
+        if arriving && !self.inline && !self.watching_downloads.swap(true, std::sync::atomic::Ordering::SeqCst) {
+            let (app, weak) = (self.clone(), ui.as_weak());
+            slint::Timer::single_shot(std::time::Duration::from_secs(2), move || {
+                app.watching_downloads.store(false, std::sync::atomic::Ordering::SeqCst);
+                if let Some(ui) = weak.upgrade() {
+                    app.show_downloads(&ui);
+                }
+            });
+        }
+    }
+
+    /// Take a torrent off the list of downloads: nothing more of it is fetched or
+    /// shared. What has arrived stays where it is.
+    pub fn forget_download(self: &Arc<Self>, ui: &AppWindow, id: &str) {
+        if let (Some(client), Some(key)) = (&self.torrents, id.strip_prefix("torrent:")) {
+            client.forget(key);
+        }
+        self.show_downloads(ui);
+        self.toast(ui, "Taken off the list. What was downloaded is still in its folder.", false);
+    }
+
+    /// Open the folder one of the downloads is in.
+    pub fn show_download_files(&self, ui: &AppWindow, place: &str) {
+        let path = std::path::Path::new(place);
+        let folder = if path.is_dir() { path } else { path.parent().unwrap_or(path) };
+        if let Err(e) = (self.opener)(folder) {
+            self.toast(ui, &e.to_string(), true);
+        }
+    }
+
     /// Open the folder a finished torrent's files are in.
     pub fn show_torrent_files(&self, ui: &AppWindow) {
         let place = ui.global::<Store>().get_torrent_place().to_string();
@@ -356,6 +415,8 @@ impl App {
                 let Some(progress) = progress else {
                     store.set_torrent_status(SharedString::new());
                     store.set_torrent_detail(SharedString::new());
+                    store.set_torrent_files(ModelRc::default());
+                    store.set_torrent_files_more(0);
                     store.set_torrent_place(SharedString::new());
                     return;
                 };
@@ -371,6 +432,25 @@ impl App {
                 };
                 store.set_torrent_status(l(said));
                 store.set_torrent_detail(torrent_figures(&progress).as_str().into());
+                // What it brought, once it is here: named, and said in plain words
+                // what each is. None of it is opened.
+                let brought: Vec<TorrentFile> = match progress.finished && by_bilby {
+                    true => progress
+                        .files
+                        .iter()
+                        .take(8)
+                        .map(|(name, size)| TorrentFile {
+                            name: name.rsplit(['/', '\\']).next().unwrap_or(name).into(),
+                            kind: l(bilby_core::torrent::what_is(name)),
+                            size: bilby_core::model::human_size(*size).into(),
+                        })
+                        .collect(),
+                    false => Vec::new(),
+                };
+                let more = if brought.is_empty() { 0 } else { progress.files.len().saturating_sub(brought.len()) };
+                store.set_torrent_files(ModelRc::new(VecModel::from(brought)));
+                store.set_torrent_files_more(more as i32);
+                app.show_downloads(ui);
                 store.set_torrent_progress(if done || progress.waiting { -1.0 } else { progress.done });
                 // Bilby's own files are on this device, and can be shown in their folder.
                 let here = by_bilby && progress.finished && !progress.trouble;

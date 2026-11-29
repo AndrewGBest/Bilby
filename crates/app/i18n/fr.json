@@ -1623,5 +1623,22 @@
  "That is not an address Prowlarr or Jackett can be at.": "Ce n'est pas une adresse où Prowlarr ou Jackett peut se trouver.",
  "{} answered with an error ({}).": "{} a répondu par une erreur ({}).",
  "{} could not be reached at that address. Is it running?": "{} est injoignable à cette adresse. Est-il lancé ?",
- "{} turned the key away. Copy the API key from its settings.": "{} a refusé la clé. Copiez la clé d'API depuis ses réglages."
+ "{} turned the key away. Copy the API key from its settings.": "{} a refusé la clé. Copiez la clé d'API depuis ses réglages.",
+ "A checksum or signature, for checking the other files against.": "Une somme de contrôle ou une signature, pour vérifier les autres fichiers.",
+ "A disc image. Write it to a USB stick, or open it in a virtual machine.": "Une image disque. Écrivez-la sur une clé USB ou ouvrez-la dans une machine virtuelle.",
+ "A package for Linux. Installing it changes the system: do so only if you trust where it came from.": "Un paquet pour Linux. L'installer modifie le système : ne le faites que si vous faites confiance à sa provenance.",
+ "A program for Linux. It runs with everything you can reach: open it only if you trust where it came from.": "Un programme pour Linux. Il s'exécute avec tout ce à quoi vous avez accès : ne l'ouvrez que si vous faites confiance à sa provenance.",
+ "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from.": "Un programme pour Windows. Il s'exécute avec tout ce à quoi vous avez accès : ne l'ouvrez que si vous faites confiance à sa provenance.",
+ "A program for macOS. Open it only if you trust where it came from.": "Un programme pour macOS. Ne l'ouvrez que si vous faites confiance à sa provenance.",
+ "An app for Android. Install it only if you trust where it came from.": "Une application pour Android. Ne l'installez que si vous faites confiance à sa provenance.",
+ "An archive. Unpack it to see what is inside.": "Une archive. Décompressez-la pour voir ce qu'elle contient.",
+ "And {} more in the folder.": "Et {} de plus dans le dossier.",
+ "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby n'a rien ouvert. Vérifiez que c'est bien ce que vous attendiez avant d'ouvrir quoi que ce soit.",
+ "Details of the download {}": "Détails du téléchargement {}",
+ "Show {} in its folder": "Afficher {} dans son dossier",
+ "Stop": "Arrêter",
+ "Stop downloading {}": "Arrêter le téléchargement de {}",
+ "Take {} off the list": "Retirer {} de la liste",
+ "Taken off the list. What was downloaded is still in its folder.": "Retiré de la liste. Ce qui a été téléchargé est toujours dans son dossier.",
+ "What it brought": "Ce qu'il contient"
 }

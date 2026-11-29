@@ -1623,5 +1623,22 @@
  "That is not an address Prowlarr or Jackett can be at.": "यह ऐसा पता नहीं है जहाँ Prowlarr या Jackett हो सके।",
  "{} answered with an error ({}).": "{} ने त्रुटि के साथ जवाब दिया ({})।",
  "{} could not be reached at that address. Is it running?": "उस पते पर {} तक नहीं पहुँचा जा सका। क्या वह चल रहा है?",
- "{} turned the key away. Copy the API key from its settings.": "{} ने कुंजी ठुकरा दी। उसकी सेटिंग से API कुंजी कॉपी करें।"
+ "{} turned the key away. Copy the API key from its settings.": "{} ने कुंजी ठुकरा दी। उसकी सेटिंग से API कुंजी कॉपी करें।",
+ "A checksum or signature, for checking the other files against.": "चेकसम या हस्ताक्षर, बाकी फ़ाइलों की जाँच के लिए।",
+ "A disc image. Write it to a USB stick, or open it in a virtual machine.": "डिस्क इमेज। इसे USB स्टिक पर लिखें या वर्चुअल मशीन में खोलें।",
+ "A package for Linux. Installing it changes the system: do so only if you trust where it came from.": "Linux का पैकेज। इसे इंस्टॉल करने से सिस्टम बदलता है: तभी करें जब आपको इसके स्रोत पर भरोसा हो।",
+ "A program for Linux. It runs with everything you can reach: open it only if you trust where it came from.": "Linux का प्रोग्राम। यह उस सब तक पहुँच के साथ चलता है जहाँ तक आप पहुँच सकते हैं: तभी खोलें जब स्रोत पर भरोसा हो।",
+ "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from.": "Windows का प्रोग्राम। यह उस सब तक पहुँच के साथ चलता है जहाँ तक आप पहुँच सकते हैं: तभी खोलें जब स्रोत पर भरोसा हो।",
+ "A program for macOS. Open it only if you trust where it came from.": "macOS का प्रोग्राम। तभी खोलें जब स्रोत पर भरोसा हो।",
+ "An app for Android. Install it only if you trust where it came from.": "Android का ऐप। तभी इंस्टॉल करें जब स्रोत पर भरोसा हो।",
+ "An archive. Unpack it to see what is inside.": "आर्काइव। अंदर क्या है देखने के लिए इसे खोलें।",
+ "And {} more in the folder.": "और {} फ़ोल्डर में हैं।",
+ "Bilby has opened none of it. Check that it is what you expected before you open anything.": "Bilby ने इनमें से कुछ नहीं खोला है। कुछ भी खोलने से पहले जाँच लें कि यह वही है जो आपने सोचा था।",
+ "Details of the download {}": "डाउनलोड {} का विवरण",
+ "Show {} in its folder": "{} को उसके फ़ोल्डर में दिखाएँ",
+ "Stop": "रोकें",
+ "Stop downloading {}": "{} का डाउनलोड रोकें",
+ "Take {} off the list": "{} को सूची से हटाएँ",
+ "Taken off the list. What was downloaded is still in its folder.": "सूची से हटा दिया। जो डाउनलोड हुआ वह अपने फ़ोल्डर में ही है।",
+ "What it brought": "इसमें क्या आया"
 }
