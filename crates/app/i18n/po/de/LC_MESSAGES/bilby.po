@@ -892,6 +892,14 @@ msgctxt "TvShell"
 msgid "General"
 msgstr "Allgemein"
 
+msgctxt "DetailsBody"
+msgid "Get updates again"
+msgstr "Wieder Updates erhalten"
+
+msgctxt "DetailsBody"
+msgid "Get updates for {} again"
+msgstr "Wieder Updates für {} erhalten"
+
 msgctxt "SettingsBody"
 msgid "GitHub access"
 msgstr "GitHub-Zugang"
@@ -1113,6 +1121,18 @@ msgstr "Nach einem Download weiter teilen"
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "Diese Ansicht behalten"
+
+msgctxt "DetailsBody"
+msgid "Keep this version"
+msgstr "Diese Version behalten"
+
+msgctxt "DetailsBody"
+msgid "Keep {} at this version"
+msgstr "{} bei dieser Version belassen"
+
+msgctxt "DetailsBody"
+msgid "Kept at this version. Newer ones are not offered or installed."
+msgstr "Bleibt bei dieser Version. Neuere werden weder angeboten noch installiert."
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"

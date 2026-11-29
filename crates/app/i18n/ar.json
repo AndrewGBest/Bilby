@@ -1844,5 +1844,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "{} من قائمتك صارت في مفضلاتك. افتح كلًّا منها لتثبيته هنا.",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "يظهر هذا المصدر أولًا لأنه الأكثر تطابقًا مع بحثك: مدى قرب اسمه وعدد من يستخدمونه هناك. هذا ترتيب، لا حكم على المصادر الأخرى.",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "يظهر هذا المصدر أولًا لأنه يثبّت التطبيق لك. مصدر آخر جاء أعلى في البحث، لكنه كان سيترك لك ملفًا تفكّه وتُعدّه بنفسك.",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "يظهر هذا المصدر أولًا لأنه المصدر الذي تسمّيه قائمة Bilby للتطبيقات المعروفة لنظام كهذا."
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "يظهر هذا المصدر أولًا لأنه المصدر الذي تسمّيه قائمة Bilby للتطبيقات المعروفة لنظام كهذا.",
+ "Get updates again": "استلام التحديثات من جديد",
+ "Get updates for {} again": "استلام تحديثات {} من جديد",
+ "Keep this version": "الإبقاء على هذا الإصدار",
+ "Keep {} at this version": "إبقاء {} على هذا الإصدار",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "أُبقي على هذا الإصدار. لن يعرض Bilby إصدارًا أحدث ولن يثبّته حتى تطلب ذلك.",
+ "Kept at this version. Newer ones are not offered or installed.": "مُبقى على هذا الإصدار. لا تُعرض الإصدارات الأحدث ولا تُثبَّت.",
+ "Kept at {}": "مُبقى على {}",
+ "Updates for it are offered again.": "عادت تحديثاته تُعرض."
 }

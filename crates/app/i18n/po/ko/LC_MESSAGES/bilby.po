@@ -892,6 +892,14 @@ msgctxt "TvShell"
 msgid "General"
 msgstr "일반"
 
+msgctxt "DetailsBody"
+msgid "Get updates again"
+msgstr "다시 업데이트 받기"
+
+msgctxt "DetailsBody"
+msgid "Get updates for {} again"
+msgstr "{} 업데이트 다시 받기"
+
 msgctxt "SettingsBody"
 msgid "GitHub access"
 msgstr "GitHub 액세스"
@@ -1112,6 +1120,18 @@ msgstr "다운로드 후 계속 공유"
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "이 레이아웃 유지"
+
+msgctxt "DetailsBody"
+msgid "Keep this version"
+msgstr "이 버전 유지"
+
+msgctxt "DetailsBody"
+msgid "Keep {} at this version"
+msgstr "{}을(를) 이 버전으로 유지"
+
+msgctxt "DetailsBody"
+msgid "Kept at this version. Newer ones are not offered or installed."
+msgstr "이 버전으로 유지됩니다. 더 새로운 버전은 제안되거나 설치되지 않습니다."
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"

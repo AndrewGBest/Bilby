@@ -107,6 +107,7 @@ impl App {
         let name = known.as_ref().map(|card| card.name.to_string()).unwrap_or_default();
         store.set_can_open(self.to_start(id, &name).is_some());
         store.set_in_library(self.state.lock().unwrap().installed(id).is_some());
+        store.set_held(self.state.lock().unwrap().installed(id).is_some_and(|app| app.held));
         store.set_can_uninstall(false);
         store.set_outside_update(false);
         store.set_details_open(true);

@@ -369,6 +369,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_find_apps, |app, ui| { app.find_apps(ui) });
     on!(on_remove_from_library, |app, ui, id| { app.remove_from_library(ui, &id) });
     on!(on_skip_update, |app, ui, id| { app.skip_update(ui, &id) });
+    on!(on_toggle_hold, |app, ui| { app.toggle_hold(ui) });
     on!(on_toggle_favourite, |app, ui| { app.toggle_favourite(ui) });
     on!(on_launch, |app, ui| { app.launch(ui) });
     on!(on_play_video, |app, ui, index| { app.play_video(ui, index) });

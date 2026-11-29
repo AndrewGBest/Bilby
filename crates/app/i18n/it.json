@@ -1788,5 +1788,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "{} del tuo elenco sono ora nei preferiti. Apri ciascuna per installarla qui.",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "Questa fonte è mostrata per prima perché corrisponde meglio alla tua ricerca: quanto è vicino il nome e quante persone la usano lì. È un ordine, non un giudizio sulle altre.",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "Questa fonte è mostrata per prima perché installa l’app per te. Un’altra era più in alto nella ricerca, ma ti avrebbe lasciato un file da estrarre e configurare da solo.",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Questa fonte è mostrata per prima perché è quella che l’elenco di app note di Bilby indica per un sistema come questo."
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Questa fonte è mostrata per prima perché è quella che l’elenco di app note di Bilby indica per un sistema come questo.",
+ "Get updates again": "Ricevi di nuovo gli aggiornamenti",
+ "Get updates for {} again": "Ricevi di nuovo gli aggiornamenti di {}",
+ "Keep this version": "Mantieni questa versione",
+ "Keep {} at this version": "Mantieni {} a questa versione",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Mantenuta a questa versione. Bilby non proporrà né installerà una versione più recente finché non lo dici tu.",
+ "Kept at this version. Newer ones are not offered or installed.": "Mantenuta a questa versione. Le più recenti non vengono proposte né installate.",
+ "Kept at {}": "Mantenuta a {}",
+ "Updates for it are offered again.": "I suoi aggiornamenti vengono di nuovo proposti."
 }

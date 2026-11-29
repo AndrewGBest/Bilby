@@ -1788,5 +1788,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "आपकी सूची के {} अब आपके पसंदीदा में हैं। यहाँ इंस्टॉल करने के लिए हर एक को खोलें।",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "यह स्रोत पहले इसलिए दिखाया गया है क्योंकि यह आपकी खोज से सबसे अच्छा मेल खाता है: इसका नाम कितना मिलता है और वहाँ कितने लोग इसे इस्तेमाल करते हैं। यह एक क्रम है, बाक़ी स्रोतों पर कोई फ़ैसला नहीं।",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "यह स्रोत पहले इसलिए दिखाया गया है क्योंकि यह ऐप को आपके लिए इंस्टॉल कर देता है। खोज में एक और स्रोत ऊपर था, पर वह आपको एक फ़ाइल थमा देता जिसे खुद खोलना और सेट करना पड़ता।",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "यह स्रोत पहले इसलिए दिखाया गया है क्योंकि Bilby की जानी-मानी ऐप्स की अपनी सूची ऐसे सिस्टम के लिए इसी का नाम देती है।"
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "यह स्रोत पहले इसलिए दिखाया गया है क्योंकि Bilby की जानी-मानी ऐप्स की अपनी सूची ऐसे सिस्टम के लिए इसी का नाम देती है।",
+ "Get updates again": "फिर से अपडेट पाएँ",
+ "Get updates for {} again": "{} के अपडेट फिर से पाएँ",
+ "Keep this version": "यही संस्करण रखें",
+ "Keep {} at this version": "{} को इसी संस्करण पर रखें",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "इसी संस्करण पर रखा गया। जब तक आप न कहें, Bilby कोई नया संस्करण न तो सुझाएगा और न इंस्टॉल करेगा।",
+ "Kept at this version. Newer ones are not offered or installed.": "इसी संस्करण पर रखा गया है। नए संस्करण न सुझाए जाते हैं, न इंस्टॉल होते हैं।",
+ "Kept at {}": "{} पर रखा गया",
+ "Updates for it are offered again.": "इसके अपडेट फिर से सुझाए जाएँगे।"
 }

@@ -1788,5 +1788,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "{} aus Ihrer Liste sind jetzt in Ihren Favoriten. Öffnen Sie jede, um sie hier zu installieren.",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "Diese Quelle steht an erster Stelle, weil sie am besten zu Ihrer Suche passt: wie nah ihr Name liegt und wie viele sie dort nutzen. Das ist eine Reihenfolge, kein Urteil über die anderen.",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "Diese Quelle steht an erster Stelle, weil sie die App für Sie installiert. Eine andere lag in der Suche weiter oben, hätte Ihnen aber eine Datei zum Entpacken und Einrichten überlassen.",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Diese Quelle steht an erster Stelle, weil Bilbys eigene Liste bekannter Apps sie für ein System wie dieses nennt."
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Diese Quelle steht an erster Stelle, weil Bilbys eigene Liste bekannter Apps sie für ein System wie dieses nennt.",
+ "Get updates again": "Wieder Updates erhalten",
+ "Get updates for {} again": "Wieder Updates für {} erhalten",
+ "Keep this version": "Diese Version behalten",
+ "Keep {} at this version": "{} bei dieser Version belassen",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Bleibt bei dieser Version. Bilby bietet keine neuere an und installiert keine, bis Sie es sagen.",
+ "Kept at this version. Newer ones are not offered or installed.": "Bleibt bei dieser Version. Neuere werden weder angeboten noch installiert.",
+ "Kept at {}": "Bleibt bei {}",
+ "Updates for it are offered again.": "Updates dafür werden wieder angeboten."
 }

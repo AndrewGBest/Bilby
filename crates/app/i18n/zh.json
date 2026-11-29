@@ -1774,5 +1774,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "列表中的 {} 已加入您的收藏。打开每一个即可在此安装。",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "此来源排在最前，是因为它与您的搜索最匹配：名称最接近，在那里使用的人也多。这只是排序，并非对其他来源的评判。",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "此来源排在最前，是因为它会替您安装应用。另一个来源在搜索中排名更高，但只会给您一个需要自行解压和设置的文件。",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "此来源排在最前，是因为 Bilby 自己的知名应用列表为这类系统指定的就是它。"
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "此来源排在最前，是因为 Bilby 自己的知名应用列表为这类系统指定的就是它。",
+ "Get updates again": "重新接收更新",
+ "Get updates for {} again": "重新接收 {} 的更新",
+ "Keep this version": "保留此版本",
+ "Keep {} at this version": "将 {} 保留在此版本",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "已保留在此版本。在您另行指示之前，Bilby 不会提供或安装更新的版本。",
+ "Kept at this version. Newer ones are not offered or installed.": "已保留在此版本。不会提供或安装更新的版本。",
+ "Kept at {}": "保留在 {}",
+ "Updates for it are offered again.": "将重新提供它的更新。"
 }

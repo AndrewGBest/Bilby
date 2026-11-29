@@ -306,7 +306,10 @@ impl App {
                         let id = id.to_string();
                         // A version the person chose to skip is not announced again.
                         let skipped = state.installed(&id).map(|a| a.skipped_version.clone()).unwrap_or_default();
+                        // Nor is any version, for an app the person keeps where it is.
+                        let held = state.installed(&id).is_some_and(|a| a.held);
                         let status = match status {
+                            UpdateStatus::Available { .. } if held => UpdateStatus::UpToDate,
                             UpdateStatus::Available { version, .. } if version == skipped => UpdateStatus::UpToDate,
                             other => other,
                         };
@@ -433,6 +436,34 @@ impl App {
                 app.toast(ui, &message, bad);
             },
         );
+    }
+
+    /// Keep the open app at the version that is installed, or go back to being
+    /// offered its updates.
+    pub fn toggle_hold(self: &Arc<Self>, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let id = store.get_app().id.to_string();
+        let held = !self.state().installed(&id).is_some_and(|app| app.held);
+        let mut known = false;
+        self.update_state(ui, |state| known = state.hold(&id, held));
+        if !known {
+            return;
+        }
+        store.set_held(held);
+        if held {
+            // What was waiting for it is no longer waiting.
+            self.updates.lock().unwrap().insert(id, UpdateStatus::UpToDate);
+            self.refresh(ui);
+            self.toast(
+                ui,
+                "Kept at this version. Bilby will not offer or install a newer one until you say so.",
+                false,
+            );
+        } else {
+            self.refresh(ui);
+            self.check_updates(ui, false);
+            self.toast(ui, "Updates for it are offered again.", false);
+        }
     }
 
     /// Stop offering the update that is waiting for this app; the one after it is

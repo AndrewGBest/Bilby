@@ -892,6 +892,14 @@ msgctxt "TvShell"
 msgid "General"
 msgstr "一般"
 
+msgctxt "DetailsBody"
+msgid "Get updates again"
+msgstr "再びアップデートを受け取る"
+
+msgctxt "DetailsBody"
+msgid "Get updates for {} again"
+msgstr "{} のアップデートを再び受け取る"
+
 msgctxt "SettingsBody"
 msgid "GitHub access"
 msgstr "GitHub へのアクセス"
@@ -1112,6 +1120,18 @@ msgstr "ダウンロード後も共有を続ける"
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "このレイアウトのまま使う"
+
+msgctxt "DetailsBody"
+msgid "Keep this version"
+msgstr "このバージョンのままにする"
+
+msgctxt "DetailsBody"
+msgid "Keep {} at this version"
+msgstr "{} をこのバージョンのままにする"
+
+msgctxt "DetailsBody"
+msgid "Kept at this version. Newer ones are not offered or installed."
+msgstr "このバージョンのままです。新しいバージョンは提案もインストールもされません。"
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"

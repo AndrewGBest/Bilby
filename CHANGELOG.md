@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- An app can be kept at the version that is installed: "Keep this version" on its
+  page stops newer ones being offered or installed, also by "update all" and by
+  automatic updates, until you say otherwise. With "Other versions and files"
+  that is the way back to a version that worked.
 - On a TV, the Library has an Activity row for what is being installed, what
   waits and how the last installs ended; and an app's links, picked with the
   remote from its description, start with its makers' own page.

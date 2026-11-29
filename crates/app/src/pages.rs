@@ -103,6 +103,7 @@ impl App {
                 }
                 let (status, status_text) = match updates.get(&app.id) {
                     None => (0, String::new()),
+                    Some(UpdateStatus::UpToDate) if app.held => (2, format!("Kept at {}", app.version)),
                     Some(UpdateStatus::UpToDate) if !app.skipped_version.is_empty() => {
                         (2, format!("Up to date  ·  skipping {}", app.skipped_version))
                     }
@@ -131,6 +132,7 @@ impl App {
         store.set_is_favourite(state.is_favourite(store.get_app().id.as_str()));
         store.set_can_open(self.to_start(store.get_app().id.as_str(), store.get_app().name.as_str()).is_some());
         store.set_in_library(state.installed(store.get_app().id.as_str()).is_some());
+        store.set_held(state.installed(store.get_app().id.as_str()).is_some_and(|app| app.held));
         store.set_can_uninstall(self.can_uninstall(&state, &store));
         self.show_outside_update(&store);
         store.set_queued(self.is_queued(store.get_app().id.as_str()));

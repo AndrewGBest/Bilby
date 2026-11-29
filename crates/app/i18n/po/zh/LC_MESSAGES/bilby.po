@@ -892,6 +892,14 @@ msgctxt "TvShell"
 msgid "General"
 msgstr "通用"
 
+msgctxt "DetailsBody"
+msgid "Get updates again"
+msgstr "重新接收更新"
+
+msgctxt "DetailsBody"
+msgid "Get updates for {} again"
+msgstr "重新接收 {} 的更新"
+
 msgctxt "SettingsBody"
 msgid "GitHub access"
 msgstr "GitHub 访问"
@@ -1112,6 +1120,18 @@ msgstr "下载后继续分享"
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "保留此布局"
+
+msgctxt "DetailsBody"
+msgid "Keep this version"
+msgstr "保留此版本"
+
+msgctxt "DetailsBody"
+msgid "Keep {} at this version"
+msgstr "将 {} 保留在此版本"
+
+msgctxt "DetailsBody"
+msgid "Kept at this version. Newer ones are not offered or installed."
+msgstr "已保留在此版本。不会提供或安装更新的版本。"
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"

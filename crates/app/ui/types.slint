@@ -781,6 +781,10 @@ export global Store {
     in property <bool> finding-apps;
     callback remove-from-library(string);
     callback skip-update(string);
+    // The open app, which is in the library, is kept at the version installed: no
+    // newer one is offered or installed. And the way to change that.
+    in property <bool> held;
+    callback toggle-hold();
     callback toggle-favourite();
     callback launch();
     // From a list: open the app's page and start installing what suits this device.

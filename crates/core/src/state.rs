@@ -153,6 +153,11 @@ pub struct InstalledApp {
     /// install: where it is kept, and where its updates are written over it.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub found_at: String,
+    /// The person asked to stay at the version that is installed: no newer one is
+    /// offered or installed until they say otherwise. (Installing a version by hand
+    /// from its page is still theirs to do, and ends this.)
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub held: bool,
     /// Who published it and what its build did when it was installed, so that a
     /// change of hands is noticed before the next install (see `guard`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -310,6 +315,18 @@ impl State {
     }
 
     /// Stop announcing `version` of a library app. Returns false if it is not installed.
+    /// Stay at the version of an app that is installed, or stop doing so. Says
+    /// whether the app is in the library.
+    pub fn hold(&mut self, id: &str, held: bool) -> bool {
+        match self.library.iter_mut().find(|app| app.id.eq_ignore_ascii_case(id)) {
+            Some(app) => {
+                app.held = held;
+                true
+            }
+            None => false,
+        }
+    }
+
     pub fn skip_version(&mut self, id: &str, version: &str) -> bool {
         match self.library.iter_mut().find(|a| a.id.eq_ignore_ascii_case(id)) {
             Some(app) => {
@@ -391,6 +408,7 @@ impl InstalledApp {
             installed_at: now,
             skipped_version: String::new(),
             found_at: String::new(),
+            held: false,
             seen: None,
         }
     }
@@ -453,6 +471,7 @@ mod tests {
             installed_at: 1,
             skipped_version: String::new(),
             found_at: String::new(),
+            held: false,
             seen: None,
         }
     }
@@ -565,6 +584,20 @@ mod tests {
         assert_eq!(state.favourites[1].name, "Thing");
         assert!(!state.toggle_favourite(Favourite::of(&summary("github:a/b"))), "a second press removes it");
         assert!(!state.is_favourite("github:a/b") && state.is_favourite("codeberg:c/d"));
+    }
+
+    #[test]
+    fn an_app_is_held_at_its_version_until_it_is_installed_again() {
+        let mut state = State::default();
+        state.record_install(app("github:a/b", "v1"));
+        assert!(state.hold("github:A/B", true) && state.installed("github:a/b").unwrap().held);
+        assert!(!state.hold("github:not/here", true));
+        // Kept in the file, and left out of it where it is not set.
+        let text = serde_json::to_string(&state).unwrap();
+        assert!(text.contains("\"held\":true"));
+        state.record_install(app("github:a/b", "v2"));
+        assert!(!state.installed("github:a/b").unwrap().held, "a version put in by hand ends it");
+        assert!(!serde_json::to_string(&state).unwrap().contains("held"));
     }
 
     #[test]

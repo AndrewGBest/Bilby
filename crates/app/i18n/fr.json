@@ -1788,5 +1788,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "{} de votre liste sont maintenant dans vos favoris. Ouvrez chacune pour l’installer ici.",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "Cette source est affichée en premier parce qu’elle correspond le mieux à votre recherche : la proximité de son nom et le nombre de personnes qui l’y utilisent. C’est un ordre, pas un jugement sur les autres.",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "Cette source est affichée en premier parce qu’elle installe l’application pour vous. Une autre arrivait plus haut dans la recherche, mais vous aurait laissé un fichier à décompresser et à configurer vous-même.",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Cette source est affichée en premier parce que c’est celle que la liste d’applications connues de Bilby indique pour un système comme celui-ci."
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Cette source est affichée en premier parce que c’est celle que la liste d’applications connues de Bilby indique pour un système comme celui-ci.",
+ "Get updates again": "Recevoir à nouveau les mises à jour",
+ "Get updates for {} again": "Recevoir à nouveau les mises à jour de {}",
+ "Keep this version": "Garder cette version",
+ "Keep {} at this version": "Garder {} à cette version",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Conservée à cette version. Bilby ne proposera ni n’installera de version plus récente tant que vous ne le direz pas.",
+ "Kept at this version. Newer ones are not offered or installed.": "Conservée à cette version. Les versions plus récentes ne sont ni proposées ni installées.",
+ "Kept at {}": "Conservée à {}",
+ "Updates for it are offered again.": "Ses mises à jour sont de nouveau proposées."
 }

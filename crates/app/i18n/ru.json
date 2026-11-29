@@ -1802,5 +1802,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "{} из вашего списка теперь в избранном. Откройте каждое, чтобы установить его здесь.",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "Этот источник показан первым, потому что лучше всего подошёл под ваш запрос: по близости названия и по числу тех, кто пользуется им там. Это порядок, а не оценка остальных.",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "Этот источник показан первым, потому что устанавливает приложение за вас. Другой оказался в поиске выше, но оставил бы вам файл, который нужно распаковать и настроить самостоятельно.",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Этот источник показан первым, потому что именно его называет для такой системы собственный список известных приложений Bilby."
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Этот источник показан первым, потому что именно его называет для такой системы собственный список известных приложений Bilby.",
+ "Get updates again": "Снова получать обновления",
+ "Get updates for {} again": "Снова получать обновления для {}",
+ "Keep this version": "Оставить эту версию",
+ "Keep {} at this version": "Оставить {} на этой версии",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Оставлено на этой версии. Bilby не будет предлагать или устанавливать более новую, пока вы не скажете.",
+ "Kept at this version. Newer ones are not offered or installed.": "Оставлено на этой версии. Более новые не предлагаются и не устанавливаются.",
+ "Kept at {}": "Оставлено на {}",
+ "Updates for it are offered again.": "Обновления для него снова предлагаются."
 }

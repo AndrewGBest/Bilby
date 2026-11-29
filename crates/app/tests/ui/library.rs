@@ -229,3 +229,28 @@ fn everything_the_store_is_doing_is_in_one_list() {
     s.click("Clear what has finished");
     assert!(rows(&s).is_empty());
 }
+
+#[test]
+fn an_app_can_be_kept_at_the_version_that_is_installed() {
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(OLD_KESTREL));
+    s.app.check_updates(&s.ui, false);
+    assert_eq!(s.store().get_updates_count(), 1);
+    let status = |s: &Session| s.store().get_library().row_data(0).unwrap().status_text.to_string();
+    assert!(status(&s).starts_with("Update available"), "{}", status(&s));
+    // Asked for on its page: the update is no longer offered, nor made with the rest.
+    s.app.open(&s.ui, "github:kestrel-sh/kestrel");
+    s.click("Keep Kestrel at this version");
+    assert!(s.store().get_held() && s.saved().library[0].held);
+    assert_eq!(s.store().get_updates_count(), 0);
+    let installed = s.saved().library[0].version.clone();
+    assert_eq!(status(&s), format!("Kept at {installed}"));
+    s.app.check_updates(&s.ui, false);
+    assert_eq!(s.store().get_updates_count(), 0, "looking again does not bring it back");
+    s.app.update_all(&s.ui);
+    assert_eq!(s.saved().library[0].version, installed, "updating everything leaves it where it is");
+    // And offered again when the person says so.
+    s.app.open(&s.ui, "github:kestrel-sh/kestrel");
+    s.click("Get updates for Kestrel again");
+    assert!(!s.store().get_held() && !s.saved().library[0].held);
+    assert_eq!(s.store().get_updates_count(), 1);
+}

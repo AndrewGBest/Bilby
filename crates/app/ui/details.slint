@@ -1448,6 +1448,35 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
+            // Stay at this version: for whoever went back to one that worked, or
+            // does not want what the next one brings.
+            if Store.in-library && Store.installed-version != "" && !Store.is-website : HorizontalLayout {
+                spacing: 10px;
+                alignment: start;
+                if Store.held : VerticalLayout {
+                    alignment: center;
+                    Text { text: @tr("Kept at this version. Newer ones are not offered or installed."); color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
+                }
+                Rectangle {
+                    height: 26px;
+                    width: hold-label.preferred-width;
+                    accessible-role: button;
+                    accessible-label: Store.held ? @tr("Get updates for {} again", Store.app.name) : @tr("Keep {} at this version", Store.app.name);
+                    accessible-action-default => { Store.toggle-hold(); }
+                    TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { Store.toggle-hold(); }
+                    }
+                    hold-label := Text {
+                        text: Store.held ? @tr("Get updates again") : @tr("Keep this version");
+                        color: Theme.accent;
+                        font-size: 13px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                }
+            }
+
             if Store.can-uninstall : HorizontalLayout {
                 alignment: start;
                 Button {

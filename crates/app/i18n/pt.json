@@ -1788,5 +1788,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "{} da sua lista agora estão nos seus favoritos. Abra cada um para instalá-lo aqui.",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "Esta fonte aparece primeiro porque foi a que melhor correspondeu à sua busca: pela proximidade do nome e por quantas pessoas a usam lá. É uma ordem, não um veredito sobre as outras.",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "Esta fonte aparece primeiro porque instala o app para você. Outra ficou mais acima na busca, mas deixaria um arquivo para você descompactar e configurar por conta própria.",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Esta fonte aparece primeiro porque é a que a lista de apps conhecidos do Bilby indica para um sistema como este."
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "Esta fonte aparece primeiro porque é a que a lista de apps conhecidos do Bilby indica para um sistema como este.",
+ "Get updates again": "Voltar a receber atualizações",
+ "Get updates for {} again": "Voltar a receber atualizações de {}",
+ "Keep this version": "Manter esta versão",
+ "Keep {} at this version": "Manter {} nesta versão",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "Mantido nesta versão. O Bilby não vai oferecer nem instalar uma mais nova até você pedir.",
+ "Kept at this version. Newer ones are not offered or installed.": "Mantido nesta versão. Versões mais novas não são oferecidas nem instaladas.",
+ "Kept at {}": "Mantido em {}",
+ "Updates for it are offered again.": "As atualizações dele voltam a ser oferecidas."
 }

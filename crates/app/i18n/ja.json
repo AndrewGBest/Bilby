@@ -1774,5 +1774,13 @@
  "{} from your list are now in your favourites. Open each to install it here.": "リストの {} がお気に入りに入りました。それぞれ開くと、ここにインストールできます。",
  "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.": "この入手元が最初に表示されるのは、検索に最もよく一致したためです。名前の近さと、そこで使っている人の多さによります。これは順番であり、ほかの入手元への評価ではありません。",
  "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.": "この入手元が最初に表示されるのは、アプリを代わりにインストールしてくれるためです。検索では別の入手元が上位でしたが、そちらは自分で展開して設定するファイルが残るだけでした。",
- "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "この入手元が最初に表示されるのは、Bilby の有名アプリの一覧が、このようなシステム向けに指定しているためです。"
+ "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.": "この入手元が最初に表示されるのは、Bilby の有名アプリの一覧が、このようなシステム向けに指定しているためです。",
+ "Get updates again": "再びアップデートを受け取る",
+ "Get updates for {} again": "{} のアップデートを再び受け取る",
+ "Keep this version": "このバージョンのままにする",
+ "Keep {} at this version": "{} をこのバージョンのままにする",
+ "Kept at this version. Bilby will not offer or install a newer one until you say so.": "このバージョンのままにします。指示があるまで、Bilby は新しいバージョンを提案もインストールもしません。",
+ "Kept at this version. Newer ones are not offered or installed.": "このバージョンのままです。新しいバージョンは提案もインストールもされません。",
+ "Kept at {}": "{} のまま",
+ "Updates for it are offered again.": "アップデートが再び提案されます。"
 }
