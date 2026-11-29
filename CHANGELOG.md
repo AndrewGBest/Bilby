@@ -26,6 +26,11 @@ any release may change how something works.
   has checked that, and a button leads to the Archive's own page for having
   something removed. It is off until you switch it on: what uploaders say is not
   always true.
+- **A Steam game has a rating at a glance.** The share of players who recommend it
+  is shown on the same five-star scale as every other store, with how many
+  answered, beside its price.
+- A build tagged with a word and no number ("continuous", "nightly") is treated as
+  a test build, so the newest real release is the one offered.
 - A drawing tablet or a virtual pointer is no longer taken for a game controller, so
   the home page no longer asks "Are you using this on a TV?" because of one.
 - Settings no longer runs off the side of a narrow phone, and its language choices

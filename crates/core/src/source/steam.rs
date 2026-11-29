@@ -12,7 +12,7 @@ use super::Source;
 use crate::asset::{AssetInfo, Format, TargetArch, TargetOs};
 use crate::error::{Error, Result};
 use crate::http::{url_encode, Http};
-use crate::model::{AppId, AppSummary, Asset, Controls, Discount, Release, SourceKind, Video};
+use crate::model::{AppId, AppSummary, Asset, Controls, Discount, Rating, Release, SourceKind, Video};
 use crate::platform::{FormFactor, Os, Platform};
 use serde::Deserialize;
 use std::path::{Path, PathBuf};
@@ -468,6 +468,37 @@ fn own_picture(url: Option<String>) -> Option<String> {
     })
 }
 
+impl Steam {
+    /// What players make of a game, all told. Steam asks each only whether they
+    /// recommend it, so the share who do is put on the five-star scale every other
+    /// store uses (nine in ten is four and a half stars), with how many answered,
+    /// and how many said yes and no where a page shows the spread.
+    /// [Read from the same answer the written reviews come from; seen for one game.]
+    fn verdict(&self, key: &str) -> Option<Rating> {
+        #[derive(Deserialize)]
+        struct Answer {
+            query_summary: Summary,
+        }
+        #[derive(Deserialize)]
+        struct Summary {
+            #[serde(default)]
+            total_positive: u32,
+            #[serde(default)]
+            total_negative: u32,
+        }
+        if !crate::model::valid_key(SourceKind::Steam, key) {
+            return None;
+        }
+        let store = self.api.trim_end_matches("/api"); // (not shown)
+        let url =
+            format!("{store}/ajaxappreviews/{key}?json=1&language=all&num_per_page=0&filter=all&purchase_type=all");
+        let answer: Answer = serde_json::from_str(&self.http.get(&url).ok()?).ok()?;
+        let (yes, no) = (answer.query_summary.total_positive, answer.query_summary.total_negative);
+        let all = yes.checked_add(no).filter(|all| *all >= 5)?;
+        Some(Rating { stars: 5.0 * yes as f32 / all as f32, count: all, spread: [no, 0, 0, 0, yes] })
+    }
+}
+
 impl Source for Steam {
     fn kind(&self) -> SourceKind {
         SourceKind::Steam
@@ -536,6 +567,7 @@ impl Source for Steam {
         app.summary = super::flathub::strip_html(d.short_description.as_deref().unwrap_or(""));
         app.homepage = format!("https://store.steampowered.com/app/{}", d.steam_appid);
         app.popularity = d.recommendations.as_ref().map(|r| r.total).filter(|n| *n > 0);
+        app.rating = self.verdict(key);
         app.price = price_text(d.price_overview.as_ref(), d.is_free);
         app.discount = discount_of(d.price_overview.as_ref());
         app.controls = controls_of(d.controller_support.as_deref());
