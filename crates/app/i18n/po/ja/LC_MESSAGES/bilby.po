@@ -128,6 +128,10 @@ msgctxt "SettingsBody"
 msgid "Address of a list of apps"
 msgstr "アプリ一覧のアドレス"
 
+msgctxt "SettingsBody"
+msgid "Address of qBittorrent's web interface"
+msgstr "qBittorrent のウェブ画面のアドレス"
+
 msgctxt "TvShell"
 msgid "Adult content on Home (off in Family mode)"
 msgstr "ホームに成人向けコンテンツを表示（ファミリーモードではオフ）"
@@ -283,6 +287,10 @@ msgstr "Bilby には、ブラウザー、動画プレーヤー、有名どころ
 msgctxt "SettingsBody"
 msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Bilby は Windows プログラムを Proton でここで動くように、それぞれ専用のフォルダーに設定します。ほとんどは動きますが、すべてではありません。最初の 1 つには約 700 MB のダウンロードが必要です。"
+
+msgctxt "SettingsBody"
+msgid "Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device."
+msgstr "Bilby は qBittorrent のウェブ画面を通じてやり取りします。ウェブ画面は qBittorrent 自身の設定で有効にし、名前とパスワードを決めます。トレントは qBittorrent に渡され、進み具合はそれぞれのページに表示され、検索ではそこに入っているプラグインにも問い合わせます。パスワードはこのデバイスの Bilby の設定ファイルに保存されます。"
 
 msgctxt "TvShell"
 msgid "Bilby {0} is available. You have {1}"
@@ -496,9 +504,17 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "{} のアンインストールを確認"
 
+msgctxt "SettingsBody"
+msgid "Connect"
+msgstr "接続"
+
 msgctxt "DetailsBody"
 msgid "Connect Steam"
 msgstr "Steam を接続"
+
+msgctxt "SettingsBody"
+msgid "Connect to qBittorrent"
+msgstr "qBittorrent に接続"
 
 msgctxt "DetailsBody"
 msgid "Connect your Steam account"
@@ -1054,6 +1070,10 @@ msgctxt "TvShell"
 msgid "More choices"
 msgstr "ほかの選択肢"
 
+msgctxt "SettingsBody"
+msgid "Name"
+msgstr "名前"
+
 msgctxt "TvShell"
 msgid "Name"
 msgstr "名前"
@@ -1065,6 +1085,10 @@ msgstr "レビューの横に表示する名前"
 msgctxt "TvShell"
 msgid "Name to show next to your review"
 msgstr "レビューの横に表示する名前"
+
+msgctxt "SettingsBody"
+msgid "Name to sign in to qBittorrent with"
+msgstr "qBittorrent にサインインする名前"
 
 msgctxt "SettingsBody"
 msgid "Needs GameMode, which is not on this device. Install it and this starts working."
@@ -1273,6 +1297,18 @@ msgstr "{} のほかの使い方"
 msgctxt "SettingsBody"
 msgid "PIN"
 msgstr "PIN"
+
+msgctxt "SettingsBody"
+msgid "Password"
+msgstr "パスワード"
+
+msgctxt "SettingsBody"
+msgid "Password (saved)"
+msgstr "パスワード（保存済み）"
+
+msgctxt "SettingsBody"
+msgid "Password to sign in to qBittorrent with"
+msgstr "qBittorrent にサインインするパスワード"
 
 msgctxt "SettingsBody"
 msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
@@ -2132,6 +2168,10 @@ msgid "The store only lists apps with a file that can be installed here. This is
 msgstr "ストアには、ここにインストールできるファイルのあるアプリだけが表示されます。検出された内容は次のとおりです。"
 
 msgctxt "SettingsBody"
+msgid "The torrent app on this device"
+msgstr "このデバイスのトレントアプリ"
+
+msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "下のアプリで別の指定がない限り、すべての Windows アプリに適用されます。"
 
@@ -2174,6 +2214,10 @@ msgstr "レビューのタイトル"
 msgctxt "SettingsBody"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "トレントを検索するには、qBittorrent 用の検索プラグインを追加してください。各プラグインは、ほかの人が書いた、1 つのサイト向けの小さなプログラムです。検索するとプラグインがこのデバイスで実行されます。信頼できるものだけを追加してください。"
+
+msgctxt "SettingsBody"
+msgid "Torrent client"
+msgstr "トレントクライアント"
 
 msgctxt "AppRow"
 msgid "Torrents"

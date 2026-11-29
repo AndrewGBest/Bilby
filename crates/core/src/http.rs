@@ -74,6 +74,14 @@ pub trait Http: Send + Sync {
         Err(Error::Unsupported(format!("cannot send a request to {url}")))
     }
 
+    /// Speak to a program the person runs themselves and signs in to (their torrent
+    /// client): send a form, with the session's cookie once there is one. Answers
+    /// with what it said, and the cookie it handed out, if it did. Never cached,
+    /// and only ever sent to the address the person gave for that program.
+    fn talk(&self, url: &str, _form: &str, _cookie: &str) -> Result<(String, Option<String>)> {
+        Err(Error::Unsupported(format!("cannot send a request to {url}")))
+    }
+
     /// POST JSON that changes something at the other end (a review someone wrote).
     /// Never cached and never repeated. What the server says is returned even when it
     /// refuses, since its answer says why.
@@ -314,6 +322,28 @@ impl Http for NetHttp {
         }
     }
 
+    fn talk(&self, url: &str, form: &str, cookie: &str) -> Result<(String, Option<String>)> {
+        let mut request = self.agent.post(url).set("Content-Type", "application/x-www-form-urlencoded");
+        // Such programs check where a request says it comes from: from themselves.
+        if let Some(origin) = url.find("/api/").map(|at| &url[..at]) {
+            request = request.set("Referer", origin).set("Origin", origin);
+        }
+        if !cookie.is_empty() {
+            request = request.set("Cookie", cookie);
+        }
+        match request.send_string(form) {
+            Ok(resp) => {
+                // "NAME=value; HttpOnly; path=/": the first part is the cookie.
+                let handed =
+                    resp.header("set-cookie").and_then(|all| all.split(';').next()).map(|c| c.trim().to_string());
+                let text = resp.into_string().map_err(|e| Error::Network(e.to_string()))?;
+                Ok((text, handed.filter(|c| c.contains('='))))
+            }
+            Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
+            Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
+        }
+    }
+
     fn download(&self, url: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
         let resp = self.call(url)?;
         let total = resp.header("content-length").and_then(|v| v.parse::<u64>().ok());
@@ -430,6 +460,10 @@ impl<H: Http> Http for CachedHttp<H> {
         self.inner.get_private(url)
     }
 
+    fn talk(&self, url: &str, form: &str, cookie: &str) -> Result<(String, Option<String>)> {
+        self.inner.talk(url, form, cookie)
+    }
+
     fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
         self.inner.get_signed(url, authorization)
     }
@@ -454,6 +488,10 @@ impl<H: Http + ?Sized> Http for std::sync::Arc<H> {
 
     fn post_json(&self, url: &str, body: &str) -> Result<String> {
         (**self).post_json(url, body)
+    }
+
+    fn talk(&self, url: &str, form: &str, cookie: &str) -> Result<(String, Option<String>)> {
+        (**self).talk(url, form, cookie)
     }
 
     fn post_form(&self, url: &str, body: &str) -> Result<String> {

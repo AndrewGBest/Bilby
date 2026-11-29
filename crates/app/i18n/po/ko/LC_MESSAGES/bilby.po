@@ -128,6 +128,10 @@ msgctxt "SettingsBody"
 msgid "Address of a list of apps"
 msgstr "앱 목록 주소"
 
+msgctxt "SettingsBody"
+msgid "Address of qBittorrent's web interface"
+msgstr "qBittorrent 웹 화면의 주소"
+
 msgctxt "TvShell"
 msgid "Adult content on Home (off in Family mode)"
 msgstr "홈에 성인 콘텐츠 표시(가족 모드에서는 꺼짐)"
@@ -283,6 +287,10 @@ msgstr "Bilby에는 브라우저, 동영상 플레이어, 유명 서비스처럼
 msgctxt "SettingsBody"
 msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Bilby는 Windows 프로그램을 Proton으로 여기서 실행되도록 각각 전용 폴더에 설정합니다. 대부분 작동하지만 전부는 아닙니다. 첫 번째는 약 700MB를 내려받아야 합니다."
+
+msgctxt "SettingsBody"
+msgid "Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device."
+msgstr "Bilby는 qBittorrent의 웹 화면을 통해 qBittorrent와 통신합니다. 웹 화면은 qBittorrent의 설정에서 켜고 이름과 비밀번호를 정합니다. 토렌트는 qBittorrent에 넘겨지고, 진행 상황은 각 페이지에 표시되며, 검색할 때 거기에 설치된 플러그인에도 묻습니다. 비밀번호는 이 기기의 Bilby 설정 파일에 보관됩니다."
 
 msgctxt "TvShell"
 msgid "Bilby {0} is available. You have {1}"
@@ -496,9 +504,17 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "{} 설치 제거 확인"
 
+msgctxt "SettingsBody"
+msgid "Connect"
+msgstr "연결"
+
 msgctxt "DetailsBody"
 msgid "Connect Steam"
 msgstr "Steam 연결"
+
+msgctxt "SettingsBody"
+msgid "Connect to qBittorrent"
+msgstr "qBittorrent에 연결"
 
 msgctxt "DetailsBody"
 msgid "Connect your Steam account"
@@ -1054,6 +1070,10 @@ msgctxt "TvShell"
 msgid "More choices"
 msgstr "다른 선택지"
 
+msgctxt "SettingsBody"
+msgid "Name"
+msgstr "이름"
+
 msgctxt "TvShell"
 msgid "Name"
 msgstr "이름"
@@ -1065,6 +1085,10 @@ msgstr "리뷰 옆에 표시할 이름"
 msgctxt "TvShell"
 msgid "Name to show next to your review"
 msgstr "리뷰 옆에 표시할 이름"
+
+msgctxt "SettingsBody"
+msgid "Name to sign in to qBittorrent with"
+msgstr "qBittorrent에 로그인할 이름"
 
 msgctxt "SettingsBody"
 msgid "Needs GameMode, which is not on this device. Install it and this starts working."
@@ -1273,6 +1297,18 @@ msgstr "{}을(를) 사용하는 다른 방법"
 msgctxt "SettingsBody"
 msgid "PIN"
 msgstr "PIN"
+
+msgctxt "SettingsBody"
+msgid "Password"
+msgstr "비밀번호"
+
+msgctxt "SettingsBody"
+msgid "Password (saved)"
+msgstr "비밀번호(저장됨)"
+
+msgctxt "SettingsBody"
+msgid "Password to sign in to qBittorrent with"
+msgstr "qBittorrent에 로그인할 비밀번호"
 
 msgctxt "SettingsBody"
 msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
@@ -2132,6 +2168,10 @@ msgid "The store only lists apps with a file that can be installed here. This is
 msgstr "스토어는 이 기기에 설치할 수 있는 파일이 있는 앱만 표시합니다. 감지한 내용은 다음과 같습니다."
 
 msgctxt "SettingsBody"
+msgid "The torrent app on this device"
+msgstr "이 기기의 토렌트 앱"
+
+msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "아래 앱에서 다르게 지정하지 않는 한 모든 Windows 앱에 적용됩니다."
 
@@ -2174,6 +2214,10 @@ msgstr "리뷰 제목"
 msgctxt "SettingsBody"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "토렌트를 검색하려면 qBittorrent용으로 만든 검색 플러그인을 추가하세요. 각 플러그인은 다른 사람이 작성한, 사이트 하나를 위한 작은 프로그램입니다. 검색할 때 플러그인이 이 기기에서 실행됩니다. 신뢰하는 것만 추가하세요."
+
+msgctxt "SettingsBody"
+msgid "Torrent client"
+msgstr "토렌트 클라이언트"
 
 msgctxt "AppRow"
 msgid "Torrents"

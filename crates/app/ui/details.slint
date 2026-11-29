@@ -1170,6 +1170,12 @@ export component DetailsBody inherits Rectangle {
                 action: @tr("Try again");
                 acted => { Store.retry-details(); }
             }
+            // A torrent the person's own client is fetching: how far it has got.
+            if Store.torrent-status != "" : VerticalLayout {
+                spacing: 6px;
+                Text { text: Store.torrent-status; color: Theme.text; font-size: 13px; font-weight: 600; wrap: word-wrap; }
+                if Store.torrent-progress >= 0 : ProgressBar { value: Store.torrent-progress; }
+            }
             if Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: 13px; font-weight: 600; wrap: word-wrap; }
             if Store.warning != "" : Text { text: Store.warning; color: Theme.warn; font-size: 13px; wrap: word-wrap; }
             if Store.need-note != "" : Text { text: Store.need-note; color: Theme.warn; font-size: 13px; wrap: word-wrap; }

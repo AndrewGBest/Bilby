@@ -128,6 +128,10 @@ msgctxt "SettingsBody"
 msgid "Address of a list of apps"
 msgstr "应用列表的地址"
 
+msgctxt "SettingsBody"
+msgid "Address of qBittorrent's web interface"
+msgstr "qBittorrent 网页界面的地址"
+
 msgctxt "TvShell"
 msgid "Adult content on Home (off in Family mode)"
 msgstr "在首页显示成人内容（家庭模式下关闭）"
@@ -283,6 +287,10 @@ msgstr "Bilby 有一份由人工挑选的简短列表，收录几乎人人都会
 msgctxt "SettingsBody"
 msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Bilby 会将 Windows 程序设置为通过 Proton 在此运行，每个程序都有自己的文件夹。大多数可用，但不是全部。第一个需要下载约 700 MB。"
+
+msgctxt "SettingsBody"
+msgid "Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device."
+msgstr "Bilby 通过 qBittorrent 的网页界面与它通信。你需要在 qBittorrent 自己的设置中开启该界面，并设置用户名和密码。种子会交给它，下载进度显示在各自的页面上，搜索时也会询问其中安装的插件。密码保存在此设备上 Bilby 的设置文件中。"
 
 msgctxt "TvShell"
 msgid "Bilby {0} is available. You have {1}"
@@ -496,9 +504,17 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "确认卸载 {}"
 
+msgctxt "SettingsBody"
+msgid "Connect"
+msgstr "连接"
+
 msgctxt "DetailsBody"
 msgid "Connect Steam"
 msgstr "连接 Steam"
+
+msgctxt "SettingsBody"
+msgid "Connect to qBittorrent"
+msgstr "连接到 qBittorrent"
 
 msgctxt "DetailsBody"
 msgid "Connect your Steam account"
@@ -1054,6 +1070,10 @@ msgctxt "TvShell"
 msgid "More choices"
 msgstr "更多选项"
 
+msgctxt "SettingsBody"
+msgid "Name"
+msgstr "名字"
+
 msgctxt "TvShell"
 msgid "Name"
 msgstr "名字"
@@ -1065,6 +1085,10 @@ msgstr "显示在你评价旁边的名字"
 msgctxt "TvShell"
 msgid "Name to show next to your review"
 msgstr "显示在你评价旁边的名字"
+
+msgctxt "SettingsBody"
+msgid "Name to sign in to qBittorrent with"
+msgstr "登录 qBittorrent 的用户名"
 
 msgctxt "SettingsBody"
 msgid "Needs GameMode, which is not on this device. Install it and this starts working."
@@ -1273,6 +1297,18 @@ msgstr "使用 {} 的其他方式"
 msgctxt "SettingsBody"
 msgid "PIN"
 msgstr "PIN"
+
+msgctxt "SettingsBody"
+msgid "Password"
+msgstr "密码"
+
+msgctxt "SettingsBody"
+msgid "Password (saved)"
+msgstr "密码（已保存）"
+
+msgctxt "SettingsBody"
+msgid "Password to sign in to qBittorrent with"
+msgstr "登录 qBittorrent 的密码"
 
 msgctxt "SettingsBody"
 msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
@@ -2132,6 +2168,10 @@ msgid "The store only lists apps with a file that can be installed here. This is
 msgstr "商店只列出有可在此安装的文件的应用。以下是它检测到的信息。"
 
 msgctxt "SettingsBody"
+msgid "The torrent app on this device"
+msgstr "此设备上的种子应用"
+
+msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "这些设置适用于所有 Windows 应用，除非下面的某个应用另有设定。"
 
@@ -2174,6 +2214,10 @@ msgstr "评价的标题"
 msgctxt "SettingsBody"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "要搜索种子，请添加为 qBittorrent 制作的搜索插件：每个插件都是由他人编写、针对某个网站的小程序。搜索时插件会在此设备上运行。只添加你信任的插件。"
+
+msgctxt "SettingsBody"
+msgid "Torrent client"
+msgstr "种子客户端"
 
 msgctxt "AppRow"
 msgid "Torrents"

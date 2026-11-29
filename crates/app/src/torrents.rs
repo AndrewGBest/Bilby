@@ -2,6 +2,7 @@
 //! file given by its place on the computer or its address. Each gets a page; a
 //! torrent client does the downloading.
 
+use crate::text::l;
 use crate::{App, AppWindow, Store};
 use bilby_core::install::Dirs;
 use bilby_core::model::{AppId, SourceKind};
@@ -138,5 +139,115 @@ impl App {
     pub fn remove_torrent_plugin(&self, ui: &AppWindow, name: &str) {
         bilby_core::torrent_search::remove(&plugins_folder(&self.dirs), name);
         self.show_torrent_plugins(ui);
+    }
+
+    /// The person's qBittorrent, where they chose it as their torrent client.
+    pub(crate) fn qbittorrent(&self) -> Option<bilby_core::qbittorrent::Connection> {
+        let settings = self.state().settings;
+        let chosen = settings.torrent_client == "qbittorrent"; // (not shown)
+        if !chosen || settings.qbittorrent_address.trim().is_empty() {
+            return None;
+        }
+        Some(bilby_core::qbittorrent::Connection {
+            address: settings.qbittorrent_address,
+            name: settings.qbittorrent_name,
+            password: settings.qbittorrent_password,
+        })
+    }
+
+    /// Show in Settings which torrent client is chosen.
+    pub(crate) fn show_torrent_client(&self, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let settings = self.state().settings;
+        store.set_torrent_client(if settings.torrent_client == "qbittorrent" { 1 } else { 0 }); // (not shown)
+        store.set_qbittorrent_address(settings.qbittorrent_address.as_str().into());
+        store.set_qbittorrent_name(settings.qbittorrent_name.as_str().into());
+        store.set_qbittorrent_has_password(!settings.qbittorrent_password.is_empty());
+    }
+
+    /// Hand torrents to the computer's own torrent app (0) or to qBittorrent (1).
+    pub fn set_torrent_client(&self, ui: &AppWindow, which: i32) {
+        let name = if which == 1 { "qbittorrent" } else { "" }; // (not shown)
+        self.update_state(ui, |state| state.settings.torrent_client = name.to_string());
+        ui.global::<Store>().set_qbittorrent_status(SharedString::new());
+        self.show_torrent_client(ui);
+    }
+
+    /// Keep where the person's qBittorrent is and how to sign in, and try it at
+    /// once: Settings says whether it answered. An empty password keeps the one
+    /// that is saved.
+    pub fn connect_qbittorrent(self: &Arc<Self>, ui: &AppWindow, address: &str, name: &str, password: &str) {
+        let (address, name, password) = (address.trim().to_string(), name.trim().to_string(), password.to_string());
+        self.update_state(ui, |state| {
+            state.settings.torrent_client = "qbittorrent".to_string(); // (not shown)
+            state.settings.qbittorrent_address = address;
+            state.settings.qbittorrent_name = name;
+            if !password.is_empty() {
+                state.settings.qbittorrent_password = password;
+            }
+        });
+        self.show_torrent_client(ui);
+        let Some(connection) = self.qbittorrent() else { return };
+        ui.global::<Store>().set_qbittorrent_status(l("Trying qBittorrent…"));
+        self.job(
+            move |app| {
+                let http = app.catalog().http();
+                bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
+                    .and_then(|session| session.version())
+                    .map_err(|e| e.to_string())
+            },
+            |_, ui, answered| {
+                let said = match answered {
+                    Ok(version) => format!("Connected to qBittorrent {version}."),
+                    Err(why) => why,
+                };
+                ui.global::<Store>().set_qbittorrent_status(l(said));
+            },
+        );
+    }
+
+    /// Say on a torrent's page how far the person's qBittorrent has got with it,
+    /// and look again every few seconds for as long as that page is open.
+    pub(crate) fn watch_torrent(self: &Arc<Self>, ui: &AppWindow, hash: &str) {
+        let _ = ui;
+        let Some(connection) = self.qbittorrent() else { return };
+        let generation = self.details_generation.load(std::sync::atomic::Ordering::SeqCst);
+        let hash = hash.to_string();
+        let asked = hash.clone();
+        self.job(
+            move |app| {
+                let http = app.catalog().http();
+                bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
+                    .and_then(|session| session.progress(&asked))
+                    .ok()
+                    .flatten()
+            },
+            move |app, ui, progress| {
+                if app.details_generation.load(std::sync::atomic::Ordering::SeqCst) != generation {
+                    return;
+                }
+                let store = ui.global::<Store>();
+                let Some(progress) = progress else {
+                    store.set_torrent_status(SharedString::new());
+                    return;
+                };
+                let (done, said) = match (progress.trouble, progress.finished) {
+                    (true, _) => (true, "qBittorrent reports a problem with this download.".to_string()),
+                    (_, true) => (true, format!("Downloaded by qBittorrent to {}", progress.path)),
+                    _ => (false, format!("qBittorrent is downloading it: {}%", (progress.done * 100.0).round() as u32)),
+                };
+                store.set_torrent_status(l(said));
+                store.set_torrent_progress(if done { -1.0 } else { progress.done });
+                // Looked at again in a moment, until it is all here. (A test asks once.)
+                if !done && !app.inline {
+                    let (app, weak, hash) = (app.clone(), ui.as_weak(), hash.clone());
+                    slint::Timer::single_shot(std::time::Duration::from_secs(2), move || {
+                        if let Some(ui) = weak.upgrade() {
+                            app.watch_torrent(&ui, &hash);
+                        }
+                    });
+                }
+            },
+        );
     }
 }

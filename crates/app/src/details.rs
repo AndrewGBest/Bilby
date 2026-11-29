@@ -115,6 +115,8 @@ impl App {
         store.set_videos(ModelRc::default());
         self.videos.lock().unwrap().clear();
         store.set_is_steam(id.starts_with("steam:"));
+        store.set_torrent_status(SharedString::new());
+        store.set_torrent_progress(-1.0);
         store.set_safety(ModelRc::default());
         store.set_other_sources(ModelRc::default());
         self.safety_own.lock().unwrap().clear();
@@ -179,6 +181,10 @@ impl App {
                     Ok(details) => {
                         let id = details.summary.id.to_string();
                         app.show_details(ui, details);
+                        // A torrent the person's qBittorrent already has: how far it has got.
+                        if let Some(hash) = id.strip_prefix("torrent:") {
+                            app.watch_torrent(ui, hash);
+                        }
                         app.load_safety(about_id.clone(), generation);
                         app.load_about(about_id, generation);
                         // Asked for from a list: carry on to the install.

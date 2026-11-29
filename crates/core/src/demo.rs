@@ -754,6 +754,9 @@ pub static DOWNLOAD_STEP_MS: std::sync::atomic::AtomicU64 = std::sync::atomic::A
 
 pub struct DemoHttp;
 
+/// Where the demo's made-up qBittorrent answers.
+pub const QBITTORRENT: &str = "http://qbittorrent.example:8080";
+
 /// Where the demo's made-up "own source" lives, for trying that feature offline.
 pub const OWN_SOURCE: &str = "https://workshop.example/apps/index.json";
 
@@ -874,6 +877,44 @@ impl Http for DemoHttp {
                 .to_string());
         }
         Err(not_found())
+    }
+
+    /// A made-up qBittorrent at [`QBITTORRENT`], for trying that feature offline: it
+    /// lets anyone in but "nobody", takes every torrent and has each half fetched,
+    /// and its one plugin finds one torrent for any search.
+    fn talk(&self, url: &str, form: &str, _cookie: &str) -> Result<(String, Option<String>)> {
+        let Some(what) = url.strip_prefix(QBITTORRENT).and_then(|rest| rest.strip_prefix("/api/v2/")) else {
+            return Err(Error::NotFound(url.to_string()));
+        };
+        static TAKEN: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+        let said = match what {
+            "auth/login" if form.contains("username=nobody") => {
+                return Err(Error::Status { code: 401, url: url.to_string() })
+            }
+            "auth/login" => return Ok((String::new(), Some("QBT_SID_8080=demo".to_string()))),
+            "app/version" => "v5.3.0".to_string(),
+            "torrents/add" => {
+                TAKEN.lock().unwrap().push(form.to_lowercase());
+                "Ok.".to_string()
+            }
+            "torrents/info" => {
+                let hash = form.trim_start_matches("hashes=").to_lowercase();
+                match TAKEN.lock().unwrap().iter().any(|link| link.contains(&hash)) {
+                    true => json!([{ "name": "A torrent", "progress": 0.5, "state": "downloading", "content_path": "/home/you/Downloads/A torrent" }])
+                        .to_string(),
+                    false => "[]".to_string(),
+                }
+            }
+            "search/start" => json!({ "id": 1 }).to_string(),
+            "search/results" => json!({ "status": "Stopped", "total": 1, "results": [{
+                "fileName": "Harbor Charts 2", "fileUrl": "magnet:?xt=urn:btih:00000000000000000000000000000000000000dd",
+                "fileSize": 52428800, "nbSeeders": 31, "nbLeechers": 2, "siteUrl": "https://www.charts.example",
+                "descrLink": "https://www.charts.example/2", "pubDate": 1700000000, "engineName": "charts",
+            }]})
+            .to_string(),
+            _ => String::new(),
+        };
+        Ok((said, None))
     }
 
     fn post_form(&self, url: &str, _body: &str) -> Result<String> {

@@ -18,6 +18,13 @@ pub struct Settings {
     pub github_token: String,
     /// Offer pre-releases (betas, release candidates) as if they were stable.
     pub include_prereleases: bool,
+    /// Which torrent client torrents are handed to: empty for whichever one the
+    /// computer opens magnet links with, or `qbittorrent` for the person's
+    /// qBittorrent, at the address and with the name and password that follow.
+    pub torrent_client: String,
+    pub qbittorrent_address: String,
+    pub qbittorrent_name: String,
+    pub qbittorrent_password: String,
     /// The first-run explanation was read and dismissed.
     pub welcomed: bool,
     /// Do not look for updates when the store starts (saves requests on a tight allowance).

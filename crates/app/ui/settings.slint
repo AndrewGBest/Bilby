@@ -400,6 +400,112 @@ export component SettingsBody inherits Rectangle {
                     font-size: 13px;
                     wrap: word-wrap;
                 }
+                // Which client the torrents go to.
+                Text { text: @tr("Torrent client"); color: Theme.text; font-size: 14px; font-weight: 600; }
+                HorizontalLayout {
+                    alignment: start;
+                    spacing: 8px;
+                    ChoiceChip {
+                        text: @tr("The torrent app on this device");
+                        selected: Store.torrent-client == 0;
+                        clicked => { Store.set-torrent-client(0); }
+                    }
+                    ChoiceChip {
+                        text: "qBittorrent";
+                        selected: Store.torrent-client == 1;
+                        clicked => { Store.set-torrent-client(1); }
+                    }
+                }
+                if Store.torrent-client == 1 : VerticalLayout {
+                    spacing: 8px;
+                    Text {
+                        text: @tr("Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device.");
+                        color: Theme.text-dim;
+                        font-size: 13px;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Rectangle {
+                            horizontal-stretch: 2;
+                            height: 36px;
+                            border-radius: 8px;
+                            background: Theme.bg;
+                            border-width: 1px;
+                            border-color: qbt-address.has-focus ? Theme.focus : Theme.stroke;
+                            clip: true;
+                            qbt-address := TextInput {
+                                x: 10px;
+                                width: parent.width - 20px;
+                                height: 100%;
+                                text: Store.qbittorrent-address;
+                                color: Theme.text;
+                                font-size: 13px;
+                                single-line: true;
+                                vertical-alignment: center;
+                                accessible-label: @tr("Address of qBittorrent's web interface");
+                            }
+                            if qbt-address.text == "" : Text { x: 10px; text: "http://localhost:8080"; color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                        }
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            height: 36px;
+                            border-radius: 8px;
+                            background: Theme.bg;
+                            border-width: 1px;
+                            border-color: qbt-name.has-focus ? Theme.focus : Theme.stroke;
+                            clip: true;
+                            qbt-name := TextInput {
+                                x: 10px;
+                                width: parent.width - 20px;
+                                height: 100%;
+                                text: Store.qbittorrent-name;
+                                color: Theme.text;
+                                font-size: 13px;
+                                single-line: true;
+                                vertical-alignment: center;
+                                accessible-label: @tr("Name to sign in to qBittorrent with");
+                            }
+                            if qbt-name.text == "" : Text { x: 10px; text: @tr("Name"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                        }
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            height: 36px;
+                            border-radius: 8px;
+                            background: Theme.bg;
+                            border-width: 1px;
+                            border-color: qbt-password.has-focus ? Theme.focus : Theme.stroke;
+                            clip: true;
+                            qbt-password := TextInput {
+                                x: 10px;
+                                width: parent.width - 20px;
+                                height: 100%;
+                                color: Theme.text;
+                                font-size: 13px;
+                                single-line: true;
+                                input-type: password;
+                                vertical-alignment: center;
+                                accessible-label: @tr("Password to sign in to qBittorrent with");
+                                accepted => { Store.connect-qbittorrent(qbt-address.text, qbt-name.text, self.text); self.text = ""; }
+                            }
+                            if qbt-password.text == "" : Text { x: 10px; text: Store.qbittorrent-has-password ? @tr("Password (saved)") : @tr("Password"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                        }
+                        Button {
+                            text: @tr("Connect");
+                            accessible-label: @tr("Connect to qBittorrent");
+                            clicked => {
+                                Store.connect-qbittorrent(qbt-address.text, qbt-name.text, qbt-password.text);
+                                qbt-password.text = "";
+                            }
+                        }
+                    }
+                    if Store.qbittorrent-status != "" : Text {
+                        text: Store.qbittorrent-status;
+                        color: Theme.text-dim;
+                        font-size: 13px;
+                        wrap: word-wrap;
+                    }
+                }
                 if !Store.torrent-search-ready : Text {
                     text: @tr("Plugins need Python, which is not installed on this device.");
                     color: Theme.warn;

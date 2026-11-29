@@ -361,6 +361,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_play_video, |app, ui, index| { app.play_video(ui, index) });
     on!(on_stop_video, |app, ui| { app.stop_video(ui) });
     on!(on_add_torrent_plugin, |app, ui, from| { app.add_torrent_plugin(ui, &from) });
+    on!(on_set_torrent_client, |app, ui, which| { app.set_torrent_client(ui, which) });
+    on!(on_connect_qbittorrent, |app, ui, address, name, password| {
+        app.connect_qbittorrent(ui, &address, &name, &password)
+    });
     on!(on_remove_torrent_plugin, |app, ui, name| { app.remove_torrent_plugin(ui, &name) });
     on!(on_connect_steam, |app, ui| {
         app.close_details(ui);

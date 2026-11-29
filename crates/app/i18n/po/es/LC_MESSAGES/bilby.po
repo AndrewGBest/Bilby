@@ -128,6 +128,10 @@ msgctxt "SettingsBody"
 msgid "Address of a list of apps"
 msgstr "Dirección de una lista de apps"
 
+msgctxt "SettingsBody"
+msgid "Address of qBittorrent's web interface"
+msgstr "Dirección de la interfaz web de qBittorrent"
+
 msgctxt "TvShell"
 msgid "Adult content on Home (off in Family mode)"
 msgstr "Contenido para adultos en Inicio (desactivado en el modo familiar)"
@@ -283,6 +287,10 @@ msgstr "Bilby mantiene una lista breve, elegida por personas, de las apps y siti
 msgctxt "SettingsBody"
 msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Bilby configura los programas de Windows para funcionar aquí mediante Proton, cada uno en su propia carpeta. La mayoría funcionan, no todos. El primero necesita unos 700 MB de descargas."
+
+msgctxt "SettingsBody"
+msgid "Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device."
+msgstr "Bilby habla con qBittorrent a través de su interfaz web, que activas en los ajustes de qBittorrent dándole un nombre y una contraseña. Los torrents se le entregan, su progreso se muestra en sus páginas y una búsqueda también pregunta a los plugins instalados en él. La contraseña se guarda en el archivo de ajustes de Bilby en este dispositivo."
 
 msgctxt "TvShell"
 msgid "Bilby {0} is available. You have {1}"
@@ -496,9 +504,17 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "Confirmar que se desinstala {}"
 
+msgctxt "SettingsBody"
+msgid "Connect"
+msgstr "Conectar"
+
 msgctxt "DetailsBody"
 msgid "Connect Steam"
 msgstr "Conectar Steam"
+
+msgctxt "SettingsBody"
+msgid "Connect to qBittorrent"
+msgstr "Conectar con qBittorrent"
 
 msgctxt "DetailsBody"
 msgid "Connect your Steam account"
@@ -1056,6 +1072,10 @@ msgctxt "TvShell"
 msgid "More choices"
 msgstr "Más opciones"
 
+msgctxt "SettingsBody"
+msgid "Name"
+msgstr "Nombre"
+
 msgctxt "TvShell"
 msgid "Name"
 msgstr "Nombre"
@@ -1067,6 +1087,10 @@ msgstr "Nombre que se mostrará junto a tu reseña"
 msgctxt "TvShell"
 msgid "Name to show next to your review"
 msgstr "Nombre que se mostrará junto a tu reseña"
+
+msgctxt "SettingsBody"
+msgid "Name to sign in to qBittorrent with"
+msgstr "Nombre para iniciar sesión en qBittorrent"
 
 msgctxt "SettingsBody"
 msgid "Needs GameMode, which is not on this device. Install it and this starts working."
@@ -1275,6 +1299,18 @@ msgstr "Otras formas de usar {}"
 msgctxt "SettingsBody"
 msgid "PIN"
 msgstr "PIN"
+
+msgctxt "SettingsBody"
+msgid "Password"
+msgstr "Contraseña"
+
+msgctxt "SettingsBody"
+msgid "Password (saved)"
+msgstr "Contraseña (guardada)"
+
+msgctxt "SettingsBody"
+msgid "Password to sign in to qBittorrent with"
+msgstr "Contraseña para iniciar sesión en qBittorrent"
 
 msgctxt "SettingsBody"
 msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
@@ -2135,6 +2171,10 @@ msgid "The store only lists apps with a file that can be installed here. This is
 msgstr "La tienda solo muestra apps con un archivo que se puede instalar aquí. Esto es lo que detectó."
 
 msgctxt "SettingsBody"
+msgid "The torrent app on this device"
+msgstr "La aplicación de torrents de este dispositivo"
+
+msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "Se aplican a todas las aplicaciones de Windows, salvo que una aplicación de abajo indique otra cosa."
 
@@ -2177,6 +2217,10 @@ msgstr "Título de tu reseña"
 msgctxt "SettingsBody"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "Para buscar torrents, añade plugins de búsqueda hechos para qBittorrent: cada uno es un pequeño programa para un sitio, escrito por otra persona. Un plugin se ejecuta en este dispositivo cuando buscas. Añade solo aquellos en los que confíes."
+
+msgctxt "SettingsBody"
+msgid "Torrent client"
+msgstr "Cliente de torrents"
 
 msgctxt "AppRow"
 msgid "Torrents"

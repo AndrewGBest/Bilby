@@ -39,6 +39,7 @@ pub mod needs;
 pub mod os;
 pub mod parental;
 pub mod platform;
+pub mod qbittorrent;
 pub mod rank;
 pub mod ratings;
 pub mod recipe;

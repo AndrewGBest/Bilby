@@ -38,8 +38,13 @@ pub fn search_with(folder: &Path, helpers: &Path, plugin: &str, query: &str, lim
         return Vec::new();
     }
     let (site, found) = crate::torrent_search::search(folder, helpers, plugin, query).unwrap_or_default();
-    let mut found: Vec<Torrent> =
-        found.iter().filter_map(|one| crate::torrent_search::torrent_of(one, &site)).collect();
+    found_as_apps(&found, &site, limit)
+}
+
+/// What a search for torrents found, as apps to list: the ones most people have
+/// first, each kept so that it has a page. `site` is where they were found.
+pub fn found_as_apps(found: &[crate::torrent_search::Found], site: &str, limit: usize) -> Vec<AppSummary> {
+    let mut found: Vec<Torrent> = found.iter().filter_map(|one| crate::torrent_search::torrent_of(one, site)).collect();
     found.sort_by_key(|torrent| std::cmp::Reverse(torrent.seeds.unwrap_or(0)));
     found.dedup_by(|a, b| a.hash == b.hash);
     found.truncate(limit.max(1));
@@ -52,6 +57,20 @@ pub fn search_with(folder: &Path, helpers: &Path, plugin: &str, query: &str, lim
             app
         })
         .collect()
+}
+
+/// The same for what was found on several sites at once (by the person's
+/// qBittorrent, which asks all its plugins together).
+pub fn found_by_site_as_apps(found: &[(String, crate::torrent_search::Found)], limit: usize) -> Vec<AppSummary> {
+    let mut sites: Vec<&str> = found.iter().map(|(site, _)| site.as_str()).collect();
+    sites.sort_unstable();
+    sites.dedup();
+    let mut apps = Vec::new();
+    for site in sites {
+        let here: Vec<_> = found.iter().filter(|(at, _)| at == site).map(|(_, one)| one.clone()).collect();
+        apps.extend(found_as_apps(&here, site, limit));
+    }
+    apps
 }
 
 impl Source for Torrents {

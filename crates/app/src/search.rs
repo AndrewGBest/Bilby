@@ -124,7 +124,29 @@ impl App {
         // plugin can be slow, and what the rest found does not wait for it. Its
         // results join the page when they come.
         let plugins = if query.chars().count() >= 3 { self.catalog().torrent_plugins() } else { Vec::new() };
-        self.plugins_asked.store(plugins.len(), Ordering::SeqCst);
+        // The person's qBittorrent searches too, with the plugins installed in it.
+        let qbittorrent = self.qbittorrent().filter(|_| query.chars().count() >= 3);
+        let torrents_on = self.catalog().available_sources().contains(&bilby_core::model::SourceKind::Torrent)
+            && !self.state().settings.disabled_sources.iter().any(|name| name == "torrent"); // (not shown)
+        let qbittorrent = qbittorrent.filter(|_| torrents_on);
+        self.plugins_asked.store(plugins.len() + usize::from(qbittorrent.is_some()), Ordering::SeqCst);
+        if let Some(connection) = qbittorrent {
+            let (asked, shown) = (query.clone(), query.clone());
+            self.job(
+                move |app| {
+                    let http = app.catalog().http();
+                    let found = bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
+                        .and_then(|session| session.search(&asked, std::time::Duration::from_secs(20)))
+                        .unwrap_or_default();
+                    bilby_core::source::torrent::found_by_site_as_apps(&found, 20)
+                },
+                move |app, ui, found| {
+                    if app.search_generation.load(Ordering::SeqCst) == generation {
+                        app.add_late_results(ui, &shown, found);
+                    }
+                },
+            );
+        }
         for plugin in plugins {
             let (asked, shown) = (query.clone(), query.clone());
             self.job(

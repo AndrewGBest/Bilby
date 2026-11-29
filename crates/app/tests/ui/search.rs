@@ -473,3 +473,47 @@ class made_up(object):
     s.store().invoke_search("harbor".into());
     assert!(!s.store().get_results().iter().any(|card| card.source == "Torrents"));
 }
+
+/// The person's qBittorrent as their torrent client: Settings says whether it
+/// answered, a search also shows what its plugins find, and a torrent is handed to
+/// it, with its progress on the page.
+#[test]
+fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().set_page(3);
+    s.store().set_settings_section(1);
+    assert_eq!(s.store().get_torrent_client(), 0);
+    // A wrong name is told so, in the place it was typed.
+    s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "nobody".into(), "x".into());
+    assert!(s.store().get_qbittorrent_status().starts_with("qBittorrent turned the sign-in away."));
+    s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "me".into(), "secret".into());
+    assert_eq!(s.store().get_qbittorrent_status(), "Connected to qBittorrent v5.3.0.");
+    assert_eq!(s.store().get_torrent_client(), 1);
+    assert!(s.store().get_qbittorrent_has_password());
+    assert_eq!(s.saved().settings.qbittorrent_name, "me");
+    // Connecting again with no password typed keeps the saved one.
+    s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "me".into(), "".into());
+    assert_eq!(s.saved().settings.qbittorrent_password, "secret");
+
+    // What the plugins installed in it find joins a search, under its site's name.
+    s.store().invoke_search("harbor".into());
+    let results: Vec<AppCard> = s.store().get_results().iter().collect();
+    let found = results.iter().find(|card| card.name == "Harbor Charts 2").expect("found by qBittorrent");
+    assert_eq!((found.source.as_str(), found.author.as_str()), ("Torrents", "charts.example"));
+
+    // Pressing Download hands it over, and the page says how far it has got.
+    s.app.open(&s.ui, &found.id);
+    assert_eq!(s.store().get_torrent_status(), "");
+    s.store().invoke_install(0);
+    // (The first time, the word on torrents comes first.)
+    if s.store().get_gate() != 0 {
+        s.store().invoke_gate_answer(true);
+    }
+    assert_eq!(s.store().get_install_message(), "qBittorrent has it, and is downloading it.");
+    assert_eq!(s.store().get_torrent_status(), "qBittorrent is downloading it: 50%");
+    assert_eq!(s.store().get_torrent_progress(), 0.5);
+    // Back with the computer's own torrent app, nothing is asked of qBittorrent.
+    s.store().invoke_set_torrent_client(0);
+    s.app.open(&s.ui, &found.id);
+    assert_eq!(s.store().get_torrent_status(), "");
+}

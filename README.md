@@ -166,8 +166,11 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 - To search for torrents, add search plugins made for qBittorrent in Settings: each
   is a small program for one site, written by somebody else and chosen by you. What
   they find shows in a search beside everything else. They need Python, and on Linux
-  they are run shut in, with the network and none of your files. [A client of Bilby's
-  own, so that no other is needed, is being built.]
+  they are run shut in, with the network and none of your files.
+- qBittorrent can be the torrent client: give Settings the address, name and password
+  of its web interface, and torrents go straight to it, their pages show how far
+  they have got, and a search also asks the plugins installed in it. [A client of
+  Bilby's own, so that no other is needed, is being built.]
 - Downloads are checked against the checksum the source publishes, when there is one.
 - Bilby checks what an app needs before you download it. An AppImage on a Linux system
   without FUSE 2 says so on its page, and Bilby deals with it: it installs the missing

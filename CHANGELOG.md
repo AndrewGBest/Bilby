@@ -19,6 +19,11 @@ any release may change how something works.
   plugin holds nothing up: the rest of the results show at once, and its own join
   them when it answers. Bilby carries no plugins. [A client of Bilby's own comes
   next.]
+- **qBittorrent can be your torrent client.** Settings, under Stores, has a choice
+  of torrent client: the torrent app on the device, or your own qBittorrent,
+  through the web interface you switch on in it. Chosen, "Download" hands the
+  torrent straight to it, the torrent's page shows how far it has got and where
+  the files went, and a search also asks the search plugins installed in it.
 - A long link in the search box no longer pushes the page wider than the window.
 - **The security details card is redrawn.** It is headed "Flathub security details"
   with a count of its protections, risks and things to know; each line has a short

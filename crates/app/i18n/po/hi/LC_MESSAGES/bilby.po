@@ -128,6 +128,10 @@ msgctxt "SettingsBody"
 msgid "Address of a list of apps"
 msgstr "ऐप की सूची का पता"
 
+msgctxt "SettingsBody"
+msgid "Address of qBittorrent's web interface"
+msgstr "qBittorrent के वेब इंटरफ़ेस का पता"
+
 msgctxt "TvShell"
 msgid "Adult content on Home (off in Family mode)"
 msgstr "होम पर वयस्क सामग्री (फ़ैमिली मोड में बंद)"
@@ -283,6 +287,10 @@ msgstr "Bilby के पास लोगों की चुनी हुई ए
 msgctxt "SettingsBody"
 msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Bilby Windows प्रोग्रामों को Proton के ज़रिए यहाँ चलने के लिए सेट करता है, हर एक अपने फ़ोल्डर में। ज़्यादातर चलते हैं, सब नहीं। पहले के लिए लगभग 700 MB डाउनलोड चाहिए।"
+
+msgctxt "SettingsBody"
+msgid "Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device."
+msgstr "Bilby, qBittorrent से उसके वेब इंटरफ़ेस के ज़रिए बात करता है, जिसे आप qBittorrent की अपनी सेटिंग में चालू करके नाम और पासवर्ड देते हैं। टॉरेंट उसे सौंपे जाते हैं, उनकी प्रगति उनके पेज पर दिखती है, और खोज उसमें इंस्टॉल प्लगइन से भी पूछती है। पासवर्ड इस डिवाइस पर Bilby की सेटिंग फ़ाइल में रखा जाता है।"
 
 msgctxt "TvShell"
 msgid "Bilby {0} is available. You have {1}"
@@ -496,9 +504,17 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "{} अनइंस्टॉल करने की पुष्टि करें"
 
+msgctxt "SettingsBody"
+msgid "Connect"
+msgstr "कनेक्ट करें"
+
 msgctxt "DetailsBody"
 msgid "Connect Steam"
 msgstr "Steam जोड़ें"
+
+msgctxt "SettingsBody"
+msgid "Connect to qBittorrent"
+msgstr "qBittorrent से कनेक्ट करें"
 
 msgctxt "DetailsBody"
 msgid "Connect your Steam account"
@@ -1056,6 +1072,10 @@ msgctxt "TvShell"
 msgid "More choices"
 msgstr "और विकल्प"
 
+msgctxt "SettingsBody"
+msgid "Name"
+msgstr "नाम"
+
 msgctxt "TvShell"
 msgid "Name"
 msgstr "नाम"
@@ -1067,6 +1087,10 @@ msgstr "आपकी समीक्षा के साथ दिखने व�
 msgctxt "TvShell"
 msgid "Name to show next to your review"
 msgstr "आपकी समीक्षा के साथ दिखने वाला नाम"
+
+msgctxt "SettingsBody"
+msgid "Name to sign in to qBittorrent with"
+msgstr "qBittorrent में साइन इन करने का नाम"
 
 msgctxt "SettingsBody"
 msgid "Needs GameMode, which is not on this device. Install it and this starts working."
@@ -1275,6 +1299,18 @@ msgstr "{} इस्तेमाल करने के अन्य तरी�
 msgctxt "SettingsBody"
 msgid "PIN"
 msgstr "PIN"
+
+msgctxt "SettingsBody"
+msgid "Password"
+msgstr "पासवर्ड"
+
+msgctxt "SettingsBody"
+msgid "Password (saved)"
+msgstr "पासवर्ड (सहेजा हुआ)"
+
+msgctxt "SettingsBody"
+msgid "Password to sign in to qBittorrent with"
+msgstr "qBittorrent में साइन इन करने का पासवर्ड"
 
 msgctxt "SettingsBody"
 msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrents and knows of no site that does."
@@ -2135,6 +2171,10 @@ msgid "The store only lists apps with a file that can be installed here. This is
 msgstr "स्टोर सिर्फ़ वही ऐप दिखाता है जिनकी कोई फ़ाइल यहाँ इंस्टॉल हो सकती है। इसने यह पहचाना है।"
 
 msgctxt "SettingsBody"
+msgid "The torrent app on this device"
+msgstr "इस डिवाइस का टॉरेंट ऐप"
+
+msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "ये हर Windows ऐप पर लागू होते हैं, जब तक नीचे कोई ऐप कुछ और न कहे।"
 
@@ -2177,6 +2217,10 @@ msgstr "आपकी समीक्षा का शीर्षक"
 msgctxt "SettingsBody"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "टॉरेंट खोजने के लिए qBittorrent के लिए बने खोज प्लगइन जोड़ें: हर एक किसी और का लिखा, एक साइट के लिए छोटा प्रोग्राम है। खोजते समय प्लगइन इसी डिवाइस पर चलता है। केवल वही जोड़ें जिन पर आपको भरोसा हो।"
+
+msgctxt "SettingsBody"
+msgid "Torrent client"
+msgstr "टॉरेंट क्लाइंट"
 
 msgctxt "AppRow"
 msgid "Torrents"

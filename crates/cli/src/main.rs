@@ -137,6 +137,7 @@ fn main() -> ExitCode {
             scan(&args[1..]);
             Ok(())
         }
+        Some("qbittorrent") if args.len() >= 5 => qbittorrent(&catalog, &args[1..]),
         Some("recipe") if args.len() >= 3 && args[1] == "check" => recipe_check(&catalog, &args[2..]),
         Some("recipe") if args.len() == 3 && args[1] == "share" => recipe_share(&catalog, &args[2]),
         Some("recipe") if (3..=4).contains(&args.len()) && args[1] == "index" => recipe_index(&args[2], args.get(3)),
@@ -586,4 +587,50 @@ fn scan(folders: &[String]) {
         let from = app.id.map(|id| id.to_string()).unwrap_or_else(|| "does not say where its updates are".to_string());
         println!("{}  {}  {}\n    {}", app.name, app.version, from, app.path.display());
     }
+}
+
+/// Speak to the person's qBittorrent from a terminal: to see that the address, name
+/// and password are right, and to try what the app does with it.
+///
+///   bilby-cli qbittorrent <address> <name> <password> version
+///   bilby-cli qbittorrent <address> <name> <password> add <magnet link>
+///   bilby-cli qbittorrent <address> <name> <password> progress <hash>
+///   bilby-cli qbittorrent <address> <name> <password> search <words>...
+fn qbittorrent(catalog: &Catalog, args: &[String]) -> Result<(), String> {
+    use bilby_core::qbittorrent::{sign_in, Connection};
+    let connection = Connection { address: args[0].clone(), name: args[1].clone(), password: args[2].clone() };
+    let http = catalog.http();
+    let session = sign_in(http.as_ref(), &connection).map_err(|e| e.to_string())?;
+    match (args[3].as_str(), &args[4..]) {
+        ("version", _) => println!("{}", session.version().map_err(|e| e.to_string())?),
+        ("add", [link]) => {
+            session.add(link).map_err(|e| e.to_string())?;
+            println!("Handed to qBittorrent.");
+        }
+        ("progress", [hash]) => match session.progress(hash).map_err(|e| e.to_string())? {
+            Some(p) => println!(
+                "{}: {:.1}%{} in {}",
+                p.name,
+                p.done * 100.0,
+                if p.finished { ", finished" } else { "" },
+                p.path
+            ),
+            None => println!("qBittorrent does not have that torrent."),
+        },
+        ("search", words) if !words.is_empty() => {
+            let found =
+                session.search(&words.join(" "), std::time::Duration::from_secs(20)).map_err(|e| e.to_string())?;
+            for (_, one) in &found {
+                println!("{:>6} seeds  {:>10}  {}", one.seeds.unwrap_or(0), one.size.unwrap_or(0), one.name);
+            }
+            println!("{} found", found.len());
+        }
+        _ => {
+            return Err(
+                "use: qbittorrent <address> <name> <password> version | add <link> | progress <hash> | search <words>"
+                    .to_string(),
+            )
+        }
+    }
+    Ok(())
 }
