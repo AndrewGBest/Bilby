@@ -6,76 +6,8 @@ any release may change how something works.
 
 ## Unreleased
 
-- A recipe that offers a torrent is written in form 2, which Bilby before this
-  version leaves out. An older Bilby took such a torrent for a program to run.
-- The demo and a preview of another device (`--demo`, `--as`) no longer list the
-  Flatpaks that are really installed on the computer.
-- Settings, under "Storage and about", says what Bilby's own things take on the
-  device: its downloads, the apps it placed, Windows apps and its cache, with
-  the largest apps named. It also finds installers still lying in the downloads
-  folder after their apps were installed, and removes them when asked.
-- An app can be kept at the version that is installed: "Keep this version" on its
-  page stops newer ones being offered or installed, also by "update all" and by
-  automatic updates, until you say otherwise. With "Other versions and files"
-  that is the way back to a version that worked.
-- On a TV, the Library has an Activity row for what is being installed, what
-  waits and how the last installs ended; and an app's links, picked with the
-  remote from its description, start with its makers' own page.
-- Where a search found an app at several sources, the page of the one shown first
-  says why it was that one: it matched best, it installs the app where another
-  would hand you a file, or Bilby's own list names it for your system.
-- Your list of apps moves between devices. Settings, under "Storage and about",
-  saves your apps and favourites to a file and brings such a file in on another
-  device, of any system: what exists for that device becomes a favourite there,
-  one press from installed. Settings and accounts are not in the file.
-- On a phone, an app's figures are all there in a row that slides (the licence
-  and "last updated" were left out), and the Library's "Details" and "Remove"
-  are small buttons. On a TV, an app's page says why each file for another device
-  was left out and shows how its stars are spread.
-- A language written in other letters is also named in Latin ones ("日本語 ·
-  Japanese"), so its choice can be read on a device with no font for it.
-- The Library starts with an Activity list: what is being installed (with a Stop
-  button), what waits its turn, the system's update, every download with its
-  folder, and how the last few installs ended. It takes the place of the
-  separate Downloads box. On a computer, what is under way also
-  shows at the foot of the sidebar on every page.
-- Tiles are a little shorter, without the empty line they nearly always had, and
-  their figures keep one order: rating or use, price, a word of caution, then
-  whether it is installed.
-- Bilby notices when an app you installed changes hands. It remembers who
-  published each app it installs and, for an AUR package, where its build
-  downloads from and whether it runs a script on install. If any of that is
-  different at the next install or update, the app's page says so, the update asks
-  first, and Bilby does not make it by itself.
-- A Windows game on Steam answers "will it run here?" in one line under its
-  figures, green, amber or red by what players report, in place of an amber
-  paragraph. Where Steam has to be installed first, that is the page's one main
-  button.
-- A search forgives a slip of the fingers: when the words typed find nothing and a
-  known name is a letter or two away, that name is searched for and the page says
-  so. A search that describes a job ("edit a pdf", "play my music") is led by the
-  apps Bilby knows for it.
-- The Search page on a computer and a phone offers every kind of app to browse,
-  as the TV's Categories page does. An app that is not for this device is followed
-  right away by the ones that do the same job.
-- An app's page lists similar apps: others that do the same job, found from each
-  source's own tags (Flathub's categories and keywords, a GitHub project's topics,
-  the AUR's keywords, the Snap Store's categories, GOG's genres, Steam's "more like
-  this") and from Bilby's own groups of apps of a kind. Each says its rating, price,
-  licence and how its source keeps you safe, and on a computer they can be compared
-  side by side with the app on the page. On a TV they are under "More choices".
-- An app's page says in a few words, under its figures, how safe its source is
-  ("Reviewed by Flathub", "Sandboxed", "Not reviewed"). The full security details
-  open from that line, and start open for a torrent, an AUR package, a maker's
-  website and your own lists.
-- One line says whether anyone still looks after an app: actively maintained (and
-  how often versions come), quiet, or no longer maintained.
-- Where an app has several sources, the page says what would be different from
-  each of the others: reviewed or not, sandboxed or not, a newer or older version.
-- The licence is said as "Open source" or "Proprietary" where its name tells. Its
-  exact name, the file, its checksum (which can be copied) and where it is filed
-  are under "Technical details" at the end of the Information.
-- A Flathub app that has reached the end of its life says so.
+## 0.2.0 (2026-11-29)
+
 - **Torrents you bring have a page.** Paste a magnet link, or the place or address
   of a `.torrent` file, where you search, and the torrent gets a page with what is
   in it (where its file says) and what a torrent is and is not checked for.
@@ -203,6 +135,76 @@ any release may change how something works.
 - A Steam game's ways to install are named for what they do ("Install with Steam",
   "Its page in Steam") and no longer offer an "Update" that Bilby cannot do.
 - The banner on the home page never shows something that is already installed.
+- An app's page lists similar apps: others that do the same job, found from each
+  source's own tags (Flathub's categories and keywords, a GitHub project's topics,
+  the AUR's keywords, the Snap Store's categories, GOG's genres, Steam's "more like
+  this") and from Bilby's own groups of apps of a kind. Each says its rating, price,
+  licence and how its source keeps you safe, and on a computer they can be compared
+  side by side with the app on the page. On a TV they are under "More choices".
+- An app's page says in a few words, under its figures, how safe its source is
+  ("Reviewed by Flathub", "Sandboxed", "Not reviewed"). The full security details
+  open from that line, and start open for a torrent, an AUR package, a maker's
+  website and your own lists.
+- One line says whether anyone still looks after an app: actively maintained (and
+  how often versions come), quiet, or no longer maintained.
+- Where an app has several sources, the page says what would be different from
+  each of the others: reviewed or not, sandboxed or not, a newer or older version.
+- The licence is said as "Open source" or "Proprietary" where its name tells. Its
+  exact name, the file, its checksum (which can be copied) and where it is filed
+  are under "Technical details" at the end of the Information.
+- A Flathub app that has reached the end of its life says so.
+- The Search page on a computer and a phone offers every kind of app to browse,
+  as the TV's Categories page does. An app that is not for this device is followed
+  right away by the ones that do the same job.
+- A search forgives a slip of the fingers: when the words typed find nothing and a
+  known name is a letter or two away, that name is searched for and the page says
+  so. A search that describes a job ("edit a pdf", "play my music") is led by the
+  apps Bilby knows for it.
+- A Windows game on Steam answers "will it run here?" in one line under its
+  figures, green, amber or red by what players report, in place of an amber
+  paragraph. Where Steam has to be installed first, that is the page's one main
+  button.
+- Bilby notices when an app you installed changes hands. It remembers who
+  published each app it installs and, for an AUR package, where its build
+  downloads from and whether it runs a script on install. If any of that is
+  different at the next install or update, the app's page says so, the update asks
+  first, and Bilby does not make it by itself.
+- Tiles are a little shorter, without the empty line they nearly always had, and
+  their figures keep one order: rating or use, price, a word of caution, then
+  whether it is installed.
+- The Library starts with an Activity list: what is being installed (with a Stop
+  button), what waits its turn, the system's update, every download with its
+  folder, and how the last few installs ended. It takes the place of the
+  separate Downloads box. On a computer, what is under way also
+  shows at the foot of the sidebar on every page.
+- A language written in other letters is also named in Latin ones ("日本語 ·
+  Japanese"), so its choice can be read on a device with no font for it.
+- On a phone, an app's figures are all there in a row that slides (the licence
+  and "last updated" were left out), and the Library's "Details" and "Remove"
+  are small buttons. On a TV, an app's page says why each file for another device
+  was left out and shows how its stars are spread.
+- Your list of apps moves between devices. Settings, under "Storage and about",
+  saves your apps and favourites to a file and brings such a file in on another
+  device, of any system: what exists for that device becomes a favourite there,
+  one press from installed. Settings and accounts are not in the file.
+- Where a search found an app at several sources, the page of the one shown first
+  says why it was that one: it matched best, it installs the app where another
+  would hand you a file, or Bilby's own list names it for your system.
+- On a TV, the Library has an Activity row for what is being installed, what
+  waits and how the last installs ended; and an app's links, picked with the
+  remote from its description, start with its makers' own page.
+- An app can be kept at the version that is installed: "Keep this version" on its
+  page stops newer ones being offered or installed, also by "update all" and by
+  automatic updates, until you say otherwise. With "Other versions and files"
+  that is the way back to a version that worked.
+- Settings, under "Storage and about", says what Bilby's own things take on the
+  device: its downloads, the apps it placed, Windows apps and its cache, with
+  the largest apps named. It also finds installers still lying in the downloads
+  folder after their apps were installed, and removes them when asked.
+- The demo and a preview of another device (`--demo`, `--as`) no longer list the
+  Flatpaks that are really installed on the computer.
+- A recipe that offers a torrent is written in form 2, which Bilby before this
+  version leaves out. An older Bilby took such a torrent for a program to run.
 
 ## 0.1.48 (2026-11-28)
 
