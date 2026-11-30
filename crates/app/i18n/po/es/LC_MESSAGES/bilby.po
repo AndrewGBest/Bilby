@@ -48,6 +48,10 @@ msgctxt "SettingsBody"
 msgid "A plugin's file or address"
 msgstr "Archivo o dirección de un plugin"
 
+msgctxt "TvShell"
+msgid "A plugin's file or address"
+msgstr "Archivo o dirección de un plugin"
+
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "Una protección"
@@ -84,7 +88,15 @@ msgctxt "SettingsBody"
 msgid "API key (saved)"
 msgstr "Clave de API (guardada)"
 
+msgctxt "TvShell"
+msgid "API key (saved)"
+msgstr "Clave de API (guardada)"
+
 msgctxt "SettingsBody"
+msgid "API key of Prowlarr or Jackett"
+msgstr "Clave de API de Prowlarr o Jackett"
+
+msgctxt "TvShell"
 msgid "API key of Prowlarr or Jackett"
 msgstr "Clave de API de Prowlarr o Jackett"
 
@@ -132,6 +144,10 @@ msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "Actividad"
 
+msgctxt "TvShell"
+msgid "Activity"
+msgstr "Actividad"
+
 msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "Actividad: {}"
@@ -152,7 +168,15 @@ msgctxt "SettingsBody"
 msgid "Add this plugin"
 msgstr "Añadir este plugin"
 
+msgctxt "TvShell"
+msgid "Add this plugin"
+msgstr "Añadir este plugin"
+
 msgctxt "SettingsBody"
+msgid "Add this source"
+msgstr "Añadir esta fuente"
+
+msgctxt "TvShell"
 msgid "Add this source"
 msgstr "Añadir esta fuente"
 
@@ -172,11 +196,23 @@ msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Dirección de Prowlarr o Jackett"
 
+msgctxt "TvShell"
+msgid "Address of Prowlarr or Jackett"
+msgstr "Dirección de Prowlarr o Jackett"
+
 msgctxt "SettingsBody"
 msgid "Address of a list of apps"
 msgstr "Dirección de una lista de apps"
 
+msgctxt "TvShell"
+msgid "Address of a list of apps"
+msgstr "Dirección de una lista de apps"
+
 msgctxt "SettingsBody"
+msgid "Address of qBittorrent's web interface"
+msgstr "Dirección de la interfaz web de qBittorrent"
+
+msgctxt "TvShell"
 msgid "Address of qBittorrent's web interface"
 msgstr "Dirección de la interfaz web de qBittorrent"
 
@@ -244,6 +280,10 @@ msgctxt "DetailsBody"
 msgid "And {} more in the folder."
 msgstr "Y {} más en la carpeta."
 
+msgctxt "TvShell"
+msgid "And {} more in the folder."
+msgstr "Y {} más en la carpeta."
+
 msgctxt "SettingsBody"
 msgid "App menu"
 msgstr "Menú de apps"
@@ -257,6 +297,10 @@ msgid "AppImage"
 msgstr "AppImage"
 
 msgctxt "SettingsBody"
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgctxt "TvShell"
 msgid "Appearance"
 msgstr "Apariencia"
 
@@ -297,6 +341,10 @@ msgid "Ask for the PIN to install or remove apps (set a PIN first)"
 msgstr "Pedir el PIN para instalar o quitar apps (primero define un PIN)"
 
 msgctxt "SettingsBody"
+msgid "Ask where to save each download"
+msgstr "Preguntar dónde guardar cada descarga"
+
+msgctxt "TvShell"
 msgid "Ask where to save each download"
 msgstr "Preguntar dónde guardar cada descarga"
 
@@ -360,6 +408,10 @@ msgctxt "DetailsBody"
 msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
 msgstr "Bilby no ha abierto nada. Comprueba que es lo que esperabas antes de abrir nada."
 
+msgctxt "TvShell"
+msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
+msgstr "Bilby no ha abierto nada. Comprueba que es lo que esperabas antes de abrir nada."
+
 msgctxt "SettingsBody"
 msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
 msgstr "Bilby instala las actualizaciones de tus aplicaciones en cuanto las encuentra, al abrirse y cada pocas horas mientras siga abierto. Las actualizaciones que necesitan tu contraseña o abren un instalador siguen esperándote en la Biblioteca."
@@ -409,6 +461,10 @@ msgid "Bring in a list"
 msgstr "Traer una lista"
 
 msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "Traer una lista de apps desde un archivo"
+
+msgctxt "TvShell"
 msgid "Bring in a list of apps from a file"
 msgstr "Traer una lista de apps desde un archivo"
 
@@ -517,6 +573,10 @@ msgid "Change the downloads folder"
 msgstr "Cambiar la carpeta de descargas"
 
 msgctxt "TvShell"
+msgid "Change the downloads folder"
+msgstr "Cambiar la carpeta de descargas"
+
+msgctxt "TvShell"
 msgid "Change version"
 msgstr "Cambiar versión"
 
@@ -612,6 +672,10 @@ msgctxt "SettingsBody"
 msgid "Clear cached catalog data"
 msgstr "Borrar los datos del catálogo en caché"
 
+msgctxt "TvShell"
+msgid "Clear cached catalog data"
+msgstr "Borrar los datos del catálogo en caché"
+
 msgctxt "ActivityBox"
 msgid "Clear finished"
 msgstr "Quitar lo terminado"
@@ -625,10 +689,18 @@ msgid "Clear search history"
 msgstr "Borrar el historial de búsqueda"
 
 msgctxt "TvShell"
+msgid "Clear search history"
+msgstr "Borrar el historial de búsqueda"
+
+msgctxt "TvShell"
 msgid "Clear the PIN"
 msgstr "Borrar el PIN"
 
 msgctxt "ActivityBox"
+msgid "Clear what has finished"
+msgstr "Quitar lo que ha terminado"
+
+msgctxt "TvShell"
 msgid "Clear what has finished"
 msgstr "Quitar lo que ha terminado"
 
@@ -696,11 +768,23 @@ msgctxt "SettingsBody"
 msgid "Connect to Prowlarr or Jackett"
 msgstr "Conectar con Prowlarr o Jackett"
 
+msgctxt "TvShell"
+msgid "Connect to Prowlarr or Jackett"
+msgstr "Conectar con Prowlarr o Jackett"
+
 msgctxt "SettingsBody"
 msgid "Connect to qBittorrent"
 msgstr "Conectar con qBittorrent"
 
+msgctxt "TvShell"
+msgid "Connect to qBittorrent"
+msgstr "Conectar con qBittorrent"
+
 msgctxt "DetailsBody"
+msgid "Connect your Steam account"
+msgstr "Conectar tu cuenta de Steam"
+
+msgctxt "TvShell"
 msgid "Connect your Steam account"
 msgstr "Conectar tu cuenta de Steam"
 
@@ -749,6 +833,10 @@ msgid "Country for prices"
 msgstr "País para los precios"
 
 msgctxt "SettingsBody"
+msgid "Dark"
+msgstr "Oscuro"
+
+msgctxt "TvShell"
 msgid "Dark"
 msgstr "Oscuro"
 
@@ -829,6 +917,10 @@ msgid "Download anyway"
 msgstr "Descargar de todos modos"
 
 msgctxt "DetailsBody"
+msgid "Download anyway: {}"
+msgstr "Descargar de todos modos: {}"
+
+msgctxt "TvShell"
 msgid "Download anyway: {}"
 msgstr "Descargar de todos modos: {}"
 
@@ -928,6 +1020,10 @@ msgctxt "SettingsBody"
 msgid "Find apps already on this computer"
 msgstr "Buscar apps que ya están en este equipo"
 
+msgctxt "TvShell"
+msgid "Find apps already on this computer"
+msgstr "Buscar apps que ya están en este equipo"
+
 msgctxt "SettingsBody"
 msgid "Flatpak"
 msgstr "Flatpak"
@@ -945,6 +1041,10 @@ msgid "Forget"
 msgstr "Olvidar"
 
 msgctxt "SettingsBody"
+msgid "Forget this Prowlarr or Jackett"
+msgstr "Olvidar este Prowlarr o Jackett"
+
+msgctxt "TvShell"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "Olvidar este Prowlarr o Jackett"
 
@@ -1162,6 +1262,10 @@ msgctxt "DetailsBody"
 msgid "Install from what it brought"
 msgstr "Instalar de lo que trajo"
 
+msgctxt "TvShell"
+msgid "Install from what it brought"
+msgstr "Instalar de lo que trajo"
+
 msgctxt "OtherSource"
 msgid "Install from {} instead"
 msgstr "Instalar mejor desde {}"
@@ -1274,6 +1378,10 @@ msgctxt "SettingsBody"
 msgid "Keep sharing after a download"
 msgstr "Seguir compartiendo tras una descarga"
 
+msgctxt "TvShell"
+msgid "Keep sharing after a download"
+msgstr "Seguir compartiendo tras una descarga"
+
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "Mantener este diseño"
@@ -1315,6 +1423,10 @@ msgid "Language and country"
 msgstr "Idioma y país"
 
 msgctxt "LibraryBody"
+msgid "Last checked {}"
+msgstr "Última comprobación: {}"
+
+msgctxt "TvShell"
 msgid "Last checked {}"
 msgstr "Última comprobación: {}"
 
@@ -1377,6 +1489,10 @@ msgid "Light"
 msgstr "Claro"
 
 msgctxt "TvShell"
+msgid "Light"
+msgstr "Claro"
+
+msgctxt "TvShell"
 msgid "Loading the video…"
 msgstr "Cargando el vídeo…"
 
@@ -1385,6 +1501,10 @@ msgid "Loading the video…"
 msgstr "Cargando el vídeo…"
 
 msgctxt "SettingsBody"
+msgid "Looking…"
+msgstr "Buscando…"
+
+msgctxt "TvShell"
 msgid "Looking…"
 msgstr "Buscando…"
 
@@ -1412,7 +1532,15 @@ msgctxt "SettingsBody"
 msgid "Match system"
 msgstr "Igual que el sistema"
 
+msgctxt "TvShell"
+msgid "Match system"
+msgstr "Igual que el sistema"
+
 msgctxt "SettingsBody"
+msgid "Measure again"
+msgstr "Medir de nuevo"
+
+msgctxt "TvShell"
 msgid "Measure again"
 msgstr "Medir de nuevo"
 
@@ -1421,6 +1549,10 @@ msgid "Measure what Bilby's files take up"
 msgstr "Medir cuánto ocupan los archivos de Bilby"
 
 msgctxt "SettingsBody"
+msgid "Measuring…"
+msgstr "Midiendo…"
+
+msgctxt "TvShell"
 msgid "Measuring…"
 msgstr "Midiendo…"
 
@@ -1457,6 +1589,10 @@ msgid "Name to show next to your review"
 msgstr "Nombre que se mostrará junto a tu reseña"
 
 msgctxt "SettingsBody"
+msgid "Name to sign in to qBittorrent with"
+msgstr "Nombre para iniciar sesión en qBittorrent"
+
+msgctxt "TvShell"
 msgid "Name to sign in to qBittorrent with"
 msgstr "Nombre para iniciar sesión en qBittorrent"
 
@@ -1497,6 +1633,10 @@ msgid "Not for this device"
 msgstr "No es para este dispositivo"
 
 msgctxt "AppTile"
+msgid "Not for this device"
+msgstr "No es para este dispositivo"
+
+msgctxt "TvShell"
 msgid "Not for this device"
 msgstr "No es para este dispositivo"
 
@@ -1544,6 +1684,10 @@ msgctxt "TvSetting"
 msgid "Off"
 msgstr "Desactivado"
 
+msgctxt "TvShell"
+msgid "Off"
+msgstr "Desactivado"
+
 msgctxt "SettingsBody"
 msgid "Off, a search finds only what can be installed here. On, it also finds apps made for other devices and systems: marked “Not for this device”, listed last, and not installable here. The home page keeps to what runs here."
 msgstr "Desactivado, la búsqueda solo encuentra lo que se puede instalar aquí. Activado, también encuentra apps hechas para otros dispositivos y sistemas: marcadas como “No es para este dispositivo”, al final de la lista y sin poder instalarse aquí. La página de inicio se limita a lo que funciona aquí."
@@ -1577,6 +1721,10 @@ msgid "On"
 msgstr "Activado"
 
 msgctxt "TvSetting"
+msgid "On"
+msgstr "Activado"
+
+msgctxt "TvShell"
 msgid "On"
 msgstr "Activado"
 
@@ -1620,11 +1768,19 @@ msgctxt "SettingsBody"
 msgid "Open downloads folder"
 msgstr "Abrir la carpeta de descargas"
 
+msgctxt "TvShell"
+msgid "Open downloads folder"
+msgstr "Abrir la carpeta de descargas"
+
 msgctxt "SettingsBody"
 msgid "Open folder"
 msgstr "Abrir carpeta"
 
 msgctxt "SettingsBody"
+msgid "Open its folder"
+msgstr "Abrir su carpeta"
+
+msgctxt "TvShell"
 msgid "Open its folder"
 msgstr "Abrir su carpeta"
 
@@ -1652,7 +1808,15 @@ msgctxt "SystemBody"
 msgid "Open the file with everything the updater said"
 msgstr "Abrir el archivo con todo lo que dijo el actualizador"
 
+msgctxt "TvShell"
+msgid "Open the file with everything the updater said"
+msgstr "Abrir el archivo con todo lo que dijo el actualizador"
+
 msgctxt "SystemBody"
+msgid "Open the folder of update logs"
+msgstr "Abrir la carpeta de registros de actualización"
+
+msgctxt "TvShell"
 msgid "Open the folder of update logs"
 msgstr "Abrir la carpeta de registros de actualización"
 
@@ -1724,7 +1888,15 @@ msgctxt "SettingsBody"
 msgid "Password (saved)"
 msgstr "Contraseña (guardada)"
 
+msgctxt "TvShell"
+msgid "Password (saved)"
+msgstr "Contraseña (guardada)"
+
 msgctxt "SettingsBody"
+msgid "Password to sign in to qBittorrent with"
+msgstr "Contraseña para iniciar sesión en qBittorrent"
+
+msgctxt "TvShell"
 msgid "Password to sign in to qBittorrent with"
 msgstr "Contraseña para iniciar sesión en qBittorrent"
 
@@ -1789,6 +1961,10 @@ msgid "Play video: {}"
 msgstr "Reproducir vídeo: {}"
 
 msgctxt "SettingsBody"
+msgid "Plugins need Python, which is not installed on this device."
+msgstr "Los plugins necesitan Python, que no está instalado en este dispositivo."
+
+msgctxt "TvShell"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "Los plugins necesitan Python, que no está instalado en este dispositivo."
 
@@ -1932,6 +2108,10 @@ msgctxt "SettingsBody"
 msgid "Really remove them?"
 msgstr "¿Eliminarlos de verdad?"
 
+msgctxt "TvShell"
+msgid "Really remove them?"
+msgstr "¿Eliminarlos de verdad?"
+
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "¿Quitar de verdad?"
@@ -1957,6 +2137,10 @@ msgid "Recommendations"
 msgstr "Recomendaciones"
 
 msgctxt "SettingsBody"
+msgid "Reduce motion"
+msgstr "Reducir movimiento"
+
+msgctxt "TvShell"
 msgid "Reduce motion"
 msgstr "Reducir movimiento"
 
@@ -2016,11 +2200,23 @@ msgctxt "SettingsBody"
 msgid "Remove the plugin {}"
 msgstr "Quitar el plugin {}"
 
+msgctxt "TvShell"
+msgid "Remove the plugin {}"
+msgstr "Quitar el plugin {}"
+
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
 msgstr "Quitar la fuente {}"
 
+msgctxt "TvShell"
+msgid "Remove the source {}"
+msgstr "Quitar la fuente {}"
+
 msgctxt "SettingsBody"
+msgid "Remove those installers"
+msgstr "Eliminar esos instaladores"
+
+msgctxt "TvShell"
 msgid "Remove those installers"
 msgstr "Eliminar esos instaladores"
 
@@ -2088,7 +2284,15 @@ msgctxt "DetailsBody"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "Las reseñas las escriben en Steam personas que tienen el juego."
 
+msgctxt "TvShell"
+msgid "Reviews are written by people who own the game, on Steam."
+msgstr "Las reseñas las escriben en Steam personas que tienen el juego."
+
 msgctxt "SettingsBody"
+msgid "Same as the others"
+msgstr "Igual que las demás"
+
+msgctxt "TvShell"
 msgid "Same as the others"
 msgstr "Igual que las demás"
 
@@ -2101,6 +2305,10 @@ msgid "Save my list"
 msgstr "Guardar mi lista"
 
 msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "Guardar mi lista de apps en un archivo"
+
+msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "Guardar mi lista de apps en un archivo"
 
@@ -2180,6 +2388,10 @@ msgctxt "SettingsBody"
 msgid "Search the Internet Archive"
 msgstr "Buscar en Internet Archive"
 
+msgctxt "TvShell"
+msgid "Search the Internet Archive"
+msgstr "Buscar en Internet Archive"
+
 msgctxt "MobileShell"
 msgid "Search, or paste a project link"
 msgstr "Busca o pega el enlace de un proyecto"
@@ -2233,6 +2445,10 @@ msgid "See the game"
 msgstr "Ver el juego"
 
 msgctxt "SettingsBody"
+msgid "See what takes room"
+msgstr "Ver qué ocupa espacio"
+
+msgctxt "TvShell"
 msgid "See what takes room"
 msgstr "Ver qué ocupa espacio"
 
@@ -2320,6 +2536,10 @@ msgctxt "SettingsBody"
 msgid "Show Bilby in the app menu"
 msgstr "Mostrar Bilby en el menú de apps"
 
+msgctxt "TvShell"
+msgid "Show Bilby in the app menu"
+msgstr "Mostrar Bilby en el menú de apps"
+
 msgctxt "SettingsBody"
 msgid "Show adult content uncovered"
 msgstr "Mostrar contenido para adultos sin cubrir"
@@ -2400,11 +2620,19 @@ msgctxt "SettingsBody"
 msgid "Show performance figures"
 msgstr "Mostrar datos de rendimiento"
 
+msgctxt "TvShell"
+msgid "Show performance figures"
+msgstr "Mostrar datos de rendimiento"
+
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "Mostrar valoraciones y reseñas"
 
 msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "Mostrar los archivos descargados en su carpeta"
+
+msgctxt "TvShell"
 msgid "Show the downloaded files in their folder"
 msgstr "Mostrar los archivos descargados en su carpeta"
 
@@ -2424,6 +2652,10 @@ msgctxt "SettingsBody"
 msgid "Show what has no rights stated"
 msgstr "Mostrar lo que no tiene derechos indicados"
 
+msgctxt "TvShell"
+msgid "Show what has no rights stated"
+msgstr "Mostrar lo que no tiene derechos indicados"
+
 msgctxt "SystemBody"
 msgid "Show what the updater said"
 msgstr "Mostrar lo que dijo el actualizador"
@@ -2435,6 +2667,10 @@ msgstr[0] "Mostrar {n} archivo para otros dispositivos"
 msgstr[1] "Mostrar {n} archivos para otros dispositivos"
 
 msgctxt "ActivityBox"
+msgid "Show {} in its folder"
+msgstr "Mostrar {} en su carpeta"
+
+msgctxt "TvShell"
 msgid "Show {} in its folder"
 msgstr "Mostrar {} en su carpeta"
 
@@ -2463,6 +2699,10 @@ msgid "Sign in on Steam's page in the window that opened. Close it to stop."
 msgstr "Inicia sesión en la página de Steam en la ventana que se abrió. Ciérrala para detener."
 
 msgctxt "SettingsBody"
+msgid "Sign in to GOG"
+msgstr "Iniciar sesión en GOG"
+
+msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "Iniciar sesión en GOG"
 
@@ -2546,6 +2786,10 @@ msgctxt "SettingsBody"
 msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
 msgstr "Sesión iniciada. Bilby conoce {} de tu biblioteca de GOG y los marca como Adquirido."
 
+msgctxt "TvShell"
+msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
+msgstr "Sesión iniciada. Bilby conoce {} de tu biblioteca de GOG y los marca como Adquirido."
+
 msgctxt "SettingsBody"
 msgid "Signed in. Bilby knows {} in your Steam library and marks them Owned."
 msgstr "Sesión iniciada. Bilby conoce {} de tu biblioteca de Steam y los marca como Adquirido."
@@ -2571,6 +2815,10 @@ msgid "Skip"
 msgstr "Omitir"
 
 msgctxt "LibraryItem"
+msgid "Skip this update of {}"
+msgstr "Omitir esta actualización de {}"
+
+msgctxt "TvShell"
 msgid "Skip this update of {}"
 msgstr "Omitir esta actualización de {}"
 
@@ -2646,7 +2894,15 @@ msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "Detener la descarga de {}"
 
+msgctxt "TvShell"
+msgid "Stop downloading {}"
+msgstr "Detener la descarga de {}"
+
 msgctxt "SettingsBody"
+msgid "Stop waiting"
+msgstr "Dejar de esperar"
+
+msgctxt "TvShell"
 msgid "Stop waiting"
 msgstr "Dejar de esperar"
 
@@ -2734,6 +2990,10 @@ msgctxt "ActivityBox"
 msgid "Take {} off the list"
 msgstr "Quitar {} de la lista"
 
+msgctxt "TvShell"
+msgid "Take {} off the list"
+msgstr "Quitar {} de la lista"
+
 msgctxt "DetailsBody"
 msgid "Technical details"
 msgstr "Detalles técnicos"
@@ -2773,6 +3033,14 @@ msgstr "La tienda solo muestra apps con un archivo que se puede instalar aquí. 
 msgctxt "SettingsBody"
 msgid "The torrent app on this device"
 msgstr "La aplicación de torrents de este dispositivo"
+
+msgctxt "TvShell"
+msgid "The torrent app on this device"
+msgstr "La aplicación de torrents de este dispositivo"
+
+msgctxt "TvShell"
+msgid "Theme"
+msgstr "Tema"
 
 msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
@@ -2834,7 +3102,15 @@ msgctxt "SettingsBody"
 msgid "Torrent client"
 msgstr "Cliente de torrents"
 
+msgctxt "TvShell"
+msgid "Torrent client"
+msgstr "Cliente de torrents"
+
 msgctxt "SettingsBody"
+msgid "Torrents"
+msgstr "Torrents"
+
+msgctxt "TvShell"
 msgid "Torrents"
 msgstr "Torrents"
 
@@ -3010,6 +3286,10 @@ msgctxt "SettingsBody"
 msgid "Use GameMode"
 msgstr "Usar GameMode"
 
+msgctxt "TvShell"
+msgid "Use GameMode"
+msgstr "Usar GameMode"
+
 msgctxt "TvQuestion"
 msgid "Use the TV layout"
 msgstr "Usar el diseño para TV"
@@ -3019,6 +3299,10 @@ msgid "Use the desktop layout, for a mouse and keyboard"
 msgstr "Usar el diseño de escritorio, para ratón y teclado"
 
 msgctxt "SettingsBody"
+msgid "Use the usual folder"
+msgstr "Usar la carpeta habitual"
+
+msgctxt "TvShell"
 msgid "Use the usual folder"
 msgstr "Usar la carpeta habitual"
 
@@ -3155,6 +3439,10 @@ msgid "What it brought"
 msgstr "Lo que ha traído"
 
 msgctxt "TvShell"
+msgid "What it brought"
+msgstr "Lo que ha traído"
+
+msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "Lo que escribió la gente"
 
@@ -3210,7 +3498,15 @@ msgctxt "SettingsBody"
 msgid "Windows apps you install show up here, each with its own choices."
 msgstr "Las aplicaciones de Windows que instales aparecen aquí, cada una con sus propias opciones."
 
+msgctxt "TvShell"
+msgid "Windows apps you install show up here, each with its own choices."
+msgstr "Las aplicaciones de Windows que instales aparecen aquí, cada una con sus propias opciones."
+
 msgctxt "SettingsBody"
+msgid "Windows settings"
+msgstr "Configuración de Windows"
+
+msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Configuración de Windows"
 
@@ -3271,6 +3567,10 @@ msgid "Your own sources"
 msgstr "Tus propias fuentes"
 
 msgctxt "TvShell"
+msgid "Your own sources"
+msgstr "Tus propias fuentes"
+
+msgctxt "TvShell"
 msgid "Your password is needed"
 msgstr "Se necesita tu contraseña"
 
@@ -3291,6 +3591,10 @@ msgid "Your review of {}"
 msgstr "Tu reseña de {}"
 
 msgctxt "DetailsBody"
+msgid "Yours? Ask the Internet Archive to remove it"
+msgstr "¿Es tuyo? Pide a Internet Archive que lo retire"
+
+msgctxt "TvShell"
 msgid "Yours? Ask the Internet Archive to remove it"
 msgstr "¿Es tuyo? Pide a Internet Archive que lo retire"
 

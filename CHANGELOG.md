@@ -6,6 +6,14 @@ any release may change how something works.
 
 ## Unreleased
 
+- The TV layout can do everything the desktop and phone layouts can. An app's page
+  has "More" (its add-ons, what its makers wrote, similar apps, its run recipe and
+  whether it worked, keeping its version, the same-app report, technical details,
+  what a torrent brought); a search has tiles to sort and narrow it and to browse one
+  source; and Settings gained the theme, downloads, storage, torrents, your own
+  sources, Windows apps and GOG. Addresses and names are typed on the on-screen
+  keyboard.
+
 - Search results can be sorted: best match, most popular, lowest or highest price,
   and narrowed to what is free. And one source can be browsed by itself from the
   search page (Steam, Flathub, the AUR, torrents, your own sources…): what it puts

@@ -72,6 +72,7 @@ impl App {
             2 => store.set_review_text(erase(store.get_review_text())),
             3 => store.set_review_name(erase(store.get_review_name())),
             4 => store.set_same_query(erase(store.get_same_query())),
+            5 => store.set_tv_typed(erase(store.get_tv_typed())),
             _ => store.set_query(erase(store.get_query())),
         }
     }
@@ -98,6 +99,7 @@ impl App {
             2 => store.set_review_text(add(store.get_review_text(), TEXT_LIMIT)),
             3 => store.set_review_name(add(store.get_review_name(), 40)),
             4 => store.set_same_query(add(store.get_same_query(), 60)),
+            5 => store.set_tv_typed(add(store.get_tv_typed(), 300)),
             _ => store.set_query(format!("{}{}", store.get_query(), text).into()),
         }
     }

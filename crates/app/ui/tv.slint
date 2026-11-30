@@ -162,8 +162,11 @@ global TvSeen {
 
 component TvSetting inherits Rectangle {
     // The highlighted row says where it is, and again if rows above it come or go.
-    changed focused => { if (self.focused) { TvSeen.y = self.y; TvSeen.height = self.height; } }
-    changed y => { if (self.focused) { TvSeen.y = self.y; TvSeen.height = self.height; } }
+    changed focused => { if (self.focused) { TvSeen.y = self.y + self.lift; TvSeen.height = self.height; } }
+    changed y => { if (self.focused) { TvSeen.y = self.y + self.lift; TvSeen.height = self.height; } }
+    changed lift => { if (self.focused) { TvSeen.y = self.y + self.lift; TvSeen.height = self.height; } }
+    // For a row inside a group of rows: how far down the list its group starts.
+    in property <length> lift;
     in property <string> label;
     in property <bool> on;
     // What to show on the right instead of On or Off.
@@ -179,6 +182,7 @@ component TvSetting inherits Rectangle {
     accessible-role: checkbox;
     accessible-label: root.label;
     accessible-checked: root.on;
+    accessible-action-default => { root.clicked(); }
     TouchArea {
         clicked => { root.clicked(); }
     }
@@ -356,6 +360,11 @@ export component TvShell inherits Rectangle {
     function osk-done() {
         if (Store.password-ask) {
             Store.password-submit();
+        } else if (Store.osk-target == 5) {
+            // A setting's words: typed, and kept or sent.
+            root.osk = false;
+            Store.osk-target = 0;
+            root.typed-setting();
         } else if (Store.osk-target == 4) {
             // The other listing's name: typed, and looked for.
             root.osk = false;
@@ -530,12 +539,219 @@ export component TvShell inherits Rectangle {
     // is the remote being in that list, `set-at` the section it points at there.
     property <bool> set-nav: false;
     property <int> set-at: 0;
-    property <[string]> set-names: [@tr("General"), @tr("Family"), @tr("Accounts"), @tr("Stores"), @tr("Language and country"), @tr("Other devices"), @tr("Updates")];
-    property <[int]> set-starts: [1, 8, 14, root.src-first, root.lang-row, root.all-row, root.auto-row];
+    property <[string]> set-names: [@tr("General"), @tr("Family"), @tr("Accounts"), @tr("Stores"), @tr("Language and country"), @tr("Other devices"), @tr("Updates"), @tr("Appearance"), @tr("Downloads"), @tr("Torrents"), @tr("Your own sources"), @tr("More")];
+    property <[int]> set-starts: [1, 8, 14, root.src-first, root.lang-row, root.all-row, root.auto-row, root.r-theme, root.r-dl, root.r-client, root.r-own, root.r-gm];
     // The section the highlighted setting is in.
-    property <int> set-in: root.sys-row >= root.auto-row ? 6 : root.sys-row >= root.all-row ? 5 : root.sys-row >= root.lang-row ? 4 : root.sys-row >= root.src-first ? 3 : root.sys-row >= 14 ? 2 : root.sys-row >= 8 ? 1 : 0;
+    property <int> set-in: root.sys-row >= root.r-gm ? 11 : root.sys-row >= root.r-own ? 10 : root.sys-row >= root.r-client ? 9 : root.sys-row >= root.r-dl ? 8 : root.sys-row >= root.r-theme ? 7 : root.sys-row >= root.auto-row ? 6 : root.sys-row >= root.all-row ? 5 : root.sys-row >= root.lang-row ? 4 : root.sys-row >= root.src-first ? 3 : root.sys-row >= 14 ? 2 : root.sys-row >= 8 ? 1 : 0;
     changed on-settings => { root.set-nav = false; }
-    property <int> set-last: root.auto-row;
+    // Past "Update apps automatically": the rest of what Settings holds on a desk or
+    // a phone, one row each, in groups. `x…` is where each group starts; a row that
+    // is only sometimes there has a `c-` count of 0 or 1.
+    property <int> r-theme: root.auto-row + 1;
+    property <int> r-motion: root.r-theme + 1;
+    property <int> r-dl: root.r-theme + 2;
+    property <int> r-ask: root.r-theme + 3;
+    property <int> r-open: root.r-theme + 4;
+    property <int> r-cache: root.r-theme + 5;
+    property <int> c-recent: Store.recent.length > 0 ? 1 : 0;
+    property <int> r-recent: root.r-theme + 6;
+    property <int> c-menu: Store.can-register ? 1 : 0;
+    property <int> r-menu: root.r-recent + root.c-recent;
+    property <int> r-find: root.r-menu + root.c-menu;
+    property <int> c-act: Store.activity.length > 0 ? 1 : 0;
+    property <int> r-act: root.r-find + 1;
+    property <int> r-measure: root.r-act + root.c-act;
+    property <int> c-left: Store.storage-left-count > 0 ? 1 : 0;
+    property <int> r-left: root.r-measure + 1;
+    property <int> r-save: root.r-left + root.c-left;
+    property <int> r-bring: root.r-save + 1;
+    // Torrents.
+    property <int> r-client: root.r-bring + 1;
+    property <int> c-share: Store.torrent-client == 0 ? 1 : 0;
+    property <int> r-share: root.r-client + 1;
+    property <int> c-qb: Store.torrent-client == 2 ? 4 : 0;
+    property <int> r-qb: root.r-share + root.c-share;
+    property <int> r-ix: root.r-qb + root.c-qb;
+    property <int> c-ixf: Store.indexers-has-key ? 1 : 0;
+    property <int> r-pl: root.r-ix + 3 + root.c-ixf;
+    property <int> r-pladd: root.r-pl + Store.torrent-plugins.length;
+    property <int> r-arch: root.r-pladd + 1;
+    property <int> c-arch2: Store.archive-search ? 1 : 0;
+    // The person's own sources.
+    property <int> r-own: root.r-arch + 1 + root.c-arch2;
+    property <int> r-ownadd: root.r-own + Store.own-sources.length;
+    // Windows programs: two general choices, then four rows for each program.
+    property <int> c-win: Store.windows-possible && Store.windows-apps ? 1 : 0;
+    property <int> r-gm: root.r-ownadd + 1;
+    property <int> r-wa: root.r-gm + 2 * root.c-win;
+    property <int> n-wa: root.c-win * Store.windows-installed.length;
+    // GOG, the files Bilby downloaded, and the system's own update logs.
+    property <int> c-gog: Store.gog-available ? 1 : 0;
+    property <int> r-gog: root.r-wa + 4 * root.n-wa;
+    property <int> r-dls: root.r-gog + root.c-gog;
+    property <int> c-log: Store.system-log != "" ? 2 : 0;
+    property <int> r-log: root.r-dls + 2 * Store.downloads.length;
+    property <int> c-hand: Store.system-handoff != "" ? 1 : 0;
+    property <int> r-hand: root.r-log + root.c-log;
+    property <int> set-last: root.r-hand + root.c-hand - 1;
+    // Asked twice before installers in the person's own folder are removed.
+    property <bool> left-armed: false;
+    // What is typed on the keyboard for a setting: which one (`typing`: 1 to 3
+    // qBittorrent's address, name and password, 4 and 5 the address and key of
+    // Prowlarr or Jackett, 6 a source to add, 7 a plugin), and what was typed for
+    // those that are sent together.
+    property <int> typing: 0;
+    property <string> qb-addr: Store.qbittorrent-address;
+    property <string> qb-name: Store.qbittorrent-name;
+    property <string> qb-pass;
+    property <string> ix-addr: Store.indexers-address;
+    property <string> ix-key;
+    function type-setting(which: int, start: string) {
+        root.typing = which;
+        Store.tv-typed = start;
+        Store.osk-target = 5;
+        Store.osk-open();
+        root.osk = true;
+    }
+    function typed-setting() {
+        if (root.typing == 1) {
+            root.qb-addr = Store.tv-typed;
+        } else if (root.typing == 2) {
+            root.qb-name = Store.tv-typed;
+        } else if (root.typing == 3) {
+            root.qb-pass = Store.tv-typed;
+        } else if (root.typing == 4) {
+            root.ix-addr = Store.tv-typed;
+        } else if (root.typing == 5) {
+            root.ix-key = Store.tv-typed;
+        } else if (root.typing == 6 && Store.tv-typed != "") {
+            Store.add-own-source(Store.tv-typed);
+        } else if (root.typing == 7 && Store.tv-typed != "") {
+            Store.add-torrent-plugin(Store.tv-typed);
+        }
+        Store.tv-typed = "";
+        root.typing = 0;
+    }
+    // OK on one of those rows.
+    function extra-ok() {
+        if (root.sys-row != root.r-left) {
+            root.left-armed = false;
+        }
+        if (root.sys-row == root.r-theme) {
+            Store.set-theme(Math.mod(Store.theme-mode + 1, 3));
+        } else if (root.sys-row == root.r-motion) {
+            Store.set-reduce-motion(!Theme.reduce-motion);
+        } else if (root.sys-row == root.r-dl) {
+            // Back to the usual folder from one of the person's own; else choose one.
+            if (Store.downloads-custom) {
+                Store.set-downloads("");
+            } else {
+                Store.choose-downloads();
+            }
+        } else if (root.sys-row == root.r-ask) {
+            Store.set-ask-where(!Store.ask-where);
+        } else if (root.sys-row == root.r-open) {
+            Store.open-downloads();
+        } else if (root.sys-row == root.r-cache) {
+            Store.clear-cache();
+        } else if (root.sys-row == root.r-recent && root.c-recent > 0) {
+            Store.clear-recent();
+        } else if (root.sys-row == root.r-menu && root.c-menu > 0) {
+            Store.set-in-menu(!Store.in-menu);
+        } else if (root.sys-row == root.r-find) {
+            Store.find-apps();
+        } else if (root.sys-row == root.r-act && root.c-act > 0) {
+            Store.clear-activity();
+        } else if (root.sys-row == root.r-measure) {
+            Store.measure-storage();
+        } else if (root.sys-row == root.r-left && root.c-left > 0) {
+            if (root.left-armed) {
+                Store.remove-leftovers();
+            }
+            root.left-armed = !root.left-armed;
+        } else if (root.sys-row == root.r-save) {
+            Store.save-app-list();
+        } else if (root.sys-row == root.r-bring) {
+            Store.bring-in-app-list();
+        } else if (root.sys-row == root.r-client) {
+            // Round the clients there are: Bilby's own (where it has one), the
+            // device's torrent app, qBittorrent.
+            Store.set-torrent-client(Store.torrent-client == 2 ? (Store.torrent-client-built-in ? 0 : 1) : Store.torrent-client + 1);
+        } else if (root.sys-row == root.r-share && root.c-share > 0) {
+            Store.set-torrent-share(!Store.torrent-share);
+        } else if (root.sys-row >= root.r-qb && root.sys-row < root.r-ix) {
+            if (root.sys-row == root.r-qb) {
+                root.type-setting(1, root.qb-addr);
+            } else if (root.sys-row == root.r-qb + 1) {
+                root.type-setting(2, root.qb-name);
+            } else if (root.sys-row == root.r-qb + 2) {
+                root.type-setting(3, "");
+            } else {
+                Store.connect-qbittorrent(root.qb-addr, root.qb-name, root.qb-pass);
+                root.qb-pass = "";
+            }
+        } else if (root.sys-row == root.r-ix) {
+            root.type-setting(4, root.ix-addr);
+        } else if (root.sys-row == root.r-ix + 1) {
+            root.type-setting(5, "");
+        } else if (root.sys-row == root.r-ix + 2) {
+            Store.connect-indexers(root.ix-addr, root.ix-key);
+            root.ix-key = "";
+        } else if (root.sys-row == root.r-ix + 3 && root.c-ixf > 0) {
+            Store.connect-indexers("", "");
+        } else if (root.sys-row >= root.r-pl && root.sys-row < root.r-pladd) {
+            Store.remove-torrent-plugin(Store.torrent-plugins[root.sys-row - root.r-pl]);
+        } else if (root.sys-row == root.r-pladd) {
+            root.type-setting(7, "");
+        } else if (root.sys-row == root.r-arch) {
+            Store.set-archive-search(!Store.archive-search, Store.archive-unstated);
+        } else if (root.sys-row == root.r-arch + 1 && root.c-arch2 > 0) {
+            Store.set-archive-search(true, !Store.archive-unstated);
+        } else if (root.sys-row >= root.r-own && root.sys-row < root.r-ownadd) {
+            Store.remove-own-source(Store.own-sources[root.sys-row - root.r-own].id);
+        } else if (root.sys-row == root.r-ownadd) {
+            root.type-setting(6, "");
+        } else if (root.sys-row == root.r-gm && root.c-win > 0) {
+            Store.set-windows-gamemode(!Store.windows-gamemode);
+        } else if (root.sys-row == root.r-gm + 1 && root.c-win > 0) {
+            Store.set-windows-overlay(!Store.windows-overlay);
+        } else if (root.sys-row >= root.r-wa && root.sys-row < root.r-gog) {
+            root.windows-ok(Math.floor((root.sys-row - root.r-wa) / 4), Math.mod(root.sys-row - root.r-wa, 4));
+        } else if (root.sys-row == root.r-gog && root.c-gog > 0) {
+            if (Store.gog-state != 0) {
+                Store.gog-cancel();
+            } else if (Store.gog-signed-in) {
+                Store.gog-signout();
+            } else {
+                Store.gog-signin();
+            }
+        } else if (root.sys-row >= root.r-dls && root.sys-row < root.r-log) {
+            if (Math.mod(root.sys-row - root.r-dls, 2) == 0) {
+                Store.show-download-files(Store.downloads[Math.floor((root.sys-row - root.r-dls) / 2)].place);
+            } else {
+                Store.forget-download(Store.downloads[Math.floor((root.sys-row - root.r-dls) / 2)].id);
+            }
+        } else if (root.sys-row == root.r-log && root.c-log > 0) {
+            Store.open-system-log();
+        } else if (root.sys-row == root.r-log + 1 && root.c-log > 0) {
+            Store.open-system-logs();
+        } else if (root.sys-row == root.r-hand && root.c-hand > 0) {
+            Store.system-handoff-open();
+        }
+    }
+    // One Windows program's four rows: its Proton, its performance figures (each
+    // round its three choices), Windows' own settings for it, and its folder.
+    function windows-ok(at: int, what: int) {
+        if (what == 0) {
+            Store.set-windows-app(Store.windows-installed[at].id, Math.mod(Store.windows-installed[at].proton + 1, 3), Store.windows-installed[at].overlay);
+        } else if (what == 1) {
+            Store.set-windows-app(Store.windows-installed[at].id, Store.windows-installed[at].proton, Math.mod(Store.windows-installed[at].overlay + 1, 3));
+        } else if (what == 2) {
+            Store.open-windows-tool(Store.windows-installed[at].id);
+        } else {
+            Store.open-windows-folder(Store.windows-installed[at].id);
+        }
+    }
     changed set-last => { root.sys-row = min(root.sys-row, root.set-last); }
     property <bool> sys-can-update: Store.system-state == 3;
     // Buttons on that page: Update (when there is one), Check again (where updates are
@@ -594,7 +810,23 @@ export component TvShell inherits Rectangle {
     property <int> o-tech: root.o-same + root.c-same;
     property <int> o-home: root.o-tech + root.c-tech;
     property <int> o-links: root.o-home + root.c-home;
-    property <int> m-count: root.o-links + Store.links.length;
+    // Then: how to have it removed from where it is kept, passing over the update
+    // that is waiting, connecting Steam for a Steam game's reviews, the files not
+    // made for this device (to download all the same), and what a torrent brought.
+    property <int> c-rem: Store.removal-link != "" ? 1 : 0;
+    property <int> o-rem: root.o-links + Store.links.length;
+    property <int> c-skip: root.is-update && Store.in-library ? 1 : 0;
+    property <int> o-skip: root.o-rem + root.c-rem;
+    property <int> c-steam: Store.is-steam && !Store.steam-signed-in ? 1 : 0;
+    property <int> o-steam: root.o-skip + root.c-skip;
+    property <int> o-hid: root.o-steam + root.c-steam;
+    property <int> c-tfiles: Store.torrent-files.length > 0 ? 1 : 0;
+    property <int> o-tor: root.o-hid + Store.hidden.length;
+    property <int> c-tplace: Store.torrent-place != "" ? 1 : 0;
+    property <int> c-toffer: Store.torrent-offer != "" ? 1 : 0;
+    property <int> m-count: root.o-tor + root.c-tfiles + root.c-tplace + root.c-toffer;
+    // The files a torrent brought, open to be read.
+    property <bool> brought-open: false;
     property <bool> has-more: root.m-count > 0;
     changed m-count => { root.m = max(0, min(root.m, root.m-count - 1)); }
     // Another app's page: its list starts from the top, closed.
@@ -603,6 +835,7 @@ export component TvShell inherits Rectangle {
         root.more = false;
         root.m = 0;
         root.tech-open = false;
+        root.brought-open = false;
     }
     // Opened from that list: the recipes to choose from (`Store.recipes-open`), the
     // technical details to read, and saying it is the same app as another listing
@@ -650,8 +883,24 @@ export component TvShell inherits Rectangle {
             root.tech-open = true;
         } else if (root.m < root.o-links) {
             Store.open-url(Store.homepage);
-        } else {
+        } else if (root.m < root.o-rem) {
             Store.open-url(Store.links[root.m - root.o-links].url);
+        } else if (root.m < root.o-skip) {
+            Store.open-url(Store.removal-link);
+        } else if (root.m < root.o-steam) {
+            Store.skip-update(Store.app.id);
+        } else if (root.m < root.o-hid) {
+            Store.connect-steam();
+        } else if (root.m < root.o-tor) {
+            Store.download-hidden(root.m - root.o-hid);
+        } else if (root.m == root.o-tor && root.c-tfiles > 0) {
+            root.tech-at = 0;
+            root.brought-open = true;
+        } else if (root.m == root.o-tor + root.c-tfiles && root.c-tplace > 0) {
+            Store.show-torrent-files();
+        } else {
+            root.more = false;
+            Store.open(Store.torrent-offer);
         }
     }
     function same-ok() {
@@ -693,6 +942,14 @@ export component TvShell inherits Rectangle {
             } else if (event.text == Key.Return || event.text == " ") {
                 Store.choose-recipe(Store.recipes[root.rec-pick].id);
                 Store.recipes-open = false;
+            }
+        } else if (root.brought-open) {
+            if (event.text == Key.DownArrow) {
+                root.tech-at = min(max(0, Store.torrent-files.length - 6), root.tech-at + 1);
+            } else if (event.text == Key.UpArrow) {
+                root.tech-at = max(0, root.tech-at - 1);
+            } else if (event.text == Key.Return || event.text == " ") {
+                root.brought-open = false;
             }
         } else if (root.tech-open) {
             if (event.text == Key.DownArrow) {
@@ -760,6 +1017,10 @@ export component TvShell inherits Rectangle {
     property <int> w-send: 4 + root.w-np;
     function w-move(d: int) {
         root.w-row = max(0, min(root.w-send + 1, root.w-row + d));
+        // Where the review goes takes no title: its row is passed over.
+        if (root.w-row == 1 && !Store.review-titled) {
+            root.w-row += d;
+        }
         if (root.w-row == 3 && !Store.review-from-here) {
             root.w-row += d;
         }
@@ -1213,6 +1474,8 @@ export component TvShell inherits Rectangle {
                         Store.set-windows-proton(1 - Store.windows-proton);
                     } else if (root.sys-row == root.auto-row) {
                         Store.set-auto-update(!Store.auto-update);
+                    } else if (root.sys-row > root.auto-row) {
+                        root.extra-ok();
                     } else if (root.sys-row >= root.src-first) {
                         Store.set-source(Store.sources[root.sys-row - root.src-first].id, !Store.sources[root.sys-row - root.src-first].on);
                     }
@@ -1267,6 +1530,8 @@ export component TvShell inherits Rectangle {
                         root.ver-open = false;
                     } else if (root.more && Store.recipes-open) {
                         Store.recipes-open = false;
+                    } else if (root.more && root.brought-open) {
+                        root.brought-open = false;
                     } else if (root.more && root.tech-open) {
                         root.tech-open = false;
                     } else if (root.more && Store.same-open) {
@@ -1764,14 +2029,15 @@ export component TvShell inherits Rectangle {
             // The sections, to jump between: the one the highlight is in is marked.
             VerticalLayout {
                 x: margin - 8 * u;
-                y: 190 * u;
+                y: 186 * u;
                 width: 300 * u;
-                spacing: 4 * u;
+                spacing: 3 * u;
                 alignment: start;
                 for name[i] in root.set-names : Rectangle {
                     property <bool> pointed: root.set-nav && root.zone == 0 && i == root.set-at;
                     property <bool> here: i == root.set-in;
-                    height: 30 * u;
+                    // (Twelve of them fit under the heading at this height.)
+                    height: 25 * u;
                     border-radius: 8 * u;
                     background: self.pointed ? Theme.surface-2 : transparent;
                     border-width: self.pointed ? 2 * u : 0;
@@ -1876,7 +2142,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Kind of app to offer first when there is a choice");
-                        value: Store.prefer-kind == 1 ? @tr("Flatpak") : Store.prefer-kind == 2 ? @tr("AppImage") : Store.prefer-kind == 3 ? @tr("System packages") : @tr("Automatic");
+                        value: !Store.prefer-applies ? @tr("Not for this device") : Store.prefer-kind == 1 ? @tr("Flatpak") : Store.prefer-kind == 2 ? @tr("AppImage") : Store.prefer-kind == 3 ? @tr("System packages") : @tr("Automatic");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 7;
                         clicked => { Store.set-prefer-kind(Store.prefer-kind >= 3 ? 0 : Store.prefer-kind + 1); }
@@ -1978,6 +2244,11 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.src-first + i;
                         clicked => { Store.set-source(source.id, !source.on); }
                     }
+                    // What the highlighted source does to keep the person safe.
+                    if root.sys-row >= root.src-first && root.sys-row < root.src-first + Store.sources.length && root.sys-row - root.src-first < Store.sources-safety.length : SafetyRows {
+                        facts: Store.sources-safety[root.sys-row - root.src-first].facts;
+                        font-size: 11 * u;
+                    }
                     Rectangle { height: 4 * u; }
                     // In English as well, always: findable in a language one cannot read.
                     Text { text: @tr("Language") == "Language" ? "Language" : @tr("Language") + "  ·  Language"; color: Theme.text; font-size: 14 * u; font-weight: 700; }
@@ -2032,6 +2303,336 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.auto-row;
                         clicked => { Store.set-auto-update(!Store.auto-update); }
                     }
+                    if Store.last-checked != "" : Text { text: @tr("Last checked {}", Store.last-checked); color: Theme.text-dim; font-size: 11 * u; }
+                    Rectangle { height: 4 * u; }
+                    Text { text: @tr("Appearance"); color: Theme.text; font-size: 14 * u; font-weight: 700; }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Theme");
+                        value: Store.theme-mode == 1 ? @tr("Light") : Store.theme-mode == 2 ? @tr("Dark") : @tr("Match system");
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-theme;
+                        clicked => { root.sys-row = root.r-theme; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Reduce motion");
+                        on: Theme.reduce-motion;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-motion;
+                        clicked => { root.sys-row = root.r-motion; root.extra-ok(); }
+                    }
+                    Rectangle { height: 4 * u; }
+                    Text { text: @tr("Downloads"); color: Theme.text; font-size: 14 * u; font-weight: 700; }
+                    if true : Text { text: Store.downloads-dir; color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
+                    TvSetting {
+                        u: root.u;
+                        label: Store.downloads-custom ? @tr("Use the usual folder") : @tr("Change the downloads folder");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-dl;
+                        clicked => { root.sys-row = root.r-dl; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Ask where to save each download");
+                        on: Store.ask-where;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ask;
+                        clicked => { root.sys-row = root.r-ask; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Open downloads folder");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-open;
+                        clicked => { root.sys-row = root.r-open; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Clear cached catalog data");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-cache;
+                        clicked => { root.sys-row = root.r-cache; root.extra-ok(); }
+                    }
+                    if root.c-recent > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Clear search history");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-recent;
+                        clicked => { root.sys-row = root.r-recent; root.extra-ok(); }
+                    }
+                    if root.c-menu > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Show Bilby in the app menu");
+                        on: Store.in-menu;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-menu;
+                        clicked => { root.sys-row = root.r-menu; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Find apps already on this computer");
+                        value: Store.finding-apps ? @tr("Looking…") : "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-find;
+                        clicked => { root.sys-row = root.r-find; root.extra-ok(); }
+                    }
+                    if root.c-act > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Clear what has finished");
+                        value: Store.activity-running > 0 || Store.activity-install ? @tr("Activity") : "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-act;
+                        clicked => { root.sys-row = root.r-act; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: Store.storage-measuring ? @tr("Measuring…") : Store.storage-measured ? @tr("Measure again") : @tr("See what takes room");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-measure;
+                        clicked => { root.sys-row = root.r-measure; root.extra-ok(); }
+                    }
+                    if Store.storage-measured : VerticalLayout {
+                        for fact in Store.storage-rooms : TvFact { u: root.u; name: fact.name; value: fact.value; }
+                        for fact in Store.storage-apps : TvFact { u: root.u; name: fact.name; value: fact.value; }
+                    }
+                    if Store.storage-left != "" : Text { text: Store.storage-left; color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
+                    if root.c-left > 0 : TvSetting {
+                        u: root.u;
+                        label: root.left-armed ? @tr("Really remove them?") : @tr("Remove those installers");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-left;
+                        clicked => { root.sys-row = root.r-left; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Save my list of apps to a file");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-save;
+                        clicked => { root.sys-row = root.r-save; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Bring in a list of apps from a file");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-bring;
+                        clicked => { root.sys-row = root.r-bring; root.extra-ok(); }
+                    }
+                    Rectangle { height: 4 * u; }
+                    Text { text: @tr("Torrents"); color: Theme.text; font-size: 14 * u; font-weight: 700; }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Torrent client");
+                        value: Store.torrent-client == 0 ? "Bilby" : Store.torrent-client == 1 ? @tr("The torrent app on this device") : "qBittorrent";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-client;
+                        clicked => { root.sys-row = root.r-client; root.extra-ok(); }
+                    }
+                    if root.c-share > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Keep sharing after a download");
+                        on: Store.torrent-share;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-share;
+                        clicked => { root.sys-row = root.r-share; root.extra-ok(); }
+                    }
+                    if root.c-qb > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Address of qBittorrent's web interface");
+                        value: root.qb-addr != "" ? root.qb-addr : "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-qb;
+                        clicked => { root.sys-row = root.r-qb; root.extra-ok(); }
+                    }
+                    if root.c-qb > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Name to sign in to qBittorrent with");
+                        value: root.qb-name != "" ? root.qb-name : "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-qb + 1;
+                        clicked => { root.sys-row = root.r-qb + 1; root.extra-ok(); }
+                    }
+                    if root.c-qb > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Password to sign in to qBittorrent with");
+                        value: root.qb-pass != "" ? "••••" : Store.qbittorrent-has-password ? @tr("Password (saved)") : "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-qb + 2;
+                        clicked => { root.sys-row = root.r-qb + 2; root.extra-ok(); }
+                    }
+                    if root.c-qb > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Connect to qBittorrent");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-qb + 3;
+                        clicked => { root.sys-row = root.r-qb + 3; root.extra-ok(); }
+                    }
+                    if root.c-qb > 0 && Store.qbittorrent-status != "" : Text { text: Store.qbittorrent-status; color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Address of Prowlarr or Jackett");
+                        value: root.ix-addr != "" ? root.ix-addr : "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix;
+                        clicked => { root.sys-row = root.r-ix; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("API key of Prowlarr or Jackett");
+                        value: root.ix-key != "" ? "••••" : Store.indexers-has-key ? @tr("API key (saved)") : "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix + 1;
+                        clicked => { root.sys-row = root.r-ix + 1; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Connect to Prowlarr or Jackett");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix + 2;
+                        clicked => { root.sys-row = root.r-ix + 2; root.extra-ok(); }
+                    }
+                    if root.c-ixf > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Forget this Prowlarr or Jackett");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix + 3;
+                        clicked => { root.sys-row = root.r-ix + 3; root.extra-ok(); }
+                    }
+                    if Store.indexers-status != "" : Text { text: Store.indexers-status; color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
+                    if !Store.torrent-search-ready : Text { text: @tr("Plugins need Python, which is not installed on this device."); color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
+                    for plugin[i] in Store.torrent-plugins : TvSetting {
+                        u: root.u;
+                        label: @tr("Remove the plugin {}", plugin);
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-pl + i;
+                        clicked => { root.sys-row = root.r-pl + i; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Add this plugin");
+                        value: @tr("A plugin's file or address");
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-pladd;
+                        clicked => { root.sys-row = root.r-pladd; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Search the Internet Archive");
+                        on: Store.archive-search;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-arch;
+                        clicked => { root.sys-row = root.r-arch; root.extra-ok(); }
+                    }
+                    if root.c-arch2 > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Show what has no rights stated");
+                        on: Store.archive-unstated;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-arch + 1;
+                        clicked => { root.sys-row = root.r-arch + 1; root.extra-ok(); }
+                    }
+                    Rectangle { height: 4 * u; }
+                    Text { text: @tr("Your own sources"); color: Theme.text; font-size: 14 * u; font-weight: 700; }
+                    for own[i] in Store.own-sources : TvSetting {
+                        u: root.u;
+                        label: @tr("Remove the source {}", own.label);
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-own + i;
+                        clicked => { root.sys-row = root.r-own + i; root.extra-ok(); }
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Add this source");
+                        value: @tr("Address of a list of apps");
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ownadd;
+                        clicked => { root.sys-row = root.r-ownadd; root.extra-ok(); }
+                    }
+                    Rectangle { height: 4 * u; }
+                    Text { text: @tr("More"); color: Theme.text; font-size: 14 * u; font-weight: 700; }
+                    if root.c-win > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Use GameMode");
+                        value: !Store.has-gamemode ? @tr("Not for this device") : Store.windows-gamemode ? @tr("On") : @tr("Off");
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gm;
+                        clicked => { root.sys-row = root.r-gm; root.extra-ok(); }
+                    }
+                    if root.c-win > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Show performance figures");
+                        value: !Store.has-mangohud ? @tr("Not for this device") : Store.windows-overlay ? @tr("On") : @tr("Off");
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gm + 1;
+                        clicked => { root.sys-row = root.r-gm + 1; root.extra-ok(); }
+                    }
+                    if root.c-win > 0 && Store.windows-installed.length == 0 : Text { text: @tr("Windows apps you install show up here, each with its own choices."); color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
+                    if root.c-win > 0 : win-apps := VerticalLayout {
+                        for app[i] in Store.windows-installed : one-app := VerticalLayout {
+                            property <length> lift: win-apps.y + self.y;
+                            Text { text: app.name; color: Theme.text; font-size: 12 * u; font-weight: 700; overflow: elide; }
+                            TvSetting {
+                                u: root.u;
+                                lift: one-app.lift;
+                                label: @tr("Proton version for Windows apps");
+                                value: app.proton == 1 ? @tr("Standard") : app.proton == 2 ? @tr("GE-Proton") : @tr("Same as the others");
+                                focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wa + 4 * i;
+                                clicked => { root.sys-row = root.r-wa + 4 * i; root.extra-ok(); }
+                            }
+                            TvSetting {
+                                u: root.u;
+                                lift: one-app.lift;
+                                label: @tr("Show performance figures");
+                                value: app.overlay == 1 ? @tr("On") : app.overlay == 2 ? @tr("Off") : @tr("Same as the others");
+                                focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wa + 4 * i + 1;
+                                clicked => { root.sys-row = root.r-wa + 4 * i + 1; root.extra-ok(); }
+                            }
+                            TvSetting {
+                                u: root.u;
+                                lift: one-app.lift;
+                                label: @tr("Windows settings");
+                                value: "›";
+                                focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wa + 4 * i + 2;
+                                clicked => { root.sys-row = root.r-wa + 4 * i + 2; root.extra-ok(); }
+                            }
+                            TvSetting {
+                                u: root.u;
+                                lift: one-app.lift;
+                                label: @tr("Open its folder");
+                                value: "›";
+                                focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wa + 4 * i + 3;
+                                clicked => { root.sys-row = root.r-wa + 4 * i + 3; root.extra-ok(); }
+                            }
+                        }
+                    }
+                    if root.c-gog > 0 : TvSetting {
+                        u: root.u;
+                        label: Store.gog-signed-in ? @tr("Signed in. Bilby knows {} in your GOG library and marks them Owned.", Store.gog-summary) : "GOG";
+                        value: Store.gog-state != 0 ? @tr("Stop waiting") : Store.gog-signed-in ? @tr("Sign out") : @tr("Sign in to GOG");
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gog;
+                        clicked => { root.sys-row = root.r-gog; root.extra-ok(); }
+                    }
+                    for row[i] in Store.downloads : one-dl := VerticalLayout {
+                        TvSetting {
+                            u: root.u;
+                            lift: one-dl.y;
+                            label: @tr("Show {} in its folder", row.name);
+                            value: row.status != "" ? row.status : "›";
+                            focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-dls + 2 * i;
+                            clicked => { root.sys-row = root.r-dls + 2 * i; root.extra-ok(); }
+                        }
+                        TvSetting {
+                            u: root.u;
+                            lift: one-dl.y;
+                            label: row.progress >= 0 && row.progress < 1 ? @tr("Stop downloading {}", row.name) : @tr("Take {} off the list", row.name);
+                            value: "›";
+                            focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-dls + 2 * i + 1;
+                            clicked => { root.sys-row = root.r-dls + 2 * i + 1; root.extra-ok(); }
+                        }
+                    }
+                    if root.c-log > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Open the file with everything the updater said");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-log;
+                        clicked => { root.sys-row = root.r-log; root.extra-ok(); }
+                    }
+                    if root.c-log > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Open the folder of update logs");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-log + 1;
+                        clicked => { root.sys-row = root.r-log + 1; root.extra-ok(); }
+                    }
+                    if root.c-hand > 0 : TvSetting {
+                        u: root.u;
+                        label: Store.system-handoff;
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-hand;
+                        clicked => { root.sys-row = root.r-hand; root.extra-ok(); }
+                    }
+                    if Store.quota-text != "" : Text { text: Store.quota-text; color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
                     Rectangle { height: 8 * u; }
                 }
             }
@@ -2597,7 +3198,8 @@ export component TvShell inherits Rectangle {
                 if Store.app.popularity != "" : TvFact { u: root.u; name: @tr("Popularity"); value: @tr("{0} on {1}", Store.app.popularity, Store.app.source); }
                 if Store.app.version != "" : TvFact { u: root.u; name: @tr("Version"); value: Store.app.version; }
                 if Store.release-date != "" : TvFact { u: root.u; name: @tr("Released"); value: Store.release-date; }
-                if Store.license != "" : TvFact { u: root.u; name: @tr("Licence"); value: Store.license; }
+                if Store.license != "" : TvFact { u: root.u; name: @tr("Licence"); value: Store.license-kind != "" ? Store.license-kind : Store.license; }
+                if Store.source-notes != "" : Text { text: Store.source-notes; color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
                 if Store.options.length > 0 : TvFact { u: root.u; name: @tr("Works on"); value: Store.platform-title; }
                 if Store.options.length > 0 : TvFact { u: root.u; name: @tr("Kind of file"); value: Store.options[0].label; }
                 if Store.options.length > 0 && Store.options[0].size != "" : TvFact { u: root.u; name: @tr("Download size"); value: Store.options[0].size; }
@@ -2640,7 +3242,7 @@ export component TvShell inherits Rectangle {
                 spacing: 8 * u;
                 alignment: start;
                 Text {
-                    text: Store.recipes-open ? @tr("Set up with: {}", Store.recipe-name) : root.tech-open ? @tr("Technical details") : Store.same-open ? @tr("Is this the same app as another listing?") : @tr("More about {}", Store.app.name);
+                    text: Store.recipes-open ? @tr("Set up with: {}", Store.recipe-name) : root.brought-open ? @tr("What it brought") : root.tech-open ? @tr("Technical details") : Store.same-open ? @tr("Is this the same app as another listing?") : @tr("More about {}", Store.app.name);
                     color: Theme.text;
                     font-size: 16 * u;
                     font-weight: 700;
@@ -2718,7 +3320,28 @@ export component TvShell inherits Rectangle {
                         }
                     }
                 }
-                if root.tech-open : Text { text: @tr("Up and Down to read. OK or Back to close."); color: Theme.text-dim; font-size: 11 * u; }
+                // What a torrent brought, to read: Bilby has opened none of it.
+                if root.brought-open : Text {
+                    text: @tr("Bilby has opened none of it. Check that it is what you expected before you open anything.");
+                    color: Theme.text-dim;
+                    font-size: 12 * u;
+                    wrap: word-wrap;
+                }
+                if root.brought-open : Rectangle {
+                    height: 6 * 30 * u;
+                    clip: true;
+                    VerticalLayout {
+                        y: -root.tech-at * 30 * u;
+                        height: Store.torrent-files.length * 30 * u;
+                        animate y { duration: Theme.quick; }
+                        for file in Store.torrent-files : Rectangle {
+                            height: 30 * u;
+                            TvFact { u: root.u; width: parent.width; name: file.name; value: file.size + (file.kind != "" ? "   ·   " + file.kind : ""); }
+                        }
+                    }
+                }
+                if root.brought-open && Store.torrent-files-more > 0 : Text { text: @tr("And {} more in the folder.", Store.torrent-files-more); color: Theme.text-dim; font-size: 11 * u; }
+                if root.tech-open || root.brought-open : Text { text: @tr("Up and Down to read. OK or Back to close."); color: Theme.text-dim; font-size: 11 * u; }
 
                 // Saying it is the same app as another listing.
                 if Store.same-open && Store.same-state == 0 && Store.same-picked.id == "" : Text {
@@ -2781,7 +3404,9 @@ export component TvShell inherits Rectangle {
                 }
 
                 // The list itself.
-                if !Store.recipes-open && !root.tech-open && !Store.same-open : Rectangle {
+                // How far a torrent is, while Bilby's own client is fetching it.
+                if Store.torrent-progress >= 0 && !Store.recipes-open && !root.tech-open && !root.brought-open && !Store.same-open : ProgressBar { value: Store.torrent-progress; }
+                if !Store.recipes-open && !root.tech-open && !root.brought-open && !Store.same-open : Rectangle {
                     height: min(root.m-count, 9) * 44 * u;
                     clip: true;
                     Rectangle {
@@ -2881,6 +3506,65 @@ export component TvShell inherits Rectangle {
                             name: @tr("Project page") + "  ↗";
                             clicked => { root.m = root.o-home; root.more-ok(); }
                         }
+                        if root.c-rem > 0 : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-rem) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-rem;
+                            name: @tr("Yours? Ask the Internet Archive to remove it") + "  ↗";
+                            clicked => { root.m = root.o-rem; root.more-ok(); }
+                        }
+                        if root.c-skip > 0 : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-skip) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-skip;
+                            name: @tr("Skip this update of {}", Store.app.name);
+                            clicked => { root.m = root.o-skip; root.more-ok(); }
+                        }
+                        if root.c-steam > 0 : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-steam) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-steam;
+                            name: @tr("Connect your Steam account");
+                            note: @tr("Reviews are written by people who own the game, on Steam.");
+                            clicked => { root.m = root.o-steam; root.more-ok(); }
+                        }
+                        for row[i] in Store.hidden : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-hid + i) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-hid + i;
+                            name: @tr("Download anyway: {}", row.file);
+                            note: row.reason;
+                            clicked => { root.m = root.o-hid + i; root.more-ok(); }
+                        }
+                        if root.c-tfiles > 0 : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-tor) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-tor;
+                            name: @tr("What it brought");
+                            clicked => { root.m = root.o-tor; root.more-ok(); }
+                        }
+                        if root.c-tplace > 0 : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-tor + root.c-tfiles) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-tor + root.c-tfiles;
+                            name: @tr("Show the downloaded files in their folder");
+                            note: Store.torrent-place;
+                            clicked => { root.m = root.o-tor + root.c-tfiles; root.more-ok(); }
+                        }
+                        if root.c-toffer > 0 : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-tor + root.c-tfiles + root.c-tplace) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-tor + root.c-tfiles + root.c-tplace;
+                            name: @tr("Install from what it brought");
+                            clicked => { root.m = root.o-tor + root.c-tfiles + root.c-tplace; root.more-ok(); }
+                        }
                         for link[i] in Store.links : TvMoreRow {
                             u: root.u;
                             y: (root.o-links + i) * 44 * u;
@@ -2954,7 +3638,7 @@ export component TvShell inherits Rectangle {
                     accessible-label: root.w-stars == 1 ? @tr("1 star") : @tr("{} stars", root.w-stars);
                     clicked => { root.w-row = 0; root.w-ok(); }
                 }
-                if Store.review-state != 2 : TvWriteRow {
+                if Store.review-state != 2 && Store.review-titled : TvWriteRow {
                     u: root.u;
                     name: @tr("Title");
                     value: Store.review-title;
@@ -3023,7 +3707,7 @@ export component TvShell inherits Rectangle {
                     padding-top: 4 * u;
                     TvButton {
                         u: root.u;
-                        text: Store.review-state == 1 ? @tr("Sending…") : Store.review-copies && !Store.review-from-here ? @tr("Copy and open") : @tr("Send review");
+                        text: Store.review-state == 1 ? @tr("Sending…") : Store.review-button != "" ? Store.review-button : Store.review-copies && !Store.review-from-here ? @tr("Copy and open") : @tr("Send review");
                         primary: true;
                         focused: root.w-row == root.w-send;
                         accessible-role: button;
@@ -3532,6 +4216,48 @@ export component TvShell inherits Rectangle {
         height: 0;
         single-line: false;
         accessible-role: none;
+    }
+    // A setting being typed on the keyboard: what it is, and the words so far,
+    // clear of the keys. A password is shown as dots.
+    if root.osk && Store.osk-target == 5 : Rectangle {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: 150 * u;
+        background: Theme.bg;
+        VerticalLayout {
+            x: 48 * u;
+            y: 20 * u;
+            width: parent.width - 96 * u;
+            spacing: 8 * u;
+            alignment: start;
+            Text {
+                text: root.typing == 1 ? @tr("Address of qBittorrent's web interface") : root.typing == 2 ? @tr("Name to sign in to qBittorrent with") : root.typing == 3 ? @tr("Password to sign in to qBittorrent with") : root.typing == 4 ? @tr("Address of Prowlarr or Jackett") : root.typing == 5 ? @tr("API key of Prowlarr or Jackett") : root.typing == 6 ? @tr("Address of a list of apps") : @tr("A plugin's file or address");
+                color: Theme.text-dim;
+                font-size: 13 * u;
+                font-weight: 700;
+            }
+            Rectangle {
+                height: 44 * u;
+                border-radius: 10 * u;
+                background: Theme.surface-2;
+                border-width: 2 * u;
+                border-color: white;
+                clip: true;
+                accessible-role: text;
+                accessible-label: @tr("What you have typed");
+                Text {
+                    x: 12 * u;
+                    width: parent.width - 24 * u;
+                    text: (root.typing == 3 || root.typing == 5 ? @tr("{n} character typed" | "{n} characters typed" % Store.tv-typed.character-count) : Store.tv-typed) + "▏";
+                    color: Theme.text;
+                    font-size: 15 * u;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+            }
+            Text { text: @tr("Choose done when it is typed. Back puts the keyboard away."); color: Theme.text-dim; font-size: 11 * u; }
+        }
     }
     if root.osk || Store.password-ask : Rectangle {
         property <length> key: 40 * u;

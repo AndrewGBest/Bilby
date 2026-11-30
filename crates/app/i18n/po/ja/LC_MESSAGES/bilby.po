@@ -48,6 +48,10 @@ msgctxt "SettingsBody"
 msgid "A plugin's file or address"
 msgstr "プラグインのファイルまたはアドレス"
 
+msgctxt "TvShell"
+msgid "A plugin's file or address"
+msgstr "プラグインのファイルまたはアドレス"
+
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "保護"
@@ -84,7 +88,15 @@ msgctxt "SettingsBody"
 msgid "API key (saved)"
 msgstr "API キー（保存済み）"
 
+msgctxt "TvShell"
+msgid "API key (saved)"
+msgstr "API キー（保存済み）"
+
 msgctxt "SettingsBody"
+msgid "API key of Prowlarr or Jackett"
+msgstr "Prowlarr または Jackett の API キー"
+
+msgctxt "TvShell"
 msgid "API key of Prowlarr or Jackett"
 msgstr "Prowlarr または Jackett の API キー"
 
@@ -132,6 +144,10 @@ msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "アクティビティ"
 
+msgctxt "TvShell"
+msgid "Activity"
+msgstr "アクティビティ"
+
 msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "アクティビティ：{}"
@@ -152,7 +168,15 @@ msgctxt "SettingsBody"
 msgid "Add this plugin"
 msgstr "このプラグインを追加"
 
+msgctxt "TvShell"
+msgid "Add this plugin"
+msgstr "このプラグインを追加"
+
 msgctxt "SettingsBody"
+msgid "Add this source"
+msgstr "この提供元を追加"
+
+msgctxt "TvShell"
 msgid "Add this source"
 msgstr "この提供元を追加"
 
@@ -172,11 +196,23 @@ msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Prowlarr または Jackett のアドレス"
 
+msgctxt "TvShell"
+msgid "Address of Prowlarr or Jackett"
+msgstr "Prowlarr または Jackett のアドレス"
+
 msgctxt "SettingsBody"
 msgid "Address of a list of apps"
 msgstr "アプリ一覧のアドレス"
 
+msgctxt "TvShell"
+msgid "Address of a list of apps"
+msgstr "アプリ一覧のアドレス"
+
 msgctxt "SettingsBody"
+msgid "Address of qBittorrent's web interface"
+msgstr "qBittorrent のウェブ画面のアドレス"
+
+msgctxt "TvShell"
 msgid "Address of qBittorrent's web interface"
 msgstr "qBittorrent のウェブ画面のアドレス"
 
@@ -244,6 +280,10 @@ msgctxt "DetailsBody"
 msgid "And {} more in the folder."
 msgstr "フォルダーにあと {} 個あります。"
 
+msgctxt "TvShell"
+msgid "And {} more in the folder."
+msgstr "フォルダーにあと {} 個あります。"
+
 msgctxt "SettingsBody"
 msgid "App menu"
 msgstr "アプリメニュー"
@@ -257,6 +297,10 @@ msgid "AppImage"
 msgstr "AppImage"
 
 msgctxt "SettingsBody"
+msgid "Appearance"
+msgstr "外観"
+
+msgctxt "TvShell"
 msgid "Appearance"
 msgstr "外観"
 
@@ -297,6 +341,10 @@ msgid "Ask for the PIN to install or remove apps (set a PIN first)"
 msgstr "アプリのインストールや削除のときに PIN を確認（先に PIN を設定してください）"
 
 msgctxt "SettingsBody"
+msgid "Ask where to save each download"
+msgstr "ダウンロードのたびに保存先を確認"
+
+msgctxt "TvShell"
 msgid "Ask where to save each download"
 msgstr "ダウンロードのたびに保存先を確認"
 
@@ -360,6 +408,10 @@ msgctxt "DetailsBody"
 msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
 msgstr "Bilby はどれも開いていません。何かを開く前に、期待どおりのものか確認してください。"
 
+msgctxt "TvShell"
+msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
+msgstr "Bilby はどれも開いていません。何かを開く前に、期待どおりのものか確認してください。"
+
 msgctxt "SettingsBody"
 msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
 msgstr "Bilby は、起動時と、開いたままの間は数時間ごとにアップデートを確認し、見つけ次第アプリに適用します。パスワードが必要なものやインストーラーが開くものは、これまでどおりライブラリであなたを待ちます。"
@@ -409,6 +461,10 @@ msgid "Bring in a list"
 msgstr "リストを取り込む"
 
 msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "ファイルからアプリのリストを取り込む"
+
+msgctxt "TvShell"
 msgid "Bring in a list of apps from a file"
 msgstr "ファイルからアプリのリストを取り込む"
 
@@ -517,6 +573,10 @@ msgid "Change the downloads folder"
 msgstr "ダウンロードフォルダーを変更"
 
 msgctxt "TvShell"
+msgid "Change the downloads folder"
+msgstr "ダウンロードフォルダーを変更"
+
+msgctxt "TvShell"
 msgid "Change version"
 msgstr "バージョンを変更"
 
@@ -612,6 +672,10 @@ msgctxt "SettingsBody"
 msgid "Clear cached catalog data"
 msgstr "カタログのキャッシュを消去"
 
+msgctxt "TvShell"
+msgid "Clear cached catalog data"
+msgstr "カタログのキャッシュを消去"
+
 msgctxt "ActivityBox"
 msgid "Clear finished"
 msgstr "完了したものを消す"
@@ -625,10 +689,18 @@ msgid "Clear search history"
 msgstr "検索履歴を消去"
 
 msgctxt "TvShell"
+msgid "Clear search history"
+msgstr "検索履歴を消去"
+
+msgctxt "TvShell"
 msgid "Clear the PIN"
 msgstr "PIN を消去"
 
 msgctxt "ActivityBox"
+msgid "Clear what has finished"
+msgstr "完了したものを一覧から消す"
+
+msgctxt "TvShell"
 msgid "Clear what has finished"
 msgstr "完了したものを一覧から消す"
 
@@ -696,11 +768,23 @@ msgctxt "SettingsBody"
 msgid "Connect to Prowlarr or Jackett"
 msgstr "Prowlarr または Jackett に接続"
 
+msgctxt "TvShell"
+msgid "Connect to Prowlarr or Jackett"
+msgstr "Prowlarr または Jackett に接続"
+
 msgctxt "SettingsBody"
 msgid "Connect to qBittorrent"
 msgstr "qBittorrent に接続"
 
+msgctxt "TvShell"
+msgid "Connect to qBittorrent"
+msgstr "qBittorrent に接続"
+
 msgctxt "DetailsBody"
+msgid "Connect your Steam account"
+msgstr "Steam アカウントを接続"
+
+msgctxt "TvShell"
 msgid "Connect your Steam account"
 msgstr "Steam アカウントを接続"
 
@@ -749,6 +833,10 @@ msgid "Country for prices"
 msgstr "価格の国"
 
 msgctxt "SettingsBody"
+msgid "Dark"
+msgstr "ダーク"
+
+msgctxt "TvShell"
 msgid "Dark"
 msgstr "ダーク"
 
@@ -829,6 +917,10 @@ msgid "Download anyway"
 msgstr "それでもダウンロード"
 
 msgctxt "DetailsBody"
+msgid "Download anyway: {}"
+msgstr "それでもダウンロード：{}"
+
+msgctxt "TvShell"
 msgid "Download anyway: {}"
 msgstr "それでもダウンロード：{}"
 
@@ -928,6 +1020,10 @@ msgctxt "SettingsBody"
 msgid "Find apps already on this computer"
 msgstr "このコンピューターに既にあるアプリを探す"
 
+msgctxt "TvShell"
+msgid "Find apps already on this computer"
+msgstr "このコンピューターに既にあるアプリを探す"
+
 msgctxt "SettingsBody"
 msgid "Flatpak"
 msgstr "Flatpak"
@@ -945,6 +1041,10 @@ msgid "Forget"
 msgstr "削除"
 
 msgctxt "SettingsBody"
+msgid "Forget this Prowlarr or Jackett"
+msgstr "この Prowlarr または Jackett を削除"
+
+msgctxt "TvShell"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "この Prowlarr または Jackett を削除"
 
@@ -1161,6 +1261,10 @@ msgctxt "DetailsBody"
 msgid "Install from what it brought"
 msgstr "ダウンロードしたものからインストール"
 
+msgctxt "TvShell"
+msgid "Install from what it brought"
+msgstr "ダウンロードしたものからインストール"
+
 msgctxt "OtherSource"
 msgid "Install from {} instead"
 msgstr "代わりに {} からインストール"
@@ -1273,6 +1377,10 @@ msgctxt "SettingsBody"
 msgid "Keep sharing after a download"
 msgstr "ダウンロード後も共有を続ける"
 
+msgctxt "TvShell"
+msgid "Keep sharing after a download"
+msgstr "ダウンロード後も共有を続ける"
+
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "このレイアウトのまま使う"
@@ -1314,6 +1422,10 @@ msgid "Language and country"
 msgstr "言語と国"
 
 msgctxt "LibraryBody"
+msgid "Last checked {}"
+msgstr "最終確認：{}"
+
+msgctxt "TvShell"
 msgid "Last checked {}"
 msgstr "最終確認：{}"
 
@@ -1375,6 +1487,10 @@ msgid "Light"
 msgstr "ライト"
 
 msgctxt "TvShell"
+msgid "Light"
+msgstr "ライト"
+
+msgctxt "TvShell"
 msgid "Loading the video…"
 msgstr "動画を読み込み中…"
 
@@ -1383,6 +1499,10 @@ msgid "Loading the video…"
 msgstr "動画を読み込み中…"
 
 msgctxt "SettingsBody"
+msgid "Looking…"
+msgstr "検索中…"
+
+msgctxt "TvShell"
 msgid "Looking…"
 msgstr "検索中…"
 
@@ -1410,7 +1530,15 @@ msgctxt "SettingsBody"
 msgid "Match system"
 msgstr "システムに合わせる"
 
+msgctxt "TvShell"
+msgid "Match system"
+msgstr "システムに合わせる"
+
 msgctxt "SettingsBody"
+msgid "Measure again"
+msgstr "もう一度測る"
+
+msgctxt "TvShell"
 msgid "Measure again"
 msgstr "もう一度測る"
 
@@ -1419,6 +1547,10 @@ msgid "Measure what Bilby's files take up"
 msgstr "Bilby のファイルが使っている容量を測る"
 
 msgctxt "SettingsBody"
+msgid "Measuring…"
+msgstr "測定中…"
+
+msgctxt "TvShell"
 msgid "Measuring…"
 msgstr "測定中…"
 
@@ -1455,6 +1587,10 @@ msgid "Name to show next to your review"
 msgstr "レビューの横に表示する名前"
 
 msgctxt "SettingsBody"
+msgid "Name to sign in to qBittorrent with"
+msgstr "qBittorrent にサインインする名前"
+
+msgctxt "TvShell"
 msgid "Name to sign in to qBittorrent with"
 msgstr "qBittorrent にサインインする名前"
 
@@ -1495,6 +1631,10 @@ msgid "Not for this device"
 msgstr "このデバイス非対応"
 
 msgctxt "AppTile"
+msgid "Not for this device"
+msgstr "このデバイス非対応"
+
+msgctxt "TvShell"
 msgid "Not for this device"
 msgstr "このデバイス非対応"
 
@@ -1542,6 +1682,10 @@ msgctxt "TvSetting"
 msgid "Off"
 msgstr "オフ"
 
+msgctxt "TvShell"
+msgid "Off"
+msgstr "オフ"
+
 msgctxt "SettingsBody"
 msgid "Off, a search finds only what can be installed here. On, it also finds apps made for other devices and systems: marked “Not for this device”, listed last, and not installable here. The home page keeps to what runs here."
 msgstr "オフにすると、検索ではここにインストールできるものだけが見つかります。オンにすると、ほかのデバイスやシステム向けのアプリも見つかります。それらには「このデバイス非対応」と表示され、一覧の最後に並び、ここにはインストールできません。ホームには、このデバイスで動作するものだけが表示されます。"
@@ -1575,6 +1719,10 @@ msgid "On"
 msgstr "オン"
 
 msgctxt "TvSetting"
+msgid "On"
+msgstr "オン"
+
+msgctxt "TvShell"
 msgid "On"
 msgstr "オン"
 
@@ -1618,11 +1766,19 @@ msgctxt "SettingsBody"
 msgid "Open downloads folder"
 msgstr "ダウンロードフォルダーを開く"
 
+msgctxt "TvShell"
+msgid "Open downloads folder"
+msgstr "ダウンロードフォルダーを開く"
+
 msgctxt "SettingsBody"
 msgid "Open folder"
 msgstr "フォルダーを開く"
 
 msgctxt "SettingsBody"
+msgid "Open its folder"
+msgstr "フォルダーを開く"
+
+msgctxt "TvShell"
 msgid "Open its folder"
 msgstr "フォルダーを開く"
 
@@ -1650,7 +1806,15 @@ msgctxt "SystemBody"
 msgid "Open the file with everything the updater said"
 msgstr "アップデーターの出力をすべて含むファイルを開く"
 
+msgctxt "TvShell"
+msgid "Open the file with everything the updater said"
+msgstr "アップデーターの出力をすべて含むファイルを開く"
+
 msgctxt "SystemBody"
+msgid "Open the folder of update logs"
+msgstr "更新ログのフォルダーを開く"
+
+msgctxt "TvShell"
 msgid "Open the folder of update logs"
 msgstr "更新ログのフォルダーを開く"
 
@@ -1722,7 +1886,15 @@ msgctxt "SettingsBody"
 msgid "Password (saved)"
 msgstr "パスワード（保存済み）"
 
+msgctxt "TvShell"
+msgid "Password (saved)"
+msgstr "パスワード（保存済み）"
+
 msgctxt "SettingsBody"
+msgid "Password to sign in to qBittorrent with"
+msgstr "qBittorrent にサインインするパスワード"
+
+msgctxt "TvShell"
 msgid "Password to sign in to qBittorrent with"
 msgstr "qBittorrent にサインインするパスワード"
 
@@ -1787,6 +1959,10 @@ msgid "Play video: {}"
 msgstr "動画を再生: {}"
 
 msgctxt "SettingsBody"
+msgid "Plugins need Python, which is not installed on this device."
+msgstr "プラグインには Python が必要ですが、このデバイスにはインストールされていません。"
+
+msgctxt "TvShell"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "プラグインには Python が必要ですが、このデバイスにはインストールされていません。"
 
@@ -1930,6 +2106,10 @@ msgctxt "SettingsBody"
 msgid "Really remove them?"
 msgstr "本当に削除しますか？"
 
+msgctxt "TvShell"
+msgid "Really remove them?"
+msgstr "本当に削除しますか？"
+
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "本当に削除しますか？"
@@ -1955,6 +2135,10 @@ msgid "Recommendations"
 msgstr "おすすめ"
 
 msgctxt "SettingsBody"
+msgid "Reduce motion"
+msgstr "動きを減らす"
+
+msgctxt "TvShell"
 msgid "Reduce motion"
 msgstr "動きを減らす"
 
@@ -2014,11 +2198,23 @@ msgctxt "SettingsBody"
 msgid "Remove the plugin {}"
 msgstr "プラグイン {} を削除"
 
+msgctxt "TvShell"
+msgid "Remove the plugin {}"
+msgstr "プラグイン {} を削除"
+
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
 msgstr "提供元 {} を削除"
 
+msgctxt "TvShell"
+msgid "Remove the source {}"
+msgstr "提供元 {} を削除"
+
 msgctxt "SettingsBody"
+msgid "Remove those installers"
+msgstr "それらのインストーラーを削除"
+
+msgctxt "TvShell"
 msgid "Remove those installers"
 msgstr "それらのインストーラーを削除"
 
@@ -2086,7 +2282,15 @@ msgctxt "DetailsBody"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "レビューは、このゲームを所有している人が Steam で書いたものです。"
 
+msgctxt "TvShell"
+msgid "Reviews are written by people who own the game, on Steam."
+msgstr "レビューは、このゲームを所有している人が Steam で書いたものです。"
+
 msgctxt "SettingsBody"
+msgid "Same as the others"
+msgstr "他と同じ"
+
+msgctxt "TvShell"
 msgid "Same as the others"
 msgstr "他と同じ"
 
@@ -2099,6 +2303,10 @@ msgid "Save my list"
 msgstr "自分のリストを保存"
 
 msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "自分のアプリのリストをファイルに保存"
+
+msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "自分のアプリのリストをファイルに保存"
 
@@ -2178,6 +2386,10 @@ msgctxt "SettingsBody"
 msgid "Search the Internet Archive"
 msgstr "Internet Archive を検索"
 
+msgctxt "TvShell"
+msgid "Search the Internet Archive"
+msgstr "Internet Archive を検索"
+
 msgctxt "MobileShell"
 msgid "Search, or paste a project link"
 msgstr "検索、またはプロジェクトのリンクを貼り付け"
@@ -2231,6 +2443,10 @@ msgid "See the game"
 msgstr "ゲームを見る"
 
 msgctxt "SettingsBody"
+msgid "See what takes room"
+msgstr "容量の内訳を見る"
+
+msgctxt "TvShell"
 msgid "See what takes room"
 msgstr "容量の内訳を見る"
 
@@ -2318,6 +2534,10 @@ msgctxt "SettingsBody"
 msgid "Show Bilby in the app menu"
 msgstr "Bilby をアプリメニューに表示"
 
+msgctxt "TvShell"
+msgid "Show Bilby in the app menu"
+msgstr "Bilby をアプリメニューに表示"
+
 msgctxt "SettingsBody"
 msgid "Show adult content uncovered"
 msgstr "成人向けコンテンツを隠さず表示"
@@ -2398,11 +2618,19 @@ msgctxt "SettingsBody"
 msgid "Show performance figures"
 msgstr "パフォーマンス表示を出す"
 
+msgctxt "TvShell"
+msgid "Show performance figures"
+msgstr "パフォーマンス表示を出す"
+
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "評価とレビューを表示"
 
 msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "ダウンロードしたファイルをフォルダーで表示"
+
+msgctxt "TvShell"
 msgid "Show the downloaded files in their folder"
 msgstr "ダウンロードしたファイルをフォルダーで表示"
 
@@ -2422,6 +2650,10 @@ msgctxt "SettingsBody"
 msgid "Show what has no rights stated"
 msgstr "権利の記載がないものを表示"
 
+msgctxt "TvShell"
+msgid "Show what has no rights stated"
+msgstr "権利の記載がないものを表示"
+
 msgctxt "SystemBody"
 msgid "Show what the updater said"
 msgstr "アップデーターの出力を表示"
@@ -2432,6 +2664,10 @@ msgid_plural "Show {n} files for other devices"
 msgstr[0] "ほかのデバイス用のファイル {n} 件を表示"
 
 msgctxt "ActivityBox"
+msgid "Show {} in its folder"
+msgstr "{} をフォルダーで表示"
+
+msgctxt "TvShell"
 msgid "Show {} in its folder"
 msgstr "{} をフォルダーで表示"
 
@@ -2460,6 +2696,10 @@ msgid "Sign in on Steam's page in the window that opened. Close it to stop."
 msgstr "開いたウィンドウで Steam のページにサインインしてください。中止するにはウィンドウを閉じます。"
 
 msgctxt "SettingsBody"
+msgid "Sign in to GOG"
+msgstr "GOG にサインイン"
+
+msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "GOG にサインイン"
 
@@ -2543,6 +2783,10 @@ msgctxt "SettingsBody"
 msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
 msgstr "サインインしました。Bilby は GOG ライブラリの {} を認識し、「所有済み」と表示します。"
 
+msgctxt "TvShell"
+msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
+msgstr "サインインしました。Bilby は GOG ライブラリの {} を認識し、「所有済み」と表示します。"
+
 msgctxt "SettingsBody"
 msgid "Signed in. Bilby knows {} in your Steam library and marks them Owned."
 msgstr "サインインしました。Bilby は Steam ライブラリの {} を認識し、「所有済み」と表示します。"
@@ -2568,6 +2812,10 @@ msgid "Skip"
 msgstr "スキップ"
 
 msgctxt "LibraryItem"
+msgid "Skip this update of {}"
+msgstr "{} のこのアップデートをスキップ"
+
+msgctxt "TvShell"
 msgid "Skip this update of {}"
 msgstr "{} のこのアップデートをスキップ"
 
@@ -2643,7 +2891,15 @@ msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "{} のダウンロードを停止"
 
+msgctxt "TvShell"
+msgid "Stop downloading {}"
+msgstr "{} のダウンロードを停止"
+
 msgctxt "SettingsBody"
+msgid "Stop waiting"
+msgstr "待つのをやめる"
+
+msgctxt "TvShell"
 msgid "Stop waiting"
 msgstr "待つのをやめる"
 
@@ -2731,6 +2987,10 @@ msgctxt "ActivityBox"
 msgid "Take {} off the list"
 msgstr "{} を一覧から外す"
 
+msgctxt "TvShell"
+msgid "Take {} off the list"
+msgstr "{} を一覧から外す"
+
 msgctxt "DetailsBody"
 msgid "Technical details"
 msgstr "技術的な詳細"
@@ -2770,6 +3030,14 @@ msgstr "ストアには、ここにインストールできるファイルのあ
 msgctxt "SettingsBody"
 msgid "The torrent app on this device"
 msgstr "このデバイスのトレントアプリ"
+
+msgctxt "TvShell"
+msgid "The torrent app on this device"
+msgstr "このデバイスのトレントアプリ"
+
+msgctxt "TvShell"
+msgid "Theme"
+msgstr "テーマ"
 
 msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
@@ -2831,7 +3099,15 @@ msgctxt "SettingsBody"
 msgid "Torrent client"
 msgstr "トレントクライアント"
 
+msgctxt "TvShell"
+msgid "Torrent client"
+msgstr "トレントクライアント"
+
 msgctxt "SettingsBody"
+msgid "Torrents"
+msgstr "トレント"
+
+msgctxt "TvShell"
 msgid "Torrents"
 msgstr "トレント"
 
@@ -3007,6 +3283,10 @@ msgctxt "SettingsBody"
 msgid "Use GameMode"
 msgstr "GameMode を使う"
 
+msgctxt "TvShell"
+msgid "Use GameMode"
+msgstr "GameMode を使う"
+
 msgctxt "TvQuestion"
 msgid "Use the TV layout"
 msgstr "テレビ用レイアウトを使う"
@@ -3016,6 +3296,10 @@ msgid "Use the desktop layout, for a mouse and keyboard"
 msgstr "マウスとキーボード向けのデスクトップレイアウトを使う"
 
 msgctxt "SettingsBody"
+msgid "Use the usual folder"
+msgstr "通常のフォルダーを使う"
+
+msgctxt "TvShell"
 msgid "Use the usual folder"
 msgstr "通常のフォルダーを使う"
 
@@ -3152,6 +3436,10 @@ msgid "What it brought"
 msgstr "ダウンロードされたもの"
 
 msgctxt "TvShell"
+msgid "What it brought"
+msgstr "ダウンロードされたもの"
+
+msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "みんなのレビュー"
 
@@ -3207,7 +3495,15 @@ msgctxt "SettingsBody"
 msgid "Windows apps you install show up here, each with its own choices."
 msgstr "インストールした Windows アプリがここに表示され、それぞれ個別に設定できます。"
 
+msgctxt "TvShell"
+msgid "Windows apps you install show up here, each with its own choices."
+msgstr "インストールした Windows アプリがここに表示され、それぞれ個別に設定できます。"
+
 msgctxt "SettingsBody"
+msgid "Windows settings"
+msgstr "Windows の設定"
+
+msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Windows の設定"
 
@@ -3268,6 +3564,10 @@ msgid "Your own sources"
 msgstr "自分の提供元"
 
 msgctxt "TvShell"
+msgid "Your own sources"
+msgstr "自分の提供元"
+
+msgctxt "TvShell"
 msgid "Your password is needed"
 msgstr "パスワードが必要です"
 
@@ -3288,6 +3588,10 @@ msgid "Your review of {}"
 msgstr "{} のレビュー"
 
 msgctxt "DetailsBody"
+msgid "Yours? Ask the Internet Archive to remove it"
+msgstr "あなたのものですか？Internet Archive に削除を依頼"
+
+msgctxt "TvShell"
 msgid "Yours? Ask the Internet Archive to remove it"
 msgstr "あなたのものですか？Internet Archive に削除を依頼"
 

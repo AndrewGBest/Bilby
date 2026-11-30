@@ -5,6 +5,7 @@
 #
 # name = why      shown on a TV another way, or of no use there
 # name            OWED: the TV layout lacks it. Each line is a debt to pay, not a licence.
+#                 (None is owed as of 2026-11-29. Keep it so.)
 
 # ---- has a form of its own on a TV, or does not belong there ----
 app-sources = tv-choices
@@ -23,7 +24,6 @@ interface-mode = set-interface, from its own button
 languages = next-language
 other-sources = tv-choices
 picture = video-frame and the pictures row
-recent = tv-rows
 results = tv-rows
 safety-open = the security details rows
 safety-tally = the security details rows
@@ -46,108 +46,9 @@ result-sources = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:`
 results-found = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
 set-free-only = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
 source-filter = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
+log-open = the last install's log is read in the opened description
+quick-install = OK on a tile opens its page, whose first button installs
+settings-section = the list of sections on the left of Settings (`set-at`)
+system-from = the system's page is a tab of its own, "This TV"
 
 # ---- owed ----
-activity
-activity-install
-activity-running
-add-own-source
-add-torrent-plugin
-archive-search
-archive-unstated
-ask-where
-bring-in-app-list
-can-register
-choose-downloads
-clear-activity
-clear-cache
-clear-recent
-connect-indexers
-connect-qbittorrent
-connect-steam
-download-hidden
-downloads
-downloads-custom
-downloads-dir
-find-apps
-finding-apps
-forget-download
-gog-available
-gog-cancel
-gog-signed-in
-gog-signin
-gog-signout
-gog-state
-gog-summary
-has-gamemode
-has-mangohud
-in-menu
-indexers-address
-indexers-has-key
-indexers-status
-is-steam
-last-checked
-license-kind
-log-open
-measure-storage
-open-downloads
-open-system-log
-open-system-logs
-open-windows-folder
-open-windows-tool
-own-sources
-prefer-applies
-qbittorrent-address
-qbittorrent-has-password
-qbittorrent-name
-qbittorrent-status
-quick-install
-quota-text
-removal-link
-remove-leftovers
-remove-own-source
-remove-torrent-plugin
-review-button
-review-titled
-save-app-list
-set-archive-search
-set-ask-where
-set-downloads
-set-in-menu
-set-reduce-motion
-set-theme
-set-torrent-client
-set-torrent-share
-set-windows-app
-set-windows-gamemode
-set-windows-overlay
-settings-section
-show-download-files
-show-torrent-files
-skip-update
-source-notes
-sources-safety
-storage-apps
-storage-left
-storage-left-count
-storage-measured
-storage-measuring
-storage-rooms
-system-from
-system-handoff
-system-handoff-open
-system-log
-theme-mode
-torrent-client
-torrent-client-built-in
-torrent-files
-torrent-files-more
-torrent-offer
-torrent-place
-torrent-plugins
-torrent-progress
-torrent-search-ready
-torrent-share
-windows-gamemode
-windows-installed
-windows-overlay

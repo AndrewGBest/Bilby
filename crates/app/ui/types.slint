@@ -550,6 +550,8 @@ export global Store {
     in property <SameRow> same-picked;
     // What is typed for it on a TV's on-screen keyboard.
     in-out property <string> same-query;
+    // What is typed on a TV's on-screen keyboard for a setting (an address, a name).
+    in-out property <string> tv-typed;
     callback same-search(string);
     callback same-pick(string);
     callback same-send();

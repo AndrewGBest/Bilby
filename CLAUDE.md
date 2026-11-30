@@ -44,6 +44,11 @@ If it can be seen or pressed, also look at it in the real app:
 - `crates/core` decides, `crates/app` shows; `.slint` files hold no logic. Something
   new the interface can do: declare it in `ui/types.slint`, connect it in
   `src/wiring.rs`, write the method on `App` in the module it belongs to.
+- **Every layout can do what the others can.** Something new that can be seen or
+  pressed is built for the desk, the phone (`details.slint` and the other shared
+  files serve both) and the TV (`ui/tv.slint`, reachable with a remote) in the same
+  piece of work. `cargo test -p bilby --test parity` fails otherwise;
+  `crates/app/tests/tv-owed.txt` says how a TV shows what it shows another way.
 - Comments say why, in plain words, and call whoever uses Bilby "the person". Say
   what was not tried, in square brackets, where code was written without running it
   against the real thing.

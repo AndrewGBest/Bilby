@@ -531,6 +531,7 @@
   "The name to show next to it",
   "The store only lists apps with a file that can be installed here. This is what it detected.",
   "The torrent app on this device",
+  "Theme",
   "These apply to every Windows app, unless an app below says otherwise.",
   "These do the same job",
   "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent.",

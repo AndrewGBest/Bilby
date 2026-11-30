@@ -621,11 +621,14 @@ fn the_tv_has_a_settings_tab_with_every_setting_reachable_by_remote() {
     s.press(Key::Return);
     assert!(!s.store().get_sources().row_data(0).unwrap().on, "OK on a source switches it off");
     assert_eq!(s.saved().settings.disabled_sources, [sources[0].id.to_string()]);
-    // Down stops at the last row; Up from the first goes back to the tabs; This TV is the next tab along.
-    for _ in 0..40 {
+    // Up from the first row goes back to the tabs; This TV is the next tab along.
+    // Whether apps are updated without being asked is under "Updates": Left for the
+    // list of sections (the highlight is in Stores, the fourth), down three, and in.
+    s.press(Key::LeftArrow);
+    for _ in 0..3 {
         s.press(Key::DownArrow);
     }
-    // The last row is whether apps are updated without being asked.
+    s.press(Key::Return);
     assert!(!s.saved().settings.auto_update);
     s.press(Key::Return);
     assert!(s.saved().settings.auto_update && s.store().get_auto_update());
@@ -936,4 +939,62 @@ fn a_tv_sorts_and_narrows_a_search_and_browses_one_source_with_tiles() {
     assert_eq!(tiles(&s, "Browse one source").first().map(String::as_str), Some("browse:"));
     s.store().invoke_open("browse:".into());
     assert_eq!(s.store().get_pinned_source(), "");
+}
+
+#[test]
+fn a_tv_has_the_settings_the_other_layouts_have() {
+    let s = start("linux-tv", Shell::Tv);
+    s.store().set_page(3);
+    // Left is the list of sections: down it to Appearance, and in.
+    s.press(Key::DownArrow);
+    s.press(Key::LeftArrow);
+    for _ in 0..7 {
+        s.press(Key::DownArrow);
+    }
+    s.press(Key::Return);
+    // OK on the theme goes round its three choices.
+    assert_eq!(s.store().get_theme_mode(), 0);
+    s.press(Key::Return);
+    assert_eq!(s.store().get_theme_mode(), 1);
+    assert_eq!(s.saved().settings.theme, "light");
+    s.press(Key::Return);
+    s.press(Key::Return);
+    assert_eq!(s.store().get_theme_mode(), 0);
+    // Down to the downloads: asking where each goes is switched with OK.
+    s.press(Key::DownArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::DownArrow);
+    assert!(!s.store().get_ask_where());
+    s.press(Key::Return);
+    assert!(s.store().get_ask_where());
+    // On to the next section, Torrents: the client goes round those there are, and
+    // each brings its own rows.
+    s.press(Key::LeftArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    let client = s.store().get_torrent_client();
+    s.press(Key::Return);
+    assert_ne!(s.store().get_torrent_client(), client);
+    while s.store().get_torrent_client() != 2 {
+        s.press(Key::Return);
+    }
+    assert!(s.has("Connect to qBittorrent") && s.has("Address of qBittorrent's web interface"));
+    // The next section, the person's own sources: an address is typed on the
+    // keyboard, and Back puts the keyboard away with nothing added.
+    s.press(Key::LeftArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert!(s.store().get_own_sources().row_count() == 0);
+    s.press(Key::Return);
+    assert_eq!(s.store().get_osk_target(), 5, "OK brings up the keyboard for it");
+    assert!(s.has("What you have typed"));
+    s.press(Key::Escape);
+    assert_eq!(s.store().get_osk_target(), 0);
+    assert!(s.store().get_own_sources().row_count() == 0);
+    // Up from there is the last of the torrent rows: the Internet Archive.
+    s.press(Key::UpArrow);
+    let unstated = s.store().get_archive_unstated();
+    let archive = s.store().get_archive_search();
+    s.press(Key::Return);
+    assert!(s.store().get_archive_unstated() != unstated || s.store().get_archive_search() != archive);
 }

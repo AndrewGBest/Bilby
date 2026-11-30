@@ -48,6 +48,10 @@ msgctxt "SettingsBody"
 msgid "A plugin's file or address"
 msgstr "प्लगइन की फ़ाइल या पता"
 
+msgctxt "TvShell"
+msgid "A plugin's file or address"
+msgstr "प्लगइन की फ़ाइल या पता"
+
 msgctxt "SafetyRows"
 msgid "A protection"
 msgstr "एक सुरक्षा"
@@ -84,7 +88,15 @@ msgctxt "SettingsBody"
 msgid "API key (saved)"
 msgstr "API कुंजी (सहेजी हुई)"
 
+msgctxt "TvShell"
+msgid "API key (saved)"
+msgstr "API कुंजी (सहेजी हुई)"
+
 msgctxt "SettingsBody"
+msgid "API key of Prowlarr or Jackett"
+msgstr "Prowlarr या Jackett की API कुंजी"
+
+msgctxt "TvShell"
 msgid "API key of Prowlarr or Jackett"
 msgstr "Prowlarr या Jackett की API कुंजी"
 
@@ -132,6 +144,10 @@ msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "गतिविधि"
 
+msgctxt "TvShell"
+msgid "Activity"
+msgstr "गतिविधि"
+
 msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "गतिविधि: {}"
@@ -152,7 +168,15 @@ msgctxt "SettingsBody"
 msgid "Add this plugin"
 msgstr "यह प्लगइन जोड़ें"
 
+msgctxt "TvShell"
+msgid "Add this plugin"
+msgstr "यह प्लगइन जोड़ें"
+
 msgctxt "SettingsBody"
+msgid "Add this source"
+msgstr "यह स्रोत जोड़ें"
+
+msgctxt "TvShell"
 msgid "Add this source"
 msgstr "यह स्रोत जोड़ें"
 
@@ -172,11 +196,23 @@ msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Prowlarr या Jackett का पता"
 
+msgctxt "TvShell"
+msgid "Address of Prowlarr or Jackett"
+msgstr "Prowlarr या Jackett का पता"
+
 msgctxt "SettingsBody"
 msgid "Address of a list of apps"
 msgstr "ऐप की सूची का पता"
 
+msgctxt "TvShell"
+msgid "Address of a list of apps"
+msgstr "ऐप की सूची का पता"
+
 msgctxt "SettingsBody"
+msgid "Address of qBittorrent's web interface"
+msgstr "qBittorrent के वेब इंटरफ़ेस का पता"
+
+msgctxt "TvShell"
 msgid "Address of qBittorrent's web interface"
 msgstr "qBittorrent के वेब इंटरफ़ेस का पता"
 
@@ -244,6 +280,10 @@ msgctxt "DetailsBody"
 msgid "And {} more in the folder."
 msgstr "और {} फ़ोल्डर में हैं।"
 
+msgctxt "TvShell"
+msgid "And {} more in the folder."
+msgstr "और {} फ़ोल्डर में हैं।"
+
 msgctxt "SettingsBody"
 msgid "App menu"
 msgstr "ऐप मेन्यू"
@@ -257,6 +297,10 @@ msgid "AppImage"
 msgstr "AppImage"
 
 msgctxt "SettingsBody"
+msgid "Appearance"
+msgstr "दिखावट"
+
+msgctxt "TvShell"
 msgid "Appearance"
 msgstr "दिखावट"
 
@@ -297,6 +341,10 @@ msgid "Ask for the PIN to install or remove apps (set a PIN first)"
 msgstr "ऐप इंस्टॉल करने या हटाने के लिए PIN माँगें (पहले PIN सेट करें)"
 
 msgctxt "SettingsBody"
+msgid "Ask where to save each download"
+msgstr "हर डाउनलोड के लिए पूछें कि कहाँ सेव करना है"
+
+msgctxt "TvShell"
 msgid "Ask where to save each download"
 msgstr "हर डाउनलोड के लिए पूछें कि कहाँ सेव करना है"
 
@@ -360,6 +408,10 @@ msgctxt "DetailsBody"
 msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
 msgstr "Bilby ने इनमें से कुछ नहीं खोला है। कुछ भी खोलने से पहले जाँच लें कि यह वही है जो आपने सोचा था।"
 
+msgctxt "TvShell"
+msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
+msgstr "Bilby ने इनमें से कुछ नहीं खोला है। कुछ भी खोलने से पहले जाँच लें कि यह वही है जो आपने सोचा था।"
+
 msgctxt "SettingsBody"
 msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
 msgstr "Bilby आपके ऐप्स के अपडेट मिलते ही इंस्टॉल कर देता है: खुलने पर, और खुला रहने पर हर कुछ घंटों में। जिन अपडेट को आपका पासवर्ड चाहिए या जो इंस्टॉलर खोलते हैं, वे पहले की तरह लाइब्रेरी में आपका इंतज़ार करते हैं।"
@@ -409,6 +461,10 @@ msgid "Bring in a list"
 msgstr "सूची लाएँ"
 
 msgctxt "SettingsBody"
+msgid "Bring in a list of apps from a file"
+msgstr "फ़ाइल से ऐप्स की सूची लाएँ"
+
+msgctxt "TvShell"
 msgid "Bring in a list of apps from a file"
 msgstr "फ़ाइल से ऐप्स की सूची लाएँ"
 
@@ -517,6 +573,10 @@ msgid "Change the downloads folder"
 msgstr "डाउनलोड फ़ोल्डर बदलें"
 
 msgctxt "TvShell"
+msgid "Change the downloads folder"
+msgstr "डाउनलोड फ़ोल्डर बदलें"
+
+msgctxt "TvShell"
 msgid "Change version"
 msgstr "वर्शन बदलें"
 
@@ -612,6 +672,10 @@ msgctxt "SettingsBody"
 msgid "Clear cached catalog data"
 msgstr "कैटलॉग का कैश डेटा साफ़ करें"
 
+msgctxt "TvShell"
+msgid "Clear cached catalog data"
+msgstr "कैटलॉग का कैश डेटा साफ़ करें"
+
 msgctxt "ActivityBox"
 msgid "Clear finished"
 msgstr "पूरे हो चुके हटाएँ"
@@ -625,10 +689,18 @@ msgid "Clear search history"
 msgstr "खोज इतिहास साफ़ करें"
 
 msgctxt "TvShell"
+msgid "Clear search history"
+msgstr "खोज इतिहास साफ़ करें"
+
+msgctxt "TvShell"
 msgid "Clear the PIN"
 msgstr "PIN हटाएँ"
 
 msgctxt "ActivityBox"
+msgid "Clear what has finished"
+msgstr "जो पूरा हो चुका है उसे हटाएँ"
+
+msgctxt "TvShell"
 msgid "Clear what has finished"
 msgstr "जो पूरा हो चुका है उसे हटाएँ"
 
@@ -696,11 +768,23 @@ msgctxt "SettingsBody"
 msgid "Connect to Prowlarr or Jackett"
 msgstr "Prowlarr या Jackett से कनेक्ट करें"
 
+msgctxt "TvShell"
+msgid "Connect to Prowlarr or Jackett"
+msgstr "Prowlarr या Jackett से कनेक्ट करें"
+
 msgctxt "SettingsBody"
 msgid "Connect to qBittorrent"
 msgstr "qBittorrent से कनेक्ट करें"
 
+msgctxt "TvShell"
+msgid "Connect to qBittorrent"
+msgstr "qBittorrent से कनेक्ट करें"
+
 msgctxt "DetailsBody"
+msgid "Connect your Steam account"
+msgstr "अपना Steam खाता जोड़ें"
+
+msgctxt "TvShell"
 msgid "Connect your Steam account"
 msgstr "अपना Steam खाता जोड़ें"
 
@@ -749,6 +833,10 @@ msgid "Country for prices"
 msgstr "कीमतों के लिए देश"
 
 msgctxt "SettingsBody"
+msgid "Dark"
+msgstr "गहरा"
+
+msgctxt "TvShell"
 msgid "Dark"
 msgstr "गहरा"
 
@@ -829,6 +917,10 @@ msgid "Download anyway"
 msgstr "फिर भी डाउनलोड करें"
 
 msgctxt "DetailsBody"
+msgid "Download anyway: {}"
+msgstr "फिर भी डाउनलोड करें: {}"
+
+msgctxt "TvShell"
 msgid "Download anyway: {}"
 msgstr "फिर भी डाउनलोड करें: {}"
 
@@ -928,6 +1020,10 @@ msgctxt "SettingsBody"
 msgid "Find apps already on this computer"
 msgstr "इस कंप्यूटर पर पहले से मौजूद ऐप खोजें"
 
+msgctxt "TvShell"
+msgid "Find apps already on this computer"
+msgstr "इस कंप्यूटर पर पहले से मौजूद ऐप खोजें"
+
 msgctxt "SettingsBody"
 msgid "Flatpak"
 msgstr "Flatpak"
@@ -945,6 +1041,10 @@ msgid "Forget"
 msgstr "हटाएँ"
 
 msgctxt "SettingsBody"
+msgid "Forget this Prowlarr or Jackett"
+msgstr "यह Prowlarr या Jackett हटाएँ"
+
+msgctxt "TvShell"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "यह Prowlarr या Jackett हटाएँ"
 
@@ -1162,6 +1262,10 @@ msgctxt "DetailsBody"
 msgid "Install from what it brought"
 msgstr "जो आया है उसमें से इंस्टॉल करें"
 
+msgctxt "TvShell"
+msgid "Install from what it brought"
+msgstr "जो आया है उसमें से इंस्टॉल करें"
+
 msgctxt "OtherSource"
 msgid "Install from {} instead"
 msgstr "इसके बजाय {} से इंस्टॉल करें"
@@ -1274,6 +1378,10 @@ msgctxt "SettingsBody"
 msgid "Keep sharing after a download"
 msgstr "डाउनलोड के बाद साझा करते रहें"
 
+msgctxt "TvShell"
+msgid "Keep sharing after a download"
+msgstr "डाउनलोड के बाद साझा करते रहें"
+
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "यही लेआउट रखें"
@@ -1315,6 +1423,10 @@ msgid "Language and country"
 msgstr "भाषा और देश"
 
 msgctxt "LibraryBody"
+msgid "Last checked {}"
+msgstr "पिछली जाँच {}"
+
+msgctxt "TvShell"
 msgid "Last checked {}"
 msgstr "पिछली जाँच {}"
 
@@ -1377,6 +1489,10 @@ msgid "Light"
 msgstr "हल्का"
 
 msgctxt "TvShell"
+msgid "Light"
+msgstr "हल्का"
+
+msgctxt "TvShell"
 msgid "Loading the video…"
 msgstr "वीडियो लोड हो रहा है…"
 
@@ -1385,6 +1501,10 @@ msgid "Loading the video…"
 msgstr "वीडियो लोड हो रहा है…"
 
 msgctxt "SettingsBody"
+msgid "Looking…"
+msgstr "खोज रहा है…"
+
+msgctxt "TvShell"
 msgid "Looking…"
 msgstr "खोज रहा है…"
 
@@ -1412,7 +1532,15 @@ msgctxt "SettingsBody"
 msgid "Match system"
 msgstr "सिस्टम जैसा"
 
+msgctxt "TvShell"
+msgid "Match system"
+msgstr "सिस्टम जैसा"
+
 msgctxt "SettingsBody"
+msgid "Measure again"
+msgstr "फिर से मापें"
+
+msgctxt "TvShell"
 msgid "Measure again"
 msgstr "फिर से मापें"
 
@@ -1421,6 +1549,10 @@ msgid "Measure what Bilby's files take up"
 msgstr "मापें कि Bilby की फ़ाइलें कितनी जगह लेती हैं"
 
 msgctxt "SettingsBody"
+msgid "Measuring…"
+msgstr "मापा जा रहा है…"
+
+msgctxt "TvShell"
 msgid "Measuring…"
 msgstr "मापा जा रहा है…"
 
@@ -1457,6 +1589,10 @@ msgid "Name to show next to your review"
 msgstr "आपकी समीक्षा के साथ दिखने वाला नाम"
 
 msgctxt "SettingsBody"
+msgid "Name to sign in to qBittorrent with"
+msgstr "qBittorrent में साइन इन करने का नाम"
+
+msgctxt "TvShell"
 msgid "Name to sign in to qBittorrent with"
 msgstr "qBittorrent में साइन इन करने का नाम"
 
@@ -1497,6 +1633,10 @@ msgid "Not for this device"
 msgstr "इस डिवाइस के लिए नहीं"
 
 msgctxt "AppTile"
+msgid "Not for this device"
+msgstr "इस डिवाइस के लिए नहीं"
+
+msgctxt "TvShell"
 msgid "Not for this device"
 msgstr "इस डिवाइस के लिए नहीं"
 
@@ -1544,6 +1684,10 @@ msgctxt "TvSetting"
 msgid "Off"
 msgstr "बंद"
 
+msgctxt "TvShell"
+msgid "Off"
+msgstr "बंद"
+
 msgctxt "SettingsBody"
 msgid "Off, a search finds only what can be installed here. On, it also finds apps made for other devices and systems: marked “Not for this device”, listed last, and not installable here. The home page keeps to what runs here."
 msgstr "बंद होने पर खोज में सिर्फ़ वही मिलता है जो यहाँ इंस्टॉल हो सकता है। चालू होने पर दूसरे डिवाइस और सिस्टम के लिए बने ऐप भी मिलते हैं: उन पर “इस डिवाइस के लिए नहीं” लिखा होता है, वे सूची में सबसे आख़िर में आते हैं और यहाँ इंस्टॉल नहीं हो सकते। होम पेज पर वही रहता है जो यहाँ चलता है।"
@@ -1577,6 +1721,10 @@ msgid "On"
 msgstr "चालू"
 
 msgctxt "TvSetting"
+msgid "On"
+msgstr "चालू"
+
+msgctxt "TvShell"
 msgid "On"
 msgstr "चालू"
 
@@ -1620,11 +1768,19 @@ msgctxt "SettingsBody"
 msgid "Open downloads folder"
 msgstr "डाउनलोड फ़ोल्डर खोलें"
 
+msgctxt "TvShell"
+msgid "Open downloads folder"
+msgstr "डाउनलोड फ़ोल्डर खोलें"
+
 msgctxt "SettingsBody"
 msgid "Open folder"
 msgstr "फ़ोल्डर खोलें"
 
 msgctxt "SettingsBody"
+msgid "Open its folder"
+msgstr "इसका फ़ोल्डर खोलें"
+
+msgctxt "TvShell"
 msgid "Open its folder"
 msgstr "इसका फ़ोल्डर खोलें"
 
@@ -1652,7 +1808,15 @@ msgctxt "SystemBody"
 msgid "Open the file with everything the updater said"
 msgstr "वह फ़ाइल खोलें जिसमें अपडेटर की पूरी बात है"
 
+msgctxt "TvShell"
+msgid "Open the file with everything the updater said"
+msgstr "वह फ़ाइल खोलें जिसमें अपडेटर की पूरी बात है"
+
 msgctxt "SystemBody"
+msgid "Open the folder of update logs"
+msgstr "अपडेट लॉग का फ़ोल्डर खोलें"
+
+msgctxt "TvShell"
 msgid "Open the folder of update logs"
 msgstr "अपडेट लॉग का फ़ोल्डर खोलें"
 
@@ -1724,7 +1888,15 @@ msgctxt "SettingsBody"
 msgid "Password (saved)"
 msgstr "पासवर्ड (सहेजा हुआ)"
 
+msgctxt "TvShell"
+msgid "Password (saved)"
+msgstr "पासवर्ड (सहेजा हुआ)"
+
 msgctxt "SettingsBody"
+msgid "Password to sign in to qBittorrent with"
+msgstr "qBittorrent में साइन इन करने का पासवर्ड"
+
+msgctxt "TvShell"
 msgid "Password to sign in to qBittorrent with"
 msgstr "qBittorrent में साइन इन करने का पासवर्ड"
 
@@ -1789,6 +1961,10 @@ msgid "Play video: {}"
 msgstr "वीडियो चलाएँ: {}"
 
 msgctxt "SettingsBody"
+msgid "Plugins need Python, which is not installed on this device."
+msgstr "प्लगइन को Python चाहिए, जो इस डिवाइस पर इंस्टॉल नहीं है।"
+
+msgctxt "TvShell"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "प्लगइन को Python चाहिए, जो इस डिवाइस पर इंस्टॉल नहीं है।"
 
@@ -1932,6 +2108,10 @@ msgctxt "SettingsBody"
 msgid "Really remove them?"
 msgstr "क्या सच में हटाएँ?"
 
+msgctxt "TvShell"
+msgid "Really remove them?"
+msgstr "क्या सच में हटाएँ?"
+
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "सच में हटाएँ?"
@@ -1957,6 +2137,10 @@ msgid "Recommendations"
 msgstr "सुझाव"
 
 msgctxt "SettingsBody"
+msgid "Reduce motion"
+msgstr "मोशन कम करें"
+
+msgctxt "TvShell"
 msgid "Reduce motion"
 msgstr "मोशन कम करें"
 
@@ -2016,11 +2200,23 @@ msgctxt "SettingsBody"
 msgid "Remove the plugin {}"
 msgstr "प्लगइन {} हटाएँ"
 
+msgctxt "TvShell"
+msgid "Remove the plugin {}"
+msgstr "प्लगइन {} हटाएँ"
+
 msgctxt "SettingsBody"
 msgid "Remove the source {}"
 msgstr "स्रोत {} हटाएँ"
 
+msgctxt "TvShell"
+msgid "Remove the source {}"
+msgstr "स्रोत {} हटाएँ"
+
 msgctxt "SettingsBody"
+msgid "Remove those installers"
+msgstr "वे इंस्टॉलर हटाएँ"
+
+msgctxt "TvShell"
 msgid "Remove those installers"
 msgstr "वे इंस्टॉलर हटाएँ"
 
@@ -2088,7 +2284,15 @@ msgctxt "DetailsBody"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "समीक्षाएँ Steam पर उन लोगों ने लिखी हैं जिनके पास यह गेम है।"
 
+msgctxt "TvShell"
+msgid "Reviews are written by people who own the game, on Steam."
+msgstr "समीक्षाएँ Steam पर उन लोगों ने लिखी हैं जिनके पास यह गेम है।"
+
 msgctxt "SettingsBody"
+msgid "Same as the others"
+msgstr "बाक़ियों जैसा"
+
+msgctxt "TvShell"
 msgid "Same as the others"
 msgstr "बाक़ियों जैसा"
 
@@ -2101,6 +2305,10 @@ msgid "Save my list"
 msgstr "मेरी सूची सहेजें"
 
 msgctxt "SettingsBody"
+msgid "Save my list of apps to a file"
+msgstr "मेरी ऐप्स की सूची फ़ाइल में सहेजें"
+
+msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "मेरी ऐप्स की सूची फ़ाइल में सहेजें"
 
@@ -2180,6 +2388,10 @@ msgctxt "SettingsBody"
 msgid "Search the Internet Archive"
 msgstr "Internet Archive में खोजें"
 
+msgctxt "TvShell"
+msgid "Search the Internet Archive"
+msgstr "Internet Archive में खोजें"
+
 msgctxt "MobileShell"
 msgid "Search, or paste a project link"
 msgstr "खोजें, या प्रोजेक्ट का लिंक पेस्ट करें"
@@ -2233,6 +2445,10 @@ msgid "See the game"
 msgstr "गेम देखें"
 
 msgctxt "SettingsBody"
+msgid "See what takes room"
+msgstr "देखें क्या जगह लेता है"
+
+msgctxt "TvShell"
 msgid "See what takes room"
 msgstr "देखें क्या जगह लेता है"
 
@@ -2320,6 +2536,10 @@ msgctxt "SettingsBody"
 msgid "Show Bilby in the app menu"
 msgstr "Bilby को ऐप मेन्यू में दिखाएँ"
 
+msgctxt "TvShell"
+msgid "Show Bilby in the app menu"
+msgstr "Bilby को ऐप मेन्यू में दिखाएँ"
+
 msgctxt "SettingsBody"
 msgid "Show adult content uncovered"
 msgstr "वयस्क सामग्री बिना ढके दिखाएँ"
@@ -2400,11 +2620,19 @@ msgctxt "SettingsBody"
 msgid "Show performance figures"
 msgstr "प्रदर्शन के आँकड़े दिखाएँ"
 
+msgctxt "TvShell"
+msgid "Show performance figures"
+msgstr "प्रदर्शन के आँकड़े दिखाएँ"
+
 msgctxt "SettingsBody"
 msgid "Show ratings and reviews"
 msgstr "रेटिंग और समीक्षाएँ दिखाएँ"
 
 msgctxt "DetailsBody"
+msgid "Show the downloaded files in their folder"
+msgstr "डाउनलोड की गई फ़ाइलें उनके फ़ोल्डर में दिखाएँ"
+
+msgctxt "TvShell"
 msgid "Show the downloaded files in their folder"
 msgstr "डाउनलोड की गई फ़ाइलें उनके फ़ोल्डर में दिखाएँ"
 
@@ -2424,6 +2652,10 @@ msgctxt "SettingsBody"
 msgid "Show what has no rights stated"
 msgstr "बिना बताए अधिकार वाली चीज़ें दिखाएँ"
 
+msgctxt "TvShell"
+msgid "Show what has no rights stated"
+msgstr "बिना बताए अधिकार वाली चीज़ें दिखाएँ"
+
 msgctxt "SystemBody"
 msgid "Show what the updater said"
 msgstr "अपडेटर का संदेश दिखाएँ"
@@ -2435,6 +2667,10 @@ msgstr[0] "अन्य डिवाइस की {n} फ़ाइल दिख�
 msgstr[1] "अन्य डिवाइस की {n} फ़ाइलें दिखाएँ"
 
 msgctxt "ActivityBox"
+msgid "Show {} in its folder"
+msgstr "{} को उसके फ़ोल्डर में दिखाएँ"
+
+msgctxt "TvShell"
 msgid "Show {} in its folder"
 msgstr "{} को उसके फ़ोल्डर में दिखाएँ"
 
@@ -2463,6 +2699,10 @@ msgid "Sign in on Steam's page in the window that opened. Close it to stop."
 msgstr "जो विंडो खुली है उसमें Steam के पेज पर साइन इन करें। रोकने के लिए उसे बंद करें।"
 
 msgctxt "SettingsBody"
+msgid "Sign in to GOG"
+msgstr "GOG में साइन इन करें"
+
+msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "GOG में साइन इन करें"
 
@@ -2546,6 +2786,10 @@ msgctxt "SettingsBody"
 msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
 msgstr "साइन इन हो गया। Bilby आपकी GOG लाइब्रेरी के {} जानता है और उन पर “आपके पास है” लगाता है।"
 
+msgctxt "TvShell"
+msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
+msgstr "साइन इन हो गया। Bilby आपकी GOG लाइब्रेरी के {} जानता है और उन पर “आपके पास है” लगाता है।"
+
 msgctxt "SettingsBody"
 msgid "Signed in. Bilby knows {} in your Steam library and marks them Owned."
 msgstr "साइन इन हो गया। Bilby आपकी Steam लाइब्रेरी के {} जानता है और उन पर “आपके पास है” लगाता है।"
@@ -2571,6 +2815,10 @@ msgid "Skip"
 msgstr "छोड़ें"
 
 msgctxt "LibraryItem"
+msgid "Skip this update of {}"
+msgstr "{} का यह अपडेट छोड़ें"
+
+msgctxt "TvShell"
 msgid "Skip this update of {}"
 msgstr "{} का यह अपडेट छोड़ें"
 
@@ -2646,7 +2894,15 @@ msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "{} का डाउनलोड रोकें"
 
+msgctxt "TvShell"
+msgid "Stop downloading {}"
+msgstr "{} का डाउनलोड रोकें"
+
 msgctxt "SettingsBody"
+msgid "Stop waiting"
+msgstr "इंतज़ार बंद करें"
+
+msgctxt "TvShell"
 msgid "Stop waiting"
 msgstr "इंतज़ार बंद करें"
 
@@ -2734,6 +2990,10 @@ msgctxt "ActivityBox"
 msgid "Take {} off the list"
 msgstr "{} को सूची से हटाएँ"
 
+msgctxt "TvShell"
+msgid "Take {} off the list"
+msgstr "{} को सूची से हटाएँ"
+
 msgctxt "DetailsBody"
 msgid "Technical details"
 msgstr "तकनीकी विवरण"
@@ -2773,6 +3033,14 @@ msgstr "स्टोर सिर्फ़ वही ऐप दिखाता �
 msgctxt "SettingsBody"
 msgid "The torrent app on this device"
 msgstr "इस डिवाइस का टॉरेंट ऐप"
+
+msgctxt "TvShell"
+msgid "The torrent app on this device"
+msgstr "इस डिवाइस का टॉरेंट ऐप"
+
+msgctxt "TvShell"
+msgid "Theme"
+msgstr "थीम"
 
 msgctxt "SettingsBody"
 msgid "These apply to every Windows app, unless an app below says otherwise."
@@ -2834,7 +3102,15 @@ msgctxt "SettingsBody"
 msgid "Torrent client"
 msgstr "टॉरेंट क्लाइंट"
 
+msgctxt "TvShell"
+msgid "Torrent client"
+msgstr "टॉरेंट क्लाइंट"
+
 msgctxt "SettingsBody"
+msgid "Torrents"
+msgstr "टॉरेंट"
+
+msgctxt "TvShell"
 msgid "Torrents"
 msgstr "टॉरेंट"
 
@@ -3010,6 +3286,10 @@ msgctxt "SettingsBody"
 msgid "Use GameMode"
 msgstr "GameMode इस्तेमाल करें"
 
+msgctxt "TvShell"
+msgid "Use GameMode"
+msgstr "GameMode इस्तेमाल करें"
+
 msgctxt "TvQuestion"
 msgid "Use the TV layout"
 msgstr "TV लेआउट इस्तेमाल करें"
@@ -3019,6 +3299,10 @@ msgid "Use the desktop layout, for a mouse and keyboard"
 msgstr "माउस और कीबोर्ड के लिए डेस्कटॉप लेआउट इस्तेमाल करें"
 
 msgctxt "SettingsBody"
+msgid "Use the usual folder"
+msgstr "सामान्य फ़ोल्डर इस्तेमाल करें"
+
+msgctxt "TvShell"
 msgid "Use the usual folder"
 msgstr "सामान्य फ़ोल्डर इस्तेमाल करें"
 
@@ -3155,6 +3439,10 @@ msgid "What it brought"
 msgstr "इसमें क्या आया"
 
 msgctxt "TvShell"
+msgid "What it brought"
+msgstr "इसमें क्या आया"
+
+msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "लोगों ने क्या लिखा"
 
@@ -3210,7 +3498,15 @@ msgctxt "SettingsBody"
 msgid "Windows apps you install show up here, each with its own choices."
 msgstr "आपके इंस्टॉल किए Windows ऐप यहाँ दिखते हैं, हर एक अपने विकल्पों के साथ।"
 
+msgctxt "TvShell"
+msgid "Windows apps you install show up here, each with its own choices."
+msgstr "आपके इंस्टॉल किए Windows ऐप यहाँ दिखते हैं, हर एक अपने विकल्पों के साथ।"
+
 msgctxt "SettingsBody"
+msgid "Windows settings"
+msgstr "Windows सेटिंग"
+
+msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Windows सेटिंग"
 
@@ -3271,6 +3567,10 @@ msgid "Your own sources"
 msgstr "आपके अपने स्रोत"
 
 msgctxt "TvShell"
+msgid "Your own sources"
+msgstr "आपके अपने स्रोत"
+
+msgctxt "TvShell"
 msgid "Your password is needed"
 msgstr "आपका पासवर्ड चाहिए"
 
@@ -3291,6 +3591,10 @@ msgid "Your review of {}"
 msgstr "{} पर आपकी समीक्षा"
 
 msgctxt "DetailsBody"
+msgid "Yours? Ask the Internet Archive to remove it"
+msgstr "आपका है? Internet Archive से हटाने को कहें"
+
+msgctxt "TvShell"
 msgid "Yours? Ask the Internet Archive to remove it"
 msgstr "आपका है? Internet Archive से हटाने को कहें"
 
