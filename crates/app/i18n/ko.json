@@ -1808,5 +1808,15 @@
  "That store cannot be posted to from here.": "그 스토어에는 여기서 게시할 수 없습니다.",
  "The review could not be sent to {}. Nothing was posted there.": "리뷰를 {}에 보내지 못했습니다. 그곳에는 아무것도 게시되지 않았습니다.",
  "{} did not take the review. It said:": "{}에서 리뷰를 받지 않았습니다. 답변:",
- "{} did not take the review. It takes them from people who own the game.": "{}에서 리뷰를 받지 않았습니다. 게임을 소유한 사람의 리뷰만 받습니다."
+ "{} did not take the review. It takes them from people who own the game.": "{}에서 리뷰를 받지 않았습니다. 게임을 소유한 사람의 리뷰만 받습니다.",
+ "A launcher for your Epic games, made for Linux": "Linux용으로 만든 Epic 게임 런처",
+ "Epic Games Launcher": "Epic Games Launcher",
+ "Epic Games Launcher (preview package)": "Epic Games Launcher (미리보기 패키지)",
+ "Epic's launcher as a volunteer packages it for Arch": "자원봉사자가 Arch용으로 패키징한 Epic 런처",
+ "Epic's own launcher": "Epic의 자체 런처",
+ "Epic's own launcher, a Windows program": "Epic의 자체 런처, Windows 프로그램",
+ "Heroic Games Launcher": "Heroic Games Launcher",
+ "Plays your Epic, GOG and Amazon games": "Epic, GOG, Amazon 게임을 실행합니다",
+ "Plays your Epic, GOG and Amazon games, and is made for Linux too": "Epic, GOG, Amazon 게임을 실행하며 Linux용으로도 만들어졌습니다",
+ "Rare": "Rare"
 }

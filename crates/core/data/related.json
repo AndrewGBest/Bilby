@@ -127,6 +127,20 @@
         { "id": "flathub:org.kiwix.desktop", "label": "Kiwix", "note": "Read Wikipedia without a connection" },
         { "id": "winget:Kiwix.KiwixJS", "label": "Kiwix", "note": "Read Wikipedia without a connection" }
       ]
+    },
+    {
+      "name": "Epic Games",
+      "members": [
+        { "id": "winget:EpicGames.EpicGamesLauncher", "label": "Epic Games Launcher", "note": "Epic's own launcher, a Windows program", "official": true },
+        { "id": "brew:epic-games", "label": "Epic Games Launcher", "note": "Epic's own launcher", "official": true },
+        { "id": "flathub:com.heroicgameslauncher.hgl", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too" },
+        { "id": "aur:heroic-games-launcher-bin", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too" },
+        { "id": "winget:HeroicGamesLauncher.HeroicGamesLauncher", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games", "os": ["windows"] },
+        { "id": "brew:heroic", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games" },
+        { "id": "flathub:io.github.dummerle.rare", "label": "Rare", "note": "A launcher for your Epic games, made for Linux" },
+        { "id": "aur:rare", "label": "Rare", "note": "A launcher for your Epic games, made for Linux" },
+        { "id": "aur:epic-games-launcher-bin", "label": "Epic Games Launcher (preview package)", "note": "Epic's launcher as a volunteer packages it for Arch" }
+      ]
     }
   ]
 }

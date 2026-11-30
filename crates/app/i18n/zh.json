@@ -1808,5 +1808,15 @@
  "That store cannot be posted to from here.": "无法从这里发布到该商店。",
  "The review could not be sent to {}. Nothing was posted there.": "无法将评价发送到 {}。那里没有发布任何内容。",
  "{} did not take the review. It said:": "{} 没有接受这条评价。它的回复：",
- "{} did not take the review. It takes them from people who own the game.": "{} 没有接受这条评价。它只接受拥有该游戏的人的评价。"
+ "{} did not take the review. It takes them from people who own the game.": "{} 没有接受这条评价。它只接受拥有该游戏的人的评价。",
+ "A launcher for your Epic games, made for Linux": "用于您的 Epic 游戏的启动器，为 Linux 打造",
+ "Epic Games Launcher": "Epic Games Launcher",
+ "Epic Games Launcher (preview package)": "Epic Games Launcher（预览软件包）",
+ "Epic's launcher as a volunteer packages it for Arch": "由志愿者为 Arch 打包的 Epic 启动器",
+ "Epic's own launcher": "Epic 自己的启动器",
+ "Epic's own launcher, a Windows program": "Epic 自己的启动器，是一个 Windows 程序",
+ "Heroic Games Launcher": "Heroic Games Launcher",
+ "Plays your Epic, GOG and Amazon games": "运行您的 Epic、GOG 和 Amazon 游戏",
+ "Plays your Epic, GOG and Amazon games, and is made for Linux too": "运行您的 Epic、GOG 和 Amazon 游戏，也为 Linux 打造",
+ "Rare": "Rare"
 }

@@ -6,6 +6,14 @@ any release may change how something works.
 
 ## Unreleased
 
+- On Linux, a service whose own app is a Windows program is offered first as an
+  app made for Linux, where there is one. "Epic Games" on the home page and in a
+  search leads to Heroic Games Launcher; Epic's own launcher (run through Proton),
+  Rare and the AUR's packages are listed on its page as the other ways.
+- Two listings that Bilby's own lists know to be one app are shown as one result
+  with two sources, whatever they are called: Heroic's AUR package and its Flathub
+  app, for one.
+
 - **A review of a Steam or GOG game is posted there for you.** Write it, press
   "Post on Steam" (or GOG), and it goes on the store itself, in public, under your
   own account. The store's own page sends it inside Bilby's sign-in window, which

@@ -112,6 +112,11 @@ impl Family {
             // Plex's desktop app, not plex.tv in a browser window.
             here.sort_by_key(|m| m.rank_off_tv());
         }
+        // Whatever its rank, what is made for this system comes before a program
+        // for another system that is only run here through a translation: Epic's
+        // own launcher is a Windows program, and on Linux the launchers made for
+        // Linux are offered first, with Epic's among the other ways.
+        here.sort_by_key(|m| m.foreign_on(platform));
         here
     }
 
@@ -122,6 +127,12 @@ impl Family {
 }
 
 impl Member {
+    /// Is this a program for another system, run on this one through a translation
+    /// layer? A Windows program from winget's catalog, on Linux.
+    pub fn foreign_on(&self, platform: &Platform) -> bool {
+        platform.os == Os::Linux && self.id.starts_with("winget:")
+    }
+
     pub(crate) fn is_website(&self) -> bool {
         self.id.starts_with("web:")
     }
@@ -248,6 +259,38 @@ mod tests {
             .map(|m| m.label.as_str())
             .collect();
         assert_eq!(others, ["Plex HTPC", "Plex for desktop", "Plexamp"], "its TV app first, on a TV");
+    }
+
+    #[test]
+    fn what_is_made_for_this_system_comes_before_a_windows_program_run_through_a_translation() {
+        let epic = family_named(families(), "epic games").expect("the Epic Games family");
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        // A Linux computer that can run Windows programs has winget's catalog too.
+        let sources = [SourceKind::Winget, SourceKind::Flathub, SourceKind::Aur];
+        let here: Vec<&str> = epic.here(&sources, &linux).iter().map(|m| m.id.as_str()).collect();
+        assert_eq!(here[0], "flathub:com.heroicgameslauncher.hgl", "{here:?}");
+        assert_eq!(here.last(), Some(&"winget:EpicGames.EpicGamesLauncher"), "Epic's own is there, last");
+        assert!(here.contains(&"aur:epic-games-launcher-bin") && here.contains(&"aur:rare"));
+        // On Windows it is simply the service's own app, first.
+        let windows = Platform::preset("windows-x64").unwrap();
+        let first = epic.first_here(&[SourceKind::Winget], &windows).unwrap();
+        assert_eq!(first.id, "winget:EpicGames.EpicGamesLauncher");
+        // And the home page's "Epic Games" is, on Linux, the launcher made for Linux,
+        // under its own name; on Windows it is Epic's.
+        let listed = crate::essentials::all().iter().find(|app| app.name == "Epic Games").unwrap();
+        let on_linux = listed.here(&sources, &linux).unwrap();
+        assert_eq!(
+            (on_linux.id.to_string().as_str(), on_linux.name.as_str()),
+            ("flathub:com.heroicgameslauncher.hgl", "Heroic Games Launcher")
+        );
+        let on_windows = listed.here(&[SourceKind::Winget], &windows).unwrap();
+        assert_eq!(
+            (on_windows.id.to_string().as_str(), on_windows.name.as_str()),
+            ("winget:EpicGames.EpicGamesLauncher", "Epic Games")
+        );
+        // Without anything made for Linux to offer, the Windows program is what there is.
+        let only = listed.here(&[SourceKind::Winget], &linux).unwrap();
+        assert_eq!(only.id.to_string(), "winget:EpicGames.EpicGamesLauncher");
     }
 
     #[test]

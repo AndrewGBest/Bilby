@@ -1822,5 +1822,15 @@
  "That store cannot be posted to from here.": "Impossible de publier sur cette boutique depuis ici.",
  "The review could not be sent to {}. Nothing was posted there.": "L’avis n’a pas pu être envoyé à {}. Rien n’y a été publié.",
  "{} did not take the review. It said:": "{} n’a pas accepté l’avis. Réponse :",
- "{} did not take the review. It takes them from people who own the game.": "{} n’a pas accepté l’avis. Il les accepte des personnes qui possèdent le jeu."
+ "{} did not take the review. It takes them from people who own the game.": "{} n’a pas accepté l’avis. Il les accepte des personnes qui possèdent le jeu.",
+ "A launcher for your Epic games, made for Linux": "Un lanceur pour vos jeux Epic, conçu pour Linux",
+ "Epic Games Launcher": "Epic Games Launcher",
+ "Epic Games Launcher (preview package)": "Epic Games Launcher (paquet préliminaire)",
+ "Epic's launcher as a volunteer packages it for Arch": "Le lanceur d’Epic tel qu’un bénévole l’empaquette pour Arch",
+ "Epic's own launcher": "Le lanceur d’Epic lui-même",
+ "Epic's own launcher, a Windows program": "Le lanceur d’Epic lui-même, un programme Windows",
+ "Heroic Games Launcher": "Heroic Games Launcher",
+ "Plays your Epic, GOG and Amazon games": "Lance vos jeux Epic, GOG et Amazon",
+ "Plays your Epic, GOG and Amazon games, and is made for Linux too": "Lance vos jeux Epic, GOG et Amazon, et il est aussi conçu pour Linux",
+ "Rare": "Rare"
 }

@@ -74,11 +74,38 @@ fn owner(app: &AppSummary) -> String {
     squash(app.id.key.rsplit_once('/').map(|(owner, _)| owner).unwrap_or(""))
 }
 
+/// The store's own lists say these two are one app at two sources: both are ids of
+/// one well-known app (`essentials`), of one app of a kind (`alike`), or carry the
+/// same name among the ways to use one service (`related`). A person's judgement,
+/// which no likeness of names is needed for: "heroic-games-launcher-bin" on the
+/// AUR and "Heroic" on Flathub.
+pub fn known_same(a: &crate::model::AppId, b: &crate::model::AppId) -> bool {
+    let (a, b) = (a.to_string(), b.to_string());
+    let both = |ids: &mut dyn Iterator<Item = &String>| {
+        let mut found = (false, false);
+        for id in ids {
+            found.0 |= id.eq_ignore_ascii_case(&a);
+            found.1 |= id.eq_ignore_ascii_case(&b);
+        }
+        found.0 && found.1
+    };
+    crate::essentials::all().iter().any(|app| both(&mut app.ids.iter()))
+        || crate::alike::groups().iter().flat_map(|group| &group.members).any(|member| both(&mut member.ids.iter()))
+        || crate::related::families().iter().any(|family| {
+            let label_of = |id: &str| family.members.iter().find(|m| m.id.eq_ignore_ascii_case(id)).map(|m| &m.label);
+            matches!((label_of(&a), label_of(&b)), (Some(one), Some(other)) if one == other)
+        })
+}
+
 /// Could these two entries be one app from two sources?
 pub fn same_app(a: &AppSummary, b: &AppSummary) -> bool {
     // A source lists each app once; two entries from it are two apps.
     if a.id.source == b.id.source {
         return false;
+    }
+    // What the store's own lists say comes before any guessing from names.
+    if known_same(&a.id, &b.id) {
+        return true;
     }
     // A website is not a program: Plex's site and Plex's desktop app are two things to
     // choose between, not one app from two places.
@@ -205,6 +232,18 @@ mod tests {
         let ranked = group(vec![appimage, flatpak]);
         assert_eq!(ranked[0].lead.id.to_string(), "github:jellyfin/jellyfin-desktop");
         assert_eq!(ranked[0].why, Why::Ranked);
+    }
+
+    #[test]
+    fn what_the_stores_own_lists_call_one_app_is_one_result_whatever_its_names() {
+        let aur = app("aur:heroic-games-launcher-bin", "heroic-games-launcher-bin");
+        let flathub = app("flathub:com.heroicgameslauncher.hgl", "Heroic");
+        assert!(same_app(&aur, &flathub), "the list of ways to use Epic Games names both as Heroic");
+        let groups = group(vec![flathub, aur, app("aur:rare", "rare")]);
+        assert_eq!(groups.len(), 2);
+        assert_eq!(groups[0].others.len(), 1);
+        // Two apps of one service that are not the same app stay two.
+        assert!(!same_app(&app("aur:rare", "rare"), &app("flathub:com.heroicgameslauncher.hgl", "Heroic")));
     }
 
     #[test]

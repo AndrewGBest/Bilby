@@ -1808,5 +1808,15 @@
  "That store cannot be posted to from here.": "そのストアにはここから投稿できません。",
  "The review could not be sent to {}. Nothing was posted there.": "レビューを {} に送信できませんでした。そちらには何も投稿されていません。",
  "{} did not take the review. It said:": "{} はレビューを受け付けませんでした。理由：",
- "{} did not take the review. It takes them from people who own the game.": "{} はレビューを受け付けませんでした。ゲームを所有している人のレビューのみ受け付けます。"
+ "{} did not take the review. It takes them from people who own the game.": "{} はレビューを受け付けませんでした。ゲームを所有している人のレビューのみ受け付けます。",
+ "A launcher for your Epic games, made for Linux": "Epic のゲーム用ランチャー。Linux 向けに作られています",
+ "Epic Games Launcher": "Epic Games Launcher",
+ "Epic Games Launcher (preview package)": "Epic Games Launcher（プレビュー版パッケージ）",
+ "Epic's launcher as a volunteer packages it for Arch": "有志が Arch 向けにパッケージ化した Epic のランチャー",
+ "Epic's own launcher": "Epic 公式のランチャー",
+ "Epic's own launcher, a Windows program": "Epic 公式のランチャー（Windows 用プログラム）",
+ "Heroic Games Launcher": "Heroic Games Launcher",
+ "Plays your Epic, GOG and Amazon games": "Epic、GOG、Amazon のゲームを遊べます",
+ "Plays your Epic, GOG and Amazon games, and is made for Linux too": "Epic、GOG、Amazon のゲームを遊べます。Linux 向けにも作られています",
+ "Rare": "Rare"
 }

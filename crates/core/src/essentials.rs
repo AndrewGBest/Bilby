@@ -117,6 +117,27 @@ impl Essential {
             .and_then(|family| family.first_here(sources, platform))
             .filter(|first| first.official && if on_tv { first.made_for_tv } else { !first.is_website() })
             .and_then(|first| AppId::parse(&first.id));
+        // The only version the list has for this device is a program for another
+        // system, run through a translation (a Windows launcher on Linux), and the
+        // service has one made for this system: that one is offered, as itself, by
+        // its own name. The other stays one of the ways listed on its page.
+        let native = crate::related::family_of(families, &listed.to_string())
+            .filter(|family| {
+                family.members.iter().any(|m| m.id.eq_ignore_ascii_case(&listed.to_string()) && m.foreign_on(platform))
+            })
+            .and_then(|family| family.first_here(sources, platform))
+            .filter(|first| !first.foreign_on(platform) && !first.is_website());
+        if let Some(native) = native {
+            let mut app = AppSummary::new(AppId::parse(&native.id)?, native.label.clone());
+            // What the list itself says of that app, where it has it; else the few
+            // words the service's own list has for it.
+            app.summary = all()
+                .iter()
+                .find(|known| known.name == native.label)
+                .map(|known| known.summary.clone())
+                .unwrap_or_else(|| native.note.clone());
+            return Some(app);
+        }
         let mut app = AppSummary::new(for_tv.unwrap_or(listed), self.name.clone());
         app.summary = self.summary.clone();
         Some(app)
@@ -159,7 +180,14 @@ pub fn rows(sources: &[SourceKind], platform: &Platform) -> Vec<(String, Vec<App
             .iter()
             .filter(|app| app.suits_device(platform) && wanted(app))
             .filter_map(|app| app.here(sources, platform))
-            .collect()
+            // (Two entries can come to the same app, where one stood in for
+            // another: it is listed once.)
+            .fold(Vec::new(), |mut kept: Vec<AppSummary>, app| {
+                if !kept.iter().any(|seen| seen.id == app.id) {
+                    kept.push(app);
+                }
+                kept
+            })
     };
     let mut rows = vec![("Essentials".to_string(), pick(&|app| app.leads_on(platform)))];
     // The rows in the order that suits the device: things to watch and play first on
