@@ -1256,9 +1256,10 @@ component VotePanel inherits Rectangle {
 // who can read it are said before the button that sends it.
 component SamePanel inherits VerticalLayout {
     spacing: 10px;
+    // (As wide as the page and on two lines where it must be: on a narrow phone
+    // the question is longer than the screen is wide.)
     Rectangle {
-        height: 26px;
-        width: same-label.preferred-width;
+        height: max(26px, same-label.preferred-height);
         accessible-role: button;
         accessible-label: @tr("Is this the same app as another listing?");
         accessible-expandable: true;
@@ -1269,6 +1270,8 @@ component SamePanel inherits VerticalLayout {
             clicked => { Store.same-open = !Store.same-open; }
         }
         same-label := Text {
+            width: parent.width;
+            wrap: word-wrap;
             text: @tr("Is this the same app as another listing?") + (Store.same-open ? "  ▴" : "  ▾");
             color: Theme.accent;
             font-size: 13px;
