@@ -1858,5 +1858,6 @@
  "There is nowhere to send this yet.": "まだ送信先がありません。",
  "Works for {} of {} people on systems like yours": "同じようなシステムの {} / {} 人が「動く」と回答",
  "Works for {} of {} people, none of them on a system like yours": "{} / {} 人が「動く」と回答(同じようなシステムの人はいません)",
- "Your own recipe": "自分のレシピ"
+ "Your own recipe": "自分のレシピ",
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "Windows 向けです。GOG に Linux 版はありません。購入後は Proton を通して Linux で動作します。ほとんどのゲームは動きますが、すべてではありません。Heroic Games Launcher と Lutris は、この方法で GOG のゲームをインストールして実行します。"
 }

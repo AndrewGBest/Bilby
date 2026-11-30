@@ -235,6 +235,8 @@ impl App {
                         app.show_details(ui, details);
                         // For a Windows program here: which run recipe it is set up with.
                         app.load_recipes(ui);
+                        // For a game from one store: the other stores that have it.
+                        app.load_elsewhere(ui);
                         // A torrent the chosen client already has: how far it has got.
                         // (Its own page, or a project's that offers one Bilby is fetching.)
                         let fetching = app.torrents.as_ref().is_some_and(|client| client.progress(&id).is_some());
@@ -620,6 +622,40 @@ impl App {
                     })
                     .collect();
                 ui.global::<Store>().set_news(ModelRc::new(VecModel::from(rows)));
+            },
+        );
+    }
+
+    /// A game's page that knows of one store only (it was not opened from a search,
+    /// which puts a game's stores together): ask the other stores for the game, and
+    /// offer them beside the button like any other source of an app.
+    pub(crate) fn load_elsewhere(self: &Arc<Self>, ui: &AppWindow) {
+        let Some(summary) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.clone()) else { return };
+        let id = summary.id.to_string();
+        if self.alternates.lock().unwrap().contains_key(&id) {
+            return;
+        }
+        let _ = ui;
+        self.job(
+            move |app| Ok((app.catalog().elsewhere(&summary), summary)),
+            move |app, ui, found: bilby_core::Result<(Vec<AppSummary>, AppSummary)>| {
+                let Ok((others, summary)) = found else { return };
+                if others.is_empty() {
+                    return;
+                }
+                let members: Vec<(String, String)> = std::iter::once(&summary)
+                    .chain(&others)
+                    .map(|member| (member.id.to_string(), bilby_core::merge::source_label(member)))
+                    .collect();
+                {
+                    let mut alternates = app.alternates.lock().unwrap();
+                    for (member, _) in &members {
+                        alternates.entry(member.clone()).or_insert_with(|| members.clone());
+                    }
+                }
+                if ui.global::<Store>().get_app().id == id.as_str() {
+                    app.show_app_sources(ui);
+                }
             },
         );
     }

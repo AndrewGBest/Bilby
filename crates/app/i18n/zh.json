@@ -1858,5 +1858,6 @@
  "There is nowhere to send this yet.": "目前还没有可以发送到的地方。",
  "Works for {} of {} people on systems like yours": "在与你类似的系统上,{} / {} 人表示有效",
  "Works for {} of {} people, none of them on a system like yours": "{} / {} 人表示有效,但其中没有人使用与你类似的系统",
- "Your own recipe": "你自己的配方"
+ "Your own recipe": "你自己的配方",
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "为 Windows 制作:GOG 没有它的 Linux 版本。购买后可通过 Proton 在 Linux 上运行,大多数游戏都能运行,但并非全部。Heroic Games Launcher 和 Lutris 就是这样安装并运行 GOG 游戏的。"
 }

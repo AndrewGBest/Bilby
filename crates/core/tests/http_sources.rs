@@ -1015,9 +1015,11 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
         Gog::with_apis(http(), &platform, &server.url("/cat"), &server.url("/api"), &server.url("/rev"))
     };
     let source = on("linux-x64-debian");
-    // Two of the five listed are made for Windows alone: Linux is not offered those.
+    // Two of the five listed are made for Windows alone. Linux is offered those too,
+    // as it is Steam's: they run there through Proton. A Mac is not.
     assert_eq!(on("windows-x64").search("stardew", 10).unwrap().len(), 5);
-    assert_eq!(source.search("stardew", 10).unwrap().len(), 3);
+    assert_eq!(source.search("stardew", 10).unwrap().len(), 5);
+    assert_eq!(on("macos-arm64").search("stardew", 10).unwrap().len(), 3);
     for preset in ["windows-x64", "macos-arm64", "linux-x64-debian"] {
         assert!(source.available_on(&Platform::preset(preset).unwrap()), "{preset}");
     }

@@ -319,6 +319,29 @@ impl Catalog {
         self.sources.iter().filter(|s| s.available_on(&self.platform)).map(|s| s.kind()).collect()
     }
 
+    /// The same game at the other game stores in use. A search puts a game's stores
+    /// together by itself; this is for a page opened another way (from the home
+    /// page, the library, a link), which would otherwise know of one store only.
+    /// Each other store is asked for the game by its name, and only a listing the
+    /// grouping itself would call the same app is taken. Nothing for anything that
+    /// is not a game from a store.
+    pub fn elsewhere(&self, app: &AppSummary) -> Vec<AppSummary> {
+        let stores = [SourceKind::Steam, SourceKind::Gog];
+        if !stores.contains(&app.id.source) || app.name.trim().chars().count() < 2 {
+            return Vec::new();
+        }
+        self.sources
+            .iter()
+            .filter(|source| {
+                stores.contains(&source.kind()) && source.kind() != app.id.source && self.uses(source.as_ref())
+            })
+            .filter_map(|source| {
+                let hits = source.search(&app.name, 8).ok()?;
+                hits.into_iter().find(|hit| crate::merge::same_app(app, hit))
+            })
+            .collect()
+    }
+
     pub fn active_sources(&self) -> Vec<SourceKind> {
         self.sources.iter().filter(|s| self.uses(s.as_ref())).map(|s| s.kind()).collect()
     }

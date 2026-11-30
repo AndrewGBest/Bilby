@@ -6,6 +6,15 @@ any release may change how something works.
 
 ## Unreleased
 
+- A game's page offers every store that sells it. On Linux, GOG's games made for
+  Windows are no longer left out (they run through Proton, as Steam's do), and a
+  game's page opened from anywhere, not only from a search, finds it at the other
+  stores.
+
+- Steam's games are placed in a search by how many players reviewed them, like
+  everything else: a game with hundreds of thousands of reviews no longer sits
+  under one from another store with a few hundred.
+
 - On Linux, a Windows program that needs more than Proton as it comes is set up
   the way its **run recipe** says: which Proton, the pieces put in first, libraries
   switched off, settings written before it first starts. Run recipes are shared in a

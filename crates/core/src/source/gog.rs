@@ -33,6 +33,10 @@ pub struct Gog {
     reviews: String,
 }
 
+/// What is said of a GOG game that is made for Windows only, on Linux. GOG has no
+/// program of its own for Linux, so this names the ones people use.
+pub const ON_LINUX: &str = "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.";
+
 /// A game's page on gog.com, from the name GOG gives it in addresses.
 pub fn store_page(slug: &str) -> String {
     format!("https://www.gog.com/en/game/{slug}")
@@ -259,7 +263,8 @@ impl Product {
 
     fn lead(&self) -> String {
         let html = self.description.as_ref().and_then(|d| d.lead.as_deref()).unwrap_or("");
-        let text = super::flathub::strip_html(html);
+        // (GOG pads its text with spaces written out as `&nbsp;`.)
+        let text = super::flathub::strip_html(html).replace("&nbsp;", " ").replace('\u{a0}', " ");
         text.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(160).collect()
     }
 
@@ -314,7 +319,13 @@ impl Gog {
             Os::MacOs => "osx",
             _ => "linux",
         };
-        listed.operating_systems.as_ref().is_none_or(|all| all.is_empty() || all.iter().any(|os| os == named))
+        listed.operating_systems.as_ref().is_none_or(|all| {
+            all.is_empty()
+                || all.iter().any(|os| os == named)
+                // A Windows game is offered on Linux too, as Steam's are: once
+                // bought it runs there through Proton (see `ON_LINUX`).
+                || (self.os == Os::Linux && all.iter().any(|os| os == "windows"))
+        })
     }
 
     /// The game as the catalog lists it, which is where its genres and tags are.
@@ -438,6 +449,10 @@ impl Source for Gog {
             .as_ref()
             .and_then(|d| d.installers.iter().find_map(|i| i.version.clone()))
             .filter(|version| !version.trim().is_empty());
+        let systems = product.systems();
+        if self.os == Os::Linux && systems.contains(&Os::Windows) && !systems.contains(&Os::Linux) {
+            app.warning = Some(ON_LINUX.to_string());
+        }
         // Who made it, the price and what people think of it are kept elsewhere; a
         // page without them is still a page.
         #[derive(Deserialize)]
@@ -599,13 +614,20 @@ impl Source for Gog {
             .ok_or_else(|| Error::NotFound(format!("GOG has no page for number {key}.")))?;
         let installers = product.downloads.as_ref().map(|d| d.installers.as_slice()).unwrap_or(&[]);
         // One entry per system the game is made for: this device is offered its own.
-        let assets = product
-            .systems()
+        let mut systems = product.systems();
+        // On Linux a game made for Windows only is offered all the same: what is
+        // handed over to is its page at GOG, and it is run through Proton.
+        let through_proton = self.os == Os::Linux && systems.contains(&Os::Windows) && !systems.contains(&Os::Linux);
+        if through_proton {
+            systems.push(Os::Linux);
+        }
+        let assets = systems
             .into_iter()
             .map(|os| {
                 let named = match os {
                     Os::Windows => "windows",
                     Os::MacOs => "mac",
+                    Os::Linux if through_proton => "windows",
                     _ => "linux",
                 };
                 let of_os = || installers.iter().filter(|i| i.os == named);

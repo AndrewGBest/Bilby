@@ -1872,5 +1872,6 @@
  "There is nowhere to send this yet.": "Non c'è ancora un posto dove inviarlo.",
  "Works for {} of {} people on systems like yours": "Funziona per {} persone su {} con sistemi come il tuo",
  "Works for {} of {} people, none of them on a system like yours": "Funziona per {} persone su {}, nessuna con un sistema come il tuo",
- "Your own recipe": "La tua ricetta"
+ "Your own recipe": "La tua ricetta",
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "Fatto per Windows: GOG non ne ha una versione Linux. Una volta acquistato, funziona su Linux tramite Proton, che va bene per la maggior parte dei giochi ma non per tutti. Heroic Games Launcher e Lutris installano e avviano così i giochi GOG."
 }

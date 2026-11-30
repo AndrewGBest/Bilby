@@ -1858,5 +1858,6 @@
  "There is nowhere to send this yet.": "아직 보낼 곳이 없습니다.",
  "Works for {} of {} people on systems like yours": "비슷한 시스템 사용자 {}명(전체 {}명 중)에게 작동",
  "Works for {} of {} people, none of them on a system like yours": "{}명(전체 {}명 중)에게 작동, 비슷한 시스템 사용자는 없음",
- "Your own recipe": "내가 만든 레시피"
+ "Your own recipe": "내가 만든 레시피",
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "Windows용입니다. GOG에는 Linux 버전이 없습니다. 구매 후 Linux에서는 Proton을 통해 실행되며, 대부분의 게임은 작동하지만 전부는 아닙니다. Heroic Games Launcher와 Lutris가 이 방식으로 GOG 게임을 설치하고 실행합니다."
 }

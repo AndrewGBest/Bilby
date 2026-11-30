@@ -248,6 +248,32 @@ impl Steam {
     }
 }
 
+/// What Steam's search page says players think of each game on it: by the game's
+/// number, how many in a hundred liked it and how many reviewed it. The page is made
+/// for people, so this reads only the one sentence it needs ("89% of the 405,495
+/// user reviews", asked for in English) and gives nothing for a game whose entry
+/// does not have it. [Run against store.steampowered.com on 2026-11-29.]
+fn reviewed(html: &str) -> std::collections::HashMap<u64, (u32, u32)> {
+    const SENTENCE: &str = "% of the "; // (not shown)
+    let mut found = std::collections::HashMap::new();
+    // Each result begins with its number; what follows, up to the next, is its own.
+    for entry in html.split("data-ds-appid=\"").skip(1) {
+        let Some(id) = entry.split('"').next().and_then(|id| id.parse::<u64>().ok()) else { continue };
+        let Some(at) = entry.find(SENTENCE) else { continue };
+        let liked: String =
+            entry[..at].chars().rev().take_while(char::is_ascii_digit).collect::<Vec<_>>().into_iter().rev().collect();
+        let count: String = entry[at + SENTENCE.len()..]
+            .chars()
+            .take_while(|c| c.is_ascii_digit() || *c == ',')
+            .filter(char::is_ascii_digit)
+            .collect();
+        if let (Ok(liked), Ok(count)) = (liked.parse::<u32>(), count.parse::<u32>()) {
+            found.insert(id, (liked, count));
+        }
+    }
+    found
+}
+
 /// The same page inside the Steam app, for a link to one player's review of a game
 /// as this store builds it (`https://steamcommunity.com/profiles/<number>/recommended/<number>/`),
 /// or to one of a game's announcements:
@@ -607,6 +633,30 @@ impl Source for Steam {
             .take(limit)
             .collect();
         let adult = self.adult_among(&hits.iter().map(|hit| hit.id).collect::<Vec<u64>>());
+        // How many players reviewed each, and how many of them liked it: the search
+        // above does not say, and without it a game a million people play would be
+        // placed below one from another store that three hundred reviewed. Steam's
+        // own search page says it for every result in one answer. Not needed: a
+        // search without it is still a search.
+        // (The store's pages are beside its services: `…/api` without the last part.)
+        let page = format!(
+            "{}/search/results/?term={}&infinite=1&count=25&start=0&cc={}&l=english&category1=998",
+            self.api.strip_suffix("/api").unwrap_or(&self.api),
+            url_encode(query.trim()),
+            self.country
+        );
+        #[derive(Deserialize)]
+        struct Page {
+            #[serde(default)]
+            results_html: String,
+        }
+        let thought: std::collections::HashMap<u64, (u32, u32)> = self
+            .http
+            .get(&page)
+            .ok()
+            .and_then(|text| serde_json::from_str::<Page>(&text).ok())
+            .map(|page| reviewed(&page.results_html))
+            .unwrap_or_default();
         Ok(hits
             .into_iter()
             .map(|hit| {
@@ -618,6 +668,10 @@ impl Source for Steam {
                 app.discount = discount_of(hit.price.as_ref());
                 app.controls = controls_of(hit.controller_support.as_deref());
                 app.icon_url = own_picture(hit.tiny_image);
+                if let Some((liked, count)) = thought.get(&hit.id).copied().filter(|(_, count)| *count > 0) {
+                    app.popularity = Some(u64::from(count));
+                    app.rating = Some(Rating { stars: 5.0 * liked.min(100) as f32 / 100.0, count, spread: [0; 5] });
+                }
                 // What the search itself says about it, so its tile is not blank.
                 let mut on: Vec<&str> = Vec::new();
                 if hit.platforms.windows {
@@ -1001,6 +1055,23 @@ pub fn run_link(id: &str) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn what_players_think_is_read_from_steams_search_page() {
+        let page = r#"<a href="https://store.steampowered.com/app/1091500/" data-ds-appid="1091500" class="search_result_row">
+            <span class="title">Cyberpunk 2077</span>
+            <span class="search_review_summary positive" data-tooltip-html="Very Positive&lt;br&gt;89% of the 405,495 user reviews for this game are positive."></span></a>
+          <a data-ds-appid="3014650" class="search_result_row"><span class="title">Not reviewed yet</span></a>
+          <a data-ds-appid="447530" class="search_result_row"><span class="title">99% of the fun</span>
+            <span data-tooltip-html="Overwhelmingly Positive&lt;br&gt;96% of the 12,115 user reviews"></span></a>
+          <a data-ds-appid="1,2" class="search_result_row"><span data-tooltip-html="50% of the 10 user reviews"></span></a>"#;
+        let thought = reviewed(page);
+        assert_eq!(thought.get(&1091500), Some(&(89, 405_495)));
+        assert_eq!(thought.get(&3014650), None);
+        // A title that happens to read like the sentence gives no count, and is not one.
+        assert_eq!(thought.get(&447530), None);
+        assert_eq!(thought.len(), 1, "a bundle of several numbers is not a game");
+    }
 
     #[test]
     fn a_long_review_is_cut_where_a_sentence_ends() {
