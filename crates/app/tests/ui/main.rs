@@ -378,6 +378,12 @@ fn assert_fits(s: &Session, what: &str) {
             if s.store().get_categories().iter().any(|name| name == label) {
                 continue;
             }
+            // So do the rows under a search: the orders to sort by, and the sources
+            // that can be browsed by themselves.
+            let sideways = ["Best match", "Most popular", "Lowest price", "Highest price", "Free only", "All sources"];
+            if sideways.contains(&label.as_str()) || label.starts_with("Browse ") {
+                continue;
+            }
             assert!(right <= width + 0.5, "{what}: \"{label}\" ends at {right}, the window is {width} wide");
         }
     }

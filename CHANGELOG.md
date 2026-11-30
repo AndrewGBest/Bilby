@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Search results can be sorted: best match, most popular, lowest or highest price,
+  and narrowed to what is free. And one source can be browsed by itself from the
+  search page (Steam, Flathub, the AUR, torrents, your own sources…): what it puts
+  forward is listed, and a search then shows only what that source has.
+
 - A game's page lists its add-ons (DLC) from Steam or GOG, each with its price and a
   page of its own, and an add-on's page says first which game it needs.
 

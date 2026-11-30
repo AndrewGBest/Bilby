@@ -1863,5 +1863,16 @@
  "Add-ons": "추가 콘텐츠",
  "Sold separately, to add to {}. Each needs the game itself.": "별도 판매되며 {}에 추가하는 콘텐츠입니다. 모두 게임 본편이 필요합니다.",
  "An add-on for {}. It needs that game to be of any use.": "{}의 추가 콘텐츠입니다. 해당 게임이 있어야 쓸 수 있습니다.",
- "See the game": "게임 보기"
+ "See the game": "게임 보기",
+ "All sources": "모든 출처",
+ "Best match": "가장 일치",
+ "Browse one source": "출처 하나만 둘러보기",
+ "Browsing": "둘러보는 중",
+ "Free only": "무료만",
+ "Highest price": "높은 가격순",
+ "Lowest price": "낮은 가격순",
+ "Most popular": "인기순",
+ "Sort by": "정렬",
+ "What {} puts forward: {}. Search, and only what it has is shown.": "{}의 추천: {}. 검색하면 이 출처에 있는 것만 표시됩니다.",
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "{}에는 둘러볼 목록이 없습니다. 검색하면 이 출처에 있는 것만 표시됩니다."
 }

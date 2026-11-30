@@ -200,6 +200,10 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "전체"
 
+msgctxt "SourceBrowser"
+msgid "All sources"
+msgstr "모든 출처"
+
 msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
 msgstr "GitHub에서 허용"
@@ -308,6 +312,10 @@ msgctxt "OptionCard"
 msgid "Best for this device"
 msgstr "이 기기에 가장 적합"
 
+msgctxt "ResultOrder"
+msgid "Best match"
+msgstr "가장 일치"
+
 msgctxt "SettingsBody"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "Bilby는 처음 실행될 때 이 기기의 앱 목록에 자신을 추가하므로 다른 앱처럼 실행할 수 있습니다. 파일을 옮겼다면 새 위치에서 한 번 실행하세요."
@@ -388,6 +396,10 @@ msgctxt "DesktopShell"
 msgid "Browse by kind"
 msgstr "종류별로 둘러보기"
 
+msgctxt "SourceBrowser"
+msgid "Browse one source"
+msgstr "출처 하나만 둘러보기"
+
 msgctxt "DesktopShell"
 msgid "Browse {}"
 msgstr "{} 둘러보기"
@@ -395,6 +407,14 @@ msgstr "{} 둘러보기"
 msgctxt "MobileShell"
 msgid "Browse {}"
 msgstr "{} 둘러보기"
+
+msgctxt "SourceBrowser"
+msgid "Browse {}"
+msgstr "{} 둘러보기"
+
+msgctxt "SourceBrowser"
+msgid "Browsing"
+msgstr "둘러보는 중"
 
 msgctxt "DetailsBody"
 msgid "Build and install"
@@ -900,6 +920,10 @@ msgctxt "SettingsBody"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "MangoHud가 앱 위에 초당 프레임 수와 온도를 표시합니다."
 
+msgctxt "ResultOrder"
+msgid "Free only"
+msgstr "무료만"
+
 msgctxt "DetailsBody"
 msgid "From"
 msgstr "제공"
@@ -1004,6 +1028,10 @@ msgctxt "DetailsBody"
 msgid "Hide {n} file for other devices"
 msgid_plural "Hide {n} files for other devices"
 msgstr[0] "다른 기기용 파일 {n}개 숨기기"
+
+msgctxt "ResultOrder"
+msgid "Highest price"
+msgstr "높은 가격순"
 
 msgctxt "TvShell"
 msgid "Home"
@@ -1294,6 +1322,10 @@ msgctxt "SettingsBody"
 msgid "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
 msgstr "Bilby가 설치하지 않은 AppImage를 폴더에서 찾습니다. 업데이트 출처를 알려 주는 것은 라이브러리에 추가됩니다. 파일은 그 자리에 남고, 업데이트는 그 위에 덮어씁니다."
 
+msgctxt "ResultOrder"
+msgid "Lowest price"
+msgstr "낮은 가격순"
+
 msgctxt "DetailsBody"
 msgid "Made by"
 msgstr "제작"
@@ -1325,6 +1357,10 @@ msgstr "측정 중…"
 msgctxt "TvShell"
 msgid "More choices"
 msgstr "다른 선택지"
+
+msgctxt "ResultOrder"
+msgid "Most popular"
+msgstr "인기순"
 
 msgctxt "SettingsBody"
 msgid "Name"
@@ -2442,6 +2478,10 @@ msgstr "별도 판매되며 {}에 추가하는 콘텐츠입니다. 모두 게임
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."
 msgstr "일부 게임, 앱, 웹사이트는 성인용입니다. 이런 항목은 따로 관리됩니다. 검색에서는 별도 섹션에 표시되고, 선택하기 전까지 각각 가려져 있으며, 열기 전에 성인인지 확인합니다."
+
+msgctxt "ResultOrder"
+msgid "Sort by"
+msgstr "정렬"
 
 msgctxt "SettingsBody"
 msgid "Sounds"

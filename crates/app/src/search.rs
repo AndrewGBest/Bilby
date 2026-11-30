@@ -68,9 +68,61 @@ impl App {
         );
     }
 
+    /// Browse one source by itself ("" to stop): what it puts forward fills the
+    /// search page, and a search from then on shows what that source has. A source
+    /// with nothing to put forward (it can only be searched) says so.
+    pub fn browse_source(self: &Arc<Self>, ui: &AppWindow, name: &str) {
+        let store = ui.global::<Store>();
+        let kind = crate::settings::source_named(name).filter(|kind| self.catalog().active_sources().contains(kind));
+        *self.pinned.lock().unwrap() = kind;
+        *self.result_filter.lock().unwrap() = kind;
+        *self.browsing.lock().unwrap() = None;
+        self.search_generation.fetch_add(1, Ordering::SeqCst);
+        self.close_details(ui);
+        *self.results.lock().unwrap() = (String::new(), Vec::new());
+        store.set_query(SharedString::new());
+        store.set_results(ModelRc::default());
+        store.set_search_error(SharedString::new());
+        store.set_search_note(SharedString::new());
+        store.set_page(1);
+        let Some(kind) = kind else {
+            store.set_searched(false);
+            store.set_searching(false);
+            return self.refresh(ui);
+        };
+        store.set_searching(true);
+        self.refresh(ui);
+        self.job(
+            move |app| app.catalog().browse(kind, 60),
+            move |app, ui, apps| {
+                // Only if this is still the source that is wanted, and nothing was searched meanwhile.
+                let store = ui.global::<Store>();
+                if *app.pinned.lock().unwrap() != Some(kind) || !store.get_query().is_empty() {
+                    return;
+                }
+                store.set_searching(false);
+                store.set_searched(!apps.is_empty());
+                store.set_search_note(l(match apps.len() {
+                    0 => format!(
+                        "{} has no list of its own to browse. Search, and only what it has is shown.",
+                        kind.label()
+                    ),
+                    n => format!(
+                        "What {} puts forward: {}. Search, and only what it has is shown.",
+                        kind.label(),
+                        plural(n, "app")
+                    ),
+                }));
+                *app.results.lock().unwrap() = (String::new(), apps);
+                app.refresh(ui);
+            },
+        );
+    }
+
     pub fn leave_search(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
         *self.browsing.lock().unwrap() = None;
+        *self.pinned.lock().unwrap() = None;
         // A search still under way has nowhere to show its answer.
         self.search_generation.fetch_add(1, Ordering::SeqCst);
         *self.result_filter.lock().unwrap() = None;
@@ -92,8 +144,8 @@ impl App {
             return;
         }
         // A pasted link or owner/repo goes straight to that app.
-        // A new search starts unfiltered.
-        *self.result_filter.lock().unwrap() = None;
+        // A new search starts unfiltered, unless one source is being browsed.
+        *self.result_filter.lock().unwrap() = *self.pinned.lock().unwrap();
         // A `.torrent` file, by where it is or by its address: read, then shown.
         if crate::torrents::names_a_file(&query) {
             return self.open_torrent_file(ui, &query);

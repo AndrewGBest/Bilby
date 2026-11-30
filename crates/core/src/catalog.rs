@@ -747,6 +747,33 @@ impl Catalog {
         self.source(id.source).map(|s| s.news(&id.key)).unwrap_or_default()
     }
 
+    /// What one source puts forward itself (its most popular, its newest: the lists
+    /// it gives for the home page), as one list, for browsing that source alone.
+    /// Empty for a source that has no such lists: it can only be searched.
+    pub fn browse(&self, kind: SourceKind, limit: usize) -> Vec<AppSummary> {
+        let Some(source) = self.sources.iter().find(|source| source.kind() == kind && self.uses(source.as_ref()))
+        else {
+            return Vec::new();
+        };
+        let mut seen = std::collections::HashSet::new();
+        let mut apps: Vec<AppSummary> = source
+            .collections(limit)
+            .into_iter()
+            .flat_map(|(_, apps)| apps)
+            .filter(|app| seen.insert(app.id.clone()))
+            // Never what is for adults, in a list nobody searched for; and gambling
+            // and piracy are never put forward, whatever the settings.
+            .filter(|app| {
+                !app.restricted && !(app.adult && (self.parental.family_mode || !self.parental.adult_on_home))
+            })
+            .take(limit)
+            .collect();
+        for app in &mut apps {
+            app.rating = app.rating.or_else(|| self.rating_for(&app.id));
+        }
+        apps
+    }
+
     /// What is sold to add to a game, at the store its page is from.
     pub fn add_ons(&self, id: &AppId) -> Vec<AppSummary> {
         self.source(id.source).map(|s| s.add_ons(&id.key)).unwrap_or_default()

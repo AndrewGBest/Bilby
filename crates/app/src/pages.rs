@@ -149,6 +149,29 @@ impl App {
 
         // Search results keep their markers in sync too.
         let (query, results) = self.results.lock().unwrap().clone();
+        // In the order the person asked for, and only what is free where they asked.
+        let (order, free_only) = *self.result_refine.lock().unwrap();
+        store.set_result_order(order);
+        store.set_free_only(free_only);
+        store.set_results_found(results.len() as i32);
+        let results = bilby_core::refine::arrange(results, bilby_core::refine::Order::from_number(order), free_only);
+        // The sources that can be browsed by themselves, and the one that is.
+        let pinned = *self.pinned.lock().unwrap();
+        store.set_pinned_source(pinned.map(|kind| l(kind.label())).unwrap_or_default());
+        // (The one being browsed leads, so that it is in sight to be let go of.)
+        let mut browsable = self.catalog().active_sources();
+        browsable.sort_by_key(|kind| pinned != Some(*kind));
+        store.set_browse_sources(ModelRc::new(VecModel::from(
+            browsable
+                .into_iter()
+                .map(|kind| SourceChoice {
+                    id: kind.prefix().into(),
+                    label: l(kind.label()),
+                    on: pinned == Some(kind),
+                    count: 0,
+                })
+                .collect::<Vec<_>>(),
+        )));
         // The sources these results came from, for the filter under the search box.
         let mut found: Vec<(SourceKind, i32)> = Vec::new();
         for app in &results {

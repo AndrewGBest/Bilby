@@ -3,7 +3,7 @@
 import { Theme } from "theme.slint";
 import { Store } from "types.slint";
 import { Busy, ChoiceChip, EmptyState, SearchField, Appear, FadeIn } from "widgets.slint";
-import { AppRow, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
+import { AppRow, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody, SystemBody } from "library.slint";
 import { SettingsBody } from "settings.slint";
@@ -285,10 +285,21 @@ export component MobileShell inherits Rectangle {
                                     wrap: word-wrap;
                                 }
                             }
-                            if Store.result-sources.length > 1 && !Store.searching : HorizontalLayout {
+                            if Store.browse-sources.length > 1 && !Store.searching && (!Store.searched || Store.pinned-source != "") : HorizontalLayout {
+                                padding-left: 16px;
+                                padding-right: 16px;
+                                SourceBrowser { }
+                            }
+                            if Store.result-sources.length > 1 && !Store.searching && Store.pinned-source == "" : HorizontalLayout {
                                 padding-left: 16px;
                                 padding-right: 16px;
                                 SourceFilter { }
+                            }
+                            if Store.results-found > 1 && !Store.searching : HorizontalLayout {
+                                padding-left: 16px;
+                                padding-right: 16px;
+                                padding-top: 6px;
+                                ResultOrder { }
                             }
                             if Store.search-error != "" && !Store.searching : HorizontalLayout {
                                 padding: 16px;

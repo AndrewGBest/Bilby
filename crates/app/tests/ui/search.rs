@@ -805,3 +805,44 @@ fn the_search_page_offers_every_kind_of_app_to_browse() {
         assert!(!s.has("Browse Games"), "{shell:?}: the chips give way to what was found");
     }
 }
+
+#[test]
+fn results_can_be_sorted_narrowed_to_what_is_free_and_one_source_browsed_alone() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().invoke_search("kestrel".into());
+    let names = |s: &Session| s.store().get_results().iter().map(|card| card.id.to_string()).collect::<Vec<_>>();
+    let best = names(&s);
+    assert!(best.len() >= 2 && s.store().get_results_found() as usize >= best.len(), "{best:?}");
+    assert_eq!((s.store().get_result_order(), s.store().get_free_only()), (0, false));
+    // Another order is the same results in another order, and "Best match" puts them back.
+    s.click("Most popular");
+    assert_eq!(s.store().get_result_order(), 1);
+    let mut popular = names(&s);
+    popular.sort();
+    let mut same = best.clone();
+    same.sort();
+    assert_eq!(popular, same);
+    s.click("Best match");
+    assert_eq!(names(&s), best);
+    // Everything in the demo is free: "Free only" leaves it all.
+    s.click("Free only");
+    assert!(s.store().get_free_only());
+    assert_eq!(names(&s).len(), best.len());
+    s.click("Free only");
+
+    // One source by itself: what it puts forward, and then only what it has for a search.
+    let sources: Vec<_> = s.store().get_browse_sources().iter().map(|source| source.id.to_string()).collect();
+    assert!(sources.contains(&"aur".to_string()) && sources.contains(&"github".to_string()), "{sources:?}");
+    s.store().invoke_browse_source("aur".into());
+    assert_eq!(s.store().get_pinned_source(), "AUR");
+    assert!(s.store().get_search_note().contains("AUR"), "{}", s.store().get_search_note());
+    assert_eq!(s.store().get_browse_sources().row_data(0).unwrap().id, "aur", "the one being browsed leads");
+    s.store().invoke_search("kestrel".into());
+    let only = names(&s);
+    assert!(!only.is_empty() && only.iter().all(|id| id.starts_with("aur:")), "{only:?}");
+    // Letting go of it, a search is of every source again.
+    s.store().invoke_browse_source("".into());
+    assert_eq!(s.store().get_pinned_source(), "");
+    s.store().invoke_search("kestrel".into());
+    assert_eq!(names(&s), best);
+}

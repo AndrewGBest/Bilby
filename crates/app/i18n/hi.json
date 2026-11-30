@@ -1877,5 +1877,16 @@
  "Add-ons": "ऐड-ऑन",
  "Sold separately, to add to {}. Each needs the game itself.": "अलग से बिकते हैं, {} में जोड़ने के लिए। हर एक के लिए मूल गेम चाहिए।",
  "An add-on for {}. It needs that game to be of any use.": "{} के लिए एक ऐड-ऑन। इसके काम आने के लिए वह गेम चाहिए।",
- "See the game": "गेम देखें"
+ "See the game": "गेम देखें",
+ "All sources": "सभी स्रोत",
+ "Best match": "सबसे सटीक",
+ "Browse one source": "एक स्रोत ब्राउज़ करें",
+ "Browsing": "ब्राउज़ कर रहे हैं",
+ "Free only": "केवल मुफ़्त",
+ "Highest price": "सबसे अधिक कीमत",
+ "Lowest price": "सबसे कम कीमत",
+ "Most popular": "सबसे लोकप्रिय",
+ "Sort by": "क्रम",
+ "What {} puts forward: {}. Search, and only what it has is shown.": "{} जो आगे रखता है: {}. खोजें, तो केवल वही दिखेगा जो इसके पास है।",
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "{} के पास ब्राउज़ करने के लिए अपनी कोई सूची नहीं है। खोजें, तो केवल वही दिखेगा जो इसके पास है।"
 }

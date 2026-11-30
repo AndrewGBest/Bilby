@@ -1863,5 +1863,16 @@
  "Add-ons": "追加コンテンツ",
  "Sold separately, to add to {}. Each needs the game itself.": "別売りで、{} に追加するものです。いずれもゲーム本体が必要です。",
  "An add-on for {}. It needs that game to be of any use.": "{} の追加コンテンツです。利用にはそのゲームが必要です。",
- "See the game": "ゲームを見る"
+ "See the game": "ゲームを見る",
+ "All sources": "すべての提供元",
+ "Best match": "関連度順",
+ "Browse one source": "提供元を 1 つ選んで見る",
+ "Browsing": "閲覧中",
+ "Free only": "無料のみ",
+ "Highest price": "価格の高い順",
+ "Lowest price": "価格の安い順",
+ "Most popular": "人気順",
+ "Sort by": "並べ替え",
+ "What {} puts forward: {}. Search, and only what it has is shown.": "{} のおすすめ: {}。検索すると、ここにあるものだけが表示されます。",
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "{} には閲覧できる一覧がありません。検索すると、ここにあるものだけが表示されます。"
 }

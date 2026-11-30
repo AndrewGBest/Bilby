@@ -1933,5 +1933,16 @@
  "Add-ons": "الإضافات",
  "Sold separately, to add to {}. Each needs the game itself.": "تُباع منفصلة لتُضاف إلى {}. كلٌّ منها يحتاج إلى اللعبة نفسها.",
  "An add-on for {}. It needs that game to be of any use.": "إضافة للعبة {}. لا فائدة منها دون تلك اللعبة.",
- "See the game": "عرض اللعبة"
+ "See the game": "عرض اللعبة",
+ "All sources": "كل المصادر",
+ "Best match": "الأكثر تطابقًا",
+ "Browse one source": "تصفّح مصدر واحد",
+ "Browsing": "جارٍ تصفّح",
+ "Free only": "المجاني فقط",
+ "Highest price": "الأعلى سعرًا",
+ "Lowest price": "الأقل سعرًا",
+ "Most popular": "الأكثر شعبية",
+ "Sort by": "الترتيب حسب",
+ "What {} puts forward: {}. Search, and only what it has is shown.": "ما يبرزه {}: {}. ابحث وسيظهر ما لديه فقط.",
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "ليس لدى {} قائمة خاصة للتصفّح. ابحث وسيظهر ما لديه فقط."
 }

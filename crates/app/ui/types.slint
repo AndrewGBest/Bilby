@@ -924,6 +924,19 @@ export global Store {
     callback gate-pin(string);
     callback gate-cancel();
     callback filter-results(string);
+    // The order results are shown in (0 best match, 1 most popular, 2 lowest price,
+    // 3 highest price), whether only what costs nothing is shown, and how many
+    // there are before any narrowing.
+    in property <int> result-order;
+    in property <bool> free-only;
+    in property <int> results-found;
+    callback order-results(int);
+    callback set-free-only(bool);
+    // The sources that can be browsed by themselves, and the name of the one that
+    // is (searches are then narrowed to it). "" stops.
+    in property <[SourceChoice]> browse-sources;
+    in property <string> pinned-source;
+    callback browse-source(string);
     callback set-reduce-motion(bool);
     callback set-in-menu(bool);
     callback answer-tv(bool);

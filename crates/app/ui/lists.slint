@@ -242,6 +242,55 @@ export component Welcome inherits Rectangle {
     }
 }
 
+// Under a search: the order the results are in, and only the free ones.
+export component ResultOrder inherits Flickable {
+    height: 36px;
+    content-width: order-chips.preferred-width;
+    HorizontalLayout {
+        alignment: start;
+        order-chips := HorizontalLayout {
+            spacing: 8px;
+            Text { text: @tr("Sort by"); color: Theme.text-dim; font-size: 12px; font-weight: 600; vertical-alignment: center; }
+            ChoiceChip { text: @tr("Best match"); selected: Store.result-order == 0; clicked => { Store.order-results(0); } }
+            ChoiceChip { text: @tr("Most popular"); selected: Store.result-order == 1; clicked => { Store.order-results(1); } }
+            ChoiceChip { text: @tr("Lowest price"); selected: Store.result-order == 2; clicked => { Store.order-results(2); } }
+            ChoiceChip { text: @tr("Highest price"); selected: Store.result-order == 3; clicked => { Store.order-results(3); } }
+            Rectangle { width: 8px; }
+            ChoiceChip { text: @tr("Free only"); selected: Store.free-only; clicked => { Store.set-free-only(!Store.free-only); } }
+        }
+    }
+}
+
+// One source by itself: what it puts forward, and searches narrowed to it.
+export component SourceBrowser inherits Flickable {
+    height: 36px;
+    content-width: browse-chips.preferred-width;
+    HorizontalLayout {
+        alignment: start;
+        browse-chips := HorizontalLayout {
+            spacing: 8px;
+            Text {
+                text: Store.pinned-source != "" ? @tr("Browsing") : @tr("Browse one source");
+                color: Theme.text-dim;
+                font-size: 12px;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+            if Store.pinned-source != "" : ChoiceChip {
+                text: @tr("All sources");
+                selected: false;
+                clicked => { Store.browse-source(""); }
+            }
+            for source in Store.browse-sources : ChoiceChip {
+                text: source.label;
+                selected: source.on;
+                accessible-label: @tr("Browse {}", source.label);
+                clicked => { Store.browse-source(source.on ? "" : source.id); }
+            }
+        }
+    }
+}
+
 // Under a search: show everything, or only what one source gave.
 export component SourceFilter inherits Flickable {
     height: 36px;

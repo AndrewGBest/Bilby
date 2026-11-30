@@ -1891,5 +1891,16 @@
  "Add-ons": "Дополнения",
  "Sold separately, to add to {}. Each needs the game itself.": "Продаются отдельно, как дополнения к {}. Для каждого нужна сама игра.",
  "An add-on for {}. It needs that game to be of any use.": "Дополнение для {}. Без этой игры оно бесполезно.",
- "See the game": "Открыть игру"
+ "See the game": "Открыть игру",
+ "All sources": "Все источники",
+ "Best match": "По соответствию",
+ "Browse one source": "Просмотреть один источник",
+ "Browsing": "Просмотр",
+ "Free only": "Только бесплатное",
+ "Highest price": "Сначала дорогие",
+ "Lowest price": "Сначала дешёвые",
+ "Most popular": "Самые популярные",
+ "Sort by": "Сортировка",
+ "What {} puts forward: {}. Search, and only what it has is shown.": "Что предлагает {}: {}. При поиске будет показано только то, что есть там.",
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "У {} нет собственного списка для просмотра. При поиске будет показано только то, что есть там."
 }

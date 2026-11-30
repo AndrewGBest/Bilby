@@ -351,6 +351,11 @@ pub struct App {
     steam_libraries: Option<Vec<PathBuf>>,
     /// Search results are narrowed to this source, when one is chosen.
     result_filter: Mutex<Option<SourceKind>>,
+    /// The order the person asked to see results in (`refine::Order`, by number)
+    /// and whether only what costs nothing is shown. Kept while the store is open.
+    result_refine: Mutex<(i32, bool)>,
+    /// The one source the person is browsing, which searches are then narrowed to.
+    pinned: Mutex<Option<SourceKind>>,
     /// For each app the last search found at several sources: every source's entry
     /// for it, as (app id, what to call the source).
     alternates: Mutex<HashMap<String, Vec<(String, String)>>>,

@@ -179,6 +179,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         signin_generation: AtomicU64::new(0),
         steam_libraries: options.steam_libraries.clone(),
         result_filter: Mutex::new(None),
+        result_refine: Mutex::new((0, false)),
+        pinned: Mutex::new(None),
         alternates: Mutex::new(HashMap::new()),
         alternate_versions: Mutex::new(HashMap::new()),
         lead_why: Mutex::new(HashMap::new()),
@@ -660,6 +662,15 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         *app.result_filter.lock().unwrap() = source_named(name.as_str());
         app.refresh(ui);
     });
+    on!(on_order_results, |app, ui, order| {
+        app.result_refine.lock().unwrap().0 = order;
+        app.refresh(ui);
+    });
+    on!(on_set_free_only, |app, ui, on| {
+        app.result_refine.lock().unwrap().1 = on;
+        app.refresh(ui);
+    });
+    on!(on_browse_source, |app, ui, name| { app.browse_source(ui, name.as_str()) });
     on!(on_set_interface, |app, ui, mode| { app.set_interface(ui, mode) });
     on!(on_answer_tv, |app, ui, yes| {
         if yes {

@@ -200,6 +200,10 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "सभी"
 
+msgctxt "SourceBrowser"
+msgid "All sources"
+msgstr "सभी स्रोत"
+
 msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
 msgstr "GitHub पर अनुमति दें"
@@ -308,6 +312,10 @@ msgctxt "OptionCard"
 msgid "Best for this device"
 msgstr "इस डिवाइस के लिए सबसे अच्छा"
 
+msgctxt "ResultOrder"
+msgid "Best match"
+msgstr "सबसे सटीक"
+
 msgctxt "SettingsBody"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "Bilby पहली बार चलने पर खुद को इस डिवाइस के ऐप की सूची में जोड़ लेता है, ताकि इसे किसी भी दूसरे ऐप की तरह खोला जा सके। अगर आप इसकी फ़ाइल कहीं और ले जाएँ, तो एक बार नई जगह से इसे खोलें।"
@@ -388,6 +396,10 @@ msgctxt "DesktopShell"
 msgid "Browse by kind"
 msgstr "प्रकार के अनुसार देखें"
 
+msgctxt "SourceBrowser"
+msgid "Browse one source"
+msgstr "एक स्रोत ब्राउज़ करें"
+
 msgctxt "DesktopShell"
 msgid "Browse {}"
 msgstr "{} देखें"
@@ -395,6 +407,14 @@ msgstr "{} देखें"
 msgctxt "MobileShell"
 msgid "Browse {}"
 msgstr "{} देखें"
+
+msgctxt "SourceBrowser"
+msgid "Browse {}"
+msgstr "{} देखें"
+
+msgctxt "SourceBrowser"
+msgid "Browsing"
+msgstr "ब्राउज़ कर रहे हैं"
 
 msgctxt "DetailsBody"
 msgid "Build and install"
@@ -900,6 +920,10 @@ msgctxt "SettingsBody"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "फ़्रेम प्रति सेकंड और तापमान, जिन्हें MangoHud ऐप के ऊपर दिखाता है।"
 
+msgctxt "ResultOrder"
+msgid "Free only"
+msgstr "केवल मुफ़्त"
+
 msgctxt "DetailsBody"
 msgid "From"
 msgstr "स्रोत"
@@ -1005,6 +1029,10 @@ msgid "Hide {n} file for other devices"
 msgid_plural "Hide {n} files for other devices"
 msgstr[0] "अन्य डिवाइस की {n} फ़ाइल छिपाएँ"
 msgstr[1] "अन्य डिवाइस की {n} फ़ाइलें छिपाएँ"
+
+msgctxt "ResultOrder"
+msgid "Highest price"
+msgstr "सबसे अधिक कीमत"
 
 msgctxt "TvShell"
 msgid "Home"
@@ -1296,6 +1324,10 @@ msgctxt "SettingsBody"
 msgid "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
 msgstr "आपके फ़ोल्डरों में वे AppImage खोजता है जिन्हें Bilby ने इंस्टॉल नहीं किया। जो बताता है कि उसके अपडेट कहाँ से आते हैं, वह आपकी लाइब्रेरी में जुड़ जाता है। वह जहाँ है वहीं रहता है, और अपडेट उसी के ऊपर लिखा जाता है।"
 
+msgctxt "ResultOrder"
+msgid "Lowest price"
+msgstr "सबसे कम कीमत"
+
 msgctxt "DetailsBody"
 msgid "Made by"
 msgstr "निर्माता"
@@ -1327,6 +1359,10 @@ msgstr "मापा जा रहा है…"
 msgctxt "TvShell"
 msgid "More choices"
 msgstr "और विकल्प"
+
+msgctxt "ResultOrder"
+msgid "Most popular"
+msgstr "सबसे लोकप्रिय"
 
 msgctxt "SettingsBody"
 msgid "Name"
@@ -2445,6 +2481,10 @@ msgstr "अलग से बिकते हैं, {} में जोड़न
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."
 msgstr "कुछ गेम, ऐप और वेबसाइटें वयस्कों के लिए होती हैं। इन्हें अलग रखा जाता है: खोज में इनका अपना हिस्सा होता है, हर एक चुनने तक ढका रहता है, और खोलने से पहले आपसे पुष्टि माँगी जाती है कि आप वयस्क हैं।"
+
+msgctxt "ResultOrder"
+msgid "Sort by"
+msgstr "क्रम"
 
 msgctxt "SettingsBody"
 msgid "Sounds"

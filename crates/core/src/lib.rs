@@ -48,6 +48,7 @@ pub mod qbittorrent;
 pub mod rank;
 pub mod ratings;
 pub mod recipe;
+pub mod refine;
 pub mod region;
 pub mod related;
 pub mod report;

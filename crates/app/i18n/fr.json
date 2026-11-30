@@ -1877,5 +1877,16 @@
  "Add-ons": "Extensions",
  "Sold separately, to add to {}. Each needs the game itself.": "Vendues séparément, à ajouter à {}. Chacune nécessite le jeu lui-même.",
  "An add-on for {}. It needs that game to be of any use.": "Une extension pour {}. Elle nécessite ce jeu pour servir à quelque chose.",
- "See the game": "Voir le jeu"
+ "See the game": "Voir le jeu",
+ "All sources": "Toutes les sources",
+ "Best match": "Meilleure correspondance",
+ "Browse one source": "Parcourir une source",
+ "Browsing": "Parcours de",
+ "Free only": "Gratuit uniquement",
+ "Highest price": "Prix le plus élevé",
+ "Lowest price": "Prix le plus bas",
+ "Most popular": "Les plus populaires",
+ "Sort by": "Trier par",
+ "What {} puts forward: {}. Search, and only what it has is shown.": "Ce que {} met en avant : {}. Lancez une recherche : seul ce qu'elle propose s'affichera.",
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "{} n'a pas de liste à parcourir. Lancez une recherche : seul ce qu'elle propose s'affichera."
 }
