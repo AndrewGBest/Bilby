@@ -131,6 +131,8 @@ crates/core     bilby-core    everything Bilby knows and decides, with no interf
   src/asset.rs, compat.rs       what a file is, and whether it runs here
   src/source/                   one file per place apps come from
   src/recipe.rs                 recipes: getting an app from its maker's website
+  src/runrecipe.rs              run recipes: what a Windows program needs to run on Linux
+  src/report.rs                 "these are the same app", filed on GitHub for the person
   src/catalog.rs                search, browse and details across the sources
   src/merge.rs, rank.rs         one app from several sources; search order
   src/spelling.rs, alike.rs     a misspelt search set right; apps of a kind, kept by hand
@@ -179,6 +181,7 @@ More to read:
 | [LONGBOARD.md](LONGBOARD.md) | What Bilby asks of the Longboard browser on a TV |
 | [OWN-SOURCES.md](OWN-SOURCES.md) | The format of a list of apps on your own server |
 | [RECIPES.md](RECIPES.md) | Recipes: how an app is fetched from its maker's website, and how they are shared |
+| [RUN-RECIPES.md](RUN-RECIPES.md) | Run recipes: what a Windows program needs in order to run on Linux |
 
 ## Where Bilby keeps things
 

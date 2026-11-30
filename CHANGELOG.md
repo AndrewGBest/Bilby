@@ -6,6 +6,20 @@ any release may change how something works.
 
 ## Unreleased
 
+- On Linux, a Windows program that needs more than Proton as it comes is set up
+  the way its **run recipe** says: which Proton, the pieces put in first, libraries
+  switched off, settings written before it first starts. Run recipes are shared in a
+  repository of their own, like the recipes for makers' websites, and your own in
+  `~/.config/bilby/run-recipes/` come first ([docs/RUN-RECIPES.md](docs/RUN-RECIPES.md)).
+  A recipe can name the game in the database Lutris and Heroic share, so that
+  Proton applies the community's fixes for it, and `bilby-cli run-recipe from-lutris`
+  drafts a recipe from a Lutris install script.
+
+- "Is this the same app as another listing?" at the end of an app's page: find the
+  other listing, press Send, and Bilby posts it to its makers as an issue on GitHub
+  under your GitHub name. You never go to GitHub for it, except once to give
+  Bilby GitHub's permission to write in your name, which is asked for only then.
+
 - A Steam game's page has a part "From its makers": their three newest
   announcements, in their own words, each with the way to the rest of it (in the
   Steam app where that is installed).

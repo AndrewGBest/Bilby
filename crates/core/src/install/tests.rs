@@ -13,8 +13,11 @@ mod planning_and_installing {
 
     struct Fake(&'static [u8]);
     impl Http for Fake {
-        fn get(&self, _: &str) -> Result<String> {
-            unreachable!()
+        // Nothing is read but the list of run recipes, which a Windows install
+        // asks for, and which is not to be had here.
+        fn get(&self, url: &str) -> Result<String> {
+            assert_eq!(url, crate::runrecipe::SHARED);
+            Err(Error::NotFound(url.to_string()))
         }
         fn download(&self, _: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
             std::fs::create_dir_all(dest.parent().unwrap())?;

@@ -140,6 +140,14 @@ export struct NewsRow {
     link: string,
 }
 
+// Another listing the person may say is the same app as the open one.
+export struct SameRow {
+    id: string,
+    name: string,
+    source: string,
+    summary: string,
+}
+
 // One thing a sandboxed app asks leave for, under the fact that says it is sandboxed.
 export struct SafetyPermission {
     // 0 a protection, 1 worth knowing, 2 a risk.
@@ -519,6 +527,19 @@ export global Store {
     // What the open app's makers have written lately for the people who use it
     // (a game's announcements). Empty for nearly everything.
     in property <[NewsRow]> news;
+    // "These are the same app": the person says the open listing and another are
+    // one, and Bilby files that with its makers under the person's GitHub name.
+    // `same-state`: 0 choosing the other listing, 1 asking leave at GitHub to send
+    // it (the sign-in's code shows in `signin-code`), 2 sending, 3 sent.
+    in-out property <bool> same-open;
+    in property <int> same-state;
+    in property <bool> same-searching;
+    in property <[SameRow]> same-found;
+    in property <SameRow> same-picked;
+    callback same-search(string);
+    callback same-pick(string);
+    callback same-send();
+    callback same-allow();
     in property <string> warning;
     in property <string> homepage;
     // The other pages its makers name: for reporting a problem, giving, the code, help.

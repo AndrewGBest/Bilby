@@ -151,6 +151,7 @@ impl App {
         store.set_license_kind(SharedString::new());
         store.set_technical(ModelRc::default());
         store.set_news(ModelRc::default());
+        self.clear_same(ui);
         store.set_similar(ModelRc::default());
         store.set_similar_kind(SharedString::new());
         store.set_similar_guessed(false);

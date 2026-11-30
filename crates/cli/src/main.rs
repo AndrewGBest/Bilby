@@ -31,6 +31,9 @@ COMMANDS:
                            really has something for this machine
     recipe check <file>... Follow recipes against the real websites and say what was found
     recipe share <file>    Check a recipe and print the address that sends it to the shared list
+    run-recipe check <file>...          Check run recipes (how a Windows program is set up) for form
+    run-recipe index <folder> [file]    Put a folder of run recipes together as the one published list
+    run-recipe from-lutris <name> [n]   Draft a run recipe from Lutris's install script of that name
     recipe index <folder> [file]
                            Put a folder of recipes together as the one list Bilby fetches
     scan [folder]...       Find AppImages already on this computer and where each
@@ -159,6 +162,13 @@ fn main() -> ExitCode {
         Some("recipe") if args.len() >= 3 && args[1] == "check" => recipe_check(&catalog, &args[2..]),
         Some("recipe") if args.len() == 3 && args[1] == "share" => recipe_share(&catalog, &args[2]),
         Some("recipe") if (3..=4).contains(&args.len()) && args[1] == "index" => recipe_index(&args[2], args.get(3)),
+        Some("run-recipe") if args.len() >= 3 && args[1] == "check" => run_recipe_check(&args[2..]),
+        Some("run-recipe") if (3..=4).contains(&args.len()) && args[1] == "index" => {
+            run_recipe_index(&args[2], args.get(3))
+        }
+        Some("run-recipe") if (3..=4).contains(&args.len()) && args[1] == "from-lutris" => {
+            run_recipe_from_lutris(&catalog, &args[2], args.get(3))
+        }
         Some("classify") if args.len() == 2 => {
             classify(&catalog, &args[1]);
             Ok(())
@@ -566,6 +576,89 @@ fn recipe_index(folder: &str, to: Option<&String>) -> Result<(), String> {
         }
         None => print!("{text}"),
     }
+    Ok(())
+}
+
+/// Check run recipes for form, and say of each what an install would do with it.
+fn run_recipe_check(files: &[String]) -> Result<(), String> {
+    let mut wrong = 0;
+    for file in files {
+        let path = Path::new(file);
+        let name = path.file_name().unwrap_or_default().to_string_lossy().to_string();
+        let read = std::fs::read_to_string(path)
+            .map_err(|e| e.to_string())
+            .and_then(|text| bilby_core::runrecipe::read(&text, &name));
+        match read {
+            Ok(recipe) => {
+                println!("✓ {}", recipe.name);
+                for (name, value) in bilby_core::winrun::told_by(&recipe) {
+                    println!("    sets {name}={value}");
+                }
+                if !recipe.winetricks.is_empty() {
+                    println!("    puts in first: {}", recipe.winetricks.join(", "));
+                }
+                for written in &recipe.files {
+                    println!("    writes {}", written.path);
+                }
+                if let Some(program) = &recipe.program {
+                    println!("    starts {program}");
+                }
+                match &recipe.tried {
+                    Some(tried) => println!("    run for real on {} with {}", tried.date, tried.proton),
+                    None => println!("    not yet run for real by anyone"),
+                }
+            }
+            Err(why) => {
+                wrong += 1;
+                println!("✗ {file}\n    {why}");
+            }
+        }
+    }
+    match wrong {
+        0 => Ok(()),
+        n => Err(format!("{n} of the run recipes need mending")),
+    }
+}
+
+/// Put a folder of run recipes together as the one list that is published.
+fn run_recipe_index(folder: &str, to: Option<&String>) -> Result<(), String> {
+    let (recipes, bad) = bilby_core::runrecipe::read_folder(Path::new(folder));
+    if let Some((path, why)) = bad.first() {
+        return Err(format!("{}: {why}", path.display()));
+    }
+    let text = bilby_core::runrecipe::as_shelf(&recipes);
+    match to {
+        Some(file) => {
+            std::fs::write(file, text).map_err(|e| format!("cannot write {file}: {e}"))?;
+            println!("Wrote {} run recipes to {file}", recipes.len());
+        }
+        None => print!("{text}"),
+    }
+    Ok(())
+}
+
+/// Draft a run recipe from one of Lutris's install scripts: what a run recipe can
+/// say is taken over and printed, and what it cannot is listed after it, for whoever
+/// writes the recipe to weigh. Nothing is run and nothing is installed.
+fn run_recipe_from_lutris(catalog: &Catalog, name: &str, which: Option<&String>) -> Result<(), String> {
+    let plain = !name.is_empty() && name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-');
+    if !plain {
+        return Err("give Lutris's own name for it, in small letters and hyphens: ubisoft-connect".into());
+    }
+    let which = which.and_then(|n| n.parse::<usize>().ok()).unwrap_or(1).max(1) - 1;
+    let answer = catalog.http().get(&format!("https://lutris.net/api/installers/{name}")).map_err(|e| e.to_string())?;
+    let (recipe, left_out) = bilby_core::runrecipe::from_lutris(&answer, which)?;
+    print!("{}", bilby_core::runrecipe::as_text(&recipe));
+    if let Some(problem) = recipe.problem() {
+        eprintln!("\nAs drafted it is not yet in good form: {problem}");
+    }
+    if !left_out.is_empty() {
+        eprintln!("\nLeft out, for you to weigh ({}):", left_out.len());
+        for line in &left_out {
+            eprintln!("  - {line}");
+        }
+    }
+    eprintln!("\nThis is a draft. Run it for real before proposing it, and say so under \"tried\".");
     Ok(())
 }
 

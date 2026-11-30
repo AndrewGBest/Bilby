@@ -14,9 +14,13 @@
 //! Applications/Windows/<app>/run            what starts it; the app menu's entry runs this
 //! Applications/Windows/.settings            how Windows programs are run, in general
 //! Applications/Windows/<app>/settings       and what this one program does differently
+//! Applications/Windows/<app>/recipe         what its run recipe sets, where it has one
 //! ```
 //!
-//! so removing the program is removing its folder. Installing is: fetch the launcher
+//! so removing the program is removing its folder. A program that needs more than
+//! Proton as it comes (a library put in first, one of its own switched off, a
+//! setting written before it starts) gets that from a run recipe (see `runrecipe`),
+//! found by its installer's name or address. Installing is: fetch the launcher
 //! if it is not there, run the program's installer in its folder (without questions,
 //! where the kind of installer is one that can be told to ask none), find what it
 //! installed, and write `run`.
@@ -359,6 +363,44 @@ fn told(prefix: &Path) -> [(&'static str, String); 2] {
     [("WINEPREFIX", prefix.display().to_string()), ("GAMEID", "umu-default".to_string())]
 }
 
+/// What a run recipe adds to that, each as a name and a value: which game this is
+/// to the fixes Proton shares with Lutris and Heroic, the libraries it overrides,
+/// its settings, and the Proton it asks for.
+pub fn told_by(recipe: &crate::runrecipe::RunRecipe) -> Vec<(String, String)> {
+    let mut said: Vec<(String, String)> = Vec::new();
+    if let Some(umu) = &recipe.umu {
+        said.push(("GAMEID".to_string(), umu.id.clone()));
+        if !umu.store.is_empty() {
+            said.push(("STORE".to_string(), umu.store.clone()));
+        }
+    }
+    if !recipe.overrides.is_empty() {
+        said.push(("WINEDLLOVERRIDES".to_string(), recipe.overrides_setting()));
+    }
+    said.extend(recipe.environment.iter().map(|(name, value)| (name.clone(), value.clone())));
+    if recipe.proton.as_deref() == Some("ge") {
+        said.push(("PROTONPATH".to_string(), "GE-Proton".to_string()));
+    }
+    said
+}
+
+/// Where what a program's run recipe sets is kept, for its launcher to read.
+pub fn recipe_file(folder: &Path) -> PathBuf {
+    folder.join("recipe")
+}
+
+/// Write what a run recipe sets beside the program, as lines its launcher reads
+/// each time it starts. Written by the store from values it has checked, each in
+/// single quotes, inside which nothing has a meaning.
+pub fn write_recipe(folder: &Path, recipe: &crate::runrecipe::RunRecipe) -> Result<()> {
+    let mut text = format!("# Written by Bilby from the run recipe \"{}\". Rewritten on every install.\n", recipe.id);
+    for (name, value) in told_by(recipe) {
+        text.push_str(&format!("export {name}='{}'\n", value.replace('\'', "'\\''")));
+    }
+    std::fs::write(recipe_file(folder), text)?;
+    Ok(())
+}
+
 /// The Proton a folder's programs run on, as the launcher is told it: nothing for
 /// the standard one. Read from the general choices and the program's own.
 fn proton_for(folder: &Path) -> Option<&'static str> {
@@ -431,6 +473,19 @@ pub fn run_until(
     keep_going: &mut dyn FnMut(u64, Option<u64>) -> bool,
     finished: &mut dyn FnMut() -> bool,
 ) -> Result<()> {
+    run_with(runner, prefix, program, args, &[], keep_going, finished)
+}
+
+/// The same, told also what the program's run recipe sets (see [`told_by`]).
+pub fn run_with(
+    runner: &Path,
+    prefix: &Path,
+    program: &Path,
+    args: &[&str],
+    recipe_says: &[(String, String)],
+    keep_going: &mut dyn FnMut(u64, Option<u64>) -> bool,
+    finished: &mut dyn FnMut() -> bool,
+) -> Result<()> {
     std::fs::create_dir_all(prefix)?;
     let log = prefix.with_extension("log");
     let said = std::fs::File::create(&log)?;
@@ -438,7 +493,9 @@ pub fn run_until(
         .arg(program)
         .args(args)
         .envs(told(prefix))
-        // The same Proton it will run on afterwards.
+        // What its run recipe sets, over that; and then the Proton the person
+        // chose, over the recipe's: the same it will run on afterwards.
+        .envs(recipe_says.iter().map(|(name, value)| (name.as_str(), value.as_str())))
         .envs(prefix.parent().and_then(proton_for).map(|proton| ("PROTONPATH", proton)))
         .stdin(std::process::Stdio::null())
         .stdout(said.try_clone()?)
@@ -470,21 +527,30 @@ pub fn run_until(
 /// Write what starts an installed program: a small script, so that the app menu, the
 /// store's Open button and a terminal all start it the same way.
 pub fn write_launcher(folder: &Path, runner: &Path, program: &Path) -> Result<PathBuf> {
+    write_launcher_with(folder, runner, program, &[])
+}
+
+/// The same, for a program that is told something each time it starts (by its run
+/// recipe): those words come before whatever the person passes.
+pub fn write_launcher_with(folder: &Path, runner: &Path, program: &Path, arguments: &[String]) -> Result<PathBuf> {
     // Inside single quotes nothing has a meaning but the quote itself.
     let quoted = |path: &Path| format!("'{}'", path.display().to_string().replace('\'', "'\\''"));
     let prefix = folder.join("prefix");
     let mut script = String::from("#!/bin/sh\n# Written by Bilby: starts a Windows program through Proton.\n");
-    // How it is run: the general choices first, then this program's own over them.
-    // Each time it starts, so that a change in Settings needs nothing rewritten.
     script.push_str("BILBY_GAMEMODE=\n");
-    let general = folder.parent().map(|root| root.join(".settings")).unwrap_or_default();
-    for choices in [general, app_choices(folder)] {
-        script.push_str(&format!("[ -r {0} ] && . {0}\n", quoted(&choices)));
-    }
+    // Whose Windows this is, first; then what its run recipe sets, where it has
+    // one; then how it is run: the general choices, and this program's own over
+    // them. So the person's choice of Proton stands over a recipe's. Read each time
+    // it starts, so that a change in Settings needs nothing rewritten.
     for (name, value) in told(&prefix) {
         script.push_str(&format!("export {name}={}\n", quoted(Path::new(&value))));
     }
-    let start = format!("{} {} \"$@\"", quoted(runner), quoted(program));
+    let general = folder.parent().map(|root| root.join(".settings")).unwrap_or_default();
+    for choices in [recipe_file(folder), general, app_choices(folder)] {
+        script.push_str(&format!("[ -r {0} ] && . {0}\n", quoted(&choices)));
+    }
+    let told_each_time: String = arguments.iter().map(|word| format!(" {}", quoted(Path::new(word)))).collect();
+    let start = format!("{} {}{told_each_time} \"$@\"", quoted(runner), quoted(program));
     script.push_str("if [ \"$BILBY_GAMEMODE\" = 1 ] && command -v gamemoderun >/dev/null 2>&1; then\n");
     script.push_str(&format!("    exec gamemoderun {start}\nfi\n"));
     script.push_str(&format!("exec {start}\n"));
@@ -545,6 +611,30 @@ pub fn install(
     let before = programs_in(&prefix);
     let kind = installer_kind(installer);
     let name = installer.file_name().unwrap_or_default().to_string_lossy().to_string();
+    // What is known about getting this program to work, if anything is: its run
+    // recipe, the person's own first. Its settings are kept beside the program, its
+    // files written, and the pieces it names put in, all before the installer runs.
+    let recipe = crate::runrecipe::find(http, &dirs.config.join("run-recipes"), &name, url);
+    let recipe_says = recipe.as_ref().map(told_by).unwrap_or_default();
+    match &recipe {
+        Some(recipe) => {
+            crate::install::journal::note(format!("Following the run recipe for {}.", recipe.name));
+            write_recipe(&folder, recipe)?;
+            crate::runrecipe::write_files(recipe, &prefix)?;
+            if !recipe.winetricks.is_empty() {
+                crate::install::journal::note(format!(
+                    "Putting in what it needs first: {}.",
+                    recipe.winetricks.join(", ")
+                ));
+                let pieces: Vec<&str> = recipe.winetricks.iter().map(String::as_str).collect();
+                run_with(&runner, &prefix, Path::new("winetricks"), &pieces, &recipe_says, progress, &mut || false)?;
+            }
+        }
+        // None any more (it had one at an earlier install): nothing of it is left to be read.
+        None => {
+            let _ = std::fs::remove_file(recipe_file(&folder));
+        }
+    }
     // Some installers finish their work and leave something of Windows' own running,
     // which would be waited for forever. Once a program has appeared and nothing has
     // been written for a while, the installing is over.
@@ -568,8 +658,19 @@ pub fn install(
             }
         }
     };
-    run_until(&runner, &prefix, installer, kind.quiet(), progress, &mut finished)?;
-    let program = match installed_program(&before, &programs_in(&prefix), &name) {
+    // What the installer is told: what its recipe says, else what its kind takes.
+    let asked: Vec<&str> = match recipe.as_ref().and_then(|recipe| recipe.installer_arguments.as_ref()) {
+        Some(words) => words.iter().map(String::as_str).collect(),
+        None => kind.quiet().to_vec(),
+    };
+    run_with(&runner, &prefix, installer, &asked, &recipe_says, progress, &mut finished)?;
+    // Where its recipe says the program is, when it is there; else what appeared.
+    let named = recipe.as_ref().and_then(|recipe| recipe.program.as_ref()).map(|path| prefix.join(path));
+    let arguments = recipe.as_ref().map(|recipe| recipe.arguments.clone()).unwrap_or_default();
+    let program = match named
+        .filter(|path| path.is_file())
+        .or_else(|| installed_program(&before, &programs_in(&prefix), &name))
+    {
         Some(program) => program,
         // Nothing was installed: the file is the program itself. It is kept in its
         // folder, since the downloads folder is the person's to tidy.
@@ -579,7 +680,7 @@ pub fn install(
             kept
         }
     };
-    write_launcher(&folder, &runner, &program)
+    write_launcher_with(&folder, &runner, &program, &arguments)
 }
 
 #[cfg(test)]
@@ -746,8 +847,10 @@ mod tests {
 
         struct NoNet;
         impl Http for NoNet {
-            fn get(&self, _: &str) -> Result<String> {
-                unreachable!("the launcher is here already: nothing is fetched")
+            // Only the list of run recipes is asked for, and there is none to be had.
+            fn get(&self, url: &str) -> Result<String> {
+                assert_eq!(url, crate::runrecipe::SHARED);
+                Err(Error::NotFound(url.to_string()))
             }
             fn download(&self, _: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
                 unreachable!("the launcher is here already: nothing is fetched")
@@ -822,5 +925,86 @@ mod tests {
             std::fs::read_dir(runner.parent().unwrap()).unwrap().flatten().map(|e| e.file_name()).collect();
         assert_eq!(written, ["umu-run"]);
         assert!(!dirs.applications.join("evil").exists() && !root(&dirs).join("evil").exists());
+    }
+
+    #[test]
+    #[cfg(unix)]
+    fn a_program_with_a_run_recipe_is_set_up_as_its_recipe_says() {
+        use std::os::unix::fs::PermissionsExt;
+        let mut dirs = dirs("run-recipe");
+        // A stand-in for the launcher: it writes down each thing it is asked and what
+        // it was told with it, and "installs" where the real installer would.
+        let bin = dirs.cache.join("bin");
+        std::fs::create_dir_all(&bin).unwrap();
+        let fake = bin.join("umu-run");
+        std::fs::write(
+            &fake,
+            "#!/bin/sh\necho \"id=$GAMEID store=$STORE proton=${PROTONPATH:-standard} dlls=$WINEDLLOVERRIDES nvapi=$PROTON_ENABLE_NVAPI :: $@\" >> \"$WINEPREFIX/../told\"\ncase \"$1\" in winetricks) exit 0;; esac\nmkdir -p \"$WINEPREFIX/drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher\"\nprintf app > \"$WINEPREFIX/drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe\"\nprintf big-helper-program > \"$WINEPREFIX/drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/upc.exe\"\n",
+        )
+        .unwrap();
+        std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
+        dirs.programs = vec![bin];
+        std::fs::create_dir_all(&dirs.downloads).unwrap();
+        let installer = dirs.downloads.join("UbisoftConnectInstaller.exe");
+        std::fs::write(&installer, b"MZ..some installer of no known kind..").unwrap();
+        // The person's own recipe for it, with everything a recipe can say.
+        let own = dirs.config.join("run-recipes");
+        std::fs::create_dir_all(&own).unwrap();
+        let recipe = r#"{
+          "format": 1, "id": "ubisoft-connect", "name": "Ubisoft Connect",
+          "installers": ["UbisoftConnectInstaller.exe"],
+          "proton": "ge",
+          "umu": { "id": "umu-ubisoftconnect", "store": "ubisoft" },
+          "winetricks": ["d3dcompiler_43", "corefonts"],
+          "overrides": { "nvapi,nvapi64": "disabled" },
+          "environment": { "PROTON_ENABLE_NVAPI": "0" },
+          "installer_arguments": ["/S"],
+          "program": "drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe",
+          "arguments": ["-quiet's"],
+          "files": [ { "path": "drive_c/users/{user}/AppData/Local/Ubisoft Game Launcher/settings.yaml", "content": "overlay:\n  enabled: false\n" } ]
+        }"#;
+        std::fs::write(own.join("ubisoft-connect.json"), recipe).unwrap();
+
+        struct NoNet;
+        impl Http for NoNet {
+            fn get(&self, _: &str) -> Result<String> {
+                unreachable!("the person's own recipe is found before any list is asked for")
+            }
+            fn download(&self, _: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+                unreachable!("the launcher is here already: nothing is fetched")
+            }
+        }
+        let url = "https://ubistatic3-a.akamaihd.net/orbit/launcher_installer/UbisoftConnectInstaller.exe";
+        let launcher = install(&NoNet, &dirs, url, &installer, &mut |_, _| true).unwrap();
+        let folder = folder_for(&dirs, url);
+        let prefix = folder.join("prefix");
+        // Its settings file was there before anything ran.
+        let settings = prefix.join("drive_c/users/steamuser/AppData/Local/Ubisoft Game Launcher/settings.yaml");
+        assert_eq!(std::fs::read_to_string(settings).unwrap(), "overlay:\n  enabled: false\n");
+        // First the pieces it needs, then its installer, each told what the recipe sets.
+        let told = std::fs::read_to_string(folder.join("told")).unwrap();
+        let lines: Vec<&str> = told.lines().collect();
+        let says = "id=umu-ubisoftconnect store=ubisoft proton=GE-Proton dlls=nvapi,nvapi64=d nvapi=0 ::";
+        assert_eq!(lines[0], format!("{says} winetricks d3dcompiler_43 corefonts"));
+        assert_eq!(lines[1], format!("{says} {} /S", installer.display()));
+        // What starts it is the program the recipe names (not the larger file beside
+        // it), reads what the recipe sets before the person's own choices, and
+        // passes on what the recipe says to tell it, safely quoted.
+        let script = std::fs::read_to_string(&launcher).unwrap();
+        assert!(script.contains("Ubisoft Game Launcher/UbisoftConnect.exe' '-quiet'\\''s' \"$@\""), "{script}");
+        let at = |what: &str| script.find(what).unwrap_or_else(|| panic!("{what} in {script}"));
+        assert!(at("/recipe' ] && .") < at("/.settings' ] && ."), "the person's choices are read after the recipe's");
+        let kept = std::fs::read_to_string(recipe_file(&folder)).unwrap();
+        assert!(kept.contains("export GAMEID='umu-ubisoftconnect'") && kept.contains("export PROTONPATH='GE-Proton'"));
+        assert!(kept.contains("export WINEDLLOVERRIDES='nvapi,nvapi64=d'") && kept.contains("export STORE='ubisoft'"));
+        // Started, it is run as that game, and the person's own choice of Proton wins.
+        std::fs::remove_file(folder.join("told")).unwrap();
+        assert!(std::process::Command::new(&launcher).status().unwrap().success());
+        let ran = std::fs::read_to_string(folder.join("told")).unwrap();
+        assert!(ran.starts_with("id=umu-ubisoftconnect store=ubisoft proton=GE-Proton"), "{ran}");
+        Choices { proton: Proton::Standard, ..Choices::default() }.write(&app_choices(&folder)).unwrap();
+        std::fs::remove_file(folder.join("told")).unwrap();
+        assert!(std::process::Command::new(&launcher).status().unwrap().success());
+        assert!(std::fs::read_to_string(folder.join("told")).unwrap().contains("proton=standard"));
     }
 }

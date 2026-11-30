@@ -2,8 +2,8 @@
 // button that installs it, its files and versions, ratings, and writing a review.
 
 import { Theme } from "theme.slint";
-import { Detail, OptionRow, SourceSafety, Store, Weighed } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally } from "widgets.slint";
+import { Detail, OptionRow, SameRow, SourceSafety, Store, Weighed } from "types.slint";
+import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
 // Another source the same app can come from: the same five things about it, and
@@ -1014,6 +1014,155 @@ component MoreLink inherits HorizontalLayout {
     }
 }
 
+// "These are the same app": find the other listing, say so, and Bilby sends it to
+// its makers under the person's own GitHub name. What is sent, where it goes and
+// who can read it are said before the button that sends it.
+component SamePanel inherits VerticalLayout {
+    spacing: 10px;
+    Rectangle {
+        height: 26px;
+        width: same-label.preferred-width;
+        accessible-role: button;
+        accessible-label: @tr("Is this the same app as another listing?");
+        accessible-expandable: true;
+        accessible-expanded: Store.same-open;
+        accessible-action-default => { Store.same-open = !Store.same-open; }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { Store.same-open = !Store.same-open; }
+        }
+        same-label := Text {
+            text: @tr("Is this the same app as another listing?") + (Store.same-open ? "  ▴" : "  ▾");
+            color: Theme.accent;
+            font-size: 13px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+    }
+    if Store.same-open : Rectangle {
+        border-radius: 12px;
+        background: Theme.surface;
+        border-width: 1px;
+        border-color: Theme.stroke;
+        height: same-box.preferred-height;
+        same-box := VerticalLayout {
+            width: parent.width;
+            padding: 16px;
+            spacing: 10px;
+            if Store.same-state == 3 : Text {
+                text: @tr("Sent to Bilby's makers under your GitHub name. Thank you.");
+                color: Theme.text;
+                font-size: 14px;
+                wrap: word-wrap;
+            }
+            if Store.same-state == 2 : Busy { }
+            if Store.same-state == 0 : Text {
+                text: @tr("When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you.");
+                color: Theme.text-dim;
+                font-size: 13px;
+                wrap: word-wrap;
+            }
+            if Store.same-state == 0 : SearchField {
+                placeholder: @tr("Search for the other listing");
+                accepted(words) => { Store.same-search(words); }
+            }
+            if Store.same-state == 0 && Store.same-searching : Busy { }
+            if Store.same-state == 0 && Store.same-picked.id == "" : VerticalLayout {
+                spacing: 4px;
+                for row in Store.same-found : Rectangle {
+                    height: 48px;
+                    border-radius: 8px;
+                    background: pick.has-hover ? Theme.bg : transparent;
+                    accessible-role: button;
+                    accessible-label: @tr("{} from {}", row.name, row.source);
+                    accessible-action-default => { Store.same-pick(row.id); }
+                    pick := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { Store.same-pick(row.id); }
+                    }
+                    VerticalLayout {
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        alignment: center;
+                        spacing: 2px;
+                        Text {
+                            text: row.name + "  ·  " + row.source;
+                            color: Theme.text;
+                            font-size: 14px;
+                            font-weight: 600;
+                            overflow: elide;
+                        }
+                        Text {
+                            text: row.summary;
+                            color: Theme.text-dim;
+                            font-size: 12px;
+                            overflow: elide;
+                        }
+                    }
+                }
+            }
+            if Store.same-state <= 1 && Store.same-picked.id != "" : Text {
+                text: @tr("{} ({}) and {} ({}) are the same app.", Store.app.name, Store.app.source, Store.same-picked.name, Store.same-picked.source);
+                color: Theme.text;
+                font-size: 14px;
+                font-weight: 600;
+                wrap: word-wrap;
+            }
+            if Store.same-state == 0 && Store.same-picked.id != "" : Text {
+                text: @tr("Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it.");
+                color: Theme.text-dim;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+            if Store.same-state == 0 && Store.same-picked.id != "" : HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Button { text: @tr("Send"); accessible-label: @tr("Send that these are the same app"); clicked => { Store.same-send(); } }
+                Button { text: @tr("Choose another"); primary: false; clicked => { Store.same-pick(""); } }
+            }
+            // Leave to write in the person's name, asked once and only here.
+            if Store.same-state == 1 : Text {
+                text: @tr("To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send.");
+                color: Theme.text-dim;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+            if Store.same-state == 1 && Store.signin-state == 0 : HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Button { text: @tr("Allow at GitHub"); clicked => { Store.same-allow(); } }
+                Button { text: @tr("Not now"); primary: false; clicked => { Store.same-open = false; } }
+            }
+            if Store.same-state == 1 && Store.signin-state == 1 : Busy { }
+            if Store.same-state == 1 && Store.signin-state == 2 : VerticalLayout {
+                spacing: 10px;
+                Text {
+                    text: @tr("On this or any other device, open github.com/login/device and enter this code:");
+                    color: Theme.text;
+                    font-size: 13px;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: Store.signin-code;
+                    color: Theme.text;
+                    font-size: 30px;
+                    font-weight: 800;
+                    letter-spacing: 3px;
+                    accessible-role: text;
+                    accessible-label: @tr("Sign-in code {}", Store.signin-code);
+                }
+                Text { text: @tr("Waiting for you to enter it. This page updates by itself."); color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    Button { text: @tr("Open that page"); clicked => { Store.open-url("https://github.com/login/device"); } }
+                    Button { text: @tr("Cancel"); primary: false; accessible-label: @tr("Cancel signing in"); clicked => { Store.github-cancel(); } }
+                }
+            }
+        }
+    }
+}
+
 export component DetailsBody inherits Rectangle {
     in property <bool> compact;
     property <bool> show-hidden: false;
@@ -1833,6 +1982,8 @@ export component DetailsBody inherits Rectangle {
                     for detail in Store.technical : DetailRow { detail: detail; }
                 }
             }
+
+            if Store.app.source != "" && !Store.details-loading && !Store.is-website : SamePanel { }
 
             if !compact : HorizontalLayout {
                 spacing: 10px;

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "recipes": [
+    {
+      "addresses": [
+        "https://ubistatic3-a.akamaihd.net/orbit/launcher_installer/"
+      ],
+      "files": [
+        {
+          "content": "overlay:\n  enabled: false\n  forceunhookgame: false\n  fps_enabled: false\n  warning_enabled: false\nuser:\n  closebehavior: CloseBehavior_Close",
+          "path": "drive_c/users/{user}/AppData/Local/Ubisoft Game Launcher/settings.yaml"
+        }
+      ],
+      "format": 1,
+      "id": "ubisoft-connect",
+      "installer_arguments": [
+        "/S"
+      ],
+      "installers": [
+        "UbisoftConnectInstaller.exe"
+      ],
+      "name": "Ubisoft Connect",
+      "notes": "Its overlay is switched off, as it does not draw under Proton. Installed for real with UMU-Proton 11 on Arch Linux on 2026-11-29; nobody has yet watched it start on a machine with a graphics card, so it carries no \"tried\".",
+      "program": "drive_c/Program Files (x86)/Ubisoft/Ubisoft Game Launcher/UbisoftConnect.exe",
+      "winetricks": [
+        "d3dcompiler_43",
+        "corefonts"
+      ]
+    }
+  ]
+}

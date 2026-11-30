@@ -16,6 +16,12 @@ pub struct Settings {
     pub theme: String,
     /// Optional personal access token; raises GitHub's hourly request limit.
     pub github_token: String,
+    /// The person allowed that sign-in to write in their name, so that Bilby can
+    /// file a report for them (see `report`).
+    pub github_writes: bool,
+    /// The pairs of listings the person has reported as one app, so that none is
+    /// sent twice.
+    pub reported_same: Vec<String>,
     /// Offer pre-releases (betas, release candidates) as if they were stable.
     pub include_prereleases: bool,
     /// Which torrent client torrents go to: empty for Bilby's own (where it has

@@ -68,6 +68,13 @@ pub trait Http: Send + Sync {
         Err(Error::Unsupported("cannot send that request".into()))
     }
 
+    /// Send something under one person's account at their word (a report they
+    /// asked to have filed), showing a key for it. Never cached, and neither the key
+    /// nor the answer is written anywhere.
+    fn post_signed(&self, url: &str, _authorization: &str, _body: &str) -> Result<String> {
+        Err(Error::Unsupported(format!("cannot send a request to {url}")))
+    }
+
     /// GET one person's data, showing a key for their account. Never cached, and
     /// neither the key nor the answer is written anywhere.
     fn get_signed(&self, url: &str, _authorization: &str) -> Result<String> {
@@ -297,6 +304,20 @@ impl Http for NetHttp {
         }
     }
 
+    fn post_signed(&self, url: &str, authorization: &str, body: &str) -> Result<String> {
+        let request = self
+            .agent
+            .post(url)
+            .set("Authorization", authorization)
+            .set("Accept", "application/vnd.github+json")
+            .set("Content-Type", "application/json");
+        match request.send_string(body) {
+            Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
+            Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
+            Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
+        }
+    }
+
     fn submit_json(&self, url: &str, body: &str) -> Result<String> {
         match self.agent.post(url).set("Content-Type", "application/json").send_string(body) {
             Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
@@ -468,6 +489,10 @@ impl<H: Http> Http for CachedHttp<H> {
         self.inner.get_signed(url, authorization)
     }
 
+    fn post_signed(&self, url: &str, authorization: &str, body: &str) -> Result<String> {
+        self.inner.post_signed(url, authorization, body)
+    }
+
     fn submit_json(&self, url: &str, body: &str) -> Result<String> {
         self.inner.submit_json(url, body)
     }
@@ -482,6 +507,10 @@ impl<H: Http> Http for CachedHttp<H> {
 }
 
 impl<H: Http + ?Sized> Http for std::sync::Arc<H> {
+    fn post_signed(&self, url: &str, authorization: &str, body: &str) -> Result<String> {
+        (**self).post_signed(url, authorization, body)
+    }
+
     fn quota(&self) -> Option<Quota> {
         (**self).quota()
     }

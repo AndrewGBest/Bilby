@@ -1106,6 +1106,14 @@ impl Http for DemoHttp {
         Err(Error::NotFound(url.to_string()))
     }
 
+    fn post_signed(&self, url: &str, authorization: &str, _body: &str) -> Result<String> {
+        // The fictional GitHub files a report for whoever signed in to it.
+        if url == crate::report::ISSUES && authorization == "Bearer demo-token" {
+            return Ok(json!({ "number": 7, "html_url": "https://github.com/AndrewGBest/Bilby/issues/7" }).to_string());
+        }
+        Err(Error::Status { code: 401, url: url.to_string() })
+    }
+
     fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
         // What the fictional GOG account owns, told to whoever shows its key.
         if url == crate::gog_account::OWNED_URL && authorization == "Bearer demo-gog-key" {

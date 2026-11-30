@@ -387,6 +387,7 @@ only as trustworthy as whoever published it.
 | [Bilby on Android](docs/ANDROID.md) | What works there and how the package is built |
 | [Your own sources](docs/OWN-SOURCES.md) | Publish a list of apps on your own server |
 | [Recipes](docs/RECIPES.md) | Get an app from its maker's website, and share how |
+| [Run recipes](docs/RUN-RECIPES.md) | What a Windows program needs in order to run on Linux, and how that is shared |
 
 ## Taking part
 

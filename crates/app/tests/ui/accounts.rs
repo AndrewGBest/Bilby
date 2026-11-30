@@ -101,3 +101,43 @@ fn signing_in_to_steam_with_a_code_shows_it_and_keeps_only_the_list() {
     tv.store().invoke_steam_signin_qr();
     assert!(tv.store().get_steam_signed_in());
 }
+
+#[test]
+fn two_listings_are_reported_as_one_app_without_leaving_bilby() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.store().invoke_search("kestrel".into());
+    let first = s.store().get_results().row_data(0).expect("the demo has Kestrel");
+    s.store().invoke_open(first.id.clone());
+    assert!(!s.store().get_same_open() && s.store().get_same_state() == 0);
+
+    // Another listing is looked for by name. This one and those already shown with it are not offered.
+    s.store().set_same_open(true);
+    s.store().invoke_same_search("kestrel".into());
+    let found: Vec<_> = s.store().get_same_found().iter().collect();
+    assert!(!found.is_empty(), "the demo has Kestrel in two places");
+    assert!(found.iter().all(|row| row.id != first.id));
+    s.store().invoke_same_pick(found[0].id.clone());
+    assert_eq!(s.store().get_same_picked().id, found[0].id);
+
+    // Not signed in to GitHub with leave to write: sending asks for that, and sends nothing.
+    s.store().invoke_same_send();
+    assert_eq!(s.store().get_same_state(), 1);
+    assert!(s.saved().settings.reported_same.is_empty());
+    // Allowed (the demo's GitHub says yes at once), it is sent without another press.
+    s.store().invoke_same_allow();
+    let saved = s.saved().settings;
+    assert!(saved.github_writes && saved.github_token == "demo-token");
+    assert_eq!(s.store().get_same_state(), 3, "{}", s.store().get_toast());
+    assert_eq!(s.store().get_toast(), "Sent to Bilby's makers under your GitHub name. Thank you.");
+    assert_eq!(saved.reported_same.len(), 1);
+
+    // Said again, nothing is sent twice; and on another page the panel starts afresh.
+    s.store().invoke_same_send();
+    assert_eq!(s.saved().settings.reported_same.len(), 1);
+    s.store().invoke_open(found[0].id.clone());
+    assert!(!s.store().get_same_open() && s.store().get_same_state() == 0 && s.store().get_same_picked().id.is_empty());
+
+    // A token typed in by hand is not counted on to write: Bilby asks first.
+    s.store().invoke_save_token("typed".into());
+    assert!(!s.saved().settings.github_writes);
+}

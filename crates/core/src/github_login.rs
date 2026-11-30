@@ -8,7 +8,8 @@
 //! ours in between.
 //!
 //! The token is asked for with no permissions at all: it can read what anyone can read,
-//! and its only effect is GitHub's higher request allowance for signed-in use.
+//! and its only effect is GitHub's higher request allowance for signed-in use. The one
+//! exception is asked for apart, at the moment it is needed and never before: [`WRITES`].
 
 use crate::error::{Error, Result};
 use crate::http::Http;
@@ -64,9 +65,24 @@ struct Answer {
     interval: Option<u64>,
 }
 
+/// The one permission Bilby ever asks GitHub for, and only when the person asks
+/// Bilby to file something in their name (see `report`): to write to public
+/// repositories as them. GitHub has no narrower one for this kind of sign-in: it is
+/// what opening an issue takes, and it would also allow writing to the person's own
+/// public repositories, which Bilby never does. The page that asks says so.
+pub const WRITES: &str = "public_repo";
+
 /// Ask GitHub for a code. No permissions are requested.
 pub fn start(http: &dyn Http) -> Result<DeviceCode> {
-    let body = format!("client_id={CLIENT_ID}");
+    start_for(http, "")
+}
+
+/// Ask GitHub for a code for a sign-in with this permission ("" for none).
+pub fn start_for(http: &dyn Http, scope: &str) -> Result<DeviceCode> {
+    let body = match scope {
+        "" => format!("client_id={CLIENT_ID}"),
+        scope => format!("client_id={CLIENT_ID}&scope={}", crate::http::url_encode(scope)),
+    };
     let code: DeviceCode = serde_json::from_str(&http.post_form(CODE_URL, &body)?)?;
     // Only GitHub's own page is ever shown or opened.
     if !code.verification_uri.starts_with("https://github.com/") || code.user_code.is_empty() {

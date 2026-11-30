@@ -74,13 +74,21 @@ impl App {
     /// Sign in to GitHub with a code: show it, then wait for the person to enter it at
     /// GitHub. The token that comes back is kept exactly like a pasted one.
     pub fn github_signin(self: &Arc<Self>, ui: &AppWindow) {
+        self.github_signin_for(ui, false)
+    }
+
+    /// The same, asking GitHub also for leave to write in the person's name when
+    /// `writes`: only ever at the moment they ask Bilby to file something for them
+    /// (see `same`), which is then sent as soon as the leave is given.
+    pub(crate) fn github_signin_for(self: &Arc<Self>, ui: &AppWindow, writes: bool) {
         use bilby_core::github_login::{self, Poll};
+        let scope = if writes { github_login::WRITES } else { "" };
         let generation = self.signin_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
         store.set_signin_code(SharedString::new());
         store.set_signin_state(1);
         self.job(
-            |app| github_login::start(app.catalog().http().as_ref()),
+            move |app| github_login::start_for(app.catalog().http().as_ref(), scope),
             move |app, ui, started| {
                 let store = ui.global::<Store>();
                 if app.signin_generation.load(Ordering::SeqCst) != generation {
@@ -142,10 +150,17 @@ impl App {
                         store.set_signin_code(SharedString::new());
                         match outcome {
                             Ok(Some(token)) => {
-                                app.update_state(ui, |state| state.settings.github_token = token);
+                                app.update_state(ui, |state| {
+                                    state.settings.github_token = token;
+                                    state.settings.github_writes = writes;
+                                });
                                 app.rebuild_catalog();
                                 app.refresh_settings(ui);
                                 app.toast(ui, "Signed in to GitHub", false);
+                                // What the person was sending when they were asked.
+                                if writes && store.get_same_state() == crate::same::ASKING {
+                                    app.same_send(ui);
+                                }
                             }
                             Ok(None) => {}
                             Err(e) => app.toast(ui, &e.to_string(), true),

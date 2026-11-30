@@ -448,6 +448,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     });
     on!(on_github_signin, |app, ui| { app.github_signin(ui) });
     on!(on_github_cancel, |app, ui| { app.github_cancel(ui) });
+    on!(on_same_search, |app, ui, words| { app.same_search(ui, words.as_str()) });
+    on!(on_same_pick, |app, ui, id| { app.same_pick(ui, id.as_str()) });
+    on!(on_same_send, |app, ui| { app.same_send(ui) });
+    on!(on_same_allow, |app, ui| { app.same_allow(ui) });
     on!(on_steam_signin, |app, ui| { app.steam_signin(ui) });
     on!(on_check_store_update, |app, ui| { app.check_store_update_now(ui) });
     on!(on_steam_signin_qr, |app, ui| { app.steam_signin_qr(ui) });
@@ -469,7 +473,11 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_save_token, |app, ui, token| {
         let token = token.trim().to_string();
         let cleared = token.is_empty();
-        app.update_state(ui, |state| state.settings.github_token = token);
+        // A token typed in may write or may not: Bilby asks before it counts on it.
+        app.update_state(ui, |state| {
+            state.settings.github_token = token;
+            state.settings.github_writes = false;
+        });
         app.rebuild_catalog();
         app.refresh_settings(ui);
         app.toast(ui, if cleared { "Signed out of GitHub" } else { "Token saved on this device" }, false);
