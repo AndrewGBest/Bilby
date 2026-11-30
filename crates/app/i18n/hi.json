@@ -1873,5 +1873,9 @@
  "Works for {} of {} people on systems like yours": "आपके जैसे सिस्टम वाले {} लोगों ({} में से) के लिए काम करती है",
  "Works for {} of {} people, none of them on a system like yours": "{} लोगों ({} में से) के लिए काम करती है, उनमें से कोई आपके जैसे सिस्टम पर नहीं",
  "Your own recipe": "आपकी अपनी रेसिपी",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "Windows के लिए बना है: GOG पर इसका Linux संस्करण नहीं है। खरीदने के बाद यह Linux पर Proton के ज़रिए चलता है, जो अधिकांश गेम के लिए काम करता है, पर सभी के लिए नहीं। Heroic Games Launcher और Lutris इसी तरह GOG गेम इंस्टॉल करके चलाते हैं।"
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "Windows के लिए बना है: GOG पर इसका Linux संस्करण नहीं है। खरीदने के बाद यह Linux पर Proton के ज़रिए चलता है, जो अधिकांश गेम के लिए काम करता है, पर सभी के लिए नहीं। Heroic Games Launcher और Lutris इसी तरह GOG गेम इंस्टॉल करके चलाते हैं।",
+ "Add-ons": "ऐड-ऑन",
+ "Sold separately, to add to {}. Each needs the game itself.": "अलग से बिकते हैं, {} में जोड़ने के लिए। हर एक के लिए मूल गेम चाहिए।",
+ "An add-on for {}. It needs that game to be of any use.": "{} के लिए एक ऐड-ऑन। इसके काम आने के लिए वह गेम चाहिए।",
+ "See the game": "गेम देखें"
 }

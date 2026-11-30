@@ -805,6 +805,53 @@ fn f_droid_apps_are_found_and_each_version_is_one_apk() {
 // ---- other stores, handed over to ----
 
 #[test]
+fn a_steam_game_lists_its_add_ons_and_is_ranked_by_how_many_reviewed_it() {
+    use bilby_core::source::steam::Steam;
+    use bilby_core::source::Source;
+    let game = r#"{"10":{"success":true,"data":{"type":"game","name":"Night City","steam_appid":10,"is_free":false,
+        "dlc":[11,12],"price_overview":{"currency":"USD","final":5999,"final_formatted":"$59.99"}}}}"#;
+    let add_on = r#"{"11":{"success":true,"data":{"type":"dlc","name":"Night City: Dogtown","steam_appid":11,
+        "is_free":false,"short_description":"A new district.","fullgame":{"appid":"10","name":"Night City"},
+        "price_overview":{"currency":"USD","final":2999,"final_formatted":"$29.99"}}}}"#;
+    let free = r#"{"12":{"success":true,"data":{"type":"dlc","name":"Night City Bonus","steam_appid":12,"is_free":true,
+        "fullgame":{"appid":"10","name":"Night City"}}}}"#;
+    let page = r#"{"results_html":"<a data-ds-appid=\"620\"><span data-tooltip-html=\"Overwhelmingly Positive&lt;br&gt;98% of the 380,123 user reviews for this game are positive.\"></span></a>"}"#;
+    let server = Server::start(vec![
+        ("/st/appdetails?appids=10&l=english&cc=US", Reply::json(game)),
+        ("/st/appdetails?appids=11&l=english&cc=US", Reply::json(add_on)),
+        ("/st/appdetails?appids=12&l=english&cc=US", Reply::json(free)),
+        ("/st/storesearch/?term=portal&l=english&cc=US", Reply::json(&fixture("steam_search.json"))),
+        (
+            "/st/search/results/?term=portal&infinite=1&count=25&start=0&cc=US&l=english&category1=998",
+            Reply::json(page),
+        ),
+    ]);
+    let linux = Platform::preset("linux-x64-debian").unwrap();
+    let steam = Steam::with_api(Arc::new(client(&server, None)), &server.url("/st"), &linux, vec![], true);
+    // What is sold to add to the game, each with its price.
+    let add_ons = steam.add_ons("10");
+    let told: Vec<_> = add_ons.iter().map(|a| (a.id.to_string(), a.name.as_str(), a.price.as_deref())).collect();
+    assert_eq!(
+        told,
+        [
+            ("steam:11".to_string(), "Night City: Dogtown", Some("$29.99")),
+            ("steam:12".to_string(), "Night City Bonus", Some("Free"))
+        ]
+    );
+    // An add-on names the game it is for; a game names none.
+    assert_eq!(
+        steam.add_on_to("11").map(|game| (game.id.to_string(), game.name)),
+        Some(("steam:10".into(), "Night City".into()))
+    );
+    assert!(steam.add_on_to("10").is_none() && steam.add_ons("11").is_empty());
+    // A search hit carries how many players reviewed it, where Steam's page says.
+    let hits = steam.search("portal", 10).unwrap();
+    assert_eq!(hits[0].popularity, Some(380_123));
+    assert!((hits[0].rating.unwrap().stars - 4.9).abs() < 0.01);
+    assert_eq!(hits[1].popularity, None);
+}
+
+#[test]
 fn steam_apps_are_found_and_handed_to_steam() {
     use bilby_core::source::steam::Steam;
     let server = Server::start(vec![

@@ -15,6 +15,7 @@ use crate::http::{url_encode, Http};
 use crate::model::{AppId, AppSummary, Asset, Controls, Discount, Rating, Release, SourceKind, Video};
 use crate::platform::{FormFactor, Os, Platform};
 use serde::Deserialize;
+use serde_json::Value;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -416,7 +417,25 @@ struct Details {
     /// What kind of game it is, in Steam's words: "RPG", "Simulation".
     #[serde(default)]
     genres: Vec<Genre>,
+    /// The numbers of what is sold to add to it.
+    #[serde(default)]
+    dlc: Vec<u64>,
+    /// The game this is an add-on to, when it is one.
+    #[serde(default)]
+    fullgame: Option<FullGame>,
 }
+
+#[derive(Deserialize)]
+struct FullGame {
+    /// Steam writes this number in quotes.
+    #[serde(default)]
+    appid: Value,
+    #[serde(default)]
+    name: String,
+}
+
+/// How many of a game's add-ons are shown: some games sell hundreds.
+const ADD_ONS: usize = 12;
 
 #[derive(Deserialize)]
 struct Genre {
@@ -697,6 +716,41 @@ impl Source for Steam {
                 self.mark_installed(app)
             })
             .collect())
+    }
+
+    /// [Run against store.steampowered.com for Cyberpunk 2077, whose three add-ons
+    /// it lists, and for Phantom Liberty, which names the game it is for.]
+    fn add_ons(&self, key: &str) -> Vec<AppSummary> {
+        let Ok(game) = self.details(key) else { return Vec::new() };
+        // Each is asked about by itself: Steam answers for one game at a time.
+        game.dlc
+            .iter()
+            .take(ADD_ONS)
+            .filter_map(|id| {
+                let d = self.details(&id.to_string()).ok()?;
+                let mut app = AppSummary::new(AppId::new(SourceKind::Steam, d.steam_appid.to_string()), d.name);
+                app.summary = d.short_description.unwrap_or_default();
+                app.price = price_text(d.price_overview.as_ref(), d.is_free);
+                app.discount = discount_of(d.price_overview.as_ref());
+                app.icon_url = own_picture(d.header_image);
+                app.homepage = format!("https://store.steampowered.com/app/{}", d.steam_appid);
+                app.category = Some("Games".to_string());
+                Some(self.mark_installed(app))
+            })
+            .collect()
+    }
+
+    fn add_on_to(&self, key: &str) -> Option<AppSummary> {
+        let full = self.details(key).ok()?.fullgame?;
+        let id = match &full.appid {
+            Value::String(text) => text.parse::<u64>().ok()?,
+            other => other.as_u64()?,
+        };
+        (!full.name.trim().is_empty()).then(|| {
+            let mut app = AppSummary::new(AppId::new(SourceKind::Steam, id.to_string()), full.name.trim().to_string());
+            app.homepage = format!("https://store.steampowered.com/app/{id}");
+            self.mark_installed(app)
+        })
     }
 
     /// The game's own announcements: what its makers posted for its players, and

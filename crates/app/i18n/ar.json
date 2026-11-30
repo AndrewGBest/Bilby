@@ -1929,5 +1929,9 @@
  "Works for {} of {} people on systems like yours": "يعمل لدى {} من {} أشخاص على أنظمة مثل نظامك",
  "Works for {} of {} people, none of them on a system like yours": "يعمل لدى {} من {} أشخاص، وليس أيٌّ منهم على نظام مثل نظامك",
  "Your own recipe": "وصفك الخاص",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "مصمَّم لـ Windows: لا توجد لدى GOG نسخة منه لـ Linux. بعد شرائه يعمل على Linux عبر Proton، الذي ينجح مع معظم الألعاب لا كلها. يثبّت Heroic Games Launcher وLutris ألعاب GOG ويشغّلانها بهذه الطريقة."
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "مصمَّم لـ Windows: لا توجد لدى GOG نسخة منه لـ Linux. بعد شرائه يعمل على Linux عبر Proton، الذي ينجح مع معظم الألعاب لا كلها. يثبّت Heroic Games Launcher وLutris ألعاب GOG ويشغّلانها بهذه الطريقة.",
+ "Add-ons": "الإضافات",
+ "Sold separately, to add to {}. Each needs the game itself.": "تُباع منفصلة لتُضاف إلى {}. كلٌّ منها يحتاج إلى اللعبة نفسها.",
+ "An add-on for {}. It needs that game to be of any use.": "إضافة للعبة {}. لا فائدة منها دون تلك اللعبة.",
+ "See the game": "عرض اللعبة"
 }

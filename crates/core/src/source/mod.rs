@@ -104,6 +104,18 @@ pub trait Source: Send + Sync {
         Vec::new()
     }
 
+    /// What is sold to add to a game (its DLC), as the store lists it: each an
+    /// entry of its own with its name and price, whose page is opened like any
+    /// other. Empty for anything that has none.
+    fn add_ons(&self, _key: &str) -> Vec<AppSummary> {
+        Vec::new()
+    }
+
+    /// The game this is an add-on to, when it is one: it is of no use without it.
+    fn add_on_to(&self, _key: &str) -> Option<AppSummary> {
+        None
+    }
+
     /// Videos the source publishes for the app (Steam's trailers).
     fn videos(&self, _key: &str) -> Vec<crate::model::Video> {
         Vec::new()

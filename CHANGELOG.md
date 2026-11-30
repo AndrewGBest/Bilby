@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- A game's page lists its add-ons (DLC) from Steam or GOG, each with its price and a
+  page of its own, and an add-on's page says first which game it needs.
+
 - A game's page offers every store that sells it. On Linux, GOG's games made for
   Windows are no longer left out (they run through Proton, as Steam's do), and a
   game's page opened from anywhere, not only from a search, finds it at the other

@@ -156,6 +156,10 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "즐겨찾기에 추가"
 
+msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "추가 콘텐츠"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Prowlarr 또는 Jackett의 주소"
@@ -211,6 +215,10 @@ msgstr "이 기기에서 실행되지 않는 앱도 표시"
 msgctxt "SettingsBody"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "올린 사람이 권리를 밝히지 않은 것도 표시합니다. 각각 \"올린 사람이 권리를 밝히지 않음\"으로 표시됩니다. 상당수는 누군가의 재산이며, Archive가 도서관처럼 보관하는 것입니다."
+
+msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "{}의 추가 콘텐츠입니다. 해당 게임이 있어야 쓸 수 있습니다."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -1093,6 +1101,10 @@ msgctxt "AppTile"
 msgid "Install {} now"
 msgstr "지금 {} 설치"
 
+msgctxt "AddOnsPanel"
+msgid "Installed"
+msgstr "설치됨"
+
 msgctxt "AppRow"
 msgid "Installed"
 msgstr "설치됨"
@@ -1531,6 +1543,14 @@ msgid "Open the full log"
 msgstr "전체 로그 열기"
 
 msgctxt "ActivityBox"
+msgid "Open {}"
+msgstr "{} 열기"
+
+msgctxt "AddOnsPanel"
+msgid "Open {}"
+msgstr "{} 열기"
+
+msgctxt "DetailsBody"
 msgid "Open {}"
 msgstr "{} 열기"
 
@@ -2078,6 +2098,10 @@ msgctxt "SourceRow"
 msgid "See it there"
 msgstr "페이지 보기"
 
+msgctxt "DetailsBody"
+msgid "See the game"
+msgstr "게임 보기"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "공간을 차지하는 항목 보기"
@@ -2410,6 +2434,10 @@ msgstr "이 버전 건너뛰기"
 msgctxt "SettingsBody"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "PIN 없이는 이 기기에 아무것도 추가하거나 제거할 수 없게 합니다."
+
+msgctxt "AddOnsPanel"
+msgid "Sold separately, to add to {}. Each needs the game itself."
+msgstr "별도 판매되며 {}에 추가하는 콘텐츠입니다. 모두 게임 본편이 필요합니다."
 
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."

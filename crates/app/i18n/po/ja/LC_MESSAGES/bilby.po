@@ -156,6 +156,10 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "お気に入りに追加"
 
+msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "追加コンテンツ"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Prowlarr または Jackett のアドレス"
@@ -211,6 +215,10 @@ msgstr "このデバイスで動作しないアプリも表示する"
 msgctxt "SettingsBody"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "アップロードした人が権利を示していないものも表示します。それぞれ「アップロード者による権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。"
+
+msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "{} の追加コンテンツです。利用にはそのゲームが必要です。"
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -1093,6 +1101,10 @@ msgctxt "AppTile"
 msgid "Install {} now"
 msgstr "{} を今すぐインストール"
 
+msgctxt "AddOnsPanel"
+msgid "Installed"
+msgstr "インストール済み"
+
 msgctxt "AppRow"
 msgid "Installed"
 msgstr "インストール済み"
@@ -1531,6 +1543,14 @@ msgid "Open the full log"
 msgstr "完全なログを開く"
 
 msgctxt "ActivityBox"
+msgid "Open {}"
+msgstr "{}を開く"
+
+msgctxt "AddOnsPanel"
+msgid "Open {}"
+msgstr "{}を開く"
+
+msgctxt "DetailsBody"
 msgid "Open {}"
 msgstr "{}を開く"
 
@@ -2078,6 +2098,10 @@ msgctxt "SourceRow"
 msgid "See it there"
 msgstr "ページを見る"
 
+msgctxt "DetailsBody"
+msgid "See the game"
+msgstr "ゲームを見る"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "容量の内訳を見る"
@@ -2410,6 +2434,10 @@ msgstr "このバージョンをスキップ"
 msgctxt "SettingsBody"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "PIN なしでは、このデバイスに何も追加・削除できないようにします。"
+
+msgctxt "AddOnsPanel"
+msgid "Sold separately, to add to {}. Each needs the game itself."
+msgstr "別売りで、{} に追加するものです。いずれもゲーム本体が必要です。"
 
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."

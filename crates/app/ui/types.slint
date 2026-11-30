@@ -565,6 +565,10 @@ export global Store {
     in-out property <bool> vote-works;
     in property <int> vote-issue;
     callback vote(bool);
+    // What is sold to add to the open game (its DLC), each opened like any app; and,
+    // on an add-on's own page, the game it is for (no id where it is not one).
+    in property <[AppCard]> add-ons;
+    in property <AppCard> add-on-to;
     in property <string> warning;
     in property <string> homepage;
     // The other pages its makers name: for reporting a problem, giving, the code, help.

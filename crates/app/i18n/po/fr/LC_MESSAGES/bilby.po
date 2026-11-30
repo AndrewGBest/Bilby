@@ -156,6 +156,10 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "Ajouter aux favoris"
 
+msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "Extensions"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Adresse de Prowlarr ou Jackett"
@@ -211,6 +215,10 @@ msgstr "Afficher aussi les applications qui ne fonctionnent pas sur cet appareil
 msgctxt "SettingsBody"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "Afficher aussi ce pour quoi le déposant n'a indiqué aucun droit. Chaque élément porte la mention « Aucun droit indiqué par le déposant » : une bonne part appartient à quelqu'un, et l'Archive le conserve comme une bibliothèque."
+
+msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "Une extension pour {}. Elle nécessite ce jeu pour servir à quelque chose."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -1094,6 +1102,10 @@ msgctxt "AppTile"
 msgid "Install {} now"
 msgstr "Installer {} maintenant"
 
+msgctxt "AddOnsPanel"
+msgid "Installed"
+msgstr "Installé"
+
 msgctxt "AppRow"
 msgid "Installed"
 msgstr "Installé"
@@ -1533,6 +1545,14 @@ msgid "Open the full log"
 msgstr "Ouvrir le journal complet"
 
 msgctxt "ActivityBox"
+msgid "Open {}"
+msgstr "Ouvrir {}"
+
+msgctxt "AddOnsPanel"
+msgid "Open {}"
+msgstr "Ouvrir {}"
+
+msgctxt "DetailsBody"
 msgid "Open {}"
 msgstr "Ouvrir {}"
 
@@ -2080,6 +2100,10 @@ msgctxt "SourceRow"
 msgid "See it there"
 msgstr "Voir la page"
 
+msgctxt "DetailsBody"
+msgid "See the game"
+msgstr "Voir le jeu"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "Voir ce qui prend de la place"
@@ -2413,6 +2437,10 @@ msgstr "Ignorer cette version"
 msgctxt "SettingsBody"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "Pour que rien ne soit ajouté à cet appareil ni retiré sans lui."
+
+msgctxt "AddOnsPanel"
+msgid "Sold separately, to add to {}. Each needs the game itself."
+msgstr "Vendues séparément, à ajouter à {}. Chacune nécessite le jeu lui-même."
 
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."

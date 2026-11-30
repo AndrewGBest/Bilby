@@ -766,6 +766,56 @@ component WeighCell inherits Rectangle {
     }
 }
 
+// What is sold to add to a game, as its store lists it: each with its price, and
+// a page of its own one press away.
+component AddOnsPanel inherits VerticalLayout {
+    spacing: 10px;
+    Text { text: @tr("Add-ons"); color: Theme.text; font-size: 17px; font-weight: 700; }
+    Text {
+        text: @tr("Sold separately, to add to {}. Each needs the game itself.", Store.app.name);
+        color: Theme.text-dim;
+        font-size: 12px;
+        wrap: word-wrap;
+    }
+    for card in Store.add-ons : Rectangle {
+        height: max(64px, row.preferred-height);
+        border-radius: 12px;
+        background: touch.has-hover ? Theme.surface-2 : Theme.surface;
+        border-width: 1px;
+        border-color: Theme.stroke;
+        accessible-role: button;
+        accessible-label: @tr("Open {}", card.name);
+        accessible-action-default => { Store.open(card.id); }
+        touch := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { Store.open(card.id); }
+        }
+        row := HorizontalLayout {
+            padding: 10px;
+            padding-left: 12px;
+            padding-right: 14px;
+            spacing: 12px;
+            VerticalLayout { alignment: center; AppIcon { initials: card.initials; tint: card.tint; icon: card.icon; size: 44px; } }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: center;
+                spacing: 2px;
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    Text { text: card.name; color: Theme.text; font-size: 14px; font-weight: 700; overflow: elide; vertical-alignment: center; }
+                    if card.installed : Chip { text: @tr("Installed"); tone: Theme.ok; font-size: 10px; }
+                }
+                if card.summary != "" : Text { text: card.summary; color: Theme.text-dim; font-size: 12px; overflow: elide; }
+            }
+            VerticalLayout {
+                alignment: center;
+                Text { text: card.price; color: Theme.text; font-size: 13px; font-weight: 600; horizontal-alignment: right; }
+            }
+        }
+    }
+}
+
 // Other apps that do the same job: each with the few facts people choose by, and
 // all of them side by side with this one for whoever wants to compare.
 component SimilarPanel inherits VerticalLayout {
@@ -1468,6 +1518,38 @@ export component DetailsBody inherits Rectangle {
                 alignment: center;
                 more <=> root.more;
             }
+            // An add-on is of no use without its game: said first, with the way there.
+            if Store.add-on-to.id != "" : Rectangle {
+                border-radius: 12px;
+                background: Theme.accent.with-alpha(0.10);
+                height: add-on-row.preferred-height;
+                accessible-role: button;
+                accessible-label: @tr("Open {}", Store.add-on-to.name);
+                accessible-action-default => { Store.open(Store.add-on-to.id); }
+                TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { Store.open(Store.add-on-to.id); }
+                }
+                add-on-row := HorizontalLayout {
+                    padding: 12px;
+                    spacing: 10px;
+                    Text {
+                        horizontal-stretch: 1;
+                        text: @tr("An add-on for {}. It needs that game to be of any use.", Store.add-on-to.name);
+                        color: Theme.text;
+                        font-size: 13px;
+                        wrap: word-wrap;
+                        vertical-alignment: center;
+                    }
+                    Text {
+                        text: @tr("See the game") + "  ›";
+                        color: Theme.accent;
+                        font-size: 13px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                }
+            }
             if Store.recipes.length > 0 && !Store.details-loading : RecipePanel { compact: compact; }
             if Store.vote-state != 0 : VotePanel { }
             if root.more && Store.versions.length > 1 : Flickable {
@@ -1946,6 +2028,9 @@ export component DetailsBody inherits Rectangle {
 
             // Someone who has not installed it reads what it is first.
             if Store.notes != "" && Store.installed-version == "" : WhatsNew { }
+
+            // What is sold to add to the game.
+            if Store.add-ons.length > 0 : AddOnsPanel { }
 
             // What its makers have written lately for the people who use it: their
             // announcements, in their own words, each with the way to the rest.

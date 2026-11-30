@@ -1859,5 +1859,9 @@
  "Works for {} of {} people on systems like yours": "在与你类似的系统上,{} / {} 人表示有效",
  "Works for {} of {} people, none of them on a system like yours": "{} / {} 人表示有效,但其中没有人使用与你类似的系统",
  "Your own recipe": "你自己的配方",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "为 Windows 制作:GOG 没有它的 Linux 版本。购买后可通过 Proton 在 Linux 上运行,大多数游戏都能运行,但并非全部。Heroic Games Launcher 和 Lutris 就是这样安装并运行 GOG 游戏的。"
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "为 Windows 制作:GOG 没有它的 Linux 版本。购买后可通过 Proton 在 Linux 上运行,大多数游戏都能运行,但并非全部。Heroic Games Launcher 和 Lutris 就是这样安装并运行 GOG 游戏的。",
+ "Add-ons": "附加内容",
+ "Sold separately, to add to {}. Each needs the game itself.": "单独出售,用于添加到 {}。每一项都需要游戏本体。",
+ "An add-on for {}. It needs that game to be of any use.": "{} 的附加内容。需要先有该游戏才能使用。",
+ "See the game": "查看游戏"
 }

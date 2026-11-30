@@ -156,6 +156,10 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "Добавить в избранное"
 
+msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "Дополнения"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Адрес Prowlarr или Jackett"
@@ -211,6 +215,10 @@ msgstr "Показывать и приложения, которые не раб
 msgctxt "SettingsBody"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "Показывать и то, для чего загрузивший не указал прав. Каждый такой результат помечен «Загрузивший не указал прав»: многое из этого — чья-то собственность, которую Archive хранит, как библиотека."
+
+msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "Дополнение для {}. Без этой игры оно бесполезно."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -1095,6 +1103,10 @@ msgctxt "AppTile"
 msgid "Install {} now"
 msgstr "Установить {} сейчас"
 
+msgctxt "AddOnsPanel"
+msgid "Installed"
+msgstr "Установлено"
+
 msgctxt "AppRow"
 msgid "Installed"
 msgstr "Установлено"
@@ -1535,6 +1547,14 @@ msgid "Open the full log"
 msgstr "Открыть полный журнал"
 
 msgctxt "ActivityBox"
+msgid "Open {}"
+msgstr "Открыть {}"
+
+msgctxt "AddOnsPanel"
+msgid "Open {}"
+msgstr "Открыть {}"
+
+msgctxt "DetailsBody"
 msgid "Open {}"
 msgstr "Открыть {}"
 
@@ -2082,6 +2102,10 @@ msgctxt "SourceRow"
 msgid "See it there"
 msgstr "Открыть страницу"
 
+msgctxt "DetailsBody"
+msgid "See the game"
+msgstr "Открыть игру"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "Показать, что занимает место"
@@ -2416,6 +2440,10 @@ msgstr "Пропустить эту версию"
 msgctxt "SettingsBody"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "Чтобы без него на это устройство ничего нельзя было добавить и ничего нельзя было с него удалить."
+
+msgctxt "AddOnsPanel"
+msgid "Sold separately, to add to {}. Each needs the game itself."
+msgstr "Продаются отдельно, как дополнения к {}. Для каждого нужна сама игра."
 
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."

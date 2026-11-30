@@ -156,6 +156,10 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "添加到收藏"
 
+msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "附加内容"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Prowlarr 或 Jackett 的地址"
@@ -211,6 +215,10 @@ msgstr "同时显示无法在此设备上运行的应用"
 msgctxt "SettingsBody"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "同时显示上传者未注明权利的内容。每一项都标为“上传者未注明权利”：其中很多是别人的财产，由 Archive 像图书馆一样保存。"
+
+msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "{} 的附加内容。需要先有该游戏才能使用。"
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -1093,6 +1101,10 @@ msgctxt "AppTile"
 msgid "Install {} now"
 msgstr "立即安装 {}"
 
+msgctxt "AddOnsPanel"
+msgid "Installed"
+msgstr "已安装"
+
 msgctxt "AppRow"
 msgid "Installed"
 msgstr "已安装"
@@ -1531,6 +1543,14 @@ msgid "Open the full log"
 msgstr "打开完整日志"
 
 msgctxt "ActivityBox"
+msgid "Open {}"
+msgstr "打开{}"
+
+msgctxt "AddOnsPanel"
+msgid "Open {}"
+msgstr "打开{}"
+
+msgctxt "DetailsBody"
 msgid "Open {}"
 msgstr "打开{}"
 
@@ -2078,6 +2098,10 @@ msgctxt "SourceRow"
 msgid "See it there"
 msgstr "前往查看"
 
+msgctxt "DetailsBody"
+msgid "See the game"
+msgstr "查看游戏"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "查看占用情况"
@@ -2410,6 +2434,10 @@ msgstr "跳过此版本"
 msgctxt "SettingsBody"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "这样未经它许可，就无法在此设备上添加或移除任何东西。"
+
+msgctxt "AddOnsPanel"
+msgid "Sold separately, to add to {}. Each needs the game itself."
+msgstr "单独出售,用于添加到 {}。每一项都需要游戏本体。"
 
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."

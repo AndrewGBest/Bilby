@@ -156,6 +156,10 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "إضافة إلى المفضلة"
 
+msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "الإضافات"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "عنوان Prowlarr أو Jackett"
@@ -211,6 +215,10 @@ msgstr "إظهار التطبيقات التي لا تعمل على هذا ال�
 msgctxt "SettingsBody"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "اعرض أيضًا ما لم يذكر رافعه أي حقوق له. كل عنصر يُعلَّم بعبارة «لم يذكر الرافع أي حقوق»: كثير منه ملك لآخرين، يحتفظ به Archive كما تحتفظ المكتبة بالأشياء."
+
+msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "إضافة للعبة {}. لا فائدة منها دون تلك اللعبة."
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -1098,6 +1106,10 @@ msgctxt "AppTile"
 msgid "Install {} now"
 msgstr "تثبيت {} الآن"
 
+msgctxt "AddOnsPanel"
+msgid "Installed"
+msgstr "مثبّت"
+
 msgctxt "AppRow"
 msgid "Installed"
 msgstr "مثبّت"
@@ -1541,6 +1553,14 @@ msgid "Open the full log"
 msgstr "افتح السجل الكامل"
 
 msgctxt "ActivityBox"
+msgid "Open {}"
+msgstr "افتح {}"
+
+msgctxt "AddOnsPanel"
+msgid "Open {}"
+msgstr "افتح {}"
+
+msgctxt "DetailsBody"
 msgid "Open {}"
 msgstr "افتح {}"
 
@@ -2088,6 +2108,10 @@ msgctxt "SourceRow"
 msgid "See it there"
 msgstr "عرض الصفحة"
 
+msgctxt "DetailsBody"
+msgid "See the game"
+msgstr "عرض اللعبة"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "عرض ما يشغل المساحة"
@@ -2425,6 +2449,10 @@ msgstr "تخطي هذا الإصدار"
 msgctxt "SettingsBody"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "حتى لا يُضاف شيء إلى هذا الجهاز أو يُزال منه دونه."
+
+msgctxt "AddOnsPanel"
+msgid "Sold separately, to add to {}. Each needs the game itself."
+msgstr "تُباع منفصلة لتُضاف إلى {}. كلٌّ منها يحتاج إلى اللعبة نفسها."
 
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."

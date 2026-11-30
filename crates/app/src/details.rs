@@ -151,6 +151,8 @@ impl App {
         store.set_license_kind(SharedString::new());
         store.set_technical(ModelRc::default());
         store.set_news(ModelRc::default());
+        store.set_add_ons(ModelRc::default());
+        store.set_add_on_to(AppCard::default());
         self.clear_same(ui);
         self.clear_recipes(ui);
         store.set_similar(ModelRc::default());
@@ -237,6 +239,8 @@ impl App {
                         app.load_recipes(ui);
                         // For a game from one store: the other stores that have it.
                         app.load_elsewhere(ui);
+                        // And what is sold to add to it, or the game it adds to.
+                        app.load_add_ons(ui);
                         // A torrent the chosen client already has: how far it has got.
                         // (Its own page, or a project's that offers one Bilby is fetching.)
                         let fetching = app.torrents.as_ref().is_some_and(|client| client.progress(&id).is_some());
@@ -622,6 +626,35 @@ impl App {
                     })
                     .collect();
                 ui.global::<Store>().set_news(ModelRc::new(VecModel::from(rows)));
+            },
+        );
+    }
+
+    /// A game's add-ons, and for an add-on the game it is for. Extra: without an
+    /// answer the page has neither.
+    pub(crate) fn load_add_ons(self: &Arc<Self>, ui: &AppWindow) {
+        let Some(id) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.id.clone()) else { return };
+        if !matches!(id.source, SourceKind::Steam | SourceKind::Gog) {
+            return;
+        }
+        let _ = ui;
+        let shown = id.to_string();
+        self.job(
+            move |app| {
+                let catalog = app.catalog();
+                Ok((catalog.add_ons(&id), catalog.add_on_to(&id)))
+            },
+            move |app, ui, found: bilby_core::Result<(Vec<AppSummary>, Option<AppSummary>)>| {
+                let store = ui.global::<Store>();
+                let Ok((add_ons, game)) = found else { return };
+                if store.get_app().id != shown.as_str() {
+                    return;
+                }
+                store.set_add_ons(app.cards(&add_ons));
+                if let Some(card) = game.and_then(|game| app.cards(&[game]).iter().next()) {
+                    store.set_add_on_to(card);
+                }
+                app.load_pictures(ui);
             },
         );
     }

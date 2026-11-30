@@ -526,6 +526,80 @@ impl Source for Gog {
         Some("GOG")
     }
 
+    /// [Run against api.gog.com for Cyberpunk 2077 (1423049311), which lists
+    /// Phantom Liberty among its add-ons.]
+    fn add_ons(&self, key: &str) -> Vec<AppSummary> {
+        #[derive(Deserialize)]
+        struct WithAddOns {
+            #[serde(default)]
+            expanded_dlcs: Vec<AddOn>,
+        }
+        #[derive(Deserialize)]
+        struct AddOn {
+            id: u64,
+            #[serde(default)]
+            title: String,
+            #[serde(default)]
+            slug: Option<String>,
+            #[serde(default)]
+            images: Option<Images>,
+        }
+        #[derive(Deserialize)]
+        struct Prices {
+            #[serde(rename = "_embedded")]
+            embedded: Embedded,
+        }
+        #[derive(Deserialize)]
+        struct Embedded {
+            #[serde(default)]
+            prices: Vec<Price>,
+        }
+        #[derive(Deserialize)]
+        #[serde(rename_all = "camelCase")]
+        struct Price {
+            #[serde(default)]
+            final_price: String,
+        }
+        if !crate::model::valid_key(SourceKind::Gog, key) {
+            return Vec::new();
+        }
+        let asked = self.http.get(&format!("{}/products/{key}?expand=expanded_dlcs", self.api));
+        let Some(game) = asked.ok().and_then(|text| serde_json::from_str::<WithAddOns>(&text).ok()) else {
+            return Vec::new();
+        };
+        game.expanded_dlcs
+            .into_iter()
+            .filter(|add_on| !add_on.title.trim().is_empty())
+            .take(12)
+            .map(|add_on| {
+                let mut app = AppSummary::new(
+                    AppId::new(SourceKind::Gog, add_on.id.to_string()),
+                    add_on.title.trim().to_string(),
+                );
+                app.category = Some("Games".to_string());
+                app.homepage = add_on
+                    .slug
+                    .as_deref()
+                    .filter(|slug| slug_ok(slug))
+                    .map(store_page)
+                    .unwrap_or_else(|| "https://www.gog.com/".to_string());
+                let images = add_on.images.as_ref();
+                app.icon_url = images
+                    .and_then(|i| i.icon.as_deref().and_then(own_picture))
+                    .or_else(|| images.and_then(|i| i.logo2x.as_deref().and_then(own_picture)));
+                // Its price is kept elsewhere; an add-on without one is still listed.
+                let prices =
+                    self.http.get(&format!("{}/products/{}/prices?countryCode={}", self.api, add_on.id, self.country));
+                app.price = prices
+                    .ok()
+                    .and_then(|text| serde_json::from_str::<Prices>(&text).ok())
+                    .and_then(|prices| prices.embedded.prices.into_iter().next())
+                    .and_then(|price| cents_text(&price.final_price));
+                app
+            })
+            .collect()
+    }
+
     fn about(&self, key: &str) -> Result<Option<String>> {
         Ok(self.lookup(key)?.about())
     }

@@ -156,6 +156,10 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "पसंदीदा में जोड़ें"
 
+msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "ऐड-ऑन"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Prowlarr या Jackett का पता"
@@ -211,6 +215,10 @@ msgstr "वे ऐप भी दिखाएँ जो इस डिवाइस
 msgctxt "SettingsBody"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "वह भी दिखाएँ जिसके लिए अपलोड करने वाले ने कोई अधिकार नहीं बताए। हर एक पर \"अपलोड करने वाले ने अधिकार नहीं बताए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।"
+
+msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "{} के लिए एक ऐड-ऑन। इसके काम आने के लिए वह गेम चाहिए।"
 
 msgctxt "DetailsBody"
 msgid "And {} more in the folder."
@@ -1094,6 +1102,10 @@ msgctxt "AppTile"
 msgid "Install {} now"
 msgstr "{} अभी इंस्टॉल करें"
 
+msgctxt "AddOnsPanel"
+msgid "Installed"
+msgstr "इंस्टॉल है"
+
 msgctxt "AppRow"
 msgid "Installed"
 msgstr "इंस्टॉल है"
@@ -1533,6 +1545,14 @@ msgid "Open the full log"
 msgstr "पूरा लॉग खोलें"
 
 msgctxt "ActivityBox"
+msgid "Open {}"
+msgstr "{} खोलें"
+
+msgctxt "AddOnsPanel"
+msgid "Open {}"
+msgstr "{} खोलें"
+
+msgctxt "DetailsBody"
 msgid "Open {}"
 msgstr "{} खोलें"
 
@@ -2080,6 +2100,10 @@ msgctxt "SourceRow"
 msgid "See it there"
 msgstr "वहाँ देखें"
 
+msgctxt "DetailsBody"
+msgid "See the game"
+msgstr "गेम देखें"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "देखें क्या जगह लेता है"
@@ -2413,6 +2437,10 @@ msgstr "यह वर्शन छोड़ें"
 msgctxt "SettingsBody"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "ताकि इसके बिना इस डिवाइस में न कुछ जोड़ा जाए, न हटाया जाए।"
+
+msgctxt "AddOnsPanel"
+msgid "Sold separately, to add to {}. Each needs the game itself."
+msgstr "अलग से बिकते हैं, {} में जोड़ने के लिए। हर एक के लिए मूल गेम चाहिए।"
 
 msgctxt "SettingsBody"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."
