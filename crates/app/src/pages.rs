@@ -444,6 +444,7 @@ impl App {
             }
         } else if found.is_empty() {
             tv.extend(home);
+            tv.extend(self.tv_browse_row(pinned));
         } else {
             const TOP: usize = 6;
             // Things for adults are never among the top results or the other rows:
@@ -452,10 +453,55 @@ impl App {
             let top: Vec<AppCard> = found.iter().take(TOP).cloned().collect();
             if !top.is_empty() {
                 tv.push(Section {
-                    title: l(format!("Top results for “{query}”")),
+                    // (One source being browsed has no words that were searched for.)
+                    title: match (query.is_empty(), pinned) {
+                        (true, Some(kind)) => l(format!("What {} puts forward", kind.label())),
+                        _ => l(format!("Top results for “{query}”")),
+                    },
                     apps: ModelRc::new(VecModel::from(top)),
                 });
             }
+            // Under the likeliest: the orders to sort by, only what is free, and only
+            // what one source gave, as tiles the remote presses like any other.
+            let tile = |id: String, name: &str, on: bool, said: String| AppCard {
+                initials: if on { "✓".into() } else { crate::text::initials(name).into() },
+                tint: tint_for(&id),
+                name: l(name),
+                summary: if on { l("Chosen") } else { said.into() },
+                id: id.into(),
+                ..Default::default()
+            };
+            let mut narrow: Vec<AppCard> = ["Best match", "Most popular", "Lowest price", "Highest price"]
+                .iter()
+                .enumerate()
+                .map(|(n, name)| {
+                    tile(format!("{}{n}", crate::cards::SORT_CARD), name, order == n as i32, l("Sort by").to_string())
+                })
+                .collect();
+            narrow.push(tile(crate::cards::FREE_CARD.to_string(), "Free only", free_only, String::new()));
+            if pinned.is_none() {
+                let mut per_source: Vec<(SourceKind, usize)> = Vec::new();
+                for app in &results {
+                    match per_source.iter_mut().find(|(kind, _)| *kind == app.id.source) {
+                        Some((_, n)) => *n += 1,
+                        None => per_source.push((app.id.source, 1)),
+                    }
+                }
+                if per_source.len() > 1 {
+                    narrow.push(tile(
+                        crate::cards::SOURCE_CARD.to_string(),
+                        "All sources",
+                        filter.is_none(),
+                        String::new(),
+                    ));
+                    for (kind, n) in per_source {
+                        let id = format!("{}{}", crate::cards::SOURCE_CARD, kind.prefix());
+                        narrow.push(tile(id, kind.label(), filter == Some(kind), n.to_string()));
+                    }
+                }
+            }
+            tv.push(Section { title: l("Sort and narrow"), apps: ModelRc::new(VecModel::from(narrow)) });
+            tv.extend(self.tv_browse_row(pinned).filter(|_| pinned.is_some()));
             for kind in
                 ["Apps", "Games", "Web apps", "From your own sources", "From developers", "System packages", "Adult"]
             {
@@ -471,6 +517,31 @@ impl App {
         }
         store.set_tv_rows(ModelRc::new(VecModel::from(tv)));
         self.show_activity(ui);
+    }
+
+    /// A TV's row of the sources that can be browsed by themselves: one tile each,
+    /// and first, while one is being browsed, the way back to all of them.
+    fn tv_browse_row(&self, pinned: Option<SourceKind>) -> Option<Section> {
+        let sources = self.catalog().active_sources();
+        if sources.len() < 2 {
+            return None;
+        }
+        let tile = |id: String, name: &str, on: bool| AppCard {
+            initials: if on { "✓".into() } else { crate::text::initials(name).into() },
+            tint: tint_for(&id),
+            name: l(name),
+            summary: if on { l("Browsing") } else { SharedString::new() },
+            id: id.into(),
+            ..Default::default()
+        };
+        let mut tiles = Vec::new();
+        if pinned.is_some() {
+            tiles.push(tile(crate::cards::BROWSE_CARD.to_string(), "All sources", false));
+        }
+        tiles.extend(sources.into_iter().map(|kind| {
+            tile(format!("{}{}", crate::cards::BROWSE_CARD, kind.prefix()), kind.label(), pinned == Some(kind))
+        }));
+        Some(Section { title: l("Browse one source"), apps: ModelRc::new(VecModel::from(tiles)) })
     }
 
     /// Show how much of GitHub's hourly allowance is left, once GitHub has told us.

@@ -98,6 +98,14 @@ pub(crate) const SYSTEM_CARD: &str = "bilby:this-device";
 
 /// A TV tile that is a category, not an app: what follows is the category's title.
 pub(crate) const CATEGORY_CARD: &str = "category:";
+/// Tiles of a TV's search page that are not apps: the orders to sort results by
+/// (`sort:1`), only what is free (`free:`), only what one source gave
+/// (`source:steam`, or `source:` for all), and one source to browse by itself
+/// (`browse:steam`, or `browse:` to stop). Pressed like any tile, they do that.
+pub(crate) const SORT_CARD: &str = "sort:"; // (not shown)
+pub(crate) const FREE_CARD: &str = "free:"; // (not shown)
+pub(crate) const SOURCE_CARD: &str = "source:"; // (not shown)
+pub(crate) const BROWSE_CARD: &str = "browse:"; // (not shown)
 
 impl App {
     /// The card for a listing. Something for adults is covered: see `covered`.

@@ -1877,5 +1877,8 @@
  "{} has no list of its own to browse. Search, and only what it has is shown.": "{} には閲覧できる一覧がありません。検索すると、ここにあるものだけが表示されます。",
  "More": "その他",
  "More about {}": "{} の詳細",
- "Up and Down to read. OK or Back to close.": "上下で読み、OK または戻るで閉じます。"
+ "Up and Down to read. OK or Back to close.": "上下で読み、OK または戻るで閉じます。",
+ "Chosen": "選択中",
+ "Sort and narrow": "並べ替えと絞り込み",
+ "What {} puts forward": "{} のおすすめ"
 }

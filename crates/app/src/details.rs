@@ -71,6 +71,24 @@ impl App {
         if let Some(title) = id.strip_prefix(CATEGORY_CARD) {
             return self.browse_category(ui, title, true);
         }
+        // A TV's tiles for sorting and narrowing what a search found.
+        if let Some(order) = id.strip_prefix(crate::cards::SORT_CARD) {
+            self.result_refine.lock().unwrap().0 = order.parse().unwrap_or(0);
+            return self.refresh(ui);
+        }
+        if id == crate::cards::FREE_CARD {
+            let mut refine = self.result_refine.lock().unwrap();
+            refine.1 = !refine.1;
+            drop(refine);
+            return self.refresh(ui);
+        }
+        if let Some(name) = id.strip_prefix(crate::cards::SOURCE_CARD) {
+            *self.result_filter.lock().unwrap() = crate::settings::source_named(name);
+            return self.refresh(ui);
+        }
+        if let Some(name) = id.strip_prefix(crate::cards::BROWSE_CARD) {
+            return self.browse_source(ui, name);
+        }
         // Something for adults: ask first, once, or for the PIN; never in Family mode.
         let listed_adult = find_card(&store, id).is_some_and(|card| card.adult)
             || id.strip_prefix("web:").and_then(bilby_core::source::web::listed).is_some_and(|site| site.adult)

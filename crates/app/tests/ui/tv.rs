@@ -900,3 +900,40 @@ fn a_tv_chooses_a_run_recipe_and_says_whether_it_worked() {
     s.click("Keep this version");
     assert!(s.store().get_held() && s.has("Get updates again"));
 }
+
+#[test]
+fn a_tv_sorts_and_narrows_a_search_and_browses_one_source_with_tiles() {
+    let s = start("linux-tv", Shell::Tv);
+    let rows = |s: &Session| s.store().get_tv_rows().iter().collect::<Vec<_>>();
+    let tiles = |s: &Session, title: &str| -> Vec<String> {
+        let row = rows(s).into_iter().find(|row| row.title == title);
+        row.map(|row| row.apps.iter().map(|card| card.id.to_string()).collect()).unwrap_or_default()
+    };
+    // The home page ends with the sources that can be browsed by themselves.
+    let sources = tiles(&s, "Browse one source");
+    assert!(sources.contains(&"browse:github".to_string()), "{sources:?}");
+    s.store().invoke_search("player".into());
+    // Under the likeliest results: tiles to sort by, for what is free, and per source.
+    assert_eq!(rows(&s)[1].title, "Sort and narrow");
+    let narrow = tiles(&s, "Sort and narrow");
+    assert_eq!(narrow[..5], ["sort:0", "sort:1", "sort:2", "sort:3", "free:"]);
+    assert!(narrow.contains(&"source:".to_string()) && narrow.contains(&"source:web".to_string()), "{narrow:?}");
+    // Reached with the remote, and pressed like any tile.
+    s.press(Key::DownArrow);
+    s.press(Key::RightArrow);
+    s.press(Key::Return);
+    assert_eq!(s.store().get_result_order(), 1, "OK on the second tile sorts by popularity");
+    assert!(!s.store().get_details_open());
+    s.store().invoke_open("free:".into());
+    assert!(s.store().get_free_only());
+    s.store().invoke_open("free:".into());
+    s.store().invoke_open("source:web".into());
+    let shown: Vec<String> = rows(&s)[0].apps.iter().map(|card| card.id.to_string()).collect();
+    assert!(!shown.is_empty() && shown.iter().all(|id| id.starts_with("web:")), "{shown:?}");
+    // One source by itself, and back to all of them.
+    s.store().invoke_open("browse:github".into());
+    assert_eq!(s.store().get_pinned_source(), "GitHub");
+    assert_eq!(tiles(&s, "Browse one source").first().map(String::as_str), Some("browse:"));
+    s.store().invoke_open("browse:".into());
+    assert_eq!(s.store().get_pinned_source(), "");
+}

@@ -1891,5 +1891,8 @@
  "{} has no list of its own to browse. Search, and only what it has is shown.": "{} के पास ब्राउज़ करने के लिए अपनी कोई सूची नहीं है। खोजें, तो केवल वही दिखेगा जो इसके पास है।",
  "More": "और",
  "More about {}": "{} के बारे में और",
- "Up and Down to read. OK or Back to close.": "पढ़ने के लिए ऊपर और नीचे। बंद करने के लिए OK या वापस।"
+ "Up and Down to read. OK or Back to close.": "पढ़ने के लिए ऊपर और नीचे। बंद करने के लिए OK या वापस।",
+ "Chosen": "चुना गया",
+ "Sort and narrow": "क्रम और छँटाई",
+ "What {} puts forward": "{} जो आगे रखता है"
 }

@@ -1947,5 +1947,8 @@
  "{} has no list of its own to browse. Search, and only what it has is shown.": "ليس لدى {} قائمة خاصة للتصفّح. ابحث وسيظهر ما لديه فقط.",
  "More": "المزيد",
  "More about {}": "المزيد عن {}",
- "Up and Down to read. OK or Back to close.": "أعلى وأسفل للقراءة. موافق أو رجوع للإغلاق."
+ "Up and Down to read. OK or Back to close.": "أعلى وأسفل للقراءة. موافق أو رجوع للإغلاق.",
+ "Chosen": "مُختار",
+ "Sort and narrow": "الترتيب والتصفية",
+ "What {} puts forward": "ما يبرزه {}"
 }

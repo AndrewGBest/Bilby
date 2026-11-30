@@ -35,6 +35,17 @@ set-language = next-language
 show-welcome = the welcome is not shown on a TV
 spotlight = tv-rows
 tray-available = a TV has no tray
+browse-source = tiles in the row "Browse one source" (`browse:` in src/cards.rs)
+browse-sources = tiles in the row "Browse one source" (`browse:` in src/cards.rs)
+filter-results = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
+free-only = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
+order-results = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
+pinned-source = tiles in the row "Browse one source" (`browse:` in src/cards.rs)
+result-order = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
+result-sources = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
+results-found = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
+set-free-only = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
+source-filter = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
 
 # ---- owed ----
 activity
@@ -46,8 +57,6 @@ archive-search
 archive-unstated
 ask-where
 bring-in-app-list
-browse-source
-browse-sources
 can-register
 choose-downloads
 clear-activity
@@ -60,11 +69,9 @@ download-hidden
 downloads
 downloads-custom
 downloads-dir
-filter-results
 find-apps
 finding-apps
 forget-download
-free-only
 gog-available
 gog-cancel
 gog-signed-in
@@ -88,9 +95,7 @@ open-system-log
 open-system-logs
 open-windows-folder
 open-windows-tool
-order-results
 own-sources
-pinned-source
 prefer-applies
 qbittorrent-address
 qbittorrent-has-password
@@ -102,16 +107,12 @@ removal-link
 remove-leftovers
 remove-own-source
 remove-torrent-plugin
-result-order
-result-sources
-results-found
 review-button
 review-titled
 save-app-list
 set-archive-search
 set-ask-where
 set-downloads
-set-free-only
 set-in-menu
 set-reduce-motion
 set-theme
@@ -124,7 +125,6 @@ settings-section
 show-download-files
 show-torrent-files
 skip-update
-source-filter
 source-notes
 sources-safety
 storage-apps

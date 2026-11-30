@@ -1891,5 +1891,8 @@
  "{} has no list of its own to browse. Search, and only what it has is shown.": "{} n'a pas de liste à parcourir. Lancez une recherche : seul ce qu'elle propose s'affichera.",
  "More": "Plus",
  "More about {}": "Plus sur {}",
- "Up and Down to read. OK or Back to close.": "Haut et bas pour lire. OK ou Retour pour fermer."
+ "Up and Down to read. OK or Back to close.": "Haut et bas pour lire. OK ou Retour pour fermer.",
+ "Chosen": "Choisi",
+ "Sort and narrow": "Trier et filtrer",
+ "What {} puts forward": "Ce que {} met en avant"
 }

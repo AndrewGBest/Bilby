@@ -1905,5 +1905,8 @@
  "{} has no list of its own to browse. Search, and only what it has is shown.": "У {} нет собственного списка для просмотра. При поиске будет показано только то, что есть там.",
  "More": "Ещё",
  "More about {}": "Подробнее о {}",
- "Up and Down to read. OK or Back to close.": "Вверх и вниз — читать. OK или «Назад» — закрыть."
+ "Up and Down to read. OK or Back to close.": "Вверх и вниз — читать. OK или «Назад» — закрыть.",
+ "Chosen": "Выбрано",
+ "Sort and narrow": "Сортировка и отбор",
+ "What {} puts forward": "Что предлагает {}"
 }

@@ -1877,5 +1877,8 @@
  "{} has no list of its own to browse. Search, and only what it has is shown.": "{} 没有可供浏览的列表。搜索时只显示它提供的内容。",
  "More": "更多",
  "More about {}": "关于 {} 的更多内容",
- "Up and Down to read. OK or Back to close.": "上下键阅读,按 OK 或返回关闭。"
+ "Up and Down to read. OK or Back to close.": "上下键阅读,按 OK 或返回关闭。",
+ "Chosen": "已选择",
+ "Sort and narrow": "排序和筛选",
+ "What {} puts forward": "{} 主推的内容"
 }
