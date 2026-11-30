@@ -22,6 +22,9 @@ pub struct Settings {
     /// The pairs of listings the person has reported as one app, so that none is
     /// sent twice.
     pub reported_same: Vec<String>,
+    /// The run recipes the person has said worked for them or did not (by id), so
+    /// that each is asked about once.
+    pub recipe_votes: Vec<String>,
     /// Offer pre-releases (betas, release candidates) as if they were stable.
     pub include_prereleases: bool,
     /// Which torrent client torrents go to: empty for Bilby's own (where it has

@@ -14,6 +14,11 @@ any release may change how something works.
   A recipe can name the game in the database Lutris and Heroic share, so that
   Proton applies the community's fixes for it, and `bilby-cli run-recipe from-lutris`
   drafts a recipe from a Lutris install script.
+  The program's page says which recipe it is set up with ("Set up with") and lists
+  the others that fit, each with how many people say it works on a system like
+  yours. One that enough of them vouch for is used by default; any other, or none,
+  is yours to choose. After installing with a shared recipe Bilby asks once whether
+  it worked and posts your answer on GitHub for you.
 
 - "Is this the same app as another listing?" at the end of an app's page: find the
   other listing, press Send, and Bilby posts it to its makers as an issue on GitHub

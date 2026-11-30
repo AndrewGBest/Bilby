@@ -886,6 +886,25 @@ pub const OWN_SOURCE: &str = "https://workshop.example/apps/index.json";
 
 impl Http for DemoHttp {
     fn get(&self, url: &str) -> Result<String> {
+        // The fictional list of run recipes: two that fit Winspect's installer, one
+        // that people on Arch say works and one hardly anybody has spoken of.
+        if url == crate::runrecipe::SHARED {
+            return Ok(json!({ "format": 1,
+                "recipes": [
+                    { "format": 1, "id": "winspect", "name": "Winspect", "installers": ["WinspectSetup*.exe"],
+                      "winetricks": ["corefonts"], "overrides": { "dwrite": "disabled" },
+                      "notes": "Its own text drawing is switched off: letters come out blank with it." },
+                    { "format": 1, "id": "winspect-ge", "name": "Winspect on GE-Proton", "installers": ["WinspectSetup*.exe"],
+                      "proton": "ge" },
+                ],
+                "records": {
+                    "winspect": { "issue": 3, "last": "2026-11-20", "votes": [
+                        { "system": "arch", "works": 7, "fails": 1 }, { "system": "fedora", "works": 2, "fails": 0 } ] },
+                    "winspect-ge": { "issue": 4, "votes": [ { "system": "debian", "works": 1, "fails": 1 } ] },
+                },
+            })
+            .to_string());
+        }
         // A made-up Internet Archive: one thing whose uploader names a licence, and
         // one that names none, which is only given where it was asked for.
         if url.starts_with("https://archive.org/advancedsearch.php") {
@@ -1110,6 +1129,13 @@ impl Http for DemoHttp {
         // The fictional GitHub files a report for whoever signed in to it.
         if url == crate::report::ISSUES && authorization == "Bearer demo-token" {
             return Ok(json!({ "number": 7, "html_url": "https://github.com/AndrewGBest/Bilby/issues/7" }).to_string());
+        }
+        // And takes a word on a run recipe from them.
+        if url.starts_with(crate::report::RECIPE_ISSUES)
+            && url.ends_with("/comments")
+            && authorization == "Bearer demo-token"
+        {
+            return Ok(json!({ "id": 31 }).to_string());
         }
         Err(Error::Status { code: 401, url: url.to_string() })
     }

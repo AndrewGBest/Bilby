@@ -115,7 +115,8 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
     let state_file = dirs.config.join("demo-state.json");
     if let Some(json) = seed {
         std::fs::create_dir_all(&dirs.config).unwrap();
-        std::fs::write(&state_file, json).unwrap();
+        // `{root}` in a seed stands for this session's own folder.
+        std::fs::write(&state_file, json.replace("{root}", &root.display().to_string())).unwrap();
     }
     // The word before a first install from GitHub, the AUR and the like has been had,
     // so that tests about installing are about installing. A test of that word seeds
@@ -150,7 +151,15 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
     let options = Options {
         demo: true,
         inline: true,
-        platform: Some(Platform::preset(preset).unwrap()),
+        platform: Some(match preset.strip_suffix("+windows") {
+            // A Linux computer on which Windows programs are offered (see `winrun`).
+            Some(preset) => {
+                let mut platform = Platform::preset(preset).unwrap();
+                platform.linux.as_mut().unwrap().windows = true;
+                platform
+            }
+            None => Platform::preset(preset).unwrap(),
+        }),
         shell: Some(shell),
         dirs: Some(dirs.clone()),
         opener: Some(Arc::new(move |path: &std::path::Path| {

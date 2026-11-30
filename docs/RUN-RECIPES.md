@@ -20,6 +20,22 @@ the installer's file name or the address it was fetched from:
 2. the shared list, as published;
 3. the list this version of Bilby came with, where the shared one cannot be fetched.
 
+Several can fit. Which one is followed:
+
+1. what the person chose on the program's page ("Set up with", which lists every
+   recipe that fits and "No recipe" last);
+2. else a recipe of their own;
+3. else the one that enough people on the same kind of system say works
+   (`runrecipe::Record::enough`: at least three, and three for every one against);
+4. else none. A recipe without that weight is offered and never used unasked.
+
+The weight is people's word. On the page of a program installed with a shared
+recipe, Bilby asks once "Did it work?", and files the answer for the person under
+their GitHub name as a comment on the recipe's issue in the recipes' repository
+(`report::Vote`). That repository counts the comments every hour and publishes the
+counts beside the recipes. The first time, GitHub asks the person for leave to write
+in their name; the code to type is shown in Bilby.
+
 With a recipe, in this order:
 
 - what it sets (the game's id for Proton's shared fixes, library overrides,
@@ -68,6 +84,9 @@ bilby-cli run-recipe from-lutris <name> [n]   a draft from Lutris's nth script
 
 [An install following a recipe was run for real here: Ubisoft Connect on Arch Linux
 with UMU-Proton 11, where winetricks put in both pieces, the settings file was
-written and the launcher was pointed at the program the recipe names. The program
+written and the launcher was pointed at the program the recipe names. Choosing a
+recipe and saying whether it worked were run in the real app against a made-up list
+and a stand-in for GitHub: no real comment was posted, and the repository's counting
+script was run on made-up comments only. The program
 was not seen starting: the machine it was run on has no graphics card. The `umu` id
 and `proton: ge` were run against a stand-in for `umu-run` only.]

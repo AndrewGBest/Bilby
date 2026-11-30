@@ -384,6 +384,32 @@ pub fn told_by(recipe: &crate::runrecipe::RunRecipe) -> Vec<(String, String)> {
     said
 }
 
+/// The name a program's folder goes by, which is what its choice of recipe is kept under.
+pub fn key_of(folder: &Path) -> String {
+    folder.file_name().unwrap_or_default().to_string_lossy().to_string()
+}
+
+/// The id of the run recipe a program was last set up with, if it was with one.
+pub fn recipe_of(folder: &Path) -> Option<String> {
+    let text = std::fs::read_to_string(recipe_file(folder)).ok()?;
+    let id = text.lines().next()?.split('"').nth(1)?;
+    (!id.is_empty()).then(|| id.to_string())
+}
+
+/// The person chose another recipe, or none, for a program that is installed: what
+/// the recipe sets changes from its next start. What a recipe puts into its Windows
+/// (pieces, files) is put there when it is installed, so for those it is installed
+/// again.
+pub fn set_recipe(folder: &Path, recipe: Option<&crate::runrecipe::RunRecipe>) -> Result<()> {
+    match recipe {
+        Some(recipe) => write_recipe(folder, recipe),
+        None => match std::fs::remove_file(recipe_file(folder)) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.into()),
+            _ => Ok(()),
+        },
+    }
+}
+
 /// Where what a program's run recipe sets is kept, for its launcher to read.
 pub fn recipe_file(folder: &Path) -> PathBuf {
     folder.join("recipe")
@@ -403,7 +429,8 @@ pub fn write_recipe(folder: &Path, recipe: &crate::runrecipe::RunRecipe) -> Resu
 
 /// The Proton a folder's programs run on, as the launcher is told it: nothing for
 /// the standard one. Read from the general choices and the program's own.
-fn proton_for(folder: &Path) -> Option<&'static str> {
+/// The Proton a program is run on where it is not the standard one.
+pub fn proton_for(folder: &Path) -> Option<&'static str> {
     let general = folder.parent().map(|root| Choices::read(&root.join(".settings"))).unwrap_or_default();
     match Choices::read(&app_choices(folder)).over(general).proton {
         Proton::Ge => Some("GE-Proton"),
@@ -614,7 +641,13 @@ pub fn install(
     // What is known about getting this program to work, if anything is: its run
     // recipe, the person's own first. Its settings are kept beside the program, its
     // files written, and the pieces it names put in, all before the installer runs.
-    let recipe = crate::runrecipe::find(http, &dirs.config.join("run-recipes"), &name, url);
+    // Which one, where several fit: what the person chose for this program on its
+    // page; else their own; else one that enough people on this kind of system say
+    // works. One without that weight waits to be chosen.
+    let offered = crate::runrecipe::offers(http, &dirs.config.join("run-recipes"), &name, url);
+    let chosen = crate::runrecipe::chosen(&dirs.config, &key_of(&folder));
+    let system = crate::runrecipe::system_here();
+    let recipe = crate::runrecipe::pick(&offered, chosen.as_deref(), &system).map(|offer| offer.recipe.clone());
     let recipe_says = recipe.as_ref().map(told_by).unwrap_or_default();
     match &recipe {
         Some(recipe) => {
@@ -967,8 +1000,10 @@ mod tests {
 
         struct NoNet;
         impl Http for NoNet {
-            fn get(&self, _: &str) -> Result<String> {
-                unreachable!("the person's own recipe is found before any list is asked for")
+            // The shared list is asked for (others may fit too) and is not to be had.
+            fn get(&self, url: &str) -> Result<String> {
+                assert_eq!(url, crate::runrecipe::SHARED);
+                Err(Error::NotFound(url.to_string()))
             }
             fn download(&self, _: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
                 unreachable!("the launcher is here already: nothing is fetched")
@@ -994,6 +1029,7 @@ mod tests {
         assert!(script.contains("Ubisoft Game Launcher/UbisoftConnect.exe' '-quiet'\\''s' \"$@\""), "{script}");
         let at = |what: &str| script.find(what).unwrap_or_else(|| panic!("{what} in {script}"));
         assert!(at("/recipe' ] && .") < at("/.settings' ] && ."), "the person's choices are read after the recipe's");
+        assert_eq!(recipe_of(&folder).as_deref(), Some("ubisoft-connect"));
         let kept = std::fs::read_to_string(recipe_file(&folder)).unwrap();
         assert!(kept.contains("export GAMEID='umu-ubisoftconnect'") && kept.contains("export PROTONPATH='GE-Proton'"));
         assert!(kept.contains("export WINEDLLOVERRIDES='nvapi,nvapi64=d'") && kept.contains("export STORE='ubisoft'"));
@@ -1006,5 +1042,14 @@ mod tests {
         std::fs::remove_file(folder.join("told")).unwrap();
         assert!(std::process::Command::new(&launcher).status().unwrap().success());
         assert!(std::fs::read_to_string(folder.join("told")).unwrap().contains("proton=standard"));
+        // Choosing no recipe on its page: installed again, nothing of the recipe is
+        // followed, and it runs as any program does.
+        crate::runrecipe::choose(&dirs.config, &key_of(&folder), Some("")).unwrap();
+        std::fs::remove_file(folder.join("told")).unwrap();
+        std::fs::write(&installer, b"MZ..some installer of no known kind..").unwrap();
+        install(&NoNet, &dirs, url, &installer, &mut |_, _| true).unwrap();
+        assert_eq!(recipe_of(&folder), None);
+        let plain = std::fs::read_to_string(folder.join("told")).unwrap();
+        assert!(plain.starts_with("id=umu-default") && !plain.contains("winetricks"), "{plain}");
     }
 }

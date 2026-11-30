@@ -161,6 +161,9 @@ impl App {
                                 if writes && store.get_same_state() == crate::same::ASKING {
                                     app.same_send(ui);
                                 }
+                                if writes && store.get_vote_state() == crate::recipes::ASKING_LEAVE {
+                                    app.vote(ui, store.get_vote_works());
+                                }
                             }
                             Ok(None) => {}
                             Err(e) => app.toast(ui, &e.to_string(), true),

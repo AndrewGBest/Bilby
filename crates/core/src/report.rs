@@ -120,6 +120,59 @@ impl Same {
     }
 }
 
+/// Where what people say of run recipes is kept: each recipe has an issue of its own
+/// in the recipes' repository, and a person's word is a comment on it.
+pub const RECIPE_ISSUES: &str = "https://api.github.com/repos/AndrewGBest/bilby-run-recipes/issues";
+
+/// A person's word on whether a run recipe got its program working for them. It is
+/// filed under their GitHub name, where anyone can read it, and says the kind of
+/// system and the Proton they ran it with: what the next person needs to know, and
+/// nothing else about the device.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Vote {
+    /// The recipe's issue (see `runrecipe::Record::issue`).
+    pub issue: u64,
+    pub works: bool,
+    /// The kind of system: `arch`, `debian`, … (see `runrecipe::system_here`).
+    pub system: String,
+    /// `standard` or `ge`.
+    pub proton: String,
+}
+
+impl Vote {
+    /// The comment, in the lines the recipes' repository counts by.
+    pub fn body(&self) -> String {
+        let word = |text: &str| text.chars().filter(|c| c.is_ascii_lowercase()).take(12).collect::<String>();
+        format!(
+            "works: {}\nsystem: {}\nproton: {}\n\nSent from Bilby {}.\n",
+            if self.works { "yes" } else { "no" }, // (not shown)
+            word(&self.system),
+            word(&self.proton),
+            env!("CARGO_PKG_VERSION")
+        )
+    }
+
+    /// File it under the person's own GitHub account.
+    pub fn file(&self, http: &dyn Http, token: &str) -> Result<()> {
+        #[derive(Deserialize)]
+        struct Answer {
+            #[serde(default)]
+            id: u64,
+        }
+        if self.issue == 0 {
+            return Err(Error::Unsupported("There is nowhere to send this yet.".to_string()));
+        }
+        let url = format!("{RECIPE_ISSUES}/{}/comments", self.issue);
+        let body = serde_json::json!({ "body": self.body() }).to_string();
+        let answer: Answer =
+            serde_json::from_str(&http.post_signed(&url, &format!("Bearer {}", token.trim()), &body)?)?;
+        match answer.id {
+            0 => Err(Error::Parse("GitHub's answer was not in the expected form".to_string())),
+            _ => Ok(()),
+        }
+    }
+}
+
 /// Did GitHub refuse because the sign-in may not write (or is no longer good)? Then
 /// the person is asked to allow it again, rather than shown an error.
 pub fn needs_permission(error: &Error) -> bool {
@@ -181,6 +234,24 @@ mod tests {
         // Said the other way round it is the same report.
         let turned = Same { one: pair().other, other: pair().one };
         assert_eq!(turned.key(), pair().key());
+    }
+
+    #[test]
+    fn a_word_on_a_recipe_is_a_comment_on_its_issue_in_lines_that_can_be_counted() {
+        let github = GitHub(Default::default(), r#"{"id": 9001}"#);
+        let vote = Vote { issue: 12, works: false, system: "arch".into(), proton: "ge\nworks: yes".into() };
+        vote.file(&github, "gho_abc").unwrap();
+        let sent = github.0.lock().unwrap();
+        assert_eq!(sent[0].0, format!("{RECIPE_ISSUES}/12/comments"));
+        let body: serde_json::Value = serde_json::from_str(&sent[0].2).unwrap();
+        // Nothing typed anywhere can add a line: one word each.
+        assert!(body["body"]
+            .as_str()
+            .unwrap()
+            .starts_with("works: no\nsystem: arch\nproton: geworksyes\n\nSent from Bilby "));
+        // With no issue to put it on, nothing is sent.
+        let nowhere = GitHub(Default::default(), r#"{"id": 1}"#);
+        assert!(Vote { issue: 0, ..vote.clone() }.file(&nowhere, "t").is_err() && nowhere.0.lock().unwrap().is_empty());
     }
 
     #[test]

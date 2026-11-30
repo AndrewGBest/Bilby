@@ -152,6 +152,7 @@ impl App {
         store.set_technical(ModelRc::default());
         store.set_news(ModelRc::default());
         self.clear_same(ui);
+        self.clear_recipes(ui);
         store.set_similar(ModelRc::default());
         store.set_similar_kind(SharedString::new());
         store.set_similar_guessed(false);
@@ -232,6 +233,8 @@ impl App {
                             .unwrap_or_default();
                         *app.guard.lock().unwrap() = Some((id.clone(), seen, changes));
                         app.show_details(ui, details);
+                        // For a Windows program here: which run recipe it is set up with.
+                        app.load_recipes(ui);
                         // A torrent the chosen client already has: how far it has got.
                         // (Its own page, or a project's that offers one Bilby is fetching.)
                         let fetching = app.torrents.as_ref().is_some_and(|client| client.progress(&id).is_some());

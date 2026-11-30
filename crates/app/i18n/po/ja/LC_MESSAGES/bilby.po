@@ -56,6 +56,10 @@ msgctxt "SafetyRows"
 msgid "A risk"
 msgstr "リスク"
 
+msgctxt "RecipePanel"
+msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
+msgstr "実行レシピとは、この Windows プログラムをここで動かすために必要だと他の人が見つけた設定です。あなたと同じようなシステムの十分な数の人が「動く」と言っているものは確認なしで使われ、それ以外は自分で選べます。"
+
 msgctxt "SettingsBody"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
 msgstr "検索は、Internet Archive がトレントで提供しているソフトウェアのうち、アップロードした人が共有用のライセンスを付けたものも対象にします。Bilby はそれぞれに「アップロード者が共有自由と表示」と表示します。この表示を確認する人はおらず、中にはアップロードした人のものではないものもあります。"
@@ -192,7 +196,7 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "すべて"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
 msgstr "GitHub で許可する"
 
@@ -356,6 +360,10 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}。すべてがこのデバイス上で動作します。アカウントも、私たちのサーバーもありません。ストアはアプリの提供元と直接やり取りし、ライブラリと設定はこのデバイス上のファイルに保存します。"
 
+msgctxt "RecipePanel"
+msgid "Bilby's choice"
+msgstr "Bilby の選択"
+
 msgctxt "SettingsBody"
 msgid "Bring in a list"
 msgstr "リストを取り込む"
@@ -392,15 +400,15 @@ msgctxt "GateOverlay"
 msgid "Cancel"
 msgstr "キャンセル"
 
+msgctxt "GitHubLeave"
+msgid "Cancel"
+msgstr "キャンセル"
+
 msgctxt "LibraryItem"
 msgid "Cancel"
 msgstr "キャンセル"
 
 msgctxt "OptionCard"
-msgid "Cancel"
-msgstr "キャンセル"
-
-msgctxt "SamePanel"
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -416,7 +424,7 @@ msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "{} のダウンロードをキャンセル"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Cancel signing in"
 msgstr "サインインをキャンセル"
 
@@ -707,6 +715,10 @@ msgstr "詳細"
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "{} の詳細"
+
+msgctxt "VotePanel"
+msgid "Did {} work with the recipe \"{}\"?"
+msgstr "{} はレシピ「{}」で動きましたか?"
 
 msgctxt "GateOverlay"
 msgid "Digit 0"
@@ -1129,6 +1141,10 @@ msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "別の掲載と同じアプリですか?"
 
+msgctxt "VotePanel"
+msgid "It did not"
+msgstr "動かなかった"
+
 msgctxt "ReviewForm"
 msgid "It goes to:"
 msgstr "送信先："
@@ -1136,6 +1152,10 @@ msgstr "送信先："
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "送信先："
+
+msgctxt "VotePanel"
+msgid "It worked"
+msgstr "動いた"
 
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
@@ -1354,11 +1374,11 @@ msgctxt "AppTile"
 msgid "Not for this device"
 msgstr "このデバイス非対応"
 
-msgctxt "ReviewForm"
+msgctxt "GitHubLeave"
 msgid "Not now"
 msgstr "今はしない"
 
-msgctxt "SamePanel"
+msgctxt "ReviewForm"
 msgid "Not now"
 msgstr "今はしない"
 
@@ -1434,7 +1454,7 @@ msgctxt "TvSetting"
 msgid "On"
 msgstr "オン"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "このデバイスまたは別のデバイスで github.com/login/device を開き、次のコードを入力してください："
 
@@ -1486,7 +1506,7 @@ msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "リンク {} を開く"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Open that page"
 msgstr "そのページを開く"
 
@@ -2094,6 +2114,10 @@ msgctxt "SamePanel"
 msgid "Sent to Bilby's makers under your GitHub name. Thank you."
 msgstr "あなたの GitHub 名で Bilby の作者に送信しました。ありがとうございます。"
 
+msgctxt "VotePanel"
+msgid "Sent under your GitHub name. Thank you: it helps the next person choose."
+msgstr "あなたの GitHub 名で送信しました。ありがとうございます。次の人が選ぶ助けになります。"
+
 msgctxt "SettingsBody"
 msgid "Set a PIN"
 msgstr "PIN を設定"
@@ -2109,6 +2133,10 @@ msgstr "簡単にオフにできないよう、下で PIN を設定してくだ�
 msgctxt "TvShell"
 msgid "Set a PIN to guard these settings and adult content"
 msgstr "PIN を設定して、これらの設定と成人向けコンテンツを保護します"
+
+msgctxt "RecipePanel"
+msgid "Set up with: {}"
+msgstr "セットアップ方法: {}"
 
 msgctxt "DesktopShell"
 msgid "Settings"
@@ -2327,7 +2355,7 @@ msgctxt "SettingsBody"
 msgid "Sign out of Steam"
 msgstr "Steam からサインアウト"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Sign-in code {}"
 msgstr "サインインコード {}"
 
@@ -2607,7 +2635,7 @@ msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "レビューのタイトル"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
 msgstr "代わりに投稿するには、GitHub での許可が一度だけ必要です。GitHub ではこれを「公開リポジトリへのアクセス」と呼び、Issue を書くために必要です。Bilby は、あなたが送信を頼んだものを送るためだけに使います。"
 
@@ -2871,7 +2899,7 @@ msgctxt "TvShell"
 msgid "Waiting for the Steam app…"
 msgstr "Steam アプリを待っています…"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "コードの入力を待っています。このページは自動で更新されます。"
 
@@ -3030,6 +3058,10 @@ msgstr "パスワードを求められることがあります。完了するま
 msgctxt "SettingsBody"
 msgid "Your Windows apps"
 msgstr "あなたの Windows アプリ"
+
+msgctxt "VotePanel"
+msgid "Your answer helps the next person choose. Bilby posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it."
+msgstr "あなたの回答は次の人が選ぶ助けになります。Bilby があなたに代わって、あなたの GitHub 名で、実行したシステムの種類と Proton を添えて GitHub に投稿します。誰でも読めます。"
 
 msgctxt "LibraryBody"
 msgid "Your library is empty"
@@ -3256,6 +3288,10 @@ msgstr "スター {} 件"
 msgctxt "TvShell"
 msgid "{} stars"
 msgstr "スター {} 件"
+
+msgctxt "RecipePanel"
+msgid "{}, chosen"
+msgstr "{}、選択中"
 
 msgctxt "DesktopShell"
 msgid "{}. Everything shown works here."

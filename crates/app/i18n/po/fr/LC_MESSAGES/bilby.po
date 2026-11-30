@@ -56,6 +56,10 @@ msgctxt "SafetyRows"
 msgid "A risk"
 msgstr "Un risque"
 
+msgctxt "RecipePanel"
+msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
+msgstr "Une recette d'exécution, c'est ce que d'autres ont trouvé nécessaire pour que ce programme Windows fonctionne ici. Celle dont assez de personnes sur un système comme le vôtre disent qu'elle fonctionne est utilisée sans demander ; les autres sont à vous de choisir."
+
 msgctxt "SettingsBody"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
 msgstr "Une recherche couvre aussi les logiciels que l'Internet Archive propose par torrent, lorsque la personne qui les a déposés les a marqués d'une licence de partage. Bilby indique pour chacun « Marqué libre de partage par le déposant » : personne ne vérifie cette marque, et une partie n'appartient pas au déposant."
@@ -192,7 +196,7 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "Tout"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
 msgstr "Autoriser sur GitHub"
 
@@ -356,6 +360,10 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}. Tout fonctionne sur cet appareil : il n’y a ni compte ni serveur de notre côté. La boutique communique directement avec les sources des applications et conserve votre bibliothèque et vos réglages dans un fichier sur cet appareil."
 
+msgctxt "RecipePanel"
+msgid "Bilby's choice"
+msgstr "Choix de Bilby"
+
 msgctxt "SettingsBody"
 msgid "Bring in a list"
 msgstr "Importer une liste"
@@ -392,15 +400,15 @@ msgctxt "GateOverlay"
 msgid "Cancel"
 msgstr "Annuler"
 
+msgctxt "GitHubLeave"
+msgid "Cancel"
+msgstr "Annuler"
+
 msgctxt "LibraryItem"
 msgid "Cancel"
 msgstr "Annuler"
 
 msgctxt "OptionCard"
-msgid "Cancel"
-msgstr "Annuler"
-
-msgctxt "SamePanel"
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -416,7 +424,7 @@ msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "Annuler le téléchargement de {}"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Cancel signing in"
 msgstr "Annuler la connexion"
 
@@ -707,6 +715,10 @@ msgstr "Détails"
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "Détails de {}"
+
+msgctxt "VotePanel"
+msgid "Did {} work with the recipe \"{}\"?"
+msgstr "{} a-t-il fonctionné avec la recette « {} » ?"
 
 msgctxt "GateOverlay"
 msgid "Digit 0"
@@ -1130,6 +1142,10 @@ msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "Est-ce la même application qu'une autre fiche ?"
 
+msgctxt "VotePanel"
+msgid "It did not"
+msgstr "Non"
+
 msgctxt "ReviewForm"
 msgid "It goes to:"
 msgstr "Il est envoyé à :"
@@ -1137,6 +1153,10 @@ msgstr "Il est envoyé à :"
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "Il est envoyé à :"
+
+msgctxt "VotePanel"
+msgid "It worked"
+msgstr "Oui, ça marche"
 
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
@@ -1356,11 +1376,11 @@ msgctxt "AppTile"
 msgid "Not for this device"
 msgstr "Pas pour cet appareil"
 
-msgctxt "ReviewForm"
+msgctxt "GitHubLeave"
 msgid "Not now"
 msgstr "Pas maintenant"
 
-msgctxt "SamePanel"
+msgctxt "ReviewForm"
 msgid "Not now"
 msgstr "Pas maintenant"
 
@@ -1436,7 +1456,7 @@ msgctxt "TvSetting"
 msgid "On"
 msgstr "Activé"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "Sur cet appareil ou un autre, ouvrez github.com/login/device et saisissez ce code :"
 
@@ -1488,7 +1508,7 @@ msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "Ouvrir le lien {}"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Open that page"
 msgstr "Ouvrir cette page"
 
@@ -2096,6 +2116,10 @@ msgctxt "SamePanel"
 msgid "Sent to Bilby's makers under your GitHub name. Thank you."
 msgstr "Envoyé à l'équipe de Bilby sous votre nom GitHub. Merci."
 
+msgctxt "VotePanel"
+msgid "Sent under your GitHub name. Thank you: it helps the next person choose."
+msgstr "Envoyé sous votre nom GitHub. Merci : cela aide la personne suivante à choisir."
+
 msgctxt "SettingsBody"
 msgid "Set a PIN"
 msgstr "Définir un PIN"
@@ -2111,6 +2135,10 @@ msgstr "Définissez un PIN ci-dessous pour qu’il ne puisse pas être simplemen
 msgctxt "TvShell"
 msgid "Set a PIN to guard these settings and adult content"
 msgstr "Définir un PIN pour protéger ces réglages et le contenu pour adultes"
+
+msgctxt "RecipePanel"
+msgid "Set up with: {}"
+msgstr "Configuré avec : {}"
 
 msgctxt "DesktopShell"
 msgid "Settings"
@@ -2330,7 +2358,7 @@ msgctxt "SettingsBody"
 msgid "Sign out of Steam"
 msgstr "Se déconnecter de Steam"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Sign-in code {}"
 msgstr "Code de connexion {}"
 
@@ -2610,7 +2638,7 @@ msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "Titre de votre avis"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
 msgstr "Pour le publier à votre place, Bilby a besoin de votre autorisation sur GitHub, une seule fois. GitHub l'appelle accès aux dépôts publics : c'est ce qu'il faut pour écrire un ticket. Bilby ne s'en sert que pour envoyer ce que vous lui demandez."
 
@@ -2874,7 +2902,7 @@ msgctxt "TvShell"
 msgid "Waiting for the Steam app…"
 msgstr "En attente de l’application Steam…"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "En attente de votre saisie. Cette page s’actualise toute seule."
 
@@ -3033,6 +3061,10 @@ msgstr "Votre mot de passe peut vous être demandé. Laissez l’appareil allum�
 msgctxt "SettingsBody"
 msgid "Your Windows apps"
 msgstr "Vos applications Windows"
+
+msgctxt "VotePanel"
+msgid "Your answer helps the next person choose. Bilby posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it."
+msgstr "Votre réponse aide la personne suivante à choisir. Bilby la publie sur GitHub pour vous, sous votre nom GitHub, avec le type de système et le Proton utilisés. Tout le monde peut la lire."
 
 msgctxt "LibraryBody"
 msgid "Your library is empty"
@@ -3269,6 +3301,10 @@ msgstr "{} étoiles"
 msgctxt "TvShell"
 msgid "{} stars"
 msgstr "{} étoiles"
+
+msgctxt "RecipePanel"
+msgid "{}, chosen"
+msgstr "{}, choisie"
 
 msgctxt "DesktopShell"
 msgid "{}. Everything shown works here."

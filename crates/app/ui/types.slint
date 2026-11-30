@@ -140,6 +140,18 @@ export struct NewsRow {
     link: string,
 }
 
+// A run recipe that fits the open Windows program (or, with no id, "no recipe"):
+// its name, what people have said of it, its notes, whether the program is set up
+// with it, and whether it is what Bilby would use unasked.
+export struct RecipeRow {
+    id: string,
+    name: string,
+    said: string,
+    notes: string,
+    chosen: bool,
+    usual: bool,
+}
+
 // Another listing the person may say is the same app as the open one.
 export struct SameRow {
     id: string,
@@ -540,6 +552,19 @@ export global Store {
     callback same-pick(string);
     callback same-send();
     callback same-allow();
+    // Run recipes for the open Windows program on Linux: those that fit, with "no
+    // recipe" last, and the name of the one it is set up with. Empty where none fits.
+    in property <[RecipeRow]> recipes;
+    in property <string> recipe-name;
+    in-out property <bool> recipes-open;
+    callback choose-recipe(string);
+    // "Did it work?", asked once of a program installed with a shared recipe:
+    // 0 not asked, 1 asked, 2 asking leave at GitHub to send the answer (the
+    // sign-in's code shows in `signin-code`), 3 sending, 4 thanked.
+    in-out property <int> vote-state;
+    in-out property <bool> vote-works;
+    in property <int> vote-issue;
+    callback vote(bool);
     in property <string> warning;
     in property <string> homepage;
     // The other pages its makers name: for reporting a problem, giving, the code, help.

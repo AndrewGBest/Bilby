@@ -299,6 +299,60 @@ fn matches(pattern: &str, name: &str) -> bool {
     rest.ends_with(last)
 }
 
+/// How many people said a recipe worked for them, and how many that it did not, on
+/// one kind of system (`arch`, `debian`, `fedora`, …: see [`system_here`]).
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize, Serialize)]
+pub struct Tally {
+    pub system: String,
+    #[serde(default)]
+    pub works: u32,
+    #[serde(default)]
+    pub fails: u32,
+}
+
+/// What people have said of a recipe. They say it from Bilby, each under their own
+/// GitHub name, as a comment on the recipe's own issue in the recipes' repository
+/// (see `report::Vote`); one person's latest word is the one that counts. The
+/// repository counts them when it publishes the list.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Deserialize, Serialize)]
+pub struct Record {
+    /// The issue their words are kept on. 0 where there is none yet.
+    #[serde(default)]
+    pub issue: u64,
+    /// When somebody last said it worked: `2026-11-30`.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub last: String,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub votes: Vec<Tally>,
+}
+
+/// How many must have said a recipe works on a kind of system before it is used
+/// there without being chosen, and how many times those who said it does not.
+pub const ENOUGH: u32 = 3;
+
+impl Record {
+    /// (works, fails) on one kind of system.
+    pub fn on(&self, system: &str) -> (u32, u32) {
+        self.votes
+            .iter()
+            .filter(|tally| tally.system == system)
+            .fold((0, 0), |sum, tally| (sum.0 + tally.works, sum.1 + tally.fails))
+    }
+
+    /// (works, fails) on every kind of system together.
+    pub fn everywhere(&self) -> (u32, u32) {
+        self.votes.iter().fold((0, 0), |sum, tally| (sum.0 + tally.works, sum.1 + tally.fails))
+    }
+
+    /// Have enough people on this kind of system said it works for it to be used
+    /// there by default? Words from other systems do not count towards it: what
+    /// works on one often does not on another.
+    pub fn enough(&self, system: &str) -> bool {
+        let (works, fails) = self.on(system);
+        works >= ENOUGH && works >= fails.saturating_mul(ENOUGH)
+    }
+}
+
 /// A list of run recipes as it is published or bundled.
 #[derive(Debug, Clone, Default, Deserialize, Serialize)]
 pub struct Shelf {
@@ -306,6 +360,14 @@ pub struct Shelf {
     pub format: u32,
     #[serde(default)]
     pub recipes: Vec<serde_json::Value>,
+    /// What people have said of each, by its id.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub records: BTreeMap<String, Record>,
+}
+
+/// What people have said of the recipes in a list. Nothing for a list without any.
+pub fn records(text: &str) -> BTreeMap<String, Record> {
+    serde_json::from_str::<Shelf>(text).map(|shelf| shelf.records).unwrap_or_default()
 }
 
 /// The usable recipes in a list. One that is broken, or in a newer form than this
@@ -373,21 +435,123 @@ pub fn as_shelf(recipes: &[RunRecipe]) -> String {
     let shelf = Shelf {
         format: first_format(),
         recipes: recipes.iter().filter_map(|recipe| serde_json::to_value(recipe).ok()).collect(),
+        records: BTreeMap::new(),
     };
     serde_json::to_string_pretty(&shelf).unwrap_or_default() + "\n"
 }
 
-/// The recipe for an installer, if there is one: the person's own first (in
-/// `own`, a folder), then the shared list as published, and what came with Bilby
-/// where that cannot be fetched.
-pub fn find(http: &dyn crate::http::Http, own: &Path, file_name: &str, address: &str) -> Option<RunRecipe> {
+/// A recipe that fits an installer, as it is offered to the person.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Offer {
+    pub recipe: RunRecipe,
+    /// From the person's own folder.
+    pub own: bool,
+    /// What people have said of it. None for the person's own, and for one nobody
+    /// has said anything of.
+    pub record: Option<Record>,
+}
+
+/// Every recipe that fits an installer: the person's own first (in `own`, a
+/// folder), then those of the shared list as published, or of what came with Bilby
+/// where that cannot be fetched. One of the person's own stands in for a shared one
+/// of the same id.
+pub fn offers(http: &dyn crate::http::Http, own: &Path, file_name: &str, address: &str) -> Vec<Offer> {
     let (mine, _) = read_folder(own);
-    if let Some(recipe) = mine.into_iter().find(|recipe| recipe.is_for(file_name, address)) {
-        return Some(recipe);
+    let mut found: Vec<Offer> = mine
+        .into_iter()
+        .filter(|recipe| recipe.is_for(file_name, address))
+        .map(|recipe| Offer { recipe, own: true, record: None })
+        .collect();
+    let published = http.get(SHARED).ok().filter(|text| shelf(text).is_some_and(|list| !list.is_empty()));
+    let (shared, mut said) = match &published {
+        Some(text) => (shelf(text).unwrap_or_default(), records(text)),
+        None => (bundled(), BTreeMap::new()),
+    };
+    for recipe in shared.into_iter().filter(|recipe| recipe.is_for(file_name, address)) {
+        if !found.iter().any(|offer| offer.recipe.id == recipe.id) {
+            let record = said.remove(&recipe.id);
+            found.push(Offer { recipe, own: false, record });
+        }
     }
-    let shared =
-        http.get(SHARED).ok().and_then(|text| shelf(&text)).filter(|list| !list.is_empty()).unwrap_or_else(bundled);
-    shared.into_iter().find(|recipe| recipe.is_for(file_name, address))
+    found
+}
+
+/// The kind of system this is, as people's words about recipes are counted by.
+pub fn system_here() -> String {
+    let text = std::fs::read_to_string("/etc/os-release")
+        .or_else(|_| std::fs::read_to_string("/usr/lib/os-release"))
+        .unwrap_or_default();
+    system_of(crate::platform::parse_os_release(&text).1).to_string()
+}
+
+pub fn system_of(family: crate::platform::LinuxFamily) -> &'static str {
+    use crate::platform::LinuxFamily;
+    match family {
+        LinuxFamily::Arch => "arch",     // (not shown)
+        LinuxFamily::Debian => "debian", // (not shown)
+        LinuxFamily::Fedora => "fedora", // (not shown)
+        LinuxFamily::Suse => "suse",     // (not shown)
+        LinuxFamily::Alpine => "alpine", // (not shown)
+        LinuxFamily::Other => "other",   // (not shown)
+    }
+}
+
+/// Which of the recipes offered is used. What the person chose, where they chose
+/// (`Some("")` is their choosing none); else their own; else the one most people
+/// on this kind of system say works, where enough have said so (see
+/// [`Record::enough`]). One that has not that weight is never used unasked: it is
+/// there for the person to choose.
+pub fn pick<'a>(offers: &'a [Offer], chosen: Option<&str>, system: &str) -> Option<&'a Offer> {
+    match chosen {
+        Some("") => return None,
+        Some(id) => {
+            if let Some(offer) = offers.iter().find(|offer| offer.recipe.id == id) {
+                return Some(offer);
+            }
+            // What they chose is no longer offered: as if they had not chosen.
+        }
+        None => {}
+    }
+    if let Some(own) = offers.iter().find(|offer| offer.own) {
+        return Some(own);
+    }
+    let lead =
+        |offer: &Offer| offer.record.as_ref().map(|record| record.on(system)).map(|(w, f)| i64::from(w) - i64::from(f));
+    offers
+        .iter()
+        .filter(|offer| offer.record.as_ref().is_some_and(|record| record.enough(system)))
+        // The first of equals: `max_by_key` would take the last.
+        .fold(None, |best: Option<&Offer>, offer| match best {
+            Some(best) if lead(best) >= lead(offer) => Some(best),
+            _ => Some(offer),
+        })
+}
+
+/// Where the person's choices of recipe are kept: for each program (by the name of
+/// its folder, see `winrun::folder_for`) the id of a recipe, or nothing for none.
+fn choices_file(config: &Path) -> std::path::PathBuf {
+    config.join("run-recipe-choices.json")
+}
+
+/// What the person chose for a program: `None` when they have not, `Some("")` for
+/// no recipe, else a recipe's id.
+pub fn chosen(config: &Path, program: &str) -> Option<String> {
+    let text = std::fs::read_to_string(choices_file(config)).ok()?;
+    serde_json::from_str::<BTreeMap<String, String>>(&text).ok()?.remove(program)
+}
+
+/// Keep the person's choice for a program (`None` to go back to having none).
+pub fn choose(config: &Path, program: &str, choice: Option<&str>) -> Result<()> {
+    let file = choices_file(config);
+    let mut all: BTreeMap<String, String> =
+        std::fs::read_to_string(&file).ok().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or_default();
+    match choice {
+        Some(id) => drop(all.insert(program.to_string(), id.to_string())),
+        None => drop(all.remove(program)),
+    }
+    std::fs::create_dir_all(config)?;
+    std::fs::write(file, serde_json::to_string_pretty(&all)?)?;
+    Ok(())
 }
 
 /// Start a run recipe from one of Lutris's install scripts, as its site gives them
@@ -591,6 +755,66 @@ mod tests {
         // A word it does not know is not a recipe at all: nothing is quietly skipped.
         assert!(serde_json::from_str::<RunRecipe>(&UBISOFT.replacen("\"notes\"", "\"run\": \"sh x\", \"notes\"", 1))
             .is_err());
+    }
+
+    #[test]
+    fn a_recipe_is_used_unasked_only_with_enough_weight_on_this_kind_of_system() {
+        let offer = |id: &str, own: bool, votes: &[(&str, u32, u32)]| Offer {
+            recipe: RunRecipe { id: id.into(), ..ubisoft() },
+            own,
+            record: (!votes.is_empty()).then(|| Record {
+                issue: 4,
+                last: String::new(),
+                votes: votes
+                    .iter()
+                    .map(|(system, works, fails)| Tally { system: system.to_string(), works: *works, fails: *fails })
+                    .collect(),
+            }),
+        };
+        let id = |picked: Option<&Offer>| picked.map(|offer| offer.recipe.id.clone());
+        // Nobody has said anything, or too few have: it is offered, not used.
+        let quiet = [offer("new", false, &[]), offer("two", false, &[("arch", 2, 0)])];
+        assert_eq!(id(pick(&quiet, None, "arch")), None);
+        // Enough on Arch is not enough on Fedora, and many against undo many for.
+        let weighed = [
+            offer("argued", false, &[("arch", 5, 2)]),
+            offer("liked", false, &[("arch", 4, 1), ("fedora", 1, 0)]),
+            offer("loved", false, &[("arch", 9, 0)]),
+        ];
+        assert_eq!(id(pick(&weighed, None, "arch")).as_deref(), Some("loved"));
+        assert_eq!(id(pick(&weighed, None, "fedora")), None);
+        assert!(
+            !weighed[0].record.as_ref().unwrap().enough("arch") && weighed[1].record.as_ref().unwrap().enough("arch")
+        );
+        // The person's own comes before any of that, and what they chose before all:
+        // another recipe, or none at all.
+        let mut with_own = weighed.to_vec();
+        with_own.insert(0, offer("mine", true, &[]));
+        assert_eq!(id(pick(&with_own, None, "arch")).as_deref(), Some("mine"));
+        assert_eq!(id(pick(&with_own, Some("argued"), "arch")).as_deref(), Some("argued"));
+        assert_eq!(id(pick(&with_own, Some(""), "arch")), None);
+        // A choice of one that is no longer offered is no choice.
+        assert_eq!(id(pick(&weighed, Some("gone"), "arch")).as_deref(), Some("loved"));
+
+        // The choice is kept per program, and can be taken back.
+        let config = std::env::temp_dir().join(format!("bilby-runrecipe-choice-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&config);
+        assert_eq!(chosen(&config, "a"), None);
+        choose(&config, "a", Some("")).unwrap();
+        choose(&config, "b", Some("loved")).unwrap();
+        assert_eq!((chosen(&config, "a").as_deref(), chosen(&config, "b").as_deref()), (Some(""), Some("loved")));
+        choose(&config, "a", None).unwrap();
+        assert_eq!((chosen(&config, "a"), chosen(&config, "b").as_deref()), (None, Some("loved")));
+        let _ = std::fs::remove_dir_all(&config);
+
+        // The published list carries what people said beside the recipes.
+        let list = format!(
+            r#"{{"format":1,"recipes":[{UBISOFT}],"records":{{"ubisoft-connect":{{"issue":12,"last":"2026-11-30","votes":[{{"system":"arch","works":3,"fails":1}}]}}}}}}"#
+        );
+        let said = records(&list);
+        assert_eq!(said["ubisoft-connect"].on("arch"), (3, 1));
+        assert_eq!((said["ubisoft-connect"].issue, said["ubisoft-connect"].everywhere()), (12, (3, 1)));
+        assert_eq!(shelf(&list).unwrap().len(), 1);
     }
 
     #[test]

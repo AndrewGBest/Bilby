@@ -141,3 +141,67 @@ fn two_listings_are_reported_as_one_app_without_leaving_bilby() {
     s.store().invoke_save_token("typed".into());
     assert!(!s.saved().settings.github_writes);
 }
+
+#[test]
+#[cfg(unix)]
+fn a_windows_program_shows_its_run_recipes_and_takes_the_persons_choice_and_word() {
+    // The demo's list has two recipes for Winspect: one that seven of eight people
+    // on Arch say works, and one hardly anyone has spoken of.
+    let s = start("linux-x64-arch+windows", Shell::Desktop);
+    s.store().invoke_open("github:winspect/winspect".into());
+    let rows = |s: &Session| s.store().get_recipes().iter().collect::<Vec<_>>();
+    let listed = rows(&s);
+    assert_eq!(listed.iter().map(|row| row.id.as_str()).collect::<Vec<_>>(), ["winspect", "winspect-ge", ""]);
+    // The one with weight on this kind of system is used without asking.
+    assert!(listed[0].chosen && listed[0].usual && !listed[1].chosen && !listed[2].chosen);
+    assert_eq!(s.store().get_recipe_name(), "Winspect");
+    assert_eq!(listed[0].said, "Works for 7 of 8 people on systems like yours  ·  2026-11-20");
+    assert_eq!(listed[1].said, "Works for 1 of 2 people, none of them on a system like yours");
+    assert_eq!(s.store().get_vote_state(), 0, "nothing to ask of a program that is not installed");
+    // The other, or none, is the person's to choose, and stays chosen.
+    s.store().invoke_choose_recipe("".into());
+    assert_eq!(s.store().get_recipe_name(), "No recipe");
+    assert!(rows(&s)[2].chosen && rows(&s)[0].usual);
+    s.store().invoke_choose_recipe("winspect-ge".into());
+    assert_eq!(s.store().get_recipe_name(), "Winspect on GE-Proton");
+    s.store().invoke_open("github:kestrel-sh/kestrel".into());
+    assert!(rows(&s).is_empty(), "a program made for Linux has none");
+    s.store().invoke_open("github:winspect/winspect".into());
+    assert_eq!(s.store().get_recipe_name(), "Winspect on GE-Proton");
+    // On Debian nobody has given the first enough weight: none is used unasked.
+    let debian = start("linux-x64-debian+windows", Shell::Desktop);
+    debian.store().invoke_open("github:winspect/winspect".into());
+    assert_eq!(debian.store().get_recipe_name(), "No recipe");
+    assert!(rows(&debian)[2].usual);
+
+    // Installed with the shared recipe: the person is asked, once, whether it worked.
+    let seed = r#"{"settings":{"welcomed":true},"library":[{"id":"github:winspect/winspect","name":"Winspect",
+      "author":"winspect","summary":"","version":"v0.77","label":"Installer (.exe)","file":"WinspectSetup-0.77-x64.exe",
+      "path":"{root}/Applications/Windows/github.com-winspect-winspect/run","store_managed":true,"installed_at":1700000000}]}"#;
+    let s = start_with("linux-x64-arch+windows", Shell::Desktop, Some(seed));
+    let folder = s.dirs.applications.join("Windows/github.com-winspect-winspect");
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("run"), "#!/bin/sh\n").unwrap();
+    std::fs::write(
+        folder.join("recipe"),
+        "# Written by Bilby from the run recipe \"winspect\". Rewritten on every install.\n",
+    )
+    .unwrap();
+    s.store().invoke_open("github:winspect/winspect".into());
+    assert_eq!((s.store().get_vote_state(), s.store().get_vote_issue()), (1, 3));
+    // Without leave to write at GitHub the answer waits for it, and goes when it is given.
+    s.store().invoke_vote(true);
+    assert_eq!(s.store().get_vote_state(), 2);
+    assert!(s.saved().settings.recipe_votes.is_empty());
+    s.store().invoke_same_allow();
+    assert_eq!(s.store().get_vote_state(), 4, "{}", s.store().get_toast());
+    assert_eq!(s.saved().settings.recipe_votes, ["winspect"]);
+    // Asked once: the page does not ask again.
+    s.store().invoke_open("github:winspect/winspect".into());
+    assert_eq!(s.store().get_vote_state(), 0);
+    // Choosing another for a program that is installed changes what it is set up with.
+    s.store().invoke_choose_recipe("winspect-ge".into());
+    assert!(std::fs::read_to_string(folder.join("recipe")).unwrap().contains("PROTONPATH='GE-Proton'"));
+    s.store().invoke_choose_recipe("".into());
+    assert!(!folder.join("recipe").exists());
+}

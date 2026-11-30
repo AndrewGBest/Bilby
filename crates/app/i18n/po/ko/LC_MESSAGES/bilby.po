@@ -56,6 +56,10 @@ msgctxt "SafetyRows"
 msgid "A risk"
 msgstr "위험"
 
+msgctxt "RecipePanel"
+msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
+msgstr "실행 레시피는 이 Windows 프로그램이 여기서 작동하려면 무엇이 필요한지 다른 사람들이 찾아낸 것입니다. 비슷한 시스템을 쓰는 사람들 중 충분히 많은 수가 작동한다고 한 레시피는 묻지 않고 사용하며, 나머지는 직접 고를 수 있습니다."
+
 msgctxt "SettingsBody"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
 msgstr "검색은 Internet Archive가 토렌트로 제공하는 소프트웨어 중 올린 사람이 공유 라이선스를 표시한 것도 포함합니다. Bilby는 각각을 \"올린 사람이 자유 공유로 표시\"라고 표시합니다. 이 표시는 아무도 확인하지 않으며, 일부는 올린 사람의 것이 아닙니다."
@@ -192,7 +196,7 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "전체"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
 msgstr "GitHub에서 허용"
 
@@ -356,6 +360,10 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}. 모든 것이 이 기기에서 실행됩니다. 계정도 없고 저희 서버도 없습니다. 스토어는 앱을 제공하는 곳과 직접 통신하며, 라이브러리와 설정을 이 기기의 파일에 보관합니다."
 
+msgctxt "RecipePanel"
+msgid "Bilby's choice"
+msgstr "Bilby의 선택"
+
 msgctxt "SettingsBody"
 msgid "Bring in a list"
 msgstr "목록 가져오기"
@@ -392,15 +400,15 @@ msgctxt "GateOverlay"
 msgid "Cancel"
 msgstr "취소"
 
+msgctxt "GitHubLeave"
+msgid "Cancel"
+msgstr "취소"
+
 msgctxt "LibraryItem"
 msgid "Cancel"
 msgstr "취소"
 
 msgctxt "OptionCard"
-msgid "Cancel"
-msgstr "취소"
-
-msgctxt "SamePanel"
 msgid "Cancel"
 msgstr "취소"
 
@@ -416,7 +424,7 @@ msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "{} 다운로드 취소"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Cancel signing in"
 msgstr "로그인 취소"
 
@@ -707,6 +715,10 @@ msgstr "세부 정보"
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "{} 세부 정보"
+
+msgctxt "VotePanel"
+msgid "Did {} work with the recipe \"{}\"?"
+msgstr "{}이(가) \"{}\" 레시피로 작동했나요?"
 
 msgctxt "GateOverlay"
 msgid "Digit 0"
@@ -1129,6 +1141,10 @@ msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "다른 항목과 같은 앱인가요?"
 
+msgctxt "VotePanel"
+msgid "It did not"
+msgstr "작동하지 않음"
+
 msgctxt "ReviewForm"
 msgid "It goes to:"
 msgstr "보내는 곳:"
@@ -1136,6 +1152,10 @@ msgstr "보내는 곳:"
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "보내는 곳:"
+
+msgctxt "VotePanel"
+msgid "It worked"
+msgstr "작동함"
 
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
@@ -1354,11 +1374,11 @@ msgctxt "AppTile"
 msgid "Not for this device"
 msgstr "이 기기용 아님"
 
-msgctxt "ReviewForm"
+msgctxt "GitHubLeave"
 msgid "Not now"
 msgstr "나중에"
 
-msgctxt "SamePanel"
+msgctxt "ReviewForm"
 msgid "Not now"
 msgstr "나중에"
 
@@ -1434,7 +1454,7 @@ msgctxt "TvSetting"
 msgid "On"
 msgstr "켬"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "이 기기나 다른 기기에서 github.com/login/device를 열고 이 코드를 입력하세요:"
 
@@ -1486,7 +1506,7 @@ msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "{} 링크 열기"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Open that page"
 msgstr "해당 페이지 열기"
 
@@ -2094,6 +2114,10 @@ msgctxt "SamePanel"
 msgid "Sent to Bilby's makers under your GitHub name. Thank you."
 msgstr "내 GitHub 이름으로 Bilby 제작자에게 보냈습니다. 감사합니다."
 
+msgctxt "VotePanel"
+msgid "Sent under your GitHub name. Thank you: it helps the next person choose."
+msgstr "내 GitHub 이름으로 보냈습니다. 감사합니다. 다음 사람이 고르는 데 도움이 됩니다."
+
 msgctxt "SettingsBody"
 msgid "Set a PIN"
 msgstr "PIN 설정"
@@ -2109,6 +2133,10 @@ msgstr "간단히 끌 수 없도록 아래에서 PIN을 설정하세요."
 msgctxt "TvShell"
 msgid "Set a PIN to guard these settings and adult content"
 msgstr "PIN을 설정해 이 설정과 성인 콘텐츠 보호"
+
+msgctxt "RecipePanel"
+msgid "Set up with: {}"
+msgstr "설정 방식: {}"
 
 msgctxt "DesktopShell"
 msgid "Settings"
@@ -2327,7 +2355,7 @@ msgctxt "SettingsBody"
 msgid "Sign out of Steam"
 msgstr "Steam에서 로그아웃"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Sign-in code {}"
 msgstr "로그인 코드 {}"
 
@@ -2607,7 +2635,7 @@ msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "리뷰 제목"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
 msgstr "대신 게시하려면 GitHub에서 한 번 허용해 주셔야 합니다. GitHub는 이를 공개 저장소 접근 권한이라고 부르며, 이슈를 작성하는 데 필요합니다. Bilby는 보내 달라고 하신 것을 보내는 데에만 사용합니다."
 
@@ -2871,7 +2899,7 @@ msgctxt "TvShell"
 msgid "Waiting for the Steam app…"
 msgstr "Steam 앱을 기다리는 중…"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "코드 입력을 기다리는 중입니다. 이 페이지는 자동으로 업데이트됩니다."
 
@@ -3030,6 +3058,10 @@ msgstr "비밀번호를 물을 수 있습니다. 끝날 때까지 기기를 켜 
 msgctxt "SettingsBody"
 msgid "Your Windows apps"
 msgstr "내 Windows 앱"
+
+msgctxt "VotePanel"
+msgid "Your answer helps the next person choose. Bilby posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it."
+msgstr "답변은 다음 사람이 고르는 데 도움이 됩니다. Bilby가 대신 GitHub에, 내 GitHub 이름으로, 실행한 시스템 종류와 Proton과 함께 게시합니다. 누구나 읽을 수 있습니다."
 
 msgctxt "LibraryBody"
 msgid "Your library is empty"
@@ -3256,6 +3288,10 @@ msgstr "별 {}개"
 msgctxt "TvShell"
 msgid "{} stars"
 msgstr "별 {}개"
+
+msgctxt "RecipePanel"
+msgid "{}, chosen"
+msgstr "{}, 선택됨"
 
 msgctxt "DesktopShell"
 msgid "{}. Everything shown works here."

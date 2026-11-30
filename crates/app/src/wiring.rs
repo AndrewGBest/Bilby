@@ -452,6 +452,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_same_pick, |app, ui, id| { app.same_pick(ui, id.as_str()) });
     on!(on_same_send, |app, ui| { app.same_send(ui) });
     on!(on_same_allow, |app, ui| { app.same_allow(ui) });
+    on!(on_choose_recipe, |app, ui, id| { app.choose_recipe(ui, id.as_str()) });
+    on!(on_vote, |app, ui, works| { app.vote(ui, works) });
     on!(on_steam_signin, |app, ui| { app.steam_signin(ui) });
     on!(on_check_store_update, |app, ui| { app.check_store_update_now(ui) });
     on!(on_steam_signin_qr, |app, ui| { app.steam_signin_qr(ui) });

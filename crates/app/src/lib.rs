@@ -41,6 +41,7 @@ mod details;
 mod device;
 mod pages;
 mod pictures;
+mod recipes;
 mod search;
 mod text;
 

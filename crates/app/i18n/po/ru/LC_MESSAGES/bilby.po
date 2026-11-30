@@ -56,6 +56,10 @@ msgctxt "SafetyRows"
 msgid "A risk"
 msgstr "Риск"
 
+msgctxt "RecipePanel"
+msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
+msgstr "Рецепт запуска — это то, что, как выяснили другие, нужно этой программе для Windows, чтобы работать здесь. Тот, о котором достаточно людей с системой вроде вашей говорят, что он работает, применяется без вопросов; любой другой можно выбрать самому."
+
 msgctxt "SettingsBody"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
 msgstr "Поиск охватывает и программы, которые Internet Archive раздаёт через торренты, если загрузивший пометил их лицензией на распространение. Bilby помечает каждую как «Помечено загрузившим как свободное для распространения»: эту пометку никто не проверяет, и часть этого загрузившему не принадлежит."
@@ -192,7 +196,7 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "Все"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
 msgstr "Разрешить на GitHub"
 
@@ -356,6 +360,10 @@ msgctxt "SettingsBody"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}. Всё работает на этом устройстве: нет ни аккаунта, ни нашего сервера. Магазин напрямую обращается туда, откуда берутся приложения, а библиотеку и настройки хранит в файле на этом устройстве."
 
+msgctxt "RecipePanel"
+msgid "Bilby's choice"
+msgstr "Выбор Bilby"
+
 msgctxt "SettingsBody"
 msgid "Bring in a list"
 msgstr "Загрузить список"
@@ -392,15 +400,15 @@ msgctxt "GateOverlay"
 msgid "Cancel"
 msgstr "Отмена"
 
+msgctxt "GitHubLeave"
+msgid "Cancel"
+msgstr "Отмена"
+
 msgctxt "LibraryItem"
 msgid "Cancel"
 msgstr "Отмена"
 
 msgctxt "OptionCard"
-msgid "Cancel"
-msgstr "Отмена"
-
-msgctxt "SamePanel"
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -416,7 +424,7 @@ msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "Отменить загрузку {}"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Cancel signing in"
 msgstr "Отменить вход"
 
@@ -707,6 +715,10 @@ msgstr "Подробнее"
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "Подробнее: {}"
+
+msgctxt "VotePanel"
+msgid "Did {} work with the recipe \"{}\"?"
+msgstr "{} заработал с рецептом «{}»?"
 
 msgctxt "GateOverlay"
 msgid "Digit 0"
@@ -1131,6 +1143,10 @@ msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "Это то же приложение, что и другая запись?"
 
+msgctxt "VotePanel"
+msgid "It did not"
+msgstr "Не заработал"
+
 msgctxt "ReviewForm"
 msgid "It goes to:"
 msgstr "Он отправится сюда:"
@@ -1138,6 +1154,10 @@ msgstr "Он отправится сюда:"
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "Он отправится сюда:"
+
+msgctxt "VotePanel"
+msgid "It worked"
+msgstr "Заработал"
 
 msgctxt "SettingsBody"
 msgid "Keep Bilby in the system tray when its window is closed"
@@ -1358,11 +1378,11 @@ msgctxt "AppTile"
 msgid "Not for this device"
 msgstr "Не для этого устройства"
 
-msgctxt "ReviewForm"
+msgctxt "GitHubLeave"
 msgid "Not now"
 msgstr "Не сейчас"
 
-msgctxt "SamePanel"
+msgctxt "ReviewForm"
 msgid "Not now"
 msgstr "Не сейчас"
 
@@ -1438,7 +1458,7 @@ msgctxt "TvSetting"
 msgid "On"
 msgstr "Вкл."
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "На этом или любом другом устройстве откройте github.com/login/device и введите этот код:"
 
@@ -1490,7 +1510,7 @@ msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "Открыть ссылку {}"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Open that page"
 msgstr "Открыть эту страницу"
 
@@ -2098,6 +2118,10 @@ msgctxt "SamePanel"
 msgid "Sent to Bilby's makers under your GitHub name. Thank you."
 msgstr "Отправлено создателям Bilby от вашего имени на GitHub. Спасибо."
 
+msgctxt "VotePanel"
+msgid "Sent under your GitHub name. Thank you: it helps the next person choose."
+msgstr "Отправлено от вашего имени на GitHub. Спасибо: это поможет следующему человеку выбрать."
+
 msgctxt "SettingsBody"
 msgid "Set a PIN"
 msgstr "Задать PIN"
@@ -2113,6 +2137,10 @@ msgstr "Задайте PIN ниже, чтобы его нельзя было п�
 msgctxt "TvShell"
 msgid "Set a PIN to guard these settings and adult content"
 msgstr "Задайте PIN, чтобы защитить эти настройки и контент для взрослых"
+
+msgctxt "RecipePanel"
+msgid "Set up with: {}"
+msgstr "Настроено с помощью: {}"
 
 msgctxt "DesktopShell"
 msgid "Settings"
@@ -2333,7 +2361,7 @@ msgctxt "SettingsBody"
 msgid "Sign out of Steam"
 msgstr "Выйти из Steam"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Sign-in code {}"
 msgstr "Код для входа: {}"
 
@@ -2613,7 +2641,7 @@ msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "Заголовок вашего отзыва"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
 msgstr "Чтобы опубликовать это за вас, Bilby нужно один раз получить ваше разрешение на GitHub. GitHub называет его доступом к публичным репозиториям: оно требуется, чтобы написать обращение. Bilby использует его только для отправки того, что вы просите отправить."
 
@@ -2877,7 +2905,7 @@ msgctxt "TvShell"
 msgid "Waiting for the Steam app…"
 msgstr "Ожидание приложения Steam…"
 
-msgctxt "SamePanel"
+msgctxt "GitHubLeave"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "Ждём, пока вы введёте код. Эта страница обновится сама."
 
@@ -3036,6 +3064,10 @@ msgstr "Может потребоваться пароль. Не выключа�
 msgctxt "SettingsBody"
 msgid "Your Windows apps"
 msgstr "Ваши приложения Windows"
+
+msgctxt "VotePanel"
+msgid "Your answer helps the next person choose. Bilby posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it."
+msgstr "Ваш ответ поможет следующему человеку выбрать. Bilby опубликует его на GitHub за вас, от вашего имени на GitHub, с указанием типа системы и Proton, на которых вы запускали программу. Его может прочитать любой."
 
 msgctxt "LibraryBody"
 msgid "Your library is empty"
@@ -3282,6 +3314,10 @@ msgstr "звёзд: {}"
 msgctxt "TvShell"
 msgid "{} stars"
 msgstr "звёзд: {}"
+
+msgctxt "RecipePanel"
+msgid "{}, chosen"
+msgstr "{}, выбрано"
 
 msgctxt "DesktopShell"
 msgid "{}. Everything shown works here."
