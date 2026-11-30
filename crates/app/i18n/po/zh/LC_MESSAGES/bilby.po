@@ -60,6 +60,10 @@ msgctxt "RecipePanel"
 msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
 msgstr "运行配方是其他人发现这个 Windows 程序在这里运行所需要的设置。如果有足够多使用与你类似系统的人说某个配方有效,就会直接使用它;其他配方由你自己选择。"
 
+msgctxt "TvShell"
+msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
+msgstr "运行配方是其他人发现这个 Windows 程序在这里运行所需要的设置。如果有足够多使用与你类似系统的人说某个配方有效,就会直接使用它;其他配方由你自己选择。"
+
 msgctxt "SettingsBody"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
 msgstr "搜索也会涵盖 Internet Archive 通过种子提供的软件（仅限上传者标注了共享许可的）。Bilby 把每一项标为“上传者标注为可自由分享”：没有人核实这一标注，其中有些并不属于上传者。"
@@ -160,6 +164,10 @@ msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "附加内容"
 
+msgctxt "TvShell"
+msgid "Add-ons"
+msgstr "附加内容"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Prowlarr 或 Jackett 的地址"
@@ -208,6 +216,10 @@ msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
 msgstr "在 GitHub 上允许"
 
+msgctxt "TvShell"
+msgid "Allow at GitHub"
+msgstr "在 GitHub 上允许"
+
 msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "同时显示无法在此设备上运行的应用"
@@ -221,6 +233,10 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "同时显示上传者未注明权利的内容。每一项都标为“上传者未注明权利”：其中很多是别人的财产，由 Archive 像图书馆一样保存。"
 
 msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "{} 的附加内容。需要先有该游戏才能使用。"
+
+msgctxt "TvShell"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "{} 的附加内容。需要先有该游戏才能使用。"
 
@@ -356,6 +372,10 @@ msgctxt "SamePanel"
 msgid "Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
 msgstr "Bilby 会替你把它发布到 GitHub,作为一条署有你 GitHub 名称、任何人都能阅读的议题。其中只包含这两个条目。"
 
+msgctxt "TvShell"
+msgid "Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
+msgstr "Bilby 会替你把它发布到 GitHub,作为一条署有你 GitHub 名称、任何人都能阅读的议题。其中只包含这两个条目。"
+
 msgctxt "SettingsBody"
 msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Bilby 会将 Windows 程序设置为通过 Proton 在此运行，每个程序都有自己的文件夹。大多数可用，但不是全部。第一个需要下载约 700 MB。"
@@ -377,6 +397,10 @@ msgid "Bilby {}. Everything runs on this device: there is no account and no serv
 msgstr "Bilby {}。一切都在此设备上运行：没有账户，也没有我们的服务器。商店直接与应用的来源通信，并把你的应用库和设置保存在此设备的一个文件中。"
 
 msgctxt "RecipePanel"
+msgid "Bilby's choice"
+msgstr "Bilby 的选择"
+
+msgctxt "TvShell"
 msgid "Bilby's choice"
 msgstr "Bilby 的选择"
 
@@ -457,6 +481,10 @@ msgid "Cancel signing in"
 msgstr "取消登录"
 
 msgctxt "SettingsBody"
+msgid "Cancel signing in"
+msgstr "取消登录"
+
+msgctxt "TvShell"
 msgid "Cancel signing in"
 msgstr "取消登录"
 
@@ -557,6 +585,10 @@ msgid "Choose another"
 msgstr "选择其他"
 
 msgctxt "TvShell"
+msgid "Choose another"
+msgstr "选择其他"
+
+msgctxt "TvShell"
 msgid "Choose done when it is typed. Back puts the keyboard away."
 msgstr "输入完后选择“完成”。按返回可收起键盘。"
 
@@ -601,6 +633,10 @@ msgid "Clear what has finished"
 msgstr "清除已完成的项目"
 
 msgctxt "PictureOverlay"
+msgid "Close"
+msgstr "关闭"
+
+msgctxt "TvShell"
 msgid "Close"
 msgstr "关闭"
 
@@ -743,6 +779,10 @@ msgstr "详情"
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "{} 的详情"
+
+msgctxt "TvShell"
+msgid "Did {} work with the recipe \"{}\"?"
+msgstr "{} 使用配方“{}”后能正常运行吗?"
 
 msgctxt "VotePanel"
 msgid "Did {} work with the recipe \"{}\"?"
@@ -912,6 +952,10 @@ msgctxt "SimilarPanel"
 msgid "Found by what they say they do. Not all of them may be alternatives."
 msgstr "根据它们的自述找到。不一定都能作为替代。"
 
+msgctxt "TvShell"
+msgid "Found by what they say they do. Not all of them may be alternatives."
+msgstr "根据它们的自述找到。不一定都能作为替代。"
+
 msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "四位数字。设置 PIN 后，更改此卡片中的任何设置或打开成人内容时都需要输入它，不再询问你是否成年。"
@@ -944,6 +988,10 @@ msgctxt "DetailsBody"
 msgid "From its makers"
 msgstr "来自开发者"
 
+msgctxt "TvShell"
+msgid "From its makers"
+msgstr "来自开发者"
+
 msgctxt "SettingsBody"
 msgid "GE-Proton"
 msgstr "GE-Proton"
@@ -965,6 +1013,10 @@ msgid "General"
 msgstr "通用"
 
 msgctxt "DetailsBody"
+msgid "Get updates again"
+msgstr "重新接收更新"
+
+msgctxt "TvShell"
 msgid "Get updates again"
 msgstr "重新接收更新"
 
@@ -1181,6 +1233,14 @@ msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "这和另一个条目是同一个应用吗?"
 
+msgctxt "TvShell"
+msgid "Is this the same app as another listing?"
+msgstr "这和另一个条目是同一个应用吗?"
+
+msgctxt "TvShell"
+msgid "It did not"
+msgstr "没有"
+
 msgctxt "VotePanel"
 msgid "It did not"
 msgstr "没有"
@@ -1192,6 +1252,10 @@ msgstr "它会发送到："
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "它会发送到："
+
+msgctxt "TvShell"
+msgid "It worked"
+msgstr "可以运行"
 
 msgctxt "VotePanel"
 msgid "It worked"
@@ -1214,6 +1278,10 @@ msgid "Keep this layout"
 msgstr "保留此布局"
 
 msgctxt "DetailsBody"
+msgid "Keep this version"
+msgstr "保留此版本"
+
+msgctxt "TvShell"
 msgid "Keep this version"
 msgstr "保留此版本"
 
@@ -1353,6 +1421,14 @@ msgstr "测量 Bilby 的文件占用了多少空间"
 msgctxt "SettingsBody"
 msgid "Measuring…"
 msgstr "正在测量…"
+
+msgctxt "TvShell"
+msgid "More"
+msgstr "更多"
+
+msgctxt "TvShell"
+msgid "More about {}"
+msgstr "关于 {} 的更多内容"
 
 msgctxt "TvShell"
 msgid "More choices"
@@ -1507,6 +1583,10 @@ msgid "On this or any other device, open github.com/login/device and enter this 
 msgstr "在此设备或其他任何设备上打开 github.com/login/device 并输入此代码："
 
 msgctxt "SettingsBody"
+msgid "On this or any other device, open github.com/login/device and enter this code:"
+msgstr "在此设备或其他任何设备上打开 github.com/login/device 并输入此代码："
+
+msgctxt "TvShell"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "在此设备或其他任何设备上打开 github.com/login/device 并输入此代码："
 
@@ -1759,6 +1839,10 @@ msgid "Price"
 msgstr "价格"
 
 msgctxt "DetailsBody"
+msgid "Project page"
+msgstr "项目主页"
+
+msgctxt "TvShell"
 msgid "Project page"
 msgstr "项目主页"
 
@@ -2086,6 +2170,10 @@ msgctxt "SamePanel"
 msgid "Search for the other listing"
 msgstr "搜索另一个条目"
 
+msgctxt "TvShell"
+msgid "Search for the other listing"
+msgstr "搜索另一个条目"
+
 msgctxt "SettingsBody"
 msgid "Search the Internet Archive"
 msgstr "搜索 Internet Archive"
@@ -2138,6 +2226,10 @@ msgctxt "DetailsBody"
 msgid "See the game"
 msgstr "查看游戏"
 
+msgctxt "TvShell"
+msgid "See the game"
+msgstr "查看游戏"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "查看占用情况"
@@ -2147,6 +2239,10 @@ msgid "See what this download brought that can be installed"
 msgstr "查看这次下载带来的可安装内容"
 
 msgctxt "SamePanel"
+msgid "Send"
+msgstr "发送"
+
+msgctxt "TvShell"
 msgid "Send"
 msgstr "发送"
 
@@ -2174,6 +2270,10 @@ msgctxt "SamePanel"
 msgid "Sent to Bilby's makers under your GitHub name. Thank you."
 msgstr "已以你的 GitHub 名称发送给 Bilby 的制作者。谢谢。"
 
+msgctxt "TvShell"
+msgid "Sent to Bilby's makers under your GitHub name. Thank you."
+msgstr "已以你的 GitHub 名称发送给 Bilby 的制作者。谢谢。"
+
 msgctxt "VotePanel"
 msgid "Sent under your GitHub name. Thank you: it helps the next person choose."
 msgstr "已以你的 GitHub 名称发送。谢谢:这会帮助下一个人做选择。"
@@ -2195,6 +2295,10 @@ msgid "Set a PIN to guard these settings and adult content"
 msgstr "设置 PIN 以保护这些设置和成人内容"
 
 msgctxt "RecipePanel"
+msgid "Set up with: {}"
+msgstr "设置方式:{}"
+
+msgctxt "TvShell"
 msgid "Set up with: {}"
 msgstr "设置方式:{}"
 
@@ -2451,6 +2555,10 @@ msgctxt "SimilarPanel"
 msgid "Similar apps"
 msgstr "类似应用"
 
+msgctxt "TvShell"
+msgid "Similar apps"
+msgstr "类似应用"
+
 msgctxt "DetailsBody"
 msgid "Size once installed"
 msgstr "安装后的大小"
@@ -2628,6 +2736,10 @@ msgid "Technical details"
 msgstr "技术详情"
 
 msgctxt "TvShell"
+msgid "Technical details"
+msgstr "技术详情"
+
+msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "密码不正确。请重试。"
 
@@ -2707,6 +2819,10 @@ msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
 msgstr "要替你发布,Bilby 需要你在 GitHub 上授权一次。GitHub 称之为“访问公开仓库”:撰写议题需要这项权限。Bilby 只用它发送你要求发送的内容。"
 
+msgctxt "TvShell"
+msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
+msgstr "要替你发布,Bilby 需要你在 GitHub 上授权一次。GitHub 称之为“访问公开仓库”:撰写议题需要这项权限。Bilby 只用它发送你要求发送的内容。"
+
 msgctxt "SettingsBody"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "要搜索种子，请添加为 qBittorrent 制作的搜索插件：每个插件都是由他人编写、针对某个网站的小程序。搜索时插件会在此设备上运行。只添加你信任的插件。"
@@ -2770,6 +2886,10 @@ msgstr "非官方"
 msgctxt "TvShell"
 msgid "Up and Down move through the list. OK changes the highlighted setting. Left is the list of sections."
 msgstr "上下键在列表中移动。确定键更改高亮的设置。左键是分区列表。"
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK or Back to close."
+msgstr "上下键阅读,按 OK 或返回关闭。"
 
 msgctxt "AppRow"
 msgid "Update"
@@ -3063,6 +3183,10 @@ msgctxt "SamePanel"
 msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."
 msgstr "如果两个条目是同一个应用,Bilby 应该把它们显示为一个。找到另一个条目,Bilby 会替你告诉它的制作者。"
 
+msgctxt "TvShell"
+msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."
+msgstr "如果两个条目是同一个应用,Bilby 应该把它们显示为一个。找到另一个条目,Bilby 会替你告诉它的制作者。"
+
 msgctxt "SettingsBody"
 msgid "Where apps come from"
 msgstr "应用来源"
@@ -3326,6 +3450,10 @@ msgid "{}  Press OK to try again."
 msgstr "{}  按 OK 重试。"
 
 msgctxt "SamePanel"
+msgid "{} ({}) and {} ({}) are the same app."
+msgstr "{}({})和 {}({})是同一个应用。"
+
+msgctxt "TvShell"
 msgid "{} ({}) and {} ({}) are the same app."
 msgstr "{}({})和 {}({})是同一个应用。"
 

@@ -548,6 +548,8 @@ export global Store {
     in property <bool> same-searching;
     in property <[SameRow]> same-found;
     in property <SameRow> same-picked;
+    // What is typed for it on a TV's on-screen keyboard.
+    in-out property <string> same-query;
     callback same-search(string);
     callback same-pick(string);
     callback same-send();

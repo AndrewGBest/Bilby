@@ -1874,5 +1874,8 @@
  "Most popular": "最受欢迎",
  "Sort by": "排序方式",
  "What {} puts forward: {}. Search, and only what it has is shown.": "{} 主推的内容:{}。搜索时只显示它提供的内容。",
- "{} has no list of its own to browse. Search, and only what it has is shown.": "{} 没有可供浏览的列表。搜索时只显示它提供的内容。"
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "{} 没有可供浏览的列表。搜索时只显示它提供的内容。",
+ "More": "更多",
+ "More about {}": "关于 {} 的更多内容",
+ "Up and Down to read. OK or Back to close.": "上下键阅读,按 OK 或返回关闭。"
 }

@@ -1874,5 +1874,8 @@
  "Most popular": "인기순",
  "Sort by": "정렬",
  "What {} puts forward: {}. Search, and only what it has is shown.": "{}의 추천: {}. 검색하면 이 출처에 있는 것만 표시됩니다.",
- "{} has no list of its own to browse. Search, and only what it has is shown.": "{}에는 둘러볼 목록이 없습니다. 검색하면 이 출처에 있는 것만 표시됩니다."
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "{}에는 둘러볼 목록이 없습니다. 검색하면 이 출처에 있는 것만 표시됩니다.",
+ "More": "더 보기",
+ "More about {}": "{}에 대해 더 보기",
+ "Up and Down to read. OK or Back to close.": "위아래로 읽고, OK 또는 뒤로 가기로 닫습니다."
 }

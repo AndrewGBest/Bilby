@@ -1874,5 +1874,8 @@
  "Most popular": "人気順",
  "Sort by": "並べ替え",
  "What {} puts forward: {}. Search, and only what it has is shown.": "{} のおすすめ: {}。検索すると、ここにあるものだけが表示されます。",
- "{} has no list of its own to browse. Search, and only what it has is shown.": "{} には閲覧できる一覧がありません。検索すると、ここにあるものだけが表示されます。"
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "{} には閲覧できる一覧がありません。検索すると、ここにあるものだけが表示されます。",
+ "More": "その他",
+ "More about {}": "{} の詳細",
+ "Up and Down to read. OK or Back to close.": "上下で読み、OK または戻るで閉じます。"
 }

@@ -1944,5 +1944,8 @@
  "Most popular": "الأكثر شعبية",
  "Sort by": "الترتيب حسب",
  "What {} puts forward: {}. Search, and only what it has is shown.": "ما يبرزه {}: {}. ابحث وسيظهر ما لديه فقط.",
- "{} has no list of its own to browse. Search, and only what it has is shown.": "ليس لدى {} قائمة خاصة للتصفّح. ابحث وسيظهر ما لديه فقط."
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "ليس لدى {} قائمة خاصة للتصفّح. ابحث وسيظهر ما لديه فقط.",
+ "More": "المزيد",
+ "More about {}": "المزيد عن {}",
+ "Up and Down to read. OK or Back to close.": "أعلى وأسفل للقراءة. موافق أو رجوع للإغلاق."
 }

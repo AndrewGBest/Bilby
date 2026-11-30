@@ -237,6 +237,34 @@ component TvButton inherits Rectangle {
     }
 }
 
+// One row of the "More" list of an app's page: what it is, and beside it a few
+// words more (its price, where it is from, what kind of row it is).
+component TvMoreRow inherits Rectangle {
+    in property <length> u;
+    in property <bool> focused;
+    in property <string> name;
+    in property <string> note;
+    callback clicked;
+    height: 40 * u;
+    border-radius: 10 * u;
+    background: focused ? Theme.surface-2 : Theme.surface;
+    border-width: focused ? 2 * u : 0.5 * u;
+    border-color: focused ? white : Theme.stroke;
+    accessible-role: button;
+    accessible-label: root.name;
+    accessible-action-default => { root.clicked(); }
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 14 * u;
+        padding-right: 14 * u;
+        spacing: 12 * u;
+        Text { text: root.name; color: Theme.text; font-size: 13 * u; font-weight: 600; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
+        if root.note != "" : Text { text: root.note; color: Theme.text-dim; font-size: 11 * u; vertical-alignment: center; horizontal-alignment: right; overflow: elide; max-width: 380 * u; }
+    }
+}
+
 // One row of the form for writing a review: what it is, what has been put in it,
 // and, while it is highlighted and empty, how to fill it.
 component TvWriteRow inherits Rectangle {
@@ -328,6 +356,12 @@ export component TvShell inherits Rectangle {
     function osk-done() {
         if (Store.password-ask) {
             Store.password-submit();
+        } else if (Store.osk-target == 4) {
+            // The other listing's name: typed, and looked for.
+            root.osk = false;
+            Store.osk-target = 0;
+            root.sm = 0;
+            Store.same-search(Store.same-query);
         } else if (Store.osk-target != 0) {
             // A review's words: typed, and back to the review.
             root.osk = false;
@@ -530,7 +564,166 @@ export component TvShell inherits Rectangle {
     property <int> helper-idx: !has-helper ? -1 : has-files ? 3 : 2;
     property <bool> removable: Store.in-library || Store.can-uninstall;
     property <int> remove-idx: !root.removable ? -1 : 2 + (has-files ? 1 : 0) + (has-helper ? 1 : 0);
-    property <int> last-act: 1 + (has-files ? 1 : 0) + (has-helper ? 1 : 0) + (root.removable ? 1 : 0);
+    property <int> base-last: 1 + (has-files ? 1 : 0) + (has-helper ? 1 : 0) + (root.removable ? 1 : 0);
+    property <int> more-idx: root.has-more ? root.base-last + 1 : -1;
+    property <int> last-act: root.base-last + (root.has-more ? 1 : 0);
+    // "More": everything else an app's page can do, as one list down the screen,
+    // so that a TV lacks nothing the other layouts have. In order: the game an
+    // add-on is for, its run recipe, whether that worked, keeping its version, its
+    // add-ons, what its makers wrote, similar apps, reporting it as the same app as
+    // another listing, the technical details and its pages elsewhere. `m` is the
+    // row the highlight is on; each group starts at its `o-` number.
+    property <bool> more: false;
+    property <int> m: 0;
+    property <int> c-base: Store.add-on-to.id != "" ? 1 : 0;
+    property <int> c-rec: Store.recipes.length > 0 ? 1 : 0;
+    // "Did it work?": yes and no; or, where GitHub's leave is asked first, allow
+    // and not now; or, while its code is shown, cancel.
+    property <int> c-vote: Store.vote-state == 1 ? 2 : Store.vote-state == 2 ? (Store.signin-state == 0 ? 2 : Store.signin-state == 2 ? 1 : 0) : 0;
+    property <int> c-hold: Store.in-library && Store.installed-version != "" && !Store.is-website ? 1 : 0;
+    property <int> c-same: Store.app.source != "" && !Store.is-website && !Store.details-loading ? 1 : 0;
+    property <int> c-tech: Store.technical.length > 0 ? 1 : 0;
+    property <int> c-home: Store.homepage != "" ? 1 : 0;
+    property <int> o-rec: root.c-base;
+    property <int> o-vote: root.o-rec + root.c-rec;
+    property <int> o-hold: root.o-vote + root.c-vote;
+    property <int> o-add: root.o-hold + root.c-hold;
+    property <int> o-news: root.o-add + Store.add-ons.length;
+    property <int> o-sim: root.o-news + Store.news.length;
+    property <int> o-same: root.o-sim + Store.similar.length;
+    property <int> o-tech: root.o-same + root.c-same;
+    property <int> o-home: root.o-tech + root.c-tech;
+    property <int> o-links: root.o-home + root.c-home;
+    property <int> m-count: root.o-links + Store.links.length;
+    property <bool> has-more: root.m-count > 0;
+    changed m-count => { root.m = max(0, min(root.m, root.m-count - 1)); }
+    // Another app's page: its list starts from the top, closed.
+    property <string> shown-app: Store.app.id;
+    changed shown-app => {
+        root.more = false;
+        root.m = 0;
+        root.tech-open = false;
+    }
+    // Opened from that list: the recipes to choose from (`Store.recipes-open`), the
+    // technical details to read, and saying it is the same app as another listing
+    // (`Store.same-open`), where `sm` is the row the highlight is on.
+    property <int> rec-pick: 0;
+    property <bool> tech-open: false;
+    property <int> tech-at: 0;
+    property <int> sm: 0;
+    property <int> sm-count: Store.same-state == 3 ? 1 : Store.same-state == 1 ? (Store.signin-state == 0 ? 2 : Store.signin-state == 2 ? 1 : 0) : Store.same-state == 2 ? 0 : Store.same-picked.id != "" ? 2 : 1 + Store.same-found.length;
+    changed sm-count => { root.sm = max(0, min(root.sm, root.sm-count - 1)); }
+    function more-ok() {
+        if (root.m < root.o-rec) {
+            root.more = false;
+            Store.open(Store.add-on-to.id);
+        } else if (root.m < root.o-vote) {
+            root.rec-pick = 0;
+            Store.recipes-open = true;
+        } else if (root.m < root.o-hold) {
+            if (Store.vote-state == 1) {
+                Store.vote(root.m == root.o-vote);
+            } else if (Store.signin-state == 0) {
+                if (root.m == root.o-vote) {
+                    Store.same-allow();
+                } else {
+                    Store.vote-state = 1;
+                }
+            } else {
+                Store.github-cancel();
+            }
+        } else if (root.m < root.o-add) {
+            Store.toggle-hold();
+        } else if (root.m < root.o-news) {
+            root.more = false;
+            Store.open(Store.add-ons[root.m - root.o-add].id);
+        } else if (root.m < root.o-sim) {
+            Store.open-url(Store.news[root.m - root.o-news].link);
+        } else if (root.m < root.o-same) {
+            root.more = false;
+            Store.open(Store.similar[root.m - root.o-sim].id);
+        } else if (root.m < root.o-tech) {
+            root.sm = 0;
+            Store.same-open = true;
+        } else if (root.m < root.o-home) {
+            root.tech-at = 0;
+            root.tech-open = true;
+        } else if (root.m < root.o-links) {
+            Store.open-url(Store.homepage);
+        } else {
+            Store.open-url(Store.links[root.m - root.o-links].url);
+        }
+    }
+    function same-ok() {
+        if (Store.same-state == 3) {
+            Store.same-open = false;
+        } else if (Store.same-state == 1) {
+            if (Store.signin-state != 0) {
+                Store.github-cancel();
+            } else if (root.sm == 0) {
+                Store.same-allow();
+            } else {
+                Store.same-open = false;
+            }
+        } else if (Store.same-state == 0 && Store.same-picked.id != "") {
+            if (root.sm == 0) {
+                Store.same-send();
+            } else {
+                Store.same-pick("");
+            }
+        } else if (Store.same-state == 0) {
+            if (root.sm == 0) {
+                // The other listing's name is typed on the keyboard.
+                Store.same-query = "";
+                Store.osk-target = 4;
+                Store.osk-open();
+                root.osk = true;
+            } else {
+                Store.same-pick(Store.same-found[root.sm - 1].id);
+                root.sm = 0;
+            }
+        }
+    }
+    function more-key(event: KeyEvent) {
+        if (Store.recipes-open) {
+            if (event.text == Key.DownArrow) {
+                root.rec-pick = min(Store.recipes.length - 1, root.rec-pick + 1);
+            } else if (event.text == Key.UpArrow) {
+                root.rec-pick = max(0, root.rec-pick - 1);
+            } else if (event.text == Key.Return || event.text == " ") {
+                Store.choose-recipe(Store.recipes[root.rec-pick].id);
+                Store.recipes-open = false;
+            }
+        } else if (root.tech-open) {
+            if (event.text == Key.DownArrow) {
+                root.tech-at = min(max(0, Store.technical.length - 6), root.tech-at + 1);
+            } else if (event.text == Key.UpArrow) {
+                root.tech-at = max(0, root.tech-at - 1);
+            } else if (event.text == Key.Return || event.text == " ") {
+                root.tech-open = false;
+            }
+        } else if (Store.same-open) {
+            if (event.text == Key.DownArrow) {
+                root.sm = max(0, min(root.sm-count - 1, root.sm + 1));
+            } else if (event.text == Key.UpArrow) {
+                root.sm = max(0, root.sm - 1);
+            } else if (event.text == Key.Return || event.text == " ") {
+                root.same-ok();
+            }
+        } else if (event.text == Key.DownArrow) {
+            root.m = min(root.m-count - 1, root.m + 1);
+        } else if (event.text == Key.UpArrow) {
+            if (root.m == 0) {
+                root.more = false;
+            } else {
+                root.m -= 1;
+            }
+        } else if (event.text == Key.LeftArrow) {
+            root.more = false;
+        } else if (event.text == Key.Return || event.text == " ") {
+            root.more-ok();
+        }
+    }
     // In the list of versions and files: the rows before the files are the other
     // versions of the service, the other sources, and one row to change version.
     property <int> vrow: Store.versions.length > 1 ? 1 : 0;
@@ -1072,6 +1265,14 @@ export component TvShell inherits Rectangle {
                     // Back closes whatever is open on top first, then the page.
                     if (root.ver-open) {
                         root.ver-open = false;
+                    } else if (root.more && Store.recipes-open) {
+                        Store.recipes-open = false;
+                    } else if (root.more && root.tech-open) {
+                        root.tech-open = false;
+                    } else if (root.more && Store.same-open) {
+                        Store.same-open = false;
+                    } else if (root.more) {
+                        root.more = false;
                     } else if (root.viewer) {
                         root.viewer = false;
                     } else if (root.about-open) {
@@ -1085,6 +1286,8 @@ export component TvShell inherits Rectangle {
                     } else {
                         Store.close-details();
                     }
+                } else if (root.more) {
+                    root.more-key(event);
                 } else if (root.viewer) {
                     // A picture, large: sideways for the others, OK to go back.
                     if (event.text == Key.RightArrow || event.text == Key.DownArrow) {
@@ -1256,6 +1459,9 @@ export component TvShell inherits Rectangle {
                         }
                     } else if (root.act == root.helper-idx) {
                         Store.open(Store.helper-id);
+                    } else if (root.act == root.more-idx) {
+                        root.m = 0;
+                        root.more = true;
                     } else {
                         root.opt = 0;
                         root.files = true;
@@ -2168,6 +2374,23 @@ export component TvShell inherits Rectangle {
                             }
                         }
                     }
+                    if root.has-more : TvButton {
+                        u: root.u;
+                        text: @tr("More");
+                        accessible-role: button;
+                        accessible-label: @tr("More about {}", Store.app.name);
+                        accessible-action-default => {
+                            root.act = root.more-idx;
+                            root.m = 0;
+                            root.more = true;
+                        }
+                        focused: root.act == root.more-idx && !root.files && !root.reading && root.sec == 0 && root.zone != 1;
+                        clicked => {
+                            root.act = root.more-idx;
+                            root.m = 0;
+                            root.more = true;
+                        }
+                    }
                 }
             }
 
@@ -2400,7 +2623,7 @@ export component TvShell inherits Rectangle {
           }
 
             // ---- on top of the page: a review in full, a picture large, the description opened ----
-            if root.reading || root.viewer || root.about-open || root.writing : Rectangle {
+            if root.reading || root.viewer || root.about-open || root.writing || root.more : Rectangle {
                 x: 0;
                 y: 0;
                 width: parent.width;
@@ -2408,15 +2631,276 @@ export component TvShell inherits Rectangle {
                 background: Theme.bg;
                 TouchArea { }
             }
+            // ---- "More": the rest of what an app's page can do, as one list, and
+            // what opens from it ----
+            if root.more && !root.osk : VerticalLayout {
+                x: margin;
+                y: 14 * u;
+                width: min(860 * u, parent.width - 2 * margin);
+                spacing: 8 * u;
+                alignment: start;
+                Text {
+                    text: Store.recipes-open ? @tr("Set up with: {}", Store.recipe-name) : root.tech-open ? @tr("Technical details") : Store.same-open ? @tr("Is this the same app as another listing?") : @tr("More about {}", Store.app.name);
+                    color: Theme.text;
+                    font-size: 16 * u;
+                    font-weight: 700;
+                    overflow: elide;
+                }
+                // Leave to write in the person's GitHub name, asked once, here: the
+                // code is typed at GitHub on a phone or a computer, and this page
+                // goes on by itself when it has been.
+                if (Store.vote-state == 2 && !Store.same-open && !Store.recipes-open && !root.tech-open) || (Store.same-open && Store.same-state == 1) : VerticalLayout {
+                    spacing: 6 * u;
+                    Text {
+                        text: @tr("To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send.");
+                        color: Theme.text-dim;
+                        font-size: 12 * u;
+                        wrap: word-wrap;
+                    }
+                    if Store.signin-state == 2 : Text {
+                        text: @tr("On this or any other device, open github.com/login/device and enter this code:");
+                        color: Theme.text;
+                        font-size: 12 * u;
+                        wrap: word-wrap;
+                    }
+                    if Store.signin-state == 2 : Text {
+                        text: Store.signin-code;
+                        color: Theme.text;
+                        font-size: 30 * u;
+                        font-weight: 800;
+                        letter-spacing: 3 * u;
+                        accessible-role: text;
+                        accessible-label: @tr("Sign-in code {}", Store.signin-code);
+                    }
+                    if Store.signin-state == 1 : Busy { }
+                }
+
+                // The recipes that fit, with what people say of each.
+                if Store.recipes-open : Text {
+                    text: @tr("A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose.");
+                    color: Theme.text-dim;
+                    font-size: 12 * u;
+                    wrap: word-wrap;
+                }
+                if Store.recipes-open : Rectangle {
+                    height: min(Store.recipes.length, 7) * 44 * u;
+                    clip: true;
+                    Rectangle {
+                        y: -max(0, root.rec-pick - 5) * 44 * u;
+                        height: Store.recipes.length * 44 * u;
+                        animate y { duration: Theme.quick; }
+                        for row[i] in Store.recipes : TvMoreRow {
+                            u: root.u;
+                            y: i * 44 * u;
+                            width: parent.width;
+                            focused: i == root.rec-pick;
+                            name: (row.chosen ? "●  " : "○  ") + row.name + (row.usual ? "   ·   " + @tr("Bilby's choice") : "");
+                            note: row.said;
+                            clicked => {
+                                Store.choose-recipe(row.id);
+                                Store.recipes-open = false;
+                            }
+                        }
+                    }
+                }
+
+                // The technical details, to read.
+                if root.tech-open : Rectangle {
+                    height: 6 * 30 * u;
+                    clip: true;
+                    VerticalLayout {
+                        y: -root.tech-at * 30 * u;
+                        height: Store.technical.length * 30 * u;
+                        animate y { duration: Theme.quick; }
+                        for detail in Store.technical : Rectangle {
+                            height: 30 * u;
+                            TvFact { u: root.u; width: parent.width; name: detail.name; value: detail.value; }
+                        }
+                    }
+                }
+                if root.tech-open : Text { text: @tr("Up and Down to read. OK or Back to close."); color: Theme.text-dim; font-size: 11 * u; }
+
+                // Saying it is the same app as another listing.
+                if Store.same-open && Store.same-state == 0 && Store.same-picked.id == "" : Text {
+                    text: @tr("When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you.");
+                    color: Theme.text-dim;
+                    font-size: 12 * u;
+                    wrap: word-wrap;
+                }
+                if Store.same-open && Store.same-picked.id != "" && Store.same-state <= 1 : Text {
+                    text: @tr("{} ({}) and {} ({}) are the same app.", Store.app.name, Store.app.source, Store.same-picked.name, Store.same-picked.source);
+                    color: Theme.text;
+                    font-size: 14 * u;
+                    font-weight: 600;
+                    wrap: word-wrap;
+                }
+                if Store.same-open && Store.same-picked.id != "" && Store.same-state == 0 : Text {
+                    text: @tr("Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it.");
+                    color: Theme.text-dim;
+                    font-size: 12 * u;
+                    wrap: word-wrap;
+                }
+                if Store.same-open && (Store.same-state == 2 || Store.same-searching) : Busy { }
+                if Store.same-open && Store.same-state == 3 : Text {
+                    text: @tr("Sent to Bilby's makers under your GitHub name. Thank you.");
+                    color: Theme.text;
+                    font-size: 14 * u;
+                    wrap: word-wrap;
+                }
+                if Store.same-open : VerticalLayout {
+                    spacing: 4 * u;
+                    if Store.same-state == 3 : TvMoreRow { u: root.u; focused: true; name: @tr("Close"); clicked => { Store.same-open = false; } }
+                    if Store.same-state == 1 && Store.signin-state == 0 : TvMoreRow { u: root.u; focused: root.sm == 0; name: @tr("Allow at GitHub"); clicked => { Store.same-allow(); } }
+                    if Store.same-state == 1 && Store.signin-state == 0 : TvMoreRow { u: root.u; focused: root.sm == 1; name: @tr("Not now"); clicked => { Store.same-open = false; } }
+                    if Store.same-state == 1 && Store.signin-state == 2 : TvMoreRow { u: root.u; focused: true; name: @tr("Cancel signing in"); clicked => { Store.github-cancel(); } }
+                    if Store.same-state == 0 && Store.same-picked.id != "" : TvMoreRow { u: root.u; focused: root.sm == 0; name: @tr("Send"); clicked => { Store.same-send(); } }
+                    if Store.same-state == 0 && Store.same-picked.id != "" : TvMoreRow { u: root.u; focused: root.sm == 1; name: @tr("Choose another"); clicked => { Store.same-pick(""); } }
+                    if Store.same-state == 0 && Store.same-picked.id == "" : TvMoreRow {
+                        u: root.u;
+                        focused: root.sm == 0;
+                        name: Store.same-query == "" ? @tr("Search for the other listing") : Store.same-query;
+                        note: @tr("Press OK for the keyboard");
+                        clicked => {
+                            root.sm = 0;
+                            root.same-ok();
+                        }
+                    }
+                    if Store.same-state == 0 && Store.same-picked.id == "" : VerticalLayout {
+                        spacing: 4 * u;
+                        for row[i] in Store.same-found : TvMoreRow {
+                            u: root.u;
+                            focused: root.sm == i + 1;
+                            name: row.name + "  ·  " + row.source;
+                            note: row.summary;
+                            clicked => {
+                                Store.same-pick(row.id);
+                                root.sm = 0;
+                            }
+                        }
+                    }
+                }
+
+                // The list itself.
+                if !Store.recipes-open && !root.tech-open && !Store.same-open : Rectangle {
+                    height: min(root.m-count, 9) * 44 * u;
+                    clip: true;
+                    Rectangle {
+                        y: -max(0, root.m - 7) * 44 * u;
+                        height: root.m-count * 44 * u;
+                        animate y { duration: Theme.quick; }
+                        if root.c-base > 0 : TvMoreRow {
+                            u: root.u;
+                            y: 0;
+                            width: parent.width;
+                            focused: root.m == 0;
+                            name: @tr("An add-on for {}. It needs that game to be of any use.", Store.add-on-to.name);
+                            note: @tr("See the game");
+                            clicked => { root.m = 0; root.more-ok(); }
+                        }
+                        if root.c-rec > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.o-rec * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-rec;
+                            name: @tr("Set up with: {}", Store.recipe-name);
+                            clicked => { root.m = root.o-rec; root.more-ok(); }
+                        }
+                        if root.c-vote > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.o-vote * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-vote;
+                            name: Store.vote-state == 1 ? @tr("It worked") : Store.signin-state == 0 ? @tr("Allow at GitHub") : @tr("Cancel signing in");
+                            note: Store.vote-state == 1 ? @tr("Did {} work with the recipe \"{}\"?", Store.app.name, Store.recipe-name) : "";
+                            clicked => { root.m = root.o-vote; root.more-ok(); }
+                        }
+                        if root.c-vote > 1 : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-vote + 1) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-vote + 1;
+                            name: Store.vote-state == 1 ? @tr("It did not") : @tr("Not now");
+                            clicked => { root.m = root.o-vote + 1; root.more-ok(); }
+                        }
+                        if root.c-hold > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.o-hold * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-hold;
+                            name: Store.held ? @tr("Get updates again") : @tr("Keep this version");
+                            clicked => { root.m = root.o-hold; root.more-ok(); }
+                        }
+                        for card[i] in Store.add-ons : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-add + i) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-add + i;
+                            name: card.name;
+                            note: @tr("Add-ons") + (card.price != "" ? "   ·   " + card.price : "");
+                            clicked => { root.m = root.o-add + i; root.more-ok(); }
+                        }
+                        for post[i] in Store.news : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-news + i) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-news + i;
+                            name: post.title;
+                            note: @tr("From its makers") + (post.meta != "" ? "   ·   " + post.meta : "");
+                            clicked => { root.m = root.o-news + i; root.more-ok(); }
+                        }
+                        for card[i] in Store.similar : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-sim + i) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-sim + i;
+                            name: card.name + "  ·  " + card.source;
+                            note: Store.weighed[i + 1].line != "" ? Store.weighed[i + 1].line : Store.similar-guessed ? @tr("Found by what they say they do. Not all of them may be alternatives.") : Store.similar-kind != "" ? Store.similar-kind : @tr("Similar apps");
+                            clicked => { root.m = root.o-sim + i; root.more-ok(); }
+                        }
+                        if root.c-same > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.o-same * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-same;
+                            name: @tr("Is this the same app as another listing?");
+                            clicked => { root.m = root.o-same; root.more-ok(); }
+                        }
+                        if root.c-tech > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.o-tech * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-tech;
+                            name: @tr("Technical details");
+                            clicked => { root.m = root.o-tech; root.more-ok(); }
+                        }
+                        if root.c-home > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.o-home * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-home;
+                            name: @tr("Project page") + "  ↗";
+                            clicked => { root.m = root.o-home; root.more-ok(); }
+                        }
+                        for link[i] in Store.links : TvMoreRow {
+                            u: root.u;
+                            y: (root.o-links + i) * 44 * u;
+                            width: parent.width;
+                            focused: root.m == root.o-links + i;
+                            name: link.label + "  ↗";
+                            clicked => { root.m = root.o-links + i; root.more-ok(); }
+                        }
+                    }
+                }
+            }
             // ---- writing a review: the form, and while the keyboard is up, only
             // the words being typed, clear of the keys ----
-            if root.writing && root.osk && Store.osk-target != 0 : VerticalLayout {
+            if (root.writing || root.more) && root.osk && Store.osk-target != 0 : VerticalLayout {
                 x: margin;
                 y: 14 * u;
                 width: parent.width - 2 * margin;
                 spacing: 6 * u;
                 alignment: start;
-                Text { text: Store.osk-target == 1 ? @tr("A short title") : Store.osk-target == 2 ? @tr("What do you think of it?") : @tr("The name to show next to it"); color: Theme.text-dim; font-size: 13 * u; font-weight: 700; }
+                Text { text: Store.osk-target == 4 ? @tr("Search for the other listing") : Store.osk-target == 1 ? @tr("A short title") : Store.osk-target == 2 ? @tr("What do you think of it?") : @tr("The name to show next to it"); color: Theme.text-dim; font-size: 13 * u; font-weight: 700; }
                 Rectangle {
                     height: 150 * u;
                     border-radius: 10 * u;
@@ -2427,7 +2911,7 @@ export component TvShell inherits Rectangle {
                     accessible-role: text;
                     accessible-label: @tr("What you have typed");
                     Text {
-                        property <string> typed: Store.osk-target == 1 ? Store.review-title : Store.osk-target == 2 ? Store.review-text : Store.review-name;
+                        property <string> typed: Store.osk-target == 4 ? Store.same-query : Store.osk-target == 1 ? Store.review-title : Store.osk-target == 2 ? Store.review-text : Store.review-name;
                         x: 12 * u;
                         width: parent.width - 24 * u;
                         // The end of long text stays in view: that is where the typing is.

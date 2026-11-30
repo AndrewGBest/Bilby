@@ -40,8 +40,6 @@ tray-available = a TV has no tray
 activity
 activity-install
 activity-running
-add-on-to
-add-ons
 add-own-source
 add-torrent-plugin
 archive-search
@@ -52,7 +50,6 @@ browse-source
 browse-sources
 can-register
 choose-downloads
-choose-recipe
 clear-activity
 clear-cache
 clear-recent
@@ -77,8 +74,6 @@ gog-state
 gog-summary
 has-gamemode
 has-mangohud
-held
-homepage
 in-menu
 indexers-address
 indexers-has-key
@@ -86,10 +81,8 @@ indexers-status
 is-steam
 last-checked
 license-kind
-links
 log-open
 measure-storage
-news
 open-downloads
 open-system-log
 open-system-logs
@@ -105,9 +98,6 @@ qbittorrent-name
 qbittorrent-status
 quick-install
 quota-text
-recipe-name
-recipes
-recipes-open
 removal-link
 remove-leftovers
 remove-own-source
@@ -117,15 +107,6 @@ result-sources
 results-found
 review-button
 review-titled
-same-allow
-same-found
-same-open
-same-pick
-same-picked
-same-search
-same-searching
-same-send
-same-state
 save-app-list
 set-archive-search
 set-ask-where
@@ -142,9 +123,6 @@ set-windows-overlay
 settings-section
 show-download-files
 show-torrent-files
-similar
-similar-guessed
-similar-kind
 skip-update
 source-filter
 source-notes
@@ -159,9 +137,7 @@ system-from
 system-handoff
 system-handoff-open
 system-log
-technical
 theme-mode
-toggle-hold
 torrent-client
 torrent-client-built-in
 torrent-files
@@ -172,9 +148,6 @@ torrent-plugins
 torrent-progress
 torrent-search-ready
 torrent-share
-vote
-vote-state
-weighed
 windows-gamemode
 windows-installed
 windows-overlay

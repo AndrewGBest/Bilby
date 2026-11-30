@@ -1902,5 +1902,8 @@
  "Most popular": "Самые популярные",
  "Sort by": "Сортировка",
  "What {} puts forward: {}. Search, and only what it has is shown.": "Что предлагает {}: {}. При поиске будет показано только то, что есть там.",
- "{} has no list of its own to browse. Search, and only what it has is shown.": "У {} нет собственного списка для просмотра. При поиске будет показано только то, что есть там."
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "У {} нет собственного списка для просмотра. При поиске будет показано только то, что есть там.",
+ "More": "Ещё",
+ "More about {}": "Подробнее о {}",
+ "Up and Down to read. OK or Back to close.": "Вверх и вниз — читать. OK или «Назад» — закрыть."
 }

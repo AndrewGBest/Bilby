@@ -71,6 +71,7 @@ impl App {
             1 => store.set_review_title(erase(store.get_review_title())),
             2 => store.set_review_text(erase(store.get_review_text())),
             3 => store.set_review_name(erase(store.get_review_name())),
+            4 => store.set_same_query(erase(store.get_same_query())),
             _ => store.set_query(erase(store.get_query())),
         }
     }
@@ -96,6 +97,7 @@ impl App {
             1 => store.set_review_title(add(store.get_review_title(), TITLE_LIMIT)),
             2 => store.set_review_text(add(store.get_review_text(), TEXT_LIMIT)),
             3 => store.set_review_name(add(store.get_review_name(), 40)),
+            4 => store.set_same_query(add(store.get_same_query(), 60)),
             _ => store.set_query(format!("{}{}", store.get_query(), text).into()),
         }
     }

@@ -1888,5 +1888,8 @@
  "Most popular": "Les plus populaires",
  "Sort by": "Trier par",
  "What {} puts forward: {}. Search, and only what it has is shown.": "Ce que {} met en avant : {}. Lancez une recherche : seul ce qu'elle propose s'affichera.",
- "{} has no list of its own to browse. Search, and only what it has is shown.": "{} n'a pas de liste à parcourir. Lancez une recherche : seul ce qu'elle propose s'affichera."
+ "{} has no list of its own to browse. Search, and only what it has is shown.": "{} n'a pas de liste à parcourir. Lancez une recherche : seul ce qu'elle propose s'affichera.",
+ "More": "Plus",
+ "More about {}": "Plus sur {}",
+ "Up and Down to read. OK or Back to close.": "Haut et bas pour lire. OK ou Retour pour fermer."
 }

@@ -60,6 +60,10 @@ msgctxt "RecipePanel"
 msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
 msgstr "रन रेसिपी वह है जो दूसरों ने पाया कि इस Windows प्रोग्राम को यहाँ चलने के लिए चाहिए। जिसे आपके जैसे सिस्टम वाले पर्याप्त लोग काम करता बताते हैं, वह बिना पूछे इस्तेमाल होती है; बाकी कोई भी आप चुन सकते हैं।"
 
+msgctxt "TvShell"
+msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
+msgstr "रन रेसिपी वह है जो दूसरों ने पाया कि इस Windows प्रोग्राम को यहाँ चलने के लिए चाहिए। जिसे आपके जैसे सिस्टम वाले पर्याप्त लोग काम करता बताते हैं, वह बिना पूछे इस्तेमाल होती है; बाकी कोई भी आप चुन सकते हैं।"
+
 msgctxt "SettingsBody"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
 msgstr "खोज में वह सॉफ़्टवेयर भी शामिल है जो Internet Archive टॉरेंट से देता है, जहाँ अपलोड करने वाले ने उस पर साझा करने का लाइसेंस टैग किया हो। Bilby हर एक पर \"अपलोड करने वाले ने साझा करने योग्य टैग किया\" लिखता है: इस टैग को कोई नहीं जाँचता, और उसमें से कुछ अपलोड करने वाले का अपना नहीं है।"
@@ -160,6 +164,10 @@ msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "ऐड-ऑन"
 
+msgctxt "TvShell"
+msgid "Add-ons"
+msgstr "ऐड-ऑन"
+
 msgctxt "SettingsBody"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Prowlarr या Jackett का पता"
@@ -208,6 +216,10 @@ msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
 msgstr "GitHub पर अनुमति दें"
 
+msgctxt "TvShell"
+msgid "Allow at GitHub"
+msgstr "GitHub पर अनुमति दें"
+
 msgctxt "SettingsBody"
 msgid "Also show apps that do not run on this device"
 msgstr "वे ऐप भी दिखाएँ जो इस डिवाइस पर नहीं चलते"
@@ -221,6 +233,10 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "वह भी दिखाएँ जिसके लिए अपलोड करने वाले ने कोई अधिकार नहीं बताए। हर एक पर \"अपलोड करने वाले ने अधिकार नहीं बताए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।"
 
 msgctxt "DetailsBody"
+msgid "An add-on for {}. It needs that game to be of any use."
+msgstr "{} के लिए एक ऐड-ऑन। इसके काम आने के लिए वह गेम चाहिए।"
+
+msgctxt "TvShell"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "{} के लिए एक ऐड-ऑन। इसके काम आने के लिए वह गेम चाहिए।"
 
@@ -356,6 +372,10 @@ msgctxt "SamePanel"
 msgid "Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
 msgstr "Bilby इसे आपके लिए GitHub पर पोस्ट करता है, आपके GitHub नाम से एक इश्यू के रूप में जिसे कोई भी पढ़ सकता है। इसमें केवल ये दो लिस्टिंग होती हैं।"
 
+msgctxt "TvShell"
+msgid "Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
+msgstr "Bilby इसे आपके लिए GitHub पर पोस्ट करता है, आपके GitHub नाम से एक इश्यू के रूप में जिसे कोई भी पढ़ सकता है। इसमें केवल ये दो लिस्टिंग होती हैं।"
+
 msgctxt "SettingsBody"
 msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Bilby Windows प्रोग्रामों को Proton के ज़रिए यहाँ चलने के लिए सेट करता है, हर एक अपने फ़ोल्डर में। ज़्यादातर चलते हैं, सब नहीं। पहले के लिए लगभग 700 MB डाउनलोड चाहिए।"
@@ -377,6 +397,10 @@ msgid "Bilby {}. Everything runs on this device: there is no account and no serv
 msgstr "Bilby {}। सब कुछ इसी डिवाइस पर चलता है: न कोई खाता है, न हमारा कोई सर्वर। स्टोर सीधे उन जगहों से बात करता है जहाँ से ऐप आते हैं, और आपकी लाइब्रेरी और सेटिंग्स इसी डिवाइस पर एक फ़ाइल में रखता है।"
 
 msgctxt "RecipePanel"
+msgid "Bilby's choice"
+msgstr "Bilby की पसंद"
+
+msgctxt "TvShell"
 msgid "Bilby's choice"
 msgstr "Bilby की पसंद"
 
@@ -457,6 +481,10 @@ msgid "Cancel signing in"
 msgstr "साइन इन रद्द करें"
 
 msgctxt "SettingsBody"
+msgid "Cancel signing in"
+msgstr "साइन इन रद्द करें"
+
+msgctxt "TvShell"
 msgid "Cancel signing in"
 msgstr "साइन इन रद्द करें"
 
@@ -557,6 +585,10 @@ msgid "Choose another"
 msgstr "दूसरा चुनें"
 
 msgctxt "TvShell"
+msgid "Choose another"
+msgstr "दूसरा चुनें"
+
+msgctxt "TvShell"
 msgid "Choose done when it is typed. Back puts the keyboard away."
 msgstr "लिख लेने पर «हो गया» चुनें। वापस दबाने से कीबोर्ड हट जाता है।"
 
@@ -601,6 +633,10 @@ msgid "Clear what has finished"
 msgstr "जो पूरा हो चुका है उसे हटाएँ"
 
 msgctxt "PictureOverlay"
+msgid "Close"
+msgstr "बंद करें"
+
+msgctxt "TvShell"
 msgid "Close"
 msgstr "बंद करें"
 
@@ -743,6 +779,10 @@ msgstr "ब्योरा"
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "{} का ब्योरा"
+
+msgctxt "TvShell"
+msgid "Did {} work with the recipe \"{}\"?"
+msgstr "क्या {} रेसिपी \"{}\" के साथ चला?"
 
 msgctxt "VotePanel"
 msgid "Did {} work with the recipe \"{}\"?"
@@ -912,6 +952,10 @@ msgctxt "SimilarPanel"
 msgid "Found by what they say they do. Not all of them may be alternatives."
 msgstr "ये इनके अपने विवरण से मिले हैं। हो सकता है सभी विकल्प न हों।"
 
+msgctxt "TvShell"
+msgid "Found by what they say they do. Not all of them may be alternatives."
+msgstr "ये इनके अपने विवरण से मिले हैं। हो सकता है सभी विकल्प न हों।"
+
 msgctxt "SettingsBody"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
 msgstr "चार अंक। PIN सेट होने पर इस कार्ड में कुछ भी बदलने और वयस्क सामग्री खोलने के लिए यही माँगा जाता है, वयस्क होने के सवाल की जगह।"
@@ -944,6 +988,10 @@ msgctxt "DetailsBody"
 msgid "From its makers"
 msgstr "इसके निर्माताओं की ओर से"
 
+msgctxt "TvShell"
+msgid "From its makers"
+msgstr "इसके निर्माताओं की ओर से"
+
 msgctxt "SettingsBody"
 msgid "GE-Proton"
 msgstr "GE-Proton"
@@ -965,6 +1013,10 @@ msgid "General"
 msgstr "सामान्य"
 
 msgctxt "DetailsBody"
+msgid "Get updates again"
+msgstr "फिर से अपडेट पाएँ"
+
+msgctxt "TvShell"
 msgid "Get updates again"
 msgstr "फिर से अपडेट पाएँ"
 
@@ -1182,6 +1234,14 @@ msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "क्या यह किसी दूसरी लिस्टिंग वाला ही ऐप है?"
 
+msgctxt "TvShell"
+msgid "Is this the same app as another listing?"
+msgstr "क्या यह किसी दूसरी लिस्टिंग वाला ही ऐप है?"
+
+msgctxt "TvShell"
+msgid "It did not"
+msgstr "नहीं चला"
+
 msgctxt "VotePanel"
 msgid "It did not"
 msgstr "नहीं चला"
@@ -1193,6 +1253,10 @@ msgstr "यह यहाँ जाती है:"
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "यह यहाँ जाती है:"
+
+msgctxt "TvShell"
+msgid "It worked"
+msgstr "चल गया"
 
 msgctxt "VotePanel"
 msgid "It worked"
@@ -1215,6 +1279,10 @@ msgid "Keep this layout"
 msgstr "यही लेआउट रखें"
 
 msgctxt "DetailsBody"
+msgid "Keep this version"
+msgstr "यही संस्करण रखें"
+
+msgctxt "TvShell"
 msgid "Keep this version"
 msgstr "यही संस्करण रखें"
 
@@ -1355,6 +1423,14 @@ msgstr "मापें कि Bilby की फ़ाइलें कितन�
 msgctxt "SettingsBody"
 msgid "Measuring…"
 msgstr "मापा जा रहा है…"
+
+msgctxt "TvShell"
+msgid "More"
+msgstr "और"
+
+msgctxt "TvShell"
+msgid "More about {}"
+msgstr "{} के बारे में और"
 
 msgctxt "TvShell"
 msgid "More choices"
@@ -1509,6 +1585,10 @@ msgid "On this or any other device, open github.com/login/device and enter this 
 msgstr "इस या किसी भी दूसरे डिवाइस पर github.com/login/device खोलें और यह कोड डालें:"
 
 msgctxt "SettingsBody"
+msgid "On this or any other device, open github.com/login/device and enter this code:"
+msgstr "इस या किसी भी दूसरे डिवाइस पर github.com/login/device खोलें और यह कोड डालें:"
+
+msgctxt "TvShell"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "इस या किसी भी दूसरे डिवाइस पर github.com/login/device खोलें और यह कोड डालें:"
 
@@ -1761,6 +1841,10 @@ msgid "Price"
 msgstr "कीमत"
 
 msgctxt "DetailsBody"
+msgid "Project page"
+msgstr "प्रोजेक्ट पेज"
+
+msgctxt "TvShell"
 msgid "Project page"
 msgstr "प्रोजेक्ट पेज"
 
@@ -2088,6 +2172,10 @@ msgctxt "SamePanel"
 msgid "Search for the other listing"
 msgstr "दूसरी लिस्टिंग खोजें"
 
+msgctxt "TvShell"
+msgid "Search for the other listing"
+msgstr "दूसरी लिस्टिंग खोजें"
+
 msgctxt "SettingsBody"
 msgid "Search the Internet Archive"
 msgstr "Internet Archive में खोजें"
@@ -2140,6 +2228,10 @@ msgctxt "DetailsBody"
 msgid "See the game"
 msgstr "गेम देखें"
 
+msgctxt "TvShell"
+msgid "See the game"
+msgstr "गेम देखें"
+
 msgctxt "SettingsBody"
 msgid "See what takes room"
 msgstr "देखें क्या जगह लेता है"
@@ -2149,6 +2241,10 @@ msgid "See what this download brought that can be installed"
 msgstr "देखें कि इस डाउनलोड में क्या आया है जिसे इंस्टॉल किया जा सकता है"
 
 msgctxt "SamePanel"
+msgid "Send"
+msgstr "भेजें"
+
+msgctxt "TvShell"
 msgid "Send"
 msgstr "भेजें"
 
@@ -2176,6 +2272,10 @@ msgctxt "SamePanel"
 msgid "Sent to Bilby's makers under your GitHub name. Thank you."
 msgstr "आपके GitHub नाम से Bilby के निर्माताओं को भेज दिया गया। धन्यवाद।"
 
+msgctxt "TvShell"
+msgid "Sent to Bilby's makers under your GitHub name. Thank you."
+msgstr "आपके GitHub नाम से Bilby के निर्माताओं को भेज दिया गया। धन्यवाद।"
+
 msgctxt "VotePanel"
 msgid "Sent under your GitHub name. Thank you: it helps the next person choose."
 msgstr "आपके GitHub नाम से भेज दिया गया। धन्यवाद: इससे अगले व्यक्ति को चुनने में मदद मिलती है।"
@@ -2197,6 +2297,10 @@ msgid "Set a PIN to guard these settings and adult content"
 msgstr "इन सेटिंग्स और वयस्क सामग्री की सुरक्षा के लिए PIN सेट करें"
 
 msgctxt "RecipePanel"
+msgid "Set up with: {}"
+msgstr "इससे सेट अप: {}"
+
+msgctxt "TvShell"
 msgid "Set up with: {}"
 msgstr "इससे सेट अप: {}"
 
@@ -2454,6 +2558,10 @@ msgctxt "SimilarPanel"
 msgid "Similar apps"
 msgstr "मिलते-जुलते ऐप"
 
+msgctxt "TvShell"
+msgid "Similar apps"
+msgstr "मिलते-जुलते ऐप"
+
 msgctxt "DetailsBody"
 msgid "Size once installed"
 msgstr "इंस्टॉल होने के बाद आकार"
@@ -2631,6 +2739,10 @@ msgid "Technical details"
 msgstr "तकनीकी विवरण"
 
 msgctxt "TvShell"
+msgid "Technical details"
+msgstr "तकनीकी विवरण"
+
+msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "वह पासवर्ड सही नहीं था। फिर कोशिश करें।"
 
@@ -2710,6 +2822,10 @@ msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
 msgstr "इसे आपके लिए पोस्ट करने के लिए Bilby को GitHub पर एक बार आपकी अनुमति चाहिए। GitHub इसे सार्वजनिक रिपॉज़िटरी तक पहुँच कहता है: इश्यू लिखने के लिए यही चाहिए। Bilby इसका उपयोग केवल वही भेजने के लिए करता है जो आप भेजने को कहते हैं।"
 
+msgctxt "TvShell"
+msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
+msgstr "इसे आपके लिए पोस्ट करने के लिए Bilby को GitHub पर एक बार आपकी अनुमति चाहिए। GitHub इसे सार्वजनिक रिपॉज़िटरी तक पहुँच कहता है: इश्यू लिखने के लिए यही चाहिए। Bilby इसका उपयोग केवल वही भेजने के लिए करता है जो आप भेजने को कहते हैं।"
+
 msgctxt "SettingsBody"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "टॉरेंट खोजने के लिए qBittorrent के लिए बने खोज प्लगइन जोड़ें: हर एक किसी और का लिखा, एक साइट के लिए छोटा प्रोग्राम है। खोजते समय प्लगइन इसी डिवाइस पर चलता है। केवल वही जोड़ें जिन पर आपको भरोसा हो।"
@@ -2773,6 +2889,10 @@ msgstr "अनौपचारिक"
 msgctxt "TvShell"
 msgid "Up and Down move through the list. OK changes the highlighted setting. Left is the list of sections."
 msgstr "ऊपर और नीचे से सूची में चलें। OK हाइलाइट की गई सेटिंग बदलता है। बायाँ अनुभागों की सूची है।"
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK or Back to close."
+msgstr "पढ़ने के लिए ऊपर और नीचे। बंद करने के लिए OK या वापस।"
 
 msgctxt "AppRow"
 msgid "Update"
@@ -3066,6 +3186,10 @@ msgctxt "SamePanel"
 msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."
 msgstr "जब दो लिस्टिंग एक ही ऐप हों, तो Bilby को उन्हें एक दिखाना चाहिए। दूसरी लिस्टिंग खोजें और Bilby आपकी ओर से अपने निर्माताओं को बता देगा।"
 
+msgctxt "TvShell"
+msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."
+msgstr "जब दो लिस्टिंग एक ही ऐप हों, तो Bilby को उन्हें एक दिखाना चाहिए। दूसरी लिस्टिंग खोजें और Bilby आपकी ओर से अपने निर्माताओं को बता देगा।"
+
 msgctxt "SettingsBody"
 msgid "Where apps come from"
 msgstr "ऐप कहाँ से आते हैं"
@@ -3339,6 +3463,10 @@ msgid "{}  Press OK to try again."
 msgstr "{}  फिर कोशिश करने के लिए OK दबाएँ।"
 
 msgctxt "SamePanel"
+msgid "{} ({}) and {} ({}) are the same app."
+msgstr "{} ({}) और {} ({}) एक ही ऐप हैं।"
+
+msgctxt "TvShell"
 msgid "{} ({}) and {} ({}) are the same app."
 msgstr "{} ({}) और {} ({}) एक ही ऐप हैं।"
 

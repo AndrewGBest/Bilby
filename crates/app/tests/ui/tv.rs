@@ -815,3 +815,88 @@ fn a_tv_can_reach_the_projects_own_page() {
     let links: Vec<String> = s.store().get_about_links().iter().map(|link| link.to_string()).collect();
     assert_eq!(links.first().map(String::as_str), Some("https://example.invalid/quillpad"), "{links:?}");
 }
+
+#[test]
+fn a_tv_reaches_the_rest_of_an_apps_page_from_more() {
+    let s = start("linux-tv", Shell::Tv);
+    s.store().invoke_open("github:kestrel-sh/kestrel".into());
+    // Along the buttons to the last of them, More, and into its list.
+    for _ in 0..6 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert!(s.has("Is this the same app as another listing?") && s.has("Technical details"));
+    // Saying it is the same app as another listing: its name is typed on the
+    // keyboard (here, put where the keyboard puts it), found, picked and sent.
+    s.press(Key::Return);
+    assert!(s.store().get_same_open());
+    s.store().set_same_query("player".into());
+    s.store().invoke_same_search("player".into());
+    assert!(s.store().get_same_found().row_count() > 0);
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    let picked = s.store().get_same_picked().id.to_string();
+    assert!(!picked.is_empty() && s.has("Send"));
+    // Sending asks GitHub's leave first; given (the demo's GitHub says yes), it goes.
+    s.press(Key::Return);
+    assert_eq!(s.store().get_same_state(), 1);
+    assert!(s.has("Allow at GitHub"));
+    s.press(Key::Return);
+    assert_eq!(s.store().get_same_state(), 3, "{}", s.store().get_toast());
+    assert_eq!(s.saved().settings.reported_same.len(), 1);
+    s.press(Key::Return);
+    assert!(!s.store().get_same_open(), "OK on Close goes back to the list");
+    // The technical details open to be read, and Back leaves each thing in turn.
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert!(s.has("Up and Down to read. OK or Back to close."));
+    s.press(Key::Escape);
+    assert!(s.has("Technical details") && s.store().get_details_open());
+    s.press(Key::Escape);
+    assert!(!s.has("Technical details") && s.store().get_details_open(), "Back closes the list, not the page");
+}
+
+#[test]
+#[cfg(unix)]
+fn a_tv_chooses_a_run_recipe_and_says_whether_it_worked() {
+    let seed = r#"{"settings":{"welcomed":true},"library":[{"id":"github:winspect/winspect","name":"Winspect",
+      "author":"winspect","summary":"","version":"v0.77","label":"Installer (.exe)","file":"WinspectSetup-0.77-x64.exe",
+      "path":"{root}/Applications/Windows/github.com-winspect-winspect/run","store_managed":true,"installed_at":1700000000}]}"#;
+    let s = start_with("linux-tv+windows", Shell::Tv, Some(seed));
+    let folder = s.dirs.applications.join("Windows/github.com-winspect-winspect");
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("run"), "#!/bin/sh\n").unwrap();
+    std::fs::write(
+        folder.join("recipe"),
+        "# Written by Bilby from the run recipe \"winspect\". Rewritten on every install.\n",
+    )
+    .unwrap();
+    s.store().invoke_open("github:winspect/winspect".into());
+    assert_eq!(s.store().get_vote_state(), 1);
+    for _ in 0..6 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    // First in the list: which recipe it is set up with, then whether it worked.
+    assert!(s.has("Set up with: Winspect") && s.has("It worked") && s.has("It did not") && s.has("Keep this version"));
+    s.press(Key::Return);
+    assert!(s.store().get_recipes_open());
+    assert!(s.has("○  Winspect on GE-Proton"), "the recipes are listed to choose from");
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert!(!s.store().get_recipes_open());
+    assert_eq!(s.store().get_recipe_name(), "Winspect on GE-Proton");
+    assert!(std::fs::read_to_string(folder.join("recipe")).unwrap().contains("GE-Proton"));
+    // "It worked": leave is asked of GitHub, and given, the answer is sent.
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert_eq!(s.store().get_vote_state(), 2);
+    assert!(s.has("Allow at GitHub"));
+    s.press(Key::Return);
+    assert_eq!(s.store().get_vote_state(), 4, "{}", s.store().get_toast());
+    assert_eq!(s.saved().settings.recipe_votes.len(), 1);
+    // And the version is kept from the same list.
+    assert!(!s.store().get_held());
+    s.click("Keep this version");
+    assert!(s.store().get_held() && s.has("Get updates again"));
+}
