@@ -249,14 +249,20 @@ impl Steam {
 }
 
 /// The same page inside the Steam app, for a link to one player's review of a game
-/// as this store builds it (`https://steamcommunity.com/profiles/<number>/recommended/<number>/`):
+/// as this store builds it (`https://steamcommunity.com/profiles/<number>/recommended/<number>/`),
+/// or to one of a game's announcements:
 /// someone with Steam installed is signed in there, and can answer or rate the
 /// review. `None` for any other address, which is opened as it is.
 pub fn in_steam(url: &str) -> Option<String> {
+    let number = |text: &str| (1..=20).contains(&text.len()) && text.bytes().all(|b| b.is_ascii_digit());
+    // An announcement of a game's makers, as `news` builds its address.
+    if let Some(rest) = url.strip_prefix("https://store.steampowered.com/news/app/") {
+        let (game, post) = rest.split_once("/view/")?;
+        return (number(game) && number(post)).then(|| format!("steam://openurl/{url}"));
+    }
     let rest = url.strip_prefix("https://steamcommunity.com/profiles/")?;
     let (profile, rest) = rest.split_once("/recommended/")?;
     let game = rest.trim_end_matches('/');
-    let number = |text: &str| (1..=20).contains(&text.len()) && text.bytes().all(|b| b.is_ascii_digit());
     (number(profile) && number(game)).then(|| format!("steam://openurl/{url}"))
 }
 
@@ -639,6 +645,60 @@ impl Source for Steam {
             .collect())
     }
 
+    /// The game's own announcements: what its makers posted for its players, and
+    /// not what the press wrote about it, which the same feed also carries.
+    /// [Run against api.steampowered.com for Stardew Valley, with no key.]
+    fn news(&self, key: &str) -> Vec<crate::model::News> {
+        #[derive(Deserialize)]
+        struct Answer {
+            appnews: Feed,
+        }
+        #[derive(Deserialize)]
+        struct Feed {
+            #[serde(default)]
+            newsitems: Vec<Item>,
+        }
+        #[derive(Deserialize)]
+        struct Item {
+            #[serde(default)]
+            gid: String,
+            #[serde(default)]
+            title: String,
+            #[serde(default)]
+            author: String,
+            #[serde(default)]
+            contents: String,
+            #[serde(default)]
+            date: i64,
+        }
+        if key.is_empty() || !key.bytes().all(|b| b.is_ascii_digit()) {
+            return Vec::new();
+        }
+        let url = format!(
+            "{}/ISteamNews/GetNewsForApp/v2/?appid={key}&count=5&maxlength=700&feeds=steam_community_announcements&format=json",
+            self.browse
+        );
+        let Some(answer) = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Answer>(&text).ok()) else {
+            return Vec::new();
+        };
+        answer
+            .appnews
+            .newsitems
+            .into_iter()
+            .filter(|item| {
+                !item.title.trim().is_empty() && item.gid.bytes().all(|b| b.is_ascii_digit()) && !item.gid.is_empty()
+            })
+            .map(|item| crate::model::News {
+                title: item.title.trim().to_string(),
+                date: crate::model::date_from_unix(item.date),
+                by: item.author.trim().to_string(),
+                // Written with BBCode, and now and then with HTML.
+                text: crate::bbcode::plain(&super::flathub::strip_html(&item.contents)),
+                link: format!("https://store.steampowered.com/news/app/{key}/view/{}", item.gid),
+            })
+            .collect()
+    }
+
     fn tags(&self, key: &str) -> Vec<String> {
         self.details(key).map(|d| d.genres.into_iter().map(|genre| genre.description).collect()).unwrap_or_default()
     }
@@ -1010,6 +1070,8 @@ mod tests {
     fn a_players_review_opens_inside_steam_and_nothing_else_does() {
         let review = "https://steamcommunity.com/profiles/76561198000000001/recommended/413150/";
         assert_eq!(in_steam(review), Some(format!("steam://openurl/{review}")));
+        let post = "https://store.steampowered.com/news/app/413150/view/1849827110433709";
+        assert_eq!(in_steam(post), Some(format!("steam://openurl/{post}")));
         for other in [
             "https://steamcommunity.com/profiles/someone/recommended/413150/",
             "https://steamcommunity.com/profiles/7656/recommended/413150/../x",

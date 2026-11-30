@@ -141,6 +141,7 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
         format!("verdict={}", store.get_verdict().iter().map(|b| b.text.to_string()).collect::<Vec<_>>().join(" | ")),
         format!("safety_open={}", store.get_safety_open()),
         format!("health={}", store.get_health()),
+        format!("news={}", store.get_news().iter().map(|n| n.title.to_string()).collect::<Vec<_>>().join(" | ")),
         format!("runs={} {}", store.get_runs_state(), store.get_runs()),
         format!("warning={}", store.get_warning().replace('\n', " / ")),
         format!("source_notes={}", store.get_source_notes()),

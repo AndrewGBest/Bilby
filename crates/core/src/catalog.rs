@@ -719,6 +719,11 @@ impl Catalog {
         self.source(id.source).map(|s| s.pictures(&id.key)).unwrap_or_default()
     }
 
+    /// What the app's makers have written lately for the people who use it.
+    pub fn news(&self, id: &AppId) -> Vec<crate::model::News> {
+        self.source(id.source).map(|s| s.news(&id.key)).unwrap_or_default()
+    }
+
     /// Videos the source publishes for the app (Steam's trailers).
     pub fn videos(&self, id: &AppId) -> Vec<crate::model::Video> {
         self.source(id.source).map(|s| s.videos(&id.key)).unwrap_or_default()

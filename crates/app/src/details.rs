@@ -4,7 +4,9 @@ use crate::cards::{at_the_top, find_card, option_row, tint_for, CATEGORY_CARD, S
 use crate::gate::Guarded;
 use crate::pictures::{decode_picture, decode_screenshot, picture_for, picture_sizes, PICTURES};
 use crate::text::{initials, l, links_in, plain_about, plain_licence, plain_notes};
-use crate::{App, AppCard, AppWindow, Current, Detail, HiddenRow, PageLink, ReviewRow, Store, VideoRow, Weighed};
+use crate::{
+    App, AppCard, AppWindow, Current, Detail, HiddenRow, NewsRow, PageLink, ReviewRow, Store, VideoRow, Weighed,
+};
 use bilby_core::advice;
 use bilby_core::install::{self, Action};
 use bilby_core::model::{age_label, AppDetails, AppId, AppSummary, SourceKind};
@@ -148,6 +150,7 @@ impl App {
         store.set_runs_state(0);
         store.set_license_kind(SharedString::new());
         store.set_technical(ModelRc::default());
+        store.set_news(ModelRc::default());
         store.set_similar(ModelRc::default());
         store.set_similar_kind(SharedString::new());
         store.set_similar_guessed(false);
@@ -236,6 +239,7 @@ impl App {
                         }
                         app.load_safety(about_id.clone(), generation);
                         app.load_similar(generation);
+                        app.load_news(generation);
                         app.load_about(about_id, generation);
                         // Asked for from a list: carry on to the install.
                         let direct = {
@@ -582,6 +586,38 @@ impl App {
         let a_shop = matches!(details.summary.id.source, SourceKind::Gog | SourceKind::Steam);
         store.set_release_age(if a_shop { SharedString::new() } else { l(age) });
         store.set_release_date(date.into());
+    }
+
+    /// Fetch what the app's makers have written lately for the people who use it,
+    /// once the page is usable. Extra: without an answer the page has no such part.
+    pub(crate) fn load_news(self: &Arc<Self>, generation: u64) {
+        let Some(id) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.id.clone()) else { return };
+        self.job(
+            move |app| app.catalog().news(&id),
+            move |app, ui, news| {
+                if app.details_generation.load(Ordering::SeqCst) != generation {
+                    return;
+                }
+                // The three newest: enough to see that its makers are about, and
+                // what they are saying; the rest is where each one leads.
+                let rows: Vec<NewsRow> = news
+                    .into_iter()
+                    .take(3)
+                    .map(|one| NewsRow {
+                        title: one.title.into(),
+                        meta: [one.date, one.by]
+                            .into_iter()
+                            .filter(|part| !part.is_empty())
+                            .collect::<Vec<_>>()
+                            .join("  ·  ")
+                            .into(),
+                        text: one.text.into(),
+                        link: one.link.into(),
+                    })
+                    .collect();
+                ui.global::<Store>().set_news(ModelRc::new(VecModel::from(rows)));
+            },
+        );
     }
 
     /// Look for other apps that do the same job, once the page is usable. Extra:

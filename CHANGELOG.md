@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- A Steam game's page has a part "From its makers": their three newest
+  announcements, in their own words, each with the way to the rest of it (in the
+  Steam app where that is installed).
+
 - On Linux, a service whose own app is a Windows program is offered first as an
   app made for Linux, where there is one. "Epic Games" on the home page and in a
   search leads to Heroic Games Launcher; Epic's own launcher (run through Proton),

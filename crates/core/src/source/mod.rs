@@ -97,6 +97,13 @@ pub trait Source: Send + Sync {
         Ok(None)
     }
 
+    /// What the app's makers have written lately for the people who use it, newest
+    /// first (a game's announcements on Steam). Empty where the source has no such
+    /// thing, which is most of them.
+    fn news(&self, _key: &str) -> Vec<crate::model::News> {
+        Vec::new()
+    }
+
     /// Videos the source publishes for the app (Steam's trailers).
     fn videos(&self, _key: &str) -> Vec<crate::model::Video> {
         Vec::new()

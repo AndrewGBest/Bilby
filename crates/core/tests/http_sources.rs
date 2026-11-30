@@ -1120,3 +1120,29 @@ fn where_a_latest_link_leads_is_found_without_fetching_the_file() {
     assert!(matches!(http.lands_at(&server.url("/gone")), Err(Error::NotFound(_))));
     assert!(http.lands_at(&server.url("/loop")).is_err(), "a loop is given up on");
 }
+
+#[test]
+fn a_games_own_announcements_are_read_from_steam_as_plain_text() {
+    use bilby_core::source::steam::Steam;
+    let linux = Platform::preset("linux-x64-arch").unwrap();
+    let feed = r#"{"appnews":{"appid":620,"newsitems":[
+        {"gid":"1849827110433709","title":"Patch 1.7 is on its way","author":"The Makers",
+         "contents":"[h2]Hello[/h2][b]Thank you[/b] for playing. <a href=\"x\">More</a> soon.[img]{STEAM_CLAN_IMAGE}/a.png[/img]",
+         "feedname":"steam_community_announcements","date":1795208545},
+        {"gid":"not-a-number","title":"Dropped","contents":"x","date":1},
+        {"gid":"12","title":"  ","contents":"x","date":1}]}}"#;
+    let routes = vec![(
+        "/st/browse/ISteamNews/GetNewsForApp/v2/?appid=620&count=5&maxlength=700&feeds=steam_community_announcements&format=json",
+        Reply::json(feed),
+    )];
+    let server = Server::start(routes);
+    let steam = Steam::with_api(Arc::new(client(&server, None)), &server.url("/st"), &linux, vec![], true);
+    let news = steam.news("620");
+    assert_eq!(news.len(), 1, "one with no proper number or no title is left out");
+    assert_eq!((news[0].title.as_str(), news[0].by.as_str()), ("Patch 1.7 is on its way", "The Makers"));
+    assert_eq!(news[0].date, "2026-11-20");
+    assert_eq!(news[0].text, "Hello\n\nThank you for playing. More soon.");
+    assert_eq!(news[0].link, "https://store.steampowered.com/news/app/620/view/1849827110433709");
+    // Nothing is asked for a key that is not a number, and a feed that fails is no news.
+    assert!(steam.news("620/../x").is_empty() && steam.news("999").is_empty());
+}

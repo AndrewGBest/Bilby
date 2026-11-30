@@ -876,6 +876,10 @@ msgctxt "TvShell"
 msgid "From"
 msgstr "من"
 
+msgctxt "DetailsBody"
+msgid "From its makers"
+msgstr "من صانعيه"
+
 msgctxt "SettingsBody"
 msgid "GE-Proton"
 msgstr "GE-Proton"
@@ -1723,6 +1727,14 @@ msgstr "اقرأ المراجعة كاملة"
 msgctxt "DetailsBody"
 msgid "Read the full review {}"
 msgstr "اقرأ المراجعة {} كاملة"
+
+msgctxt "DetailsBody"
+msgid "Read the rest"
+msgstr "اقرأ البقية"
+
+msgctxt "DetailsBody"
+msgid "Read the rest of {}"
+msgstr "اقرأ بقية {}"
 
 msgctxt "TvShell"
 msgid "Reading"

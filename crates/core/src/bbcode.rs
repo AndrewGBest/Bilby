@@ -91,6 +91,8 @@ pub fn plain(text: &str) -> String {
                 }
             }
             known if LOOKS.contains(&known) => {}
+            // A heading stands apart from what follows it, by an empty line.
+            "h1" | "h2" | "h3" => out.push_str("\n\n"),
             known if BLOCKS.contains(&known) => out.push('\n'),
             // Not a mark this knows: the person's own brackets, put back.
             _ => {

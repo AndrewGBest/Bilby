@@ -406,6 +406,21 @@ pub struct Video {
     pub url: String,
 }
 
+/// Something an app's makers wrote for the people who use it: an announcement, a
+/// note on what they are working on.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct News {
+    pub title: String,
+    /// The day it was written, as `YYYY-MM-DD`.
+    pub date: String,
+    /// Who signed it, where the source says.
+    pub by: String,
+    /// How it begins, as plain text.
+    pub text: String,
+    /// Where the whole of it is.
+    pub link: String,
+}
+
 /// A price cut: how much is off, and what it cost before.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Discount {

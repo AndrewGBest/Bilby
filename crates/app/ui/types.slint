@@ -131,6 +131,15 @@ export struct ActivityRow {
     place: string,
 }
 
+// Something an app's makers wrote for the people who use it: its title, when and
+// by whom ("2026-11-20  ·  ConcernedApe"), how it begins, and where the rest is.
+export struct NewsRow {
+    title: string,
+    meta: string,
+    text: string,
+    link: string,
+}
+
 // One thing a sandboxed app asks leave for, under the fact that says it is sandboxed.
 export struct SafetyPermission {
     // 0 a protection, 1 worth knowing, 2 a risk.
@@ -507,6 +516,9 @@ export global Store {
     in property <string> review-problem;
     // What became of it, a line for each place.
     in property <string> review-result;
+    // What the open app's makers have written lately for the people who use it
+    // (a game's announcements). Empty for nearly everything.
+    in property <[NewsRow]> news;
     in property <string> warning;
     in property <string> homepage;
     // The other pages its makers name: for reporting a problem, giving, the code, help.

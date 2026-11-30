@@ -876,6 +876,10 @@ msgctxt "TvShell"
 msgid "From"
 msgstr "提供元"
 
+msgctxt "DetailsBody"
+msgid "From its makers"
+msgstr "開発元より"
+
 msgctxt "SettingsBody"
 msgid "GE-Proton"
 msgstr "GE-Proton"
@@ -1713,6 +1717,14 @@ msgstr "レビューの全文を読む"
 msgctxt "DetailsBody"
 msgid "Read the full review {}"
 msgstr "レビュー {} の全文を読む"
+
+msgctxt "DetailsBody"
+msgid "Read the rest"
+msgstr "続きを読む"
+
+msgctxt "DetailsBody"
+msgid "Read the rest of {}"
+msgstr "{} の続きを読む"
 
 msgctxt "TvShell"
 msgid "Reading"
