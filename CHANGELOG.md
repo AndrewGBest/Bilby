@@ -6,6 +6,8 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.2.1 (2026-11-29)
+
 - The TV layout can do everything the desktop and phone layouts can. An app's page
   has "More" (its add-ons, what its makers wrote, similar apps, its run recipe and
   whether it worked, keeping its version, the same-app report, technical details,
