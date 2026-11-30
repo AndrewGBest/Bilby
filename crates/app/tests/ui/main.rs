@@ -182,6 +182,23 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
         // The store's sign-in window: the person signs in and Steam answers.
         signin: Some(Arc::new(|site: &str, session: &std::path::Path| {
             std::fs::create_dir_all(session)?;
+            // Posting a review: the window takes the review out of its folder, and
+            // the store's page answers. The stand-in keeps what it was given, and
+            // plays a store that refuses, or a window that was closed, when the
+            // review's own words ask for that.
+            if site.starts_with("post-") {
+                let waiting = session.join("review.json");
+                let given = std::fs::read_to_string(&waiting)?;
+                std::fs::remove_file(&waiting)?;
+                std::fs::write(session.join("was-posted.json"), &given)?;
+                return Ok(if given.contains("close the window") {
+                    None
+                } else if given.contains("refuse this") {
+                    Some("refused: You must own this product to review it.".to_string())
+                } else {
+                    Some("posted".to_string())
+                });
+            }
             std::fs::write(session.join("cookies"), b"stand-in")?;
             Ok(Some(match site {
                 // GOG hands back a one-time code, which the store then asks GOG about.

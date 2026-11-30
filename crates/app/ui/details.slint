@@ -538,8 +538,10 @@ component ReviewForm inherits Rectangle {
                         }
                     }
                 }
+                // A title only where one of the places it goes to shows one.
                 Rectangle {
-                    height: 38px;
+                    visible: Store.review-titled;
+                    height: self.visible ? 38px : 0px;
                     border-radius: 8px;
                     background: Theme.bg;
                     border-width: 1px;
@@ -630,7 +632,7 @@ component ReviewForm inherits Rectangle {
                     alignment: start;
                     spacing: 8px;
                     Button {
-                        text: Store.review-copies && !Store.review-from-here ? @tr("Copy and open") : @tr("Send review");
+                        text: Store.review-button;
                         enabled: !root.busy;
                         accessible-label: @tr("Send your review");
                         clicked => {

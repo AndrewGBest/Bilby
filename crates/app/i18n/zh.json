@@ -1798,5 +1798,15 @@
  "The largest apps Bilby placed": "Bilby 放置的最大应用",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "这是 Bilby 自己放在此设备上的内容。由系统或 Flatpak 安装的应用由它们各自统计；来源提供大小时，每个此类应用的页面会注明。",
  "What takes room": "占用空间的内容",
- "See it in Steam": "在 Steam 中查看"
+ "See it in Steam": "在 Steam 中查看",
+ "Not posted on {}: the window was closed before it was signed in.": "未在 {} 上发布：窗口在登录前被关闭。",
+ "Post on {}": "发布到 {}",
+ "Post review": "发布评价",
+ "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.": "直接发布在 GOG 上，公开显示，使用您的 GOG 账户，并带上您的星级和标题。由 GOG 自己的页面在 Bilby 的登录窗口中发送：Bilby 不会看到您的密码，也不会保存您的登录状态。GOG 只接受拥有该游戏的人的评价。",
+ "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.": "直接发布在 Steam 上，公开显示，使用您的 Steam 账户。由 Steam 自己的页面在 Bilby 的登录窗口中发送：Bilby 不会看到您的密码，也不会保存您的登录状态。Steam 上的评测只有“推荐”或“不推荐”：4 或 5 星会作为“推荐”发送。Steam 只接受拥有该游戏的人的评测。",
+ "Posted on {}, under your account there.": "已发布到 {}，使用您在那里的账户。",
+ "That store cannot be posted to from here.": "无法从这里发布到该商店。",
+ "The review could not be sent to {}. Nothing was posted there.": "无法将评价发送到 {}。那里没有发布任何内容。",
+ "{} did not take the review. It said:": "{} 没有接受这条评价。它的回复：",
+ "{} did not take the review. It takes them from people who own the game.": "{} 没有接受这条评价。它只接受拥有该游戏的人的评价。"
 }

@@ -628,10 +628,6 @@ msgctxt "DetailRow"
 msgid "Copy"
 msgstr "コピー"
 
-msgctxt "ReviewForm"
-msgid "Copy and open"
-msgstr "コピーして開く"
-
 msgctxt "TvShell"
 msgid "Copy and open"
 msgstr "コピーして開く"
@@ -2017,10 +2013,6 @@ msgstr "容量の内訳を見る"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "このダウンロードで届いたもののうち、インストールできるものを見る"
-
-msgctxt "ReviewForm"
-msgid "Send review"
-msgstr "レビューを送信"
 
 msgctxt "TvShell"
 msgid "Send review"

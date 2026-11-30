@@ -1798,5 +1798,15 @@
  "The largest apps Bilby placed": "Bilby が配置した中で大きいアプリ",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Bilby 自身がこのデバイスに置いたものです。システムや Flatpak がインストールしたアプリはそれぞれが管理しており、入手元がサイズを示す場合は各アプリのページに表示されます。",
  "What takes room": "容量を使っているもの",
- "See it in Steam": "Steam で見る"
+ "See it in Steam": "Steam で見る",
+ "Not posted on {}: the window was closed before it was signed in.": "{} には投稿されませんでした：サインイン前にウィンドウが閉じられました。",
+ "Post on {}": "{} に投稿",
+ "Post review": "レビューを投稿",
+ "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.": "GOG 本体に、公開で、あなたの GOG アカウントで、星とタイトル付きで投稿されます。送信するのは Bilby のサインイン用ウィンドウ内の GOG 自身のページです。Bilby がパスワードを見ることも、サインイン状態を保持することもありません。GOG はゲームを所有している人のレビューを受け付けます。",
+ "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.": "Steam 本体に、公開で、あなたの Steam アカウントで投稿されます。送信するのは Bilby のサインイン用ウィンドウ内の Steam 自身のページです。Bilby がパスワードを見ることも、サインイン状態を保持することもありません。Steam のレビューは「おすすめ」か「おすすめしない」のどちらかで、星 4 つか 5 つは「おすすめ」として送られます。Steam はゲームを所有している人のレビューを受け付けます。",
+ "Posted on {}, under your account there.": "{} に、そちらのあなたのアカウントで投稿しました。",
+ "That store cannot be posted to from here.": "そのストアにはここから投稿できません。",
+ "The review could not be sent to {}. Nothing was posted there.": "レビューを {} に送信できませんでした。そちらには何も投稿されていません。",
+ "{} did not take the review. It said:": "{} はレビューを受け付けませんでした。理由：",
+ "{} did not take the review. It takes them from people who own the game.": "{} はレビューを受け付けませんでした。ゲームを所有している人のレビューのみ受け付けます。"
 }

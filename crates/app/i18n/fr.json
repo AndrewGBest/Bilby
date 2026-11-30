@@ -1812,5 +1812,15 @@
  "The largest apps Bilby placed": "Les plus grosses applications placées par Bilby",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Ce que Bilby lui-même a placé sur cet appareil. Les applications installées par votre système ou par Flatpak sont comptées par eux ; la page de chacune indique sa taille lorsque sa source la donne.",
  "What takes room": "Ce qui prend de la place",
- "See it in Steam": "Le voir dans Steam"
+ "See it in Steam": "Le voir dans Steam",
+ "Not posted on {}: the window was closed before it was signed in.": "Non publié sur {} : la fenêtre a été fermée avant la connexion.",
+ "Post on {}": "Publier sur {}",
+ "Post review": "Publier l’avis",
+ "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.": "Publié sur GOG lui-même, en public, sous votre compte GOG, avec vos étoiles et votre titre. C’est la page de GOG qui l’envoie, dans la fenêtre de connexion de Bilby : Bilby ne voit jamais votre mot de passe et ne conserve pas votre connexion. GOG accepte les avis des personnes qui possèdent le jeu.",
+ "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.": "Publié sur Steam lui-même, en public, sous votre compte Steam. C’est la page de Steam qui l’envoie, dans la fenêtre de connexion de Bilby : Bilby ne voit jamais votre mot de passe et ne conserve pas votre connexion. Sur Steam, un avis est Recommandé ou Non recommandé : 4 ou 5 étoiles sont envoyées comme Recommandé. Steam accepte les avis des personnes qui possèdent le jeu.",
+ "Posted on {}, under your account there.": "Publié sur {}, sous votre compte là-bas.",
+ "That store cannot be posted to from here.": "Impossible de publier sur cette boutique depuis ici.",
+ "The review could not be sent to {}. Nothing was posted there.": "L’avis n’a pas pu être envoyé à {}. Rien n’y a été publié.",
+ "{} did not take the review. It said:": "{} n’a pas accepté l’avis. Réponse :",
+ "{} did not take the review. It takes them from people who own the game.": "{} n’a pas accepté l’avis. Il les accepte des personnes qui possèdent le jeu."
 }

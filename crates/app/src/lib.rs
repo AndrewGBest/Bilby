@@ -219,6 +219,9 @@ pub struct App {
     launcher: Opener,
     runner: Runner,
     signin: SignIn,
+    /// The sign-in window can be had on this device (the program for it is here, or
+    /// a test brought a stand-in): a store's own page can then post a review in it.
+    signin_ready: bool,
     /// What this system has of FUSE, which AppImages need to start.
     fuse: std::sync::RwLock<bilby_core::needs::Fuse>,
     /// That was given rather than looked up (a test, or the made-up demo device).

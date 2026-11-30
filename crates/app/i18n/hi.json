@@ -1812,5 +1812,15 @@
  "The largest apps Bilby placed": "Bilby द्वारा रखे गए सबसे बड़े ऐप्स",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "जो Bilby ने खुद इस डिवाइस पर रखा है। आपके सिस्टम या Flatpak द्वारा इंस्टॉल किए गए ऐप्स का हिसाब वे खुद रखते हैं; जहाँ स्रोत आकार बताता है, वहाँ ऐसे हर ऐप के पेज पर उसका आकार लिखा होता है।",
  "What takes room": "क्या जगह लेता है",
- "See it in Steam": "Steam में देखें"
+ "See it in Steam": "Steam में देखें",
+ "Not posted on {}: the window was closed before it was signed in.": "{} पर पोस्ट नहीं हुआ: साइन इन से पहले विंडो बंद कर दी गई।",
+ "Post on {}": "{} पर पोस्ट करें",
+ "Post review": "समीक्षा पोस्ट करें",
+ "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.": "GOG पर ही, सार्वजनिक रूप से, आपके GOG खाते से, आपके सितारों और शीर्षक के साथ पोस्ट होता है। इसे GOG का अपना पेज भेजता है, Bilby की साइन-इन विंडो में: Bilby कभी आपका पासवर्ड नहीं देखता और न आपका साइन-इन रखता है। GOG उन्हीं लोगों की समीक्षाएँ लेता है जिनके पास गेम है।",
+ "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.": "Steam पर ही, सार्वजनिक रूप से, आपके Steam खाते से पोस्ट होता है। इसे Steam का अपना पेज भेजता है, Bilby की साइन-इन विंडो में: Bilby कभी आपका पासवर्ड नहीं देखता और न आपका साइन-इन रखता है। Steam पर समीक्षा ‘अनुशंसित’ या ‘अनुशंसित नहीं’ होती है: 4 या 5 सितारे ‘अनुशंसित’ के रूप में भेजे जाते हैं। Steam उन्हीं लोगों की समीक्षाएँ लेता है जिनके पास गेम है।",
+ "Posted on {}, under your account there.": "{} पर, वहाँ के आपके खाते से पोस्ट हो गया।",
+ "That store cannot be posted to from here.": "उस स्टोर पर यहाँ से पोस्ट नहीं किया जा सकता।",
+ "The review could not be sent to {}. Nothing was posted there.": "समीक्षा {} को भेजी नहीं जा सकी। वहाँ कुछ भी पोस्ट नहीं हुआ।",
+ "{} did not take the review. It said:": "{} ने समीक्षा नहीं ली। उसने कहा:",
+ "{} did not take the review. It takes them from people who own the game.": "{} ने समीक्षा नहीं ली। वह उन्हीं से लेता है जिनके पास गेम है।"
 }

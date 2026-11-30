@@ -1868,5 +1868,15 @@
  "The largest apps Bilby placed": "أكبر التطبيقات التي وضعها Bilby",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "ما وضعه Bilby نفسه على هذا الجهاز. التطبيقات التي ثبّتها نظامك أو Flatpak يحصيانها هما؛ وصفحة كل تطبيق منها تذكر حجمه حيث يذكره مصدره.",
  "What takes room": "ما يشغل المساحة",
- "See it in Steam": "عرضه في Steam"
+ "See it in Steam": "عرضه في Steam",
+ "Not posted on {}: the window was closed before it was signed in.": "لم يُنشر على {}: أُغلقت النافذة قبل تسجيل الدخول.",
+ "Post on {}": "انشر على {}",
+ "Post review": "انشر المراجعة",
+ "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.": "يُنشر على GOG نفسه، علنًا، بحسابك في GOG، مع نجومك وعنوانك. ترسله صفحة GOG نفسها داخل نافذة تسجيل الدخول في Bilby: لا يرى Bilby كلمة مرورك ولا يحتفظ بتسجيل دخولك. يقبل GOG المراجعات ممن يملكون اللعبة.",
+ "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.": "يُنشر على Steam نفسه، علنًا، بحسابك في Steam. ترسله صفحة Steam نفسها داخل نافذة تسجيل الدخول في Bilby: لا يرى Bilby كلمة مرورك ولا يحتفظ بتسجيل دخولك. المراجعة على Steam إما «موصى به» أو «غير موصى به»: 4 أو 5 نجوم تُرسل على أنها «موصى به». يقبل Steam المراجعات ممن يملكون اللعبة.",
+ "Posted on {}, under your account there.": "نُشر على {} بحسابك هناك.",
+ "That store cannot be posted to from here.": "لا يمكن النشر على ذلك المتجر من هنا.",
+ "The review could not be sent to {}. Nothing was posted there.": "تعذّر إرسال المراجعة إلى {}. لم يُنشر شيء هناك.",
+ "{} did not take the review. It said:": "لم يقبل {} المراجعة. قال:",
+ "{} did not take the review. It takes them from people who own the game.": "لم يقبل {} المراجعة. يقبلها ممن يملكون اللعبة."
 }

@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- **A review of a Steam or GOG game is posted there for you.** Write it, press
+  "Post on Steam" (or GOG), and it goes on the store itself, in public, under your
+  own account. The store's own page sends it inside Bilby's sign-in window, which
+  shows itself only if you need to sign in; Bilby never sees your password or
+  keeps your sign-in. Copying your words and opening the page remains for the
+  stores that take a review no other way.
+
 - A Steam game that costs money and is not known to be yours leads with "See it
   in Steam", its page there, where it is bought. "Install with Steam" was first
   before, and Steam answered it with an error for a game the account does not own.

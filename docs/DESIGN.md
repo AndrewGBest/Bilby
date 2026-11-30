@@ -387,6 +387,17 @@ all Bilby keeps. Three ways are offered:
   code fills the screen. The short-lived key Steam returns is used once, to ask what
   the account owns, and dropped; it is never stored, cached or written into a
   message, and tests hold it to that.
+- **Posting a review** on Steam or GOG uses the same small window (`bilby-signin`'s
+  `post`). Neither store takes a review from outside, only from a signed-in browser,
+  and that window is one. Bilby writes the review into a file in the window's folder;
+  the window, unseen while it is still signed in, goes to the store's page and a few
+  lines run in that page send the review as the page's own form does. Back comes one
+  word: posted, refused (with the store's reason), or failed. The cookie and the
+  session id stay in the web engine's storage in that folder and never reach Bilby,
+  so the promise above holds: Bilby holds nothing that could act as the account.
+  With nobody signed in, the window shows itself on the store's sign-in page first.
+  [How each store's form sends a review was read from its own public page script.
+  It has not been run signed in: a made-up review would sit on a real game's page.]
 - **A small window of Bilby's own** (`bilby-signin`), on a computer or phone layout,
   built on the system's web engine. It goes to Steam's addresses and nowhere else,
   opens no other windows, and shows which site it is on in its title. On Linux it is

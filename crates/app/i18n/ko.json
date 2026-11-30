@@ -1798,5 +1798,15 @@
  "The largest apps Bilby placed": "Bilby가 배치한 가장 큰 앱",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Bilby가 직접 이 기기에 둔 것들입니다. 시스템이나 Flatpak이 설치한 앱은 그쪽에서 집계하며, 출처가 크기를 알려 주면 각 앱의 페이지에 표시됩니다.",
  "What takes room": "공간을 차지하는 항목",
- "See it in Steam": "Steam에서 보기"
+ "See it in Steam": "Steam에서 보기",
+ "Not posted on {}: the window was closed before it was signed in.": "{}에 게시되지 않았습니다: 로그인 전에 창이 닫혔습니다.",
+ "Post on {}": "{}에 게시",
+ "Post review": "리뷰 게시",
+ "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.": "GOG 자체에, 공개로, 내 GOG 계정으로, 별점과 제목과 함께 게시됩니다. Bilby의 로그인 창 안에서 GOG의 자체 페이지가 보냅니다. Bilby는 비밀번호를 보지 않으며 로그인 상태를 보관하지 않습니다. GOG는 게임을 소유한 사람의 리뷰를 받습니다.",
+ "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.": "Steam 자체에, 공개로, 내 Steam 계정으로 게시됩니다. Bilby의 로그인 창 안에서 Steam의 자체 페이지가 보냅니다. Bilby는 비밀번호를 보지 않으며 로그인 상태를 보관하지 않습니다. Steam의 평가는 ‘추천’ 또는 ‘비추천’이며, 별 4개나 5개는 ‘추천’으로 보내집니다. Steam은 게임을 소유한 사람의 평가를 받습니다.",
+ "Posted on {}, under your account there.": "{}에 그곳의 내 계정으로 게시되었습니다.",
+ "That store cannot be posted to from here.": "그 스토어에는 여기서 게시할 수 없습니다.",
+ "The review could not be sent to {}. Nothing was posted there.": "리뷰를 {}에 보내지 못했습니다. 그곳에는 아무것도 게시되지 않았습니다.",
+ "{} did not take the review. It said:": "{}에서 리뷰를 받지 않았습니다. 답변:",
+ "{} did not take the review. It takes them from people who own the game.": "{}에서 리뷰를 받지 않았습니다. 게임을 소유한 사람의 리뷰만 받습니다."
 }

@@ -628,10 +628,6 @@ msgctxt "DetailRow"
 msgid "Copy"
 msgstr "复制"
 
-msgctxt "ReviewForm"
-msgid "Copy and open"
-msgstr "复制并打开"
-
 msgctxt "TvShell"
 msgid "Copy and open"
 msgstr "复制并打开"
@@ -2017,10 +2013,6 @@ msgstr "查看占用情况"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "查看这次下载带来的可安装内容"
-
-msgctxt "ReviewForm"
-msgid "Send review"
-msgstr "发送评价"
 
 msgctxt "TvShell"
 msgid "Send review"

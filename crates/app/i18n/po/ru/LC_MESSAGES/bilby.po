@@ -628,10 +628,6 @@ msgctxt "DetailRow"
 msgid "Copy"
 msgstr "Копировать"
 
-msgctxt "ReviewForm"
-msgid "Copy and open"
-msgstr "Скопировать и открыть"
-
 msgctxt "TvShell"
 msgid "Copy and open"
 msgstr "Скопировать и открыть"
@@ -2021,10 +2017,6 @@ msgstr "Показать, что занимает место"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "Посмотреть, что из скачанного можно установить"
-
-msgctxt "ReviewForm"
-msgid "Send review"
-msgstr "Отправить отзыв"
 
 msgctxt "TvShell"
 msgid "Send review"

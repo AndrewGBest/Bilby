@@ -235,8 +235,13 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 
 - Read ratings and reviews on an app's page, and write a review of your own from a
   desktop or a TV. Where an app can be reviewed in more than one place, you choose
-  which, or all of them. Some stores only take reviews on their own page; Bilby
-  copies your words and opens that page.
+  which, or all of them.
+- A review of a Steam or GOG game is posted on Steam or GOG itself, under your own
+  account there: you write it and press "Post on Steam". The store's own page sends
+  it, inside Bilby's small sign-in window, so Bilby never holds your sign-in; the
+  window only shows itself when you need to sign in. The App Store, Google Play
+  and the Microsoft Store take reviews only in their own box, so for those Bilby
+  copies your words and opens the page.
 
 **Keep everything up to date**
 
@@ -309,6 +314,7 @@ sources, and what leaves your device is what those requests carry:
 | Open an app that has reviews | The same service | Which app's reviews were asked for. No user id is sent |
 | Sign in to Steam | Steam | That this device signed in, as with any browser or app. Optional. With a QR code, Steam gives Bilby a key to the account, which Bilby uses once to read the list and then discards; in a browser, no key reaches Bilby at all. Either way only the list of what you own is kept, on this device, and Sign out removes it |
 | Write a review | The ratings service GNOME and KDE use, for apps it covers | Your review, the name you chose to sign it with, your language and a random number made on this device, which the service needs to tell reviewers apart. For a store that takes reviews only on its own page, Bilby sends nothing: it opens the page |
+| Post a review on Steam or GOG | Steam or GOG, from their own page in Bilby's sign-in window | Your review, posted in public under your account there, as if you had written it on their site. The sign-in stays inside that window's own storage on this device, limited to that store's addresses; Bilby hands the window your words and hears back only "posted" or why not. Sign out removes it |
 | Sign in to GOG | GOG | That this device signed in. Optional. GOG gives Bilby a key, which is used once to read the list of what you own and then discarded |
 | Sign in to GitHub | GitHub | Which account is asking. Optional; it only raises GitHub's hourly limit, and Bilby asks for no access to the account |
 

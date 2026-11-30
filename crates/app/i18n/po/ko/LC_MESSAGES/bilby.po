@@ -628,10 +628,6 @@ msgctxt "DetailRow"
 msgid "Copy"
 msgstr "복사"
 
-msgctxt "ReviewForm"
-msgid "Copy and open"
-msgstr "복사하고 열기"
-
 msgctxt "TvShell"
 msgid "Copy and open"
 msgstr "복사하고 열기"
@@ -2017,10 +2013,6 @@ msgstr "공간을 차지하는 항목 보기"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "이 다운로드로 받은 것 중 설치할 수 있는 것 보기"
-
-msgctxt "ReviewForm"
-msgid "Send review"
-msgstr "리뷰 보내기"
 
 msgctxt "TvShell"
 msgid "Send review"

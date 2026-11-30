@@ -12,6 +12,8 @@
 
 use std::path::Path;
 
+pub mod post;
+
 /// Where the window starts. Signed in already, Steam sends it on to the store's
 /// front page, which is where the list is asked for.
 pub const STEAM_START: &str = "https://store.steampowered.com/login/?redir=&redir_ssl=1";
@@ -265,15 +267,133 @@ pub fn run(site: Site, data_dir: &Path) -> ! {
     })
 }
 
+/// Post the review waiting in `data_dir` on a store, as its own page (see `post`).
+/// The window stays unseen while the store still knows who is signed in from
+/// before; it shows itself when someone has to sign in, or when nothing has come of
+/// it after a while. Prints one line and ends the program: with 0 once the store has
+/// answered, 3 when the person closed the window, 2 when there was nothing to post
+/// or no window could be made.
+pub fn run_post(store: post::Store, data_dir: &Path) -> ! {
+    use std::time::{Duration, Instant};
+    use tao::dpi::LogicalSize;
+    use tao::event::{Event, StartCause, WindowEvent};
+    use tao::event_loop::{ControlFlow, EventLoopBuilder};
+    use tao::window::WindowBuilder;
+    use wry::{NewWindowResponse, PageLoadEvent, WebContext, WebViewBuilder};
+
+    let name = match store {
+        post::Store::Steam => "Steam",
+        post::Store::Gog => "GOG",
+    };
+    let Some(draft) = post::take_draft(data_dir, store) else {
+        eprintln!("there is no review to post");
+        std::process::exit(2);
+    };
+    let event_loop = EventLoopBuilder::<Posting>::with_user_event().build();
+    let window = match WindowBuilder::new()
+        .with_title(format!("Posting your review on {name}"))
+        .with_inner_size(LogicalSize::new(520.0, 760.0))
+        .with_visible(false)
+        .build(&event_loop)
+    {
+        Ok(window) => window,
+        Err(why) => {
+            eprintln!("could not open a window: {why}");
+            std::process::exit(2);
+        }
+    };
+    let may_visit = move |url: &str| match store {
+        post::Store::Steam => steam_may_visit(url),
+        post::Store::Gog => gog_may_visit(url),
+    };
+    let mut context = WebContext::new(Some(data_dir.to_path_buf()));
+    let heard = event_loop.create_proxy();
+    let moved = event_loop.create_proxy();
+    let builder = WebViewBuilder::new_with_web_context(&mut context)
+        .with_url(draft.start(store))
+        .with_initialization_script(post::script(store, &draft))
+        .with_devtools(false)
+        .with_navigation_handler(move |url| may_visit(&url))
+        .with_new_window_req_handler(|_, _| NewWindowResponse::Deny)
+        .with_on_page_load_handler(move |event, url| {
+            if matches!(event, PageLoadEvent::Finished) {
+                let _ = moved.send_event(Posting::At(url));
+            }
+        })
+        .with_ipc_handler(move |request| {
+            if let Some(said) = post::said(store, &request.uri().to_string(), request.body()) {
+                let _ = heard.send_event(Posting::Said(said));
+            }
+        });
+
+    #[cfg(any(target_os = "windows", target_os = "macos", target_os = "ios", target_os = "android"))]
+    let built = builder.build(&window);
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "ios", target_os = "android")))]
+    let built = {
+        use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
+        match window.default_vbox() {
+            Some(area) => builder.build_gtk(area),
+            None => {
+                eprintln!("could not open a window: nowhere to put the page");
+                std::process::exit(2);
+            }
+        }
+    };
+    let _view = match built {
+        Ok(view) => view,
+        Err(why) => {
+            eprintln!("could not show a web page: {why}");
+            std::process::exit(2);
+        }
+    };
+
+    // Unseen for this long at most: after that the person is shown what the page
+    // is waiting on (a question about age, a check that they are no robot).
+    let patience = Instant::now() + Duration::from_secs(40);
+    event_loop.run(move |event, _, flow| {
+        *flow = ControlFlow::WaitUntil(patience);
+        match event {
+            Event::UserEvent(Posting::Said(post::Said::SignIn)) => {
+                window.set_title(&format!("Sign in to {name} to post your review"));
+                window.set_visible(true);
+            }
+            Event::UserEvent(Posting::Said(said)) => {
+                if let Some(line) = post::line(&said) {
+                    println!("{line}");
+                }
+                std::process::exit(0);
+            }
+            Event::UserEvent(Posting::At(url)) => {
+                let host = https_host(&url).unwrap_or_default();
+                if window.is_visible() && !host.is_empty() {
+                    window.set_title(&format!("Sign in to {name} to post your review  ·  {host}"));
+                }
+            }
+            Event::NewEvents(StartCause::ResumeTimeReached { .. }) => window.set_visible(true),
+            Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => std::process::exit(3),
+            _ => {}
+        }
+    })
+}
+
+enum Posting {
+    Said(post::Said),
+    At(String),
+}
+
 /// The command line of the sign-in window: `steam --data-dir <dir>`, or `gog` in
-/// place of `steam`. Ends the program.
+/// place of `steam`; `post-steam` and `post-gog` post the review that waits in that
+/// folder. Ends the program.
 pub fn main_with(args: &[String]) -> ! {
     let dir = args.iter().position(|a| a == "--data-dir").and_then(|at| args.get(at + 1));
     match (args.first().map(String::as_str), dir) {
         (Some("steam"), Some(dir)) => run(Site::Steam, Path::new(dir)),
         (Some("gog"), Some(dir)) => run(Site::Gog, Path::new(dir)),
+        (Some("post-steam"), Some(dir)) => run_post(post::Store::Steam, Path::new(dir)),
+        (Some("post-gog"), Some(dir)) => run_post(post::Store::Gog, Path::new(dir)),
         _ => {
-            eprintln!("usage: steam|gog --data-dir <dir>");
+            eprintln!("usage: steam|gog|post-steam|post-gog --data-dir <dir>");
             std::process::exit(2);
         }
     }

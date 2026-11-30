@@ -628,10 +628,6 @@ msgctxt "DetailRow"
 msgid "Copy"
 msgstr "Copier"
 
-msgctxt "ReviewForm"
-msgid "Copy and open"
-msgstr "Copier et ouvrir"
-
 msgctxt "TvShell"
 msgid "Copy and open"
 msgstr "Copier et ouvrir"
@@ -2019,10 +2015,6 @@ msgstr "Voir ce qui prend de la place"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "Voir ce que ce téléchargement a apporté et qui peut être installé"
-
-msgctxt "ReviewForm"
-msgid "Send review"
-msgstr "Envoyer l’avis"
 
 msgctxt "TvShell"
 msgid "Send review"

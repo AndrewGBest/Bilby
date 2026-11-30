@@ -157,3 +157,70 @@ fn a_review_can_be_written_on_an_apps_page_and_sent_from_there() {
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_review_places().row_count(), 0);
 }
+
+#[test]
+fn a_review_of_a_steam_or_gog_game_is_posted_there_for_the_person() {
+    use bilby_core::reviewing::store_place;
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let linux = bilby_core::Platform::preset("linux-x64-arch").unwrap();
+    let steam = store_place(&AppId::parse("steam:413150").unwrap(), "", &linux).unwrap();
+    let gog = store_place(&AppId::parse("gog:1207658924").unwrap(), "https://www.gog.com/en/game/the_witcher", &linux)
+        .unwrap();
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+
+    // Steam: the button names where it goes, and what is said makes plain that it
+    // is posted on Steam, under the person's own account, not kept by Bilby.
+    s.app.offer_review_at(&s.ui, vec![steam.clone()]);
+    assert_eq!(s.store().get_review_button(), "Post on Steam");
+    let place = s.store().get_review_places().row_data(0).unwrap();
+    assert!(place.note.starts_with("Posted on Steam itself, in public, under your Steam account."), "{}", place.note);
+    assert!(!s.store().get_review_copies() && !s.store().get_review_titled(), "nothing to paste, no title on Steam");
+    // Too short a review goes nowhere.
+    s.store().invoke_send_review(5, "".into(), "Good".into(), "".into());
+    assert!(!s.store().get_review_problem().is_empty());
+    let session = s.dirs.config.join("steam-session");
+    assert!(!session.join("was-posted.json").exists());
+    // Written and sent: Steam's own page posts it, and the person is told so.
+    s.store().invoke_send_review(5, "".into(), "A farm, a town and all the time in the world.".into(), "".into());
+    assert_eq!(s.store().get_review_result(), "Posted on Steam, under your account there.");
+    assert_eq!((s.store().get_review_state(), s.store().get_review_problem().as_str()), (2, ""));
+    let given: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(session.join("was-posted.json")).unwrap()).unwrap();
+    assert_eq!((given["app"].as_str(), given["stars"].as_u64()), (Some("413150"), Some(5)));
+    assert_eq!(given["text"], "A farm, a town and all the time in the world.");
+    assert!(!session.join("review.json").exists(), "the words do not stay behind in a file");
+
+    // Steam says no: its reason is passed on, and the words stay to try again.
+    s.app.offer_review_at(&s.ui, vec![steam.clone()]);
+    s.store().invoke_send_review(2, "".into(), "Please refuse this review of mine.".into(), "".into());
+    assert_eq!(
+        s.store().get_review_problem(),
+        "Steam did not take the review. It said: You must own this product to review it."
+    );
+    assert_eq!(s.store().get_review_state(), 0);
+    // The window closed before anyone signed in: nothing was posted, and it says so.
+    s.store().invoke_send_review(2, "".into(), "Now close the window on me.".into(), "".into());
+    assert_eq!(s.store().get_review_problem(), "Not posted on Steam: the window was closed before it was signed in.");
+
+    // GOG shows a title with a review, so one is asked for, and goes with it.
+    s.app.offer_review_at(&s.ui, vec![gog]);
+    assert_eq!(s.store().get_review_button(), "Post on GOG");
+    assert!(s.store().get_review_titled());
+    s.store().invoke_send_review(4, "".into(), "Dark, slow and worth every hour of it.".into(), "".into());
+    assert_eq!(s.store().get_review_problem(), "Give your review a short title.");
+    s.store().invoke_send_review(4, "Worth it".into(), "Dark, slow and worth every hour of it.".into(), "".into());
+    assert_eq!(s.store().get_review_result(), "Posted on GOG, under your account there.");
+    let given: serde_json::Value = serde_json::from_str(
+        &std::fs::read_to_string(s.dirs.config.join("gog-session").join("was-posted.json")).unwrap(),
+    )
+    .unwrap();
+    assert_eq!((given["app"].as_str(), given["title"].as_str()), (Some("1207658924"), Some("Worth it")));
+    assert_eq!(given["page"], "https://www.gog.com/en/game/the_witcher");
+
+    // On a TV there is no such window to work with a remote: the page is opened, as before.
+    let tv = start("linux-tv", Shell::Tv);
+    tv.app.open(&tv.ui, "github:tidewave/tidewave");
+    tv.app.offer_review_at(&tv.ui, vec![steam]);
+    assert!(tv.store().get_review_copies());
+    assert!(tv.store().get_review_places().row_data(0).unwrap().note.starts_with("Opens Steam's page"));
+}

@@ -7,7 +7,7 @@
 //! its words, a table one row to a line. What is hidden as a spoiler stays hidden.
 //!
 //! Only marks that are BBCode are taken out. Square brackets a person simply
-//! wrote ("[sic]", "[EU server]") are theirs and stay.
+//! wrote (`[sic]`, `[EU server]`) are theirs and stay.
 
 /// The marks that are taken out without a trace: they only change how text looks.
 const LOOKS: [&str; 12] = ["b", "i", "u", "s", "strike", "code", "noparse", "c", "center", "color", "size", "font"];

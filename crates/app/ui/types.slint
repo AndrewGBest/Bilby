@@ -488,6 +488,10 @@ export global Store {
     in property <bool> review-copies;
     // One of the chosen places takes the review from here, with a title and a name.
     in property <bool> review-from-here;
+    // One of the chosen places wants a title with the review.
+    in property <bool> review-titled;
+    // What the button that sends it says: "Post on Steam", "Send review".
+    in property <string> review-button;
     // The name shown next to the last review, offered again.
     in-out property <string> review-name;
     // What is being written where there is no keyboard to type with (a TV): the

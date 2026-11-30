@@ -1812,5 +1812,15 @@
  "The largest apps Bilby placed": "Die größten von Bilby abgelegten Apps",
  "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.": "Was Bilby selbst auf diesem Gerät abgelegt hat. Apps, die Ihr System oder Flatpak installiert hat, zählen diese selbst; die Seite jeder solchen App nennt ihre Größe, wenn ihre Quelle sie angibt.",
  "What takes room": "Was Platz belegt",
- "See it in Steam": "In Steam ansehen"
+ "See it in Steam": "In Steam ansehen",
+ "Not posted on {}: the window was closed before it was signed in.": "Nicht auf {} veröffentlicht: Das Fenster wurde vor der Anmeldung geschlossen.",
+ "Post on {}": "Auf {} veröffentlichen",
+ "Post review": "Rezension veröffentlichen",
+ "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.": "Wird auf GOG selbst veröffentlicht, öffentlich, unter Ihrem GOG-Konto, mit Ihren Sternen und Ihrem Titel. GOGs eigene Seite sendet sie, im Anmeldefenster von Bilby: Bilby sieht Ihr Passwort nie und behält Ihre Anmeldung nicht. GOG nimmt Rezensionen von Personen an, die das Spiel besitzen.",
+ "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.": "Wird auf Steam selbst veröffentlicht, öffentlich, unter Ihrem Steam-Konto. Steams eigene Seite sendet sie, im Anmeldefenster von Bilby: Bilby sieht Ihr Passwort nie und behält Ihre Anmeldung nicht. Auf Steam ist eine Rezension „Empfohlen“ oder „Nicht empfohlen“: 4 oder 5 Sterne werden als „Empfohlen“ gesendet. Steam nimmt Rezensionen von Personen an, die das Spiel besitzen.",
+ "Posted on {}, under your account there.": "Auf {} veröffentlicht, unter Ihrem Konto dort.",
+ "That store cannot be posted to from here.": "In diesem Store kann von hier aus nicht veröffentlicht werden.",
+ "The review could not be sent to {}. Nothing was posted there.": "Die Rezension konnte nicht an {} gesendet werden. Dort wurde nichts veröffentlicht.",
+ "{} did not take the review. It said:": "{} hat die Rezension nicht angenommen. Antwort:",
+ "{} did not take the review. It takes them from people who own the game.": "{} hat die Rezension nicht angenommen. Rezensionen werden von Personen angenommen, die das Spiel besitzen."
 }

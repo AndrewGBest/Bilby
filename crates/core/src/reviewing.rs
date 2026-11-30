@@ -6,8 +6,14 @@
 //! review an app twice.
 //!
 //! The big stores take reviews only on their own pages, from someone signed in there,
-//! and offer no way to send one from outside. For those the store opens the page with
-//! the box to write in, having copied what the person wrote so it can be pasted.
+//! and offer no way to send one from outside. Two of them, Steam and GOG, can still
+//! be posted to without the person doing anything more: the small window the store
+//! signs in with is a browser signed in to them, and the store's own page, in that
+//! window, posts the review as its form would (see `bilby-signin`'s `post`). The
+//! store itself never holds the sign-in: it hands the window the words and hears
+//! back "posted" or why not. For the rest (the App Store, Google Play, the Microsoft
+//! Store) there is no such way, and the store opens the page with the box to write
+//! in, having copied what the person wrote so it can be pasted.
 //!
 //! The service's rules (which fields, how long) were read from its source
 //! (<https://github.com/GNOME/odrs-web>, `odrs/views_api.py`), and its refusal of a
@@ -41,6 +47,11 @@ pub struct Place {
     pub target: String,
     /// What happens, and who the store takes reviews from.
     pub note: String,
+    /// The app's own id at the store (`413150`), for a store's place.
+    pub key: String,
+    /// Posted on the store itself by its own page, in the sign-in window: the
+    /// person writes and presses the button, and nothing is left for them to paste.
+    pub account: bool,
 }
 
 /// The open service, for an app it can know.
@@ -51,6 +62,8 @@ pub fn open_place(appstream_id: &str) -> Place {
         from_here: true,
         target: appstream_id.to_string(),
         note: "Sent from here. It shows in Bilby, GNOME Software and KDE Discover.".to_string(),
+        key: String::new(),
+        account: false,
     }
 }
 
@@ -96,7 +109,66 @@ pub fn store_place(id: &AppId, page: &str, platform: &Platform) -> Option<Place>
         from_here: false,
         target,
         note: note.to_string(),
+        key: id.key.clone(),
+        account: false,
     })
+}
+
+/// The window a store's page posts a review from, by the store: what the sign-in
+/// program is asked for. `None` for a store that takes no review this way.
+pub fn posting_window(place: &Place) -> Option<&'static str> {
+    match place.id.as_str() {
+        "steam" => Some("post-steam"), // (not shown)
+        "gog" => Some("post-gog"),     // (not shown)
+        _ => None,
+    }
+}
+
+/// Make a store's place one that is posted to for the person, where the store can
+/// be and this device has the window for it. What is said of it makes plain that
+/// the review goes on the store itself, under the person's account there.
+pub fn through_account(place: &mut Place) {
+    let note = match place.id.as_str() {
+        "steam" => "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.",
+        "gog" => "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.",
+        _ => return,
+    };
+    place.account = true;
+    place.note = note.to_string();
+}
+
+/// The review as the posting window reads it: one small file of JSON.
+pub fn posting_file(place: &Place, draft: &Draft, language: &str) -> String {
+    serde_json::json!({
+        "app": place.key,
+        "stars": draft.stars,
+        "title": draft.title.trim(),
+        "text": draft.text.trim(),
+        "language": language,
+        "page": place.target.split('#').next().unwrap_or(""),
+    })
+    .to_string()
+}
+
+/// How a store answered a review its page posted.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Posted {
+    Yes,
+    /// Not taken, with the store's own reason where it gave one.
+    Refused(String),
+    /// The page could not reach the store.
+    Failed,
+}
+
+/// Read the one line the posting window hands back.
+pub fn posted(line: &str) -> Posted {
+    match line.trim() {
+        "posted" => Posted::Yes,
+        other => match other.strip_prefix("refused:") {
+            Some(why) => Posted::Refused(why.trim().chars().take(300).collect()),
+            None => Posted::Failed,
+        },
+    }
 }
 
 /// May this address be opened to leave a review? Only the pages [`store_place`] makes.
@@ -151,6 +223,11 @@ impl Draft {
             return Some("Write a little more: a sentence or two about what you think of it.");
         }
         None
+    }
+
+    /// Why a store that wants a title with a review (GOG) would refuse it.
+    pub fn problem_without_title(&self) -> Option<&'static str> {
+        (self.title.trim().chars().count() < 3).then_some("Give your review a short title.")
     }
 
     /// Why the open service would refuse it.
@@ -368,6 +445,41 @@ mod tests {
         ] {
             assert!(!link_ok(other), "{other}");
         }
+    }
+
+    #[test]
+    fn a_store_that_can_be_posted_to_says_so_and_is_handed_only_the_review() {
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        let mut steam = store_place(&AppId::parse("steam:620").unwrap(), "", &linux).unwrap();
+        assert!(!steam.account && steam.key == "620");
+        assert_eq!(posting_window(&steam), Some("post-steam"));
+        through_account(&mut steam);
+        // It is plain where the review goes and under whose name.
+        assert!(
+            steam.account && steam.note.starts_with("Posted on Steam itself, in public, under your Steam account.")
+        );
+        let draft =
+            Draft { stars: 4, title: " Good ".into(), text: " A fine puzzle game. ".into(), name: "Ana".into() };
+        let file: serde_json::Value = serde_json::from_str(&posting_file(&steam, &draft, "fr")).unwrap();
+        assert_eq!(
+            file,
+            serde_json::json!({"app": "620", "stars": 4, "title": "Good", "text": "A fine puzzle game.", "language": "fr",
+                "page": "https://store.steampowered.com/app/620/"})
+        );
+        assert!(file.get("name").is_none(), "the name is for the open service only");
+        // A store with no such way stays a page that is opened.
+        let mut play = store_place(&AppId::parse("play:org.videolan.vlc").unwrap(), "", &linux).unwrap();
+        assert_eq!(posting_window(&play), None);
+        through_account(&mut play);
+        assert!(!play.account && play.note.starts_with("Opens Google Play's page"));
+        // What the window hands back.
+        assert_eq!(posted("posted\n"), Posted::Yes);
+        assert_eq!(posted("refused: You do not own it"), Posted::Refused("You do not own it".into()));
+        assert_eq!(posted("refused:"), Posted::Refused(String::new()));
+        assert_eq!(posted("{\"steamid\":\"1\"}"), Posted::Failed);
+        // GOG shows a title with a review.
+        assert!(Draft { title: "".into(), ..draft.clone() }.problem_without_title().is_some());
+        assert_eq!(draft.problem_without_title(), None);
     }
 
     #[test]
