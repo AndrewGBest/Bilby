@@ -1961,11 +1961,6 @@
  "GOG's own launcher": "Фирменный лаунчер GOG",
  "Anti-cheat fails on Linux": "Античит не работает в Linux",
  "Blocked on Linux": "Заблокировано в Linux",
- "As players keep track of it at AreWeAntiCheatYet.": "По данным, которые игроки собирают на AreWeAntiCheatYet.",
- "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.": "Заблокировано в Linux разработчиками: античит отказывается работать через Proton, поэтому игра здесь не запустится или не сможет играть по сети.",
- "Blocked on Linux by its makers: its anti-cheat, {}, refuses to run through Proton, so it will not start here or cannot play online.": "Заблокировано в Linux разработчиками: античит {} отказывается работать через Proton, поэтому игра здесь не запустится или не сможет играть по сети.",
- "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.": "Античит не работает через Proton, поэтому игра здесь не запустится или не сможет играть по сети.",
- "Its anti-cheat, {}, does not work through Proton, so it will not start here or cannot play online.": "Античит {} не работает через Proton, поэтому игра здесь не запустится или не сможет играть по сети.",
  "Downloads and plays your GOG games, made for Linux": "Скачивает и запускает ваши игры GOG, сделан для Linux",
  "Games made and played by millions of people.": "Игры, которые создают и в которые играют миллионы людей.",
  "Installs and plays your Epic games from the command line; Heroic and Rare are built on it": "Устанавливает и запускает ваши игры Epic из командной строки; на нём построены Heroic и Rare",
@@ -1995,5 +1990,11 @@
  "Rockstar's games, such as Grand Theft Auto and Red Dead Redemption.": "Игры Rockstar, например Grand Theft Auto и Red Dead Redemption.",
  "Runs Roblox's Android app on Linux, where its Windows app is blocked": "Запускает Android-приложение Roblox в Linux, где приложение для Windows заблокировано",
  "Playnite for Windows": "Playnite для Windows",
- "Puts the games of every launcher in one library": "Собирает игры из всех лаунчеров в одну библиотеку"
+ "Puts the games of every launcher in one library": "Собирает игры из всех лаунчеров в одну библиотеку",
+ "Anti-cheat report": "Отчёт об античите",
+ "It will not start here, or cannot play online.": "Здесь игра не запустится или не сможет играть по сети.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что её античит не поддерживает Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что разработчики настроили её античит так, чтобы он отвергал Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что её античит ({}) не поддерживает Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что разработчики настроили её античит ({}) так, чтобы он отвергал Proton."
 }

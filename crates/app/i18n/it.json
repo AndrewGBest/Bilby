@@ -1947,11 +1947,6 @@
  "GOG's own launcher": "Il launcher ufficiale di GOG",
  "Anti-cheat fails on Linux": "L’anti-cheat non funziona su Linux",
  "Blocked on Linux": "Bloccato su Linux",
- "As players keep track of it at AreWeAntiCheatYet.": "Secondo quanto registrano i giocatori su AreWeAntiCheatYet.",
- "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.": "Bloccato su Linux dai suoi autori: il suo anti-cheat si rifiuta di funzionare con Proton, quindi qui non si avvia o non può giocare online.",
- "Blocked on Linux by its makers: its anti-cheat, {}, refuses to run through Proton, so it will not start here or cannot play online.": "Bloccato su Linux dai suoi autori: il suo anti-cheat, {}, si rifiuta di funzionare con Proton, quindi qui non si avvia o non può giocare online.",
- "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.": "Il suo anti-cheat non funziona con Proton, quindi qui non si avvia o non può giocare online.",
- "Its anti-cheat, {}, does not work through Proton, so it will not start here or cannot play online.": "Il suo anti-cheat, {}, non funziona con Proton, quindi qui non si avvia o non può giocare online.",
  "Downloads and plays your GOG games, made for Linux": "Scarica e avvia i tuoi giochi GOG, fatto per Linux",
  "Games made and played by millions of people.": "Giochi creati e giocati da milioni di persone.",
  "Installs and plays your Epic games from the command line; Heroic and Rare are built on it": "Installa e avvia i tuoi giochi Epic dalla riga di comando; Heroic e Rare si basano su di esso",
@@ -1981,5 +1976,11 @@
  "Rockstar's games, such as Grand Theft Auto and Red Dead Redemption.": "I giochi di Rockstar, come Grand Theft Auto e Red Dead Redemption.",
  "Runs Roblox's Android app on Linux, where its Windows app is blocked": "Esegue l’app Android di Roblox su Linux, dove l’app per Windows è bloccata",
  "Playnite for Windows": "Playnite per Windows",
- "Puts the games of every launcher in one library": "Riunisce i giochi di tutti i launcher in un’unica libreria"
+ "Puts the games of every launcher in one library": "Riunisce i giochi di tutti i launcher in un’unica libreria",
+ "Anti-cheat report": "Rapporto anti-cheat",
+ "It will not start here, or cannot play online.": "Qui non si avvia, o non può giocare online.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché il suo anti-cheat non supporta Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché i suoi autori hanno impostato l’anti-cheat per rifiutare Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché il suo anti-cheat ({}) non supporta Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché i suoi autori hanno impostato l’anti-cheat ({}) per rifiutare Proton."
 }

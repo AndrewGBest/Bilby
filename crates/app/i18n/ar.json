@@ -2003,11 +2003,6 @@
  "GOG's own launcher": "مشغّل GOG الرسمي",
  "Anti-cheat fails on Linux": "مكافحة الغش تفشل على Linux",
  "Blocked on Linux": "محظور على Linux",
- "As players keep track of it at AreWeAntiCheatYet.": "وفق ما يتابعه اللاعبون على AreWeAntiCheatYet.",
- "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.": "حظره صانعوه على Linux: يرفض نظام مكافحة الغش فيه العمل عبر Proton، لذا لن يبدأ هنا أو لن يمكن اللعب عبر الإنترنت.",
- "Blocked on Linux by its makers: its anti-cheat, {}, refuses to run through Proton, so it will not start here or cannot play online.": "حظره صانعوه على Linux: يرفض نظام مكافحة الغش فيه، {}، العمل عبر Proton، لذا لن يبدأ هنا أو لن يمكن اللعب عبر الإنترنت.",
- "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.": "لا يعمل نظام مكافحة الغش فيه عبر Proton، لذا لن يبدأ هنا أو لن يمكن اللعب عبر الإنترنت.",
- "Its anti-cheat, {}, does not work through Proton, so it will not start here or cannot play online.": "لا يعمل نظام مكافحة الغش فيه، {}، عبر Proton، لذا لن يبدأ هنا أو لن يمكن اللعب عبر الإنترنت.",
  "Downloads and plays your GOG games, made for Linux": "ينزّل ألعاب GOG الخاصة بك ويشغّلها، مصنوع لنظام Linux",
  "Games made and played by millions of people.": "ألعاب يصنعها ويلعبها ملايين الناس.",
  "Installs and plays your Epic games from the command line; Heroic and Rare are built on it": "يثبّت ألعاب Epic الخاصة بك ويشغّلها من سطر الأوامر؛ ويعتمد عليه Heroic وRare",
@@ -2037,5 +2032,11 @@
  "Rockstar's games, such as Grand Theft Auto and Red Dead Redemption.": "ألعاب Rockstar، مثل Grand Theft Auto وRed Dead Redemption.",
  "Runs Roblox's Android app on Linux, where its Windows app is blocked": "يشغّل تطبيق Roblox لنظام Android على Linux، حيث تطبيقه لنظام Windows محظور",
  "Playnite for Windows": "Playnite لنظام Windows",
- "Puts the games of every launcher in one library": "يجمع ألعاب كل المشغّلات في مكتبة واحدة"
+ "Puts the games of every launcher in one library": "يجمع ألعاب كل المشغّلات في مكتبة واحدة",
+ "Anti-cheat report": "تقرير مكافحة الغش",
+ "It will not start here, or cannot play online.": "لن يبدأ هنا، أو لن يمكن اللعب عبر الإنترنت.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "يفيد AreWeAntiCheatYet بأنها لا تعمل على Linux لأن نظام مكافحة الغش فيها لا يدعم Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "يفيد AreWeAntiCheatYet بأنها لا تعمل على Linux لأن صانعيها ضبطوا نظام مكافحة الغش فيها ليرفض Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "يفيد AreWeAntiCheatYet بأنها لا تعمل على Linux لأن نظام مكافحة الغش فيها ({}) لا يدعم Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "يفيد AreWeAntiCheatYet بأنها لا تعمل على Linux لأن صانعيها ضبطوا نظام مكافحة الغش فيها ({}) ليرفض Proton."
 }

@@ -1947,11 +1947,6 @@
  "GOG's own launcher": "GOG का अपना लॉन्चर",
  "Anti-cheat fails on Linux": "Linux पर एंटी-चीट विफल",
  "Blocked on Linux": "Linux पर ब्लॉक",
- "As players keep track of it at AreWeAntiCheatYet.": "जैसा खिलाड़ी AreWeAntiCheatYet पर दर्ज करते हैं।",
- "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.": "इसके निर्माताओं ने Linux पर इसे ब्लॉक किया है: इसका एंटी-चीट Proton के ज़रिए चलने से इनकार करता है, इसलिए यह यहाँ शुरू नहीं होगा या ऑनलाइन नहीं खेल पाएगा।",
- "Blocked on Linux by its makers: its anti-cheat, {}, refuses to run through Proton, so it will not start here or cannot play online.": "इसके निर्माताओं ने Linux पर इसे ब्लॉक किया है: इसका एंटी-चीट, {}, Proton के ज़रिए चलने से इनकार करता है, इसलिए यह यहाँ शुरू नहीं होगा या ऑनलाइन नहीं खेल पाएगा।",
- "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.": "इसका एंटी-चीट Proton के ज़रिए काम नहीं करता, इसलिए यह यहाँ शुरू नहीं होगा या ऑनलाइन नहीं खेल पाएगा।",
- "Its anti-cheat, {}, does not work through Proton, so it will not start here or cannot play online.": "इसका एंटी-चीट, {}, Proton के ज़रिए काम नहीं करता, इसलिए यह यहाँ शुरू नहीं होगा या ऑनलाइन नहीं खेल पाएगा।",
  "Downloads and plays your GOG games, made for Linux": "आपके GOG गेम डाउनलोड करता और चलाता है, Linux के लिए बना",
  "Games made and played by millions of people.": "लाखों लोगों द्वारा बनाए और खेले जाने वाले गेम।",
  "Installs and plays your Epic games from the command line; Heroic and Rare are built on it": "कमांड लाइन से आपके Epic गेम इंस्टॉल करता और चलाता है; Heroic और Rare इसी पर बने हैं",
@@ -1981,5 +1976,11 @@
  "Rockstar's games, such as Grand Theft Auto and Red Dead Redemption.": "Rockstar के गेम, जैसे Grand Theft Auto और Red Dead Redemption।",
  "Runs Roblox's Android app on Linux, where its Windows app is blocked": "Linux पर Roblox का Android ऐप चलाता है, जहाँ इसका Windows ऐप ब्लॉक है",
  "Playnite for Windows": "Windows के लिए Playnite",
- "Puts the games of every launcher in one library": "हर लॉन्चर के गेम एक ही लाइब्रेरी में रखता है"
+ "Puts the games of every launcher in one library": "हर लॉन्चर के गेम एक ही लाइब्रेरी में रखता है",
+ "Anti-cheat report": "एंटी-चीट रिपोर्ट",
+ "It will not start here, or cannot play online.": "यह यहाँ शुरू नहीं होगा, या ऑनलाइन नहीं खेल पाएगा।",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "AreWeAntiCheatYet के अनुसार यह Linux पर काम नहीं करता, क्योंकि इसका एंटी-चीट Proton का समर्थन नहीं करता।",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "AreWeAntiCheatYet के अनुसार यह Linux पर काम नहीं करता, क्योंकि इसके निर्माताओं ने इसके एंटी-चीट को Proton को अस्वीकार करने के लिए सेट किया है।",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "AreWeAntiCheatYet के अनुसार यह Linux पर काम नहीं करता, क्योंकि इसका एंटी-चीट ({}) Proton का समर्थन नहीं करता।",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "AreWeAntiCheatYet के अनुसार यह Linux पर काम नहीं करता, क्योंकि इसके निर्माताओं ने इसके एंटी-चीट ({}) को Proton को अस्वीकार करने के लिए सेट किया है।"
 }

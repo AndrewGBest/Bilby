@@ -1933,11 +1933,6 @@
  "GOG's own launcher": "GOG 공식 런처",
  "Anti-cheat fails on Linux": "Linux에서 안티치트 작동 안 함",
  "Blocked on Linux": "Linux에서 차단됨",
- "As players keep track of it at AreWeAntiCheatYet.": "AreWeAntiCheatYet에서 플레이어들이 기록한 내용에 따른 것입니다.",
- "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.": "제작사가 Linux를 차단했습니다. 안티치트가 Proton에서의 실행을 거부하므로 여기서는 시작되지 않거나 온라인 플레이가 불가능합니다.",
- "Blocked on Linux by its makers: its anti-cheat, {}, refuses to run through Proton, so it will not start here or cannot play online.": "제작사가 Linux를 차단했습니다. 안티치트({})가 Proton에서의 실행을 거부하므로 여기서는 시작되지 않거나 온라인 플레이가 불가능합니다.",
- "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.": "안티치트가 Proton에서 작동하지 않으므로 여기서는 시작되지 않거나 온라인 플레이가 불가능합니다.",
- "Its anti-cheat, {}, does not work through Proton, so it will not start here or cannot play online.": "안티치트({})가 Proton에서 작동하지 않으므로 여기서는 시작되지 않거나 온라인 플레이가 불가능합니다.",
  "Downloads and plays your GOG games, made for Linux": "GOG 게임을 내려받아 실행하는 Linux용 앱",
  "Games made and played by millions of people.": "수백만 명이 만들고 즐기는 게임.",
  "Installs and plays your Epic games from the command line; Heroic and Rare are built on it": "명령줄에서 Epic 게임을 설치하고 실행합니다. Heroic과 Rare가 이를 기반으로 합니다",
@@ -1967,5 +1962,11 @@
  "Rockstar's games, such as Grand Theft Auto and Red Dead Redemption.": "Grand Theft Auto, Red Dead Redemption 등 Rockstar 게임.",
  "Runs Roblox's Android app on Linux, where its Windows app is blocked": "Windows 앱이 차단된 Linux에서 Roblox의 Android 앱을 실행합니다",
  "Playnite for Windows": "Windows용 Playnite",
- "Puts the games of every launcher in one library": "모든 런처의 게임을 하나의 라이브러리로 모읍니다"
+ "Puts the games of every launcher in one library": "모든 런처의 게임을 하나의 라이브러리로 모읍니다",
+ "Anti-cheat report": "안티치트 보고서",
+ "It will not start here, or cannot play online.": "여기서는 시작되지 않거나 온라인 플레이가 불가능합니다.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "AreWeAntiCheatYet에 따르면 안티치트가 Proton을 지원하지 않아 Linux에서 작동하지 않습니다.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "AreWeAntiCheatYet에 따르면 제작사가 안티치트를 Proton을 거부하도록 설정해 Linux에서 작동하지 않습니다.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "AreWeAntiCheatYet에 따르면 안티치트({})가 Proton을 지원하지 않아 Linux에서 작동하지 않습니다.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "AreWeAntiCheatYet에 따르면 제작사가 안티치트({})를 Proton을 거부하도록 설정해 Linux에서 작동하지 않습니다."
 }

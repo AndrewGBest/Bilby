@@ -8,8 +8,10 @@ any release may change how something works.
 
 - On Linux, games whose anti-cheat keeps them from being played say so: their tile
   reads "Blocked on Linux" (League of Legends, VALORANT, Fortnite, Apex Legends,
-  Destiny 2, GTA V, Roblox, …) or "Anti-cheat fails on Linux", and their page says
-  why in red, before what players say of how the game runs alone. It covers Steam,
+  Destiny 2, GTA V, Roblox, …) or "Anti-cheat fails on Linux", and their page says in red whose
+  report that is and why ("AreWeAntiCheatYet reports that it does not work on Linux
+  because its makers have set its anti-cheat, Vanguard, to refuse Proton"), before
+  what players say of how the game runs alone, with a button to the report. It covers Steam,
   GOG and Riot's and Roblox's installers at winget, from the list players keep at
   AreWeAntiCheatYet, fetched again once a day.
 

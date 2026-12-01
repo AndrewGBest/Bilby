@@ -1933,11 +1933,6 @@
  "GOG's own launcher": "GOG 官方启动器",
  "Anti-cheat fails on Linux": "反作弊在 Linux 上无法运行",
  "Blocked on Linux": "在 Linux 上被封锁",
- "As players keep track of it at AreWeAntiCheatYet.": "依据玩家在 AreWeAntiCheatYet 上的记录。",
- "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.": "开发者在 Linux 上封锁了它：其反作弊拒绝通过 Proton 运行，因此在这里无法启动或无法联网游戏。",
- "Blocked on Linux by its makers: its anti-cheat, {}, refuses to run through Proton, so it will not start here or cannot play online.": "开发者在 Linux 上封锁了它：其反作弊（{}）拒绝通过 Proton 运行，因此在这里无法启动或无法联网游戏。",
- "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.": "其反作弊无法通过 Proton 运行，因此在这里无法启动或无法联网游戏。",
- "Its anti-cheat, {}, does not work through Proton, so it will not start here or cannot play online.": "其反作弊（{}）无法通过 Proton 运行，因此在这里无法启动或无法联网游戏。",
  "Downloads and plays your GOG games, made for Linux": "下载并运行你的 GOG 游戏，专为 Linux 打造",
  "Games made and played by millions of people.": "由数百万人创作和游玩的游戏。",
  "Installs and plays your Epic games from the command line; Heroic and Rare are built on it": "在命令行中安装和运行你的 Epic 游戏；Heroic 和 Rare 都基于它",
@@ -1967,5 +1962,11 @@
  "Rockstar's games, such as Grand Theft Auto and Red Dead Redemption.": "Rockstar 的游戏，如《Grand Theft Auto》和《Red Dead Redemption》。",
  "Runs Roblox's Android app on Linux, where its Windows app is blocked": "在 Linux 上运行 Roblox 的 Android 应用（其 Windows 应用在 Linux 上被封锁）",
  "Playnite for Windows": "Playnite（Windows 版）",
- "Puts the games of every launcher in one library": "把所有启动器的游戏集中到一个游戏库"
+ "Puts the games of every launcher in one library": "把所有启动器的游戏集中到一个游戏库",
+ "Anti-cheat report": "反作弊报告",
+ "It will not start here, or cannot play online.": "它在这里无法启动，或无法联网游戏。",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "AreWeAntiCheatYet 报告称它无法在 Linux 上运行，因为其反作弊不支持 Proton。",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "AreWeAntiCheatYet 报告称它无法在 Linux 上运行，因为开发者已将其反作弊设置为拒绝 Proton。",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "AreWeAntiCheatYet 报告称它无法在 Linux 上运行，因为其反作弊（{}）不支持 Proton。",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "AreWeAntiCheatYet 报告称它无法在 Linux 上运行，因为开发者已将其反作弊（{}）设置为拒绝 Proton。"
 }

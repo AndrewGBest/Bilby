@@ -450,7 +450,13 @@ impl App {
         store.set_license(plain_licence(details.summary.license.as_deref().unwrap_or_default()).into());
         store.set_license_kind(l(advice::licence_kind(details.summary.license.as_deref().unwrap_or_default())));
         store.set_homepage(details.summary.homepage.as_str().into());
-        let links: Vec<PageLink> = details
+        // A game whose anti-cheat keeps it from being played here (see
+        // `anticheat`): said below, with a way to the report it rests on.
+        let blocked = {
+            let device = self.platform.read().unwrap();
+            bilby_core::anticheat::of(&details.summary.id, &details.summary.name, &device)
+        };
+        let mut links: Vec<PageLink> = details
             .summary
             .links
             .iter()
@@ -465,6 +471,9 @@ impl App {
                 Some(PageLink { label: l(label), url: url.as_str().into() })
             })
             .collect();
+        if let Some(page) = blocked.as_ref().and_then(|blocked| blocked.page.as_ref()) {
+            links.push(PageLink { label: l("Anti-cheat report"), url: page.as_str().into() });
+        }
         store.set_links(ModelRc::new(VecModel::from(links)));
         // The app's own page where it is downloaded from, always a press away.
         let distro = self.platform.read().unwrap().linux.as_ref().map(|linux| linux.distro.clone()).unwrap_or_default();

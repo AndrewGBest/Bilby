@@ -1933,11 +1933,6 @@
  "GOG's own launcher": "GOG 公式のランチャー",
  "Anti-cheat fails on Linux": "Linux ではチート対策が動かない",
  "Blocked on Linux": "Linux ではブロック",
- "As players keep track of it at AreWeAntiCheatYet.": "AreWeAntiCheatYet でプレイヤーがまとめている情報によります。",
- "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.": "開発元が Linux をブロックしています。チート対策が Proton での動作を拒否するため、ここでは起動しないか、オンラインで遊べません。",
- "Blocked on Linux by its makers: its anti-cheat, {}, refuses to run through Proton, so it will not start here or cannot play online.": "開発元が Linux をブロックしています。チート対策（{}）が Proton での動作を拒否するため、ここでは起動しないか、オンラインで遊べません。",
- "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.": "チート対策が Proton では動かないため、ここでは起動しないか、オンラインで遊べません。",
- "Its anti-cheat, {}, does not work through Proton, so it will not start here or cannot play online.": "チート対策（{}）が Proton では動かないため、ここでは起動しないか、オンラインで遊べません。",
  "Downloads and plays your GOG games, made for Linux": "GOG のゲームをダウンロードして遊べる、Linux 向けのアプリ",
  "Games made and played by millions of people.": "何百万もの人が作って遊ぶゲーム。",
  "Installs and plays your Epic games from the command line; Heroic and Rare are built on it": "コマンドラインで Epic のゲームをインストールして遊べます。Heroic と Rare はこれを土台にしています",
@@ -1967,5 +1962,11 @@
  "Rockstar's games, such as Grand Theft Auto and Red Dead Redemption.": "Grand Theft Auto や Red Dead Redemption など、Rockstar のゲーム。",
  "Runs Roblox's Android app on Linux, where its Windows app is blocked": "Windows 版がブロックされている Linux で、Roblox の Android アプリを動かします",
  "Playnite for Windows": "Playnite（Windows 版）",
- "Puts the games of every launcher in one library": "すべてのランチャーのゲームをひとつのライブラリにまとめます"
+ "Puts the games of every launcher in one library": "すべてのランチャーのゲームをひとつのライブラリにまとめます",
+ "Anti-cheat report": "チート対策の報告",
+ "It will not start here, or cannot play online.": "ここでは起動しないか、オンラインで遊べません。",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "AreWeAntiCheatYet によると、チート対策が Proton に対応していないため、Linux では動きません。",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "AreWeAntiCheatYet によると、開発元がチート対策を Proton を拒否するよう設定しているため、Linux では動きません。",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "AreWeAntiCheatYet によると、チート対策（{}）が Proton に対応していないため、Linux では動きません。",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "AreWeAntiCheatYet によると、開発元がチート対策（{}）を Proton を拒否するよう設定しているため、Linux では動きません。"
 }

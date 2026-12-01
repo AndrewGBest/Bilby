@@ -1947,11 +1947,6 @@
  "GOG's own launcher": "El lanzador oficial de GOG",
  "Anti-cheat fails on Linux": "El antitrampas falla en Linux",
  "Blocked on Linux": "Bloqueado en Linux",
- "As players keep track of it at AreWeAntiCheatYet.": "Según lo que registran los jugadores en AreWeAntiCheatYet.",
- "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.": "Bloqueado en Linux por sus creadores: su antitrampas se niega a funcionar con Proton, así que no se iniciará aquí o no podrá jugar en línea.",
- "Blocked on Linux by its makers: its anti-cheat, {}, refuses to run through Proton, so it will not start here or cannot play online.": "Bloqueado en Linux por sus creadores: su antitrampas, {}, se niega a funcionar con Proton, así que no se iniciará aquí o no podrá jugar en línea.",
- "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.": "Su antitrampas no funciona con Proton, así que no se iniciará aquí o no podrá jugar en línea.",
- "Its anti-cheat, {}, does not work through Proton, so it will not start here or cannot play online.": "Su antitrampas, {}, no funciona con Proton, así que no se iniciará aquí o no podrá jugar en línea.",
  "Downloads and plays your GOG games, made for Linux": "Descarga y juega tus juegos de GOG, hecho para Linux",
  "Games made and played by millions of people.": "Juegos creados y jugados por millones de personas.",
  "Installs and plays your Epic games from the command line; Heroic and Rare are built on it": "Instala y juega tus juegos de Epic desde la línea de comandos; Heroic y Rare se basan en él",
@@ -1981,5 +1976,11 @@
  "Rockstar's games, such as Grand Theft Auto and Red Dead Redemption.": "Los juegos de Rockstar, como Grand Theft Auto y Red Dead Redemption.",
  "Runs Roblox's Android app on Linux, where its Windows app is blocked": "Ejecuta la aplicación de Android de Roblox en Linux, donde su aplicación de Windows está bloqueada",
  "Playnite for Windows": "Playnite para Windows",
- "Puts the games of every launcher in one library": "Reúne los juegos de todos los lanzadores en una sola biblioteca"
+ "Puts the games of every launcher in one library": "Reúne los juegos de todos los lanzadores en una sola biblioteca",
+ "Anti-cheat report": "Informe de antitrampas",
+ "It will not start here, or cannot play online.": "No se iniciará aquí, o no podrá jugar en línea.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "AreWeAntiCheatYet informa de que no funciona en Linux porque su antitrampas no es compatible con Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "AreWeAntiCheatYet informa de que no funciona en Linux porque sus creadores han configurado su antitrampas para rechazar Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "AreWeAntiCheatYet informa de que no funciona en Linux porque su antitrampas ({}) no es compatible con Proton.",
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "AreWeAntiCheatYet informa de que no funciona en Linux porque sus creadores han configurado su antitrampas ({}) para rechazar Proton."
 }

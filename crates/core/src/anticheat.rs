@@ -44,26 +44,28 @@ pub struct Blocked {
     pub block: Block,
     /// The anti-cheat programs it uses: "Vanguard", "Easy Anti-Cheat".
     pub anticheats: Vec<String>,
-    /// Where it was said, when the list gives a place.
-    pub reference: Option<String>,
+    /// The game's own page at AreWeAntiCheatYet: what the list says of it, and
+    /// where each thing was said.
+    pub page: Option<String>,
 }
 
 impl Blocked {
     /// The answer to "will it run here?" for this game, a sentence at a time (each is
     /// put into the person's language by itself).
     pub fn sentences(&self) -> Vec<String> {
+        // Whose word it is comes first, then why, then what that means here.
         let names = self.anticheats.join(", ");
         let said = match (self.block, names.is_empty()) {
             (Block::Denied, false) => format!(
-                "Blocked on Linux by its makers: its anti-cheat, {names}, refuses to run through Proton, so it will not start here or cannot play online."
+                "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({names}) to refuse Proton."
             ),
-            (Block::Denied, true) => "Blocked on Linux by its makers: its anti-cheat refuses to run through Proton, so it will not start here or cannot play online.".to_string(),
+            (Block::Denied, true) => "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.".to_string(),
             (Block::Broken, false) => format!(
-                "Its anti-cheat, {names}, does not work through Proton, so it will not start here or cannot play online."
+                "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({names}) does not support Proton."
             ),
-            (Block::Broken, true) => "Its anti-cheat does not work through Proton, so it will not start here or cannot play online.".to_string(),
+            (Block::Broken, true) => "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.".to_string(),
         };
-        vec![said, "As players keep track of it at AreWeAntiCheatYet.".to_string()]
+        vec![said, "It will not start here, or cannot play online.".to_string()]
     }
 
     /// The same, in the few words a tile has room for.
@@ -87,8 +89,9 @@ struct Entry {
     anticheats: Vec<String>,
     #[serde(default, rename = "storeIds")]
     store_ids: StoreIds,
+    /// The last part of the game's page's address there: `apex-legends`.
     #[serde(default)]
-    reference: String,
+    slug: String,
 }
 
 #[derive(Deserialize, Default)]
@@ -135,8 +138,14 @@ pub fn parse(text: &str) -> Option<Known> {
         if entry.native {
             continue;
         }
-        let reference = Some(entry.reference).filter(|link| link.starts_with("https://"));
-        let blocked = Blocked { game: entry.name.clone(), block, anticheats: entry.anticheats, reference };
+        // Letters, digits and `-_.` ("me_ion", "skate.", "mission花札"), and nothing
+        // that could lead out of the game's own page.
+        let slug_ok = !entry.slug.is_empty()
+            && !entry.slug.starts_with('.')
+            && !entry.slug.contains("..")
+            && entry.slug.chars().all(|c| c.is_alphanumeric() || "-_.".contains(c));
+        let page = slug_ok.then(|| format!("{PAGE}game/{}", entry.slug)); // (not shown)
+        let blocked = Blocked { game: entry.name.clone(), block, anticheats: entry.anticheats, page };
         if let Some(steam) = entry.store_ids.steam.filter(|id| !id.is_empty() && id.bytes().all(|b| b.is_ascii_digit()))
         {
             known.by_steam.insert(steam, blocked.clone());
@@ -245,7 +254,10 @@ mod tests {
     fn riots_games_and_others_that_turn_linux_away_are_marked_on_linux_only() {
         let lol = of(&id("winget:RiotGames.LeagueOfLegends.EUW"), "League of Legends", &linux()).unwrap();
         assert_eq!((lol.block, lol.anticheats.as_slice()), (Block::Denied, ["Vanguard".to_string()].as_slice()));
+        // Whose word it is, and why: the anti-cheat by name, and a page to read more.
+        assert!(lol.sentences()[0].starts_with("AreWeAntiCheatYet reports"), "{:?}", lol.sentences());
         assert!(lol.sentences()[0].contains("Vanguard"), "{:?}", lol.sentences());
+        assert_eq!(lol.page.as_deref(), Some("https://areweanticheatyet.com/game/league-of-legends"));
         assert_eq!(of(&id("winget:RiotGames.Valorant.NA"), "VALORANT", &linux()).unwrap().block, Block::Denied);
         // Apex Legends at Steam, by its number, whatever its name there.
         assert_eq!(of(&id("steam:1172470"), "Apex Legends™", &linux()).unwrap().game, "Apex Legends");
@@ -275,6 +287,9 @@ mod tests {
         )
         .unwrap();
         assert_eq!(known.by_name.keys().collect::<Vec<_>>(), ["rust"]);
+        // An address the list did not mean is not made into a link.
+        let odd = parse(r#"[{"name": "X", "slug": "../../evil.example", "status": "Denied"}]"#).unwrap();
+        assert_eq!(odd.by_name["x"].page, None);
     }
 
     struct Answer(&'static str);
