@@ -2723,7 +2723,7 @@ export component TvShell inherits Rectangle {
                 Text { text: current.name; color: Theme.text; font-size: (root.has-search ? 28 : 36) * u; font-weight: 800; overflow: elide; }
                 Text { text: current.summary; color: Theme.text; font-size: 14 * u; wrap: word-wrap; }
                 Text {
-                    text: current.id == "" ? "" : (current.has-update ? @tr("Update available") + "  ·  " : current.installed ? @tr("Installed") + "  ·  " : "") + (current.rating != "" ? "★ " + current.rating + " (" + current.rating-count + ")  ·  " : current.headline != "" ? current.headline + "  ·  " : "") + current.author;
+                    text: current.id == "" ? "" : (current.has-update ? @tr("Update available") + "  ·  " : current.installed ? @tr("Installed") + "  ·  " : "") + (current.alert != "" ? current.alert + "  ·  " : "") + (current.rating != "" ? "★ " + current.rating + " (" + current.rating-count + ")  ·  " : current.headline != "" ? current.headline + "  ·  " : "") + current.author;
                     color: current.has-update || current.installed ? Theme.accent : Theme.text-dim;
                     font-size: 12 * u;
                 }

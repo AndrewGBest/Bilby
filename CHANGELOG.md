@@ -6,6 +6,22 @@ any release may change how something works.
 
 ## Unreleased
 
+- On Linux, games whose anti-cheat keeps them from being played say so: their tile
+  reads "Blocked on Linux" (League of Legends, VALORANT, Fortnite, Apex Legends,
+  Destiny 2, GTA V, Roblox, …) or "Anti-cheat fails on Linux", and their page says
+  why in red, before what players say of how the game runs alone. It covers Steam,
+  GOG and Riot's and Roblox's installers at winget, from the list players keep at
+  AreWeAntiCheatYet, fetched again once a day.
+
+- The other game launchers are found and grouped the way Battle.net is: GOG Galaxy,
+  Amazon Games, the EA app, Ubisoft Connect and the Rockstar Games Launcher each
+  list the other ways to play their games (Heroic, Minigalaxy, Lutris); Epic's lists
+  Legendary; Xbox lists Xbox Cloud Gaming, the Xbox app and Greenlight. Roblox
+  offers Sober on Linux, where Roblox's own app is blocked. On Windows, League of
+  Legends and VALORANT offer Riot's installer for each region. On Windows,
+  Playnite's GitHub and winget listings are one app. Lutris's and Bottles' own pages are no longer
+  taken for versions of Battle.net.
+
 - Battle.net is found: searching "battle.net", "battlenet" or "blizzard" puts
   Blizzard's launcher first, on Linux too, and its page lists the other ways to use
   it (its website, Lutris, Bottles, battlenet-proton). On Linux it is set up the way

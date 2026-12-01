@@ -48,6 +48,11 @@ pub struct Member {
     /// the service's goes after everything else on Linux.
     #[serde(default)]
     pub proton: bool,
+    /// An app for many services' games (Lutris, Bottles; Heroic beside GOG): offered
+    /// as a way to use this service, but its own page is about itself, not one of
+    /// this service's versions (see `family_of`).
+    #[serde(default)]
+    pub shared: bool,
 }
 
 #[derive(Deserialize)]
@@ -72,9 +77,11 @@ pub fn parse(json: &str) -> Vec<Family> {
     families
 }
 
-/// The family an app belongs to, if any.
+/// The family an app belongs to, if any. Being listed as one way among others to
+/// use a service (`Member::shared`) does not make an app one of its versions:
+/// Lutris's page is not a page of Battle.net's.
 pub fn family_of<'a>(list: &'a [Family], id: &str) -> Option<&'a Family> {
-    list.iter().find(|family| family.members.iter().any(|m| m.id.eq_ignore_ascii_case(id)))
+    list.iter().find(|family| family.members.iter().any(|m| !m.shared && m.id.eq_ignore_ascii_case(id)))
 }
 
 /// A family whose name is what was searched for ("youtube", "You Tube").
@@ -286,6 +293,56 @@ mod tests {
             .map(|m| m.label.as_str())
             .collect();
         assert_eq!(others, ["Plex HTPC", "Plex for desktop", "Plexamp"], "its TV app first, on a TV");
+    }
+
+    #[test]
+    fn every_listed_way_is_one_the_store_can_open() {
+        // `parse` drops an id it could not open; none of the list's should be.
+        let raw: serde_json::Value = serde_json::from_str(include_str!("../data/related.json")).unwrap();
+        let written: usize =
+            raw["families"].as_array().unwrap().iter().map(|f| f["members"].as_array().unwrap().len()).sum();
+        assert_eq!(families().iter().map(|f| f.members.len()).sum::<usize>(), written);
+    }
+
+    #[test]
+    fn an_app_for_many_services_games_is_not_a_version_of_any_one_of_them() {
+        // Lutris and Bottles are listed among the ways to use Battle.net, GOG, EA and
+        // others; Lutris's own page is Lutris's, not Battle.net's.
+        assert!(family_of(families(), "flathub:net.lutris.Lutris").is_none());
+        assert!(family_of(families(), "flathub:com.usebottles.bottles").is_none());
+        // Heroic is first of all a way to play Epic's games.
+        let heroic = family_of(families(), "flathub:com.heroicgameslauncher.hgl").map(|f| f.name.as_str());
+        assert_eq!(heroic, Some("Epic Games"));
+        // And is offered for GOG and Amazon too.
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        let sources = [SourceKind::Winget, SourceKind::Web, SourceKind::Flathub, SourceKind::Aur];
+        let gog: Vec<&str> = family_named(families(), "gog galaxy")
+            .unwrap()
+            .here(&sources, &linux)
+            .iter()
+            .map(|m| m.label.as_str())
+            .collect();
+        assert_eq!(&gog[..3], ["GOG Galaxy app", "Heroic Games Launcher", "Heroic Games Launcher"], "{gog:?}");
+        assert!(gog.contains(&"Minigalaxy") && gog.contains(&"Lutris"));
+    }
+
+    #[test]
+    fn a_game_blocked_on_linux_is_offered_there_the_way_that_works() {
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        let windows = Platform::preset("windows-x64").unwrap();
+        let sources =
+            [SourceKind::Winget, SourceKind::Web, SourceKind::Flathub, SourceKind::Aur, SourceKind::GooglePlay];
+        let ids = |name: &str, platform: &Platform| -> Vec<String> {
+            let family = family_named(families(), name).unwrap();
+            family.here(&sources, platform).iter().map(|m| m.id.clone()).collect()
+        };
+        // Roblox's Windows player is turned away on Linux; Sober runs its Android app.
+        let roblox = ids("roblox", &linux);
+        assert_eq!(roblox, ["flathub:org.vinegarhq.Sober", "winget:Roblox.Roblox"]);
+        // Riot's games are for Windows only, one installer per region.
+        assert!(ids("league of legends", &linux).is_empty() && ids("valorant", &linux).is_empty());
+        assert_eq!(ids("league of legends", &windows).len(), 11);
+        assert_eq!(ids("valorant", &windows)[0], "winget:RiotGames.Valorant.NA");
     }
 
     #[test]

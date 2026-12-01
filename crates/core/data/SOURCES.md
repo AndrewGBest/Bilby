@@ -10,6 +10,7 @@
 | `adult-hosts.txt.gz` | Addresses of websites for adults | The "porn" extension of [StevenBlack/hosts](https://github.com/StevenBlack/hosts) (MIT), which merges lists by Sinfonietta, BigDargon and Clefspeare13 (MIT) and by Tiuxo and brijrajparmar27 (CC BY 4.0). Leading `www.` removed, sorted, compressed | MIT and CC BY 4.0, as above |
 | `gambling-hosts.txt.gz` | Addresses of gambling sites | The "gambling" extension of [StevenBlack/hosts](https://github.com/StevenBlack/hosts), from lists by BigDargon and Sinfonietta | MIT |
 | `piracy-hosts.txt.gz` | Addresses of sites known for piracy | [The Block List Project](https://github.com/blocklistproject/Lists)'s piracy list. Short: it misses a good deal | MIT by the list's own header (the repository is marked Unlicense) |
+| `anticheat.json` | Games whose anti-cheat keeps them from running through Proton, by players' reports: those marked "Denied" (turned away by their makers) or "Broken", without a version made for Linux. Name, status, anti-cheat, Steam number and a link only | [AreWeAntiCheatYet](https://github.com/AreWeAntiCheatYet/AreWeAntiCheatYet)'s `games.json`, fetched 2026-12-01 and cut down. Bilby fetches the whole list again once a day (`anticheat::load`) | MIT |
 
 All fetched 2026-11-21. `web-top.txt` and `adult-hosts.txt.gz` go stale and want
 refreshing now and then; nothing in Bilby fetches them at run time.

@@ -755,6 +755,25 @@ impl App {
     }
 
     /// Fetch star ratings in the background (at most once a day), unless turned off.
+    /// Fetch the list of games whose anti-cheat keeps them from Linux again, when the
+    /// copy kept is more than a day old, and mark what is shown by it.
+    pub fn load_anticheat(self: &Arc<Self>, ui: &AppWindow) {
+        let _ = ui;
+        // Only marked on Linux; a preview of another device makes do with the list
+        // that came with Bilby.
+        if !self.real_device || self.platform.read().unwrap().os != bilby_core::platform::Os::Linux {
+            return;
+        }
+        self.job(
+            |app| bilby_core::anticheat::load(app.catalog().http().as_ref(), &app.dirs.cache),
+            |app, ui, loaded| {
+                if loaded {
+                    app.refresh(ui);
+                }
+            },
+        );
+    }
+
     pub fn load_ratings(self: &Arc<Self>, ui: &AppWindow) {
         let _ = ui;
         if self.state().settings.hide_ratings {

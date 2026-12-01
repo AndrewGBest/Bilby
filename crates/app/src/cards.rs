@@ -240,7 +240,10 @@ impl App {
             headline: if not_here { l(bilby_core::catalog::NOT_HERE) } else { l(headline) },
             rating: if not_here { SharedString::new() } else { rating_stars },
             verified: app.verified,
-            alert: l(alert_of(app.warning.as_deref().unwrap_or(""))),
+            // A game whose anti-cheat keeps it from being played here says so first.
+            alert: l(bilby_core::anticheat::of(&app.id, &app.name, &self.platform.read().unwrap())
+                .map(|blocked| blocked.alert())
+                .unwrap_or_else(|| alert_of(app.warning.as_deref().unwrap_or("")))),
             installed_size: app.installed_size.map(bilby_core::model::human_size).unwrap_or_default().into(),
             more_sources: 0,
             has_update: installed && has_update,

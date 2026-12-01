@@ -80,7 +80,7 @@
         {"name": "GOG Galaxy", "words": ["gog"]},
         {"name": "EA app", "words": ["origin"]},
         {"name": "Ubisoft Connect", "words": ["ubisoft", "uplay"]},
-        {"name": "Battle.net", "words": ["blizzard"]},
+        {"name": "Battle.net", "words": ["blizzard"]}, {"name": "Amazon Games", "words": ["amazon games", "prime gaming"]}, {"name": "Rockstar Games Launcher", "words": ["rockstar", "rockstar launcher", "rockstar games"]},
         {"name": "itch.io", "words": ["itch"]},
         {"name": "Lutris"},
         {"name": "Bottles"}

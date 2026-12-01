@@ -135,8 +135,8 @@
         { "id": "brew:battle-net", "label": "Battle.net app", "note": "Blizzard's own launcher", "official": true },
         { "id": "web:battle.net", "label": "Battle.net website", "note": "Your account, the shop and news, in your browser", "official": true },
         { "id": "aur:battlenet-proton", "label": "battlenet-proton", "note": "Runs Blizzard's launcher through GE-Proton, with updates and a rollback" },
-        { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs Blizzard's launcher through Wine, with its community's settings" },
-        { "id": "flathub:com.usebottles.bottles", "label": "Bottles", "note": "Installs and runs Blizzard's launcher through Wine, with its community's settings" }
+        { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs Blizzard's launcher through Wine, with its community's settings", "shared": true },
+        { "id": "flathub:com.usebottles.bottles", "label": "Bottles", "note": "Installs and runs Blizzard's launcher through Wine, with its community's settings", "shared": true }
       ]
     },
     {
@@ -152,7 +152,100 @@
         { "id": "brew:heroic", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games" },
         { "id": "flathub:io.github.dummerle.rare", "label": "Rare", "note": "A launcher for your Epic games, made for Linux" },
         { "id": "aur:rare", "label": "Rare", "note": "A launcher for your Epic games, made for Linux" },
+        { "id": "aur:legendary", "label": "Legendary", "note": "Installs and plays your Epic games from the command line; Heroic and Rare are built on it" },
         { "id": "aur:epic-games-launcher-bin", "label": "Epic Games Launcher", "note": "Epic's Linux launcher as a volunteer packages it for Arch", "official": true }
+      ]
+    },
+    {
+      "name": "GOG Galaxy",
+      "members": [
+        { "id": "winget:GOG.Galaxy", "label": "GOG Galaxy app", "note": "GOG's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "brew:gog-galaxy", "label": "GOG Galaxy app", "note": "GOG's own launcher", "official": true },
+        { "id": "flathub:com.heroicgameslauncher.hgl", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too", "shared": true },
+        { "id": "aur:heroic-games-launcher-bin", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too", "shared": true },
+        { "id": "flathub:io.github.sharkwouter.Minigalaxy", "label": "Minigalaxy", "note": "Downloads and plays your GOG games, made for Linux" },
+        { "id": "aur:minigalaxy", "label": "Minigalaxy", "note": "Downloads and plays your GOG games, made for Linux" },
+        { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs GOG's launcher through Wine, with its community's settings", "shared": true }
+      ]
+    },
+    {
+      "name": "Amazon Games",
+      "members": [
+        { "id": "winget:Amazon.Games", "label": "Amazon Games app", "note": "Amazon's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "flathub:com.heroicgameslauncher.hgl", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too", "shared": true },
+        { "id": "aur:heroic-games-launcher-bin", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too", "shared": true }
+      ]
+    },
+    {
+      "name": "EA",
+      "members": [
+        { "id": "winget:ElectronicArts.EADesktop", "label": "EA app", "note": "EA's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "brew:ea", "label": "EA app", "note": "EA's own launcher", "official": true },
+        { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs EA's launcher through Wine, with its community's settings", "shared": true }
+      ]
+    },
+    {
+      "name": "Ubisoft",
+      "members": [
+        { "id": "winget:Ubisoft.Connect", "label": "Ubisoft Connect", "note": "Ubisoft's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs Ubisoft's launcher through Wine, with its community's settings", "shared": true }
+      ]
+    },
+    {
+      "name": "Rockstar Games",
+      "members": [
+        { "id": "winget:RockstarGames.Launcher", "label": "Rockstar Games Launcher", "note": "Rockstar's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs Rockstar's launcher through Wine, with its community's settings", "shared": true }
+      ]
+    },
+    {
+      "name": "Playnite",
+      "members": [
+        { "id": "winget:Playnite.Playnite", "label": "Playnite for Windows", "note": "Puts the games of every launcher in one library", "official": true, "os": ["windows"] },
+        { "id": "github:JosefNemec/Playnite", "label": "Playnite for Windows", "note": "Puts the games of every launcher in one library", "official": true, "os": ["windows"] }
+      ]
+    },
+    {
+      "name": "Xbox",
+      "members": [
+        { "id": "msstore:9MV0B5HZVK9Z", "label": "Xbox app", "note": "Microsoft's own app for Xbox games on a PC, with Game Pass", "official": true, "os": ["windows"] },
+        { "id": "web:xbox.com", "label": "Xbox Cloud Gaming", "note": "Plays Xbox games streamed from the cloud, in your browser", "official": true },
+        { "id": "flathub:io.github.unknownskl.greenlight", "label": "Greenlight", "note": "Plays Xbox games streamed from the cloud or from your console, made for Linux" }
+      ]
+    },
+    {
+      "name": "Roblox",
+      "members": [
+        { "id": "winget:Roblox.Roblox", "label": "Roblox Player", "note": "Roblox's own app, a Windows program. Roblox's anti-cheat refuses to run it through Proton", "official": true },
+        { "id": "play:com.roblox.client", "label": "Roblox Player", "note": "Roblox's own app", "official": true, "os": ["android"] },
+        { "id": "flathub:org.vinegarhq.Sober", "label": "Sober", "note": "Runs Roblox's Android app on Linux, where its Windows app is blocked", "os": ["linux"] }
+      ]
+    },
+    {
+      "name": "League of Legends",
+      "members": [
+        { "id": "winget:RiotGames.LeagueOfLegends.NA", "label": "League of Legends · NA", "note": "Riot's own installer, for players in North America", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.EUW", "label": "League of Legends · EUW", "note": "Riot's own installer, for players in Europe West", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.EUNE", "label": "League of Legends · EUNE", "note": "Riot's own installer, for players in Europe Nordic and East", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.KR", "label": "League of Legends · KR", "note": "Riot's own installer, for players in Korea", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.BR", "label": "League of Legends · BR", "note": "Riot's own installer, for players in Brazil", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.LA1", "label": "League of Legends · LA1", "note": "Riot's own installer, for players in Latin America North", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.LA2", "label": "League of Legends · LA2", "note": "Riot's own installer, for players in Latin America South", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.OC1", "label": "League of Legends · OC1", "note": "Riot's own installer, for players in Oceania", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.TR", "label": "League of Legends · TR", "note": "Riot's own installer, for players in Türkiye", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.RU", "label": "League of Legends · RU", "note": "Riot's own installer, for players in Russia", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.LeagueOfLegends.JP", "label": "League of Legends · JP", "note": "Riot's own installer, for players in Japan", "official": true, "os": ["windows"] }
+      ]
+    },
+    {
+      "name": "VALORANT",
+      "members": [
+        { "id": "winget:RiotGames.Valorant.NA", "label": "VALORANT · NA", "note": "Riot's own installer, for players in North America", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.Valorant.EU", "label": "VALORANT · EU", "note": "Riot's own installer, for players in Europe", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.Valorant.AP", "label": "VALORANT · AP", "note": "Riot's own installer, for players in Asia Pacific", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.Valorant.KR", "label": "VALORANT · KR", "note": "Riot's own installer, for players in Korea", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.Valorant.BR", "label": "VALORANT · BR", "note": "Riot's own installer, for players in Brazil", "official": true, "os": ["windows"] },
+        { "id": "winget:RiotGames.Valorant.LATAM", "label": "VALORANT · LATAM", "note": "Riot's own installer, for players in Latin America", "official": true, "os": ["windows"] }
       ]
     }
   ]

@@ -19,6 +19,7 @@
 
 pub mod advice;
 pub mod alike;
+pub mod anticheat;
 pub mod appstream;
 pub mod archive;
 pub mod asset;

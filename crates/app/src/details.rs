@@ -559,8 +559,21 @@ impl App {
             Some(advice::Runs::Partly) => 2,
             Some(advice::Runs::Badly) => 3,
         });
-        let line: Vec<String> =
-            runs.iter().flat_map(|(_, line, _)| line.iter().map(|sentence| crate::i18n::tr(sentence))).collect();
+        // A game whose anti-cheat keeps it from being played here, whatever players
+        // say of how it runs alone: that comes first, and colours the line.
+        let blocked = {
+            let device = self.platform.read().unwrap();
+            bilby_core::anticheat::of(&details.summary.id, &details.summary.name, &device)
+        };
+        if blocked.is_some() {
+            store.set_runs_state(3);
+        }
+        let line: Vec<String> = blocked
+            .iter()
+            .flat_map(|blocked| blocked.sentences())
+            .chain(runs.iter().flat_map(|(_, line, _)| line.iter().cloned()))
+            .map(|sentence| crate::i18n::tr(&sentence))
+            .collect();
         store.set_runs(line.join(" ").into());
         let said = runs.map(|(_, _, rest)| rest).unwrap_or(said);
         let mut warnings: Vec<String> = Some(said).filter(|said| !said.is_empty()).into_iter().collect();
