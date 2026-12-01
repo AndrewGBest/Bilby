@@ -343,6 +343,31 @@
       }
     },
     {
+      "author": "Epic Games",
+      "files": [
+        {
+          "name": "EpicGamesLauncher-{version}-x86_64.AppImage",
+          "url": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.AppImage"
+        },
+        {
+          "name": "EpicGamesLauncher-{version}-x86_64.deb",
+          "url": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb"
+        }
+      ],
+      "format": 1,
+      "homepage": "https://launcher.epicgames.com/",
+      "hosts": [
+        "epicgames.com"
+      ],
+      "id": "epic-games-launcher",
+      "name": "Epic Games Launcher",
+      "summary": "Epic's games store and library. The Linux version, which Epic calls a preview.",
+      "version": {
+        "find": "/EGLv2/([0-9.]+)",
+        "redirect": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher-x86_64.deb"
+      }
+    },
+    {
       "author": "The Fedora Project",
       "category": "Operating systems",
       "files": [

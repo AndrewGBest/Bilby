@@ -1839,8 +1839,6 @@
  "{} did not take the review. It takes them from people who own the game.": "{} не принял отзыв. Отзывы принимаются от владельцев игры.",
  "A launcher for your Epic games, made for Linux": "Лаунчер для ваших игр Epic, сделанный для Linux",
  "Epic Games Launcher": "Epic Games Launcher",
- "Epic Games Launcher (preview package)": "Epic Games Launcher (предварительный пакет)",
- "Epic's launcher as a volunteer packages it for Arch": "Лаунчер Epic в том виде, как его упаковал волонтёр для Arch",
  "Epic's own launcher": "Собственный лаунчер Epic",
  "Epic's own launcher, a Windows program": "Собственный лаунчер Epic, программа для Windows",
  "Heroic Games Launcher": "Heroic Games Launcher",
@@ -1909,5 +1907,8 @@
  "Chosen": "Выбрано",
  "Sort and narrow": "Сортировка и отбор",
  "What {} puts forward": "Что предлагает {}",
- "Theme": "Тема"
+ "Theme": "Тема",
+ "Epic's Linux launcher as a volunteer packages it for Arch": "Лаунчер Epic для Linux в сборке добровольца для Arch",
+ "Epic's Linux launcher as volunteers package it for Flathub": "Лаунчер Epic для Linux в сборке добровольцев для Flathub",
+ "Epic's own launcher for Linux, which Epic calls a preview": "Собственный лаунчер Epic для Linux, который Epic называет предварительной версией"
 }

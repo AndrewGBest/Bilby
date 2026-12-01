@@ -1811,8 +1811,6 @@
  "{} did not take the review. It takes them from people who own the game.": "{}에서 리뷰를 받지 않았습니다. 게임을 소유한 사람의 리뷰만 받습니다.",
  "A launcher for your Epic games, made for Linux": "Linux용으로 만든 Epic 게임 런처",
  "Epic Games Launcher": "Epic Games Launcher",
- "Epic Games Launcher (preview package)": "Epic Games Launcher (미리보기 패키지)",
- "Epic's launcher as a volunteer packages it for Arch": "자원봉사자가 Arch용으로 패키징한 Epic 런처",
  "Epic's own launcher": "Epic의 자체 런처",
  "Epic's own launcher, a Windows program": "Epic의 자체 런처, Windows 프로그램",
  "Heroic Games Launcher": "Heroic Games Launcher",
@@ -1881,5 +1879,8 @@
  "Chosen": "선택됨",
  "Sort and narrow": "정렬 및 좁히기",
  "What {} puts forward": "{}의 추천",
- "Theme": "테마"
+ "Theme": "테마",
+ "Epic's Linux launcher as a volunteer packages it for Arch": "자원봉사자가 Arch용으로 패키징한 Epic의 Linux 런처",
+ "Epic's Linux launcher as volunteers package it for Flathub": "자원봉사자들이 Flathub용으로 패키징한 Epic의 Linux 런처",
+ "Epic's own launcher for Linux, which Epic calls a preview": "Epic이 직접 만든 Linux용 런처로, Epic은 미리보기 버전이라고 합니다"
 }

@@ -1881,8 +1881,6 @@
  "{} did not take the review. It takes them from people who own the game.": "لم يقبل {} المراجعة. يقبلها ممن يملكون اللعبة.",
  "A launcher for your Epic games, made for Linux": "مشغّل لألعابك من Epic، مصنوع لـ Linux",
  "Epic Games Launcher": "Epic Games Launcher",
- "Epic Games Launcher (preview package)": "Epic Games Launcher (حزمة تجريبية)",
- "Epic's launcher as a volunteer packages it for Arch": "مشغّل Epic كما يحزّمه متطوع لـ Arch",
  "Epic's own launcher": "مشغّل Epic نفسه",
  "Epic's own launcher, a Windows program": "مشغّل Epic نفسه، وهو برنامج لـ Windows",
  "Heroic Games Launcher": "Heroic Games Launcher",
@@ -1951,5 +1949,8 @@
  "Chosen": "مُختار",
  "Sort and narrow": "الترتيب والتصفية",
  "What {} puts forward": "ما يبرزه {}",
- "Theme": "السمة"
+ "Theme": "السمة",
+ "Epic's Linux launcher as a volunteer packages it for Arch": "مشغّل Epic لنظام Linux كما يحزمه متطوع لـ Arch",
+ "Epic's Linux launcher as volunteers package it for Flathub": "مشغّل Epic لنظام Linux كما يحزمه متطوعون لـ Flathub",
+ "Epic's own launcher for Linux, which Epic calls a preview": "مشغّل Epic الرسمي لنظام Linux، وتسميه Epic إصدارًا تجريبيًا"
 }

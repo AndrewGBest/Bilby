@@ -120,6 +120,16 @@ impl Family {
         here
     }
 
+    /// Where a member stands among the ways of using the service on this device, as
+    /// [`here`](Self::here) orders them; members that stand equal are equally good.
+    pub fn standing(member: &Member, platform: &Platform) -> (bool, u8) {
+        let rank = match platform.form_factor {
+            FormFactor::Tv => member.rank_on_tv(),
+            _ => member.rank_off_tv(),
+        };
+        (member.foreign_on(platform), rank)
+    }
+
     /// The way of using the service this device should be offered first.
     pub fn first_here(&self, sources: &[SourceKind], platform: &Platform) -> Option<&Member> {
         self.here(sources, platform).into_iter().next()
@@ -266,22 +276,27 @@ mod tests {
         let epic = family_named(families(), "epic games").expect("the Epic Games family");
         let linux = Platform::preset("linux-x64-arch").unwrap();
         // A Linux computer that can run Windows programs has winget's catalog too.
-        let sources = [SourceKind::Winget, SourceKind::Flathub, SourceKind::Aur];
+        let sources = [SourceKind::Recipe, SourceKind::Winget, SourceKind::Flathub, SourceKind::Aur];
         let here: Vec<&str> = epic.here(&sources, &linux).iter().map(|m| m.id.as_str()).collect();
-        assert_eq!(here[0], "flathub:com.heroicgameslauncher.hgl", "{here:?}");
-        assert_eq!(here.last(), Some(&"winget:EpicGames.EpicGamesLauncher"), "Epic's own is there, last");
+        // Epic's own Linux launcher, from Epic's website, first; then the same launcher
+        // as others package it, ahead of the other launchers for Epic's games.
+        assert_eq!(here[..2], ["recipe:epic-games-launcher", "flathub:com.epicgames.launcher"], "{here:?}");
+        assert_eq!(here.last(), Some(&"winget:EpicGames.EpicGamesLauncher"), "its Windows program is there, last");
         assert!(here.contains(&"aur:epic-games-launcher-bin") && here.contains(&"aur:rare"));
-        // On Windows it is simply the service's own app, first.
+        // Without the makers' websites (switched off), Epic's launcher still leads, as Flathub has it.
+        let without = [SourceKind::Winget, SourceKind::Flathub, SourceKind::Aur];
+        assert_eq!(epic.first_here(&without, &linux).unwrap().id, "flathub:com.epicgames.launcher");
+        // On Windows it is simply the service's own app, first; a Linux recipe is not for it.
         let windows = Platform::preset("windows-x64").unwrap();
-        let first = epic.first_here(&[SourceKind::Winget], &windows).unwrap();
+        let first = epic.first_here(&[SourceKind::Recipe, SourceKind::Winget], &windows).unwrap();
         assert_eq!(first.id, "winget:EpicGames.EpicGamesLauncher");
-        // And the home page's "Epic Games" is, on Linux, the launcher made for Linux,
-        // under its own name; on Windows it is Epic's.
+        // And the home page's "Epic Games" is, on Linux, Epic's Linux launcher; on
+        // Windows, Epic's Windows one.
         let listed = crate::essentials::all().iter().find(|app| app.name == "Epic Games").unwrap();
         let on_linux = listed.here(&sources, &linux).unwrap();
         assert_eq!(
             (on_linux.id.to_string().as_str(), on_linux.name.as_str()),
-            ("flathub:com.heroicgameslauncher.hgl", "Heroic Games Launcher")
+            ("recipe:epic-games-launcher", "Epic Games Launcher")
         );
         let on_windows = listed.here(&[SourceKind::Winget], &windows).unwrap();
         assert_eq!(

@@ -1825,8 +1825,6 @@
  "{} did not take the review. It takes them from people who own the game.": "{} ने समीक्षा नहीं ली। वह उन्हीं से लेता है जिनके पास गेम है।",
  "A launcher for your Epic games, made for Linux": "आपके Epic गेम्स के लिए लॉन्चर, Linux के लिए बना",
  "Epic Games Launcher": "Epic Games Launcher",
- "Epic Games Launcher (preview package)": "Epic Games Launcher (पूर्वावलोकन पैकेज)",
- "Epic's launcher as a volunteer packages it for Arch": "Epic का लॉन्चर, जैसा एक स्वयंसेवक ने Arch के लिए पैकेज किया है",
  "Epic's own launcher": "Epic का अपना लॉन्चर",
  "Epic's own launcher, a Windows program": "Epic का अपना लॉन्चर, एक Windows प्रोग्राम",
  "Heroic Games Launcher": "Heroic Games Launcher",
@@ -1895,5 +1893,8 @@
  "Chosen": "चुना गया",
  "Sort and narrow": "क्रम और छँटाई",
  "What {} puts forward": "{} जो आगे रखता है",
- "Theme": "थीम"
+ "Theme": "थीम",
+ "Epic's Linux launcher as a volunteer packages it for Arch": "Epic का Linux लॉन्चर, जिसे एक स्वयंसेवक ने Arch के लिए पैक किया है",
+ "Epic's Linux launcher as volunteers package it for Flathub": "Epic का Linux लॉन्चर, जिसे स्वयंसेवकों ने Flathub के लिए पैक किया है",
+ "Epic's own launcher for Linux, which Epic calls a preview": "Linux के लिए Epic का अपना लॉन्चर, जिसे Epic पूर्वावलोकन कहता है"
 }

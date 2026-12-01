@@ -1052,12 +1052,19 @@ impl Catalog {
             // Among them, the one this kind of device should be offered leads: on a
             // TV the service's own TV app, then its website.
             let here = family.here(&self.available_sources(), &self.platform);
+            // By how each stands as a way of using the service; equals keep the
+            // order the ranking gave them.
             let place = |app: &AppSummary| {
-                here.iter().position(|m| m.id.eq_ignore_ascii_case(&app.id.to_string())).unwrap_or(usize::MAX)
+                here.iter()
+                    .find(|m| m.id.eq_ignore_ascii_case(&app.id.to_string()))
+                    .map(|m| crate::related::Family::standing(m, &self.platform))
+                    .unwrap_or((true, u8::MAX))
             };
-            if self.platform.form_factor == crate::platform::FormFactor::Tv {
-                first.sort_by_key(place);
-            }
+            // On a computer or a phone, the service's own app for it, then its
+            // website, then others' apps (see `related::Member`): searching "epic
+            // games" on Linux finds Epic's own launcher first, not a launcher of
+            // someone else's that more people happen to have starred.
+            first.sort_by_key(place);
             apps = first.into_iter().chain(rest).collect();
         }
         // An app of a kind named outright ("chrome"): the others of its kind that are
@@ -1073,10 +1080,18 @@ impl Catalog {
                 let found = apps.iter().position(|app| member.is(&app.id)).map(|i| apps.remove(i));
                 others.extend(found.or_else(|| member.here(&sources, &self.platform)));
             }
-            // The one that was named leads them. No source may have found it, when
-            // it was named by another word ("excel" for LibreOffice): it is put in.
+            // The one that was named leads them, and leads the list: "epic" is Epic's
+            // launcher before any project that happens to be called that. (Where the
+            // service's own ways of using it were put first already, above, they stay
+            // first: Plex's app before plex.tv.) No source may have found it, when it
+            // was named by another word ("excel" for LibreOffice): it is put in.
             let after = match apps.iter().position(|app| named.is(&app.id)) {
-                Some(found) => found + 1,
+                Some(found) if family.is_some() => found + 1,
+                Some(found) => {
+                    let app = apps.remove(found);
+                    apps.insert(0, app);
+                    1
+                }
                 None => {
                     let known = named.here(&sources, &self.platform);
                     let put_in = known.is_some() as usize;

@@ -1825,8 +1825,6 @@
  "{} did not take the review. It takes them from people who own the game.": "{} hat die Rezension nicht angenommen. Rezensionen werden von Personen angenommen, die das Spiel besitzen.",
  "A launcher for your Epic games, made for Linux": "Ein Launcher für Ihre Epic-Spiele, für Linux gemacht",
  "Epic Games Launcher": "Epic Games Launcher",
- "Epic Games Launcher (preview package)": "Epic Games Launcher (Vorschau-Paket)",
- "Epic's launcher as a volunteer packages it for Arch": "Epics Launcher, von einem Freiwilligen für Arch paketiert",
  "Epic's own launcher": "Epics eigener Launcher",
  "Epic's own launcher, a Windows program": "Epics eigener Launcher, ein Windows-Programm",
  "Heroic Games Launcher": "Heroic Games Launcher",
@@ -1895,5 +1893,8 @@
  "Chosen": "Gewählt",
  "Sort and narrow": "Sortieren und eingrenzen",
  "What {} puts forward": "Was {} hervorhebt",
- "Theme": "Design"
+ "Theme": "Design",
+ "Epic's Linux launcher as a volunteer packages it for Arch": "Epics Linux-Launcher, von einem Freiwilligen für Arch verpackt",
+ "Epic's Linux launcher as volunteers package it for Flathub": "Epics Linux-Launcher, von Freiwilligen für Flathub verpackt",
+ "Epic's own launcher for Linux, which Epic calls a preview": "Epics eigener Launcher für Linux, von Epic als Vorschau bezeichnet"
 }

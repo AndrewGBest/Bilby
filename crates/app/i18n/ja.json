@@ -1811,8 +1811,6 @@
  "{} did not take the review. It takes them from people who own the game.": "{} はレビューを受け付けませんでした。ゲームを所有している人のレビューのみ受け付けます。",
  "A launcher for your Epic games, made for Linux": "Epic のゲーム用ランチャー。Linux 向けに作られています",
  "Epic Games Launcher": "Epic Games Launcher",
- "Epic Games Launcher (preview package)": "Epic Games Launcher（プレビュー版パッケージ）",
- "Epic's launcher as a volunteer packages it for Arch": "有志が Arch 向けにパッケージ化した Epic のランチャー",
  "Epic's own launcher": "Epic 公式のランチャー",
  "Epic's own launcher, a Windows program": "Epic 公式のランチャー（Windows 用プログラム）",
  "Heroic Games Launcher": "Heroic Games Launcher",
@@ -1881,5 +1879,8 @@
  "Chosen": "選択中",
  "Sort and narrow": "並べ替えと絞り込み",
  "What {} puts forward": "{} のおすすめ",
- "Theme": "テーマ"
+ "Theme": "テーマ",
+ "Epic's Linux launcher as a volunteer packages it for Arch": "有志が Arch 向けにパッケージした Epic の Linux 版ランチャー",
+ "Epic's Linux launcher as volunteers package it for Flathub": "有志が Flathub 向けにパッケージした Epic の Linux 版ランチャー",
+ "Epic's own launcher for Linux, which Epic calls a preview": "Epic 自身の Linux 版ランチャー(Epic はプレビュー版としています)"
 }

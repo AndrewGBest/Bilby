@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- On Linux, searching "epic games" or "epic" finds Epic's own Linux launcher first,
+  fetched from Epic's website, with its Flatpak and AUR packages as other sources of
+  it. Searching a service by name puts its own app first on a computer or a phone,
+  as it already did on a TV.
+
 ## 0.2.1 (2026-11-29)
 
 - The TV layout can do everything the desktop and phone layouts can. An app's page

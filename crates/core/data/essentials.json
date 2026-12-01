@@ -60,7 +60,7 @@
     {"name": "LinkedIn", "summary": "Work contacts and jobs.", "kind": "chat", "ids": ["play:com.linkedin.android", "web:linkedin.com"], "for": ["desktop", "mobile"]},
     {"name": "Pinterest", "summary": "Ideas collected as pictures.", "kind": "chat", "ids": ["play:com.pinterest", "web:pinterest.com"], "for": ["desktop", "mobile"]},
     {"name": "Steam", "summary": "The games store and library.", "kind": "games", "ids": ["flathub:com.valvesoftware.Steam", "winget:Valve.Steam", "brew:steam"], "top": ["desktop", "tv"]},
-    {"name": "Epic Games", "summary": "Epic's games store and library.", "kind": "games", "ids": ["winget:EpicGames.EpicGamesLauncher", "brew:epic-games"], "for": ["desktop", "mobile"]},
+    {"name": "Epic Games", "summary": "Epic's games store and library.", "kind": "games", "ids": ["winget:EpicGames.EpicGamesLauncher", "recipe:epic-games-launcher", "brew:epic-games"], "for": ["desktop", "mobile"]},
     {"name": "Heroic Games Launcher", "summary": "Play your Epic, GOG and Amazon games.", "kind": "games", "ids": ["flathub:com.heroicgameslauncher.hgl", "winget:HeroicGamesLauncher.HeroicGamesLauncher", "brew:heroic"]},
     {"name": "GOG Galaxy", "summary": "GOG's games store and library.", "kind": "games", "ids": ["winget:GOG.Galaxy", "brew:gog-galaxy"], "for": ["desktop", "mobile"]},
     {"name": "EA app", "summary": "Electronic Arts' games.", "kind": "games", "ids": ["winget:ElectronicArts.EADesktop"], "for": ["desktop", "mobile"]},
