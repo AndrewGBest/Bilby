@@ -1896,5 +1896,15 @@
  "Theme": "Tema",
  "Epic's Linux launcher as a volunteer packages it for Arch": "O lançador de Epic para Linux, empacotado para Arch por um voluntário",
  "Epic's Linux launcher as volunteers package it for Flathub": "O lançador de Epic para Linux, empacotado para o Flathub por voluntários",
- "Epic's own launcher for Linux, which Epic calls a preview": "O próprio lançador da Epic para Linux, que a Epic chama de pré-visualização"
+ "Epic's own launcher for Linux, which Epic calls a preview": "O próprio lançador da Epic para Linux, que a Epic chama de pré-visualização",
+ "Battle.net app": "App do Battle.net",
+ "battlenet-proton": "battlenet-proton",
+ "Lutris": "Lutris",
+ "Bottles": "Bottles",
+ "Blizzard's own launcher": "O lançador da própria Blizzard",
+ "Blizzard's own launcher, a Windows program, which Bilby sets up to run through Proton": "O lançador da própria Blizzard, um programa do Windows que o Bilby prepara para correr através do Proton",
+ "Installs and runs Blizzard's launcher through Wine, with its community's settings": "Instala e executa o lançador da Blizzard através do Wine, com as definições da sua comunidade",
+ "Runs Blizzard's launcher through GE-Proton, with updates and a rollback": "Executa o lançador da Blizzard através do GE-Proton, com atualizações e reversão",
+ "Battle.net website": "Site do Battle.net",
+ "Your account, the shop and news, in your browser": "A sua conta, a loja e as notícias, no navegador"
 }

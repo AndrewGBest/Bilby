@@ -583,11 +583,23 @@ pub fn from_lutris(answer: &str, which: usize) -> std::result::Result<(RunRecipe
                 serde_json::Value::String(text) => text.clone(),
                 other => text(other.get("url")),
             };
-            let name = address.split(['?', '#']).next().unwrap_or("").rsplit('/').next().unwrap_or("").to_string();
-            if address.starts_with("https://") && name.to_lowercase().ends_with(".exe") && installer_key.is_empty() {
+            let path = address.split(['?', '#']).next().unwrap_or("");
+            let name = path.rsplit('/').next().unwrap_or("").to_string();
+            // The installer is the file the script runs: by its name where its address
+            // ends in one, else by where it is fetched from ("…/getInstaller?os=win").
+            let run = script.get("installer").and_then(|i| i.as_array()).is_some_and(|steps| {
+                steps.iter().any(|step| text(step.get("task").and_then(|t| t.get("executable"))) == *key)
+            });
+            let exe = name.to_lowercase().ends_with(".exe");
+            if address.starts_with("https://") && (exe || run) && installer_key.is_empty() {
                 installer_key = key.clone();
-                recipe.addresses.push(address[..address.len() - name.len()].to_string());
-                recipe.installers.push(name);
+                match exe {
+                    true => {
+                        recipe.addresses.push(address[..path.len() - name.len()].to_string());
+                        recipe.installers.push(name);
+                    }
+                    false => recipe.addresses.push(path[..path.len() - name.len()].to_string()),
+                }
             } else {
                 left_out.push(format!("a file it fetches: {key} from {address}"));
             }
@@ -600,6 +612,12 @@ pub fn from_lutris(answer: &str, which: usize) -> std::result::Result<(RunRecipe
     for step in script.get("installer").and_then(|i| i.as_array()).into_iter().flatten() {
         if let Some(file) = step.get("write_file") {
             recipe.files.push(Written { path: within(&text(file.get("file"))), content: text(file.get("content")) });
+            continue;
+        }
+        // A settings file written as JSON: the same, written out.
+        if let Some(file) = step.get("write_json") {
+            let content = file.get("data").and_then(|data| serde_json::to_string_pretty(data).ok()).unwrap_or_default();
+            recipe.files.push(Written { path: within(&text(file.get("file"))), content: content + "\n" });
             continue;
         }
         let task = step.get("task");
@@ -849,6 +867,20 @@ mod tests {
                 && left_out.iter().any(|line| line.contains("LD_PRELOAD"))
         );
         assert!(from_lutris(lutris, 4).is_err() && from_lutris("[]", 0).is_err());
+        // An installer whose address names no file is known by where it comes from,
+        // and a settings file written as JSON is taken over.
+        let battle = r#"{"results":[{"game_slug":"battlenet","name":"Battle.net","script":{
+          "files":[{"setup":"https://www.battle.net/download/getInstallerForGame?os=win&version=LIVE"}],
+          "game":{"exe":"$GAMEDIR/drive_c/Program Files (x86)/Battle.net/Battle.net Launcher.exe"},
+          "installer":[{"write_json":{"data":{"Client":{"Sound":{"Enabled":"false"}}},"file":"$GAMEDIR/drive_c/users/$USER/AppData/Roaming/Battle.net/Battle.net.config"}},
+                       {"task":{"executable":"setup","name":"wineexec"}}]}}]}"#;
+        let (recipe, _) = from_lutris(battle, 0).unwrap();
+        assert_eq!(recipe.problem(), None);
+        assert_eq!(
+            (recipe.addresses.as_slice(), recipe.installers.len()),
+            (&["https://www.battle.net/download/".to_string()][..], 0)
+        );
+        assert!(recipe.files[0].content.contains("\"Enabled\": \"false\""), "{}", recipe.files[0].content);
     }
 
     #[test]

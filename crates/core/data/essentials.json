@@ -65,7 +65,7 @@
     {"name": "GOG Galaxy", "summary": "GOG's games store and library.", "kind": "games", "ids": ["winget:GOG.Galaxy", "brew:gog-galaxy"], "for": ["desktop", "mobile"]},
     {"name": "EA app", "summary": "Electronic Arts' games.", "kind": "games", "ids": ["winget:ElectronicArts.EADesktop"], "for": ["desktop", "mobile"]},
     {"name": "Ubisoft Connect", "summary": "Ubisoft's games.", "kind": "games", "ids": ["winget:Ubisoft.Connect"], "for": ["desktop", "mobile"]},
-    {"name": "Battle.net", "summary": "Blizzard's games.", "kind": "games", "ids": ["brew:battle-net"], "for": ["desktop", "mobile"]},
+    {"name": "Battle.net", "summary": "Blizzard's games.", "kind": "games", "ids": ["winget:Blizzard.BattleNet", "brew:battle-net"], "for": ["desktop", "mobile"]},
     {"name": "Minecraft", "summary": "The block-building game's launcher.", "kind": "games", "ids": ["play:com.mojang.minecraftpe", "flathub:com.mojang.Minecraft", "winget:Mojang.MinecraftLauncher", "brew:minecraft"], "for": ["desktop", "mobile"]},
     {"name": "Prism Launcher", "summary": "A launcher for Minecraft and its mods.", "kind": "games", "ids": ["flathub:org.prismlauncher.PrismLauncher", "winget:PrismLauncher.PrismLauncher", "brew:prismlauncher"], "for": ["desktop", "mobile"]},
     {"name": "Lutris", "summary": "Play games from many stores on Linux.", "kind": "games", "ids": ["flathub:net.lutris.Lutris"]},

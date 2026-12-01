@@ -1952,5 +1952,15 @@
  "Theme": "السمة",
  "Epic's Linux launcher as a volunteer packages it for Arch": "مشغّل Epic لنظام Linux كما يحزمه متطوع لـ Arch",
  "Epic's Linux launcher as volunteers package it for Flathub": "مشغّل Epic لنظام Linux كما يحزمه متطوعون لـ Flathub",
- "Epic's own launcher for Linux, which Epic calls a preview": "مشغّل Epic الرسمي لنظام Linux، وتسميه Epic إصدارًا تجريبيًا"
+ "Epic's own launcher for Linux, which Epic calls a preview": "مشغّل Epic الرسمي لنظام Linux، وتسميه Epic إصدارًا تجريبيًا",
+ "Battle.net app": "تطبيق Battle.net",
+ "battlenet-proton": "battlenet-proton",
+ "Lutris": "Lutris",
+ "Bottles": "Bottles",
+ "Blizzard's own launcher": "مشغّل Blizzard الرسمي",
+ "Blizzard's own launcher, a Windows program, which Bilby sets up to run through Proton": "مشغّل Blizzard الرسمي، وهو برنامج لـ Windows يُعدّه Bilby ليعمل عبر Proton",
+ "Installs and runs Blizzard's launcher through Wine, with its community's settings": "يثبّت مشغّل Blizzard ويشغّله عبر Wine بإعدادات مجتمعه",
+ "Runs Blizzard's launcher through GE-Proton, with updates and a rollback": "يشغّل مشغّل Blizzard عبر GE-Proton، مع التحديثات والتراجع",
+ "Battle.net website": "موقع Battle.net",
+ "Your account, the shop and news, in your browser": "حسابك والمتجر والأخبار في متصفحك"
 }

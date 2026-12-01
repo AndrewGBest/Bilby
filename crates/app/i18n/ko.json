@@ -1882,5 +1882,15 @@
  "Theme": "테마",
  "Epic's Linux launcher as a volunteer packages it for Arch": "자원봉사자가 Arch용으로 패키징한 Epic의 Linux 런처",
  "Epic's Linux launcher as volunteers package it for Flathub": "자원봉사자들이 Flathub용으로 패키징한 Epic의 Linux 런처",
- "Epic's own launcher for Linux, which Epic calls a preview": "Epic이 직접 만든 Linux용 런처로, Epic은 미리보기 버전이라고 합니다"
+ "Epic's own launcher for Linux, which Epic calls a preview": "Epic이 직접 만든 Linux용 런처로, Epic은 미리보기 버전이라고 합니다",
+ "Battle.net app": "Battle.net 앱",
+ "battlenet-proton": "battlenet-proton",
+ "Lutris": "Lutris",
+ "Bottles": "Bottles",
+ "Blizzard's own launcher": "Blizzard의 공식 런처",
+ "Blizzard's own launcher, a Windows program, which Bilby sets up to run through Proton": "Blizzard의 공식 런처로, Bilby가 Proton으로 실행되도록 설정하는 Windows 프로그램입니다",
+ "Installs and runs Blizzard's launcher through Wine, with its community's settings": "커뮤니티의 설정으로 Wine을 통해 Blizzard 런처를 설치하고 실행합니다",
+ "Runs Blizzard's launcher through GE-Proton, with updates and a rollback": "GE-Proton으로 Blizzard 런처를 실행하며, 업데이트와 되돌리기를 지원합니다",
+ "Battle.net website": "Battle.net 웹사이트",
+ "Your account, the shop and news, in your browser": "브라우저에서 계정, 상점, 소식"
 }

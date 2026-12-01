@@ -42,6 +42,12 @@ pub struct Member {
     /// elsewhere too.
     #[serde(default, rename = "tv")]
     pub made_for_tv: bool,
+    /// A Windows program that is the way to use the service on Linux too, run
+    /// through Proton: a launcher for Windows games, which the service's website or
+    /// others' apps do not stand in for (Battle.net). Any other Windows program of
+    /// the service's goes after everything else on Linux.
+    #[serde(default)]
+    pub proton: bool,
 }
 
 #[derive(Deserialize)]
@@ -105,29 +111,40 @@ impl Family {
             .collect();
         // On a TV the order is by what suits one: the service's own TV app, then its
         // website, then its other apps, and last the apps others made.
-        if platform.form_factor == FormFactor::Tv {
-            here.sort_by_key(|m| m.rank_on_tv());
-        } else {
-            // On a computer or a phone, the service's own app comes before its website:
-            // Plex's desktop app, not plex.tv in a browser window.
-            here.sort_by_key(|m| m.rank_off_tv());
-        }
-        // Whatever its rank, what is made for this system comes before a program
-        // for another system that is only run here through a translation: Epic's
-        // own launcher is a Windows program, and on Linux the launchers made for
-        // Linux are offered first, with Epic's among the other ways.
-        here.sort_by_key(|m| m.foreign_on(platform));
+        // On a TV, what suits one; on a computer or a phone, the service's own app
+        // before its website (Plex's desktop app, not plex.tv in a browser window).
+        // Among those that stand equal, what is made for this system comes before a
+        // program for another one that is only run here through a translation:
+        // Epic's own Linux launcher before its Windows one. But the service's own
+        // Windows program still comes before its website and others' apps: on Linux,
+        // Battle.net is Blizzard's launcher run through Proton.
+        here.sort_by_key(|m| Self::standing_among(m, platform, self.place_of(m)));
         here
     }
 
     /// Where a member stands among the ways of using the service on this device, as
     /// [`here`](Self::here) orders them; members that stand equal are equally good.
-    pub fn standing(member: &Member, platform: &Platform) -> (bool, u8) {
+    pub fn standing(&self, member: &Member, platform: &Platform) -> (u8, bool, usize) {
+        Self::standing_among(member, platform, self.place_of(member))
+    }
+
+    fn standing_among(member: &Member, platform: &Platform, place: usize) -> (u8, bool, usize) {
         let rank = match platform.form_factor {
             FormFactor::Tv => member.rank_on_tv(),
             _ => member.rank_off_tv(),
         };
-        (member.foreign_on(platform), rank)
+        let foreign = member.foreign_on(platform);
+        // A Windows program on Linux goes after everything else (Spotify's, where
+        // Spotify is made for Linux too; ChatGPT's, where its website does the
+        // job), unless it is the way to use the service here (`proton`).
+        let rank = if foreign && !member.proton { u8::MAX } else { rank };
+        // Among the service's own, the order of the list, which puts the maker's own
+        // download before others' packages of it; among others' apps, the search's.
+        (rank, foreign, if member.official { place } else { 0 })
+    }
+
+    fn place_of(&self, member: &Member) -> usize {
+        self.members.iter().position(|m| std::ptr::eq(m, member)).unwrap_or(usize::MAX)
     }
 
     /// The way of using the service this device should be offered first.
@@ -269,6 +286,28 @@ mod tests {
             .map(|m| m.label.as_str())
             .collect();
         assert_eq!(others, ["Plex HTPC", "Plex for desktop", "Plexamp"], "its TV app first, on a TV");
+    }
+
+    #[test]
+    fn a_launcher_that_is_only_made_for_windows_is_still_the_way_to_use_its_service_on_linux() {
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        let sources = [SourceKind::Winget, SourceKind::Web, SourceKind::Flathub, SourceKind::Aur];
+        let ids = |name: &str| -> Vec<String> {
+            let family = family_named(families(), name).unwrap();
+            family.here(&sources, &linux).iter().map(|m| m.id.clone()).collect()
+        };
+        // Battle.net is Blizzard's launcher, run through Proton: not its website, and
+        // not another launcher that installs it.
+        let battle = ids("battle.net");
+        assert_eq!(battle[0], "winget:Blizzard.BattleNet", "{battle:?}");
+        assert_eq!(battle[1], "web:battle.net");
+        // A Windows program that is not the way to use its service still goes last.
+        let spotify = ids("spotify");
+        assert_eq!(spotify.last().map(String::as_str), Some("winget:Spotify.Spotify"), "{spotify:?}");
+        assert_eq!(ids("github").first().map(String::as_str), Some("web:github.com"));
+        // And the home page's Battle.net is that launcher on Linux, as on Windows.
+        let listed = crate::essentials::all().iter().find(|app| app.name == "Battle.net").unwrap();
+        assert_eq!(listed.here(&sources, &linux).unwrap().id.to_string(), "winget:Blizzard.BattleNet");
     }
 
     #[test]

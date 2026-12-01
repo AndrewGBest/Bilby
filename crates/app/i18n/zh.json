@@ -1882,5 +1882,15 @@
  "Theme": "主题",
  "Epic's Linux launcher as a volunteer packages it for Arch": "Epic 的 Linux 启动器,由志愿者为 Arch 打包",
  "Epic's Linux launcher as volunteers package it for Flathub": "Epic 的 Linux 启动器,由志愿者为 Flathub 打包",
- "Epic's own launcher for Linux, which Epic calls a preview": "Epic 官方的 Linux 启动器,Epic 称之为预览版"
+ "Epic's own launcher for Linux, which Epic calls a preview": "Epic 官方的 Linux 启动器,Epic 称之为预览版",
+ "Battle.net app": "Battle.net 应用",
+ "battlenet-proton": "battlenet-proton",
+ "Lutris": "Lutris",
+ "Bottles": "Bottles",
+ "Blizzard's own launcher": "Blizzard 官方启动器",
+ "Blizzard's own launcher, a Windows program, which Bilby sets up to run through Proton": "Blizzard 官方启动器,一个 Windows 程序,Bilby 会将其设置为通过 Proton 运行",
+ "Installs and runs Blizzard's launcher through Wine, with its community's settings": "通过 Wine 安装并运行 Blizzard 启动器,使用其社区的设置",
+ "Runs Blizzard's launcher through GE-Proton, with updates and a rollback": "通过 GE-Proton 运行 Blizzard 启动器,支持更新和回滚",
+ "Battle.net website": "Battle.net 网站",
+ "Your account, the shop and news, in your browser": "在浏览器中查看你的账户、商店和新闻"
 }

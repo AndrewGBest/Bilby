@@ -6,6 +6,17 @@ any release may change how something works.
 
 ## Unreleased
 
+- Battle.net is found: searching "battle.net", "battlenet" or "blizzard" puts
+  Blizzard's launcher first, on Linux too, and its page lists the other ways to use
+  it (its website, Lutris, Bottles, battlenet-proton). On Linux it is set up the way
+  Bottles and Lutris set it up: Microsoft's WebView2 and the other pieces it needs
+  are put in first, and it starts with the settings that keep its window from
+  coming up blank. winget listings named after their installer ("Battle.net Setup")
+  go by the app's name.
+
+- A Steam search no longer fails when Steam's answer writes a critics' score as a
+  number.
+
 - On Linux, searching "epic games" or "epic" finds Epic's own Linux launcher first,
   fetched from Epic's website, with its Flatpak and AUR packages as other sources of
   it. Searching a service by name puts its own app first on a computer or a phone,

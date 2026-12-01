@@ -346,12 +346,23 @@ struct Hit {
     #[serde(default)]
     platforms: Platforms,
     tiny_image: Option<String>,
-    /// A critics' score out of 100, as text; empty when there is none.
-    #[serde(default)]
+    /// A critics' score out of 100, as text; empty when there is none. (Steam also
+    /// writes it as a bare number for some entries, and one entry must not cost the
+    /// whole search.)
+    #[serde(default, deserialize_with = "text_or_number")]
     metascore: Option<String>,
     /// "full" or "partial", when the game says it works with a controller.
     #[serde(default)]
     controller_support: Option<String>,
+}
+
+/// A value Steam writes sometimes as text and sometimes as a number, as text.
+fn text_or_number<'de, D: serde::Deserializer<'de>>(to: D) -> std::result::Result<Option<String>, D::Error> {
+    Ok(match Value::deserialize(to)? {
+        Value::String(text) => Some(text),
+        Value::Number(number) => Some(number.to_string()),
+        _ => None,
+    })
 }
 
 #[derive(Deserialize, Default, Clone, Copy)]
@@ -1109,6 +1120,18 @@ pub fn run_link(id: &str) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_search_answer_with_a_number_where_text_was_expected_is_still_read() {
+        let found: Found = serde_json::from_str(
+            r#"{"total":2,"items":[
+              {"type":"app","name":"A","id":1,"metascore":"86","platforms":{"windows":true}},
+              {"type":"sub","name":"B","id":2,"metascore":0,"platforms":{"windows":true}}]}"#,
+        )
+        .unwrap();
+        let scores: Vec<Option<String>> = found.items.into_iter().map(|hit| hit.metascore).collect();
+        assert_eq!(scores, [Some("86".to_string()), Some("0".to_string())]);
+    }
 
     #[test]
     fn what_players_think_is_read_from_steams_search_page() {

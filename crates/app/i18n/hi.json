@@ -1896,5 +1896,15 @@
  "Theme": "थीम",
  "Epic's Linux launcher as a volunteer packages it for Arch": "Epic का Linux लॉन्चर, जिसे एक स्वयंसेवक ने Arch के लिए पैक किया है",
  "Epic's Linux launcher as volunteers package it for Flathub": "Epic का Linux लॉन्चर, जिसे स्वयंसेवकों ने Flathub के लिए पैक किया है",
- "Epic's own launcher for Linux, which Epic calls a preview": "Linux के लिए Epic का अपना लॉन्चर, जिसे Epic पूर्वावलोकन कहता है"
+ "Epic's own launcher for Linux, which Epic calls a preview": "Linux के लिए Epic का अपना लॉन्चर, जिसे Epic पूर्वावलोकन कहता है",
+ "Battle.net app": "Battle.net ऐप",
+ "battlenet-proton": "battlenet-proton",
+ "Lutris": "Lutris",
+ "Bottles": "Bottles",
+ "Blizzard's own launcher": "Blizzard का अपना लॉन्चर",
+ "Blizzard's own launcher, a Windows program, which Bilby sets up to run through Proton": "Blizzard का अपना लॉन्चर, एक Windows प्रोग्राम, जिसे Bilby Proton के ज़रिए चलने के लिए सेट करता है",
+ "Installs and runs Blizzard's launcher through Wine, with its community's settings": "अपने समुदाय की सेटिंग्स के साथ Wine के ज़रिए Blizzard का लॉन्चर इंस्टॉल करके चलाता है",
+ "Runs Blizzard's launcher through GE-Proton, with updates and a rollback": "GE-Proton के ज़रिए Blizzard का लॉन्चर चलाता है, अपडेट और रोलबैक के साथ",
+ "Battle.net website": "Battle.net वेबसाइट",
+ "Your account, the shop and news, in your browser": "आपका खाता, दुकान और समाचार, आपके ब्राउज़र में"
 }

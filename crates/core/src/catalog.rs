@@ -1057,8 +1057,8 @@ impl Catalog {
             let place = |app: &AppSummary| {
                 here.iter()
                     .find(|m| m.id.eq_ignore_ascii_case(&app.id.to_string()))
-                    .map(|m| crate::related::Family::standing(m, &self.platform))
-                    .unwrap_or((true, u8::MAX))
+                    .map(|m| family.standing(m, &self.platform))
+                    .unwrap_or((u8::MAX, true, usize::MAX))
             };
             // On a computer or a phone, the service's own app for it, then its
             // website, then others' apps (see `related::Member`): searching "epic

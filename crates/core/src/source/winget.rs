@@ -229,8 +229,26 @@ fn parse_show(text: &str, key: &str) -> Option<Shown> {
     found.then_some(shown)
 }
 
+/// What a package is called, not what its file is: some makers name the package
+/// after the installer it fetches ("Battle.net Setup"), which is not what anyone
+/// searches for or calls the app. Where the package's own id has the word too
+/// (`JRSoftware.InnoSetup`), it is the app's name and stays.
+fn app_name<'a>(id: &str, name: &'a str) -> &'a str {
+    let trimmed = name.trim();
+    let package = id.rsplit('.').next().unwrap_or(id).to_lowercase();
+    if package.contains("setup") || package.contains("installer") {
+        return trimmed;
+    }
+    for tail in [" Setup", " Installer", " setup", " installer"] {
+        if let Some(rest) = trimmed.strip_suffix(tail).map(str::trim_end).filter(|rest| rest.chars().count() >= 2) {
+            return rest;
+        }
+    }
+    trimmed
+}
+
 fn summary_of(id: &str, name: &str, version: &str) -> AppSummary {
-    let mut app = AppSummary::new(AppId::new(SourceKind::Winget, id), name);
+    let mut app = AppSummary::new(AppId::new(SourceKind::Winget, id), app_name(id, name));
     // Publisher.Package: the first part is the nearest thing to an author a search gives.
     app.author = id.split('.').next().unwrap_or("").to_string();
     app.version = (!version.is_empty() && version != "Unknown").then(|| version.to_string());
@@ -412,6 +430,15 @@ mod tests {
     const SEARCH: &str = "   -\r   \\\r                                                             \rName                                  Id                           Version   Match          Source\n--------------------------------------------------------------------------------------------------\nVLC media player                      VideoLAN.VLC                 3.0.21    Moniker: vlc   winget\nVLC media player nightly              VideoLAN.VLC.Nightly         4.0.0     Tag: vlc       winget\nA very long name that gets cut sho…   SomePublisher.AVeryLongIde…  1.0                      winget\nPart of the footer, not a row\n";
 
     const SHOW: &str = "Found VLC media player [VideoLAN.VLC]\nVersion: 3.0.21\nPublisher: VideoLAN\nPublisher Url: https://www.videolan.org/\nDescription: VLC is a free and open source cross-platform multimedia player.\nHomepage: https://www.videolan.org/vlc/\nLicense: GPL-2.0\nInstaller:\n  Installer Type: nullsoft\n  Installer Url: https://example.invalid/vlc.exe\n";
+
+    #[test]
+    fn a_package_named_after_its_installer_goes_by_the_apps_name() {
+        assert_eq!(app_name("Blizzard.BattleNet", "Battle.net Setup"), "Battle.net");
+        assert_eq!(app_name("Some.Foo", "Foo Installer"), "Foo");
+        assert_eq!(app_name("JRSoftware.InnoSetup", "Inno Setup"), "Inno Setup", "an installer-maker keeps its name");
+        assert_eq!(app_name("Some.Setup", "Setup"), "Setup");
+        assert_eq!(app_name("Valve.Steam", "  Steam "), "Steam");
+    }
 
     #[test]
     fn read_from_the_catalog_it_is_for_linux_that_runs_windows_programs_and_ranks_by_name() {

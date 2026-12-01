@@ -1910,5 +1910,15 @@
  "Theme": "Тема",
  "Epic's Linux launcher as a volunteer packages it for Arch": "Лаунчер Epic для Linux в сборке добровольца для Arch",
  "Epic's Linux launcher as volunteers package it for Flathub": "Лаунчер Epic для Linux в сборке добровольцев для Flathub",
- "Epic's own launcher for Linux, which Epic calls a preview": "Собственный лаунчер Epic для Linux, который Epic называет предварительной версией"
+ "Epic's own launcher for Linux, which Epic calls a preview": "Собственный лаунчер Epic для Linux, который Epic называет предварительной версией",
+ "Battle.net app": "Приложение Battle.net",
+ "battlenet-proton": "battlenet-proton",
+ "Lutris": "Lutris",
+ "Bottles": "Bottles",
+ "Blizzard's own launcher": "Собственный лаунчер Blizzard",
+ "Blizzard's own launcher, a Windows program, which Bilby sets up to run through Proton": "Собственный лаунчер Blizzard — программа для Windows, которую Bilby настраивает для запуска через Proton",
+ "Installs and runs Blizzard's launcher through Wine, with its community's settings": "Устанавливает и запускает лаунчер Blizzard через Wine с настройками своего сообщества",
+ "Runs Blizzard's launcher through GE-Proton, with updates and a rollback": "Запускает лаунчер Blizzard через GE-Proton, с обновлениями и откатом",
+ "Battle.net website": "Сайт Battle.net",
+ "Your account, the shop and news, in your browser": "Ваша учётная запись, магазин и новости — в браузере"
 }

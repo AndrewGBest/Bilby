@@ -3,6 +3,43 @@
   "recipes": [
     {
       "addresses": [
+        "https://downloader.battle.net/download/"
+      ],
+      "arguments": [
+        "--in-process-gpu"
+      ],
+      "files": [
+        {
+          "content": "{\n  \"Client\": {\n    \"GameLaunchWindowBehavior\": \"2\",\n    \"DefaultStartupScreen\": \"1\",\n    \"SingleInstance\": \"true\",\n    \"HardwareAcceleration\": \"true\",\n    \"GameSearch\": {\n      \"BackgroundSearch\": \"true\"\n    },\n    \"Install\": {\n      \"CreateDesktopShortcut\": \"false\"\n    },\n    \"Sound\": {\n      \"Enabled\": \"false\"\n    }\n  }\n}\n",
+          "path": "drive_c/users/{user}/AppData/Roaming/Battle.net/Battle.net.config"
+        }
+      ],
+      "format": 1,
+      "id": "battle-net",
+      "installer_arguments": [
+        "--lang=enUS",
+        "--installpath=C:\\Program Files (x86)\\Battle.net"
+      ],
+      "installers": [
+        "Battle.net-Setup*.exe",
+        "Blizzard.BattleNet-*-setup.exe"
+      ],
+      "name": "Battle.net",
+      "notes": "Its sign-in window needs Microsoft's WebView2, put in first. Wine's location service is switched off and Chromium draws in the launcher's own process (--in-process-gpu), as Bottles does: without them the window can come up blank. The first start is slow; be patient. On a computer without a working graphics card, start it with --disable-gpu.",
+      "overrides": {
+        "locationapi": "disabled"
+      },
+      "program": "drive_c/Program Files (x86)/Battle.net/Battle.net Launcher.exe",
+      "winetricks": [
+        "msls31",
+        "riched20",
+        "arial",
+        "vcrun2022",
+        "webview2"
+      ]
+    },
+    {
+      "addresses": [
         "https://ubistatic3-a.akamaihd.net/orbit/launcher_installer/"
       ],
       "files": [

@@ -1882,5 +1882,15 @@
  "Theme": "テーマ",
  "Epic's Linux launcher as a volunteer packages it for Arch": "有志が Arch 向けにパッケージした Epic の Linux 版ランチャー",
  "Epic's Linux launcher as volunteers package it for Flathub": "有志が Flathub 向けにパッケージした Epic の Linux 版ランチャー",
- "Epic's own launcher for Linux, which Epic calls a preview": "Epic 自身の Linux 版ランチャー(Epic はプレビュー版としています)"
+ "Epic's own launcher for Linux, which Epic calls a preview": "Epic 自身の Linux 版ランチャー(Epic はプレビュー版としています)",
+ "Battle.net app": "Battle.net アプリ",
+ "battlenet-proton": "battlenet-proton",
+ "Lutris": "Lutris",
+ "Bottles": "Bottles",
+ "Blizzard's own launcher": "Blizzard 公式のランチャー",
+ "Blizzard's own launcher, a Windows program, which Bilby sets up to run through Proton": "Blizzard 公式のランチャー。Windows 用プログラムで、Bilby が Proton で動くように設定します",
+ "Installs and runs Blizzard's launcher through Wine, with its community's settings": "コミュニティの設定で、Blizzard のランチャーを Wine を通してインストールして実行します",
+ "Runs Blizzard's launcher through GE-Proton, with updates and a rollback": "GE-Proton で Blizzard のランチャーを実行します。更新とロールバックに対応",
+ "Battle.net website": "Battle.net のウェブサイト",
+ "Your account, the shop and news, in your browser": "アカウント、ショップ、ニュースをブラウザーで"
 }
