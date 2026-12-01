@@ -1982,5 +1982,9 @@
  "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché il suo anti-cheat non supporta Proton.",
  "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché i suoi autori hanno impostato l’anti-cheat per rifiutare Proton.",
  "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché il suo anti-cheat ({}) non supporta Proton.",
- "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché i suoi autori hanno impostato l’anti-cheat ({}) per rifiutare Proton."
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "AreWeAntiCheatYet riporta che non funziona su Linux perché i suoi autori hanno impostato l’anti-cheat ({}) per rifiutare Proton.",
+ "Steam says it also needs: {}.": "Steam indica che serve anche: {}.",
+ "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "Valve riporta che non funziona su SteamOS né su Linux perché il suo anti-cheat non è supportato.",
+ "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "Valve lo ha provato su SteamOS, il suo Linux, e ha verificato che non funziona.",
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve lo ha provato su SteamOS, il suo Linux, e ha verificato che funziona."
 }

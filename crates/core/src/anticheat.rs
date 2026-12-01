@@ -3,10 +3,13 @@
 //! Many online games watch for cheating with a program that runs beside them. Some
 //! of those programs do not work through Proton, and some games' makers have chosen
 //! to turn Linux away (Riot's Vanguard, for League of Legends and VALORANT): the game
-//! installs, then will not start or is thrown out of its matches. No store says so
-//! on its page, and players' reports of a game that runs well alone can hide it.
-//! AreWeAntiCheatYet keeps a list by hand of what each such game does under Proton;
-//! on Linux, Bilby marks the ones it lists as broken or denied.
+//! installs, then will not start or is thrown out of its matches. Steam names a
+//! kernel-level anti-cheat on a game's page, which says nothing of Linux, and players'
+//! reports of a game that runs well alone can hide it. Valve tests Steam games on
+//! SteamOS and says when anti-cheat is why one fails (`steam::VALVE`), and its word
+//! comes first (`advice::runs_line`). AreWeAntiCheatYet keeps a list by hand of what
+//! each such game does under Proton, at Steam and elsewhere: on Linux, Bilby marks
+//! the ones it lists as broken or denied, on tiles and where Valve has not tested.
 //!
 //! The list comes with Bilby (`data/anticheat.json`, cut down to those two kinds; see
 //! `data/SOURCES.md`) and is fetched again once a day (`load`), because games change

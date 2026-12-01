@@ -179,6 +179,39 @@ pub fn runs_here(warning: &str) -> Option<(Runs, Vec<String>, String)> {
     Some((runs, line, rest.split_whitespace().collect::<Vec<_>>().join(" ")))
 }
 
+/// The answer to "will it run here?" for a game, from everyone who has a word on it,
+/// in the order their word counts:
+///
+/// 1. Valve, which tested the game on SteamOS (`steam::VALVE`). Where Valve has tested
+///    it, its verdict decides, even against the list of games blocked by anti-cheat: a
+///    test beats a list kept by hand, which is behind as often as Valve is.
+/// 2. Otherwise a game whose anti-cheat keeps it from Linux (`anticheat`), by the
+///    word of AreWeAntiCheatYet.
+/// 3. Then what players report at ProtonDB (`runs_here`), which adds to either of the
+///    above and decides alone where neither has a word.
+///
+/// How well, the sentences that say so, and what is left of the source's other words.
+pub fn runs_line(warning: &str, blocked: Option<&crate::anticheat::Blocked>) -> Option<(Runs, Vec<String>, String)> {
+    use crate::source::steam::VALVE;
+    let valve = VALVE.iter().enumerate().find(|(_, said)| warning.contains(**said));
+    let rest = match valve {
+        Some((_, said)) => warning.replacen(said, "", 1).split_whitespace().collect::<Vec<_>>().join(" "),
+        None => warning.to_string(),
+    };
+    let players = runs_here(&rest);
+    let (players_runs, players_line, rest) = match players {
+        Some((runs, line, rest)) => (Some(runs), line, rest),
+        None => (None, Vec::new(), rest),
+    };
+    let (runs, mut line) = match (valve, blocked) {
+        (Some((at, said)), _) => (if at == 0 { Runs::Well } else { Runs::Badly }, vec![said.to_string()]),
+        (None, Some(blocked)) => (Runs::Badly, blocked.sentences()),
+        (None, None) => (players_runs?, Vec::new()),
+    };
+    line.extend(players_line);
+    Some((runs, line, rest))
+}
+
 /// A licence's kind in two words, for everyone who does not know licences by
 /// name: "Open source" or "Proprietary". Empty where the name does not say.
 pub fn licence_kind(licence: &str) -> &'static str {
@@ -280,6 +313,37 @@ pub fn differs(chosen: &[Fact], chosen_app: &AppSummary, other: &[Fact], other_a
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn valve_has_the_first_word_on_a_game_then_the_anticheat_list_then_players() {
+        use crate::anticheat::{Block, Blocked};
+        use crate::source::steam::{PROTON, VALVE};
+        let listed = Blocked {
+            game: "Apex Legends".into(),
+            block: Block::Denied,
+            anticheats: vec!["Easy Anti-Cheat".into()],
+            page: None,
+        };
+        let players = format!("{} 1795 players reported on it at ProtonDB.", PROTON[2]);
+        // Valve tested it and found its anti-cheat refuses Linux: Valve says it, once.
+        let (runs, line, _) = runs_line(&format!("{} {players}", VALVE[1]), Some(&listed)).unwrap();
+        assert_eq!((runs, line[0].as_str()), (Runs::Badly, VALVE[1]));
+        assert!(!line.iter().any(|said| said.contains("AreWeAntiCheatYet")), "{line:?}");
+        assert!(line.contains(&PROTON[2].to_string()), "players' word stays: {line:?}");
+        // Valve found it works, though the list says it is blocked: the test wins.
+        let (runs, line, _) = runs_line(&format!("{} {players}", VALVE[0]), Some(&listed)).unwrap();
+        assert_eq!((runs, line[0].as_str()), (Runs::Well, VALVE[0]));
+        // Valve has not tested it: the list decides, players' word after it.
+        let (runs, line, _) = runs_line(&players, Some(&listed)).unwrap();
+        assert_eq!(runs, Runs::Badly);
+        assert!(line[0].starts_with("AreWeAntiCheatYet reports") && line.contains(&PROTON[2].to_string()));
+        // Nobody but players: as before; nobody at all: nothing.
+        assert_eq!(runs_line(&players, None).unwrap().0, Runs::Partly);
+        assert!(runs_line("Steam is not installed on this device.", None).is_none());
+        // What is not about running stays where it was.
+        let (_, _, rest) = runs_line(&format!("{} Steam says it also needs: EA Account.", VALVE[2]), None).unwrap();
+        assert_eq!(rest, "Steam says it also needs: EA Account.");
+    }
     use crate::model::AppId;
     use crate::safety::of_source;
 

@@ -27,6 +27,7 @@ pub struct Steam {
     /// Where Steam answers questions about many apps at once.
     browse: String,
     protondb: String,
+    store: String,
     /// Whose prices to ask for.
     country: String,
     os: Os,
@@ -141,7 +142,10 @@ impl Steam {
         // What players report about Windows games on Linux is kept by ProtonDB.
         let protondb =
             if api == STEAM_API { "https://www.protondb.com/api/v1".to_string() } else { format!("{api}/protondb") };
-        Steam { http, api, browse, protondb, country: "US".to_string(), os: platform.os, libraries, present }
+        // What Valve found when it tested a game on SteamOS is on the store's own address.
+        let store =
+            if api == STEAM_API { "https://store.steampowered.com".to_string() } else { format!("{api}/store") };
+        Steam { http, api, browse, protondb, store, country: "US".to_string(), os: platform.os, libraries, present }
     }
 
     /// Ask for the prices of this country (two letters, as in `CA`); anything that is
@@ -228,6 +232,41 @@ impl Steam {
             _ => return None,
         };
         (reports.total >= 5).then(|| [verdict.to_string(), format!("{}{REPORTED}", reports.total)])
+    }
+
+    /// What Valve found when it tested the game on SteamOS, its own Linux: that it
+    /// works, that its anti-cheat refuses Linux, or that it does not work. Valve's word
+    /// comes before players' (`advice::runs_line`): it is a test, made by those who make
+    /// Proton. Nothing when Valve has not tested it or cannot be reached.
+    /// (`GET /saleaction/ajaxgetdeckappcompatibilityreport`: undocumented, the address
+    /// Steam's own store page and other launchers read; read loosely and never needed.)
+    fn by_valve(&self, id: u64) -> Option<&'static str> {
+        #[derive(serde::Deserialize, Default)]
+        #[serde(default)]
+        struct Answer {
+            results: Report,
+        }
+        #[derive(serde::Deserialize, Default)]
+        #[serde(default)]
+        struct Report {
+            steamos_resolved_category: u8,
+            steamos_resolved_items: Vec<Item>,
+        }
+        #[derive(serde::Deserialize, Default)]
+        #[serde(default)]
+        struct Item {
+            loc_token: String,
+        }
+        let address = format!("{}/saleaction/ajaxgetdeckappcompatibilityreport?nAppID={id}&l=english", self.store);
+        let answer: Answer = serde_json::from_str(&self.http.get(&address).ok()?).ok()?;
+        let report = answer.results;
+        let anticheat = report.steamos_resolved_items.iter().any(|item| item.loc_token.contains("AntiCheat")); // (not shown)
+        match (report.steamos_resolved_category, anticheat) {
+            (2, _) => Some(VALVE[0]),
+            (1, true) => Some(VALVE[1]),
+            (1, false) => Some(VALVE[2]),
+            _ => None,
+        }
     }
 
     /// Does Steam run it on this system? Windows games run on Linux through Proton.
@@ -325,6 +364,15 @@ pub const PROTON: [&str; 6] = [
     "Runs badly on Linux, players say. It is made for Windows, and Steam runs it through Proton.",
     "Does not run on Linux, players say. It is made for Windows, and Steam's Proton does not manage it.",
     "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.",
+];
+
+/// What Valve found when it tested a Windows game on SteamOS, its own Linux: it works;
+/// its anti-cheat is not supported; it does not work. Valve's word leads the answer to
+/// "will it run here?" (see `advice::runs_line`).
+pub const VALVE: [&str; 3] = [
+    "Valve tested it on SteamOS, its own Linux, and found that it works.",
+    "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.",
+    "Valve tested it on SteamOS, its own Linux, and found that it does not work.",
 ];
 
 /// How the count of reports those rest on is worded, after the number.
@@ -434,6 +482,16 @@ struct Details {
     /// The game this is an add-on to, when it is one.
     #[serde(default)]
     fullgame: Option<FullGame>,
+    /// Another account or launcher the game needs: "EA Account (Supports Linking to
+    /// Steam Account)".
+    #[serde(default)]
+    ext_user_account_notice: Option<String>,
+}
+
+/// The account a notice names, without Steam's remarks in brackets, on one short line.
+fn account_named(notice: &str) -> String {
+    let name = notice.split(" (").next().unwrap_or("");
+    name.chars().filter(|c| !c.is_control()).take(60).collect::<String>().trim().to_string()
 }
 
 #[derive(Deserialize)]
@@ -873,10 +931,16 @@ impl Source for Steam {
             notices.push("Steam is not installed on this device.".to_string());
         }
         if self.runs_here(&d.platforms) == Some(false) {
+            notices.extend(self.by_valve(d.steam_appid).map(str::to_string));
             match self.on_linux(d.steam_appid) {
                 Some(reported) => notices.extend(reported),
                 None => notices.push(PROTON[5].to_string()),
             }
+        }
+        // An account at another company, or another launcher, that the game needs as
+        // well as Steam ("EA Account", "Ubisoft Connect launcher"), as Steam says it.
+        if let Some(needs) = d.ext_user_account_notice.as_deref().map(account_named).filter(|n| !n.is_empty()) {
+            notices.push(format!("Steam says it also needs: {needs}."));
         }
         if !notices.is_empty() {
             app.warning = Some(notices.join(" "));

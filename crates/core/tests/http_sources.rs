@@ -916,6 +916,40 @@ fn steam_apps_are_found_and_handed_to_steam() {
         assert!(notice(unsure).contains("works for most games but not all"), "{unsure:?}");
     }
 
+    // Valve's own test on SteamOS comes first, and says why when it fails; a game that
+    // needs another company's account says so, without Steam's remarks in brackets.
+    let tested = |report: &str| {
+        let with_account = windows_only.replacen(
+            "\"steam_appid\"",
+            "\"ext_user_account_notice\": \"EA Account (Supports Linking to Steam Account)\", \"steam_appid\"",
+            1,
+        );
+        let server = Server::start(vec![
+            ("/st/appdetails?appids=620&l=english&cc=US", Reply::json(&with_account)),
+            ("/st/protondb/reports/summaries/620.json", Reply::json(r#"{"tier":"gold","total":2109}"#)),
+            ("/st/store/saleaction/ajaxgetdeckappcompatibilityreport?nAppID=620&l=english", Reply::json(report)),
+        ]);
+        let steam = Steam::with_api(Arc::new(client(&server, None)), &server.url("/st"), &linux, vec![], true);
+        steam.summary("620").unwrap().warning.unwrap()
+    };
+    let blocked = tested(
+        r##"{"success":1,"results":{"steamos_resolved_category":1,"steamos_resolved_items":[{"display_type":1,"loc_token":"#SteamOS_TestResult_UnsupportedAntiCheat_Other"}]}}"##,
+    );
+    assert!(blocked.starts_with(bilby_core::source::steam::VALVE[1]), "{blocked}");
+    assert!(blocked.contains("Runs well on Linux, players say."), "players' word stays beside Valve's: {blocked}");
+    assert!(
+        blocked.contains("Steam says it also needs: EA Account.") && !blocked.contains("Supports Linking"),
+        "{blocked}"
+    );
+    let works = tested(r#"{"results":{"steamos_resolved_category":2,"steamos_resolved_items":[]}}"#);
+    assert!(works.starts_with(bilby_core::source::steam::VALVE[0]), "{works}");
+    // Not tested by Valve, or an answer that is not one: players' word alone, as before.
+    for untested in [r#"{"results":{"steamos_resolved_category":0}}"#, "<html>"] {
+        let said = tested(untested);
+        assert!(!bilby_core::source::steam::VALVE.iter().any(|v| said.contains(v)), "{said}");
+        assert!(said.contains("Runs well on Linux, players say."), "{said}");
+    }
+
     assert!(!with_steam.available_on(&Platform::preset("android-arm64").unwrap()));
     assert!(matches!(with_steam.summary("620x"), Err(Error::NotFound(_))));
     for (path, headers) in server.requests() {

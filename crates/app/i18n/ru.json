@@ -1996,5 +1996,9 @@
  "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat does not support Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что её античит не поддерживает Proton.",
  "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что разработчики настроили её античит так, чтобы он отвергал Proton.",
  "AreWeAntiCheatYet reports that it does not work on Linux because its anti-cheat ({}) does not support Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что её античит ({}) не поддерживает Proton.",
- "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что разработчики настроили её античит ({}) так, чтобы он отвергал Proton."
+ "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat ({}) to refuse Proton.": "По данным AreWeAntiCheatYet, игра не работает в Linux, потому что разработчики настроили её античит ({}) так, чтобы он отвергал Proton.",
+ "Steam says it also needs: {}.": "По данным Steam, также нужно: {}.",
+ "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "По данным Valve, игра не работает в SteamOS и Linux, потому что её античит не поддерживается.",
+ "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "Valve проверила игру в SteamOS, своём Linux, и выяснила, что она не работает.",
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve проверила игру в SteamOS, своём Linux, и выяснила, что она работает."
 }
