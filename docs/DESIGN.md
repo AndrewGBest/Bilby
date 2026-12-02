@@ -15,10 +15,10 @@ One codebase, in Rust, with three interfaces: desktop (pointer and keyboard), ph
 
 ### Entirely on the device
 
-Bilby has no server, no account, no telemetry and no hosted catalog, and the design
-keeps it that way. The app talks only to the sources themselves, and everything it
-remembers lives in one file on the device (`state.json`: settings, library, recent
-searches). That one decision shapes the rest:
+Bilby is serverless and client-only: it has no server, no account, no telemetry and no
+hosted catalog, and the design keeps it that way. The app talks only to the sources
+themselves, and everything it remembers lives in one file on the device (`state.json`:
+settings, library, recent searches). That one decision shapes the rest:
 
 - The Discover catalog is compiled into the program and is updated with it.
 - GitHub's request allowance is treated as a budget: responses are cached, each search
@@ -28,6 +28,17 @@ searches). That one decision shapes the rest:
 - Tests hold it to this. A GitHub token is sent to GitHub's API and to no other host
   (`the_token_goes_to_the_api_and_nowhere_else`), and the state file is readable only
   by its owner.
+
+Features that use a server of Bilby's own may be added later, and they will be extras
+on top of this, never part of it:
+
+- Each is optional and can be switched off in Settings, and switched off it sends
+  nothing.
+- The core (finding, installing and updating apps, the library, the settings) never
+  depends on one: with every such feature off, or the server gone, Bilby works as it
+  does today.
+- Nothing the core needs moves onto a server: the catalog, the library and the
+  settings stay on the device.
 
 ### Built on what works elsewhere
 

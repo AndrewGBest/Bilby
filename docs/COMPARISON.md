@@ -33,7 +33,7 @@ Sources:
 |---|---|---|
 | Release files **and** distribution packages in one store | GitHub, Codeberg, AUR, pacman repositories (incl. CachyOS), apt repositories | None of the stores read combines release files with the AUR and system repositories |
 | TV interface | Yes, remote-only | None mentions one |
-| No server of its own | Yes: talks only to the sources | Komi has relied on its own service for sign-in, discovery and caching since 1.8.0, with live GitHub as fallback |
+| No server of its own | Yes: serverless and client-only, talks only to the sources. Any server feature later will be optional and can be switched off | Komi has relied on its own service for sign-in, discovery and caching since 1.8.0, with live GitHub as fallback |
 | Says why a file is hidden | Yes, per file | Not described elsewhere |
 | Notices an app changing hands | Yes: a new publisher, or an AUR build that starts running an install script or downloading from a new host, is said on the page and asked about before the update | Not described elsewhere |
 | Similar apps from every source's own tags, set side by side | Yes | GNOME Software and Discover suggest within one catalog; none read compares across sources |
