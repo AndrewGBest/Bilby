@@ -129,6 +129,9 @@ pub struct Platform {
     pub form_factor: FormFactor,
     /// Human readable OS name, e.g. "Ubuntu 24.04" or "Windows".
     pub os_name: String,
+    /// On a Mac, which macOS (major, minor): what a Mac's apps may require, and which
+    /// of Homebrew's downloads is for it. None elsewhere, or where it could not be read.
+    pub macos: Option<(u32, u32)>,
 }
 
 pub const PRESETS: &[&str] = &[
@@ -282,6 +285,8 @@ impl Platform {
             os_name: linux.as_ref().map(|l| l.distro.clone()).unwrap_or_else(|| os_name.to_string()),
             linux,
             form_factor: ff,
+            // A made-up Mac runs a current macOS.
+            macos: (os == Os::MacOs).then_some((15, 0)),
         };
         use Arch::*;
         use FormFactor::*;
@@ -338,7 +343,8 @@ impl Platform {
             (None, Os::Android) if detect_form_factor(os) == FormFactor::Tv => "Android TV".to_string(),
             (None, _) => os.label().to_string(),
         };
-        Platform { os, arch, also_runs, linux, form_factor: detect_form_factor(os), os_name }
+        let macos = (os == Os::MacOs).then(macos_here).flatten();
+        Platform { os, arch, also_runs, linux, form_factor: detect_form_factor(os), os_name, macos }
     }
 }
 
@@ -374,8 +380,13 @@ fn detect_arch(os: Os) -> Arch {
 
 fn detect_also_runs(os: Os, arch: Arch) -> Vec<Arch> {
     match (os, arch) {
-        // Windows 11 on Arm emulates x64 and x86; 64-bit Windows runs 32-bit via WoW64.
-        (Os::Windows, Arch::Aarch64) => vec![Arch::X86_64, Arch::X86],
+        // Windows on Arm emulates x86; x64 only from Windows 11 (build 21277). Where
+        // the build cannot be read, it is taken to be a current one.
+        // 64-bit Windows runs 32-bit programs via WoW64.
+        (Os::Windows, Arch::Aarch64) => match windows_build_here().is_some_and(|build| build < 21277) {
+            true => vec![Arch::X86],
+            false => vec![Arch::X86_64, Arch::X86],
+        },
         (Os::Windows, Arch::X86_64) => vec![Arch::X86],
         // Rosetta 2.
         (Os::MacOs, Arch::Aarch64) => vec![Arch::X86_64],
@@ -510,6 +521,36 @@ pub fn animations_off_in(text: &str) -> bool {
     false
 }
 
+/// The macOS this Mac runs, as `sw_vers` says it. [Not run on a Mac: written from
+/// Apple's documentation of `sw_vers`.]
+fn macos_here() -> Option<(u32, u32)> {
+    let out = std::process::Command::new("sw_vers").arg("-productVersion").output().ok()?;
+    macos_version(&String::from_utf8_lossy(&out.stdout))
+}
+
+/// The build of Windows this is, as `ver` says it. [Not run on Windows on Arm.]
+fn windows_build_here() -> Option<u32> {
+    if !cfg!(windows) {
+        return None;
+    }
+    let out = std::process::Command::new("cmd").args(["/C", "ver"]).output().ok()?;
+    windows_build(&String::from_utf8_lossy(&out.stdout))
+}
+
+/// "Microsoft Windows [Version 10.0.22631.4460]" -> 22631.
+pub fn windows_build(text: &str) -> Option<u32> {
+    let version = text.split("Version ").nth(1)?.trim_end().trim_end_matches(']');
+    version.split('.').nth(2)?.parse().ok()
+}
+
+/// "15.1", "14.6.1", "26.0" as (major, minor).
+pub fn macos_version(text: &str) -> Option<(u32, u32)> {
+    let mut parts = text.trim().split('.');
+    let major = parts.next()?.parse().ok()?;
+    let minor = parts.next().map(|m| m.parse().unwrap_or(0)).unwrap_or(0);
+    Some((major, minor))
+}
+
 /// Does a device's list of keys (as `/sys/class/input/*/device/capabilities/key`
 /// gives it: words in hexadecimal, the highest first) hold any of a joystick's or a
 /// gamepad's buttons? Those are numbered 0x120 to 0x13f; a mouse's sit just below.
@@ -627,6 +668,21 @@ mod android {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_windows_build_is_read_as_ver_writes_it() {
+        assert_eq!(windows_build("\r\nMicrosoft Windows [Version 10.0.22631.4460]\r\n"), Some(22631));
+        assert_eq!(windows_build("Microsoft Windows [Version 10.0.19045.5131]"), Some(19045));
+        assert_eq!(windows_build("nothing"), None);
+    }
+
+    #[test]
+    fn a_macs_version_is_read_as_sw_vers_writes_it() {
+        assert_eq!(macos_version("15.1\n"), Some((15, 1)));
+        assert_eq!(macos_version("14.6.1"), Some((14, 6)));
+        assert_eq!(macos_version("26"), Some((26, 0)));
+        assert_eq!(macos_version(""), None);
+    }
 
     #[test]
     fn a_desktop_that_turns_animations_off_is_heard() {

@@ -1003,6 +1003,12 @@ fn mac_app_store_apps_are_found_and_handed_to_the_app_store() {
     let release = &source.releases("6746662575").unwrap()[0];
     assert_eq!(release.assets[0].url, "macappstore://apps.apple.com/app/id6746662575");
     assert!(release.assets[0].size > 0 && release.published.len() == 10);
+    // It needs macOS 26: a Mac on 15 is told so, not offered "Get".
+    let older = MacAppStore::with_api(Arc::new(client(&server, None)), &server.url("/as")).on_macos(Some((15, 0)));
+    let refused = older.releases("6746662575").unwrap_err().to_string();
+    assert!(refused.contains("needs macOS 26.0 or later") && refused.contains("macOS 15.0"), "{refused}");
+    let newer = MacAppStore::with_api(Arc::new(client(&server, None)), &server.url("/as")).on_macos(Some((26, 1)));
+    assert_eq!(newer.releases("6746662575").unwrap().len(), 1);
 
     // What people wrote, from Apple's feed; an app nobody reviewed has none.
     let reviews = source.reviews("6746662575");

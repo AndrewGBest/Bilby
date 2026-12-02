@@ -266,7 +266,9 @@ impl Catalog {
         // Other stores, handed over to: they install and run what they sell.
         let shared = catalog.http.clone();
         catalog.sources.push(Arc::new(crate::source::steam::Steam::new(shared.clone(), &platform).in_country(country)));
-        catalog.sources.push(Arc::new(crate::source::appstore::MacAppStore::new(shared.clone()).in_country(country)));
+        catalog.sources.push(Arc::new(
+            crate::source::appstore::MacAppStore::new(shared.clone()).in_country(country).on_macos(platform.macos),
+        ));
         catalog.sources.push(Arc::new(crate::source::msstore::MicrosoftStore::new(shared.clone()).in_country(country)));
         catalog.sources.push(Arc::new(crate::source::gog::Gog::new(shared.clone(), &platform).in_country(country)));
         catalog.sources.push(Arc::new(crate::source::play::GooglePlay::new(shared).in_country(country)));
