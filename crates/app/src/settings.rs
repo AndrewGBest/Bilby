@@ -547,6 +547,9 @@ impl App {
                     let apps = if apps == 1 { "1 app".to_string() } else { format!("{apps} apps") };
                     app.toast(ui, &format!("Added “{called}”: {apps}"), false);
                 }
+                Err(bilby_core::Error::PlainHttp { url, host }) => {
+                    app.ask_plain_http(ui, &url, &host, None, crate::gate::AfterPlainHttp::OwnSource(url.clone()))
+                }
                 Err(e) => app.toast(ui, &format!("Not added. {e}"), true),
             },
         );

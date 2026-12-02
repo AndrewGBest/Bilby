@@ -88,11 +88,10 @@ struct Download {
     size: u64,
 }
 
-/// What a file's address must be to be fetched at all: https, or plain http on the
-/// person's own network (see [`crate::http::is_local`]).
+/// What a file's address must be to be fetched at all: https or http. (Plain http
+/// on the internet is asked about before anything is fetched: see `crate::http`.)
 pub fn valid_address(url: &str) -> bool {
-    let rest =
-        url.strip_prefix("https://").or_else(|| url.strip_prefix("http://").filter(|_| crate::http::is_local(url)));
+    let rest = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://"));
     rest.is_some_and(|rest| {
         let host = rest.split(['/', '?', '#']).next().unwrap_or("");
         !host.is_empty() && !host.contains('@') && url.len() < 600 && url.chars().all(|c| c.is_ascii_graphic())
@@ -144,10 +143,7 @@ fn whole(base: &str, given: &str) -> Option<String> {
 /// For adding one: a file that is not such a list is refused here, with the reason.
 pub fn look(http: &dyn Http, url: &str) -> Result<(String, usize)> {
     if !valid_address(url) {
-        return Err(Error::Unsupported(
-            "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network."
-                .into(),
-        ));
+        return Err(Error::Unsupported("That is not a web address. It should start with https://.".into()));
     }
     let file = read(http, url)?;
     let apps = file.apps.iter().filter(|app| usable(app)).count();
@@ -297,12 +293,6 @@ impl Source for OwnSources {
                             .map(|hex| hex.trim().to_lowercase())
                             .filter(|hex| hex.len() == 64 && hex.chars().all(|c| c.is_ascii_hexdigit()))
                             .map(|hex| format!("sha256:{hex}"));
-                        // A file over plain http is only as good as its checksum, and
-                        // that only as good as a list that came over https.
-                        let plain = url.starts_with("http://");
-                        if plain && (digest.is_none() || !added.url.starts_with("https://")) {
-                            return None;
-                        }
                         (!name.is_empty()).then_some(Asset { name, size: file.size, url, digest, info: None })
                     })
                     .collect(),
@@ -422,42 +412,14 @@ mod tests {
         assert_eq!((rows[0].0.as_str(), rows[0].1.len()), ("Workshop apps", 1));
     }
 
-    /// A file at a plain http address is offered only with a checksum, given by a
-    /// list that itself came over https.
-    #[test]
-    fn a_file_over_plain_http_needs_a_checksum_from_a_list_over_https() {
-        let sum = "b".repeat(64);
-        let list = format!(
-            r#"{{"apps":[{{"id":"gauge","name":"Gauge","releases":[{{"version":"1","files":[
-                {{"url":"http://nas.local/gauge-1-x86_64.AppImage","sha256":"{sum}"}},
-                {{"url":"http://nas.local/gauge-1-amd64.deb"}},
-                {{"url":"https://dl.example.org/gauge-1.dmg"}}]}}]}}]}}"#
-        );
-        let list: &'static str = Box::leak(list.into_boxed_str());
-        let web = Web(HashMap::from([("https://example.org/apps.json", list), ("http://nas.local/apps.json", list)]));
-        let web = Arc::new(web);
-        let names = |url: &str| -> Vec<String> {
-            let own = OwnSources::new(web.clone(), vec![Added { name: "Workshop".into(), url: url.into() }]);
-            own.releases("workshop/gauge").unwrap()[0].assets.iter().map(|a| a.name.clone()).collect()
-        };
-        assert_eq!(names("https://example.org/apps.json"), ["gauge-1-x86_64.AppImage", "gauge-1.dmg"]);
-        assert_eq!(
-            names("http://nas.local/apps.json"),
-            ["gauge-1.dmg"],
-            "a checksum from a plain-http list proves nothing"
-        );
-    }
-
     #[test]
     fn what_is_not_such_a_list_is_refused_with_the_reason() {
         let web = Web(HashMap::from([
             ("https://example.org/page.html", "<html>not json</html>"),
             ("https://example.org/empty.json", r#"{"name":"Empty","apps":[]}"#),
         ]));
-        assert!(look(&web, "ftp://example.org/x").unwrap_err().to_string().contains("not an address Bilby can use"));
-        // Plain http only on the person's own network.
-        assert!(look(&web, "http://example.org/apps.json").unwrap_err().to_string().contains("your own network"));
-        assert!(valid_address("http://192.168.1.20/apps.json") && valid_address("http://nas.local/apps.json"));
+        assert!(look(&web, "ftp://example.org/x").unwrap_err().to_string().contains("not a web address"));
+        assert!(valid_address("http://192.168.1.20/apps.json") && valid_address("http://example.org/apps.json"));
         assert!(look(&web, "https://user@example.org/x").is_err());
         assert!(look(&web, "https://example.org/page.html").unwrap_err().to_string().contains("did not give a list"));
         assert!(look(&web, "https://example.org/empty.json").unwrap_err().to_string().contains("lists no apps"));

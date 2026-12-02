@@ -2000,7 +2000,6 @@
  "It is a program. It will run shut away from your files, with only the network.": "Это программа. Она будет работать отдельно от ваших файлов, только с доступом к сети.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "Это программа. На этом устройстве её нельзя изолировать: она работает от вашего имени и может читать и менять всё, что можете вы. Добавляйте её, только если доверяете автору.",
  "{}, from {}": "{}, из {}",
- "The address must start with https://": "Адрес должен начинаться с https://",
  "A PIN guards these settings, adult content and new sources": "PIN-код защищает эти настройки, контент для взрослых и новые источники",
  "Set a PIN to guard these settings, adult content and new sources": "Задайте PIN-код, чтобы защитить эти настройки, контент для взрослых и новые источники",
  "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "Четыре цифры. Его спросят, чтобы изменить эти настройки, открыть контент для взрослых и добавить места, откуда берутся приложения.",
@@ -2015,7 +2014,14 @@
  "Leave the TV layout?": "Выйти из интерфейса для ТВ?",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "Интерфейс для компьютера рассчитан на мышь и клавиатуру. С одним только пультом вы, возможно, не сможете вернуться сюда.",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "Вставьте magnet-ссылку или адрес торрент-файла в поле поиска, и у торрента будет своя страница. Своих торрент-сайтов в Bilby нет: поиск находит торренты, которые авторы публикуют для своих программ, торренты Internet Archive (ниже, пока вы их не отключите) и то, что вы добавите здесь. В семейном режиме он находит только торренты авторов.",
- "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby не может использовать этот адрес. Он должен начинаться с https://, или с http:// для сервера в вашей собственной сети.",
  "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "К {} обратились по незашифрованному http, а Bilby использует его только для устройств в вашей собственной сети.",
- "{} is larger than Bilby downloads by itself.": "{} больше, чем Bilby скачивает сам."
+ "{} is larger than Bilby downloads by itself.": "{} больше, чем Bilby скачивает сам.",
+ "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.": "Bilby не может определить, изменили ли это по пути. Продолжайте, только если доверяете сети, к которой подключены.",
+ "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.": "Bilby всё равно сверит его с контрольной суммой, которую публикует источник, и подмена файла будет замечена.",
+ "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.": "Источник не публикует контрольную сумму, поэтому Bilby не может определить, изменён ли файл. Продолжайте, только если доверяете сети, к которой подключены.",
+ "That is not a web address. It should start with https://.": "Это не веб-адрес. Он должен начинаться с https://.",
+ "This download is not encrypted": "Эта загрузка не зашифрована",
+ "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} отправляет это по незашифрованному http, а Bilby не использует его ни для чего в интернете, не спросив вас.",
+ "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} отправляет это по незашифрованному http. Любой между вами и {}, например другие люди в той же сети Wi-Fi или ваш провайдер, может видеть, что вы скачиваете, и подменить это чем-то вредным.",
+ "{}, from {}, over plain http": "{}, из {}, по незашифрованному http"
 }

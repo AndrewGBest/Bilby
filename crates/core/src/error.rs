@@ -27,6 +27,13 @@ pub enum Error {
     Unsupported(String),
     /// The person stopped a download.
     Cancelled,
+    /// The address, or one it led to, is plain http on the internet, which Bilby does
+    /// not use unless the person has said to for this address (see
+    /// `http::allow_plain_http`). `url` is the address that was asked for.
+    PlainHttp {
+        url: String,
+        host: String,
+    },
 }
 
 impl fmt::Display for Error {
@@ -45,6 +52,10 @@ impl fmt::Display for Error {
             }
             Error::Unsupported(m) => write!(f, "{m}"),
             Error::Cancelled => write!(f, "cancelled"),
+            Error::PlainHttp { host, .. } => write!(
+                f,
+                "{host} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first."
+            ),
         }
     }
 }

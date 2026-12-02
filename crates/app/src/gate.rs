@@ -38,6 +38,20 @@ pub(crate) enum Guarded {
     /// Not a guard: the person chose to leave the TV layout for this one, and the
     /// question is whether they mean it.
     Interface(i32),
+    /// Not a guard: what the person asked for comes over plain http from the
+    /// internet (this address), and the question is whether to fetch it anyway.
+    PlainHttp(String, AfterPlainHttp),
+}
+
+/// What goes on once the person has said to fetch an address over plain http.
+#[derive(Debug, Clone)]
+pub(crate) enum AfterPlainHttp {
+    /// The install of this option on the open page.
+    Install(i32),
+    /// Looking at this search plugin.
+    Plugin(String),
+    /// Adding this list of apps.
+    OwnSource(String),
 }
 
 impl App {
@@ -97,6 +111,34 @@ impl App {
         store.set_gate_no(l("No"));
         store.set_gate_yes(l("Yes, I am 18 or over"));
         store.set_gate(kind);
+    }
+
+    /// What the person asked for comes over plain http from the internet: said
+    /// plainly, with what a checksum can and cannot do about it, and fetched only on
+    /// a yes. `checked` is whether a published checksum will be checked (`None`
+    /// where there is none to be had, as for a plugin or a list).
+    pub(crate) fn ask_plain_http(
+        &self,
+        ui: &AppWindow,
+        url: &str,
+        host: &str,
+        checked: Option<bool>,
+        then: AfterPlainHttp,
+    ) {
+        let risk = format!(
+            "{host} sends this over plain http, without encryption. Anyone between you and {host}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful."
+        );
+        let check = match checked {
+            Some(true) => "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.",
+            Some(false) => "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.",
+            None => "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.",
+        };
+        let text = format!("{} {}", crate::i18n::tr(&risk), crate::i18n::tr(check));
+        self.ask(ui, 1, "This download is not encrypted", "", Guarded::PlainHttp(url.to_string(), then));
+        let store = ui.global::<Store>();
+        store.set_gate_text(text.into());
+        store.set_gate_no(l("Cancel"));
+        store.set_gate_yes(l("Download anyway"));
     }
 
     /// FUSE has been added and works from the next restart: now, or later?
@@ -189,6 +231,23 @@ impl App {
                 self.update_everything(ui);
             } else {
                 self.toast(ui, "They wait in your Library until you are ready.", false);
+            }
+            return;
+        }
+        let plain = match &*self.pending.lock().unwrap() {
+            Some(Guarded::PlainHttp(url, then)) => Some((url.clone(), then.clone())),
+            _ => None,
+        };
+        if let Some((url, then)) = plain {
+            *self.pending.lock().unwrap() = None;
+            self.close_gate(ui);
+            if yes {
+                bilby_core::http::allow_plain_http(&url);
+                match then {
+                    AfterPlainHttp::Install(index) => self.install(ui, index),
+                    AfterPlainHttp::Plugin(from) => self.add_torrent_plugin(ui, &from),
+                    AfterPlainHttp::OwnSource(address) => self.add_own_source(ui, &address),
+                }
             }
             return;
         }
@@ -316,6 +375,7 @@ impl App {
             | Guarded::UpdateSystem
             | Guarded::AddPlugin(..)
             | Guarded::Interface(..)
+            | Guarded::PlainHttp(..)
             | Guarded::Changed(..)
             | Guarded::FirstFrom(..) => {}
         }

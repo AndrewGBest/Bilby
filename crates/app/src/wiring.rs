@@ -48,6 +48,11 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         .clone()
         .unwrap_or_else(|| dirs.config.join(if options.demo { "demo-state.json" } else { "state.json" }));
     let (state, opened) = State::open(&state_path);
+    // A list of the person's own that they added over plain http, having been asked
+    // then, is read over it again without asking each time.
+    for own in state.settings.own_sources.iter().filter(|own| own.url.starts_with("http://")) {
+        bilby_core::http::allow_plain_http(&own.url);
+    }
     // Which layout: the command line first, then the choice saved in Settings, then
     // what the device looks like. The TV layout also means "prefer TV builds".
     match options.shell {

@@ -1986,7 +1986,6 @@
  "It is a program. It will run shut away from your files, with only the network.": "Es ist ein Programm. Es läuft abgeschottet von deinen Dateien, nur mit Zugang zum Netz.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "Es ist ein Programm. Auf diesem Gerät lässt es sich nicht abschotten: Es läuft als du und kann alles lesen und ändern, was du kannst. Füge es nur hinzu, wenn du seinem Autor vertraust.",
  "{}, from {}": "{}, von {}",
- "The address must start with https://": "Die Adresse muss mit https:// beginnen",
  "A PIN guards these settings, adult content and new sources": "Eine PIN schützt diese Einstellungen, Inhalte für Erwachsene und neue Quellen",
  "Set a PIN to guard these settings, adult content and new sources": "Lege eine PIN fest, um diese Einstellungen, Inhalte für Erwachsene und neue Quellen zu schützen",
  "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "Vier Ziffern. Sie wird abgefragt, um diese Einstellungen zu ändern, Inhalte für Erwachsene zu öffnen und Orte hinzuzufügen, aus denen Apps kommen.",
@@ -2001,7 +2000,14 @@
  "Leave the TV layout?": "TV-Ansicht verlassen?",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "Die Desktop-Ansicht ist für Maus und Tastatur gemacht. Nur mit einer Fernbedienung kommst du womöglich nicht hierher zurück.",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "Füge dort, wo du suchst, einen Magnet-Link oder die Adresse einer Torrent-Datei ein, und der Torrent bekommt eine eigene Seite. Bilby bringt keine eigenen Torrent-Seiten mit: Eine Suche findet die Torrents, die Hersteller für ihre eigene Software veröffentlichen, die des Internet Archive (unten, bis du es ausschaltest) und was du hier hinzufügst. Im Familienmodus findet sie nur die der Hersteller.",
- "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Das ist keine Adresse, die Bilby verwenden kann. Sie sollte mit https:// beginnen, oder mit http:// für einen Server im eigenen Netzwerk.",
  "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} wurde über unverschlüsseltes http angefragt, das Bilby nur für Geräte im eigenen Netzwerk verwendet.",
- "{} is larger than Bilby downloads by itself.": "{} ist größer, als Bilby selbst herunterlädt."
+ "{} is larger than Bilby downloads by itself.": "{} ist größer, als Bilby selbst herunterlädt.",
+ "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.": "Bilby kann nicht erkennen, ob es unterwegs verändert wurde. Mach nur weiter, wenn du dem Netzwerk vertraust, in dem du bist.",
+ "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.": "Bilby prüft es trotzdem gegen die Prüfsumme, die seine Quelle veröffentlicht. Eine ausgetauschte Datei würde so auffallen.",
+ "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.": "Seine Quelle veröffentlicht keine Prüfsumme, also kann Bilby nicht erkennen, ob es verändert wurde. Mach nur weiter, wenn du dem Netzwerk vertraust, in dem du bist.",
+ "That is not a web address. It should start with https://.": "Das ist keine Webadresse. Sie sollte mit https:// beginnen.",
+ "This download is not encrypted": "Dieser Download ist nicht verschlüsselt",
+ "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} sendet dies über unverschlüsseltes http, das Bilby für nichts im Internet verwendet, ohne dich vorher zu fragen.",
+ "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} sendet dies über unverschlüsseltes http. Jeder zwischen dir und {}, etwa andere im selben WLAN oder dein Internetanbieter, kann sehen, was du lädst, und es gegen etwas Schädliches austauschen.",
+ "{}, from {}, over plain http": "{}, von {}, über unverschlüsseltes http"
 }

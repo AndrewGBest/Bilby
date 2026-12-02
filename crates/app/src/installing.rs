@@ -579,6 +579,14 @@ impl App {
                         app.update_queue.lock().unwrap().clear();
                         app.toast(ui, "Download cancelled", false);
                     }
+                    // Plain http on the internet: asked about, on the page it was
+                    // asked for from, and tried again on a yes.
+                    Err(Error::PlainHttp { host, .. }) if on_page && !updating_in_place => {
+                        store.set_install_state(0);
+                        let checked = install::checkable_digest(&option.asset).is_some();
+                        let then = crate::gate::AfterPlainHttp::Install(index);
+                        app.ask_plain_http(ui, &option.asset.url, &host, Some(checked), then);
+                    }
                     Err(e) if !on_page => {
                         app.toast(ui, &format!("{} could not be installed: {e}", details.summary.name), true);
                     }

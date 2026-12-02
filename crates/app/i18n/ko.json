@@ -1972,7 +1972,6 @@
  "It is a program. It will run shut away from your files, with only the network.": "이것은 프로그램입니다. 내 파일과 분리된 채 네트워크만 사용해 실행됩니다.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "이것은 프로그램입니다. 이 기기에서는 분리할 수 없습니다. 내 권한으로 실행되어 내가 할 수 있는 모든 것을 읽고 바꿀 수 있습니다. 작성자를 믿을 때만 추가하세요.",
  "{}, from {}": "{}, 출처: {}",
- "The address must start with https://": "주소는 https://로 시작해야 합니다",
  "A PIN guards these settings, adult content and new sources": "PIN이 이 설정, 성인 콘텐츠, 새 소스를 보호합니다",
  "Set a PIN to guard these settings, adult content and new sources": "PIN을 설정해 이 설정, 성인 콘텐츠, 새 소스를 보호하기",
  "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "숫자 네 자리입니다. 이 설정을 바꾸거나, 성인 콘텐츠를 열거나, 앱을 가져올 곳을 추가할 때 묻습니다.",
@@ -1987,7 +1986,14 @@
  "Leave the TV layout?": "TV 레이아웃에서 나갈까요?",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "데스크톱 레이아웃은 마우스와 키보드용입니다. 리모컨만으로는 이 화면으로 돌아오지 못할 수 있습니다.",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "검색창에 마그넷 링크나 토렌트 파일 주소를 붙여 넣으면 그 토렌트의 페이지가 생깁니다. Bilby에는 자체 토렌트 사이트가 없습니다. 검색으로 찾는 것은 제작자가 자기 소프트웨어용으로 공개한 토렌트, Internet Archive의 토렌트(아래, 끄기 전까지), 여기서 추가한 것뿐입니다. 가족 모드에서는 제작자의 것만 찾습니다.",
- "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby가 쓸 수 있는 주소가 아닙니다. https://로 시작해야 하며, 내 네트워크의 서버라면 http://도 됩니다.",
  "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{}에 암호화되지 않은 http로 요청했습니다. Bilby는 내 네트워크의 기기에만 http를 씁니다.",
- "{} is larger than Bilby downloads by itself.": "{}은(는) Bilby가 직접 내려받는 크기보다 큽니다."
+ "{} is larger than Bilby downloads by itself.": "{}은(는) Bilby가 직접 내려받는 크기보다 큽니다.",
+ "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.": "Bilby는 도중에 바뀌었는지 알 수 없습니다. 지금 쓰는 네트워크를 믿을 때만 계속하세요.",
+ "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.": "Bilby는 소스가 공개한 체크섬과 대조하므로, 바꿔치기된 파일이면 알아챌 수 있습니다.",
+ "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.": "소스가 체크섬을 공개하지 않아 Bilby는 바뀌었는지 알 수 없습니다. 지금 쓰는 네트워크를 믿을 때만 계속하세요.",
+ "That is not a web address. It should start with https://.": "웹 주소가 아닙니다. https://로 시작해야 합니다.",
+ "This download is not encrypted": "이 다운로드는 암호화되지 않았습니다",
+ "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{}은(는) 이것을 암호화되지 않은 http로 보냅니다. Bilby는 먼저 묻지 않고는 인터넷의 어떤 것에도 http를 쓰지 않습니다.",
+ "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{}은(는) 이것을 암호화되지 않은 http로 보냅니다. 나와 {} 사이의 누구든(같은 Wi-Fi의 다른 사람이나 인터넷 제공업체 등) 내려받는 것을 볼 수 있고, 해로운 것으로 바꿔치기할 수 있습니다.",
+ "{}, from {}, over plain http": "{}, 출처: {}, 암호화되지 않은 http"
 }

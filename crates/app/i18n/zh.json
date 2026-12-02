@@ -1972,7 +1972,6 @@
  "It is a program. It will run shut away from your files, with only the network.": "这是一个程序。它将在与你的文件隔离的环境中运行，只能访问网络。",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "这是一个程序。在此设备上无法隔离它：它以你的身份运行，可以读取和更改你能访问的一切。只有在信任其作者时才添加。",
  "{}, from {}": "{}，来自 {}",
- "The address must start with https://": "地址必须以 https:// 开头",
  "A PIN guards these settings, adult content and new sources": "PIN 码保护这些设置、成人内容和新来源",
  "Set a PIN to guard these settings, adult content and new sources": "设置 PIN 码来保护这些设置、成人内容和新来源",
  "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "四位数字。更改这些设置、打开成人内容以及添加应用来源时都会要求输入。",
@@ -1987,7 +1986,14 @@
  "Leave the TV layout?": "离开电视布局？",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "桌面布局是为鼠标和键盘设计的。只用遥控器的话，你可能无法再回到这里。",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "在搜索处粘贴磁力链接或种子文件地址，该种子就会有自己的页面。Bilby 不自带任何种子网站：搜索只会找到开发者为自己软件发布的种子、Internet Archive 的种子（见下方，除非你关闭），以及你在这里添加的内容。在家庭模式下只会找到开发者自己发布的种子。",
- "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby 无法使用这个地址。它应以 https:// 开头，若是你自己网络中的服务器，也可以用 http://。",
  "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} 是通过未加密的 http 请求的，而 Bilby 只对你自己网络中的设备使用 http。",
- "{} is larger than Bilby downloads by itself.": "{} 超出了 Bilby 自行下载的大小上限。"
+ "{} is larger than Bilby downloads by itself.": "{} 超出了 Bilby 自行下载的大小上限。",
+ "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.": "Bilby 无法判断它是否在途中被篡改。只有在你信任当前网络时才继续。",
+ "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.": "Bilby 仍会用其来源发布的校验和进行核对，可以发现被替换的文件。",
+ "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.": "其来源没有发布校验和，因此 Bilby 无法判断它是否被篡改。只有在你信任当前网络时才继续。",
+ "That is not a web address. It should start with https://.": "这不是网址。它应以 https:// 开头。",
+ "This download is not encrypted": "此下载未加密",
+ "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} 通过未加密的 http 发送此内容，Bilby 不会未经询问就对互联网上的任何内容使用 http。",
+ "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} 通过未加密的 http 发送此内容。你与 {} 之间的任何人，例如同一 Wi-Fi 上的其他人或你的网络服务商，都能看到你下载的内容，并把它换成有害的东西。",
+ "{}, from {}, over plain http": "{}，来自 {}，通过未加密的 http"
 }

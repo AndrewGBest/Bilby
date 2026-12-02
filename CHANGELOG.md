@@ -22,13 +22,14 @@ any release may change how something works.
   server can no longer send without end. Bilby's torrent client puts each torrent in
   a folder of its own, and no longer tells the local network which torrents it has.
 
-- Bilby uses plain http only for devices on your own network (your qBittorrent,
-  Prowlarr or Jackett, a list on your NAS). Anything on the internet is fetched over
-  https, redirects included, and an http address there is refused with the reason.
-  A list of your own served over http offers a file at an http address only with
-  its checksum, and only if the list came over https. Apps from such a list are
-  never updated by themselves. Links on a Linux TV open in Longboard only when they
-  are https, as everywhere else.
+- Bilby fetches from the internet over https, redirects included. When something you
+  asked for (an install, a search plugin, a list of your own) comes only over plain
+  http, Bilby stops and says what that means: anyone on the way can see it and swap
+  it, and whether a published checksum will still catch that. You can go on with
+  "Download anyway". Devices on your own network (your qBittorrent, Prowlarr or
+  Jackett, a list on your NAS) are used over http without asking. Apps from a list
+  served over http are never updated by themselves. Links on a Linux TV open in
+  Longboard only when they are https, as everywhere else.
 
 - On Linux, games whose anti-cheat keeps them from being played say so: their tile
   reads "Blocked on Linux" (League of Legends, VALORANT, Fortnite, Apex Legends,

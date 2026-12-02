@@ -1972,7 +1972,6 @@
  "It is a program. It will run shut away from your files, with only the network.": "これはプログラムです。あなたのファイルから切り離され、ネットワークだけを使って動きます。",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "これはプログラムです。このデバイスでは切り離せません。あなたとして動き、あなたが扱えるものをすべて読み書きできます。作者を信頼できる場合にだけ追加してください。",
  "{}, from {}": "{}（{} から）",
- "The address must start with https://": "アドレスは https:// で始まる必要があります",
  "A PIN guards these settings, adult content and new sources": "PIN でこれらの設定、成人向けコンテンツ、新しい入手元を守っています",
  "Set a PIN to guard these settings, adult content and new sources": "PIN を設定して、これらの設定、成人向けコンテンツ、新しい入手元を守る",
  "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "4 桁の数字です。これらの設定の変更、成人向けコンテンツを開くとき、アプリの入手元を追加するときに求められます。",
@@ -1987,7 +1986,14 @@
  "Leave the TV layout?": "テレビ用レイアウトをやめますか？",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "デスクトップ用レイアウトはマウスとキーボード向けです。リモコンだけでは、ここに戻れないかもしれません。",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "検索欄にマグネットリンクやトレントファイルのアドレスを貼り付けると、そのトレントに専用のページができます。Bilby は独自のトレントサイトを持ちません。検索で見つかるのは、作者が自分のソフトウェア用に公開しているトレント、Internet Archive のもの（下記、オフにするまで）、ここで追加したものだけです。ファミリーモードでは作者自身のものだけになります。",
- "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby が使えるアドレスではありません。https:// で始めてください。自分のネットワーク内のサーバーなら http:// も使えます。",
  "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} に暗号化されていない http で接続しようとしました。Bilby が http を使うのは自分のネットワーク内の機器だけです。",
- "{} is larger than Bilby downloads by itself.": "{} は Bilby が自分でダウンロードできる大きさを超えています。"
+ "{} is larger than Bilby downloads by itself.": "{} は Bilby が自分でダウンロードできる大きさを超えています。",
+ "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.": "途中で書き換えられたかどうか、Bilby には分かりません。今いるネットワークを信頼できる場合にだけ続けてください。",
+ "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.": "Bilby は入手元が公開しているチェックサムと照合するので、すり替えられたファイルなら見破れます。",
+ "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.": "入手元がチェックサムを公開していないため、書き換えられたかどうか Bilby には分かりません。今いるネットワークを信頼できる場合にだけ続けてください。",
+ "That is not a web address. It should start with https://.": "Web アドレスではありません。https:// で始めてください。",
+ "This download is not encrypted": "このダウンロードは暗号化されていません",
+ "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} は暗号化されていない http で送ってきます。Bilby はインターネット上のものに、まず尋ねずに http を使うことはありません。",
+ "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} は暗号化されていない http で送ってきます。あなたと {} の間にいる誰でも（同じ Wi-Fi の人やインターネット事業者など）、何をダウンロードしているか見ることができ、有害なものにすり替えることもできます。",
+ "{}, from {}, over plain http": "{}（{} から、暗号化されていない http で）"
 }

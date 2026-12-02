@@ -136,27 +136,24 @@ impl App {
             return;
         }
         self.job(
-            move |app| -> Result<(String, String, String), String> {
-                let text = if from.starts_with("http://") {
-                    // Anyone on the way could hand over a program of their own.
-                    return Err(l("The address must start with https://").to_string());
-                } else if from.starts_with("https://") {
+            move |app| -> bilby_core::Result<(String, String, String)> {
+                let text = if from.starts_with("https://") || from.starts_with("http://") {
                     // Fetched afresh: a plugin is a program, and an answer kept from
-                    // earlier is not what the address holds now.
-                    let (text, landed) = app.catalog().http().get_landed(&from).map_err(|e| e.to_string())?;
-                    if !landed.starts_with("https://") {
-                        return Err(l("The address must start with https://").to_string());
-                    }
-                    text
+                    // earlier is not what the address holds now. Plain http on the
+                    // internet is asked about first (below).
+                    app.catalog().http().get_landed(&from)?.0
                 } else {
                     let file = Path::new(from.strip_prefix("file://").unwrap_or(&from));
-                    std::fs::read_to_string(file).map_err(|e| e.to_string())?
+                    std::fs::read_to_string(file)?
                 };
-                let name = bilby_core::torrent_search::check(&from, &text).map_err(|e| e.to_string())?;
+                let name = bilby_core::torrent_search::check(&from, &text)?;
                 Ok((name, from, text))
             },
-            |app, ui, checked| match checked {
+            move |app, ui, checked| match checked {
                 Ok((name, from, text)) => app.ask_to_add_plugin(ui, name, from, text),
+                Err(bilby_core::Error::PlainHttp { url, host }) => {
+                    app.ask_plain_http(ui, &url, &host, None, crate::gate::AfterPlainHttp::Plugin(url.clone()))
+                }
                 Err(e) => app.toast(ui, &format!("Couldn't add that plugin: {e}"), true),
             },
         );
@@ -171,7 +168,13 @@ impl App {
         } else {
             l("It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.")
         };
-        let said = format!("{name}, from {from}");
+        // Fetched over plain http, it could have been changed on the way: said again
+        // beside the fingerprint, which is how the person can tell.
+        let plain = from.starts_with("http://") && !bilby_core::http::is_local(&from);
+        let said = match plain {
+            true => format!("{name}, from {from}, over plain http"),
+            false => format!("{name}, from {from}"),
+        };
         let text_shown = format!("{}\nSHA-256: {fingerprint}\n\n{reach}", crate::i18n::tr(&said));
         self.ask(ui, 1, "Add this search plugin?", "", Guarded::AddPlugin(name, text));
         let store = ui.global::<Store>();

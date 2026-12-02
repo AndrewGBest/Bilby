@@ -1986,7 +1986,6 @@
  "It is a program. It will run shut away from your files, with only the network.": "यह एक प्रोग्राम है। यह आपकी फ़ाइलों से अलग, केवल नेटवर्क के साथ चलेगा।",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "यह एक प्रोग्राम है। इस डिवाइस पर इसे अलग नहीं किया जा सकता: यह आपके रूप में चलता है और वह सब पढ़ और बदल सकता है जो आप कर सकते हैं। इसे तभी जोड़ें जब आपको इसके लेखक पर भरोसा हो।",
  "{}, from {}": "{}, {} से",
- "The address must start with https://": "पता https:// से शुरू होना चाहिए",
  "A PIN guards these settings, adult content and new sources": "एक PIN इन सेटिंग्स, वयस्क सामग्री और नए स्रोतों की रक्षा करता है",
  "Set a PIN to guard these settings, adult content and new sources": "इन सेटिंग्स, वयस्क सामग्री और नए स्रोतों की रक्षा के लिए PIN सेट करें",
  "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "चार अंक। इन सेटिंग्स को बदलने, वयस्क सामग्री खोलने और ऐप्स के नए स्रोत जोड़ने के लिए इसे पूछा जाएगा।",
@@ -2001,7 +2000,14 @@
  "Leave the TV layout?": "टीवी लेआउट छोड़ें?",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "डेस्कटॉप लेआउट माउस और कीबोर्ड के लिए बना है। केवल रिमोट से शायद आप इस पर वापस न आ पाएँ।",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "जहाँ आप खोजते हैं वहाँ मैग्नेट लिंक या टोरेंट फ़ाइल का पता चिपकाएँ, और उस टोरेंट का अपना पेज बन जाता है। Bilby में अपनी कोई टोरेंट साइट नहीं है: खोज में केवल वे टोरेंट मिलते हैं जो निर्माता अपने सॉफ़्टवेयर के लिए प्रकाशित करते हैं, Internet Archive के टोरेंट (नीचे, जब तक आप बंद न करें) और जो आप यहाँ जोड़ते हैं। फ़ैमिली मोड में केवल निर्माताओं के अपने टोरेंट मिलते हैं।",
- "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "यह ऐसा पता नहीं है जिसे Bilby उपयोग कर सके। यह https:// से शुरू होना चाहिए, या आपके अपने नेटवर्क के सर्वर के लिए http:// से।",
  "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} को बिना एन्क्रिप्शन वाले http से माँगा गया, जिसे Bilby केवल आपके अपने नेटवर्क के डिवाइसों के लिए उपयोग करता है।",
- "{} is larger than Bilby downloads by itself.": "{} उस आकार से बड़ा है जितना Bilby खुद डाउनलोड करता है।"
+ "{} is larger than Bilby downloads by itself.": "{} उस आकार से बड़ा है जितना Bilby खुद डाउनलोड करता है।",
+ "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.": "Bilby यह नहीं बता सकता कि रास्ते में इसे बदला गया या नहीं। तभी आगे बढ़ें जब आपको अपने नेटवर्क पर भरोसा हो।",
+ "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.": "Bilby फिर भी इसे स्रोत द्वारा प्रकाशित चेकसम से जाँचेगा, जिससे बदली गई फ़ाइल पकड़ी जाएगी।",
+ "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.": "इसका स्रोत कोई चेकसम प्रकाशित नहीं करता, इसलिए Bilby नहीं बता सकता कि इसे बदला गया या नहीं। तभी आगे बढ़ें जब आपको अपने नेटवर्क पर भरोसा हो।",
+ "That is not a web address. It should start with https://.": "यह वेब पता नहीं है। यह https:// से शुरू होना चाहिए।",
+ "This download is not encrypted": "यह डाउनलोड एन्क्रिप्टेड नहीं है",
+ "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} इसे बिना एन्क्रिप्शन वाले http से भेजता है, जिसे Bilby इंटरनेट पर किसी भी चीज़ के लिए पहले आपसे पूछे बिना उपयोग नहीं करता।",
+ "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} इसे बिना एन्क्रिप्शन वाले http से भेजता है। आपके और {} के बीच कोई भी, जैसे उसी वाई-फ़ाई पर दूसरे लोग या आपका इंटरनेट प्रदाता, देख सकता है कि आप क्या डाउनलोड कर रहे हैं और उसे किसी हानिकारक चीज़ से बदल सकता है।",
+ "{}, from {}, over plain http": "{}, {} से, बिना एन्क्रिप्शन वाले http पर"
 }

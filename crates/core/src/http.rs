@@ -151,6 +151,23 @@ pub fn is_local(url: &str) -> bool {
     // (not shown)
 }
 
+/// Addresses the person said may be fetched over plain http although they are on
+/// the internet, after being told what that means, for as long as Bilby runs. An
+/// https address here may also be led on to plain http.
+static PLAIN_HTTP_ALLOWED: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
+
+/// Let `url` be fetched over plain http, the person having said so.
+pub fn allow_plain_http(url: &str) {
+    let mut allowed = PLAIN_HTTP_ALLOWED.lock().unwrap_or_else(|e| e.into_inner());
+    if !allowed.iter().any(|known| known == url) {
+        allowed.push(url.to_string());
+    }
+}
+
+fn plain_http_allowed(url: &str) -> bool {
+    PLAIN_HTTP_ALLOWED.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|known| known == url)
+}
+
 /// Real HTTP over rustls.
 #[cfg(feature = "net")]
 pub struct NetHttp {
@@ -205,14 +222,14 @@ impl NetHttp {
     /// Plain http only to the person's own devices; anything else over it is
     /// refused (by `https_only`), since anyone on the way could change what comes.
     fn agent_for(&self, url: &str) -> &ureq::Agent {
-        match url.starts_with("http://") && is_local(url) {
+        match (url.starts_with("http://") && is_local(url)) || plain_http_allowed(url) {
             true => &self.local,
             false => &self.agent,
         }
     }
 
     fn stopping_for(&self, url: &str) -> &ureq::Agent {
-        match url.starts_with("http://") && is_local(url) {
+        match (url.starts_with("http://") && is_local(url)) || plain_http_allowed(url) {
             true => &self.local_stopping,
             false => &self.stopping,
         }
@@ -299,9 +316,20 @@ impl NetHttp {
                     Err(Error::Status { code, url: url.to_string() })
                 }
             }
+            Err(ureq::Error::Transport(t)) if t.kind() == ureq::ErrorKind::InsecureRequestHttpsOnly => {
+                // Where it was sent: the address asked for, or one it led to.
+                let went = t.url().map_or(url.to_string(), |at| at.to_string());
+                Err(Error::PlainHttp { url: url.to_string(), host: host_of(&went) })
+            }
             Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
         }
     }
+}
+
+/// The host of an address, for saying where something comes from.
+fn host_of(url: &str) -> String {
+    let rest = url.split_once("://").map_or(url, |(_, rest)| rest);
+    rest.split(['/', '?', '#']).next().unwrap_or(rest).rsplit('@').next().unwrap_or("").to_string()
 }
 
 /// A sentence a person can act on, instead of the HTTP library's internals.
@@ -728,8 +756,9 @@ mod tests {
     #[test]
     fn plain_http_to_the_internet_is_refused() {
         let http = NetHttp::with_options(None, GITHUB_API, false);
-        let refused = http.get("http://example.com/list.json").unwrap_err().to_string();
-        assert!(refused.contains("plain http"), "{refused}");
+        let refused = http.get("http://example.com/list.json").unwrap_err();
+        assert!(matches!(&refused, Error::PlainHttp { host, .. } if host == "example.com"), "{refused:?}");
+        assert!(refused.to_string().contains("plain http"), "{refused}");
     }
     use std::sync::atomic::{AtomicUsize, Ordering};
 

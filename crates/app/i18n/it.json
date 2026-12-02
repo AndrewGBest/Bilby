@@ -1986,7 +1986,6 @@
  "It is a program. It will run shut away from your files, with only the network.": "È un programma. Verrà eseguito isolato dai tuoi file, con il solo accesso alla rete.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "È un programma. Su questo dispositivo non può essere isolato: viene eseguito come te e può leggere e modificare tutto ciò che puoi tu. Aggiungilo solo se ti fidi di chi l'ha scritto.",
  "{}, from {}": "{}, da {}",
- "The address must start with https://": "L'indirizzo deve iniziare con https://",
  "A PIN guards these settings, adult content and new sources": "Un PIN protegge queste impostazioni, i contenuti per adulti e le nuove fonti",
  "Set a PIN to guard these settings, adult content and new sources": "Imposta un PIN per proteggere queste impostazioni, i contenuti per adulti e le nuove fonti",
  "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "Quattro cifre. Verrà chiesto per cambiare queste impostazioni, aprire contenuti per adulti e aggiungere luoghi da cui arrivano le app.",
@@ -2001,7 +2000,14 @@
  "Leave the TV layout?": "Uscire dal layout TV?",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "Il layout desktop è pensato per mouse e tastiera. Con il solo telecomando potresti non riuscire a tornare a questo.",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "Incolla un link magnet, o l'indirizzo di un file torrent, dove cerchi, e il torrent ha una pagina tutta sua. Bilby non include siti di torrent propri: una ricerca trova i torrent che gli autori pubblicano per il proprio software, quelli dell'Internet Archive (sotto, finché non lo disattivi) e ciò che aggiungi qui. In modalità famiglia trova solo quelli degli autori.",
- "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Questo non è un indirizzo che Bilby può usare. Deve iniziare con https://, o con http:// per un server della tua rete.",
  "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} è stato richiesto tramite http non cifrato, che Bilby usa solo per i dispositivi della tua rete.",
- "{} is larger than Bilby downloads by itself.": "{} è più grande di quanto Bilby scarichi da solo."
+ "{} is larger than Bilby downloads by itself.": "{} è più grande di quanto Bilby scarichi da solo.",
+ "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.": "Bilby non può sapere se è stato modificato lungo il percorso. Continua solo se ti fidi della rete a cui sei connesso.",
+ "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.": "Bilby lo controlla comunque con il checksum pubblicato dalla sua fonte, che rivelerebbe un file sostituito.",
+ "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.": "La sua fonte non pubblica un checksum, quindi Bilby non può sapere se è stato modificato. Continua solo se ti fidi della rete a cui sei connesso.",
+ "That is not a web address. It should start with https://.": "Questo non è un indirizzo web. Deve iniziare con https://.",
+ "This download is not encrypted": "Questo download non è cifrato",
+ "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} invia questo tramite http non cifrato, che Bilby non usa per nulla su internet senza prima chiedertelo.",
+ "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} invia questo tramite http non cifrato. Chiunque tra te e {}, come altre persone sulla stessa rete Wi-Fi o il tuo provider, può vedere cosa scarichi e sostituirlo con qualcosa di dannoso.",
+ "{}, from {}, over plain http": "{}, da {}, tramite http non cifrato"
 }

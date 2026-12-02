@@ -531,9 +531,6 @@ class made_up(object):
         "{}",
         s.store().get_toast()
     );
-    // Nor is one from an address anyone on the way could change.
-    s.store().invoke_add_torrent_plugin("http://plugins.example/made_up.py".into());
-    assert_eq!(s.store().get_toast(), "Couldn't add that plugin: The address must start with https://");
 
     // A search now also asks the plugin.
     s.store().invoke_search("harbor".into());
