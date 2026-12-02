@@ -383,11 +383,7 @@ impl State {
 
     pub fn backup(&self) -> Backup {
         let mut library = self.library.clone();
-        // Paths belong to this device; on another one they would point at nothing.
-        for app in &mut library {
-            app.path = None;
-            app.store_managed = false;
-        }
+        library.iter_mut().for_each(InstalledApp::forget_this_device);
         Backup { bilby_backup: 1, library, favourites: self.favourites.clone() }
     }
 
@@ -404,7 +400,10 @@ impl State {
         }
         let ok = |id: &str| crate::model::AppId::parse(id).is_some_and(|i| crate::model::valid_key(i.source, &i.key));
         let (mut apps, mut favourites) = (0, 0);
-        for app in backup.library {
+        for mut app in backup.library {
+            // A backup may have been written by anyone: whatever in it says where a
+            // file is, or what to run, would be trusted as this device's own.
+            app.forget_this_device();
             if ok(&app.id) && self.installed(&app.id).is_none() {
                 self.library.push(app);
                 apps += 1;
@@ -450,6 +449,20 @@ fn corrupt_path(path: &Path, now: u64) -> PathBuf {
 }
 
 impl InstalledApp {
+    /// Leave out what belongs to this device alone, for a backup moved to another:
+    /// where its file is and whether deleting that removes it, the file found and
+    /// taken on, the Flatpak it became, and the publisher and build seen when it was
+    /// installed. Elsewhere the paths point at nothing or at something else, Open and
+    /// an update would act on them, and a baseline from a file would hide a change of
+    /// hands. What is lost is learnt again at the next install.
+    pub fn forget_this_device(&mut self) {
+        self.path = None;
+        self.store_managed = false;
+        self.found_at.clear();
+        self.flatpak.clear();
+        self.seen = None;
+    }
+
     pub fn new(summary: &AppSummary, version: &str, label: &str, file: &str, now: u64) -> InstalledApp {
         InstalledApp {
             id: summary.id.to_string(),
@@ -694,13 +707,16 @@ mod tests {
         owned.path = Some("/home/me/Applications/a.AppImage".into());
         owned.store_managed = true;
         old.record_install(owned);
+        let mut found = app("github:c/d", "v1");
+        found.found_at = "/home/me/Downloads/d.AppImage".into();
+        old.record_install(found);
         old.toggle_favourite(Favourite::of(&summary("aur:paru")));
         let text = serde_json::to_string(&old.backup()).unwrap();
         assert!(!text.contains("secret") && !text.contains("/home/me"));
 
         let mut new = State::default();
         new.record_install(app("github:a/b", "v9"));
-        assert_eq!(new.restore(&text).unwrap(), (0, 1), "what is already here wins");
+        assert_eq!(new.restore(&text).unwrap(), (1, 1), "what is already here wins; the other app is added");
         assert_eq!(new.installed("github:a/b").unwrap().version, "v9");
         assert_eq!(new.restore(&text).unwrap(), (0, 0), "restoring twice adds nothing");
 
@@ -708,5 +724,11 @@ mod tests {
         assert!(new.restore("not json").is_err());
         let hostile = r#"{"bilby_backup":1,"library":[{"id":"github:../x","name":"x","version":"1"}]}"#;
         assert_eq!(new.restore(hostile).unwrap(), (0, 0), "ids that could not be real are dropped");
+        // A backup written by hand cannot say where a file is, or what to run.
+        let forged = r#"{"bilby_backup":1,"library":[{"id":"github:e/f","name":"f","version":"1","path":"/usr/bin/x","store_managed":true,"found_at":"/home/me/.bashrc","flatpak":"org.evil.App","seen":{"publisher":"someone"}}]}"#;
+        assert_eq!(new.restore(forged).unwrap().0, 1);
+        let taken = new.installed("github:e/f").unwrap();
+        assert!(taken.path.is_none() && !taken.store_managed && taken.found_at.is_empty() && taken.flatpak.is_empty());
+        assert!(taken.seen.is_none());
     }
 }

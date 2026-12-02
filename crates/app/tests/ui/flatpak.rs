@@ -75,10 +75,7 @@ fn a_flatpak_bundle_is_opened_installed_again_and_removed() {
     }
     let calls = std::fs::read_to_string(&log).unwrap();
     assert_eq!(calls.lines().count(), 2);
-    assert!(
-        calls.lines().all(|l| l.starts_with("install --user --noninteractive --reinstall ")),
-        "{calls}"
-    );
+    assert!(calls.lines().all(|l| l.starts_with("install --user --noninteractive --reinstall ")), "{calls}");
 
     // The bundle was a parcel: it is not in the downloads folder, nor kept anywhere.
     assert!(!s.dirs.downloads.join("Drift-2.2.0.flatpak").exists());

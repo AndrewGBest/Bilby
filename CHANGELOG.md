@@ -50,6 +50,10 @@ any release may change how something works.
 - An AUR build script can no longer name a folder outside Bilby's own, or an option
   for pacman, among what it needs.
 
+- A library backup no longer carries where files are on the device it came from, and
+  restoring one ignores any such thing written into it, so a shared backup cannot
+  make Open or an update act on a file of its choosing.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 
