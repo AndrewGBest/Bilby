@@ -19,6 +19,20 @@ export global Theme {
     out property <color> bg: dark ? #0e1014 : #f4f5f8;
     out property <color> surface: dark ? #161920 : #ffffff;
     out property <color> surface-2: dark ? #1e222b : #e9ecf2;
+    // The sizes of text on the desktop and phone layouts, one scale for every page
+    // (the TV's grow with its screen instead): fine print, notes, ordinary text,
+    // names and labels, what is typed, and the headings within a page.
+    out property <length> text-tiny: 11px;
+    out property <length> text-small: 12px;
+    out property <length> text-body: 13px;
+    out property <length> text-label: 14px;
+    out property <length> text-field: 15px;
+    out property <length> text-heading: 17px;
+    // Corners: of fields and small boxes, of panels, of cards.
+    out property <length> corner-small: 8px;
+    out property <length> corner: 10px;
+    out property <length> corner-large: 12px;
+
     // Lines that divide and frame: cards, rows, the page's parts.
     out property <color> stroke: dark ? #282d38 : #d9dde6;
     // The outline of something to type in, choose or switch: one that a person with

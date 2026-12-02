@@ -86,6 +86,11 @@ rules a change is reviewed against.
 - Anything that can be pressed can also be reached with Tab and pressed with Return.
   Use `Button`, or `Press` (`ui/widgets.slint`) where a bare `TouchArea` would go;
   `cargo test -p bilby --test ui tab_reaches` fails otherwise.
+- The pieces in `ui/widgets.slint` are the way to draw the usual things: `Button`
+  (filled only with `primary: true`, for the one thing a page is for),
+  `ConfirmButton` for what cannot be undone, `TextField`, `ToggleRow`, `Callout`.
+  Sizes of text and corners come from `Theme` (`Theme.text-body`,
+  `Theme.corner`), and outlines of controls from `Theme.edge`.
 - Every decision about a device takes a `&Platform`. Nothing asks the running system
   directly outside `platform.rs`, so every device can be tested on one machine.
 - Everything on the network goes through the `Http` trait, so tests and the demo
