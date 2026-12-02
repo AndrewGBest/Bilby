@@ -79,6 +79,19 @@ fn apps_the_store_did_not_install_can_be_uninstalled() {
     let log = s.dirs.elevate.with_extension("log");
     s.click(&format!("Uninstall {name}"));
     assert!(!log.exists(), "nothing happens until it is confirmed");
+    // Left alone, it stops asking: a press much later does not uninstall.
+    i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_secs(6));
+    assert!(s.has(&format!("Uninstall {name}")) && !s.has(&format!("Confirm uninstalling {name}")));
+    // Nor does one on another app's page.
+    s.click(&format!("Uninstall {name}"));
+    // (Each page drawn before the next is opened, as a person sees it.)
+    let a_moment = || i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(100));
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    a_moment();
+    s.app.open(&s.ui, "pacman:harbor");
+    a_moment();
+    assert!(!s.has(&format!("Confirm uninstalling {name}")), "asked about one app, not the next");
+    s.click(&format!("Uninstall {name}"));
     s.click(&format!("Confirm uninstalling {name}"));
     let asked = std::fs::read_to_string(&log).unwrap();
     assert_eq!(asked.trim(), "pacman -R --noconfirm harbor", "pacman, with the system's password");

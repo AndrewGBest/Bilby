@@ -2028,5 +2028,13 @@
   "업데이트 목록을 {n}일 전에 가져왔으므로 더 있을 수 있습니다."
  ],
  "Your system asks for less motion, so it stays on.": "시스템에서 움직임 줄이기를 요청하므로 켜진 상태로 유지됩니다.",
- "Working": "작업 중"
+ "Working": "작업 중",
+ "Confirm forgetting this Prowlarr or Jackett": "이 Prowlarr 또는 Jackett 잊기 확인",
+ "Confirm removing the plugin {}": "플러그인 {} 제거 확인",
+ "Confirm removing the source {}": "출처 {} 제거 확인",
+ "Confirm signing out of GOG": "GOG 로그아웃 확인",
+ "Confirm signing out of GitHub": "GitHub 로그아웃 확인",
+ "Confirm signing out of Steam": "Steam 로그아웃 확인",
+ "Really forget it?": "정말 잊을까요?",
+ "Really sign out?": "정말 로그아웃할까요?"
 }

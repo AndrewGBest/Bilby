@@ -745,12 +745,36 @@ msgid "Confirm"
 msgstr "확인"
 
 msgctxt "SettingsBody"
+msgid "Confirm forgetting this Prowlarr or Jackett"
+msgstr "이 Prowlarr 또는 Jackett 잊기 확인"
+
+msgctxt "SettingsBody"
 msgid "Confirm removing the installers"
 msgstr "설치 파일 삭제 확인"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the plugin {}"
+msgstr "플러그인 {} 제거 확인"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the source {}"
+msgstr "출처 {} 제거 확인"
 
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "{} 제거 확인"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GOG"
+msgstr "GOG 로그아웃 확인"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GitHub"
+msgstr "GitHub 로그아웃 확인"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of Steam"
+msgstr "Steam 로그아웃 확인"
 
 msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
@@ -2103,6 +2127,10 @@ msgid "Reading"
 msgstr "읽는 중"
 
 msgctxt "SettingsBody"
+msgid "Really forget it?"
+msgstr "정말 잊을까요?"
+
+msgctxt "SettingsBody"
 msgid "Really remove them?"
 msgstr "정말 삭제할까요?"
 
@@ -2113,6 +2141,14 @@ msgstr "정말 삭제할까요?"
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "정말 제거할까요?"
+
+msgctxt "SettingsBody"
+msgid "Really remove?"
+msgstr "정말 제거할까요?"
+
+msgctxt "SettingsBody"
+msgid "Really sign out?"
+msgstr "정말 로그아웃할까요?"
 
 msgctxt "DetailsBody"
 msgid "Really uninstall?"

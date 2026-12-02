@@ -2168,5 +2168,13 @@
   "جُلبت قائمة التحديثات قبل {n} يوم، فقد يوجد المزيد."
  ],
  "Your system asks for less motion, so it stays on.": "يطلب نظامك حركة أقل، لذا يبقى هذا مفعّلًا.",
- "Working": "قيد العمل"
+ "Working": "قيد العمل",
+ "Confirm forgetting this Prowlarr or Jackett": "تأكيد نسيان Prowlarr أو Jackett هذا",
+ "Confirm removing the plugin {}": "تأكيد إزالة الإضافة {}",
+ "Confirm removing the source {}": "تأكيد إزالة المصدر {}",
+ "Confirm signing out of GOG": "تأكيد تسجيل الخروج من GOG",
+ "Confirm signing out of GitHub": "تأكيد تسجيل الخروج من GitHub",
+ "Confirm signing out of Steam": "تأكيد تسجيل الخروج من Steam",
+ "Really forget it?": "نسيانه فعلًا؟",
+ "Really sign out?": "تسجيل الخروج فعلًا؟"
 }

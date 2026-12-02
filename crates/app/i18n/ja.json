@@ -2028,5 +2028,13 @@
   "アップデートの一覧は {n} 日前に取得されたため、ほかにもある可能性があります。"
  ],
  "Your system asks for less motion, so it stays on.": "システムが動きを減らす設定になっているため、オンのままになります。",
- "Working": "処理中"
+ "Working": "処理中",
+ "Confirm forgetting this Prowlarr or Jackett": "この Prowlarr または Jackett を忘れることを確認",
+ "Confirm removing the plugin {}": "プラグイン {} の削除を確認",
+ "Confirm removing the source {}": "提供元 {} の削除を確認",
+ "Confirm signing out of GOG": "GOG からのサインアウトを確認",
+ "Confirm signing out of GitHub": "GitHub からのサインアウトを確認",
+ "Confirm signing out of Steam": "Steam からのサインアウトを確認",
+ "Really forget it?": "本当に忘れますか？",
+ "Really sign out?": "本当にサインアウトしますか？"
 }

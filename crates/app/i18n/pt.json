@@ -2056,5 +2056,13 @@
   "A lista de atualizações foi obtida há {n} dias, então pode haver mais."
  ],
  "Your system asks for less motion, so it stays on.": "Seu sistema pede menos movimento, então isso fica ativado.",
- "Working": "Trabalhando"
+ "Working": "Trabalhando",
+ "Confirm forgetting this Prowlarr or Jackett": "Confirmar que este Prowlarr ou Jackett seja esquecido",
+ "Confirm removing the plugin {}": "Confirmar a remoção do plugin {}",
+ "Confirm removing the source {}": "Confirmar a remoção da fonte {}",
+ "Confirm signing out of GOG": "Confirmar a saída do GOG",
+ "Confirm signing out of GitHub": "Confirmar a saída do GitHub",
+ "Confirm signing out of Steam": "Confirmar a saída do Steam",
+ "Really forget it?": "Esquecer mesmo?",
+ "Really sign out?": "Sair mesmo?"
 }

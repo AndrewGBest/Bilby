@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
-import { ChoiceChip, Button, Busy, Toggle, SafetyRows, SafetyTally } from "widgets.slint";
+import { ChoiceChip, Button, Busy, ConfirmButton, Toggle, SafetyRows, SafetyTally } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
 // One app out of several for the same service, chosen from a list that drops down.
@@ -347,7 +347,7 @@ export component SettingsBody inherits Rectangle {
                     }
                     VerticalLayout {
                         alignment: center;
-                        Button { text: @tr("Remove"); primary: false; accessible-label: @tr("Remove the source {}", own.label); clicked => { Store.remove-own-source(own.id); } }
+                        ConfirmButton { label: @tr("Remove"); ask: @tr("Really remove?"); name: @tr("Remove the source {}", own.label); ask-name: @tr("Confirm removing the source {}", own.label); about: own.id; confirmed => { Store.remove-own-source(own.id); } }
                     }
                 }
                 HorizontalLayout {
@@ -558,7 +558,7 @@ export component SettingsBody inherits Rectangle {
                     Text { horizontal-stretch: 1; text: plugin; color: Theme.text; font-size: 14px; vertical-alignment: center; overflow: elide; }
                     VerticalLayout {
                         alignment: center;
-                        Button { text: @tr("Remove"); primary: false; accessible-label: @tr("Remove the plugin {}", plugin); clicked => { Store.remove-torrent-plugin(plugin); } }
+                        ConfirmButton { label: @tr("Remove"); ask: @tr("Really remove?"); name: @tr("Remove the plugin {}", plugin); ask-name: @tr("Confirm removing the plugin {}", plugin); about: plugin; confirmed => { Store.remove-torrent-plugin(plugin); } }
                     }
                 }
                 HorizontalLayout {
@@ -699,11 +699,14 @@ export component SettingsBody inherits Rectangle {
                             indexers-key.text = "";
                         }
                     }
-                    if Store.indexers-address != "" : Button {
-                        text: @tr("Forget");
-                        primary: false;
-                        accessible-label: @tr("Forget this Prowlarr or Jackett");
-                        clicked => {
+                    // Its key would have to be typed again.
+                    if Store.indexers-address != "" : ConfirmButton {
+                        label: @tr("Forget");
+                        ask: @tr("Really forget it?");
+                        name: @tr("Forget this Prowlarr or Jackett");
+                        ask-name: @tr("Confirm forgetting this Prowlarr or Jackett");
+                        about: Store.indexers-address;
+                        confirmed => {
                             Store.connect-indexers("", "");
                             indexers-address.text = "";
                             indexers-key.text = "";
@@ -1145,7 +1148,7 @@ export component SettingsBody inherits Rectangle {
                     alignment: start;
                     spacing: 8px;
                     if Store.steam-state != 0 : Button { text: @tr("Stop waiting"); primary: false; accessible-label: @tr("Stop waiting for Steam"); clicked => { Store.steam-cancel(); } }
-                    if Store.steam-signed-in && Store.steam-state == 0 : Button { text: @tr("Sign out"); primary: false; accessible-label: @tr("Sign out of Steam"); clicked => { Store.steam-signout(); } }
+                    if Store.steam-signed-in && Store.steam-state == 0 : ConfirmButton { label: @tr("Sign out"); ask: @tr("Really sign out?"); name: @tr("Sign out of Steam"); ask-name: @tr("Confirm signing out of Steam"); confirmed => { Store.steam-signout(); } }
                 }
             }
 
@@ -1162,7 +1165,7 @@ export component SettingsBody inherits Rectangle {
                     spacing: 8px;
                     if !Store.gog-signed-in && Store.gog-state == 0 : Button { primary: true; text: @tr("Sign in to GOG"); clicked => { Store.gog-signin(); } }
                     if Store.gog-state != 0 : Button { text: @tr("Stop waiting"); primary: false; accessible-label: @tr("Stop waiting for GOG"); clicked => { Store.gog-cancel(); } }
-                    if Store.gog-signed-in && Store.gog-state == 0 : Button { text: @tr("Sign out"); primary: false; accessible-label: @tr("Sign out of GOG"); clicked => { Store.gog-signout(); } }
+                    if Store.gog-signed-in && Store.gog-state == 0 : ConfirmButton { label: @tr("Sign out"); ask: @tr("Really sign out?"); name: @tr("Sign out of GOG"); ask-name: @tr("Confirm signing out of GOG"); confirmed => { Store.gog-signout(); } }
                 }
             }
 
@@ -1273,12 +1276,12 @@ export component SettingsBody inherits Rectangle {
                             root.token-saved = true;
                         }
                     }
-                    if Store.has-token : Button {
-                        text: @tr("Sign out");
-                        primary: false;
-                        danger: true;
-                        accessible-label: @tr("Sign out of GitHub");
-                        clicked => {
+                    if Store.has-token : ConfirmButton {
+                        label: @tr("Sign out");
+                        ask: @tr("Really sign out?");
+                        name: @tr("Sign out of GitHub");
+                        ask-name: @tr("Confirm signing out of GitHub");
+                        confirmed => {
                             Store.save-token("");
                             root.token-saved = false;
                         }
@@ -1430,19 +1433,13 @@ export component SettingsBody inherits Rectangle {
                         accessible-label: @tr("Measure what Bilby's files take up");
                         clicked => { Store.measure-storage(); }
                     }
-                    if Store.storage-left-count > 0 : Button {
-                        property <bool> armed;
-                        // Asked twice: these are files in the person's own folder.
-                        text: self.armed ? @tr("Really remove them?") : @tr("Remove those installers");
-                        primary: false;
-                        danger: true;
-                        accessible-label: self.armed ? @tr("Confirm removing the installers") : @tr("Remove the installers of apps that are installed");
-                        clicked => {
-                            if (self.armed) {
-                                Store.remove-leftovers();
-                            }
-                            self.armed = !self.armed;
-                        }
+                    // Asked twice: these are files in the person's own folder.
+                    if Store.storage-left-count > 0 : ConfirmButton {
+                        label: @tr("Remove those installers");
+                        ask: @tr("Really remove them?");
+                        name: @tr("Remove the installers of apps that are installed");
+                        ask-name: @tr("Confirm removing the installers");
+                        confirmed => { Store.remove-leftovers(); }
                     }
                 }
             }

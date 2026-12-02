@@ -17,6 +17,8 @@ fn signing_in_to_gog_keeps_only_the_list_of_what_the_account_owns() {
     assert!(!s.app.owns(&AppId::parse("gog:7").unwrap()));
 
     s.click("Sign out of GOG");
+    assert!(s.store().get_gog_signed_in(), "one press only asks");
+    s.click("Confirm signing out of GOG");
     assert!(!s.store().get_gog_signed_in() && s.saved().gog.is_none());
     assert!(!s.dirs.config.join("gog-session").exists(), "the sign-in window's own data goes too");
     assert!(!s.app.owns(&AppId::parse("gog:1207658924").unwrap()));
@@ -78,6 +80,8 @@ fn signing_in_to_steam_in_the_stores_window_records_what_the_account_owns() {
     // Signing out forgets the list and the window's own data.
     assert!(s.dirs.config.join("steam-session").join("cookies").exists());
     s.click("Sign out of Steam");
+    assert!(s.store().get_steam_signed_in(), "one press only asks");
+    s.click("Confirm signing out of Steam");
     assert!(!s.store().get_steam_signed_in() && s.saved().steam.is_none());
     assert!(!s.dirs.config.join("steam-session").exists());
     assert!(!s.app.owns(&AppId::parse("steam:440").unwrap()));
