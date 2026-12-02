@@ -1355,8 +1355,11 @@ export component DetailsBody inherits Rectangle {
     // An update is waiting with the tool that installed it, not with the store.
     property <bool> outside: Store.outside-update && !(mine && busy) && !Store.queued;
     property <bool> open-instead: Store.can-open && !is-update && !outside && !(mine && busy);
+    // A game whose anti-cheat keeps it from being played here (its tile's warning):
+    // that is said first, and installing it is not what the page invites.
+    property <bool> blocked: Store.app.alert != "";
     // Waiting its turn: a press takes it out of the queue, and the button says so.
-    property <string> action: mine && busy ? @tr("Cancel") : Store.queued ? @tr("Queued · take it out") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.installed-version != "" && (best.verb == @tr("Install") || best.verb == @tr("Build and install")) ? @tr("Reinstall") : best.verb;
+    property <string> action: mine && busy ? @tr("Cancel") : Store.queued ? @tr("Queued · take it out") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.installed-version != "" && (best.verb == @tr("Install") || best.verb == @tr("Build and install")) ? @tr("Reinstall") : blocked && best.verb == @tr("Install") ? @tr("Install anyway") : best.verb;
     function act() {
         if (mine && busy) {
             Store.cancel-install();
@@ -1404,9 +1407,9 @@ export component DetailsBody inherits Rectangle {
                             text: root.action;
                             progress: root.mine && root.busy ? Store.install-progress : -1;
                             // One main button at a time: where something else is needed first, that is it.
-                    primary: !(root.mine && root.busy) && Store.helper-id == "";
+                    primary: !(root.mine && root.busy) && Store.helper-id == "" && !root.blocked;
                             enabled: !root.busy || root.mine;
-                            accessible-label: (root.mine && root.busy ? @tr("Cancel") : root.outside ? @tr("Update") : root.open-instead ? @tr("Open") : root.best.verb) + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label);
+                            accessible-label: root.action + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label);
                             clicked => { root.act(); }
                         }
                     }
@@ -1420,9 +1423,9 @@ export component DetailsBody inherits Rectangle {
                     text: root.action;
                     progress: root.mine && root.busy ? Store.install-progress : -1;
                     // One main button at a time: where something else is needed first, that is it.
-                    primary: !(root.mine && root.busy) && Store.helper-id == "";
+                    primary: !(root.mine && root.busy) && Store.helper-id == "" && !root.blocked;
                     enabled: !root.busy || root.mine;
-                    accessible-label: (root.mine && root.busy ? @tr("Cancel") : root.outside ? @tr("Update") : root.open-instead ? @tr("Open") : root.best.verb) + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label);
+                    accessible-label: root.action + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label);
                     clicked => { root.act(); }
                 }
                 Button {
@@ -1439,6 +1442,7 @@ export component DetailsBody inherits Rectangle {
             // Whether it can be used here, straight under the button that would install
             // it, before anything else: not for this device, something needed first
             // (and the way to it), a caution about the file offered.
+            if root.blocked && Store.runs != "" && !Store.details-loading : Callout { text: Store.runs; tone: Store.runs-state == 3 ? Theme.bad : Theme.warn; }
             if root.has-option && root.best.note != "" : Callout { text: root.best.note; }
             if Store.warning != "" : Callout { text: Store.warning; }
             if Store.removal-link != "" : HorizontalLayout {
@@ -1768,7 +1772,8 @@ export component DetailsBody inherits Rectangle {
             if Store.safety.length > 0 && Store.safety-open && !Store.details-loading : SafetyPanel { compact: root.compact; }
             // Will it run here: said in the colour of its answer, so that green,
             // amber and red each mean something.
-            if Store.runs != "" && !Store.details-loading : HorizontalLayout {
+            // (A blocked game's is said under the button instead.)
+            if Store.runs != "" && !Store.details-loading && !root.blocked : HorizontalLayout {
                 spacing: 8px;
                 alignment: start;
                 accessible-role: text;
@@ -2150,7 +2155,7 @@ export component DetailsBody inherits Rectangle {
                 Rectangle { height: 6px; }
                 if Store.app.author != "" && Store.app.author != Store.app.source : InfoRow { name: @tr("Made by"); value: Store.app.author + (Store.app.verified ? " " + @tr("(confirmed by {})", Store.app.source) : ""); }
                 if Store.release-date != "" : InfoRow { name: @tr("Released"); value: Store.release-date; }
-                if root.has-option : InfoRow { name: @tr("Works on"); value: Store.platform-title; }
+                if root.has-option && !root.blocked : InfoRow { name: @tr("Works on"); value: Store.platform-title; }
                 if Store.app.installed-size != "" : InfoRow { name: @tr("Size once installed"); value: Store.app.installed-size; }
                 if Store.technical.length > 0 : Rectangle {
                     height: 38px;

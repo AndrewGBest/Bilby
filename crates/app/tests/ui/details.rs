@@ -676,3 +676,33 @@ fn a_step_back_is_never_called_an_update() {
     s.store().set_installed_version("3.4.0".into());
     assert!(s.has("Installed  ·  3.4.0"));
 }
+
+/// A game whose anti-cheat keeps it from being played here leads with that: said under
+/// the button, which is no longer the one the page invites, and nothing says it "works
+/// on" this device. Its tile offers no quick install.
+#[test]
+fn a_game_blocked_here_leads_with_the_block() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    // Tall enough for the whole page to be in view, the Information table included.
+    s.ui.window().set_size(slint::LogicalSize::new(1280.0, 4000.0));
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    let best = s.store().get_options().row_data(0).unwrap().label.to_string();
+    assert!(s.has(&format!("Install {best}")) && s.has("Works on"));
+    // As the page is for such a game (here made so by hand: the demo has none).
+    let mut card = s.store().get_app();
+    card.alert = "Blocked on Linux".into();
+    s.store().set_app(card.clone());
+    let said = "AreWeAntiCheatYet reports that it does not work on Linux because its makers have set its anti-cheat to refuse Proton.";
+    s.store().set_runs(said.into());
+    s.store().set_runs_state(3);
+    assert!(s.has(&format!("Install anyway {best}")), "the button says it would go against the warning");
+    assert!(s.has(said), "the block is said");
+    assert!(!s.has("Works on"), "and the page does not say it works here");
+
+    // Its tile: the warning, and no button to install it from the list.
+    card.name = "Blockedgame".into();
+    let section = bilby::Section { title: "Test".into(), apps: slint::ModelRc::new(slint::VecModel::from(vec![card])) };
+    s.store().set_details_open(false);
+    s.store().set_sections(slint::ModelRc::new(slint::VecModel::from(vec![section])));
+    assert!(s.has("Blockedgame") && !s.has("Install Blockedgame now"));
+}

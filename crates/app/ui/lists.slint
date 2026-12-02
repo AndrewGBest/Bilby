@@ -109,7 +109,9 @@ export component AppTile inherits Rectangle {
                 }
             }
             // As in any store: get it straight from the list.
-            if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") : Button {
+            // (Not for a game whose anti-cheat keeps it from being played here: its
+            // warning is what the tile says, and its page says the rest.)
+            if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") && app.alert == "" : Button {
                 font-size: Theme.text-small;
                 min-width: 76px;
                 // A website is added, not installed: nothing is downloaded.
@@ -157,7 +159,8 @@ export component AppRow inherits Rectangle {
                 overflow: elide;
             }
         }
-        if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") : VerticalLayout {
+        // (As on a tile: none for a game whose anti-cheat keeps it from being played here.)
+        if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") && app.alert == "" : VerticalLayout {
             alignment: center;
             Button {
                 font-size: Theme.text-small;
