@@ -31,6 +31,8 @@ pub struct Steam {
     /// Whose prices to ask for.
     country: String,
     os: Os,
+    /// This machine's processor: Steam's games are built for x86 processors.
+    arch: crate::platform::Arch,
     /// Steam's `steamapps` folders on this machine.
     libraries: Vec<PathBuf>,
     /// Whether the Steam app is there to hand over to.
@@ -144,7 +146,18 @@ impl Steam {
         // What Valve found when it tested a game on SteamOS is on the store's own address.
         let store =
             if api == STEAM_API { "https://store.steampowered.com".to_string() } else { format!("{api}/store") };
-        Steam { http, api, browse, protondb, store, country: "US".to_string(), os: platform.os, libraries, present }
+        Steam {
+            http,
+            api,
+            browse,
+            protondb,
+            store,
+            country: "US".to_string(),
+            os: platform.os,
+            arch: platform.arch,
+            libraries,
+            present,
+        }
     }
 
     /// Ask for the prices of this country (two letters, as in `CA`); anything that is
@@ -274,10 +287,53 @@ impl Steam {
         match self.os {
             Os::Windows => on.windows.then_some(true),
             Os::MacOs => on.mac.then_some(true),
+            // Steam's games for Linux and for Windows alike are built for x86 processors.
+            // On another (arm64), only a Steam that is installed there can run them, by
+            // translating them as it goes, so none is offered without one.
+            Os::Linux if self.arch != crate::platform::Arch::X86_64 && !self.present => None,
             // `true` is native; `false` is "through Proton".
             Os::Linux => (on.linux || on.windows).then_some(on.linux),
             _ => None,
         }
+    }
+
+    /// An app's summary from the details Steam gave for it.
+    fn summary_from(&self, key: &str, d: Details) -> Result<AppSummary> {
+        let mut app = AppSummary::new(AppId::new(SourceKind::Steam, d.steam_appid.to_string()), d.name.clone());
+        app.author = d.developers.first().cloned().unwrap_or_default();
+        app.summary = super::flathub::strip_html(d.short_description.as_deref().unwrap_or(""));
+        app.homepage = format!("https://store.steampowered.com/app/{}", d.steam_appid);
+        app.popularity = d.recommendations.as_ref().map(|r| r.total).filter(|n| *n > 0);
+        app.rating = self.verdict(key);
+        app.price = price_text(d.price_overview.as_ref(), d.is_free);
+        app.discount = discount_of(d.price_overview.as_ref());
+        app.controls = controls_of(d.controller_support.as_deref());
+        app.icon_url = own_picture(d.header_image.clone());
+        app.adult = adult_only(&d.content_descriptors.ids);
+        // What the person should know before pressing the button, most important first.
+        let mut notices: Vec<String> = Vec::new();
+        if d.release_date.as_ref().is_some_and(|r| r.coming_soon) {
+            notices.push("Not released yet.".to_string());
+        }
+        if !self.present {
+            notices.push("Steam is not installed on this device.".to_string());
+        }
+        if self.runs_here(&d.platforms) == Some(false) {
+            notices.extend(self.by_valve(d.steam_appid).map(str::to_string));
+            match self.on_linux(d.steam_appid) {
+                Some(reported) => notices.extend(reported),
+                None => notices.push(PROTON[5].to_string()),
+            }
+        }
+        // An account at another company, or another launcher, that the game needs as
+        // well as Steam ("EA Account", "Ubisoft Connect launcher"), as Steam says it.
+        if let Some(needs) = d.ext_user_account_notice.as_deref().map(account_named).filter(|n| !n.is_empty()) {
+            notices.push(format!("Steam says it also needs: {needs}."));
+        }
+        if !notices.is_empty() {
+            app.warning = Some(notices.join(" "));
+        }
+        Ok(self.mark_installed(app))
     }
 
     fn mark_installed(&self, mut app: AppSummary) -> AppSummary {
@@ -902,8 +958,18 @@ impl Source for Steam {
                 break;
             }
         }
+        // One that does not run here is left out: the details asked for once serve both.
         let found: Vec<AppSummary> = std::thread::scope(|scope| {
-            let asked: Vec<_> = ids.iter().map(|id| scope.spawn(move || self.summary(id).ok())).collect();
+            let asked: Vec<_> = ids
+                .iter()
+                .map(|id| {
+                    scope.spawn(move || {
+                        let d = self.details(id).ok()?;
+                        self.runs_here(&d.platforms)?;
+                        self.summary_from(id, d).ok()
+                    })
+                })
+                .collect();
             asked.into_iter().filter_map(|answer| answer.join().ok().flatten()).collect()
         });
         found.into_iter().take(limit).collect()
@@ -911,41 +977,7 @@ impl Source for Steam {
 
     fn summary(&self, key: &str) -> Result<AppSummary> {
         let d = self.details(key)?;
-        let mut app = AppSummary::new(AppId::new(SourceKind::Steam, d.steam_appid.to_string()), d.name.clone());
-        app.author = d.developers.first().cloned().unwrap_or_default();
-        app.summary = super::flathub::strip_html(d.short_description.as_deref().unwrap_or(""));
-        app.homepage = format!("https://store.steampowered.com/app/{}", d.steam_appid);
-        app.popularity = d.recommendations.as_ref().map(|r| r.total).filter(|n| *n > 0);
-        app.rating = self.verdict(key);
-        app.price = price_text(d.price_overview.as_ref(), d.is_free);
-        app.discount = discount_of(d.price_overview.as_ref());
-        app.controls = controls_of(d.controller_support.as_deref());
-        app.icon_url = own_picture(d.header_image.clone());
-        app.adult = adult_only(&d.content_descriptors.ids);
-        // What the person should know before pressing the button, most important first.
-        let mut notices: Vec<String> = Vec::new();
-        if d.release_date.as_ref().is_some_and(|r| r.coming_soon) {
-            notices.push("Not released yet.".to_string());
-        }
-        if !self.present {
-            notices.push("Steam is not installed on this device.".to_string());
-        }
-        if self.runs_here(&d.platforms) == Some(false) {
-            notices.extend(self.by_valve(d.steam_appid).map(str::to_string));
-            match self.on_linux(d.steam_appid) {
-                Some(reported) => notices.extend(reported),
-                None => notices.push(PROTON[5].to_string()),
-            }
-        }
-        // An account at another company, or another launcher, that the game needs as
-        // well as Steam ("EA Account", "Ubisoft Connect launcher"), as Steam says it.
-        if let Some(needs) = d.ext_user_account_notice.as_deref().map(account_named).filter(|n| !n.is_empty()) {
-            notices.push(format!("Steam says it also needs: {needs}."));
-        }
-        if !notices.is_empty() {
-            app.warning = Some(notices.join(" "));
-        }
-        Ok(self.mark_installed(app))
+        self.summary_from(key, d)
     }
 
     /// What Steam has on sale today that runs here, from its own front page.
@@ -1184,6 +1216,32 @@ pub fn run_link(id: &str) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn on_an_arm_computer_a_game_runs_only_through_a_steam_installed_there() {
+        struct Nowhere;
+        impl Http for Nowhere {
+            fn get(&self, url: &str) -> Result<String> {
+                Err(Error::NotFound(url.to_string()))
+            }
+            fn download(&self, url: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+                Err(Error::NotFound(url.to_string()))
+            }
+        }
+        let arm = Platform::preset("linux-arm64-debian").unwrap();
+        let both = Platforms { windows: true, mac: false, linux: true };
+        let without = Steam::with_api(Arc::new(Nowhere), STEAM_API, &arm, Vec::new(), false);
+        assert_eq!(without.runs_here(&both), None, "its games are built for x86: none is offered");
+        let with = Steam::with_api(Arc::new(Nowhere), STEAM_API, &arm, Vec::new(), true);
+        assert_eq!(with.runs_here(&both), Some(true), "Steam on the machine runs them");
+        let x86 = Platform::preset("linux-x64-arch").unwrap();
+        let usual = Steam::with_api(Arc::new(Nowhere), STEAM_API, &x86, Vec::new(), false);
+        assert_eq!(
+            usual.runs_here(&Platforms { windows: true, mac: false, linux: false }),
+            Some(false),
+            "through Proton"
+        );
+    }
 
     #[test]
     fn a_search_answer_with_a_number_where_text_was_expected_is_still_read() {

@@ -2191,5 +2191,8 @@
  "PDF editors": "محررات PDF",
  "Edits, merges, compresses and converts PDFs on Windows.": "يحرّر ملفات PDF ويدمجها ويضغطها ويحوّلها على Windows.",
  "Merges, splits, turns and reorders the pages of PDFs.": "يدمج صفحات ملفات PDF ويقسمها ويديرها ويعيد ترتيبها.",
- "Writes, draws and signs on PDFs, with a pen or the mouse.": "يكتب ويرسم ويوقّع على ملفات PDF بالقلم أو الفأرة."
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "يكتب ويرسم ويوقّع على ملفات PDF بالقلم أو الفأرة.",
+ "This app needs FUSE 2 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "يحتاج هذا التطبيق إلى FUSE 2 ليعمل، وهو غير موجود في هذا النظام. سيثبّته Bilby لك مع التطبيق. سيطلب نظامك كلمة المرور. إن تعذّر ذلك، يفكّ Bilby حزمة التطبيق ليعمل بدونه.",
+ "This app needs FUSE 3 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "يحتاج هذا التطبيق إلى FUSE 3 ليعمل، وهو غير موجود في هذا النظام. سيثبّته Bilby لك مع التطبيق. سيطلب نظامك كلمة المرور. إن تعذّر ذلك، يفكّ Bilby حزمة التطبيق ليعمل بدونه.",
+ "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.": "يحتاج هذا التطبيق إلى FUSE 3 ليعمل، وهو غير موجود في هذا النظام. سيفكّ Bilby حزمة التطبيق بدلًا من ذلك ليعمل بدونه. لا شيء عليك فعله."
 }

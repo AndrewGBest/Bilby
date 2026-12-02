@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- Fewer things are offered that cannot run here: snaps and Flathub apps not built for
+  this processor (Spotify on an arm64 Linux machine), Steam's "more like this" games
+  that do not run here, Steam and GOG games on an arm64 Linux machine without Steam
+  installed, and Windows programs on Linux that have no installer Proton can run. An
+  AppImage that only needs FUSE 3's mounting tool is offered FUSE 3, not FUSE 2, and
+  the message about FUSE is now in every language.
+
 - One search result in a shape a store has changed no longer makes the whole store's
   answer fail: it is left out and the rest are shown. Every store is now also asked
   one search each day in CI, which opens an issue when one stops answering as Bilby

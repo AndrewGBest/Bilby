@@ -30,6 +30,9 @@ pub struct Flathub {
     roots: Vec<PathBuf>,
     /// The language names and descriptions are asked for in, as Flathub names it.
     locale: String,
+    /// This device's processor as Flathub names it ("x86_64", "aarch64"): a search
+    /// leaves out apps not built for it. None keeps every one.
+    arch: Option<&'static str>,
 }
 
 impl Flathub {
@@ -38,7 +41,21 @@ impl Flathub {
     }
 
     pub fn with_api(http: Arc<dyn Http>, api: &str, roots: Vec<PathBuf>) -> Flathub {
-        Flathub { http, api: api.trim_end_matches('/').to_string(), roots, locale: "en".to_string() }
+        Flathub { http, api: api.trim_end_matches('/').to_string(), roots, locale: "en".to_string(), arch: None }
+    }
+
+    /// Search only for what is built for this processor.
+    pub fn for_arch(mut self, arch: crate::platform::Arch) -> Flathub {
+        use crate::platform::Arch;
+        self.arch = Some(match arch {
+            Arch::X86_64 => "x86_64",
+            Arch::Aarch64 => "aarch64",
+            // Flathub builds for those two alone.
+            Arch::X86 => "i386",
+            Arch::Arm32 => "arm",
+            Arch::Riscv64 => "riscv64",
+        });
+        self
     }
 
     /// Ask for names and descriptions in this language (a code such as `fr`), where
@@ -111,6 +128,9 @@ struct Hit {
     /// Flathub's own trend score. Its scale is not documented, so only its sign is used:
     /// above zero means the app is being installed more than it was.
     trending: Option<f64>,
+    /// The processors it is built for.
+    #[serde(default)]
+    arches: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -303,6 +323,8 @@ impl Flathub {
     fn summaries_of(&self, hits: Vec<Hit>) -> Vec<AppSummary> {
         hits.into_iter()
             .filter(|h| valid_key(SourceKind::Flathub, &h.app_id))
+            // Not built for this processor: Flatpak would not install it here.
+            .filter(|h| h.arches.is_empty() || self.arch.is_none_or(|arch| h.arches.iter().any(|a| a == arch)))
             .map(|h| {
                 let mut app = self.summary_from(h.app_id, h.name, h.summary, h.developer_name);
                 app.popularity = h.installs_last_month;
@@ -733,6 +755,41 @@ mod tests {
         assert_eq!(strip_html("plain"), "plain");
         assert_eq!(strip_html("broken <p"), "broken");
         assert_eq!(strip_html(""), "");
+    }
+
+    #[test]
+    fn a_search_keeps_to_what_is_built_for_this_processor() {
+        struct Nowhere;
+        impl Http for Nowhere {
+            fn get(&self, url: &str) -> crate::error::Result<String> {
+                Err(crate::error::Error::NotFound(url.to_string()))
+            }
+            fn download(
+                &self,
+                url: &str,
+                _: &std::path::Path,
+                _: &mut dyn FnMut(u64, Option<u64>) -> bool,
+            ) -> crate::error::Result<String> {
+                Err(crate::error::Error::NotFound(url.to_string()))
+            }
+        }
+        // As Flathub answered a search for "spotify": its own client is x86_64 only.
+        let answer = r#"{"hits": [
+            {"app_id": "com.spotify.Client", "name": "Spotify", "arches": ["x86_64"]},
+            {"app_id": "io.github.hrkfdn.ncspot", "name": "ncspot", "arches": ["aarch64", "x86_64"]},
+            {"app_id": "org.example.Old", "name": "Old"}]}"#;
+        let names = |arch| {
+            let found: SearchResponse = serde_json::from_str(answer).unwrap();
+            let flathub = Flathub::new(Arc::new(Nowhere), Vec::new()).for_arch(arch);
+            flathub.summaries_of(found.hits).into_iter().map(|app| app.name).collect::<Vec<_>>()
+        };
+        use crate::platform::Arch;
+        assert_eq!(
+            names(Arch::Aarch64),
+            ["ncspot", "Old"],
+            "not built for arm64: left out (and one that does not say, kept)"
+        );
+        assert_eq!(names(Arch::X86_64), ["Spotify", "ncspot", "Old"]);
     }
 
     #[test]

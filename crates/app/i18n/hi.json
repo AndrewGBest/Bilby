@@ -2079,5 +2079,8 @@
  "PDF editors": "PDF एडिटर",
  "Edits, merges, compresses and converts PDFs on Windows.": "Windows पर PDF बदलता, जोड़ता, छोटा करता और कन्वर्ट करता है।",
  "Merges, splits, turns and reorders the pages of PDFs.": "PDF के पन्नों को जोड़ता, बाँटता, घुमाता और फिर से क्रम में लगाता है।",
- "Writes, draws and signs on PDFs, with a pen or the mouse.": "पेन या माउस से PDF पर लिखता, चित्र बनाता और हस्ताक्षर करता है।"
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "पेन या माउस से PDF पर लिखता, चित्र बनाता और हस्ताक्षर करता है।",
+ "This app needs FUSE 2 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "इस ऐप को चलने के लिए FUSE 2 चाहिए, जो इस सिस्टम में नहीं है। Bilby इसे ऐप के साथ आपके लिए इंस्टॉल करेगा। आपका सिस्टम आपका पासवर्ड पूछेगा। अगर ऐसा नहीं हो पाया, तो Bilby ऐप को अनपैक कर देगा ताकि वह इसके बिना चले।",
+ "This app needs FUSE 3 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "इस ऐप को चलने के लिए FUSE 3 चाहिए, जो इस सिस्टम में नहीं है। Bilby इसे ऐप के साथ आपके लिए इंस्टॉल करेगा। आपका सिस्टम आपका पासवर्ड पूछेगा। अगर ऐसा नहीं हो पाया, तो Bilby ऐप को अनपैक कर देगा ताकि वह इसके बिना चले।",
+ "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.": "इस ऐप को चलने के लिए FUSE 3 चाहिए, जो इस सिस्टम में नहीं है। Bilby इसकी जगह ऐप को अनपैक कर देगा ताकि वह इसके बिना चले। आपको कुछ नहीं करना है।"
 }

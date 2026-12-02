@@ -2079,5 +2079,8 @@
  "PDF editors": "PDF-Editoren",
  "Edits, merges, compresses and converts PDFs on Windows.": "Bearbeitet, verbindet, komprimiert und wandelt PDFs unter Windows um.",
  "Merges, splits, turns and reorders the pages of PDFs.": "Verbindet, teilt, dreht und ordnet die Seiten von PDFs neu.",
- "Writes, draws and signs on PDFs, with a pen or the mouse.": "Schreibt, zeichnet und unterschreibt auf PDFs, mit Stift oder Maus."
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "Schreibt, zeichnet und unterschreibt auf PDFs, mit Stift oder Maus.",
+ "This app needs FUSE 2 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "Diese App braucht FUSE 2, das diesem System fehlt. Bilby installiert es für dich zusammen mit der App. Dein System fragt nach deinem Passwort. Wenn das nicht geht, entpackt Bilby die App, damit sie auch ohne läuft.",
+ "This app needs FUSE 3 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "Diese App braucht FUSE 3, das diesem System fehlt. Bilby installiert es für dich zusammen mit der App. Dein System fragt nach deinem Passwort. Wenn das nicht geht, entpackt Bilby die App, damit sie auch ohne läuft.",
+ "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.": "Diese App braucht FUSE 3, das diesem System fehlt. Bilby entpackt sie stattdessen, damit sie auch ohne läuft. Du musst nichts tun."
 }

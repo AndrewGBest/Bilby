@@ -736,9 +736,11 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     let fields = "title,summary,description,publisher,version,media,download,license,confinement";
     let find = format!("/snap/find?q=vlc&fields={fields}");
     let info = format!("/snap/info/vlc?fields={fields}");
+    let find_arm = format!("/snap/find?q=vlc&fields={fields}&architecture=arm64");
     let server = Server::start(vec![
         (find.as_str(), Reply::json(&fixture("snap_find.json"))),
         (info.as_str(), Reply::json(&fixture("snap_info.json"))),
+        (find_arm.as_str(), Reply::json(r#"{"results": []}"#)),
     ]);
     let source = SnapStore::with_api(Arc::new(client(&server, None)), &server.url("/snap"));
     assert!(!source.available_on(&Platform::preset("linux-x64-debian").unwrap()), "only where snapd is set up");
@@ -750,6 +752,15 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     assert!(!release.version.is_empty() && release.assets[0].size > 0);
     assert_eq!(release.assets[0].info.as_ref().unwrap().format, bilby_core::asset::Format::SnapStore);
     assert!(source.about("vlc").unwrap().unwrap().starts_with("VLC is"));
+    // On an arm64 machine: the store is asked for arm64 builds, and a snap built for
+    // amd64 alone (as this one is) has nothing to install there.
+    let arm = SnapStore::with_api(Arc::new(client(&server, None)), &server.url("/snap"))
+        .for_arch(bilby_core::platform::Arch::Aarch64);
+    assert!(arm.search("vlc", 5).unwrap().is_empty(), "asked for arm64 builds only");
+    assert!(arm.releases("vlc").unwrap().is_empty(), "no amd64 build offered on arm64");
+    let amd = SnapStore::with_api(Arc::new(client(&server, None)), &server.url("/snap"))
+        .for_arch(bilby_core::platform::Arch::X86_64);
+    assert_eq!(amd.releases("vlc").unwrap().len(), 1);
     // Nothing is installed where snapd has no folders. (Asked of an empty folder, not
     // of the computer the test runs on, which may well have snaps.)
     let nowhere = std::env::temp_dir().join(format!("bilby-no-snaps-{}", std::process::id()));
