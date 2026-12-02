@@ -896,6 +896,10 @@ msgctxt "LibraryItem"
 msgid "Details"
 msgstr "التفاصيل"
 
+msgctxt "TvShell"
+msgid "Details and links"
+msgstr "التفاصيل والروابط"
+
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "تفاصيل {}"
@@ -1043,6 +1047,10 @@ msgstr "المفضلة"
 msgctxt "Spotlight"
 msgid "Featured"
 msgstr "مميّزة"
+
+msgctxt "TvShell"
+msgid "Files for other devices"
+msgstr "ملفات لأجهزة أخرى"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -2204,6 +2212,10 @@ msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "إعادة التثبيت"
 
+msgctxt "TvShell"
+msgid "Related"
+msgstr "ذو صلة"
+
 msgctxt "DetailsBody"
 msgid "Released"
 msgstr "تاريخ الإصدار"
@@ -3105,6 +3117,10 @@ msgstr "هذه تؤدي العمل نفسه"
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "تأتي من الخدمة التي تستخدمها متاجر تطبيقات GNOME و KDE (odrs.gnome.org). تصل تقييمات النجوم في ملف واحد يوميًا لكل التطبيقات. المراجعات المكتوبة تُطلب عندما تفتح صفحة تطبيق له مراجعات، وهذا يُعلم تلك الخدمة بالتطبيق المقصود. لا يُرسل أي شيء يحدد هويتك."
+
+msgctxt "TvShell"
+msgid "This app"
+msgstr "هذا التطبيق"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."

@@ -896,6 +896,10 @@ msgctxt "LibraryItem"
 msgid "Details"
 msgstr "詳細"
 
+msgctxt "TvShell"
+msgid "Details and links"
+msgstr "詳細とリンク"
+
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "{} の詳細"
@@ -1043,6 +1047,10 @@ msgstr "お気に入り"
 msgctxt "Spotlight"
 msgid "Featured"
 msgstr "おすすめ"
+
+msgctxt "TvShell"
+msgid "Files for other devices"
+msgstr "ほかのデバイス向けのファイル"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -2194,6 +2202,10 @@ msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "再インストール"
 
+msgctxt "TvShell"
+msgid "Related"
+msgstr "関連"
+
 msgctxt "DetailsBody"
 msgid "Released"
 msgstr "リリース日"
@@ -3090,6 +3102,10 @@ msgstr "同じことができるアプリ"
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "これらは GNOME と KDE のアプリストアが使っているサービス（odrs.gnome.org）から取得しています。星の評価は、全アプリ分が 1 日 1 回、1 つのファイルで届きます。文章のレビューは、レビューのあるアプリのページを開いたときに取得するため、どのアプリかがそのサービスに伝わります。あなたを特定する情報は送信されません。"
+
+msgctxt "TvShell"
+msgid "This app"
+msgstr "このアプリ"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."

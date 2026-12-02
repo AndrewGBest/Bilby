@@ -2039,5 +2039,9 @@
  "Really sign out?": "本当にサインアウトしますか？",
  "Add {}": "{} を追加",
  "Queued · take it out": "待機中 · 取り消す",
- "Press OK again": "もう一度 OK を押す"
+ "Press OK again": "もう一度 OK を押す",
+ "This app": "このアプリ",
+ "Related": "関連",
+ "Details and links": "詳細とリンク",
+ "Files for other devices": "ほかのデバイス向けのファイル"
 }

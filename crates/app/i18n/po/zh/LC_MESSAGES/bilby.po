@@ -896,6 +896,10 @@ msgctxt "LibraryItem"
 msgid "Details"
 msgstr "详情"
 
+msgctxt "TvShell"
+msgid "Details and links"
+msgstr "详情和链接"
+
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "{} 的详情"
@@ -1043,6 +1047,10 @@ msgstr "收藏"
 msgctxt "Spotlight"
 msgid "Featured"
 msgstr "精选"
+
+msgctxt "TvShell"
+msgid "Files for other devices"
+msgstr "适用于其他设备的文件"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -2194,6 +2202,10 @@ msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "重新安装"
 
+msgctxt "TvShell"
+msgid "Related"
+msgstr "相关内容"
+
 msgctxt "DetailsBody"
 msgid "Released"
 msgstr "发布日期"
@@ -3090,6 +3102,10 @@ msgstr "这些应用能做同样的事"
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "它们来自 GNOME 和 KDE 应用商店使用的服务（odrs.gnome.org）。星级评分每天以一个文件的形式获取，涵盖所有应用。文字评价则在你打开有评价的应用页面时请求，这会让该服务知道是哪个应用。不会发送任何能识别你身份的信息。"
+
+msgctxt "TvShell"
+msgid "This app"
+msgstr "此应用"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."
