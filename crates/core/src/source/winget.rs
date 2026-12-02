@@ -385,10 +385,14 @@ impl Source for Winget {
     }
 
     fn search_hits_are_final(&self) -> Option<&'static str> {
-        Some(match self.web {
-            Some(_) => Format::Exe.label(),
-            None => Format::WingetPackage.label(),
-        })
+        match self.web {
+            // Read from the catalog for Proton: whether there is an installer it can run
+            // (an .exe for this processor, not an .msi, a zip or an arm64 build alone) is
+            // known only from each package's manifest, so each hit is checked like any
+            // other source's, and one with none is not offered.
+            Some(_) => None,
+            None => Some(Format::WingetPackage.label()),
+        }
     }
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {
@@ -535,6 +539,10 @@ mod tests {
         assert!(winget.available_on(&linux));
         // Without the index there is simply nothing found.
         assert!(winget.search("vlc", 5).unwrap().is_empty());
+        // Read for Proton, a hit is not taken for an installable .exe on its name: each
+        // is checked for an installer Proton runs (see `for_proton`), as other sources' are.
+        assert_eq!(winget.search_hits_are_final(), None);
+        assert_eq!(Winget::new().search_hits_are_final(), Some(Format::WingetPackage.label()));
         assert!(Winget::new().available_on(&Platform::preset("windows-x64").unwrap()));
         let _ = std::fs::remove_dir_all(dir);
     }

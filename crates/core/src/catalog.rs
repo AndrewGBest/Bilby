@@ -146,7 +146,7 @@ impl Catalog {
     pub fn new(platform: Platform, http: Arc<dyn Http>, index: Index) -> Catalog {
         let sources: Vec<Arc<dyn Source>> = vec![
             Arc::new(GitHub::new(http.clone())),
-            Arc::new(crate::source::flathub::Flathub::new(http.clone(), Vec::new())),
+            Arc::new(crate::source::flathub::Flathub::new(http.clone(), Vec::new()).for_arch(platform.arch)),
             Arc::new(crate::source::forgejo::Forgejo::codeberg(http.clone())),
             Arc::new(Aur::new(http.clone())),
             Arc::new(crate::source::web::Websites::new(&platform)),
@@ -181,7 +181,11 @@ impl Catalog {
 
     /// The same, and say which language Flathub's names and descriptions are wanted in.
     pub fn use_flatpak(&mut self, roots: Vec<std::path::PathBuf>, language: &str) {
-        let flathub = Arc::new(crate::source::flathub::Flathub::new(self.http.clone(), roots).in_language(language));
+        let flathub = Arc::new(
+            crate::source::flathub::Flathub::new(self.http.clone(), roots)
+                .in_language(language)
+                .for_arch(self.platform.arch),
+        );
         if let Some(slot) = self.sources.iter_mut().find(|s| s.kind() == SourceKind::Flathub) {
             *slot = flathub;
         }
@@ -249,7 +253,7 @@ impl Catalog {
         let shared = catalog.http.clone();
         catalog.sources.push(Arc::new(crate::source::gitlab::GitLab::new(shared.clone())));
         catalog.sources.push(Arc::new(crate::source::homebrew::Homebrew::new(shared.clone(), &platform)));
-        catalog.sources.push(Arc::new(crate::source::snap::SnapStore::new(shared.clone())));
+        catalog.sources.push(Arc::new(crate::source::snap::SnapStore::new(shared.clone()).for_arch(platform.arch)));
         catalog.sources.push(Arc::new(crate::source::fdroid::FDroid::new(shared)));
         // Windows asks its own winget; a Linux system that can run Windows programs
         // reads winget's catalog itself.

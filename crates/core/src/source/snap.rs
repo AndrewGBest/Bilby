@@ -9,7 +9,7 @@ use crate::asset::{AssetInfo, Format, TargetArch, TargetOs};
 use crate::error::{Error, Result};
 use crate::http::{url_encode, Http};
 use crate::model::{AppId, AppSummary, Asset, Release, SourceKind};
-use crate::platform::{Os, Platform};
+use crate::platform::{Arch, Os, Platform};
 use serde::Deserialize;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -26,6 +26,9 @@ pub struct SnapStore {
     roots: Vec<PathBuf>,
     /// Where snapd puts the app-menu entries of its snaps, as `snap_app.desktop`.
     entries: PathBuf,
+    /// This device's processor as snapd names it ("amd64", "arm64"): only snaps built
+    /// for it are found and offered. None asks for any.
+    arch: Option<&'static str>,
 }
 
 impl SnapStore {
@@ -39,7 +42,38 @@ impl SnapStore {
             api: api.trim_end_matches('/').to_string(),
             roots: vec![PathBuf::from("/snap"), PathBuf::from("/var/lib/snapd/snap")],
             entries: PathBuf::from("/var/lib/snapd/desktop/applications"),
+            arch: None,
         }
+    }
+
+    /// Only what is built for this processor: the Snap Store has a build of each snap
+    /// for each processor it was made for, and snapd refuses one there is none for.
+    pub fn for_arch(mut self, arch: Arch) -> SnapStore {
+        self.arch = Some(match arch {
+            Arch::X86_64 => "amd64",
+            Arch::Aarch64 => "arm64",
+            Arch::X86 => "i386",
+            Arch::Arm32 => "armhf",
+            Arch::Riscv64 => "riscv64",
+        });
+        self
+    }
+
+    /// The store's search, asked for this processor's builds only.
+    fn find(&self, what: &str) -> String {
+        let arch = self.arch.map(|arch| format!("&architecture={arch}")).unwrap_or_default();
+        format!("{}/find?{what}&fields={FIELDS}{arch}", self.api)
+    }
+
+    /// The channel that would be installed here: this processor's stable one, else
+    /// its first. None where the snap has no build for this processor.
+    fn channel<'a>(&self, info: &'a Info) -> Option<&'a Channel> {
+        let here: Vec<&Channel> = info
+            .channels
+            .iter()
+            .filter(|c| self.arch.is_none_or(|arch| c.channel.architecture.as_deref() == Some(arch)))
+            .collect();
+        here.iter().find(|c| c.channel.risk.as_deref() == Some("stable")).or(here.first()).copied()
     }
 
     /// Look for installed snaps somewhere else (a test's folders).
@@ -235,7 +269,7 @@ impl Source for SnapStore {
     }
 
     fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>> {
-        let url = format!("{}/find?q={}&fields={FIELDS}", self.api, url_encode(query.trim()));
+        let url = self.find(&format!("q={}", url_encode(query.trim())));
         let found: Found = serde_json::from_str(&self.http.get(&url)?)?;
         Ok(found
             .results
@@ -261,7 +295,7 @@ impl Source for SnapStore {
     fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
         let plain = |name: &String| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-');
         let Some(category) = self.tags(key).into_iter().find(plain) else { return Vec::new() };
-        let url = format!("{}/find?category={category}&fields={FIELDS}", self.api);
+        let url = self.find(&format!("category={category}"));
         let found = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Found>(&text).ok());
         found
             .map(|found| found.results)
@@ -275,8 +309,7 @@ impl Source for SnapStore {
 
     fn summary(&self, key: &str) -> Result<AppSummary> {
         let info = self.info(key)?;
-        let stable = info.channels.iter().find(|c| c.channel.risk.as_deref() == Some("stable"));
-        let mut app = summary_of(&info.name, &info.snap, stable.and_then(|c| c.version.clone()));
+        let mut app = summary_of(&info.name, &info.snap, self.channel(&info).and_then(|c| c.version.clone()));
         app.installed_version = self.installed_version(&info.name);
         Ok(app)
     }
@@ -313,24 +346,18 @@ impl Source for SnapStore {
 
     fn safety(&self, key: &str) -> Vec<crate::safety::Fact> {
         let Ok(info) = self.info(key) else { return Vec::new() };
-        // The channel that would be installed: the stable one, else the first.
-        let channel =
-            info.channels.iter().find(|c| c.channel.risk.as_deref() == Some("stable")).or(info.channels.first());
-        crate::safety::of_snap(channel.and_then(|c| c.confinement.as_deref()).unwrap_or_default())
+        // The channel that would be installed here: its confinement can differ from
+        // another processor's.
+        crate::safety::of_snap(self.channel(&info).and_then(|c| c.confinement.as_deref()).unwrap_or_default())
     }
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {
         let info = self.info(key)?;
-        // The stable channel; a snap with none is offered from its first channel.
-        let Some(channel) = info
-            .channels
-            .iter()
-            .find(|c| c.channel.risk.as_deref() == Some("stable"))
-            .or_else(|| info.channels.first())
-        else {
+        // This processor's stable channel; a snap with none is offered from its first.
+        // One with no build for this processor offers nothing here.
+        let Some(channel) = self.channel(&info) else {
             return Ok(Vec::new());
         };
-        let _ = &channel.channel.architecture;
         Ok(vec![Release {
             version: channel.version.clone().unwrap_or_else(|| "latest".to_string()),
             published: channel.channel.released_at.clone().unwrap_or_default().chars().take(10).collect(),

@@ -90,6 +90,20 @@ pub fn fuse_packages(platform: &Platform) -> Vec<AppId> {
     names.iter().map(|name| AppId::new(source, *name)).collect()
 }
 
+/// The newer FUSE's package, for an AppImage whose start-up code needs only its
+/// mounting tool (`fusermount3`), not FUSE 2's library. The same name everywhere.
+pub fn fuse3_packages(platform: &Platform) -> Vec<AppId> {
+    let Some(linux) = platform.linux.as_ref().filter(|_| platform.os == Os::Linux) else { return Vec::new() };
+    let source = match linux.family {
+        LinuxFamily::Debian => SourceKind::Apt,
+        LinuxFamily::Arch => SourceKind::Pacman,
+        LinuxFamily::Fedora => SourceKind::Dnf,
+        LinuxFamily::Suse => SourceKind::Zypper,
+        LinuxFamily::Alpine | LinuxFamily::Other => return Vec::new(),
+    };
+    vec![AppId::new(source, "fuse3")]
+}
+
 /// Will an AppImage start here? `file` is the AppImage when it is already on the
 /// device (then its own start-up code is looked at); before that, the answer goes by
 /// what most AppImages need. `offered` says whether the system's repositories have a
@@ -113,11 +127,20 @@ pub fn for_appimage(
     if !missing {
         return None;
     }
+    // One with the newer start-up code needs only FUSE 3's mounting tool.
+    if wants_library == Some(false) {
+        let package = fuse3_packages(platform).into_iter().find(|id| offered(id));
+        let why = match &package {
+            Some(_) => "This app needs FUSE 3 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.",
+            None => "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.",
+        };
+        return Some(Need { action: "Install FUSE".to_string(), why: why.to_string(), package });
+    }
     let package = fuse_packages(platform).into_iter().find(|id| offered(id));
     let _ = sure;
     let why = match &package {
         // The store takes care of it: say what will happen, not what to go and do.
-        Some(_) => "This app needs FUSE 2 to run, which this system does not have. Bilby will install it for you along with the app; your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.".to_string(),
+        Some(_) => "This app needs FUSE 2 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.".to_string(),
         // No package to be had: the app is unpacked instead, which needs no FUSE at all.
         None => "This app usually needs FUSE 2 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.".to_string(),
     };
@@ -179,7 +202,10 @@ mod tests {
         let need = for_appimage(&debian, modern, Some(&old), &all).unwrap();
         assert!(need.why.contains("needs FUSE 2"), "{}", need.why);
         assert!(for_appimage(&debian, modern, Some(&new), &all).is_none(), "the newer kind runs on FUSE 3");
-        assert!(for_appimage(&debian, Fuse { library: false, mounter: false }, Some(&new), &all).is_some());
+        // Without the mounting tool either: FUSE 3 is what it needs, and what is offered.
+        let bare = for_appimage(&debian, Fuse { library: false, mounter: false }, Some(&new), &all).unwrap();
+        assert!(bare.why.contains("needs FUSE 3"), "{}", bare.why);
+        assert_eq!(bare.package.map(|id| id.to_string()).as_deref(), Some("apt:fuse3"));
         assert!(as_appimage(&old).is_some() && as_appimage(&dir.join("app.deb")).is_none());
         let _ = std::fs::remove_dir_all(&dir);
     }

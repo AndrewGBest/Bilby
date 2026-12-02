@@ -366,7 +366,13 @@ impl Source for Gog {
 
     /// GOG sells for all three; each game says which of them it runs on.
     fn available_on(&self, platform: &Platform) -> bool {
-        matches!(platform.os, Os::Windows | Os::MacOs | Os::Linux)
+        match platform.os {
+            Os::Windows | Os::MacOs => true,
+            // GOG's Linux games are built for x86_64, and its Windows games run through
+            // Proton only on an x86 processor: on another (arm64) nothing of it runs.
+            Os::Linux => platform.arch == crate::platform::Arch::X86_64,
+            _ => false,
+        }
     }
 
     fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>> {
@@ -739,6 +745,15 @@ impl Source for Gog {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn on_an_arm_linux_computer_gog_has_nothing_that_runs() {
+        let http: Arc<dyn Http> = Arc::new(crate::demo::DemoHttp);
+        let x86 = Platform::preset("linux-x64-arch").unwrap();
+        let arm = Platform::preset("linux-arm64-debian").unwrap();
+        assert!(Gog::new(http.clone(), &x86).available_on(&x86));
+        assert!(!Gog::new(http, &arm).available_on(&arm));
+    }
 
     #[test]
     fn prices_are_read_in_both_the_ways_gog_writes_them() {
