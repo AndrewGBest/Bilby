@@ -38,6 +38,7 @@ impl GitHub {
 
 #[derive(Deserialize)]
 struct SearchResponse {
+    #[serde(deserialize_with = "super::each")]
     items: Vec<Repo>,
 }
 

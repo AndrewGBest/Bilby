@@ -59,7 +59,7 @@ impl FDroid {
 
 #[derive(Deserialize)]
 struct Found {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::each")]
     apps: Vec<Hit>,
 }
 

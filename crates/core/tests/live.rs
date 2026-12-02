@@ -1,0 +1,100 @@
+//! The real stores, asked for real. Run by hand, or every day by the canary
+//! (`.github/workflows/canary.yml`), which opens an issue when one fails: a store that
+//! changes what it answers otherwise breaks Bilby quietly, for everyone, while every
+//! other test (which never touches the network) still passes.
+//!
+//!     cargo test -p bilby-core --test live -- --ignored
+//!
+//! Each asks one store a search a person would make and checks that the answer holds
+//! what Bilby reads from it: the app looked for, with a name and something said of it.
+#![cfg(feature = "net")]
+
+use bilby_core::http::{Http, NetHttp};
+use bilby_core::source::Source;
+use bilby_core::Platform;
+use std::sync::Arc;
+
+fn net() -> Arc<dyn Http> {
+    // Signed in where the canary runs, so GitHub's allowance is not what fails.
+    Arc::new(NetHttp::new(std::env::var("GITHUB_TOKEN").ok().filter(|t| !t.is_empty())))
+}
+
+fn linux() -> Platform {
+    Platform::preset("linux-x64-arch").unwrap()
+}
+
+/// The store finds `wanted` among what it answers `query` with, every result named.
+fn finds(source: &dyn Source, query: &str, wanted: &str) {
+    let found =
+        source.search(query, 20).unwrap_or_else(|e| panic!("{:?}: searching for {query:?}: {e}", source.kind()));
+    assert!(!found.is_empty(), "{:?}: nothing for {query:?}", source.kind());
+    assert!(found.iter().all(|app| !app.name.trim().is_empty()), "{:?}: a result without a name", source.kind());
+    let hit = found.iter().find(|app| app.name.to_lowercase().contains(wanted));
+    let names: Vec<&str> = found.iter().map(|app| app.name.as_str()).collect();
+    let hit = hit.unwrap_or_else(|| panic!("{:?}: no {wanted:?} for {query:?} in {names:?}", source.kind()));
+    // Its own page can be read too.
+    let page =
+        source.summary(&hit.id.key).unwrap_or_else(|e| panic!("{:?}: the page of {}: {e}", source.kind(), hit.id));
+    assert!(!page.name.trim().is_empty(), "{:?}: {} has no name on its page", source.kind(), hit.id);
+}
+
+#[test]
+#[ignore]
+fn live_flathub() {
+    finds(&bilby_core::source::flathub::Flathub::new(net(), Vec::new()), "firefox", "firefox");
+}
+
+#[test]
+#[ignore]
+fn live_github() {
+    finds(&bilby_core::source::github::GitHub::new(net()), "ripgrep", "ripgrep");
+}
+
+#[test]
+#[ignore]
+fn live_aur() {
+    finds(&bilby_core::source::aur::Aur::new(net()), "yay", "yay");
+}
+
+#[test]
+#[ignore]
+fn live_snap() {
+    finds(&bilby_core::source::snap::SnapStore::new(net()), "firefox", "firefox");
+}
+
+#[test]
+#[ignore]
+fn live_fdroid() {
+    finds(&bilby_core::source::fdroid::FDroid::new(net()), "newpipe", "newpipe");
+}
+
+#[test]
+#[ignore]
+fn live_homebrew() {
+    let mac = Platform::preset("macos-arm64").unwrap();
+    finds(&bilby_core::source::homebrew::Homebrew::new(net(), &mac), "firefox", "firefox");
+}
+
+#[test]
+#[ignore]
+fn live_steam() {
+    finds(&bilby_core::source::steam::Steam::new(net(), &linux()), "portal 2", "portal");
+}
+
+#[test]
+#[ignore]
+fn live_gog() {
+    finds(&bilby_core::source::gog::Gog::new(net(), &linux()), "witcher", "witcher");
+}
+
+#[test]
+#[ignore]
+fn live_mac_app_store() {
+    finds(&bilby_core::source::appstore::MacAppStore::new(net()), "pages", "pages");
+}
+
+#[test]
+#[ignore]
+fn live_microsoft_store() {
+    finds(&bilby_core::source::msstore::MicrosoftStore::new(net()), "whatsapp", "whatsapp");
+}

@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- One search result in a shape a store has changed no longer makes the whole store's
+  answer fail: it is left out and the rest are shown. Every store is now also asked
+  one search each day in CI, which opens an issue when one stops answering as Bilby
+  expects.
+
 - Searching does better with what people type: on Linux, an app made for Linux leads
   its card over its Windows installer (GIMP), and an app's numbered versions in winget
   are one result; a slip of the fingers ("firfox") brings up what was meant first even

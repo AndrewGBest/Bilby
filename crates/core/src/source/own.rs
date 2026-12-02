@@ -40,7 +40,7 @@ pub struct Added {
 struct File {
     #[serde(default)]
     name: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::each")]
     apps: Vec<App>,
 }
 

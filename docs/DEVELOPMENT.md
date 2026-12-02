@@ -77,6 +77,13 @@ tests drive the real window without a display. On Linux, a handful more run the
 finished program under `xvfb-run` and are skipped if it is not installed. CI runs
 everything on Linux, Windows and macOS, and builds the Android app. More in [Testing](DESIGN.md#8-testing).
 
+The real stores are asked only by the live tests, one search per store, which run
+every day in CI (`.github/workflows/canary.yml`; a failure opens an issue) and by hand:
+
+```sh
+cargo test -p bilby-core --test live -- --ignored
+```
+
 Before committing, run what CI runs:
 
 ```sh

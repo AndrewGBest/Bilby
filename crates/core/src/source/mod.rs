@@ -26,6 +26,19 @@ use crate::error::Result;
 use crate::model::{AppSummary, Release, SourceKind};
 use crate::platform::Platform;
 
+/// A store's list of results read one by one, keeping each that can be read: one
+/// item in a shape the store has changed costs that item, not the whole answer
+/// (Steam once changed a field's type in a single game, and every search failed).
+pub(crate) fn each<'de, D, T>(answer: D) -> std::result::Result<Vec<T>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: serde::de::DeserializeOwned,
+{
+    use serde::Deserialize;
+    let items = Vec::<serde_json::Value>::deserialize(answer)?;
+    Ok(items.into_iter().filter_map(|item| serde_json::from_value(item).ok()).collect())
+}
+
 /// An app found on the device, as the source that looks after it knows it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OnDevice {
@@ -171,4 +184,32 @@ pub trait Source: Send + Sync {
 pub(crate) fn counted(counts: impl Iterator<Item = Option<u64>>) -> Option<u64> {
     let known: Vec<u64> = counts.flatten().collect();
     (!known.is_empty()).then(|| known.iter().sum())
+}
+
+#[cfg(test)]
+mod each_tests {
+    use serde::Deserialize;
+
+    #[derive(Deserialize)]
+    struct Found {
+        #[serde(default, deserialize_with = "super::each")]
+        items: Vec<Item>,
+    }
+
+    #[derive(Deserialize)]
+    struct Item {
+        name: String,
+        size: u64,
+    }
+
+    #[test]
+    fn one_result_in_a_changed_shape_costs_that_result_only() {
+        let answer = r#"{"items": [{"name": "a", "size": 1}, {"name": "b", "size": "big"}, {"name": "c", "size": 3}]}"#;
+        let found: Found = serde_json::from_str(answer).unwrap();
+        let names: Vec<&str> = found.items.iter().map(|item| item.name.as_str()).collect();
+        assert_eq!(names, ["a", "c"]);
+        assert_eq!(found.items.iter().map(|item| item.size).sum::<u64>(), 4);
+        // Not a list at all is still an answer that cannot be read.
+        assert!(serde_json::from_str::<Found>(r#"{"items": "nothing"}"#).is_err());
+    }
 }

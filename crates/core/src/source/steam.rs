@@ -162,6 +162,7 @@ impl Steam {
         #[derive(Deserialize, Default)]
         #[serde(default)]
         struct Items {
+            #[serde(deserialize_with = "super::each")]
             store_items: Vec<Item>,
         }
         #[derive(Deserialize, Default)]
@@ -379,7 +380,7 @@ pub const REPORTED: &str = " players reported on it at ProtonDB."; // (not shown
 
 #[derive(Deserialize)]
 struct Found {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::each")]
     items: Vec<Hit>,
 }
 
