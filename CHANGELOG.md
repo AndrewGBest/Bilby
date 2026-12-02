@@ -14,7 +14,8 @@ any release may change how something works.
 - Releases are built with fixed versions of their tools, each checked against its
   checksum (the AppImage's tool and the runtime at the head of every AppImage, the
   Rust toolchain action and cargo-apk), and with exactly the dependencies Bilby's
-  lock file names.
+  lock file names. The Android package is signed in a step of its own, so that the
+  key is never in reach of the build.
 
 - Smaller safety fixes:
   - after three wrong PINs in a row, the next is taken only after a wait that grows;
