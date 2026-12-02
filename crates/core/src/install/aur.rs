@@ -62,14 +62,18 @@ pub fn pending(host: &dyn Host, installed: &[(String, String)], newest: &[(Strin
 }
 
 /// What a build needs, from the `.SRCINFO` beside its script: to run, to build and to
-/// test, for every processor and for this one.
+/// test, for every processor and for this one. Only what reads as a package name,
+/// with a version where one is given: the file is the script writer's, and a need
+/// becomes a folder's name and a word handed to pacman.
 pub fn needs(srcinfo: &str, arch: &str) -> Vec<String> {
     let mut found: Vec<String> = Vec::new();
     for line in srcinfo.lines() {
         let Some((key, value)) = line.trim().split_once(" = ") else { continue };
         let kind = key.strip_suffix(&format!("_{arch}")).unwrap_or(key);
         let (wanted, value) = (matches!(kind, "depends" | "makedepends" | "checkdepends"), value.trim()); // (not shown)
-        if wanted && !value.is_empty() && !found.iter().any(|known| known == value) {
+        let named = crate::model::valid_key(crate::model::SourceKind::Aur, plain(value))
+            && value.chars().all(|c| c.is_ascii_alphanumeric() || "-_.+@<>=:~".contains(c)); // (not shown)
+        if wanted && named && !found.iter().any(|known| known == value) {
             found.push(value.to_string());
         }
     }
@@ -143,7 +147,12 @@ impl<'a> Build<'a> {
         // 1. The build script, as the AUR hands it out: one archive, unpacked into a
         //    folder named after it.
         step(0)?;
+        // A name that is a package's and nothing else: the folder it is built in is
+        // emptied first, and must be one of Bilby's own.
         let folder = self.work.join(name);
+        if !crate::model::valid_key(crate::model::SourceKind::Aur, name) || folder.parent() != Some(self.work) {
+            return Err(Error::NotFound(format!("\"{name}\" is not an AUR package name")));
+        }
         let _ = std::fs::remove_dir_all(&folder);
         std::fs::create_dir_all(self.work)?;
         let archive = self.work.join(format!("{name}.tar.gz"));
@@ -173,7 +182,8 @@ impl<'a> Build<'a> {
         step(1)?;
         let srcinfo = self.host.read(&format!("{dir}/.SRCINFO")).unwrap_or_default();
         let all = needs(&srcinfo, self.arch);
-        let mut asked = vec!["-T"];
+        // "--" before the names: none of them is ever read as an option.
+        let mut asked = vec!["-T", "--"];
         asked.extend(all.iter().map(String::as_str));
         let lacking: Vec<String> = match all.is_empty() {
             true => Vec::new(),
@@ -182,7 +192,8 @@ impl<'a> Build<'a> {
         let mut from_system: Vec<&str> = Vec::new();
         for need in lacking.iter().filter(|need| !need.is_empty()) {
             // In the system's repositories, under this name or as something that provides it?
-            let listed = self.host.run("pacman", &["-Sp", "--print-format", "%n", need]).is_ok_and(|out| out.code == 0);
+            let listed =
+                self.host.run("pacman", &["-Sp", "--print-format", "%n", "--", need]).is_ok_and(|out| out.code == 0);
             if listed {
                 from_system.push(need);
                 continue;
@@ -205,7 +216,7 @@ impl<'a> Build<'a> {
         };
         if !from_system.is_empty() {
             journal::note(format!("Installing what the build needs: {}", from_system.join(", ")));
-            let mut args = vec!["pacman", "-S", "--asdeps", "--needed", "--noconfirm"];
+            let mut args = vec!["pacman", "-S", "--asdeps", "--needed", "--noconfirm", "--"];
             args.extend(from_system.iter().copied());
             self.as_administrator(&args, &format!("What {name} needs could not be installed."))?;
         }
@@ -253,6 +264,7 @@ impl<'a> Build<'a> {
         if needed_by_another {
             args.push("--asdeps");
         }
+        args.push("--");
         args.extend(files.iter().copied());
         self.as_administrator(&args, &format!("{name} was built, but could not be installed."))?;
         let _ = std::fs::remove_dir_all(&folder);
@@ -317,6 +329,9 @@ mod tests {
         let srcinfo = "pkgbase = lumen\n\tdepends = gtk4\n\tdepends = libfoo>=1.2\n\tmakedepends = cargo\n\tdepends_x86_64 = lib32-thing\n\tdepends_aarch64 = other\n\toptdepends = extras: more\n\npkgname = lumen\n\tdepends = gtk4\n";
         assert_eq!(needs(srcinfo, "x86_64"), ["gtk4", "libfoo>=1.2", "cargo", "lib32-thing"]);
         assert_eq!(plain("libfoo>=1.2"), "libfoo");
+        // A script's writer cannot name a folder outside Bilby's, nor an option.
+        let hostile = "depends = ../../../.config\ndepends = /home\ndepends = .hidden\ndepends = $(rm -rf ~)\ndepends = foo bar\nmakedepends = python>=3:3.12-1\n";
+        assert_eq!(needs(hostile, "x86_64"), ["python>=3:3.12-1"]);
         assert_eq!(package_of("/w/lumen/paru-bin-2.0.4-1-x86_64.pkg.tar.zst"), "paru-bin");
     }
 
@@ -331,8 +346,8 @@ mod tests {
             .command(&format!("tar -xzf {} -C {}", at("lumen.tar.gz"), dir.display()), 0, "")
             .file(&at("lumen/.SRCINFO"), "depends = gtk4\nmakedepends = cargo\n")
             // gtk4 is here already; cargo is not, and the repositories have it.
-            .command("pacman -T gtk4 cargo", 127, "cargo\n")
-            .command("pacman -Sp --print-format %n cargo", 0, "rust\n")
+            .command("pacman -T -- gtk4 cargo", 127, "cargo\n")
+            .command("pacman -Sp --print-format %n -- cargo", 0, "rust\n")
             .command(
                 &format!("env -C {0} PKGDEST={0} makepkg --packagelist", at("lumen")),
                 0,
@@ -354,9 +369,9 @@ mod tests {
         assert_eq!(
             *host.streamed.lock().unwrap(),
             [
-                "pkexec pacman -S --asdeps --needed --noconfirm cargo".to_string(),
+                "pkexec pacman -S --asdeps --needed --noconfirm -- cargo".to_string(),
                 format!("env -C {0} PKGDEST={0} makepkg -f --noconfirm", at("lumen")),
-                format!("pkexec pacman -U --noconfirm {}", at("lumen/lumen-1.0-1-x86_64.pkg.tar.zst")),
+                format!("pkexec pacman -U --noconfirm -- {}", at("lumen/lumen-1.0-1-x86_64.pkg.tar.zst")),
             ],
             "the build itself is never run as administrator, and the debug package is left"
         );

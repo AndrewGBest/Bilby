@@ -47,6 +47,9 @@ any release may change how something works.
   refused, with that place named. Flatpak added such a place for good, often with its
   signatures unchecked, even when the install then failed.
 
+- An AUR build script can no longer name a folder outside Bilby's own, or an option
+  for pacman, among what it needs.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 
