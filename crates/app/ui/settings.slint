@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
-import { ChoiceChip, Button, Busy, ConfirmButton, Toggle, ToggleRow, SafetyRows, SafetyTally, TextField } from "widgets.slint";
+import { ChipRow, ChoiceChip, Button, Busy, ConfirmButton, Toggle, ToggleRow, SafetyRows, SafetyTally, TextField } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
 // One app out of several for the same service, chosen from a list that drops down.
@@ -131,7 +131,27 @@ component SettingsCard inherits Rectangle {
 }
 
 // Settings, including what the store detected about this device.
-export component SettingsBody inherits Rectangle {
+// One kind of request, and where it goes.
+component PrivacyRow inherits Rectangle {
+    in property <string> name;
+    in property <string> value;
+    in property <bool> compact;
+    height: row.preferred-height;
+    accessible-role: text;
+    accessible-label: root.name + ": " + root.value;
+    row := HorizontalLayout {
+        padding-top: 7px;
+        padding-bottom: 7px;
+        spacing: 12px;
+        Text { width: root.compact ? 120px : 200px; text: root.name; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
+        Text { horizontal-stretch: 1; text: root.value; color: Theme.text; font-size: Theme.text-body; wrap: word-wrap; }
+    }
+    Rectangle { y: parent.height - 1px; height: 1px; background: Theme.stroke; }
+}
+
+// The settings of one section, as cards. Which section is chosen beside them
+// (settings-page.slint).
+export component SettingsCards inherits Rectangle {
     // How wide what is on the page may be. The page itself fills the window, so the
     // wheel scrolls it wherever the pointer is, also beside what it shows.
     in property <length> widest: 100000px;
@@ -144,118 +164,105 @@ export component SettingsBody inherits Rectangle {
             padding-top: compact ? 8px : 14px;
             spacing: 14px;
             alignment: start;
-
-            // What the settings are about, a few at a time: the page was one long list.
-            // In rows that fit the window: three to a row on a phone.
-            VerticalLayout {
-                spacing: 8px;
-                property <[string]> names: [@tr("General"), @tr("Stores"), @tr("Accounts"), @tr("Windows apps"), @tr("Family"), @tr("Updates"), @tr("Storage and about")];
-                property <int> per-row: compact ? 3 : 7;
-                for r in Math.ceil(self.names.length / self.per-row) : HorizontalLayout {
-                    spacing: 8px;
-                    alignment: start;
-                    for i in per-row : ChoiceChip {
-                        property <int> at: r * per-row + i;
-                        // The Windows section only where Windows apps can run.
-                        visible: self.at < names.length && (self.at != 3 || Store.windows-possible);
-                        width: self.visible ? self.preferred-width : 0;
-                        text: names[self.at];
-                        selected: Store.settings-section == self.at;
-                        clicked => { Store.settings-section = self.at; }
+            if Store.settings-section == 0 : SettingsCard {
+                // In English as well, always: findable by someone who cannot read
+                // the language Bilby is in.
+                title: @tr("Language") == "Language" ? "Language" : @tr("Language") + "  ·  Language";
+                // On a phone, one row that slides: two names in two writings side by side
+                // ("简体中文 · Chinese", "日本語 · Japanese") are wider than a small phone.
+                if compact : ChipRow {
+                    height: 32px;
+                    under: Theme.surface;
+                    for language in Store.languages : ChoiceChip {
+                        text: language.label;
+                        font-family: "Noto Sans CJK SC";
+                        selected: language.on;
+                        clicked => { Store.set-language(language.id); }
                     }
                 }
-            }
-
-            if Store.settings-section == 3 && Store.windows-possible : SettingsCard {
-                title: @tr("Windows apps");
-                ToggleRow {
-                    title: @tr("Offer Windows apps");
-                    about: @tr("Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads.");
-                    checked: Store.windows-apps;
-                    toggled(on) => { Store.set-windows-apps(on); }
-                }
-            }
-
-            if Store.settings-section == 3 && Store.windows-possible : SettingsCard {
-                title: @tr("How Windows apps run");
-                Text { text: @tr("These apply to every Windows app, unless an app below says otherwise."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
-                VerticalLayout {
-                    spacing: 6px;
-                    Text { text: @tr("Proton version"); color: Theme.text; font-size: Theme.text-label; }
-                    HorizontalLayout {
+                property <int> per-row: 5;
+                if !compact : VerticalLayout {
+                    spacing: 12px;
+                    for r in Math.ceil(Store.languages.length / parent.per-row) : HorizontalLayout {
                         spacing: 8px;
                         alignment: start;
-                        ChoiceChip { text: @tr("Standard"); selected: Store.windows-proton == 0; clicked => { Store.set-windows-proton(0); } }
-                        ChoiceChip { text: @tr("GE-Proton"); selected: Store.windows-proton == 1; clicked => { Store.set-windows-proton(1); } }
-                    }
-                    Text { text: @tr("Standard follows Valve's own Proton and is the steady choice. GE-Proton is a community build with newer fixes, which some games need. Either is fetched the first time it is used."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
-                }
-                ToggleRow {
-                    title: @tr("Show performance figures");
-                    about: Store.has-mangohud ? @tr("Frames a second and temperatures, drawn over the app by MangoHud.") : @tr("Needs MangoHud, which is not on this device. Install it and this starts working.");
-                    checked: Store.windows-overlay;
-                    toggled(on) => { Store.set-windows-overlay(on); }
-                }
-                ToggleRow {
-                    title: @tr("Use GameMode");
-                    about: Store.has-gamemode ? @tr("Asks the system for its full speed while a Windows app runs.") : @tr("Needs GameMode, which is not on this device. Install it and this starts working.");
-                    checked: Store.windows-gamemode;
-                    toggled(on) => { Store.set-windows-gamemode(on); }
-                }
-            }
-
-            if Store.settings-section == 3 && Store.windows-possible : SettingsCard {
-                title: @tr("Your Windows apps");
-                if Store.windows-installed.length == 0 : Text {
-                    text: @tr("Windows apps you install show up here, each with its own choices.");
-                    color: Theme.text-dim;
-                    font-size: Theme.text-body;
-                    wrap: word-wrap;
-                }
-                for app in Store.windows-installed : VerticalLayout {
-                    spacing: 6px;
-                    Text { text: app.name; color: Theme.text; font-size: Theme.text-label; font-weight: 700; overflow: elide; }
-                    HorizontalLayout {
-                        spacing: 8px;
-                        alignment: start;
-                        Text { text: @tr("Proton version"); color: Theme.text-dim; font-size: Theme.text-small; vertical-alignment: center; width: 150px; }
-                        ChoiceChip { text: @tr("Same as the others"); selected: app.proton == 0; clicked => { Store.set-windows-app(app.id, 0, app.overlay); } }
-                        ChoiceChip { text: @tr("Standard"); selected: app.proton == 1; clicked => { Store.set-windows-app(app.id, 1, app.overlay); } }
-                        ChoiceChip { text: @tr("GE-Proton"); selected: app.proton == 2; clicked => { Store.set-windows-app(app.id, 2, app.overlay); } }
-                    }
-                    HorizontalLayout {
-                        spacing: 8px;
-                        alignment: start;
-                        Text { text: @tr("Performance figures"); color: Theme.text-dim; font-size: Theme.text-small; vertical-alignment: center; width: 150px; }
-                        ChoiceChip { text: @tr("Same as the others"); selected: app.overlay == 0; clicked => { Store.set-windows-app(app.id, app.proton, 0); } }
-                        ChoiceChip { text: @tr("On"); selected: app.overlay == 1; clicked => { Store.set-windows-app(app.id, app.proton, 1); } }
-                        ChoiceChip { text: @tr("Off"); selected: app.overlay == 2; clicked => { Store.set-windows-app(app.id, app.proton, 2); } }
-                    }
-                    HorizontalLayout {
-                        spacing: 8px;
-                        alignment: start;
-                        Button { text: @tr("Windows settings"); clicked => { Store.open-windows-tool(app.id); } }
-                        Button { text: @tr("Open its folder"); clicked => { Store.open-windows-folder(app.id); } }
+                        // Only this row's own: one that is hidden still takes its share
+                        // of the spacing, which pushed each row further in than the last.
+                        for i in per-row : ChoiceChip {
+                            property <int> at: r * per-row + i;
+                            visible: self.at < Store.languages.length;
+                            width: self.visible ? self.preferred-width : 0;
+                            text: self.visible ? Store.languages[self.at].label : "";
+                            // "中文 · Chinese": its own name in its own writing, which the
+                            // system may have no font for (see main.slint).
+                            font-family: "Noto Sans CJK SC";
+                            selected: self.visible && Store.languages[self.at].on;
+                            clicked => { Store.set-language(Store.languages[self.at].id); }
+                        }
                     }
                 }
             }
 
             if Store.settings-section == 0 : SettingsCard {
-                title: @tr("This device  ·  {}", Store.platform-title);
+                title: @tr("Layout");
                 Text {
-                    text: @tr("The store only lists apps with a file that can be installed here. This is what it detected.");
+                    text: @tr("The TV layout has large text and is driven with the arrow keys of a remote or keyboard. To come back from it, open This TV at the top of its screen.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
-                for fact in Store.facts : HorizontalLayout {
-                    spacing: 12px;
-                    Text { width: compact ? 110px : 170px; text: fact.name; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
-                    Text { horizontal-stretch: 1; text: fact.value; color: Theme.text; font-size: Theme.text-body; wrap: word-wrap; }
-                }
-                HorizontalLayout {
+                // Four in a row, or two rows of two where four do not fit (a narrow phone).
+                if !compact || root.width >= 400px : HorizontalLayout {
+                    spacing: 8px;
                     alignment: start;
-                    Button { text: @tr("System details and updates"); primary: false; clicked => { Store.system-from = 3; Store.page = 4; } }
+                    ChoiceChip { text: @tr("Automatic"); selected: Store.interface-mode == 0; clicked => { Store.set-interface(0); } }
+                    ChoiceChip { text: @tr("Desktop"); selected: Store.interface-mode == 1; clicked => { Store.set-interface(1); } }
+                    ChoiceChip { text: @tr("Phone"); selected: Store.interface-mode == 3; clicked => { Store.set-interface(3); } }
+                    ChoiceChip { text: @tr("TV"); selected: Store.interface-mode == 2; clicked => { Store.set-interface(2); } }
+                }
+                if compact && root.width < 400px : VerticalLayout {
+                    spacing: 8px;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        ChoiceChip { text: @tr("Automatic"); selected: Store.interface-mode == 0; clicked => { Store.set-interface(0); } }
+                        ChoiceChip { text: @tr("Desktop"); selected: Store.interface-mode == 1; clicked => { Store.set-interface(1); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        ChoiceChip { text: @tr("Phone"); selected: Store.interface-mode == 3; clicked => { Store.set-interface(3); } }
+                        ChoiceChip { text: @tr("TV"); selected: Store.interface-mode == 2; clicked => { Store.set-interface(2); } }
+                    }
+                }
+            }
+
+            if Store.settings-section == 0 : SettingsCard {
+                title: @tr("Appearance");
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    ChoiceChip { text: @tr("Match system"); selected: Store.theme-mode == 0; clicked => { Store.set-theme(0); } }
+                    ChoiceChip { text: @tr("Light"); selected: Store.theme-mode == 1; clicked => { Store.set-theme(1); } }
+                    ChoiceChip { text: @tr("Dark"); selected: Store.theme-mode == 2; clicked => { Store.set-theme(2); } }
+                }
+                ToggleRow {
+                    about: @tr("Sounds: a quiet tick or pop as you move about and press things.");
+                    label: @tr("Sounds");
+                    checked: Store.sounds;
+                    toggled(on) => { Store.set-sounds(on); }
+                }
+                ToggleRow {
+                    about: @tr("Reduce motion: pages and buttons change at once instead of moving.");
+                    label: @tr("Reduce motion");
+                    checked: Theme.reduce-motion;
+                    toggled(on) => { Store.set-reduce-motion(on); }
+                    if Store.system-reduce-motion : Text {
+                        text: @tr("Your system asks for less motion, so it stays on.");
+                        color: Theme.text-dim;
+                        font-size: Theme.text-small;
+                        wrap: word-wrap;
+                    }
                 }
             }
 
@@ -278,6 +285,24 @@ export component SettingsBody inherits Rectangle {
                     wrap: word-wrap;
                 }
                 for source[i] in Store.sources : SourceRow { source: source; safety: Store.sources-safety[i]; }
+            }
+
+            if Store.settings-section == 1 && (Store.prefer-applies) : SettingsCard {
+                title: @tr("Preferred kind of app");
+                Text {
+                    text: @tr("Many apps come more than one way. Choose which Bilby offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-small;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    ChoiceChip { text: @tr("Automatic"); selected: Store.prefer-kind == 0; clicked => { Store.set-prefer-kind(0); } }
+                    ChoiceChip { text: @tr("Flatpak"); selected: Store.prefer-kind == 1; clicked => { Store.set-prefer-kind(1); } }
+                    ChoiceChip { text: @tr("AppImage"); selected: Store.prefer-kind == 2; clicked => { Store.set-prefer-kind(2); } }
+                    ChoiceChip { text: @tr("System packages"); selected: Store.prefer-kind == 3; clicked => { Store.set-prefer-kind(3); } }
+                }
             }
 
             if Store.settings-section == 1 : SettingsCard {
@@ -530,7 +555,7 @@ export component SettingsBody inherits Rectangle {
                 }
             }
 
-            if Store.settings-section == 1 : SettingsCard {
+            if Store.settings-section == 2 : SettingsCard {
                 title: @tr("Recommendations");
                 ToggleRow {
                     title: @tr("Recommend the apps everyone knows");
@@ -540,7 +565,7 @@ export component SettingsBody inherits Rectangle {
                 }
             }
 
-            if Store.settings-section == 1 : SettingsCard {
+            if Store.settings-section == 2 : SettingsCard {
                 title: @tr("Other devices");
                 ToggleRow {
                     title: @tr("Also show apps that do not run on this device");
@@ -550,135 +575,7 @@ export component SettingsBody inherits Rectangle {
                 }
             }
 
-            if Store.settings-section == 4 : SettingsCard {
-                title: @tr("Family and adult content");
-                Text {
-                    text: @tr("Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens.");
-                    color: Theme.text-dim;
-                    font-size: Theme.text-body;
-                    wrap: word-wrap;
-                }
-                ToggleRow {
-                    title: @tr("Family mode");
-                    about: @tr("Nothing for adults is shown anywhere, not even covered, and none of it can be opened.") + " " + (Store.has-pin ? @tr("Switching it off needs the PIN.") : @tr("Set a PIN below so that it cannot simply be switched off."));
-                    checked: Store.family-mode;
-                    toggled(on) => { Store.set-family-mode(on); }
-                }
-                if !Store.family-mode : ToggleRow {
-                    title: @tr("Adult content on the home page");
-                    about: @tr("Off, adult things are only ever found by searching. On, they may also appear on the home page, covered like everywhere else.");
-                    checked: Store.adult-on-home;
-                    toggled(on) => { Store.set-adult-on-home(on); }
-                }
-                if !Store.family-mode : ToggleRow {
-                    title: @tr("Show adult content uncovered");
-                    about: @tr("For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.");
-                    checked: Store.adult-uncovered;
-                    toggled(on) => { Store.set-adult-uncovered(on); }
-                }
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: Store.has-pin ? @tr("A PIN is set") : @tr("PIN"); color: Theme.text; font-size: Theme.text-label; }
-                        Text { text: @tr("Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        HorizontalLayout {
-                            spacing: 8px;
-                            Button { text: Store.has-pin ? @tr("Change PIN") : @tr("Set a PIN"); primary: !Store.has-pin; clicked => { Store.set-pin(); } }
-                            if Store.has-pin : Button { text: @tr("Remove PIN"); primary: false; clicked => { Store.remove-pin(); } }
-                        }
-                    }
-                }
-                if Store.has-pin : ToggleRow {
-                    title: @tr("Ask for the PIN to install or remove apps");
-                    about: @tr("So that nothing is added to or taken off this device without it.");
-                    checked: Store.pin-for-installs;
-                    toggled(on) => { Store.set-pin-for-installs(on); }
-                }
-                Text {
-                    text: @tr("Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.");
-                    color: Theme.text-dim;
-                    font-size: Theme.text-small;
-                    wrap: word-wrap;
-                }
-            }
-
-            if Store.settings-section == 0 : SettingsCard {
-                title: @tr("Layout");
-                Text {
-                    text: @tr("The TV layout has large text and is driven with the arrow keys of a remote or keyboard. To come back from it, open This TV at the top of its screen.");
-                    color: Theme.text-dim;
-                    font-size: Theme.text-body;
-                    wrap: word-wrap;
-                }
-                HorizontalLayout {
-                    spacing: 8px;
-                    alignment: start;
-                    ChoiceChip { text: @tr("Automatic"); selected: Store.interface-mode == 0; clicked => { Store.set-interface(0); } }
-                    ChoiceChip { text: @tr("Desktop"); selected: Store.interface-mode == 1; clicked => { Store.set-interface(1); } }
-                    ChoiceChip { text: @tr("TV"); selected: Store.interface-mode == 2; clicked => { Store.set-interface(2); } }
-                }
-            }
-
-            if Store.settings-section == 0 : SettingsCard {
-                // In English as well, always: findable by someone who cannot read
-                // the language Bilby is in.
-                title: @tr("Language") == "Language" ? "Language" : @tr("Language") + "  ·  Language";
-                // Two to a row where three long names would not fit (a narrow phone).
-                property <int> per-row: compact ? (root.width < 450px ? 2 : 3) : 5;
-                for r in Math.ceil(Store.languages.length / self.per-row) : HorizontalLayout {
-                    spacing: 8px;
-                    alignment: start;
-                    // Only this row's own: one that is hidden still takes its share
-                    // of the spacing, which pushed each row further in than the last.
-                    for i in per-row : ChoiceChip {
-                        property <int> at: r * per-row + i;
-                        visible: self.at < Store.languages.length;
-                        width: self.visible ? self.preferred-width : 0;
-                        text: self.visible ? Store.languages[self.at].label : "";
-                        // "中文 · Chinese": its own name in its own writing, which the
-                        // system may have no font for (see main.slint).
-                        font-family: "Noto Sans CJK SC";
-                        selected: self.visible && Store.languages[self.at].on;
-                        clicked => { Store.set-language(Store.languages[self.at].id); }
-                    }
-                }
-            }
-
-            if Store.settings-section == 0 : SettingsCard {
-                title: @tr("Appearance");
-                HorizontalLayout {
-                    spacing: 8px;
-                    alignment: start;
-                    ChoiceChip { text: @tr("Match system"); selected: Store.theme-mode == 0; clicked => { Store.set-theme(0); } }
-                    ChoiceChip { text: @tr("Light"); selected: Store.theme-mode == 1; clicked => { Store.set-theme(1); } }
-                    ChoiceChip { text: @tr("Dark"); selected: Store.theme-mode == 2; clicked => { Store.set-theme(2); } }
-                }
-                ToggleRow {
-                    about: @tr("Sounds: a quiet tick or pop as you move about and press things.");
-                    label: @tr("Sounds");
-                    checked: Store.sounds;
-                    toggled(on) => { Store.set-sounds(on); }
-                }
-                ToggleRow {
-                    about: @tr("Reduce motion: pages and buttons change at once instead of moving.");
-                    label: @tr("Reduce motion");
-                    checked: Theme.reduce-motion;
-                    toggled(on) => { Store.set-reduce-motion(on); }
-                    if Store.system-reduce-motion : Text {
-                        text: @tr("Your system asks for less motion, so it stays on.");
-                        color: Theme.text-dim;
-                        font-size: Theme.text-small;
-                        wrap: word-wrap;
-                    }
-                }
-            }
-
-            if Store.settings-section == 5 : SettingsCard {
+            if Store.settings-section == 2 : SettingsCard {
                 title: @tr("Releases");
                 ToggleRow {
                     title: @tr("Include pre-releases");
@@ -686,6 +583,31 @@ export component SettingsBody inherits Rectangle {
                     checked: Store.include-prereleases;
                     toggled(on) => { Store.set-prereleases(on); }
                 }
+            }
+
+            if Store.settings-section == 2 : SettingsCard {
+                title: @tr("Country for prices");
+                property <int> per-row: compact ? (root.width < 450px ? 2 : 3) : 6;
+                Text { text: @tr("Stores are asked for this country's prices, in its own money."); color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
+                for r in Math.ceil(Store.countries.length / self.per-row) : HorizontalLayout {
+                    spacing: 8px;
+                    alignment: start;
+                    // Each row holds its own few: a long list is not made once per row.
+                    for i in per-row : ChoiceChip {
+                        property <int> at: r * per-row + i;
+                        visible: self.at < Store.countries.length;
+                        width: self.visible ? self.preferred-width : 0;
+                        text: Store.countries[self.at].label;
+                        // "日本", "대한민국": a country's own name, as for the languages above.
+                        font-family: "Noto Sans CJK SC";
+                        selected: Store.countries[self.at].on;
+                        clicked => { Store.set-country(Store.countries[self.at].id); }
+                    }
+                }
+            }
+
+            if Store.settings-section == 3 : SettingsCard {
+                title: @tr("Ratings and reviews");
                 ToggleRow {
                     title: @tr("Show ratings and reviews");
                     about: @tr("They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent.");
@@ -694,53 +616,30 @@ export component SettingsBody inherits Rectangle {
                 }
             }
 
-            if Store.settings-section == 5 : SettingsCard {
-                title: @tr("Updates");
-                ToggleRow {
-                    title: @tr("Check for updates when the store opens");
-                    about: @tr("Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page.");
-                    checked: Store.check-updates-on-start;
-                    toggled(on) => { Store.set-check-on-start(on); }
+            if Store.settings-section == 3 : SettingsCard {
+                title: @tr("What leaves this device");
+                Text {
+                    text: @tr("Bilby has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
                 }
-                ToggleRow {
-                    title: @tr("Update apps automatically");
-                    about: @tr("Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.");
-                    checked: Store.auto-update;
-                    toggled(on) => { Store.set-auto-update(on); }
+                VerticalLayout {
+                    spacing: 0px;
+                    PrivacyRow { compact: root.compact; name: @tr("Searching or opening an app"); value: @tr("The stores switched on for this device, or that app's own"); }
+                    PrivacyRow { compact: root.compact; name: @tr("Checking for updates"); value: @tr("The stores of the apps in your library, and GitHub for Bilby itself"); }
+                    PrivacyRow { compact: root.compact; name: @tr("Ratings and reviews"); value: Store.show-ratings ? @tr("The service GNOME and KDE use") : @tr("Nothing: they are switched off"); }
+                    PrivacyRow { compact: root.compact; name: @tr("Signing in"); value: @tr("Only the store signed in to"); }
                 }
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 3px;
-                        Text { text: @tr("Find apps already on this computer"); color: Theme.text; font-size: Theme.text-label; wrap: word-wrap; }
-                        Text {
-                            text: @tr("Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.");
-                            color: Theme.text-dim;
-                            font-size: Theme.text-small;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Button {
-                            text: Store.finding-apps ? @tr("Looking…") : @tr("Find apps");
-                            primary: false;
-                            enabled: !Store.finding-apps;
-                            accessible-label: @tr("Find apps already on this computer");
-                            clicked => { Store.find-apps(); }
-                        }
-                    }
-                }
-                if Store.tray-available : ToggleRow {
-                    title: @tr("Keep Bilby in the system tray when its window is closed");
-                    about: @tr("Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.");
-                    checked: Store.close-to-tray;
-                    toggled(on) => { Store.set-close-to-tray(on); }
+                Text {
+                    text: @tr("Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-small;
+                    wrap: word-wrap;
                 }
             }
 
-            if Store.settings-section == 2 && (Store.steam-available) : SettingsCard {
+            if Store.settings-section == 4 && (Store.steam-available) : SettingsCard {
                 title: @tr("Steam");
                 Text {
                     text: Store.steam-signed-in ? @tr("Signed in. Bilby knows {} in your Steam library and marks them Owned.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Longboard, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : @tr("Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:");
@@ -800,7 +699,7 @@ export component SettingsBody inherits Rectangle {
                 }
             }
 
-            if Store.settings-section == 2 && (Store.gog-available) : SettingsCard {
+            if Store.settings-section == 4 && (Store.gog-available) : SettingsCard {
                 title: @tr("GOG");
                 Text {
                     text: Store.gog-signed-in ? @tr("Signed in. Bilby knows {} in your GOG library and marks them Owned.", Store.gog-summary) : Store.gog-state == 1 ? @tr("Sign in on GOG's page in the window that opened. Close it to stop.") : @tr("Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.");
@@ -817,7 +716,7 @@ export component SettingsBody inherits Rectangle {
                 }
             }
 
-            if Store.settings-section == 2 : SettingsCard {
+            if Store.settings-section == 4 : SettingsCard {
                 title: @tr("GitHub access");
                 Text {
                     text: Store.has-token ? @tr("You are signed in. GitHub allows 5,000 requests an hour.") : @tr("Everything works without signing in, but GitHub then allows only 60 requests an hour for your whole network, which a few searches can use up. Signing in raises that to 5,000. Bilby asks for no access to your account.");
@@ -917,7 +816,230 @@ export component SettingsBody inherits Rectangle {
                 }
             }
 
+            if Store.settings-section == 5 && Store.windows-possible : SettingsCard {
+                title: @tr("Windows apps");
+                ToggleRow {
+                    title: @tr("Offer Windows apps");
+                    about: @tr("Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads.");
+                    checked: Store.windows-apps;
+                    toggled(on) => { Store.set-windows-apps(on); }
+                }
+            }
+
+            if Store.settings-section == 5 && Store.windows-possible : SettingsCard {
+                title: @tr("How Windows apps run");
+                Text { text: @tr("These apply to every Windows app, unless an app below says otherwise."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+                VerticalLayout {
+                    spacing: 6px;
+                    Text { text: @tr("Proton version"); color: Theme.text; font-size: Theme.text-label; }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        ChoiceChip { text: @tr("Standard"); selected: Store.windows-proton == 0; clicked => { Store.set-windows-proton(0); } }
+                        ChoiceChip { text: @tr("GE-Proton"); selected: Store.windows-proton == 1; clicked => { Store.set-windows-proton(1); } }
+                    }
+                    Text { text: @tr("Standard follows Valve's own Proton and is the steady choice. GE-Proton is a community build with newer fixes, which some games need. Either is fetched the first time it is used."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+                }
+                ToggleRow {
+                    title: @tr("Show performance figures");
+                    about: Store.has-mangohud ? @tr("Frames a second and temperatures, drawn over the app by MangoHud.") : @tr("Needs MangoHud, which is not on this device. Install it and this starts working.");
+                    checked: Store.windows-overlay;
+                    toggled(on) => { Store.set-windows-overlay(on); }
+                }
+                ToggleRow {
+                    title: @tr("Use GameMode");
+                    about: Store.has-gamemode ? @tr("Asks the system for its full speed while a Windows app runs.") : @tr("Needs GameMode, which is not on this device. Install it and this starts working.");
+                    checked: Store.windows-gamemode;
+                    toggled(on) => { Store.set-windows-gamemode(on); }
+                }
+            }
+
+            if Store.settings-section == 5 && Store.windows-possible : SettingsCard {
+                title: @tr("Your Windows apps");
+                if Store.windows-installed.length == 0 : Text {
+                    text: @tr("Windows apps you install show up here, each with its own choices.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                for app in Store.windows-installed : VerticalLayout {
+                    spacing: 6px;
+                    Text { text: app.name; color: Theme.text; font-size: Theme.text-label; font-weight: 700; overflow: elide; }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        Text { text: @tr("Proton version"); color: Theme.text-dim; font-size: Theme.text-small; vertical-alignment: center; width: 150px; }
+                        ChoiceChip { text: @tr("Same as the others"); selected: app.proton == 0; clicked => { Store.set-windows-app(app.id, 0, app.overlay); } }
+                        ChoiceChip { text: @tr("Standard"); selected: app.proton == 1; clicked => { Store.set-windows-app(app.id, 1, app.overlay); } }
+                        ChoiceChip { text: @tr("GE-Proton"); selected: app.proton == 2; clicked => { Store.set-windows-app(app.id, 2, app.overlay); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        Text { text: @tr("Performance figures"); color: Theme.text-dim; font-size: Theme.text-small; vertical-alignment: center; width: 150px; }
+                        ChoiceChip { text: @tr("Same as the others"); selected: app.overlay == 0; clicked => { Store.set-windows-app(app.id, app.proton, 0); } }
+                        ChoiceChip { text: @tr("On"); selected: app.overlay == 1; clicked => { Store.set-windows-app(app.id, app.proton, 1); } }
+                        ChoiceChip { text: @tr("Off"); selected: app.overlay == 2; clicked => { Store.set-windows-app(app.id, app.proton, 2); } }
+                    }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        Button { text: @tr("Windows settings"); clicked => { Store.open-windows-tool(app.id); } }
+                        Button { text: @tr("Open its folder"); clicked => { Store.open-windows-folder(app.id); } }
+                    }
+                }
+            }
+
             if Store.settings-section == 6 : SettingsCard {
+                title: @tr("Family and adult content");
+                Text {
+                    text: @tr("Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                ToggleRow {
+                    title: @tr("Family mode");
+                    about: @tr("Nothing for adults is shown anywhere, not even covered, and none of it can be opened.") + " " + (Store.has-pin ? @tr("Switching it off needs the PIN.") : @tr("Set a PIN below so that it cannot simply be switched off."));
+                    checked: Store.family-mode;
+                    toggled(on) => { Store.set-family-mode(on); }
+                }
+                if !Store.family-mode : ToggleRow {
+                    title: @tr("Adult content on the home page");
+                    about: @tr("Off, adult things are only ever found by searching. On, they may also appear on the home page, covered like everywhere else.");
+                    checked: Store.adult-on-home;
+                    toggled(on) => { Store.set-adult-on-home(on); }
+                }
+                if !Store.family-mode : ToggleRow {
+                    title: @tr("Show adult content uncovered");
+                    about: @tr("For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.");
+                    checked: Store.adult-uncovered;
+                    toggled(on) => { Store.set-adult-uncovered(on); }
+                }
+                HorizontalLayout {
+                    spacing: 12px;
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        spacing: 2px;
+                        Text { text: Store.has-pin ? @tr("A PIN is set") : @tr("PIN"); color: Theme.text; font-size: Theme.text-label; }
+                        Text { text: @tr("Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            Button { text: Store.has-pin ? @tr("Change PIN") : @tr("Set a PIN"); primary: !Store.has-pin; clicked => { Store.set-pin(); } }
+                            if Store.has-pin : Button { text: @tr("Remove PIN"); primary: false; clicked => { Store.remove-pin(); } }
+                        }
+                    }
+                }
+                if Store.has-pin : ToggleRow {
+                    title: @tr("Ask for the PIN to install or remove apps");
+                    about: @tr("So that nothing is added to or taken off this device without it.");
+                    checked: Store.pin-for-installs;
+                    toggled(on) => { Store.set-pin-for-installs(on); }
+                }
+                Text {
+                    text: @tr("Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-small;
+                    wrap: word-wrap;
+                }
+            }
+
+            if Store.settings-section == 7 : SettingsCard {
+                title: @tr("Updates");
+                ToggleRow {
+                    title: @tr("Check for updates when the store opens");
+                    about: @tr("Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page.");
+                    checked: Store.check-updates-on-start;
+                    toggled(on) => { Store.set-check-on-start(on); }
+                }
+                ToggleRow {
+                    title: @tr("Update apps automatically");
+                    about: @tr("Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.");
+                    checked: Store.auto-update;
+                    toggled(on) => { Store.set-auto-update(on); }
+                }
+                HorizontalLayout {
+                    spacing: 12px;
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        spacing: 3px;
+                        Text { text: @tr("Find apps already on this computer"); color: Theme.text; font-size: Theme.text-label; wrap: word-wrap; }
+                        Text {
+                            text: @tr("Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.");
+                            color: Theme.text-dim;
+                            font-size: Theme.text-small;
+                            wrap: word-wrap;
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Button {
+                            text: Store.finding-apps ? @tr("Looking…") : @tr("Find apps");
+                            primary: false;
+                            enabled: !Store.finding-apps;
+                            accessible-label: @tr("Find apps already on this computer");
+                            clicked => { Store.find-apps(); }
+                        }
+                    }
+                }
+                if Store.tray-available : ToggleRow {
+                    title: @tr("Keep Bilby in the system tray when its window is closed");
+                    about: @tr("Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.");
+                    checked: Store.close-to-tray;
+                    toggled(on) => { Store.set-close-to-tray(on); }
+                }
+            }
+
+            if Store.settings-section == 7 : SettingsCard {
+                title: @tr("About");
+                if Store.store-update != "" : HorizontalLayout {
+                    spacing: 12px;
+                    VerticalLayout {
+                        alignment: center;
+                        horizontal-stretch: 1;
+                        Text {
+                            text: @tr("Bilby {0} is available. You have {1}.", Store.store-update, Store.app-version);
+                            color: Theme.accent;
+                            font-size: Theme.text-label;
+                            font-weight: 600;
+                            wrap: word-wrap;
+                        }
+                    }
+                    Button {
+                        primary: true;
+                        text: @tr("View update");
+                        accessible-label: @tr("View the store's update");
+                        clicked => { Store.view-store-update(); }
+                    }
+                }
+                if Store.store-update == "" : HorizontalLayout {
+                    alignment: start;
+                    Button { text: @tr("Check for a newer Bilby"); primary: false; clicked => { Store.check-store-update(); } }
+                }
+                Text {
+                    text: @tr("Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device.", Store.app-version);
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: @tr("Apps come from the sources listed above and are not reviewed by Bilby. Install software you trust. Made with Slint.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                if Store.demo : Text {
+                    text: @tr("Demo mode: the catalog is fictional and nothing is fetched from the network.");
+                    color: Theme.warn;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+            }
+
+            if Store.settings-section == 8 : SettingsCard {
                 title: @tr("Storage");
                 HorizontalLayout {
                     spacing: 12px;
@@ -970,46 +1092,7 @@ export component SettingsBody inherits Rectangle {
                 }
             }
 
-            if Store.settings-section == 1 && (Store.prefer-applies) : SettingsCard {
-                title: @tr("Preferred kind of app");
-                Text {
-                    text: @tr("Many apps come more than one way. Choose which Bilby offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page.");
-                    color: Theme.text-dim;
-                    font-size: Theme.text-small;
-                    wrap: word-wrap;
-                }
-                HorizontalLayout {
-                    spacing: 8px;
-                    alignment: start;
-                    ChoiceChip { text: @tr("Automatic"); selected: Store.prefer-kind == 0; clicked => { Store.set-prefer-kind(0); } }
-                    ChoiceChip { text: @tr("Flatpak"); selected: Store.prefer-kind == 1; clicked => { Store.set-prefer-kind(1); } }
-                    ChoiceChip { text: @tr("AppImage"); selected: Store.prefer-kind == 2; clicked => { Store.set-prefer-kind(2); } }
-                    ChoiceChip { text: @tr("System packages"); selected: Store.prefer-kind == 3; clicked => { Store.set-prefer-kind(3); } }
-                }
-            }
-
-            if Store.settings-section == 0 : SettingsCard {
-                title: @tr("Country for prices");
-                property <int> per-row: compact ? (root.width < 450px ? 2 : 3) : 6;
-                Text { text: @tr("Stores are asked for this country's prices, in its own money."); color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
-                for r in Math.ceil(Store.countries.length / self.per-row) : HorizontalLayout {
-                    spacing: 8px;
-                    alignment: start;
-                    // Each row holds its own few: a long list is not made once per row.
-                    for i in per-row : ChoiceChip {
-                        property <int> at: r * per-row + i;
-                        visible: self.at < Store.countries.length;
-                        width: self.visible ? self.preferred-width : 0;
-                        text: Store.countries[self.at].label;
-                        // "日本", "대한민국": a country's own name, as for the languages above.
-                        font-family: "Noto Sans CJK SC";
-                        selected: Store.countries[self.at].on;
-                        clicked => { Store.set-country(Store.countries[self.at].id); }
-                    }
-                }
-            }
-
-            if Store.settings-section == 6 : SettingsCard {
+            if Store.settings-section == 8 : SettingsCard {
                 title: @tr("What takes room");
                 Text {
                     text: @tr("What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.");
@@ -1050,7 +1133,8 @@ export component SettingsBody inherits Rectangle {
                     }
                 }
             }
-            if Store.settings-section == 6 : SettingsCard {
+
+            if Store.settings-section == 8 : SettingsCard {
                 title: @tr("Your list of apps");
                 Text {
                     text: @tr("Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.");
@@ -1063,51 +1147,6 @@ export component SettingsBody inherits Rectangle {
                     alignment: start;
                     Button { text: @tr("Save my list"); primary: false; accessible-label: @tr("Save my list of apps to a file"); clicked => { Store.save-app-list(); } }
                     Button { text: @tr("Bring in a list"); primary: false; accessible-label: @tr("Bring in a list of apps from a file"); clicked => { Store.bring-in-app-list(); } }
-                }
-            }
-            if Store.settings-section == 6 : SettingsCard {
-                title: @tr("About");
-                if Store.store-update != "" : HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        alignment: center;
-                        horizontal-stretch: 1;
-                        Text {
-                            text: @tr("Bilby {0} is available. You have {1}.", Store.store-update, Store.app-version);
-                            color: Theme.accent;
-                            font-size: Theme.text-label;
-                            font-weight: 600;
-                            wrap: word-wrap;
-                        }
-                    }
-                    Button {
-                        primary: true;
-                        text: @tr("View update");
-                        accessible-label: @tr("View the store's update");
-                        clicked => { Store.view-store-update(); }
-                    }
-                }
-                if Store.store-update == "" : HorizontalLayout {
-                    alignment: start;
-                    Button { text: @tr("Check for a newer Bilby"); primary: false; clicked => { Store.check-store-update(); } }
-                }
-                Text {
-                    text: @tr("Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device.", Store.app-version);
-                    color: Theme.text-dim;
-                    font-size: Theme.text-body;
-                    wrap: word-wrap;
-                }
-                Text {
-                    text: @tr("Apps come from the sources listed above and are not reviewed by Bilby. Install software you trust. Made with Slint.");
-                    color: Theme.text-dim;
-                    font-size: Theme.text-body;
-                    wrap: word-wrap;
-                }
-                if Store.demo : Text {
-                    text: @tr("Demo mode: the catalog is fictional and nothing is fetched from the network.");
-                    color: Theme.warn;
-                    font-size: Theme.text-body;
-                    wrap: word-wrap;
                 }
             }
         }

@@ -6,6 +6,15 @@ any release may change how something works.
 
 ## Unreleased
 
+- Settings come in nine sections, in the same order on a desktop, a phone and a TV:
+  General, Sources, What is shown, Privacy, Accounts, Windows apps, Family, Updates
+  and Storage. The device has one page, listed above them and drawn apart, which
+  also shows what the store goes by; Settings itself always opens on General. A new
+  Privacy section says what leaves the device and where, and is where any later
+  optional server feature will be switched. Layout offers Phone as well, and on a
+  phone the languages are one row that slides, as two long names no longer fit side
+  by side on a small screen.
+
 - On a Mac, Homebrew apps are offered only where they run (Whisky needs Apple silicon
   and macOS 14), the download meant for this Mac's macOS is the one fetched, and the
   version recorded is that download's own, so updates are found. A Mac App Store app

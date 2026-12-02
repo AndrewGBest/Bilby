@@ -1,0 +1,189 @@
+// Settings and the device page together: where to go among them, and what is there.
+
+import { Theme } from "theme.slint";
+import { Store } from "types.slint";
+import { ChipRow, ChoiceChip, Press } from "widgets.slint";
+import { SystemBody } from "library.slint";
+import { SettingsCards } from "settings.slint";
+
+// The sections of Settings, by name, in the order they are listed.
+global SettingsSections {
+    out property <[string]> names: [@tr("General"), @tr("Sources"), @tr("What is shown"), @tr("Privacy"), @tr("Accounts"), @tr("Windows apps"), @tr("Family"), @tr("Updates"), @tr("Storage")];
+    // The Windows section only where Windows apps can run.
+    public pure function offered(i: int) -> bool {
+        i != 5 || Store.windows-possible
+    }
+    public function open(i: int) {
+        Store.settings-section = i;
+        Store.page = 3;
+    }
+    // The device is a page of its own, listed with the sections but set apart from
+    // them: it is what the settings are about, not one of them.
+    public function open-device() {
+        Store.system-from = 3;
+        Store.page = 4;
+    }
+}
+
+// The way to the device page on a desktop: a card above the sections, with the
+// device's name and whether its system has updates waiting.
+component DeviceEntry inherits Rectangle {
+    property <bool> here: Store.page == 4;
+    height: 54px;
+    border-radius: Theme.corner-large;
+    background: here ? Theme.accent.with-alpha(0.16) : ta.has-hover ? Theme.surface-2 : Theme.surface;
+    border-width: 1px;
+    border-color: here ? Theme.accent : Theme.stroke;
+    accessible-role: tab;
+    accessible-label: @tr("This device: {}", Store.device-name);
+    accessible-item-selected: here;
+    accessible-action-default => { SettingsSections.open-device(); }
+    ta := Press {
+        ring-radius: Theme.corner-large;
+        clicked => { SettingsSections.open-device(); }
+    }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 10px;
+        spacing: 10px;
+        VerticalLayout {
+            alignment: center;
+            Image { source: @image-url("icons/device.svg"); colorize: here ? Theme.accent : Theme.text-dim; width: 20px; height: 20px; }
+        }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 2px;
+            Text { text: @tr("This device"); color: Theme.text-dim; font-size: Theme.text-tiny; overflow: elide; }
+            Text { text: Store.device-name; color: Theme.text; font-size: Theme.text-body; font-weight: 600; overflow: elide; }
+        }
+        if Store.system-state == 3 : VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 8px;
+                height: 8px;
+                border-radius: 4px;
+                background: Theme.accent;
+                accessible-role: text;
+                accessible-label: @tr("System updates are waiting");
+            }
+        }
+    }
+}
+
+// One section in the desktop's list of them.
+component SectionItem inherits Rectangle {
+    in property <string> text;
+    in property <bool> selected;
+    callback clicked;
+    height: 34px;
+    border-radius: Theme.corner-small;
+    background: selected ? Theme.accent.with-alpha(0.16) : ta.has-hover ? Theme.surface-2 : transparent;
+    animate background { duration: Theme.quick; }
+    accessible-role: tab;
+    accessible-label: text;
+    accessible-item-selected: selected;
+    accessible-action-default => { root.clicked(); }
+    ta := Press {
+        ring-radius: Theme.corner-small;
+        clicked => { root.clicked(); }
+    }
+    Text {
+        x: 12px;
+        width: parent.width - 20px;
+        height: parent.height;
+        text: root.text;
+        color: selected ? Theme.text : Theme.text-dim;
+        font-size: Theme.text-label;
+        font-weight: selected ? 700 : 500;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+}
+
+// Settings with the device page: on a desktop, a column of where to go beside what
+// is there; on a phone, the same as a row of chips that slides, above it. The device
+// comes first and looks different; Settings itself opens on General.
+export component SettingsBody inherits Rectangle {
+    in property <length> widest: 100000px;
+    in property <bool> compact;
+    // Placed, not laid out: each body sizes what it shows from its own width.
+    property <length> rail: 220px;
+    property <length> chips: 46px;
+    if !compact : Rectangle {
+        width: root.width;
+        height: root.height;
+        VerticalLayout {
+            x: 0;
+            y: 0;
+            width: root.rail;
+            height: parent.height;
+            padding-left: 24px;
+            padding-right: 4px;
+            padding-top: 14px;
+            spacing: 2px;
+            alignment: start;
+            DeviceEntry { }
+            Rectangle { height: 12px; }
+            for name[i] in SettingsSections.names : SectionItem {
+                visible: SettingsSections.offered(i);
+                height: self.visible ? 34px : 0px;
+                text: name;
+                selected: Store.page == 3 && Store.settings-section == i;
+                clicked => { SettingsSections.open(i); }
+            }
+        }
+        if Store.page == 4 : SystemBody { x: root.rail; width: parent.width - root.rail; compact: false; widest: root.widest; }
+        if Store.page != 4 : SettingsCards { x: root.rail; width: parent.width - root.rail; compact: false; widest: root.widest; }
+    }
+    if compact : Rectangle {
+        width: root.width;
+        height: root.height;
+        ChipRow {
+            x: 0;
+            y: 0;
+            width: parent.width;
+            height: root.chips;
+            inset-left: 16px;
+            inset-right: 16px;
+            inset-bottom: 6px;
+            // The device: the accent's outline and its icon set it apart from the sections.
+            device-chip := Rectangle {
+                property <bool> here: Store.page == 4;
+                height: 32px;
+                width: device-row.preferred-width;
+                border-radius: 16px;
+                background: here ? Theme.accent : Theme.surface;
+                border-width: here ? 0px : 1px;
+                border-color: Theme.accent;
+                accessible-role: tab;
+                accessible-label: @tr("This device: {}", Store.device-name);
+                accessible-item-selected: here;
+                accessible-action-default => { SettingsSections.open-device(); }
+                Press {
+                    ring-radius: 16px;
+                    clicked => { SettingsSections.open-device(); }
+                }
+                device-row := HorizontalLayout {
+                    padding-left: 10px;
+                    padding-right: 14px;
+                    spacing: 6px;
+                    VerticalLayout {
+                        alignment: center;
+                        Image { source: @image-url("icons/device.svg"); colorize: device-chip.here ? Theme.on-accent : Theme.accent; width: 16px; height: 16px; }
+                    }
+                    Text { text: @tr("This device"); color: device-chip.here ? Theme.on-accent : Theme.text; font-size: Theme.text-body; font-weight: 600; vertical-alignment: center; }
+                }
+            }
+            for name[i] in SettingsSections.names : ChoiceChip {
+                visible: SettingsSections.offered(i);
+                width: self.visible ? self.preferred-width : 0px;
+                text: name;
+                selected: Store.page == 3 && Store.settings-section == i;
+                clicked => { SettingsSections.open(i); }
+            }
+        }
+        if Store.page == 4 : SystemBody { y: root.chips; width: parent.width; height: parent.height - root.chips; compact: true; }
+        if Store.page != 4 : SettingsCards { y: root.chips; width: parent.width; height: parent.height - root.chips; compact: true; }
+    }
+}

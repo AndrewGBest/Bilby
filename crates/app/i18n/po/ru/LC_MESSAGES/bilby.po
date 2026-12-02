@@ -32,11 +32,11 @@ msgctxt "TvShell"
 msgid "A PIN guards these settings, adult content and new sources"
 msgstr "PIN-код защищает эти настройки, контент для взрослых и новые источники"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "A PIN is set"
 msgstr "PIN установлен"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "A folder chooser opens before each file is fetched. Backing out of it cancels the download."
 msgstr "Перед загрузкой каждого файла открывается выбор папки. Если закрыть его, загрузка отменится."
 
@@ -44,7 +44,7 @@ msgctxt "TvQuestion"
 msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
 msgstr "Подключён игровой контроллер. У Bilby есть интерфейс с крупным текстом для дивана: им управляют стрелками пульта или клавиатуры. Это можно изменить позже в настройках."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "A plugin's file or address"
 msgstr "Файл или адрес плагина"
 
@@ -68,7 +68,7 @@ msgctxt "TvShell"
 msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
 msgstr "Рецепт запуска — это то, что, как выяснили другие, нужно этой программе для Windows, чтобы работать здесь. Тот, о котором достаточно людей с системой вроде вашей говорят, что он работает, применяется без вопросов; любой другой можно выбрать самому."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
 msgstr "Поиск охватывает и программы, которые Internet Archive раздаёт через торренты, если загрузивший пометил их лицензией на распространение. Bilby помечает каждую как «Помечено загрузившим как свободное для распространения»: эту пометку никто не проверяет, и часть этого загрузившему не принадлежит."
 
@@ -80,11 +80,11 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "Короткий заголовок"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "API key"
 msgstr "Ключ API"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "API key (saved)"
 msgstr "Ключ API (сохранён)"
 
@@ -92,7 +92,7 @@ msgctxt "TvShell"
 msgid "API key (saved)"
 msgstr "Ключ API (сохранён)"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "API key of Prowlarr or Jackett"
 msgstr "Ключ API Prowlarr или Jackett"
 
@@ -104,7 +104,7 @@ msgctxt "DetailsBody"
 msgid "About"
 msgstr "О программе"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "About"
 msgstr "О программе"
 
@@ -132,7 +132,7 @@ msgctxt "SafetyRows"
 msgid "Access"
 msgstr "Доступ"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsSections"
 msgid "Accounts"
 msgstr "Аккаунты"
 
@@ -160,11 +160,11 @@ msgctxt "AppTile"
 msgid "Add"
 msgstr "Добавить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Add"
 msgstr "Добавить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Add this plugin"
 msgstr "Добавить этот плагин"
 
@@ -172,7 +172,7 @@ msgctxt "TvShell"
 msgid "Add this plugin"
 msgstr "Добавить этот плагин"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Add this source"
 msgstr "Добавить этот источник"
 
@@ -200,7 +200,7 @@ msgctxt "TvShell"
 msgid "Add-ons"
 msgstr "Дополнения"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Адрес Prowlarr или Jackett"
 
@@ -208,7 +208,7 @@ msgctxt "TvShell"
 msgid "Address of Prowlarr or Jackett"
 msgstr "Адрес Prowlarr или Jackett"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Address of a list of apps"
 msgstr "Адрес списка приложений"
 
@@ -216,7 +216,7 @@ msgctxt "TvShell"
 msgid "Address of a list of apps"
 msgstr "Адрес списка приложений"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Address of qBittorrent's web interface"
 msgstr "Адрес веб-интерфейса qBittorrent"
 
@@ -232,7 +232,7 @@ msgctxt "TvShell"
 msgid "Adult content on Home, covered until chosen"
 msgstr "Контент для взрослых на главной, скрыт до выбора"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Adult content on the home page"
 msgstr "Контент для взрослых на главной странице"
 
@@ -264,7 +264,7 @@ msgctxt "TvShell"
 msgid "Allow at GitHub"
 msgstr "Разрешить на GitHub"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Also show apps that do not run on this device"
 msgstr "Показывать и приложения, которые не работают на этом устройстве"
 
@@ -272,7 +272,7 @@ msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "Показывать и приложения, которые не работают на этом устройстве"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "Показывать и то, для чего загрузивший не указал прав. Каждый такой результат помечен «Загрузивший не указал прав»: многое из этого — чья-то собственность, которую Archive хранит, как библиотека."
 
@@ -292,11 +292,11 @@ msgctxt "TvShell"
 msgid "And {} more in the folder."
 msgstr "И ещё {} в папке."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "Меню приложений"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "AppImage"
 msgstr "AppImage"
 
@@ -304,19 +304,15 @@ msgctxt "TvShell"
 msgid "AppImage"
 msgstr "AppImage"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Appearance"
 msgstr "Оформление"
 
-msgctxt "TvShell"
-msgid "Appearance"
-msgstr "Оформление"
-
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Apps can also come from a list on your own server or storage: a small file saying what the apps are and where their files live. Add its address and its apps are searched, shown on the home page and installed like any others. Nobody but its owner vouches for what is on such a list, so add only ones you trust."
 msgstr "Приложения можно брать и из списка на вашем собственном сервере или хранилище: это небольшой файл, где сказано, какие есть приложения и где лежат их файлы. Добавьте его адрес — и приложения из него будут находиться в поиске, показываться на главной и устанавливаться, как любые другие. За содержимое такого списка отвечает только его владелец, поэтому добавляйте только те, которым доверяете."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Apps come from the sources listed above and are not reviewed by Bilby. Install software you trust. Made with Slint."
 msgstr "Приложения берутся из перечисленных выше источников, Bilby их не проверяет. Устанавливайте только то, чему доверяете. Сделано на Slint."
 
@@ -336,7 +332,7 @@ msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
 msgstr "Вы используете это на телевизоре?"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
 msgstr "Запрашивать PIN для установки и удаления приложений"
 
@@ -348,7 +344,7 @@ msgctxt "TvShell"
 msgid "Ask for the PIN to install or remove apps (set a PIN first)"
 msgstr "Запрашивать PIN для установки и удаления приложений (сначала задайте PIN)"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Ask where to save each download"
 msgstr "Спрашивать, куда сохранять каждую загрузку"
 
@@ -356,11 +352,11 @@ msgctxt "TvShell"
 msgid "Ask where to save each download"
 msgstr "Спрашивать, куда сохранять каждую загрузку"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Asks the system for its full speed while a Windows app runs."
 msgstr "Запрашивает у системы полную скорость, пока работает приложение Windows."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Automatic"
 msgstr "Автоматически"
 
@@ -388,7 +384,7 @@ msgctxt "ResultOrder"
 msgid "Best match"
 msgstr "По соответствию"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "При первом запуске Bilby добавляет себя в список приложений этого устройства, чтобы его можно было запускать, как любое другое приложение. Если вы переместите его файл, запустите его один раз с нового места."
 
@@ -400,17 +396,25 @@ msgctxt "OptionCard"
 msgid "Bilby checks the download is the genuine file before installing it"
 msgstr "Bilby проверяет подлинность загруженного файла перед установкой"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
 msgstr "Bilby сам скачивает торренты в вашу папку загрузок и показывает на странице торрента, сколько уже скачано. Он скачивает, пока Bilby открыт, а в следующий раз продолжает с того места, где остановился. Bilby ничего из торрента не открывает и не запускает."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Bilby опирается на то, что сообщают источники: пометки «только для взрослых» в Steam, возрастной рейтинг самого приложения и собственный список известных сайтов для взрослых. Сайт, о котором он не знает, распознан не будет, а большинство источников вообще ничего не сообщает о возрасте."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby."
 msgstr "Bilby продолжает искать обновления оттуда. Его значок в трее снова открывает окно или завершает Bilby."
+
+msgctxt "SettingsCards"
+msgid "Bilby has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address."
+msgstr "У Bilby нет своего сервера. Он обращается напрямую к местам, откуда берутся приложения, и каждое из них узнаёт то же, что любой сайт: что было запрошено и сетевой адрес этого устройства."
+
+msgctxt "TvShell"
+msgid "Bilby has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address."
+msgstr "У Bilby нет своего сервера. Он обращается напрямую к местам, откуда берутся приложения, и каждое из них узнаёт то же, что любой сайт: что было запрошено и сетевой адрес этого устройства."
 
 msgctxt "DetailsBody"
 msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
@@ -420,11 +424,11 @@ msgctxt "TvShell"
 msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
 msgstr "Bilby ничего из этого не открывал. Убедитесь, что это то, чего вы ждали, прежде чем что-либо открывать."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
 msgstr "Bilby устанавливает обновления ваших приложений, как только находит их: при запуске и каждые несколько часов, пока он открыт. Обновления, которым нужен ваш пароль или которые открывают установщик, по-прежнему ждут вас в Библиотеке."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
 msgstr "Bilby ведёт короткий список, составленный людьми: приложения и сайты, которые ищут почти все — браузер, видеоплеер, известные имена. Если включено, главная страница начинается с них в версии для этого устройства, а в поиске они стоят чуть выше. Если выключено, вы видите только то, что следует из данных самих источников."
 
@@ -436,11 +440,11 @@ msgctxt "TvShell"
 msgid "Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
 msgstr "Bilby опубликует это на GitHub за вас — как обращение от вашего имени на GitHub, которое может прочитать любой. В нём только эти две записи."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Bilby настраивает программы Windows для работы здесь через Proton, каждую в своей папке. Большинство работает, но не все. Для первой нужно загрузить около 700 МБ."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device."
 msgstr "Bilby общается с qBittorrent через его веб-интерфейс, который включается в настройках qBittorrent, где ему задаются имя и пароль. Торренты передаются ему, их ход показан на их страницах, а поиск спрашивает и установленные в нём плагины. Пароль хранится в файле настроек Bilby на этом устройстве."
 
@@ -448,11 +452,11 @@ msgctxt "TvShell"
 msgid "Bilby {0} is available. You have {1}"
 msgstr "Доступен Bilby {0}. У вас {1}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby {0} is available. You have {1}."
 msgstr "Доступен Bilby {0}. У вас {1}."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
 msgstr "Bilby {}. Всё работает на этом устройстве: нет ни аккаунта, ни нашего сервера. Магазин напрямую обращается туда, откуда берутся приложения, а библиотеку и настройки хранит в файле на этом устройстве."
 
@@ -464,11 +468,11 @@ msgctxt "TvShell"
 msgid "Bilby's choice"
 msgstr "Выбор Bilby"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bring in a list"
 msgstr "Загрузить список"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Bring in a list of apps from a file"
 msgstr "Загрузить список приложений из файла"
 
@@ -528,7 +532,7 @@ msgctxt "OptionCard"
 msgid "Cancel"
 msgstr "Отмена"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -544,7 +548,7 @@ msgctxt "GitHubLeave"
 msgid "Cancel signing in"
 msgstr "Отменить вход"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Cancel signing in"
 msgstr "Отменить вход"
 
@@ -568,15 +572,15 @@ msgctxt "TvShell"
 msgid "Change"
 msgstr "Изменить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Change PIN"
 msgstr "Изменить PIN"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Change folder"
 msgstr "Изменить папку"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Change the downloads folder"
 msgstr "Изменить папку загрузок"
 
@@ -600,7 +604,7 @@ msgctxt "TvShell"
 msgid "Check again"
 msgstr "Проверить снова"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Check for a newer Bilby"
 msgstr "Проверить, есть ли новый Bilby"
 
@@ -620,13 +624,17 @@ msgctxt "TvShell"
 msgid "Check for updates when Bilby opens"
 msgstr "Проверять обновления при запуске Bilby"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Check for updates when the store opens"
 msgstr "Проверять обновления при запуске магазина"
 
 msgctxt "OptionCard"
 msgid "Checked against the publisher's SHA-256 after download"
 msgstr "После загрузки сверяется с SHA-256 от издателя"
+
+msgctxt "SettingsCards"
+msgid "Checking for updates"
+msgstr "Проверка обновлений"
 
 msgctxt "LibraryBody"
 msgid "Checking for updates…"
@@ -676,7 +684,7 @@ msgctxt "TvShell"
 msgid "Clear"
 msgstr "Очистить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Clear cached catalog data"
 msgstr "Очистить кэш каталога"
 
@@ -692,7 +700,7 @@ msgctxt "SearchField"
 msgid "Clear search"
 msgstr "Очистить поиск"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Clear search history"
 msgstr "Очистить историю поиска"
 
@@ -752,19 +760,19 @@ msgctxt "TvShell"
 msgid "Confirm"
 msgstr "Подтвердить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Confirm forgetting this Prowlarr or Jackett"
 msgstr "Подтвердить, что этот Prowlarr или Jackett нужно забыть"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Confirm removing the installers"
 msgstr "Подтвердить удаление установщиков"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Confirm removing the plugin {}"
 msgstr "Подтвердить удаление плагина {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Confirm removing the source {}"
 msgstr "Подтвердить удаление источника {}"
 
@@ -772,15 +780,15 @@ msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "Подтвердить удаление {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Confirm signing out of GOG"
 msgstr "Подтвердить выход из GOG"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Confirm signing out of GitHub"
 msgstr "Подтвердить выход из GitHub"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Confirm signing out of Steam"
 msgstr "Подтвердить выход из Steam"
 
@@ -788,7 +796,7 @@ msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
 msgstr "Подтвердить удаление {} с устройства"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Connect"
 msgstr "Подключить"
 
@@ -796,7 +804,7 @@ msgctxt "DetailsBody"
 msgid "Connect Steam"
 msgstr "Подключить Steam"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Connect to Prowlarr or Jackett"
 msgstr "Подключиться к Prowlarr или Jackett"
 
@@ -804,7 +812,7 @@ msgctxt "TvShell"
 msgid "Connect to Prowlarr or Jackett"
 msgstr "Подключиться к Prowlarr или Jackett"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Connect to qBittorrent"
 msgstr "Подключиться к qBittorrent"
 
@@ -856,7 +864,7 @@ msgctxt "DetailsBody"
 msgid "Couldn't load this app"
 msgstr "Не удалось загрузить это приложение"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Country for prices"
 msgstr "Страна для цен"
 
@@ -864,7 +872,7 @@ msgctxt "TvShell"
 msgid "Country for prices"
 msgstr "Страна для цен"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Dark"
 msgstr "Тёмная"
 
@@ -876,7 +884,7 @@ msgctxt "DesktopShell"
 msgid "Demo catalog"
 msgstr "Демо-каталог"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Demo mode: the catalog is fictional and nothing is fetched from the network."
 msgstr "Демо-режим: каталог вымышленный, из сети ничего не загружается."
 
@@ -884,7 +892,7 @@ msgctxt "TvShell"
 msgid "Description"
 msgstr "Описание"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Desktop"
 msgstr "Компьютер"
 
@@ -964,7 +972,7 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "Проверка загрузки"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
 msgstr "Кнопка «Скачать» передаёт торрент программе, которой это устройство открывает магнет-ссылки. Bilby не может сказать, сколько эта программа уже скачала."
 
@@ -988,11 +996,11 @@ msgctxt "TvShell"
 msgid "Downloads"
 msgstr "Загрузки"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Downloads folder path"
 msgstr "Путь к папке загрузок"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Downloads go to"
 msgstr "Загрузки сохраняются в"
 
@@ -1012,11 +1020,11 @@ msgctxt "DesktopShell"
 msgid "Everything shown works here"
 msgstr "Всё показанное здесь работает"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Everything works without signing in, but GitHub then allows only 60 requests an hour for your whole network, which a few searches can use up. Signing in raises that to 5,000. Bilby asks for no access to your account."
 msgstr "Всё работает и без входа, но тогда GitHub разрешает лишь 60 запросов в час на всю вашу сеть, а их могут исчерпать несколько поисков. После входа лимит вырастет до 5000. Bilby не просит доступа к вашему аккаунту."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsSections"
 msgid "Family"
 msgstr "Семья"
 
@@ -1024,7 +1032,7 @@ msgctxt "TvShell"
 msgid "Family"
 msgstr "Семья"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Family and adult content"
 msgstr "Семья и контент для взрослых"
 
@@ -1032,7 +1040,7 @@ msgctxt "TvShell"
 msgid "Family and adult content"
 msgstr "Семья и контент для взрослых"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Family mode"
 msgstr "Семейный режим"
 
@@ -1048,6 +1056,10 @@ msgctxt "Spotlight"
 msgid "Featured"
 msgstr "Рекомендуемое"
 
+msgctxt "SettingsCards"
+msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
+msgstr "Позже могут появиться функции, использующие собственный сервер Bilby. Каждая будет необязательной и получит здесь свой переключатель, а магазин продолжит работать и без них."
+
 msgctxt "TvShell"
 msgid "Files for other devices"
 msgstr "Файлы для других устройств"
@@ -1056,11 +1068,11 @@ msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
 msgstr "Файлы, которые не будут работать на этом устройстве"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "Найти приложения"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Find apps already on this computer"
 msgstr "Найти приложения, которые уже есть на этом компьютере"
 
@@ -1068,7 +1080,7 @@ msgctxt "TvShell"
 msgid "Find apps already on this computer"
 msgstr "Найти приложения, которые уже есть на этом компьютере"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Flatpak"
 msgstr "Flatpak"
 
@@ -1076,15 +1088,15 @@ msgctxt "TvShell"
 msgid "Flatpak"
 msgstr "Flatpak"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "Для тех, кому скрывать ничего не нужно: контент для взрослых показывается как есть, среди всего остального, и открывается без вопросов."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Forget"
 msgstr "Забыть"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Forget this Prowlarr or Jackett"
 msgstr "Забыть этот Prowlarr или Jackett"
 
@@ -1100,11 +1112,11 @@ msgctxt "TvShell"
 msgid "Found by what they say they do. Not all of them may be alternatives."
 msgstr "Найдены по их собственным описаниям. Не все они могут быть заменой."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from."
 msgstr "Четыре цифры. Если PIN-код задан, его спрашивают, чтобы изменить что-либо в этой карточке, открыть контент для взрослых (вместо вопроса о возрасте) и добавить место, откуда берутся приложения, программы или торренты."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "Кадры в секунду и температуры, которые MangoHud рисует поверх приложения."
 
@@ -1132,7 +1144,7 @@ msgctxt "TvShell"
 msgid "From its makers"
 msgstr "От авторов"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "GE-Proton"
 msgstr "GE-Proton"
 
@@ -1140,11 +1152,11 @@ msgctxt "TvShell"
 msgid "GE-Proton"
 msgstr "GE-Proton"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsSections"
 msgid "General"
 msgstr "Основные"
 
@@ -1164,11 +1176,11 @@ msgctxt "DetailsBody"
 msgid "Get updates for {} again"
 msgstr "Снова получать обновления для {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "GitHub access"
 msgstr "Доступ к GitHub"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "GitHub token"
 msgstr "Токен GitHub"
 
@@ -1231,7 +1243,7 @@ msgctxt "TvShell"
 msgid "Home"
 msgstr "Главная"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "How Windows apps run"
 msgstr "Как запускаются приложения Windows"
 
@@ -1255,7 +1267,7 @@ msgctxt "DetailsBody"
 msgid "How to ask the Internet Archive to remove this"
 msgstr "Как попросить Internet Archive удалить это"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
 msgstr "Если у вас работает Prowlarr или Jackett, поиск может спрашивать и его, а с ним все торрент-сайты, которые вы там настроили. Укажите его адрес и ключ API из его собственных настроек. Какие сайты просматриваются, решается там: Bilby не добавляет ни одного. Ключ хранится в файле настроек Bilby на этом устройстве."
 
@@ -1263,7 +1275,7 @@ msgctxt "DetailsBody"
 msgid "In your favourites"
 msgstr "В избранном"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Include pre-releases"
 msgstr "Включая предварительные выпуски"
 
@@ -1375,7 +1387,7 @@ msgctxt "TvShell"
 msgid "Installed  ·  {}"
 msgstr "Установлено  ·  {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Installers and other files Bilby downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Здесь сохраняются установщики и другие файлы, которые загружает Bilby. Приложения из одного файла (AppImage) затем перемещаются в папку Applications в вашей домашней папке; пакеты, Flatpak и приложения из магазинов попадают туда, куда их помещает система."
 
@@ -1419,15 +1431,15 @@ msgctxt "VotePanel"
 msgid "It worked"
 msgstr "Заработал"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "Оставлять Bilby в системном трее при закрытии окна"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
 msgstr "Продолжать раздавать торрент другим после того, как он скачан. Если выключено, он раздаётся только во время скачивания, как и любой торрент."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Keep sharing after a download"
 msgstr "Продолжать раздавать после скачивания"
 
@@ -1463,17 +1475,13 @@ msgctxt "TvShell"
 msgid "Kind of file"
 msgstr "Тип файла"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Language"
 msgstr "Язык"
 
 msgctxt "TvShell"
 msgid "Language"
 msgstr "Язык"
-
-msgctxt "TvShell"
-msgid "Language and country"
-msgstr "Язык и страна"
 
 msgctxt "LibraryBody"
 msgid "Last checked {}"
@@ -1483,7 +1491,7 @@ msgctxt "TvShell"
 msgid "Last checked {}"
 msgstr "Последняя проверка: {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Layout"
 msgstr "Интерфейс"
 
@@ -1534,7 +1542,7 @@ msgctxt "TvShell"
 msgid "Licence"
 msgstr "Лицензия"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Light"
 msgstr "Светлая"
 
@@ -1550,7 +1558,7 @@ msgctxt "VideoOverlay"
 msgid "Loading the video…"
 msgstr "Загрузка видео…"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Looking…"
 msgstr "Поиск…"
 
@@ -1558,7 +1566,7 @@ msgctxt "TvShell"
 msgid "Looking…"
 msgstr "Поиск…"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
 msgstr "Ищет в ваших папках файлы AppImage, которые Bilby не устанавливал. Тот, что сообщает, откуда берутся его обновления, добавляется в библиотеку. Он остаётся на месте, а обновление записывается поверх него."
 
@@ -1574,11 +1582,11 @@ msgctxt "TvShell"
 msgid "Made by"
 msgstr "Разработчик"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Many apps come more than one way. Choose which Bilby offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page."
 msgstr "Многие приложения доступны в нескольких вариантах. Выберите, какой Bilby предлагает первым, если есть выбор. «Автоматически» подбирает то, что подходит этой системе: её собственные пакеты в большинстве случаев, Flatpak — в системах только для чтения, таких как Fedora Kinoite. На странице приложения всегда можно выбрать другой вариант."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Match system"
 msgstr "Как в системе"
 
@@ -1586,7 +1594,7 @@ msgctxt "TvShell"
 msgid "Match system"
 msgstr "Как в системе"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Measure again"
 msgstr "Измерить снова"
 
@@ -1594,11 +1602,11 @@ msgctxt "TvShell"
 msgid "Measure again"
 msgstr "Измерить снова"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Measure what Bilby's files take up"
 msgstr "Измерить, сколько места занимают файлы Bilby"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Measuring…"
 msgstr "Измерение…"
 
@@ -1622,7 +1630,7 @@ msgctxt "ResultOrder"
 msgid "Most popular"
 msgstr "Самые популярные"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Name"
 msgstr "Имя"
 
@@ -1638,7 +1646,7 @@ msgctxt "TvShell"
 msgid "Name to show next to your review"
 msgstr "Имя, которое будет показано рядом с вашим отзывом"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Name to sign in to qBittorrent with"
 msgstr "Имя для входа в qBittorrent"
 
@@ -1646,11 +1654,11 @@ msgctxt "TvShell"
 msgid "Name to sign in to qBittorrent with"
 msgstr "Имя для входа в qBittorrent"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Needs GameMode, which is not on this device. Install it and this starts working."
 msgstr "Нужен GameMode, которого нет на этом устройстве. Установите его, и это заработает."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
 msgstr "Нужен MangoHud, которого нет на этом устройстве. Установите его, и это заработает."
 
@@ -1714,7 +1722,7 @@ msgctxt "MobileShell"
 msgid "Nothing featured for this device yet"
 msgstr "Для этого устройства пока нет рекомендаций"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Nothing for adults is shown anywhere, not even covered, and none of it can be opened."
 msgstr "Контент для взрослых не показывается нигде, даже в скрытом виде, и открыть его нельзя."
 
@@ -1722,15 +1730,19 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "Для этого телевизора пока ничего нет. Нажмите «Вверх», чтобы искать."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Nothing of Bilby's takes any room yet."
 msgstr "Пока ничто из файлов Bilby не занимает места."
+
+msgctxt "SettingsCards"
+msgid "Nothing: they are switched off"
+msgstr "Ничего: они отключены"
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
 msgstr "OK — пауза · Влево и Вправо — перемотка · Вверх и Вниз — звук · Назад — закрыть"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Off"
 msgstr "Выкл."
 
@@ -1742,15 +1754,15 @@ msgctxt "TvShell"
 msgid "Off"
 msgstr "Выкл."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Off, a search finds only what can be installed here. On, it also finds apps made for other devices and systems: marked “Not for this device”, listed last, and not installable here. The home page keeps to what runs here."
 msgstr "Если выключено, поиск находит только то, что можно установить здесь. Если включено, он находит и приложения для других устройств и систем: они помечены «Не для этого устройства», стоят в конце списка и здесь не устанавливаются. На главной странице остаётся только то, что работает здесь."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Off, adult things are only ever found by searching. On, they may also appear on the home page, covered like everywhere else."
 msgstr "Если выключено, контент для взрослых можно найти только поиском. Если включено, он может появляться и на главной странице — скрытым, как и везде."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Offer Windows apps"
 msgstr "Предлагать приложения Windows"
 
@@ -1758,7 +1770,7 @@ msgctxt "TvShell"
 msgid "Offer Windows apps, set up to run here through Proton"
 msgstr "Предлагать приложения Windows, настроенные для запуска здесь через Proton"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Offer betas and release candidates as soon as they are published. They may be unstable."
 msgstr "Предлагать бета-версии и кандидаты в релизы сразу после публикации. Они могут быть нестабильными."
 
@@ -1770,7 +1782,7 @@ msgctxt "FamilyRow"
 msgid "Official"
 msgstr "Официальное"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "On"
 msgstr "Вкл."
 
@@ -1786,7 +1798,7 @@ msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "На этом или любом другом устройстве откройте github.com/login/device и введите этот код:"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "На этом или любом другом устройстве откройте github.com/login/device и введите этот код:"
 
@@ -1806,6 +1818,10 @@ msgctxt "MobileShell"
 msgid "Only apps that work on this device are listed."
 msgstr "Показаны только приложения, которые работают на этом устройстве."
 
+msgctxt "SettingsCards"
+msgid "Only the store signed in to"
+msgstr "Только магазин, в который выполнен вход"
+
 msgctxt "DetailsBody"
 msgid "Open"
 msgstr "Открыть"
@@ -1818,7 +1834,7 @@ msgctxt "BilbyTray"
 msgid "Open Bilby"
 msgstr "Открыть Bilby"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Open downloads folder"
 msgstr "Открыть папку загрузок"
 
@@ -1826,11 +1842,11 @@ msgctxt "TvShell"
 msgid "Open downloads folder"
 msgstr "Открыть папку загрузок"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Open folder"
 msgstr "Открыть папку"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Open its folder"
 msgstr "Открыть его папку"
 
@@ -1850,7 +1866,7 @@ msgctxt "GitHubLeave"
 msgid "Open that page"
 msgstr "Открыть эту страницу"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Open that page"
 msgstr "Открыть эту страницу"
 
@@ -1898,7 +1914,7 @@ msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "Открывается в Longboard, управляется пультом"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
 msgstr "Или вставьте личный токен доступа (достаточно токена без разрешений):"
 
@@ -1906,15 +1922,11 @@ msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Longboard)"
 msgstr "Или войдите в Steam через браузер (Longboard)"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
 msgstr "Или введите полный путь к папке и нажмите Enter"
 
-msgctxt "SettingsBody"
-msgid "Other devices"
-msgstr "Другие устройства"
-
-msgctxt "TvShell"
+msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "Другие устройства"
 
@@ -1930,15 +1942,15 @@ msgctxt "TvShell"
 msgid "Other ways to use {}"
 msgstr "Другие способы использовать {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "PIN"
 msgstr "PIN"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Password"
 msgstr "Пароль"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Password (saved)"
 msgstr "Пароль (сохранён)"
 
@@ -1946,7 +1958,7 @@ msgctxt "TvShell"
 msgid "Password (saved)"
 msgstr "Пароль (сохранён)"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Password to sign in to qBittorrent with"
 msgstr "Пароль для входа в qBittorrent"
 
@@ -1954,15 +1966,15 @@ msgctxt "TvShell"
 msgid "Password to sign in to qBittorrent with"
 msgstr "Пароль для входа в qBittorrent"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own."
 msgstr "Вставьте magnet-ссылку или адрес торрент-файла в поле поиска, и у торрента будет своя страница. Своих торрент-сайтов в Bilby нет: поиск находит торренты, которые авторы публикуют для своих программ, торренты Internet Archive (ниже, пока вы их не отключите) и то, что вы добавите здесь. В семейном режиме он находит только торренты авторов."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Paste a new token to replace it"
 msgstr "Вставьте новый токен, чтобы заменить текущий"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "Вставить токен"
 
@@ -1970,13 +1982,17 @@ msgctxt "VideoControls"
 msgid "Pause"
 msgstr "Пауза"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Performance figures"
 msgstr "Показатели производительности"
 
 msgctxt "SafetyRows"
 msgid "Permissions it asks for"
 msgstr "Запрашиваемые разрешения"
+
+msgctxt "SettingsCards"
+msgid "Phone"
+msgstr "Телефон"
 
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
@@ -2014,7 +2030,7 @@ msgctxt "TvShell"
 msgid "Play video: {}"
 msgstr "Воспроизвести видео: {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "Плагинам нужен Python, который не установлен на этом устройстве."
 
@@ -2026,7 +2042,7 @@ msgctxt "TvShell"
 msgid "Popularity"
 msgstr "Популярность"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Preferred kind of app"
 msgstr "Предпочитаемый тип приложений"
 
@@ -2070,6 +2086,14 @@ msgctxt "TvShell"
 msgid "Price"
 msgstr "Цена"
 
+msgctxt "SettingsSections"
+msgid "Privacy"
+msgstr "Конфиденциальность"
+
+msgctxt "TvShell"
+msgid "Privacy"
+msgstr "Конфиденциальность"
+
 msgctxt "DetailsBody"
 msgid "Project page"
 msgstr "Страница проекта"
@@ -2078,7 +2102,7 @@ msgctxt "TvShell"
 msgid "Project page"
 msgstr "Страница проекта"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Proton version"
 msgstr "Версия Proton"
 
@@ -2086,7 +2110,7 @@ msgctxt "TvShell"
 msgid "Proton version for Windows apps"
 msgstr "Версия Proton для приложений Windows"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Prowlarr or Jackett"
 msgstr "Prowlarr или Jackett"
 
@@ -2094,7 +2118,7 @@ msgctxt "SafetyRows"
 msgid "Publisher"
 msgstr "Издатель"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "QR code to scan with the Steam app"
 msgstr "QR-код для сканирования в приложении Steam"
 
@@ -2123,6 +2147,10 @@ msgid "Ratings"
 msgstr "Оценки"
 
 msgctxt "DetailsBody"
+msgid "Ratings and reviews"
+msgstr "Оценки и отзывы"
+
+msgctxt "SettingsCards"
 msgid "Ratings and reviews"
 msgstr "Оценки и отзывы"
 
@@ -2158,11 +2186,11 @@ msgctxt "TvShell"
 msgid "Reading"
 msgstr "Чтение"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Really forget it?"
 msgstr "Точно забыть?"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Really remove them?"
 msgstr "Точно удалить их?"
 
@@ -2170,11 +2198,11 @@ msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "Точно удалить?"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Really remove?"
 msgstr "Точно удалить?"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Really sign out?"
 msgstr "Точно выйти?"
 
@@ -2186,7 +2214,7 @@ msgctxt "DesktopShell"
 msgid "Recent"
 msgstr "Недавние"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Recommend the apps everyone knows"
 msgstr "Рекомендовать приложения, которые знают все"
 
@@ -2194,11 +2222,11 @@ msgctxt "TvShell"
 msgid "Recommend the apps everyone knows, on Home and in searches"
 msgstr "Рекомендовать приложения, которые знают все, на главной и в поиске"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Recommendations"
 msgstr "Рекомендации"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Reduce motion"
 msgstr "Меньше анимации"
 
@@ -2206,7 +2234,7 @@ msgctxt "TvShell"
 msgid "Reduce motion"
 msgstr "Меньше анимации"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Reduce motion: pages and buttons change at once instead of moving."
 msgstr "Меньше анимации: страницы и кнопки меняются сразу, без движения."
 
@@ -2230,7 +2258,7 @@ msgctxt "TvShell"
 msgid "Released"
 msgstr "Выпущено"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Releases"
 msgstr "Выпуски"
 
@@ -2238,7 +2266,7 @@ msgctxt "LibraryItem"
 msgid "Remove"
 msgstr "Удалить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Remove"
 msgstr "Удалить"
 
@@ -2246,7 +2274,7 @@ msgctxt "TvShell"
 msgid "Remove"
 msgstr "Удалить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Remove PIN"
 msgstr "Удалить PIN"
 
@@ -2258,11 +2286,11 @@ msgctxt "TvShell"
 msgid "Remove the PIN"
 msgstr "Удалить PIN"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Remove the installers of apps that are installed"
 msgstr "Удалить установщики уже установленных приложений"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Remove the plugin {}"
 msgstr "Удалить плагин {}"
 
@@ -2270,7 +2298,7 @@ msgctxt "TvShell"
 msgid "Remove the plugin {}"
 msgstr "Удалить плагин {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Remove the source {}"
 msgstr "Удалить источник {}"
 
@@ -2278,7 +2306,7 @@ msgctxt "TvShell"
 msgid "Remove the source {}"
 msgstr "Удалить источник {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Remove those installers"
 msgstr "Удалить эти установщики"
 
@@ -2354,7 +2382,7 @@ msgctxt "TvShell"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "Обзоры пишут в Steam люди, у которых есть эта игра."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Same as the others"
 msgstr "Как у остальных"
 
@@ -2362,15 +2390,15 @@ msgctxt "TvShell"
 msgid "Same as the others"
 msgstr "Как у остальных"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Save"
 msgstr "Сохранить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Save my list"
 msgstr "Сохранить мой список"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Save my list of apps to a file"
 msgstr "Сохранить мой список приложений в файл"
 
@@ -2378,15 +2406,15 @@ msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "Сохранить мой список приложений в файл"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Save token"
 msgstr "Сохранить токен"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Saved"
 msgstr "Сохранено"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."
 msgstr "Отсканируйте код приложением Steam на телефоне. Ничего вводить не нужно. Steam выдаёт Bilby ключ к вашему аккаунту; Bilby использует его один раз, чтобы прочитать список, и сразу удаляет."
 
@@ -2394,11 +2422,11 @@ msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
 msgstr "Отсканируйте код приложением Steam на телефоне"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
 msgstr "Отсканируйте это приложением Steam на телефоне и подтвердите вход."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Scanned. Approve it in the Steam app."
 msgstr "Отсканировано. Подтвердите вход в приложении Steam."
 
@@ -2450,7 +2478,7 @@ msgctxt "TvShell"
 msgid "Search for the other listing"
 msgstr "Найти другую запись"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Search the Internet Archive"
 msgstr "Искать в Internet Archive"
 
@@ -2465,6 +2493,10 @@ msgstr "Поиск или ссылка на проект"
 msgctxt "DesktopShell"
 msgid "Search, or paste a project link   (Ctrl+K)"
 msgstr "Поиск или ссылка на проект   (Ctrl+K)"
+
+msgctxt "SettingsCards"
+msgid "Searching or opening an app"
+msgstr "Поиск или открытие приложения"
 
 msgctxt "DesktopShell"
 msgid "Searching…"
@@ -2510,7 +2542,7 @@ msgctxt "TvShell"
 msgid "See the game"
 msgstr "Открыть игру"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "See what takes room"
 msgstr "Показать, что занимает место"
 
@@ -2562,7 +2594,7 @@ msgctxt "VotePanel"
 msgid "Sent under your GitHub name. Thank you: it helps the next person choose."
 msgstr "Отправлено от вашего имени на GitHub. Спасибо: это поможет следующему человеку выбрать."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Set a PIN"
 msgstr "Задать PIN"
 
@@ -2570,7 +2602,7 @@ msgctxt "TvShell"
 msgid "Set a PIN"
 msgstr "Задать PIN"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Set a PIN below so that it cannot simply be switched off."
 msgstr "Задайте PIN ниже, чтобы его нельзя было просто выключить."
 
@@ -2598,7 +2630,7 @@ msgctxt "TvShell"
 msgid "Settings"
 msgstr "Настройки"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Show Bilby in the app menu"
 msgstr "Показывать Bilby в меню приложений"
 
@@ -2606,7 +2638,7 @@ msgctxt "TvShell"
 msgid "Show Bilby in the app menu"
 msgstr "Показывать Bilby в меню приложений"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Show adult content uncovered"
 msgstr "Показывать контент для взрослых без скрытия"
 
@@ -2682,7 +2714,7 @@ msgctxt "Clamped"
 msgid "Show less of {}"
 msgstr "Свернуть: {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Show performance figures"
 msgstr "Показывать показатели производительности"
 
@@ -2690,7 +2722,7 @@ msgctxt "TvShell"
 msgid "Show performance figures"
 msgstr "Показывать показатели производительности"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Show ratings and reviews"
 msgstr "Показывать оценки и отзывы"
 
@@ -2714,7 +2746,7 @@ msgctxt "UpdatesBanner"
 msgid "Show updates"
 msgstr "Показать обновления"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Show what has no rights stated"
 msgstr "Показывать то, для чего права не указаны"
 
@@ -2745,15 +2777,15 @@ msgctxt "TvShell"
 msgid "Sign in"
 msgstr "Войти"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in in a browser"
 msgstr "Войти через браузер"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "Войдите на странице GOG в открывшемся окне. Закройте его, чтобы остановить."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in Longboard, then choose to share your library."
 msgstr "Войдите на странице Steam в Longboard, затем разрешите доступ к своей библиотеке."
 
@@ -2761,11 +2793,11 @@ msgctxt "TvShell"
 msgid "Sign in on Steam's page in Longboard, then share your library"
 msgstr "Войдите на странице Steam в Longboard и разрешите доступ к библиотеке"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."
 msgstr "Войдите на странице Steam в открывшемся окне. Закройте его, чтобы остановить."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in to GOG"
 msgstr "Войти в GOG"
 
@@ -2781,11 +2813,11 @@ msgctxt "TvShell"
 msgid "Sign in to Steam"
 msgstr "Войти в Steam"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in to Steam in a browser"
 msgstr "Войти в Steam через браузер"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in to Steam with a QR code"
 msgstr "Войти в Steam по QR-коду"
 
@@ -2793,23 +2825,23 @@ msgctxt "TvShell"
 msgid "Sign in to Steam with a QR code, to see what you own"
 msgstr "Войти в Steam по QR-коду, чтобы видеть свои игры"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device."
 msgstr "Войдите, чтобы увидеть, какие игры GOG у вас уже есть. Страница входа самого GOG откроется в небольшом окне; Bilby один раз запрашивает у GOG список и хранит только его, на этом устройстве."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:"
 msgstr "Войдите, чтобы видеть, какие игры Steam у вас уже есть. Bilby хранит только список ваших игр — на этом устройстве. Выберите способ:"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in with GitHub"
 msgstr "Войти через GitHub"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign in with a QR code"
 msgstr "Войти по QR-коду"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign out"
 msgstr "Выйти"
 
@@ -2817,15 +2849,15 @@ msgctxt "TvShell"
 msgid "Sign out"
 msgstr "Выйти"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign out of GOG"
 msgstr "Выйти из GOG"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign out of GitHub"
 msgstr "Выйти из GitHub"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign out of Steam"
 msgstr "Выйти из Steam"
 
@@ -2833,7 +2865,7 @@ msgctxt "GitHubLeave"
 msgid "Sign-in code {}"
 msgstr "Код для входа: {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sign-in code {}"
 msgstr "Код для входа: {}"
 
@@ -2849,7 +2881,7 @@ msgctxt "TvShell"
 msgid "Signed in to Steam  ·  {}"
 msgstr "Вы вошли в Steam  ·  {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
 msgstr "Вход выполнен. В вашей библиотеке GOG — {}; Bilby помечает их «Уже есть»."
 
@@ -2857,9 +2889,13 @@ msgctxt "TvShell"
 msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
 msgstr "Вход выполнен. В вашей библиотеке GOG — {}; Bilby помечает их «Уже есть»."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Signed in. Bilby knows {} in your Steam library and marks them Owned."
 msgstr "Вход выполнен. В вашей библиотеке Steam — {}; Bilby помечает их «Уже есть»."
+
+msgctxt "SettingsCards"
+msgid "Signing in"
+msgstr "Вход"
 
 msgctxt "TvShell"
 msgid "Signing in to GitHub…"
@@ -2893,7 +2929,7 @@ msgctxt "LibraryItem"
 msgid "Skip this version"
 msgstr "Пропустить эту версию"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "Чтобы без него на это устройство ничего нельзя было добавить и ничего нельзя было с него удалить."
 
@@ -2901,7 +2937,7 @@ msgctxt "AddOnsPanel"
 msgid "Sold separately, to add to {}. Each needs the game itself."
 msgstr "Продаются отдельно, как дополнения к {}. Для каждого нужна сама игра."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."
 msgstr "Некоторые игры, приложения и сайты предназначены для взрослых. Они показываются отдельно: в поиске у них свой раздел, каждый результат скрыт, пока вы его не выберете, а перед открытием вас попросят подтвердить, что вы взрослый."
 
@@ -2909,7 +2945,7 @@ msgctxt "ResultOrder"
 msgid "Sort by"
 msgstr "Сортировка"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sounds"
 msgstr "Звуки"
 
@@ -2917,11 +2953,19 @@ msgctxt "TvShell"
 msgid "Sounds: a quiet tick as you move about"
 msgstr "Звуки: тихий щелчок при перемещении"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Sounds: a quiet tick or pop as you move about and press things."
 msgstr "Звуки: тихий щелчок при перемещении и нажатиях."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsSections"
+msgid "Sources"
+msgstr "Источники"
+
+msgctxt "TvShell"
+msgid "Sources"
+msgstr "Источники"
+
+msgctxt "SettingsCards"
 msgid "Standard"
 msgstr "Стандартный"
 
@@ -2929,7 +2973,7 @@ msgctxt "TvShell"
 msgid "Standard"
 msgstr "Стандартный"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Standard follows Valve's own Proton and is the steady choice. GE-Proton is a community build with newer fixes, which some games need. Either is fetched the first time it is used."
 msgstr "«Стандартный» следует Proton от Valve и является надёжным выбором. GE-Proton — сборка сообщества с более новыми исправлениями, которые нужны некоторым играм. Любой из них загружается при первом использовании."
 
@@ -2937,7 +2981,7 @@ msgctxt "TvShell"
 msgid "Stars"
 msgstr "Звёзды"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Steam"
 msgstr "Steam"
 
@@ -2949,7 +2993,7 @@ msgctxt "DetailsBody"
 msgid "Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours."
 msgstr "Steam принимает обзоры от тех, у кого есть игра. Подключите аккаунт Steam, чтобы Bilby знал, какие игры ваши."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
 msgstr "Страница входа Steam открывается в небольшом окне. Список у Steam запрашивает браузер, поэтому никакой ключ в Bilby не попадает."
 
@@ -2965,7 +3009,7 @@ msgctxt "TvShell"
 msgid "Stop downloading {}"
 msgstr "Остановить загрузку {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Stop waiting"
 msgstr "Не ждать"
 
@@ -2973,11 +3017,11 @@ msgctxt "TvShell"
 msgid "Stop waiting"
 msgstr "Не ждать"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Stop waiting for GOG"
 msgstr "Не ждать GOG"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Stop waiting for Steam"
 msgstr "Не ждать Steam"
 
@@ -2993,23 +3037,19 @@ msgctxt "ActivityBox"
 msgid "Stop {}"
 msgstr "Остановить {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Storage"
 msgstr "Хранилище"
 
-msgctxt "SettingsBody"
-msgid "Storage and about"
-msgstr "Хранилище и сведения"
-
-msgctxt "SettingsBody"
-msgid "Stores"
-msgstr "Магазины"
+msgctxt "SettingsSections"
+msgid "Storage"
+msgstr "Хранилище"
 
 msgctxt "TvShell"
-msgid "Stores"
-msgstr "Магазины"
+msgid "Storage"
+msgstr "Хранилище"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Stores are asked for this country's prices, in its own money."
 msgstr "Магазины запрашиваются о ценах этой страны в её валюте."
 
@@ -3017,7 +3057,7 @@ msgctxt "TvShell"
 msgid "Switch"
 msgstr "Сменить"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "Выключите источники, из которых вам не нужны приложения. Они исчезнут из поиска и с главной страницы; приложение оттуда по-прежнему можно открыть по ссылке."
 
@@ -3025,7 +3065,7 @@ msgctxt "SourceRow"
 msgid "Switch to {}"
 msgstr "Переключиться на {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Switching it off needs the PIN."
 msgstr "Для выключения нужен PIN."
 
@@ -3033,11 +3073,7 @@ msgctxt "SystemCard"
 msgid "System details"
 msgstr "Сведения о системе"
 
-msgctxt "SettingsBody"
-msgid "System details and updates"
-msgstr "Сведения о системе и обновления"
-
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "System packages"
 msgstr "Системные пакеты"
 
@@ -3045,11 +3081,15 @@ msgctxt "TvShell"
 msgid "System packages"
 msgstr "Системные пакеты"
 
-msgctxt "SettingsBody"
+msgctxt "DeviceEntry"
+msgid "System updates are waiting"
+msgstr "Ожидают обновления системы"
+
+msgctxt "SettingsCards"
 msgid "TV"
 msgstr "ТВ"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "Перенесите свои приложения и избранное на другое устройство, какая бы система на нём ни стояла. Список сохраняется как bilby-apps.json в папке загрузок. На другом устройстве положите этот файл в его папку загрузок и загрузите его: приложения, которые есть для того устройства, попадут там в избранное, в одном нажатии от установки. Ваших настроек и учётных записей в файле нет."
 
@@ -3073,15 +3113,15 @@ msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "Неверный пароль. Попробуйте ещё раз."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "The TV layout has large text and is driven with the arrow keys of a remote or keyboard. To come back from it, open This TV at the top of its screen."
 msgstr "В интерфейсе для ТВ крупный текст, а управляют им стрелками пульта или клавиатуры. Чтобы вернуться, откройте «Этот телевизор» вверху его экрана."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "The code refreshes by itself."
 msgstr "Код обновляется сам."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "The largest apps Bilby placed"
 msgstr "Самые большие приложения, размещённые Bilby"
 
@@ -3093,11 +3133,23 @@ msgctxt "TvShell"
 msgid "The name to show next to it"
 msgstr "Имя, которое будет показано рядом с ним"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
+msgid "The service GNOME and KDE use"
+msgstr "Сервис, которым пользуются GNOME и KDE"
+
+msgctxt "SystemBody"
 msgid "The store only lists apps with a file that can be installed here. This is what it detected."
 msgstr "Магазин показывает только приложения, у которых есть файл для установки на это устройство. Вот что он определил."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
+msgid "The stores of the apps in your library, and GitHub for Bilby itself"
+msgstr "Магазины приложений из вашей библиотеки и GitHub для самого Bilby"
+
+msgctxt "SettingsCards"
+msgid "The stores switched on for this device, or that app's own"
+msgstr "Магазины, включённые на этом устройстве, или магазин этого приложения"
+
+msgctxt "SettingsCards"
 msgid "The torrent app on this device"
 msgstr "Торрент-приложение на этом устройстве"
 
@@ -3109,7 +3161,7 @@ msgctxt "TvShell"
 msgid "Theme"
 msgstr "Тема"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "Они применяются ко всем приложениям Windows, если для приложения ниже не указано иное."
 
@@ -3117,9 +3169,13 @@ msgctxt "SimilarPanel"
 msgid "These do the same job"
 msgstr "Эти делают то же самое"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "Они берутся из сервиса, которым пользуются магазины приложений GNOME и KDE (odrs.gnome.org). Оценки в звёздах приходят раз в день одним файлом сразу для всех приложений. Текстовые отзывы запрашиваются, когда вы открываете страницу приложения, у которого они есть, — так сервис узнаёт, какое это приложение. Никаких данных, по которым можно узнать вас, не отправляется."
+
+msgctxt "TvShell"
+msgid "This TV"
+msgstr "Этот телевизор"
 
 msgctxt "TvShell"
 msgid "This app"
@@ -3129,21 +3185,25 @@ msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."
 msgstr "Файл приложения будет удалён из вашей папки Applications."
 
-msgctxt "MobileShell"
+msgctxt "DeviceEntry"
 msgid "This device"
 msgstr "Это устройство"
 
 msgctxt "SettingsBody"
-msgid "This device  ·  {}"
-msgstr "Это устройство  ·  {}"
+msgid "This device"
+msgstr "Это устройство"
+
+msgctxt "DeviceEntry"
+msgid "This device: {}"
+msgstr "Это устройство: {}"
+
+msgctxt "SettingsBody"
+msgid "This device: {}"
+msgstr "Это устройство: {}"
 
 msgctxt "LibraryItem"
 msgid "This only forgets the app here. To uninstall it, use your system's software manager."
 msgstr "Приложение будет лишь забыто здесь. Чтобы удалить его, воспользуйтесь менеджером программ вашей системы."
-
-msgctxt "TvShell"
-msgid "This store"
-msgstr "Этот магазин"
 
 msgctxt "TvShell"
 msgid "Title"
@@ -3165,11 +3225,11 @@ msgctxt "TvShell"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
 msgstr "Чтобы опубликовать это за вас, Bilby нужно один раз получить ваше разрешение на GitHub. GitHub называет его доступом к публичным репозиториям: оно требуется, чтобы написать обращение. Bilby использует его только для отправки того, что вы просите отправить."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "Чтобы искать торренты, добавьте поисковые плагины, созданные для qBittorrent: каждый — небольшая программа для одного сайта, написанная кем-то другим. Плагин запускается на этом устройстве, когда вы ищете. Добавляйте только те, которым доверяете."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "Торрент-клиент"
 
@@ -3177,7 +3237,7 @@ msgctxt "TvShell"
 msgid "Torrent client"
 msgstr "Торрент-клиент"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Torrents"
 msgstr "Торренты"
 
@@ -3273,7 +3333,7 @@ msgctxt "TvShell"
 msgid "Update all"
 msgstr "Обновить все"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Update apps automatically"
 msgstr "Обновлять приложения автоматически"
 
@@ -3341,7 +3401,11 @@ msgctxt "SafetyRows"
 msgid "Updates"
 msgstr "Обновления"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
+msgid "Updates"
+msgstr "Обновления"
+
+msgctxt "SettingsSections"
 msgid "Updates"
 msgstr "Обновления"
 
@@ -3353,7 +3417,7 @@ msgctxt "LibraryItem"
 msgid "Updating…"
 msgstr "Обновление…"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Use GameMode"
 msgstr "Использовать GameMode"
 
@@ -3369,7 +3433,7 @@ msgctxt "TvShell"
 msgid "Use the desktop layout, for a mouse and keyboard"
 msgstr "Использовать интерфейс для компьютера, с мышью и клавиатурой"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Use the usual folder"
 msgstr "Использовать обычную папку"
 
@@ -3385,7 +3449,7 @@ msgctxt "SimilarPanel"
 msgid "Used by"
 msgstr "Используют"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "Тратит по одному запросу на каждое приложение в библиотеке. Выключите, если лимит GitHub на исходе; проверить можно и со страницы «Библиотека»."
 
@@ -3425,11 +3489,11 @@ msgctxt "UpdatesBanner"
 msgid "View"
 msgstr "Посмотреть"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "View the store's update"
 msgstr "Посмотреть обновление магазина"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "View update"
 msgstr "Посмотреть обновление"
 
@@ -3437,7 +3501,7 @@ msgctxt "Spotlight"
 msgid "View {}"
 msgstr "Открыть {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Waiting for the Steam app…"
 msgstr "Ожидание приложения Steam…"
 
@@ -3449,7 +3513,7 @@ msgctxt "GitHubLeave"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "Ждём, пока вы введёте код. Эта страница обновится сама."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "Ждём, пока вы введёте код. Эта страница обновится сама."
 
@@ -3489,7 +3553,7 @@ msgctxt "Welcome"
 msgid "Welcome to Bilby"
 msgstr "Добро пожаловать в Bilby"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
 msgstr "То, что сам Bilby разместил на этом устройстве. Приложения, установленные системой или Flatpak, учитывают они сами; на странице каждого такого приложения указан его размер, если источник его сообщает."
 
@@ -3505,6 +3569,14 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "Что произойдёт при установке {}"
 
+msgctxt "SettingsSections"
+msgid "What is shown"
+msgstr "Что показывать"
+
+msgctxt "TvShell"
+msgid "What is shown"
+msgstr "Что показывать"
+
 msgctxt "DetailsBody"
 msgid "What it brought"
 msgstr "Что скачалось"
@@ -3513,13 +3585,21 @@ msgctxt "TvShell"
 msgid "What it brought"
 msgstr "Что скачалось"
 
+msgctxt "SettingsCards"
+msgid "What leaves this device"
+msgstr "Что покидает это устройство"
+
 msgctxt "TvShell"
 msgid "What people wrote"
 msgstr "Что пишут люди"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "What takes room"
 msgstr "Что занимает место"
+
+msgctxt "SystemBody"
+msgid "What the store goes by"
+msgstr "На что опирается магазин"
 
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
@@ -3549,11 +3629,7 @@ msgctxt "TvShell"
 msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."
 msgstr "Если две записи — одно приложение, Bilby должен показывать их как одну. Найдите другую запись, и Bilby сообщит своим создателям за вас."
 
-msgctxt "SettingsBody"
-msgid "Where apps come from"
-msgstr "Откуда берутся приложения"
-
-msgctxt "TvShell"
+msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "Откуда берутся приложения"
 
@@ -3561,11 +3637,19 @@ msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "Место в видео"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Windows apps"
 msgstr "Приложения Windows"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsSections"
+msgid "Windows apps"
+msgstr "Приложения Windows"
+
+msgctxt "TvShell"
+msgid "Windows apps"
+msgstr "Приложения Windows"
+
+msgctxt "SettingsCards"
 msgid "Windows apps you install show up here, each with its own choices."
 msgstr "Установленные вами приложения Windows появляются здесь, каждое со своими настройками."
 
@@ -3573,7 +3657,7 @@ msgctxt "TvShell"
 msgid "Windows apps you install show up here, each with its own choices."
 msgstr "Установленные вами приложения Windows появляются здесь, каждое со своими настройками."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Windows settings"
 msgstr "Настройки Windows"
 
@@ -3613,7 +3697,7 @@ msgctxt "Welcome"
 msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
 msgstr "Показаны приложения для {}. Всё, что нельзя установить на это устройство, скрыто."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "You are signed in. GitHub allows 5,000 requests an hour."
 msgstr "Вы вошли. GitHub разрешает 5000 запросов в час."
 
@@ -3625,7 +3709,7 @@ msgctxt "SystemBody"
 msgid "You may be asked for your password. Keep the device on until this finishes."
 msgstr "Может потребоваться пароль. Не выключайте устройство, пока всё не завершится."
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Your Windows apps"
 msgstr "Ваши приложения Windows"
 
@@ -3637,11 +3721,11 @@ msgctxt "LibraryBody"
 msgid "Your library is empty"
 msgstr "Ваша библиотека пуста"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Your list of apps"
 msgstr "Ваш список приложений"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Your own sources"
 msgstr "Ваши источники"
 
@@ -3669,7 +3753,7 @@ msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "Ваш отзыв: {}"
 
-msgctxt "SettingsBody"
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Система просит меньше анимации, поэтому параметр остаётся включённым."
 

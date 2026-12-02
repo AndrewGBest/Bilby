@@ -7,7 +7,7 @@ use crate::activation::wayland_activation;
 use crate::options::{restart_device, system_picker, CatalogFactory, Options};
 use crate::pictures::{own_icon, OWN_PICTURE};
 use crate::settings::{
-    apply_language, form_for, make_catalog, shell_for, source_named, system_language, theme_mode, Change,
+    apply_language, form_for, make_catalog, shell_chosen, source_named, system_language, theme_mode, Change,
 };
 use crate::text::l;
 use crate::tray::show_tray;
@@ -97,10 +97,14 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     // Slint's own text follows, now that there is a window to follow it.
     apply_language(&language);
     let store = ui.global::<Store>();
-    let shell = options.shell.unwrap_or_else(|| shell_for(platform.form_factor));
+    // A forced interface stays put; otherwise desktop and mobile follow the window
+    // width, unless the phone's layout was chosen.
+    let (shell, adaptive) = match options.shell {
+        Some(shell) => (shell, false),
+        None => shell_chosen(&state.settings.interface, platform.form_factor),
+    };
     store.set_shell(shell);
-    // A forced interface stays put; otherwise desktop and mobile follow the window width.
-    store.set_adaptive(options.shell.is_none() && shell != Shell::Tv);
+    store.set_adaptive(adaptive);
     store.set_ask_tv(ask_tv);
     store.set_demo(options.demo);
     store.set_app_version(env!("CARGO_PKG_VERSION").into());
@@ -431,7 +435,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_connect_steam, |app, ui| {
         app.close_details(ui);
         let store = ui.global::<Store>();
-        store.set_settings_section(2);
+        store.set_settings_section(4);
         store.set_page(3);
     });
     #[cfg(not(target_os = "android"))]

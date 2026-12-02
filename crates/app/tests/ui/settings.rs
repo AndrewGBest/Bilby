@@ -106,9 +106,13 @@ fn settings_come_in_sections_and_windows_apps_have_choices_of_their_own() {
     s.click("Settings");
     assert_eq!(s.store().get_settings_section(), 0);
     assert!(!ElementHandle::find_by_accessible_label(&s.ui, "Include pre-releases").any(|_| true));
-    s.click("Updates");
-    assert_eq!(s.store().get_settings_section(), 5);
+    s.click("What is shown");
+    assert_eq!(s.store().get_settings_section(), 2);
     assert!(ElementHandle::find_by_accessible_label(&s.ui, "Include pre-releases").any(|_| true));
+    // Going to Settings again opens it on General.
+    s.click("Library");
+    s.click("Settings");
+    assert_eq!(s.store().get_settings_section(), 0);
     // The Windows section is only offered where Windows apps can run; not on this stand-in.
     assert!(!s.has("Windows apps"));
 
@@ -133,10 +137,13 @@ fn settings_come_in_sections_and_windows_apps_have_choices_of_their_own() {
         tv.press(key);
     }
     assert_eq!(tv.store().get_page(), 3);
-    assert!(tv.has("Language and country"));
-    // Left, Down to Family, Right: the first setting of that section is the one OK changes.
+    assert!(tv.has("What is shown") && tv.has("This TV"));
+    // Left, Down to Family, Right: the first setting of that section is the one OK
+    // changes. Windows apps, which do not run on this TV, is stepped over on the way.
     tv.press(Key::LeftArrow);
-    tv.press(Key::DownArrow);
+    for _ in 0..5 {
+        tv.press(Key::DownArrow);
+    }
     tv.press(Key::RightArrow);
     assert!(!tv.saved().settings.family_mode);
     tv.press(Key::Return);
@@ -145,6 +152,14 @@ fn settings_come_in_sections_and_windows_apps_have_choices_of_their_own() {
     tv.press(Key::LeftArrow);
     tv.press(Key::Return);
     assert!(tv.saved().settings.family_mode);
+    // Above the first section is This TV, its own page, as on a desktop or a phone.
+    tv.press(Key::LeftArrow);
+    // (From Family: Accounts, Privacy, What is shown, Sources, General, This TV.)
+    for _ in 0..6 {
+        tv.press(Key::UpArrow);
+    }
+    tv.press(Key::Return);
+    assert_eq!(tv.store().get_page(), 4);
 }
 
 #[test]
@@ -175,6 +190,20 @@ fn the_layout_chosen_in_settings_is_remembered_and_switches_at_once() {
     assert_eq!(tv.get_effective(), Shell::Desktop);
     tv_app.set_interface(&tv, 0);
     assert_eq!(tv.get_effective(), Shell::Tv);
+
+    // "Phone" is the phone's layout at any width, and what is offered stays what
+    // suits a computer: the same rows, the same device. It is kept for next time.
+    let (wide, wide_app, wide_state) = start_unforced("linux-x64-debian", r#"{"settings":{"welcomed":true}}"#, false);
+    wide.window().set_size(slint::LogicalSize::new(1280.0, 800.0));
+    assert_eq!(wide.get_effective(), Shell::Desktop);
+    wide_app.set_interface(&wide, 3);
+    assert_eq!((wide.get_effective(), wide.global::<Store>().get_interface_mode()), (Shell::Mobile, 3));
+    assert_eq!(wide.global::<Store>().get_device_name(), "This Linux computer");
+    assert_eq!(State::load(&wide_state).settings.interface, "phone");
+    let (again, _, _) =
+        start_unforced("linux-x64-debian", r#"{"settings":{"welcomed":true,"interface":"phone"}}"#, false);
+    again.window().set_size(slint::LogicalSize::new(1280.0, 800.0));
+    assert_eq!(again.get_effective(), Shell::Mobile);
 }
 
 #[test]
@@ -269,10 +298,7 @@ fn recommending_the_apps_everyone_knows_can_be_switched_off() {
     tv.press(Key::RightArrow);
     tv.press(Key::RightArrow);
     tv.press(Key::Return);
-    for _ in 0..4 {
-        tv.press(Key::DownArrow);
-    }
-    assert!(tv.has("Recommend the apps everyone knows, on Home and in searches"));
+    tv.tv_down_to("Recommend the apps everyone knows, on Home and in searches");
     tv.press(Key::Return);
     assert!(tv.saved().settings.hide_essentials, "OK on the row switches it off");
 }

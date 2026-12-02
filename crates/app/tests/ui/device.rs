@@ -112,7 +112,7 @@ fn systems_that_update_themselves_get_a_way_to_their_own_updater_instead() {
     assert!(!s.has("System details"), "no system card in the library");
     // Still reachable from Settings, with the details and a button to Windows Update.
     s.store().set_page(3);
-    s.click("System details and updates");
+    s.click(&format!("This device: {}", s.store().get_device_name()));
     assert_eq!(s.store().get_page(), 4);
     assert!(s.has("Version: 10.0.26100.2314") && !s.has("Check again"));
     s.click("Open Windows Update");
@@ -124,29 +124,35 @@ fn systems_that_update_themselves_get_a_way_to_their_own_updater_instead() {
 }
 
 #[test]
-fn the_device_page_goes_back_to_where_it_was_opened_from() {
+fn the_device_page_has_one_home_listed_above_the_settings() {
     let s = start("linux-x64-arch", Shell::Desktop);
-    // From the library's system card.
+    let device = format!("This device: {}", s.store().get_device_name());
+    // From the library's system card: it opens in Settings, and Escape goes to Settings.
     s.store().set_page(2);
     s.click("System details");
-    assert_eq!(s.store().get_page(), 4);
-    s.click("Back");
-    assert_eq!(s.store().get_page(), 2);
-    // From Settings, by button and by Escape.
-    s.store().set_page(3);
-    s.click("System details and updates");
-    assert_eq!(s.store().get_page(), 4);
+    assert_eq!((s.store().get_page(), s.store().get_system_from()), (4, 3));
     s.press(Key::Escape);
     assert_eq!(s.store().get_page(), 3);
-    // An app's page still closes with the same arrow.
+    // In Settings it is listed above General; a section beside it leads back.
+    s.store().set_settings_section(4);
+    s.click(&device);
+    assert_eq!(s.store().get_page(), 4);
+    assert!(s.has("What the store goes by"), "what the store goes by is on the device page");
+    s.click("General");
+    assert_eq!((s.store().get_page(), s.store().get_settings_section()), (3, 0));
+    // The card at the foot of the sidebar opens it too.
+    s.click(&format!("{}. Everything shown works here.", s.store().get_device_name()));
+    assert_eq!(s.store().get_page(), 4);
+    // An app's page still closes with its arrow.
     s.app.open(&s.ui, "github:lumen-labs/lumen");
     s.click("Back");
     assert!(!s.store().get_details_open());
 
-    // On a phone the device page has its own arrow in the header.
+    // On a phone it is the first chip of Settings.
     let phone = start("linux-x64-arch", Shell::Mobile);
     phone.store().set_page(3);
-    phone.click("System details and updates");
-    phone.click("Back");
-    assert_eq!(phone.store().get_page(), 3);
+    phone.click(&device);
+    assert_eq!(phone.store().get_page(), 4);
+    phone.click("Sources");
+    assert_eq!((phone.store().get_page(), phone.store().get_settings_section()), (3, 1));
 }

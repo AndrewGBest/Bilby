@@ -91,7 +91,7 @@ fn every_page_is_in_german() {
     store.set_page(2);
     look("library");
     store.set_page(3);
-    for section in 0..8 {
+    for section in 0..9 {
         store.set_settings_section(section);
         look(&format!("settings {section}"));
     }

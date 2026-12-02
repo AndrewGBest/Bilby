@@ -50,9 +50,7 @@ fn signing_in_to_github_shows_a_code_and_keeps_the_token_it_is_given() {
     tv.press(Key::RightArrow);
     tv.press(Key::RightArrow);
     tv.press(Key::Return);
-    for _ in 0..14 {
-        tv.press(Key::DownArrow);
-    }
+    tv.tv_down_to("Sign in to GitHub for more searches an hour");
     tv.press(Key::Return);
     assert!(tv.store().get_has_token(), "OK on the GitHub row signs in");
     tv.press(Key::Return);

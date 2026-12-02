@@ -6,8 +6,8 @@ import { AppCard, Section, Store } from "types.slint";
 import { AppIcon, Button, Busy, Chip, ChipRow, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn, Press } from "widgets.slint";
 import { AppTile, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
-import { LibraryBody, SystemBody } from "library.slint";
-import { SettingsBody } from "settings.slint";
+import { LibraryBody } from "library.slint";
+import { SettingsBody } from "settings-page.slint";
 import { Toast, TvQuestion } from "overlays.slint";
 
 component NavItem inherits Rectangle {
@@ -171,6 +171,13 @@ export component DesktopShell inherits Rectangle {
     property <bool> on-app-page: Store.details-open;
     changed on-app-page => { keys.focus(); }
 
+    // The device page, which is listed in Settings above its sections.
+    function open-device() {
+        Store.close-details();
+        Store.system-from = 3;
+        Store.page = 4;
+    }
+
     // One step back: out of an app's page, or from the device page to where it was opened.
     function back() {
         if (Store.details-open) {
@@ -188,6 +195,10 @@ export component DesktopShell inherits Rectangle {
             return;
         }
         Store.close-details();
+        // Settings opens on General, whichever section was open before.
+        if (page == 3) {
+            Store.settings-section = 0;
+        }
         Store.page = page;
     }
 
@@ -348,10 +359,10 @@ export component DesktopShell inherits Rectangle {
                         border-color: Theme.stroke;
                         accessible-role: button;
                         accessible-label: @tr("{}. Everything shown works here.", Store.device-name);
-                        accessible-action-default => { root.go(3); }
+                        accessible-action-default => { root.open-device(); }
                         dev-ta := Press {
                             mouse-cursor: pointer;
-                            clicked => { root.go(3); }
+                            clicked => { root.open-device(); }
                         }
                         VerticalLayout {
                             padding-left: 12px;
@@ -375,7 +386,7 @@ export component DesktopShell inherits Rectangle {
                     padding-top: 18px;
                     padding-bottom: 10px;
                     spacing: 14px;
-                    if Store.details-open || Store.page == 4 || Store.page == 1 : Rectangle {
+                    if Store.details-open || Store.page == 1 : Rectangle {
                         width: 42px;
                         height: 42px;
                         border-radius: 21px;
@@ -558,13 +569,10 @@ export component DesktopShell inherits Rectangle {
                         shown: !Store.details-open && Store.page == 2;
                         LibraryBody { compact: false; widest: 860px; }
                     }
+                    // Settings and the device page, which is listed among them.
                     Appear {
-                        shown: !Store.details-open && Store.page == 3;
+                        shown: !Store.details-open && (Store.page == 3 || Store.page == 4);
                         SettingsBody { compact: false; widest: 760px; }
-                    }
-                    Appear {
-                        shown: !Store.details-open && Store.page == 4;
-                        SystemBody { compact: false; widest: 760px; }
                     }
                 }
             }

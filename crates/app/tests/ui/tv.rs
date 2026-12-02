@@ -401,18 +401,19 @@ fn a_tv_remote_reaches_settings_and_can_remove_an_app() {
     s.press(Key::RightArrow);
     s.press(Key::Return);
     assert_eq!(s.store().get_page(), 3);
+    assert!(s.tv_on("Press OK for the next language"), "the first is the language, as in General elsewhere");
+    s.tv_down_to("Offer test versions of apps");
+    s.press(Key::Return);
+    assert!(s.saved().settings.include_prereleases);
+    s.tv_down_to("Ratings and reviews");
     assert!(s.store().get_show_ratings());
     s.press(Key::Return);
     assert!(!s.store().get_show_ratings(), "OK switches the focused setting");
     assert!(s.saved().settings.hide_ratings);
-    s.press(Key::DownArrow);
-    s.press(Key::DownArrow);
-    s.press(Key::Return);
-    assert!(s.saved().settings.include_prereleases);
-    // Up climbs back through the settings to the buttons, then to the top bar.
-    s.press(Key::UpArrow);
-    s.press(Key::UpArrow);
-    s.press(Key::UpArrow);
+    // Up climbs back through the settings to the top bar.
+    for _ in 0..60 {
+        s.press(Key::UpArrow);
+    }
     s.press(Key::LeftArrow);
     s.press(Key::LeftArrow);
     s.press(Key::Return);
@@ -596,17 +597,16 @@ fn on_a_tv_only_ok_changes_a_setting_and_leaving_the_tv_layout_is_asked_about() 
     }
     s.press(Key::Return);
     assert_eq!(s.store().get_page(), 3);
-    // Into the first section, on its first row: ratings and reviews.
+    // Into the first section, and down to ratings and reviews.
     s.press(Key::Return);
+    s.tv_down_to("Ratings and reviews");
     let shown = s.store().get_show_ratings();
     s.press(Key::RightArrow);
     assert_eq!(s.store().get_show_ratings(), shown, "Right changes nothing");
     s.press(Key::Return);
     assert_eq!(s.store().get_show_ratings(), !shown, "OK does");
-    // The fourth is the desktop layout: OK asks, and OK again stays.
-    for _ in 0..3 {
-        s.press(Key::DownArrow);
-    }
+    // Up near the top is the desktop layout: OK asks, and OK again stays.
+    s.tv_up_to("Use the desktop layout, for a mouse and keyboard");
     s.press(Key::RightArrow);
     assert_eq!(s.store().get_gate(), 0, "Right does not even ask");
     s.press(Key::Return);
@@ -637,41 +637,43 @@ fn the_tv_has_a_settings_tab_with_every_setting_reachable_by_remote() {
     // Every setting comes into view on the way down the list.
     let mut seen: Vec<&str> = Vec::new();
     let wanted = [
-        "Ratings and reviews",
+        "Press OK for the next language",
         "Use the desktop layout, for a mouse and keyboard",
-        "Family mode: nothing for adults is shown anywhere",
-        "Set a PIN to guard these settings, adult content and new sources",
+        "Kind of app to offer first when there is a choice",
+        "Torrent client",
+        "Also show apps that do not run on this device",
+        "Ratings and reviews",
         "Sign in to Steam with a QR code, to see what you own",
         "Or sign in to Steam in a browser (Longboard)",
+        "Family mode: nothing for adults is shown anywhere",
+        "Set a PIN to guard these settings, adult content and new sources",
+        "Update apps automatically",
+        "Save my list of apps to a file",
     ];
-    for _ in 0..14 {
+    for _ in 0..80 {
         seen.extend(wanted.iter().filter(|label| s.has(label)));
         s.press(Key::DownArrow);
     }
     for label in wanted {
         assert!(seen.contains(&label), "{label}");
     }
-    for _ in 0..20 {
-        s.press(Key::UpArrow);
-    }
-    s.press(Key::DownArrow);
-    // Sources can be switched off from the sofa too: Down to the first of them, OK.
+    // Sources can be switched off from the sofa too: up to the first of them, OK.
     let sources: Vec<SourceChoice> = s.store().get_sources().iter().collect();
     assert!(sources.len() >= 2 && sources.iter().all(|c| c.on));
-    for _ in 0..17 {
-        s.press(Key::DownArrow);
-    }
+    s.tv_up_to(&sources[0].label);
     s.press(Key::Return);
     assert!(!s.store().get_sources().row_data(0).unwrap().on, "OK on a source switches it off");
     assert_eq!(s.saved().settings.disabled_sources, [sources[0].id.to_string()]);
-    // Up from the first row goes back to the tabs; This TV is the next tab along.
     // Whether apps are updated without being asked is under "Updates": Left for the
-    // list of sections (the highlight is in Stores, the fourth), down three, and in.
+    // list of sections (the highlight is in Sources), down to Updates (past Windows
+    // apps, which this TV does not offer), and in: its second row.
     s.press(Key::LeftArrow);
-    for _ in 0..3 {
+    for _ in 0..5 {
         s.press(Key::DownArrow);
     }
     s.press(Key::Return);
+    s.press(Key::DownArrow);
+    assert!(s.tv_on("Update apps automatically"));
     assert!(!s.saved().settings.auto_update);
     s.press(Key::Return);
     assert!(s.saved().settings.auto_update && s.store().get_auto_update());
@@ -679,29 +681,30 @@ fn the_tv_has_a_settings_tab_with_every_setting_reachable_by_remote() {
     if s.store().get_gate() != 0 {
         s.store().invoke_gate_answer(false);
     }
-    // Above it is whether to show what does not run here.
-    s.press(Key::UpArrow);
+    // Under What is shown: whether to show what does not run here.
+    s.tv_up_to("Also show apps that do not run on this device");
     assert!(!s.saved().settings.show_everything);
     s.press(Key::Return);
     assert!(s.saved().settings.show_everything && s.store().get_show_everything());
-    // Above it is the country for prices: Right is the next in the list (from the
+    // And below it the country for prices: Right is the next in the list (from the
     // system's own to the first by name), Left the one before.
-    s.press(Key::UpArrow);
+    s.tv_down_to("Press Left or Right for another country");
     assert!(s.saved().settings.country.is_empty());
     s.press(Key::RightArrow);
     assert_eq!(s.saved().settings.country, "US");
     assert_eq!(s.store().get_country_name(), "United States");
     s.press(Key::LeftArrow);
     assert!(s.saved().settings.country.is_empty());
-    // Above it is the language: OK steps to the next one in the list (from the
+    // At the top is the language: OK steps to the next one in the list (from the
     // system's own to English by name, here).
-    s.press(Key::UpArrow);
+    s.tv_up_to("Press OK for the next language");
     assert!(s.saved().settings.language.is_empty());
     s.press(Key::Return);
     assert_eq!(s.saved().settings.language, "en");
     assert_eq!(s.store().get_language_name(), "English");
-    // The row above it is the last of the sources.
-    s.press(Key::UpArrow);
+    // The last of the sources.
+    let last = s.store().get_sources().iter().last().unwrap().label;
+    s.tv_down_to(&last);
     s.press(Key::Return);
     assert!(!s.store().get_sources().iter().last().unwrap().on);
     for _ in 0..60 {
@@ -988,13 +991,9 @@ fn a_tv_sorts_and_narrows_a_search_and_browses_one_source_with_tiles() {
 fn a_tv_has_the_settings_the_other_layouts_have() {
     let s = start("linux-tv", Shell::Tv);
     s.store().set_page(3);
-    // Left is the list of sections: down it to Appearance, and in.
+    // The look of things is under General, the first section.
     s.press(Key::DownArrow);
-    s.press(Key::LeftArrow);
-    for _ in 0..7 {
-        s.press(Key::DownArrow);
-    }
-    s.press(Key::Return);
+    s.tv_down_to("Theme");
     // OK on the theme goes round its three choices.
     assert_eq!(s.store().get_theme_mode(), 0);
     s.press(Key::Return);
@@ -1003,18 +1002,14 @@ fn a_tv_has_the_settings_the_other_layouts_have() {
     s.press(Key::Return);
     s.press(Key::Return);
     assert_eq!(s.store().get_theme_mode(), 0);
-    // Down to the downloads: asking where each goes is switched with OK.
-    s.press(Key::DownArrow);
-    s.press(Key::DownArrow);
-    s.press(Key::DownArrow);
+    // Down in Storage: asking where each download goes is switched with OK.
+    s.tv_down_to("Ask where to save each download");
     assert!(!s.store().get_ask_where());
     s.press(Key::Return);
     assert!(s.store().get_ask_where());
-    // On to the next section, Torrents: the client goes round those there are, and
-    // each brings its own rows.
-    s.press(Key::LeftArrow);
-    s.press(Key::DownArrow);
-    s.press(Key::Return);
+    // Back up in Sources, Torrents: the client goes round those there are, and each
+    // brings its own rows.
+    s.tv_up_to("Torrent client");
     let client = s.store().get_torrent_client();
     s.press(Key::Return);
     assert_ne!(s.store().get_torrent_client(), client);
@@ -1022,11 +1017,9 @@ fn a_tv_has_the_settings_the_other_layouts_have() {
         s.press(Key::Return);
     }
     assert!(s.has("Connect to qBittorrent") && s.has("Address of qBittorrent's web interface"));
-    // The next section, the person's own sources: an address is typed on the
-    // keyboard, and Back puts the keyboard away with nothing added.
-    s.press(Key::LeftArrow);
-    s.press(Key::DownArrow);
-    s.press(Key::Return);
+    // Just above, the person's own sources: an address is typed on the keyboard, and
+    // Back puts the keyboard away with nothing added.
+    s.tv_up_to("Add this source");
     assert!(s.store().get_own_sources().row_count() == 0);
     s.press(Key::Return);
     assert_eq!(s.store().get_osk_target(), 5, "OK brings up the keyboard for it");
@@ -1034,8 +1027,8 @@ fn a_tv_has_the_settings_the_other_layouts_have() {
     s.press(Key::Escape);
     assert_eq!(s.store().get_osk_target(), 0);
     assert!(s.store().get_own_sources().row_count() == 0);
-    // Up from there is the last of the torrent rows: the Internet Archive.
-    s.press(Key::UpArrow);
+    // The last of the torrent rows: the Internet Archive.
+    s.tv_down_to("Search the Internet Archive");
     let unstated = s.store().get_archive_unstated();
     let archive = s.store().get_archive_search();
     s.press(Key::Return);
@@ -1061,9 +1054,7 @@ fn on_a_tv_back_goes_up_one_level_and_left_does_not_leave_a_page() {
     assert_eq!(s.store().get_page(), 3, "Back from a setting stays in Settings");
     // On the list of sections, on the first: OK goes back into it, on its first row.
     s.press(Key::Return);
-    let shown = s.store().get_show_ratings();
-    s.press(Key::Return);
-    assert_eq!(s.store().get_show_ratings(), !shown, "back in the section, on its first row");
+    assert!(s.tv_on("Press OK for the next language"), "back in the section, on its first row");
     s.press(Key::Back);
     s.press(Key::Back);
     assert_eq!(s.store().get_page(), 0, "and from the list of sections, Home");
@@ -1089,14 +1080,15 @@ fn on_a_tv_signing_out_takes_a_second_ok() {
         s.press(Key::RightArrow);
     }
     s.press(Key::Return);
-    // Into a section, Left to the list of them, down to the third, Accounts: Bilby's
-    // own update first, then GitHub.
+    // Into a section, Left to the list of them, down to the fifth, Accounts: GitHub
+    // first.
     s.press(Key::Return);
     s.press(Key::LeftArrow);
-    s.press(Key::DownArrow);
-    s.press(Key::DownArrow);
+    for _ in 0..4 {
+        s.press(Key::DownArrow);
+    }
     s.press(Key::Return);
-    s.press(Key::DownArrow);
+    assert!(s.tv_on("Signed in to GitHub"));
     assert!(s.store().get_has_token());
     s.press(Key::Return);
     assert!(s.store().get_has_token(), "one OK only asks");
