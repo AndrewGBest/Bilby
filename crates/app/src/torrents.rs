@@ -253,9 +253,11 @@ impl App {
         let (address, key) = (address.trim().to_string(), key.trim().to_string());
         let forget = address.is_empty();
         self.update_state(ui, |state| {
+            // A key saved for one address is never handed to another.
+            let moved = state.settings.indexers_address != address;
             state.settings.indexers_kind = String::new();
             state.settings.indexers_address = address;
-            if forget {
+            if forget || (moved && key.is_empty()) {
                 state.settings.indexers_key = String::new();
             } else if !key.is_empty() {
                 state.settings.indexers_key = key;
@@ -421,6 +423,10 @@ impl App {
         let (address, name, password) = (address.trim().to_string(), name.trim().to_string(), password.to_string());
         self.update_state(ui, |state| {
             state.settings.torrent_client = "qbittorrent".to_string(); // (not shown)
+                                                                       // A password saved for one address is never handed to another.
+            if state.settings.qbittorrent_address != address && password.is_empty() {
+                state.settings.qbittorrent_password = String::new();
+            }
             state.settings.qbittorrent_address = address;
             state.settings.qbittorrent_name = name;
             if !password.is_empty() {

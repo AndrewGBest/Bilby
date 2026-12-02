@@ -582,6 +582,10 @@ fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
     // Connecting again with no password typed keeps the saved one.
     s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "me".into(), "".into());
     assert_eq!(s.saved().settings.qbittorrent_password, "secret");
+    // But it is never handed to another address.
+    s.store().invoke_connect_qbittorrent("http://192.168.1.77:8080".into(), "me".into(), "".into());
+    assert_eq!(s.saved().settings.qbittorrent_password, "");
+    s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "me".into(), "secret".into());
 
     // What the plugins installed in it find joins a search, under its site's name.
     s.store().invoke_search("harbor".into());

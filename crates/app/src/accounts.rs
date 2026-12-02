@@ -50,7 +50,7 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_cor
         Error::Unsupported(format!("The sign-in window could not be opened.{needs}"))
     };
     let mut command = signin_command().ok_or_else(cannot)?;
-    std::fs::create_dir_all(data_dir)?;
+    private_folder(data_dir)?;
     // One sign-in window at a time: starting another closes the first.
     close_signin_window();
     command.arg(site).arg("--data-dir").arg(data_dir).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null());
@@ -426,4 +426,17 @@ impl App {
         store.set_signin_state(0);
         store.set_signin_code(SharedString::new());
     }
+}
+
+/// A folder for a sign-in window's data, private to the person: it holds the
+/// store's cookies, which sign in as them, and the files the web engine writes in
+/// it take the folder's word for who may look.
+pub(crate) fn private_folder(folder: &std::path::Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(folder)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(folder, std::fs::Permissions::from_mode(0o700))?;
+    }
+    Ok(())
 }

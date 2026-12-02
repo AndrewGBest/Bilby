@@ -272,7 +272,7 @@ impl App {
             .ok_or_else(|| Error::Unsupported("That store cannot be posted to from here.".into()))?;
         // The same folder its sign-in uses: that is where it is still signed in.
         let folder = self.dirs.config.join(format!("{}-session", place.id));
-        std::fs::create_dir_all(&folder)?;
+        crate::accounts::private_folder(&folder)?;
         let waiting = folder.join("review.json"); // (not shown)
         std::fs::write(&waiting, reviewing::posting_file(place, draft, i18n::language()))?;
         let answer = (self.signin)(window, &folder);
