@@ -3,7 +3,7 @@
 
 import { Theme } from "theme.slint";
 import { Detail, OptionRow, SameRow, SourceSafety, Store, Weighed } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, ConfirmButton, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press, TextField, Callout } from "widgets.slint";
+import { AppIcon, Chip, ChipRow, ChoiceChip, Button, ConfirmButton, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press, TextField, Callout } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
 // Another source the same app can come from: the same five things about it, and
@@ -969,13 +969,31 @@ component SourceRow inherits HorizontalLayout {
         accessible-role: text;
         accessible-label: @tr("Comes from {}", Store.app.source);
     }
-    for source in Store.app-sources.length > 1 ? Store.app-sources : [] : ChoiceChip {
+    // A few sources side by side; more (torrents of the app join it too) in a row that
+    // slides, so the words beside it keep their room.
+    for source in Store.app-sources.length > 1 && Store.app-sources.length <= 3 ? Store.app-sources : [] : ChoiceChip {
         text: source.label;
         selected: source.on;
         accessible-label: source.on ? @tr("Installing from {}", source.label) : @tr("Switch to {}", source.label);
         clicked => {
             if (!source.on) {
                 Store.open(source.id);
+            }
+        }
+    }
+    if Store.app-sources.length > 3 : ChipRow {
+        height: 32px;
+        min-width: 160px;
+        preferred-width: 380px;
+        horizontal-stretch: 1;
+        for source in Store.app-sources : ChoiceChip {
+            text: source.label;
+            selected: source.on;
+            accessible-label: source.on ? @tr("Installing from {}", source.label) : @tr("Switch to {}", source.label);
+            clicked => {
+                if (!source.on) {
+                    Store.open(source.id);
+                }
             }
         }
     }

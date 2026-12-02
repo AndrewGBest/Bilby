@@ -78,6 +78,80 @@ fn names(app: &AppSummary) -> Vec<String> {
     names
 }
 
+/// What a torrent's title calls the app, squashed: the words before its version,
+/// a bracket, or a word about the build (`VLC.Media.Player.3.0.20.x64 [FileCR]` is
+/// "vlcmediaplayer", "Blender 4.2 Linux" is "blender").
+fn torrent_stem(title: &str) -> String {
+    squash(&torrent_words(title).join(" "))
+}
+
+/// Does a torrent's title name this app: its name, perhaps followed only by words that
+/// say what kind of program it is ("VLC media player" for VLC, not "VLC skins pack")?
+fn torrent_names(title: &str, app: &AppSummary) -> bool {
+    const KIND_WORDS: &[&str] =
+        &["media", "player", "browser", "editor", "studio", "app", "desktop", "client", "suite", "launcher"];
+    let words = torrent_words(title);
+    let names = names(app);
+    (1..=words.len()).any(|k| {
+        names.contains(&squash(&words[..k].join(" "))) && words[k..].iter().all(|w| KIND_WORDS.contains(&w.as_str()))
+    })
+}
+
+/// The words of a torrent's title before its version, a bracket, or a word about the build.
+fn torrent_words(title: &str) -> Vec<String> {
+    const BUILD_WORDS: &[&str] = &[
+        "setup",
+        "installer",
+        "install",
+        "portable",
+        "x64",
+        "x86",
+        "x86_64",
+        "amd64",
+        "arm64",
+        "64bit",
+        "32bit",
+        "win",
+        "win32",
+        "win64",
+        "windows",
+        "linux",
+        "mac",
+        "macos",
+        "osx",
+        "final",
+        "repack",
+        "crack",
+        "cracked",
+        "keygen",
+        "patch",
+        "multilingual",
+        "multi",
+        "full",
+        "retail",
+        "iso",
+        "appimage",
+        "deb",
+        "rpm",
+        "flatpak",
+        "snap",
+    ];
+    let lower = title.to_lowercase();
+    let before = lower.split(['(', '[', '{']).next().unwrap_or("");
+    let mut words = Vec::new();
+    for word in
+        before.split(|c: char| c.is_whitespace() || matches!(c, '_' | '.' | '-' | '+')).filter(|w| !w.is_empty())
+    {
+        let version = word.starts_with(|c: char| c.is_ascii_digit())
+            || (word.starts_with('v') && word[1..].starts_with(|c: char| c.is_ascii_digit()));
+        if version || BUILD_WORDS.contains(&word) {
+            break;
+        }
+        words.push(word.to_string());
+    }
+    words
+}
+
 /// Who a code-host project belongs to: the part of its id before the name.
 fn owner(app: &AppSummary) -> String {
     squash(app.id.key.rsplit_once('/').map(|(owner, _)| owner).unwrap_or(""))
@@ -134,6 +208,11 @@ pub fn same_app(a: &AppSummary, b: &AppSummary) -> bool {
     // A source lists each app once; two entries from it are two apps, but for one
     // game published once per region.
     if a.id.source == b.id.source {
+        // Torrents of one app, as their titles call it: one card with each as a source.
+        if a.id.source == SourceKind::Torrent {
+            let stem = torrent_stem(&a.name);
+            return stem.chars().count() >= 3 && stem == torrent_stem(&b.name);
+        }
         let regional = regional_stem(a).is_some() || regional_stem(b).is_some();
         return regional
             && winget_app(a).is_some_and(|stem| winget_app(b).is_some_and(|other| stem.eq_ignore_ascii_case(other)));
@@ -142,16 +221,21 @@ pub fn same_app(a: &AppSummary, b: &AppSummary) -> bool {
     if known_same(&a.id, &b.id) {
         return true;
     }
-    // Anyone can name a torrent or a list of their own after a well-known app: a name
-    // alone does not make it that app.
-    let unchecked = |app: &AppSummary| matches!(app.id.source, SourceKind::Torrent | SourceKind::Own);
-    if unchecked(a) || unchecked(b) {
+    // A list of the person's own is its own thing, whatever it calls its entries.
+    if a.id.source == SourceKind::Own || b.id.source == SourceKind::Own {
         return false;
     }
     // A website is not a program: Plex's site and Plex's desktop app are two things to
     // choose between, not one app from two places.
     if a.id.source == SourceKind::Web || b.id.source == SourceKind::Web {
         return false;
+    }
+    // A torrent whose title names the app is offered as one more source of it, as the
+    // maintainer chose. Only its name ties it to the app: it never leads the card (see
+    // `group`), and its page says that anyone can name a torrent anything.
+    if a.id.source == SourceKind::Torrent || b.id.source == SourceKind::Torrent {
+        let (torrent, other) = if a.id.source == SourceKind::Torrent { (a, b) } else { (b, a) };
+        return torrent_names(&torrent.name, other);
     }
     let (names_a, names_b) = (names(a), names(b));
     let Some(shared) = names_a.iter().find(|n| names_b.contains(n)) else { return false };
@@ -204,7 +288,7 @@ pub fn group(apps: Vec<AppSummary>) -> Vec<Group> {
     // when the same app can be installed properly from another source: Jellyfin's own
     // page has a zip for Linux, Flathub has the app.
     for group in &mut groups {
-        if by_hand(&group.lead) {
+        if by_hand(&group.lead) || group.lead.id.source == SourceKind::Torrent {
             // (Never a torrent: it is not installed for the person either.)
             let easier =
                 |other: &&AppSummary| !by_hand(other) && runs_here(other) && other.id.source != SourceKind::Torrent;
@@ -251,8 +335,31 @@ pub fn source_label(app: &AppSummary) -> String {
             (Some(_), Some((_, region))) => format!("{} · {region}", SourceKind::Winget.label()),
             _ => SourceKind::Winget.label().to_string(),
         },
+        // Several torrents of one app are told apart by the version their titles
+        // give, else by where they were found.
+        SourceKind::Torrent => match (torrent_version(&app.name), app.author.trim()) {
+            (Some(version), _) => format!("Torrent · {version}"),
+            (None, "") => "Torrent".to_string(),
+            (None, site) => format!("Torrent · {site}"),
+        },
         other => other.label().to_string(),
     }
+}
+
+/// The version a torrent's title gives: "Audacity 2.4.2 (x64)" is 2.4.2.
+fn torrent_version(title: &str) -> Option<String> {
+    // Some titles join their words with dots ("VLC.Media.Player.3.0.20.x64"): the
+    // version is the first run of two or more numbers among the parts.
+    let number = |part: &str| {
+        let part = part.strip_prefix(['v', 'V']).unwrap_or(part);
+        !part.is_empty() && part.chars().all(|c| c.is_ascii_digit())
+    };
+    title.split(|c: char| c.is_whitespace() || matches!(c, '_' | '-' | '(' | ')' | '[' | ']')).find_map(|word| {
+        let parts: Vec<&str> = word.split('.').collect();
+        let start = (0..parts.len()).find(|&i| number(parts[i]) && parts.get(i + 1).is_some_and(|p| number(p)))?;
+        let run: Vec<&str> = parts[start..].iter().take_while(|p| number(p)).copied().collect();
+        Some(run.join(".").trim_start_matches(['v', 'V']).to_string())
+    })
 }
 
 #[cfg(test)]
@@ -265,13 +372,32 @@ mod tests {
     }
 
     #[test]
-    fn a_name_alone_does_not_put_a_torrent_or_an_unrelated_project_into_an_apps_card() {
+    fn a_torrent_named_for_an_app_is_one_more_source_of_it_and_never_leads() {
         let mut vlc = app("flathub:org.videolan.VLC", "VLC");
         vlc.install_label = Some("Flathub app".into());
-        let torrent = app("torrent:abc", "VLC");
+        // The torrent with most people stands first among the results, yet the card is
+        // led by the store's own entry.
+        let torrent = app("torrent:abc", "VLC.Media.Player.3.0.20.x64 [FileCR]");
+        let another = app("torrent:def", "vlc media player v3.0.21 Linux");
+        let skins = app("torrent:ghi", "VLC skins pack 2024");
         let own = app("own:workshop/vlc", "VLC");
-        let groups = group(vec![vlc.clone(), torrent, own]);
-        assert_eq!(groups.len(), 3, "a torrent and one's own list named VLC stand by themselves");
+        let groups = group(vec![torrent, vlc.clone(), another, skins, own]);
+        let ids = |g: &Group| g.members().map(|m| m.id.to_string()).collect::<Vec<_>>();
+        assert_eq!(groups.len(), 3, "{:?}", groups.iter().map(ids).collect::<Vec<_>>());
+        assert_eq!(groups[0].lead.id, vlc.id);
+        assert_eq!(ids(&groups[0]), ["flathub:org.videolan.VLC", "torrent:abc", "torrent:def"]);
+        // Something else with the name in it, and one's own list, stand by themselves.
+        assert_eq!(ids(&groups[1]), ["torrent:ghi"]);
+        assert_eq!(ids(&groups[2]), ["own:workshop/vlc"]);
+        // What a title calls the app.
+        assert_eq!(torrent_stem("Blender 4.2 Linux x64"), "blender");
+        assert_eq!(torrent_stem("GIMP_Portable_2.10"), "gimp");
+        assert_eq!(torrent_stem("2048 the game"), "");
+        // Told apart on the card by their versions, else by where they were found.
+        assert_eq!(source_label(&groups[0].others[0]), "Torrent · 3.0.20");
+        let mut archive = app("torrent:jkl", "VLC for old Macs");
+        archive.author = "Internet Archive".into();
+        assert_eq!(source_label(&archive), "Torrent · Internet Archive");
         // A plugin for Neovim, much starred, is not Neovim: its name is "lazy.nvim".
         let neovim = app("flathub:io.neovim.nvim", "Neovim");
         let mut lazy = app("github:folke/lazy.nvim", "lazy.nvim");
