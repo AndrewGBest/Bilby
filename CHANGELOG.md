@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- On an app's page only the main button is filled: sending a review, a "same app"
+  report or leave at GitHub no longer compete with it. "Did it work?" offers both
+  answers alike, and "Not now".
+
 - An app page's warnings (not for this device, something else needed first, a note
   on the file offered) all look the same: in a tinted box, read out as one.
 

@@ -1678,6 +1678,10 @@ msgctxt "TvShell"
 msgid "Not now"
 msgstr "Не сейчас"
 
+msgctxt "VotePanel"
+msgid "Not now"
+msgstr "Не сейчас"
+
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
 msgstr "Для этого устройства пока нет рекомендаций"

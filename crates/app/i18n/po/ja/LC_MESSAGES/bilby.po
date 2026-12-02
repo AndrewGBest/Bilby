@@ -1674,6 +1674,10 @@ msgctxt "TvShell"
 msgid "Not now"
 msgstr "今はしない"
 
+msgctxt "VotePanel"
+msgid "Not now"
+msgstr "今はしない"
+
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
 msgstr "このデバイス向けのおすすめはまだありません"

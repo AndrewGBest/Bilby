@@ -1674,6 +1674,10 @@ msgctxt "TvShell"
 msgid "Not now"
 msgstr "나중에"
 
+msgctxt "VotePanel"
+msgid "Not now"
+msgstr "나중에"
+
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
 msgstr "아직 이 기기용 추천 항목이 없습니다"

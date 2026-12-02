@@ -1676,6 +1676,10 @@ msgctxt "TvShell"
 msgid "Not now"
 msgstr "अभी नहीं"
 
+msgctxt "VotePanel"
+msgid "Not now"
+msgstr "अभी नहीं"
+
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
 msgstr "इस डिवाइस के लिए अभी कुछ चुनिंदा नहीं है"

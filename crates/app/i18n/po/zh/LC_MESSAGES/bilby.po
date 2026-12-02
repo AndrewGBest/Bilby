@@ -1674,6 +1674,10 @@ msgctxt "TvShell"
 msgid "Not now"
 msgstr "以后再说"
 
+msgctxt "VotePanel"
+msgid "Not now"
+msgstr "以后再说"
+
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
 msgstr "暂时没有适合此设备的精选内容"
