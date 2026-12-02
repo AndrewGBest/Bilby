@@ -2067,5 +2067,16 @@
  "This device: {}": "このデバイス：{}",
  "What is shown": "表示する内容",
  "What leaves this device": "このデバイスから出ていくもの",
- "What the store goes by": "ストアが判断に使うもの"
+ "What the store goes by": "ストアが判断に使うもの",
+ "Cisco, once, for its video decoder": "Cisco に一度だけ、動画デコーダーのため",
+ "Nothing: trailers open in another player": "なし：予告編は別のプレーヤーで開きます",
+ "OpenH264 Video Codec provided by Cisco Systems, Inc.": "OpenH264 Video Codec は Cisco Systems, Inc. が提供しています",
+ "Play trailers in Bilby": "予告編を Bilby で再生",
+ "Play trailers in Bilby, with Cisco's OpenH264": "予告編を Bilby で再生（Cisco の OpenH264 を使用）",
+ "Playing a trailer the first time": "初めて予告編を再生するとき",
+ "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.": "映像は OpenH264 でデコードされます。Cisco のライセンスに従い、Bilby は初めて予告編を再生するときに Cisco から取得します。Cisco はこのデバイスが取得したことを知ります。オフにすると、予告編は別のプレーヤーで開きます。",
+ "Trailers": "予告編",
+ "Cisco publishes no OpenH264 for this system": "Cisco はこのシステム向けの OpenH264 を公開していません",
+ "Cisco's OpenH264 could not be unpacked: {}": "Cisco の OpenH264 を展開できませんでした：{}",
+ "The OpenH264 fetched is not the file Cisco published, and was not kept.": "取得した OpenH264 は Cisco が公開したファイルではないため、保存しませんでした。"
 }

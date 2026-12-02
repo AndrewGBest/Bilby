@@ -2067,5 +2067,16 @@
  "This device: {}": "本设备：{}",
  "What is shown": "显示内容",
  "What leaves this device": "哪些信息会离开本设备",
- "What the store goes by": "商店依据的信息"
+ "What the store goes by": "商店依据的信息",
+ "Cisco, once, for its video decoder": "Cisco，仅一次，用于获取其视频解码器",
+ "Nothing: trailers open in another player": "无：预告片在其他播放器中打开",
+ "OpenH264 Video Codec provided by Cisco Systems, Inc.": "OpenH264 视频编解码器由 Cisco Systems, Inc. 提供",
+ "Play trailers in Bilby": "在 Bilby 中播放预告片",
+ "Play trailers in Bilby, with Cisco's OpenH264": "在 Bilby 中播放预告片（使用 Cisco 的 OpenH264）",
+ "Playing a trailer the first time": "首次播放预告片",
+ "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.": "其画面由 OpenH264 解码；按照 Cisco 许可的要求，Bilby 会在首次播放预告片时从 Cisco 获取它。Cisco 会知道本设备获取过它。关闭后，预告片会在其他播放器中打开。",
+ "Trailers": "预告片",
+ "Cisco publishes no OpenH264 for this system": "Cisco 未为本系统发布 OpenH264",
+ "Cisco's OpenH264 could not be unpacked: {}": "无法解包 Cisco 的 OpenH264：{}",
+ "The OpenH264 fetched is not the file Cisco published, and was not kept.": "获取的 OpenH264 不是 Cisco 发布的文件，未予保留。"
 }

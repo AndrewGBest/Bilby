@@ -460,6 +460,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.rebuild_catalog();
         app.refresh_settings(ui);
     });
+    on!(on_set_openh264, |app, ui, on| {
+        app.update_state(ui, |state| state.settings.no_openh264 = !on);
+        app.refresh_settings(ui);
+    });
     on!(on_set_ratings, |app, ui, enabled| {
         app.update_state(ui, |state| state.settings.hide_ratings = !enabled);
         if enabled {

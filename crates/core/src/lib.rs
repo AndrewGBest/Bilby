@@ -42,6 +42,7 @@ pub mod install;
 pub mod merge;
 pub mod model;
 pub mod needs;
+pub mod openh264;
 pub mod os;
 pub mod parental;
 pub mod platform;

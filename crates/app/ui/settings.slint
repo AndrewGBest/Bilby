@@ -616,6 +616,16 @@ export component SettingsCards inherits Rectangle {
                 }
             }
 
+            if Store.settings-section == 3 && Store.plays-trailers : SettingsCard {
+                title: @tr("Trailers");
+                ToggleRow {
+                    title: @tr("Play trailers in Bilby");
+                    about: @tr("Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.");
+                    checked: Store.openh264;
+                    toggled(on) => { Store.set-openh264(on); }
+                }
+            }
+
             if Store.settings-section == 3 : SettingsCard {
                 title: @tr("What leaves this device");
                 Text {
@@ -630,6 +640,11 @@ export component SettingsCards inherits Rectangle {
                     PrivacyRow { compact: root.compact; name: @tr("Checking for updates"); value: @tr("The stores of the apps in your library, and GitHub for Bilby itself"); }
                     PrivacyRow { compact: root.compact; name: @tr("Ratings and reviews"); value: Store.show-ratings ? @tr("The service GNOME and KDE use") : @tr("Nothing: they are switched off"); }
                     PrivacyRow { compact: root.compact; name: @tr("Signing in"); value: @tr("Only the store signed in to"); }
+                    if Store.plays-trailers : PrivacyRow {
+                        compact: root.compact;
+                        name: @tr("Playing a trailer the first time");
+                        value: Store.openh264 ? @tr("Cisco, once, for its video decoder") : @tr("Nothing: trailers open in another player");
+                    }
                 }
                 Text {
                     text: @tr("Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them.");
@@ -1021,6 +1036,12 @@ export component SettingsCards inherits Rectangle {
                 }
                 Text {
                     text: @tr("Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device.", Store.app-version);
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                if Store.plays-trailers : Text {
+                    text: @tr("OpenH264 Video Codec provided by Cisco Systems, Inc.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;

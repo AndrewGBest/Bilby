@@ -605,8 +605,11 @@ export component TvShell inherits Rectangle {
     property <int> country-row: root.r-pre + 1;
     // Privacy.
     property <int> r-ratings: root.country-row + 1;
+    // Whether trailers play here, with Cisco's OpenH264.
+    property <int> c-h264: Store.plays-trailers ? 1 : 0;
+    property <int> r-h264: root.r-ratings + 1;
     // Accounts: GitHub, Steam's (two while there is a choice of how to sign in), GOG.
-    property <int> r-github: root.r-ratings + 1;
+    property <int> r-github: root.r-h264 + root.c-h264;
     property <int> steam-rows: !Store.steam-available ? 0 : Store.steam-signed-in || Store.steam-state != 0 ? 1 : 2;
     property <int> r-steam: root.r-github + 1;
     property <int> c-gog: Store.gog-available ? 1 : 0;
@@ -1571,6 +1574,8 @@ export component TvShell inherits Rectangle {
                         } else {
                             Store.check-store-update();
                         }
+                    } else if (root.sys-row == root.r-h264 && root.c-h264 > 0) {
+                        Store.set-openh264(!Store.openh264);
                     } else if (root.sys-row == root.r-github) {
                         if (Store.has-token) {
                             if (root.confirmed(root.r-github)) {
@@ -2496,6 +2501,13 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ratings;
                         clicked => { Store.set-ratings(!Store.show-ratings); }
                     }
+                    if root.c-h264 > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Play trailers in Bilby, with Cisco's OpenH264");
+                        on: Store.openh264;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-h264;
+                        clicked => { Store.set-openh264(!Store.openh264); }
+                    }
                     Text {
                         text: @tr("Bilby has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address.");
                         color: Theme.text-dim;
@@ -2690,6 +2702,7 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-store;
                         clicked => { Store.check-store-update(); }
                     }
+                    if Store.plays-trailers : Text { text: @tr("OpenH264 Video Codec provided by Cisco Systems, Inc."); color: Theme.text-dim; font-size: 12 * u; wrap: word-wrap; }
                     if root.c-log > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Open the file with everything the updater said");

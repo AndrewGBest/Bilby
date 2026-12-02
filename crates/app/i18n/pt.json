@@ -2095,5 +2095,16 @@
  "This device: {}": "Este dispositivo: {}",
  "What is shown": "O que é mostrado",
  "What leaves this device": "O que sai deste dispositivo",
- "What the store goes by": "Em que a loja se baseia"
+ "What the store goes by": "Em que a loja se baseia",
+ "Cisco, once, for its video decoder": "A Cisco, uma vez, pelo decodificador de vídeo",
+ "Nothing: trailers open in another player": "Nada: os trailers abrem em outro reprodutor",
+ "OpenH264 Video Codec provided by Cisco Systems, Inc.": "Codec de vídeo OpenH264 fornecido pela Cisco Systems, Inc.",
+ "Play trailers in Bilby": "Reproduzir trailers no Bilby",
+ "Play trailers in Bilby, with Cisco's OpenH264": "Reproduzir trailers no Bilby, com o OpenH264 da Cisco",
+ "Playing a trailer the first time": "Reproduzir um trailer pela primeira vez",
+ "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.": "As imagens são decodificadas pelo OpenH264, que o Bilby baixa da Cisco na primeira vez que um trailer toca, como pede a licença da Cisco. A Cisco fica sabendo que este dispositivo o baixou. Desativado, os trailers abrem em outro reprodutor.",
+ "Trailers": "Trailers",
+ "Cisco publishes no OpenH264 for this system": "A Cisco não publica o OpenH264 para este sistema",
+ "Cisco's OpenH264 could not be unpacked: {}": "Não foi possível descompactar o OpenH264 da Cisco: {}",
+ "The OpenH264 fetched is not the file Cisco published, and was not kept.": "O OpenH264 baixado não é o arquivo que a Cisco publicou e não foi mantido."
 }

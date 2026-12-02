@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Trailers are decoded by Cisco's own build of OpenH264, which Bilby fetches from
+  Cisco the first time one plays and checks against the checksum Cisco published;
+  Bilby itself no longer contains an H.264 decoder. It can be switched off in Settings
+  › Privacy, and trailers then open in another player. About credits Cisco.
+
 - Settings come in nine sections, in the same order on a desktop, a phone and a TV:
   General, Sources, What is shown, Privacy, Accounts, Windows apps, Family, Updates
   and Storage. The device has one page, listed above them and drawn apart, which

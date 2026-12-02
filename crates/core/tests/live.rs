@@ -98,3 +98,15 @@ fn live_mac_app_store() {
 fn live_microsoft_store() {
     finds(&bilby_core::source::msstore::MicrosoftStore::new(net()), "whatsapp", "whatsapp");
 }
+
+/// Cisco still publishes the OpenH264 Bilby fetches for trailers, and it is still the
+/// file whose checksum Bilby knows.
+#[test]
+#[ignore]
+fn live_cisco_openh264() {
+    let folder = std::env::temp_dir().join(format!("bilby-live-openh264-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    let kept = bilby_core::openh264::fetch(net().as_ref(), &folder).unwrap_or_else(|e| panic!("Cisco's OpenH264: {e}"));
+    assert!(std::fs::metadata(&kept).unwrap().len() > 100_000);
+    let _ = std::fs::remove_dir_all(&folder);
+}
