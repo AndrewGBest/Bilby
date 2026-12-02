@@ -307,7 +307,9 @@ impl App {
         self.show_torrent_plugins(ui);
         self.show_torrent_client(ui);
         self.show_indexers(ui);
-        ui.global::<Theme>().set_reduce_motion(settings.reduce_motion);
+        // The person's own choice, or the system's: either one asking is enough.
+        ui.global::<Theme>().set_reduce_motion(settings.reduce_motion || self.system_motion);
+        store.set_system_reduce_motion(self.system_motion);
         store.set_can_register(self.self_program.is_some());
         store.set_in_menu(self.self_program.is_some() && install::self_entry_path(&self.dirs).is_file());
         self.refresh_quota(ui);

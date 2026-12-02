@@ -65,5 +65,11 @@ fn every_text_colour_can_be_read_on_every_background_in_both_themes() {
         assert!(button >= 4.5, "{which}: the main button's words are {button:.2} to 1");
         // What shows where the keyboard or the remote is stands out from the page.
         assert!(contrast(of("focus"), of("bg")) >= 3.0, "{which}: the focus ring");
+        // The outline of a field, a chip or a switch can be found against whatever it
+        // lies on (WCAG 1.4.11 asks 3 to 1 of what makes a control out).
+        for background in ["bg", "surface", "surface-2"] {
+            let ratio = contrast(of("edge"), of(background));
+            assert!(ratio >= 3.0, "{which}: edge on {background} is {ratio:.2} to 1");
+        }
     }
 }

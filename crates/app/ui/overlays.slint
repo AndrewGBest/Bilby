@@ -60,7 +60,7 @@ export component TvQuestion inherits Rectangle {
             alignment: start;
             spacing: 8px;
             padding-top: 4px;
-            Button { text: @tr("Use the TV layout"); clicked => { Store.answer-tv(true); } }
+            Button { primary: true; text: @tr("Use the TV layout"); clicked => { Store.answer-tv(true); } }
             Button { text: @tr("Keep this layout"); primary: false; clicked => { Store.answer-tv(false); } }
         }
     }

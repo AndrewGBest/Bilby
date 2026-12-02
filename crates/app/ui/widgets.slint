@@ -62,12 +62,14 @@ export component ChoiceChip inherits Rectangle {
     height: 32px;
     border-radius: 16px;
     background: selected ? Theme.accent : ta.has-hover ? Theme.surface-2 : Theme.surface;
-    border-width: selected ? 0px : 1px;
-    border-color: fs.has-focus ? Theme.focus : Theme.stroke;
+    // The keyboard's ring shows on a chosen chip too.
+    border-width: fs.has-focus ? 2px : selected ? 0px : 1px;
+    border-color: fs.has-focus ? Theme.focus : Theme.edge;
     accessible-role: button;
     accessible-label: text;
+    accessible-item-selected: selected;
     accessible-action-default => { root.clicked(); }
-    animate background { duration: 100ms; }
+    animate background { duration: Theme.quick; }
     fs := FocusScope {
         focus-on-click: false;
         key-pressed(event) => {
@@ -78,6 +80,12 @@ export component ChoiceChip inherits Rectangle {
             reject
         }
         ta := TouchArea {
+            // On a phone, presses are taken over at least 44 px each way around what
+            // is drawn (see Theme.hit).
+            x: min(0px, (root.width - Theme.hit) / 2);
+            y: min(0px, (root.height - Theme.hit) / 2);
+            width: max(root.width, Theme.hit);
+            height: max(root.height, Theme.hit);
             mouse-cursor: pointer;
             clicked => {
                 Store.play(1);
@@ -152,6 +160,12 @@ export component Press inherits Rectangle {
             reject
         }
         ta := TouchArea {
+            // On a phone, presses are taken over at least 44 px each way around what
+            // is drawn (see Theme.hit).
+            x: min(0px, (root.width - Theme.hit) / 2);
+            y: min(0px, (root.height - Theme.hit) / 2);
+            width: max(root.width, Theme.hit);
+            height: max(root.height, Theme.hit);
             enabled: root.enabled;
             mouse-cursor: root.mouse-cursor;
             clicked => { root.clicked(); }
@@ -161,7 +175,9 @@ export component Press inherits Rectangle {
 
 export component Button inherits Rectangle {
     in property <string> text;
-    in property <bool> primary: true;
+    // The filled colour is for the one thing a page is for (Install, Save); every
+    // other button is plain unless it says otherwise.
+    in property <bool> primary: false;
     in property <bool> danger: false;
     in property <bool> enabled: true;
     in property <length> font-size: 14px;
@@ -187,9 +203,10 @@ export component Button inherits Rectangle {
         background: Theme.accent.with-alpha(0.32);
         animate width { duration: Theme.smooth; easing: ease-out; }
     }
-    background: !enabled ? Theme.surface-2 : primary ? (ta.pressed ? Theme.accent.darker(15%) : ta.has-hover ? Theme.accent.brighter(8%) : Theme.accent) : (ta.pressed ? Theme.stroke : ta.has-hover ? Theme.surface-2 : Theme.surface);
-    border-width: fs.has-focus ? 2px : primary ? 0px : 1px;
-    border-color: fs.has-focus ? Theme.focus : Theme.stroke;
+    // One that cannot be pressed yet is an outline only, unlike one under the pointer.
+    background: !enabled ? transparent : primary ? (ta.pressed ? Theme.accent.darker(15%) : ta.has-hover ? Theme.accent.brighter(8%) : Theme.accent) : (ta.pressed ? Theme.stroke : ta.has-hover ? Theme.surface-2 : Theme.surface);
+    border-width: fs.has-focus ? 2px : primary && enabled ? 0px : 1px;
+    border-color: fs.has-focus ? Theme.focus : !enabled ? Theme.stroke : root.danger ? Theme.bad : Theme.edge;
     accessible-role: button;
     accessible-label: text;
     accessible-enabled: enabled;
@@ -210,6 +227,12 @@ export component Button inherits Rectangle {
             reject
         }
         ta := TouchArea {
+            // On a phone, presses are taken over at least 44 px each way around what
+            // is drawn (see Theme.hit).
+            x: min(0px, (root.width - Theme.hit) / 2);
+            y: min(0px, (root.height - Theme.hit) / 2);
+            width: max(root.width, Theme.hit);
+            height: max(root.height, Theme.hit);
             enabled: root.enabled;
             mouse-cursor: pointer;
             clicked => {
@@ -244,7 +267,10 @@ export component Busy inherits Rectangle {
     border-radius: 1.5px;
     background: Theme.surface-2;
     clip: true;
-    property <float> t: mod(animation-tick() / 1.4s, 1.0);
+    accessible-role: progress-indicator;
+    accessible-label: @tr("Working");
+    // With less motion asked for, the band stands still: the bar still says "busy".
+    property <float> t: Theme.reduce-motion ? 0.5 : mod(animation-tick() / 1.4s, 1.0);
     Rectangle {
         x: parent.width * (t * 1.4 - 0.4);
         width: parent.width * 0.4;
@@ -346,13 +372,13 @@ export component Toggle inherits Rectangle {
     border-radius: 13px;
     background: checked ? Theme.accent : Theme.surface-2;
     border-width: fs.has-focus ? 2px : 1px;
-    border-color: fs.has-focus ? Theme.focus : Theme.stroke;
+    border-color: fs.has-focus ? Theme.focus : checked ? Theme.accent : Theme.edge;
     accessible-role: switch;
     accessible-label: label;
     accessible-checkable: true;
     accessible-checked: checked;
     accessible-action-default => { root.toggled(!root.checked); }
-    animate background { duration: 120ms; }
+    animate background { duration: Theme.quick; }
     fs := FocusScope {
         focus-on-click: false;
         key-pressed(event) => {
@@ -363,6 +389,12 @@ export component Toggle inherits Rectangle {
             reject
         }
         TouchArea {
+            // On a phone, presses are taken over at least 44 px each way around what
+            // is drawn (see Theme.hit).
+            x: min(0px, (root.width - Theme.hit) / 2);
+            y: min(0px, (root.height - Theme.hit) / 2);
+            width: max(root.width, Theme.hit);
+            height: max(root.height, Theme.hit);
             mouse-cursor: pointer;
             clicked => {
                 Store.play(3);
@@ -376,7 +408,7 @@ export component Toggle inherits Rectangle {
         height: 20px;
         border-radius: 10px;
         background: checked ? Theme.on-accent : Theme.text-dim;
-        animate x { duration: 120ms; easing: ease-out; }
+        animate x { duration: Theme.quick; easing: ease-out; }
     }
 }
 
@@ -394,7 +426,7 @@ export component SearchField inherits Rectangle {
     border-radius: self.height / 2;
     background: Theme.surface;
     border-width: input.has-focus ? 2px : 1px;
-    border-color: input.has-focus ? Theme.accent : Theme.stroke;
+    border-color: input.has-focus ? Theme.focus : Theme.edge;
     HorizontalLayout {
         padding-left: 14px;
         padding-right: 8px;
@@ -440,8 +472,7 @@ export component SearchField inherits Rectangle {
             width: 28px;
             accessible-role: button;
             accessible-label: @tr("Clear search");
-            TouchArea {
-                mouse-cursor: pointer;
+            Press {
                 clicked => {
                     input.text = "";
                     root.edited("");

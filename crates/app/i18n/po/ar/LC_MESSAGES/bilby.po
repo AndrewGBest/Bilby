@@ -3522,6 +3522,10 @@ msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "إعدادات Windows"
 
+msgctxt "Busy"
+msgid "Working"
+msgstr "قيد العمل"
+
 msgctxt "DetailsBody"
 msgid "Works on"
 msgstr "يعمل على"
@@ -3605,6 +3609,14 @@ msgstr "مراجعتك لـ {}"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "مراجعتك لـ {}"
+
+msgctxt "SettingsBody"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "يطلب نظامك حركة أقل، لذا يبقى هذا مفعّلًا."
+
+msgctxt "TvShell"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "يطلب نظامك حركة أقل، لذا يبقى هذا مفعّلًا."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

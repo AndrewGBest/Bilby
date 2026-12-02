@@ -172,6 +172,9 @@ pub struct App {
     /// Running on the device it describes, not showing a preview of another: then the
     /// system's own language is the one to follow.
     real_device: bool,
+    /// The system asks for less motion (read once, as Bilby starts; never in a
+    /// preview of another device).
+    system_motion: bool,
     /// What the device was found to be, before any choice of layout was applied.
     detected: FormFactor,
     /// A theme given on the command line, which outranks the saved one.

@@ -11,11 +11,19 @@ export global Theme {
     out property <duration> smooth: reduce-motion ? 0ms : 220ms;
     out property <duration> slow: reduce-motion ? 0ms : 380ms;
     out property <bool> dark: mode == 2 || (mode == 0 && Palette.color-scheme == ColorScheme.dark);
+    // Pressed with a finger (the phone layout): whatever can be pressed takes presses
+    // over at least 44 px, however small it is drawn, as phone makers ask.
+    in property <bool> touch: false;
+    out property <length> hit: touch ? 44px : 0px;
 
     out property <color> bg: dark ? #0e1014 : #f4f5f8;
     out property <color> surface: dark ? #161920 : #ffffff;
     out property <color> surface-2: dark ? #1e222b : #e9ecf2;
+    // Lines that divide and frame: cards, rows, the page's parts.
     out property <color> stroke: dark ? #282d38 : #d9dde6;
+    // The outline of something to type in, choose or switch: one that a person with
+    // weak sight can still find (3 to 1 against every background, as WCAG asks).
+    out property <color> edge: dark ? #6e7689 : #7a8194;
     out property <color> text: dark ? #eceef3 : #151821;
     out property <color> text-dim: dark ? #98a1b3 : #4a5263;
     out property <color> accent: dark ? #8aa6ff : #2c47bd;

@@ -336,6 +336,8 @@ export global Store {
     in property <string> device-name;
     in property <[Fact]> facts;
     in property <bool> demo;
+    // The system asks for less motion, so Bilby moves less whatever its own setting.
+    in property <bool> system-reduce-motion;
     in property <string> app-version;
 
     // --- browse -----------------------------------------------------------------

@@ -3507,6 +3507,10 @@ msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Windows の設定"
 
+msgctxt "Busy"
+msgid "Working"
+msgstr "処理中"
+
 msgctxt "DetailsBody"
 msgid "Works on"
 msgstr "対応環境"
@@ -3590,6 +3594,14 @@ msgstr "{} のレビュー"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "{} のレビュー"
+
+msgctxt "SettingsBody"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "システムが動きを減らす設定になっているため、オンのままになります。"
+
+msgctxt "TvShell"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "システムが動きを減らす設定になっているため、オンのままになります。"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

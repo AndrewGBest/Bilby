@@ -3510,6 +3510,10 @@ msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Paramètres Windows"
 
+msgctxt "Busy"
+msgid "Working"
+msgstr "En cours"
+
 msgctxt "DetailsBody"
 msgid "Works on"
 msgstr "Fonctionne sur"
@@ -3593,6 +3597,14 @@ msgstr "Votre avis sur {}"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "Votre avis sur {}"
+
+msgctxt "SettingsBody"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "Votre système demande moins d’animations, donc ce réglage reste activé."
+
+msgctxt "TvShell"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "Votre système demande moins d’animations, donc ce réglage reste activé."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

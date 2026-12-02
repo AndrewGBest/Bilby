@@ -61,6 +61,11 @@ export component AppWindow inherits Window {
     // desktop window all get the layout that fits.
     out property <Shell> effective: Store.shell == Shell.tv ? Shell.tv : Store.adaptive ? (self.width < 700px ? Shell.mobile : Shell.desktop) : Store.shell;
 
+    // A finger presses on the phone layout: whatever can be pressed there takes
+    // presses over a larger area than it is drawn (see Theme.hit).
+    property <bool> fingers: effective == Shell.mobile;
+    init => { Theme.touch = root.fingers; }
+    changed fingers => { Theme.touch = root.fingers; }
     if effective == Shell.desktop : DesktopShell { }
     if effective == Shell.mobile : MobileShell {
         inset-top: root.safe-area-insets.top;

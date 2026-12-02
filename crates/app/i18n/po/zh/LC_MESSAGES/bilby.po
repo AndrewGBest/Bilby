@@ -3507,6 +3507,10 @@ msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Windows 设置"
 
+msgctxt "Busy"
+msgid "Working"
+msgstr "处理中"
+
 msgctxt "DetailsBody"
 msgid "Works on"
 msgstr "适用于"
@@ -3590,6 +3594,14 @@ msgstr "你对 {} 的评价"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "你对 {} 的评价"
+
+msgctxt "SettingsBody"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "你的系统要求减少动效，因此此项保持开启。"
+
+msgctxt "TvShell"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "你的系统要求减少动效，因此此项保持开启。"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

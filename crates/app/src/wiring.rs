@@ -159,6 +159,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         cancel_install: Arc::new(AtomicBool::new(false)),
         installing: Mutex::new(None),
         real_device: options.platform.is_none(),
+        system_motion: options.platform.is_none() && bilby_core::platform::system_reduces_motion(),
         osk: Mutex::new(osk::Model::default()),
         asking,
         password: Mutex::new(String::new()),

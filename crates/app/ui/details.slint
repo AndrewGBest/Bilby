@@ -632,6 +632,7 @@ component ReviewForm inherits Rectangle {
                     alignment: start;
                     spacing: 8px;
                     Button {
+                        primary: true;
                         text: Store.review-button;
                         enabled: !root.busy;
                         accessible-label: @tr("Send your review");
@@ -1080,7 +1081,7 @@ component GitHubLeave inherits VerticalLayout {
     if Store.signin-state == 0 : HorizontalLayout {
         spacing: 8px;
         alignment: start;
-        Button { text: @tr("Allow at GitHub"); clicked => { root.allow(); } }
+        Button { primary: true; text: @tr("Allow at GitHub"); clicked => { root.allow(); } }
         Button { text: @tr("Not now"); primary: false; clicked => { root.not-now(); } }
     }
     if Store.signin-state == 1 : Busy { }
@@ -1105,7 +1106,7 @@ component GitHubLeave inherits VerticalLayout {
         HorizontalLayout {
             spacing: 8px;
             alignment: start;
-            Button { text: @tr("Open that page"); clicked => { Store.open-url("https://github.com/login/device"); } }
+            Button { primary: true; text: @tr("Open that page"); clicked => { Store.open-url("https://github.com/login/device"); } }
             Button { text: @tr("Cancel"); primary: false; accessible-label: @tr("Cancel signing in"); clicked => { Store.github-cancel(); } }
         }
     }
@@ -1233,7 +1234,7 @@ component VotePanel inherits Rectangle {
         if Store.vote-state == 1 : HorizontalLayout {
             spacing: 8px;
             alignment: start;
-            Button { text: @tr("It worked"); clicked => { Store.vote(true); } }
+            Button { primary: true; text: @tr("It worked"); clicked => { Store.vote(true); } }
             Button { text: @tr("It did not"); primary: false; clicked => { Store.vote(false); } }
         }
         if Store.vote-state == 2 : GitHubLeave {
@@ -1357,7 +1358,7 @@ component SamePanel inherits VerticalLayout {
             if Store.same-state == 0 && Store.same-picked.id != "" : HorizontalLayout {
                 spacing: 8px;
                 alignment: start;
-                Button { text: @tr("Send"); accessible-label: @tr("Send that these are the same app"); clicked => { Store.same-send(); } }
+                Button { primary: true; text: @tr("Send"); accessible-label: @tr("Send that these are the same app"); clicked => { Store.same-send(); } }
                 Button { text: @tr("Choose another"); primary: false; clicked => { Store.same-pick(""); } }
             }
             if Store.same-state == 1 : GitHubLeave {
@@ -2000,7 +2001,7 @@ export component DetailsBody inherits Rectangle {
             // Something else is needed first, and this store can install it.
             if Store.helper-id != "" : HorizontalLayout {
                 alignment: start;
-                Button { text: Store.helper-label; clicked => { Store.open(Store.helper-id); } }
+                Button { primary: true; text: Store.helper-label; clicked => { Store.open(Store.helper-id); } }
             }
 
             if Store.unavailable != "" : Rectangle {
