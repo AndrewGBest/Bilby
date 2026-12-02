@@ -15,6 +15,11 @@ component TvTile inherits Rectangle {
     in property <bool> focused;
     in property <length> u;
     callback clicked;
+    // What a screen reader on the TV says of it.
+    accessible-role: button;
+    accessible-label: root.app.name;
+    accessible-description: root.app.summary;
+    accessible-action-default => { root.clicked(); }
     Rectangle {
         // The focused tile is drawn slightly larger, about 1.05x.
         x: focused ? -5 * u : 0;
@@ -26,7 +31,7 @@ component TvTile inherits Rectangle {
         border-width: focused ? 2 * u : 0.5 * u;
         border-color: focused ? white : Theme.stroke;
         opacity: focused ? 1 : 0.82;
-        animate x, y, width, height, border-width, opacity, background { duration: 130ms; easing: ease-out; }
+        animate x, y, width, height, border-width, opacity, background { duration: Theme.quick; easing: ease-out; }
         TouchArea {
             clicked => { root.clicked(); }
         }
@@ -91,7 +96,7 @@ component TvKind inherits Rectangle {
         border-color: focused ? white : Theme.stroke;
         opacity: focused ? 1 : 0.82;
         clip: true;
-        animate x, y, width, height, border-width, opacity, background { duration: 130ms; easing: ease-out; }
+        animate x, y, width, height, border-width, opacity, background { duration: Theme.quick; easing: ease-out; }
         TouchArea {
             clicked => { root.clicked(); }
         }
@@ -182,9 +187,11 @@ component TvSetting inherits Rectangle {
     background: focused ? Theme.surface-2 : transparent;
     border-width: focused ? 2 * u : 0;
     border-color: white;
-    accessible-role: checkbox;
+    // What it is and what it is set to, said either way: a value to step through
+    // ("Dark", "Deutsch") or On or Off.
+    accessible-role: button;
     accessible-label: root.label;
-    accessible-checked: root.on;
+    accessible-value: root.value != "" ? root.value : root.on ? @tr("On") : @tr("Off");
     accessible-action-default => { root.clicked(); }
     TouchArea {
         clicked => { root.clicked(); }
@@ -207,6 +214,9 @@ component TvButton inherits Rectangle {
     // 0 to 1 while this button's action is under way.
     in property <float> progress: -1;
     callback clicked;
+    accessible-role: button;
+    accessible-label: root.text;
+    accessible-action-default => { root.clicked(); }
     height: 34 * u;
     width: label.preferred-width + 28 * u;
     Rectangle {
@@ -402,9 +412,11 @@ export component TvShell inherits Rectangle {
     property <length> tile-h: 104 * u;
     property <length> tile-gap: 20 * u;
     property <length> row-h: 146 * u;
-    // Android TV's overscan-safe margins.
+    // Android TV's overscan-safe margins: many sets cut off the outer 5% of the
+    // picture, so nothing that matters is drawn there, at the bottom either.
     property <length> margin: 48 * u;
     property <length> top: 27 * u;
+    property <length> bottom: 27 * u;
 
     // The app page: which button has focus (0 main, 1 favourite, 2 other files), and
     // whether the list of every file is open.
@@ -1422,7 +1434,10 @@ export component TvShell inherits Rectangle {
                     } else if (root.sys-row == 6) {
                         Store.set-sounds(!Store.sounds);
                     } else if (root.sys-row == 7) {
-                        Store.set-prefer-kind(Store.prefer-kind >= 3 ? 0 : Store.prefer-kind + 1);
+                        // Where it does not apply, the row says so and changes nothing unseen.
+                        if (Store.prefer-applies) {
+                            Store.set-prefer-kind(Store.prefer-kind >= 3 ? 0 : Store.prefer-kind + 1);
+                        }
                     } else if (root.sys-row == 8) {
                         Store.set-family-mode(!Store.family-mode);
                     } else if (root.sys-row == 9) {
@@ -1466,8 +1481,9 @@ export component TvShell inherits Rectangle {
                             Store.steam-signin-qr();
                         }
                     } else if (root.sys-row == 17 && root.steam-rows > 1) {
-                        // The row goes away while signing in; the highlight moves to the one that stays.
-                        root.sys-row = 13;
+                        // The row goes away while signing in; the highlight moves to the one that
+                        // stays: Steam's own, just above.
+                        root.sys-row = 16;
                         Store.steam-signin();
                     } else if (root.sys-row == root.lang-row) {
                         Store.next-language();
@@ -2086,7 +2102,7 @@ export component TvShell inherits Rectangle {
                 x: margin + 380 * u;
                 y: 70 * u;
                 width: parent.width - self.x - margin;
-                height: parent.height - self.y - 24 * u;
+                height: parent.height - self.y - root.bottom;
                 clip: true;
                 VerticalLayout {
                     x: 4 * u;
@@ -2150,7 +2166,11 @@ export component TvShell inherits Rectangle {
                         value: !Store.prefer-applies ? @tr("Not for this device") : Store.prefer-kind == 1 ? @tr("Flatpak") : Store.prefer-kind == 2 ? @tr("AppImage") : Store.prefer-kind == 3 ? @tr("System packages") : @tr("Automatic");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 7;
-                        clicked => { Store.set-prefer-kind(Store.prefer-kind >= 3 ? 0 : Store.prefer-kind + 1); }
+                        clicked => {
+                            if (Store.prefer-applies) {
+                                Store.set-prefer-kind(Store.prefer-kind >= 3 ? 0 : Store.prefer-kind + 1);
+                            }
+                        }
                     }
                     Rectangle { height: 4 * u; }
                     Text { text: @tr("Family and adult content"); color: Theme.text; font-size: 14 * u; font-weight: 700; }
@@ -2705,7 +2725,7 @@ export component TvShell inherits Rectangle {
             }
             Rectangle {
                 y: 122 * u;
-                height: parent.height - self.y;
+                height: parent.height - self.y - root.bottom;
                 clip: true;
                 Rectangle {
                     // Rows below the fifth push the page up, so the one pointed at is on screen.
@@ -2785,7 +2805,7 @@ export component TvShell inherits Rectangle {
             }
             Rectangle {
                 y: 240 * u;
-                height: parent.height - self.y;
+                height: parent.height - self.y - root.bottom;
                 clip: true;
                 Rectangle {
                     y: 4 * u - root.cur-row * row-h;
@@ -2847,7 +2867,7 @@ export component TvShell inherits Rectangle {
             x: 0;
             y: 66 * u;
             width: parent.width;
-            height: parent.height - self.y;
+            height: parent.height - self.y - root.bottom;
             clip: true;
             // How far down each section starts, so the one highlighted is brought up.
             property <length> head-h: head.preferred-height + 14 * u;
@@ -3836,7 +3856,7 @@ export component TvShell inherits Rectangle {
                 x: margin;
                 y: 30 * u;
                 width: parent.width - 2 * margin;
-                height: parent.height - 54 * u;
+                height: parent.height - self.y - root.bottom;
                 Text { x: 0; y: 0; text: Store.app.name; color: Theme.text; font-size: 26 * u; font-weight: 800; }
                 // The links found in the text, to pick with Left and Right.
                 if Store.about-links.length > 0 : HorizontalLayout {
@@ -4277,7 +4297,7 @@ export component TvShell inherits Rectangle {
         property <length> gap: 5 * u;
         property <length> pad: 12 * u;
         x: (parent.width - self.width) / 2;
-        y: parent.height - self.height - 22 * u;
+        y: parent.height - self.height - root.bottom;
         width: 10 * self.key + 9 * self.gap + 2 * self.pad;
         height: 5 * self.key + 4 * self.gap + 2 * self.pad;
         border-radius: 14 * u;
