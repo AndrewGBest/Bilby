@@ -453,6 +453,30 @@ export component Toggle inherits Rectangle {
     }
 }
 
+// Something to know before going on (it needs another app first, it is not for this
+// device): one look for every such warning, so it reads as one wherever it is.
+export component Callout inherits Rectangle {
+    in property <string> text;
+    // Theme.warn for a caution, Theme.bad for what stops it working.
+    in property <color> tone: Theme.warn;
+    in property <length> font-size: 13px;
+    height: words.preferred-height + 20px;
+    border-radius: 10px;
+    background: root.tone.with-alpha(0.1);
+    accessible-role: AccessibleRole.text;
+    accessible-label: root.text;
+    words := Text {
+        x: 12px;
+        width: parent.width - 24px;
+        height: parent.height;
+        text: root.text;
+        color: root.tone;
+        font-size: root.font-size;
+        wrap: word-wrap;
+        vertical-alignment: center;
+    }
+}
+
 // A box to type into, the same everywhere: an outline that can be found, the
 // keyboard's ring while it has the focus, and a hint while it is empty.
 export component TextField inherits Rectangle {
