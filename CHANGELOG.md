@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- The smallest text (on a few labels) is a little larger, the same size as the rest of
+  the fine print.
+
 - On an app's page only the main button is filled: sending a review, a "same app"
   report or leave at GitHub no longer compete with it. "Did it work?" offers both
   answers alike, and "Not now".

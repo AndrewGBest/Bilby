@@ -39,16 +39,16 @@ component Tab inherits Rectangle {
                     y: 0;
                     width: 16px;
                     height: 16px;
-                    border-radius: 8px;
+                    border-radius: Theme.corner-small;
                     background: Theme.accent;
-                    Text { text: badge; color: Theme.on-accent; font-size: 10px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                    Text { text: badge; color: Theme.on-accent; font-size: Theme.text-tiny; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
                 }
             }
         }
         Text {
             text: label;
             color: active ? Theme.text : Theme.text-dim;
-            font-size: 11px;
+            font-size: Theme.text-tiny;
             font-weight: active ? 700 : 500;
             horizontal-alignment: center;
         }
@@ -168,7 +168,7 @@ export component MobileShell inherits Rectangle {
                     }
                     VerticalLayout {
                         alignment: center;
-                        Text { text: Store.device-name; color: Theme.ok; font-size: 12px; font-weight: 600; }
+                        Text { text: Store.device-name; color: Theme.ok; font-size: Theme.text-small; font-weight: 600; }
                     }
                 }
                 if Store.page == 1 : SearchField {
@@ -230,7 +230,7 @@ export component MobileShell inherits Rectangle {
                                             Text {
                                                 text: section.title;
                                                 color: Theme.text-dim;
-                                                font-size: 13px;
+                                                font-size: Theme.text-body;
                                                 font-weight: 700;
                                                 vertical-alignment: center;
                                             }
@@ -281,7 +281,7 @@ export component MobileShell inherits Rectangle {
                                 Text {
                                     text: Store.searching ? @tr("Searching…") : Store.search-note != "" ? Store.search-note : @tr("Only apps that work on this device are listed.");
                                     color: Theme.text-dim;
-                                    font-size: 13px;
+                                    font-size: Theme.text-body;
                                     wrap: word-wrap;
                                 }
                             }
@@ -305,7 +305,7 @@ export component MobileShell inherits Rectangle {
                                 padding: 16px;
                                 padding-top: 4px;
                                 padding-bottom: 8px;
-                                Text { text: Store.search-error; color: Theme.bad; font-size: 13px; wrap: word-wrap; }
+                                Text { text: Store.search-error; color: Theme.bad; font-size: Theme.text-body; wrap: word-wrap; }
                             }
                             // Every kind of app, for whoever would sooner look than type.
                             if Store.tv-categories.length > 0 && !Store.searching && Store.results.length == 0 : Flickable {

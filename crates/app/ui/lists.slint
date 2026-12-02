@@ -46,7 +46,7 @@ export component AppTile inherits Rectangle {
                 alignment: center;
                 spacing: 2px;
                 Text { text: app.name; color: Theme.text; font-size: 16px; font-weight: 600; overflow: elide; }
-                Text { text: app.author; color: Theme.text-dim; font-size: 12px; overflow: elide; }
+                Text { text: app.author; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
             }
         }
         // The description takes whatever room is left and is cut to fit it: a long one
@@ -56,7 +56,7 @@ export component AppTile inherits Rectangle {
             min-height: 0px;
             preferred-height: 0px;
             // One line's height, to show whole lines only.
-            line := Text { text: "X"; font-size: 13px; visible: false; }
+            line := Text { text: "X"; font-size: Theme.text-body; visible: false; }
             Rectangle {
                 x: 0;
                 y: 0;
@@ -69,7 +69,7 @@ export component AppTile inherits Rectangle {
                     width: parent.width;
                     text: app.summary;
                     color: Theme.text-dim;
-                    font-size: 13px;
+                    font-size: Theme.text-body;
                     wrap: word-wrap;
                     vertical-alignment: top;
                 }
@@ -102,7 +102,7 @@ export component AppTile inherits Rectangle {
             Rectangle { horizontal-stretch: 1; }
             // As in any store: get it straight from the list.
             if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") : Button {
-                font-size: 12px;
+                font-size: Theme.text-small;
                 min-width: 76px;
                 // A website is added, not installed: nothing is downloaded.
                 text: app.has-update ? @tr("Update") : app.source == @tr("Web apps") ? @tr("Add") : app.download-only ? @tr("Download") : @tr("Install");
@@ -140,11 +140,11 @@ export component AppRow inherits Rectangle {
             spacing: 3px;
             horizontal-stretch: 1;
             Text { text: app.name; color: Theme.text; font-size: 16px; font-weight: 600; overflow: elide; }
-            Text { text: app.summary; color: Theme.text-dim; font-size: 13px; overflow: elide; }
+            Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
             Text {
                 text: (app.has-update ? @tr("Update available") + " · " : app.installed ? @tr("Installed") + " · " : "") + (app.source == @tr("Web apps") ? @tr("Web app") + " · " : "") + (app.alert != "" ? app.alert + " · " : "") + (app.was != "" ? (app.discount != "" ? app.discount + " " : "") + app.price + " · " : app.price != "" ? app.price + " · " : "") + (app.rating != "" ? "★ " + app.rating + " (" + app.rating-count + ") · " : app.headline != "" ? app.headline + " · " : "") + (app.author != "" ? app.author : app.source);
                 color: app.has-update || app.installed ? Theme.accent : Theme.text-dim;
-                font-size: 11px;
+                font-size: Theme.text-tiny;
                 font-weight: 600;
                 overflow: elide;
             }
@@ -152,7 +152,7 @@ export component AppRow inherits Rectangle {
         if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") : VerticalLayout {
             alignment: center;
             Button {
-                font-size: 12px;
+                font-size: Theme.text-small;
                 width: 72px;
                 // A website is added, not installed: nothing is downloaded.
                 text: app.has-update ? @tr("Update") : app.source == @tr("Web apps") ? @tr("Add") : app.download-only ? @tr("Download") : @tr("Install");
@@ -167,7 +167,7 @@ export component AppRow inherits Rectangle {
 // A one-line nudge on Discover when the library has updates waiting.
 export component UpdatesBanner inherits Rectangle {
     height: 44px;
-    border-radius: 12px;
+    border-radius: Theme.corner-large;
     background: ta.has-hover ? Theme.accent.with-alpha(0.2) : Theme.accent.with-alpha(0.13);
     border-width: fs.has-focus ? 2px : 0px;
     border-color: Theme.focus;
@@ -196,12 +196,12 @@ export component UpdatesBanner inherits Rectangle {
             horizontal-stretch: 1;
             text: @tr("{n} app in your library has an update" | "{n} apps in your library have updates" % Store.updates-count);
             color: Theme.accent;
-            font-size: 13px;
+            font-size: Theme.text-body;
             font-weight: 600;
             vertical-alignment: center;
             overflow: elide;
         }
-        Text { text: @tr("View"); color: Theme.accent; font-size: 13px; font-weight: 700; vertical-alignment: center; }
+        Text { text: @tr("View"); color: Theme.accent; font-size: Theme.text-body; font-weight: 700; vertical-alignment: center; }
     }
 }
 
@@ -215,23 +215,23 @@ export component Welcome inherits Rectangle {
     VerticalLayout {
         padding: compact ? 14px : 20px;
         spacing: 8px;
-        Text { text: @tr("Welcome to Bilby"); color: Theme.text; font-size: 17px; font-weight: 700; }
+        Text { text: @tr("Welcome to Bilby"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
         Text {
             text: "•  " + @tr("You are seeing apps for {}. Anything that cannot be installed on this device is hidden.", Store.platform-title);
             color: Theme.text;
-            font-size: 13px;
+            font-size: Theme.text-body;
             wrap: word-wrap;
         }
         Text {
             text: @tr("•  Apps come from many places: package managers, other stores and developers' own release pages. Bilby does not review them, so only install software you trust.");
             color: Theme.text;
-            font-size: 13px;
+            font-size: Theme.text-body;
             wrap: word-wrap;
         }
         Text {
             text: @tr("•  There is no account and no server of ours. Your library and settings stay in a file on this device.");
             color: Theme.text;
-            font-size: 13px;
+            font-size: Theme.text-body;
             wrap: word-wrap;
         }
         HorizontalLayout {
@@ -250,7 +250,7 @@ export component ResultOrder inherits Flickable {
         alignment: start;
         order-chips := HorizontalLayout {
             spacing: 8px;
-            Text { text: @tr("Sort by"); color: Theme.text-dim; font-size: 12px; font-weight: 600; vertical-alignment: center; }
+            Text { text: @tr("Sort by"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 600; vertical-alignment: center; }
             ChoiceChip { text: @tr("Best match"); selected: Store.result-order == 0; clicked => { Store.order-results(0); } }
             ChoiceChip { text: @tr("Most popular"); selected: Store.result-order == 1; clicked => { Store.order-results(1); } }
             ChoiceChip { text: @tr("Lowest price"); selected: Store.result-order == 2; clicked => { Store.order-results(2); } }
@@ -272,7 +272,7 @@ export component SourceBrowser inherits Flickable {
             Text {
                 text: Store.pinned-source != "" ? @tr("Browsing") : @tr("Browse one source");
                 color: Theme.text-dim;
-                font-size: 12px;
+                font-size: Theme.text-small;
                 font-weight: 600;
                 vertical-alignment: center;
             }

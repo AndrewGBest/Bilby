@@ -89,3 +89,25 @@ fn the_tv_layout_falls_no_further_behind() {
     let owed = excused.values().filter(|own_form| !**own_form).count();
     println!("The TV layout owes {owed} things the other layouts have.");
 }
+
+/// The desktop and the phone draw text in the sizes of one scale (`Theme.text-*`), and
+/// their boxes with its corners: a size typed in by hand drifts from the rest. Only
+/// the few large titles, each in one place, are sized by themselves.
+#[test]
+fn text_and_corners_keep_to_the_theme() {
+    let mut found = Vec::new();
+    for file in ["details", "library", "settings", "desktop", "mobile", "lists", "overlays", "widgets"] {
+        for (at, line) in ui(&format!("{file}.slint")).lines().enumerate() {
+            let size = |key: &str| -> Option<u32> {
+                let rest = line.split(key).nth(1)?;
+                rest.strip_suffix("px;").or_else(|| rest.split("px;").next())?.trim().parse().ok()
+            };
+            let small_text = size("font-size: ").is_some_and(|px| px < 16);
+            let corner = size("border-radius: ").is_some_and(|px| [8, 10, 12].contains(&px));
+            if small_text || corner {
+                found.push(format!("{file}.slint:{}: {}", at + 1, line.trim()));
+            }
+        }
+    }
+    assert!(found.is_empty(), "use Theme's sizes here:\n{}", found.join("\n"));
+}

@@ -17,7 +17,7 @@ component NavItem inherits Rectangle {
     in property <int> badge;
     callback clicked;
     height: 40px;
-    border-radius: 10px;
+    border-radius: Theme.corner;
     background: active ? Theme.accent.with-alpha(0.16) : ta.has-hover ? Theme.surface-2 : transparent;
     animate background { duration: Theme.quick; }
     border-width: fs.has-focus ? 2px : 0px;
@@ -52,7 +52,7 @@ component NavItem inherits Rectangle {
             horizontal-stretch: 1;
             text: label;
             color: active ? Theme.text : Theme.text-dim;
-            font-size: 14px;
+            font-size: Theme.text-label;
             font-weight: active ? 600 : 500;
             vertical-alignment: center;
         }
@@ -61,9 +61,9 @@ component NavItem inherits Rectangle {
             Rectangle {
                 width: max(20px, count.preferred-width + 12px);
                 height: 20px;
-                border-radius: 10px;
+                border-radius: Theme.corner;
                 background: Theme.accent;
-                count := Text { text: badge; color: Theme.on-accent; font-size: 11px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                count := Text { text: badge; color: Theme.on-accent; font-size: Theme.text-tiny; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
             }
         }
     }
@@ -124,9 +124,9 @@ component Spotlight inherits Rectangle {
             alignment: center;
             spacing: 5px;
             horizontal-stretch: 1;
-            Text { text: @tr("Featured"); color: white.with-alpha(0.75); font-size: 12px; font-weight: 700; }
+            Text { text: @tr("Featured"); color: white.with-alpha(0.75); font-size: Theme.text-small; font-weight: 700; }
             Text { text: app.name; color: white; font-size: 28px; font-weight: 800; overflow: elide; }
-            Text { text: app.summary; color: white.with-alpha(0.9); font-size: 14px; overflow: elide; }
+            Text { text: app.summary; color: white.with-alpha(0.9); font-size: Theme.text-label; overflow: elide; }
         }
         VerticalLayout {
             alignment: center;
@@ -154,7 +154,7 @@ component Spotlight inherits Rectangle {
                         clicked => { Store.open(app.id); }
                     }
                 }
-                Text { text: @tr("View"); color: #111318; font-size: 14px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                Text { text: @tr("View"); color: #111318; font-size: Theme.text-label; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
             }
         }
     }
@@ -306,7 +306,7 @@ export component DesktopShell inherits Rectangle {
                     // thing under way, and the way to the whole list.
                     if Store.activity-running > 0 : Rectangle {
                         height: 62px;
-                        border-radius: 12px;
+                        border-radius: Theme.corner-large;
                         background: act-ta.has-hover ? Theme.surface-2 : Theme.surface;
                         border-width: 1px;
                         border-color: Theme.stroke;
@@ -326,23 +326,23 @@ export component DesktopShell inherits Rectangle {
                             Text {
                                 text: Store.activity[0].name + (Store.activity-running > 1 ? "  " + @tr("+{} more", Store.activity-running - 1) : "");
                                 color: Theme.text;
-                                font-size: 12px;
+                                font-size: Theme.text-small;
                                 font-weight: 600;
                                 overflow: elide;
                             }
-                            Text { text: Store.activity[0].status; color: Theme.text-dim; font-size: 11px; overflow: elide; }
+                            Text { text: Store.activity[0].status; color: Theme.text-dim; font-size: Theme.text-tiny; overflow: elide; }
                             ProgressBar { value: Store.activity[0].progress; height: 4px; }
                         }
                     }
                     if Store.demo : Rectangle {
                         height: 30px;
-                        border-radius: 8px;
+                        border-radius: Theme.corner-small;
                         background: Theme.warn.with-alpha(0.14);
-                        Text { text: @tr("Demo catalog"); color: Theme.warn; font-size: 12px; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
+                        Text { text: @tr("Demo catalog"); color: Theme.warn; font-size: Theme.text-small; font-weight: 600; horizontal-alignment: center; vertical-alignment: center; }
                     }
                     Rectangle {
                         height: 58px;
-                        border-radius: 12px;
+                        border-radius: Theme.corner-large;
                         background: dev-ta.has-hover ? Theme.surface-2 : Theme.surface;
                         border-width: 1px;
                         border-color: Theme.stroke;
@@ -358,8 +358,8 @@ export component DesktopShell inherits Rectangle {
                             padding-right: 12px;
                             alignment: center;
                             spacing: 3px;
-                            Text { text: Store.device-name; color: Theme.text; font-size: 13px; font-weight: 600; overflow: elide; }
-                            Text { text: @tr("Everything shown works here"); color: Theme.text-dim; font-size: 11px; overflow: elide; }
+                            Text { text: Store.device-name; color: Theme.text; font-size: Theme.text-body; font-weight: 600; overflow: elide; }
+                            Text { text: @tr("Everything shown works here"); color: Theme.text-dim; font-size: Theme.text-tiny; overflow: elide; }
                         }
                     }
                 }
@@ -491,7 +491,7 @@ export component DesktopShell inherits Rectangle {
                                 if Store.search-note != "" && !Store.searching : Text {
                                     text: Store.search-note;
                                     color: Theme.text-dim;
-                                    font-size: 13px;
+                                    font-size: Theme.text-body;
                                     wrap: word-wrap;
                                 }
                                 if Store.browse-sources.length > 1 && !Store.searching && (!Store.searched || Store.pinned-source != "") : SourceBrowser { }
@@ -499,14 +499,14 @@ export component DesktopShell inherits Rectangle {
                                 if Store.results-found > 1 && !Store.searching : ResultOrder { }
                                 if Store.search-error != "" && !Store.searching : Rectangle {
                                     height: err.preferred-height + 24px;
-                                    border-radius: 12px;
+                                    border-radius: Theme.corner-large;
                                     background: Theme.bad.with-alpha(0.1);
                                     err := Text {
                                         x: 14px;
                                         width: parent.width - 28px;
                                         text: Store.search-error;
                                         color: Theme.bad;
-                                        font-size: 13px;
+                                        font-size: Theme.text-body;
                                         wrap: word-wrap;
                                         vertical-alignment: center;
                                     }
@@ -516,7 +516,7 @@ export component DesktopShell inherits Rectangle {
                                     Text {
                                         text: @tr("Type a name and press Enter, or paste a link to a project. Only apps that work on this device are listed.");
                                         color: Theme.text-dim;
-                                        font-size: 14px;
+                                        font-size: Theme.text-label;
                                         wrap: word-wrap;
                                     }
                                 }
@@ -524,7 +524,7 @@ export component DesktopShell inherits Rectangle {
                                 // before a search, and after one that found nothing.
                                 if Store.tv-categories.length > 0 && !Store.searching && Store.results.length == 0 : VerticalLayout {
                                     spacing: 8px;
-                                    Text { text: @tr("Browse by kind"); color: Theme.text-dim; font-size: 12px; font-weight: 700; }
+                                    Text { text: @tr("Browse by kind"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
                                     Flickable {
                                         height: 32px;
                                         HorizontalLayout {
@@ -545,7 +545,7 @@ export component DesktopShell inherits Rectangle {
                                         alignment: start;
                                         VerticalLayout {
                                             alignment: center;
-                                            Text { text: @tr("Recent"); color: Theme.text-dim; font-size: 12px; font-weight: 700; }
+                                            Text { text: @tr("Recent"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
                                         }
                                         for q in Store.recent : ChoiceChip {
                                             text: q;
