@@ -184,6 +184,14 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "Добавить в избранное"
 
+msgctxt "AppRow"
+msgid "Add {}"
+msgstr "Добавить {}"
+
+msgctxt "AppTile"
+msgid "Add {}"
+msgstr "Добавить {}"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "Дополнения"
@@ -959,6 +967,14 @@ msgstr "Кнопка «Скачать» передаёт торрент прог
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "Размер загрузки"
+
+msgctxt "AppRow"
+msgid "Download {}"
+msgstr "Скачать {}"
+
+msgctxt "AppTile"
+msgid "Download {}"
+msgstr "Скачать {}"
 
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
@@ -2062,13 +2078,13 @@ msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "QR-код для сканирования в приложении Steam"
 
-msgctxt "DetailsBody"
-msgid "Queued"
-msgstr "В очереди"
-
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "В очереди"
+
+msgctxt "DetailsBody"
+msgid "Queued · take it out"
+msgstr "В очереди · убрать"
 
 msgctxt "BilbyTray"
 msgid "Quit Bilby"

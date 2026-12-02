@@ -2036,5 +2036,7 @@
  "Confirm signing out of GitHub": "GitHub 로그아웃 확인",
  "Confirm signing out of Steam": "Steam 로그아웃 확인",
  "Really forget it?": "정말 잊을까요?",
- "Really sign out?": "정말 로그아웃할까요?"
+ "Really sign out?": "정말 로그아웃할까요?",
+ "Add {}": "{} 추가",
+ "Queued · take it out": "대기 중 · 빼기"
 }

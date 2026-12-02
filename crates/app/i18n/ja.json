@@ -2036,5 +2036,7 @@
  "Confirm signing out of GitHub": "GitHub からのサインアウトを確認",
  "Confirm signing out of Steam": "Steam からのサインアウトを確認",
  "Really forget it?": "本当に忘れますか？",
- "Really sign out?": "本当にサインアウトしますか？"
+ "Really sign out?": "本当にサインアウトしますか？",
+ "Add {}": "{} を追加",
+ "Queued · take it out": "待機中 · 取り消す"
 }

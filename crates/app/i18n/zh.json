@@ -2036,5 +2036,7 @@
  "Confirm signing out of GitHub": "确认退出 GitHub",
  "Confirm signing out of Steam": "确认退出 Steam",
  "Really forget it?": "确定忘记吗？",
- "Really sign out?": "确定退出吗？"
+ "Really sign out?": "确定退出吗？",
+ "Add {}": "添加 {}",
+ "Queued · take it out": "排队中 · 移出"
 }

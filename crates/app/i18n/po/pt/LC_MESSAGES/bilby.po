@@ -184,6 +184,14 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "Adicionar aos favoritos"
 
+msgctxt "AppRow"
+msgid "Add {}"
+msgstr "Adicionar {}"
+
+msgctxt "AppTile"
+msgid "Add {}"
+msgstr "Adicionar {}"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "Complementos"
@@ -959,6 +967,14 @@ msgstr "Baixar entrega o torrent ao programa com que este dispositivo abre links
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "Tamanho do download"
+
+msgctxt "AppRow"
+msgid "Download {}"
+msgstr "Baixar {}"
+
+msgctxt "AppTile"
+msgid "Download {}"
+msgstr "Baixar {}"
 
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
@@ -2060,13 +2076,13 @@ msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "Código QR para escanear com o app Steam"
 
-msgctxt "DetailsBody"
-msgid "Queued"
-msgstr "Na fila"
-
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "Na fila"
+
+msgctxt "DetailsBody"
+msgid "Queued · take it out"
+msgstr "Na fila · retirar"
 
 msgctxt "BilbyTray"
 msgid "Quit Bilby"

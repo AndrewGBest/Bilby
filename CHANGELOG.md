@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- A tile's button says what its page's will: "Download" for a file that is only
+  fetched, as the page always said, not "Install".
+- A double press on Install no longer cancels the install it started: Cancel takes
+  presses only after its first second. "Queued" says what a press does ("take it out").
+
 - An app has one name wherever it shows: the one in the store's own list ("Kestrel"),
   on its page, in a search and in the install log, not its repository's ("kestrel").
 - An app's page says each thing once: About no longer opens with the line already

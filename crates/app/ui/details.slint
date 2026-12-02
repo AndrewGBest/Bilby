@@ -1355,7 +1355,8 @@ export component DetailsBody inherits Rectangle {
     // An update is waiting with the tool that installed it, not with the store.
     property <bool> outside: Store.outside-update && !(mine && busy) && !Store.queued;
     property <bool> open-instead: Store.can-open && !is-update && !outside && !(mine && busy);
-    property <string> action: mine && busy ? @tr("Cancel") : Store.queued ? @tr("Queued") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.installed-version != "" && (best.verb == @tr("Install") || best.verb == @tr("Build and install")) ? @tr("Reinstall") : best.verb;
+    // Waiting its turn: a press takes it out of the queue, and the button says so.
+    property <string> action: mine && busy ? @tr("Cancel") : Store.queued ? @tr("Queued · take it out") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.installed-version != "" && (best.verb == @tr("Install") || best.verb == @tr("Build and install")) ? @tr("Reinstall") : best.verb;
     function act() {
         if (mine && busy) {
             Store.cancel-install();
