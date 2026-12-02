@@ -6,6 +6,20 @@ any release may change how something works.
 
 ## Unreleased
 
+- Smaller safety fixes:
+  - after three wrong PINs in a row, the next is taken only after a wait that grows;
+  - adult content opened with the PIN is locked again when the window is closed to
+    the tray;
+  - a second start of Bilby can reach the running one only with a secret word kept
+    in a file only you can read;
+  - a program that closes at once is read through a pipe, not a log file in `/tmp`;
+  - package names starting with `-` are refused;
+  - the sign-in window is only ever the one installed beside Bilby;
+  - a GOG sign-in that fails no longer shows its one-time code in the message;
+  - on Windows, notifications get their text safely (they most likely never showed);
+  - Android no longer asks for permission to install packages, which it does not
+    use yet.
+
 - A saved qBittorrent password or Prowlarr/Jackett key is no longer sent to a new
   address you type. The folders where store sign-ins keep their cookies are private
   to you.

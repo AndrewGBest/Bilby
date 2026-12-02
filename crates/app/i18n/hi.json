@@ -2012,5 +2012,7 @@
  "{} answered with error {}.": "{} ने त्रुटि {} के साथ जवाब दिया।",
  "{} has a problem of its own (error {}). Try again later.": "{} में खुद कोई समस्या है (त्रुटि {})। बाद में फिर कोशिश करें।",
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} व्यस्त है और उसने Bilby से रुकने को कहा। कुछ मिनट बाद फिर कोशिश करें।",
- "{} turned the request away (error {}).": "{} ने अनुरोध ठुकरा दिया (त्रुटि {})।"
+ "{} turned the request away (error {}).": "{} ने अनुरोध ठुकरा दिया (त्रुटि {})।",
+ "GOG did not know that sign-in. Try signing in again.": "GOG ने वह साइन-इन नहीं पहचाना। फिर से साइन इन करें।",
+ "Too many wrong tries. Try again in {} seconds.": "बहुत सारी गलत कोशिशें। {} सेकंड बाद फिर कोशिश करें।"
 }

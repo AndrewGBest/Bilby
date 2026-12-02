@@ -291,6 +291,8 @@ pub struct App {
     known_adult: Mutex<HashSet<String>>,
     /// A new PIN entered once, waiting to be entered again.
     new_pin: Mutex<Option<String>>,
+    /// Wrong PINs entered in a row, and until when no PIN is taken after them.
+    pin_misses: Mutex<(u32, Option<std::time::Instant>)>,
     /// The PIN was entered in this sitting, so adult content opens without asking again.
     adult_unlocked: std::sync::atomic::AtomicBool,
     /// The PIN was just entered for one install or removal: which (`install:` or

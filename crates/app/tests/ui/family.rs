@@ -258,3 +258,28 @@ fn a_question_is_answered_from_the_keyboard_and_starts_on_no() {
     s.press("y");
     assert!(s.store().get_gate() == 0 && s.saved().settings.adult_uncovered);
 }
+
+/// After three wrong PINs in a row, the next is not even looked at for a while:
+/// four digits cannot be tried one after another.
+#[test]
+fn wrong_pins_in_a_row_make_the_next_wait() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let enter = |pin: &str| s.store().invoke_gate_pin(pin.into());
+    s.store().invoke_set_pin();
+    enter("2580");
+    enter("2580");
+    s.store().invoke_set_family_mode(true);
+    s.store().invoke_set_family_mode(false);
+    assert_eq!(s.store().get_gate(), 2);
+    for wrong in ["0000", "1111", "2222"] {
+        enter(wrong);
+        assert!(s.store().get_gate_error().contains("not the PIN"), "{}", s.store().get_gate_error());
+    }
+    enter("2580");
+    assert!(
+        s.store().get_gate_error().starts_with("Too many wrong tries. Try again in "),
+        "{}",
+        s.store().get_gate_error()
+    );
+    assert!(s.saved().settings.family_mode, "the right PIN is not taken while waiting");
+}

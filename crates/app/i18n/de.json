@@ -2012,5 +2012,7 @@
  "{} answered with error {}.": "{} hat mit Fehler {} geantwortet.",
  "{} has a problem of its own (error {}). Try again later.": "{} hat gerade selbst ein Problem (Fehler {}). Versuch es später noch einmal.",
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} ist ausgelastet und hat Bilby gebeten zu warten. Versuch es in ein paar Minuten noch einmal.",
- "{} turned the request away (error {}).": "{} hat die Anfrage abgelehnt (Fehler {})."
+ "{} turned the request away (error {}).": "{} hat die Anfrage abgelehnt (Fehler {}).",
+ "GOG did not know that sign-in. Try signing in again.": "GOG kannte diese Anmeldung nicht. Melde dich noch einmal an.",
+ "Too many wrong tries. Try again in {} seconds.": "Zu viele falsche Versuche. Versuch es in {} Sekunden noch einmal."
 }

@@ -309,8 +309,33 @@ impl App {
         let store = ui.global::<Store>();
         match store.get_gate() {
             2 => {
+                // After three wrong in a row, a wait before the next is taken, longer
+                // each time: four digits can otherwise be tried one after another.
+                let waiting = self.pin_misses.lock().unwrap().1.and_then(|until| {
+                    until.checked_duration_since(std::time::Instant::now()).filter(|left| !left.is_zero())
+                });
+                if let Some(left) = waiting {
+                    let seconds = left.as_secs() + 1;
+                    store.set_gate_error(l(format!("Too many wrong tries. Try again in {seconds} seconds.")));
+                    return;
+                }
                 let settings = self.state().settings;
-                if parental::valid_pin(entry) && parental::hash_pin(&settings.pin_salt, entry) == settings.pin_hash {
+                let right =
+                    parental::valid_pin(entry) && parental::hash_pin(&settings.pin_salt, entry) == settings.pin_hash;
+                {
+                    let mut misses = self.pin_misses.lock().unwrap();
+                    *misses = match right {
+                        true => (0, None),
+                        false => {
+                            let count = misses.0 + 1;
+                            // 30 seconds after the third, doubling, at most an hour.
+                            let wait = (count >= 3)
+                                .then(|| std::time::Duration::from_secs((30u64 << (count - 3).min(7)).min(3600)));
+                            (count, wait.map(|wait| std::time::Instant::now() + wait))
+                        }
+                    };
+                }
+                if right {
                     // Given to open adult content, it holds for the rest of this
                     // sitting; given for anything else, it covers that one thing.
                     if matches!(*self.pending.lock().unwrap(), Some(Guarded::OpenAdult(_))) {

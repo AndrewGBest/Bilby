@@ -86,20 +86,21 @@ pub fn notify(title: &str, body: &str) -> bool {
         return quiet(Command::new("osascript").args(["-e", script, title, body]));
     }
     if cfg!(windows) {
-        // A balloon from the notification area; the texts arrive as arguments.
+        // A balloon from the notification area. The texts arrive in the environment:
+        // after `-Command`, PowerShell joins every further argument into the script
+        // itself, where a title would be run as code. [Written from PowerShell's
+        // documentation; not run on Windows.]
         let script = "Add-Type -AssemblyName System.Windows.Forms; \
                       $n = New-Object System.Windows.Forms.NotifyIcon; \
                       $n.Icon = [System.Drawing.SystemIcons]::Information; $n.Visible = $true; \
-                      $n.ShowBalloonTip(10000, $args[0], $args[1], 'Info'); Start-Sleep -Seconds 11; $n.Dispose()";
-        return quiet(Command::new("powershell").args([
-            "-NoProfile",
-            "-WindowStyle",
-            "Hidden",
-            "-Command",
-            script,
-            title,
-            body,
-        ]));
+                      $n.ShowBalloonTip(10000, $env:BILBY_NOTE_TITLE, $env:BILBY_NOTE_BODY, 'Info'); \
+                      Start-Sleep -Seconds 11; $n.Dispose()";
+        return quiet(
+            Command::new("powershell")
+                .args(["-NoProfile", "-WindowStyle", "Hidden", "-Command", script])
+                .env("BILBY_NOTE_TITLE", title) // (not shown)
+                .env("BILBY_NOTE_BODY", body), // (not shown)
+        );
     }
     quiet(Command::new("notify-send").args(["--app-name=Bilby", "--icon=bilby", "--", title, body]))
         || quiet(Command::new("gdbus").args([
@@ -372,14 +373,33 @@ pub fn launch(path: &Path) -> Result<()> {
 /// error did not start, and saying "Opening…" would be untrue: what it printed is
 /// turned into the reason, in words a person can act on where the cause is known.
 pub fn launch_watched(path: &Path, args: &[String], watch: std::time::Duration) -> Result<()> {
+    use std::io::Read;
     use std::process::{Command, Stdio};
-    let log = std::env::temp_dir().join(format!("bilby-launch-{}.log", std::process::id()));
     let mut child = not_while_busy(|| {
-        let errors = std::fs::File::create(&log).map(Stdio::from).unwrap_or_else(|_| Stdio::null());
         let mut command = Command::new(path);
         not_ours(&mut command);
-        command.args(args).stdin(Stdio::null()).stdout(Stdio::null()).stderr(errors).spawn()
+        command.args(args).stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::piped()).spawn()
     })?;
+    // What it prints as errors is read through a pipe, not a file in a shared place:
+    // the start of it kept for the reason, the rest let go, for as long as it runs,
+    // so that it never waits on a full pipe nor fills a disk.
+    let said = std::sync::Arc::new(std::sync::Mutex::new(Vec::<u8>::new()));
+    let (read_all, all_read) = std::sync::mpsc::channel::<()>();
+    if let Some(mut errors) = child.stderr.take() {
+        let kept = said.clone();
+        std::thread::spawn(move || {
+            let mut chunk = [0u8; 8192];
+            while let Ok(n) = errors.read(&mut chunk) {
+                if n == 0 {
+                    break;
+                }
+                let mut kept = kept.lock().unwrap_or_else(|e| e.into_inner());
+                let room = (64 * 1024usize).saturating_sub(kept.len()).min(n);
+                kept.extend_from_slice(&chunk[..room]);
+            }
+            let _ = read_all.send(());
+        });
+    }
     let started = std::time::Instant::now();
     let failed = loop {
         match child.try_wait() {
@@ -389,8 +409,12 @@ pub fn launch_watched(path: &Path, args: &[String], watch: std::time::Duration) 
             Err(_) => break false,
         }
     };
-    let said = std::fs::read_to_string(&log).unwrap_or_default();
-    let _ = std::fs::remove_file(&log);
+    // Closed: what it printed last is read before it is looked at (not longer than
+    // a moment: something it started may hold the pipe open).
+    if failed {
+        let _ = all_read.recv_timeout(std::time::Duration::from_millis(500));
+    }
+    let said = String::from_utf8_lossy(&said.lock().unwrap_or_else(|e| e.into_inner())).to_string();
     if failed {
         return Err(Error::Unsupported(why_it_closed(&said)));
     }

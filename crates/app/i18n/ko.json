@@ -1998,5 +1998,7 @@
  "{} answered with error {}.": "{}이(가) 오류 {}(으)로 응답했습니다.",
  "{} has a problem of its own (error {}). Try again later.": "{} 쪽에 문제가 있습니다(오류 {}). 나중에 다시 시도하세요.",
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{}이(가) 바빠서 Bilby에게 기다려 달라고 했습니다. 몇 분 뒤에 다시 시도하세요.",
- "{} turned the request away (error {}).": "{}이(가) 요청을 거절했습니다(오류 {})."
+ "{} turned the request away (error {}).": "{}이(가) 요청을 거절했습니다(오류 {}).",
+ "GOG did not know that sign-in. Try signing in again.": "GOG가 그 로그인을 알아보지 못했습니다. 다시 로그인하세요.",
+ "Too many wrong tries. Try again in {} seconds.": "틀린 시도가 너무 많습니다. {}초 뒤에 다시 시도하세요."
 }

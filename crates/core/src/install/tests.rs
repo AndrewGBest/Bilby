@@ -838,3 +838,20 @@ fn a_download_never_takes_the_place_of_a_file_already_there() {
     assert!(part.to_string_lossy().ends_with(".part") && part.to_string_lossy().contains("x.tar.gz."));
     let _ = std::fs::remove_dir_all(&folder);
 }
+
+/// A program that closes at once with an error is said to have, with what it
+/// printed; nothing of it is left in a shared folder.
+#[cfg(unix)]
+#[test]
+fn a_program_that_closes_at_once_says_why_and_leaves_no_file() {
+    use std::os::unix::fs::PermissionsExt;
+    let folder = std::env::temp_dir().join(format!("bilby-launch-closes-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let program = folder.join("closes");
+    std::fs::write(&program, "#!/bin/sh\necho first >&2\necho 'it needs libfoo.so.3' >&2\nexit 1\n").unwrap();
+    std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let said = super::launch::launch_watched(&program, &[], std::time::Duration::from_secs(5)).unwrap_err().to_string();
+    assert!(said.contains("libfoo.so.3"), "{said}");
+    assert!(!std::env::temp_dir().join(format!("bilby-launch-{}.log", std::process::id())).exists());
+    let _ = std::fs::remove_dir_all(&folder);
+}

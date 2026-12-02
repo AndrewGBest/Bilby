@@ -1998,5 +1998,7 @@
  "{} answered with error {}.": "{} がエラー {} を返しました。",
  "{} has a problem of its own (error {}). Try again later.": "{} 側で問題が起きています（エラー {}）。しばらくしてからもう一度お試しください。",
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} が混み合っていて、Bilby に待つよう求めました。数分後にもう一度お試しください。",
- "{} turned the request away (error {}).": "{} がリクエストを拒否しました（エラー {}）。"
+ "{} turned the request away (error {}).": "{} がリクエストを拒否しました（エラー {}）。",
+ "GOG did not know that sign-in. Try signing in again.": "GOG はそのサインインを認識しませんでした。もう一度サインインしてください。",
+ "Too many wrong tries. Try again in {} seconds.": "間違いが多すぎます。{} 秒後にもう一度お試しください。"
 }

@@ -2026,5 +2026,7 @@
  "{} answered with error {}.": "{} ответил ошибкой {}.",
  "{} has a problem of its own (error {}). Try again later.": "У {} собственная проблема (ошибка {}). Попробуйте позже.",
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} занят и попросил Bilby подождать. Попробуйте через несколько минут.",
- "{} turned the request away (error {}).": "{} отклонил запрос (ошибка {})."
+ "{} turned the request away (error {}).": "{} отклонил запрос (ошибка {}).",
+ "GOG did not know that sign-in. Try signing in again.": "GOG не узнал этот вход. Войдите снова.",
+ "Too many wrong tries. Try again in {} seconds.": "Слишком много неверных попыток. Попробуйте снова через {} с."
 }

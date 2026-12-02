@@ -22,10 +22,10 @@ pub(crate) fn signin_command() -> Option<std::process::Command> {
         command.arg("--signin");
         return Some(command);
     }
+    // Only the one beside this program, as every package puts it: one found anywhere
+    // else on the PATH could be anyone's, and it is shown the person's sign-in.
     let beside = me.parent().map(|dir| dir.join("bilby-signin")).filter(|p| p.is_file());
-    let on_path =
-        || std::env::split_paths(&std::env::var_os("PATH")?).map(|dir| dir.join("bilby-signin")).find(|p| p.is_file());
-    beside.or_else(on_path).map(std::process::Command::new)
+    beside.map(std::process::Command::new)
 }
 
 /// Close the sign-in window, if one is open.

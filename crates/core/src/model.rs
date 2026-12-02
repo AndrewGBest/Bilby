@@ -310,13 +310,15 @@ pub fn valid_key(source: SourceKind, key: &str) -> bool {
             (2..=6).contains(&parts.len()) && parts.iter().all(|part| ok(part, &[]))
         }
         // Arch and Debian package names may also contain `+` and `@`; so may cask names.
+        // None begins with `-`: the name is handed to a package manager, which would
+        // read it as an option.
         SourceKind::Aur
         | SourceKind::Pacman
         | SourceKind::Apt
         | SourceKind::Dnf
         | SourceKind::Zypper
-        | SourceKind::Homebrew => ok(key, &['+', '@']),
-        SourceKind::Snap => key.len() <= 40 && ok(key, &[]),
+        | SourceKind::Homebrew => ok(key, &['+', '@']) && !key.starts_with('-'),
+        SourceKind::Snap => key.len() <= 40 && ok(key, &[]) && !key.starts_with('-'),
         // A number the store gave the app.
         SourceKind::Steam | SourceKind::MacAppStore | SourceKind::Gog => {
             (1..=12).contains(&key.len()) && key.chars().all(|c| c.is_ascii_digit())
@@ -687,6 +689,11 @@ mod tests {
         assert_eq!(AppId::parse("aur:paru").unwrap().key, "paru");
         assert!(AppId::parse("nope").is_none());
         assert!(AppId::parse("npm:left-pad").is_none());
+        // A package name is handed to a package manager: never one it would read as an option.
+        for kind in [SourceKind::Aur, SourceKind::Pacman, SourceKind::Apt, SourceKind::Dnf, SourceKind::Snap] {
+            assert!(!valid_key(kind, "-Syu") && !valid_key(kind, "--overwrite"), "{kind:?}");
+            assert!(valid_key(kind, "g++-13") || kind == SourceKind::Snap);
+        }
     }
 
     #[test]

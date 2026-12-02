@@ -257,6 +257,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         pending: Mutex::new(None),
         known_adult: Mutex::new(HashSet::new()),
         new_pin: Mutex::new(None),
+        pin_misses: Mutex::new((0, None)),
         adult_unlocked: std::sync::atomic::AtomicBool::new(false),
         install_cleared: Mutex::new(None),
     });

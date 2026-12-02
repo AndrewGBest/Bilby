@@ -164,6 +164,9 @@ impl App {
     /// The window has been closed and the store stays in the system tray.
     pub fn window_closed_to_tray(&self) {
         self.in_tray.store(true, Ordering::SeqCst);
+        // The PIN opened adult content for this sitting, and the sitting ends with
+        // the window: whoever opens it next is asked again.
+        self.adult_unlocked.store(false, Ordering::SeqCst);
     }
 
     /// Look for everything there is to update, as "update apps automatically" does when

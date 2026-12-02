@@ -68,7 +68,16 @@ pub fn library(http: &dyn Http, code: &str) -> Result<Account> {
         url_encode(code),
         url_encode(REDIRECT)
     );
-    let token: Token = serde_json::from_str(&http.get_private(&asked)?).map_err(|_| unreadable())?;
+    // What goes wrong is said without the address, which holds the one-time code: an
+    // error message is shown, and may be copied into a report.
+    let answer = http.get_private(&asked).map_err(|e| match e {
+        Error::Status { code, .. } => Error::Status { code, url: TOKEN_URL.to_string() },
+        Error::NotFound(_) => Error::NotFound("GOG did not know that sign-in. Try signing in again.".into()),
+        Error::PlainHttp { host, .. } => Error::PlainHttp { url: TOKEN_URL.to_string(), host },
+        other @ (Error::Network(_) | Error::RateLimited { .. } | Error::Cancelled) => other,
+        _ => unreadable(),
+    })?;
+    let token: Token = serde_json::from_str(&answer).map_err(|_| unreadable())?;
     let user = match &token.user_id {
         serde_json::Value::String(text) => text.clone(),
         serde_json::Value::Number(n) => n.to_string(),
