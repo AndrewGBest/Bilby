@@ -1684,6 +1684,10 @@ msgctxt "TvShell"
 msgid "Not now"
 msgstr "ليس الآن"
 
+msgctxt "VotePanel"
+msgid "Not now"
+msgstr "ليس الآن"
+
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
 msgstr "لا شيء مميّز لهذا الجهاز بعد"
