@@ -379,7 +379,6 @@
  "Google's web browser.": "Der Webbrowser von Google.",
  "Got it": "Verstanden",
  "HBO and Warner Bros. films and series by subscription.": "Filme und Serien von HBO und Warner Bros. im Abo.",
- "HTTP {} from {}": "HTTP {} from {}",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "Übergib die Datei an deine Sideloading-App (AltStore, SideStore, ...)",
  "Handy tools": "Praktische Helfer",
  "Hardware": "Hardware",
@@ -2009,5 +2008,9 @@
  "This download is not encrypted": "Dieser Download ist nicht verschlüsselt",
  "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} sendet dies über unverschlüsseltes http, das Bilby für nichts im Internet verwendet, ohne dich vorher zu fragen.",
  "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} sendet dies über unverschlüsseltes http. Jeder zwischen dir und {}, etwa andere im selben WLAN oder dein Internetanbieter, kann sehen, was du lädst, und es gegen etwas Schädliches austauschen.",
- "{}, from {}, over plain http": "{}, von {}, über unverschlüsseltes http"
+ "{}, from {}, over plain http": "{}, von {}, über unverschlüsseltes http",
+ "{} answered with error {}.": "{} hat mit Fehler {} geantwortet.",
+ "{} has a problem of its own (error {}). Try again later.": "{} hat gerade selbst ein Problem (Fehler {}). Versuch es später noch einmal.",
+ "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} ist ausgelastet und hat Bilby gebeten zu warten. Versuch es in ein paar Minuten noch einmal.",
+ "{} turned the request away (error {}).": "{} hat die Anfrage abgelehnt (Fehler {})."
 }

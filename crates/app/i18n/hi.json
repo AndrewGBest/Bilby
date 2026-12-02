@@ -379,7 +379,6 @@
  "Google's web browser.": "Google का वेब ब्राउज़र।",
  "Got it": "ठीक है",
  "HBO and Warner Bros. films and series by subscription.": "सदस्यता पर HBO और Warner Bros. की फ़िल्में और सीरीज़।",
- "HTTP {} from {}": "HTTP {} from {}",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "इसे अपने साइडलोडिंग ऐप (AltStore, SideStore, ...) को दें",
  "Handy tools": "काम के टूल",
  "Hardware": "हार्डवेयर",
@@ -2009,5 +2008,9 @@
  "This download is not encrypted": "यह डाउनलोड एन्क्रिप्टेड नहीं है",
  "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} इसे बिना एन्क्रिप्शन वाले http से भेजता है, जिसे Bilby इंटरनेट पर किसी भी चीज़ के लिए पहले आपसे पूछे बिना उपयोग नहीं करता।",
  "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} इसे बिना एन्क्रिप्शन वाले http से भेजता है। आपके और {} के बीच कोई भी, जैसे उसी वाई-फ़ाई पर दूसरे लोग या आपका इंटरनेट प्रदाता, देख सकता है कि आप क्या डाउनलोड कर रहे हैं और उसे किसी हानिकारक चीज़ से बदल सकता है।",
- "{}, from {}, over plain http": "{}, {} से, बिना एन्क्रिप्शन वाले http पर"
+ "{}, from {}, over plain http": "{}, {} से, बिना एन्क्रिप्शन वाले http पर",
+ "{} answered with error {}.": "{} ने त्रुटि {} के साथ जवाब दिया।",
+ "{} has a problem of its own (error {}). Try again later.": "{} में खुद कोई समस्या है (त्रुटि {})। बाद में फिर कोशिश करें।",
+ "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} व्यस्त है और उसने Bilby से रुकने को कहा। कुछ मिनट बाद फिर कोशिश करें।",
+ "{} turned the request away (error {}).": "{} ने अनुरोध ठुकरा दिया (त्रुटि {})।"
 }

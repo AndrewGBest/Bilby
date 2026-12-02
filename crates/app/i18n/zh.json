@@ -379,7 +379,6 @@
  "Google's web browser.": "Google 的网页浏览器。",
  "Got it": "知道了",
  "HBO and Warner Bros. films and series by subscription.": "订阅观看 HBO 和 Warner Bros. 的电影和剧集。",
- "HTTP {} from {}": "HTTP {} from {}",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "交给你的侧载应用（AltStore、SideStore 等）",
  "Handy tools": "实用工具",
  "Hardware": "硬件",
@@ -1995,5 +1994,9 @@
  "This download is not encrypted": "此下载未加密",
  "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} 通过未加密的 http 发送此内容，Bilby 不会未经询问就对互联网上的任何内容使用 http。",
  "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} 通过未加密的 http 发送此内容。你与 {} 之间的任何人，例如同一 Wi-Fi 上的其他人或你的网络服务商，都能看到你下载的内容，并把它换成有害的东西。",
- "{}, from {}, over plain http": "{}，来自 {}，通过未加密的 http"
+ "{}, from {}, over plain http": "{}，来自 {}，通过未加密的 http",
+ "{} answered with error {}.": "{} 返回了错误 {}。",
+ "{} has a problem of its own (error {}). Try again later.": "{} 自身出了问题（错误 {}）。请稍后再试。",
+ "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} 正忙，要求 Bilby 稍候。请过几分钟再试。",
+ "{} turned the request away (error {}).": "{} 拒绝了请求（错误 {}）。"
 }

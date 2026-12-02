@@ -379,7 +379,6 @@
  "Google's web browser.": "Google의 웹 브라우저.",
  "Got it": "확인",
  "HBO and Warner Bros. films and series by subscription.": "HBO와 Warner Bros.의 영화와 시리즈 구독 서비스.",
- "HTTP {} from {}": "HTTP {} from {}",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "사이드로딩 앱(AltStore, SideStore 등)에 전달합니다",
  "Handy tools": "유용한 도구",
  "Hardware": "하드웨어",
@@ -1995,5 +1994,9 @@
  "This download is not encrypted": "이 다운로드는 암호화되지 않았습니다",
  "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{}은(는) 이것을 암호화되지 않은 http로 보냅니다. Bilby는 먼저 묻지 않고는 인터넷의 어떤 것에도 http를 쓰지 않습니다.",
  "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{}은(는) 이것을 암호화되지 않은 http로 보냅니다. 나와 {} 사이의 누구든(같은 Wi-Fi의 다른 사람이나 인터넷 제공업체 등) 내려받는 것을 볼 수 있고, 해로운 것으로 바꿔치기할 수 있습니다.",
- "{}, from {}, over plain http": "{}, 출처: {}, 암호화되지 않은 http"
+ "{}, from {}, over plain http": "{}, 출처: {}, 암호화되지 않은 http",
+ "{} answered with error {}.": "{}이(가) 오류 {}(으)로 응답했습니다.",
+ "{} has a problem of its own (error {}). Try again later.": "{} 쪽에 문제가 있습니다(오류 {}). 나중에 다시 시도하세요.",
+ "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{}이(가) 바빠서 Bilby에게 기다려 달라고 했습니다. 몇 분 뒤에 다시 시도하세요.",
+ "{} turned the request away (error {}).": "{}이(가) 요청을 거절했습니다(오류 {})."
 }

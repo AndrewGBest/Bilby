@@ -379,7 +379,6 @@
  "Google's web browser.": "متصفح الويب من Google.",
  "Got it": "فهمت",
  "HBO and Warner Bros. films and series by subscription.": "أفلام ومسلسلات HBO و Warner Bros. باشتراك.",
- "HTTP {} from {}": "HTTP {} from {}",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "سلّمه إلى تطبيق التحميل الجانبي لديك (AltStore، SideStore، ...)",
  "Handy tools": "أدوات مفيدة",
  "Hardware": "العتاد",
@@ -2065,5 +2064,9 @@
  "This download is not encrypted": "هذا التنزيل غير مشفّر",
  "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "يرسل {} هذا عبر http غير مشفّر، ولا يستخدمه Bilby لأي شيء على الإنترنت دون أن يسألك أولًا.",
  "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "يرسل {} هذا عبر http غير مشفّر. يستطيع أي أحد بينك وبين {}، مثل الآخرين على شبكة Wi-Fi نفسها أو مزوّد الإنترنت، أن يرى ما تنزّله وأن يستبدله بشيء ضار.",
- "{}, from {}, over plain http": "{}، من {}، عبر http غير مشفّر"
+ "{}, from {}, over plain http": "{}، من {}، عبر http غير مشفّر",
+ "{} answered with error {}.": "ردّ {} بالخطأ {}.",
+ "{} has a problem of its own (error {}). Try again later.": "لدى {} مشكلة من جهته (الخطأ {}). حاول مرة أخرى لاحقًا.",
+ "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} مشغول وطلب من Bilby الانتظار. حاول مرة أخرى بعد بضع دقائق.",
+ "{} turned the request away (error {}).": "رفض {} الطلب (الخطأ {})."
 }

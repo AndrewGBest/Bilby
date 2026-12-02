@@ -66,6 +66,45 @@ impl Recipes {
     }
 }
 
+/// The connection a recipe is followed over, noting the first time the website
+/// could not be reached or was in trouble of its own (as opposed to answering
+/// with something the recipe could not read).
+struct Watching<'a> {
+    inner: &'a dyn Http,
+    trouble: std::sync::Mutex<Option<String>>,
+}
+
+impl Watching<'_> {
+    fn note<T>(&self, answer: Result<T>) -> Result<T> {
+        if let Err(e @ (Error::Network(_) | Error::RateLimited { .. } | Error::Status { code: 429 | 500..=599, .. })) =
+            &answer
+        {
+            self.trouble.lock().unwrap().get_or_insert_with(|| e.to_string());
+        }
+        answer
+    }
+}
+
+impl Http for Watching<'_> {
+    fn get(&self, url: &str) -> Result<String> {
+        self.note(self.inner.get(url))
+    }
+    fn get_landed(&self, url: &str) -> Result<(String, String)> {
+        self.note(self.inner.get_landed(url))
+    }
+    fn lands_at(&self, url: &str) -> Result<String> {
+        self.note(self.inner.lands_at(url))
+    }
+    fn download(
+        &self,
+        url: &str,
+        dest: &std::path::Path,
+        progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+    ) -> Result<String> {
+        self.note(self.inner.download(url, dest, progress))
+    }
+}
+
 /// A recipe as a card and a page show it.
 pub fn summary_of(recipe: &Recipe) -> AppSummary {
     let mut summary = AppSummary::new(AppId::new(SourceKind::Recipe, recipe.id.clone()), recipe.name.trim());
@@ -120,11 +159,16 @@ impl Source for Recipes {
         let recipe = self.find(key)?;
         // Why it failed is for whoever mends the recipe (`bilby-cli recipe check`
         // prints it); the person is told what it means for them.
-        let found = recipe.run(self.http.as_ref()).map_err(|_| {
-            Error::Parse(format!(
+        // Not reaching the website is not the recipe's fault: only what the site
+        // answered and the recipe could not read is. What went wrong on the way is
+        // noted as the recipe is followed, and said instead where there was such.
+        let watching = Watching { inner: self.http.as_ref(), trouble: std::sync::Mutex::new(None) };
+        let found = recipe.run(&watching).map_err(|_| match watching.trouble.lock().unwrap().take() {
+            Some(trouble) => Error::Network(trouble),
+            None => Error::Parse(format!(
                 "{} could not be found on its maker's website, which may have changed. Its recipe needs mending.",
                 recipe.name
-            ))
+            )),
         })?;
         Ok(vec![Release {
             version: found.version,
@@ -192,6 +236,37 @@ mod tests {
         let all = both.all();
         assert_eq!(all.len(), bundled.len());
         assert_eq!(all.iter().find(|one| one.id == mine.id).map(|one| one.name.as_str()), Some("My mended one"));
+    }
+
+    /// A website that cannot be reached is said to be so: the recipe is not blamed.
+    /// One that answers with something the recipe cannot read is the recipe's to mend.
+    #[test]
+    fn an_unreachable_website_is_not_called_a_recipe_that_needs_mending() {
+        struct Offline;
+        impl Http for Offline {
+            fn get(&self, url: &str) -> Result<String> {
+                Err(Error::Network(format!("couldn't find {url}. Check your internet connection.")))
+            }
+            fn download(
+                &self,
+                url: &str,
+                _: &std::path::Path,
+                _: &mut dyn FnMut(u64, Option<u64>) -> bool,
+            ) -> Result<String> {
+                Err(Error::Network(url.to_string()))
+            }
+        }
+        let list: &'static str = Box::leak(format!(r#"{{ "format": 1, "recipes": [ {TIDE} ] }}"#).into_boxed_str());
+        let mut web = tide_web();
+        web.pages.insert(SHARED, list);
+        let recipes = Recipes::new(Arc::new(web)).shared_at(Some(SHARED.into()));
+        let tide = recipes.all().into_iter().find(|one| one.id == "tide").unwrap();
+        let offline = Recipes::new(Arc::new(Offline)).shared_at(None).with_own(vec![tide.clone()]);
+        let said = offline.releases("tide").unwrap_err().to_string();
+        assert!(said.contains("internet connection") && !said.contains("mending"), "{said}");
+        // Reached, with a page that no longer says what the recipe looks for.
+        let changed = Recipes::new(Arc::new(crate::recipe::tests::Web::default())).shared_at(None).with_own(vec![tide]);
+        assert!(changed.releases("tide").unwrap_err().to_string().contains("needs mending"));
     }
 
     #[test]

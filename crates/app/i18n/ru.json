@@ -379,7 +379,6 @@
  "Google's web browser.": "Веб-браузер от Google.",
  "Got it": "Понятно",
  "HBO and Warner Bros. films and series by subscription.": "Фильмы и сериалы HBO и Warner Bros. по подписке.",
- "HTTP {} from {}": "HTTP {} from {}",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "Передайте его приложению для сторонней установки (AltStore, SideStore, ...)",
  "Handy tools": "Полезные инструменты",
  "Hardware": "Оборудование",
@@ -2023,5 +2022,9 @@
  "This download is not encrypted": "Эта загрузка не зашифрована",
  "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} отправляет это по незашифрованному http, а Bilby не использует его ни для чего в интернете, не спросив вас.",
  "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} отправляет это по незашифрованному http. Любой между вами и {}, например другие люди в той же сети Wi-Fi или ваш провайдер, может видеть, что вы скачиваете, и подменить это чем-то вредным.",
- "{}, from {}, over plain http": "{}, из {}, по незашифрованному http"
+ "{}, from {}, over plain http": "{}, из {}, по незашифрованному http",
+ "{} answered with error {}.": "{} ответил ошибкой {}.",
+ "{} has a problem of its own (error {}). Try again later.": "У {} собственная проблема (ошибка {}). Попробуйте позже.",
+ "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} занят и попросил Bilby подождать. Попробуйте через несколько минут.",
+ "{} turned the request away (error {}).": "{} отклонил запрос (ошибка {})."
 }

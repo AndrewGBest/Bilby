@@ -379,7 +379,6 @@
  "Google's web browser.": "Google のウェブブラウザー。",
  "Got it": "OK",
  "HBO and Warner Bros. films and series by subscription.": "HBO とワーナー・ブラザースの映画とドラマをサブスクリプションで。",
- "HTTP {} from {}": "HTTP {} from {}",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "サイドローディング用アプリ（AltStore、SideStore など）に渡します",
  "Handy tools": "便利なツール",
  "Hardware": "ハードウェア",
@@ -1995,5 +1994,9 @@
  "This download is not encrypted": "このダウンロードは暗号化されていません",
  "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.": "{} は暗号化されていない http で送ってきます。Bilby はインターネット上のものに、まず尋ねずに http を使うことはありません。",
  "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.": "{} は暗号化されていない http で送ってきます。あなたと {} の間にいる誰でも（同じ Wi-Fi の人やインターネット事業者など）、何をダウンロードしているか見ることができ、有害なものにすり替えることもできます。",
- "{}, from {}, over plain http": "{}（{} から、暗号化されていない http で）"
+ "{}, from {}, over plain http": "{}（{} から、暗号化されていない http で）",
+ "{} answered with error {}.": "{} がエラー {} を返しました。",
+ "{} has a problem of its own (error {}). Try again later.": "{} 側で問題が起きています（エラー {}）。しばらくしてからもう一度お試しください。",
+ "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} が混み合っていて、Bilby に待つよう求めました。数分後にもう一度お試しください。",
+ "{} turned the request away (error {}).": "{} がリクエストを拒否しました（エラー {}）。"
 }

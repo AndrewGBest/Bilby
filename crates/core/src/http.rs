@@ -666,8 +666,11 @@ impl<H: Http> CachedHttp<H> {
                 }
                 Ok(body)
             }
-            // Offline or rate limited: a stale answer beats no answer.
-            Err(e @ (Error::Network(_) | Error::RateLimited { .. })) => cached().ok_or(e),
+            // Offline, rate limited, or the server in trouble of its own: a stale
+            // answer beats no answer.
+            Err(e @ (Error::Network(_) | Error::RateLimited { .. } | Error::Status { code: 429 | 500..=599, .. })) => {
+                cached().ok_or(e)
+            }
             Err(e) => Err(e),
         }
     }

@@ -40,7 +40,17 @@ impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Error::Network(m) => write!(f, "{m}"),
-            Error::Status { code, url } => write!(f, "HTTP {code} from {url}"),
+            // Said for what it means to the person, and whose doing it is.
+            Error::Status { code, url } => {
+                let rest = url.split_once("://").map_or(url.as_str(), |(_, rest)| rest);
+                let host = rest.split(['/', '?', '#']).next().unwrap_or(rest);
+                match code {
+                    429 => write!(f, "{host} is busy and asked Bilby to wait. Try again in a few minutes."),
+                    500..=599 => write!(f, "{host} has a problem of its own (error {code}). Try again later."),
+                    401 | 403 => write!(f, "{host} turned the request away (error {code})."),
+                    _ => write!(f, "{host} answered with error {code}."),
+                }
+            }
             Error::RateLimited { source, hint } => {
                 write!(f, "{source}'s request limit for this device is used up for now. {hint}")
             }

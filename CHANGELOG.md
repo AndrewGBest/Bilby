@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Error messages blame the right thing. A website that cannot be reached is no longer
+  called a recipe that needs mending. A busy or failing server says so ("…is busy and
+  asked Bilby to wait", "…has a problem of its own") rather than "HTTP 503", and what
+  was fetched before is shown in the meantime.
+
 - Behind a proxy, the hosts your `NO_PROXY` names are reached without it, and devices
   on your own network (your qBittorrent, Prowlarr or Jackett) never go through it.
 
