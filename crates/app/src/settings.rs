@@ -256,6 +256,7 @@ impl App {
             on: settings.language == code,
             count: 0,
         }));
+        store.set_cjk_text(matches!(i18n::language(), "zh" | "ja" | "ko"));
         store.set_language_name(
             languages.iter().find(|choice| choice.on).map(|choice| choice.label.clone()).unwrap_or_default(),
         );

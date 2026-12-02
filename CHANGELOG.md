@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Chinese, Japanese and Korean show on a system without a font for them: Bilby carries
+  a cut-down Noto Sans CJK (1.2 MB) for its own text, and the language names in
+  Settings are always readable. [App names and descriptions in those scripts from
+  the stores still need a font on the system.]
+
 - On Linux, Bilby installs an update of itself only when GitHub's signed build record
   shows that Bilby's own release workflow built that very file (checked through
   Sigstore and its public log). An update uploaded by hand, or swapped on GitHub, is

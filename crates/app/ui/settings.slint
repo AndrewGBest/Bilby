@@ -876,6 +876,9 @@ export component SettingsBody inherits Rectangle {
                         visible: self.at < Store.languages.length;
                         width: self.visible ? self.preferred-width : 0;
                         text: self.visible ? Store.languages[self.at].label : "";
+                        // "中文 · Chinese": its own name in its own writing, which the
+                        // system may have no font for (see main.slint).
+                        font-family: "Noto Sans CJK SC";
                         selected: self.visible && Store.languages[self.at].on;
                         clicked => { Store.set-language(Store.languages[self.at].id); }
                     }

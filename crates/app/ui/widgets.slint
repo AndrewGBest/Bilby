@@ -55,6 +55,9 @@ export component Chip inherits Rectangle {
 export component ChoiceChip inherits Rectangle {
     in property <string> text;
     in property <bool> selected;
+    // A font to draw the words in, where the usual one may lack them (a language's
+    // own name, in its own writing). Empty for the usual one.
+    in property <string> font-family;
     callback clicked;
     height: 32px;
     border-radius: 16px;
@@ -87,6 +90,7 @@ export component ChoiceChip inherits Rectangle {
         padding-right: 14px;
         Text {
             text: root.text;
+            font-family: root.font-family;
             color: selected ? Theme.on-accent : Theme.text;
             font-size: 13px;
             font-weight: 600;

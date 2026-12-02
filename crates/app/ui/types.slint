@@ -811,6 +811,9 @@ export global Store {
     // The languages Bilby comes in, "System" first; `on` marks the one chosen.
     in property <[SourceChoice]> languages;
     in property <string> language-name;
+    // The text is in Chinese, Japanese or Korean: drawn with the CJK font Bilby
+    // carries, which a system may not have (see main.slint).
+    in property <bool> cjk-text;
     // By code ("fr"); empty for the system's own.
     callback set-language(string);
     // The one after the current one, for a remote.

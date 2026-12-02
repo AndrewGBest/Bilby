@@ -165,6 +165,7 @@ packaging/                    icons, the Linux menu entry and AppImage script, t
 scripts/i18n.py               gathers the interface's text for translating
 scripts/try.sh                runs the real app without a display and takes a picture
 scripts/screen-reader.sh      checks that a screen reader (AT-SPI, as Orca uses) finds the app's buttons
+scripts/cjk-font.py           remakes the cut-down Chinese, Japanese and Korean font Bilby carries
 ```
 
 To add a source, start from a small one such as `crates/core/src/source/snap.rs`. To
