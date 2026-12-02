@@ -489,6 +489,18 @@ pub fn bundled() -> Vec<Recipe> {
     shelf(include_str!("../data/recipes.json")).unwrap_or_default()
 }
 
+/// The published list, with every bundled recipe it does not have added after it.
+/// A recipe written after the list was last published, and shipped in this Bilby,
+/// would otherwise be hidden from everyone until the list caught up. A published
+/// recipe wins over a bundled one of the same id, since it is the newer word. One
+/// taken off the list on purpose comes back from the bundle until the next Bilby.
+pub fn with_bundled(published: Vec<Recipe>) -> Vec<Recipe> {
+    let mut all = published;
+    let missing: Vec<Recipe> = bundled().into_iter().filter(|one| !all.iter().any(|had| had.id == one.id)).collect();
+    all.extend(missing);
+    all
+}
+
 /// One recipe from its file. The file's name must be the recipe's id.
 pub fn read_file(path: &std::path::Path) -> std::result::Result<Recipe, String> {
     let text = std::fs::read_to_string(path).map_err(|e| format!("it could not be read ({e})"))?;

@@ -11,15 +11,18 @@ any release may change how something works.
   Destiny 2, GTA V, Roblox, …) or "Anti-cheat fails on Linux", and their page says in red whose
   report that is and why ("AreWeAntiCheatYet reports that it does not work on Linux
   because its makers have set its anti-cheat, Vanguard, to refuse Proton"), before
-  what players say of how the game runs alone, with a button to the report.
+  what players say of how the game runs alone, with a button to the report. It covers
+  Steam, GOG and Riot's and Roblox's installers at winget, from the list players keep
+  at AreWeAntiCheatYet, fetched again once a day.
 
 - A Steam game's page on Linux leads with what Valve found when it tested the game on
   SteamOS: that it works, or that it does not and whether its anti-cheat is why.
   Valve's word comes before the anti-cheat list and players' reports. A game that
   needs another account or launcher as well says so ("Steam says it also needs: EA
-  Account"). It covers Steam,
-  GOG and Riot's and Roblox's installers at winget, from the list players keep at
-  AreWeAntiCheatYet, fetched again once a day.
+  Account").
+
+- An app recipe or run recipe that came with Bilby is still used when the shared list
+  fetched online does not have it yet.
 
 - The other game launchers are found and grouped the way Battle.net is: GOG Galaxy,
   Amazon Games, the EA app, Ubisoft Connect and the Rockstar Games Launcher each

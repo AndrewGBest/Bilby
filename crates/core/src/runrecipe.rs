@@ -391,6 +391,16 @@ pub fn bundled() -> Vec<RunRecipe> {
     shelf(include_str!("../data/run-recipes.json")).unwrap_or_default()
 }
 
+/// The published list, with every bundled recipe it does not have added after it, so
+/// that a recipe shipped in this Bilby is not hidden by a list published before it.
+/// A published recipe wins over a bundled one of the same id.
+pub fn with_bundled(published: Vec<RunRecipe>) -> Vec<RunRecipe> {
+    let mut all = published;
+    let missing: Vec<RunRecipe> = bundled().into_iter().filter(|one| !all.iter().any(|had| had.id == one.id)).collect();
+    all.extend(missing);
+    all
+}
+
 /// Read one recipe from a file's text, with what is wrong with it when something is.
 pub fn read(text: &str, file_name: &str) -> std::result::Result<RunRecipe, String> {
     let recipe: RunRecipe = serde_json::from_str(text).map_err(|e| format!("it is not a run recipe: {e}"))?;
@@ -464,7 +474,7 @@ pub fn offers(http: &dyn crate::http::Http, own: &Path, file_name: &str, address
         .collect();
     let published = http.get(SHARED).ok().filter(|text| shelf(text).is_some_and(|list| !list.is_empty()));
     let (shared, mut said) = match &published {
-        Some(text) => (shelf(text).unwrap_or_default(), records(text)),
+        Some(text) => (with_bundled(shelf(text).unwrap_or_default()), records(text)),
         None => (bundled(), BTreeMap::new()),
     };
     for recipe in shared.into_iter().filter(|recipe| recipe.is_for(file_name, address)) {
@@ -833,6 +843,10 @@ mod tests {
         assert_eq!(said["ubisoft-connect"].on("arch"), (3, 1));
         assert_eq!((said["ubisoft-connect"].issue, said["ubisoft-connect"].everywhere()), (12, (3, 1)));
         assert_eq!(shelf(&list).unwrap().len(), 1);
+        // A list published before a recipe shipped in this Bilby does not hide it.
+        let merged = with_bundled(shelf(&list).unwrap());
+        assert_eq!(merged.len(), bundled().len());
+        assert!(merged.iter().any(|recipe| recipe.id == "battle-net"));
     }
 
     #[test]

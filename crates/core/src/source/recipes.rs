@@ -41,13 +41,13 @@ impl Recipes {
     /// Every recipe in use: the person's own, then the shared ones they do not replace.
     pub fn all(&self) -> Vec<Recipe> {
         // A list that cannot be fetched, or that is not a list, must not empty the
-        // store: what came with Bilby is used instead.
+        // store: what came with Bilby is used instead, and is added to one that is.
         let shared = self
             .shared
             .as_deref()
             .and_then(|address| self.http.get(address).ok())
             .and_then(|text| recipe::shelf(&text))
-            .filter(|list| !list.is_empty())
+            .map(recipe::with_bundled)
             .unwrap_or_else(recipe::bundled);
         let mut all = self.own.clone();
         all.extend(shared.into_iter().filter(|one| !self.own.iter().any(|mine| mine.id == one.id)));
@@ -192,5 +192,25 @@ mod tests {
         let all = both.all();
         assert_eq!(all.len(), bundled.len());
         assert_eq!(all.iter().find(|one| one.id == mine.id).map(|one| one.name.as_str()), Some("My mended one"));
+    }
+
+    #[test]
+    fn a_recipe_that_came_with_bilby_is_kept_when_the_published_list_lacks_it() {
+        // The published list has one new recipe and a newer copy of a bundled one.
+        let bundled = crate::recipe::bundled();
+        let mut newer = bundled[0].clone();
+        newer.name = "Published since".into();
+        let newer = serde_json::to_string(&newer).unwrap();
+        let list: &'static str =
+            Box::leak(format!(r#"{{ "format": 1, "recipes": [ {TIDE}, {newer} ] }}"#).into_boxed_str());
+        let mut web = tide_web();
+        web.pages.insert(SHARED, list);
+        let all = Recipes::new(Arc::new(web)).shared_at(Some(SHARED.into())).all();
+        assert_eq!(all.len(), bundled.len() + 1);
+        assert_eq!(
+            all.iter().find(|one| one.id == bundled[0].id).map(|one| one.name.as_str()),
+            Some("Published since")
+        );
+        assert!(bundled[1..].iter().all(|one| all.iter().any(|had| had.id == one.id)));
     }
 }
