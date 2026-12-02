@@ -1988,5 +1988,6 @@
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "데스크톱 레이아웃은 마우스와 키보드용입니다. 리모컨만으로는 이 화면으로 돌아오지 못할 수 있습니다.",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "검색창에 마그넷 링크나 토렌트 파일 주소를 붙여 넣으면 그 토렌트의 페이지가 생깁니다. Bilby에는 자체 토렌트 사이트가 없습니다. 검색으로 찾는 것은 제작자가 자기 소프트웨어용으로 공개한 토렌트, Internet Archive의 토렌트(아래, 끄기 전까지), 여기서 추가한 것뿐입니다. 가족 모드에서는 제작자의 것만 찾습니다.",
  "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby가 쓸 수 있는 주소가 아닙니다. https://로 시작해야 하며, 내 네트워크의 서버라면 http://도 됩니다.",
- "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{}에 암호화되지 않은 http로 요청했습니다. Bilby는 내 네트워크의 기기에만 http를 씁니다."
+ "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{}에 암호화되지 않은 http로 요청했습니다. Bilby는 내 네트워크의 기기에만 http를 씁니다.",
+ "{} is larger than Bilby downloads by itself.": "{}은(는) Bilby가 직접 내려받는 크기보다 큽니다."
 }

@@ -432,10 +432,14 @@ impl Http for NetHttp {
     fn download(&self, url: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
         let resp = self.call(url)?;
         let total = resp.header("content-length").and_then(|v| v.parse::<u64>().ok());
+        if total.is_some_and(|total| total > MOST_DOWNLOADED) {
+            return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
+        }
         let mut reader = resp.into_reader();
         // Write next to the destination and rename, so a cancelled download never
-        // leaves something that looks complete.
-        let partial = dest.with_extension("part");
+        // leaves something that looks complete. Named for this download alone:
+        // `x.tar.gz` and `x.tar.xz` at once must not write into one file.
+        let partial = part_beside(dest);
         if let Some(parent) = dest.parent() {
             std::fs::create_dir_all(parent)?;
         }
@@ -452,6 +456,13 @@ impl Http for NetHttp {
             file.write_all(&buf[..n])?;
             hasher.update(&buf[..n]);
             done += n as u64;
+            // A server that says nothing of the size, or says too little, is held
+            // to the same most.
+            if done > MOST_DOWNLOADED {
+                drop(file);
+                let _ = std::fs::remove_file(&partial);
+                return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
+            }
             if !progress(done, total) {
                 drop(file);
                 let _ = std::fs::remove_file(&partial);
@@ -463,6 +474,20 @@ impl Http for NetHttp {
         std::fs::rename(&partial, dest)?;
         Ok(hex(&hasher.finalize()))
     }
+}
+
+/// The most one download may be: far more than any release file, and less than a
+/// server sending without end could fill a disk with.
+pub const MOST_DOWNLOADED: u64 = 32 << 30;
+
+/// A name beside `dest` for the download on its way there, its own among any
+/// others going at once: `dest`'s whole name, this process and a count.
+pub fn part_beside(dest: &Path) -> std::path::PathBuf {
+    static COUNT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let n = COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    let mut name = dest.file_name().unwrap_or_default().to_os_string();
+    name.push(format!(".{}-{n}.part", std::process::id()));
+    dest.with_file_name(name)
 }
 
 /// Remembers GET responses on disk for `ttl`. With 60 unauthenticated GitHub requests an

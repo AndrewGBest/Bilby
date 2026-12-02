@@ -546,16 +546,18 @@ fn execute_step(
     // A Flatpak bundle is only a parcel: Flatpak copies the app out of it into its own
     // place, so it is kept out of the downloads folder and thrown away afterwards.
     let folder = if plan.action == Action::FlatpakBundle { dirs.cache.join("bundles") } else { dirs.downloads.clone() };
-    let dest = folder.join(safe_file_name(&asset.name));
+    // Fetched under a name of its own, and given its real one only once it has been
+    // checked: a file in the downloads folder is never one that failed its check,
+    // and never takes the place of one the person already has there.
+    let staged = crate::http::part_beside(&folder.join(format!(".{}", safe_file_name(&asset.name))));
     journal::note(format!("Fetching {}", asset.url)); // (not shown)
-    journal::note(format!("to {}", dest.display())); // (not shown)
     let actual = match asset.url.strip_prefix(crate::torrent::DOWNLOADED) {
         // A file a torrent brought, already on this device: copied from where it
         // lies, which must be the person's downloads folder and nowhere else.
-        Some(lying) => copy_downloaded(Path::new(lying), &dest, dirs)?,
-        None => http.download(&asset.url, &dest, progress)?,
+        Some(lying) => copy_downloaded(Path::new(lying), &staged, dirs)?,
+        None => http.download(&asset.url, &staged, progress)?,
     };
-    let size = std::fs::metadata(&dest).map(|file| file.len()).unwrap_or(0);
+    let size = std::fs::metadata(&staged).map(|file| file.len()).unwrap_or(0);
     journal::note(format!("Fetched {size} bytes, SHA-256 {actual}")); // (not shown)
     let expected = checkable_digest(asset);
     match expected {
@@ -564,11 +566,17 @@ fn execute_step(
     }
     if let Some(expected) = expected {
         if !expected.eq_ignore_ascii_case(&actual) {
-            let _ = std::fs::remove_file(&dest);
+            let _ = std::fs::remove_file(&staged);
             return Err(Error::DigestMismatch { expected: expected.to_string(), actual });
         }
     }
-    // Only claim what was done: a digest in a format we cannot check is not a check.
+    let dest = free_name(&folder, &safe_file_name(&asset.name));
+    if let Err(e) = std::fs::rename(&staged, &dest) {
+        let _ = std::fs::remove_file(&staged);
+        return Err(e.into());
+    }
+    journal::note(format!("to {}", dest.display())); // (not shown)
+                                                     // Only claim what was done: a digest in a format we cannot check is not a check.
     let verified = if expected.is_some() { "Checksum verified. " } else { "" };
 
     match plan.action {
@@ -694,6 +702,33 @@ pub fn checked_torrent(http: &dyn Http, asset: &Asset, dirs: &Dirs) -> Result<Op
             Err(e)
         }
     }
+}
+
+/// A name in `folder` that nothing has yet: `name` itself, or else "name (2).ext",
+/// "name (3).ext" and so on, as a browser names a second download of one file.
+pub(crate) fn free_name(folder: &Path, name: &str) -> PathBuf {
+    let first = folder.join(name);
+    if std::fs::symlink_metadata(&first).is_err() {
+        return first;
+    }
+    // "tool-1.0.tar.gz" is "tool-1.0 (2).tar.gz": the number goes before the ending,
+    // which for an archive is two words long.
+    let lower = name.to_ascii_lowercase();
+    let long = [".pkg.tar.zst", ".pkg.tar.xz", ".tar.gz", ".tar.xz", ".tar.zst", ".tar.bz2"] // (not shown)
+        .iter()
+        .find(|ending| lower.ends_with(*ending) && lower.len() > ending.len());
+    let at = match long {
+        Some(ending) => Some(name.len() - ending.len()),
+        None => name.rfind('.').filter(|at| *at > 0),
+    };
+    let (stem, ending) = match at {
+        Some(at) => (&name[..at], &name[at..]),
+        None => (name, ""),
+    };
+    (2..1000)
+        .map(|n| folder.join(format!("{stem} ({n}){ending}")))
+        .find(|path| std::fs::symlink_metadata(path).is_err())
+        .unwrap_or(first)
 }
 
 /// Where Flathub publishes the file that adds it as a source: a bundle may name these.

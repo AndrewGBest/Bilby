@@ -1988,5 +1988,6 @@
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "デスクトップ用レイアウトはマウスとキーボード向けです。リモコンだけでは、ここに戻れないかもしれません。",
  "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "検索欄にマグネットリンクやトレントファイルのアドレスを貼り付けると、そのトレントに専用のページができます。Bilby は独自のトレントサイトを持ちません。検索で見つかるのは、作者が自分のソフトウェア用に公開しているトレント、Internet Archive のもの（下記、オフにするまで）、ここで追加したものだけです。ファミリーモードでは作者自身のものだけになります。",
  "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby が使えるアドレスではありません。https:// で始めてください。自分のネットワーク内のサーバーなら http:// も使えます。",
- "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} に暗号化されていない http で接続しようとしました。Bilby が http を使うのは自分のネットワーク内の機器だけです。"
+ "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} に暗号化されていない http で接続しようとしました。Bilby が http を使うのは自分のネットワーク内の機器だけです。",
+ "{} is larger than Bilby downloads by itself.": "{} は Bilby が自分でダウンロードできる大きさを超えています。"
 }

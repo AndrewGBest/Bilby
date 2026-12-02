@@ -818,3 +818,23 @@ fn a_flatpak_bundle_says_which_source_it_would_add() {
     assert!(super::FLATHUB_REPO_FILES.contains(&"https://dl.flathub.org/repo/flathub.flatpakrepo"));
     let _ = std::fs::remove_dir_all(&folder);
 }
+
+/// A second download of a file the downloads folder has already gets a name of its
+/// own, the number before its ending; the first is left as it is.
+#[test]
+fn a_download_never_takes_the_place_of_a_file_already_there() {
+    let folder = std::env::temp_dir().join(format!("bilby-free-name-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    std::fs::create_dir_all(&folder).unwrap();
+    assert_eq!(super::free_name(&folder, "Drift-2.2.0.flatpak"), folder.join("Drift-2.2.0.flatpak"));
+    for name in ["Drift-2.2.0.flatpak", "tool-1.0.tar.gz", "README"] {
+        std::fs::write(folder.join(name), b"mine").unwrap();
+    }
+    assert_eq!(super::free_name(&folder, "Drift-2.2.0.flatpak"), folder.join("Drift-2.2.0 (2).flatpak"));
+    assert_eq!(super::free_name(&folder, "tool-1.0.tar.gz"), folder.join("tool-1.0 (2).tar.gz"));
+    assert_eq!(super::free_name(&folder, "README"), folder.join("README (2)"));
+    let part = crate::http::part_beside(&folder.join("x.tar.gz"));
+    assert_ne!(part, crate::http::part_beside(&folder.join("x.tar.gz")), "each download its own");
+    assert!(part.to_string_lossy().ends_with(".part") && part.to_string_lossy().contains("x.tar.gz."));
+    let _ = std::fs::remove_dir_all(&folder);
+}
