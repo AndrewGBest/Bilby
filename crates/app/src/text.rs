@@ -36,6 +36,17 @@ pub(crate) fn counted(n: u64, one: &str, many: &str) -> String {
     (if n == 1 { one } else { many }).replace("{n}", &human_count(n))
 }
 
+/// About an app, less its first paragraph where that only says again what the line
+/// under its name already says (a README that opens with the project's description).
+pub(crate) fn without_summary(about: &str, summary: &str) -> String {
+    let same = |a: &str| a.trim().trim_end_matches('.').eq_ignore_ascii_case(summary.trim().trim_end_matches('.'));
+    match about.split_once("\n\n") {
+        Some((first, rest)) if !summary.trim().is_empty() && same(first) => rest.trim_start().to_string(),
+        None if !summary.trim().is_empty() && same(about) => String::new(),
+        _ => about.to_string(),
+    }
+}
+
 /// The opening of a README as plain text: what the project says it is, without the
 /// title (the page already shows it), badges, pictures, tables or code samples.
 pub(crate) fn plain_about(markdown: &str) -> String {
@@ -218,6 +229,16 @@ pub(crate) fn plain_licence(licence: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn about_does_not_open_with_what_is_already_said_under_the_name() {
+        let summary = "Music player for local libraries.";
+        assert_eq!(without_summary("Music player for local libraries.\n\nFeatures", summary), "Features");
+        assert_eq!(without_summary("music player for local libraries\n\nFeatures", summary), "Features");
+        assert_eq!(without_summary("Music player for local libraries.", summary), "");
+        assert_eq!(without_summary("A player.\n\nFeatures", summary), "A player.\n\nFeatures");
+        assert_eq!(without_summary("Anything", ""), "Anything");
+    }
 
     #[test]
     fn initials_from_names() {

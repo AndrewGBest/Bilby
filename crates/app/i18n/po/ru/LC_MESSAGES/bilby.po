@@ -956,10 +956,6 @@ msgctxt "SettingsBody"
 msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
 msgstr "Кнопка «Скачать» передаёт торрент программе, которой это устройство открывает магнет-ссылки. Bilby не может сказать, сколько эта программа уже скачала."
 
-msgctxt "DetailsBody"
-msgid "Download size"
-msgstr "Размер загрузки"
-
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "Размер загрузки"
@@ -1091,10 +1087,6 @@ msgstr "Кадры в секунду и температуры, которые M
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "Только бесплатное"
-
-msgctxt "DetailsBody"
-msgid "From"
-msgstr "Источник"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -1497,10 +1489,6 @@ msgid_plural "Library  ·  {n} updates"
 msgstr[0] "Библиотека  ·  {n} обновление"
 msgstr[1] "Библиотека  ·  {n} обновления"
 msgstr[2] "Библиотека  ·  {n} обновлений"
-
-msgctxt "DetailsBody"
-msgid "Licence"
-msgstr "Лицензия"
 
 msgctxt "SimilarPanel"
 msgid "Licence"
@@ -2033,10 +2021,6 @@ msgstr "Нажмите OK, чтобы ввести текст"
 msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "Предыдущее изображение"
-
-msgctxt "DetailsBody"
-msgid "Price"
-msgstr "Цена"
 
 msgctxt "SimilarPanel"
 msgid "Price"
@@ -3721,10 +3705,6 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "проверен"
 
-msgctxt "DetailsBody"
-msgid "was {}"
-msgstr "раньше {}"
-
 msgctxt "Figures"
 msgid "was {}"
 msgstr "раньше {}"
@@ -3748,10 +3728,6 @@ msgstr "{0} из {1}"
 msgctxt "TvShell"
 msgid "{0} of {1}"
 msgstr "{0} из {1}"
-
-msgctxt "DetailsBody"
-msgid "{0} on {1}"
-msgstr "{0} в {1}"
 
 msgctxt "TvShell"
 msgid "{0} on {1}"

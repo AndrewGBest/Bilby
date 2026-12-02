@@ -956,10 +956,6 @@ msgctxt "SettingsBody"
 msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
 msgstr "다운로드를 누르면 이 기기가 마그넷 링크를 여는 프로그램에 토렌트를 넘깁니다. 그 프로그램의 진행 상황은 Bilby가 알 수 없습니다."
 
-msgctxt "DetailsBody"
-msgid "Download size"
-msgstr "다운로드 크기"
-
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "다운로드 크기"
@@ -1091,10 +1087,6 @@ msgstr "MangoHud가 앱 위에 초당 프레임 수와 온도를 표시합니다
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "무료만"
-
-msgctxt "DetailsBody"
-msgid "From"
-msgstr "제공"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -1493,10 +1485,6 @@ msgctxt "TvShell"
 msgid "Library  ·  {n} update"
 msgid_plural "Library  ·  {n} updates"
 msgstr[0] "라이브러리  ·  업데이트 {n}개"
-
-msgctxt "DetailsBody"
-msgid "Licence"
-msgstr "라이선스"
 
 msgctxt "SimilarPanel"
 msgid "Licence"
@@ -2029,10 +2017,6 @@ msgstr "OK를 눌러 입력"
 msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "이전 사진"
-
-msgctxt "DetailsBody"
-msgid "Price"
-msgstr "가격"
 
 msgctxt "SimilarPanel"
 msgid "Price"
@@ -3715,10 +3699,6 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "확인됨"
 
-msgctxt "DetailsBody"
-msgid "was {}"
-msgstr "정가 {}"
-
 msgctxt "Figures"
 msgid "was {}"
 msgstr "정가 {}"
@@ -3742,10 +3722,6 @@ msgstr "{0}/{1}"
 msgctxt "TvShell"
 msgid "{0} of {1}"
 msgstr "{0}/{1}"
-
-msgctxt "DetailsBody"
-msgid "{0} on {1}"
-msgstr "{0} ({1} 기준)"
 
 msgctxt "TvShell"
 msgid "{0} on {1}"

@@ -827,6 +827,14 @@ impl Catalog {
         self.source(id.source)?.summary(&id.key)
     }
 
+    /// One name for an app wherever it shows (its page, a search, the home page): the
+    /// one the store's own list gives it, over its repository's or package's.
+    fn name_as_listed(&self, app: &mut AppSummary) {
+        if let Some(name) = self.index.name_of(&app.id) {
+            app.name = name.to_string();
+        }
+    }
+
     pub fn details(&self, id: &AppId) -> Result<AppDetails> {
         // Something from another system's store, found because everything is shown:
         // its page says what it is and that it is not for this device.
@@ -837,6 +845,7 @@ impl Catalog {
             .filter(|s| self.show_everything && self.searched(s.as_ref()) && !s.available_on(&self.platform));
         if let Some(source) = elsewhere {
             let mut summary = source.summary(&id.key)?;
+            self.name_as_listed(&mut summary);
             summary.install_label = Some(NOT_HERE.to_string());
             summary.rating = summary.rating.or_else(|| self.rating_for(&summary.id));
             let reason = format!("{} is not available on {}", id.source.label(), self.platform.os_name);
@@ -858,6 +867,7 @@ impl Catalog {
             other => other,
         };
         let mut summary = source.summary(&id.key).map_err(named)?;
+        self.name_as_listed(&mut summary);
         if (summary.adult || summary.restricted) && self.parental.family_mode {
             return Err(Error::Unsupported("This is not available while Family mode is on.".into()));
         }
@@ -1088,6 +1098,7 @@ impl Catalog {
             let of = list.len();
             for (position, mut app) in list.into_iter().enumerate() {
                 app.rating = app.rating.or_else(|| self.rating_for(&app.id));
+                self.name_as_listed(&mut app);
                 let related =
                     family.is_some_and(|f| f.members.iter().any(|m| m.id.eq_ignore_ascii_case(&app.id.to_string())));
                 let essential = self.essentials && crate::essentials::is_essential(&app.id, &self.platform);
@@ -1431,6 +1442,17 @@ mod tests {
         // The newest release has nothing for macOS, so it is not offered there at all.
         assert_eq!(versions("macos-arm64"), ["v1.20.0"]);
         assert!(demo("linux-x64-debian").details(&id("github:winspect/winspect")).unwrap().versions.is_empty());
+    }
+
+    #[test]
+    fn an_app_has_one_name_wherever_it_shows() {
+        // The repository is "kestrel"; the store's list calls it "Kestrel". Its page
+        // says so even on a device whose home page does not show it.
+        let phone = demo("android-arm64");
+        assert_eq!(phone.details(&id("github:kestrel-sh/kestrel")).unwrap().summary.name, "Kestrel");
+        let found = demo("linux-x64-debian").search("tidewave");
+        let tidewave = found.apps.iter().find(|a| a.id.to_string() == "github:tidewave/tidewave").unwrap();
+        assert_eq!(tidewave.name, "Tidewave");
     }
 
     #[test]
