@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- Whether an app can be used here is said right under its main button, on a computer
+  and on a phone: not for this device (with what does the same job), what it needs
+  first, a caution about the file. It used to come after the pictures.
+
 - The smallest text (on a few labels) is a little larger, the same size as the rest of
   the fine print.
 
