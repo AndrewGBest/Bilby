@@ -830,7 +830,12 @@ fn a_torrent_from_a_projects_page_leads_to_installing_what_it_brought() {
     if s.store().get_gate() != 0 {
         s.store().invoke_gate_answer(true);
     }
-    assert!(s.store().get_torrent_status().starts_with("Downloaded to "), "{}", s.store().get_torrent_status());
+    assert!(
+        s.store().get_torrent_status().starts_with("Downloaded to "),
+        "{} / {}",
+        s.store().get_torrent_status(),
+        s.store().get_install_message()
+    );
     let offer = s.store().get_torrent_offer().to_string();
     assert!(offer.starts_with("torrent:") && offer.len() == 48, "{offer}");
     assert!(s.saved().library.is_empty(), "nothing is installed by the download itself");

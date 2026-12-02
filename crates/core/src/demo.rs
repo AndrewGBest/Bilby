@@ -495,6 +495,18 @@ const AUR: &[DemoAurPackage] = &[
 
 /// Contents of every demo download.
 const PAYLOAD: &[u8] = b"bilby demo payload\n";
+/// What a fictional `.torrent` file holds: a real torrent file, small, since Bilby
+/// reads one (and checks it against its checksum) before a client is handed it.
+const TORRENT_FILE: &[u8] = b"d8:announce30:udp://tracker.example.org:13374:infod6:lengthi300e4:name9:Demo file12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaaee";
+
+/// What a fictional release file holds.
+fn payload_of(name: &str) -> &'static [u8] {
+    if name.ends_with(".torrent") {
+        TORRENT_FILE
+    } else {
+        PAYLOAD
+    }
+}
 
 fn fake_size(name: &str) -> u64 {
     // Stable, plausible-looking sizes derived from the name.
@@ -516,7 +528,7 @@ fn repo_json(app: &DemoApp) -> Value {
 }
 
 fn releases_json(app: &DemoApp) -> Value {
-    let digest = format!("sha256:{}", hex(&Sha256::digest(PAYLOAD)));
+    let digest = |file: &str| format!("sha256:{}", hex(&Sha256::digest(payload_of(file))));
     Value::Array(
         app.releases
             .iter()
@@ -531,7 +543,7 @@ fn releases_json(app: &DemoApp) -> Value {
                         "name": f,
                         "size": fake_size(f),
                         "browser_download_url": format!("https://github.com/{}/{}/releases/download/{tag}/{f}", app.owner, app.repo),
-                        "digest": digest,
+                        "digest": digest(f),
                         // Roughly what a project with this many stars sees per file.
                         "download_count": app.stars * 3 + fake_size(f) % 977,
                     })).collect::<Vec<_>>(),
@@ -1300,7 +1312,8 @@ impl Http for DemoHttp {
         if let Some(parent) = dest.parent() {
             std::fs::create_dir_all(parent)?;
         }
-        let total = PAYLOAD.len() as u64;
+        let payload = payload_of(url);
+        let total = payload.len() as u64;
         for step in 1..=10u64 {
             std::thread::sleep(std::time::Duration::from_millis(
                 DOWNLOAD_STEP_MS.load(std::sync::atomic::Ordering::Relaxed),
@@ -1309,8 +1322,8 @@ impl Http for DemoHttp {
                 return Err(Error::Cancelled);
             }
         }
-        std::fs::write(dest, PAYLOAD)?;
-        Ok(hex(&Sha256::digest(PAYLOAD)))
+        std::fs::write(dest, payload)?;
+        Ok(hex(&Sha256::digest(payload)))
     }
 }
 
