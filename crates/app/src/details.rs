@@ -867,8 +867,9 @@ impl App {
         };
         // A stream in pieces is what the store's own player reads. [A plain file,
         // as Steam once gave, goes to a player outside.]
+        // Switched off, Cisco's decoder is never fetched: another player has it.
         #[cfg(not(target_os = "android"))]
-        if url.split('?').next().is_some_and(|path| path.ends_with(".m3u8")) {
+        if url.split('?').next().is_some_and(|path| path.ends_with(".m3u8")) && !self.state().settings.no_openh264 {
             return self.play_inside(ui, &url);
         }
         if let Err(e) = self.play_outside(&url) {

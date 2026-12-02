@@ -2095,5 +2095,16 @@
  "This device: {}": "यह डिवाइस: {}",
  "What is shown": "क्या दिखाया जाए",
  "What leaves this device": "इस डिवाइस से क्या बाहर जाता है",
- "What the store goes by": "स्टोर किस आधार पर चलता है"
+ "What the store goes by": "स्टोर किस आधार पर चलता है",
+ "Cisco, once, for its video decoder": "Cisco, एक बार, उसके वीडियो डिकोडर के लिए",
+ "Nothing: trailers open in another player": "कुछ नहीं: ट्रेलर किसी दूसरे प्लेयर में खुलते हैं",
+ "OpenH264 Video Codec provided by Cisco Systems, Inc.": "OpenH264 वीडियो कोडेक Cisco Systems, Inc. द्वारा प्रदान किया गया",
+ "Play trailers in Bilby": "ट्रेलर Bilby में चलाएँ",
+ "Play trailers in Bilby, with Cisco's OpenH264": "ट्रेलर Bilby में चलाएँ, Cisco के OpenH264 के साथ",
+ "Playing a trailer the first time": "पहली बार कोई ट्रेलर चलाना",
+ "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.": "इनकी तस्वीरें OpenH264 डिकोड करता है, जिसे Bilby पहली बार कोई ट्रेलर चलने पर Cisco से लाता है, जैसा Cisco का लाइसेंस कहता है। Cisco को पता चलता है कि इस डिवाइस ने उसे लिया। बंद करने पर ट्रेलर किसी दूसरे प्लेयर में खुलते हैं।",
+ "Trailers": "ट्रेलर",
+ "Cisco publishes no OpenH264 for this system": "Cisco इस सिस्टम के लिए OpenH264 जारी नहीं करता",
+ "Cisco's OpenH264 could not be unpacked: {}": "Cisco का OpenH264 अनपैक नहीं हो सका: {}",
+ "The OpenH264 fetched is not the file Cisco published, and was not kept.": "लाया गया OpenH264 वह फ़ाइल नहीं है जो Cisco ने जारी की थी, इसलिए रखा नहीं गया।"
 }

@@ -2207,5 +2207,16 @@
  "This device: {}": "هذا الجهاز: {}",
  "What is shown": "ما يُعرض",
  "What leaves this device": "ما الذي يغادر هذا الجهاز",
- "What the store goes by": "ما يعتمد عليه المتجر"
+ "What the store goes by": "ما يعتمد عليه المتجر",
+ "Cisco, once, for its video decoder": "Cisco، مرة واحدة، لجلب مفكّك الفيديو الخاص بها",
+ "Nothing: trailers open in another player": "لا شيء: تُفتح المقاطع الدعائية في مشغّل آخر",
+ "OpenH264 Video Codec provided by Cisco Systems, Inc.": "برنامج ترميز الفيديو OpenH264 مقدَّم من Cisco Systems, Inc.",
+ "Play trailers in Bilby": "تشغيل المقاطع الدعائية في Bilby",
+ "Play trailers in Bilby, with Cisco's OpenH264": "تشغيل المقاطع الدعائية في Bilby باستخدام OpenH264 من Cisco",
+ "Playing a trailer the first time": "تشغيل مقطع دعائي لأول مرة",
+ "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.": "يفكّ OpenH264 ترميز صورها، ويجلبه Bilby من Cisco في أول مرة يُشغَّل فيها مقطع دعائي، كما يطلب ترخيص Cisco. تعرف Cisco أن هذا الجهاز جلبه. عند إيقافه تُفتح المقاطع الدعائية في مشغّل آخر.",
+ "Trailers": "المقاطع الدعائية",
+ "Cisco publishes no OpenH264 for this system": "لا تنشر Cisco برنامج OpenH264 لهذا النظام",
+ "Cisco's OpenH264 could not be unpacked: {}": "تعذّر فكّ حزمة OpenH264 من Cisco: {}",
+ "The OpenH264 fetched is not the file Cisco published, and was not kept.": "ملف OpenH264 الذي جُلب ليس الملف الذي نشرته Cisco، ولم يُحفظ."
 }

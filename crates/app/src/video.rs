@@ -1,7 +1,8 @@
 //! Playing a store's trailer in the store's own window.
 //!
 //! The stream is fetched a piece at a time and decoded here, away from the
-//! interface: the pictures by OpenH264, the sound by Symphonia's AAC decoder. Decoded
+//! interface: the pictures by Cisco's OpenH264 (fetched from Cisco the first time, see
+//! `bilby_core::openh264`), the sound by Symphonia's AAC decoder. Decoded
 //! pictures wait in a short queue; a timer on the interface's side shows each one when
 //! its moment comes, by a clock that starts with the first picture and the sound.
 //!
@@ -107,6 +108,7 @@ fn pictures(
     (first_piece, starts): (usize, Duration),
     frames: &SyncSender<Frame>,
     stop: &AtomicBool,
+    cisco: &Path,
 ) -> Result<(), String> {
     use openh264::formats::YUVSource;
     let track =
@@ -118,8 +120,9 @@ fn pictures(
     // of them ahead of when they are shown, and one made to give up each picture at
     // once loses its place after the first few.
     let unhurried = openh264::decoder::DecoderConfig::new().flush_after_decode(openh264::decoder::Flush::NoFlush);
-    let mut decoder = openh264::decoder::Decoder::with_api_config(openh264::OpenH264API::from_source(), unhurried)
-        .map_err(|e| e.to_string())?;
+    // Loaded only when it is the file Cisco published (the crate checks it again).
+    let api = openh264::OpenH264API::from_blob_path(cisco).map_err(|e| e.to_string())?;
+    let mut decoder = openh264::decoder::Decoder::with_api_config(api, unhurried).map_err(|e| e.to_string())?;
     // The decoder's settings go in ahead of the first picture of every piece: each
     // piece starts with a whole picture, so each can be decoded from there.
     let settings: Vec<u8> = sets.iter().flat_map(|set| [&[0, 0, 0, 1][..], set].concat()).collect();
@@ -235,6 +238,7 @@ impl App {
         let (send, frames) = sync_channel::<Frame>(6);
         let http = self.catalog().http();
         let folder: PathBuf = self.dirs.cache.join("video");
+        let codecs: PathBuf = self.dirs.config.join("codecs");
         let view = ui.window().size().height;
 
         // The sound's device is opened here; a machine without one plays the pictures alone.
@@ -270,7 +274,16 @@ impl App {
                         let _ = sound(http.as_ref(), &folder, &heard, piece, &sink, &stop);
                     });
                 }
-                pictures(http.as_ref(), &folder, &seen, (piece, Duration::from_secs_f32(starts)), &send, &stop_too)
+                let cisco = bilby_core::openh264::fetch(http.as_ref(), &codecs).map_err(|e| e.to_string())?;
+                pictures(
+                    http.as_ref(),
+                    &folder,
+                    &seen,
+                    (piece, Duration::from_secs_f32(starts)),
+                    &send,
+                    &stop_too,
+                    &cisco,
+                )
             })();
             if let Err(why) = outcome {
                 *failed_too.lock().unwrap() = Some(why);

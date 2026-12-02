@@ -2067,5 +2067,16 @@
  "This device: {}": "이 기기: {}",
  "What is shown": "표시 항목",
  "What leaves this device": "이 기기에서 나가는 것",
- "What the store goes by": "스토어가 참고하는 정보"
+ "What the store goes by": "스토어가 참고하는 정보",
+ "Cisco, once, for its video decoder": "Cisco, 한 번, 동영상 디코더를 받으려고",
+ "Nothing: trailers open in another player": "없음: 예고편은 다른 플레이어에서 열립니다",
+ "OpenH264 Video Codec provided by Cisco Systems, Inc.": "OpenH264 동영상 코덱은 Cisco Systems, Inc.가 제공합니다",
+ "Play trailers in Bilby": "Bilby에서 예고편 재생",
+ "Play trailers in Bilby, with Cisco's OpenH264": "Bilby에서 예고편 재생 (Cisco의 OpenH264 사용)",
+ "Playing a trailer the first time": "예고편을 처음 재생할 때",
+ "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.": "영상은 OpenH264가 디코딩합니다. Cisco 라이선스에 따라 Bilby는 예고편을 처음 재생할 때 Cisco에서 이를 받아 옵니다. Cisco는 이 기기가 받아 갔다는 것을 알게 됩니다. 끄면 예고편은 다른 플레이어에서 열립니다.",
+ "Trailers": "예고편",
+ "Cisco publishes no OpenH264 for this system": "Cisco는 이 시스템용 OpenH264를 내놓지 않습니다",
+ "Cisco's OpenH264 could not be unpacked: {}": "Cisco의 OpenH264 압축을 풀 수 없습니다: {}",
+ "The OpenH264 fetched is not the file Cisco published, and was not kept.": "받은 OpenH264가 Cisco가 내놓은 파일이 아니어서 보관하지 않았습니다."
 }
