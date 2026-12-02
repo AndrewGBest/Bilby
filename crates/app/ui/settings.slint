@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
-import { ChoiceChip, Button, Busy, ConfirmButton, Toggle, SafetyRows, SafetyTally, TextField } from "widgets.slint";
+import { ChoiceChip, Button, Busy, ConfirmButton, Toggle, ToggleRow, SafetyRows, SafetyTally, TextField } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
 // One app out of several for the same service, chosen from a list that drops down.
@@ -168,23 +168,11 @@ export component SettingsBody inherits Rectangle {
 
             if Store.settings-section == 3 && Store.windows-possible : SettingsCard {
                 title: @tr("Windows apps");
-                HorizontalLayout {
-                    spacing: 16px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Offer Windows apps"); color: Theme.text; font-size: 14px; }
-                        Text {
-                            text: @tr("Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Offer Windows apps"); checked: Store.windows-apps; toggled(on) => { Store.set-windows-apps(on); } }
-                    }
+                ToggleRow {
+                    title: @tr("Offer Windows apps");
+                    about: @tr("Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads.");
+                    checked: Store.windows-apps;
+                    toggled(on) => { Store.set-windows-apps(on); }
                 }
             }
 
@@ -202,41 +190,17 @@ export component SettingsBody inherits Rectangle {
                     }
                     Text { text: @tr("Standard follows Valve's own Proton and is the steady choice. GE-Proton is a community build with newer fixes, which some games need. Either is fetched the first time it is used."); color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
                 }
-                HorizontalLayout {
-                    spacing: 16px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Show performance figures"); color: Theme.text; font-size: 14px; }
-                        Text {
-                            text: Store.has-mangohud ? @tr("Frames a second and temperatures, drawn over the app by MangoHud.") : @tr("Needs MangoHud, which is not on this device. Install it and this starts working.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Show performance figures"); checked: Store.windows-overlay; toggled(on) => { Store.set-windows-overlay(on); } }
-                    }
+                ToggleRow {
+                    title: @tr("Show performance figures");
+                    about: Store.has-mangohud ? @tr("Frames a second and temperatures, drawn over the app by MangoHud.") : @tr("Needs MangoHud, which is not on this device. Install it and this starts working.");
+                    checked: Store.windows-overlay;
+                    toggled(on) => { Store.set-windows-overlay(on); }
                 }
-                HorizontalLayout {
-                    spacing: 16px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Use GameMode"); color: Theme.text; font-size: 14px; }
-                        Text {
-                            text: Store.has-gamemode ? @tr("Asks the system for its full speed while a Windows app runs.") : @tr("Needs GameMode, which is not on this device. Install it and this starts working.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Use GameMode"); checked: Store.windows-gamemode; toggled(on) => { Store.set-windows-gamemode(on); } }
-                    }
+                ToggleRow {
+                    title: @tr("Use GameMode");
+                    about: Store.has-gamemode ? @tr("Asks the system for its full speed while a Windows app runs.") : @tr("Needs GameMode, which is not on this device. Install it and this starts working.");
+                    checked: Store.windows-gamemode;
+                    toggled(on) => { Store.set-windows-gamemode(on); }
                 }
             }
 
@@ -297,23 +261,11 @@ export component SettingsBody inherits Rectangle {
 
             if Store.settings-section == 0 && (Store.can-register) : SettingsCard {
                 title: @tr("App menu");
-                HorizontalLayout {
-                    spacing: 12px;
-                    Text {
-                        horizontal-stretch: 1;
-                        text: @tr("Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place.");
-                        color: Theme.text-dim;
-                        font-size: 13px;
-                        wrap: word-wrap;
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Show Bilby in the app menu");
-                            checked: Store.in-menu;
-                            toggled(on) => { Store.set-in-menu(on); }
-                        }
-                    }
+                ToggleRow {
+                    about: @tr("Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place.");
+                    label: @tr("Show Bilby in the app menu");
+                    checked: Store.in-menu;
+                    toggled(on) => { Store.set-in-menu(on); }
                 }
             }
 
@@ -416,24 +368,11 @@ export component SettingsBody inherits Rectangle {
                         font-size: 13px;
                         wrap: word-wrap;
                     }
-                    HorizontalLayout {
-                        spacing: 12px;
-                        Text {
-                            horizontal-stretch: 1;
-                            text: @tr("Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is.");
-                            color: Theme.text-dim;
-                            font-size: 13px;
-                            wrap: word-wrap;
-                            vertical-alignment: center;
-                        }
-                        VerticalLayout {
-                            alignment: center;
-                            Toggle {
-                                label: @tr("Keep sharing after a download");
-                                checked: Store.torrent-share;
-                                toggled(on) => { Store.set-torrent-share(on); }
-                            }
-                        }
+                    ToggleRow {
+                        about: @tr("Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is.");
+                        label: @tr("Keep sharing after a download");
+                        checked: Store.torrent-share;
+                        toggled(on) => { Store.set-torrent-share(on); }
                     }
                 }
                 if Store.torrent-client == 1 : Text {
@@ -525,43 +464,17 @@ export component SettingsBody inherits Rectangle {
                 }
                 // The Internet Archive, for whoever wants it searched.
                 Text { text: "Internet Archive"; color: Theme.text; font-size: 14px; font-weight: 600; }
-                HorizontalLayout {
-                    spacing: 12px;
-                    Text {
-                        horizontal-stretch: 1;
-                        text: @tr("A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.");
-                        color: Theme.text-dim;
-                        font-size: 13px;
-                        wrap: word-wrap;
-                        vertical-alignment: center;
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Search the Internet Archive");
-                            checked: Store.archive-search;
-                            toggled(on) => { Store.set-archive-search(on, Store.archive-unstated); }
-                        }
-                    }
+                ToggleRow {
+                    about: @tr("A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.");
+                    label: @tr("Search the Internet Archive");
+                    checked: Store.archive-search;
+                    toggled(on) => { Store.set-archive-search(on, Store.archive-unstated); }
                 }
-                if Store.archive-search : HorizontalLayout {
-                    spacing: 12px;
-                    Text {
-                        horizontal-stretch: 1;
-                        text: @tr("Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.");
-                        color: Theme.text-dim;
-                        font-size: 13px;
-                        wrap: word-wrap;
-                        vertical-alignment: center;
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Show what has no rights stated");
-                            checked: Store.archive-unstated;
-                            toggled(on) => { Store.set-archive-search(true, on); }
-                        }
-                    }
+                if Store.archive-search : ToggleRow {
+                    about: @tr("Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.");
+                    label: @tr("Show what has no rights stated");
+                    checked: Store.archive-unstated;
+                    toggled(on) => { Store.set-archive-search(true, on); }
                 }
                 // The person's own Prowlarr or Jackett, searched as well.
                 Text { text: @tr("Prowlarr or Jackett"); color: Theme.text; font-size: 14px; font-weight: 600; }
@@ -619,45 +532,21 @@ export component SettingsBody inherits Rectangle {
 
             if Store.settings-section == 1 : SettingsCard {
                 title: @tr("Recommendations");
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Recommend the apps everyone knows"); color: Theme.text; font-size: 14px; }
-                        Text {
-                            text: @tr("Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Recommend the apps everyone knows"); checked: Store.show-essentials; toggled(on) => { Store.set-essentials(on); } }
-                    }
+                ToggleRow {
+                    title: @tr("Recommend the apps everyone knows");
+                    about: @tr("Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.");
+                    checked: Store.show-essentials;
+                    toggled(on) => { Store.set-essentials(on); }
                 }
             }
 
             if Store.settings-section == 1 : SettingsCard {
                 title: @tr("Other devices");
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Also show apps that do not run on this device"); color: Theme.text; font-size: 14px; }
-                        Text {
-                            text: @tr("Off, a search finds only what can be installed here. On, it also finds apps made for other devices and systems: marked “Not for this device”, listed last, and not installable here. The home page keeps to what runs here.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Also show apps that do not run on this device"); checked: Store.show-everything; toggled(on) => { Store.set-show-everything(on); } }
-                    }
+                ToggleRow {
+                    title: @tr("Also show apps that do not run on this device");
+                    about: @tr("Off, a search finds only what can be installed here. On, it also finds apps made for other devices and systems: marked “Not for this device”, listed last, and not installable here. The home page keeps to what runs here.");
+                    checked: Store.show-everything;
+                    toggled(on) => { Store.set-show-everything(on); }
                 }
             }
 
@@ -669,44 +558,23 @@ export component SettingsBody inherits Rectangle {
                     font-size: 13px;
                     wrap: word-wrap;
                 }
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Family mode"); color: Theme.text; font-size: 14px; }
-                        Text { text: @tr("Nothing for adults is shown anywhere, not even covered, and none of it can be opened.") + " " + (Store.has-pin ? @tr("Switching it off needs the PIN.") : @tr("Set a PIN below so that it cannot simply be switched off.")); color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Family mode"); checked: Store.family-mode; toggled(on) => { Store.set-family-mode(on); } }
-                    }
+                ToggleRow {
+                    title: @tr("Family mode");
+                    about: @tr("Nothing for adults is shown anywhere, not even covered, and none of it can be opened.") + " " + (Store.has-pin ? @tr("Switching it off needs the PIN.") : @tr("Set a PIN below so that it cannot simply be switched off."));
+                    checked: Store.family-mode;
+                    toggled(on) => { Store.set-family-mode(on); }
                 }
-                if !Store.family-mode : HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Adult content on the home page"); color: Theme.text; font-size: 14px; }
-                        Text { text: @tr("Off, adult things are only ever found by searching. On, they may also appear on the home page, covered like everywhere else."); color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Adult content on the home page"); checked: Store.adult-on-home; toggled(on) => { Store.set-adult-on-home(on); } }
-                    }
+                if !Store.family-mode : ToggleRow {
+                    title: @tr("Adult content on the home page");
+                    about: @tr("Off, adult things are only ever found by searching. On, they may also appear on the home page, covered like everywhere else.");
+                    checked: Store.adult-on-home;
+                    toggled(on) => { Store.set-adult-on-home(on); }
                 }
-                if !Store.family-mode : HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Show adult content uncovered"); color: Theme.text; font-size: 14px; }
-                        Text { text: @tr("For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."); color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Show adult content uncovered"); checked: Store.adult-uncovered; toggled(on) => { Store.set-adult-uncovered(on); } }
-                    }
+                if !Store.family-mode : ToggleRow {
+                    title: @tr("Show adult content uncovered");
+                    about: @tr("For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.");
+                    checked: Store.adult-uncovered;
+                    toggled(on) => { Store.set-adult-uncovered(on); }
                 }
                 HorizontalLayout {
                     spacing: 12px;
@@ -725,18 +593,11 @@ export component SettingsBody inherits Rectangle {
                         }
                     }
                 }
-                if Store.has-pin : HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Ask for the PIN to install or remove apps"); color: Theme.text; font-size: 14px; }
-                        Text { text: @tr("So that nothing is added to or taken off this device without it."); color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Ask for the PIN to install or remove apps"); checked: Store.pin-for-installs; toggled(on) => { Store.set-pin-for-installs(on); } }
-                    }
+                if Store.has-pin : ToggleRow {
+                    title: @tr("Ask for the PIN to install or remove apps");
+                    about: @tr("So that nothing is added to or taken off this device without it.");
+                    checked: Store.pin-for-installs;
+                    toggled(on) => { Store.set-pin-for-installs(on); }
                 }
                 Text {
                     text: @tr("Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.");
@@ -797,148 +658,55 @@ export component SettingsBody inherits Rectangle {
                     ChoiceChip { text: @tr("Light"); selected: Store.theme-mode == 1; clicked => { Store.set-theme(1); } }
                     ChoiceChip { text: @tr("Dark"); selected: Store.theme-mode == 2; clicked => { Store.set-theme(2); } }
                 }
-                HorizontalLayout {
-                    spacing: 12px;
-                    Text {
-                        horizontal-stretch: 1;
-                        text: @tr("Sounds: a quiet tick or pop as you move about and press things.");
-                        color: Theme.text-dim;
-                        font-size: 13px;
-                        wrap: word-wrap;
-                        vertical-alignment: center;
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Sounds");
-                            checked: Store.sounds;
-                            toggled(on) => { Store.set-sounds(on); }
-                        }
-                    }
+                ToggleRow {
+                    about: @tr("Sounds: a quiet tick or pop as you move about and press things.");
+                    label: @tr("Sounds");
+                    checked: Store.sounds;
+                    toggled(on) => { Store.set-sounds(on); }
                 }
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        alignment: center;
-                        spacing: 4px;
-                        Text {
-                            text: @tr("Reduce motion: pages and buttons change at once instead of moving.");
-                            color: Theme.text-dim;
-                            font-size: 13px;
-                            wrap: word-wrap;
-                        }
-                        if Store.system-reduce-motion : Text {
-                            text: @tr("Your system asks for less motion, so it stays on.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Reduce motion");
-                            checked: Theme.reduce-motion;
-                            toggled(on) => { Store.set-reduce-motion(on); }
-                        }
+                ToggleRow {
+                    about: @tr("Reduce motion: pages and buttons change at once instead of moving.");
+                    label: @tr("Reduce motion");
+                    checked: Theme.reduce-motion;
+                    toggled(on) => { Store.set-reduce-motion(on); }
+                    if Store.system-reduce-motion : Text {
+                        text: @tr("Your system asks for less motion, so it stays on.");
+                        color: Theme.text-dim;
+                        font-size: 12px;
+                        wrap: word-wrap;
                     }
                 }
             }
 
             if Store.settings-section == 5 : SettingsCard {
                 title: @tr("Releases");
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 3px;
-                        Text { text: @tr("Include pre-releases"); color: Theme.text; font-size: 14px; }
-                        Text {
-                            text: @tr("Offer betas and release candidates as soon as they are published. They may be unstable.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Include pre-releases");
-                            checked: Store.include-prereleases;
-                            toggled(on) => { Store.set-prereleases(on); }
-                        }
-                    }
+                ToggleRow {
+                    title: @tr("Include pre-releases");
+                    about: @tr("Offer betas and release candidates as soon as they are published. They may be unstable.");
+                    checked: Store.include-prereleases;
+                    toggled(on) => { Store.set-prereleases(on); }
                 }
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 3px;
-                        Text { text: @tr("Show ratings and reviews"); color: Theme.text; font-size: 14px; }
-                        Text {
-                            text: @tr("They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Show ratings and reviews");
-                            checked: Store.show-ratings;
-                            toggled(on) => { Store.set-ratings(on); }
-                        }
-                    }
+                ToggleRow {
+                    title: @tr("Show ratings and reviews");
+                    about: @tr("They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent.");
+                    checked: Store.show-ratings;
+                    toggled(on) => { Store.set-ratings(on); }
                 }
             }
 
             if Store.settings-section == 5 : SettingsCard {
                 title: @tr("Updates");
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 3px;
-                        Text { text: @tr("Check for updates when the store opens"); color: Theme.text; font-size: 14px; wrap: word-wrap; }
-                        Text {
-                            text: @tr("Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Check for updates when the store opens");
-                            checked: Store.check-updates-on-start;
-                            toggled(on) => { Store.set-check-on-start(on); }
-                        }
-                    }
+                ToggleRow {
+                    title: @tr("Check for updates when the store opens");
+                    about: @tr("Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page.");
+                    checked: Store.check-updates-on-start;
+                    toggled(on) => { Store.set-check-on-start(on); }
                 }
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 3px;
-                        Text { text: @tr("Update apps automatically"); color: Theme.text; font-size: 14px; wrap: word-wrap; }
-                        Text {
-                            text: @tr("Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Update apps automatically");
-                            checked: Store.auto-update;
-                            toggled(on) => { Store.set-auto-update(on); }
-                        }
-                    }
+                ToggleRow {
+                    title: @tr("Update apps automatically");
+                    about: @tr("Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.");
+                    checked: Store.auto-update;
+                    toggled(on) => { Store.set-auto-update(on); }
                 }
                 HorizontalLayout {
                     spacing: 12px;
@@ -964,27 +732,11 @@ export component SettingsBody inherits Rectangle {
                         }
                     }
                 }
-                if Store.tray-available : HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 3px;
-                        Text { text: @tr("Keep Bilby in the system tray when its window is closed"); color: Theme.text; font-size: 14px; wrap: word-wrap; }
-                        Text {
-                            text: @tr("Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.");
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle {
-                            label: @tr("Keep Bilby in the system tray when its window is closed");
-                            checked: Store.close-to-tray;
-                            toggled(on) => { Store.set-close-to-tray(on); }
-                        }
-                    }
+                if Store.tray-available : ToggleRow {
+                    title: @tr("Keep Bilby in the system tray when its window is closed");
+                    about: @tr("Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.");
+                    checked: Store.close-to-tray;
+                    toggled(on) => { Store.set-close-to-tray(on); }
                 }
             }
 
@@ -1196,18 +948,11 @@ export component SettingsBody inherits Rectangle {
                         }
                     }
                 }
-                HorizontalLayout {
-                    spacing: 12px;
-                    VerticalLayout {
-                        horizontal-stretch: 1;
-                        spacing: 2px;
-                        Text { text: @tr("Ask where to save each download"); color: Theme.text; font-size: 14px; }
-                        Text { text: @tr("A folder chooser opens before each file is fetched. Backing out of it cancels the download."); color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Toggle { label: @tr("Ask where to save each download"); checked: Store.ask-where; toggled(on) => { Store.set-ask-where(on); } }
-                    }
+                ToggleRow {
+                    title: @tr("Ask where to save each download");
+                    about: @tr("A folder chooser opens before each file is fetched. Backing out of it cancels the download.");
+                    checked: Store.ask-where;
+                    toggled(on) => { Store.set-ask-where(on); }
                 }
                 // Side by side where there is room, stacked on a phone.
                 if !compact : HorizontalLayout {

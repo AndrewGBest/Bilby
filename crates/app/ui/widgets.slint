@@ -453,6 +453,32 @@ export component Toggle inherits Rectangle {
     }
 }
 
+// A setting that is on or off: what it is, a line on what it does, and its switch.
+// Anything put inside goes under the words (a note on why it is as it is).
+export component ToggleRow inherits HorizontalLayout {
+    // Empty where the line below says it all ("Sounds: a quiet tick…").
+    in property <string> title;
+    // Under the title, smaller; or the whole of it, where there is no title.
+    in property <string> about;
+    in property <bool> checked;
+    // What a screen reader calls the switch, where the title alone would not say.
+    in property <string> label: root.title;
+    callback toggled(bool);
+    spacing: 12px;
+    VerticalLayout {
+        horizontal-stretch: 1;
+        alignment: center;
+        spacing: 2px;
+        if root.title != "" : Text { text: root.title; color: Theme.text; font-size: 14px; wrap: word-wrap; }
+        if root.about != "" : Text { text: root.about; color: Theme.text-dim; font-size: root.title == "" ? 13px : 12px; wrap: word-wrap; }
+        @children
+    }
+    VerticalLayout {
+        alignment: center;
+        Toggle { label: root.label; checked: root.checked; toggled(on) => { root.toggled(on); } }
+    }
+}
+
 // Something to know before going on (it needs another app first, it is not for this
 // device): one look for every such warning, so it reads as one wherever it is.
 export component Callout inherits Rectangle {
