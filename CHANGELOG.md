@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- A website's picture is no longer fetched for an address typed into a search, nor
+  ever from a device on your own network, and a site that turned Bilby away is left
+  alone for a day instead of being asked again at every start.
+
 - A download never takes the place of a file of the same name in your downloads
   folder: a second one is named like "tool (2).tar.gz". A file is given its name
   there only once its checksum has been checked, so a file that failed the check

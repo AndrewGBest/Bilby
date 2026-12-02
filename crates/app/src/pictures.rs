@@ -231,9 +231,12 @@ impl App {
                     }
                     // No address yet. A logo found on an earlier visit is used; otherwise
                     // the question stays open, because the address may still arrive.
-                    // A website's picture comes from the site itself.
+                    // A website's picture comes from the site itself: only for one
+                    // Bilby lists, or one on a page the person has before them. Not
+                    // for an address typed into a search: the site would learn of it.
                     None if id.source == SourceKind::Web => {
-                        if requested.insert(own.clone()) {
+                        let known = bilby_core::source::web::listed(&id.key).is_some();
+                        if (known || few.contains(&id.to_string())) && requested.insert(own.clone()) {
                             wanted.push((own, id.clone(), Some(SITE_ICON.to_string())));
                         }
                     }

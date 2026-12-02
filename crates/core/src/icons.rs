@@ -213,7 +213,13 @@ pub fn fetch_site(http: &dyn Http, dir: &Path, key: &str, host: &str) -> Result<
         Some(known) => return Ok(known),
         None => {}
     }
-    if !crate::model::valid_key(SourceKind::Web, host) {
+    // Not a device on the person's own network: asking it would say what Bilby is
+    // looking at to whatever answers there.
+    if !crate::model::valid_key(SourceKind::Web, host) || crate::http::is_local(&format!("https://{host}/")) {
+        return Ok(None);
+    }
+    // A site that turned Bilby away is left alone for a day, not asked at every start.
+    if fresh_note(&dir.join(format!("{key}.refused")), 24 * 3600) {
         return Ok(None);
     }
     std::fs::create_dir_all(dir)?;
@@ -301,7 +307,10 @@ pub fn fetch_site(http: &dyn Http, dir: &Path, key: &str, host: &str) -> Result<
     // Something could not be reached: ask again another time, since the picture may
     // be the one that did not answer. Everything answered, with nothing usable: remember.
     match unreachable {
-        Some(e) => Err(e),
+        Some(e) => {
+            let _ = std::fs::write(dir.join(format!("{key}.refused")), b"");
+            Err(e)
+        }
         _ => {
             std::fs::write(dir.join(format!("{key}.none")), SITE_NONE)?;
             Ok(None)
@@ -315,12 +324,16 @@ const SITE_NONE: &[u8] = b"3";
 /// Is this note that a site has no picture one to believe: written by this version,
 /// within the last week?
 fn site_has_none(note: &Path) -> bool {
-    let fresh = std::fs::metadata(note)
+    fresh_note(note, 7 * 24 * 3600) && std::fs::read(note).is_ok_and(|said| said == SITE_NONE)
+}
+
+/// Was this note written less than `seconds` ago?
+fn fresh_note(note: &Path, seconds: u64) -> bool {
+    std::fs::metadata(note)
         .and_then(|m| m.modified())
         .ok()
         .and_then(|then| then.elapsed().ok())
-        .is_some_and(|age| age < std::time::Duration::from_secs(7 * 24 * 3600));
-    fresh && std::fs::read(note).is_ok_and(|said| said == SITE_NONE)
+        .is_some_and(|age| age < std::time::Duration::from_secs(seconds))
 }
 
 /// `https://host/` of an https address.
@@ -604,6 +617,23 @@ mod site_tests {
     use super::*;
     use std::collections::HashMap;
     use std::sync::Mutex;
+
+    /// A device on the person's own network is never asked for a picture, nor is a
+    /// site that turned Bilby away within the last day.
+    #[test]
+    fn a_local_device_and_a_site_that_refused_are_not_asked() {
+        let dir = std::env::temp_dir().join(format!("bilby-site-quiet-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let web = Web(HashMap::new(), Mutex::new(Vec::new()));
+        for host in ["nas.local", "192.168.1.20", "router"] {
+            assert!(fetch_site(&web, &dir, &format!("web-{host}"), host).unwrap().is_none(), "{host}");
+        }
+        std::fs::write(dir.join("web-busy.example.refused"), b"").unwrap();
+        assert!(fetch_site(&web, &dir, "web-busy.example", "busy.example").unwrap().is_none());
+        assert!(web.1.lock().unwrap().is_empty(), "nothing was asked: {:?}", web.1.lock().unwrap());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     /// A made-up web: each address answers with what the test gave it.
     struct Web(HashMap<&'static str, Vec<u8>>, Mutex<Vec<String>>);
