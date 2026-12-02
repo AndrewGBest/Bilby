@@ -624,7 +624,10 @@ impl App {
         });
         store.set_health(l(health.map(|line| line.text).unwrap_or_default()));
         store.set_technical(ModelRc::new(VecModel::from(technical(&details.summary, release, &store))));
-        store.set_warning(l(warnings.join("\n")));
+        // Each in the language in use by itself, and one made of a store's several
+        // notices a sentence at a time.
+        let warnings: Vec<String> = warnings.iter().map(|warning| crate::i18n::tr_sentences(warning)).collect();
+        store.set_warning(warnings.join("\n").into());
         // A shop says when a game came out, which is not when it last changed:
         // the day is shown, and nothing is said of how long ago it was "updated".
         let a_shop = matches!(details.summary.id.source, SourceKind::Gog | SourceKind::Steam);

@@ -1295,8 +1295,20 @@ msgid "Install"
 msgstr "Installer"
 
 msgctxt "TvShell"
+msgid "Install"
+msgstr "Installer"
+
+msgctxt "TvShell"
 msgid "Install again"
 msgstr "Réinstaller"
+
+msgctxt "DetailsBody"
+msgid "Install anyway"
+msgstr "Installer quand même"
+
+msgctxt "TvShell"
+msgid "Install anyway"
+msgstr "Installer quand même"
 
 msgctxt "DetailsBody"
 msgid "Install from what it brought"

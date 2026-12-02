@@ -833,7 +833,7 @@ export component TvShell inherits Rectangle {
     // An update is waiting with the tool that installed it, not with the store.
     property <bool> outside: Store.outside-update && !busy && !Store.queued;
     property <bool> open-instead: Store.can-open && !is-update && !outside && !busy;
-    property <string> main-action: busy ? @tr("Cancel") : Store.queued ? @tr("Queued") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.options.length == 0 ? "" : Store.installed-version != "" && !Store.is-website ? @tr("Install again") : Store.options[0].verb;
+    property <string> main-action: busy ? @tr("Cancel") : Store.queued ? @tr("Queued") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.options.length == 0 ? "" : Store.installed-version != "" && !Store.is-website ? @tr("Install again") : Store.app.alert != "" && Store.options[0].verb == @tr("Install") ? @tr("Install anyway") : Store.options[0].verb;
     // The buttons on an app's page, left to right: the main one, Favourite, Other files
     // (when there are any) and Remove (when the app is in the library).
     // Other versions of the service and other sources of the app come first in the
@@ -3308,7 +3308,7 @@ export component TvShell inherits Rectangle {
                 if Store.release-date != "" : TvFact { u: root.u; name: @tr("Released"); value: Store.release-date; }
                 if Store.license != "" : TvFact { u: root.u; name: @tr("Licence"); value: Store.license-kind != "" ? Store.license-kind : Store.license; }
                 if Store.source-notes != "" : Text { text: Store.source-notes; color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
-                if Store.options.length > 0 : TvFact { u: root.u; name: @tr("Works on"); value: Store.platform-title; }
+                if Store.options.length > 0 && Store.app.alert == "" : TvFact { u: root.u; name: @tr("Works on"); value: Store.platform-title; }
                 if Store.options.length > 0 : TvFact { u: root.u; name: @tr("Kind of file"); value: Store.options[0].label; }
                 if Store.options.length > 0 && Store.options[0].size != "" : TvFact { u: root.u; name: @tr("Download size"); value: Store.options[0].size; }
                 // What the source does to keep the person safe: read, not pressed.

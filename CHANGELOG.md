@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- A game whose anti-cheat keeps it from being played on Linux leads with that: the
+  warning is said right under its button, the button reads "Install anyway" and is no
+  longer the filled one, nothing says it "works on" Linux, and its tile offers no
+  quick install. On the TV likewise. A screen reader now reads an app page's main
+  button as it is written ("Reinstall", "Queued · take it out"). A game's notices from
+  Steam (not released yet, another account it needs) are translated each by itself.
+
 - Versions are compared properly: a release candidate is newer than a beta, "source"
   in a name is not a test build, an epoch outranks everything ("1:2.0"), and a
   system's own packages are ordered as dpkg or rpm orders them. On Fedora and

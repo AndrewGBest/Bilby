@@ -240,6 +240,45 @@ pub fn tr(text: &str) -> String {
     })
 }
 
+/// `text` in the language in use, where it may be several sentences put together (a
+/// store's notices about a game): as a whole where it is known so, else a sentence at a
+/// time, as each is known by itself.
+pub fn tr_sentences(text: &str) -> String {
+    let catalog = current().read().unwrap();
+    sentences_in(&catalog, text)
+}
+
+fn sentences_in(catalog: &Catalog, text: &str) -> String {
+    if catalog.code == "en" || text.is_empty() {
+        return text.to_string();
+    }
+    if let Some(whole) = translate(catalog, text, 3) {
+        return whole;
+    }
+    let mut sentences = Vec::new();
+    let mut start = 0;
+    for (at, c) in text.char_indices() {
+        let next = text[at + c.len_utf8()..].chars().next();
+        if matches!(c, '.' | '?' | '!') && next == Some(' ') {
+            sentences.push(&text[start..=at]);
+            start = at + c.len_utf8() + 1;
+        }
+    }
+    sentences.push(&text[start..]);
+    sentences
+        .into_iter()
+        .filter(|s| !s.trim().is_empty())
+        .map(|s| {
+            translate(catalog, s, 3).unwrap_or_else(|| {
+                // Noted, as `tr` notes what it has no translation of.
+                MISSED.lock().unwrap_or_else(|e| e.into_inner()).insert(s.to_string());
+                s.to_string()
+            })
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
 /// What `tr` was asked for and had no translation of, in this run: for tests that
 /// look for text left in English.
 static MISSED: std::sync::Mutex<std::collections::BTreeSet<String>> =
@@ -335,6 +374,13 @@ mod tests {
         let de = load("de");
         let said = translate(&de, "Actively maintained: new version 1 day ago.", 3).unwrap();
         assert!(said.contains("vor 1 Tag") && !said.contains("Tagen"), "{said}");
+    }
+
+    #[test]
+    fn notices_put_together_are_translated_a_sentence_at_a_time() {
+        let de = load("de");
+        let said = sentences_in(&de, "Not released yet. Steam is not installed on this device.");
+        assert!(!said.contains("Not released") && !said.contains("Steam is not installed"), "{said}");
     }
 
     #[test]
