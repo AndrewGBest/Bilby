@@ -864,6 +864,14 @@ msgctxt "DetailRow"
 msgid "Copy {}"
 msgstr "{}をコピー"
 
+msgctxt "SettingsCards"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © Bilby の貢献者。Bilby はフリーソフトウェアです。GNU 一般公衆利用許諾書 第 3 版に従って共有・改変できます。一切の保証はありません。"
+
+msgctxt "TvShell"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © Bilby の貢献者。Bilby はフリーソフトウェアです。GNU 一般公衆利用許諾書 第 3 版に従って共有・改変できます。一切の保証はありません。"
+
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
 msgstr "このアプリを読み込めませんでした"
@@ -1409,6 +1417,10 @@ msgctxt "TvShell"
 msgid "Is this the same app as another listing?"
 msgstr "別の掲載と同じアプリですか?"
 
+msgctxt "SettingsCards"
+msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
+msgstr "他の人が作ったリストを同梱しています：AreWeAntiCheatYet のもの（MIT）、StevenBlack の hosts と Tiuxo・brijrajparmar27 のリスト（CC BY 4.0）、Block List Project のもの、Google の Chrome UX Report（CC BY 4.0）。ProtonDB のレポートは表示する場所で取得します。"
+
 msgctxt "TvShell"
 msgid "It did not"
 msgstr "動かなかった"
@@ -1541,6 +1553,14 @@ msgstr "ライセンス"
 msgctxt "TvShell"
 msgid "Licence"
 msgstr "ライセンス"
+
+msgctxt "SettingsCards"
+msgid "Licences and notices"
+msgstr "ライセンスと表示"
+
+msgctxt "TvShell"
+msgid "Licences and notices"
+msgstr "ライセンスと表示"
 
 msgctxt "SettingsCards"
 msgid "Light"

@@ -864,6 +864,14 @@ msgctxt "DetailRow"
 msgid "Copy {}"
 msgstr "{} कॉपी करें"
 
+msgctxt "SettingsCards"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © Bilby के योगदानकर्ता। Bilby मुक्त सॉफ़्टवेयर है: आप इसे GNU General Public License, संस्करण 3 के तहत साझा और बदल सकते हैं। इसके साथ कोई वारंटी नहीं है।"
+
+msgctxt "TvShell"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © Bilby के योगदानकर्ता। Bilby मुक्त सॉफ़्टवेयर है: आप इसे GNU General Public License, संस्करण 3 के तहत साझा और बदल सकते हैं। इसके साथ कोई वारंटी नहीं है।"
+
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
 msgstr "यह ऐप लोड नहीं हो सका"
@@ -1410,6 +1418,10 @@ msgctxt "TvShell"
 msgid "Is this the same app as another listing?"
 msgstr "क्या यह किसी दूसरी लिस्टिंग वाला ही ऐप है?"
 
+msgctxt "SettingsCards"
+msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
+msgstr "इसमें दूसरों की बनाई सूचियाँ हैं: AreWeAntiCheatYet की (MIT), StevenBlack के hosts और उनमें Tiuxo व brijrajparmar27 की सूचियाँ (CC BY 4.0), Block List Project की, और Google की Chrome UX Report (CC BY 4.0)। ProtonDB की रिपोर्टें वहीं माँगी जाती हैं जहाँ वे दिखती हैं।"
+
 msgctxt "TvShell"
 msgid "It did not"
 msgstr "नहीं चला"
@@ -1543,6 +1555,14 @@ msgstr "लाइसेंस"
 msgctxt "TvShell"
 msgid "Licence"
 msgstr "लाइसेंस"
+
+msgctxt "SettingsCards"
+msgid "Licences and notices"
+msgstr "लाइसेंस और सूचनाएँ"
+
+msgctxt "TvShell"
+msgid "Licences and notices"
+msgstr "लाइसेंस और सूचनाएँ"
 
 msgctxt "SettingsCards"
 msgid "Light"

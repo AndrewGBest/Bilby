@@ -543,6 +543,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.refresh(ui);
     });
     on!(on_open_url, |app, ui, url| { app.open_address(ui, &url) });
+    on!(on_open_licences, |app, ui| { app.open_licences(ui) });
     on!(on_set_in_menu, |app, ui, shown| {
         app.update_state(ui, |state| state.settings.hide_from_menu = !shown);
         app.apply_menu_entry(ui);

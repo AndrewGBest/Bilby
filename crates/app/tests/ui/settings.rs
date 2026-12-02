@@ -586,3 +586,15 @@ fn settings_say_what_takes_room_and_clear_spent_installers_when_asked() {
     assert_eq!(std::fs::read_to_string(s.dirs.downloads.join("mine.txt")).unwrap(), "kept");
     assert_eq!((s.store().get_storage_left().as_str(), s.store().get_storage_left_count()), ("", 0));
 }
+
+#[test]
+fn about_opens_bilbys_licence_and_what_it_owes_others() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.click("Licences and notices");
+    let opened = s.opened.lock().unwrap().last().cloned().expect("a file was opened");
+    let text = std::fs::read_to_string(&opened).unwrap();
+    assert!(text.starts_with("                    GNU GENERAL PUBLIC LICENSE"), "the licence comes first");
+    assert!(text.contains("# Third-party notices"), "then the notices");
+    assert!(s.has("Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."));
+}

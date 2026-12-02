@@ -12,6 +12,10 @@ name: Release
 # It can also be started by hand from the Actions page with the version to release;
 # the release then creates the tag, on the commit the workflow ran from.
 #
+# Every file carries Bilby's licence and the notices owed to everything it is built
+# from (scripts/notices.py): inside the program, where About opens them, and beside it
+# in the archives, the .dmg and the AppImage.
+#
 # Beside the files go SHA256SUMS, for checking a download by hand, and a signed
 # record of where each file was built (`gh attestation verify`). [An installed copy
 # does not read either yet: it checks its update against GitHub's own checksum.]
@@ -67,6 +71,12 @@ jobs:
           targets: ${{ matrix.target }}
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev libxkbcommon-dev libwebkit2gtk-4.1-dev libgtk-3-dev libasound2-dev
+      # The notices, put into the program as it is built (crates/app/build.rs).
+      - name: Notices
+        shell: bash
+        run: |
+          python3 scripts/notices.py THIRD-PARTY-NOTICES.md || python scripts/notices.py THIRD-PARTY-NOTICES.md
+          echo "BILBY_NOTICES=$PWD/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
       - run: cargo build --locked --release --target ${{ matrix.target }} -p bilby -p bilby-cli
       # The sign-in window. On Windows and macOS it is part of bilby itself; on Linux it
       # is its own program, so bilby starts on systems without WebKitGTK.
@@ -77,7 +87,7 @@ jobs:
         run: |
           name="bilby-${VERSION}-${{ matrix.target }}"
           mkdir "$name"
-          cp README.md "$name/"
+          cp README.md LICENSE THIRD-PARTY-NOTICES.md "$name/"
           if [ "${{ matrix.archive }}" = "zip" ]; then
             cp "target/${{ matrix.target }}/release/bilby.exe" "target/${{ matrix.target }}/release/bilby-cli.exe" "$name/"
             7z a "$name.zip" "$name"
@@ -127,6 +137,7 @@ jobs:
           # Not signed by a registered developer; this marks it as whole, which Apple
           # silicon requires before it will start anything.
           codesign --force --deep -s - "$app"
+          cp LICENSE THIRD-PARTY-NOTICES.md dmg/
           ln -s /Applications dmg/Applications
           hdiutil create -volname Bilby -srcfolder dmg -ov -format UDZO "bilby-${VERSION}-aarch64-macos.dmg"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -159,6 +170,10 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK" "platforms;android-34" "build-tools;34.0.0" > /dev/null
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
       - run: cargo install cargo-apk --version 0.10.0 --locked
+      - name: Notices
+        run: |
+          python3 scripts/notices.py THIRD-PARTY-NOTICES.md
+          echo "BILBY_NOTICES=$PWD/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
       # Built without the project's key: the build runs every dependency's own build
       # script, and none of them is to see it. cargo-apk will not build a release
       # without some key, so it is given one made for this run and thrown away.

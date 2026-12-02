@@ -2078,5 +2078,8 @@
  "Trailers": "예고편",
  "Cisco publishes no OpenH264 for this system": "Cisco는 이 시스템용 OpenH264를 내놓지 않습니다",
  "Cisco's OpenH264 could not be unpacked: {}": "Cisco의 OpenH264 압축을 풀 수 없습니다: {}",
- "The OpenH264 fetched is not the file Cisco published, and was not kept.": "받은 OpenH264가 Cisco가 내놓은 파일이 아니어서 보관하지 않았습니다."
+ "The OpenH264 fetched is not the file Cisco published, and was not kept.": "받은 OpenH264가 Cisco가 내놓은 파일이 아니어서 보관하지 않았습니다.",
+ "Licences and notices": "라이선스 및 고지",
+ "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.": "Copyright © Bilby 기여자. Bilby는 자유 소프트웨어입니다. GNU 일반 공중 사용 허가서 3판에 따라 공유하고 수정할 수 있습니다. 어떠한 보증도 없습니다.",
+ "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "다른 사람이 만든 목록을 담고 있습니다: AreWeAntiCheatYet의 목록(MIT), StevenBlack의 hosts와 Tiuxo·brijrajparmar27의 목록(CC BY 4.0), Block List Project의 목록, Google의 Chrome UX Report(CC BY 4.0). ProtonDB의 보고는 표시되는 곳에서 가져옵니다."
 }

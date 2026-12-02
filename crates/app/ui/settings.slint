@@ -1040,6 +1040,22 @@ export component SettingsCards inherits Rectangle {
                     font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
+                Text {
+                    text: @tr("Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: @tr("It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-small;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    Button { text: @tr("Licences and notices"); primary: false; clicked => { Store.open-licences(); } }
+                }
                 if Store.plays-trailers : Text {
                     text: @tr("OpenH264 Video Codec provided by Cisco Systems, Inc.");
                     color: Theme.text-dim;

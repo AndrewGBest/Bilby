@@ -2106,5 +2106,8 @@
  "Trailers": "ट्रेलर",
  "Cisco publishes no OpenH264 for this system": "Cisco इस सिस्टम के लिए OpenH264 जारी नहीं करता",
  "Cisco's OpenH264 could not be unpacked: {}": "Cisco का OpenH264 अनपैक नहीं हो सका: {}",
- "The OpenH264 fetched is not the file Cisco published, and was not kept.": "लाया गया OpenH264 वह फ़ाइल नहीं है जो Cisco ने जारी की थी, इसलिए रखा नहीं गया।"
+ "The OpenH264 fetched is not the file Cisco published, and was not kept.": "लाया गया OpenH264 वह फ़ाइल नहीं है जो Cisco ने जारी की थी, इसलिए रखा नहीं गया।",
+ "Licences and notices": "लाइसेंस और सूचनाएँ",
+ "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.": "Copyright © Bilby के योगदानकर्ता। Bilby मुक्त सॉफ़्टवेयर है: आप इसे GNU General Public License, संस्करण 3 के तहत साझा और बदल सकते हैं। इसके साथ कोई वारंटी नहीं है।",
+ "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "इसमें दूसरों की बनाई सूचियाँ हैं: AreWeAntiCheatYet की (MIT), StevenBlack के hosts और उनमें Tiuxo व brijrajparmar27 की सूचियाँ (CC BY 4.0), Block List Project की, और Google की Chrome UX Report (CC BY 4.0)। ProtonDB की रिपोर्टें वहीं माँगी जाती हैं जहाँ वे दिखती हैं।"
 }

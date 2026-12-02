@@ -20,6 +20,13 @@ if [ -f "$(dirname "$binary")/bilby-signin" ]; then
   cp "$(dirname "$binary")/bilby-signin" "$app/usr/bin/bilby-signin"
   chmod 755 "$app/usr/bin/bilby-signin"
 fi
+# Bilby's licence, and the notices owed to what it is built from where a release
+# made them (scripts/notices.py), where a system keeps such things.
+mkdir -p "$app/usr/share/doc/bilby"
+cp "$here/../../LICENSE" "$app/usr/share/doc/bilby/"
+if [ -f "$here/../../THIRD-PARTY-NOTICES.md" ]; then
+  cp "$here/../../THIRD-PARTY-NOTICES.md" "$app/usr/share/doc/bilby/"
+fi
 cp "$here/bilby.desktop" "$app/bilby.desktop"
 cp "$here/bilby.desktop" "$app/usr/share/applications/bilby.desktop"
 cp "$here/../bilby.png" "$app/bilby.png"

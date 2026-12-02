@@ -864,6 +864,14 @@ msgctxt "DetailRow"
 msgid "Copy {}"
 msgstr "{} kopieren"
 
+msgctxt "SettingsCards"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © die Mitwirkenden an Bilby. Bilby ist freie Software: Du darfst es unter der GNU General Public License, Version 3, weitergeben und ändern. Es kommt ohne jede Gewährleistung."
+
+msgctxt "TvShell"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © die Mitwirkenden an Bilby. Bilby ist freie Software: Du darfst es unter der GNU General Public License, Version 3, weitergeben und ändern. Es kommt ohne jede Gewährleistung."
+
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
 msgstr "Diese App konnte nicht geladen werden"
@@ -1410,6 +1418,10 @@ msgctxt "TvShell"
 msgid "Is this the same app as another listing?"
 msgstr "Ist das dieselbe App wie ein anderer Eintrag?"
 
+msgctxt "SettingsCards"
+msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
+msgstr "Es enthält Listen anderer: die von AreWeAntiCheatYet (MIT), StevenBlacks Hosts mit Listen von Tiuxo und brijrajparmar27 (CC BY 4.0), die des Block List Project und den Chrome UX Report von Google (CC BY 4.0). ProtonDBs Berichte werden dort abgefragt, wo sie gezeigt werden."
+
 msgctxt "TvShell"
 msgid "It did not"
 msgstr "Nein"
@@ -1543,6 +1555,14 @@ msgstr "Lizenz"
 msgctxt "TvShell"
 msgid "Licence"
 msgstr "Lizenz"
+
+msgctxt "SettingsCards"
+msgid "Licences and notices"
+msgstr "Lizenzen und Hinweise"
+
+msgctxt "TvShell"
+msgid "Licences and notices"
+msgstr "Lizenzen und Hinweise"
 
 msgctxt "SettingsCards"
 msgid "Light"
