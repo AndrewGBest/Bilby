@@ -21,6 +21,9 @@ any release may change how something works.
   needs another account or launcher as well says so ("Steam says it also needs: EA
   Account").
 
+- Screen readers can read Bilby: every button, tab and switch is announced by its
+  name. Before, the names were there but never handed to the system.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

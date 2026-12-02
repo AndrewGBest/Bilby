@@ -59,6 +59,14 @@ jobs:
       # the headless UI tests. None of them need the internet. On Linux, tests/binary.rs
       # also runs the real application under xvfb.
       - run: cargo test --workspace
+      # A screen reader can find the app's buttons by their names (see the script).
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y at-spi2-core python3-gi gir1.2-atspi-2.0 dbus
+          cargo build -p bilby
+          scripts/screen-reader.sh
+        env:
+          PYTHON: /usr/bin/python3
 
   # The oldest Rust that Cargo.toml promises (`rust-version`) still builds everything.
   oldest-rust:

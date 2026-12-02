@@ -135,7 +135,7 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 | Sign-in | Komi (optional) | **By design**: no Bilby account. Signing in to GitHub, Steam or GOG is optional and stays between the device and that service |
 | Light and dark themes | Komi (plus AMOLED, dynamic colour, skins) | Yes (light, dark, follow the system) |
 | Translated interface | Komi (14 languages), Obtainium | Yes: twelve languages, not yet checked by native speakers |
-| Keyboard, remote and screen-reader use | not documented elsewhere | Keyboard and remote: yes, tested. Screen readers: every control has a tested label, but no real screen reader has been tried |
+| Keyboard, remote and screen-reader use | not documented elsewhere | Keyboard and remote: yes, tested. Screen readers: every control has a tested label, and on Linux a check in CI finds the buttons over AT-SPI, as Orca does; Orca itself has not been tried |
 | Android, Windows, macOS, Linux apps you can download today | Komi | Yes, for all four. Linux is the system it has been used on most; see the README for what has been tried where |
 
 ## What to do next, in order
