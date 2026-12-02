@@ -890,7 +890,6 @@
  "That file lists no apps Bilby can use. Each needs an id, a name and at least one release with a file.": "Esse arquivo não lista nenhum app que o Bilby possa usar. Cada um precisa de um ID, um nome e pelo menos uma versão com um arquivo.",
  "That folder cannot be used: it must be a full path that this account can write to.": "Essa pasta não pode ser usada: precisa ser um caminho completo em que esta conta possa gravar.",
  "That is Bilby itself, which you are using. To remove it, delete its file.": "Esse é o próprio Bilby, que você está usando. Para removê-lo, apague o arquivo dele.",
- "That is not a web address. It should start with https:// (or http:// for a server on your own network).": "Isso não é um endereço da web. Deve começar com https:// (ou http:// para um servidor na sua própria rede).",
  "That is not an address this can open.": "Esse não é um endereço que dê para abrir aqui.",
  "That is not the PIN. Try again.": "Esse não é o PIN. Tente de novo.",
  "That page cannot be opened from here.": "Essa página não pode ser aberta daqui.",
@@ -2001,5 +2000,7 @@
  "Leave": "Sair",
  "Leave the TV layout?": "Sair do layout de TV?",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "O layout de computador é feito para mouse e teclado. Só com um controle remoto, talvez você não consiga voltar a este.",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "Cole um link magnet, ou o endereço de um arquivo torrent, onde você pesquisa, e o torrent ganha uma página própria. O Bilby não inclui sites de torrent próprios: uma pesquisa encontra os torrents que os criadores publicam do próprio software, os do Internet Archive (abaixo, até você desativar) e o que você adicionar aqui. No modo família, encontra só os dos criadores."
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "Cole um link magnet, ou o endereço de um arquivo torrent, onde você pesquisa, e o torrent ganha uma página própria. O Bilby não inclui sites de torrent próprios: uma pesquisa encontra os torrents que os criadores publicam do próprio software, os do Internet Archive (abaixo, até você desativar) e o que você adicionar aqui. No modo família, encontra só os dos criadores.",
+ "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Esse não é um endereço que o Bilby possa usar. Ele deve começar com https://, ou com http:// para um servidor da sua própria rede.",
+ "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} foi pedido por http sem criptografia, que o Bilby usa só para dispositivos da sua própria rede."
 }

@@ -6,6 +6,14 @@ any release may change how something works.
 
 ## Unreleased
 
+- Bilby uses plain http only for devices on your own network (your qBittorrent,
+  Prowlarr or Jackett, a list on your NAS). Anything on the internet is fetched over
+  https, redirects included, and an http address there is refused with the reason.
+  A list of your own served over http offers a file at an http address only with
+  its checksum, and only if the list came over https. Apps from such a list are
+  never updated by themselves. Links on a Linux TV open in Longboard only when they
+  are https, as everywhere else.
+
 - On Linux, games whose anti-cheat keeps them from being played say so: their tile
   reads "Blocked on Linux" (League of Legends, VALORANT, Fortnite, Apex Legends,
   Destiny 2, GTA V, Roblox, …) or "Anti-cheat fails on Linux", and their page says in red whose

@@ -366,7 +366,7 @@ fn a_list_on_the_persons_own_server_can_be_added_and_its_apps_installed() {
     s.store().invoke_add_own_source("https://workshop.example/not-a-list".into());
     assert!(s.store().get_toast().starts_with("Not added."), "{}", s.store().get_toast());
     s.store().invoke_add_own_source("ftp://workshop.example/apps.json".into());
-    assert!(s.store().get_toast().contains("not a web address"), "{}", s.store().get_toast());
+    assert!(s.store().get_toast().contains("not an address Bilby can use"), "{}", s.store().get_toast());
     assert!(s.saved().settings.own_sources.is_empty());
 
     // The real one is fetched, named by what it calls itself, and remembered.

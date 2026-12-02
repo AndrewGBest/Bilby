@@ -7,8 +7,9 @@ searched, shown on the home page and installed like any others.
 
 ## The list
 
-One JSON file, at any `https://` address (or `http://` for a server on your own
-network):
+One JSON file, at any `https://` address, or `http://` for a server on your own
+network (a private address such as `192.168.1.20`, or a name such as `nas` or
+`nas.local`). Bilby never uses plain `http://` for anything on the internet.
 
 ```json
 {
@@ -51,7 +52,7 @@ network):
 | `releases` | yes | Newest first. Each needs a `version` and at least one file |
 | `files[].url` | yes | A full address, a path from the server's root (`/files/x`), or a name beside the list (`x.AppImage`) |
 | `files[].name` | no | The file's name, when the address does not end in it |
-| `files[].sha256` | no | The file's SHA-256. When given, Bilby checks the download against it and refuses a file that differs |
+| `files[].sha256` | no | The file's SHA-256. When given, Bilby checks the download against it and refuses a file that differs. Needed for a file at an `http://` address, which is offered only when the list itself is served over `https://` |
 | `files[].size` | no | In bytes, for showing the size before downloading |
 
 ## How Bilby picks the file
@@ -71,6 +72,9 @@ A file Bilby cannot place is still listed under "Other versions and files".
 - **Trust.** Bilby does not review a list or what is on it. Whoever adds your list is
   trusting you, and the Settings page tells them so. Give a `sha256` for every file,
   and serve the list over `https://`.
+- **Plain http.** Anyone on the way can change what is sent over `http://`, even on a
+  home network. Apps from a list served that way are never updated without the
+  person pressing the button.
 - **Updates.** Bilby reads the list again when it looks for updates. Put a new release
   first in `releases` and people who installed the app are offered it.
 - **Nothing is sent to you** beyond the ordinary request for the list and the files.

@@ -273,6 +273,11 @@ impl App {
         let longboard =
             self.opens_sites_in_longboard().then(|| bilby_core::install::find_longboard(&self.dirs)).flatten();
         let opened = match longboard {
+            // The same rule as for the browser (`install::open_url`): an address from a
+            // listing is anyone's to write, and only an https one is opened.
+            Some(_) if !url.starts_with("https://") || url.chars().any(|c| c.is_whitespace() || c.is_control()) => {
+                Err(bilby_core::Error::Unsupported(format!("Refusing to open \"{url}\": not an https link")))
+            }
             Some(longboard) => (self.runner)(&longboard.program, &longboard.args(&[format!("--url={url}")])),
             None => (self.browser)(url),
         };

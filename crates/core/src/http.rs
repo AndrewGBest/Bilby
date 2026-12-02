@@ -117,12 +117,52 @@ pub fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+/// Whether an address is on the person's own device or network: `localhost`, a
+/// private or link-local IP address, a name with no dot (`nas`), or one under
+/// `.local`, `.lan`, `.internal` or `.home.arpa`. Only such addresses are asked over
+/// plain http.
+pub fn is_local(url: &str) -> bool {
+    let rest = url.split_once("://").map_or(url, |(_, rest)| rest);
+    let authority = rest.split(['/', '?', '#']).next().unwrap_or("");
+    let authority = authority.rsplit('@').next().unwrap_or(authority);
+    // [::1]:8080, or 192.168.1.2:8080, or nas:8080.
+    let host = match authority.strip_prefix('[') {
+        Some(inside) => inside.split(']').next().unwrap_or(""),
+        None => authority.split(':').next().unwrap_or(""),
+    }
+    .trim_end_matches('.')
+    .to_ascii_lowercase();
+    if host.is_empty() {
+        return false;
+    }
+    if let Ok(ip) = host.parse::<std::net::IpAddr>() {
+        return match ip {
+            std::net::IpAddr::V4(v4) => v4.is_loopback() || v4.is_private() || v4.is_link_local(),
+            std::net::IpAddr::V6(v6) => {
+                let first = v6.segments()[0];
+                // Unique local (fc00::/7) and link-local (fe80::/10).
+                v6.is_loopback() || (first & 0xfe00) == 0xfc00 || (first & 0xffc0) == 0xfe80
+            }
+        };
+    }
+    host == "localhost"
+        || !host.contains('.')
+        || [".localhost", ".local", ".lan", ".internal", ".home.arpa"].iter().any(|end| host.ends_with(end))
+    // (not shown)
+}
+
 /// Real HTTP over rustls.
 #[cfg(feature = "net")]
 pub struct NetHttp {
+    /// For everything on the internet: https only, redirects included.
     agent: ureq::Agent,
     /// The same, but it stops at a redirect and shows it instead of following.
     stopping: ureq::Agent,
+    /// For devices on the person's own network (their qBittorrent, Prowlarr, a list
+    /// on their NAS), which often have no certificate: plain http allowed.
+    local: ureq::Agent,
+    /// The same, stopping at a redirect.
+    local_stopping: ureq::Agent,
     github_token: Option<String>,
     /// Requests to URLs starting with this get GitHub's headers and the token.
     github_api: String,
@@ -148,18 +188,38 @@ impl NetHttp {
                 .try_proxy_from_env(proxy_from_env)
                 .user_agent(concat!("bilby/", env!("CARGO_PKG_VERSION")))
         };
-        let agent = builder().build();
+        let agent = builder().https_only(true).build();
         NetHttp {
             agent,
-            stopping: builder().redirects(0).build(),
+            stopping: builder().https_only(true).redirects(0).build(),
+            // [A device on the network that redirects elsewhere over http is followed:
+            // not seen done by any such program.]
+            local: builder().build(),
+            local_stopping: builder().redirects(0).build(),
             github_token: github_token.filter(|t| !t.trim().is_empty()),
             github_api: format!("{}/", github_api.trim_end_matches('/')),
             quota: std::sync::Mutex::new(None),
         }
     }
 
+    /// Plain http only to the person's own devices; anything else over it is
+    /// refused (by `https_only`), since anyone on the way could change what comes.
+    fn agent_for(&self, url: &str) -> &ureq::Agent {
+        match url.starts_with("http://") && is_local(url) {
+            true => &self.local,
+            false => &self.agent,
+        }
+    }
+
+    fn stopping_for(&self, url: &str) -> &ureq::Agent {
+        match url.starts_with("http://") && is_local(url) {
+            true => &self.local_stopping,
+            false => &self.stopping,
+        }
+    }
+
     fn request(&self, url: &str) -> ureq::Request {
-        let mut req = self.agent.get(url);
+        let mut req = self.agent_for(url).get(url);
         // The Snap Store asks every client which kind of device it is; 16 is "any".
         if url.starts_with("https://api.snapcraft.io/") {
             req = req.set("Snap-Device-Series", "16");
@@ -225,6 +285,9 @@ fn describe_transport_error(url: &str, error: &ureq::Error) -> String {
         ureq::Error::Status(..) => return format!("{host} answered with an error"),
     };
     match kind {
+        ureq::ErrorKind::InsecureRequestHttpsOnly => {
+            format!("{host} was asked for over plain http, which Bilby uses only for devices on your own network.")
+        }
         ureq::ErrorKind::Dns => format!("couldn't find {host}. Check your internet connection."),
         ureq::ErrorKind::ConnectionFailed => format!("couldn't connect to {host}. Check your internet connection."),
         ureq::ErrorKind::Io => format!("the connection to {host} was interrupted. Try again."),
@@ -255,7 +318,7 @@ impl Http for NetHttp {
         let mut here = url.to_string();
         // Each answer is asked for and dropped unread: only where it points matters.
         for _ in 0..8 {
-            let answer = match self.stopping.get(&here).call() {
+            let answer = match self.stopping_for(&here).get(&here).call() {
                 Ok(answer) => answer,
                 Err(ureq::Error::Status(404, _)) => {
                     return Err(Error::NotFound(format!("Nothing was found at {here}")))
@@ -284,7 +347,7 @@ impl Http for NetHttp {
     }
 
     fn post_json(&self, url: &str, body: &str) -> Result<String> {
-        match self.agent.post(url).set("Content-Type", "application/json").send_string(body) {
+        match self.agent_for(url).post(url).set("Content-Type", "application/json").send_string(body) {
             Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
             Err(ureq::Error::Status(404, _)) => Err(Error::NotFound(format!("Nothing was found at {url}"))),
             Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
@@ -297,7 +360,8 @@ impl Http for NetHttp {
     }
 
     fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
-        match self.agent.get(url).set("Authorization", authorization).set("Accept", "application/json").call() {
+        match self.agent_for(url).get(url).set("Authorization", authorization).set("Accept", "application/json").call()
+        {
             Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
             Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
             Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
@@ -306,7 +370,7 @@ impl Http for NetHttp {
 
     fn post_signed(&self, url: &str, authorization: &str, body: &str) -> Result<String> {
         let request = self
-            .agent
+            .agent_for(url)
             .post(url)
             .set("Authorization", authorization)
             .set("Accept", "application/vnd.github+json")
@@ -319,7 +383,7 @@ impl Http for NetHttp {
     }
 
     fn submit_json(&self, url: &str, body: &str) -> Result<String> {
-        match self.agent.post(url).set("Content-Type", "application/json").send_string(body) {
+        match self.agent_for(url).post(url).set("Content-Type", "application/json").send_string(body) {
             Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
             // A refusal comes with its reason, which is what the person needs to see.
             Err(ureq::Error::Status(code, resp)) => match resp.into_string() {
@@ -332,7 +396,7 @@ impl Http for NetHttp {
 
     fn post_form(&self, url: &str, body: &str) -> Result<String> {
         let request = self
-            .agent
+            .agent_for(url)
             .post(url)
             .set("Content-Type", "application/x-www-form-urlencoded")
             .set("Accept", "application/json");
@@ -344,7 +408,7 @@ impl Http for NetHttp {
     }
 
     fn talk(&self, url: &str, form: &str, cookie: &str) -> Result<(String, Option<String>)> {
-        let mut request = self.agent.post(url).set("Content-Type", "application/x-www-form-urlencoded");
+        let mut request = self.agent_for(url).post(url).set("Content-Type", "application/x-www-form-urlencoded");
         // Such programs check where a request says it comes from: from themselves.
         if let Some(origin) = url.find("/api/").map(|at| &url[..at]) {
             request = request.set("Referer", origin).set("Origin", origin);
@@ -556,6 +620,49 @@ impl<H: Http + ?Sized> Http for std::sync::Arc<H> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn plain_http_is_only_for_the_persons_own_network() {
+        for local in [
+            "http://localhost:8080/api",
+            "http://127.0.0.1:9696",
+            "http://192.168.1.20/apps.json",
+            "http://10.0.0.5",
+            "http://172.20.1.1",
+            "http://169.254.3.4",
+            "http://[::1]:8080",
+            "http://[fd12:3456::1]/x",
+            "http://nas:8080/list.json",
+            "http://nas.local/x",
+            "http://media.lan/x",
+            "http://box.home.arpa/x",
+            "http://user@nas/x",
+        ] {
+            assert!(is_local(local), "{local}");
+        }
+        for public in [
+            "http://example.com/x",
+            "http://8.8.8.8/x",
+            "http://172.32.0.1/x",
+            "http://[2001:db8::1]/x",
+            "http://nas.example.org/x",
+            "http://localhost.example.com/x",
+            "http://evil.com@8.8.8.8/x",
+            "http:///x",
+        ] {
+            assert!(!is_local(public), "{public}");
+        }
+    }
+
+    /// Asked over plain http, an address on the internet is refused before anything
+    /// is sent, and the person is told why.
+    #[cfg(feature = "net")]
+    #[test]
+    fn plain_http_to_the_internet_is_refused() {
+        let http = NetHttp::with_options(None, GITHUB_API, false);
+        let refused = http.get("http://example.com/list.json").unwrap_err().to_string();
+        assert!(refused.contains("plain http"), "{refused}");
+    }
     use std::sync::atomic::{AtomicUsize, Ordering};
 
     struct Counting {

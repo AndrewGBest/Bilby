@@ -902,7 +902,6 @@
  "That file lists no apps Bilby can use. Each needs an id, a name and at least one release with a file.": "ذلك الملف لا يذكر تطبيقات يستطيع Bilby استخدامها. كل تطبيق يحتاج إلى معرّف واسم وإصدار واحد على الأقل له ملف.",
  "That folder cannot be used: it must be a full path that this account can write to.": "لا يمكن استخدام ذلك المجلد: يجب أن يكون مسارًا كاملًا يستطيع هذا الحساب الكتابة فيه.",
  "That is Bilby itself, which you are using. To remove it, delete its file.": "هذا هو Bilby نفسه الذي تستخدمه. لإزالته، احذف ملفه.",
- "That is not a web address. It should start with https:// (or http:// for a server on your own network).": "هذا ليس عنوان ويب. يجب أن يبدأ بـ https:// (أو http:// لخادم على شبكتك).",
  "That is not an address this can open.": "هذا ليس عنوانًا يمكن فتحه هنا.",
  "That is not the PIN. Try again.": "رمز PIN غير صحيح. حاول مجددًا.",
  "That page cannot be opened from here.": "لا يمكن فتح تلك الصفحة من هنا.",
@@ -2057,5 +2056,7 @@
  "Leave": "المغادرة",
  "Leave the TV layout?": "هل تغادر تخطيط التلفاز؟",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "تخطيط سطح المكتب مصمم للفأرة ولوحة المفاتيح. بجهاز التحكم وحده قد لا تتمكن من العودة إلى هذا التخطيط.",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "الصق رابط magnet أو عنوان ملف تورنت في مكان البحث، فتصبح للتورنت صفحة خاصة به. لا يضم Bilby مواقع تورنت خاصة به: يعثر البحث على التورنت الذي ينشره الصانعون لبرامجهم، وعلى ما في Internet Archive (أدناه، ما لم توقفه)، وعلى ما تضيفه هنا. في وضع العائلة لا يعثر إلا على ما ينشره الصانعون."
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "الصق رابط magnet أو عنوان ملف تورنت في مكان البحث، فتصبح للتورنت صفحة خاصة به. لا يضم Bilby مواقع تورنت خاصة به: يعثر البحث على التورنت الذي ينشره الصانعون لبرامجهم، وعلى ما في Internet Archive (أدناه، ما لم توقفه)، وعلى ما تضيفه هنا. في وضع العائلة لا يعثر إلا على ما ينشره الصانعون.",
+ "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "هذا ليس عنوانًا يمكن لـ Bilby استخدامه. يجب أن يبدأ بـ https://، أو بـ http:// لخادم على شبكتك الخاصة.",
+ "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "طُلب {} عبر http غير مشفّر، ولا يستخدمه Bilby إلا لأجهزة شبكتك الخاصة."
 }

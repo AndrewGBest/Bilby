@@ -265,7 +265,15 @@ impl App {
                     .flatten()
                     .unwrap_or(0);
                 let quiet = app.unattended.load(Ordering::SeqCst);
-                if quiet && !install::unattended(&release.options[option].plan) {
+                // A list on the person's network that came over plain http could have
+                // been changed on the way: what it offers waits for the person.
+                let plain_list = details.summary.id.source == bilby_core::model::SourceKind::Own && {
+                    let list = details.summary.id.key.split('/').next().unwrap_or_default().to_string();
+                    app.state().settings.own_sources.iter().any(|source| {
+                        bilby_core::source::own::slug(&source.name) == list && source.url.starts_with("http://")
+                    })
+                };
+                if quiet && (plain_list || !install::unattended(&release.options[option].plan)) {
                     // It needs the person: it stays waiting in the Library.
                     store.set_updating_id(SharedString::new());
                     return app.update_next(ui);

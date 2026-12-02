@@ -887,7 +887,6 @@
  "That file lists no apps Bilby can use. Each needs an id, a name and at least one release with a file.": "そのファイルには Bilby が使えるアプリがありません。各アプリには ID、名前、ファイルのあるリリースが 1 つ以上必要です。",
  "That folder cannot be used: it must be a full path that this account can write to.": "そのフォルダーは使えません。このアカウントで書き込めるフルパスである必要があります。",
  "That is Bilby itself, which you are using. To remove it, delete its file.": "それは今お使いの Bilby 自身です。削除するには、そのファイルを削除してください。",
- "That is not a web address. It should start with https:// (or http:// for a server on your own network).": "それはウェブアドレスではありません。https://（自分のネットワーク上のサーバーなら http://）で始まる必要があります。",
  "That is not an address this can open.": "そのアドレスは開けません。",
  "That is not the PIN. Try again.": "PIN が違います。もう一度お試しください。",
  "That page cannot be opened from here.": "そのページはここからは開けません。",
@@ -1987,5 +1986,7 @@
  "Leave": "切り替える",
  "Leave the TV layout?": "テレビ用レイアウトをやめますか？",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "デスクトップ用レイアウトはマウスとキーボード向けです。リモコンだけでは、ここに戻れないかもしれません。",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "検索欄にマグネットリンクやトレントファイルのアドレスを貼り付けると、そのトレントに専用のページができます。Bilby は独自のトレントサイトを持ちません。検索で見つかるのは、作者が自分のソフトウェア用に公開しているトレント、Internet Archive のもの（下記、オフにするまで）、ここで追加したものだけです。ファミリーモードでは作者自身のものだけになります。"
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "検索欄にマグネットリンクやトレントファイルのアドレスを貼り付けると、そのトレントに専用のページができます。Bilby は独自のトレントサイトを持ちません。検索で見つかるのは、作者が自分のソフトウェア用に公開しているトレント、Internet Archive のもの（下記、オフにするまで）、ここで追加したものだけです。ファミリーモードでは作者自身のものだけになります。",
+ "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby が使えるアドレスではありません。https:// で始めてください。自分のネットワーク内のサーバーなら http:// も使えます。",
+ "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} に暗号化されていない http で接続しようとしました。Bilby が http を使うのは自分のネットワーク内の機器だけです。"
 }

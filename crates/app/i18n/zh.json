@@ -887,7 +887,6 @@
  "That file lists no apps Bilby can use. Each needs an id, a name and at least one release with a file.": "该文件没有列出 Bilby 可用的应用。每个应用需要一个 ID、一个名称，以及至少一个带文件的版本。",
  "That folder cannot be used: it must be a full path that this account can write to.": "无法使用该文件夹：必须是此账户可写入的完整路径。",
  "That is Bilby itself, which you are using. To remove it, delete its file.": "那是你正在使用的 Bilby 本身。要移除它，请删除它的文件。",
- "That is not a web address. It should start with https:// (or http:// for a server on your own network).": "这不是网址。应以 https:// 开头（自己网络中的服务器可用 http://）。",
  "That is not an address this can open.": "这不是可在此打开的地址。",
  "That is not the PIN. Try again.": "PIN 不正确。请重试。",
  "That page cannot be opened from here.": "无法从这里打开该页面。",
@@ -1987,5 +1986,7 @@
  "Leave": "离开",
  "Leave the TV layout?": "离开电视布局？",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "桌面布局是为鼠标和键盘设计的。只用遥控器的话，你可能无法再回到这里。",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "在搜索处粘贴磁力链接或种子文件地址，该种子就会有自己的页面。Bilby 不自带任何种子网站：搜索只会找到开发者为自己软件发布的种子、Internet Archive 的种子（见下方，除非你关闭），以及你在这里添加的内容。在家庭模式下只会找到开发者自己发布的种子。"
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "在搜索处粘贴磁力链接或种子文件地址，该种子就会有自己的页面。Bilby 不自带任何种子网站：搜索只会找到开发者为自己软件发布的种子、Internet Archive 的种子（见下方，除非你关闭），以及你在这里添加的内容。在家庭模式下只会找到开发者自己发布的种子。",
+ "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby 无法使用这个地址。它应以 https:// 开头，若是你自己网络中的服务器，也可以用 http://。",
+ "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "{} 是通过未加密的 http 请求的，而 Bilby 只对你自己网络中的设备使用 http。"
 }

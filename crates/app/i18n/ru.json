@@ -893,7 +893,6 @@
  "That file lists no apps Bilby can use. Each needs an id, a name and at least one release with a file.": "В этом файле нет приложений, которые Bilby может использовать. Каждому нужны идентификатор, название и хотя бы один выпуск с файлом.",
  "That folder cannot be used: it must be a full path that this account can write to.": "Эту папку использовать нельзя: нужен полный путь, куда этот аккаунт может записывать.",
  "That is Bilby itself, which you are using. To remove it, delete its file.": "Это сам Bilby, которым вы сейчас пользуетесь. Чтобы удалить его, удалите его файл.",
- "That is not a web address. It should start with https:// (or http:// for a server on your own network).": "Это не веб-адрес. Он должен начинаться с https:// (или с http:// для сервера в вашей сети).",
  "That is not an address this can open.": "Этот адрес здесь открыть нельзя.",
  "That is not the PIN. Try again.": "Неверный PIN. Попробуйте ещё раз.",
  "That page cannot be opened from here.": "Эту страницу нельзя открыть отсюда.",
@@ -2015,5 +2014,7 @@
  "Leave": "Выйти",
  "Leave the TV layout?": "Выйти из интерфейса для ТВ?",
  "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "Интерфейс для компьютера рассчитан на мышь и клавиатуру. С одним только пультом вы, возможно, не сможете вернуться сюда.",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "Вставьте magnet-ссылку или адрес торрент-файла в поле поиска, и у торрента будет своя страница. Своих торрент-сайтов в Bilby нет: поиск находит торренты, которые авторы публикуют для своих программ, торренты Internet Archive (ниже, пока вы их не отключите) и то, что вы добавите здесь. В семейном режиме он находит только торренты авторов."
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "Вставьте magnet-ссылку или адрес торрент-файла в поле поиска, и у торрента будет своя страница. Своих торрент-сайтов в Bilby нет: поиск находит торренты, которые авторы публикуют для своих программ, торренты Internet Archive (ниже, пока вы их не отключите) и то, что вы добавите здесь. В семейном режиме он находит только торренты авторов.",
+ "That is not an address Bilby can use. It should start with https://, or http:// for a server on your own network.": "Bilby не может использовать этот адрес. Он должен начинаться с https://, или с http:// для сервера в вашей собственной сети.",
+ "{} was asked for over plain http, which Bilby uses only for devices on your own network.": "К {} обратились по незашифрованному http, а Bilby использует его только для устройств в вашей собственной сети."
 }
