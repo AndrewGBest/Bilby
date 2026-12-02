@@ -245,7 +245,10 @@ fn an_app_page_says_what_the_project_is() {
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true}}"#));
     s.app.open(&s.ui, "github:lumen-labs/lumen");
     let about = s.store().get_about().to_string();
-    assert!(about.starts_with("Fast, keyboard-driven text editor"), "{about}");
+    // Its opening line is the one already under its name: not said twice.
+    let summary = s.store().get_app().summary.to_string();
+    assert!(summary.starts_with("Fast, keyboard-driven text editor"), "{summary}");
+    assert!(about.starts_with("Features") && !about.contains(summary.trim_end_matches('.')), "{about}");
     assert!(about.contains("•  Works offline") && !about.contains("badge") && !about.contains('<'), "{about}");
     assert!(s.has("About"));
     // A package from a repository has no README to show, and the page says nothing rather
@@ -403,7 +406,7 @@ fn an_installs_log_is_on_the_apps_page_folded_away_until_asked_for() {
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     // It says what was fetched, from where, how it was checked and how it ended.
     let log = s.store().get_install_log().to_string();
-    assert!(log.starts_with("tidewave · RPM package · x86_64\ngithub:tidewave/tidewave\nBilby "), "{log}");
+    assert!(log.starts_with("Tidewave · RPM package · x86_64\ngithub:tidewave/tidewave\nBilby "), "{log}");
     assert!(log.contains("\nFetching https://") && log.contains("SHA-256") && log.contains("\nDone: "), "{log}");
     // Not shown until asked for.
     assert!(!s.store().get_log_open());

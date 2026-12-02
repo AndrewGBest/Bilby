@@ -956,10 +956,6 @@ msgctxt "SettingsBody"
 msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
 msgstr "「ダウンロード」は、このデバイスがマグネットリンクを開くのに使うプログラムにトレントを渡します。そのプログラムの進み具合は Bilby にはわかりません。"
 
-msgctxt "DetailsBody"
-msgid "Download size"
-msgstr "ダウンロードサイズ"
-
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "ダウンロードサイズ"
@@ -1091,10 +1087,6 @@ msgstr "MangoHud がアプリの上にフレームレートと温度を表示し
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "無料のみ"
-
-msgctxt "DetailsBody"
-msgid "From"
-msgstr "提供元"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -1493,10 +1485,6 @@ msgctxt "TvShell"
 msgid "Library  ·  {n} update"
 msgid_plural "Library  ·  {n} updates"
 msgstr[0] "ライブラリ  ·  アップデート {n} 件"
-
-msgctxt "DetailsBody"
-msgid "Licence"
-msgstr "ライセンス"
 
 msgctxt "SimilarPanel"
 msgid "Licence"
@@ -2029,10 +2017,6 @@ msgstr "OK を押して入力"
 msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "前の画像"
-
-msgctxt "DetailsBody"
-msgid "Price"
-msgstr "価格"
 
 msgctxt "SimilarPanel"
 msgid "Price"
@@ -3715,10 +3699,6 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "確認済み"
 
-msgctxt "DetailsBody"
-msgid "was {}"
-msgstr "通常 {}"
-
 msgctxt "Figures"
 msgid "was {}"
 msgstr "通常 {}"
@@ -3742,10 +3722,6 @@ msgstr "{0} / {1}"
 msgctxt "TvShell"
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
-
-msgctxt "DetailsBody"
-msgid "{0} on {1}"
-msgstr "{0}（{1}）"
 
 msgctxt "TvShell"
 msgid "{0} on {1}"

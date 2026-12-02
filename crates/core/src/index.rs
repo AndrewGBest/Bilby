@@ -58,6 +58,17 @@ impl Index {
     }
 
     /// The index compiled into the binary.
+    /// The name the index gives an app ("Tidewave" where its repository is called
+    /// "tidewave"), where the index lists it.
+    pub fn name_of(&self, id: &crate::model::AppId) -> Option<&str> {
+        let id = id.to_string();
+        self.apps
+            .iter()
+            .find(|entry| entry.id.eq_ignore_ascii_case(&id))
+            .map(|e| e.name.as_str())
+            .filter(|n| !n.is_empty())
+    }
+
     pub fn bundled() -> Index {
         Index::from_json(include_str!("../data/index.json")).expect("bundled index is valid JSON")
     }

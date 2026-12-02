@@ -365,6 +365,7 @@ impl App {
                 }
                 if app.details_generation.load(Ordering::SeqCst) == generation {
                     let store = ui.global::<Store>();
+                    let about = crate::text::without_summary(&about, &store.get_app().summary);
                     store.set_about(about.into());
                     show_links(&store);
                     let images: Vec<slint::Image> = pictures.into_iter().map(slint::Image::from_rgba8).collect();

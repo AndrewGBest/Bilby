@@ -956,10 +956,6 @@ msgctxt "SettingsBody"
 msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
 msgstr "Télécharger remet le torrent au programme avec lequel cet appareil ouvre les liens magnet. Bilby ne peut pas dire où en est ce programme."
 
-msgctxt "DetailsBody"
-msgid "Download size"
-msgstr "Taille du téléchargement"
-
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "Taille du téléchargement"
@@ -1091,10 +1087,6 @@ msgstr "Images par seconde et températures, affichées sur l’application par 
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "Gratuit uniquement"
-
-msgctxt "DetailsBody"
-msgid "From"
-msgstr "Source"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -1495,10 +1487,6 @@ msgid "Library  ·  {n} update"
 msgid_plural "Library  ·  {n} updates"
 msgstr[0] "Bibliothèque  ·  {n} mise à jour"
 msgstr[1] "Bibliothèque  ·  {n} mises à jour"
-
-msgctxt "DetailsBody"
-msgid "Licence"
-msgstr "Licence"
 
 msgctxt "SimilarPanel"
 msgid "Licence"
@@ -2031,10 +2019,6 @@ msgstr "Appuyez sur OK pour écrire"
 msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "Image précédente"
-
-msgctxt "DetailsBody"
-msgid "Price"
-msgstr "Prix"
 
 msgctxt "SimilarPanel"
 msgid "Price"
@@ -3718,10 +3702,6 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "vérifié"
 
-msgctxt "DetailsBody"
-msgid "was {}"
-msgstr "au lieu de {}"
-
 msgctxt "Figures"
 msgid "was {}"
 msgstr "au lieu de {}"
@@ -3744,10 +3724,6 @@ msgstr "{0} sur {1}"
 
 msgctxt "TvShell"
 msgid "{0} of {1}"
-msgstr "{0} sur {1}"
-
-msgctxt "DetailsBody"
-msgid "{0} on {1}"
 msgstr "{0} sur {1}"
 
 msgctxt "TvShell"

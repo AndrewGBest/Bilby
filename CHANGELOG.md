@@ -6,6 +6,14 @@ any release may change how something works.
 
 ## Unreleased
 
+- An app has one name wherever it shows: the one in the store's own list ("Kestrel"),
+  on its page, in a search and in the install log, not its repository's ("kestrel").
+- An app's page says each thing once: About no longer opens with the line already
+  under the name, the age of the last version is not said twice, and the Information
+  table leaves out what the top of the page shows. On a phone, the figures that slide
+  sideways fade at the edge while there are more, and where it comes from lines up
+  with the rest of the page.
+
 - Whether an app can be used here is said right under its main button, on a computer
   and on a phone: not for this device (with what does the same job), what it needs
   first, a caution about the file. It used to come after the pictures.

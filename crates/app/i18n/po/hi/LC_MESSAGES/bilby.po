@@ -956,10 +956,6 @@ msgctxt "SettingsBody"
 msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
 msgstr "डाउनलोड दबाने पर टॉरेंट उस प्रोग्राम को सौंपा जाता है जिससे यह डिवाइस मैग्नेट लिंक खोलता है। वह प्रोग्राम कहाँ तक पहुँचा, यह Bilby नहीं बता सकता।"
 
-msgctxt "DetailsBody"
-msgid "Download size"
-msgstr "डाउनलोड का आकार"
-
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "डाउनलोड का आकार"
@@ -1091,10 +1087,6 @@ msgstr "फ़्रेम प्रति सेकंड और तापम�
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "केवल मुफ़्त"
-
-msgctxt "DetailsBody"
-msgid "From"
-msgstr "स्रोत"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -1495,10 +1487,6 @@ msgid "Library  ·  {n} update"
 msgid_plural "Library  ·  {n} updates"
 msgstr[0] "लाइब्रेरी  ·  {n} अपडेट"
 msgstr[1] "लाइब्रेरी  ·  {n} अपडेट"
-
-msgctxt "DetailsBody"
-msgid "Licence"
-msgstr "लाइसेंस"
 
 msgctxt "SimilarPanel"
 msgid "Licence"
@@ -2031,10 +2019,6 @@ msgstr "लिखने के लिए OK दबाएँ"
 msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "पिछला चित्र"
-
-msgctxt "DetailsBody"
-msgid "Price"
-msgstr "कीमत"
 
 msgctxt "SimilarPanel"
 msgid "Price"
@@ -3718,10 +3702,6 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "सत्यापित"
 
-msgctxt "DetailsBody"
-msgid "was {}"
-msgstr "पहले {}"
-
 msgctxt "Figures"
 msgid "was {}"
 msgstr "पहले {}"
@@ -3745,10 +3725,6 @@ msgstr "{1} में से {0}"
 msgctxt "TvShell"
 msgid "{0} of {1}"
 msgstr "{1} में से {0}"
-
-msgctxt "DetailsBody"
-msgid "{0} on {1}"
-msgstr "{1} पर {0}"
 
 msgctxt "TvShell"
 msgid "{0} on {1}"

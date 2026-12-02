@@ -956,10 +956,6 @@ msgctxt "SettingsBody"
 msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
 msgstr "زر التنزيل يسلّم التورنت إلى البرنامج الذي يفتح به هذا الجهاز روابط المغناطيس. لا يستطيع Bilby معرفة مدى تقدم ذلك البرنامج."
 
-msgctxt "DetailsBody"
-msgid "Download size"
-msgstr "حجم التنزيل"
-
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "حجم التنزيل"
@@ -1091,10 +1087,6 @@ msgstr "الإطارات في الثانية ودرجات الحرارة، ير�
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "المجاني فقط"
-
-msgctxt "DetailsBody"
-msgid "From"
-msgstr "من"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -1503,10 +1495,6 @@ msgstr[2] "المكتبة  ·  {n} تحديثان"
 msgstr[3] "المكتبة  ·  {n} تحديثات"
 msgstr[4] "المكتبة  ·  {n} تحديثًا"
 msgstr[5] "المكتبة  ·  {n} تحديث"
-
-msgctxt "DetailsBody"
-msgid "Licence"
-msgstr "الترخيص"
 
 msgctxt "SimilarPanel"
 msgid "Licence"
@@ -2039,10 +2027,6 @@ msgstr "اضغط OK للكتابة"
 msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "الصورة السابقة"
-
-msgctxt "DetailsBody"
-msgid "Price"
-msgstr "السعر"
 
 msgctxt "SimilarPanel"
 msgid "Price"
@@ -3730,10 +3714,6 @@ msgctxt "TvShell"
 msgid "verified"
 msgstr "موثَّق"
 
-msgctxt "DetailsBody"
-msgid "was {}"
-msgstr "كان {}"
-
 msgctxt "Figures"
 msgid "was {}"
 msgstr "كان {}"
@@ -3757,10 +3737,6 @@ msgstr "{0} من {1}"
 msgctxt "TvShell"
 msgid "{0} of {1}"
 msgstr "{0} من {1}"
-
-msgctxt "DetailsBody"
-msgid "{0} on {1}"
-msgstr "{0} على {1}"
 
 msgctxt "TvShell"
 msgid "{0} on {1}"

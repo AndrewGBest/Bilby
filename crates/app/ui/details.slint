@@ -948,7 +948,8 @@ component Figures inherits HorizontalLayout {
     if Store.app.downloads != "" : StatCell { value: Store.app.downloads; caption: Store.app.downloads-note; }
     if Store.app.popularity != "" : StatCell { value: Store.app.popularity; caption: @tr("on {}", Store.app.source); }
     if root.size != "" : StatCell { value: root.size; caption: @tr("download"); }
-    if Store.release-age != "" : StatCell { value: Store.release-age; caption: @tr("last updated"); }
+    // Not where the line on how well it is looked after says it already.
+    if Store.release-age != "" && Store.health == "" : StatCell { value: Store.release-age; caption: @tr("last updated"); }
     // What kind of licence, in words everyone knows; its exact name is in the
     // technical details.
     if Store.license != "" : StatCell { value: Store.license-kind != "" ? Store.license-kind : Store.license; caption: @tr("licence"); }
@@ -1491,7 +1492,7 @@ export component DetailsBody inherits Rectangle {
                 }
             }
             // On a phone they follow the button, one under another.
-            if compact && Store.app.source != "" && !Store.details-loading : SourceRow { alignment: center; }
+            if compact && Store.app.source != "" && !Store.details-loading : SourceRow { alignment: start; }
             // What would be different from another source, so that the choice made
             // for the person can be seen and overruled.
             if Store.source-notes != "" && !Store.details-loading : Text {
@@ -1502,7 +1503,7 @@ export component DetailsBody inherits Rectangle {
                 horizontal-alignment: compact ? center : right;
             }
             if compact && (root.has-option || Store.hidden.length > 0 || Store.versions.length > 1) && !Store.is-website : MoreLink {
-                alignment: center;
+                alignment: start;
                 more <=> root.more;
             }
             // An add-on is of no use without its game: said first, with the way there.
@@ -1740,13 +1741,21 @@ export component DetailsBody inherits Rectangle {
                 size: root.has-option ? root.best.size : "";
             }
             // On a phone the same figures, all of them, in a row that slides: none
-            // is left out for want of room.
-            if compact && (root.has-option || Store.app.popularity != "" || Store.app.rating != "" || Store.app.downloads != "") : Flickable {
+            // is left out for want of room. While more lies to the right, the row
+            // fades out at its edge, so it is seen to go on.
+            if compact && (root.has-option || Store.app.popularity != "" || Store.app.rating != "" || Store.app.downloads != "") : Rectangle {
                 height: figures.preferred-height;
-                content-width: max(self.width, figures.preferred-width);
-                figures := Figures {
-                    spacing: 18px;
-                    size: root.has-option ? root.best.size : "";
+                figures-row := Flickable {
+                    content-width: max(self.width, figures.preferred-width);
+                    figures := Figures {
+                        spacing: 18px;
+                        size: root.has-option ? root.best.size : "";
+                    }
+                }
+                if figures-row.viewport-x > figures-row.width - figures-row.viewport-width + 1px : Rectangle {
+                    x: parent.width - self.width;
+                    width: 48px;
+                    background: @linear-gradient(90deg, Theme.bg.with-alpha(0) 0%, Theme.bg 100%);
                 }
             }
 
@@ -2133,17 +2142,14 @@ export component DetailsBody inherits Rectangle {
             // Everything else, where the stores put it: a plain table at the bottom,
             // in words for everyone. What only some people ask for (the exact
             // licence, the file, its checksum) is one press below it.
-            if root.has-option || Store.license != "" || Store.app.source != "" : VerticalLayout {
+            // (Where it comes from, its price, licence and size are said near the top.)
+            if (Store.app.author != "" && Store.app.author != Store.app.source) || Store.release-date != "" || root.has-option || Store.app.installed-size != "" || Store.technical.length > 0 : VerticalLayout {
                 spacing: 0px;
                 Text { text: @tr("Information"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
                 Rectangle { height: 6px; }
-                if Store.app.source != "" : InfoRow { name: @tr("From"); value: Store.app.source; }
                 if Store.app.author != "" && Store.app.author != Store.app.source : InfoRow { name: @tr("Made by"); value: Store.app.author + (Store.app.verified ? " " + @tr("(confirmed by {})", Store.app.source) : ""); }
-                if Store.app.price != "" : InfoRow { name: @tr("Price"); value: @tr("{0} on {1}", Store.app.price, Store.app.source) + (Store.app.was != "" ? "  ·  " + @tr("was {}", Store.app.was) : ""); }
                 if Store.release-date != "" : InfoRow { name: @tr("Released"); value: Store.release-date; }
-                if Store.license != "" : InfoRow { name: @tr("Licence"); value: Store.license-kind != "" ? Store.license-kind : Store.license; }
                 if root.has-option : InfoRow { name: @tr("Works on"); value: Store.platform-title; }
-                if root.has-option && root.best.size != "" : InfoRow { name: @tr("Download size"); value: root.best.size; }
                 if Store.app.installed-size != "" : InfoRow { name: @tr("Size once installed"); value: Store.app.installed-size; }
                 if Store.technical.length > 0 : Rectangle {
                     height: 38px;
