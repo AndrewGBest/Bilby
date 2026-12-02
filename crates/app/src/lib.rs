@@ -326,8 +326,9 @@ pub struct App {
     /// How many more matched the search and do not work on this device.
     search_hidden: std::sync::atomic::AtomicUsize,
     /// What the last search was made for in place of the words typed, and the kind
-    /// of app it described, where either applies (see `Catalog::search`).
-    search_said: Mutex<(Option<String>, Option<String>)>,
+    /// of app it described, where either applies (see `Catalog::search`); and whether
+    /// what was meant was put ahead of what the words found.
+    search_said: Mutex<(Option<String>, Option<String>, bool)>,
     /// A newer Bilby is in place and the person has yet to be asked about
     /// restarting into it (its version), or has said yes while something was still
     /// being installed: both wait until nothing is.

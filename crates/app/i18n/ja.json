@@ -2045,5 +2045,11 @@
  "Details and links": "詳細とリンク",
  "Files for other devices": "ほかのデバイス向けのファイル",
  "Try again in a little while.": "しばらくしてからもう一度お試しください。",
- "{} did not answer in time, and was stopped.": "{} が時間内に応答しなかったため、停止しました。"
+ "{} did not answer in time, and was stopped.": "{} が時間内に応答しなかったため、停止しました。",
+ "This source is shown first because it is made for this system. Another came higher in the search, but is made for Windows and would run here through Proton.": "このソースは、このシステム向けに作られているため最初に表示されています。検索でより上位の別のソースは Windows 向けで、ここでは Proton を通して動かすことになります。",
+ "{} for “{}”, those for “{}” first.": "「{1}」の{0}。「{2}」の結果を先に表示しています。",
+ "PDF editors": "PDF エディター",
+ "Edits, merges, compresses and converts PDFs on Windows.": "Windows で PDF を編集、結合、圧縮、変換します。",
+ "Merges, splits, turns and reorders the pages of PDFs.": "PDF のページを結合、分割、回転、並べ替えします。",
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "ペンやマウスで PDF に書き込み、描画、署名ができます。"
 }

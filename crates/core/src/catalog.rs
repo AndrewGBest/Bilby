@@ -25,6 +25,9 @@ pub struct SearchOutcome {
     /// What was searched for instead, when the words typed found nothing and a
     /// known name lies a slip of the fingers away (see `spelling`).
     pub meant: Option<String>,
+    /// The words typed found things, but nothing named like them: what was meant was
+    /// looked for too, and comes first ("firfox": Firefox, then the rest).
+    pub meant_first: bool,
     /// The kind of app the search described without naming one ("PDF readers"
     /// for "edit a pdf"), whose apps then come first.
     pub about: Option<String>,
@@ -986,7 +989,13 @@ impl Catalog {
                 outcome.apps.splice(0..0, first);
             }
         }
-        if outcome.apps.is_empty() && outcome.errors.is_empty() {
+        // Nothing found, or nothing named like what was typed: a known name a slip of the
+        // fingers away is looked for too.
+        let letters =
+            |text: &str| text.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect::<String>();
+        let typed = letters(query);
+        let named_so = outcome.apps.iter().any(|app| letters(&app.name).contains(&typed));
+        if outcome.errors.is_empty() && !named_so && !typed.is_empty() {
             // The names known without asking anyone: what the store lists itself,
             // the apps it keeps together by kind, and its categories.
             let featured = self.featured();
@@ -997,7 +1006,13 @@ impl Catalog {
             if let Some(meant) = crate::spelling::nearest(query, listed.chain(kept).chain(everyone).chain(kinds)) {
                 let again = self.search_as_typed(&meant);
                 if !again.apps.is_empty() {
-                    outcome = SearchOutcome { meant: Some(meant), ..again };
+                    if outcome.apps.is_empty() {
+                        outcome = SearchOutcome { meant: Some(meant), ..again };
+                    } else {
+                        outcome.apps = meant_first(again.apps, std::mem::take(&mut outcome.apps));
+                        outcome.meant = Some(meant);
+                        outcome.meant_first = true;
+                    }
                 }
             }
         }
@@ -1186,6 +1201,17 @@ impl Catalog {
     }
 }
 
+/// What was meant, then what the words typed found that it did not: each once.
+fn meant_first(meant: Vec<AppSummary>, found: Vec<AppSummary>) -> Vec<AppSummary> {
+    let mut apps = meant;
+    for app in found {
+        if !apps.iter().any(|known| known.id == app.id) {
+            apps.push(app);
+        }
+    }
+    apps
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1353,10 +1379,27 @@ mod tests {
     }
 
     #[test]
+    fn what_was_meant_comes_before_what_the_words_found() {
+        let app = |key: &str| AppSummary::new(id(key), key);
+        let meant = vec![app("flathub:org.mozilla.firefox"), app("flathub:io.gitlab.librewolf-community")];
+        let found = vec![app("flathub:io.gitlab.librewolf-community"), app("flathub:app.zen_browser.zen")];
+        let ids: Vec<String> = meant_first(meant, found).iter().map(|a| a.id.to_string()).collect();
+        assert_eq!(
+            ids,
+            ["flathub:org.mozilla.firefox", "flathub:io.gitlab.librewolf-community", "flathub:app.zen_browser.zen"]
+        );
+    }
+
+    #[test]
     fn a_search_that_describes_a_job_is_led_by_the_apps_for_it() {
         let mut catalog = demo("linux-x64-debian");
         catalog.essentials = true;
         let outcome = catalog.search("edit a pdf");
+        assert_eq!(outcome.about.as_deref(), Some("PDF editors"));
+        let names: Vec<&str> = outcome.apps.iter().take(2).map(|app| app.name.as_str()).collect();
+        assert!(names.contains(&"PDF Arranger") || names.contains(&"Xournal++"), "{names:?}");
+        // Reading one is another job.
+        let outcome = catalog.search("read a pdf");
         assert_eq!(outcome.about.as_deref(), Some("PDF readers"));
         let names: Vec<&str> = outcome.apps.iter().take(2).map(|app| app.name.as_str()).collect();
         assert!(names.contains(&"Okular") || names.contains(&"Evince"), "{names:?}");

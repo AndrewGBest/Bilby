@@ -2185,5 +2185,11 @@
  "Details and links": "التفاصيل والروابط",
  "Files for other devices": "ملفات لأجهزة أخرى",
  "Try again in a little while.": "حاول مرة أخرى بعد قليل.",
- "{} did not answer in time, and was stopped.": "لم يستجب {} في الوقت المناسب، فأُوقف."
+ "{} did not answer in time, and was stopped.": "لم يستجب {} في الوقت المناسب، فأُوقف.",
+ "This source is shown first because it is made for this system. Another came higher in the search, but is made for Windows and would run here through Proton.": "يظهر هذا المصدر أولًا لأنه مصنوع لهذا النظام. كان مصدر آخر أعلى في البحث، لكنه مصنوع لـ Windows وسيعمل هنا عبر Proton.",
+ "{} for “{}”, those for “{}” first.": "{} لـ “{}”، ونتائج “{}” أولًا.",
+ "PDF editors": "محررات PDF",
+ "Edits, merges, compresses and converts PDFs on Windows.": "يحرّر ملفات PDF ويدمجها ويضغطها ويحوّلها على Windows.",
+ "Merges, splits, turns and reorders the pages of PDFs.": "يدمج صفحات ملفات PDF ويقسمها ويديرها ويعيد ترتيبها.",
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "يكتب ويرسم ويوقّع على ملفات PDF بالقلم أو الفأرة."
 }

@@ -92,8 +92,9 @@ fn stem(word: &str) -> String {
 /// The group a search describes without naming any of its members: "edit a pdf",
 /// "play music". Each word of the search that a group's own words begin like counts
 /// for that group, and counts for more the fewer groups share it ("pdf" says more
-/// than "edit"). A group is meant when one stands clear of the rest; a search of
-/// one word, or one that fits several groups alike, means none.
+/// than "edit"). A group is meant when one stands clear of the rest, or is the only
+/// one with every word asked; a search of one word, or one that fits several groups
+/// alike, means none.
 pub fn for_task<'a>(list: &'a [Group], query: &str) -> Option<&'a Group> {
     let asked: Vec<String> = crate::similar::telling_words(query).iter().map(|word| stem(word)).collect();
     if query.split_whitespace().count() < 2 || asked.is_empty() {
@@ -121,7 +122,11 @@ pub fn for_task<'a>(list: &'a [Group], query: &str) -> Option<&'a Group> {
     scores.sort_by(|a, b| b.0.total_cmp(&a.0));
     let (best, at) = *scores.first()?;
     let next = scores.get(1).map(|(score, _)| *score).unwrap_or(0.0);
-    (best >= 1.0 && best > next).then(|| &list[at])
+    // Or a group that has every word asked, where no other has: "edit a pdf" is the
+    // PDF editors', though "pdf" and "edit" each belong to others too.
+    let has_all = |words: &Vec<String>| asked.iter().all(|word| words.contains(word));
+    let only_one_has_all = spoken.iter().filter(|words| has_all(words)).count() == 1 && has_all(&spoken[at]);
+    ((best >= 1.0 || only_one_has_all) && best > next).then(|| &list[at])
 }
 
 impl Member {
@@ -169,7 +174,10 @@ mod tests {
     #[test]
     fn a_search_that_describes_a_job_means_the_group_that_does_it() {
         let meant = |query: &str| for_task(groups(), query).map(|group| group.name.as_str());
-        assert_eq!(meant("edit a pdf"), Some("PDF readers"));
+        // Editing a PDF is not reading one.
+        assert_eq!(meant("edit a pdf"), Some("PDF editors"));
+        assert_eq!(meant("pdf editor"), Some("PDF editors"));
+        assert_eq!(meant("pdf reader"), Some("PDF readers"));
         assert_eq!(meant("play my music"), Some("Music players"));
         assert_eq!(meant("take a screenshot"), Some("Screenshot tools"));
         // One word is a name to look up, not a job; and words no group has mean none.

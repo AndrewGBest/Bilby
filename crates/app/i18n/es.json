@@ -2073,5 +2073,11 @@
  "Details and links": "Detalles y enlaces",
  "Files for other devices": "Archivos para otros dispositivos",
  "Try again in a little while.": "Vuelve a intentarlo dentro de un rato.",
- "{} did not answer in time, and was stopped.": "{} no respondió a tiempo y se detuvo."
+ "{} did not answer in time, and was stopped.": "{} no respondió a tiempo y se detuvo.",
+ "This source is shown first because it is made for this system. Another came higher in the search, but is made for Windows and would run here through Proton.": "Esta fuente aparece primero porque está hecha para este sistema. Otra quedó más arriba en la búsqueda, pero está hecha para Windows y aquí funcionaría a través de Proton.",
+ "{} for “{}”, those for “{}” first.": "{} para “{}”, primero las de “{}”.",
+ "PDF editors": "Editores de PDF",
+ "Edits, merges, compresses and converts PDFs on Windows.": "Edita, une, comprime y convierte PDF en Windows.",
+ "Merges, splits, turns and reorders the pages of PDFs.": "Une, divide, gira y reordena las páginas de los PDF.",
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "Escribe, dibuja y firma en PDF, con un lápiz o el ratón."
 }
