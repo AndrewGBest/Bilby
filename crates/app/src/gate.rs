@@ -6,7 +6,7 @@ use crate::text::l;
 use crate::{App, AppWindow, Store};
 use slint::{ComponentHandle, SharedString};
 use std::sync::atomic::Ordering;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
 
 /// Something that may need an answer first: that the person is an adult, or the PIN.
 #[derive(Debug, Clone)]
@@ -56,12 +56,31 @@ impl App {
     }
 
     /// Installing and removing ask for the PIN where the person chose that. Entering
-    /// it clears exactly one action.
-    pub(crate) fn needs_pin_to_install(&self) -> bool {
+    /// it clears exactly one action: `what` (`install:` or `remove:` and the app's
+    /// id) must be the one it was entered for.
+    pub(crate) fn needs_pin_to_install(&self, what: &str) -> bool {
         let settings = self.state().settings;
-        settings.pin_for_installs
-            && !settings.pin_hash.is_empty()
-            && !self.install_cleared.swap(false, Ordering::SeqCst)
+        settings.pin_for_installs && !settings.pin_hash.is_empty() && !self.take_answer(&self.install_cleared, what)
+    }
+
+    /// An answer the person gave for one thing, used up by that thing alone.
+    pub(crate) fn take_answer(&self, given: &Mutex<Option<String>>, what: &str) -> bool {
+        given.lock().unwrap().take_if(|given_for| given_for.eq_ignore_ascii_case(what)).is_some()
+    }
+
+    /// Whether the person gave an answer for this thing, leaving it in place: an
+    /// install asks several questions in turn, and an answer to an early one holds
+    /// while a later one (the PIN) is asked. [`Self::forget_answers`] ends them.
+    pub(crate) fn answered(&self, given: &Mutex<Option<String>>, what: &str) -> bool {
+        given.lock().unwrap().as_deref().is_some_and(|given_for| given_for.eq_ignore_ascii_case(what))
+    }
+
+    /// Answers given for one action that has not happened: none of them may carry
+    /// over to another.
+    pub(crate) fn forget_answers(&self) {
+        *self.install_cleared.lock().unwrap() = None;
+        *self.program_confirmed.lock().unwrap() = None;
+        *self.change_accepted.lock().unwrap() = None;
     }
 
     /// Put the question on screen: 1 "are you an adult?", 2 the PIN, 3 a new PIN,
@@ -100,6 +119,7 @@ impl App {
     /// The person stepped back from the question: nothing happens.
     pub fn gate_cancel(&self, ui: &AppWindow) {
         *self.pending.lock().unwrap() = None;
+        self.forget_answers();
         *self.new_pin.lock().unwrap() = None;
         self.close_gate(ui);
         self.refresh_settings(ui);
@@ -135,7 +155,7 @@ impl App {
             if yes {
                 if source == crate::safety::FROM_TORRENT {
                     // Asked again the next time: only this one install goes ahead.
-                    self.program_confirmed.store(true, Ordering::SeqCst);
+                    *self.program_confirmed.lock().unwrap() = Some(self.current.lock().unwrap().id.clone());
                 } else {
                     // Said once for each source: it is not news the second time.
                     self.update_state(ui, |state| state.settings.warned_sources.push(source));
@@ -153,7 +173,7 @@ impl App {
             self.close_gate(ui);
             if yes {
                 // Asked again at the next install, if it is still not what was seen.
-                self.change_accepted.store(true, Ordering::SeqCst);
+                *self.change_accepted.lock().unwrap() = Some(self.current.lock().unwrap().id.clone());
                 self.install(ui, index);
             }
             return;
@@ -264,11 +284,12 @@ impl App {
         match waiting {
             Guarded::OpenAdult(id) => self.open(ui, &id),
             Guarded::Install(index) => {
-                self.install_cleared.store(true, Ordering::SeqCst);
+                let here = self.current.lock().unwrap().id.clone();
+                *self.install_cleared.lock().unwrap() = Some(format!("install:{here}"));
                 self.install(ui, index);
             }
             Guarded::Remove(id) => {
-                self.install_cleared.store(true, Ordering::SeqCst);
+                *self.install_cleared.lock().unwrap() = Some(format!("remove:{id}"));
                 self.remove_from_library(ui, &id);
             }
             Guarded::Setting(change) => self.apply_setting(ui, change),

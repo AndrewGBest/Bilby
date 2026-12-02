@@ -199,7 +199,7 @@ impl App {
             // nobody has checked it, and it is about to be let loose.
             let from_torrent = id.source == bilby_core::model::SourceKind::Torrent && !only_fetched;
             if from_torrent {
-                if self.program_confirmed.swap(false, std::sync::atomic::Ordering::SeqCst) {
+                if self.answered(&self.program_confirmed, &id.to_string()) {
                     return false;
                 }
                 let name = current

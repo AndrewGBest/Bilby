@@ -752,6 +752,64 @@ fn a_program_a_torrent_brought_is_installed_only_when_asked_and_confirmed() {
     assert!(folder.join("Tool-2.0-x86_64.AppImage").is_file(), "the downloaded copy stays where it was");
 }
 
+/// The PIN, asked after another question, is good for that one install: the
+/// answers before it are not asked again, and none of them carries over to another
+/// app when the person steps back.
+#[cfg(unix)]
+#[test]
+fn the_pin_and_the_answers_before_it_are_spent_on_one_install() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let enter = |pin: &str| s.store().invoke_gate_pin(pin.into());
+    s.store().invoke_set_pin();
+    enter("2580");
+    enter("2580");
+    s.store().invoke_set_pin_for_installs(true);
+    let hash = "00000000000000000000000000000000000000c8";
+    let id = format!("torrent:{hash}");
+    let folder = s.dirs.downloads.join("Tool pack");
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("Tool-2.0-x86_64.AppImage"), b"\x7fELF pretend").unwrap();
+    let files = [("Tool-2.0-x86_64.AppImage".to_string(), 12u64)];
+    bilby_core::demo::pretend_arrival(&id, &folder.to_string_lossy(), &files);
+    s.store().invoke_search(format!("magnet:?xt=urn:btih:{hash}&dn=Tool%20pack").into());
+    s.store().invoke_install(0);
+    while s.store().get_gate() == 1 {
+        s.store().invoke_gate_answer(true);
+    }
+    if s.store().get_gate() == 2 {
+        enter("2580");
+    }
+    assert_eq!(s.option_labels(), ["AppImage · x86_64", "Torrent · any CPU"]);
+
+    // Yes to the torrent's question, then the PIN, then stepping back.
+    s.store().invoke_install(0);
+    assert_eq!(s.store().get_gate_title(), "Install a program from a torrent?");
+    s.store().invoke_gate_answer(true);
+    assert_eq!(s.store().get_gate(), 2, "then the PIN");
+    s.store().invoke_gate_cancel();
+    assert!(s.saved().library.is_empty());
+    // Another app is not let through by what was said for this one.
+    s.app.open(&s.ui, "github:lumen-labs/lumen");
+    s.store().invoke_install(0);
+    while s.store().get_gate() == 1 {
+        s.store().invoke_gate_answer(true);
+    }
+    assert_eq!(s.store().get_gate(), 2, "the PIN is asked for this one too");
+    s.store().invoke_gate_cancel();
+    assert!(s.saved().library.is_empty());
+
+    // Both answered: the torrent's question is not asked a second time after the PIN.
+    s.store().invoke_open(id.clone().into());
+    s.store().invoke_install(0);
+    assert_eq!(s.store().get_gate_title(), "Install a program from a torrent?");
+    s.store().invoke_gate_answer(true);
+    assert_eq!(s.store().get_gate(), 2);
+    enter("2580");
+    assert_eq!(s.store().get_gate(), 0, "nothing more to ask: {}", s.store().get_gate_title());
+    assert!(s.dirs.applications.join("Tool-2.0-x86_64.AppImage").is_file(), "{}", s.store().get_install_message());
+    assert_eq!(s.saved().library.len(), 1);
+}
+
 /// A torrent started from a project's page: once it is here, that page leads to
 /// the torrent's own, where what it brought can be installed.
 #[cfg(unix)]

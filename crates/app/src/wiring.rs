@@ -225,11 +225,11 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         aur_queue: Mutex::default(),
         restart_to_ask: Mutex::default(),
         watching_downloads: std::sync::atomic::AtomicBool::new(false),
-        program_confirmed: std::sync::atomic::AtomicBool::new(false),
+        program_confirmed: Mutex::new(None),
         ended: Mutex::new(std::collections::VecDeque::new()),
         leftovers: Mutex::new(Vec::new()),
         guard: Mutex::new(None),
-        change_accepted: std::sync::atomic::AtomicBool::new(false),
+        change_accepted: Mutex::new(None),
         restart_when_idle: std::sync::atomic::AtomicBool::new(false),
         torrents: own_torrent_client(pretend, &torrent_folders, torrent_share),
         late_results: Mutex::default(),
@@ -250,7 +250,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         known_adult: Mutex::new(HashSet::new()),
         new_pin: Mutex::new(None),
         adult_unlocked: std::sync::atomic::AtomicBool::new(false),
-        install_cleared: std::sync::atomic::AtomicBool::new(false),
+        install_cleared: Mutex::new(None),
     });
     // The store's own picture, kept under its own app's name before anything is drawn.
     if let Some(own) = &app.store_app {

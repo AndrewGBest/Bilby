@@ -377,7 +377,8 @@ impl App {
         }
         let going = || self.steam_generation.load(Ordering::SeqCst) == generation;
         // Installing is behind the PIN where one is set, and nobody was asked for it here.
-        if install::find_longboard(&self.dirs).is_none() && self.needs_pin_to_install() {
+        // Never cleared: nobody was asked for the PIN for this.
+        if install::find_longboard(&self.dirs).is_none() && self.needs_pin_to_install("") {
             return Err(Error::Unsupported(
                 "On a TV you sign in to Steam in Longboard, a browser for TVs. Installing it needs this device's PIN: open Longboard's page, install it there, then sign in.".into(),
             ));

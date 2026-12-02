@@ -106,7 +106,7 @@ impl App {
                 self.toast(ui, &format!("{name} was not updated by itself: it has changed since you installed it. Open its page to decide."), true);
                 return;
             }
-            if !self.change_accepted.swap(false, Ordering::SeqCst) {
+            if !self.answered(&self.change_accepted, &here) {
                 let said: Vec<String> = changes.iter().map(|change| crate::i18n::tr(change)).collect();
                 let text = format!("{} {}", said.join(" "), crate::i18n::tr("Go on only if you trust the change."));
                 self.ask(ui, 1, "This has changed since you installed it", &text, Guarded::Changed(index));
@@ -115,11 +115,13 @@ impl App {
                 return;
             }
         }
-        if !quiet && self.needs_pin_to_install() {
+        if !quiet && self.needs_pin_to_install(&format!("install:{here}")) {
             let why = "A PIN is needed to install or remove apps on this device.";
             self.ask(ui, 2, "Enter the PIN", why, Guarded::Install(index));
             return;
         }
+        // Every question is answered: those answers are spent on this install.
+        self.forget_answers();
         // "Ask where to save each download": now, before anything is fetched.
         let action = {
             let current = self.current.lock().unwrap();

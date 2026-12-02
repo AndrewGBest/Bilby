@@ -33,6 +33,10 @@ any release may change how something works.
   programs: switching a source on, adding a list of your own, a search plugin,
   qBittorrent, Prowlarr or Jackett, or the Internet Archive search.
 
+- The PIN entered for one install counts for that install only. Stepping back from
+  a question after it no longer leaves the next app free to install without it, and
+  a program from a torrent is no longer asked about twice when a PIN is set.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

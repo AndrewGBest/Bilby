@@ -464,7 +464,7 @@ impl App {
             self.toast(ui, "That is Bilby itself, which you are using. To remove it, delete its file.", true);
             return;
         }
-        if self.needs_pin_to_install() {
+        if self.needs_pin_to_install(&format!("remove:{id}")) {
             let why = "A PIN is needed to install or remove apps on this device.";
             self.ask(ui, 2, "Enter the PIN", why, Guarded::Remove(id.to_string()));
             return;

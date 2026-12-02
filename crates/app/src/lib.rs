@@ -289,8 +289,9 @@ pub struct App {
     new_pin: Mutex<Option<String>>,
     /// The PIN was entered in this sitting, so adult content opens without asking again.
     adult_unlocked: std::sync::atomic::AtomicBool,
-    /// The PIN was just entered for one install or removal.
-    install_cleared: std::sync::atomic::AtomicBool,
+    /// The PIN was just entered for one install or removal: which (`install:` or
+    /// `remove:`, then the app's id). Good for that one, and for nothing else.
+    install_cleared: Mutex<Option<String>>,
     /// What is on this device that the store did not put there: Flatpaks and Steam
     /// games as (app id, name), and the names of the system's installed packages.
     elsewhere: std::sync::RwLock<Elsewhere>,
@@ -312,9 +313,9 @@ pub struct App {
     /// being installed: both wait until nothing is.
     restart_to_ask: Mutex<Option<String>>,
     restart_when_idle: std::sync::atomic::AtomicBool,
-    /// The person has just said yes to installing a program a torrent brought:
-    /// good for that one install.
-    program_confirmed: std::sync::atomic::AtomicBool,
+    /// The person has just said yes to installing a program a torrent brought: its
+    /// id, good for that one install.
+    program_confirmed: Mutex<Option<String>>,
     /// The spent installers the last look at storage found, which "remove them"
     /// then removes: those files and no others.
     leftovers: Mutex<Vec<(PathBuf, u64)>>,
@@ -324,9 +325,9 @@ pub struct App {
     /// what of that is different from when the person last installed it (see
     /// `bilby_core::guard`). By the app's id.
     guard: Mutex<Option<(String, bilby_core::guard::Seen, Vec<String>)>>,
-    /// The person has just said to go on although the app changed hands: good
-    /// for that one install.
-    change_accepted: std::sync::atomic::AtomicBool,
+    /// The person has just said to go on although the app changed hands: its id,
+    /// good for that one install.
+    change_accepted: Mutex<Option<String>>,
     /// The list of downloads is being looked at again in a moment.
     watching_downloads: std::sync::atomic::AtomicBool,
     /// Bilby's own torrent client, where it has one (not on Android).
