@@ -1972,5 +1972,11 @@
  "Steam says it also needs: {}.": "Steam によると、ほかに次が必要です：{}。",
  "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "Valve によると、チート対策が対応していないため、SteamOS や Linux では動きません。",
  "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "Valve が自社の Linux である SteamOS でテストし、動かないことを確認しました。",
- "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve が自社の Linux である SteamOS でテストし、動くことを確認しました。"
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve が自社の Linux である SteamOS でテストし、動くことを確認しました。",
+ "Add it": "追加する",
+ "Add this search plugin?": "この検索プラグインを追加しますか？",
+ "It is a program. It will run shut away from your files, with only the network.": "これはプログラムです。あなたのファイルから切り離され、ネットワークだけを使って動きます。",
+ "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "これはプログラムです。このデバイスでは切り離せません。あなたとして動き、あなたが扱えるものをすべて読み書きできます。作者を信頼できる場合にだけ追加してください。",
+ "{}, from {}": "{}（{} から）",
+ "The address must start with https://": "アドレスは https:// で始まる必要があります"
 }

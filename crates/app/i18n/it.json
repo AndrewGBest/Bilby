@@ -1986,5 +1986,11 @@
  "Steam says it also needs: {}.": "Steam indica che serve anche: {}.",
  "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "Valve riporta che non funziona su SteamOS né su Linux perché il suo anti-cheat non è supportato.",
  "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "Valve lo ha provato su SteamOS, il suo Linux, e ha verificato che non funziona.",
- "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve lo ha provato su SteamOS, il suo Linux, e ha verificato che funziona."
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve lo ha provato su SteamOS, il suo Linux, e ha verificato che funziona.",
+ "Add it": "Aggiungilo",
+ "Add this search plugin?": "Aggiungere questo plugin di ricerca?",
+ "It is a program. It will run shut away from your files, with only the network.": "È un programma. Verrà eseguito isolato dai tuoi file, con il solo accesso alla rete.",
+ "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "È un programma. Su questo dispositivo non può essere isolato: viene eseguito come te e può leggere e modificare tutto ciò che puoi tu. Aggiungilo solo se ti fidi di chi l'ha scritto.",
+ "{}, from {}": "{}, da {}",
+ "The address must start with https://": "L'indirizzo deve iniziare con https://"
 }

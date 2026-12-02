@@ -24,6 +24,11 @@ any release may change how something works.
 - Screen readers can read Bilby: every button, tab and switch is announced by its
   name. Before, the names were there but never handed to the system.
 
+- Adding a torrent search plugin first shows where it comes from and its SHA-256, to
+  compare with what its maker publishes, and says whether it will run shut away from
+  your files. Plugins come only from https addresses. On Linux, a plugin now also
+  sees nothing of your desktop session, other people's homes or mounted disks.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

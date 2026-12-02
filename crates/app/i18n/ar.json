@@ -2042,5 +2042,11 @@
  "Steam says it also needs: {}.": "تقول Steam إنه يحتاج أيضًا إلى: {}.",
  "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "تفيد Valve بأنها لا تعمل على SteamOS أو Linux لأن نظام مكافحة الغش فيها غير مدعوم.",
  "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "اختبرتها Valve على SteamOS، نظام Linux الخاص بها، ووجدت أنها لا تعمل.",
- "Valve tested it on SteamOS, its own Linux, and found that it works.": "اختبرتها Valve على SteamOS، نظام Linux الخاص بها، ووجدت أنها تعمل."
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "اختبرتها Valve على SteamOS، نظام Linux الخاص بها، ووجدت أنها تعمل.",
+ "Add it": "أضِفه",
+ "Add this search plugin?": "هل تضيف إضافة البحث هذه؟",
+ "It is a program. It will run shut away from your files, with only the network.": "إنه برنامج. سيعمل معزولًا عن ملفاتك، مع الشبكة فقط.",
+ "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "إنه برنامج. لا يمكن عزله على هذا الجهاز: فهو يعمل باسمك ويستطيع قراءة وتغيير كل ما تستطيعه. أضِفه فقط إن كنت تثق بمن كتبه.",
+ "{}, from {}": "{}، من {}",
+ "The address must start with https://": "يجب أن يبدأ العنوان بـ https://"
 }

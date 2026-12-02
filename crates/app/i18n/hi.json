@@ -1986,5 +1986,11 @@
  "Steam says it also needs: {}.": "Steam के अनुसार इसके लिए यह भी चाहिए: {}।",
  "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "Valve के अनुसार यह SteamOS या Linux पर काम नहीं करता, क्योंकि इसका एंटी-चीट समर्थित नहीं है।",
  "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "Valve ने इसे अपने Linux, SteamOS, पर परखा और पाया कि यह काम नहीं करता।",
- "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve ने इसे अपने Linux, SteamOS, पर परखा और पाया कि यह काम करता है।"
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve ने इसे अपने Linux, SteamOS, पर परखा और पाया कि यह काम करता है।",
+ "Add it": "जोड़ें",
+ "Add this search plugin?": "यह खोज प्लगइन जोड़ें?",
+ "It is a program. It will run shut away from your files, with only the network.": "यह एक प्रोग्राम है। यह आपकी फ़ाइलों से अलग, केवल नेटवर्क के साथ चलेगा।",
+ "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "यह एक प्रोग्राम है। इस डिवाइस पर इसे अलग नहीं किया जा सकता: यह आपके रूप में चलता है और वह सब पढ़ और बदल सकता है जो आप कर सकते हैं। इसे तभी जोड़ें जब आपको इसके लेखक पर भरोसा हो।",
+ "{}, from {}": "{}, {} से",
+ "The address must start with https://": "पता https:// से शुरू होना चाहिए"
 }

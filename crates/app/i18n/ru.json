@@ -2000,5 +2000,11 @@
  "Steam says it also needs: {}.": "По данным Steam, также нужно: {}.",
  "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "По данным Valve, игра не работает в SteamOS и Linux, потому что её античит не поддерживается.",
  "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "Valve проверила игру в SteamOS, своём Linux, и выяснила, что она не работает.",
- "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve проверила игру в SteamOS, своём Linux, и выяснила, что она работает."
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve проверила игру в SteamOS, своём Linux, и выяснила, что она работает.",
+ "Add it": "Добавить",
+ "Add this search plugin?": "Добавить этот поисковый плагин?",
+ "It is a program. It will run shut away from your files, with only the network.": "Это программа. Она будет работать отдельно от ваших файлов, только с доступом к сети.",
+ "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "Это программа. На этом устройстве её нельзя изолировать: она работает от вашего имени и может читать и менять всё, что можете вы. Добавляйте её, только если доверяете автору.",
+ "{}, from {}": "{}, из {}",
+ "The address must start with https://": "Адрес должен начинаться с https://"
 }

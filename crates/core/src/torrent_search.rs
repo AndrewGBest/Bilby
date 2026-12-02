@@ -59,9 +59,10 @@ pub fn plugins(folder: &Path) -> Vec<String> {
     found
 }
 
-/// Keep a plugin the person chose. `file` is what it was called where it came from.
-/// It must look like one: a Python class of its own name with a `search` in it.
-pub fn add(folder: &Path, file: &str, text: &str) -> Result<String> {
+/// Whether a file the person chose is a plugin, and the name it goes by. `file` is
+/// what it was called where it came from. It must look like one: a Python class of
+/// its own name with a `search` in it.
+pub fn check(file: &str, text: &str) -> Result<String> {
     let file = file.rsplit(['/', '\\']).next().unwrap_or(file).split(['?', '#']).next().unwrap_or(file);
     let stem = file.strip_suffix(".py").unwrap_or(file).to_ascii_lowercase(); // (not shown)
     let not_one = |why: &str| Error::Unsupported(why.to_string());
@@ -76,9 +77,22 @@ pub fn add(folder: &Path, file: &str, text: &str) -> Result<String> {
     if !text.contains(&its_class) || !searches {
         return Err(not_one("That is not a search plugin. It has no class of its own name with a search in it."));
     }
+    Ok(stem)
+}
+
+/// Keep a plugin the person chose, once they have seen where it is from (see [`check`]).
+pub fn add(folder: &Path, file: &str, text: &str) -> Result<String> {
+    let stem = check(file, text)?;
     std::fs::create_dir_all(folder)?;
     std::fs::write(folder.join(format!("{stem}.py")), text)?;
     Ok(stem)
+}
+
+/// The SHA-256 of a plugin's text, for the person to compare with what its maker
+/// publishes before it is added.
+pub fn fingerprint(text: &str) -> String {
+    use sha2::Digest as _;
+    crate::http::hex(&sha2::Sha256::digest(text.as_bytes()))
 }
 
 pub fn remove(folder: &Path, stem: &str) {
@@ -195,6 +209,35 @@ fn shut_in() -> Option<PathBuf> {
         .clone()
 }
 
+/// Whether plugins run shut in on this device. Where they do not (Windows, macOS, or
+/// Linux without bubblewrap) a plugin runs as the person, with all they can reach,
+/// and the person is told so before adding one.
+pub fn shut_in_here() -> bool {
+    #[cfg(target_os = "linux")]
+    return shut_in().is_some();
+    #[cfg(not(target_os = "linux"))]
+    false
+}
+
+/// What a plugin is given of Bilby's surroundings: enough to find Python, read text
+/// and go through the person's proxy. Nothing else, so that nothing it is handed
+/// leads it to the desktop session (its message bus, above all) or to secrets.
+#[cfg(target_os = "linux")]
+const KEPT_VARIABLES: [&str; 12] = [
+    "PATH",
+    "LANG",
+    "LC_ALL",
+    "LC_CTYPE",
+    "TZ",
+    "SSL_CERT_FILE",
+    "SSL_CERT_DIR",
+    "http_proxy",
+    "https_proxy",
+    "no_proxy",
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+]; // (not shown)
+
 /// The command that runs a plugin: Python on the runner, shut in where that can be done.
 fn command(python: &Path, runner: &Path, folder: &Path, stem: &str, words: &[&str]) -> std::process::Command {
     #[cfg(target_os = "linux")]
@@ -203,19 +246,59 @@ fn command(python: &Path, runner: &Path, folder: &Path, stem: &str, words: &[&st
         // The system to read, an empty place for anything it writes, the network,
         // and of the person's own files only the plugins and the runner.
         command.args(["--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp"]); // (not shown)
+                                                                                                      // `/run` holds the session's sockets: its message bus (through which a
+                                                                                                      // plugin was shown to start a program outside), the sound server and the
+                                                                                                      // display. Only what finding names on the network needs is put back.
+        command.args(["--tmpfs", "/run"]); // (not shown)
+        for kept in run_kept() {
+            command.arg("--ro-bind").arg(&kept).arg(&kept); // (not shown)
+        }
+        // Other people's homes and the disks mounted on the system.
+        for hidden in ["/home", "/var/home", "/mnt", "/media", "/srv"] {
+            // A link (as `/home` is on Silverblue) cannot be covered; what it leads to is.
+            if std::fs::symlink_metadata(hidden).is_ok_and(|meta| meta.is_dir()) {
+                command.arg("--tmpfs").arg(hidden); // (not shown)
+            }
+        }
         if let Some(home) = std::env::var_os("HOME") {
             command.arg("--tmpfs").arg(home); // (not shown)
         }
         for kept in [runner.parent().unwrap_or(runner), folder] {
             command.arg("--ro-bind").arg(kept).arg(kept); // (not shown)
         }
-        command.args(["--unshare-all", "--share-net", "--die-with-parent", "--new-session"]); // (not shown)
+        command.args(["--unshare-all", "--share-net", "--die-with-parent", "--new-session", "--clearenv"]); // (not shown)
+        for name in KEPT_VARIABLES {
+            if let Some(value) = std::env::var_os(name) {
+                command.arg("--setenv").arg(name).arg(value); // (not shown)
+            }
+        }
+        command.args(["--setenv", "HOME", "/tmp"]); // (not shown)
         command.arg(python).arg("-I").arg(runner).arg(folder).arg(stem).args(words); // (not shown)
         return command;
     }
     let mut command = std::process::Command::new(python);
     command.arg("-I").arg(runner).arg(folder).arg(stem).args(words); // (not shown)
     command
+}
+
+/// What under `/run` a shut-in plugin still needs: where systemd-resolved or
+/// NetworkManager keep the name servers that `/etc/resolv.conf` leads to, and on
+/// NixOS the system's programs themselves.
+#[cfg(target_os = "linux")]
+fn run_kept() -> Vec<PathBuf> {
+    let mut kept: Vec<PathBuf> = ["/run/systemd/resolve", "/run/current-system", "/run/wrappers"] // (not shown)
+        .into_iter()
+        .map(PathBuf::from)
+        .collect();
+    if let Ok(real) = std::fs::canonicalize("/etc/resolv.conf") {
+        if let Some(folder) = real.parent().filter(|folder| folder.starts_with("/run")) {
+            kept.push(folder.to_path_buf());
+        }
+    }
+    kept.sort();
+    kept.dedup();
+    kept.retain(|path| path.exists());
+    kept
 }
 
 /// Ask one plugin. Answers with the name the plugin gives its site, and what it
@@ -355,6 +438,51 @@ class made_up(object):
         assert!(search(&folder, &helpers, "broken", "x").unwrap().1.is_empty());
         assert!(search(&folder, &helpers, "missing", "x").unwrap().1.is_empty());
         assert!(search(&folder, &helpers, "../made_up", "x").is_err());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// A shut-in plugin looks for the ways out it was once shown to have: the
+    /// session's message bus (by its address, and by its socket under `/run`), the
+    /// variables Bilby was started with, and the files in anyone's home.
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_shut_in_plugin_sees_no_session_and_no_ones_files() {
+        if python().is_none() || !shut_in_here() {
+            return;
+        }
+        let root = std::env::temp_dir().join(format!("bilby-plugin-shut-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let (folder, helpers) = (root.join("plugins"), root.join("qbt"));
+        let plugin = r#"
+import os
+from novaprinter import prettyPrinter
+
+def count(folder):
+    try:
+        return sum(1 for _ in os.scandir(folder))
+    except OSError:
+        return 0
+
+class looks_out(object):
+    url = 'https://looks-out.example'
+    name = 'Looks Out'
+
+    def search(self, what, cat='all'):
+        homes = sum(count(os.path.join('/home', one)) for one in os.listdir('/home')) if os.path.isdir('/home') else 0
+        said = 'bus=%d sockets=%d variables=%d homes=%d mounted=%d' % (
+            'DBUS_SESSION_BUS_ADDRESS' in os.environ,
+            count('/run/user'),
+            len([name for name in os.environ if name.startswith(('XDG_', 'DISPLAY', 'WAYLAND', 'GITHUB', 'BILBY'))]),
+            homes,
+            count('/media') + count('/mnt') + count('/run/media'),
+        )
+        prettyPrinter({'link': 'magnet:?xt=urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a', 'name': said,
+                       'size': '1', 'seeds': 1, 'leech': 1, 'engine_url': self.url})
+"#;
+        add(&folder, "looks_out.py", plugin).unwrap();
+        let (_, found) = search(&folder, &helpers, "looks_out", "anything").unwrap();
+        assert_eq!(found.len(), 1, "the plugin ran");
+        assert_eq!(found[0].name, "bus=0 sockets=0 variables=0 homes=0 mounted=0");
         let _ = std::fs::remove_dir_all(&root);
     }
 }

@@ -2,6 +2,7 @@
 //! file given by its place on the computer or its address. Each gets a page; a
 //! torrent client does the downloading.
 
+use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, Download, Store, TorrentFile};
 use bilby_core::install::Dirs;
@@ -125,8 +126,9 @@ impl App {
         store.set_torrent_search_ready(bilby_core::torrent_search::python().is_some());
     }
 
-    /// Keep a search plugin the person chose: a file on the computer, or the address
-    /// of one. It is fetched and looked at away from the interface.
+    /// Look at a search plugin the person chose: a file on the computer, or the
+    /// https address of one. It is fetched and looked at away from the interface,
+    /// and kept only once the person has seen where it is from and what it may do.
     pub fn add_torrent_plugin(self: &Arc<Self>, ui: &AppWindow, from: &str) {
         let _ = ui;
         let from = from.trim().to_string();
@@ -134,25 +136,57 @@ impl App {
             return;
         }
         self.job(
-            move |app| -> Result<String, String> {
-                let text = if from.starts_with("https://") || from.starts_with("http://") {
-                    app.catalog().http().get(&from).map_err(|e| e.to_string())?
+            move |app| -> Result<(String, String, String), String> {
+                let text = if from.starts_with("http://") {
+                    // Anyone on the way could hand over a program of their own.
+                    return Err(l("The address must start with https://").to_string());
+                } else if from.starts_with("https://") {
+                    // Fetched afresh: a plugin is a program, and an answer kept from
+                    // earlier is not what the address holds now.
+                    let (text, landed) = app.catalog().http().get_landed(&from).map_err(|e| e.to_string())?;
+                    if !landed.starts_with("https://") {
+                        return Err(l("The address must start with https://").to_string());
+                    }
+                    text
                 } else {
                     let file = Path::new(from.strip_prefix("file://").unwrap_or(&from));
                     std::fs::read_to_string(file).map_err(|e| e.to_string())?
                 };
-                bilby_core::torrent_search::add(&plugins_folder(&app.dirs), &from, &text).map_err(|e| e.to_string())
+                let name = bilby_core::torrent_search::check(&from, &text).map_err(|e| e.to_string())?;
+                Ok((name, from, text))
             },
-            |app, ui, added| {
-                match added {
-                    Ok(name) => {
-                        app.toast(ui, &format!("{name} added. Torrents it finds now show when you search."), false)
-                    }
-                    Err(e) => app.toast(ui, &format!("Couldn't add that plugin: {e}"), true),
-                }
-                app.show_torrent_plugins(ui);
+            |app, ui, checked| match checked {
+                Ok((name, from, text)) => app.ask_to_add_plugin(ui, name, from, text),
+                Err(e) => app.toast(ui, &format!("Couldn't add that plugin: {e}"), true),
             },
         );
+    }
+
+    /// Before a plugin is kept: where it is from, its fingerprint to compare with its
+    /// maker's, and what it will be able to do on this device.
+    fn ask_to_add_plugin(&self, ui: &AppWindow, name: String, from: String, text: String) {
+        let fingerprint = bilby_core::torrent_search::fingerprint(&text);
+        let reach = if bilby_core::torrent_search::shut_in_here() {
+            l("It is a program. It will run shut away from your files, with only the network.")
+        } else {
+            l("It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.")
+        };
+        let said = format!("{name}, from {from}");
+        let text_shown = format!("{}\nSHA-256: {fingerprint}\n\n{reach}", crate::i18n::tr(&said));
+        self.ask(ui, 1, "Add this search plugin?", "", Guarded::AddPlugin(name, text));
+        let store = ui.global::<Store>();
+        store.set_gate_text(text_shown.into());
+        store.set_gate_no(l("Cancel"));
+        store.set_gate_yes(l("Add it"));
+    }
+
+    /// The person said yes to a plugin they were shown.
+    pub(crate) fn keep_torrent_plugin(&self, ui: &AppWindow, name: &str, text: &str) {
+        match bilby_core::torrent_search::add(&plugins_folder(&self.dirs), &format!("{name}.py"), text) {
+            Ok(name) => self.toast(ui, &format!("{name} added. Torrents it finds now show when you search."), false),
+            Err(e) => self.toast(ui, &format!("Couldn't add that plugin: {e}"), true),
+        }
+        self.show_torrent_plugins(ui);
     }
 
     pub fn remove_torrent_plugin(&self, ui: &AppWindow, name: &str) {

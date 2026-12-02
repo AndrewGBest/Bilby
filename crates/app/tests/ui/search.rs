@@ -506,6 +506,19 @@ class made_up(object):
     std::fs::create_dir_all(&s.dirs.cache).unwrap();
     std::fs::write(&file, plugin).unwrap();
     s.store().invoke_add_torrent_plugin(file.to_string_lossy().as_ref().into());
+    // Not kept until the person has seen where it is from and what it may do.
+    assert_eq!(s.store().get_gate(), 1);
+    assert_eq!(s.store().get_gate_title(), "Add this search plugin?");
+    let shown = s.store().get_gate_text().to_string();
+    let fingerprint = bilby_core::torrent_search::fingerprint(plugin);
+    assert!(shown.starts_with("made_up, from ") && shown.contains(&format!("SHA-256: {fingerprint}")), "{shown}");
+    let reach =
+        if bilby_core::torrent_search::shut_in_here() { "shut away from your files" } else { "cannot be shut away" };
+    assert!(shown.contains(reach), "{shown}");
+    s.store().invoke_gate_cancel();
+    assert_eq!(s.store().get_torrent_plugins().row_count(), 0, "turned down, it is not kept");
+    s.store().invoke_add_torrent_plugin(file.to_string_lossy().as_ref().into());
+    s.store().invoke_gate_answer(true);
     assert_eq!(s.store().get_toast(), "made_up added. Torrents it finds now show when you search.");
     let listed: Vec<String> = s.store().get_torrent_plugins().iter().map(|name| name.to_string()).collect();
     assert_eq!(listed, ["made_up"]);
@@ -518,6 +531,9 @@ class made_up(object):
         "{}",
         s.store().get_toast()
     );
+    // Nor is one from an address anyone on the way could change.
+    s.store().invoke_add_torrent_plugin("http://plugins.example/made_up.py".into());
+    assert_eq!(s.store().get_toast(), "Couldn't add that plugin: The address must start with https://");
 
     // A search now also asks the plugin.
     s.store().invoke_search("harbor".into());

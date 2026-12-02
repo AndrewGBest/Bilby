@@ -32,6 +32,9 @@ pub(crate) enum Guarded {
     /// Not a guard: one app's update comes only with all of the system's, and the
     /// question is whether to install them all now.
     UpdateSystem,
+    /// Not a guard: a search plugin, by its name and text, was shown with where it
+    /// came from, and the question is whether to keep it.
+    AddPlugin(String, String),
 }
 
 impl App {
@@ -166,6 +169,18 @@ impl App {
             }
             return;
         }
+        let plugin = match &*self.pending.lock().unwrap() {
+            Some(Guarded::AddPlugin(name, text)) => Some((name.clone(), text.clone())),
+            _ => None,
+        };
+        if let Some((name, text)) = plugin {
+            *self.pending.lock().unwrap() = None;
+            self.close_gate(ui);
+            if yes {
+                self.keep_torrent_plugin(ui, &name, &text);
+            }
+            return;
+        }
         if matches!(*self.pending.lock().unwrap(), Some(Guarded::UpdateSystem)) {
             *self.pending.lock().unwrap() = None;
             self.close_gate(ui);
@@ -261,6 +276,7 @@ impl App {
             | Guarded::RestartBilby
             | Guarded::FinishUpdates
             | Guarded::UpdateSystem
+            | Guarded::AddPlugin(..)
             | Guarded::Changed(..)
             | Guarded::FirstFrom(..) => {}
         }

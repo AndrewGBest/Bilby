@@ -1972,5 +1972,11 @@
  "Steam says it also needs: {}.": "Steam 表示还需要：{}。",
  "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "Valve 报告称它无法在 SteamOS 或 Linux 上运行，因为其反作弊不受支持。",
  "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "Valve 已在其自家的 Linux 系统 SteamOS 上测试，发现它无法运行。",
- "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve 已在其自家的 Linux 系统 SteamOS 上测试，发现它可以运行。"
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve 已在其自家的 Linux 系统 SteamOS 上测试，发现它可以运行。",
+ "Add it": "添加",
+ "Add this search plugin?": "添加此搜索插件？",
+ "It is a program. It will run shut away from your files, with only the network.": "这是一个程序。它将在与你的文件隔离的环境中运行，只能访问网络。",
+ "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "这是一个程序。在此设备上无法隔离它：它以你的身份运行，可以读取和更改你能访问的一切。只有在信任其作者时才添加。",
+ "{}, from {}": "{}，来自 {}",
+ "The address must start with https://": "地址必须以 https:// 开头"
 }

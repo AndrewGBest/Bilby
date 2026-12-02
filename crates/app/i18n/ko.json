@@ -1972,5 +1972,11 @@
  "Steam says it also needs: {}.": "Steam에 따르면 다음도 필요합니다: {}.",
  "Valve reports that it does not work on SteamOS or Linux because its anti-cheat is not supported.": "Valve에 따르면 안티치트가 지원되지 않아 SteamOS나 Linux에서 작동하지 않습니다.",
  "Valve tested it on SteamOS, its own Linux, and found that it does not work.": "Valve가 자체 Linux인 SteamOS에서 테스트한 결과 작동하지 않았습니다.",
- "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve가 자체 Linux인 SteamOS에서 테스트한 결과 작동했습니다."
+ "Valve tested it on SteamOS, its own Linux, and found that it works.": "Valve가 자체 Linux인 SteamOS에서 테스트한 결과 작동했습니다.",
+ "Add it": "추가",
+ "Add this search plugin?": "이 검색 플러그인을 추가할까요?",
+ "It is a program. It will run shut away from your files, with only the network.": "이것은 프로그램입니다. 내 파일과 분리된 채 네트워크만 사용해 실행됩니다.",
+ "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "이것은 프로그램입니다. 이 기기에서는 분리할 수 없습니다. 내 권한으로 실행되어 내가 할 수 있는 모든 것을 읽고 바꿀 수 있습니다. 작성자를 믿을 때만 추가하세요.",
+ "{}, from {}": "{}, 출처: {}",
+ "The address must start with https://": "주소는 https://로 시작해야 합니다"
 }
