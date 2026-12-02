@@ -36,12 +36,16 @@ impl App {
         }
         let this = store.get_app().id.to_string();
         store.set_same_searching(true);
+        // The words last asked about: an answer to earlier ones, arriving later, is dropped.
+        *self.same_asked.lock().unwrap() = words.clone();
+        let asked = words.clone();
         self.job(
-            move |app| Ok(app.catalog().search(&words).apps),
-            move |_, ui, found: bilby_core::Result<Vec<bilby_core::model::AppSummary>>| {
+            move |app| Ok(app.catalog().search(&asked).apps),
+            move |app, ui, found: bilby_core::Result<Vec<bilby_core::model::AppSummary>>| {
                 let store = ui.global::<Store>();
-                // The page was left while it looked.
-                if store.get_app().id != this.as_str() {
+                // The page was left while it looked, or other words were typed since:
+                // only the answer to what is in the box now is shown.
+                if store.get_app().id != this.as_str() || *app.same_asked.lock().unwrap() != words {
                     return;
                 }
                 let here = AppId::parse(&this);

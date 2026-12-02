@@ -196,7 +196,15 @@ pub struct App {
     /// An app whose install was asked for from a list, before its files were known.
     install_when_loaded: Mutex<Option<String>>,
     toast_generation: Arc<AtomicU64>,
-    cancel_install: Arc<AtomicBool>,
+    /// Stops the install under way, and the download of a file for another device:
+    /// each its own, so that Cancel on one never stops the other.
+    cancel_install: Mutex<Arc<AtomicBool>>,
+    cancel_hidden: Mutex<Arc<AtomicBool>>,
+    /// Downloads of files for other devices under way: work like any other, which the
+    /// window does not close on.
+    hidden_downloads: std::sync::atomic::AtomicUsize,
+    /// What the person last looked for as "the same app" listed elsewhere.
+    same_asked: Mutex<String>,
     /// When the install under way began. Install turns into Cancel in the same place, so
     /// a cancel that comes hard on its heels is the second half of a double press on
     /// Install, not a wish to stop it.
@@ -284,7 +292,6 @@ pub struct App {
     /// How the person is asked for a folder. Tests answer for them.
     picker: Picker,
     /// The folder just chosen for the one download about to start.
-    asked_folder: Mutex<Option<PathBuf>>,
     /// A newer copy of the store itself, placed and ready to be restarted into.
     self_new: Mutex<Option<PathBuf>>,
     /// Open was pressed and the app is started once the window system has answered.
