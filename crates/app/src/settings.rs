@@ -252,7 +252,13 @@ impl App {
         };
         languages.extend(i18n::languages().into_iter().map(|(code, name)| SourceChoice {
             id: code.into(),
-            label: format!("{name}{}", in_latin(code)).into(),
+            // A name written right to left would otherwise turn the whole label round
+            // ("Arabic · العربية"): the label is set left to right, and the name
+            // within it keeps its own direction (an isolate around it).
+            label: match code {
+                "ar" => format!("\u{200E}\u{2067}{name}\u{2069}{}", in_latin(code)).into(),
+                _ => format!("{name}{}", in_latin(code)).into(),
+            },
             on: settings.language == code,
             count: 0,
         }));
