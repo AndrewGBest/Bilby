@@ -67,6 +67,9 @@ jni = "0.21"
 
 [dev-dependencies]
 i-slint-backend-testing = "=1.19.0"
+# Which control the keyboard is on (tests/ui: `Session::focused`): Slint's tests can
+# press keys but not ask where they went. The same version Slint itself uses.
+i-slint-core = "=1.19.0"
 # Reading which letters the CJK font Bilby carries has (tests/cjk_font.rs). Already
 # among Slint's own dependencies.
 ttf-parser = "0.25"

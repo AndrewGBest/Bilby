@@ -99,6 +99,66 @@ export component ChoiceChip inherits Rectangle {
     }
 }
 
+// Something pressed that is not drawn as a button: a link, "Show all", a picture.
+// Put where a TouchArea would go (it fills what holds it, which carries the name a
+// screen reader says). Tab reaches it, Return or Space presses it, and a ring drawn
+// just outside it shows where the keyboard is, so a person without a mouse can do
+// everything a person with one can.
+export component Press inherits Rectangle {
+    in property <bool> enabled: true;
+    in property <MouseCursor> mouse-cursor: pointer;
+    // Matches the corners of what it lies on.
+    in property <length> ring-radius: 6px;
+    // For what cuts off anything drawn outside it (a picture with rounded corners): the
+    // ring goes just inside instead, two-toned so it shows on a picture of any colour.
+    in property <bool> ring-inside;
+    out property <bool> has-hover: ta.has-hover;
+    out property <bool> pressed: ta.pressed;
+    out property <bool> has-focus: fs.has-focus;
+    callback clicked;
+    forward-focus: fs;
+    // Outside the thing pressed, so whatever is drawn on it does not cover the ring.
+    if fs.has-focus && !root.ring-inside : Rectangle {
+        x: -3px;
+        y: -3px;
+        width: root.width + 6px;
+        height: root.height + 6px;
+        border-width: 2px;
+        border-color: Theme.focus;
+        border-radius: root.ring-radius + 3px;
+    }
+    if fs.has-focus && root.ring-inside : Rectangle {
+        border-width: 3px;
+        border-color: Theme.focus;
+        border-radius: root.ring-radius;
+        Rectangle {
+            x: 3px;
+            y: 3px;
+            width: parent.width - 6px;
+            height: parent.height - 6px;
+            border-width: 2px;
+            border-color: Theme.bg;
+            border-radius: max(0px, root.ring-radius - 3px);
+        }
+    }
+    fs := FocusScope {
+        enabled: root.enabled;
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == " ") {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+        ta := TouchArea {
+            enabled: root.enabled;
+            mouse-cursor: root.mouse-cursor;
+            clicked => { root.clicked(); }
+        }
+    }
+}
+
 export component Button inherits Rectangle {
     in property <string> text;
     in property <bool> primary: true;

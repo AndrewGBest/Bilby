@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { AppCard, Store } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button } from "widgets.slint";
+import { AppIcon, Chip, ChoiceChip, Button, Press } from "widgets.slint";
 
 // Card used in the desktop grid.
 export component AppTile inherits Rectangle {
@@ -124,7 +124,7 @@ export component AppRow inherits Rectangle {
     accessible-label: app.name;
     accessible-description: app.summary;
     accessible-action-default => { root.clicked(); }
-    ta := TouchArea {
+    ta := Press {
         clicked => { root.clicked(); }
     }
     HorizontalLayout {

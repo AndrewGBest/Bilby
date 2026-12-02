@@ -297,6 +297,21 @@ impl Session {
             .invoke_accessible_default_action();
     }
 
+    /// The name of the control the keyboard is on: the nearest thing with a name for
+    /// a screen reader around the item that has the focus.
+    fn focused(&self) -> Option<String> {
+        use i_slint_core::item_tree::ParentItemTraversalMode;
+        use slint::private_unstable_api::re_exports::{AccessibleRole, AccessibleStringProperty, WindowInner};
+        let mut item = WindowInner::from_pub(self.ui.window()).focus_item.borrow().upgrade();
+        while let Some(here) = item {
+            if here.accessible_role() != AccessibleRole::None {
+                return here.accessible_string_property(AccessibleStringProperty::Label).map(|l| l.to_string());
+            }
+            item = here.parent_item(ParentItemTraversalMode::FindAllParents);
+        }
+        None
+    }
+
     fn press(&self, key: impl Into<SharedString>) {
         let text: SharedString = key.into();
         self.ui.window().dispatch_event(WindowEvent::KeyPressed { text: text.clone() });

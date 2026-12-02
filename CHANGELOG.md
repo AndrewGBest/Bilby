@@ -6,6 +6,12 @@ any release may change how something works.
 
 ## Unreleased
 
+- Everything on the desktop and phone pages can be reached with Tab and pressed with
+  Return or Space: the links on an app's page ("Show all", "Other versions and
+  files", the security and technical details), its pictures and videos, the phone's
+  tabs, rows and Back button, the device in the sidebar and the video controls. A
+  ring shows where the keyboard is.
+
 - Text that stayed in English whatever the language is translated: the kind of file
   on an app's page ("Portable archive"), what a download count covers, the source of
   apps found on the device in the Library, and a few lines on This computer. A test

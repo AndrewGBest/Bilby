@@ -710,6 +710,7 @@ dependencies = [
  "bilby-core",
  "bilby-signin",
  "i-slint-backend-testing",
+ "i-slint-core",
  "image",
  "jni 0.21.1",
  "openh264",

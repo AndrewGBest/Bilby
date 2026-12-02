@@ -3,7 +3,7 @@
 
 import { Theme } from "theme.slint";
 import { Store } from "types.slint";
-import { Button } from "widgets.slint";
+import { Button, Press } from "widgets.slint";
 
 // Short feedback that goes away by itself. Fills its parent; only the pill is drawn.
 export component Toast inherits Rectangle {
@@ -210,7 +210,7 @@ component RoundButton inherits Rectangle {
         source: root.icon;
         colorize: white;
     }
-    ta := TouchArea {
+    ta := Press {
         mouse-cursor: pointer;
         clicked => { root.clicked(); }
     }
@@ -244,7 +244,7 @@ export component VideoControls inherits Rectangle {
                     source: Store.video-paused ? @image-url("icons/play.svg") : @image-url("icons/pause.svg");
                     colorize: white;
                 }
-                play-ta := TouchArea {
+                play-ta := Press {
                     mouse-cursor: pointer;
                     clicked => { Store.toggle-video(); }
                 }
@@ -305,7 +305,7 @@ export component VideoControls inherits Rectangle {
                     source: Store.video-volume == 0 ? @image-url("icons/muted.svg") : @image-url("icons/volume.svg");
                     colorize: white;
                 }
-                mute-ta := TouchArea {
+                mute-ta := Press {
                     mouse-cursor: pointer;
                     clicked => { Store.set-video-volume(Store.video-volume == 0 ? 1 : 0); }
                 }

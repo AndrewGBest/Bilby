@@ -2,7 +2,7 @@
 // install button on the best option. Built for touch.
 import { Theme } from "theme.slint";
 import { Store } from "types.slint";
-import { Busy, ChoiceChip, EmptyState, SearchField, Appear, FadeIn } from "widgets.slint";
+import { Busy, ChoiceChip, EmptyState, SearchField, Appear, FadeIn, Press } from "widgets.slint";
 import { AppRow, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody, SystemBody } from "library.slint";
@@ -20,7 +20,7 @@ component Tab inherits Rectangle {
     accessible-label: label;
     accessible-item-selected: active;
     accessible-action-default => { root.clicked(); }
-    TouchArea {
+    Press {
         clicked => { root.clicked(); }
     }
     VerticalLayout {
@@ -129,7 +129,7 @@ export component MobileShell inherits Rectangle {
                     accessible-role: button;
                     accessible-label: @tr("Back");
                     accessible-action-default => { Store.close-details(); }
-                    TouchArea {
+                    Press {
                         clicked => { Store.close-details(); }
                     }
                     Image { source: @image-url("icons/back.svg"); colorize: Theme.text; width: 22px; height: 22px; }
@@ -153,7 +153,7 @@ export component MobileShell inherits Rectangle {
                         accessible-role: button;
                         accessible-label: @tr("Back");
                         accessible-action-default => { Store.page = Store.system-from; }
-                        TouchArea {
+                        Press {
                             clicked => { Store.page = Store.system-from; }
                         }
                         Image { x: 0; source: @image-url("icons/back.svg"); colorize: Theme.text; width: 22px; height: 22px; }

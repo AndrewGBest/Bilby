@@ -46,6 +46,101 @@ fn desktop_works_without_a_mouse() {
     assert!(!s.store().get_details_open());
 }
 
+/// Everything that can be pressed can be reached with Tab, on the desktop and on a
+/// phone with a keyboard: a person who cannot use a pointer misses nothing.
+#[test]
+fn tab_reaches_everything_that_can_be_pressed() {
+    use slint::private_unstable_api::re_exports::AccessibleRole;
+    use std::collections::BTreeSet;
+    let seed = r#"{"settings":{"welcomed":true},"recent_searches":["editor"],"library":[
+        {"id":"github:tidewave/tidewave","name":"Tidewave","version":"v3.3.0","label":"AppImage · x86_64","installed_at":1794000000},
+        {"id":"github:kestrel-sh/kestrel","name":"Kestrel","version":"v1.20.0"}]}"#;
+    let misses = std::cell::RefCell::new(Vec::new());
+    for (preset, shell) in [("linux-x64-arch", Shell::Desktop), ("android-arm64", Shell::Mobile)] {
+        let s = start_with(preset, shell, Some(seed));
+        // Tall enough for every page to be in view at once: what has scrolled out of
+        // view cannot be looked for, and Tab scrolls the page as it goes.
+        let width = if shell == Shell::Mobile { 400.0 } else { 1280.0 };
+        s.ui.window().set_size(slint::LogicalSize::new(width, 12000.0));
+        s.app.check_updates(&s.ui, false);
+        let walk = |what: &str| {
+            // What comes into view fades in, once a moment has passed: a control halfway
+            // there is still a control.
+            for _ in 0..2 {
+                i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_secs(1));
+            }
+            let mut wanted = BTreeSet::new();
+            for role in [AccessibleRole::Button, AccessibleRole::Tab, AccessibleRole::Switch] {
+                for element in s.ui.root_element().query_descendants().match_accessible_role(role).find_all() {
+                    let size = element.size();
+                    // (One that cannot be pressed yet is passed over, as it should be.)
+                    let shown = size.width > 0.0 && size.height > 0.0 && element.computed_opacity() > 0.0;
+                    if shown && element.accessible_enabled() != Some(false) {
+                        wanted.insert(element.accessible_label().unwrap_or_default().to_string());
+                    }
+                }
+            }
+            let mut reached = BTreeSet::new();
+            for _ in 0..400 {
+                s.press(Key::Tab);
+                reached.extend(s.focused());
+                if reached.is_superset(&wanted) {
+                    break;
+                }
+            }
+            let missed: Vec<_> = wanted.difference(&reached).collect();
+            if !missed.is_empty() {
+                misses.borrow_mut().push(format!("{preset} {what}: {missed:?}"));
+            }
+        };
+        // Tab to a control and press it with Return, as the person would.
+        let press = |label: &str| {
+            for _ in 0..400 {
+                s.press(Key::Tab);
+                if s.focused().as_deref() == Some(label) {
+                    s.press(Key::Return);
+                    return;
+                }
+            }
+            panic!("{preset}: Tab never reaches {label:?}");
+        };
+        walk("discover");
+        for page in 1..=4 {
+            s.store().set_page(page);
+            walk(&format!("page {page}"));
+        }
+        s.store().set_page(3);
+        for section in 0..=6 {
+            s.store().set_settings_section(section);
+            walk(&format!("settings section {section}"));
+        }
+        s.store().set_page(0);
+        s.app.search(&s.ui, "lumen");
+        walk("search results");
+        s.app.open(&s.ui, "github:tidewave/tidewave");
+        walk("app page");
+        // (What each is called once it is open.)
+        for (label, open, opened) in [
+            ("Other versions and files", "Other versions and files", "versions"),
+            ("Show the security details", "Hide the security details", "security details"),
+            ("Technical details", "Technical details", "technical details"),
+        ] {
+            press(label);
+            assert!(
+                s.labelled(open).iter().any(|e| e.accessible_expanded() == Some(true)),
+                "{preset}: Return on {label:?} opens it"
+            );
+            walk(&format!("app page with the {opened} open"));
+        }
+        s.app.open(&s.ui, "github:nobody/nothing");
+        walk("app page with an error");
+        press("Is this the same app as another listing?");
+        walk("app page asking whether it is the same app");
+    }
+    let misses = misses.into_inner();
+    assert!(misses.is_empty(), "Tab never reaches:\n{}", misses.join("\n"));
+}
+
 #[test]
 fn mobile_has_bottom_navigation_and_back() {
     let s = start("android-arm64", Shell::Mobile);

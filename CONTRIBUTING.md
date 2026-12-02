@@ -83,6 +83,9 @@ rules a change is reviewed against.
   be able to print.
 - The `.slint` files hold layout and no logic. They read properties of the global
   `Store` (`ui/types.slint`) and call its callbacks; the Rust side fills them in.
+- Anything that can be pressed can also be reached with Tab and pressed with Return.
+  Use `Button`, or `Press` (`ui/widgets.slint`) where a bare `TouchArea` would go;
+  `cargo test -p bilby --test ui tab_reaches` fails otherwise.
 - Every decision about a device takes a `&Platform`. Nothing asks the running system
   directly outside `platform.rs`, so every device can be tested on one machine.
 - Everything on the network goes through the `Http` trait, so tests and the demo

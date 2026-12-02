@@ -3,7 +3,7 @@
 // Ctrl+K or Ctrl+F jumps to search, Escape goes back, Tab walks through everything.
 import { Theme } from "theme.slint";
 import { AppCard, Section, Store } from "types.slint";
-import { AppIcon, Button, Busy, Chip, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn } from "widgets.slint";
+import { AppIcon, Button, Busy, Chip, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn, Press } from "widgets.slint";
 import { AppTile, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody, SystemBody } from "library.slint";
@@ -313,7 +313,7 @@ export component DesktopShell inherits Rectangle {
                         accessible-role: button;
                         accessible-label: @tr("Activity: {}", Store.activity[0].name);
                         accessible-action-default => { root.go(2); }
-                        act-ta := TouchArea {
+                        act-ta := Press {
                             mouse-cursor: pointer;
                             clicked => { root.go(2); }
                         }
@@ -349,7 +349,7 @@ export component DesktopShell inherits Rectangle {
                         accessible-role: button;
                         accessible-label: @tr("{}. Everything shown works here.", Store.device-name);
                         accessible-action-default => { root.go(3); }
-                        dev-ta := TouchArea {
+                        dev-ta := Press {
                             mouse-cursor: pointer;
                             clicked => { root.go(3); }
                         }
@@ -385,7 +385,7 @@ export component DesktopShell inherits Rectangle {
                         accessible-role: button;
                         accessible-label: @tr("Back");
                         accessible-action-default => { root.back(); }
-                        back-ta := TouchArea {
+                        back-ta := Press {
                             mouse-cursor: pointer;
                             clicked => { root.back(); }
                         }

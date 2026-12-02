@@ -3,7 +3,7 @@
 
 import { Theme } from "theme.slint";
 import { Detail, OptionRow, SameRow, SourceSafety, Store, Weighed } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField } from "widgets.slint";
+import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
 // Another source the same app can come from: the same five things about it, and
@@ -128,7 +128,7 @@ component CommandBox inherits Rectangle {
             width: 54px;
             accessible-role: button;
             accessible-label: @tr("Copy command");
-            TouchArea {
+            Press {
                 mouse-cursor: pointer;
                 clicked => {
                     cmd.select-all();
@@ -249,7 +249,7 @@ export component OptionCard inherits Rectangle {
                 accessible-expandable: true;
                 accessible-expanded: root.show-steps;
                 accessible-action-default => { root.show-steps = !root.show-steps; }
-                TouchArea {
+                Press {
                     mouse-cursor: pointer;
                     clicked => { root.show-steps = !root.show-steps; }
                 }
@@ -406,7 +406,7 @@ component Clamped inherits VerticalLayout {
         accessible-expandable: true;
         accessible-expanded: root.open;
         accessible-action-default => { root.open = !root.open; }
-        TouchArea {
+        Press {
             mouse-cursor: pointer;
             clicked => { root.open = !root.open; }
         }
@@ -671,7 +671,7 @@ component VerdictLine inherits Rectangle {
     accessible-expandable: true;
     accessible-expanded: Store.safety-open;
     accessible-action-default => { Store.safety-open = !Store.safety-open; }
-    TouchArea {
+    Press {
         mouse-cursor: pointer;
         clicked => { Store.safety-open = !Store.safety-open; }
     }
@@ -786,7 +786,7 @@ component AddOnsPanel inherits VerticalLayout {
         accessible-role: button;
         accessible-label: @tr("Open {}", card.name);
         accessible-action-default => { Store.open(card.id); }
-        touch := TouchArea {
+        touch := Press {
             mouse-cursor: pointer;
             clicked => { Store.open(card.id); }
         }
@@ -843,7 +843,7 @@ component SimilarPanel inherits VerticalLayout {
         accessible-role: button;
         accessible-label: @tr("Open {}", card.name);
         accessible-action-default => { Store.open(card.id); }
-        touch := TouchArea {
+        touch := Press {
             mouse-cursor: pointer;
             clicked => { Store.open(card.id); }
         }
@@ -956,7 +956,7 @@ component DetailRow inherits Rectangle {
             value.clear-selection();
             root.copied = true;
         }
-        TouchArea {
+        Press {
             mouse-cursor: pointer;
             clicked => {
                 value.select-all();
@@ -1024,7 +1024,7 @@ component SourceRow inherits HorizontalLayout {
         accessible-role: button;
         accessible-label: @tr("See it on {}", Store.app.source);
         accessible-action-default => { Store.open-url(Store.source-page); }
-        TouchArea {
+        Press {
             mouse-cursor: pointer;
             clicked => { Store.open-url(Store.source-page); }
         }
@@ -1050,7 +1050,7 @@ component MoreLink inherits HorizontalLayout {
         accessible-expandable: true;
         accessible-expanded: root.more;
         accessible-action-default => { root.more = !root.more; }
-        TouchArea {
+        Press {
             mouse-cursor: pointer;
             clicked => { root.more = !root.more; }
         }
@@ -1126,7 +1126,7 @@ component RecipePanel inherits VerticalLayout {
             accessible-expandable: true;
             accessible-expanded: Store.recipes-open;
             accessible-action-default => { Store.recipes-open = !Store.recipes-open; }
-            TouchArea {
+            Press {
                 mouse-cursor: pointer;
                 clicked => { Store.recipes-open = !Store.recipes-open; }
             }
@@ -1162,7 +1162,7 @@ component RecipePanel inherits VerticalLayout {
                 accessible-role: button;
                 accessible-label: row.chosen ? @tr("{}, chosen", row.name) : row.name;
                 accessible-action-default => { Store.choose-recipe(row.id); }
-                choose := TouchArea {
+                choose := Press {
                     mouse-cursor: pointer;
                     clicked => { Store.choose-recipe(row.id); }
                 }
@@ -1265,7 +1265,7 @@ component SamePanel inherits VerticalLayout {
         accessible-expandable: true;
         accessible-expanded: Store.same-open;
         accessible-action-default => { Store.same-open = !Store.same-open; }
-        TouchArea {
+        Press {
             mouse-cursor: pointer;
             clicked => { Store.same-open = !Store.same-open; }
         }
@@ -1316,7 +1316,7 @@ component SamePanel inherits VerticalLayout {
                     accessible-role: button;
                     accessible-label: @tr("{} from {}", row.name, row.source);
                     accessible-action-default => { Store.same-pick(row.id); }
-                    pick := TouchArea {
+                    pick := Press {
                         mouse-cursor: pointer;
                         clicked => { Store.same-pick(row.id); }
                     }
@@ -1529,7 +1529,7 @@ export component DetailsBody inherits Rectangle {
                 accessible-role: button;
                 accessible-label: @tr("Open {}", Store.add-on-to.name);
                 accessible-action-default => { Store.open(Store.add-on-to.id); }
-                TouchArea {
+                Press {
                     mouse-cursor: pointer;
                     clicked => { Store.open(Store.add-on-to.id); }
                 }
@@ -1595,7 +1595,7 @@ export component DetailsBody inherits Rectangle {
                     accessible-expandable: true;
                     accessible-expanded: root.show-hidden;
                     accessible-action-default => { root.show-hidden = !root.show-hidden; }
-                    TouchArea {
+                    Press {
                         mouse-cursor: pointer;
                         clicked => { root.show-hidden = !root.show-hidden; }
                     }
@@ -1680,7 +1680,7 @@ export component DetailsBody inherits Rectangle {
                         accessible-expandable: true;
                         accessible-expanded: Store.log-open;
                         accessible-action-default => { Store.log-open = !Store.log-open; }
-                        TouchArea {
+                        Press {
                             mouse-cursor: pointer;
                             clicked => { Store.log-open = !Store.log-open; }
                         }
@@ -1698,7 +1698,7 @@ export component DetailsBody inherits Rectangle {
                         accessible-role: button;
                         accessible-label: @tr("Copy the log");
                         accessible-action-default => { log-text.select-all(); log-text.copy(); }
-                        TouchArea {
+                        Press {
                             mouse-cursor: pointer;
                             clicked => { log-text.select-all(); log-text.copy(); }
                         }
@@ -1825,8 +1825,9 @@ export component DetailsBody inherits Rectangle {
                         accessible-role: button;
                         accessible-label: @tr("Play video: {}", video.name);
                         accessible-action-default => { Store.play-video(i); }
-                        TouchArea {
-                            mouse-cursor: pointer;
+                        Press {
+                            ring-inside: true;
+                            ring-radius: 10px;
                             clicked => { Store.play-video(i); }
                         }
                     }
@@ -1847,8 +1848,9 @@ export component DetailsBody inherits Rectangle {
                         accessible-role: button;
                         accessible-label: @tr("Picture {0} of {1}", i + 1, Store.screenshots.length);
                         accessible-action-default => { Store.picture = i; }
-                        TouchArea {
-                            mouse-cursor: pointer;
+                        Press {
+                            ring-inside: true;
+                            ring-radius: 10px;
                             clicked => { Store.picture = i; }
                         }
                     }
@@ -1890,7 +1892,7 @@ export component DetailsBody inherits Rectangle {
                     accessible-role: button;
                     accessible-label: Store.held ? @tr("Get updates for {} again", Store.app.name) : @tr("Keep {} at this version", Store.app.name);
                     accessible-action-default => { Store.toggle-hold(); }
-                    TouchArea {
+                    Press {
                         mouse-cursor: pointer;
                         clicked => { Store.toggle-hold(); }
                     }
@@ -2061,7 +2063,7 @@ export component DetailsBody inherits Rectangle {
                                 accessible-role: button;
                                 accessible-label: @tr("Read the rest of {}", post.title);
                                 accessible-action-default => { Store.open-url(post.link); }
-                                TouchArea {
+                                Press {
                                     mouse-cursor: pointer;
                                     clicked => { Store.open-url(post.link); }
                                 }
@@ -2128,7 +2130,7 @@ export component DetailsBody inherits Rectangle {
                                 accessible-role: button;
                                 accessible-label: @tr("Read the full review {}", i + 1);
                                 accessible-action-default => { Store.open-url(review.link); }
-                                TouchArea {
+                                Press {
                                     mouse-cursor: pointer;
                                     clicked => { Store.open-url(review.link); }
                                 }
@@ -2207,7 +2209,7 @@ export component DetailsBody inherits Rectangle {
                     accessible-expandable: true;
                     accessible-expanded: root.technical-open;
                     accessible-action-default => { root.technical-open = !root.technical-open; }
-                    TouchArea {
+                    Press {
                         mouse-cursor: pointer;
                         clicked => { root.technical-open = !root.technical-open; }
                     }

@@ -3,7 +3,7 @@
 
 import { Theme } from "theme.slint";
 import { LibraryRow, Store } from "types.slint";
-import { AppIcon, Button, Busy, ProgressBar, EmptyState } from "widgets.slint";
+import { AppIcon, Button, Busy, ProgressBar, EmptyState, Press } from "widgets.slint";
 import { AppRow } from "lists.slint";
 import { InfoRow } from "details.slint";
 
@@ -373,7 +373,7 @@ component ActivityBox inherits Rectangle {
                 accessible-role: button;
                 accessible-label: @tr("Clear what has finished");
                 accessible-action-default => { Store.clear-activity(); }
-                TouchArea {
+                Press {
                     mouse-cursor: pointer;
                     clicked => { Store.clear-activity(); }
                 }
@@ -392,7 +392,7 @@ component ActivityBox inherits Rectangle {
                         accessible-role: button;
                         accessible-label: @tr("Open {}", row.name);
                         accessible-action-default => { Store.open(row.id); }
-                        TouchArea {
+                        Press {
                             mouse-cursor: pointer;
                             clicked => { Store.open(row.id); }
                         }
