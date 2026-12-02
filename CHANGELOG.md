@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Releases are built with fixed versions of their tools, each checked against its
+  checksum (the AppImage's tool and the runtime at the head of every AppImage, the
+  Rust toolchain action and cargo-apk), and with exactly the dependencies Bilby's
+  lock file names.
+
 - Smaller safety fixes:
   - after three wrong PINs in a row, the next is taken only after a wait that grows;
   - adult content opened with the PIN is locked again when the window is closed to

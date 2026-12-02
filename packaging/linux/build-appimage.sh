@@ -1,6 +1,9 @@
 #!/bin/sh
 # Wrap the built program in an AppImage: one file that runs on any recent Linux.
-#   build-appimage.sh <path to bilby> <path to appimagetool> <output file>
+#   build-appimage.sh <path to bilby> <path to appimagetool> <output file> [runtime]
+#
+# With a runtime (AppImage's type2-runtime), that is the one put at the head of the
+# AppImage; without, appimagetool downloads whichever is newest as it builds.
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 binary=$1
@@ -28,5 +31,9 @@ exec "$(dirname "$(readlink -f "$0")")/usr/bin/bilby" "$@"
 RUN
 chmod 755 "$app/AppRun"
 # The tool is itself an AppImage; unpacking it first works where FUSE is missing.
-ARCH=x86_64 "$tool" --appimage-extract-and-run --no-appstream "$app" "$out"
+if [ -n "${4:-}" ]; then
+  ARCH=x86_64 "$tool" --appimage-extract-and-run --no-appstream --runtime-file "$4" "$app" "$out"
+else
+  ARCH=x86_64 "$tool" --appimage-extract-and-run --no-appstream "$app" "$out"
+fi
 chmod 755 "$out"
