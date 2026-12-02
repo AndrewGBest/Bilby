@@ -2183,5 +2183,7 @@
  "This app": "هذا التطبيق",
  "Related": "ذو صلة",
  "Details and links": "التفاصيل والروابط",
- "Files for other devices": "ملفات لأجهزة أخرى"
+ "Files for other devices": "ملفات لأجهزة أخرى",
+ "Try again in a little while.": "حاول مرة أخرى بعد قليل.",
+ "{} did not answer in time, and was stopped.": "لم يستجب {} في الوقت المناسب، فأُوقف."
 }

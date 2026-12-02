@@ -160,8 +160,11 @@ impl Source for GitLab {
         check(key)?;
         let url = format!("{}/projects/{}/releases?per_page={RELEASES_PER_APP}", self.api, url_encode(key));
         let body = match self.http.get(&url) {
-            // Turned away for asking too often: nothing to offer from here for now.
-            Err(Error::Status { code: 429 | 403, .. }) | Err(Error::RateLimited { .. }) => return Ok(Vec::new()),
+            // Turned away for asking too often: said so, not taken for "has published
+            // nothing" (which an update check would read as up to date).
+            Err(Error::Status { code: 429, .. }) => {
+                return Err(Error::RateLimited { source: "GitLab", hint: "Try again in a little while.".to_string() })
+            }
             other => other?,
         };
         let releases: Vec<ApiRelease> = serde_json::from_str(&body)?;
@@ -169,10 +172,7 @@ impl Source for GitLab {
             .into_iter()
             .filter(|r| !r.upcoming_release)
             .map(|r| Release {
-                prerelease: {
-                    let tag = r.tag_name.to_lowercase();
-                    ["alpha", "beta", "-rc", "nightly", "preview"].iter().any(|word| tag.contains(word))
-                },
+                prerelease: crate::version::is_prerelease(&r.tag_name),
                 version: r.tag_name,
                 published: r.released_at.unwrap_or_default().chars().take(10).collect(),
                 downloads: None,
@@ -197,5 +197,33 @@ impl Source for GitLab {
                     .collect(),
             })
             .collect())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A GitLab that turns every request away for asking too often.
+    struct Busy;
+    impl Http for Busy {
+        fn get(&self, url: &str) -> Result<String> {
+            Err(Error::Status { code: 429, url: url.to_string() })
+        }
+        fn download(
+            &self,
+            url: &str,
+            _: &std::path::Path,
+            _: &mut dyn FnMut(u64, Option<u64>) -> bool,
+        ) -> Result<String> {
+            Err(Error::Status { code: 429, url: url.to_string() })
+        }
+    }
+
+    #[test]
+    fn being_turned_away_is_not_having_published_nothing() {
+        let gitlab = GitLab::new(Arc::new(Busy));
+        // An update check reads "nothing published" as up to date: this must not be that.
+        assert!(matches!(gitlab.releases("someone/thing"), Err(Error::RateLimited { source: "GitLab", .. })));
     }
 }

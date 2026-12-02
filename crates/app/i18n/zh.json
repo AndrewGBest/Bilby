@@ -2043,5 +2043,7 @@
  "This app": "此应用",
  "Related": "相关内容",
  "Details and links": "详情和链接",
- "Files for other devices": "适用于其他设备的文件"
+ "Files for other devices": "适用于其他设备的文件",
+ "Try again in a little while.": "请稍后再试。",
+ "{} did not answer in time, and was stopped.": "{} 未及时响应，已被停止。"
 }

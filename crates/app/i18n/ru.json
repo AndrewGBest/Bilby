@@ -2099,5 +2099,7 @@
  "This app": "Это приложение",
  "Related": "Связанное",
  "Details and links": "Подробности и ссылки",
- "Files for other devices": "Файлы для других устройств"
+ "Files for other devices": "Файлы для других устройств",
+ "Try again in a little while.": "Повторите попытку чуть позже.",
+ "{} did not answer in time, and was stopped.": "{} не ответил вовремя и был остановлен."
 }

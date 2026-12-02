@@ -383,6 +383,11 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     });
     on!(on_select_version, |app, ui, index| { app.select_version(ui, index) });
     on!(on_install, |app, ui, index| { app.install(ui, index) });
+    // Whether a version is an update, as the store's own check decides it.
+    ui.global::<Store>().on_newer(|id, offered, installed| match AppId::parse(&id) {
+        Some(id) => bilby_core::version::offers_newer(id.source, &offered, &installed),
+        None => bilby_core::version::is_newer(&offered, &installed),
+    });
     on!(on_cancel_install, |app, ui| {
         let _ = ui;
         let started = *app.install_started.lock().unwrap();

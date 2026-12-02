@@ -280,9 +280,12 @@ impl Backend {
                         {
                             continue;
                         }
-                        // The same package in "oss" and "update": zypper takes the newer.
+                        // The same package in "oss" and "update": zypper takes the newer, by
+                        // rpm's ordering.
                         match newest.get(&package.name) {
-                            Some(have) if !crate::version::is_newer(&package.version, &have.version) => {}
+                            Some(have)
+                                if crate::version::compare_rpm(&package.version, &have.version)
+                                    != std::cmp::Ordering::Greater => {}
                             _ => {
                                 newest.insert(package.name.clone(), package);
                             }
@@ -330,9 +333,12 @@ impl Backend {
                         {
                             continue;
                         }
-                        // The same package in "noble" and "noble-updates": apt takes the newer.
+                        // The same package in "noble" and "noble-updates": apt takes the
+                        // newer, by dpkg's ordering.
                         match newest.get(&package.name) {
-                            Some(have) if !crate::version::is_newer(&package.version, &have.version) => {}
+                            Some(have)
+                                if crate::version::compare_deb(&package.version, &have.version)
+                                    != std::cmp::Ordering::Greater => {}
                             _ => {
                                 newest.insert(package.name.clone(), package);
                             }
@@ -430,14 +436,21 @@ pub fn menu_entry_command(text: &str) -> Option<(String, Vec<String>)> {
     Some((program, words.collect()))
 }
 
-/// What rpm says is installed: name -> version-release.
+/// What rpm says is installed: name -> [epoch:]version-release, written as the
+/// repositories' lists write the versions on offer (no "0:"), so that the two can be
+/// compared: without the epoch, every package that has one looked out of date.
 fn rpm_installed(rpm: &Path) -> HashMap<String, String> {
     let output = std::process::Command::new(rpm)
-        .args(["-qa", "--qf", "%{NAME}\\t%{VERSION}-%{RELEASE}\\n"])
+        .args(["-qa", "--qf", "%{NAME}\\t%{EPOCHNUM}:%{VERSION}-%{RELEASE}\\n"])
         .stdin(std::process::Stdio::null())
         .output();
     let text = output.map(|o| String::from_utf8_lossy(&o.stdout).into_owned()).unwrap_or_default();
-    text.lines().filter_map(|line| line.split_once('\t')).map(|(n, v)| (n.to_string(), v.to_string())).collect()
+    text.lines().filter_map(|line| line.split_once('\t')).map(|(n, v)| (n.to_string(), without_zero_epoch(v))).collect()
+}
+
+/// "0:1.2-3" is "1.2-3": the epoch is written only where there is one.
+fn without_zero_epoch(version: &str) -> String {
+    version.strip_prefix("0:").unwrap_or(version).to_string()
 }
 
 /// Everything dnf could install, from its own cache (`-C`: no network, no root).
@@ -472,7 +485,7 @@ fn dnf_available(dnf: &Path, platform: &Platform) -> Vec<SystemPackage> {
         if later.name != earlier.name {
             return false;
         }
-        if crate::version::is_newer(&later.version, &earlier.version) {
+        if crate::version::compare_rpm(&later.version, &earlier.version) == std::cmp::Ordering::Greater {
             std::mem::swap(later, earlier);
         }
         true
@@ -963,6 +976,24 @@ impl Source for SystemRepos {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// What rpm says is installed carries the epoch where a package has one, as the
+    /// repositories' lists do: an up-to-date vlc is not "out of date".
+    #[cfg(unix)]
+    #[test]
+    fn rpm_names_the_epoch_as_the_repositories_do() {
+        use std::os::unix::fs::PermissionsExt;
+        let dir = std::env::temp_dir().join(format!("bilby-rpm-epoch-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let rpm = dir.join("rpm");
+        std::fs::write(&rpm, "#!/bin/sh\nprintf 'vlc\\t1:3.0.24-3.fc45\\nbash\\t0:5.2.37-1.fc45\\n'\n").unwrap();
+        std::fs::set_permissions(&rpm, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let installed = rpm_installed(&rpm);
+        assert_eq!(installed["vlc"], "1:3.0.24-3.fc45");
+        assert_eq!(installed["bash"], "5.2.37-1.fc45");
+        assert_eq!(crate::version::compare_rpm(&installed["vlc"], "1:3.0.24-3.fc45"), std::cmp::Ordering::Equal);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
     use std::io::Write;
 
     fn dir(tag: &str) -> PathBuf {

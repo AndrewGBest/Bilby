@@ -2071,5 +2071,7 @@
  "This app": "Este app",
  "Related": "Relacionados",
  "Details and links": "Detalhes e links",
- "Files for other devices": "Arquivos para outros dispositivos"
+ "Files for other devices": "Arquivos para outros dispositivos",
+ "Try again in a little while.": "Tente de novo daqui a pouco.",
+ "{} did not answer in time, and was stopped.": "{} não respondeu a tempo e foi interrompido."
 }

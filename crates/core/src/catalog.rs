@@ -628,17 +628,25 @@ impl Catalog {
         if releases.is_empty() {
             return (None, Some("This project has not published any releases.".to_string()));
         }
+        // The highest version first, not whichever the source lists first: a fix for an
+        // old line published after a new one is not offered over it. (Only where every
+        // version can be read; otherwise the source's own order, newest first, stands.)
+        let mut ordered: Vec<&Release> = releases.iter().collect();
+        if releases.iter().all(|r| crate::version::compare(&r.version, &r.version).is_some()) {
+            ordered
+                .sort_by(|a, b| crate::version::compare(&b.version, &a.version).unwrap_or(std::cmp::Ordering::Equal));
+        }
         // Stable first, then pre-releases; or simply newest first when the person opted in.
         let passes: &[Option<bool>] = if self.include_prereleases { &[None] } else { &[Some(false), Some(true)] };
         for want in passes {
-            for release in releases.iter().filter(|r| want.is_none_or(|w| r.prerelease == w)) {
+            for release in ordered.iter().filter(|r| want.is_none_or(|w| r.prerelease == w)) {
                 let resolved = self.resolve_release(release);
                 if !resolved.options.is_empty() {
                     return (Some(resolved), None);
                 }
             }
         }
-        let newest = self.resolve_release(&releases[0]);
+        let newest = self.resolve_release(ordered[0]);
         let reason = format!("None of the files in recent releases work on {}.", self.platform.title());
         (Some(newest), Some(reason))
     }
@@ -899,7 +907,7 @@ impl Catalog {
             Err(e) => return UpdateStatus::Unknown(e.to_string()),
         };
         match self.pick_release(&releases) {
-            (Some(release), None) if crate::version::is_newer(&release.version, installed_version) => {
+            (Some(release), None) if crate::version::offers_newer(id.source, &release.version, installed_version) => {
                 let label = release.options.first().map(|o| o.label()).unwrap_or_default();
                 UpdateStatus::Available { version: release.version, label }
             }
@@ -1533,6 +1541,32 @@ mod tests {
         // A project that only ever ships pre-releases is still installable by default.
         c.include_prereleases = false;
         assert_eq!(c.pick_release(&releases[..1]).0.unwrap().version, "v2.0.0-beta.1");
+    }
+
+    #[test]
+    fn the_highest_version_is_offered_not_the_first_listed() {
+        use crate::model::{Asset, Release};
+        let release = |version: &str| Release {
+            version: version.to_string(),
+            published: String::new(),
+            prerelease: false,
+            downloads: None,
+            notes: String::new(),
+            assets: vec![Asset {
+                name: "app-x86_64.AppImage".into(),
+                size: 1,
+                url: String::new(),
+                digest: None,
+                info: None,
+            }],
+        };
+        // A fix for the old line, published after the new one, comes first in the list.
+        let releases = [release("v1.9.5"), release("v2.0.0"), release("v1.9.4")];
+        let c = demo("linux-x64-debian");
+        assert_eq!(c.pick_release(&releases).0.unwrap().version, "v2.0.0");
+        // Where a version cannot be read, the source's own order stands.
+        let odd = [release("nightly"), release("v2.0.0")];
+        assert_eq!(c.pick_release(&odd).0.unwrap().version, "nightly");
     }
 
     #[test]

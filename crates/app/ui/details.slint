@@ -201,7 +201,7 @@ export component OptionCard inherits Rectangle {
             VerticalLayout {
                 alignment: center;
                 Button {
-                    text: mine && busy ? @tr("Cancel") : option.handover ? option.verb : recommended && Store.installed-version != "" && Store.installed-version != Store.app.version ? @tr("Update") : recommended && Store.installed-version != "" && option.verb == @tr("Install") ? @tr("Reinstall") : option.verb;
+                    text: mine && busy ? @tr("Cancel") : option.handover ? option.verb : recommended && Store.installed-version != "" && Store.installed-version != "installed" && Store.newer(Store.app.id, Store.app.version, Store.installed-version) ? @tr("Update") : recommended && Store.installed-version != "" && option.verb == @tr("Install") ? @tr("Reinstall") : option.verb;
                     primary: recommended && !(mine && busy);
                     enabled: !busy || mine;
                     accessible-label: (mine && busy ? @tr("Cancel") : option.verb) + " " + option.label;
@@ -1351,7 +1351,7 @@ export component DetailsBody inherits Rectangle {
     property <bool> busy: Store.install-state == 1;
     property <bool> mine: Store.install-index == 0 && Store.install-state != 0;
     // "installed" alone means the system has it but did not say which version.
-    property <bool> is-update: Store.installed-version != "" && Store.installed-version != "installed" && Store.app.version != "" && Store.installed-version != Store.app.version;
+    property <bool> is-update: Store.installed-version != "" && Store.installed-version != "installed" && Store.app.version != "" && Store.newer(Store.app.id, Store.app.version, Store.installed-version);
     // An update is waiting with the tool that installed it, not with the store.
     property <bool> outside: Store.outside-update && !(mine && busy) && !Store.queued;
     property <bool> open-instead: Store.can-open && !is-update && !outside && !(mine && busy);
@@ -1861,7 +1861,7 @@ export component DetailsBody inherits Rectangle {
                     width: parent.width - 28px;
                     height: parent.height;
                     wrap: word-wrap;
-                    text: Store.outside-update ? (Store.outside-change != "" ? @tr("Update available  ·  {}", Store.outside-change) : @tr("Update available")) : Store.installed-version == "installed" ? @tr("Installed") : Store.installed-version == Store.app.version || Store.app.version == "" ? @tr("Installed  ·  {}", Store.installed-version) : @tr("Update available  ·  you have {0}, latest is {1}", Store.installed-version, Store.app.version);
+                    text: Store.outside-update ? (Store.outside-change != "" ? @tr("Update available  ·  {}", Store.outside-change) : @tr("Update available")) : Store.installed-version == "installed" ? @tr("Installed") : !root.is-update ? @tr("Installed  ·  {}", Store.installed-version) : @tr("Update available  ·  you have {0}, latest is {1}", Store.installed-version, Store.app.version);
                     color: Theme.accent;
                     font-size: Theme.text-body;
                     font-weight: 600;
