@@ -71,8 +71,8 @@ i-slint-backend-testing = "=1.19.0"
 # press keys but not ask where they went. The same version Slint itself uses.
 i-slint-core = "=1.19.0"
 # Reading which letters the CJK font Bilby carries has (tests/cjk_font.rs). Already
-# among Slint's own dependencies.
-ttf-parser = "0.25"
+# among Slint's own dependencies, at this version.
+skrifa = "0.44"
 
 [build-dependencies]
 slint-build = "1.19"
