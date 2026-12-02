@@ -173,10 +173,18 @@ impl Options {
                 }
                 "--as" => {
                     let name = value("--as")?;
-                    o.platform = Some(
-                        Platform::preset(&name)
-                            .ok_or_else(|| format!("unknown platform \"{name}\". Known: {}", PRESETS.join(", ")))?,
-                    );
+                    // "linux-x64-arch+windows": a Linux computer on which Windows
+                    // programs are offered, as the tests have it.
+                    let (preset, windows) = match name.strip_suffix("+windows") {
+                        Some(preset) => (preset.to_string(), true),
+                        None => (name.clone(), false),
+                    };
+                    let mut platform = Platform::preset(&preset)
+                        .ok_or_else(|| format!("unknown platform \"{name}\". Known: {}", PRESETS.join(", ")))?;
+                    if let Some(linux) = platform.linux.as_mut().filter(|_| windows) {
+                        linux.windows = true;
+                    }
+                    o.platform = Some(platform);
                 }
                 "--open" => o.open = Some(value("--open")?),
                 "--search" => o.search = Some(value("--search")?),

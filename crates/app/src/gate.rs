@@ -41,6 +41,9 @@ pub(crate) enum Guarded {
     /// Not a guard: what the person asked for comes over plain http from the
     /// internet (this address), and the question is whether to fetch it anyway.
     PlainHttp(String, AfterPlainHttp),
+    /// Not a guard: installing option `.0` accepts these agreements for the person,
+    /// and the question is whether they accept them.
+    Accept(i32, Vec<bilby_core::agreements::Agreement>),
 }
 
 /// What goes on once the person has said to fetch an address over plain http.
@@ -159,6 +162,7 @@ impl App {
         let store = ui.global::<Store>();
         store.set_gate(0);
         store.set_gate_error(SharedString::new());
+        store.set_gate_links(slint::ModelRc::default());
     }
 
     /// The person stepped back from the question: nothing happens.
@@ -205,6 +209,19 @@ impl App {
                     // Said once for each source: it is not news the second time.
                     self.update_state(ui, |state| state.settings.warned_sources.push(source));
                 }
+                self.install(ui, index);
+            }
+            return;
+        }
+        let accepting = match &*self.pending.lock().unwrap() {
+            Some(Guarded::Accept(index, owed)) => Some((*index, owed.clone())),
+            _ => None,
+        };
+        if let Some((index, owed)) = accepting {
+            *self.pending.lock().unwrap() = None;
+            self.close_gate(ui);
+            if yes {
+                self.accept(ui, owed);
                 self.install(ui, index);
             }
             return;
@@ -402,7 +419,8 @@ impl App {
             | Guarded::Interface(..)
             | Guarded::PlainHttp(..)
             | Guarded::Changed(..)
-            | Guarded::FirstFrom(..) => {}
+            | Guarded::FirstFrom(..)
+            | Guarded::Accept(..) => {}
         }
     }
 }

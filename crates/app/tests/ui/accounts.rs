@@ -209,3 +209,48 @@ fn a_windows_program_shows_its_run_recipes_and_takes_the_persons_choice_and_word
     s.store().invoke_choose_recipe("".into());
     assert!(!folder.join("recipe").exists());
 }
+
+#[test]
+#[cfg(unix)]
+fn licences_an_install_accepts_are_shown_asked_about_once_and_kept_to_read() {
+    let s = start("linux-x64-arch+windows", Shell::Desktop);
+    s.store().invoke_open("github:winspect/winspect".into());
+    // On its page, always: its own licence, and that of the fonts its recipe puts in.
+    let on_page: Vec<(String, String)> =
+        s.store().get_app_agreements().iter().map(|row| (row.label.to_string(), row.url.to_string())).collect();
+    assert_eq!(on_page.len(), 2, "{on_page:?}");
+    assert!(on_page[0].0.starts_with("Winspect's licence"), "{on_page:?}");
+    assert_eq!(
+        on_page[1],
+        ("Microsoft's core fonts licence (corefonts)".into(), "https://corefonts.sourceforge.net/eula.htm".into())
+    );
+    assert!(s.has("Read Microsoft's core fonts licence (corefonts)"));
+    // Install: asked first, with each to read; Cancel accepts nothing.
+    s.store().invoke_install(0);
+    assert_eq!((s.store().get_gate(), s.store().get_gate_title().as_str()), (1, "Licences you accept"));
+    assert_eq!(s.store().get_gate_links().row_count(), 2);
+    s.store().invoke_gate_answer(false);
+    assert!(s.saved().accepted.is_empty() && s.store().get_install_state() == 0);
+    // Accepted: kept with the day, listed in Settings, and the install goes ahead.
+    s.store().invoke_install(0);
+    s.store().invoke_gate_answer(true);
+    let accepted = s.saved().accepted;
+    assert_eq!(accepted.len(), 2);
+    assert!(accepted.iter().all(|done| done.on.len() == 10));
+    assert_eq!(s.store().get_accepted_agreements().row_count(), 2);
+    assert_ne!(s.store().get_install_state(), 0, "it went on to install");
+    // Never asked again for what was accepted.
+    let again = start_with(
+        "linux-x64-arch+windows",
+        Shell::Desktop,
+        Some(&serde_json::json!({"settings": {"welcomed": true}, "accepted": accepted}).to_string()),
+    );
+    again.store().invoke_open("github:winspect/winspect".into());
+    again.store().invoke_install(0);
+    assert_ne!(again.store().get_gate_title().as_str(), "Licences you accept");
+    again.app.close_details(&again.ui);
+    again.store().set_page(3);
+    again.store().set_settings_section(3);
+    assert!(again.has("Licences you accepted"));
+    assert!(again.has(&format!("Read Microsoft's core fonts licence (corefonts), accepted {}", accepted[1].on)));
+}

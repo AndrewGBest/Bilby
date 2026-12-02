@@ -240,13 +240,26 @@ struct Shown {
     description: String,
     homepage: String,
     license: String,
+    license_url: String,
+    /// Each of its agreements, as `winget show` lists them: what it is called and
+    /// its address, or its text.
+    agreements: Vec<(String, String)>,
 }
 
 /// Read `winget show`: a `Found Name [Id]` line, then `Field: value` lines.
 fn parse_show(text: &str, key: &str) -> Option<Shown> {
     let mut shown = Shown::default();
     let mut found = false;
+    let mut in_agreements = false;
     for line in text.lines().map(|line| line.rsplit('\r').next().unwrap_or(line)) {
+        // "Agreements:", then one indented "Name: address" line for each.
+        if in_agreements && line.starts_with(' ') {
+            if let Some((label, value)) = line.trim().split_once(": ") {
+                shown.agreements.push((label.trim().to_string(), value.trim().to_string()));
+            }
+            continue;
+        }
+        in_agreements = line.trim_end() == "Agreements:";
         if let Some(rest) = line.strip_prefix("Found ") {
             if let Some((name, id)) = rest.rsplit_once('[') {
                 if id.trim_end_matches(']').trim().eq_ignore_ascii_case(key) {
@@ -265,10 +278,37 @@ fn parse_show(text: &str, key: &str) -> Option<Shown> {
             "Description" => shown.description = value,
             "Homepage" => shown.homepage = value,
             "License" => shown.license = value,
+            "License Url" => shown.license_url = value, // (not shown)
             _ => {}
         }
     }
     found.then_some(shown)
+}
+
+/// What `winget show` names as the package's licence and agreements, as what
+/// installing it accepts: each agreement with its address (or, given only as text,
+/// where the licence is), then the licence.
+fn agreements_shown(shown: &Shown, app: &AppSummary) -> Vec<crate::agreements::Agreement> {
+    use crate::agreements::Agreement;
+    let https = |url: &str| url.starts_with("https://").then(|| url.to_string());
+    let licence = https(&shown.license_url);
+    let mut found: Vec<Agreement> = shown
+        .agreements
+        .iter()
+        .map(|(label, value)| Agreement {
+            key: format!("app:{}:{label}", app.id),
+            name: format!("{}: {label}", app.name),
+            url: https(value).or_else(|| licence.clone()).or_else(|| https(&app.homepage)).unwrap_or_default(),
+        })
+        .collect();
+    if let Some(licence) = licence {
+        found.push(Agreement {
+            key: format!("app:{}", app.id),
+            name: format!("The licence of {}", app.name),
+            url: licence,
+        });
+    }
+    found
 }
 
 /// What a package is called, not what its file is: some makers name the package
@@ -356,9 +396,10 @@ impl Source for Winget {
             let package = web.package(key)?;
             let mut app = summary_of(&package.id, &package.name, &package.version);
             // Its description is a file of its own; without it the name and version do.
-            let said = super::winget_index::description_url(&package.id, &package.version)
+            let text = super::winget_index::description_url(&package.id, &package.version)
                 .and_then(|url| web.http.get(&url).ok())
-                .map(|text| super::winget_index::description_in(&text));
+                .unwrap_or_default();
+            let said = (!text.is_empty()).then(|| super::winget_index::description_in(&text));
             if let Some((publisher, summary, homepage, license)) = said {
                 if !publisher.is_empty() {
                     app.author = publisher;
@@ -368,19 +409,21 @@ impl Source for Winget {
                 if !homepage.is_empty() {
                     app.homepage = homepage;
                 }
+                app.agreements = super::winget_index::agreements_in(&text, &app);
             }
             return Ok(app);
         }
         let shown = self.show(key)?;
         let mut app = summary_of(key, &shown.name, &shown.version);
         if !shown.publisher.is_empty() {
-            app.author = shown.publisher;
+            app.author = shown.publisher.clone();
         }
-        app.summary = shown.description;
-        app.license = (!shown.license.is_empty()).then_some(shown.license);
+        app.summary = shown.description.clone();
+        app.license = (!shown.license.is_empty()).then_some(shown.license.clone());
         if shown.homepage.starts_with("https://") {
-            app.homepage = shown.homepage;
+            app.homepage = shown.homepage.clone();
         }
+        app.agreements = agreements_shown(&shown, &app);
         Ok(app)
     }
 
@@ -586,6 +629,24 @@ mod tests {
         let app = source.summary("VideoLAN.VLC").unwrap();
         assert_eq!((app.author.as_str(), app.license.as_deref()), ("VideoLAN", Some("GPL-2.0")));
         assert_eq!(app.homepage, "https://www.videolan.org/vlc/");
+        assert!(app.agreements.is_empty(), "no licence address, no agreements: nothing named");
+        // A package that names its licence and an agreement: both, with their addresses.
+        let shown = parse_show(
+            "Found Tool [Example.Tool]\nVersion: 1.0\nLicense: Proprietary\nLicense Url: https://tool.example/licence\nAgreements:\n  End User License Agreement (EULA): https://tool.example/eula\nInstaller:\n  Installer Type: exe\n",
+            "Example.Tool",
+        )
+        .unwrap();
+        let mut tool = AppSummary::new(AppId::new(SourceKind::Winget, "Example.Tool"), "Tool");
+        tool.homepage = "https://tool.example/".into();
+        let named: Vec<(String, String)> =
+            agreements_shown(&shown, &tool).into_iter().map(|a| (a.name, a.url)).collect();
+        assert_eq!(
+            named,
+            [
+                ("Tool: End User License Agreement (EULA)".to_string(), "https://tool.example/eula".to_string()),
+                ("The licence of Tool".to_string(), "https://tool.example/licence".to_string()),
+            ]
+        );
         let release = &source.releases("VideoLAN.VLC").unwrap()[0];
         assert_eq!(release.version, "3.0.21");
         assert_eq!(release.assets[0].info.as_ref().unwrap().format, Format::WingetPackage);

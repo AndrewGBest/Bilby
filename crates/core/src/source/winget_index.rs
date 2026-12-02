@@ -434,6 +434,66 @@ pub fn for_proton(installers: &[Installer]) -> Option<&Installer> {
     installers.iter().filter(usable).filter_map(|i| rank(&i).map(|r| (r, i))).min_by_key(|(r, _)| *r).map(|(_, i)| i)
 }
 
+/// The licence and agreements a version's description file names (`LicenseUrl`, and
+/// each of `Agreements` with its address), as what installing `app` accepts. An
+/// agreement given only as text is read where the licence is, or on the homepage.
+pub fn agreements_in(text: &str, app: &crate::model::AppSummary) -> Vec<crate::agreements::Agreement> {
+    use crate::agreements::Agreement;
+    let https = |url: &str| url.starts_with("https://").then(|| url.to_string());
+    let licence = text
+        .lines()
+        .filter(|line| !line.starts_with([' ', '-', '#']))
+        .find_map(|line| value_of(line, "LicenseUrl"))
+        .and_then(https);
+    let mut found = Vec::new();
+    // `Agreements:` is a list of `- AgreementLabel:` entries with `AgreementUrl:`.
+    let mut inside = false;
+    let mut label: Option<String> = None;
+    let push = |label: Option<String>, url: Option<String>, found: &mut Vec<Agreement>| {
+        if let Some(label) = label.filter(|l| !l.is_empty()) {
+            let url = url.or_else(|| licence.clone()).or_else(|| https(&app.homepage)).unwrap_or_default();
+            found.push(Agreement {
+                key: format!("app:{}:{label}", app.id),
+                name: format!("{}: {label}", app.name),
+                url,
+            });
+        }
+    };
+    let mut url: Option<String> = None;
+    for line in text.lines() {
+        if !line.starts_with([' ', '-']) {
+            if inside {
+                push(label.take(), url.take(), &mut found);
+            }
+            inside = line.trim_end() == "Agreements:";
+            continue;
+        }
+        if !inside {
+            continue;
+        }
+        let item = line.trim_start().trim_start_matches("- ");
+        if line.trim_start().starts_with("- ") {
+            push(label.take(), url.take(), &mut found);
+        }
+        if let Some(value) = value_of(item, "AgreementLabel") {
+            label = Some(value.to_string());
+        } else if let Some(value) = value_of(item, "AgreementUrl") {
+            url = https(value);
+        }
+    }
+    if inside {
+        push(label, url, &mut found);
+    }
+    if let Some(licence) = licence {
+        found.push(Agreement {
+            key: format!("app:{}", app.id),
+            name: format!("The licence of {}", app.name),
+            url: licence,
+        });
+    }
+    found
+}
+
 /// What a version's description file says: (publisher, summary, homepage, licence).
 pub fn description_in(text: &str) -> (String, String, String, String) {
     let top = |key: &str| {
@@ -452,6 +512,32 @@ mod tests {
     use super::*;
 
     const INSTALLERS: &str = "# Created using wingetcreate\nPackageIdentifier: WinMerge.WinMerge\nPackageVersion: 2.16.60\nInstallerType: inno\nFileExtensions:\n- winmerge\nInstallers:\n- Architecture: x86\n  Scope: machine\n  InstallerUrl: https://example.invalid/WinMerge-Setup.exe\n  InstallerSha256: 2FBC886BE8B28D8D542AAFE430E4440B449D2E4107BD13CDB5C9238D165A2329\n- Architecture: x64\n  Scope: user\n  InstallerUrl: https://example.invalid/WinMerge-x64-PerUser-Setup.exe\n  InstallerSha256: 35217E6B3BB981E37B7CE3858E686E4EE3AFE5CB7820FF5960258829FEA0BA03\n  Dependencies:\n    PackageDependencies:\n    - PackageIdentifier: Other.Thing\n      InstallerUrl: https://example.invalid/not-this.exe\n- Architecture: x64\n  Scope: machine\n  InstallerUrl: https://example.invalid/WinMerge-x64-Setup.exe\n  InstallerSha256: ED01097F60B63B3E7D58B3036064C40F05504A47C23C231A1081142295815F7F\n- Architecture: arm64\n  InstallerType: msix\n  InstallerUrl: https://example.invalid/WinMerge-ARM64.msix\n  InstallerSha256: 6BD632957D3A89FA8D7BC724D509E000A12BFA8141000A8925C0847BD6457FDE\nManifestType: installer\n";
+
+    #[test]
+    fn the_licence_and_agreements_a_package_names_are_read_with_their_addresses() {
+        let app = crate::model::AppSummary::new(crate::model::AppId::parse("winget:Oracle.JRE").unwrap(), "Java");
+        // As Oracle's Java is listed: a licence, no agreements.
+        let oracle = "PackageIdentifier: Oracle.JRE\nLicense: Proprietary\nLicenseUrl: https://www.oracle.com/downloads/licenses/javase-license1.html\nCopyright: (c) Oracle\n";
+        let found = agreements_in(oracle, &app);
+        assert_eq!(found.len(), 1);
+        assert_eq!(
+            (found[0].name.as_str(), found[0].url.as_str()),
+            ("The licence of Java", "https://www.oracle.com/downloads/licenses/javase-license1.html")
+        );
+        // Agreements as the manifest schema writes them, one with only its text.
+        let listed = "LicenseUrl: https://x.example/licence\nAgreements:\n- AgreementLabel: End User License Agreement (EULA)\n  AgreementUrl: https://x.example/eula\n- AgreementLabel: Privacy\n  Agreement: |-\n    We keep nothing.\nTags:\n- tool\n";
+        let found = agreements_in(listed, &app);
+        let named: Vec<(&str, &str)> = found.iter().map(|a| (a.name.as_str(), a.url.as_str())).collect();
+        assert_eq!(
+            named,
+            [
+                ("Java: End User License Agreement (EULA)", "https://x.example/eula"),
+                ("Java: Privacy", "https://x.example/licence"),
+                ("The licence of Java", "https://x.example/licence"),
+            ]
+        );
+        assert!(agreements_in("License: MIT\n", &app).is_empty(), "nothing named, nothing read");
+    }
 
     #[test]
     fn the_installer_for_this_kind_of_machine_is_chosen_with_its_checksum() {

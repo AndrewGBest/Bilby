@@ -128,6 +128,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "Informazioni su questo sito web"
 
+msgctxt "SettingsCards"
+msgid "Accepted for installs, each with where to read it."
+msgstr "Accettate per le installazioni, ognuna con dove leggerla."
+
 msgctxt "SafetyRows"
 msgid "Access"
 msgstr "Accesso"
@@ -387,6 +391,10 @@ msgstr "Più pertinente"
 msgctxt "SettingsCards"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "Bilby si aggiunge all'elenco delle app di questo dispositivo al primo avvio, così puoi aprirlo come qualsiasi altra app. Se sposti il suo file, avvialo una volta dalla nuova posizione."
+
+msgctxt "DetailsBody"
+msgid "Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
+msgstr "Bilby chiede prima della prima installazione che ne accetta una. Tutte quelle che hai accettato sono elencate in Impostazioni › Privacy."
 
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
@@ -1568,6 +1576,10 @@ msgctxt "TvShell"
 msgid "Licence"
 msgstr "Licenza"
 
+msgctxt "TvShell"
+msgid "Licence you accept"
+msgstr "Licenza che accetti"
+
 msgctxt "SettingsCards"
 msgid "Licences and notices"
 msgstr "Licenze e note"
@@ -1575,6 +1587,14 @@ msgstr "Licenze e note"
 msgctxt "TvShell"
 msgid "Licences and notices"
 msgstr "Licenze e note"
+
+msgctxt "DetailsBody"
+msgid "Licences installing it accepts for you"
+msgstr "Licenze che l'installazione accetta per te"
+
+msgctxt "SettingsCards"
+msgid "Licences you accepted"
+msgstr "Licenze che hai accettato"
 
 msgctxt "SettingsCards"
 msgid "Light"
@@ -1719,6 +1739,10 @@ msgstr "Nessuna app per questo dispositivo"
 msgctxt "GateOverlay"
 msgid "No, I am not"
 msgstr "No, non ancora"
+
+msgctxt "SettingsCards"
+msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
+msgstr "Nessuna per ora. Quando un'installazione accetta una licenza per te (winget, o un programma Windows preparato con Proton), Bilby te la mostra prima e chiede, poi la elenca qui da rileggere."
 
 msgctxt "AppRow"
 msgid "Not for this device"
@@ -2220,6 +2244,10 @@ msgctxt "DetailsBody"
 msgid "Ratings come from the ratings service the GNOME and KDE app stores use."
 msgstr "Le valutazioni provengono dal servizio di valutazione usato dagli store di app di GNOME e KDE."
 
+msgctxt "TvShell"
+msgid "Read"
+msgstr "Leggi"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "Leggi tutto"
@@ -2239,6 +2267,18 @@ msgstr "Leggi il resto"
 msgctxt "DetailsBody"
 msgid "Read the rest of {}"
 msgstr "Leggi il resto di {}"
+
+msgctxt "DetailsBody"
+msgid "Read {}"
+msgstr "Leggi {}"
+
+msgctxt "GateOverlay"
+msgid "Read {}"
+msgstr "Leggi {}"
+
+msgctxt "SettingsCards"
+msgid "Read {}"
+msgstr "Leggi {}"
 
 msgctxt "TvShell"
 msgid "Reading"

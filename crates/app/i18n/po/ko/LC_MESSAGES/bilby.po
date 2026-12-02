@@ -128,6 +128,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "이 웹사이트 정보"
 
+msgctxt "SettingsCards"
+msgid "Accepted for installs, each with where to read it."
+msgstr "설치를 위해 동의한 것들, 각각 읽을 수 있는 곳과 함께."
+
 msgctxt "SafetyRows"
 msgid "Access"
 msgstr "접근"
@@ -387,6 +391,10 @@ msgstr "가장 일치"
 msgctxt "SettingsCards"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "Bilby는 처음 실행될 때 이 기기의 앱 목록에 자신을 추가하므로 다른 앱처럼 실행할 수 있습니다. 파일을 옮겼다면 새 위치에서 한 번 실행하세요."
+
+msgctxt "DetailsBody"
+msgid "Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
+msgstr "Bilby는 라이선스에 동의하는 첫 설치 전에 묻습니다. 동의한 모든 라이선스는 설정 › 개인정보에 나열됩니다."
 
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
@@ -1566,6 +1574,10 @@ msgctxt "TvShell"
 msgid "Licence"
 msgstr "라이선스"
 
+msgctxt "TvShell"
+msgid "Licence you accept"
+msgstr "동의하는 라이선스"
+
 msgctxt "SettingsCards"
 msgid "Licences and notices"
 msgstr "라이선스 및 고지"
@@ -1573,6 +1585,14 @@ msgstr "라이선스 및 고지"
 msgctxt "TvShell"
 msgid "Licences and notices"
 msgstr "라이선스 및 고지"
+
+msgctxt "DetailsBody"
+msgid "Licences installing it accepts for you"
+msgstr "설치할 때 대신 동의하게 되는 라이선스"
+
+msgctxt "SettingsCards"
+msgid "Licences you accepted"
+msgstr "동의한 라이선스"
 
 msgctxt "SettingsCards"
 msgid "Light"
@@ -1717,6 +1737,10 @@ msgstr "이 기기용 앱이 없습니다"
 msgctxt "GateOverlay"
 msgid "No, I am not"
 msgstr "아니요, 아닙니다"
+
+msgctxt "SettingsCards"
+msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
+msgstr "아직 없습니다. 설치가 대신 라이선스에 동의하는 경우(winget, 또는 Proton으로 설정하는 Windows 프로그램) Bilby가 먼저 보여 주고 묻습니다. 그다음 다시 읽을 수 있도록 여기에 나열합니다."
 
 msgctxt "AppRow"
 msgid "Not for this device"
@@ -2218,6 +2242,10 @@ msgctxt "DetailsBody"
 msgid "Ratings come from the ratings service the GNOME and KDE app stores use."
 msgstr "평점은 GNOME과 KDE 앱 스토어가 사용하는 평점 서비스에서 가져옵니다."
 
+msgctxt "TvShell"
+msgid "Read"
+msgstr "읽기"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "더 보기"
@@ -2237,6 +2265,18 @@ msgstr "나머지 읽기"
 msgctxt "DetailsBody"
 msgid "Read the rest of {}"
 msgstr "{} 나머지 읽기"
+
+msgctxt "DetailsBody"
+msgid "Read {}"
+msgstr "{} 읽기"
+
+msgctxt "GateOverlay"
+msgid "Read {}"
+msgstr "{} 읽기"
+
+msgctxt "SettingsCards"
+msgid "Read {}"
+msgstr "{} 읽기"
 
 msgctxt "TvShell"
 msgid "Reading"

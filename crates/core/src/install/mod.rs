@@ -401,8 +401,22 @@ pub fn execute(
     open: &dyn Fn(&Path) -> Result<()>,
     progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
 ) -> Result<Outcome> {
+    execute_accepting(plan, asset, http, dirs, open, &[], progress)
+}
+
+/// The same, where the person accepted these licence agreements (their keys, see
+/// `agreements`): an install that would accept another for them stops instead.
+pub fn execute_accepting(
+    plan: &InstallPlan,
+    asset: &Asset,
+    http: &dyn Http,
+    dirs: &Dirs,
+    open: &dyn Fn(&Path) -> Result<()>,
+    accepted: &[String],
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<Outcome> {
     journal::note(format!("Installing {} ({:?})", asset.name, plan.action)); // (not shown)
-    let done = execute_step(plan, asset, http, dirs, open, progress);
+    let done = execute_step(plan, asset, http, dirs, open, accepted, progress);
     match &done {
         Ok(outcome) => journal::note(format!("Done: {}", outcome.message)), // (not shown)
         Err(e) => journal::note(format!("Failed: {e}")),                    // (not shown)
@@ -416,6 +430,7 @@ fn execute_step(
     http: &dyn Http,
     dirs: &Dirs,
     open: &dyn Fn(&Path) -> Result<()>,
+    accepted: &[String],
     progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
 ) -> Result<Outcome> {
     if plan.action == Action::ShowCommand {
@@ -664,7 +679,7 @@ fn execute_step(
             })
         }
         Action::WindowsApp => {
-            let launcher = crate::winrun::install(http, dirs, &asset.url, &dest, progress);
+            let launcher = crate::winrun::install(http, dirs, &asset.url, &dest, accepted, progress);
             // The installer has done its work, or could not: either way it is not kept.
             let _ = std::fs::remove_file(&dest);
             Ok(Outcome {

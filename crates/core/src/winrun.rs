@@ -621,6 +621,7 @@ pub fn install(
     dirs: &Dirs,
     url: &str,
     installer: &Path,
+    accepted: &[String],
     progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
 ) -> Result<PathBuf> {
     if python(dirs).is_none() && find_runner(dirs).is_none() {
@@ -649,6 +650,24 @@ pub fn install(
     let system = crate::runrecipe::system_here();
     let recipe = crate::runrecipe::pick(&offered, chosen.as_deref(), &system).map(|offer| offer.recipe.clone());
     let recipe_says = recipe.as_ref().map(told_by).unwrap_or_default();
+    // Its pieces are put in without their licences being shown (winetricks is told
+    // to be quiet): only those the person accepted, on the app's page, where each is
+    // named with where to read it. None is ever accepted for them unseen.
+    if let Some(recipe) = &recipe {
+        let owed: Vec<String> = recipe
+            .winetricks
+            .iter()
+            .map(|piece| crate::agreements::of_winetricks(piece))
+            .filter(|agreement| !accepted.contains(&agreement.key))
+            .map(|agreement| agreement.name)
+            .collect();
+        if !owed.is_empty() {
+            return Err(Error::Unsupported(format!(
+                "What this program needs comes with licences you have not accepted yet: {}. Install it from its page, where they are shown to read first.",
+                owed.join("; ")
+            )));
+        }
+    }
     match &recipe {
         Some(recipe) => {
             crate::install::journal::note(format!("Following the run recipe for {}.", recipe.name));
@@ -719,6 +738,15 @@ pub fn install(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The licences of every piece a test's recipe names, as the person would have
+    /// accepted them on the app's page.
+    fn every_piece_accepted() -> Vec<String> {
+        ["d3dcompiler_43", "corefonts", "vcrun2022", "webview2", "riched20", "msls31", "arial"]
+            .iter()
+            .map(|piece| crate::agreements::of_winetricks(piece).key)
+            .collect()
+    }
 
     fn dirs(tag: &str) -> Dirs {
         let root = std::env::temp_dir().join(format!("bilby-winrun-{tag}-{}", std::process::id()));
@@ -890,7 +918,7 @@ mod tests {
             }
         }
         let url = "https://www.7-zip.org/a/7z2409-x64.exe";
-        let launcher = install(&NoNet, &dirs, url, &installer, &mut |_, _| true).unwrap();
+        let launcher = install(&NoNet, &dirs, url, &installer, &every_piece_accepted(), &mut |_, _| true).unwrap();
         let folder = folder_for(&dirs, url);
         assert_eq!(launcher, folder.join("run"));
         assert_eq!(folder_of(&dirs, &launcher), Some(folder.clone()));
@@ -909,7 +937,7 @@ mod tests {
 
         // Without the launcher and without Python, it says so before fetching anything.
         dirs.programs = Vec::new();
-        let none = install(&NoNet, &dirs, url, &installer, &mut |_, _| true).unwrap_err();
+        let none = install(&NoNet, &dirs, url, &installer, &every_piece_accepted(), &mut |_, _| true).unwrap_err();
         assert!(none.to_string().contains("Python 3"), "{none}");
     }
 
@@ -1010,7 +1038,11 @@ mod tests {
             }
         }
         let url = "https://ubistatic3-a.akamaihd.net/orbit/launcher_installer/UbisoftConnectInstaller.exe";
-        let launcher = install(&NoNet, &dirs, url, &installer, &mut |_, _| true).unwrap();
+        // Their licences not accepted: nothing is put in, and it says which.
+        let owed = install(&NoNet, &dirs, url, &installer, &[], &mut |_, _| true).unwrap_err().to_string();
+        assert!(owed.contains("DirectX") && owed.contains("core fonts"), "{owed}");
+        assert!(!folder_for(&dirs, url).join("told").exists(), "nothing was run");
+        let launcher = install(&NoNet, &dirs, url, &installer, &every_piece_accepted(), &mut |_, _| true).unwrap();
         let folder = folder_for(&dirs, url);
         let prefix = folder.join("prefix");
         // Its settings file was there before anything ran.
@@ -1047,7 +1079,7 @@ mod tests {
         crate::runrecipe::choose(&dirs.config, &key_of(&folder), Some("")).unwrap();
         std::fs::remove_file(folder.join("told")).unwrap();
         std::fs::write(&installer, b"MZ..some installer of no known kind..").unwrap();
-        install(&NoNet, &dirs, url, &installer, &mut |_, _| true).unwrap();
+        install(&NoNet, &dirs, url, &installer, &every_piece_accepted(), &mut |_, _| true).unwrap();
         assert_eq!(recipe_of(&folder), None);
         let plain = std::fs::read_to_string(folder.join("told")).unwrap();
         assert!(plain.starts_with("id=umu-default") && !plain.contains("winetricks"), "{plain}");

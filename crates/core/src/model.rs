@@ -377,6 +377,7 @@ impl AppSummary {
             installed_version: None,
             installed_size: None,
             links: Vec::new(),
+            agreements: Vec::new(),
             rating: None,
             icon_url: None,
             downloads: None,
@@ -472,6 +473,9 @@ pub struct AppSummary {
     /// Other pages its makers name, each by what it is for (`bugs`, `donate`,
     /// `source`, `help`) and its address. Only `https` ones are kept.
     pub links: Vec<(&'static str, String)>,
+    /// Licence agreements its listing names (winget's `LicenseUrl` and `Agreements`):
+    /// what installing it accepts for the person (see `agreements`).
+    pub agreements: Vec<crate::agreements::Agreement>,
     /// Star rating from people who use it, where a ratings service knows the app.
     pub rating: Option<Rating>,
     /// Address of the app's own icon, when the source gives one.

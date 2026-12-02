@@ -101,6 +101,7 @@ impl From<Repo> for AppSummary {
             installed_version: None,
             installed_size: None,
             links: Vec::new(),
+            agreements: Vec::new(),
             rating: None,
             icon_url: None,
             downloads: None,

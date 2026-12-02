@@ -211,6 +211,9 @@ pub struct Backup {
 #[serde(default)]
 pub struct State {
     pub settings: Settings,
+    /// Licence agreements the person accepted for an install, and when: never asked
+    /// again, and always listed in Settings to read.
+    pub accepted: Vec<crate::agreements::Accepted>,
     /// The Steam account the person signed in to, and what it owns.
     pub steam: Option<crate::steam_account::Account>,
     /// The GOG account the person signed in to, and what it owns.
@@ -652,6 +655,7 @@ mod tests {
             installed_version: None,
             installed_size: None,
             links: Vec::new(),
+            agreements: Vec::new(),
             rating: None,
             icon_url: None,
             downloads: None,

@@ -333,6 +333,12 @@ what those requests carry:
 Ratings and reviews can be switched off in Settings, which stops both requests.
 [PRIVACY.md](PRIVACY.md) says the same in short, as a privacy policy.
 
+Some installs accept a licence for you: winget's, a Windows program's whose installer
+Bilby runs quietly through Proton, and Microsoft's for the runtimes and fonts a run
+recipe puts in. None is accepted unseen. The app's page lists each with where to read
+it, Bilby asks before the first install that accepts one, and Settings › Privacy keeps
+every one you accepted, to read again.
+
 ### It will stay that way
 
 Features that use a server of Bilby's own may come later. Each will be optional,

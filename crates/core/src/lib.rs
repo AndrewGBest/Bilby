@@ -18,6 +18,7 @@
 //! * [`demo`]     – fictional offline catalog for demos and tests
 
 pub mod advice;
+pub mod agreements;
 pub mod alike;
 pub mod anticheat;
 pub mod appstream;

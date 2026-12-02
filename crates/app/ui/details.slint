@@ -2163,6 +2163,38 @@ export component DetailsBody inherits Rectangle {
             // What else does the same job, for whoever is still choosing.
             if Store.similar.length > 0 && Store.unavailable == "" : SimilarPanel { compact: root.compact; }
 
+            // Licences installing it accepts for the person, without showing them on
+            // the way: always here to read, before and after.
+            if Store.app-agreements.length > 0 : VerticalLayout {
+                spacing: 4px;
+                Text { text: @tr("Licences installing it accepts for you"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
+                Text {
+                    text: @tr("Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-small;
+                    wrap: word-wrap;
+                }
+                for agreement in Store.app-agreements : Rectangle {
+                    height: max(30px, words.preferred-height + 8px);
+                    accessible-role: button;
+                    accessible-label: @tr("Read {}", agreement.label);
+                    accessible-action-default => { Store.open-url(agreement.url); }
+                    Press {
+                        mouse-cursor: pointer;
+                        clicked => { Store.open-url(agreement.url); }
+                    }
+                    words := Text {
+                        width: parent.width;
+                        text: agreement.label + "  ↗";
+                        color: Theme.accent;
+                        font-size: Theme.text-body;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+
             // Everything else, where the stores put it: a plain table at the bottom,
             // in words for everyone. What only some people ask for (the exact
             // licence, the file, its checksum) is one press below it.
