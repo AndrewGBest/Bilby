@@ -76,6 +76,10 @@ any release may change how something works.
   is for adults. The README and Settings now say plainly where torrents in a search
   come from, the Internet Archive included.
 
+- Epic's Linux launcher as volunteers package it for Flathub and the AUR is marked
+  unofficial, as everything not made by a service's owner is. It is still offered
+  right after Epic's own.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

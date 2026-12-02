@@ -145,7 +145,7 @@
         { "id": "recipe:epic-games-launcher", "label": "Epic Games Launcher", "note": "Epic's own launcher for Linux, which Epic calls a preview", "official": true, "os": ["linux"] },
         { "id": "winget:EpicGames.EpicGamesLauncher", "label": "Epic Games Launcher", "note": "Epic's own launcher, a Windows program", "official": true },
         { "id": "brew:epic-games", "label": "Epic Games Launcher", "note": "Epic's own launcher", "official": true },
-        { "id": "flathub:com.epicgames.launcher", "label": "Epic Games Launcher", "note": "Epic's Linux launcher as volunteers package it for Flathub", "official": true },
+        { "id": "flathub:com.epicgames.launcher", "label": "Epic Games Launcher", "note": "Epic's Linux launcher as volunteers package it for Flathub", "same_as": "recipe:epic-games-launcher" },
         { "id": "flathub:com.heroicgameslauncher.hgl", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too" },
         { "id": "aur:heroic-games-launcher-bin", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too" },
         { "id": "winget:HeroicGamesLauncher.HeroicGamesLauncher", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games", "os": ["windows"] },
@@ -153,7 +153,7 @@
         { "id": "flathub:io.github.dummerle.rare", "label": "Rare", "note": "A launcher for your Epic games, made for Linux" },
         { "id": "aur:rare", "label": "Rare", "note": "A launcher for your Epic games, made for Linux" },
         { "id": "aur:legendary", "label": "Legendary", "note": "Installs and plays your Epic games from the command line; Heroic and Rare are built on it" },
-        { "id": "aur:epic-games-launcher-bin", "label": "Epic Games Launcher", "note": "Epic's Linux launcher as a volunteer packages it for Arch", "official": true }
+        { "id": "aur:epic-games-launcher-bin", "label": "Epic Games Launcher", "note": "Epic's Linux launcher as a volunteer packages it for Arch", "same_as": "recipe:epic-games-launcher" }
       ]
     },
     {

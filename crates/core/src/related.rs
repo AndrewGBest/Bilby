@@ -53,6 +53,11 @@ pub struct Member {
     /// this service's versions (see `family_of`).
     #[serde(default)]
     pub shared: bool,
+    /// Someone else's package of one of the service's own apps (Epic's Linux
+    /// launcher, as volunteers put it on Flathub), by that app's id. It stands
+    /// where that app stands, just after it, and is still not the owner's.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub same_as: String,
 }
 
 #[derive(Deserialize)]
@@ -125,20 +130,27 @@ impl Family {
         // Epic's own Linux launcher before its Windows one. But the service's own
         // Windows program still comes before its website and others' apps: on Linux,
         // Battle.net is Blizzard's launcher run through Proton.
-        here.sort_by_key(|m| Self::standing_among(m, platform, self.place_of(m)));
+        here.sort_by_key(|m| self.standing(m, platform));
         here
+    }
+
+    /// Whose place a member takes in the order: the app it is a package of, where
+    /// it is one (`same_as`), else its own.
+    fn stands_for<'a>(&'a self, member: &'a Member) -> &'a Member {
+        Some(member.same_as.as_str())
+            .filter(|of| !of.is_empty())
+            .and_then(|of| self.members.iter().find(|m| m.id.eq_ignore_ascii_case(of)))
+            .unwrap_or(member)
     }
 
     /// Where a member stands among the ways of using the service on this device, as
     /// [`here`](Self::here) orders them; members that stand equal are equally good.
     pub fn standing(&self, member: &Member, platform: &Platform) -> (u8, bool, usize) {
-        Self::standing_among(member, platform, self.place_of(member))
-    }
-
-    fn standing_among(member: &Member, platform: &Platform, place: usize) -> (u8, bool, usize) {
+        let place = self.place_of(member);
+        let like = self.stands_for(member);
         let rank = match platform.form_factor {
-            FormFactor::Tv => member.rank_on_tv(),
-            _ => member.rank_off_tv(),
+            FormFactor::Tv => like.rank_on_tv(),
+            _ => like.rank_off_tv(),
         };
         let foreign = member.foreign_on(platform);
         // A Windows program on Linux goes after everything else (Spotify's, where
@@ -147,7 +159,7 @@ impl Family {
         let rank = if foreign && !member.proton { u8::MAX } else { rank };
         // Among the service's own, the order of the list, which puts the maker's own
         // download before others' packages of it; among others' apps, the search's.
-        (rank, foreign, if member.official { place } else { 0 })
+        (rank, foreign, if like.official { place } else { 0 })
     }
 
     fn place_of(&self, member: &Member) -> usize {
@@ -241,6 +253,15 @@ mod tests {
         assert_eq!(family_of(list, "flathub:rocks.shy.vacuumtube").map(|f| f.name.as_str()), Some("YouTube"));
         assert!(family_of(list, "github:lumen-labs/lumen").is_none());
         assert!(family_named(list, "yo").is_none() && family_named(list, "tube").is_none());
+        // A package of the owner's app by someone else names an app of the owner's,
+        // in the same family, and is not itself the owner's.
+        for family in families() {
+            for member in family.members.iter().filter(|m| !m.same_as.is_empty()) {
+                assert!(!member.official, "{} is someone else's package", member.id);
+                let of = family.members.iter().find(|m| m.id == member.same_as);
+                assert!(of.is_some_and(|of| of.official), "{} names {}", member.id, member.same_as);
+            }
+        }
     }
 
     #[test]
@@ -379,6 +400,9 @@ mod tests {
         assert_eq!(here[..2], ["recipe:epic-games-launcher", "flathub:com.epicgames.launcher"], "{here:?}");
         assert_eq!(here.last(), Some(&"winget:EpicGames.EpicGamesLauncher"), "its Windows program is there, last");
         assert!(here.contains(&"aur:epic-games-launcher-bin") && here.contains(&"aur:rare"));
+        // Volunteers' packages of it are not Epic's, and say so.
+        let flathub = epic.members.iter().find(|m| m.id == "flathub:com.epicgames.launcher").unwrap();
+        assert_eq!(flathub.describe(), "Epic Games Launcher  ·  Flathub  ·  unofficial");
         // Without the makers' websites (switched off), Epic's launcher still leads, as Flathub has it.
         let without = [SourceKind::Winget, SourceKind::Flathub, SourceKind::Aur];
         assert_eq!(epic.first_here(&without, &linux).unwrap().id, "flathub:com.epicgames.launcher");
