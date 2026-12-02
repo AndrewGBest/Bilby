@@ -616,6 +616,29 @@ export component SettingsCards inherits Rectangle {
                 }
             }
 
+            if Store.settings-section == 3 && Store.reviewer-number != "" : SettingsCard {
+                title: @tr("Reviews you wrote");
+                Text {
+                    text: @tr("The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                // Selectable, to copy into a message.
+                TextInput {
+                    text: Store.reviewer-number;
+                    read-only: true;
+                    color: Theme.text;
+                    font-size: Theme.text-body;
+                    font-family: "monospace";
+                    accessible-label: @tr("Your reviewer number");
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    Button { text: @tr("Its privacy page"); primary: false; clicked => { Store.open-url("https://odrs.gnome.org/privacy"); } }
+                }
+            }
+
             if Store.settings-section == 3 && Store.plays-trailers : SettingsCard {
                 title: @tr("Trailers");
                 ToggleRow {

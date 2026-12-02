@@ -2109,5 +2109,10 @@
  "The OpenH264 fetched is not the file Cisco published, and was not kept.": "लाया गया OpenH264 वह फ़ाइल नहीं है जो Cisco ने जारी की थी, इसलिए रखा नहीं गया।",
  "Licences and notices": "लाइसेंस और सूचनाएँ",
  "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.": "Copyright © Bilby के योगदानकर्ता। Bilby मुक्त सॉफ़्टवेयर है: आप इसे GNU General Public License, संस्करण 3 के तहत साझा और बदल सकते हैं। इसके साथ कोई वारंटी नहीं है।",
- "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "इसमें दूसरों की बनाई सूचियाँ हैं: AreWeAntiCheatYet की (MIT), StevenBlack के hosts और उनमें Tiuxo व brijrajparmar27 की सूचियाँ (CC BY 4.0), Block List Project की, और Google की Chrome UX Report (CC BY 4.0)। ProtonDB की रिपोर्टें वहीं माँगी जाती हैं जहाँ वे दिखती हैं।"
+ "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "इसमें दूसरों की बनाई सूचियाँ हैं: AreWeAntiCheatYet की (MIT), StevenBlack के hosts और उनमें Tiuxo व brijrajparmar27 की सूचियाँ (CC BY 4.0), Block List Project की, और Google की Chrome UX Report (CC BY 4.0)। ProtonDB की रिपोर्टें वहीं माँगी जाती हैं जहाँ वे दिखती हैं।",
+ "Its privacy page": "इसका गोपनीयता पेज",
+ "Reviews you wrote": "आपकी लिखी समीक्षाएँ",
+ "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "रेटिंग सेवा यहाँ लिखी समीक्षाओं को इस डिवाइस पर बने एक नंबर से पहचानती है। उन्हें हटवाने के लिए यह नंबर उसे दें; उसका गोपनीयता पेज बताता है कि कैसे।",
+ "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "रेटिंग सेवा यहाँ लिखी समीक्षाओं को इस नंबर से पहचानती है: {}। उन्हें हटवाने के लिए उसे यह नंबर दें; odrs.gnome.org/privacy बताता है कि कैसे।",
+ "Your reviewer number": "आपका समीक्षक नंबर"
 }

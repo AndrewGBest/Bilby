@@ -2221,5 +2221,10 @@
  "The OpenH264 fetched is not the file Cisco published, and was not kept.": "ملف OpenH264 الذي جُلب ليس الملف الذي نشرته Cisco، ولم يُحفظ.",
  "Licences and notices": "التراخيص والإشعارات",
  "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.": "حقوق النشر © للمساهمين في Bilby. ‏Bilby برنامج حر: يمكنك مشاركته وتعديله وفق رخصة جنو العمومية العامة، الإصدار 3. ولا يأتي بأي ضمان.",
- "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "يتضمّن قوائم أعدّها آخرون: قائمة AreWeAntiCheatYet ‏(MIT)، وملفات hosts من StevenBlack مع قوائم Tiuxo وbrijrajparmar27 ‏(CC BY 4.0)، وقائمة Block List Project، وتقرير Chrome UX Report من Google ‏(CC BY 4.0). تُطلب تقارير ProtonDB حيث تُعرض."
+ "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "يتضمّن قوائم أعدّها آخرون: قائمة AreWeAntiCheatYet ‏(MIT)، وملفات hosts من StevenBlack مع قوائم Tiuxo وbrijrajparmar27 ‏(CC BY 4.0)، وقائمة Block List Project، وتقرير Chrome UX Report من Google ‏(CC BY 4.0). تُطلب تقارير ProtonDB حيث تُعرض.",
+ "Its privacy page": "صفحة الخصوصية الخاصة به",
+ "Reviews you wrote": "المراجعات التي كتبتها",
+ "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "تتعرّف خدمة التقييمات على المراجعات المكتوبة هنا برقم أُنشئ على هذا الجهاز. لحذفها، أعطها هذا الرقم؛ وتشرح صفحة الخصوصية الخاصة بها كيف.",
+ "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "تتعرّف خدمة التقييمات على المراجعات المكتوبة هنا بهذا الرقم: {}. لحذفها، أعطها الرقم؛ ويشرح odrs.gnome.org/privacy كيف.",
+ "Your reviewer number": "رقمك كمراجِع"
 }

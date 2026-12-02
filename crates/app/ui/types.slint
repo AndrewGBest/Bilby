@@ -707,6 +707,9 @@ export global Store {
     // Trailers play in Bilby's own window, with Cisco's OpenH264 (not on Android, where
     // another player always has them), and whether that is switched on.
     in property <bool> plays-trailers;
+    // The number the ratings service knows this device's reviews by, once one was
+    // written; what it needs to remove them.
+    in property <string> reviewer-number;
     in property <bool> openh264;
     in property <bool> check-updates-on-start;
     in property <bool> has-token;

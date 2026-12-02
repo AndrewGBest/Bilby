@@ -598,3 +598,22 @@ fn about_opens_bilbys_licence_and_what_it_owes_others() {
     assert!(text.contains("# Third-party notices"), "then the notices");
     assert!(s.has("Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."));
 }
+
+#[test]
+fn privacy_shows_the_number_a_review_service_needs_to_remove_ones_reviews() {
+    // Nothing to say before a review was written.
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.store().set_settings_section(3);
+    assert!(!s.has("Reviews you wrote"));
+    let number = "0123456789abcdef0123456789abcdef01234567";
+    let wrote = start_with(
+        "linux-x64-debian",
+        Shell::Desktop,
+        Some(&format!(r#"{{"settings":{{"welcomed":true}},"reviewer":"{number}"}}"#)),
+    );
+    wrote.store().set_page(3);
+    wrote.store().set_settings_section(3);
+    assert!(wrote.has("Reviews you wrote"));
+    assert_eq!(wrote.store().get_reviewer_number(), number);
+}

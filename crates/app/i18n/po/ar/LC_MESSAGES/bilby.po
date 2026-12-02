@@ -1451,6 +1451,10 @@ msgid "It worked"
 msgstr "عمل"
 
 msgctxt "SettingsCards"
+msgid "Its privacy page"
+msgstr "صفحة الخصوصية الخاصة به"
+
+msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "إبقاء Bilby في علبة النظام عند إغلاق نافذته"
 
@@ -2437,6 +2441,10 @@ msgid "Reviews are written by people who own the game, on Steam."
 msgstr "المراجعات يكتبها على Steam أشخاص يملكون اللعبة."
 
 msgctxt "SettingsCards"
+msgid "Reviews you wrote"
+msgstr "المراجعات التي كتبتها"
+
+msgctxt "SettingsCards"
 msgid "Same as the others"
 msgstr "مثل البقية"
 
@@ -3191,6 +3199,14 @@ msgid "The name to show next to it"
 msgstr "الاسم الذي يظهر بجانبها"
 
 msgctxt "SettingsCards"
+msgid "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how."
+msgstr "تتعرّف خدمة التقييمات على المراجعات المكتوبة هنا برقم أُنشئ على هذا الجهاز. لحذفها، أعطها هذا الرقم؛ وتشرح صفحة الخصوصية الخاصة بها كيف."
+
+msgctxt "TvShell"
+msgid "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how."
+msgstr "تتعرّف خدمة التقييمات على المراجعات المكتوبة هنا بهذا الرقم: {}. لحذفها، أعطها الرقم؛ ويشرح odrs.gnome.org/privacy كيف."
+
+msgctxt "SettingsCards"
 msgid "The service GNOME and KDE use"
 msgstr "الخدمة التي يستخدمها GNOME وKDE"
 
@@ -3817,6 +3833,10 @@ msgstr "مراجعتك لـ {}"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "مراجعتك لـ {}"
+
+msgctxt "SettingsCards"
+msgid "Your reviewer number"
+msgstr "رقمك كمراجِع"
 
 msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."

@@ -164,6 +164,7 @@ impl App {
         store.set_theme_mode(theme_mode(&settings.theme));
         store.set_include_prereleases(settings.include_prereleases);
         store.set_show_ratings(!settings.hide_ratings);
+        store.set_reviewer_number(self.state().reviewer.into());
         store.set_plays_trailers(cfg!(not(target_os = "android")));
         store.set_openh264(!settings.no_openh264);
         store.set_check_updates_on_start(!settings.skip_update_check_on_start);
