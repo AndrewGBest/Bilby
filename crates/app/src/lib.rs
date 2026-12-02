@@ -176,6 +176,9 @@ pub struct App {
     inline: bool,
     dirs: Dirs,
     state_path: PathBuf,
+    /// The settings file is there and could not be read, for this reason: nothing
+    /// is written over it, or the library, PIN and Family mode in it would be lost.
+    state_unreadable: Option<String>,
     state: Mutex<State>,
     results: Mutex<(String, Vec<AppSummary>)>,
     updates: Mutex<UpdateTable>,
@@ -385,7 +388,10 @@ impl App {
         let result = {
             let mut state = self.state.lock().unwrap();
             change(&mut state);
-            state.save(&self.state_path)
+            match &self.state_unreadable {
+                Some(why) => Err(why.clone()),
+                None => state.save(&self.state_path).map_err(|e| e.to_string()),
+            }
         };
         if let Err(e) = result {
             self.toast(ui, &format!("Couldn't save your settings: {e}"), true);

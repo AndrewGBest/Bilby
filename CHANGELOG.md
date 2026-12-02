@@ -37,6 +37,12 @@ any release may change how something works.
   a question after it no longer leaves the next app free to install without it, and
   a program from a torrent is no longer asked about twice when a PIN is set.
 
+- A settings file that is there but cannot be read (no permission, a failing disk)
+  is no longer replaced by a fresh one, which lost the library, the PIN and Family
+  mode: Bilby says so and saves nothing over it. A damaged one is still set aside,
+  now under a name with the time in it, and Bilby says where. Settings are written
+  private from the start and flushed to the disk before they replace the old file.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

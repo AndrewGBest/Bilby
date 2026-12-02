@@ -336,7 +336,7 @@ fn install_cmd(
             | install::Action::BuildFromAur
             | install::Action::OpenStore
     ) {
-        let mut state = State::load(state_path);
+        let mut state = state_to_change(state_path).map_err(|e| format!("installed, but {e}"))?;
         let mut entry =
             InstalledApp::new(&details.summary, &release.version, &option.label(), &option.asset.name, now_unix());
         entry.path = outcome.file.as_ref().map(|p| p.display().to_string());
@@ -392,9 +392,20 @@ fn export(state_path: &Path, to: Option<&String>) -> Result<(), String> {
     Ok(())
 }
 
+/// The state, to be changed and saved again: not where the file is there and could
+/// not be read, since saving would replace the library and settings in it.
+fn state_to_change(state_path: &Path) -> Result<State, String> {
+    match State::open(state_path) {
+        (_, bilby_core::state::Opened::Unreadable(why)) => {
+            Err(format!("the library could not be saved: {} could not be read ({why})", state_path.display()))
+        }
+        (state, _) => Ok(state),
+    }
+}
+
 /// Merge an exported file into this device's library and favourites.
 fn import(state_path: &Path, file: &str) -> Result<(), String> {
-    let mut state = State::load(state_path);
+    let mut state = state_to_change(state_path)?;
     let text = std::fs::read_to_string(file).map_err(|e| format!("couldn't read {file}: {e}"))?;
     let (apps, favourites) = state.restore(&text).map_err(|e| e.to_string())?;
     state.save(state_path).map_err(|e| e.to_string())?;

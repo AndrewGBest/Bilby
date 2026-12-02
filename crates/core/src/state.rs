@@ -228,14 +228,28 @@ pub struct State {
 }
 
 impl State {
-    /// Load from `path`. A missing file is a fresh start. A file that cannot be parsed is
-    /// set aside as `state.json.corrupt` instead of being overwritten, and a fresh state
-    /// is returned: losing preferences beats refusing to start.
+    /// Load from `path`, for reading only: whatever went wrong, a state is returned.
+    /// Whoever will save it again uses [`State::open`], which says what went wrong.
     pub fn load(path: &Path) -> State {
-        let Ok(text) = std::fs::read_to_string(path) else {
-            return State::default();
+        State::open(path).0
+    }
+
+    /// Load from `path`, with what went wrong where something did.
+    ///
+    /// Only a missing file is a fresh start with nothing to say. A file that is there
+    /// but cannot be read (no permission, a failing disk) is left alone: the state is
+    /// fresh, and [`Opened::Unreadable`] says it must not be saved over the file, or
+    /// the person's library, PIN and Family mode would be lost for good. A file that
+    /// reads but is not a state is set aside, under a name with the time in it, so
+    /// that a second one does not replace the first; if it cannot be moved, it too
+    /// must not be saved over.
+    pub fn open(path: &Path) -> (State, Opened) {
+        let text = match std::fs::read(path) {
+            Ok(bytes) => bytes,
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return (State::default(), Opened::Fresh),
+            Err(e) => return (State::default(), Opened::Unreadable(e.to_string())),
         };
-        match serde_json::from_str::<State>(&text) {
+        match serde_json::from_slice::<State>(&text) {
             Ok(mut state) => {
                 // At most what a person would ever bring by hand; then known again.
                 state.torrents.truncate(500);
@@ -245,29 +259,50 @@ impl State {
                     }
                 }
                 state.merge_duplicates();
-                state
+                (state, Opened::Read)
             }
             Err(_) => {
-                let _ = std::fs::rename(path, corrupt_path(path));
-                State::default()
+                let aside = corrupt_path(path, now_unix());
+                match std::fs::rename(path, &aside) {
+                    Ok(()) => (State::default(), Opened::SetAside(aside)),
+                    Err(e) => (State::default(), Opened::Unreadable(e.to_string())),
+                }
             }
         }
     }
 
-    /// Write atomically: a crash mid-save leaves the previous file intact.
+    /// Write atomically: a crash, or the power going, mid-save leaves the previous
+    /// file whole. The file can hold a token, so it is private to the person from
+    /// the moment it exists.
     pub fn save(&self, path: &Path) -> Result<()> {
+        use std::io::Write;
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent)?;
         }
-        let tmp = path.with_extension("json.tmp");
-        std::fs::write(&tmp, serde_json::to_string_pretty(self)?)?;
-        // The file can hold a token: keep it private to the person.
+        // Named for this process: the CLI and the app may save at the same moment.
+        let mut name = path.file_name().unwrap_or_default().to_os_string();
+        name.push(format!(".{}.tmp", std::process::id()));
+        let tmp = path.with_file_name(name);
+        let mut options = std::fs::OpenOptions::new();
+        options.write(true).create(true).truncate(true);
         #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(&tmp, std::fs::Permissions::from_mode(0o600))?;
+        std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+        let written = (|| -> Result<()> {
+            let mut file = options.open(&tmp)?;
+            file.write_all(serde_json::to_string_pretty(self)?.as_bytes())?;
+            // On the disk before it takes the old file's place.
+            file.sync_all()?;
+            Ok(())
+        })();
+        if let Err(e) = written.and_then(|()| std::fs::rename(&tmp, path).map_err(Into::into)) {
+            let _ = std::fs::remove_file(&tmp);
+            return Err(e);
         }
-        std::fs::rename(&tmp, path)?;
+        // The rename itself on the disk too, where the system allows asking.
+        #[cfg(unix)]
+        if let Some(parent) = path.parent() {
+            let _ = std::fs::File::open(parent).and_then(|folder| folder.sync_all());
+        }
         Ok(())
     }
 
@@ -395,9 +430,22 @@ impl State {
     }
 }
 
-fn corrupt_path(path: &Path) -> PathBuf {
+/// What became of the file when the state was opened.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Opened {
+    /// It was read.
+    Read,
+    /// There was none: a first start.
+    Fresh,
+    /// It was not a state, and was moved here; the state is fresh.
+    SetAside(PathBuf),
+    /// It is there and could not be read, for this reason. It must not be saved over.
+    Unreadable(String),
+}
+
+fn corrupt_path(path: &Path, now: u64) -> PathBuf {
     let mut name = path.file_name().unwrap_or_default().to_os_string();
-    name.push(".corrupt");
+    name.push(format!(".corrupt-{now}"));
     path.with_file_name(name)
 }
 
@@ -504,7 +552,7 @@ mod tests {
 
     #[test]
     fn missing_file_is_a_fresh_start() {
-        assert_eq!(State::load(&temp("missing")), State::default());
+        assert_eq!(State::open(&temp("missing")), (State::default(), Opened::Fresh));
     }
 
     #[test]
@@ -512,9 +560,27 @@ mod tests {
         let path = temp("corrupt");
         std::fs::create_dir_all(path.parent().unwrap()).unwrap();
         std::fs::write(&path, "{ this is not json").unwrap();
-        assert_eq!(State::load(&path), State::default());
+        let (state, opened) = State::open(&path);
+        assert_eq!(state, State::default());
         assert!(!path.exists());
-        assert_eq!(std::fs::read_to_string(corrupt_path(&path)).unwrap(), "{ this is not json");
+        let Opened::SetAside(aside) = opened else { panic!("{opened:?}") };
+        assert!(aside.file_name().unwrap().to_string_lossy().starts_with("state.json.corrupt-"));
+        assert_eq!(std::fs::read_to_string(&aside).unwrap(), "{ this is not json");
+    }
+
+    /// A file that is there and cannot be read is not a fresh start: it is left as
+    /// it is, and said to be so, so that it is not saved over.
+    #[cfg(unix)]
+    #[test]
+    fn a_file_that_cannot_be_read_is_left_alone() {
+        let path = temp("unreadable");
+        // A folder where the file should be cannot be read as one, even as root.
+        std::fs::create_dir_all(&path).unwrap();
+        let (state, opened) = State::open(&path);
+        assert_eq!(state, State::default());
+        assert!(matches!(opened, Opened::Unreadable(_)), "{opened:?}");
+        assert!(path.is_dir(), "left where it was");
+        let _ = std::fs::remove_dir_all(&path);
     }
 
     #[test]

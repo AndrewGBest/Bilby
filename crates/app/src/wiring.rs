@@ -47,7 +47,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         .state_file
         .clone()
         .unwrap_or_else(|| dirs.config.join(if options.demo { "demo-state.json" } else { "state.json" }));
-    let state = State::load(&state_path);
+    let (state, opened) = State::open(&state_path);
     // Which layout: the command line first, then the choice saved in Settings, then
     // what the device looks like. The TV layout also means "prefer TV builds".
     match options.shell {
@@ -137,6 +137,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         theme_override: options.theme.clone(),
         inline: options.inline,
         dirs,
+        state_unreadable: match &opened {
+            bilby_core::state::Opened::Unreadable(why) => Some(why.clone()),
+            _ => None,
+        },
         state_path,
         state: Mutex::new(state),
         results: Mutex::new((String::new(), Vec::new())),
@@ -258,6 +262,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         OWN_PICTURE.with(|kept| *kept.borrow_mut() = Some((bilby_core::icons::app_key(own), picture)));
     }
     app.note_self(&ui);
+    app.say_how_settings_opened(&ui, &opened);
     app.scan_installed(&ui);
     *app.steam.write().unwrap() = app.state().steam;
     *app.gog.write().unwrap() = app.state().gog;

@@ -145,8 +145,20 @@ fn a_damaged_state_file_does_not_stop_the_app() {
     let s = start_with("linux-x64-debian", Shell::Desktop, Some("{{{ not json"));
     assert_eq!(s.store().get_library().row_count(), 0);
     assert!(s.has("Tidewave"), "the store still starts and shows apps");
-    let set_aside = s.state_file.with_file_name("demo-state.json.corrupt");
-    assert_eq!(std::fs::read_to_string(set_aside).unwrap(), "{{{ not json");
+    // Kept under a name with the time in it, and the person is told where.
+    let set_aside = std::fs::read_dir(s.state_file.parent().unwrap())
+        .unwrap()
+        .flatten()
+        .map(|entry| entry.path())
+        .find(|path| path.file_name().unwrap().to_string_lossy().starts_with("demo-state.json.corrupt-"))
+        .expect("set aside");
+    assert_eq!(std::fs::read_to_string(&set_aside).unwrap(), "{{{ not json");
+    let said = s.store().get_toast().to_string();
+    assert!(
+        said.starts_with("Your settings file was damaged, so Bilby started afresh.")
+            && said.contains(&set_aside.display().to_string()),
+        "{said}"
+    );
 }
 
 #[test]

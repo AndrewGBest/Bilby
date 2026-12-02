@@ -762,6 +762,27 @@ impl App {
         self.apply_setting(ui, change);
     }
 
+    /// At the start: the settings file was not what it should be, and what became of it.
+    pub(crate) fn say_how_settings_opened(&self, ui: &AppWindow, opened: &bilby_core::state::Opened) {
+        use bilby_core::state::Opened;
+        match opened {
+            Opened::Read | Opened::Fresh => {}
+            Opened::SetAside(aside) => self.toast(
+                ui,
+                &format!(
+                    "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.",
+                    aside.display()
+                ),
+                true,
+            ),
+            Opened::Unreadable(why) => self.toast(
+                ui,
+                &format!("Bilby could not read your settings file ({why}). Nothing will be saved until it can, so that your library and settings in it are not lost."),
+                true,
+            ),
+        }
+    }
+
     /// Switch one of the places apps come from on or off.
     pub(crate) fn set_source(self: &Arc<Self>, ui: &AppWindow, name: &str, on: bool) {
         self.update_state(ui, |state| {
