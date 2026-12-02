@@ -672,6 +672,14 @@
    "Show {n} files for other devices"
   ],
   [
+   "The list of updates was fetched {n} day ago, so there may be more.",
+   "The list of updates was fetched {n} days ago, so there may be more."
+  ],
+  [
+   "The list of updates was fetched {n} hour ago.",
+   "The list of updates was fetched {n} hours ago."
+  ],
+  [
    "{n} app",
    "{n} apps"
   ],
@@ -684,20 +692,60 @@
    "{n} characters typed"
   ],
   [
+   "{n} day ago",
+   "{n} days ago"
+  ],
+  [
+   "{n} download",
+   "{n} downloads"
+  ],
+  [
    "{n} file for other devices is not listed.",
    "{n} files for other devices are not listed."
+  ],
+  [
+   "{n} install a month",
+   "{n} installs a month"
+  ],
+  [
+   "{n} leecher",
+   "{n} leechers"
   ],
   [
    "{n} link",
    "{n} links"
   ],
   [
+   "{n} month ago",
+   "{n} months ago"
+  ],
+  [
+   "{n} more matched but does not work on this device.",
+   "{n} more matched but do not work on this device."
+  ],
+  [
    "{n} protection",
    "{n} protections"
   ],
   [
+   "{n} rating",
+   "{n} ratings"
+  ],
+  [
+   "{n} recommendation",
+   "{n} recommendations"
+  ],
+  [
    "{n} risk",
    "{n} risks"
+  ],
+  [
+   "{n} seeder",
+   "{n} seeders"
+  ],
+  [
+   "{n} star",
+   "{n} stars"
   ],
   [
    "{n} thing worth knowing",
@@ -714,12 +762,19 @@
   [
    "{n} update available",
    "{n} updates available"
+  ],
+  [
+   "{n} vote",
+   "{n} votes"
+  ],
+  [
+   "{n} year ago",
+   "{n} years ago"
   ]
  ],
  "messages": [
   "  ·  installed {}",
   " It needs WebKitGTK (the package libwebkit2gtk-4.1) on this system.",
-  " The first are what Bilby knows for this: {}.",
   "\"{}\" is not a Flathub app id",
   "\"{}\" is not a GOG product number",
   "\"{}\" is not a GitLab project path",
@@ -736,12 +791,8 @@
   "\"{}\" is not an App Store number",
   "\"{}\" is not an app from one of your sources",
   "\"{}\" is not an owner/repository name",
-  "1 day ago",
   "1 hour played",
-  "1 month ago",
-  "1 rating",
   "1 update available",
-  "1 year ago",
   "1 {} ago",
   "32-bit program",
   "A PIN is needed to install or remove apps on this device.",
@@ -1136,7 +1187,6 @@
   "HBO and Warner Bros. films and series by subscription.",
   "Hand it to your sideloading app (AltStore, SideStore, ...)",
   "Handy tools",
-  "Hardware",
   "Headlines from many newspapers.",
   "Help",
   "Heroic Games Launcher",
@@ -1300,7 +1350,6 @@
   "Microsoft's web search.",
   "Minecraft launchers",
   "Minigalaxy",
-  "Model",
   "Most popular",
   "Music",
   "Music and audio from independent artists.",
@@ -1682,6 +1731,7 @@
   "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.",
   "The developer builds it.",
   "The download is verified by {}.",
+  "The first are what Bilby knows for this: {}.",
   "The first time, Bilby fetches what Windows programs need to run here (about 700 MB, and 2 GB of space)",
   "The free encyclopedia.",
   "The free map of the world.",
@@ -1691,8 +1741,6 @@
   "The list could not be saved: {}",
   "The list of Windows programs could not be read.",
   "The list of updates was fetched within the last hour.",
-  "The list of updates was fetched {} days ago, so there may be more.",
-  "The list of updates was fetched {} hours ago.",
   "The list's owner decides where the files come from.",
   "The minimal, fast, customizable prompt for any shell.",
   "The new Bilby is installed but could not be started: {}",
@@ -1918,7 +1966,6 @@
   "dnf repositories",
   "done",
   "enter",
-  "handled above",
   "iOS app (.ipa)",
   "iOS cannot install this directly: it is handed to a sideloading tool",
   "in total",
@@ -1927,8 +1974,6 @@
   "macOS (Apple silicon)",
   "macOS updates itself. Software Update shows what is waiting.",
   "macOS {}",
-  "model name",
-  "multiple installations",
   "newer version ({})",
   "not reviewed",
   "not sandboxed",
@@ -1948,10 +1993,8 @@
   "reviewed",
   "sandboxed",
   "search",
-  "shared libraries",
   "shift",
   "space",
-  "steamworks common",
   "the App Store",
   "the Microsoft Store",
   "today",
@@ -1971,7 +2014,6 @@
   "{} answered with an error",
   "{} answered with an error ({}).",
   "{} answered with error {}.",
-  "{} apps",
   "{} available",
   "{} build",
   "{} builds it from source code.",
@@ -1989,11 +2031,9 @@
   "{} could not check for updates (it ended with code {}).",
   "{} could not do it: {}",
   "{} could not say what removing it would do",
-  "{} days ago",
   "{} did not take the review. It said:",
   "{} did not take the review. It takes them from people who own the game.",
   "{} does not build it. The file comes straight from the developer.",
-  "{} downloads",
   "{} downloads it from your system's repositories and checks its signature",
   "{} for “{}”.",
   "{} free of {}",
@@ -2008,8 +2048,6 @@
   "{} has no {} called “{}”.",
   "{} hours ago",
   "{} hours played",
-  "{} in:name,description fork:false archived:false",
-  "{} installs a month",
   "{} is among your apps. {}",
   "{} is available",
   "{} is busy and asked Bilby to wait. Try again in a few minutes.",
@@ -2023,34 +2061,25 @@
   "{} is taking it from here. Come back when it has finished.",
   "{} is updated together with everything else {} looks after, so that all of it keeps working together.",
   "{} is xz-compressed, which is not supported yet",
-  "{} leechers",
   "{} minutes ago",
-  "{} months ago",
-  "{} more matched but do not work on this device.",
   "{} needs {}, which could not be found for this computer.",
   "{} needs {}, which is also from the AUR. Building that first.",
   "{} no longer has a file for this device",
   "{} players reported on it at ProtonDB.",
-  "{} ratings",
-  "{} recommendations",
   "{} removed from this TV's app list",
   "{} removed from your library",
   "{} removed from your library. Flatpak could not be started to uninstall it.",
   "{} search failed: {}",
-  "{} seeders",
   "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.",
   "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.",
-  "{} stars",
   "{} stopped with an error (code {}). The details show what it said.",
   "{} turned the key away. Copy the API key from its settings.",
   "{} turned the request away (error {}).",
   "{} uninstalled",
   "{} updated",
   "{} updated to {}",
-  "{} updates available",
   "{} updates everything together, not one package alone.",
   "{} updates it.",
-  "{} votes",
   "{} waiting for you to finish: a password, an installer or a restart is needed.",
   "{} was asked for over plain http, which Bilby uses only for devices on your own network.",
   "{} was built, but could not be installed.",
@@ -2058,7 +2087,6 @@
   "{} was not updated by itself: it has changed since you installed it. Open its page to decide.",
   "{} was not updated. {}",
   "{} will be gone after a restart",
-  "{} years ago",
   "{}'s packagers review every package.",
   "{}'s request limit for this device is used up for now. {}",
   "{}, from {}",

@@ -177,7 +177,7 @@ impl Source for GitHub {
 
     fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>> {
         // Forks and archived repos practically never carry the releases people want.
-        let q = format!("{query} in:name,description fork:false archived:false");
+        let q = format!("{query} in:name,description fork:false archived:false"); // (not shown)
         let url = format!("{}/search/repositories?q={}&per_page={}", self.api, url_encode(&q), limit.clamp(1, 100));
         let resp: SearchResponse = serde_json::from_str(&self.http.get(&url)?)?;
         Ok(resp.items.into_iter().map(AppSummary::from).collect())

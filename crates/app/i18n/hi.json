@@ -19,12 +19,8 @@
  "\"{}\" is not an owner/repository name": "\"{}\" owner/repository नाम नहीं है",
  "(confirmed by {})": "({} द्वारा पुष्ट)",
  ", unofficial": ", अनौपचारिक",
- "1 day ago": "1 दिन पहले",
- "1 month ago": "1 महीने पहले",
- "1 rating": "1 रेटिंग",
  "1 star": "1 स्टार",
  "1 update available": "1 अपडेट उपलब्ध",
- "1 year ago": "1 साल पहले",
  "1 {} ago": "1 {} पहले",
  "32-bit program": "32-बिट प्रोग्राम",
  "A PIN is needed to install or remove apps on this device.": "इस डिवाइस पर ऐप इंस्टॉल करने या हटाने के लिए PIN चाहिए।",
@@ -381,7 +377,6 @@
  "HBO and Warner Bros. films and series by subscription.": "सदस्यता पर HBO और Warner Bros. की फ़िल्में और सीरीज़।",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "इसे अपने साइडलोडिंग ऐप (AltStore, SideStore, ...) को दें",
  "Handy tools": "काम के टूल",
- "Hardware": "हार्डवेयर",
  "Headlines from many newspapers.": "कई अख़बारों की सुर्खियाँ।",
  "Hide other versions and files": "अन्य वर्शन और फ़ाइलें छिपाएँ",
  "Hide steps": "चरण छिपाएँ",
@@ -499,7 +494,6 @@
  "Microsoft's extra tools for Windows.": "Windows के लिए Microsoft के अतिरिक्त टूल।",
  "Microsoft's web browser.": "Microsoft का वेब ब्राउज़र।",
  "Microsoft's web search.": "Microsoft की वेब खोज।",
- "Model": "मॉडल",
  "More choices": "और विकल्प",
  "Music": "संगीत",
  "Music and audio from independent artists.": "स्वतंत्र कलाकारों का संगीत और ऑडियो।",
@@ -922,8 +916,6 @@
  "The launcher was not in the file that was fetched.": "लाई गई फ़ाइल में लॉन्चर नहीं था।",
  "The list of Windows programs could not be read.": "Windows प्रोग्रामों की सूची पढ़ी नहीं जा सकी।",
  "The list of updates was fetched within the last hour.": "अपडेट की सूची पिछले एक घंटे में लाई गई थी।",
- "The list of updates was fetched {} days ago, so there may be more.": "अपडेट की सूची {} दिन पहले लाई गई थी, इसलिए और भी हो सकते हैं।",
- "The list of updates was fetched {} hours ago.": "अपडेट की सूची {} घंटे पहले लाई गई थी।",
  "The minimal, fast, customizable prompt for any shell.": "किसी भी shell के लिए छोटा, तेज़ और मनचाहा ढलने वाला प्रॉम्प्ट।",
  "The name to show next to it": "इसके साथ दिखने वाला नाम",
  "The new Bilby is installed but could not be started: {}": "नया Bilby इंस्टॉल हो गया, पर शुरू नहीं हो सका: {}",
@@ -1141,7 +1133,6 @@
  "done": "हो गया",
  "download": "डाउनलोड",
  "enter": "एंटर",
- "handled above": "handled above",
  "iOS app (.ipa)": "iOS ऐप (.ipa)",
  "iOS cannot install this directly: it is handed to a sideloading tool": "iOS इसे सीधे इंस्टॉल नहीं कर सकता: यह साइडलोडिंग टूल को दिया जाता है",
  "in total": "कुल",
@@ -1152,8 +1143,6 @@
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS updates itself. Software Update shows what is waiting.": "macOS खुद को अपडेट करता है। Software Update दिखाता है कि क्या बाकी है।",
  "macOS {}": "macOS {}",
- "model name": "model name",
- "multiple installations": "multiple installations",
  "newest": "सबसे नया",
  "on {}": "{} पर",
  "out of 5": "5 में से",
@@ -1162,10 +1151,8 @@
  "portable archives": "पोर्टेबल आर्काइव",
  "refills now": "अभी फिर भर रही है",
  "search": "खोजें",
- "shared libraries": "shared libraries",
  "shift": "शिफ़्ट",
  "space": "स्पेस",
- "steamworks common": "steamworks common",
  "the App Store": "App Store",
  "the Microsoft Store": "Microsoft Store",
  "the description": "विवरण",
@@ -1216,7 +1203,6 @@
  "{} Unpacked, so it runs here without FUSE.": "{} अनपैक किया गया, इसलिए यह यहाँ FUSE के बिना चलता है।",
  "{} and {} available": "{} और {} उपलब्ध",
  "{} answered with an error": "{} ने एरर के साथ जवाब दिया",
- "{} apps": "{} ऐप",
  "{} available": "{} उपलब्ध",
  "{} build": "{} बिल्ड",
  "{} could not be installed. The details show what the updater said.": "{} इंस्टॉल नहीं हो सका। ब्योरे में देखें कि अपडेटर ने क्या कहा।",
@@ -1227,9 +1213,7 @@
  "{} could not check for updates (it ended with code {}).": "{} अपडेट नहीं जाँच सका (यह कोड {} के साथ बंद हुआ)।",
  "{} could not do it: {}": "{} यह नहीं कर सका: {}",
  "{} could not say what removing it would do": "{} यह नहीं बता सका कि इसे हटाने से क्या होगा",
- "{} days ago": "{} दिन पहले",
  "{} download": "{} डाउनलोड",
- "{} downloads": "{} डाउनलोड",
  "{} downloads it from your system's repositories and checks its signature": "{} इसे आपके सिस्टम की रिपॉज़िटरी से डाउनलोड करता है और इसका सिग्नेचर जाँचता है",
  "{} for “{}”.": "“{1}” के लिए {0}।",
  "{} free of {}": "{1} में से {0} खाली",
@@ -1237,8 +1221,6 @@
  "{} games and tools": "{} गेम और टूल",
  "{} has no {} called “{}”.": "{0} में “{2}” नाम का कोई {1} नहीं है।",
  "{} hours ago": "{} घंटे पहले",
- "{} in:name,description fork:false archived:false": "{} in:name,description fork:false archived:false",
- "{} installs a month": "हर महीने {} इंस्टॉल",
  "{} is among your apps. {}": "{} आपके ऐप में है। {}",
  "{} is available": "{} उपलब्ध है",
  "{} is in this TV's app list. It opens in Longboard.": "{} इस TV की ऐप सूची में है। यह Longboard में खुलता है।",
@@ -1250,12 +1232,8 @@
  "{} is taking it from here. Come back when it has finished.": "अब आगे का काम {} कर रहा है। पूरा होने पर वापस आएँ।",
  "{} is xz-compressed, which is not supported yet": "{} xz से कंप्रेस है, जो अभी समर्थित नहीं है",
  "{} minutes ago": "{} मिनट पहले",
- "{} months ago": "{} महीने पहले",
- "{} more matched but do not work on this device.": "{} और मिले, पर वे इस डिवाइस पर नहीं चलते।",
  "{} no longer has a file for this device": "{} में अब इस डिवाइस के लिए फ़ाइल नहीं है",
  "{} players reported on it at ProtonDB.": "ProtonDB पर {} खिलाड़ियों ने इसके बारे में बताया है।",
- "{} ratings": "{} रेटिंग",
- "{} recommendations": "{} सिफ़ारिशें",
  "{} removed from this TV's app list": "{} इस TV की ऐप सूची से हटाया गया",
  "{} removed from your library": "{} आपकी लाइब्रेरी से हटाया गया",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{} आपकी लाइब्रेरी से हटाया गया। इसे अनइंस्टॉल करने के लिए Flatpak शुरू नहीं हो सका।",
@@ -1265,12 +1243,9 @@
  "{} stopped with an error (code {}). The details show what it said.": "{} एरर के साथ रुक गया (कोड {})। ब्योरे में देखें कि इसने क्या कहा।",
  "{} uninstalled": "{} अनइंस्टॉल हो गया",
  "{} updated to {}": "{} अपडेट होकर {} हुआ",
- "{} updates available": "{} अपडेट उपलब्ध",
- "{} votes": "{} वोट",
  "{} waiting for you to finish: a password, an installer or a restart is needed.": "{} पूरा होने के इंतज़ार में: पासवर्ड, इंस्टॉलर या रीस्टार्ट चाहिए।",
  "{} was not uninstalled": "{} अनइंस्टॉल नहीं हुआ",
  "{} will be gone after a restart": "{} रीस्टार्ट के बाद हट जाएगा",
- "{} years ago": "{} साल पहले",
  "{}'s request limit for this device is used up for now. {}": "इस डिवाइस के लिए {} की अनुरोध सीमा फ़िलहाल पूरी हो गई है। {}",
  "{}-try{}": "{}-try{}",
  "{}. Everything shown works here.": "{}। यहाँ दिख रहा सब कुछ इस पर चलता है।",
@@ -1533,7 +1508,6 @@
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "टॉरेंट खोजने के लिए qBittorrent के लिए बने खोज प्लगइन जोड़ें: हर एक किसी और का लिखा, एक साइट के लिए छोटा प्रोग्राम है। खोजते समय प्लगइन इसी डिवाइस पर चलता है। केवल वही जोड़ें जिन पर आपको भरोसा हो।",
  "Torrents": "टॉरेंट",
  "{} added. Torrents it finds now show when you search.": "{} जोड़ा गया। इसे मिलने वाले टॉरेंट अब खोज में दिखते हैं।",
- "{} seeders": "{} सीडर",
  "Read the full review": "पूरी समीक्षा पढ़ें",
  "Read the full review {}": "पूरी समीक्षा {} पढ़ें",
  "Address of qBittorrent's web interface": "qBittorrent के वेब इंटरफ़ेस का पता",
@@ -1577,7 +1551,6 @@
  "Given to others: {}": "दूसरों को दिया: {}",
  "Less than a minute left": "एक मिनट से कम बाकी",
  "People connected: {}": "जुड़े हुए लोग: {}",
- "{} leechers": "{} डाउनलोड कर रहे हैं",
  "Bilby will restart when what is being installed has finished.": "जो इंस्टॉल हो रहा है उसके पूरा होने पर Bilby फिर से शुरू होगा।",
  "Earlier logs": "पिछले लॉग",
  "Open the file with everything the updater said": "वह फ़ाइल खोलें जिसमें अपडेटर की पूरी बात है",
@@ -1708,7 +1681,6 @@
  "not sandboxed": "सैंडबॉक्स नहीं",
  "reviewed": "समीक्षित",
  "sandboxed": "सैंडबॉक्स में",
- " The first are what Bilby knows for this: {}.": " शुरू के ऐप वे हैं जिन्हें Bilby इस काम के लिए जानता है: {}।",
  "Nothing was found for “{}”. {} for “{}” instead.": "“{}” के लिए कुछ नहीं मिला। इसके बजाय “{2}” के लिए {1}।",
  "What Bilby has under {}: {}.": "Bilby में {} के अंतर्गत: {}।",
  "Browse by kind": "प्रकार के अनुसार देखें",
@@ -2025,5 +1997,62 @@
  "C library": "C लाइब्रेरी",
  "Interface": "इंटरफ़ेस",
  "of recent versions": "हाल के संस्करणों के",
- "Show it in your downloads folder; unpack and run it from there": "डाउनलोड फ़ोल्डर में दिखाएँ; वहीं से अनपैक करके चलाएँ"
+ "Show it in your downloads folder; unpack and run it from there": "डाउनलोड फ़ोल्डर में दिखाएँ; वहीं से अनपैक करके चलाएँ",
+ "The first are what Bilby knows for this: {}.": "शुरू के ऐप वे हैं जिन्हें Bilby इस काम के लिए जानता है: {}।",
+ "{n} day ago": [
+  "{n} दिन पहले",
+  "{n} दिन पहले"
+ ],
+ "{n} month ago": [
+  "{n} महीना पहले",
+  "{n} महीने पहले"
+ ],
+ "{n} year ago": [
+  "{n} साल पहले",
+  "{n} साल पहले"
+ ],
+ "{n} star": [
+  "{n} स्टार",
+  "{n} स्टार"
+ ],
+ "{n} install a month": [
+  "हर महीने {n} इंस्टॉल",
+  "हर महीने {n} इंस्टॉल"
+ ],
+ "{n} vote": [
+  "{n} वोट",
+  "{n} वोट"
+ ],
+ "{n} recommendation": [
+  "{n} सिफ़ारिश",
+  "{n} सिफ़ारिशें"
+ ],
+ "{n} seeder": [
+  "{n} सीडर",
+  "{n} सीडर"
+ ],
+ "{n} download": [
+  "{n} डाउनलोड",
+  "{n} डाउनलोड"
+ ],
+ "{n} leecher": [
+  "{n} डाउनलोड कर रहा है",
+  "{n} डाउनलोड कर रहे हैं"
+ ],
+ "{n} rating": [
+  "{n} रेटिंग",
+  "{n} रेटिंग"
+ ],
+ "{n} more matched but does not work on this device.": [
+  "{n} और मिला, पर वह इस डिवाइस पर नहीं चलता।",
+  "{n} और मिले, पर वे इस डिवाइस पर नहीं चलते।"
+ ],
+ "The list of updates was fetched {n} hour ago.": [
+  "अपडेट की सूची {n} घंटा पहले लाई गई थी।",
+  "अपडेट की सूची {n} घंटे पहले लाई गई थी।"
+ ],
+ "The list of updates was fetched {n} day ago, so there may be more.": [
+  "अपडेट की सूची {n} दिन पहले लाई गई थी, इसलिए और भी हो सकते हैं।",
+  "अपडेट की सूची {n} दिन पहले लाई गई थी, इसलिए और भी हो सकते हैं।"
+ ]
 }

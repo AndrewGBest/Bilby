@@ -19,12 +19,8 @@
  "\"{}\" is not an owner/repository name": "“{}”不是“所有者/仓库”名称",
  "(confirmed by {})": "（已由 {} 确认）",
  ", unofficial": "，非官方",
- "1 day ago": "1 天前",
- "1 month ago": "1 个月前",
- "1 rating": "1 个评分",
  "1 star": "1 颗星",
  "1 update available": "有 1 个可用更新",
- "1 year ago": "1 年前",
  "1 {} ago": "1 {}前",
  "32-bit program": "32 位程序",
  "A PIN is needed to install or remove apps on this device.": "在此设备上安装或移除应用需要 PIN。",
@@ -381,7 +377,6 @@
  "HBO and Warner Bros. films and series by subscription.": "订阅观看 HBO 和 Warner Bros. 的电影和剧集。",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "交给你的侧载应用（AltStore、SideStore 等）",
  "Handy tools": "实用工具",
- "Hardware": "硬件",
  "Headlines from many newspapers.": "多家报纸的头条。",
  "Hide other versions and files": "隐藏其他版本和文件",
  "Hide steps": "隐藏步骤",
@@ -497,7 +492,6 @@
  "Microsoft's extra tools for Windows.": "Microsoft 为 Windows 提供的额外工具。",
  "Microsoft's web browser.": "Microsoft 的网页浏览器。",
  "Microsoft's web search.": "Microsoft 的网页搜索。",
- "Model": "型号",
  "More choices": "更多选项",
  "Music": "音乐",
  "Music and audio from independent artists.": "独立音乐人的音乐和音频。",
@@ -919,8 +913,6 @@
  "The launcher was not in the file that was fetched.": "下载的文件中没有启动器。",
  "The list of Windows programs could not be read.": "无法读取 Windows 程序列表。",
  "The list of updates was fetched within the last hour.": "更新列表是在过去一小时内获取的。",
- "The list of updates was fetched {} days ago, so there may be more.": "更新列表是 {} 天前获取的，可能还有更多更新。",
- "The list of updates was fetched {} hours ago.": "更新列表是 {} 小时前获取的。",
  "The minimal, fast, customizable prompt for any shell.": "适用于任何 shell 的极简、快速、可定制的提示符。",
  "The name to show next to it": "显示在它旁边的名字",
  "The new Bilby is installed but could not be started: {}": "新版 Bilby 已安装，但无法启动：{}",
@@ -1138,7 +1130,6 @@
  "done": "完成",
  "download": "下载",
  "enter": "确定",
- "handled above": "handled above",
  "iOS app (.ipa)": "iOS 应用（.ipa）",
  "iOS cannot install this directly: it is handed to a sideloading tool": "iOS 无法直接安装：它会交给侧载工具",
  "in total": "累计",
@@ -1149,8 +1140,6 @@
  "macOS (Apple silicon)": "macOS（Apple 芯片）",
  "macOS updates itself. Software Update shows what is waiting.": "macOS 会自行更新。“软件更新”会显示待安装的内容。",
  "macOS {}": "macOS {}",
- "model name": "model name",
- "multiple installations": "multiple installations",
  "newest": "最新",
  "on {}": "在 {} 上",
  "out of 5": "满分 5 分",
@@ -1159,10 +1148,8 @@
  "portable archives": "便携压缩包",
  "refills now": "现在即可恢复",
  "search": "搜索",
- "shared libraries": "shared libraries",
  "shift": "shift",
  "space": "空格",
- "steamworks common": "steamworks common",
  "the App Store": "App Store",
  "the Microsoft Store": "Microsoft Store",
  "the description": "简介",
@@ -1206,7 +1193,6 @@
  "{} Unpacked, so it runs here without FUSE.": "{} 已解包，无需 FUSE 即可在此运行。",
  "{} and {} available": "{} 和 {} 可用",
  "{} answered with an error": "{} 返回了错误",
- "{} apps": "{} 个应用",
  "{} available": "{} 可用",
  "{} build": "{} 构建版",
  "{} could not be installed. The details show what the updater said.": "无法安装 {}。详情中有更新程序的输出。",
@@ -1217,9 +1203,7 @@
  "{} could not check for updates (it ended with code {}).": "{} 无法检查更新（退出代码为 {}）。",
  "{} could not do it: {}": "{} 无法完成：{}",
  "{} could not say what removing it would do": "{} 无法说明移除它会有什么影响",
- "{} days ago": "{} 天前",
  "{} download": "{} 下载",
- "{} downloads": "{} 次下载",
  "{} downloads it from your system's repositories and checks its signature": "{} 从系统仓库下载并校验签名",
  "{} for “{}”.": "“{1}”的{0}。",
  "{} free of {}": "可用 {0}，共 {1}",
@@ -1227,8 +1211,6 @@
  "{} games and tools": "{} 个游戏和工具",
  "{} has no {} called “{}”.": "{0} 中没有名为“{2}”的 {1}。",
  "{} hours ago": "{} 小时前",
- "{} in:name,description fork:false archived:false": "{} in:name,description fork:false archived:false",
- "{} installs a month": "每月安装 {} 次",
  "{} is among your apps. {}": "{} 已在你的应用中。{}",
  "{} is available": "{} 已推出",
  "{} is in this TV's app list. It opens in Longboard.": "{} 已在这台电视的应用列表中。它在 Longboard 中打开。",
@@ -1240,12 +1222,8 @@
  "{} is taking it from here. Come back when it has finished.": "{} 正在接手处理。完成后再回来。",
  "{} is xz-compressed, which is not supported yet": "{} 采用 xz 压缩，尚不支持",
  "{} minutes ago": "{} 分钟前",
- "{} months ago": "{} 个月前",
- "{} more matched but do not work on this device.": "另有 {} 个匹配，但无法在此设备上使用。",
  "{} no longer has a file for this device": "{} 已没有适用于此设备的文件",
  "{} players reported on it at ProtonDB.": "已有 {} 位玩家在 ProtonDB 上报告。",
- "{} ratings": "{} 个评分",
- "{} recommendations": "{} 次推荐",
  "{} removed from this TV's app list": "{} 已从这台电视的应用列表中移除",
  "{} removed from your library": "{} 已从你的应用库中移除",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{} 已从你的应用库中移除。无法启动 Flatpak 来卸载它。",
@@ -1255,12 +1233,9 @@
  "{} stopped with an error (code {}). The details show what it said.": "{} 因错误停止（代码 {}）。详情中有它的输出。",
  "{} uninstalled": "已卸载 {}",
  "{} updated to {}": "{} 已更新到 {}",
- "{} updates available": "有 {} 个可用更新",
- "{} votes": "{} 票",
  "{} waiting for you to finish: a password, an installer or a restart is needed.": "{}等待你完成：需要密码、安装程序或重启。",
  "{} was not uninstalled": "未卸载 {}",
  "{} will be gone after a restart": "重启后 {} 将被移除",
- "{} years ago": "{} 年前",
  "{}'s request limit for this device is used up for now. {}": "{} 对此设备的请求限额暂时用完了。{}",
  "{}-try{}": "{}-try{}",
  "{}. Everything shown works here.": "{}。显示的内容都能在这里使用。",
@@ -1519,7 +1494,6 @@
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "要搜索种子，请添加为 qBittorrent 制作的搜索插件：每个插件都是由他人编写、针对某个网站的小程序。搜索时插件会在此设备上运行。只添加你信任的插件。",
  "Torrents": "种子",
  "{} added. Torrents it finds now show when you search.": "已添加 {}。它找到的种子现在会出现在搜索中。",
- "{} seeders": "{} 个做种者",
  "Read the full review": "阅读完整评测",
  "Read the full review {}": "阅读完整评测 {}",
  "Address of qBittorrent's web interface": "qBittorrent 网页界面的地址",
@@ -1563,7 +1537,6 @@
  "Given to others: {}": "已分享给他人：{}",
  "Less than a minute left": "剩余不到一分钟",
  "People connected: {}": "已连接人数：{}",
- "{} leechers": "{} 人下载中",
  "Bilby will restart when what is being installed has finished.": "正在安装的内容完成后，Bilby 会重新启动。",
  "Earlier logs": "以前的日志",
  "Open the file with everything the updater said": "打开包含更新程序全部输出的文件",
@@ -1694,7 +1667,6 @@
  "not sandboxed": "未沙盒隔离",
  "reviewed": "经过审核",
  "sandboxed": "沙盒隔离",
- " The first are what Bilby knows for this: {}.": " 排在前面的是 Bilby 所知适合此用途的应用：{}。",
  "Nothing was found for “{}”. {} for “{}” instead.": "没有找到“{}”。改为显示“{2}”的结果：{1}。",
  "What Bilby has under {}: {}.": "Bilby 在“{}”下的内容：{}。",
  "Browse by kind": "按类别浏览",
@@ -2011,5 +1983,48 @@
  "C library": "C 库",
  "Interface": "界面",
  "of recent versions": "最近版本的",
- "Show it in your downloads folder; unpack and run it from there": "在下载文件夹中显示；在那里解压并运行"
+ "Show it in your downloads folder; unpack and run it from there": "在下载文件夹中显示；在那里解压并运行",
+ "The first are what Bilby knows for this: {}.": "排在前面的是 Bilby 所知适合此用途的应用：{}。",
+ "{n} day ago": [
+  "{n} 天前"
+ ],
+ "{n} month ago": [
+  "{n} 个月前"
+ ],
+ "{n} year ago": [
+  "{n} 年前"
+ ],
+ "{n} star": [
+  "{n} 颗星"
+ ],
+ "{n} install a month": [
+  "每月安装 {n} 次"
+ ],
+ "{n} vote": [
+  "{n} 票"
+ ],
+ "{n} recommendation": [
+  "{n} 次推荐"
+ ],
+ "{n} seeder": [
+  "{n} 个做种者"
+ ],
+ "{n} download": [
+  "{n} 次下载"
+ ],
+ "{n} leecher": [
+  "{n} 人下载中"
+ ],
+ "{n} rating": [
+  "{n} 个评分"
+ ],
+ "{n} more matched but does not work on this device.": [
+  "另有 {n} 个匹配，但无法在此设备上使用。"
+ ],
+ "The list of updates was fetched {n} hour ago.": [
+  "更新列表是 {n} 小时前获取的。"
+ ],
+ "The list of updates was fetched {n} day ago, so there may be more.": [
+  "更新列表是 {n} 天前获取的，可能还有更多更新。"
+ ]
 }

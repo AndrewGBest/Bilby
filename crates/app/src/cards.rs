@@ -1,11 +1,11 @@
 //! Tiles: one app as the lists on every page show it.
 
 use crate::pictures::{large_picture_for, own_icon, picture_for};
-use crate::text::{initials, l, ratings_text};
+use crate::text::{counted, initials, l, ratings_text};
 use crate::{i18n, App, AppCard, OptionRow, Store};
 use bilby_core::catalog::UpdateStatus;
 use bilby_core::install::{self, Action};
-use bilby_core::model::{human_count, human_size, AppId, AppSummary, InstallOption, SourceKind};
+use bilby_core::model::{human_size, AppId, AppSummary, InstallOption, SourceKind};
 use bilby_core::state::{Favourite, InstalledApp};
 use slint::{Model, ModelRc, SharedString, VecModel};
 
@@ -137,16 +137,18 @@ impl App {
             // an app nobody has got round to starring.
             (Some(0), _) | (None, _) => String::new(),
             (Some(n), SourceKind::GitHub | SourceKind::Codeberg | SourceKind::GitLab) => {
-                format!("{} stars", human_count(n))
+                counted(n, "{n} star", "{n} stars")
             }
-            (Some(n), SourceKind::Flathub | SourceKind::Homebrew) => format!("{} installs a month", human_count(n)),
-            (Some(n), SourceKind::Aur) => format!("{} votes", human_count(n)),
-            (Some(n), SourceKind::Steam) => format!("{} recommendations", human_count(n)),
-            (Some(n), SourceKind::Torrent) => format!("{} seeders", human_count(n)),
+            (Some(n), SourceKind::Flathub | SourceKind::Homebrew) => {
+                counted(n, "{n} install a month", "{n} installs a month")
+            }
+            (Some(n), SourceKind::Aur) => counted(n, "{n} vote", "{n} votes"),
+            (Some(n), SourceKind::Steam) => counted(n, "{n} recommendation", "{n} recommendations"),
+            (Some(n), SourceKind::Torrent) => counted(n, "{n} seeder", "{n} seeders"),
             _ => String::new(),
         };
         let downloads = match app.downloads {
-            Some(n) if n > 0 => format!("{} downloads", human_count(n)),
+            Some(n) if n > 0 => counted(n, "{n} download", "{n} downloads"),
             _ => String::new(),
         };
         let (mut popularity, downloads) = (i18n::tr(&popularity), i18n::tr(&downloads));
@@ -163,7 +165,7 @@ impl App {
             }
             let leech = known.and_then(|torrent| torrent.leech);
             if let Some(n) = leech.filter(|n| *n > 0) {
-                let fetching = i18n::tr(&format!("{} leechers", human_count(n)));
+                let fetching = i18n::tr(&counted(n, "{n} leecher", "{n} leechers"));
                 popularity = if popularity.is_empty() { fetching } else { format!("{popularity} · {fetching}") };
             }
         }

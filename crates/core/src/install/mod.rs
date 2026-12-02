@@ -495,7 +495,7 @@ fn execute_step(
             // alone (installing a Flatpak file for one person adds the second), and
             // Flatpak will not choose between them unasked. For this person, then:
             // that never needs a password.
-            Err(Error::Unsupported(why)) if why.contains("multiple installations") => install(&["--user"], progress)?,
+            Err(Error::Unsupported(why)) if why.contains("multiple installations") => install(&["--user"], progress)?, // (not shown)
             done => done?,
         }
         return Ok(Outcome {
@@ -672,7 +672,7 @@ fn execute_step(
         | Action::WebApp
         | Action::Flatpak
         | Action::Torrent
-        | Action::OpenStore => unreachable!("handled above"),
+        | Action::OpenStore => unreachable!("handled above"), // (not shown)
     }
 }
 

@@ -9,7 +9,9 @@
 //!
 //! Text is written once, in English, where it is used. A message with something
 //! filled in ("Plex is in your library") is recognised by its pattern
-//! ("{} is in your library"), so the code that makes messages does not change.
+//! ("{} is in your library"), so the code that makes messages does not change. A
+//! count ("3 days ago", "1 rating") is recognised the same way, by its number, and
+//! put in the form the language uses for that number.
 
 use std::collections::HashMap;
 use std::sync::{OnceLock, RwLock};
@@ -50,6 +52,9 @@ struct Catalog {
     code: &'static str,
     exact: HashMap<String, String>,
     plurals: HashMap<String, Vec<String>>,
+    /// Counted messages as patterns: the singular's parts, the plural's, and the
+    /// singular that finds the forms in `plurals`.
+    counted: Vec<(Vec<String>, Vec<String>, String)>,
     /// Patterns, longest fixed text first: the fixed parts around the gaps, and the
     /// translation the gaps go into.
     patterns: Vec<(Vec<String>, String)>,
@@ -76,7 +81,8 @@ fn parts(pattern: &str) -> Vec<String> {
 
 fn load(code: &str) -> Catalog {
     let (code, _, json) = LANGUAGES.iter().find(|(known, _, _)| *known == code).copied().unwrap_or(LANGUAGES[0]);
-    let mut catalog = Catalog { code, exact: HashMap::new(), plurals: HashMap::new(), patterns: Vec::new() };
+    let mut catalog =
+        Catalog { code, exact: HashMap::new(), plurals: HashMap::new(), counted: Vec::new(), patterns: Vec::new() };
     let Ok(serde_json::Value::Object(entries)) = serde_json::from_str(json) else { return catalog };
     for (english, translated) in entries {
         match translated {
@@ -93,13 +99,21 @@ fn load(code: &str) -> Catalog {
         }
     }
     // Only what the code fills in is matched by pattern, not the interface's text.
-    let messages: Vec<String> = serde_json::from_str::<serde_json::Value>(MESSAGES)
-        .ok()
-        .and_then(|all| all["messages"].as_array().cloned())
+    let english = serde_json::from_str::<serde_json::Value>(MESSAGES).unwrap_or_default();
+    let messages: Vec<String> = english["messages"]
+        .as_array()
+        .cloned()
         .unwrap_or_default()
         .iter()
         .filter_map(|m| m.as_str().map(str::to_string))
         .collect();
+    for pair in english["counted"].as_array().cloned().unwrap_or_default() {
+        if let (Some(one), Some(many)) = (pair[0].as_str(), pair[1].as_str()) {
+            if catalog.plurals.contains_key(one) {
+                catalog.counted.push((parts(one), parts(many), one.to_string()));
+            }
+        }
+    }
     for english in messages.iter().filter(|m| m.contains('{')) {
         let fixed: usize = parts(english).iter().map(|p| p.trim().chars().count()).sum();
         if let (true, Some(translated)) = (fixed >= 4, catalog.exact.get(english)) {
@@ -142,6 +156,18 @@ fn gaps<'a>(parts: &[String], text: &'a str) -> Option<Vec<&'a str>> {
     found.iter().all(|gap| !gap.is_empty()).then_some(found)
 }
 
+/// The number a count was written as: "12", "1.2k", "3.4M" (as `human_count` writes
+/// them). Not a number, nothing.
+fn number_in(shown: &str) -> Option<usize> {
+    let (digits, times) = match (shown.strip_suffix('k'), shown.strip_suffix('M')) {
+        (Some(digits), _) => (digits, 1_000.0),
+        (_, Some(digits)) => (digits, 1_000_000.0),
+        _ => (shown, 1.0),
+    };
+    let plain = !digits.is_empty() && digits.chars().all(|c| c.is_ascii_digit() || c == '.');
+    plain.then(|| digits.parse::<f64>().ok()).flatten().map(|n| (n * times).round() as usize)
+}
+
 /// Put `args` into a translation's gaps: `{}` takes the next one, `{1}` the second.
 fn fill(translated: &str, args: &[String]) -> String {
     let mut out = String::new();
@@ -171,6 +197,16 @@ fn translate(catalog: &Catalog, text: &str, depth: u8) -> Option<String> {
     let trimmed = text.trim();
     if trimmed != text {
         return translate(catalog, trimmed, depth).map(|t| text.replacen(trimmed, &t, 1));
+    }
+    // A count: in the form the language uses for that number.
+    for (one, many, singular) in &catalog.counted {
+        if let Some([shown]) = gaps(one, text).or_else(|| gaps(many, text)).as_deref() {
+            if let Some(n) = number_in(shown) {
+                let forms = &catalog.plurals[singular];
+                let chosen = forms.get(form(catalog.code, n)).or(forms.last())?;
+                return Some(chosen.replace("{n}", shown));
+            }
+        }
     }
     for (parts, translated) in &catalog.patterns {
         if let Some(found) = gaps(parts, text) {
@@ -247,13 +283,18 @@ fn form(code: &str, n: usize) -> usize {
 /// "1 update" or "3 updates", in the language in use. `singular` and `plural` hold
 /// `{n}` where the number goes.
 pub fn trn(singular: &str, plural: &str, n: usize) -> String {
+    trn_shown(singular, plural, n, &n.to_string())
+}
+
+/// The same, with the number written as `shown` ("12k"): the form still follows `n`.
+pub fn trn_shown(singular: &str, plural: &str, n: usize, shown: &str) -> String {
     let catalog = current().read().unwrap();
     let english = if n == 1 { singular } else { plural };
     let text = match catalog.plurals.get(singular) {
         Some(forms) if catalog.code != "en" => forms.get(form(catalog.code, n)).or(forms.last()).map(String::as_str),
         _ => None,
     };
-    text.unwrap_or(english).replace("{n}", &n.to_string())
+    text.unwrap_or(english).replace("{n}", shown)
 }
 
 #[cfg(test)]
@@ -277,6 +318,32 @@ mod tests {
         assert_eq!(for_locale("fr"), "fr");
         assert_eq!(for_locale("nl_NL"), "en");
         assert_eq!(for_locale(""), "en");
+    }
+
+    #[test]
+    fn a_count_takes_the_form_its_number_needs() {
+        let ru = load("ru");
+        assert_eq!(translate(&ru, "21 days ago", 3).as_deref(), Some("21 день назад"));
+        assert_eq!(translate(&ru, "3 days ago", 3).as_deref(), Some("3 дня назад"));
+        assert_eq!(translate(&ru, "12 days ago", 3).as_deref(), Some("12 дней назад"));
+        // Written short, counted by the number it stands for.
+        assert_eq!(translate(&ru, "1.2k stars", 3).as_deref(), Some("1.2k звёзд"));
+        let ar = load("ar");
+        assert_eq!(translate(&ar, "34 days ago", 3).as_deref(), Some("قبل 34 يومًا"));
+        assert_eq!(translate(&ar, "2 days ago", 3).as_deref(), Some("قبل 2 يومين"));
+        // Inside a sentence the core made.
+        let de = load("de");
+        let said = translate(&de, "Actively maintained: new version 1 day ago.", 3).unwrap();
+        assert!(said.contains("vor 1 Tag") && !said.contains("Tagen"), "{said}");
+    }
+
+    #[test]
+    fn a_count_is_read_as_human_count_writes_it() {
+        assert_eq!(number_in("12"), Some(12));
+        assert_eq!(number_in("1.2k"), Some(1200));
+        assert_eq!(number_in("31k"), Some(31_000));
+        assert_eq!(number_in("1.7M"), Some(1_700_000));
+        assert_eq!([number_in("k"), number_in("Plex"), number_in("")], [None, None, None]);
     }
 
     #[test]

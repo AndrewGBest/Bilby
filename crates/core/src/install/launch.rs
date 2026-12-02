@@ -434,7 +434,7 @@ pub fn why_it_closed(said: &str) -> String {
     if lower.contains("error while loading shared libraries") {
         let library = said
             .lines()
-            .find(|l| l.contains("shared libraries"))
+            .find(|l| l.contains("shared libraries")) // (not shown)
             .and_then(|l| l.split(": ").nth(2))
             .unwrap_or("a library");
         return format!("It closed straight away: this system is missing something it needs ({library}).");

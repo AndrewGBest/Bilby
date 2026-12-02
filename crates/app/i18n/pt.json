@@ -19,12 +19,8 @@
  "\"{}\" is not an owner/repository name": "\"{}\" não é um nome no formato dono/repositório",
  "(confirmed by {})": "(confirmado por {})",
  ", unofficial": ", não oficial",
- "1 day ago": "há 1 dia",
- "1 month ago": "há 1 mês",
- "1 rating": "1 nota",
  "1 star": "1 estrela",
  "1 update available": "1 atualização disponível",
- "1 year ago": "há 1 ano",
  "1 {} ago": "há 1 {}",
  "32-bit program": "Programa de 32 bits",
  "A PIN is needed to install or remove apps on this device.": "É preciso um PIN para instalar ou remover apps neste dispositivo.",
@@ -381,7 +377,6 @@
  "HBO and Warner Bros. films and series by subscription.": "Filmes e séries da HBO e da Warner Bros. por assinatura.",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "Entregar ao seu app de sideload (AltStore, SideStore, ...)",
  "Handy tools": "Ferramentas úteis",
- "Hardware": "Hardware",
  "Headlines from many newspapers.": "Manchetes de vários jornais.",
  "Hide other versions and files": "Ocultar outras versões e arquivos",
  "Hide steps": "Ocultar etapas",
@@ -499,7 +494,6 @@
  "Microsoft's extra tools for Windows.": "As ferramentas extras da Microsoft para Windows.",
  "Microsoft's web browser.": "O navegador da Microsoft.",
  "Microsoft's web search.": "A busca na web da Microsoft.",
- "Model": "Modelo",
  "More choices": "Mais opções",
  "Music": "Música",
  "Music and audio from independent artists.": "Música e áudio de artistas independentes.",
@@ -922,8 +916,6 @@
  "The launcher was not in the file that was fetched.": "O iniciador não estava no arquivo baixado.",
  "The list of Windows programs could not be read.": "Não foi possível ler a lista de programas do Windows.",
  "The list of updates was fetched within the last hour.": "A lista de atualizações foi obtida na última hora.",
- "The list of updates was fetched {} days ago, so there may be more.": "A lista de atualizações foi obtida há {} dias, então pode haver mais.",
- "The list of updates was fetched {} hours ago.": "A lista de atualizações foi obtida há {} horas.",
  "The minimal, fast, customizable prompt for any shell.": "O prompt mínimo, rápido e personalizável para qualquer shell.",
  "The name to show next to it": "O nome para mostrar ao lado dela",
  "The new Bilby is installed but could not be started: {}": "O novo Bilby está instalado, mas não pôde ser iniciado: {}",
@@ -1141,7 +1133,6 @@
  "done": "concluído",
  "download": "download",
  "enter": "enter",
- "handled above": "handled above",
  "iOS app (.ipa)": "App para iOS (.ipa)",
  "iOS cannot install this directly: it is handed to a sideloading tool": "O iOS não consegue instalar isto diretamente: o arquivo é entregue a uma ferramenta de sideload",
  "in total": "no total",
@@ -1152,8 +1143,6 @@
  "macOS (Apple silicon)": "macOS (Apple silicon)",
  "macOS updates itself. Software Update shows what is waiting.": "O macOS se atualiza sozinho. A Atualização de Software mostra o que está pendente.",
  "macOS {}": "macOS {}",
- "model name": "model name",
- "multiple installations": "multiple installations",
  "newest": "mais recente",
  "on {}": "em {}",
  "out of 5": "de 5",
@@ -1162,10 +1151,8 @@
  "portable archives": "arquivos portáteis",
  "refills now": "renova agora",
  "search": "buscar",
- "shared libraries": "shared libraries",
  "shift": "shift",
  "space": "espaço",
- "steamworks common": "steamworks common",
  "the App Store": "a App Store",
  "the Microsoft Store": "a Microsoft Store",
  "the description": "a descrição",
@@ -1216,7 +1203,6 @@
  "{} Unpacked, so it runs here without FUSE.": "{} Descompactado, então roda aqui sem o FUSE.",
  "{} and {} available": "{} e {} disponíveis",
  "{} answered with an error": "{} respondeu com um erro",
- "{} apps": "{} apps",
  "{} available": "{} disponível",
  "{} build": "compilação {}",
  "{} could not be installed. The details show what the updater said.": "Não foi possível instalar {}. Os detalhes mostram o que o atualizador disse.",
@@ -1227,9 +1213,7 @@
  "{} could not check for updates (it ended with code {}).": "{} não conseguiu buscar atualizações (terminou com o código {}).",
  "{} could not do it: {}": "{} não conseguiu: {}",
  "{} could not say what removing it would do": "{} não soube dizer o que a remoção causaria",
- "{} days ago": "há {} dias",
  "{} download": "Download de {}",
- "{} downloads": "{} downloads",
  "{} downloads it from your system's repositories and checks its signature": "{} baixa dos repositórios do sistema e verifica a assinatura",
  "{} for “{}”.": "{} para “{}”.",
  "{} free of {}": "{} livres de {}",
@@ -1237,8 +1221,6 @@
  "{} games and tools": "{} jogos e ferramentas",
  "{} has no {} called “{}”.": "{} não tem nenhum {} chamado “{}”.",
  "{} hours ago": "há {} horas",
- "{} in:name,description fork:false archived:false": "{} in:name,description fork:false archived:false",
- "{} installs a month": "{} instalações por mês",
  "{} is among your apps. {}": "{} está entre os seus apps. {}",
  "{} is available": "{} está disponível",
  "{} is in this TV's app list. It opens in Longboard.": "{} está na lista de apps desta TV. Abre no Longboard.",
@@ -1250,12 +1232,8 @@
  "{} is taking it from here. Come back when it has finished.": "{} assume a partir daqui. Volte quando terminar.",
  "{} is xz-compressed, which is not supported yet": "{} é compactado com xz, o que ainda não é compatível",
  "{} minutes ago": "há {} minutos",
- "{} months ago": "há {} meses",
- "{} more matched but do not work on this device.": "Mais {} corresponderam, mas não funcionam neste dispositivo.",
  "{} no longer has a file for this device": "{} não tem mais um arquivo para este dispositivo",
  "{} players reported on it at ProtonDB.": "{} jogadores relataram sobre ele no ProtonDB.",
- "{} ratings": "{} notas",
- "{} recommendations": "{} recomendações",
  "{} removed from this TV's app list": "{} removido da lista de apps desta TV",
  "{} removed from your library": "{} removido da sua biblioteca",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{} removido da sua biblioteca. Não foi possível iniciar o Flatpak para desinstalá-lo.",
@@ -1265,12 +1243,9 @@
  "{} stopped with an error (code {}). The details show what it said.": "{} parou com um erro (código {}). Os detalhes mostram o que ele disse.",
  "{} uninstalled": "{} foi desinstalado",
  "{} updated to {}": "{} atualizado para {}",
- "{} updates available": "{} atualizações disponíveis",
- "{} votes": "{} votos",
  "{} waiting for you to finish: a password, an installer or a restart is needed.": "{} para concluir: é preciso uma senha, um instalador ou reiniciar.",
  "{} was not uninstalled": "{} não foi desinstalado",
  "{} will be gone after a restart": "{} terá sumido depois de reiniciar",
- "{} years ago": "há {} anos",
  "{}'s request limit for this device is used up for now. {}": "O limite de solicitações do {} para este dispositivo se esgotou por enquanto. {}",
  "{}-try{}": "{}-try{}",
  "{}. Everything shown works here.": "{}. Tudo o que aparece funciona aqui.",
@@ -1533,7 +1508,6 @@
  "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.": "Para buscar torrents, adicione plugins de busca feitos para o qBittorrent: cada um é um pequeno programa para um site, escrito por outra pessoa. Um plugin roda neste dispositivo quando você busca. Adicione só aqueles em que você confia.",
  "Torrents": "Torrents",
  "{} added. Torrents it finds now show when you search.": "{} adicionado. Os torrents que ele encontrar agora aparecem nas buscas.",
- "{} seeders": "{} semeadores",
  "Read the full review": "Ler a avaliação completa",
  "Read the full review {}": "Ler a avaliação completa {}",
  "Address of qBittorrent's web interface": "Endereço da interface web do qBittorrent",
@@ -1577,7 +1551,6 @@
  "Given to others: {}": "Enviado a outros: {}",
  "Less than a minute left": "Menos de um minuto restante",
  "People connected: {}": "Pessoas conectadas: {}",
- "{} leechers": "{} baixando",
  "Bilby will restart when what is being installed has finished.": "O Bilby vai reiniciar quando o que está sendo instalado terminar.",
  "Earlier logs": "Registros anteriores",
  "Open the file with everything the updater said": "Abrir o arquivo com tudo o que o atualizador disse",
@@ -1708,7 +1681,6 @@
  "not sandboxed": "sem sandbox",
  "reviewed": "revisado",
  "sandboxed": "em sandbox",
- " The first are what Bilby knows for this: {}.": " Os primeiros são os que o Bilby conhece para isso: {}.",
  "Nothing was found for “{}”. {} for “{}” instead.": "Nada foi encontrado para “{}”. {} para “{}” no lugar.",
  "What Bilby has under {}: {}.": "O que o Bilby tem em {}: {}.",
  "Browse by kind": "Explorar por tipo",
@@ -2025,5 +1997,62 @@
  "C library": "Biblioteca C",
  "Interface": "Interface",
  "of recent versions": "das versões recentes",
- "Show it in your downloads folder; unpack and run it from there": "Mostrar na sua pasta de downloads; descompactar e executar de lá"
+ "Show it in your downloads folder; unpack and run it from there": "Mostrar na sua pasta de downloads; descompactar e executar de lá",
+ "The first are what Bilby knows for this: {}.": "Os primeiros são os que o Bilby conhece para isso: {}.",
+ "{n} day ago": [
+  "há {n} dia",
+  "há {n} dias"
+ ],
+ "{n} month ago": [
+  "há {n} mês",
+  "há {n} meses"
+ ],
+ "{n} year ago": [
+  "há {n} ano",
+  "há {n} anos"
+ ],
+ "{n} star": [
+  "{n} estrela",
+  "{n} estrelas"
+ ],
+ "{n} install a month": [
+  "{n} instalação por mês",
+  "{n} instalações por mês"
+ ],
+ "{n} vote": [
+  "{n} voto",
+  "{n} votos"
+ ],
+ "{n} recommendation": [
+  "{n} recomendação",
+  "{n} recomendações"
+ ],
+ "{n} seeder": [
+  "{n} semeador",
+  "{n} semeadores"
+ ],
+ "{n} download": [
+  "{n} download",
+  "{n} downloads"
+ ],
+ "{n} leecher": [
+  "{n} baixando",
+  "{n} baixando"
+ ],
+ "{n} rating": [
+  "{n} nota",
+  "{n} notas"
+ ],
+ "{n} more matched but does not work on this device.": [
+  "Mais {n} resultado correspondeu, mas não funciona neste dispositivo.",
+  "Mais {n} resultados corresponderam, mas não funcionam neste dispositivo."
+ ],
+ "The list of updates was fetched {n} hour ago.": [
+  "A lista de atualizações foi obtida há {n} hora.",
+  "A lista de atualizações foi obtida há {n} horas."
+ ],
+ "The list of updates was fetched {n} day ago, so there may be more.": [
+  "A lista de atualizações foi obtida há {n} dia, então pode haver mais.",
+  "A lista de atualizações foi obtida há {n} dias, então pode haver mais."
+ ]
 }

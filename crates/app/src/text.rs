@@ -27,11 +27,13 @@ pub(crate) fn initials(name: &str) -> String {
 
 /// "821 ratings", "12k ratings": how many people rated an app.
 pub(crate) fn ratings_text(count: u32) -> String {
-    if count == 1 {
-        "1 rating".to_string()
-    } else {
-        format!("{} ratings", human_count(count as u64))
-    }
+    counted(count as u64, "{n} rating", "{n} ratings")
+}
+
+/// "1 star", "12k stars": a count in English, `{n}` written short. On its way to the
+/// screen, `l` puts it in the form the language uses for that number (see `i18n`).
+pub(crate) fn counted(n: u64, one: &str, many: &str) -> String {
+    (if n == 1 { one } else { many }).replace("{n}", &human_count(n))
 }
 
 /// The opening of a README as plain text: what the project says it is, without the

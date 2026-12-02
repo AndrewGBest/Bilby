@@ -37,6 +37,33 @@ fn forms(code: &str) -> usize {
     }
 }
 
+/// German speaks to the person one way throughout, as "du": "Sie" in one sentence and
+/// "du" in the next reads as two apps stitched together. A capital "Sie" or "Ihr"
+/// after the start of a sentence can only be the formal "you" ("they" and "its" are
+/// written small there).
+#[test]
+fn german_says_du_throughout() {
+    let formal = ["Sie", "Ihr", "Ihre", "Ihren", "Ihrem", "Ihrer", "Ihres", "Ihnen"];
+    let mut found = Vec::new();
+    let german = read("de");
+    for (english, said) in german.as_object().unwrap() {
+        let forms: Vec<&str> = match said {
+            serde_json::Value::Array(forms) => forms.iter().filter_map(|f| f.as_str()).collect(),
+            other => other.as_str().into_iter().collect(),
+        };
+        for text in forms {
+            for sentence in text.split(['.', '!', '?', ':', '–']) {
+                let words = sentence.split_whitespace().map(|w| w.trim_matches(|c: char| !c.is_alphabetic()));
+                if words.skip(1).any(|word| formal.contains(&word)) || sentence.contains("Ihnen") {
+                    found.push(format!("{english:?} => {text:?}"));
+                    break;
+                }
+            }
+        }
+    }
+    assert!(found.is_empty(), "German says Sie here:\n{}", found.join("\n"));
+}
+
 #[test]
 fn every_language_says_everything_and_the_interface_follows_the_one_chosen() {
     // ---- the translations themselves ----
@@ -62,7 +89,7 @@ fn every_language_says_everything_and_the_interface_follows_the_one_chosen() {
             same += usize::from(said == text);
         }
         // Names of things stay as they are; sentences do not.
-        assert!(same * 3 < plain.len(), "{code}: {same} of {} are still in English", plain.len());
+        assert!(same * 10 < plain.len(), "{code}: {same} of {} are still in English", plain.len());
         for text in &counted {
             let said = translated[text].as_array().unwrap_or_else(|| panic!("{code}: no forms of {text:?}"));
             assert_eq!(said.len(), forms(code), "{code}: {text:?}");

@@ -1,8 +1,8 @@
 //! The page about this device, and the operating system's own updates.
 
 use crate::gate::Guarded;
-use crate::text::{l, plural};
-use crate::{App, AppWindow, Fact, Store, SystemUpdate};
+use crate::text::{counted, l, plural};
+use crate::{i18n, App, AppWindow, Fact, Store, SystemUpdate};
 use bilby_core::state::now_unix;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::sync::Arc;
@@ -82,15 +82,30 @@ impl App {
         let age =
             check.as_ref().and_then(|c| c.lists_fetched).map(|then| match now_unix().saturating_sub(then) / 3600 {
                 0 => "The list of updates was fetched within the last hour.".to_string(),
-                hours if hours < 48 => format!("The list of updates was fetched {hours} hours ago."),
-                hours => format!("The list of updates was fetched {} days ago, so there may be more.", hours / 24),
+                hours if hours < 48 => counted(
+                    hours,
+                    "The list of updates was fetched {n} hour ago.",
+                    "The list of updates was fetched {n} hours ago.",
+                ),
+                hours => counted(
+                    hours / 24,
+                    "The list of updates was fetched {n} day ago, so there may be more.",
+                    "The list of updates was fetched {n} days ago, so there may be more.",
+                ),
             });
-        let detail =
-            [problems, age.unwrap_or_default()].into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join(" ");
+        // Each sentence in the language in use by itself, then together.
+        let detail = check
+            .iter()
+            .flat_map(|c| c.problems.iter())
+            .chain(age.iter())
+            .filter(|t| !t.is_empty())
+            .map(|t| i18n::tr(t))
+            .collect::<Vec<_>>()
+            .join(" ");
         store.set_system_state(state);
         self.show_activity(ui);
         store.set_system_headline(l(headline));
-        store.set_system_detail(l(detail));
+        store.set_system_detail(detail.into());
     }
 
     /// Look for system updates. A quiet check (`asked` false) never asks for a

@@ -1598,11 +1598,11 @@ msgstr "Name für die Anmeldung bei qBittorrent"
 
 msgctxt "SettingsBody"
 msgid "Needs GameMode, which is not on this device. Install it and this starts working."
-msgstr "Benötigt GameMode, das nicht auf diesem Gerät ist. Installieren Sie es, dann funktioniert dies."
+msgstr "Benötigt GameMode, das nicht auf diesem Gerät ist. Installiere es, dann funktioniert dies."
 
 msgctxt "SettingsBody"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
-msgstr "Benötigt MangoHud, das nicht auf diesem Gerät ist. Installieren Sie es, dann funktioniert dies."
+msgstr "Benötigt MangoHud, das nicht auf diesem Gerät ist. Installiere es, dann funktioniert dies."
 
 msgctxt "PictureOverlay"
 msgid "Next picture"
@@ -2984,7 +2984,7 @@ msgstr "TV"
 
 msgctxt "SettingsBody"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
-msgstr "Nehmen Sie Ihre Apps und Favoriten auf ein anderes Gerät mit, egal mit welchem System. Die Liste wird als bilby-apps.json im Download-Ordner gespeichert. Legen Sie die Datei auf dem anderen Gerät in dessen Download-Ordner und übernehmen Sie sie: Die Apps, die es für dieses Gerät gibt, werden dort zu Favoriten, jeweils einen Klick von der Installation entfernt. Ihre Einstellungen und Konten stehen nicht in der Datei."
+msgstr "Nimm deine Apps und Favoriten auf ein anderes Gerät mit, egal mit welchem System. Die Liste wird als bilby-apps.json im Download-Ordner gespeichert. Leg die Datei auf dem anderen Gerät in dessen Download-Ordner und übernimm sie: Die Apps, die es für dieses Gerät gibt, werden dort zu Favoriten, jeweils einen Klick von der Installation entfernt. Deine Einstellungen und Konten stehen nicht in der Datei."
 
 msgctxt "ActivityBox"
 msgid "Take {} off the list"
@@ -3420,7 +3420,7 @@ msgstr "Willkommen bei Bilby"
 
 msgctxt "SettingsBody"
 msgid "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
-msgstr "Was Bilby selbst auf diesem Gerät abgelegt hat. Apps, die Ihr System oder Flatpak installiert hat, zählen diese selbst; die Seite jeder solchen App nennt ihre Größe, wenn ihre Quelle sie angibt."
+msgstr "Was Bilby selbst auf diesem Gerät abgelegt hat. Apps, die dein System oder Flatpak installiert hat, zählen diese selbst; die Seite jeder solchen App nennt ihre Größe, wenn ihre Quelle sie angibt."
 
 msgctxt "ReviewForm"
 msgid "What do you think of it?"
@@ -3496,11 +3496,11 @@ msgstr "Windows-Apps"
 
 msgctxt "SettingsBody"
 msgid "Windows apps you install show up here, each with its own choices."
-msgstr "Windows-Apps, die Sie installieren, erscheinen hier, jede mit eigenen Einstellungen."
+msgstr "Windows-Apps, die du installierst, erscheinen hier, jede mit eigenen Einstellungen."
 
 msgctxt "TvShell"
 msgid "Windows apps you install show up here, each with its own choices."
-msgstr "Windows-Apps, die Sie installieren, erscheinen hier, jede mit eigenen Einstellungen."
+msgstr "Windows-Apps, die du installierst, erscheinen hier, jede mit eigenen Einstellungen."
 
 msgctxt "SettingsBody"
 msgid "Windows settings"
@@ -3552,7 +3552,7 @@ msgstr "Du wirst eventuell nach deinem Passwort gefragt. Lass das Gerät an, bis
 
 msgctxt "SettingsBody"
 msgid "Your Windows apps"
-msgstr "Ihre Windows-Apps"
+msgstr "Deine Windows-Apps"
 
 msgctxt "VotePanel"
 msgid "Your answer helps the next person choose. Bilby posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it."
@@ -3564,7 +3564,7 @@ msgstr "Deine Bibliothek ist leer"
 
 msgctxt "SettingsBody"
 msgid "Your list of apps"
-msgstr "Ihre App-Liste"
+msgstr "Deine App-Liste"
 
 msgctxt "SettingsBody"
 msgid "Your own sources"

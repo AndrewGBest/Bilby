@@ -10,7 +10,7 @@ fn search_lists_only_installable_apps_and_says_what_it_left_out() {
     assert!(mac.store().get_searched() && !mac.store().get_searching());
     let names: Vec<String> = mac.store().get_results().iter().map(|a| a.id.to_string()).collect();
     assert_eq!(names, ["github:barley/barley"]);
-    assert!(mac.store().get_search_note().contains("1 more matched but do not work on this device"));
+    assert!(mac.store().get_search_note().contains("1 more matched but does not work on this device"));
     assert_eq!(mac.store().get_results().row_data(0).unwrap().badge, "Disk image (.dmg)");
 
     let phone = start("android-arm64", Shell::Mobile);

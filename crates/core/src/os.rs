@@ -273,7 +273,7 @@ fn processor(cpuinfo: &str) -> Option<String> {
     let threads = cpuinfo.lines().filter(|l| l.starts_with("processor")).count();
     let model = cpuinfo
         .lines()
-        .find(|l| l.starts_with("model name") || l.starts_with("Model") || l.starts_with("Hardware"))
+        .find(|l| l.starts_with("model name") || l.starts_with("Model") || l.starts_with("Hardware")) // (not shown)
         .and_then(value)?;
     Some(if threads > 1 { format!("{threads} × {model}") } else { model })
 }

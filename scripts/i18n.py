@@ -2,7 +2,8 @@
 """Bilby's translations: gather the English, write what Slint reads.
 
     python3 scripts/i18n.py          gather, then write the .po files
-    python3 scripts/i18n.py --check  the same, but fail if anything would change
+    python3 scripts/i18n.py --check  the same, but fail if anything would change or
+                                     any translation is missing, left over or broken
 
 The English text is written once, where it is used:
   * `@tr("...")` in crates/app/ui/*.slint (the interface);
@@ -52,14 +53,21 @@ PUT_TOGETHER = [
     "Installed",
     # A word on a tile for an app its source calls deprecated.
     "Deprecated",
-    "today", "yesterday", "1 day ago", "{} days ago", "1 month ago", "{} months ago", "1 year ago", "{} years ago",
-    "1 rating",
+    "today", "yesterday",
     # Texts the gathering below passes over: a one-letter word, a semicolon, a line
     # that starts like a command, one word in the core.
     "C library", "Interface", "of recent versions", "Show it in your downloads folder; unpack and run it from there",
     # The on-screen keyboard's wide keys.
     "space", "delete", "search", "shift", "enter", "done",
 ]
+# Counts the code makes without naming both forms where it does (`plural(n, "app")`,
+# and how long ago a date was, in the core). The rest are found by `counted(` and
+# `trn(` in the Rust code.
+COUNTED = [
+    ("{n} app", "{n} apps"), ("{n} update", "{n} updates"),
+    ("{n} day ago", "{n} days ago"), ("{n} month ago", "{n} months ago"), ("{n} year ago", "{n} years ago"),
+]
+COUNTED_CALL = re.compile(r'\b(?:counted|trn|trn_shown)\(\s*(?:[^"()]*?,\s*)?"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"', re.S)
 # Parts of the app whose text nobody is shown: they talk to the system, not the person.
 NOT_SHOWN = {"main.rs", "android.rs", "askpass.rs", "instance.rs", "osk.rs", "sound.rs", "i18n.rs"}
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
@@ -139,6 +147,20 @@ def rust_strings():
     return found
 
 
+def rust_counted():
+    """(singular, plural) for every count the Rust code names both forms of."""
+    found = []
+    paths = glob.glob(os.path.join(ROOT, "crates/*/src/**/*.rs"), recursive=True)
+    for path in sorted(paths):
+        if path.endswith(("demo.rs", "i18n.rs", "tests.rs")):
+            continue
+        source = open(path, encoding="utf-8").read()
+        tests = source.find("#[cfg(test)]")
+        source = source[:tests] if tests > 0 else source
+        found += [(unescape(one), unescape(many)) for one, many in COUNTED_CALL.findall(source)]
+    return found
+
+
 def data_strings():
     """The summaries and labels in the lists the store carries."""
     found = []
@@ -195,26 +217,29 @@ def po_for(code, translations, interface):
 def main():
     check = "--check" in sys.argv
     interface = sorted(set(slint_strings()), key=lambda entry: (entry[1], entry[0]))
-    plurals = sorted({(text, plural) for _, text, plural in interface if plural} | {("{n} app", "{n} apps"), ("{n} update", "{n} updates")})
+    plurals = sorted({(text, plural) for _, text, plural in interface if plural} | set(COUNTED) | set(rust_counted()))
     counted = {text for text, _ in plurals}
     ui = sorted({text for _, text, plural in interface if not plural})
-    messages = sorted(set(rust_strings()) | set(data_strings()) | set(PUT_TOGETHER))
+    # A count is translated as one, in each form, not as a message as well.
+    forms = {gap(form) for pair in plurals for form in pair}
+    messages = sorted(m for m in set(rust_strings()) | set(data_strings()) | set(PUT_TOGETHER) if m not in forms)
     english = {"interface": ui, "counted": [list(pair) for pair in plurals], "messages": [m for m in messages if m not in counted]}
     wanted = {os.path.join(I18N, "en.json"): json.dumps(english, ensure_ascii=False, indent=1) + "\n"}
     every = set(ui) | set(english["messages"]) | counted
+    problems = []
     for code in LANGUAGES:
         path = os.path.join(I18N, code + ".json")
         translations = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
         for text, translated in sorted(translations.items()):
             for form in translated if isinstance(translated, list) else [translated]:
                 if gaps_of(text) != gaps_of(form):
-                    print(f"{code}: the gaps differ: {text!r} -> {form!r}")
+                    problems.append(f"{code}: the gaps differ: {text!r} -> {form!r}")
             if isinstance(translated, list) != (text in counted) or (text in counted and len(translated) != LANGUAGES[code][2]):
-                print(f"{code}: {text!r} needs {LANGUAGES[code][2] if text in counted else 'one'} form(s)")
+                problems.append(f"{code}: {text!r} needs {LANGUAGES[code][2] if text in counted else 'one'} form(s)")
         missing = sorted(every - set(translations))
         stale = sorted(set(translations) - every)
         if missing or stale:
-            print(f"{code}: {len(missing)} not translated, {len(stale)} no longer used")
+            problems.append(f"{code}: {len(missing)} not translated, {len(stale)} no longer used")
         if not os.path.exists(path):
             wanted[path] = "{}\n"
         wanted[os.path.join(I18N, "po", code, "LC_MESSAGES", "bilby.po")] = po_for(code, translations, interface)
@@ -226,8 +251,14 @@ def main():
                 os.makedirs(os.path.dirname(path), exist_ok=True)
                 open(path, "w", encoding="utf-8").write(text)
     print(f"{len(ui)} interface texts, {len(plurals)} counted, {len(english['messages'])} messages")
+    for problem in problems:
+        print(problem)
     if check and changed:
-        raise SystemExit("out of date, run scripts/i18n.py: " + ", ".join(changed))
+        problems.append("out of date, run scripts/i18n.py: " + ", ".join(changed))
+    # Every problem fails the check, not only files out of date: a translation with
+    # a gap missing shows the person a broken sentence.
+    if check and problems:
+        raise SystemExit(problems[-1] if len(problems) == 1 else f"{len(problems)} problems, listed above")
 
 
 if __name__ == "__main__":

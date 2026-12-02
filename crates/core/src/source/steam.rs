@@ -107,10 +107,9 @@ pub fn installed_games(libraries: &[PathBuf]) -> Vec<(String, String)> {
             let Ok(text) = std::fs::read_to_string(entry.path()) else { continue };
             let Some(name) = quoted(&text, "name").filter(|n| !n.is_empty()) else { continue };
             let lower = name.to_lowercase();
-            if lower.starts_with("steam linux runtime")
-                || lower.starts_with("proton ")
-                || lower.starts_with("steamworks common")
-            {
+            // Names of Steam's own tools, not of games.
+            let tools = ["steam linux runtime", "proton ", "steamworks common"]; // (not shown)
+            if tools.iter().any(|tool| lower.starts_with(tool)) {
                 continue;
             }
             games.push((id.to_string(), name));

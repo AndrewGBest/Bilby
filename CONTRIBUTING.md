@@ -129,10 +129,17 @@ them.
 - Use the words people already use: "Install", "Library", "Update". Say what a thing
   does, not how it works.
 - In `.slint` files wrap text in `@tr("...")`. In Rust, pass it through `l(...)`.
+- A count names both forms: `@tr("{n} file" | "{n} files" % n)` in Slint,
+  `counted(n, "{n} star", "{n} stars")` in Rust. Each language then says it in the
+  form its grammar needs for that number (Russian has three, Arabic six).
+- Translate sentences one at a time and join them afterwards: a translation is
+  found by the whole of the text it was asked for.
+- German speaks to the person as "du", French as "vous".
 - Then run `python3 scripts/i18n.py`. It gathers every text, lists the ones that have
   no translation yet, and rewrites the files in `crates/app/i18n/`. Add the missing
   translations to each `<language>.json` and run it again until
-  `python3 scripts/i18n.py --check` passes.
+  `python3 scripts/i18n.py --check` passes. It fails on anything missing, left
+  over, or with a gap or a plural form missing.
 - If you cannot translate into a language, use your best attempt and say so in the
   pull request. A reviewer or a native speaker can correct it.
 

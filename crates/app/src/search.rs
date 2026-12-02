@@ -1,6 +1,6 @@
 //! Searching and browsing a category.
 
-use crate::text::{l, plural};
+use crate::text::{counted, l, plural};
 use crate::{i18n, App, AppWindow, Store};
 use bilby_core::catalog::SearchOutcome;
 use bilby_core::model::AppId;
@@ -318,40 +318,40 @@ impl App {
             }
             results.1.len()
         };
-        store.set_search_note(l(self.search_note(query, shown)));
+        store.set_search_note(self.search_note(query, shown));
         self.refresh(ui);
     }
 
-    /// "3 apps for “harbor”.", and how many more matched that do not work here.
-    fn search_note(&self, query: &str, shown: usize) -> String {
+    /// "3 apps for “harbor”.", and how many more matched that do not work here, in the
+    /// language in use: each sentence by itself, as each is known by itself.
+    fn search_note(&self, query: &str, shown: usize) -> SharedString {
         let (meant, about) = self.search_said.lock().unwrap().clone();
-        let mut note = match (&meant, shown) {
-            (_, 0) => String::new(),
+        let mut note = Vec::new();
+        match (&meant, shown) {
+            (_, 0) => {}
             // The words typed found nothing, and a known name was a slip away.
             (Some(meant), _) => {
-                format!("Nothing was found for “{query}”. {} for “{meant}” instead.", plural(shown, "app"))
+                note.push(format!("Nothing was found for “{query}”. {} for “{meant}” instead.", plural(shown, "app")))
             }
-            (None, _) => format!("{} for “{query}”.", plural(shown, "app")),
-        };
+            (None, _) => note.push(format!("{} for “{query}”.", plural(shown, "app"))),
+        }
         // A search that described a job: the apps kept on record for it lead.
         if let Some(kind) = about.filter(|_| shown > 0) {
-            note.push_str(&format!(" The first are what Bilby knows for this: {kind}."));
+            note.push(format!("The first are what Bilby knows for this: {kind}."));
         }
-        let hidden = self.search_hidden.load(Ordering::SeqCst);
+        let hidden = self.search_hidden.load(Ordering::SeqCst) as u64;
         if hidden > 0 {
-            if !note.is_empty() {
-                note.push(' ');
-            }
-            note.push_str(&format!("{hidden} more matched but do not work on this device."));
+            note.push(counted(
+                hidden,
+                "{n} more matched but does not work on this device.",
+                "{n} more matched but do not work on this device.",
+            ));
         }
         // Said in every layout the same way: the note is what they all show.
         if self.plugins_asked.load(Ordering::SeqCst) > 0 {
-            if !note.is_empty() {
-                note.push(' ');
-            }
-            note.push_str("Still looking for torrents…");
+            note.push("Still looking for torrents…".to_string());
         }
-        note
+        note.iter().map(|sentence| i18n::tr(sentence)).collect::<Vec<_>>().join(" ").into()
     }
 
     pub(crate) fn show_search(&self, ui: &AppWindow, query: &str, outcome: &SearchOutcome) {
@@ -372,7 +372,7 @@ impl App {
         }
         self.search_hidden.store(outcome.hidden, Ordering::SeqCst);
         *self.search_said.lock().unwrap() = (outcome.meant.clone(), outcome.about.clone());
-        store.set_search_note(l(self.search_note(query, apps.len())));
+        store.set_search_note(self.search_note(query, apps.len()));
         store.set_search_error(l(outcome.errors.join("\n")));
         *self.results.lock().unwrap() = (query.to_string(), apps);
         self.refresh(ui);

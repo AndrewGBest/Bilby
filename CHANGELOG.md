@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- Counts read correctly in every language: "3 days ago", star and download counts,
+  ratings, how many search results do not work here and how old the list of updates
+  is now take the form each language needs for that number (Arabic said "34 days" in
+  the form for three to ten). A search's note is translated sentence by sentence, so
+  it no longer falls back to English when torrents are still being looked for.
+  German speaks to the person as "du" throughout.
+
 - Everything on the desktop and phone pages can be reached with Tab and pressed with
   Return or Space: the links on an app's page ("Show all", "Other versions and
   files", the security and technical details), its pictures and videos, the phone's
