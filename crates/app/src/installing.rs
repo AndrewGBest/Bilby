@@ -107,6 +107,10 @@ impl App {
         if self.warns_before_first_install(ui, index) {
             return;
         }
+        // Licences it accepts for the person: read and accepted first, once each.
+        if self.asks_to_accept(ui, index) {
+            return;
+        }
         // It changed hands since it was installed: never installed without a word.
         // An update the store was making by itself is left for the person.
         let changed = self.guard.lock().unwrap().as_ref().filter(|(id, _, _)| *id == here).map(|(_, _, c)| c.clone());
@@ -379,12 +383,13 @@ impl App {
                             install::checkable_digest(&work_option.asset),
                         )?;
                     }
-                    install::execute(
+                    install::execute_accepting(
                         &work_option.plan,
                         &work_option.asset,
                         http.as_ref(),
                         &app.dirs_with(folder.clone()),
                         app.opener.as_ref(),
+                        &app.accepted_keys(),
                         &mut progress,
                     )?
                 };

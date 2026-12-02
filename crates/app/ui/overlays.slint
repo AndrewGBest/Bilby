@@ -71,6 +71,10 @@ export component TvQuestion inherits Rectangle {
 export component GateOverlay inherits Rectangle {
     property <string> entry;
     property <int> count: 0;
+    // Which of the things to read the keyboard is on, past the two answers; -1 for none.
+    property <int> link-at: -1;
+    property <int> asked: Store.gate;
+    changed asked => { root.link-at = -1; }
     function digit(d: string) {
         root.entry += d;
         root.count += 1;
@@ -120,14 +124,51 @@ export component GateOverlay inherits Rectangle {
             spacing: 14px;
             Text { text: Store.gate-title; color: Theme.text; font-size: 20px; font-weight: 700; wrap: word-wrap; }
             Text { text: Store.gate-text; color: Theme.text-dim; font-size: Theme.text-label; wrap: word-wrap; }
+            // What to read before answering: each opens where it is published. Tab
+            // reaches them after the two answers (see below).
+            for link[i] in Store.gate-links : Rectangle {
+                height: max(28px, link-words.preferred-height + 6px);
+                border-radius: 6px;
+                border-width: root.link-at == i ? 2px : 0px;
+                border-color: Theme.focus;
+                accessible-role: button;
+                accessible-label: @tr("Read {}", link.label);
+                accessible-action-default => { Store.open-url(link.url); }
+                Press {
+                    mouse-cursor: pointer;
+                    clicked => { Store.open-url(link.url); }
+                }
+                link-words := Text {
+                    x: 4px;
+                    width: parent.width - 8px;
+                    text: link.label + "  ↗";
+                    color: Theme.accent;
+                    font-size: Theme.text-body;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                    wrap: word-wrap;
+                }
+            }
             // The keyboard starts on No, so that Return alone never says yes. Tab or
             // an arrow moves between the two, Return or Space answers, Y and N say
             // which, and Escape steps back. Nothing else goes past the question.
-            if Store.gate == 1 : FocusScope {
+            if Store.gate == 1 : answers := FocusScope {
                 key-pressed(event) => {
                     if (event.text == Key.Escape) {
                         Store.gate-cancel();
+                    } else if (event.text == Key.Return && root.link-at >= 0) {
+                        Store.open-url(Store.gate-links[root.link-at].url);
+                    } else if (event.text == Key.Tab && (yes.has-focus || root.link-at >= 0) && Store.gate-links.length > 0) {
+                        // On from the answers to what there is to read, and round again.
+                        if (root.link-at + 1 < Store.gate-links.length) {
+                            root.link-at += 1;
+                            answers.focus();
+                        } else {
+                            root.link-at = -1;
+                            no.focus();
+                        }
                     } else if (event.text == Key.Tab || event.text == Key.Backtab || event.text == Key.LeftArrow || event.text == Key.RightArrow) {
+                        root.link-at = -1;
                         if (no.has-focus) {
                             yes.focus();
                         } else {

@@ -47,6 +47,7 @@ mod text;
 
 // What the person can do.
 mod accounts;
+mod agreements;
 mod gate;
 mod installing;
 mod keyboard;
@@ -349,6 +350,9 @@ pub struct App {
     /// The person has just said to go on although the app changed hands: its id,
     /// good for that one install.
     change_accepted: Mutex<Option<String>>,
+    /// For the app on the page, by its id: the winetricks pieces of the run recipe an
+    /// install would follow, once read (whose licences an install accepts).
+    recipe_pieces: Mutex<Option<(String, Vec<String>)>>,
     /// The list of downloads is being looked at again in a moment.
     watching_downloads: std::sync::atomic::AtomicBool,
     /// Bilby's own torrent client, where it has one (not on Android).

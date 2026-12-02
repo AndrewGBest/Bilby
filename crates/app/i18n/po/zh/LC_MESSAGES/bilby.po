@@ -128,6 +128,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "关于此网站"
 
+msgctxt "SettingsCards"
+msgid "Accepted for installs, each with where to read it."
+msgstr "为安装而接受，每项都附有阅读位置。"
+
 msgctxt "SafetyRows"
 msgid "Access"
 msgstr "访问权限"
@@ -387,6 +391,10 @@ msgstr "最佳匹配"
 msgctxt "SettingsCards"
 msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "Bilby 首次运行时会把自己添加到此设备的应用列表，这样就能像其他应用一样启动。如果你移动了它的文件，请从新位置启动一次。"
+
+msgctxt "DetailsBody"
+msgid "Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
+msgstr "在首次需要接受许可的安装前，Bilby 会先询问。你接受过的每一项都列在“设置 › 隐私”中。"
 
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
@@ -1566,6 +1574,10 @@ msgctxt "TvShell"
 msgid "Licence"
 msgstr "许可证"
 
+msgctxt "TvShell"
+msgid "Licence you accept"
+msgstr "你接受的许可"
+
 msgctxt "SettingsCards"
 msgid "Licences and notices"
 msgstr "许可证与声明"
@@ -1573,6 +1585,14 @@ msgstr "许可证与声明"
 msgctxt "TvShell"
 msgid "Licences and notices"
 msgstr "许可证与声明"
+
+msgctxt "DetailsBody"
+msgid "Licences installing it accepts for you"
+msgstr "安装它时会替你接受的许可"
+
+msgctxt "SettingsCards"
+msgid "Licences you accepted"
+msgstr "你接受过的许可"
 
 msgctxt "SettingsCards"
 msgid "Light"
@@ -1717,6 +1737,10 @@ msgstr "没有适合此设备的应用"
 msgctxt "GateOverlay"
 msgid "No, I am not"
 msgstr "不，我不是"
+
+msgctxt "SettingsCards"
+msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
+msgstr "暂无。当某次安装会替你接受许可（winget，或通过 Proton 设置的 Windows 程序）时，Bilby 会先展示并询问，然后列在这里供你再次阅读。"
 
 msgctxt "AppRow"
 msgid "Not for this device"
@@ -2218,6 +2242,10 @@ msgctxt "DetailsBody"
 msgid "Ratings come from the ratings service the GNOME and KDE app stores use."
 msgstr "评分来自 GNOME 和 KDE 应用商店使用的评分服务。"
 
+msgctxt "TvShell"
+msgid "Read"
+msgstr "阅读"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "查看更多"
@@ -2237,6 +2265,18 @@ msgstr "阅读全文"
 msgctxt "DetailsBody"
 msgid "Read the rest of {}"
 msgstr "阅读全文：{}"
+
+msgctxt "DetailsBody"
+msgid "Read {}"
+msgstr "阅读 {}"
+
+msgctxt "GateOverlay"
+msgid "Read {}"
+msgstr "阅读 {}"
+
+msgctxt "SettingsCards"
+msgid "Read {}"
+msgstr "阅读 {}"
 
 msgctxt "TvShell"
 msgid "Reading"

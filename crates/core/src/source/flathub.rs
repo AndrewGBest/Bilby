@@ -271,6 +271,7 @@ impl Flathub {
             installed_version: self.installed(&id).then(|| "installed".to_string()),
             installed_size: None,
             links: Vec::new(),
+            agreements: Vec::new(),
             rating: None,
             icon_url: None,
             downloads: None,

@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- Licences an install accepts for you are never accepted unseen: winget's, a Windows
+  program's whose installer runs quietly through Proton, and Microsoft's for the
+  runtimes and fonts a run recipe puts in. The app's page lists each with where to
+  read it, Bilby asks before the first install that accepts one, and Settings ›
+  Privacy lists every one you accepted, with the day. Where its licence was not
+  accepted, a recipe's piece is not put in.
+
 - The README's privacy table now lists everything Bilby sends and to whom, among it
   what a torrent download makes public, and PRIVACY.md says it in short. Settings ›
   Privacy shows the number the ratings service needs to remove your reviews.

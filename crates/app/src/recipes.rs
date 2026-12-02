@@ -71,8 +71,15 @@ impl App {
     /// it worked.
     pub(crate) fn load_recipes(self: &Arc<Self>, ui: &AppWindow) {
         self.clear_recipes(ui);
-        let Some((name, url)) = self.windows_installer() else { return };
         let this = ui.global::<Store>().get_app().id.to_string();
+        let Some((name, url)) = self.windows_installer() else {
+            *self.recipe_pieces.lock().unwrap() = Some((this, Vec::new()));
+            self.show_agreements(ui);
+            return;
+        };
+        // Not known until read: an install waits for it (see `agreements_for`).
+        *self.recipe_pieces.lock().unwrap() = None;
+        self.show_agreements(ui);
         let folder = winrun::folder_for(&self.dirs, &url);
         let installed = self.windows_folder(&this).is_some();
         let voted = self.state().settings.recipe_votes;
@@ -83,11 +90,21 @@ impl App {
             },
             move |app, ui, found: bilby_core::Result<(Vec<Offer>, String)>| {
                 let store = ui.global::<Store>();
-                let Ok((offers, system)) = found else { return };
-                if store.get_app().id != this.as_str() || offers.is_empty() {
+                if store.get_app().id != this.as_str() {
                     return;
                 }
+                let (offers, system) = found.unwrap_or_default();
                 let chosen = runrecipe::chosen(&app.dirs.config, &winrun::key_of(&folder));
+                // What an install would put in, whose licences it accepts: said on the
+                // page, and asked about before it goes ahead.
+                let pieces = runrecipe::pick(&offers, chosen.as_deref(), &system)
+                    .map(|offer| offer.recipe.winetricks.clone())
+                    .unwrap_or_default();
+                *app.recipe_pieces.lock().unwrap() = Some((this.clone(), pieces));
+                app.show_agreements(ui);
+                if offers.is_empty() {
+                    return;
+                }
                 // What it is set up with: for one that is installed, what was really
                 // followed; else what an install would follow.
                 let would = runrecipe::pick(&offers, chosen.as_deref(), &system).map(|offer| offer.recipe.id.clone());

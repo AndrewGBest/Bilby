@@ -143,6 +143,13 @@ export struct NewsRow {
 // A run recipe that fits the open Windows program (or, with no id, "no recipe"):
 // its name, what people have said of it, its notes, whether the program is set up
 // with it, and whether it is what Bilby would use unasked.
+// Something to read, by what it is called and its address: a licence an install
+// accepts.
+export struct LinkRow {
+    label: string,
+    url: string,
+}
+
 export struct RecipeRow {
     id: string,
     name: string,
@@ -710,6 +717,10 @@ export global Store {
     // The number the ratings service knows this device's reviews by, once one was
     // written; what it needs to remove them.
     in property <string> reviewer-number;
+    // What installing the open app accepts for the person, to read at any time; and
+    // every agreement they accepted, with when.
+    in property <[LinkRow]> app-agreements;
+    in property <[LinkRow]> accepted-agreements;
     in property <bool> openh264;
     in property <bool> check-updates-on-start;
     in property <bool> has-token;
@@ -803,6 +814,8 @@ export global Store {
     // 1 "are you 18 or over?", 2 enter the PIN, 3 choose a PIN, 4 enter it again.
     in property <int> gate;
     in property <string> gate-title;
+    // Things to read before answering (licences an install accepts).
+    in property <[LinkRow]> gate-links;
     in property <string> gate-text;
     in property <string> gate-error;
     // The two answers to a yes-or-no question.

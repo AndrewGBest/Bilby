@@ -247,6 +247,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         leftovers: Mutex::new(Vec::new()),
         guard: Mutex::new(None),
         change_accepted: Mutex::new(None),
+        recipe_pieces: Mutex::new(None),
         restart_when_idle: std::sync::atomic::AtomicBool::new(false),
         torrents: own_torrent_client(pretend, &torrent_folders, torrent_share),
         late_results: Mutex::default(),

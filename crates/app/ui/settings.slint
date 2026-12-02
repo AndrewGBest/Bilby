@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
-import { ChipRow, ChoiceChip, Button, Busy, ConfirmButton, Toggle, ToggleRow, SafetyRows, SafetyTally, TextField } from "widgets.slint";
+import { ChipRow, ChoiceChip, Button, Busy, ConfirmButton, Press, Toggle, ToggleRow, SafetyRows, SafetyTally, TextField } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
 // One app out of several for the same service, chosen from a list that drops down.
@@ -613,6 +613,35 @@ export component SettingsCards inherits Rectangle {
                     about: @tr("They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent.");
                     checked: Store.show-ratings;
                     toggled(on) => { Store.set-ratings(on); }
+                }
+            }
+
+            if Store.settings-section == 3 : SettingsCard {
+                title: @tr("Licences you accepted");
+                Text {
+                    text: Store.accepted-agreements.length == 0 ? @tr("None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again.") : @tr("Accepted for installs, each with where to read it.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                for agreement in Store.accepted-agreements : Rectangle {
+                    height: max(30px, words.preferred-height + 8px);
+                    accessible-role: button;
+                    accessible-label: @tr("Read {}", agreement.label);
+                    accessible-action-default => { Store.open-url(agreement.url); }
+                    Press {
+                        mouse-cursor: pointer;
+                        clicked => { Store.open-url(agreement.url); }
+                    }
+                    words := Text {
+                        width: parent.width;
+                        text: agreement.label + "  ↗";
+                        color: Theme.accent;
+                        font-size: Theme.text-body;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                        wrap: word-wrap;
+                    }
                 }
             }
 

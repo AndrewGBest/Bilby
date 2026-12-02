@@ -828,6 +828,7 @@ impl SystemRepos {
             installed_version: None,
             installed_size: (package.installed > 0).then_some(package.installed),
             links: Vec::new(),
+            agreements: Vec::new(),
             rating: None,
             icon_url: None,
             downloads: None,
