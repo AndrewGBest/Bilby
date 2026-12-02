@@ -90,22 +90,16 @@ impl App {
             self.toast(ui, &format!("{} is no longer queued", gone.name), false);
             return;
         }
-        // An update the store installs by itself asks nothing: the person agreed to
-        // that once, in Settings (with the PIN, where there is one).
-        let quiet = self.quiet_install.swap(false, Ordering::SeqCst);
+        // (An update the store installs by itself does not come this way, and asks
+        // nothing: see `update_app`.)
         // A source where nobody checks what is published: said once, before the PIN.
-        if !quiet && self.warns_before_first_install(ui, index) {
+        if self.warns_before_first_install(ui, index) {
             return;
         }
         // It changed hands since it was installed: never installed without a word.
         // An update the store was making by itself is left for the person.
         let changed = self.guard.lock().unwrap().as_ref().filter(|(id, _, _)| *id == here).map(|(_, _, c)| c.clone());
         if let Some(changes) = changed.filter(|changes| !changes.is_empty()) {
-            let name = store.get_app().name.to_string();
-            if quiet {
-                self.toast(ui, &format!("{name} was not updated by itself: it has changed since you installed it. Open its page to decide."), true);
-                return;
-            }
             if !self.answered(&self.change_accepted, &here) {
                 let said: Vec<String> = changes.iter().map(|change| crate::i18n::tr(change)).collect();
                 let text = format!("{} {}", said.join(" "), crate::i18n::tr("Go on only if you trust the change."));
@@ -115,7 +109,7 @@ impl App {
                 return;
             }
         }
-        if !quiet && self.needs_pin_to_install(&format!("install:{here}")) {
+        if self.needs_pin_to_install(&format!("install:{here}")) {
             let why = "A PIN is needed to install or remove apps on this device.";
             self.ask(ui, 2, "Enter the PIN", why, Guarded::Install(index));
             return;
@@ -138,7 +132,7 @@ impl App {
             }
             return;
         }
-        if !quiet && action.is_some_and(|action| !self.ask_where_to_save(&action)) {
+        if action.is_some_and(|action| !self.ask_where_to_save(&action)) {
             return;
         }
         let (details, option, version) = {
@@ -152,7 +146,10 @@ impl App {
         let requirement = if placing { self.needed.lock().unwrap().clone() } else { None };
         let lacks_fuse = placing && self.lacks_fuse.load(Ordering::SeqCst);
         let name = self.name_on_page(&store, &details.summary);
-        let mut waiting = Waiting { details, option, version, index, name, folder: None, requirement, lacks_fuse };
+        let seen =
+            self.guard.lock().unwrap().as_ref().filter(|(id, _, _)| *id == here).map(|(_, seen, _)| seen.clone());
+        let mut waiting =
+            Waiting { details, option, version, index, name, folder: None, requirement, lacks_fuse, seen };
         // One at a time: behind another app's download, this one waits its turn.
         let busy = self.installing.lock().unwrap().as_ref().map(|(_, name)| name.clone());
         if let Some(busy) = busy {
@@ -208,7 +205,8 @@ impl App {
 
     pub(crate) fn start_install(self: &Arc<Self>, ui: &AppWindow, waiting: Waiting, queued: bool) {
         let store = ui.global::<Store>();
-        let Waiting { details, option, version, index, name: asked_name, folder, requirement, lacks_fuse } = waiting;
+        let Waiting { details, option, version, index, name: asked_name, folder, requirement, lacks_fuse, seen } =
+            waiting;
         // From the queue, the page that is open may be some other app's: its buttons
         // are left as they are.
         let on_page = store.get_app().id.as_str().eq_ignore_ascii_case(&details.summary.id.to_string());
@@ -543,8 +541,12 @@ impl App {
                         }
                         // Who published it and what its build did, as of this install: what
                         // the next one is set against.
-                        let seen = app.guard.lock().unwrap().take().filter(|(known, _, _)| *known == id);
-                        entry.seen = seen.map(|(_, seen, _)| seen);
+                        // What the open page held for it is spent too.
+                        let _ = app.guard.lock().unwrap().take_if(|(known, _, _)| *known == id);
+                        // Where nothing could be found out this time, the last word stands:
+                        // a change of hands must still be noticed at the next install.
+                        let before = app.state().installed(&id).and_then(|kept| kept.seen.clone());
+                        entry.seen = seen.clone().or(before);
                         app.update_state(ui, |state| state.record_install(entry));
                         // Installing an older version on purpose leaves an update pending.
                         // Against the release the store would offer, not the first in

@@ -58,6 +58,12 @@ any release may change how something works.
   Bilby before Bilby's torrent client or qBittorrent gets it. It was marked as checked
   before, but the client fetched it unchecked.
 
+- An update from the Library, or one Bilby makes by itself, no longer takes over the
+  app page you have open, where pressing Install could then install the updated app
+  instead. Updates are now checked for a change of hands like any install: one Bilby
+  makes by itself is left for you, and one you ask for opens the app's page and asks.
+  What was known of who publishes an app is kept when an update cannot find it out.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

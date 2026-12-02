@@ -140,6 +140,9 @@ struct Waiting {
     /// What its page found it needs first (FUSE, for an AppImage), as it stood then.
     requirement: Option<AppId>,
     lacks_fuse: bool,
+    /// Who published it and what its build did, as found before this install: kept
+    /// with it as what the next install is set against.
+    seen: Option<bilby_core::guard::Seen>,
 }
 
 /// The app currently on the details page.
@@ -214,8 +217,6 @@ pub struct App {
     /// The queue was started by the store itself, not by the person: only updates
     /// that need nobody are installed, and nothing is asked.
     unattended: std::sync::atomic::AtomicBool,
-    /// The install about to start is one of those: no PIN, no "where to save".
-    quiet_install: std::sync::atomic::AtomicBool,
     /// Owners whose picture has been asked for in this session (found or not).
     pictures_requested: Mutex<HashSet<String>>,
     /// How often fetching a picture failed for want of a network, by its key.

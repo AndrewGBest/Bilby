@@ -167,7 +167,6 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         browsing: Mutex::new(None),
         download_queue: Mutex::new(std::collections::VecDeque::new()),
         unattended: std::sync::atomic::AtomicBool::new(false),
-        quiet_install: std::sync::atomic::AtomicBool::new(false),
         pictures_requested: Mutex::new(HashSet::new()),
         picture_failures: Mutex::new(HashMap::new()),
         opener: options.opener.clone().unwrap_or_else(|| Arc::new(install::open_with_system)),

@@ -1,10 +1,9 @@
 //! Keeping the library and Bilby itself up to date, asked for or on their own.
 
-use crate::cards::at_the_top;
 use crate::gate::Guarded;
 use crate::options::Options;
 use crate::text::{l, plural};
-use crate::{i18n, instance, App, AppWindow, Current, Store};
+use crate::{i18n, instance, App, AppWindow, Store, Waiting};
 use bilby_core::catalog::UpdateStatus;
 use bilby_core::install::{self, Dirs};
 use bilby_core::model::{AppId, AppSummary, SourceKind};
@@ -238,7 +237,13 @@ impl App {
         store.set_install_progress(0.0);
         let id = id.to_string();
         self.job(
-            move |app| app.catalog().details(&app_id).map_err(|e| e.to_string()),
+            move |app| {
+                let catalog = app.catalog();
+                let details = catalog.details(&app_id).map_err(|e| e.to_string())?;
+                // Who publishes it and what its build does now, as a page finds it.
+                let seen = catalog.seen_now(&details.summary);
+                Ok::<_, String>((details, seen))
+            },
             move |app, ui, result| {
                 let store = ui.global::<Store>();
                 let fail = |message: String| {
@@ -246,41 +251,58 @@ impl App {
                     app.toast(ui, &message, true);
                     app.update_next(ui);
                 };
-                let details = match result {
-                    Ok(details) => details,
+                let (details, seen) = match result {
+                    Ok(found) => found,
                     Err(e) => return fail(format!("Couldn't update {}: {e}", entry.name)),
                 };
-                let Some(picked) =
-                    details.release.as_ref().filter(|r| !r.options.is_empty()).map(|r| r.version.clone())
-                else {
+                let Some(release) = details.release.clone().filter(|r| !r.options.is_empty()) else {
                     return fail(format!("{} no longer has a file for this device", entry.name));
                 };
-                let selected = details.versions.iter().position(|r| r.version == picked);
                 // An AppImage found on the computer is updated with an AppImage, to go
                 // over the file the person keeps, whatever else would suit this device.
-                let option = details
-                    .release
-                    .as_ref()
+                let option = Some(&release)
                     .filter(|_| !entry.found_at.is_empty())
                     .and_then(|r| r.options.iter().position(|o| o.plan.action == install::Action::PlaceAppImage))
                     .unwrap_or(0);
-                if app.unattended.load(Ordering::SeqCst) {
-                    let alone = details.release.as_ref().is_some_and(|r| install::unattended(&r.options[option].plan));
-                    if !alone {
-                        // It needs the person: it stays waiting in the Library.
-                        store.set_updating_id(SharedString::new());
+                let quiet = app.unattended.load(Ordering::SeqCst);
+                if quiet && !install::unattended(&release.options[option].plan) {
+                    // It needs the person: it stays waiting in the Library.
+                    store.set_updating_id(SharedString::new());
+                    return app.update_next(ui);
+                }
+                // The checks an install from its page makes, made here, since this
+                // update does not go through its page.
+                let changes = entry
+                    .seen
+                    .as_ref()
+                    .map(|before| bilby_core::guard::changes(details.summary.id.source, before, &seen))
+                    .unwrap_or_default();
+                let needs_pin = !quiet && app.needs_pin_to_install(&format!("install:{id}"));
+                if !changes.is_empty() || needs_pin {
+                    store.set_updating_id(SharedString::new());
+                    if quiet {
+                        app.toast(ui, &format!("{} was not updated by itself: it has changed since you installed it. Open its page to decide.", entry.name), true);
                         return app.update_next(ui);
                     }
-                    app.quiet_install.store(true, Ordering::SeqCst);
+                    // Asked by the person: its page opens, and asks there.
+                    *app.install_when_loaded.lock().unwrap() = Some(id.clone());
+                    return app.open(ui, &id);
                 }
-                // The install step reads the app in focus; make it this one.
-                store.set_app(at_the_top(app.library_card(&entry)));
-                *app.current.lock().unwrap() = Current { id, details: Some(details), selected };
-                app.install(ui, option as i32);
-                // Nothing started (should not happen once an option exists): do not get stuck.
-                if store.get_install_state() == 0 && !store.get_updating_id().is_empty() {
-                    store.set_updating_id(SharedString::new());
-                }
+                // Handed straight to the install: the page that is open, whichever
+                // app's it is, is left as it is.
+                let name = app.library_card(&entry).name.to_string();
+                let waiting = Waiting {
+                    option: release.options[option].clone(),
+                    version: release.version.clone(),
+                    index: option as i32,
+                    name,
+                    folder: None,
+                    requirement: None,
+                    lacks_fuse: false,
+                    seen: Some(seen),
+                    details,
+                };
+                app.start_install(ui, waiting, true);
             },
         );
     }

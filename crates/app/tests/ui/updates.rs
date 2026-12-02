@@ -164,6 +164,44 @@ fn updating_an_app_that_lost_its_build_says_so() {
     assert_eq!(s.store().get_updating_id(), "");
 }
 
+/// An update from the Library goes on beside the page the person has open, and
+/// leaves it as it was: pressing Install there installs what that page shows.
+#[test]
+fn an_update_leaves_the_open_page_alone() {
+    let seed = r#"{"settings":{"welcomed":true},"library":[{"id":"github:tidewave/tidewave","name":"Tidewave","version":"v3.0.0"}]}"#;
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
+    s.app.open(&s.ui, "github:lumen-labs/lumen");
+    assert_eq!(s.store().get_app().id, "github:lumen-labs/lumen");
+    s.app.update_app(&s.ui, "github:tidewave/tidewave");
+    assert_eq!(s.store().get_app().id, "github:lumen-labs/lumen", "the page is still Lumen's");
+    assert_eq!(s.store().get_install_state(), 0, "and its button is untouched");
+    let tidewave = s.saved().library.into_iter().find(|app| app.id == "github:tidewave/tidewave").unwrap();
+    assert_ne!(tidewave.version, "v3.0.0", "Tidewave was updated");
+    assert!(tidewave.seen.is_some(), "with what was found of it, for the next time");
+    s.store().invoke_install(0);
+    assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
+    assert!(s.saved().library.iter().any(|app| app.id == "github:lumen-labs/lumen"), "Install installed Lumen");
+}
+
+/// An update is checked for a change of hands as an install from the page is: by
+/// itself it is left for the person; asked for, its page opens and asks.
+#[test]
+#[cfg(unix)]
+fn an_update_of_an_app_that_changed_hands_is_not_installed_without_a_word() {
+    let seed = r#"{"settings":{"welcomed":true},"library":[{"id":"flathub:io.quillpad.Quillpad","name":"Quillpad",
+        "version":"4.1.0","seen":{"publisher":"Somebody Else"}}]}"#;
+    let s = start_with("linux-x64-arch", Shell::Desktop, Some(seed));
+    fake_flatpak(&s);
+    s.app.open(&s.ui, "github:lumen-labs/lumen");
+    s.app.update_app(&s.ui, "flathub:io.quillpad.Quillpad");
+    assert_eq!(s.store().get_app().id, "flathub:io.quillpad.Quillpad", "its page opens");
+    assert_eq!((s.store().get_gate(), s.store().get_gate_yes().as_str()), (1, "Install anyway"));
+    s.store().invoke_gate_answer(false);
+    let kept = s.saved().library[0].clone();
+    assert_eq!(kept.version, "4.1.0", "nothing installed on a no");
+    assert_eq!(kept.seen.unwrap().publisher, "Somebody Else", "and the old word is kept");
+}
+
 #[test]
 fn update_check_reports_apps_it_could_not_check() {
     let seed = r#"{"library":[{"id":"github:gone/gone","name":"Gone","version":"v1"}]}"#;
