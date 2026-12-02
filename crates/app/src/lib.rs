@@ -567,6 +567,7 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     }
     app.load_ratings(&ui);
     app.load_anticheat(&ui);
+    app.warm_up_sources(&ui);
     // Quietly look for updates at start-up (unless turned off): it is the reason to open
     // the store again.
     let settings = app.state().settings;

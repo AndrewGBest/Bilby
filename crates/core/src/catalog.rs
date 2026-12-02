@@ -30,6 +30,14 @@ pub struct SearchOutcome {
     pub about: Option<String>,
 }
 
+/// What one source answered to a search (see `Catalog::answer_of`).
+struct Answer {
+    kind: SourceKind,
+    hits: Vec<AppSummary>,
+    hidden: usize,
+    error: Option<Error>,
+}
+
 /// The row and the category of whole systems (see `categories::ALL`).
 pub const OPERATING_SYSTEMS: &str = "Operating systems";
 
@@ -923,12 +931,26 @@ impl Catalog {
         }
     }
 
+    /// Have each source that is searched get ready apart from any search (see
+    /// `Source::warm_up`).
+    pub fn warm_up(&self) {
+        for source in self.sources.iter().filter(|source| self.searched(source.as_ref())) {
+            source.warm_up();
+        }
+    }
+
     /// Search every source. A search that describes a job without naming an app
     /// ("edit a pdf") is led by the apps kept on record for that job; one that
     /// finds nothing, with a known name a slip of the fingers away, is made again
     /// for that name.
     pub fn search(&self, query: &str) -> SearchOutcome {
-        let mut outcome = self.search_as_typed(query);
+        self.search_with(query, &|_| {})
+    }
+
+    /// The same, saying what has been found so far (to `partial`) each time one
+    /// source answers while others have yet to. The last word is what this returns.
+    pub fn search_with(&self, query: &str, partial: &(dyn Fn(SearchOutcome) + Sync)) -> SearchOutcome {
+        let mut outcome = self.search_as_typed_with(query, partial);
         // Part of recommending what everyone knows, so it goes with that setting.
         let groups = crate::alike::groups();
         let job = crate::alike::for_task(groups, query)
@@ -965,72 +987,96 @@ impl Catalog {
     }
 
     fn search_as_typed(&self, query: &str) -> SearchOutcome {
+        self.search_as_typed_with(query, &|_| {})
+    }
+
+    /// The search as typed, saying what is known so far (to `partial`) each time a
+    /// source answers while others have yet to: a slow or silent source no longer
+    /// keeps the rest off the screen.
+    fn search_as_typed_with(&self, query: &str, partial: &(dyn Fn(SearchOutcome) + Sync)) -> SearchOutcome {
         let query = query.trim();
-        let mut outcome = SearchOutcome::default();
         if query.is_empty() {
-            return outcome;
+            return SearchOutcome::default();
         }
-        let mut per_source: Vec<Vec<AppSummary>> = Vec::new();
-        let mut offline = false;
-        // Every source is asked at the same time: the search takes as long as the
-        // slowest of them, not as long as all of them one after another.
+        // Every source is asked at the same time, each answer gone through as it
+        // comes; the list is always put together in the sources' own order, so it
+        // comes out the same every time, whichever answered first.
         let sources: Vec<&Arc<dyn Source>> = self.sources.iter().filter(|s| self.searched(s.as_ref())).collect();
-        let answers: Vec<Result<Vec<AppSummary>>> = std::thread::scope(|scope| {
-            let handles: Vec<_> =
-                sources.iter().map(|source| scope.spawn(move || source.search(query, self.check_limit))).collect();
-            handles.into_iter().map(|h| h.join().expect("search thread panicked")).collect()
-        });
-        // The answers are then gone through in the sources' own order, so the list
-        // and what is reported come out the same every time.
-        for (source, answer) in sources.into_iter().zip(answers) {
-            let hits = match answer {
-                Ok(hits) => hits,
-                Err(e) => {
-                    report(&mut outcome.errors, &mut offline, source.kind(), &e);
-                    continue;
-                }
-            };
-            // Another system's store: everything it has is for that system.
-            let here = source.available_on(&self.platform);
-            if let Some(label) = source.search_hits_are_final().or((!here).then_some(NOT_HERE)) {
-                let label = if here { label } else { NOT_HERE };
-                let finished = hits.into_iter().take(self.check_limit).map(|mut app| {
-                    app.install_label = Some(label.to_string());
-                    app
+        let (said, heard) = std::sync::mpsc::channel::<(usize, Answer)>();
+        std::thread::scope(|scope| {
+            for (at, source) in sources.iter().enumerate() {
+                let said = said.clone();
+                scope.spawn(move || {
+                    let _ = said.send((at, self.answer_of(source.as_ref(), query)));
                 });
-                per_source.push(finished.collect());
-                continue;
             }
-            // Each hit is checked in parallel: one request each, bounded by check_limit,
-            // and for GitHub without signing in by less: its allowance is sixty an
-            // hour, and a search should not spend a tenth of it.
-            let limit = match (source.kind(), self.github_signed_in) {
-                (SourceKind::GitHub, false) => self.check_limit.min(5),
-                _ => self.check_limit,
-            };
-            let checked: Vec<Result<Option<AppSummary>>> = std::thread::scope(|scope| {
-                let handles: Vec<_> = hits
-                    .into_iter()
-                    .take(limit)
-                    .map(|app| scope.spawn(move || self.check(source.as_ref(), app)))
-                    .collect();
-                handles.into_iter().map(|h| h.join().expect("check thread panicked")).collect()
-            });
-            let mut kept = Vec::new();
-            let mut first_error = None;
-            for result in checked {
-                match result {
-                    Ok(Some(app)) => kept.push(app),
-                    Ok(None) => outcome.hidden += 1,
-                    // A repository without releases answers 404-free with [], so errors
-                    // here are real (rate limit, network). Report once per source.
-                    Err(e) => first_error = first_error.or(Some(e)),
+            drop(said);
+            let mut answers: Vec<Option<Answer>> = sources.iter().map(|_| None).collect();
+            for (at, answer) in heard {
+                answers[at] = Some(answer);
+                if answers.iter().any(Option::is_none) {
+                    partial(self.assemble(query, &answers));
                 }
             }
-            if let Some(e) = first_error {
-                report(&mut outcome.errors, &mut offline, source.kind(), &e);
+            self.assemble(query, &answers)
+        })
+    }
+
+    /// One source's answer to a search: its hits, each checked against this device
+    /// where the source's hits are not final, how many did not fit, and what went
+    /// wrong, if anything.
+    fn answer_of(&self, source: &dyn Source, query: &str) -> Answer {
+        let kind = source.kind();
+        let hits = match source.search(query, self.check_limit) {
+            Ok(hits) => hits,
+            Err(e) => return Answer { kind, hits: Vec::new(), hidden: 0, error: Some(e) },
+        };
+        // Another system's store: everything it has is for that system.
+        let here = source.available_on(&self.platform);
+        if let Some(label) = source.search_hits_are_final().or((!here).then_some(NOT_HERE)) {
+            let label = if here { label } else { NOT_HERE };
+            let finished = hits.into_iter().take(self.check_limit).map(|mut app| {
+                app.install_label = Some(label.to_string());
+                app
+            });
+            return Answer { kind, hits: finished.collect(), hidden: 0, error: None };
+        }
+        // Each hit is checked in parallel: one request each, bounded by check_limit,
+        // and for GitHub without signing in by less: its allowance is sixty an
+        // hour, and a search should not spend a tenth of it.
+        let limit = match (kind, self.github_signed_in) {
+            (SourceKind::GitHub, false) => self.check_limit.min(5),
+            _ => self.check_limit,
+        };
+        let checked: Vec<Result<Option<AppSummary>>> = std::thread::scope(|scope| {
+            let handles: Vec<_> =
+                hits.into_iter().take(limit).map(|app| scope.spawn(move || self.check(source, app))).collect();
+            handles.into_iter().map(|h| h.join().expect("check thread panicked")).collect()
+        });
+        let mut answer = Answer { kind, hits: Vec::new(), hidden: 0, error: None };
+        for result in checked {
+            match result {
+                Ok(Some(app)) => answer.hits.push(app),
+                Ok(None) => answer.hidden += 1,
+                // A repository without releases answers 404-free with [], so errors
+                // here are real (rate limit, network). Reported once per source.
+                Err(e) => answer.error = answer.error.or(Some(e)),
             }
-            per_source.push(kept);
+        }
+        answer
+    }
+
+    /// The sources' answers so far as one list, ranked.
+    fn assemble(&self, query: &str, answers: &[Option<Answer>]) -> SearchOutcome {
+        let mut outcome = SearchOutcome::default();
+        let mut offline = false;
+        let mut per_source: Vec<Vec<AppSummary>> = Vec::new();
+        for answer in answers.iter().flatten() {
+            if let Some(e) = &answer.error {
+                report(&mut outcome.errors, &mut offline, answer.kind, e);
+            }
+            outcome.hidden += answer.hidden;
+            per_source.push(answer.hits.clone());
         }
         // One list, best match first: how close the name is, how many people use it,
         // and what else is known. See `rank`.
@@ -1126,6 +1172,57 @@ mod tests {
     use super::*;
     use crate::asset::Format;
     use crate::compat::Level;
+
+    /// A source that answers a search after a while, with one app whose hits are
+    /// final (a web app needs no further look).
+    struct Slow(SourceKind, &'static str, std::time::Duration);
+    impl Source for Slow {
+        fn kind(&self) -> SourceKind {
+            self.0
+        }
+        fn available_on(&self, _: &Platform) -> bool {
+            true
+        }
+        fn search(&self, _: &str, _: usize) -> Result<Vec<AppSummary>> {
+            std::thread::sleep(self.2);
+            Ok(vec![AppSummary::new(AppId::new(self.0, self.1.to_string()), self.1)])
+        }
+        fn search_hits_are_final(&self) -> Option<&'static str> {
+            Some("Web app")
+        }
+        fn summary(&self, key: &str) -> Result<AppSummary> {
+            Err(Error::NotFound(key.to_string()))
+        }
+        fn releases(&self, key: &str) -> Result<Vec<Release>> {
+            Err(Error::NotFound(key.to_string()))
+        }
+    }
+
+    /// What a quick source found is shown before a slow one has answered; the last
+    /// word has both.
+    #[test]
+    fn a_search_shows_what_quick_sources_found_while_a_slow_one_is_asked() {
+        let platform = Platform::preset("linux-x64-arch").unwrap();
+        let quick: Arc<dyn Source> = Arc::new(Slow(SourceKind::Web, "quick.example", std::time::Duration::ZERO));
+        let slow: Arc<dyn Source> =
+            Arc::new(Slow(SourceKind::Recipe, "slow-one", std::time::Duration::from_millis(400)));
+        let mut catalog =
+            Catalog::with_sources(platform, Arc::new(crate::demo::DemoHttp), vec![slow, quick], Index::default());
+        catalog.essentials = false;
+        let seen = std::sync::Mutex::new(Vec::<(Vec<String>, std::time::Instant)>::new());
+        let started = std::time::Instant::now();
+        let last = catalog.search_with("example", &|so_far| {
+            let ids = so_far.apps.iter().map(|app| app.id.to_string()).collect();
+            seen.lock().unwrap().push((ids, std::time::Instant::now()));
+        });
+        let seen = seen.into_inner().unwrap();
+        assert_eq!(seen.len(), 1, "one source answered while the other was still asked");
+        assert_eq!(seen[0].0, ["web:quick.example"]);
+        assert!(seen[0].1.duration_since(started) < std::time::Duration::from_millis(300), "before the slow one");
+        let mut all: Vec<String> = last.apps.iter().map(|app| app.id.to_string()).collect();
+        all.sort();
+        assert_eq!(all, ["recipe:slow-one", "web:quick.example"]);
+    }
 
     fn demo(preset: &str) -> Catalog {
         Catalog::demo(Platform::preset(preset).unwrap())

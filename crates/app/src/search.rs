@@ -177,8 +177,36 @@ impl App {
         *self.late_results.lock().unwrap() = (generation, Vec::new());
         let work_query = query.clone();
         let shown_query = query.clone();
+        // What the sources that answered first found is shown while the rest are
+        // asked: the results grow, under "Searching…", until the last has answered.
+        let me = self.clone();
+        let (weak, inline) = (self.ui.clone(), self.inline);
+        let partial_query = query.clone();
         self.job(
-            move |app| app.catalog().search(&work_query),
+            move |app| {
+                let so_far = move |outcome: SearchOutcome| {
+                    let (me, query) = (me.clone(), partial_query.clone());
+                    let show = move |ui: AppWindow| {
+                        if me.search_generation.load(Ordering::SeqCst) == generation {
+                            me.show_search(&ui, &query, &outcome);
+                            ui.global::<Store>().set_searching(true);
+                        }
+                    };
+                    if inline {
+                        if let Some(ui) = weak.upgrade() {
+                            show(ui);
+                        }
+                    } else {
+                        let weak = weak.clone();
+                        let _ = slint::invoke_from_event_loop(move || {
+                            if let Some(ui) = weak.upgrade() {
+                                show(ui);
+                            }
+                        });
+                    }
+                };
+                app.catalog().search_with(&work_query, &so_far)
+            },
             move |app, ui, outcome| {
                 if app.search_generation.load(Ordering::SeqCst) == generation {
                     app.show_search(ui, &shown_query, &outcome);

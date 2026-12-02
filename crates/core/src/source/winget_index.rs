@@ -278,6 +278,17 @@ pub fn packages_in(index: &[u8]) -> Result<Vec<Package>> {
     Ok(packages)
 }
 
+/// The index as it was last kept in `dir`, however old, and whether it is fresh
+/// (fetched within the last day). `None` where none has been kept yet.
+pub fn kept(dir: &Path) -> Option<(Vec<Package>, bool)> {
+    let kept = dir.join("source2.msix");
+    let fresh = std::fs::metadata(&kept)
+        .and_then(|meta| meta.modified())
+        .is_ok_and(|at| SystemTime::now().duration_since(at).is_ok_and(|age| age < MAX_AGE));
+    let packages = packages_in(&std::fs::read(&kept).ok()?).ok()?;
+    Some((packages, fresh))
+}
+
 /// The index, fetched at most once a day and kept in `dir`. A copy that is too old
 /// is still used when a newer one cannot be had.
 pub fn load(http: &dyn Http, dir: &Path) -> Result<Vec<Package>> {

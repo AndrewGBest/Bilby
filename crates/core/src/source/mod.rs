@@ -91,6 +91,10 @@ pub trait Source: Send + Sync {
         None
     }
 
+    /// Get ready for searching, apart from any search: what a search would otherwise
+    /// wait for (winget's index) is fetched now. Returns at once.
+    fn warm_up(&self) {}
+
     /// The project's own description of itself (its README), as Markdown, when the
     /// source has one. Costs a request, so it is asked for separately from details.
     fn about(&self, _key: &str) -> Result<Option<String>> {

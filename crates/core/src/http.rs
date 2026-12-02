@@ -188,6 +188,9 @@ pub struct NetHttp {
 
 pub const GITHUB_API: &str = "https://api.github.com";
 
+/// The longest one request for an answer (not a download) may take in all.
+pub const ANSWER_DEADLINE: Duration = Duration::from_secs(45);
+
 #[cfg(feature = "net")]
 impl NetHttp {
     /// `github_token` raises GitHub's limit from 60 requests/hour per IP to 5,000/hour.
@@ -273,7 +276,18 @@ impl NetHttp {
             && self.quota.lock().unwrap().as_ref().is_some_and(|quota| quota.remaining == 0 && quota.resets_at > now)
     }
 
+    /// A request for an answer to read (not a file to download), held to
+    /// [`ANSWER_DEADLINE`] in all: a server that trickles keeps a search waiting no
+    /// longer than that, however it does it.
+    fn ask(&self, url: &str) -> Result<ureq::Response> {
+        self.call_within(url, Some(ANSWER_DEADLINE))
+    }
+
     fn call(&self, url: &str) -> Result<ureq::Response> {
+        self.call_within(url, None)
+    }
+
+    fn call_within(&self, url: &str, deadline: Option<Duration>) -> Result<ureq::Response> {
         if self.github_spent(url) {
             let hint = match self.github_token.is_some() {
                 true => "Try again in a few minutes.",
@@ -281,7 +295,11 @@ impl NetHttp {
             };
             return Err(Error::RateLimited { source: "GitHub", hint: hint.to_string() });
         }
-        match self.request(url).call() {
+        let request = match deadline {
+            Some(deadline) => self.request(url).timeout(deadline),
+            None => self.request(url),
+        };
+        match request.call() {
             Ok(resp) => {
                 self.note_quota(url, &resp);
                 Ok(resp)
@@ -361,11 +379,11 @@ impl Http for NetHttp {
     }
 
     fn get(&self, url: &str) -> Result<String> {
-        self.call(url)?.into_string().map_err(|e| Error::Network(e.to_string()))
+        self.ask(url)?.into_string().map_err(|e| Error::Network(e.to_string()))
     }
 
     fn get_landed(&self, url: &str) -> Result<(String, String)> {
-        let answer = self.call(url)?;
+        let answer = self.ask(url)?;
         let landed = answer.get_url().to_string();
         Ok((answer.into_string().map_err(|e| Error::Network(e.to_string()))?, landed))
     }

@@ -774,6 +774,15 @@ impl App {
         );
     }
 
+    /// What the sources need before a search, fetched now, so that the first search
+    /// does not wait for it.
+    pub fn warm_up_sources(self: &Arc<Self>, ui: &AppWindow) {
+        let _ = ui;
+        if self.real_device {
+            self.job(|app| app.catalog().warm_up(), |_, _, ()| {});
+        }
+    }
+
     pub fn load_ratings(self: &Arc<Self>, ui: &AppWindow) {
         let _ = ui;
         if self.state().settings.hide_ratings {

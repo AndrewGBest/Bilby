@@ -35,7 +35,9 @@ struct Web {
     http: Arc<dyn crate::http::Http>,
     /// Where the downloaded index is kept.
     dir: std::path::PathBuf,
-    packages: std::sync::Mutex<Option<Arc<Vec<super::winget_index::Package>>>>,
+    packages: Arc<std::sync::Mutex<Option<Arc<Vec<super::winget_index::Package>>>>>,
+    /// A newer index is being fetched apart from any search.
+    fetching: Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl Web {
@@ -47,6 +49,46 @@ impl Web {
         let packages = Arc::new(super::winget_index::load(self.http.as_ref(), &self.dir)?);
         *kept = Some(packages.clone());
         Ok(packages)
+    }
+
+    /// The index for a search, which never waits for it to be downloaded (four
+    /// megabytes, slow on a slow line): the copy kept from before, however old,
+    /// while a newer one is fetched apart; where there is none yet, nothing, and it
+    /// is fetched for the next search.
+    fn packages_for_search(&self) -> Option<Arc<Vec<super::winget_index::Package>>> {
+        if let Some(packages) = self.packages.lock().unwrap().clone() {
+            return Some(packages);
+        }
+        match super::winget_index::kept(&self.dir) {
+            Some((packages, fresh)) => {
+                if !fresh {
+                    self.fetch_aside();
+                }
+                let packages = Arc::new(packages);
+                *self.packages.lock().unwrap() = Some(packages.clone());
+                Some(packages)
+            }
+            None => {
+                self.fetch_aside();
+                None
+            }
+        }
+    }
+
+    /// Fetch the index apart from whatever is waiting, once at a time; the next
+    /// search uses it.
+    fn fetch_aside(&self) {
+        if self.fetching.swap(true, std::sync::atomic::Ordering::SeqCst) {
+            return;
+        }
+        let (http, dir, packages, fetching) =
+            (self.http.clone(), self.dir.clone(), self.packages.clone(), self.fetching.clone());
+        std::thread::spawn(move || {
+            if let Ok(found) = super::winget_index::load(http.as_ref(), &dir) {
+                *packages.lock().unwrap() = Some(Arc::new(found));
+            }
+            fetching.store(false, std::sync::atomic::Ordering::SeqCst);
+        });
     }
 
     fn package(&self, key: &str) -> Result<super::winget_index::Package> {
@@ -104,7 +146,7 @@ impl Winget {
     /// Without the command: the catalog read over the network, its index kept in `dir`.
     /// For a Linux system that runs Windows programs through Proton.
     pub fn from_the_catalog(http: Arc<dyn crate::http::Http>, dir: std::path::PathBuf) -> Winget {
-        let web = Web { http, dir, packages: std::sync::Mutex::new(None) };
+        let web = Web { http, dir, packages: Default::default(), fetching: Default::default() };
         Winget { run: Arc::new(run_winget), web: Some(web) }
     }
 
@@ -257,6 +299,12 @@ fn summary_of(id: &str, name: &str, version: &str) -> AppSummary {
 }
 
 impl Source for Winget {
+    fn warm_up(&self) {
+        if let Some(web) = &self.web {
+            let _ = web.packages_for_search();
+        }
+    }
+
     fn kind(&self) -> SourceKind {
         SourceKind::Winget
     }
@@ -275,8 +323,8 @@ impl Source for Winget {
             if words.chars().count() < 2 {
                 return Ok(Vec::new());
             }
-            // No index, no such source for now: nothing found, no error.
-            let Ok(packages) = web.packages() else { return Ok(Vec::new()) };
+            // No index yet, no such source for now: nothing found, no error.
+            let Some(packages) = web.packages_for_search() else { return Ok(Vec::new()) };
             let mut hits: Vec<(u8, &super::winget_index::Package)> =
                 packages.iter().filter_map(|package| fits(package, &words).map(|rank| (rank, package))).collect();
             hits.sort_by_key(|(rank, package)| (*rank, package.name.len(), package.id.len()));

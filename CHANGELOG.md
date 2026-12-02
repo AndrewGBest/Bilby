@@ -6,6 +6,12 @@ any release may change how something works.
 
 ## Unreleased
 
+- A search shows what the quicker sources found at once and adds the rest as they
+  answer, instead of showing nothing until the slowest has. The list of Windows
+  programs from winget (four megabytes) is fetched when Bilby starts, and refreshed
+  in the background, rather than inside the first search of the day. No one answer
+  may take more than 45 seconds in all.
+
 - Bilby asks GitHub less. Once GitHub says its hourly allowance is spent, Bilby
   stops asking until the time GitHub gives, and shows what it fetched before. A
   search checks five GitHub projects rather than eight when you are not signed in,
