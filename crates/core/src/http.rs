@@ -247,7 +247,23 @@ impl NetHttp {
         }
     }
 
+    /// GitHub said its allowance is spent until a time it gave: until then it is not
+    /// asked at all. Every request past that point is refused, and counts against
+    /// the next hour's allowance as well.
+    fn github_spent(&self, url: &str) -> bool {
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+        url.starts_with(&self.github_api)
+            && self.quota.lock().unwrap().as_ref().is_some_and(|quota| quota.remaining == 0 && quota.resets_at > now)
+    }
+
     fn call(&self, url: &str) -> Result<ureq::Response> {
+        if self.github_spent(url) {
+            let hint = match self.github_token.is_some() {
+                true => "Try again in a few minutes.",
+                false => "Sign in to GitHub in Settings to raise the limit, or try again later.",
+            };
+            return Err(Error::RateLimited { source: "GitHub", hint: hint.to_string() });
+        }
         match self.request(url).call() {
             Ok(resp) => {
                 self.note_quota(url, &resp);
@@ -259,6 +275,18 @@ impl NetHttp {
                 let exhausted =
                     resp.header("x-ratelimit-remaining") == Some("0") || resp.header("retry-after").is_some();
                 if github && (code == 429 || (code == 403 && exhausted)) {
+                    // Told to wait without being told until when: a minute, or what
+                    // `retry-after` says.
+                    let wait = resp.header("retry-after").and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(60);
+                    let now =
+                        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
+                    let mut quota = self.quota.lock().unwrap();
+                    let known = quota.as_ref().filter(|q| q.remaining == 0 && q.resets_at > now).is_some();
+                    if !known {
+                        let limit = quota.as_ref().map_or(60, |q| q.limit);
+                        *quota = Some(Quota { remaining: 0, limit, resets_at: now + wait.min(3600) });
+                    }
+                    drop(quota);
                     let hint = if self.github_token.is_some() {
                         "Try again in a few minutes."
                     } else {
@@ -677,6 +705,21 @@ mod tests {
         ] {
             assert!(!is_local(public), "{public}");
         }
+    }
+
+    /// Once GitHub says its allowance is spent until a time, it is not asked again
+    /// before then: the answer is "rate limited" at once, with nothing sent.
+    #[cfg(feature = "net")]
+    #[test]
+    fn github_is_not_asked_again_until_its_allowance_comes_back() {
+        // Nothing listens there: asking would be a network error, not this.
+        let http = NetHttp::with_options(None, "http://127.0.0.1:9", false);
+        let later = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs() + 600;
+        *http.quota.lock().unwrap() = Some(Quota { remaining: 0, limit: 60, resets_at: later });
+        assert!(matches!(http.get("http://127.0.0.1:9/repos/a/b"), Err(Error::RateLimited { .. })));
+        // Once the time has passed, it is asked again.
+        *http.quota.lock().unwrap() = Some(Quota { remaining: 0, limit: 60, resets_at: 1 });
+        assert!(matches!(http.get("http://127.0.0.1:9/repos/a/b"), Err(Error::Network(_))));
     }
 
     /// Asked over plain http, an address on the internet is refused before anything

@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Bilby asks GitHub less. Once GitHub says its hourly allowance is spent, Bilby
+  stops asking until the time GitHub gives, and shows what it fetched before. A
+  search checks five GitHub projects rather than eight when you are not signed in,
+  and answers are kept for an hour rather than half an hour.
+
 - A website's picture is no longer fetched for an address typed into a search, nor
   ever from a device on your own network, and a site that turned Bilby away is left
   alone for a day instead of being asked again at every start.

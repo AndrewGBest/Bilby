@@ -41,6 +41,8 @@ pub struct Catalog {
     /// How many search hits per source get their releases checked. Each check is one
     /// API request, so this is the knob that trades completeness for rate limit.
     pub check_limit: usize,
+    /// Signed in to GitHub, with its larger allowance.
+    pub github_signed_in: bool,
     /// The folder of torrent search plugins the person added, and a folder of the
     /// store's own for what runs them. `None`: no plugin is ever asked.
     torrent_plugins: Option<(std::path::PathBuf, std::path::PathBuf)>,
@@ -146,6 +148,7 @@ impl Catalog {
             index,
             http,
             check_limit: 8,
+            github_signed_in: false,
             torrent_plugins: None,
             include_prereleases: false,
             show_everything: false,
@@ -186,6 +189,7 @@ impl Catalog {
             index,
             http,
             check_limit: 8,
+            github_signed_in: false,
             torrent_plugins: None,
             include_prereleases: false,
             show_everything: false,
@@ -218,7 +222,9 @@ impl Catalog {
         use crate::http::{CachedHttp, NetHttp};
         use std::time::Duration;
         let has_token = github_token.as_deref().is_some_and(|t| !t.trim().is_empty());
-        let http = CachedHttp::new(NetHttp::new(github_token), cache_dir.join("http"), Duration::from_secs(30 * 60));
+        // An hour: GitHub's allowance without signing in is sixty requests an hour,
+        // and what a search or a page asks for seldom changes sooner.
+        let http = CachedHttp::new(NetHttp::new(github_token), cache_dir.join("http"), Duration::from_secs(60 * 60));
         let mut catalog = Catalog::new(platform.clone(), Arc::new(http), Index::bundled());
         // The repositories this machine's own package manager is set up for come first:
         // they are maintained, signed and kept up to date by the distribution.
@@ -255,6 +261,7 @@ impl Catalog {
         catalog.sources.push(Arc::new(crate::source::recipes::Recipes::new(catalog.http.clone()).with_own(own)));
         if has_token {
             catalog.check_limit = 20;
+            catalog.github_signed_in = true;
         }
         catalog.use_flatpak_roots(crate::install::Dirs::for_current_user().flatpak_roots);
         catalog.appstream_dirs = crate::appstream::system_dirs();
@@ -994,11 +1001,17 @@ impl Catalog {
                 per_source.push(finished.collect());
                 continue;
             }
-            // Each hit is checked in parallel: one request each, bounded by check_limit.
+            // Each hit is checked in parallel: one request each, bounded by check_limit,
+            // and for GitHub without signing in by less: its allowance is sixty an
+            // hour, and a search should not spend a tenth of it.
+            let limit = match (source.kind(), self.github_signed_in) {
+                (SourceKind::GitHub, false) => self.check_limit.min(5),
+                _ => self.check_limit,
+            };
             let checked: Vec<Result<Option<AppSummary>>> = std::thread::scope(|scope| {
                 let handles: Vec<_> = hits
                     .into_iter()
-                    .take(self.check_limit)
+                    .take(limit)
                     .map(|app| scope.spawn(move || self.check(source.as_ref(), app)))
                     .collect();
                 handles.into_iter().map(|h| h.join().expect("check thread panicked")).collect()

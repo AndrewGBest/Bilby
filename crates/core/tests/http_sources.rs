@@ -186,8 +186,9 @@ fn errors_are_told_apart() {
         ("/api/broken", Reply::status(500)),
         ("/other/limited", Reply::status(403).with("x-ratelimit-remaining", "0")),
     ]);
-    let http = client(&server, None);
-    let err = |path: &str| http.get(&server.url(path)).unwrap_err();
+    // Each asked by a client of its own: once GitHub says its allowance is spent, a
+    // client does not ask it again until the time it gives.
+    let err = |path: &str| client(&server, None).get(&server.url(path)).unwrap_err();
 
     match err("/api/limited") {
         Error::RateLimited { source, hint } => {
@@ -197,6 +198,12 @@ fn errors_are_told_apart() {
         other => panic!("expected RateLimited, got {other:?}"),
     }
     assert!(matches!(err("/api/secondary"), Error::RateLimited { .. }));
+    // Told to wait, a client waits: GitHub is not asked again meanwhile.
+    let waiting = client(&server, None);
+    assert!(waiting.get(&server.url("/api/secondary")).is_err());
+    let asked = server.requests().len();
+    assert!(matches!(waiting.get(&server.url("/api/other")), Err(Error::RateLimited { .. })));
+    assert_eq!(server.requests().len(), asked, "nothing more was sent");
     assert!(
         matches!(err("/api/forbidden"), Error::Status { code: 403, .. }),
         "a 403 with quota left is not a rate limit"
