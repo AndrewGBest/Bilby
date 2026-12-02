@@ -215,7 +215,9 @@ fn everything_fits_on_the_narrowest_phone() {
 fn every_button_has_a_name_a_screen_reader_can_say() {
     use slint::private_unstable_api::re_exports::AccessibleRole;
     let seed = r#"{"recent_searches":["editor"],"library":[{"id":"github:kestrel-sh/kestrel","name":"Kestrel","version":"v1.20.0"}]}"#;
-    for (preset, shell) in [("linux-x64-arch", Shell::Desktop), ("android-arm64", Shell::Mobile)] {
+    for (preset, shell) in
+        [("linux-x64-arch", Shell::Desktop), ("android-arm64", Shell::Mobile), ("android-tv", Shell::Tv)]
+    {
         let s = start_with(preset, shell, Some(seed));
         s.app.check_updates(&s.ui, false);
         let check = |what: &str| {
@@ -227,6 +229,11 @@ fn every_button_has_a_name_a_screen_reader_can_say() {
             }
         };
         check("welcome and discover");
+        if shell == Shell::Tv {
+            // The TV's tiles are said as what they are, by name.
+            let tile = s.labelled("Tidewave").into_iter().next().expect("a tile for Tidewave");
+            assert_eq!(tile.accessible_role(), Some(AccessibleRole::Button), "the TV's tile is a button");
+        }
         for page in 1..=3 {
             s.store().set_page(page);
             check(&format!("page {page}"));

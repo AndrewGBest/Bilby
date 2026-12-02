@@ -6,6 +6,12 @@ any release may change how something works.
 
 ## Unreleased
 
+- On a TV, nothing is drawn in the bottom edge that many sets cut off, as at the top
+  and the sides; a screen reader names the tiles, the buttons and what each setting is
+  set to; signing in to Steam in a browser leaves the highlight on Steam's row, not on
+  "Remove the PIN"; and the kind of app to offer first no longer changes unseen where
+  it does not apply.
+
 - Three bits of small text are easier to read: why a file will not work on this
   device, the captions in the security details, and "Featured" on the home page's
   banner.
