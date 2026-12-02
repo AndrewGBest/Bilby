@@ -3,7 +3,7 @@
 
 import { Theme } from "theme.slint";
 import { Detail, OptionRow, SameRow, SourceSafety, Store, Weighed } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, ConfirmButton, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press, TextField } from "widgets.slint";
+import { AppIcon, Chip, ChoiceChip, Button, ConfirmButton, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press, TextField, Callout } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
 // Another source the same app can come from: the same five things about it, and
@@ -1817,7 +1817,7 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
-            if root.has-option && root.best.note != "" : Text { text: root.best.note; color: Theme.warn; font-size: 12px; wrap: word-wrap; }
+            if root.has-option && root.best.note != "" : Callout { text: root.best.note; }
 
             if Store.installed-version != "" || Store.outside-update : Rectangle {
                 height: max(40px, banner.preferred-height + 20px);
@@ -1940,7 +1940,7 @@ export component DetailsBody inherits Rectangle {
                 }
             }
             if Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: 13px; font-weight: 600; wrap: word-wrap; }
-            if Store.warning != "" : Text { text: Store.warning; color: Theme.warn; font-size: 13px; wrap: word-wrap; }
+            if Store.warning != "" : Callout { text: Store.warning; }
             if Store.removal-link != "" : HorizontalLayout {
                 alignment: start;
                 Button {
@@ -1950,27 +1950,14 @@ export component DetailsBody inherits Rectangle {
                     clicked => { Store.open-url(Store.removal-link); }
                 }
             }
-            if Store.need-note != "" : Text { text: Store.need-note; color: Theme.warn; font-size: 13px; wrap: word-wrap; }
+            if Store.need-note != "" : Callout { text: Store.need-note; }
             // Something else is needed first, and this store can install it.
             if Store.helper-id != "" : HorizontalLayout {
                 alignment: start;
                 Button { primary: true; text: Store.helper-label; clicked => { Store.open(Store.helper-id); } }
             }
 
-            if Store.unavailable != "" : Rectangle {
-                height: un.preferred-height + 28px;
-                border-radius: 12px;
-                background: Theme.warn.with-alpha(0.1);
-                un := Text {
-                    x: 14px;
-                    width: parent.width - 28px;
-                    text: Store.unavailable;
-                    color: Theme.warn;
-                    font-size: 14px;
-                    wrap: word-wrap;
-                    vertical-alignment: center;
-                }
-            }
+            if Store.unavailable != "" : Callout { text: Store.unavailable; font-size: 14px; }
 
             // Not for this device: what does the same job comes right after saying so.
             if Store.similar.length > 0 && Store.unavailable != "" : SimilarPanel { compact: root.compact; }

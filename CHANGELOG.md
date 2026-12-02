@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- An app page's warnings (not for this device, something else needed first, a note
+  on the file offered) all look the same: in a tinted box, read out as one.
+
 - Every box to type in (Settings, the review form) looks the same, as tall as the
   button beside it, with an outline that can be found and the keyboard's ring.
 
