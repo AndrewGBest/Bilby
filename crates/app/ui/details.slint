@@ -3,7 +3,7 @@
 
 import { Theme } from "theme.slint";
 import { Detail, OptionRow, SameRow, SourceSafety, Store, Weighed } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, ConfirmButton, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press } from "widgets.slint";
+import { AppIcon, Chip, ChoiceChip, Button, ConfirmButton, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press, TextField } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
 // Another source the same app can come from: the same five things about it, and
@@ -539,62 +539,22 @@ component ReviewForm inherits Rectangle {
                     }
                 }
                 // A title only where one of the places it goes to shows one.
-                Rectangle {
+                title-input := TextField {
                     visible: Store.review-titled;
-                    height: self.visible ? 38px : 0px;
-                    border-radius: 8px;
-                    background: Theme.bg;
-                    border-width: 1px;
-                    border-color: title-input.has-focus ? Theme.focus : Theme.stroke;
-                    title-input := TextInput {
-                        x: 10px;
-                        width: parent.width - 20px;
-                        height: 100%;
-                        color: Theme.text;
-                        font-size: 13px;
-                        single-line: true;
-                        vertical-alignment: center;
-                        accessible-label: @tr("Title of your review");
-                    }
-                    if title-input.text == "" : Text { x: 10px; text: @tr("A short title"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                    height: self.visible ? 40px : 0px;
+                    placeholder: @tr("A short title");
+                    label: @tr("Title of your review");
                 }
-                Rectangle {
-                    height: max(110px, text-input.preferred-height + 20px);
-                    border-radius: 8px;
-                    background: Theme.bg;
-                    border-width: 1px;
-                    border-color: text-input.has-focus ? Theme.focus : Theme.stroke;
-                    text-input := TextInput {
-                        x: 10px;
-                        y: 10px;
-                        width: parent.width - 20px;
-                        height: parent.height - 20px;
-                        color: Theme.text;
-                        font-size: 13px;
-                        single-line: false;
-                        wrap: word-wrap;
-                        accessible-label: @tr("Your review");
-                    }
-                    if text-input.text == "" : Text { x: 10px; y: 10px; text: @tr("What do you think of it?"); color: Theme.text-dim; font-size: 13px; }
+                text-input := TextField {
+                    placeholder: @tr("What do you think of it?");
+                    label: @tr("Your review");
+                    lines: true;
                 }
-                Rectangle {
+                name-input := TextField {
                     visible: Store.review-from-here;
-                    height: self.visible ? 38px : 0px;
-                    border-radius: 8px;
-                    background: Theme.bg;
-                    border-width: 1px;
-                    border-color: name-input.has-focus ? Theme.focus : Theme.stroke;
-                    name-input := TextInput {
-                        x: 10px;
-                        width: parent.width - 20px;
-                        height: 100%;
-                        color: Theme.text;
-                        font-size: 13px;
-                        single-line: true;
-                        vertical-alignment: center;
-                        accessible-label: @tr("Name to show next to your review");
-                    }
-                    if name-input.text == "" : Text { x: 10px; text: @tr("The name to show next to it"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                    height: self.visible ? 40px : 0px;
+                    placeholder: @tr("The name to show next to it");
+                    label: @tr("Name to show next to your review");
                 }
                 Text {
                     text: Store.review-places.length > 1 ? @tr("Leave it at:") : @tr("It goes to:");

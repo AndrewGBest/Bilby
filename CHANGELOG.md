@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- Every box to type in (Settings, the review form) looks the same, as tall as the
+  button beside it, with an outline that can be found and the keyboard's ring.
+
 - Removing a source, a plugin or a Prowlarr connection, and signing out of Steam, GOG
   or GitHub, ask first, as removing and uninstalling apps already did. A question
   left unanswered for a few seconds, or asked on another app's page, no longer acts

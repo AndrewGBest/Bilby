@@ -453,6 +453,56 @@ export component Toggle inherits Rectangle {
     }
 }
 
+// A box to type into, the same everywhere: an outline that can be found, the
+// keyboard's ring while it has the focus, and a hint while it is empty.
+export component TextField inherits Rectangle {
+    in-out property <string> text <=> input.text;
+    // Shown while nothing is typed: an example, or what to type.
+    in property <string> placeholder;
+    // What a screen reader calls it.
+    in property <string> label;
+    // A password or a key: shown as dots.
+    in property <bool> secret;
+    // Several lines (a review), not one.
+    in property <bool> lines;
+    out property <bool> has-focus: input.has-focus;
+    callback accepted(string);
+    callback edited(string);
+    forward-focus: input;
+    min-height: root.lines ? max(110px, input.preferred-height + 20px) : 40px;
+    border-radius: 8px;
+    background: Theme.bg;
+    border-width: input.has-focus ? 2px : 1px;
+    border-color: input.has-focus ? Theme.focus : Theme.edge;
+    clip: true;
+    if input.text == "" : Text {
+        x: 12px;
+        y: root.lines ? 10px : 0px;
+        width: parent.width - 24px;
+        height: root.lines ? self.preferred-height : parent.height;
+        text: root.placeholder;
+        color: Theme.text-dim;
+        font-size: 13px;
+        vertical-alignment: center;
+        overflow: elide;
+    }
+    input := TextInput {
+        x: 12px;
+        y: root.lines ? 10px : 0px;
+        width: parent.width - 24px;
+        height: root.lines ? parent.height - 20px : parent.height;
+        color: Theme.text;
+        font-size: 13px;
+        single-line: !root.lines;
+        wrap: root.lines ? word-wrap : no-wrap;
+        vertical-alignment: root.lines ? top : center;
+        input-type: root.secret ? InputType.password : InputType.text;
+        accessible-label: root.label;
+        accepted => { root.accepted(self.text); }
+        edited => { root.edited(self.text); }
+    }
+}
+
 export component SearchField inherits Rectangle {
     in-out property <string> text <=> input.text;
     in property <string> placeholder: @tr("Search apps");

@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
-import { ChoiceChip, Button, Busy, ConfirmButton, Toggle, SafetyRows, SafetyTally } from "widgets.slint";
+import { ChoiceChip, Button, Busy, ConfirmButton, Toggle, SafetyRows, SafetyTally, TextField } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
 // One app out of several for the same service, chosen from a list that drops down.
@@ -352,28 +352,14 @@ export component SettingsBody inherits Rectangle {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Rectangle {
+                    own-input := TextField {
                         horizontal-stretch: 1;
-                        height: 36px;
-                        border-radius: 8px;
-                        background: Theme.bg;
-                        border-width: 1px;
-                        border-color: own-input.has-focus ? Theme.focus : Theme.stroke;
-                        own-input := TextInput {
-                            x: 10px;
-                            width: parent.width - 20px;
-                            height: 100%;
-                            color: Theme.text;
-                            font-size: 13px;
-                            single-line: true;
-                            vertical-alignment: center;
-                            accessible-label: @tr("Address of a list of apps");
-                            accepted => {
-                                Store.add-own-source(self.text);
-                                self.text = "";
-                            }
+                        placeholder: "https://your-server/apps.json";
+                        label: @tr("Address of a list of apps");
+                        accepted => {
+                            Store.add-own-source(self.text);
+                            self.text = "";
                         }
-                        if own-input.text == "" : Text { x: 10px; text: "https://your-server/apps.json"; color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
                     }
                     Button {
                         primary: true;
@@ -466,69 +452,24 @@ export component SettingsBody inherits Rectangle {
                     }
                     HorizontalLayout {
                         spacing: 8px;
-                        Rectangle {
+                        qbt-address := TextField {
                             horizontal-stretch: 2;
-                            height: 36px;
-                            border-radius: 8px;
-                            background: Theme.bg;
-                            border-width: 1px;
-                            border-color: qbt-address.has-focus ? Theme.focus : Theme.stroke;
-                            clip: true;
-                            qbt-address := TextInput {
-                                x: 10px;
-                                width: parent.width - 20px;
-                                height: 100%;
-                                text: Store.qbittorrent-address;
-                                color: Theme.text;
-                                font-size: 13px;
-                                single-line: true;
-                                vertical-alignment: center;
-                                accessible-label: @tr("Address of qBittorrent's web interface");
-                            }
-                            if qbt-address.text == "" : Text { x: 10px; text: "http://localhost:8080"; color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                            text: Store.qbittorrent-address;
+                            placeholder: "http://localhost:8080";
+                            label: @tr("Address of qBittorrent's web interface");
                         }
-                        Rectangle {
+                        qbt-name := TextField {
                             horizontal-stretch: 1;
-                            height: 36px;
-                            border-radius: 8px;
-                            background: Theme.bg;
-                            border-width: 1px;
-                            border-color: qbt-name.has-focus ? Theme.focus : Theme.stroke;
-                            clip: true;
-                            qbt-name := TextInput {
-                                x: 10px;
-                                width: parent.width - 20px;
-                                height: 100%;
-                                text: Store.qbittorrent-name;
-                                color: Theme.text;
-                                font-size: 13px;
-                                single-line: true;
-                                vertical-alignment: center;
-                                accessible-label: @tr("Name to sign in to qBittorrent with");
-                            }
-                            if qbt-name.text == "" : Text { x: 10px; text: @tr("Name"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                            text: Store.qbittorrent-name;
+                            placeholder: @tr("Name");
+                            label: @tr("Name to sign in to qBittorrent with");
                         }
-                        Rectangle {
+                        qbt-password := TextField {
                             horizontal-stretch: 1;
-                            height: 36px;
-                            border-radius: 8px;
-                            background: Theme.bg;
-                            border-width: 1px;
-                            border-color: qbt-password.has-focus ? Theme.focus : Theme.stroke;
-                            clip: true;
-                            qbt-password := TextInput {
-                                x: 10px;
-                                width: parent.width - 20px;
-                                height: 100%;
-                                color: Theme.text;
-                                font-size: 13px;
-                                single-line: true;
-                                input-type: password;
-                                vertical-alignment: center;
-                                accessible-label: @tr("Password to sign in to qBittorrent with");
-                                accepted => { Store.connect-qbittorrent(qbt-address.text, qbt-name.text, self.text); self.text = ""; }
-                            }
-                            if qbt-password.text == "" : Text { x: 10px; text: Store.qbittorrent-has-password ? @tr("Password (saved)") : @tr("Password"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                            placeholder: Store.qbittorrent-has-password ? @tr("Password (saved)") : @tr("Password");
+                            label: @tr("Password to sign in to qBittorrent with");
+                            secret: true;
+                            accepted => { Store.connect-qbittorrent(qbt-address.text, qbt-name.text, self.text); self.text = ""; }
                         }
                         Button {
                             primary: true;
@@ -563,29 +504,14 @@ export component SettingsBody inherits Rectangle {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Rectangle {
+                    plugin-input := TextField {
                         horizontal-stretch: 1;
-                        height: 36px;
-                        border-radius: 8px;
-                        background: Theme.bg;
-                        border-width: 1px;
-                        border-color: plugin-input.has-focus ? Theme.focus : Theme.stroke;
-                        clip: true;
-                        plugin-input := TextInput {
-                            x: 10px;
-                            width: parent.width - 20px;
-                            height: 100%;
-                            color: Theme.text;
-                            font-size: 13px;
-                            single-line: true;
-                            vertical-alignment: center;
-                            accessible-label: @tr("A plugin's file or address");
-                            accepted => {
-                                Store.add-torrent-plugin(self.text);
-                                self.text = "";
-                            }
+                        placeholder: "https://…/plugin.py";
+                        label: @tr("A plugin's file or address");
+                        accepted => {
+                            Store.add-torrent-plugin(self.text);
+                            self.text = "";
                         }
-                        if plugin-input.text == "" : Text { x: 10px; text: "https://…/plugin.py"; color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
                     }
                     Button {
                         primary: true;
@@ -647,48 +573,18 @@ export component SettingsBody inherits Rectangle {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Rectangle {
+                    indexers-address := TextField {
                         horizontal-stretch: 2;
-                        height: 36px;
-                        border-radius: 8px;
-                        background: Theme.bg;
-                        border-width: 1px;
-                        border-color: indexers-address.has-focus ? Theme.focus : Theme.stroke;
-                        clip: true;
-                        indexers-address := TextInput {
-                            x: 10px;
-                            width: parent.width - 20px;
-                            height: 100%;
-                            text: Store.indexers-address;
-                            color: Theme.text;
-                            font-size: 13px;
-                            single-line: true;
-                            vertical-alignment: center;
-                            accessible-label: @tr("Address of Prowlarr or Jackett");
-                        }
-                        if indexers-address.text == "" : Text { x: 10px; text: "http://localhost:9696"; color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                        text: Store.indexers-address;
+                        placeholder: "http://localhost:9696";
+                        label: @tr("Address of Prowlarr or Jackett");
                     }
-                    Rectangle {
+                    indexers-key := TextField {
                         horizontal-stretch: 2;
-                        height: 36px;
-                        border-radius: 8px;
-                        background: Theme.bg;
-                        border-width: 1px;
-                        border-color: indexers-key.has-focus ? Theme.focus : Theme.stroke;
-                        clip: true;
-                        indexers-key := TextInput {
-                            x: 10px;
-                            width: parent.width - 20px;
-                            height: 100%;
-                            color: Theme.text;
-                            font-size: 13px;
-                            single-line: true;
-                            input-type: password;
-                            vertical-alignment: center;
-                            accessible-label: @tr("API key of Prowlarr or Jackett");
-                            accepted => { Store.connect-indexers(indexers-address.text, self.text); self.text = ""; }
-                        }
-                        if indexers-key.text == "" : Text { x: 10px; text: Store.indexers-has-key ? @tr("API key (saved)") : @tr("API key"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
+                        placeholder: Store.indexers-has-key ? @tr("API key (saved)") : @tr("API key");
+                        label: @tr("API key of Prowlarr or Jackett");
+                        secret: true;
+                        accepted => { Store.connect-indexers(indexers-address.text, self.text); self.text = ""; }
                     }
                     Button {
                         primary: true;
@@ -1233,36 +1129,16 @@ export component SettingsBody inherits Rectangle {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Rectangle {
+                    token := TextField {
                         horizontal-stretch: 1;
-                        height: 40px;
-                        border-radius: 10px;
-                        background: Theme.bg;
-                        border-width: token.has-focus ? 2px : 1px;
-                        border-color: token.has-focus ? Theme.accent : Theme.stroke;
-                        if token.text == "" : Text {
-                            x: 12px;
-                            text: Store.has-token ? @tr("Paste a new token to replace it") : @tr("Paste a token");
-                            color: Theme.text-dim;
-                            font-size: 13px;
-                            vertical-alignment: center;
-                        }
-                        token := TextInput {
-                            x: 12px;
-                            width: parent.width - 24px;
-                            height: 100%;
-                            color: Theme.text;
-                            font-size: 13px;
-                            single-line: true;
-                            input-type: password;
-                            vertical-alignment: center;
-                            accessible-label: @tr("GitHub token");
-                            edited => { root.token-saved = false; }
-                            accepted => {
-                                Store.save-token(self.text);
-                                self.text = "";
-                                root.token-saved = true;
-                            }
+                        placeholder: Store.has-token ? @tr("Paste a new token to replace it") : @tr("Paste a token");
+                        label: @tr("GitHub token");
+                        secret: true;
+                        edited => { root.token-saved = false; }
+                        accepted => {
+                            Store.save-token(self.text);
+                            self.text = "";
+                            root.token-saved = true;
                         }
                     }
                     Button {
@@ -1310,28 +1186,14 @@ export component SettingsBody inherits Rectangle {
                 }
                 HorizontalLayout {
                     spacing: 8px;
-                    Rectangle {
+                    folder-input := TextField {
                         horizontal-stretch: 1;
-                        height: 36px;
-                        border-radius: 8px;
-                        background: Theme.bg;
-                        border-width: 1px;
-                        border-color: folder-input.has-focus ? Theme.focus : Theme.stroke;
-                        folder-input := TextInput {
-                            x: 10px;
-                            width: parent.width - 20px;
-                            height: 100%;
-                            color: Theme.text;
-                            font-size: 13px;
-                            single-line: true;
-                            vertical-alignment: center;
-                            accessible-label: @tr("Downloads folder path");
-                            accepted => {
-                                Store.set-downloads(self.text);
-                                self.text = "";
-                            }
+                        placeholder: @tr("Or type a folder's full path and press Enter");
+                        label: @tr("Downloads folder path");
+                        accepted => {
+                            Store.set-downloads(self.text);
+                            self.text = "";
                         }
-                        if folder-input.text == "" : Text { x: 10px; text: @tr("Or type a folder's full path and press Enter"); color: Theme.text-dim; font-size: 13px; vertical-alignment: center; }
                     }
                 }
                 HorizontalLayout {
