@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- The README's privacy table now lists everything Bilby sends and to whom, among it
+  what a torrent download makes public, and PRIVACY.md says it in short. Settings ›
+  Privacy shows the number the ratings service needs to remove your reviews.
+
 - About says whose Bilby is, that it comes with no warranty, and whose lists it
   carries, and opens Bilby's licence with the notices owed to everything it is built
   from. Each release carries them too, inside the program and beside it.

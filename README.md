@@ -313,18 +313,25 @@ what those requests carry:
 | When you | Bilby contacts | It learns |
 |---|---|---|
 | Search or open an app | Every source switched on for your device (a search), or that app's source (opening it) | What you searched for or opened, and your network address, as with any website |
+| Search | The Internet Archive, unless switched off (Settings › Sources › Torrents); and the search plugins, Prowlarr, Jackett or qBittorrent you added, which pass it on to the sites they search | What you searched for |
+| See prices | The stores that sell (Steam, GOG, Microsoft, Apple, Google Play) | The country prices are asked for: the one chosen in Settings, or this device's |
+| Open a Steam game | ProtonDB, besides Steam | Which game (its Steam number), to say how well it runs on Linux |
 | Open Bilby, or check for updates | The sources of the apps in your library, and GitHub for Bilby's own releases | Which apps were checked for updates. Can be switched off for start-up |
+| Use Bilby | GitHub (AreWeAntiCheatYet's list of games their anti-cheat keeps off Linux, and the shared lists of recipes), and Microsoft for winget's index where Windows apps are offered | That someone fetched those lists: the anti-cheat list once a day, the others when the copy kept on your device is old |
 | See a web app's tile | That website, and wherever it keeps its icon | That someone fetched its front page and icon, once; the icon is then kept on your device |
 | Play a store's trailer for the first time | Cisco | That this device fetched Cisco's OpenH264, the video decoder Bilby plays trailers with: Cisco's licence for it covers only a copy fetched from Cisco. Once; it is then kept on your device. Can be switched off in Settings › Privacy, and trailers then open in another player |
+| Download a torrent | Everyone sharing that torrent, the trackers it names, and the network of torrent clients that finds them (the DHT) | **Your network address, and which torrent you are fetching: in public, to anyone who looks**, which is what copyright holders watch for. Bilby tells the others it is "Bilby" and its version. It never waits for others to connect, tells the local network nothing, and stops sharing when the download ends, unless you choose to keep sharing |
 | Have ratings switched on | The ratings service GNOME and KDE use | That *someone* downloaded the full list of ratings, once a day |
 | Open an app that has reviews | The same service | Which app's reviews were asked for. No user id is sent |
-| Sign in to Steam | Steam | That this device signed in, as with any browser or app. Optional. With a QR code, Steam gives Bilby a key to the account, which Bilby uses once to read the list and then discards; in a browser, no key reaches Bilby at all. Either way only the list of what you own is kept, on this device, and Sign out removes it |
-| Write a review | The ratings service GNOME and KDE use, for apps it covers | Your review, the name you chose to sign it with, your language and a random number made on this device, which the service needs to tell reviewers apart. For a store that takes reviews only on its own page, Bilby sends nothing: it opens the page |
+| Write a review | The ratings service GNOME and KDE use, for apps it covers | Your review, the name you chose to sign it with, your language, which system you use and which version of the app, and a random number made on this device, which the service needs to tell reviewers apart. The service keeps your network address in its log for five years ([its privacy page](https://odrs.gnome.org/privacy)); to have your reviews removed, give it that number, which Settings › Privacy shows. For a store that takes reviews only on its own page, Bilby sends nothing: it opens the page |
 | Post a review on Steam or GOG | Steam or GOG, from their own page in Bilby's sign-in window | Your review, posted in public under your account there, as if you had written it on their site. The sign-in stays inside that window's own storage on this device, limited to that store's addresses; Bilby hands the window your words and hears back only "posted" or why not. Sign out removes it |
+| Sign in to Steam | Steam | That this device signed in, as with any browser or app. Optional. With a QR code, Steam gives Bilby a key to the account, which Bilby uses once to read the list and then discards; in a browser, no key reaches Bilby at all. Either way only the list of what you own is kept, on this device, and Sign out removes it |
 | Sign in to GOG | GOG | That this device signed in. Optional. GOG gives Bilby a key, which is used once to read the list of what you own and then discarded |
-| Sign in to GitHub | GitHub | Which account is asking. Optional; it only raises GitHub's hourly limit, and Bilby asks for no access to the account |
+| Sign in to GitHub | GitHub | Which account is asking. Optional; it raises GitHub's hourly limit, and for that asks for no access to the account. Reporting a problem with a recipe, or voting on one, asks for more: GitHub's `public_repo`, which can write to your public repositories, because GitHub has no narrower way to let an app open an issue. That key is then kept in your settings file on this device, and Sign out removes it |
+| Report a problem with a recipe, or vote on one | GitHub, in public, on the recipes' repository | Your GitHub name, and what the window says it will send before it does: the kind of system, and the Proton used |
 
 Ratings and reviews can be switched off in Settings, which stops both requests.
+[PRIVACY.md](PRIVACY.md) says the same in short, as a privacy policy.
 
 ### It will stay that way
 

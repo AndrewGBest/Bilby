@@ -2081,5 +2081,10 @@
  "The OpenH264 fetched is not the file Cisco published, and was not kept.": "取得した OpenH264 は Cisco が公開したファイルではないため、保存しませんでした。",
  "Licences and notices": "ライセンスと表示",
  "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.": "Copyright © Bilby の貢献者。Bilby はフリーソフトウェアです。GNU 一般公衆利用許諾書 第 3 版に従って共有・改変できます。一切の保証はありません。",
- "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "他の人が作ったリストを同梱しています：AreWeAntiCheatYet のもの（MIT）、StevenBlack の hosts と Tiuxo・brijrajparmar27 のリスト（CC BY 4.0）、Block List Project のもの、Google の Chrome UX Report（CC BY 4.0）。ProtonDB のレポートは表示する場所で取得します。"
+ "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "他の人が作ったリストを同梱しています：AreWeAntiCheatYet のもの（MIT）、StevenBlack の hosts と Tiuxo・brijrajparmar27 のリスト（CC BY 4.0）、Block List Project のもの、Google の Chrome UX Report（CC BY 4.0）。ProtonDB のレポートは表示する場所で取得します。",
+ "Its privacy page": "そのプライバシーページ",
+ "Reviews you wrote": "あなたが書いたレビュー",
+ "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "評価サービスは、このデバイスで作った番号でここで書いたレビューを見分けます。削除してもらうには、この番号を伝えてください。方法はそのプライバシーページにあります。",
+ "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "評価サービスはこの番号でここで書いたレビューを見分けます：{}。削除してもらうには番号を伝えてください。方法は odrs.gnome.org/privacy にあります。",
+ "Your reviewer number": "あなたのレビュー投稿者番号"
 }

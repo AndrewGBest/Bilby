@@ -1446,6 +1446,10 @@ msgid "It worked"
 msgstr "動いた"
 
 msgctxt "SettingsCards"
+msgid "Its privacy page"
+msgstr "そのプライバシーページ"
+
+msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "ウィンドウを閉じても Bilby をシステムトレイに残す"
 
@@ -2427,6 +2431,10 @@ msgid "Reviews are written by people who own the game, on Steam."
 msgstr "レビューは、このゲームを所有している人が Steam で書いたものです。"
 
 msgctxt "SettingsCards"
+msgid "Reviews you wrote"
+msgstr "あなたが書いたレビュー"
+
+msgctxt "SettingsCards"
 msgid "Same as the others"
 msgstr "他と同じ"
 
@@ -3176,6 +3184,14 @@ msgid "The name to show next to it"
 msgstr "横に表示する名前"
 
 msgctxt "SettingsCards"
+msgid "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how."
+msgstr "評価サービスは、このデバイスで作った番号でここで書いたレビューを見分けます。削除してもらうには、この番号を伝えてください。方法はそのプライバシーページにあります。"
+
+msgctxt "TvShell"
+msgid "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how."
+msgstr "評価サービスはこの番号でここで書いたレビューを見分けます：{}。削除してもらうには番号を伝えてください。方法は odrs.gnome.org/privacy にあります。"
+
+msgctxt "SettingsCards"
 msgid "The service GNOME and KDE use"
 msgstr "GNOME と KDE が使うサービス"
 
@@ -3802,6 +3818,10 @@ msgstr "{} のレビュー"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "{} のレビュー"
+
+msgctxt "SettingsCards"
+msgid "Your reviewer number"
+msgstr "あなたのレビュー投稿者番号"
 
 msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."

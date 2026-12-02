@@ -186,6 +186,8 @@ impl App {
                 state.reviewer = kept;
                 state.reviewer_name = name;
             });
+            // Settings › Privacy shows it from now on.
+            store.set_reviewer_number(writer_id.as_str().into());
         }
         let version = store.get_installed_version().to_string();
         let page = store.get_app().id.to_string();

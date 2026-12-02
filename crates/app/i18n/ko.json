@@ -2081,5 +2081,10 @@
  "The OpenH264 fetched is not the file Cisco published, and was not kept.": "받은 OpenH264가 Cisco가 내놓은 파일이 아니어서 보관하지 않았습니다.",
  "Licences and notices": "라이선스 및 고지",
  "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.": "Copyright © Bilby 기여자. Bilby는 자유 소프트웨어입니다. GNU 일반 공중 사용 허가서 3판에 따라 공유하고 수정할 수 있습니다. 어떠한 보증도 없습니다.",
- "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "다른 사람이 만든 목록을 담고 있습니다: AreWeAntiCheatYet의 목록(MIT), StevenBlack의 hosts와 Tiuxo·brijrajparmar27의 목록(CC BY 4.0), Block List Project의 목록, Google의 Chrome UX Report(CC BY 4.0). ProtonDB의 보고는 표시되는 곳에서 가져옵니다."
+ "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "다른 사람이 만든 목록을 담고 있습니다: AreWeAntiCheatYet의 목록(MIT), StevenBlack의 hosts와 Tiuxo·brijrajparmar27의 목록(CC BY 4.0), Block List Project의 목록, Google의 Chrome UX Report(CC BY 4.0). ProtonDB의 보고는 표시되는 곳에서 가져옵니다.",
+ "Its privacy page": "해당 개인정보 페이지",
+ "Reviews you wrote": "작성한 리뷰",
+ "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "평가 서비스는 이 기기에서 만든 번호로 여기서 쓴 리뷰를 구분합니다. 삭제를 원하면 이 번호를 알려 주세요. 방법은 해당 개인정보 페이지에 있습니다.",
+ "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "평가 서비스는 이 번호로 여기서 쓴 리뷰를 구분합니다: {}. 삭제를 원하면 번호를 알려 주세요. 방법은 odrs.gnome.org/privacy에 있습니다.",
+ "Your reviewer number": "내 리뷰 작성자 번호"
 }

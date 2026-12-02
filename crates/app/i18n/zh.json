@@ -2081,5 +2081,10 @@
  "The OpenH264 fetched is not the file Cisco published, and was not kept.": "获取的 OpenH264 不是 Cisco 发布的文件，未予保留。",
  "Licences and notices": "许可证与声明",
  "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.": "Copyright © Bilby 贡献者。Bilby 是自由软件：你可以依照 GNU 通用公共许可证第 3 版分享和修改它。它不提供任何担保。",
- "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "它附带他人制作的列表：AreWeAntiCheatYet 的列表（MIT）、StevenBlack 的 hosts 及 Tiuxo 和 brijrajparmar27 的列表（CC BY 4.0）、Block List Project 的列表，以及 Google 的 Chrome UX Report（CC BY 4.0）。ProtonDB 的报告在显示时才会获取。"
+ "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown.": "它附带他人制作的列表：AreWeAntiCheatYet 的列表（MIT）、StevenBlack 的 hosts 及 Tiuxo 和 brijrajparmar27 的列表（CC BY 4.0）、Block List Project 的列表，以及 Google 的 Chrome UX Report（CC BY 4.0）。ProtonDB 的报告在显示时才会获取。",
+ "Its privacy page": "其隐私页面",
+ "Reviews you wrote": "你写的评价",
+ "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "评分服务通过本设备生成的一个编号识别在这里写的评价。若要删除它们，请把这个编号提供给该服务；其隐私页面说明了方法。",
+ "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "评分服务通过这个编号识别在这里写的评价：{}。若要删除它们，请提供这个编号；odrs.gnome.org/privacy 说明了方法。",
+ "Your reviewer number": "你的评价者编号"
 }

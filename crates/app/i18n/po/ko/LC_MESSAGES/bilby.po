@@ -1446,6 +1446,10 @@ msgid "It worked"
 msgstr "작동함"
 
 msgctxt "SettingsCards"
+msgid "Its privacy page"
+msgstr "해당 개인정보 페이지"
+
+msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "창을 닫아도 Bilby를 시스템 트레이에 유지"
 
@@ -2427,6 +2431,10 @@ msgid "Reviews are written by people who own the game, on Steam."
 msgstr "리뷰는 게임을 보유한 사람들이 Steam에서 작성한 것입니다."
 
 msgctxt "SettingsCards"
+msgid "Reviews you wrote"
+msgstr "작성한 리뷰"
+
+msgctxt "SettingsCards"
 msgid "Same as the others"
 msgstr "다른 앱과 동일"
 
@@ -3176,6 +3184,14 @@ msgid "The name to show next to it"
 msgstr "옆에 표시할 이름"
 
 msgctxt "SettingsCards"
+msgid "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how."
+msgstr "평가 서비스는 이 기기에서 만든 번호로 여기서 쓴 리뷰를 구분합니다. 삭제를 원하면 이 번호를 알려 주세요. 방법은 해당 개인정보 페이지에 있습니다."
+
+msgctxt "TvShell"
+msgid "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how."
+msgstr "평가 서비스는 이 번호로 여기서 쓴 리뷰를 구분합니다: {}. 삭제를 원하면 번호를 알려 주세요. 방법은 odrs.gnome.org/privacy에 있습니다."
+
+msgctxt "SettingsCards"
 msgid "The service GNOME and KDE use"
 msgstr "GNOME과 KDE가 쓰는 서비스"
 
@@ -3802,6 +3818,10 @@ msgstr "{} 리뷰"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "{} 리뷰"
+
+msgctxt "SettingsCards"
+msgid "Your reviewer number"
+msgstr "내 리뷰 작성자 번호"
 
 msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
