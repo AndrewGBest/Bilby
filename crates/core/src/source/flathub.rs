@@ -90,7 +90,7 @@ pub fn installed_apps(roots: &[PathBuf]) -> Vec<(String, String)> {
 
 #[derive(Deserialize)]
 struct SearchResponse {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::each")]
     hits: Vec<Hit>,
 }
 

@@ -59,7 +59,7 @@ fn own_picture(url: &str) -> Option<String> {
 
 #[derive(Deserialize)]
 struct Found {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::each")]
     products: Vec<Listed>,
 }
 

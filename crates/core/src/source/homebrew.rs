@@ -59,7 +59,7 @@ impl Homebrew {
 
 #[derive(Deserialize)]
 struct Analytics {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::each")]
     items: Vec<Installs>,
 }
 

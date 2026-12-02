@@ -47,7 +47,7 @@ impl Aur {
 
 #[derive(Deserialize)]
 struct RpcResponse {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::each")]
     results: Vec<Package>,
     #[serde(rename = "type")]
     kind: String,

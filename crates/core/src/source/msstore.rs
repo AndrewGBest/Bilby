@@ -94,7 +94,7 @@ struct Answer<T> {
 #[derive(Deserialize)]
 #[serde(rename_all = "PascalCase")]
 struct Found {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::each")]
     search_results: Vec<Product>,
 }
 
