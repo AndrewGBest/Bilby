@@ -1402,7 +1402,7 @@ export component DetailsBody inherits Rectangle {
                             text: root.action;
                             progress: root.mine && root.busy ? Store.install-progress : -1;
                             // One main button at a time: where something else is needed first, that is it.
-                            primary: !(root.mine && root.busy) && Store.helper-id == "";
+                    primary: !(root.mine && root.busy) && Store.helper-id == "";
                             enabled: !root.busy || root.mine;
                             accessible-label: (root.mine && root.busy ? @tr("Cancel") : root.outside ? @tr("Update") : root.open-instead ? @tr("Open") : root.best.verb) + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label);
                             clicked => { root.act(); }
@@ -1418,7 +1418,7 @@ export component DetailsBody inherits Rectangle {
                     text: root.action;
                     progress: root.mine && root.busy ? Store.install-progress : -1;
                     // One main button at a time: where something else is needed first, that is it.
-                            primary: !(root.mine && root.busy) && Store.helper-id == "";
+                    primary: !(root.mine && root.busy) && Store.helper-id == "";
                     enabled: !root.busy || root.mine;
                     accessible-label: (root.mine && root.busy ? @tr("Cancel") : root.outside ? @tr("Update") : root.open-instead ? @tr("Open") : root.best.verb) + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label);
                     clicked => { root.act(); }
@@ -1434,6 +1434,29 @@ export component DetailsBody inherits Rectangle {
                     clicked => { Store.toggle-favourite(); }
                 }
             }
+            // Whether it can be used here, straight under the button that would install
+            // it, before anything else: not for this device, something needed first
+            // (and the way to it), a caution about the file offered.
+            if root.has-option && root.best.note != "" : Callout { text: root.best.note; }
+            if Store.warning != "" : Callout { text: Store.warning; }
+            if Store.removal-link != "" : HorizontalLayout {
+                alignment: start;
+                Button {
+                    text: @tr("Yours? Ask the Internet Archive to remove it") + "  ↗";
+                    primary: false;
+                    accessible-label: @tr("How to ask the Internet Archive to remove this");
+                    clicked => { Store.open-url(Store.removal-link); }
+                }
+            }
+            if Store.need-note != "" : Callout { text: Store.need-note; }
+            // Something else is needed first, and this store can install it.
+            if Store.helper-id != "" : HorizontalLayout {
+                alignment: start;
+                Button { primary: true; text: Store.helper-label; clicked => { Store.open(Store.helper-id); } }
+            }
+            if Store.unavailable != "" : Callout { text: Store.unavailable; font-size: Theme.text-label; }
+            // Not for this device: what does the same job comes right after saying so.
+            if Store.similar.length > 0 && Store.unavailable != "" : SimilarPanel { compact: root.compact; }
             // A service with several apps: which one this is, as a list to choose from.
             if Store.app-family.length > 0 : FamilyPanel {
                 service: Store.app-family-name;
@@ -1818,7 +1841,6 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
-            if root.has-option && root.best.note != "" : Callout { text: root.best.note; }
 
             if Store.installed-version != "" || Store.outside-update : Rectangle {
                 height: max(40px, banner.preferred-height + 20px);
@@ -1941,27 +1963,6 @@ export component DetailsBody inherits Rectangle {
                 }
             }
             if Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: Theme.text-body; font-weight: 600; wrap: word-wrap; }
-            if Store.warning != "" : Callout { text: Store.warning; }
-            if Store.removal-link != "" : HorizontalLayout {
-                alignment: start;
-                Button {
-                    text: @tr("Yours? Ask the Internet Archive to remove it") + "  ↗";
-                    primary: false;
-                    accessible-label: @tr("How to ask the Internet Archive to remove this");
-                    clicked => { Store.open-url(Store.removal-link); }
-                }
-            }
-            if Store.need-note != "" : Callout { text: Store.need-note; }
-            // Something else is needed first, and this store can install it.
-            if Store.helper-id != "" : HorizontalLayout {
-                alignment: start;
-                Button { primary: true; text: Store.helper-label; clicked => { Store.open(Store.helper-id); } }
-            }
-
-            if Store.unavailable != "" : Callout { text: Store.unavailable; font-size: Theme.text-label; }
-
-            // Not for this device: what does the same job comes right after saying so.
-            if Store.similar.length > 0 && Store.unavailable != "" : SimilarPanel { compact: root.compact; }
 
 
             // Someone who already has the app wants to know what changed, as in any store.
