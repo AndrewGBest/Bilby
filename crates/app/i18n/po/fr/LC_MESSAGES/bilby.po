@@ -2017,6 +2017,10 @@ msgid "Press Left or Right for another country"
 msgstr "Appuyez sur Gauche ou Droite pour un autre pays"
 
 msgctxt "TvShell"
+msgid "Press OK again"
+msgstr "Appuyez à nouveau sur OK"
+
+msgctxt "TvShell"
 msgid "Press OK again to remove {} from this TV"
 msgstr "Appuyez encore sur OK pour supprimer {} de cette TV"
 
@@ -2137,10 +2141,6 @@ msgid "Really forget it?"
 msgstr "Vraiment l’oublier ?"
 
 msgctxt "SettingsBody"
-msgid "Really remove them?"
-msgstr "Vraiment les supprimer ?"
-
-msgctxt "TvShell"
 msgid "Really remove them?"
 msgstr "Vraiment les supprimer ?"
 

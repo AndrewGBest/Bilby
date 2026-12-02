@@ -1041,3 +1041,72 @@ fn a_tv_has_the_settings_the_other_layouts_have() {
     s.press(Key::Return);
     assert!(s.store().get_archive_unstated() != unstated || s.store().get_archive_search() != archive);
 }
+
+/// Back goes up one level at a time: from a setting to the list of sections, and only
+/// from there to Home. On an app's page, Left stops at the first button; Back leaves.
+#[test]
+fn on_a_tv_back_goes_up_one_level_and_left_does_not_leave_a_page() {
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    s.press(Key::UpArrow);
+    s.press(Key::UpArrow);
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert_eq!(s.store().get_page(), 3);
+    s.press(Key::Return);
+    s.press(Key::DownArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::Back);
+    assert_eq!(s.store().get_page(), 3, "Back from a setting stays in Settings");
+    // On the list of sections, on the first: OK goes back into it, on its first row.
+    s.press(Key::Return);
+    let shown = s.store().get_show_ratings();
+    s.press(Key::Return);
+    assert_eq!(s.store().get_show_ratings(), !shown, "back in the section, on its first row");
+    s.press(Key::Back);
+    s.press(Key::Back);
+    assert_eq!(s.store().get_page(), 0, "and from the list of sections, Home");
+
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    for _ in 0..4 {
+        s.press(Key::LeftArrow);
+    }
+    assert!(s.store().get_details_open(), "Left does not leave the page");
+    s.press(Key::Back);
+    assert!(!s.store().get_details_open(), "Back does");
+}
+
+/// Signing out on a TV takes two presses of OK: the first only asks, as the row says.
+/// Moving away, it asks nothing more.
+#[test]
+fn on_a_tv_signing_out_takes_a_second_ok() {
+    let seed = r#"{"settings":{"welcomed":true,"reduce_motion":true,"github_token":"a-token"}}"#;
+    let s = start_with("linux-tv", Shell::Tv, Some(seed));
+    s.press(Key::UpArrow);
+    s.press(Key::UpArrow);
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    // Into a section, Left to the list of them, down to the third, Accounts: Bilby's
+    // own update first, then GitHub.
+    s.press(Key::Return);
+    s.press(Key::LeftArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    s.press(Key::DownArrow);
+    assert!(s.store().get_has_token());
+    s.press(Key::Return);
+    assert!(s.store().get_has_token(), "one OK only asks");
+    let row = s.labelled("Signed in to GitHub").into_iter().next().expect("the GitHub row");
+    assert_eq!(row.accessible_value().as_deref(), Some("Press OK again"), "and its row says so");
+    // Moved away and back: asked nothing.
+    s.press(Key::UpArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert!(s.store().get_has_token(), "moving away undid the asking");
+    s.press(Key::Return);
+    assert!(!s.store().get_has_token(), "the second OK signs out");
+}

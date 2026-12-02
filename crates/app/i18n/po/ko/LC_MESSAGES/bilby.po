@@ -2015,6 +2015,10 @@ msgid "Press Left or Right for another country"
 msgstr "왼쪽 또는 오른쪽을 눌러 다른 국가 선택"
 
 msgctxt "TvShell"
+msgid "Press OK again"
+msgstr "OK를 한 번 더 누르세요"
+
+msgctxt "TvShell"
 msgid "Press OK again to remove {} from this TV"
 msgstr "이 TV에서 {}을(를) 제거하려면 OK를 다시 누르세요"
 
@@ -2135,10 +2139,6 @@ msgid "Really forget it?"
 msgstr "정말 잊을까요?"
 
 msgctxt "SettingsBody"
-msgid "Really remove them?"
-msgstr "정말 삭제할까요?"
-
-msgctxt "TvShell"
 msgid "Really remove them?"
 msgstr "정말 삭제할까요?"
 

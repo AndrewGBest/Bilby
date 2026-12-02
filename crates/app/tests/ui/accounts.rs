@@ -56,7 +56,9 @@ fn signing_in_to_github_shows_a_code_and_keeps_the_token_it_is_given() {
     tv.press(Key::Return);
     assert!(tv.store().get_has_token(), "OK on the GitHub row signs in");
     tv.press(Key::Return);
-    assert!(!tv.store().get_has_token(), "and OK again signs out");
+    assert!(tv.store().get_has_token(), "OK on it again only asks");
+    tv.press(Key::Return);
+    assert!(!tv.store().get_has_token(), "and a second OK signs out");
 }
 
 #[test]
