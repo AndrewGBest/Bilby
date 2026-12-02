@@ -3,13 +3,14 @@
 
 import { Theme } from "theme.slint";
 import { LibraryRow, Store } from "types.slint";
-import { AppIcon, Button, Busy, ProgressBar, EmptyState, Press } from "widgets.slint";
+import { AppIcon, Button, Busy, ConfirmButton, ProgressBar, EmptyState, Press } from "widgets.slint";
 import { AppRow } from "lists.slint";
 import { InfoRow } from "details.slint";
 
 component LibraryItem inherits Rectangle {
     in property <LibraryRow> entry;
     in property <bool> compact;
+    // Remove is asking whether it is meant: what it would do is said under it.
     property <bool> confirm: false;
     property <bool> updating: Store.updating-id == entry.card.id;
     // One update at a time; the others wait their turn.
@@ -74,17 +75,14 @@ component LibraryItem inherits Rectangle {
                 }
                 if !entry.outside : VerticalLayout {
                     alignment: center;
-                    Button {
-                        text: root.confirm ? @tr("Really remove?") : @tr("Remove");
-                        primary: false;
-                        danger: true;
-                        accessible-label: (root.confirm ? @tr("Confirm removing {}", entry.card.name) : @tr("Remove {}", entry.card.name));
-                        clicked => {
-                            if (root.confirm) {
-                                Store.remove-from-library(entry.card.id);
-                            }
-                            root.confirm = !root.confirm;
-                        }
+                    ConfirmButton {
+                        label: @tr("Remove");
+                        ask: @tr("Really remove?");
+                        name: @tr("Remove {}", entry.card.name);
+                        ask-name: @tr("Confirm removing {}", entry.card.name);
+                        about: entry.card.id;
+                        asking(on) => { root.confirm = on; }
+                        confirmed => { Store.remove-from-library(entry.card.id); }
                     }
                 }
             }
@@ -102,19 +100,16 @@ component LibraryItem inherits Rectangle {
                 accessible-label: (entry.status != 3 ? @tr("Details of {}", entry.card.name) : updating ? @tr("Cancel updating {}", entry.card.name) : @tr("Update {}", entry.card.name));
                 clicked => { root.act(); }
             }
-            if !entry.outside : Button {
+            if !entry.outside : ConfirmButton {
                 horizontal-stretch: 0;
                 font-size: 12px;
-                text: root.confirm ? @tr("Really remove?") : @tr("Remove");
-                primary: false;
-                danger: true;
-                accessible-label: (root.confirm ? @tr("Confirm removing {}", entry.card.name) : @tr("Remove {}", entry.card.name));
-                clicked => {
-                    if (root.confirm) {
-                        Store.remove-from-library(entry.card.id);
-                    }
-                    root.confirm = !root.confirm;
-                }
+                label: @tr("Remove");
+                ask: @tr("Really remove?");
+                name: @tr("Remove {}", entry.card.name);
+                ask-name: @tr("Confirm removing {}", entry.card.name);
+                about: entry.card.id;
+                asking(on) => { root.confirm = on; }
+                confirmed => { Store.remove-from-library(entry.card.id); }
             }
             // The two small ones keep to the left; an update fills the row.
             if entry.status != 3 : Rectangle { horizontal-stretch: 1; }

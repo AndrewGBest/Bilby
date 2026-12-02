@@ -2056,5 +2056,13 @@
   "अपडेट की सूची {n} दिन पहले लाई गई थी, इसलिए और भी हो सकते हैं।"
  ],
  "Your system asks for less motion, so it stays on.": "आपका सिस्टम कम एनिमेशन चाहता है, इसलिए यह चालू रहता है।",
- "Working": "काम चल रहा है"
+ "Working": "काम चल रहा है",
+ "Confirm forgetting this Prowlarr or Jackett": "इस Prowlarr या Jackett को भूलने की पुष्टि करें",
+ "Confirm removing the plugin {}": "प्लगइन {} हटाने की पुष्टि करें",
+ "Confirm removing the source {}": "स्रोत {} हटाने की पुष्टि करें",
+ "Confirm signing out of GOG": "GOG से साइन आउट करने की पुष्टि करें",
+ "Confirm signing out of GitHub": "GitHub से साइन आउट करने की पुष्टि करें",
+ "Confirm signing out of Steam": "Steam से साइन आउट करने की पुष्टि करें",
+ "Really forget it?": "सच में भूल जाएँ?",
+ "Really sign out?": "सच में साइन आउट करें?"
 }

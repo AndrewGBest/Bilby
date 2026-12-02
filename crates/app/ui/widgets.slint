@@ -261,6 +261,47 @@ export component Button inherits Rectangle {
     }
 }
 
+// A button for what cannot be taken back: remove, uninstall, sign out, forget a key.
+// The first press asks ("Really remove?"), the second does it. Left alone for a few
+// seconds, or when what it is about changes, it asks nothing again, so a press long
+// after, or on another app's page, does not act.
+export component ConfirmButton inherits Button {
+    // What it says before and after the first press: "Remove", "Really remove?".
+    in property <string> label;
+    in property <string> ask;
+    // What a screen reader says, before and after: "Remove Plex", "Confirm removing Plex".
+    in property <string> name: root.label;
+    in property <string> ask-name: root.ask;
+    // What it acts on (an app's id, a source's address): a change disarms it.
+    in property <string> about;
+    callback confirmed;
+    // It is asking, or no longer is: for a page that says more while it asks.
+    callback asking(bool);
+    // Asked, and about what: asking holds only while it is still about the same thing.
+    property <bool> asked: false;
+    property <string> asked-about;
+    property <bool> armed: root.asked && root.asked-about == root.about;
+    changed armed => { root.asking(root.armed); }
+    changed about => { root.asked = false; }
+    text: root.armed ? root.ask : root.label;
+    danger: true;
+    accessible-label: root.armed ? root.ask-name : root.name;
+    clicked => {
+        if (root.armed) {
+            root.asked = false;
+            root.confirmed();
+        } else {
+            root.asked = true;
+            root.asked-about = root.about;
+        }
+    }
+    Timer {
+        interval: 5s;
+        running: root.armed;
+        triggered => { root.asked = false; }
+    }
+}
+
 // An activity bar for work of unknown length.
 export component Busy inherits Rectangle {
     height: 3px;

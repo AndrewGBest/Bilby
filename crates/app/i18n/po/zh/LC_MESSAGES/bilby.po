@@ -745,12 +745,36 @@ msgid "Confirm"
 msgstr "确认"
 
 msgctxt "SettingsBody"
+msgid "Confirm forgetting this Prowlarr or Jackett"
+msgstr "确认忘记此 Prowlarr 或 Jackett"
+
+msgctxt "SettingsBody"
 msgid "Confirm removing the installers"
 msgstr "确认删除这些安装包"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the plugin {}"
+msgstr "确认移除插件 {}"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the source {}"
+msgstr "确认移除来源 {}"
 
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "确认移除 {}"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GOG"
+msgstr "确认退出 GOG"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GitHub"
+msgstr "确认退出 GitHub"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of Steam"
+msgstr "确认退出 Steam"
 
 msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
@@ -2103,6 +2127,10 @@ msgid "Reading"
 msgstr "阅读"
 
 msgctxt "SettingsBody"
+msgid "Really forget it?"
+msgstr "确定忘记吗？"
+
+msgctxt "SettingsBody"
 msgid "Really remove them?"
 msgstr "确定删除它们吗？"
 
@@ -2113,6 +2141,14 @@ msgstr "确定删除它们吗？"
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "确定要移除吗？"
+
+msgctxt "SettingsBody"
+msgid "Really remove?"
+msgstr "确定要移除吗？"
+
+msgctxt "SettingsBody"
+msgid "Really sign out?"
+msgstr "确定退出吗？"
 
 msgctxt "DetailsBody"
 msgid "Really uninstall?"

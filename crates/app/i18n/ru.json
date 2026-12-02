@@ -2084,5 +2084,13 @@
   "Список обновлений получен {n} дней назад, так что их может быть больше."
  ],
  "Your system asks for less motion, so it stays on.": "Система просит меньше анимации, поэтому параметр остаётся включённым.",
- "Working": "Выполняется"
+ "Working": "Выполняется",
+ "Confirm forgetting this Prowlarr or Jackett": "Подтвердить, что этот Prowlarr или Jackett нужно забыть",
+ "Confirm removing the plugin {}": "Подтвердить удаление плагина {}",
+ "Confirm removing the source {}": "Подтвердить удаление источника {}",
+ "Confirm signing out of GOG": "Подтвердить выход из GOG",
+ "Confirm signing out of GitHub": "Подтвердить выход из GitHub",
+ "Confirm signing out of Steam": "Подтвердить выход из Steam",
+ "Really forget it?": "Точно забыть?",
+ "Really sign out?": "Точно выйти?"
 }

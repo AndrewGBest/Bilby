@@ -745,12 +745,36 @@ msgid "Confirm"
 msgstr "पुष्टि करें"
 
 msgctxt "SettingsBody"
+msgid "Confirm forgetting this Prowlarr or Jackett"
+msgstr "इस Prowlarr या Jackett को भूलने की पुष्टि करें"
+
+msgctxt "SettingsBody"
 msgid "Confirm removing the installers"
 msgstr "इंस्टॉलर हटाने की पुष्टि करें"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the plugin {}"
+msgstr "प्लगइन {} हटाने की पुष्टि करें"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the source {}"
+msgstr "स्रोत {} हटाने की पुष्टि करें"
 
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "{} हटाने की पुष्टि करें"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GOG"
+msgstr "GOG से साइन आउट करने की पुष्टि करें"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GitHub"
+msgstr "GitHub से साइन आउट करने की पुष्टि करें"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of Steam"
+msgstr "Steam से साइन आउट करने की पुष्टि करें"
 
 msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
@@ -2105,6 +2129,10 @@ msgid "Reading"
 msgstr "पढ़ा जा रहा है"
 
 msgctxt "SettingsBody"
+msgid "Really forget it?"
+msgstr "सच में भूल जाएँ?"
+
+msgctxt "SettingsBody"
 msgid "Really remove them?"
 msgstr "क्या सच में हटाएँ?"
 
@@ -2115,6 +2143,14 @@ msgstr "क्या सच में हटाएँ?"
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "सच में हटाएँ?"
+
+msgctxt "SettingsBody"
+msgid "Really remove?"
+msgstr "सच में हटाएँ?"
+
+msgctxt "SettingsBody"
+msgid "Really sign out?"
+msgstr "सच में साइन आउट करें?"
 
 msgctxt "DetailsBody"
 msgid "Really uninstall?"

@@ -745,12 +745,36 @@ msgid "Confirm"
 msgstr "Подтвердить"
 
 msgctxt "SettingsBody"
+msgid "Confirm forgetting this Prowlarr or Jackett"
+msgstr "Подтвердить, что этот Prowlarr или Jackett нужно забыть"
+
+msgctxt "SettingsBody"
 msgid "Confirm removing the installers"
 msgstr "Подтвердить удаление установщиков"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the plugin {}"
+msgstr "Подтвердить удаление плагина {}"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the source {}"
+msgstr "Подтвердить удаление источника {}"
 
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "Подтвердить удаление {}"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GOG"
+msgstr "Подтвердить выход из GOG"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GitHub"
+msgstr "Подтвердить выход из GitHub"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of Steam"
+msgstr "Подтвердить выход из Steam"
 
 msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
@@ -2107,6 +2131,10 @@ msgid "Reading"
 msgstr "Чтение"
 
 msgctxt "SettingsBody"
+msgid "Really forget it?"
+msgstr "Точно забыть?"
+
+msgctxt "SettingsBody"
 msgid "Really remove them?"
 msgstr "Точно удалить их?"
 
@@ -2117,6 +2145,14 @@ msgstr "Точно удалить их?"
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "Точно удалить?"
+
+msgctxt "SettingsBody"
+msgid "Really remove?"
+msgstr "Точно удалить?"
+
+msgctxt "SettingsBody"
+msgid "Really sign out?"
+msgstr "Точно выйти?"
 
 msgctxt "DetailsBody"
 msgid "Really uninstall?"

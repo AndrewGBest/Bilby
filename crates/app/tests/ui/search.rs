@@ -659,6 +659,8 @@ fn prowlarr_or_jackett_is_asked_when_searching() {
     s.store().set_page(3);
     s.store().set_settings_section(1);
     s.click("Forget this Prowlarr or Jackett");
+    assert!(!s.saved().settings.indexers_key.is_empty(), "one press only asks");
+    s.click("Confirm forgetting this Prowlarr or Jackett");
     let kept = s.saved().settings;
     assert!(kept.indexers_address.is_empty() && kept.indexers_key.is_empty() && kept.indexers_kind.is_empty());
     assert!(names(&s).is_empty());

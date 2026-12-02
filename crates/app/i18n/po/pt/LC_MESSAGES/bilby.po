@@ -745,12 +745,36 @@ msgid "Confirm"
 msgstr "Confirmar"
 
 msgctxt "SettingsBody"
+msgid "Confirm forgetting this Prowlarr or Jackett"
+msgstr "Confirmar que este Prowlarr ou Jackett seja esquecido"
+
+msgctxt "SettingsBody"
 msgid "Confirm removing the installers"
 msgstr "Confirmar a remoção dos instaladores"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the plugin {}"
+msgstr "Confirmar a remoção do plugin {}"
+
+msgctxt "SettingsBody"
+msgid "Confirm removing the source {}"
+msgstr "Confirmar a remoção da fonte {}"
 
 msgctxt "LibraryItem"
 msgid "Confirm removing {}"
 msgstr "Confirmar a remoção de {}"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GOG"
+msgstr "Confirmar a saída do GOG"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of GitHub"
+msgstr "Confirmar a saída do GitHub"
+
+msgctxt "SettingsBody"
+msgid "Confirm signing out of Steam"
+msgstr "Confirmar a saída do Steam"
 
 msgctxt "DetailsBody"
 msgid "Confirm uninstalling {}"
@@ -2105,6 +2129,10 @@ msgid "Reading"
 msgstr "Leitura"
 
 msgctxt "SettingsBody"
+msgid "Really forget it?"
+msgstr "Esquecer mesmo?"
+
+msgctxt "SettingsBody"
 msgid "Really remove them?"
 msgstr "Remover mesmo?"
 
@@ -2115,6 +2143,14 @@ msgstr "Remover mesmo?"
 msgctxt "LibraryItem"
 msgid "Really remove?"
 msgstr "Remover mesmo?"
+
+msgctxt "SettingsBody"
+msgid "Really remove?"
+msgstr "Remover mesmo?"
+
+msgctxt "SettingsBody"
+msgid "Really sign out?"
+msgstr "Sair mesmo?"
 
 msgctxt "DetailsBody"
 msgid "Really uninstall?"

@@ -3,7 +3,7 @@
 
 import { Theme } from "theme.slint";
 import { Detail, OptionRow, SameRow, SourceSafety, Store, Weighed } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press } from "widgets.slint";
+import { AppIcon, Chip, ChoiceChip, Button, ConfirmButton, Busy, ProgressBar, DoneMark, Toggle, EmptyState, SafetyMark, SafetyRows, SafetyTally, SearchField, Press } from "widgets.slint";
 import { FamilyPanel } from "settings.slint";
 
 // Another source the same app can come from: the same five things about it, and
@@ -1389,7 +1389,6 @@ export component DetailsBody inherits Rectangle {
     property <bool> busy: Store.install-state == 1;
     property <bool> mine: Store.install-index == 0 && Store.install-state != 0;
     // "installed" alone means the system has it but did not say which version.
-    property <string> uninstall-armed: "";
     property <bool> is-update: Store.installed-version != "" && Store.installed-version != "installed" && Store.app.version != "" && Store.installed-version != Store.app.version;
     // An update is waiting with the tool that installed it, not with the store.
     property <bool> outside: Store.outside-update && !(mine && busy) && !Store.queued;
@@ -1909,20 +1908,14 @@ export component DetailsBody inherits Rectangle {
 
             if Store.can-uninstall : HorizontalLayout {
                 alignment: start;
-                Button {
-                    // Asked twice, and only for the app it was first asked about.
-                    property <bool> armed: root.uninstall-armed == Store.app.id;
-                    text: self.armed ? @tr("Really uninstall?") : @tr("Uninstall");
-                    primary: false;
-                    accessible-label: self.armed ? @tr("Confirm uninstalling {}", Store.app.name) : @tr("Uninstall {}", Store.app.name);
-                    clicked => {
-                        if (self.armed) {
-                            root.uninstall-armed = "";
-                            Store.remove-from-library(Store.app.id);
-                        } else {
-                            root.uninstall-armed = Store.app.id;
-                        }
-                    }
+                // Asked twice, and only for the app it was first asked about.
+                ConfirmButton {
+                    label: @tr("Uninstall");
+                    ask: @tr("Really uninstall?");
+                    name: @tr("Uninstall {}", Store.app.name);
+                    ask-name: @tr("Confirm uninstalling {}", Store.app.name);
+                    about: Store.app.id;
+                    confirmed => { Store.remove-from-library(Store.app.id); }
                 }
             }
 

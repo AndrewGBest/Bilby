@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Removing a source, a plugin or a Prowlarr connection, and signing out of Steam, GOG
+  or GitHub, ask first, as removing and uninstalling apps already did. A question
+  left unanswered for a few seconds, or asked on another app's page, no longer acts
+  on a later press.
+
 - Fields, chips and switches have an outline that can be found with weak sight, and
   only a page's main action is a filled button. On a phone, small buttons, chips,
   switches and links take a press a little outside what is drawn, as a finger lands.
