@@ -6,6 +6,12 @@ any release may change how something works.
 
 ## Unreleased
 
+- Search results are grouped more carefully: a torrent or a list of your own named
+  like a well-known app is no longer shown as that app, an entry must match every
+  other in a group, not only the first, a plugin named "lazy.nvim" is no longer taken
+  for Neovim, and a game published once per region (League of Legends) is one result,
+  each region named where you choose.
+
 - A game whose anti-cheat keeps it from being played on Linux leads with that: the
   warning is said right under its button, the button reads "Install anyway" and is no
   longer the filled one, nothing says it "works on" Linux, and its tile offers no
