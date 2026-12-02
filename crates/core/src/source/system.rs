@@ -436,7 +436,7 @@ pub fn menu_entry_command(text: &str) -> Option<(String, Vec<String>)> {
     Some((program, words.collect()))
 }
 
-/// What rpm says is installed: name -> [epoch:]version-release, written as the
+/// What rpm says is installed: name -> `[epoch:]version-release`, written as the
 /// repositories' lists write the versions on offer (no "0:"), so that the two can be
 /// compared: without the epoch, every package that has one looked out of date.
 fn rpm_installed(rpm: &Path) -> HashMap<String, String> {
