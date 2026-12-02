@@ -22,9 +22,11 @@ impl App {
     /// other download and shown in the downloads folder; nothing is run or recorded.
     pub fn download_hidden(self: &Arc<Self>, ui: &AppWindow, index: i32) {
         let store = ui.global::<Store>();
-        if store.get_install_state() == 1 {
+        // One such download at a time, and none while this page's own install runs.
+        if store.get_install_state() == 1 || self.hidden_downloads.load(Ordering::SeqCst) > 0 {
             return;
         }
+        let id = store.get_app().id.to_string();
         let asset = {
             let current = self.current.lock().unwrap();
             let Some(release) = current.release() else { return };
@@ -35,9 +37,10 @@ impl App {
         store.set_install_index(HIDDEN_BASE + index);
         store.set_install_state(1);
         store.set_install_progress(0.0);
-        self.cancel_install.store(false, Ordering::SeqCst);
+        let cancel = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        *self.cancel_hidden.lock().unwrap() = cancel.clone();
         *self.install_started.lock().unwrap() = Some(std::time::Instant::now());
-        let cancel = self.cancel_install.clone();
+        self.hidden_downloads.fetch_add(1, Ordering::SeqCst);
         self.job(
             move |app| {
                 let http = app.catalog().http();
@@ -46,13 +49,20 @@ impl App {
                     &install::save_only(),
                     &asset,
                     http.as_ref(),
-                    &app.dirs_for_download(),
+                    &app.dirs_with(None),
                     app.opener.as_ref(),
                     &mut progress,
                 )
             },
-            |app, ui, result| {
-                ui.global::<Store>().set_install_state(0);
+            move |app, ui, result| {
+                app.hidden_downloads.fetch_sub(1, Ordering::SeqCst);
+                // The page says it is done only where it still shows this download: on
+                // another app's page an install of its own may be under way.
+                let store = ui.global::<Store>();
+                let here = store.get_app().id.as_str().eq_ignore_ascii_case(&id);
+                if here && store.get_install_index() == HIDDEN_BASE + index {
+                    store.set_install_state(0);
+                }
                 match result {
                     Ok(outcome) => app.toast(ui, &outcome.message, false),
                     Err(Error::Cancelled) => app.toast(ui, "Download cancelled", false),
@@ -133,9 +143,12 @@ impl App {
             }
             return;
         }
-        if action.is_some_and(|action| !self.ask_where_to_save(&action)) {
-            return;
-        }
+        // The folder the person chose, if asked: it goes with this install, and no other.
+        let folder = match action.map(|action| self.ask_where_to_save(&action)) {
+            Some(None) => return,
+            Some(Some(folder)) => folder,
+            None => None,
+        };
         let (details, option, version) = {
             let current = self.current.lock().unwrap();
             let Some(details) = current.details.clone() else { return };
@@ -149,12 +162,10 @@ impl App {
         let name = self.name_on_page(&store, &details.summary);
         let seen =
             self.guard.lock().unwrap().as_ref().filter(|(id, _, _)| *id == here).map(|(_, seen, _)| seen.clone());
-        let mut waiting =
-            Waiting { details, option, version, index, name, folder: None, requirement, lacks_fuse, seen };
+        let waiting = Waiting { details, option, version, index, name, folder, requirement, lacks_fuse, seen };
         // One at a time: behind another app's download, this one waits its turn.
         let busy = self.installing.lock().unwrap().as_ref().map(|(_, name)| name.clone());
         if let Some(busy) = busy {
-            waiting.folder = self.asked_folder.lock().unwrap().take();
             let name = waiting.name.clone();
             self.download_queue.lock().unwrap().push_back(waiting);
             store.set_queued(true);
@@ -218,15 +229,12 @@ impl App {
             store.set_queued(false);
         }
         store.set_install_progress(0.0);
-        if folder.is_some() {
-            *self.asked_folder.lock().unwrap() = folder;
-        }
         *self.installing.lock().unwrap() = Some((details.summary.id.to_string(), asked_name.clone()));
-        self.cancel_install.store(false, Ordering::SeqCst);
+        let cancel = Arc::new(std::sync::atomic::AtomicBool::new(false));
+        *self.cancel_install.lock().unwrap() = cancel.clone();
         *self.install_started.lock().unwrap() = Some(std::time::Instant::now());
         self.show_activity(ui);
 
-        let cancel = self.cancel_install.clone();
         let inline = self.inline;
         let weak = self.ui.clone();
         let work_option = option.clone();
@@ -375,7 +383,7 @@ impl App {
                         &work_option.plan,
                         &work_option.asset,
                         http.as_ref(),
-                        &app.dirs_for_download(),
+                        &app.dirs_with(folder.clone()),
                         app.opener.as_ref(),
                         &mut progress,
                     )?
@@ -621,28 +629,26 @@ impl App {
         );
     }
 
-    /// The folders for the download about to start: as usual, but saving where the
-    /// person just said to, if they were asked.
-    pub(crate) fn dirs_for_download(&self) -> Dirs {
+    /// The folders for a download: as usual, but saving where the person said to,
+    /// when they were asked for this one.
+    pub(crate) fn dirs_with(&self, folder: Option<PathBuf>) -> Dirs {
         let mut dirs = self.dirs.clone();
-        dirs.downloads = self.asked_folder.lock().unwrap().take().unwrap_or_else(|| self.downloads_folder());
+        dirs.downloads = folder.unwrap_or_else(|| self.downloads_folder());
         dirs
     }
 
-    /// With "ask where to save each download" on: ask now. False when the person
-    /// backed out, which stops the download; true otherwise (also where this system
-    /// has no dialog to ask with, so that the setting cannot block every install).
-    pub(crate) fn ask_where_to_save(&self, action: &Action) -> bool {
+    /// With "ask where to save each download" on: ask now. None when the person backed
+    /// out, which stops the download; else the folder they chose, or none where they
+    /// were not asked (also where this system has no dialog to ask with, so that the
+    /// setting cannot block every install).
+    pub(crate) fn ask_where_to_save(&self, action: &Action) -> Option<Option<PathBuf>> {
         if !self.state.lock().unwrap().settings.ask_where || !install::saves_a_file(action) {
-            return true;
+            return Some(None);
         }
         match (self.picker)(&self.downloads_folder()) {
-            Picked::Folder(folder) => {
-                *self.asked_folder.lock().unwrap() = Some(folder);
-                true
-            }
-            Picked::Cancelled => false,
-            Picked::NoDialog => true,
+            Picked::Folder(folder) => Some(Some(folder)),
+            Picked::Cancelled => None,
+            Picked::NoDialog => Some(None),
         }
     }
 

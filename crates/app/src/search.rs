@@ -35,12 +35,15 @@ impl App {
             store.set_searching(true);
         }
         self.refresh(ui);
+        let generation = self.search_generation.load(Ordering::SeqCst);
         self.job(
             move |app| (app.catalog().category(&title, 200), title),
             move |app, ui, (apps, title)| {
-                // Only if this is still the category that is wanted.
+                // Only if this is still the category that is wanted, and no search has
+                // begun since: a search's results are not to be overwritten by it.
                 let mut browsing = app.browsing.lock().unwrap();
-                let wanted = browsing.as_ref().is_some_and(|(now, _)| *now == title);
+                let searched = app.search_generation.load(Ordering::SeqCst) != generation;
+                let wanted = browsing.as_ref().is_some_and(|(now, _)| *now == title) && !searched;
                 // On a computer or a phone the category fills the search page as a
                 // search's results do; a TV lays it out in rows of its own.
                 let store = ui.global::<Store>();

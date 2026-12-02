@@ -354,6 +354,14 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
     app.open(&ui, "github:tidewave/tidewave");
     store.invoke_install(0);
     assert_eq!(store.get_install_state(), 0, "nothing was started");
+    // The folder chosen once goes with that download only: the next, not asked, goes
+    // to the usual folder.
+    store.invoke_set_ask_where(false);
+    let in_once = std::fs::read_dir(&once).unwrap().count();
+    app.open(&ui, "github:lumen-labs/lumen");
+    store.invoke_install(0);
+    assert_eq!(std::fs::read_dir(&once).unwrap().count(), in_once, "nothing more where it was asked once");
+    assert!(dirs.downloads.exists() && std::fs::read_dir(&dirs.downloads).unwrap().count() >= 1);
 }
 
 #[test]

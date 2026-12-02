@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- Downloading a file made for another device and installing an app no longer share
+  one Cancel: each stops only itself, Bilby does not close in the middle of such a
+  download, and when it ends it no longer clears another app's page. A folder chosen
+  for one download is used for that one only. A category that finishes loading after
+  a search has begun no longer replaces the search's results, and an earlier search
+  for "the same app" no longer replaces the answer to a later one.
+
 - On a TV, "More" on an app's page is in groups under headings (this app, related,
   details and links, files for other devices), the highlighted part of a page with
   nothing to press is outlined like everything else, and a page that has scrolled up

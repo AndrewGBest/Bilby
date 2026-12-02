@@ -156,7 +156,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         details_generation: AtomicU64::new(0),
         install_when_loaded: Mutex::new(None),
         toast_generation: Arc::new(AtomicU64::new(0)),
-        cancel_install: Arc::new(AtomicBool::new(false)),
+        cancel_install: Mutex::new(Arc::new(AtomicBool::new(false))),
+        cancel_hidden: Mutex::new(Arc::new(AtomicBool::new(false))),
+        hidden_downloads: std::sync::atomic::AtomicUsize::new(0),
+        same_asked: Mutex::new(String::new()),
         install_started: Mutex::new(None),
         installing: Mutex::new(None),
         real_device: options.platform.is_none(),
@@ -252,7 +255,6 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         silent: options.inline || options.screenshot.is_some(),
         browser: options.browser.clone().unwrap_or_else(|| Arc::new(install::open_url)),
         picker: options.picker.clone().unwrap_or_else(|| Arc::new(system_picker)),
-        asked_folder: Mutex::new(None),
         self_new: Mutex::new(None),
         launch_waiting: AtomicBool::new(false),
         fetched: Mutex::new(None),
@@ -385,7 +387,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         let _ = ui;
         let started = *app.install_started.lock().unwrap();
         if !started.is_some_and(|at| at.elapsed() < std::time::Duration::from_secs(1)) {
-            app.cancel_install.store(true, Ordering::SeqCst);
+            // The Cancel pressed is the one of what this page is fetching.
+            let hidden = ui.global::<Store>().get_install_index() >= crate::cards::HIDDEN_BASE;
+            let flag = if hidden { &app.cancel_hidden } else { &app.cancel_install };
+            flag.lock().unwrap().store(true, Ordering::SeqCst);
         }
     });
     on!(on_check_updates, |app, ui| { app.check_updates(ui, true) });
