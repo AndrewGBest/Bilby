@@ -896,6 +896,10 @@ msgctxt "LibraryItem"
 msgid "Details"
 msgstr "ब्योरा"
 
+msgctxt "TvShell"
+msgid "Details and links"
+msgstr "विवरण और लिंक"
+
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "{} का ब्योरा"
@@ -1043,6 +1047,10 @@ msgstr "पसंदीदा"
 msgctxt "Spotlight"
 msgid "Featured"
 msgstr "चुनिंदा"
+
+msgctxt "TvShell"
+msgid "Files for other devices"
+msgstr "दूसरे डिवाइस के लिए फ़ाइलें"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -2196,6 +2204,10 @@ msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "दोबारा इंस्टॉल करें"
 
+msgctxt "TvShell"
+msgid "Related"
+msgstr "संबंधित"
+
 msgctxt "DetailsBody"
 msgid "Released"
 msgstr "रिलीज़ हुआ"
@@ -3093,6 +3105,10 @@ msgstr "ये वही काम करते हैं"
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "ये उसी सेवा से आती हैं जिसे GNOME और KDE के ऐप स्टोर इस्तेमाल करते हैं (odrs.gnome.org)। स्टार रेटिंग सभी ऐप के लिए दिन में एक फ़ाइल के रूप में आती हैं। लिखी हुई समीक्षाएँ तब माँगी जाती हैं जब आप किसी ऐसे ऐप का पेज खोलते हैं जिसकी समीक्षाएँ हैं, जिससे उस सेवा को पता चलता है कि वह कौन-सा ऐप था। आपकी पहचान बताने वाला कुछ भी नहीं भेजा जाता।"
+
+msgctxt "TvShell"
+msgid "This app"
+msgstr "यह ऐप"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."

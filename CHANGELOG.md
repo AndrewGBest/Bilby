@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- On a TV, "More" on an app's page is in groups under headings (this app, related,
+  details and links, files for other devices), the highlighted part of a page with
+  nothing to press is outlined like everything else, and a page that has scrolled up
+  fades out under the bar instead of being cut through a line.
+
 - On a TV, Back goes up one level at a time (from a setting to the list of sections,
   then Home), and Left on an app's page no longer leaves it. Signing out, removing a
   source or a plugin and forgetting Prowlarr ask for a second OK, as on a computer.

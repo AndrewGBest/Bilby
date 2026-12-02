@@ -896,6 +896,10 @@ msgctxt "LibraryItem"
 msgid "Details"
 msgstr "Подробнее"
 
+msgctxt "TvShell"
+msgid "Details and links"
+msgstr "Подробности и ссылки"
+
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "Подробнее: {}"
@@ -1043,6 +1047,10 @@ msgstr "Избранное"
 msgctxt "Spotlight"
 msgid "Featured"
 msgstr "Рекомендуемое"
+
+msgctxt "TvShell"
+msgid "Files for other devices"
+msgstr "Файлы для других устройств"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -2198,6 +2206,10 @@ msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "Переустановить"
 
+msgctxt "TvShell"
+msgid "Related"
+msgstr "Связанное"
+
 msgctxt "DetailsBody"
 msgid "Released"
 msgstr "Выпущено"
@@ -3096,6 +3108,10 @@ msgstr "Эти делают то же самое"
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "Они берутся из сервиса, которым пользуются магазины приложений GNOME и KDE (odrs.gnome.org). Оценки в звёздах приходят раз в день одним файлом сразу для всех приложений. Текстовые отзывы запрашиваются, когда вы открываете страницу приложения, у которого они есть, — так сервис узнаёт, какое это приложение. Никаких данных, по которым можно узнать вас, не отправляется."
+
+msgctxt "TvShell"
+msgid "This app"
+msgstr "Это приложение"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."

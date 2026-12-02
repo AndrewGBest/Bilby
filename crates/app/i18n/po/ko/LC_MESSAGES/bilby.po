@@ -896,6 +896,10 @@ msgctxt "LibraryItem"
 msgid "Details"
 msgstr "세부 정보"
 
+msgctxt "TvShell"
+msgid "Details and links"
+msgstr "세부 정보 및 링크"
+
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "{} 세부 정보"
@@ -1043,6 +1047,10 @@ msgstr "즐겨찾기"
 msgctxt "Spotlight"
 msgid "Featured"
 msgstr "추천"
+
+msgctxt "TvShell"
+msgid "Files for other devices"
+msgstr "다른 기기용 파일"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -2194,6 +2202,10 @@ msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "다시 설치"
 
+msgctxt "TvShell"
+msgid "Related"
+msgstr "관련 항목"
+
 msgctxt "DetailsBody"
 msgid "Released"
 msgstr "출시일"
@@ -3090,6 +3102,10 @@ msgstr "같은 일을 하는 앱"
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "GNOME과 KDE 앱 스토어가 사용하는 서비스(odrs.gnome.org)에서 가져옵니다. 별점은 모든 앱에 대해 하루에 한 번 파일 하나로 받습니다. 글로 된 리뷰는 리뷰가 있는 앱의 페이지를 열 때 요청하며, 이때 어떤 앱인지 해당 서비스에 전달됩니다. 사용자를 식별할 수 있는 정보는 보내지 않습니다."
+
+msgctxt "TvShell"
+msgid "This app"
+msgstr "이 앱"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."

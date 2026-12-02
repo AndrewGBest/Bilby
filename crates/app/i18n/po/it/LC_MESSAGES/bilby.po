@@ -896,6 +896,10 @@ msgctxt "LibraryItem"
 msgid "Details"
 msgstr "Dettagli"
 
+msgctxt "TvShell"
+msgid "Details and links"
+msgstr "Dettagli e link"
+
 msgctxt "LibraryItem"
 msgid "Details of {}"
 msgstr "Dettagli di {}"
@@ -1043,6 +1047,10 @@ msgstr "Preferiti"
 msgctxt "Spotlight"
 msgid "Featured"
 msgstr "In evidenza"
+
+msgctxt "TvShell"
+msgid "Files for other devices"
+msgstr "File per altri dispositivi"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -2196,6 +2204,10 @@ msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "Reinstalla"
 
+msgctxt "TvShell"
+msgid "Related"
+msgstr "Correlati"
+
 msgctxt "DetailsBody"
 msgid "Released"
 msgstr "Pubblicazione"
@@ -3093,6 +3105,10 @@ msgstr "Queste fanno lo stesso lavoro"
 msgctxt "SettingsBody"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "Provengono dal servizio usato dagli store di app di GNOME e KDE (odrs.gnome.org). Le valutazioni a stelle arrivano in un unico file al giorno per tutte le app. Le recensioni scritte vengono richieste quando apri la pagina di un'app che ne ha, e questo dice al servizio di quale app si trattava. Non viene inviato nulla che ti identifichi."
+
+msgctxt "TvShell"
+msgid "This app"
+msgstr "Questa app"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."

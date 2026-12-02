@@ -205,6 +205,38 @@ component TvSetting inherits Rectangle {
     }
 }
 
+// The heading of a part of the app page that has nothing to press (the information,
+// the security details): highlighted, it is outlined as a button or a tile is, so the
+// remote's place is shown the same way everywhere.
+component TvHeading inherits Rectangle {
+    in property <string> text;
+    in property <bool> focused;
+    in property <length> u;
+    height: words.preferred-height + 6 * u;
+    // The outline's room is outside the column, so the words stay in line with the
+    // rest whether it shows or not.
+    Rectangle {
+        x: -8 * u;
+        width: min(words.preferred-width, root.width) + 16 * u;
+        height: parent.height;
+        border-radius: 8 * u;
+        background: root.focused ? Theme.surface-2 : transparent;
+        border-width: root.focused ? 2 * u : 0;
+        border-color: white;
+    }
+    words := Text {
+        x: 0;
+        width: min(self.preferred-width, parent.width);
+        height: parent.height;
+        text: root.text;
+        color: root.focused ? Theme.text : Theme.text-dim;
+        font-size: 13 * u;
+        font-weight: 700;
+        wrap: word-wrap;
+        vertical-alignment: center;
+    }
+}
+
 // A button on the TV app page. The remote moves between them; OK presses the focused one.
 component TvButton inherits Rectangle {
     in property <string> text;
@@ -834,31 +866,45 @@ export component TvShell inherits Rectangle {
     property <int> c-same: Store.app.source != "" && !Store.is-website && !Store.details-loading ? 1 : 0;
     property <int> c-tech: Store.technical.length > 0 ? 1 : 0;
     property <int> c-home: Store.homepage != "" ? 1 : 0;
+    property <int> c-rem: Store.removal-link != "" ? 1 : 0;
+    property <int> c-skip: root.is-update && Store.in-library ? 1 : 0;
+    property <int> c-steam: Store.is-steam && !Store.steam-signed-in ? 1 : 0;
+    property <int> c-tfiles: Store.torrent-files.length > 0 ? 1 : 0;
+    property <int> c-tplace: Store.torrent-place != "" ? 1 : 0;
+    property <int> c-toffer: Store.torrent-offer != "" ? 1 : 0;
+    // In groups, each under its heading. This app as it is here: the game it is an
+    // add-on to, its run recipe, "did it work?", keeping this version, passing over
+    // the update that is waiting, connecting Steam for a Steam game's reviews, and
+    // what a torrent brought.
     property <int> o-rec: root.c-base;
     property <int> o-vote: root.o-rec + root.c-rec;
     property <int> o-hold: root.o-vote + root.c-vote;
-    property <int> o-add: root.o-hold + root.c-hold;
+    property <int> o-skip: root.o-hold + root.c-hold;
+    property <int> o-steam: root.o-skip + root.c-skip;
+    property <int> o-tor: root.o-steam + root.c-steam;
+    // Related: what is sold to add to it, its news, apps like it.
+    property <int> o-add: root.o-tor + root.c-tfiles + root.c-tplace + root.c-toffer;
     property <int> o-news: root.o-add + Store.add-ons.length;
     property <int> o-sim: root.o-news + Store.news.length;
+    // Details and links: the same app elsewhere, the technical details, its pages,
+    // and how to have it removed from where it is kept.
     property <int> o-same: root.o-sim + Store.similar.length;
     property <int> o-tech: root.o-same + root.c-same;
     property <int> o-home: root.o-tech + root.c-tech;
     property <int> o-links: root.o-home + root.c-home;
-    // Then: how to have it removed from where it is kept, passing over the update
-    // that is waiting, connecting Steam for a Steam game's reviews, the files not
-    // made for this device (to download all the same), and what a torrent brought.
-    property <int> c-rem: Store.removal-link != "" ? 1 : 0;
     property <int> o-rem: root.o-links + Store.links.length;
-    property <int> c-skip: root.is-update && Store.in-library ? 1 : 0;
-    property <int> o-skip: root.o-rem + root.c-rem;
-    property <int> c-steam: Store.is-steam && !Store.steam-signed-in ? 1 : 0;
-    property <int> o-steam: root.o-skip + root.c-skip;
-    property <int> o-hid: root.o-steam + root.c-steam;
-    property <int> c-tfiles: Store.torrent-files.length > 0 ? 1 : 0;
-    property <int> o-tor: root.o-hid + Store.hidden.length;
-    property <int> c-tplace: Store.torrent-place != "" ? 1 : 0;
-    property <int> c-toffer: Store.torrent-offer != "" ? 1 : 0;
-    property <int> m-count: root.o-tor + root.c-tfiles + root.c-tplace + root.c-toffer;
+    // Last, the files not made for this device, to download all the same.
+    property <int> o-hid: root.o-rem + root.c-rem;
+    property <int> m-count: root.o-hid + Store.hidden.length;
+    // Where a row is drawn: 44 apart, with room for each group's heading above it.
+    property <length> more-head: 26 * u;
+    pure function more-y(i: int) -> length {
+        return i * 44 * u
+            + (root.o-add > 0 ? root.more-head : 0)
+            + (root.o-same > root.o-add && i >= root.o-add ? root.more-head : 0)
+            + (root.o-hid > root.o-same && i >= root.o-same ? root.more-head : 0)
+            + (root.m-count > root.o-hid && i >= root.o-hid ? root.more-head : 0);
+    }
     // The files a torrent brought, open to be read.
     property <bool> brought-open: false;
     property <bool> has-more: root.m-count > 0;
@@ -899,42 +945,43 @@ export component TvShell inherits Rectangle {
             } else {
                 Store.github-cancel();
             }
-        } else if (root.m < root.o-add) {
+        // Each row by where its group starts and how many it has, not by order.
+        } else if (root.m == root.o-hold && root.c-hold > 0) {
             Store.toggle-hold();
-        } else if (root.m < root.o-news) {
-            root.more = false;
-            Store.open(Store.add-ons[root.m - root.o-add].id);
-        } else if (root.m < root.o-sim) {
-            Store.open-url(Store.news[root.m - root.o-news].link);
-        } else if (root.m < root.o-same) {
-            root.more = false;
-            Store.open(Store.similar[root.m - root.o-sim].id);
-        } else if (root.m < root.o-tech) {
-            root.sm = 0;
-            Store.same-open = true;
-        } else if (root.m < root.o-home) {
-            root.tech-at = 0;
-            root.tech-open = true;
-        } else if (root.m < root.o-links) {
-            Store.open-url(Store.homepage);
-        } else if (root.m < root.o-rem) {
-            Store.open-url(Store.links[root.m - root.o-links].url);
-        } else if (root.m < root.o-skip) {
-            Store.open-url(Store.removal-link);
-        } else if (root.m < root.o-steam) {
+        } else if (root.m == root.o-skip && root.c-skip > 0) {
             Store.skip-update(Store.app.id);
-        } else if (root.m < root.o-hid) {
+        } else if (root.m == root.o-steam && root.c-steam > 0) {
             Store.connect-steam();
-        } else if (root.m < root.o-tor) {
+        } else if (root.m >= root.o-hid && root.m < root.m-count) {
             Store.download-hidden(root.m - root.o-hid);
         } else if (root.m == root.o-tor && root.c-tfiles > 0) {
             root.tech-at = 0;
             root.brought-open = true;
         } else if (root.m == root.o-tor + root.c-tfiles && root.c-tplace > 0) {
             Store.show-torrent-files();
-        } else {
+        } else if (root.m == root.o-tor + root.c-tfiles + root.c-tplace && root.c-toffer > 0) {
             root.more = false;
             Store.open(Store.torrent-offer);
+        } else if (root.m >= root.o-add && root.m < root.o-news) {
+            root.more = false;
+            Store.open(Store.add-ons[root.m - root.o-add].id);
+        } else if (root.m >= root.o-news && root.m < root.o-sim) {
+            Store.open-url(Store.news[root.m - root.o-news].link);
+        } else if (root.m >= root.o-sim && root.m < root.o-same) {
+            root.more = false;
+            Store.open(Store.similar[root.m - root.o-sim].id);
+        } else if (root.m == root.o-same && root.c-same > 0) {
+            root.sm = 0;
+            Store.same-open = true;
+        } else if (root.m == root.o-tech && root.c-tech > 0) {
+            root.tech-at = 0;
+            root.tech-open = true;
+        } else if (root.m == root.o-home && root.c-home > 0) {
+            Store.open-url(Store.homepage);
+        } else if (root.m >= root.o-links && root.m < root.o-rem) {
+            Store.open-url(Store.links[root.m - root.o-links].url);
+        } else if (root.m == root.o-rem && root.c-rem > 0) {
+            Store.open-url(Store.removal-link);
         }
     }
     function same-ok() {
@@ -3251,7 +3298,7 @@ export component TvShell inherits Rectangle {
             // ---- the details ----
             if !root.files : VerticalLayout {
                 spacing: 6 * u;
-                Text { text: @tr("Information"); color: root.sec == 4 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; }
+                TvHeading { u: root.u; text: @tr("Information"); focused: root.sec == 4; }
                 if Store.app.source != "" : TvFact { u: root.u; name: @tr("From"); value: Store.app.source; }
                 if Store.app.author != "" && Store.app.author != Store.app.source : TvFact { u: root.u; name: @tr("Made by"); value: Store.app.author + (Store.app.verified ? " " + @tr("(confirmed by {})", Store.app.source) : ""); }
                 if Store.app.price != "" : TvFact { u: root.u; name: @tr("Price"); value: @tr("{0} on {1}", Store.app.price, Store.app.source) + (Store.app.was != "" ? "  ·  " + @tr("was {}", Store.app.was) : ""); }
@@ -3266,7 +3313,8 @@ export component TvShell inherits Rectangle {
                 if Store.options.length > 0 && Store.options[0].size != "" : TvFact { u: root.u; name: @tr("Download size"); value: Store.options[0].size; }
                 // What the source does to keep the person safe: read, not pressed.
                 if Store.safety.length > 0 : Rectangle { height: 8 * u; }
-                if Store.safety.length > 0 : Text { text: @tr("{} security details", Store.app.source); color: root.sec == 5 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; wrap: word-wrap; }
+                // (Where there is a page to open, its button below has the outline instead.)
+                if Store.safety.length > 0 : TvHeading { u: root.u; text: @tr("{} security details", Store.app.source); focused: root.sec == 5 && Store.source-page == ""; }
                 if Store.safety.length > 0 : SafetyRows { facts: Store.safety; font-size: 12 * u; }
                 if Store.safety.length > 0 && Store.source-page != "" : HorizontalLayout {
                     alignment: start;
@@ -3283,6 +3331,14 @@ export component TvShell inherits Rectangle {
                 Rectangle { height: 20 * u; }
             }
            }
+              // Scrolled: what has gone up fades out under the bar instead of being cut
+              // through the middle of a line.
+              if self.shift > 0 : Rectangle {
+                  y: 0;
+                  height: 28 * u;
+                  // (The shell's own background, as it is this far down its gradient.)
+                  background: @linear-gradient(180deg, #131721 0%, #13172100 100%);
+              }
           }
 
             // ---- on top of the page: a review in full, a picture large, the description opened ----
@@ -3468,15 +3524,21 @@ export component TvShell inherits Rectangle {
                 // How far a torrent is, while Bilby's own client is fetching it.
                 if Store.torrent-progress >= 0 && !Store.recipes-open && !root.tech-open && !root.brought-open && !Store.same-open : ProgressBar { value: Store.torrent-progress; }
                 if !Store.recipes-open && !root.tech-open && !root.brought-open && !Store.same-open : Rectangle {
-                    height: min(root.m-count, 9) * 44 * u;
+                    height: min(root.more-y(root.m-count), 9 * 44 * u);
                     clip: true;
                     Rectangle {
-                        y: -max(0, root.m - 7) * 44 * u;
-                        height: root.m-count * 44 * u;
+                        // The highlighted row is kept in view, with the one after it.
+                        y: -max(0px, min(root.more-y(root.m) + 88 * u - parent.height, self.height - parent.height));
+                        height: root.more-y(root.m-count);
                         animate y { duration: Theme.quick; }
+                        // The groups' headings, each above its first row.
+                        if root.o-add > 0 : Text { x: 0; y: 4 * u; text: @tr("This app"); color: Theme.text-dim; font-size: 12 * u; font-weight: 700; }
+                        if root.o-same > root.o-add : Text { x: 0; y: root.more-y(root.o-add) - root.more-head + 4 * u; text: @tr("Related"); color: Theme.text-dim; font-size: 12 * u; font-weight: 700; }
+                        if root.o-hid > root.o-same : Text { x: 0; y: root.more-y(root.o-same) - root.more-head + 4 * u; text: @tr("Details and links"); color: Theme.text-dim; font-size: 12 * u; font-weight: 700; }
+                        if root.m-count > root.o-hid : Text { x: 0; y: root.more-y(root.o-hid) - root.more-head + 4 * u; text: @tr("Files for other devices"); color: Theme.text-dim; font-size: 12 * u; font-weight: 700; }
                         if root.c-base > 0 : TvMoreRow {
                             u: root.u;
-                            y: 0;
+                            y: root.more-y(0);
                             width: parent.width;
                             focused: root.m == 0;
                             name: @tr("An add-on for {}. It needs that game to be of any use.", Store.add-on-to.name);
@@ -3485,7 +3547,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-rec > 0 : TvMoreRow {
                             u: root.u;
-                            y: root.o-rec * 44 * u;
+                            y: root.more-y(root.o-rec);
                             width: parent.width;
                             focused: root.m == root.o-rec;
                             name: @tr("Set up with: {}", Store.recipe-name);
@@ -3493,7 +3555,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-vote > 0 : TvMoreRow {
                             u: root.u;
-                            y: root.o-vote * 44 * u;
+                            y: root.more-y(root.o-vote);
                             width: parent.width;
                             focused: root.m == root.o-vote;
                             name: Store.vote-state == 1 ? @tr("It worked") : Store.signin-state == 0 ? @tr("Allow at GitHub") : @tr("Cancel signing in");
@@ -3502,7 +3564,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-vote > 1 : TvMoreRow {
                             u: root.u;
-                            y: (root.o-vote + 1) * 44 * u;
+                            y: root.more-y(root.o-vote + 1);
                             width: parent.width;
                             focused: root.m == root.o-vote + 1;
                             name: Store.vote-state == 1 ? @tr("It did not") : @tr("Not now");
@@ -3510,7 +3572,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-hold > 0 : TvMoreRow {
                             u: root.u;
-                            y: root.o-hold * 44 * u;
+                            y: root.more-y(root.o-hold);
                             width: parent.width;
                             focused: root.m == root.o-hold;
                             name: Store.held ? @tr("Get updates again") : @tr("Keep this version");
@@ -3518,7 +3580,7 @@ export component TvShell inherits Rectangle {
                         }
                         for card[i] in Store.add-ons : TvMoreRow {
                             u: root.u;
-                            y: (root.o-add + i) * 44 * u;
+                            y: root.more-y(root.o-add + i);
                             width: parent.width;
                             focused: root.m == root.o-add + i;
                             name: card.name;
@@ -3527,7 +3589,7 @@ export component TvShell inherits Rectangle {
                         }
                         for post[i] in Store.news : TvMoreRow {
                             u: root.u;
-                            y: (root.o-news + i) * 44 * u;
+                            y: root.more-y(root.o-news + i);
                             width: parent.width;
                             focused: root.m == root.o-news + i;
                             name: post.title;
@@ -3536,7 +3598,7 @@ export component TvShell inherits Rectangle {
                         }
                         for card[i] in Store.similar : TvMoreRow {
                             u: root.u;
-                            y: (root.o-sim + i) * 44 * u;
+                            y: root.more-y(root.o-sim + i);
                             width: parent.width;
                             focused: root.m == root.o-sim + i;
                             name: card.name + "  ·  " + card.source;
@@ -3545,7 +3607,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-same > 0 : TvMoreRow {
                             u: root.u;
-                            y: root.o-same * 44 * u;
+                            y: root.more-y(root.o-same);
                             width: parent.width;
                             focused: root.m == root.o-same;
                             name: @tr("Is this the same app as another listing?");
@@ -3553,7 +3615,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-tech > 0 : TvMoreRow {
                             u: root.u;
-                            y: root.o-tech * 44 * u;
+                            y: root.more-y(root.o-tech);
                             width: parent.width;
                             focused: root.m == root.o-tech;
                             name: @tr("Technical details");
@@ -3561,7 +3623,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-home > 0 : TvMoreRow {
                             u: root.u;
-                            y: root.o-home * 44 * u;
+                            y: root.more-y(root.o-home);
                             width: parent.width;
                             focused: root.m == root.o-home;
                             name: @tr("Project page") + "  ↗";
@@ -3569,7 +3631,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-rem > 0 : TvMoreRow {
                             u: root.u;
-                            y: (root.o-rem) * 44 * u;
+                            y: root.more-y(root.o-rem);
                             width: parent.width;
                             focused: root.m == root.o-rem;
                             name: @tr("Yours? Ask the Internet Archive to remove it") + "  ↗";
@@ -3577,7 +3639,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-skip > 0 : TvMoreRow {
                             u: root.u;
-                            y: (root.o-skip) * 44 * u;
+                            y: root.more-y(root.o-skip);
                             width: parent.width;
                             focused: root.m == root.o-skip;
                             name: @tr("Skip this update of {}", Store.app.name);
@@ -3585,7 +3647,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-steam > 0 : TvMoreRow {
                             u: root.u;
-                            y: (root.o-steam) * 44 * u;
+                            y: root.more-y(root.o-steam);
                             width: parent.width;
                             focused: root.m == root.o-steam;
                             name: @tr("Connect your Steam account");
@@ -3594,7 +3656,7 @@ export component TvShell inherits Rectangle {
                         }
                         for row[i] in Store.hidden : TvMoreRow {
                             u: root.u;
-                            y: (root.o-hid + i) * 44 * u;
+                            y: root.more-y(root.o-hid + i);
                             width: parent.width;
                             focused: root.m == root.o-hid + i;
                             name: @tr("Download anyway: {}", row.file);
@@ -3603,7 +3665,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-tfiles > 0 : TvMoreRow {
                             u: root.u;
-                            y: (root.o-tor) * 44 * u;
+                            y: root.more-y(root.o-tor);
                             width: parent.width;
                             focused: root.m == root.o-tor;
                             name: @tr("What it brought");
@@ -3611,7 +3673,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-tplace > 0 : TvMoreRow {
                             u: root.u;
-                            y: (root.o-tor + root.c-tfiles) * 44 * u;
+                            y: root.more-y(root.o-tor + root.c-tfiles);
                             width: parent.width;
                             focused: root.m == root.o-tor + root.c-tfiles;
                             name: @tr("Show the downloaded files in their folder");
@@ -3620,7 +3682,7 @@ export component TvShell inherits Rectangle {
                         }
                         if root.c-toffer > 0 : TvMoreRow {
                             u: root.u;
-                            y: (root.o-tor + root.c-tfiles + root.c-tplace) * 44 * u;
+                            y: root.more-y(root.o-tor + root.c-tfiles + root.c-tplace);
                             width: parent.width;
                             focused: root.m == root.o-tor + root.c-tfiles + root.c-tplace;
                             name: @tr("Install from what it brought");
@@ -3628,7 +3690,7 @@ export component TvShell inherits Rectangle {
                         }
                         for link[i] in Store.links : TvMoreRow {
                             u: root.u;
-                            y: (root.o-links + i) * 44 * u;
+                            y: root.more-y(root.o-links + i);
                             width: parent.width;
                             focused: root.m == root.o-links + i;
                             name: link.label + "  ↗";
