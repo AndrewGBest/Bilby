@@ -2077,5 +2077,9 @@
  "Its checksum could not be read.": "تعذّرت قراءة مجموعها الاختباري.",
  "None of its build records holds.": "لا يصحّ أي من سجلات بنائها.",
  "Sigstore's keys could not be read.": "تعذّرت قراءة مفاتيح Sigstore.",
- "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "لم يُثبَّت تحديث Bilby هذا: تعذّر إثبات أنه جاء من عملية الإصدار الخاصة بـ Bilby. {}"
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "لم يُثبَّت تحديث Bilby هذا: تعذّر إثبات أنه جاء من عملية الإصدار الخاصة بـ Bilby. {}",
+ "C library": "مكتبة C",
+ "Interface": "الواجهة",
+ "of recent versions": "للإصدارات الأخيرة",
+ "Show it in your downloads folder; unpack and run it from there": "إظهاره في مجلد التنزيلات؛ ثم فك ضغطه وتشغيله من هناك"
 }

@@ -2021,5 +2021,9 @@
  "Its checksum could not be read.": "इसका चेकसम पढ़ा नहीं जा सका।",
  "None of its build records holds.": "इसका कोई भी बिल्ड रिकॉर्ड सही नहीं निकला।",
  "Sigstore's keys could not be read.": "Sigstore की कुंजियाँ पढ़ी नहीं जा सकीं।",
- "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Bilby का यह अपडेट इंस्टॉल नहीं किया गया: यह नहीं दिखाया जा सका कि यह Bilby की अपनी रिलीज़ प्रक्रिया से आया है। {}"
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Bilby का यह अपडेट इंस्टॉल नहीं किया गया: यह नहीं दिखाया जा सका कि यह Bilby की अपनी रिलीज़ प्रक्रिया से आया है। {}",
+ "C library": "C लाइब्रेरी",
+ "Interface": "इंटरफ़ेस",
+ "of recent versions": "हाल के संस्करणों के",
+ "Show it in your downloads folder; unpack and run it from there": "डाउनलोड फ़ोल्डर में दिखाएँ; वहीं से अनपैक करके चलाएँ"
 }

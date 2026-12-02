@@ -2035,5 +2035,9 @@
  "Its checksum could not be read.": "Не удалось прочитать её контрольную сумму.",
  "None of its build records holds.": "Ни одна из записей о её сборке не подтверждается.",
  "Sigstore's keys could not be read.": "Не удалось прочитать ключи Sigstore.",
- "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Это обновление Bilby не установлено: не удалось подтвердить, что оно получено из собственного процесса выпуска Bilby. {}"
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Это обновление Bilby не установлено: не удалось подтвердить, что оно получено из собственного процесса выпуска Bilby. {}",
+ "C library": "Библиотека C",
+ "Interface": "Интерфейс",
+ "of recent versions": "последних версий",
+ "Show it in your downloads folder; unpack and run it from there": "Показать в папке загрузок; распаковать и запускать оттуда"
 }

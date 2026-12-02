@@ -2007,5 +2007,9 @@
  "Its checksum could not be read.": "そのチェックサムを読み取れませんでした。",
  "None of its build records holds.": "そのビルド記録はどれも有効ではありません。",
  "Sigstore's keys could not be read.": "Sigstore の鍵を読み取れませんでした。",
- "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "この Bilby の更新はインストールされませんでした。Bilby 自身のリリース手順から来たことを確かめられませんでした。{}"
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "この Bilby の更新はインストールされませんでした。Bilby 自身のリリース手順から来たことを確かめられませんでした。{}",
+ "C library": "C ライブラリ",
+ "Interface": "インターフェース",
+ "of recent versions": "最近のバージョンの",
+ "Show it in your downloads folder; unpack and run it from there": "ダウンロードフォルダーに表示し、そこで展開して実行する"
 }

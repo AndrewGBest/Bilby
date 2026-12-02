@@ -2007,5 +2007,9 @@
  "Its checksum could not be read.": "그 체크섬을 읽지 못했습니다.",
  "None of its build records holds.": "그 빌드 기록 중 유효한 것이 없습니다.",
  "Sigstore's keys could not be read.": "Sigstore의 키를 읽지 못했습니다.",
- "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "이 Bilby 업데이트는 설치되지 않았습니다. Bilby의 자체 릴리스 과정에서 나왔다는 것을 확인할 수 없었습니다. {}"
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "이 Bilby 업데이트는 설치되지 않았습니다. Bilby의 자체 릴리스 과정에서 나왔다는 것을 확인할 수 없었습니다. {}",
+ "C library": "C 라이브러리",
+ "Interface": "인터페이스",
+ "of recent versions": "최근 버전",
+ "Show it in your downloads folder; unpack and run it from there": "다운로드 폴더에 표시하고, 거기서 압축을 풀어 실행"
 }

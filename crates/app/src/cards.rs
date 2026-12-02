@@ -54,7 +54,12 @@ pub(crate) fn option_row(o: &InstallOption) -> OptionRow {
     let handover = o.info.format == bilby_core::asset::Format::StoreApp;
     let (label, file) = match (handover, o.plan.verb.starts_with("Install")) {
         // (not shown)
-        (false, _) => (l(o.label()), o.asset.name.clone().into()),
+        // "Portable archive · x86_64": each part by itself, the kind of file in words
+        // and the processor as it is named.
+        (false, _) => {
+            let parts: Vec<String> = o.label().split(" · ").map(crate::i18n::tr).collect();
+            (parts.join(" · ").into(), o.asset.name.clone().into())
+        }
         (true, true) => (l(&o.asset.name), l("The store downloads it, installs it and keeps it up to date.")),
         (true, false) => (l(&o.asset.name), l("Opens its page there, where it can be bought or looked at.")),
     };

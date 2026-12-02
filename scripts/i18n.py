@@ -54,6 +54,9 @@ PUT_TOGETHER = [
     "Deprecated",
     "today", "yesterday", "1 day ago", "{} days ago", "1 month ago", "{} months ago", "1 year ago", "{} years ago",
     "1 rating",
+    # Texts the gathering below passes over: a one-letter word, a semicolon, a line
+    # that starts like a command, one word in the core.
+    "C library", "Interface", "of recent versions", "Show it in your downloads folder; unpack and run it from there",
     # The on-screen keyboard's wide keys.
     "space", "delete", "search", "shift", "enter", "done",
 ]

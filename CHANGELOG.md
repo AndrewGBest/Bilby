@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Text that stayed in English whatever the language is translated: the kind of file
+  on an app's page ("Portable archive"), what a download count covers, the source of
+  apps found on the device in the Library, and a few lines on This computer. A test
+  now goes through the pages in German and fails on anything left in English.
+
 - Chinese, Japanese and Korean show on a system without a font for them: Bilby carries
   a cut-down Noto Sans CJK (1.2 MB) for its own text, and the language names in
   Settings are always readable, Arabic's no longer turned round. [App names and descriptions in those scripts from

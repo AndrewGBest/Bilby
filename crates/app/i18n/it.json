@@ -2021,5 +2021,9 @@
  "Its checksum could not be read.": "Non è stato possibile leggere il checksum.",
  "None of its build records holds.": "Nessuno dei suoi registri di compilazione è valido.",
  "Sigstore's keys could not be read.": "Non è stato possibile leggere le chiavi di Sigstore.",
- "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Questo aggiornamento di Bilby non è stato installato: non è stato possibile dimostrare che provenga dal processo di rilascio di Bilby. {}"
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Questo aggiornamento di Bilby non è stato installato: non è stato possibile dimostrare che provenga dal processo di rilascio di Bilby. {}",
+ "C library": "Libreria C",
+ "Interface": "Interfaccia",
+ "of recent versions": "delle versioni recenti",
+ "Show it in your downloads folder; unpack and run it from there": "Mostrarlo nella cartella dei download; estrarlo ed eseguirlo da lì"
 }

@@ -328,8 +328,8 @@ impl App {
             .map(|(id, name)| AppCard {
                 id: id.as_str().into(),
                 name: name.as_str().into(),
-                source: AppId::parse(id).map(|id| id.source.label()).unwrap_or("").into(),
-                author: AppId::parse(id).map(|id| id.source.label()).unwrap_or("").into(),
+                source: l(AppId::parse(id).map(|id| id.source.label()).unwrap_or("")),
+                author: l(AppId::parse(id).map(|id| id.source.label()).unwrap_or("")),
                 installed: true,
                 tint: tint_for(id),
                 initials: initials(name).into(),

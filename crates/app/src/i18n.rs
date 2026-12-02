@@ -196,7 +196,22 @@ pub fn tr(text: &str) -> String {
         return text.to_string();
     }
     // Several sentences, each known by itself: one after another.
-    translate(&catalog, text, 3).unwrap_or_else(|| text.to_string())
+    translate(&catalog, text, 3).unwrap_or_else(|| {
+        if text.chars().filter(|c| c.is_alphabetic()).count() > 1 {
+            MISSED.lock().unwrap_or_else(|e| e.into_inner()).insert(text.to_string());
+        }
+        text.to_string()
+    })
+}
+
+/// What `tr` was asked for and had no translation of, in this run: for tests that
+/// look for text left in English.
+static MISSED: std::sync::Mutex<std::collections::BTreeSet<String>> =
+    std::sync::Mutex::new(std::collections::BTreeSet::new());
+
+/// What was left untranslated so far (see `MISSED`).
+pub fn missed() -> Vec<String> {
+    MISSED.lock().unwrap_or_else(|e| e.into_inner()).iter().cloned().collect()
 }
 
 /// The same, for text that Bilby did not write unless it is word for word one of its

@@ -2007,5 +2007,9 @@
  "Its checksum could not be read.": "无法读取它的校验和。",
  "None of its build records holds.": "它的构建记录没有一条成立。",
  "Sigstore's keys could not be read.": "无法读取 Sigstore 的密钥。",
- "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "未安装此 Bilby 更新：无法证明它来自 Bilby 自己的发布流程。{}"
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "未安装此 Bilby 更新：无法证明它来自 Bilby 自己的发布流程。{}",
+ "C library": "C 库",
+ "Interface": "界面",
+ "of recent versions": "最近版本的",
+ "Show it in your downloads folder; unpack and run it from there": "在下载文件夹中显示；在那里解压并运行"
 }
