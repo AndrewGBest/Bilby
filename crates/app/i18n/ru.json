@@ -2142,5 +2142,6 @@
  "Reviews you wrote": "Ваши отзывы",
  "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "Сервис оценок узнаёт отзывы, написанные здесь, по номеру, созданному на этом устройстве. Чтобы их удалили, сообщите ему этот номер; как это сделать, написано на его странице о конфиденциальности.",
  "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "Сервис оценок узнаёт отзывы, написанные здесь, по этому номеру: {}. Чтобы их удалили, сообщите ему номер; как — написано на odrs.gnome.org/privacy.",
- "Your reviewer number": "Ваш номер автора отзывов"
+ "Your reviewer number": "Ваш номер автора отзывов",
+ "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners.": "Bilby не создан, не одобрен и не связан ни с одним из магазинов и проектов, которые он показывает. Их названия, логотипы и приложения принадлежат их владельцам."
 }

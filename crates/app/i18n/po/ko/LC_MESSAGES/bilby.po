@@ -429,6 +429,14 @@ msgid "Bilby installs updates to your apps as it finds them, when it opens and e
 msgstr "Bilby는 열릴 때, 그리고 열려 있는 동안 몇 시간마다 업데이트를 확인하고 찾는 대로 앱에 설치합니다. 비밀번호가 필요하거나 설치 프로그램을 여는 업데이트는 계속 라이브러리에서 기다립니다."
 
 msgctxt "SettingsCards"
+msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
+msgstr "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증하거나 제휴한 것이 아닙니다. 그 이름, 로고, 앱은 각 소유자의 것입니다."
+
+msgctxt "TvShell"
+msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
+msgstr "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증하거나 제휴한 것이 아닙니다. 그 이름, 로고, 앱은 각 소유자의 것입니다."
+
+msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
 msgstr "Bilby에는 브라우저, 동영상 플레이어, 유명 서비스처럼 거의 모든 사람이 찾는 앱과 웹사이트를 사람이 직접 고른 짧은 목록이 있습니다. 켜면 홈 화면이 이 기기에 맞는 버전의 추천 앱으로 시작하고, 검색에서도 조금 더 위에 표시됩니다. 끄면 소스 자체의 수치에 따른 결과만 표시됩니다."
 

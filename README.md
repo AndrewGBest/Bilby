@@ -340,6 +340,10 @@ and each can be switched off in Settings. The store itself (finding, installing 
 updating apps) will always work serverless and client-only, with nothing of Bilby's
 to sign in to or to rely on.
 
+
+Bilby is not made by, endorsed by or affiliated with any of the stores and projects it
+shows. Their names, logos and apps belong to their owners.
+
 ## How ready is it
 
 Bilby is early. It works on Linux, where it has been tried for real; much of the rest

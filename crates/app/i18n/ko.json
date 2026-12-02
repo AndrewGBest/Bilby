@@ -2086,5 +2086,6 @@
  "Reviews you wrote": "작성한 리뷰",
  "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "평가 서비스는 이 기기에서 만든 번호로 여기서 쓴 리뷰를 구분합니다. 삭제를 원하면 이 번호를 알려 주세요. 방법은 해당 개인정보 페이지에 있습니다.",
  "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "평가 서비스는 이 번호로 여기서 쓴 리뷰를 구분합니다: {}. 삭제를 원하면 번호를 알려 주세요. 방법은 odrs.gnome.org/privacy에 있습니다.",
- "Your reviewer number": "내 리뷰 작성자 번호"
+ "Your reviewer number": "내 리뷰 작성자 번호",
+ "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners.": "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증하거나 제휴한 것이 아닙니다. 그 이름, 로고, 앱은 각 소유자의 것입니다."
 }
