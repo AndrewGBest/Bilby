@@ -188,19 +188,21 @@ impl App {
         // The person's torrent search plugins are asked apart, each by itself: a
         // plugin can be slow, and what the rest found does not wait for it. Its
         // results join the page when they come.
-        let plugins = if query.chars().count() >= 3 { self.catalog().torrent_plugins() } else { Vec::new() };
+        // None of them in Family mode: no torrent site, nor the Internet Archive,
+        // says what is for adults, and what they find is not filtered as the
+        // sources' own results are.
+        let settings = self.state().settings;
+        let long_enough = query.chars().count() >= 3 && !settings.family_mode;
+        let plugins = if long_enough { self.catalog().torrent_plugins() } else { Vec::new() };
         // The person's qBittorrent searches too, with the plugins installed in it.
-        let qbittorrent = self.qbittorrent().filter(|_| query.chars().count() >= 3);
+        let qbittorrent = self.qbittorrent().filter(|_| long_enough);
         let torrents_on = self.catalog().available_sources().contains(&bilby_core::model::SourceKind::Torrent)
-            && !self.state().settings.disabled_sources.iter().any(|name| name == "torrent"); // (not shown)
+            && !settings.disabled_sources.iter().any(|name| name == "torrent"); // (not shown)
         let qbittorrent = qbittorrent.filter(|_| torrents_on);
         // And so does the person's Prowlarr or Jackett, with the sites set up in it.
-        let indexers = self.indexers().filter(|_| torrents_on && query.chars().count() >= 3);
+        let indexers = self.indexers().filter(|_| torrents_on && long_enough);
         // And the Internet Archive, unless the person switched that off.
-        let settings = self.state().settings;
-        let archive =
-            // (Not in family mode: the Archive does not say what is for adults.)
-            (!settings.archive_off && !settings.family_mode && torrents_on && query.chars().count() >= 3).then_some(!settings.archive_stated_only);
+        let archive = (!settings.archive_off && torrents_on && long_enough).then_some(!settings.archive_stated_only);
         let asked = plugins.len()
             + usize::from(qbittorrent.is_some())
             + usize::from(indexers.is_some())

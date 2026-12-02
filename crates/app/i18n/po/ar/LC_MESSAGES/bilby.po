@@ -1909,8 +1909,8 @@ msgid "Password to sign in to qBittorrent with"
 msgstr "كلمة مرور تسجيل الدخول إلى qBittorrent"
 
 msgctxt "SettingsBody"
-msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here."
-msgstr "الصق رابط مغناطيس أو عنوان ملف تورنت حيث تبحث، وسيحصل التورنت على صفحته الخاصة. عدا ملفات التورنت التي ينشرها المطورون لبرامجهم، لا يسرد Bilby أيًّا منها: ما يجده البحث يأتي مما تضيفه أو تفعّله هنا."
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own."
+msgstr "الصق رابط magnet أو عنوان ملف تورنت في مكان البحث، فتصبح للتورنت صفحة خاصة به. لا يضم Bilby مواقع تورنت خاصة به: يعثر البحث على التورنت الذي ينشره الصانعون لبرامجهم، وعلى ما في Internet Archive (أدناه، ما لم توقفه)، وعلى ما تضيفه هنا. في وضع العائلة لا يعثر إلا على ما ينشره الصانعون."
 
 msgctxt "SettingsBody"
 msgid "Paste a new token to replace it"

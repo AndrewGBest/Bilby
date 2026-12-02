@@ -547,6 +547,12 @@ class made_up(object):
     assert_eq!(s.option_labels(), ["Torrent · any CPU"]);
     assert_eq!(s.store().get_app().popularity, "120 seeders · 4 leechers");
 
+    // In Family mode it is not asked: nothing says what on its site is for adults.
+    s.store().invoke_set_family_mode(true);
+    s.store().invoke_search("harbor".into());
+    assert!(!s.store().get_results().iter().any(|card| card.source == "Torrents"));
+    s.store().invoke_set_family_mode(false);
+
     // Removed, it is asked no more.
     s.store().invoke_remove_torrent_plugin("made_up".into());
     assert_eq!(s.store().get_torrent_plugins().row_count(), 0);

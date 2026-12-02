@@ -187,8 +187,12 @@ Each release lists a `SHA256SUMS` file to check a download against, and
   What a script needs from the AUR is built first.
 - A torrent you bring (a pasted magnet link, or a `.torrent` file by its place or
   address) gets a page like any app's, and **Download** fetches it with Bilby's own
-  torrent client into your downloads folder, saying how far it has got. Bilby lists
-  no torrents and knows of no place that does; nothing in one is opened or run by it.
+  torrent client into your downloads folder, saying how far it has got. Nothing in
+  a torrent is opened or run by Bilby without asking.
+- Bilby adds no torrent sites of its own. A search finds torrents in three places
+  only: the torrents makers publish for their own software, the Internet Archive
+  (below, on until you switch it off), and what you add yourself. In Family mode it
+  finds none but the makers' own.
 - To search for torrents, add search plugins made for qBittorrent in Settings: each
   is a small program for one site, written by somebody else and chosen by you. What
   they find shows in a search beside everything else. They need Python, and on Linux
@@ -295,7 +299,7 @@ Each source only appears on devices it applies to. A Windows user never sees the
 | **Google Play** | Android | An app's own page: rating, installs and price, for a pasted link and for about 75 well-known apps found by name. Google forbids programs from using its search, so Bilby does not search Google Play. Bilby hands over to Google Play |
 | **Codeberg** | Windows, macOS, Linux | Projects by link and from the home page. Codeberg is turning away searches at the moment |
 | **Makers' websites** | Everywhere | Apps that are on no store, fetched from where their maker publishes them by following a shared recipe ([how recipes work, and how to write one](docs/RECIPES.md)) |
-| **Torrents** | Windows, macOS, Linux | The ones you bring (a magnet link or a `.torrent` file) and what search plugins you add find. Handed to your torrent client |
+| **Torrents** | Windows, macOS, Linux | The ones you bring (a magnet link or a `.torrent` file), the Internet Archive's software (on unless switched off), and what search plugins, Prowlarr, Jackett or qBittorrent you add find. Handed to your torrent client |
 | **Your own sources** | Everywhere | A list of apps on your own server or storage, added by its address ([how to publish one](docs/OWN-SOURCES.md)) |
 | **Web apps** | Everywhere | Websites added like apps: about ninety well-known ones recommended, a thousand more found by name, and any address you type. They open in your own browser, or in Longboard on a Linux TV |
 

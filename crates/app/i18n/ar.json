@@ -1689,7 +1689,6 @@
  "Operating systems": "أنظمة التشغيل",
  "The torrent comes from {}, and every piece is checked against it as it arrives.": "التورنت يأتي من {}، وتُفحص كل قطعة مقابله عند وصولها.",
  "How to ask the Internet Archive to remove this": "كيف تطلب من Internet Archive إزالة هذا",
- "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Apart from the torrents makers publish for their own software, Bilby lists none: what a search finds comes from what you add or switch on here.": "الصق رابط مغناطيس أو عنوان ملف تورنت حيث تبحث، وسيحصل التورنت على صفحته الخاصة. عدا ملفات التورنت التي ينشرها المطورون لبرامجهم، لا يسرد Bilby أيًّا منها: ما يجده البحث يأتي مما تضيفه أو تفعّله هنا.",
  "Search the Internet Archive": "البحث في Internet Archive",
  "Yours? Ask the Internet Archive to remove it": "هل هو ملكك؟ اطلب من Internet Archive إزالته",
  "{}. It is in your app menu.": "{}. تجده في قائمة التطبيقات.",
@@ -2057,5 +2056,6 @@
  "Stay": "البقاء",
  "Leave": "المغادرة",
  "Leave the TV layout?": "هل تغادر تخطيط التلفاز؟",
- "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "تخطيط سطح المكتب مصمم للفأرة ولوحة المفاتيح. بجهاز التحكم وحده قد لا تتمكن من العودة إلى هذا التخطيط."
+ "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "تخطيط سطح المكتب مصمم للفأرة ولوحة المفاتيح. بجهاز التحكم وحده قد لا تتمكن من العودة إلى هذا التخطيط.",
+ "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.": "الصق رابط magnet أو عنوان ملف تورنت في مكان البحث، فتصبح للتورنت صفحة خاصة به. لا يضم Bilby مواقع تورنت خاصة به: يعثر البحث على التورنت الذي ينشره الصانعون لبرامجهم، وعلى ما في Internet Archive (أدناه، ما لم توقفه)، وعلى ما تضيفه هنا. في وضع العائلة لا يعثر إلا على ما ينشره الصانعون."
 }

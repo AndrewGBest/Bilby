@@ -71,6 +71,11 @@ any release may change how something works.
   moves to the other answer, Return answers, and Y or N say which. Asked whether you
   are 18 or over, neither answer is drawn as the expected one.
 
+- In Family mode a search no longer asks torrent search plugins, qBittorrent, Prowlarr
+  or Jackett, as it already did not ask the Internet Archive: none of them says what
+  is for adults. The README and Settings now say plainly where torrents in a search
+  come from, the Internet Archive included.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 
