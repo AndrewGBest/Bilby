@@ -2101,5 +2101,11 @@
  "Details and links": "Подробности и ссылки",
  "Files for other devices": "Файлы для других устройств",
  "Try again in a little while.": "Повторите попытку чуть позже.",
- "{} did not answer in time, and was stopped.": "{} не ответил вовремя и был остановлен."
+ "{} did not answer in time, and was stopped.": "{} не ответил вовремя и был остановлен.",
+ "This source is shown first because it is made for this system. Another came higher in the search, but is made for Windows and would run here through Proton.": "Этот источник показан первым, потому что он сделан для этой системы. Другой стоял выше в поиске, но он сделан для Windows и работал бы здесь через Proton.",
+ "{} for “{}”, those for “{}” first.": "{} по запросу «{}», сначала найденное по «{}».",
+ "PDF editors": "Редакторы PDF",
+ "Edits, merges, compresses and converts PDFs on Windows.": "Редактирует, объединяет, сжимает и преобразует PDF в Windows.",
+ "Merges, splits, turns and reorders the pages of PDFs.": "Объединяет, разделяет, поворачивает и переставляет страницы PDF.",
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "Пишет, рисует и подписывает поверх PDF пером или мышью."
 }

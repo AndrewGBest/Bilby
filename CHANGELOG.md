@@ -6,6 +6,12 @@ any release may change how something works.
 
 ## Unreleased
 
+- Searching does better with what people type: on Linux, an app made for Linux leads
+  its card over its Windows installer (GIMP), and an app's numbered versions in winget
+  are one result; a slip of the fingers ("firfox") brings up what was meant first even
+  when the words found other things; and "edit a pdf" leads to PDF editors (PDF
+  Arranger, Xournal++, LibreOffice, PDF24), not PDF readers.
+
 - Search results are grouped more carefully: a torrent or a list of your own named
   like a well-known app is no longer shown as that app, an entry must match every
   other in a group, not only the first, a plugin named "lazy.nvim" is no longer taken

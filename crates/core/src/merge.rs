@@ -30,6 +30,9 @@ pub enum Why {
     /// It stood lower, but installs the app, where the one above it would have
     /// left the person a file to unpack and set up.
     Easier,
+    /// It stood lower, but is made for this system, where the one above it is a
+    /// Windows build that would run through Proton.
+    Native,
 }
 
 impl Why {
@@ -38,6 +41,7 @@ impl Why {
         match self {
             Why::Ranked => "This source is shown first because it matched your search best: how close its name is, and how many people use it there. That is an order, not a verdict on the others.",
             Why::Easier => "This source is shown first because it installs the app for you. Another came higher in the search, but would have left you a file to unpack and set up yourself.",
+            Why::Native => "This source is shown first because it is made for this system. Another came higher in the search, but is made for Windows and would run here through Proton.",
         }
     }
 }
@@ -108,13 +112,21 @@ const REGIONS: &[&str] = &[
     "EUW", "EUNE", "NA", "BR", "LAN", "LAS", "OCE", "RU", "TR", "JP", "KR", "PBE", "SG", "PH", "TW", "VN", "TH", "ME",
 ];
 
-/// The winget id without its region, for a package published once per region.
+/// The winget id without its region or its version line, for a package published once
+/// per region ("RiotGames.LeagueOfLegends.EUW") or per major version ("GIMP.GIMP.3").
 fn regional_stem(app: &AppSummary) -> Option<&str> {
     if app.id.source != SourceKind::Winget {
         return None;
     }
     let (stem, last) = app.id.key.rsplit_once('.')?;
-    (stem.contains('.') && REGIONS.contains(&last)).then_some(stem)
+    let line = !last.is_empty() && last.len() <= 2 && last.chars().all(|c| c.is_ascii_digit());
+    (stem.contains('.') && (REGIONS.contains(&last) || line)).then_some(stem)
+}
+
+/// The winget id as the app it is one package of: its stem where it has one, else
+/// itself ("GIMP.GIMP" is the app "GIMP.GIMP.3" is a version line of).
+fn winget_app(app: &AppSummary) -> Option<&str> {
+    (app.id.source == SourceKind::Winget).then(|| regional_stem(app).unwrap_or(&app.id.key))
 }
 
 /// Could these two entries be one app from two sources?
@@ -122,7 +134,9 @@ pub fn same_app(a: &AppSummary, b: &AppSummary) -> bool {
     // A source lists each app once; two entries from it are two apps, but for one
     // game published once per region.
     if a.id.source == b.id.source {
-        return regional_stem(a).is_some() && regional_stem(a) == regional_stem(b);
+        let regional = regional_stem(a).is_some() || regional_stem(b).is_some();
+        return regional
+            && winget_app(a).is_some_and(|stem| winget_app(b).is_some_and(|other| stem.eq_ignore_ascii_case(other)));
     }
     // What the store's own lists say comes before any guessing from names.
     if known_same(&a.id, &b.id) {
@@ -174,6 +188,18 @@ pub fn group(apps: Vec<AppSummary>) -> Vec<Group> {
             None => groups.push(Group { lead: app, others: Vec::new(), why: Why::Ranked }),
         }
     }
+    // A Windows build does not lead where the same app is made for this system: GIMP
+    // from Flathub, not GIMP's Windows installer through Proton. (On Windows the
+    // others cannot run, so nothing changes there.)
+    for group in &mut groups {
+        if windows_build(&group.lead) {
+            let native = |other: &&AppSummary| !windows_build(other) && runs_here(other) && !by_hand(other);
+            if let Some(native) = group.others.iter().position(|other| native(&other)) {
+                std::mem::swap(&mut group.lead, &mut group.others[native]);
+                group.why = Why::Native;
+            }
+        }
+    }
     // An entry that only hands over a file to unpack and set up by hand does not lead
     // when the same app can be installed properly from another source: Jellyfin's own
     // page has a zip for Linux, Flathub has the app.
@@ -199,6 +225,14 @@ fn by_hand(app: &AppSummary) -> bool {
     [Format::Archive, Format::Binary, Format::ApkBundle].iter().any(|format| label.starts_with(format.label()))
 }
 
+/// Is this entry a Windows program (a winget package, an installer)?
+fn windows_build(app: &AppSummary) -> bool {
+    use crate::asset::Format;
+    let label = app.install_label.as_deref().unwrap_or("");
+    app.id.source == SourceKind::Winget
+        || [Format::Exe, Format::Msi, Format::Msix, Format::WingetPackage].iter().any(|f| label.starts_with(f.label()))
+}
+
 fn runs_here(app: &AppSummary) -> bool {
     app.install_label.as_deref() != Some(crate::catalog::NOT_HERE)
 }
@@ -211,6 +245,8 @@ pub fn source_label(app: &AppSummary) -> String {
             app.origin.clone().unwrap_or_else(|| app.id.source.label().to_string())
         }
         // One of a game's regional packages says which region.
+        // One of a game's regional packages says which region; one of an app's version
+        // lines, which version.
         SourceKind::Winget => match (regional_stem(app), app.id.key.rsplit_once('.')) {
             (Some(_), Some((_, region))) => format!("{} · {region}", SourceKind::Winget.label()),
             _ => SourceKind::Winget.label().to_string(),
@@ -264,12 +300,31 @@ mod tests {
         let groups = group(apps);
         assert_eq!(groups.len(), 1, "six regional packages, one game");
         assert_eq!(source_label(&groups[0].others[0]), format!("{} · NA", SourceKind::Winget.label()));
+        // A version line is one app too: GIMP and GIMP 3.
+        let gimp = group(vec![
+            app("winget:GIMP.GIMP", "GIMP"),
+            app("winget:GIMP.GIMP.3", "GIMP"),
+            app("winget:GIMP.GIMP.2", "GIMP"),
+        ]);
+        assert_eq!(gimp.len(), 1);
         // A channel is not a region: Firefox's ESR is its own thing.
         assert_eq!(
             group(vec![app("winget:Mozilla.Firefox", "Firefox"), app("winget:Mozilla.Firefox.ESR", "Firefox ESR")])
                 .len(),
             2
         );
+    }
+
+    #[test]
+    fn a_windows_build_does_not_lead_where_the_app_is_made_for_this_system() {
+        let mut windows = app("winget:GIMP.GIMP", "GIMP");
+        windows.install_label = Some("winget package".into());
+        let mut flathub = app("flathub:org.gimp.GIMP", "GIMP");
+        flathub.install_label = Some("Flathub app".into());
+        let groups = group(vec![windows, flathub]);
+        assert_eq!(groups.len(), 1);
+        assert_eq!(groups[0].lead.id.to_string(), "flathub:org.gimp.GIMP");
+        assert_eq!(groups[0].why, Why::Native);
     }
 
     #[test]

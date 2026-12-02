@@ -328,10 +328,14 @@ impl App {
     /// "3 apps for “harbor”.", and how many more matched that do not work here, in the
     /// language in use: each sentence by itself, as each is known by itself.
     fn search_note(&self, query: &str, shown: usize) -> SharedString {
-        let (meant, about) = self.search_said.lock().unwrap().clone();
+        let (meant, about, meant_first) = self.search_said.lock().unwrap().clone();
         let mut note = Vec::new();
         match (&meant, shown) {
             (_, 0) => {}
+            // The words typed found things, but none named so: what was meant leads.
+            (Some(meant), _) if meant_first => {
+                note.push(format!("{} for “{query}”, those for “{meant}” first.", plural(shown, "app")))
+            }
             // The words typed found nothing, and a known name was a slip away.
             (Some(meant), _) => {
                 note.push(format!("Nothing was found for “{query}”. {} for “{meant}” instead.", plural(shown, "app")))
@@ -374,7 +378,7 @@ impl App {
             }
         }
         self.search_hidden.store(outcome.hidden, Ordering::SeqCst);
-        *self.search_said.lock().unwrap() = (outcome.meant.clone(), outcome.about.clone());
+        *self.search_said.lock().unwrap() = (outcome.meant.clone(), outcome.about.clone(), outcome.meant_first);
         store.set_search_note(self.search_note(query, tiles(&apps)));
         store.set_search_error(l(outcome.errors.join("\n")));
         *self.results.lock().unwrap() = (query.to_string(), apps);

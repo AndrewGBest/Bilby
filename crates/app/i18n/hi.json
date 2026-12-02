@@ -2073,5 +2073,11 @@
  "Details and links": "विवरण और लिंक",
  "Files for other devices": "दूसरे डिवाइस के लिए फ़ाइलें",
  "Try again in a little while.": "थोड़ी देर बाद फिर कोशिश करें।",
- "{} did not answer in time, and was stopped.": "{} ने समय पर जवाब नहीं दिया, इसलिए इसे रोक दिया गया।"
+ "{} did not answer in time, and was stopped.": "{} ने समय पर जवाब नहीं दिया, इसलिए इसे रोक दिया गया।",
+ "This source is shown first because it is made for this system. Another came higher in the search, but is made for Windows and would run here through Proton.": "यह स्रोत सबसे पहले दिखाया गया है क्योंकि यह इसी सिस्टम के लिए बना है। खोज में एक दूसरा ऊपर था, पर वह Windows के लिए बना है और यहाँ Proton के ज़रिए चलेगा।",
+ "{} for “{}”, those for “{}” first.": "“{1}” के लिए {0}, पहले “{2}” वाले।",
+ "PDF editors": "PDF एडिटर",
+ "Edits, merges, compresses and converts PDFs on Windows.": "Windows पर PDF बदलता, जोड़ता, छोटा करता और कन्वर्ट करता है।",
+ "Merges, splits, turns and reorders the pages of PDFs.": "PDF के पन्नों को जोड़ता, बाँटता, घुमाता और फिर से क्रम में लगाता है।",
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "पेन या माउस से PDF पर लिखता, चित्र बनाता और हस्ताक्षर करता है।"
 }

@@ -2045,5 +2045,11 @@
  "Details and links": "详情和链接",
  "Files for other devices": "适用于其他设备的文件",
  "Try again in a little while.": "请稍后再试。",
- "{} did not answer in time, and was stopped.": "{} 未及时响应，已被停止。"
+ "{} did not answer in time, and was stopped.": "{} 未及时响应，已被停止。",
+ "This source is shown first because it is made for this system. Another came higher in the search, but is made for Windows and would run here through Proton.": "此来源排在最前，因为它是为本系统制作的。另一个在搜索中排名更高，但它是为 Windows 制作的，在这里需要通过 Proton 运行。",
+ "{} for “{}”, those for “{}” first.": "“{1}”的{0}，“{2}”的结果在前。",
+ "PDF editors": "PDF 编辑器",
+ "Edits, merges, compresses and converts PDFs on Windows.": "在 Windows 上编辑、合并、压缩和转换 PDF。",
+ "Merges, splits, turns and reorders the pages of PDFs.": "合并、拆分、旋转 PDF 页面并调整顺序。",
+ "Writes, draws and signs on PDFs, with a pen or the mouse.": "用手写笔或鼠标在 PDF 上书写、绘图和签名。"
 }
