@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- Three bits of small text are easier to read: why a file will not work on this
+  device, the captions in the security details, and "Featured" on the home page's
+  banner.
+
 - GOG games' descriptions no longer show "&nbsp;" and other bits of HTML written out:
   the characters they stand for are shown, as on GOG's own pages.
 - A tile's button stays inside the tile however many marks (stars, a sale price, a

@@ -104,7 +104,13 @@ fn text_and_corners_keep_to_the_theme() {
             };
             let small_text = size("font-size: ").is_some_and(|px| px < 16);
             let corner = size("border-radius: ").is_some_and(|px| [8, 10, 12].contains(&px));
-            if small_text || corner {
+            // A theme colour made fainter for words falls below what can be read
+            // (tests/contrast.rs measures the colours as they are).
+            let faded_words = line.contains("Text {") && line.contains("color: Theme.") && {
+                let colour = line.split("color: Theme.").nth(1).unwrap_or("");
+                colour.split(';').next().unwrap_or("").contains(".with-alpha(")
+            };
+            if small_text || corner || faded_words {
                 found.push(format!("{file}.slint:{}: {}", at + 1, line.trim()));
             }
         }
