@@ -727,7 +727,7 @@ export component SafetyRows inherits VerticalLayout {
                 if fact.about < 6 : Text {
                     text: fact.about == 0 ? @tr("Review process") : fact.about == 1 ? @tr("How it is built") : fact.about == 2 ? @tr("Download check") : fact.about == 3 ? @tr("Access") : fact.about == 4 ? @tr("Updates") : @tr("Publisher");
                     color: Theme.text-dim;
-                    font-size: root.font-size * 0.78;
+                    font-size: max(Theme.text-tiny, root.font-size * 0.78);
                     font-weight: 700;
                     letter-spacing: root.font-size * 0.03;
                     wrap: word-wrap;
@@ -743,7 +743,7 @@ export component SafetyRows inherits VerticalLayout {
                         Text {
                             text: @tr("Permissions it asks for");
                             color: Theme.text-dim;
-                            font-size: root.font-size * 0.78;
+                            font-size: max(Theme.text-tiny, root.font-size * 0.78);
                             font-weight: 700;
                             letter-spacing: root.font-size * 0.03;
                         }
