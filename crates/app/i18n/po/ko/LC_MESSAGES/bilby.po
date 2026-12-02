@@ -864,6 +864,14 @@ msgctxt "DetailRow"
 msgid "Copy {}"
 msgstr "{} 복사"
 
+msgctxt "SettingsCards"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © Bilby 기여자. Bilby는 자유 소프트웨어입니다. GNU 일반 공중 사용 허가서 3판에 따라 공유하고 수정할 수 있습니다. 어떠한 보증도 없습니다."
+
+msgctxt "TvShell"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © Bilby 기여자. Bilby는 자유 소프트웨어입니다. GNU 일반 공중 사용 허가서 3판에 따라 공유하고 수정할 수 있습니다. 어떠한 보증도 없습니다."
+
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
 msgstr "이 앱을 불러올 수 없습니다"
@@ -1409,6 +1417,10 @@ msgctxt "TvShell"
 msgid "Is this the same app as another listing?"
 msgstr "다른 항목과 같은 앱인가요?"
 
+msgctxt "SettingsCards"
+msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
+msgstr "다른 사람이 만든 목록을 담고 있습니다: AreWeAntiCheatYet의 목록(MIT), StevenBlack의 hosts와 Tiuxo·brijrajparmar27의 목록(CC BY 4.0), Block List Project의 목록, Google의 Chrome UX Report(CC BY 4.0). ProtonDB의 보고는 표시되는 곳에서 가져옵니다."
+
 msgctxt "TvShell"
 msgid "It did not"
 msgstr "작동하지 않음"
@@ -1541,6 +1553,14 @@ msgstr "라이선스"
 msgctxt "TvShell"
 msgid "Licence"
 msgstr "라이선스"
+
+msgctxt "SettingsCards"
+msgid "Licences and notices"
+msgstr "라이선스 및 고지"
+
+msgctxt "TvShell"
+msgid "Licences and notices"
+msgstr "라이선스 및 고지"
 
 msgctxt "SettingsCards"
 msgid "Light"

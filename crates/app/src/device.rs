@@ -417,6 +417,22 @@ impl App {
         }
     }
 
+    /// Bilby's licence and the notices owed to everything it is built from and the
+    /// lists it carries, as a file the system opens. Where nothing here can open one
+    /// (a phone), the licence on Bilby's own page.
+    pub fn open_licences(&self, ui: &AppWindow) {
+        const LICENCE: &str = include_str!("../../../LICENSE");
+        const NOTICES: &str = include_str!(concat!(env!("OUT_DIR"), "/notices.md"));
+        const ONLINE: &str = "https://github.com/AndrewGBest/Bilby/blob/main/LICENSE"; // (not shown)
+        let file = self.dirs.cache.join("bilby-licence-and-notices.txt"); // (not shown)
+        let written = std::fs::create_dir_all(&self.dirs.cache)
+            .and_then(|_| std::fs::write(&file, format!("{LICENCE}\n\n{NOTICES}")))
+            .map_err(bilby_core::Error::from);
+        if written.and_then(|_| (self.opener)(&file)).is_err() {
+            self.open_address(ui, ONLINE);
+        }
+    }
+
     /// Open the folder the logs of system updates are kept in.
     pub fn open_system_logs(&self, ui: &AppWindow) {
         let folder = self.dirs.cache.join("logs");

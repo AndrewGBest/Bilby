@@ -5,4 +5,23 @@ fn main() {
     let debug = std::env::var("PROFILE").map(|p| p != "release").unwrap_or(true);
     let config = slint_build::CompilerConfiguration::new().with_debug_info(debug).with_bundled_translations("i18n/po");
     slint_build::compile_with_config("ui/main.slint", config).expect("Slint UI failed to compile");
+
+    // The notices owed to everything Bilby is built from (scripts/notices.py), put
+    // into the program by a release so that they go wherever it goes: an .exe, an
+    // AppImage or an APK has nothing beside it. Other builds say where to find them.
+    println!("cargo:rerun-if-env-changed=BILBY_NOTICES");
+    let out = std::path::PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("notices.md");
+    match std::env::var("BILBY_NOTICES") {
+        Ok(path) => {
+            println!("cargo:rerun-if-changed={path}");
+            std::fs::copy(&path, &out).unwrap_or_else(|e| panic!("the notices at {path}: {e}"));
+        }
+        Err(_) => std::fs::write(
+            &out,
+            "# Third-party notices\n\nThis copy of Bilby was not built as a release, so the notices owed to \
+             the code it is built from were not put into it. Each release carries them, and \
+             `python3 scripts/notices.py` in Bilby's source puts them together.\n",
+        )
+        .unwrap(),
+    }
 }

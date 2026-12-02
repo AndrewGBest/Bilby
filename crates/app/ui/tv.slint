@@ -630,8 +630,9 @@ export component TvShell inherits Rectangle {
     property <int> auto-row: root.r-check + 1;
     property <int> r-find: root.auto-row + 1;
     property <int> r-store: root.r-find + 1;
+    property <int> r-lic: root.r-store + 1;
     property <int> c-log: Store.system-log != "" ? 2 : 0;
-    property <int> r-log: root.r-store + 1;
+    property <int> r-log: root.r-lic + 1;
     property <int> c-hand: Store.system-handoff != "" ? 1 : 0;
     property <int> r-hand: root.r-log + root.c-log;
     // Storage: the downloads folder, what is kept, the list of apps, and the files
@@ -1574,6 +1575,8 @@ export component TvShell inherits Rectangle {
                         } else {
                             Store.check-store-update();
                         }
+                    } else if (root.sys-row == root.r-lic) {
+                        Store.open-licences();
                     } else if (root.sys-row == root.r-h264 && root.c-h264 > 0) {
                         Store.set-openh264(!Store.openh264);
                     } else if (root.sys-row == root.r-github) {
@@ -2701,6 +2704,20 @@ export component TvShell inherits Rectangle {
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-store;
                         clicked => { Store.check-store-update(); }
+                    }
+                    Text {
+                        text: @tr("Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.");
+                        color: Theme.text-dim;
+                        font-size: 12 * u;
+                        wrap: word-wrap;
+                    }
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Licences and notices");
+                        value: @tr("Open");
+                        on: false;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-lic;
+                        clicked => { Store.open-licences(); }
                     }
                     if Store.plays-trailers : Text { text: @tr("OpenH264 Video Codec provided by Cisco Systems, Inc."); color: Theme.text-dim; font-size: 12 * u; wrap: word-wrap; }
                     if root.c-log > 0 : TvSetting {

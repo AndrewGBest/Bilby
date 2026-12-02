@@ -864,6 +864,14 @@ msgctxt "DetailRow"
 msgid "Copy {}"
 msgstr "Copia {}"
 
+msgctxt "SettingsCards"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © i collaboratori di Bilby. Bilby è software libero: puoi condividerlo e modificarlo secondo la GNU General Public License, versione 3. È fornito senza alcuna garanzia."
+
+msgctxt "TvShell"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © i collaboratori di Bilby. Bilby è software libero: puoi condividerlo e modificarlo secondo la GNU General Public License, versione 3. È fornito senza alcuna garanzia."
+
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
 msgstr "Impossibile caricare questa app"
@@ -1410,6 +1418,10 @@ msgctxt "TvShell"
 msgid "Is this the same app as another listing?"
 msgstr "È la stessa app di un'altra scheda?"
 
+msgctxt "SettingsCards"
+msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
+msgstr "Contiene elenchi fatti da altri: quello di AreWeAntiCheatYet (MIT), gli host di StevenBlack con elenchi di Tiuxo e brijrajparmar27 (CC BY 4.0), quello del Block List Project e il Chrome UX Report di Google (CC BY 4.0). I resoconti di ProtonDB vengono richiesti dove sono mostrati."
+
 msgctxt "TvShell"
 msgid "It did not"
 msgstr "Non ha funzionato"
@@ -1543,6 +1555,14 @@ msgstr "Licenza"
 msgctxt "TvShell"
 msgid "Licence"
 msgstr "Licenza"
+
+msgctxt "SettingsCards"
+msgid "Licences and notices"
+msgstr "Licenze e note"
+
+msgctxt "TvShell"
+msgid "Licences and notices"
+msgstr "Licenze e note"
 
 msgctxt "SettingsCards"
 msgid "Light"

@@ -864,6 +864,14 @@ msgctxt "DetailRow"
 msgid "Copy {}"
 msgstr "Copier {}"
 
+msgctxt "SettingsCards"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © les contributeurs de Bilby. Bilby est un logiciel libre : vous pouvez le partager et le modifier selon la Licence publique générale GNU, version 3. Il est fourni sans aucune garantie."
+
+msgctxt "TvShell"
+msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © les contributeurs de Bilby. Bilby est un logiciel libre : vous pouvez le partager et le modifier selon la Licence publique générale GNU, version 3. Il est fourni sans aucune garantie."
+
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
 msgstr "Impossible de charger cette application"
@@ -1410,6 +1418,10 @@ msgctxt "TvShell"
 msgid "Is this the same app as another listing?"
 msgstr "Est-ce la même application qu'une autre fiche ?"
 
+msgctxt "SettingsCards"
+msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
+msgstr "Il contient des listes faites par d’autres : celle d’AreWeAntiCheatYet (MIT), les hosts de StevenBlack avec des listes de Tiuxo et brijrajparmar27 (CC BY 4.0), celle du Block List Project et le Chrome UX Report de Google (CC BY 4.0). Les rapports de ProtonDB sont demandés là où ils s’affichent."
+
 msgctxt "TvShell"
 msgid "It did not"
 msgstr "Non"
@@ -1543,6 +1555,14 @@ msgstr "Licence"
 msgctxt "TvShell"
 msgid "Licence"
 msgstr "Licence"
+
+msgctxt "SettingsCards"
+msgid "Licences and notices"
+msgstr "Licences et mentions"
+
+msgctxt "TvShell"
+msgid "Licences and notices"
+msgstr "Licences et mentions"
 
 msgctxt "SettingsCards"
 msgid "Light"

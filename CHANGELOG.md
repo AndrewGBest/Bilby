@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- About says whose Bilby is, that it comes with no warranty, and whose lists it
+  carries, and opens Bilby's licence with the notices owed to everything it is built
+  from. Each release carries them too, inside the program and beside it.
+
 - A torrent whose title names an app (Audacity 2.4.2) is offered on that app's page as
   one more source, labelled with its version, never the one the page leads with.
   Torrents of the same title are one result. An app with many sources shows them in a
