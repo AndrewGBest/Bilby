@@ -1981,5 +1981,7 @@
  "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "숫자 네 자리입니다. PIN을 설정하면 이 카드의 항목을 바꾸거나, 성인 콘텐츠를 열거나(성인인지 묻는 대신), 앱·프로그램·토렌트를 가져올 곳을 추가할 때 묻습니다.",
  "Bilby could not read your settings file ({}). Nothing will be saved until it can, so that your library and settings in it are not lost.": "Bilby가 설정 파일을 읽지 못했습니다({}). 읽을 수 있을 때까지 아무것도 저장하지 않아, 그 안의 보관함과 설정이 사라지지 않게 합니다.",
  "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.": "설정 파일이 손상되어 Bilby가 처음부터 다시 시작했습니다. 이전 파일은 {}(으)로 보관했습니다.",
- "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}이 번들은 {}을(를) Flatpak의 영구 설치 소스로 추가하려 하지만, Bilby는 번들이 그렇게 하도록 허용하지 않습니다. 믿을 수 있다면 제작자의 Flatpak 소스에서 설치하세요."
+ "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}이 번들은 {}을(를) Flatpak의 영구 설치 소스로 추가하려 하지만, Bilby는 번들이 그렇게 하도록 허용하지 않습니다. 믿을 수 있다면 제작자의 Flatpak 소스에서 설치하세요.",
+ "Checksum verified. Bilby is downloading it.": "체크섬 확인됨. Bilby가 내려받는 중입니다.",
+ "Checksum verified. qBittorrent has it, and is downloading it.": "체크섬 확인됨. qBittorrent가 받아서 내려받는 중입니다."
 }

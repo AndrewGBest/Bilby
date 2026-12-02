@@ -54,6 +54,10 @@ any release may change how something works.
   restoring one ignores any such thing written into it, so a shared backup cannot
   make Open or an update act on a file of its choosing.
 
+- A torrent file a project publishes with its checksum is now fetched and checked by
+  Bilby before Bilby's torrent client or qBittorrent gets it. It was marked as checked
+  before, but the client fetched it unchecked.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

@@ -929,6 +929,8 @@
   "Checking what the build needs. Your system may ask for your password…",
   "Checksum (SHA-256)",
   "Checksum verified. ",
+  "Checksum verified. Bilby is downloading it.",
+  "Checksum verified. qBittorrent has it, and is downloading it.",
   "Chess against people and computers.",
   "Choose how many stars first.",
   "Choose where to leave your review.",

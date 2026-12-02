@@ -320,19 +320,41 @@ impl App {
                     };
                     install::aur::carry_out(app.host.as_ref(), http.as_ref(), &app.dirs, name, &mut stepping)?
                 } else if let (Action::Torrent, Some(client)) = (&work_option.plan.action, app.own_torrents()) {
-                    // Bilby's own client fetches it, unless the person chose another.
-                    client.add(&log_id.to_string(), &work_option.asset.url)?;
+                    // Bilby's own client fetches it, unless the person chose another:
+                    // the torrent file itself, where its checksum is published, once
+                    // Bilby has checked it.
+                    let checked = install::checked_torrent(http.as_ref(), &work_option.asset, &app.dirs)?;
+                    match &checked {
+                        Some((file, _)) => client.add(&log_id.to_string(), &file.to_string_lossy())?,
+                        None => client.add(&log_id.to_string(), &work_option.asset.url)?,
+                    }
+                    // Read as it was added: not needed any more.
+                    if let Some((file, _)) = &checked {
+                        let _ = std::fs::remove_file(file);
+                    }
                     install::Outcome {
-                        message: "Bilby is downloading it.".to_string(),
+                        message: match checked {
+                            Some(_) => "Checksum verified. Bilby is downloading it.".to_string(),
+                            None => "Bilby is downloading it.".to_string(),
+                        },
                         file: None,
                         store_managed: false,
                         flatpak_app: None,
                     }
                 } else if let (Action::Torrent, Some(qbittorrent)) = (&work_option.plan.action, app.qbittorrent()) {
-                    // The person's own qBittorrent takes it, where they chose that.
-                    bilby_core::qbittorrent::sign_in(http.as_ref(), &qbittorrent)?.add(&work_option.asset.url)?;
+                    // The person's own qBittorrent takes it, where they chose that: by
+                    // the magnet link of the torrent file Bilby checked, where it could.
+                    let checked = install::checked_torrent(http.as_ref(), &work_option.asset, &app.dirs)?;
+                    let link = checked.as_ref().map_or(work_option.asset.url.clone(), |(_, magnet)| magnet.clone());
+                    if let Some((file, _)) = &checked {
+                        let _ = std::fs::remove_file(file);
+                    }
+                    bilby_core::qbittorrent::sign_in(http.as_ref(), &qbittorrent)?.add(&link)?;
                     install::Outcome {
-                        message: "qBittorrent has it, and is downloading it.".to_string(),
+                        message: match checked {
+                            Some(_) => "Checksum verified. qBittorrent has it, and is downloading it.".to_string(),
+                            None => "qBittorrent has it, and is downloading it.".to_string(),
+                        },
                         file: None,
                         store_managed: false,
                         flatpak_app: None,

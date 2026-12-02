@@ -31,6 +31,29 @@ mod planning_and_installing {
         Asset { name: name.to_string(), size: 4, url: format!("https://example.invalid/{name}"), digest, info: None }
     }
 
+    /// A torrent file published with its checksum is fetched and checked by Bilby,
+    /// and only then handed on; one that differs is refused; a magnet link or a file
+    /// without a checksum has nothing to check.
+    #[test]
+    fn a_torrent_file_with_a_checksum_is_checked_before_a_client_gets_it() {
+        const TORRENT: &[u8] = b"d8:announce30:udp://tracker.example.org:13374:infod6:lengthi300e4:name6:My App12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaaee";
+        let dirs = temp_dirs("checked-torrent");
+        let right = format!("sha256:{}", hex(&Sha256::digest(TORRENT)));
+        let (file, magnet) =
+            checked_torrent(&Fake(TORRENT), &asset("app.torrent", Some(right)), &dirs).unwrap().unwrap();
+        assert_eq!(std::fs::read(&file).unwrap(), TORRENT);
+        assert!(magnet.starts_with("magnet:?xt=urn:btih:") && magnet.contains("&dn=My%20App"), "{magnet}");
+        let wrong = format!("sha256:{}", "0".repeat(64));
+        let refused = checked_torrent(&Fake(TORRENT), &asset("app.torrent", Some(wrong)), &dirs);
+        assert!(matches!(refused, Err(Error::DigestMismatch { .. })), "{refused:?}");
+        assert!(!file.exists(), "a wrong one is not kept");
+        assert!(checked_torrent(&Fake(TORRENT), &asset("app.torrent", None), &dirs).unwrap().is_none());
+        let mut magnet_asset = asset("app", Some(format!("sha256:{}", "0".repeat(64))));
+        magnet_asset.url = "magnet:?xt=urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a".into();
+        assert!(checked_torrent(&Fake(TORRENT), &magnet_asset, &dirs).unwrap().is_none());
+        let _ = std::fs::remove_dir_all(dirs.cache.parent().unwrap());
+    }
+
     #[test]
     #[cfg(target_os = "linux")]
     fn the_usual_browser_is_the_one_a_web_app_opens_in_when_it_can() {

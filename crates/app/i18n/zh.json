@@ -1981,5 +1981,7 @@
  "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "四位数字。设置 PIN 码后，更改此卡片中的任何内容、打开成人内容（代替询问是否成年）以及添加应用、程序或种子的来源时都会要求输入。",
  "Bilby could not read your settings file ({}). Nothing will be saved until it can, so that your library and settings in it are not lost.": "Bilby 无法读取你的设置文件（{}）。在能读取之前不会保存任何内容，以免其中的资料库和设置丢失。",
  "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.": "你的设置文件已损坏，因此 Bilby 重新开始。旧文件保存为 {}。",
- "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}此软件包还会把 {} 添加为 Flatpak 的永久安装来源，Bilby 不允许软件包这样做。如果你信任其作者，请改从作者的 Flatpak 来源安装。"
+ "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}此软件包还会把 {} 添加为 Flatpak 的永久安装来源，Bilby 不允许软件包这样做。如果你信任其作者，请改从作者的 Flatpak 来源安装。",
+ "Checksum verified. Bilby is downloading it.": "校验和已验证。Bilby 正在下载。",
+ "Checksum verified. qBittorrent has it, and is downloading it.": "校验和已验证。qBittorrent 已收到，正在下载。"
 }

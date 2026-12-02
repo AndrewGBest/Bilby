@@ -668,6 +668,34 @@ fn execute_step(
     }
 }
 
+/// A `.torrent` file a source published with its SHA-256: fetched by Bilby and
+/// checked, before any torrent client is handed it. A client fetching it from the
+/// address itself would take whatever is there. Gives the checked file, in Bilby's
+/// cache, and the magnet link it stands for (for a client that is given only links);
+/// `None` where there is nothing to check (a magnet link, no checksum).
+pub fn checked_torrent(http: &dyn Http, asset: &Asset, dirs: &Dirs) -> Result<Option<(PathBuf, String)>> {
+    let Some(expected) = checkable_digest(asset) else { return Ok(None) };
+    if !(asset.url.starts_with("https://") || asset.url.starts_with("http://")) {
+        return Ok(None);
+    }
+    let folder = dirs.cache.join("torrents-checked"); // (not shown)
+    std::fs::create_dir_all(&folder)?;
+    let file = folder.join(safe_file_name(&asset.name));
+    let actual = http.download(&asset.url, &file, &mut |_, _| true)?;
+    if !expected.eq_ignore_ascii_case(&actual) {
+        let _ = std::fs::remove_file(&file);
+        return Err(Error::DigestMismatch { expected: expected.to_string(), actual });
+    }
+    let torrent = std::fs::read(&file).map_err(Error::from).and_then(|bytes| crate::torrent::from_file(&bytes));
+    match torrent {
+        Ok(torrent) => Ok(Some((file, torrent.magnet()))),
+        Err(e) => {
+            let _ = std::fs::remove_file(&file);
+            Err(e)
+        }
+    }
+}
+
 /// Where Flathub publishes the file that adds it as a source: a bundle may name these.
 const FLATHUB_REPO_FILES: [&str; 2] =
     ["https://dl.flathub.org/repo/flathub.flatpakrepo", "https://flathub.org/repo/flathub.flatpakrepo"]; // (not shown)

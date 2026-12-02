@@ -1981,5 +1981,7 @@
  "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "4 桁の数字です。PIN を設定すると、このカードの変更、成人向けコンテンツを開くとき（成人かどうかの質問の代わりに）、アプリやプログラム、トレントの入手元を追加するときに求められます。",
  "Bilby could not read your settings file ({}). Nothing will be saved until it can, so that your library and settings in it are not lost.": "Bilby は設定ファイルを読み込めませんでした（{}）。読み込めるようになるまで何も保存しません。中のライブラリと設定を失わないためです。",
  "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.": "設定ファイルが壊れていたため、Bilby は最初からやり直しました。古いファイルは {} として残してあります。",
- "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}このバンドルは {} を Flatpak の恒久的なインストール元として追加しようとしますが、Bilby はバンドルにそれを許しません。信頼できる場合は、作者の Flatpak の入手元からインストールしてください。"
+ "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}このバンドルは {} を Flatpak の恒久的なインストール元として追加しようとしますが、Bilby はバンドルにそれを許しません。信頼できる場合は、作者の Flatpak の入手元からインストールしてください。",
+ "Checksum verified. Bilby is downloading it.": "チェックサムを確認しました。Bilby がダウンロードしています。",
+ "Checksum verified. qBittorrent has it, and is downloading it.": "チェックサムを確認しました。qBittorrent が受け取り、ダウンロードしています。"
 }
