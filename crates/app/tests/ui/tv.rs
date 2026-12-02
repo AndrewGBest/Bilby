@@ -377,6 +377,10 @@ fn the_tv_layout_has_a_way_back_that_a_remote_can_reach() {
     press(Key::RightArrow);
     press(Key::RightArrow);
     press(Key::Return);
+    // Asked first, with "Stay" chosen: Right to "Leave", OK.
+    assert_eq!((ui.get_effective(), ui.global::<Store>().get_gate()), (Shell::Tv, 1));
+    press(Key::RightArrow);
+    press(Key::Return);
     assert_eq!(ui.get_effective(), Shell::Desktop);
     assert_eq!(State::load(&state_file).settings.interface, "desktop");
 }
@@ -578,6 +582,45 @@ fn links_in_a_description_are_found_for_the_remote() {
         ["https://example.org/docs", "https://chat.example.org/room", "http://old.example.net"]
     );
     assert!(bilby::links_in("nothing here").is_empty());
+}
+
+/// On a TV only OK changes a setting: Right, pressed on the way somewhere, leaves it
+/// as it is. Leaving the TV layout is asked about, with "Stay" the answer OK gives.
+#[test]
+fn on_a_tv_only_ok_changes_a_setting_and_leaving_the_tv_layout_is_asked_about() {
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    s.press(Key::UpArrow);
+    s.press(Key::UpArrow);
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert_eq!(s.store().get_page(), 3);
+    // Into the first section, on its first row: ratings and reviews.
+    s.press(Key::Return);
+    let shown = s.store().get_show_ratings();
+    s.press(Key::RightArrow);
+    assert_eq!(s.store().get_show_ratings(), shown, "Right changes nothing");
+    s.press(Key::Return);
+    assert_eq!(s.store().get_show_ratings(), !shown, "OK does");
+    // The fourth is the desktop layout: OK asks, and OK again stays.
+    for _ in 0..3 {
+        s.press(Key::DownArrow);
+    }
+    s.press(Key::RightArrow);
+    assert_eq!(s.store().get_gate(), 0, "Right does not even ask");
+    s.press(Key::Return);
+    assert_eq!(s.store().get_gate(), 1);
+    assert_eq!(s.store().get_gate_title(), "Leave the TV layout?");
+    assert_eq!((s.store().get_gate_no().as_str(), s.store().get_gate_yes().as_str()), ("Stay", "Leave"));
+    s.press(Key::Return);
+    assert_eq!(s.store().get_gate(), 0);
+    assert_eq!(s.store().get_shell(), Shell::Tv, "still the TV layout");
+    // Choosing "Leave" does leave.
+    s.press(Key::Return);
+    s.press(Key::RightArrow);
+    s.press(Key::Return);
+    assert_ne!(s.store().get_shell(), Shell::Tv);
 }
 
 #[test]

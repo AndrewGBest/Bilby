@@ -1997,5 +1997,9 @@
  "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.": "Votre fichier de réglages était endommagé, Bilby a donc repris à zéro. L'ancien est conservé sous {}.",
  "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}Ce paquet ajouterait aussi {} comme source permanente d'installation pour Flatpak, ce que Bilby ne permet pas à un paquet. Installez-le plutôt depuis la source Flatpak de son auteur, si vous lui faites confiance.",
  "Checksum verified. Bilby is downloading it.": "Somme de contrôle vérifiée. Bilby le télécharge.",
- "Checksum verified. qBittorrent has it, and is downloading it.": "Somme de contrôle vérifiée. qBittorrent l'a reçu et le télécharge."
+ "Checksum verified. qBittorrent has it, and is downloading it.": "Somme de contrôle vérifiée. qBittorrent l'a reçu et le télécharge.",
+ "Stay": "Rester",
+ "Leave": "Quitter",
+ "Leave the TV layout?": "Quitter la disposition TV ?",
+ "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "La disposition de bureau est faite pour une souris et un clavier. Avec seulement une télécommande, vous ne pourrez peut-être pas revenir à celle-ci."
 }

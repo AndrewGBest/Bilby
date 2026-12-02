@@ -231,3 +231,30 @@ fn family_mode_also_takes_out_gambling_and_piracy_sites() {
     );
     assert_eq!(s.store().get_options().row_count(), 0);
 }
+
+/// A yes-or-no question on the desktop is answered from the keyboard: it starts on
+/// "No", so Return alone never says yes; Tab moves to the other answer; Y and N say
+/// which; and the page behind it does not hear the keys.
+#[test]
+fn a_question_is_answered_from_the_keyboard_and_starts_on_no() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let ask = || s.store().invoke_set_adult_uncovered(true);
+    ask();
+    assert_eq!(s.store().get_gate(), 1);
+    s.press(Key::Return);
+    assert_eq!(s.store().get_gate(), 0);
+    assert!(!s.saved().settings.adult_uncovered, "Return alone answered no");
+    ask();
+    s.press(Key::Tab);
+    s.press(Key::Return);
+    assert!(s.saved().settings.adult_uncovered, "Tab, then Return, answered yes");
+    // (Answered yes, it is not asked again: a new start for the rest.)
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let ask = || s.store().invoke_set_adult_uncovered(true);
+    ask();
+    s.press("n");
+    assert!(s.store().get_gate() == 0 && !s.saved().settings.adult_uncovered);
+    ask();
+    s.press("y");
+    assert!(s.store().get_gate() == 0 && s.saved().settings.adult_uncovered);
+}

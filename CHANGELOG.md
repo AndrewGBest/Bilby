@@ -64,6 +64,13 @@ any release may change how something works.
   makes by itself is left for you, and one you ask for opens the app's page and asks.
   What was known of who publishes an app is kept when an update cannot find it out.
 
+- On a TV, only OK changes a setting: Right, pressed on the way somewhere, no longer
+  switches it, or leaves the TV layout. Leaving the TV layout now asks first, with
+  "Stay" chosen.
+- A yes-or-no question can be answered from the keyboard: it starts on "No", Tab
+  moves to the other answer, Return answers, and Y or N say which. Asked whether you
+  are 18 or over, neither answer is drawn as the expected one.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

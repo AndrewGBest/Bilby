@@ -88,7 +88,12 @@ export component GateOverlay inherits Rectangle {
     background: #000000b0;
     TouchArea { }
     keys := FocusScope {
-        init => { self.focus(); }
+        // A yes-or-no question puts the keyboard on its answers instead (below).
+        init => {
+            if (Store.gate != 1) {
+                self.focus();
+            }
+        }
         key-pressed(event) => {
             if (event.text == Key.Escape) {
                 Store.gate-cancel();
@@ -115,11 +120,44 @@ export component GateOverlay inherits Rectangle {
             spacing: 14px;
             Text { text: Store.gate-title; color: Theme.text; font-size: 20px; font-weight: 700; wrap: word-wrap; }
             Text { text: Store.gate-text; color: Theme.text-dim; font-size: 14px; wrap: word-wrap; }
-            if Store.gate == 1 : HorizontalLayout {
-                spacing: 10px;
-                alignment: end;
-                Button { text: Store.gate-no; primary: false; accessible-label: Store.gate-no == @tr("No") ? @tr("No, I am not") : Store.gate-no; clicked => { Store.gate-answer(false); } }
-                Button { text: Store.gate-yes; clicked => { Store.gate-answer(true); } }
+            // The keyboard starts on No, so that Return alone never says yes. Tab or
+            // an arrow moves between the two, Return or Space answers, Y and N say
+            // which, and Escape steps back. Nothing else goes past the question.
+            if Store.gate == 1 : FocusScope {
+                key-pressed(event) => {
+                    if (event.text == Key.Escape) {
+                        Store.gate-cancel();
+                    } else if (event.text == Key.Tab || event.text == Key.Backtab || event.text == Key.LeftArrow || event.text == Key.RightArrow) {
+                        if (no.has-focus) {
+                            yes.focus();
+                        } else {
+                            no.focus();
+                        }
+                    } else if (event.text == "y" || event.text == "Y") {
+                        Store.gate-answer(true);
+                    } else if (event.text == "n" || event.text == "N") {
+                        Store.gate-answer(false);
+                    }
+                    accept
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    alignment: end;
+                    no := Button {
+                        text: Store.gate-no;
+                        primary: false;
+                        accessible-label: Store.gate-no == @tr("No") ? @tr("No, I am not") : Store.gate-no;
+                        init => { self.focus(); }
+                        clicked => { Store.gate-answer(false); }
+                    }
+                    yes := Button {
+                        text: Store.gate-yes;
+                        // Asked whether the person is an adult, neither answer is drawn
+                        // as the one expected.
+                        primary: Store.gate-yes != @tr("Yes, I am 18 or over");
+                        clicked => { Store.gate-answer(true); }
+                    }
+                }
             }
             if Store.gate >= 2 : VerticalLayout {
                 spacing: 14px;

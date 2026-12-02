@@ -3530,6 +3530,10 @@ msgctxt "TvShell"
 msgid "Write a review"
 msgstr "Scrivi una recensione"
 
+msgctxt "GateOverlay"
+msgid "Yes, I am 18 or over"
+msgstr "Sì, ho almeno 18 anni"
+
 msgctxt "Welcome"
 msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
 msgstr "Stai vedendo le app per {}. Tutto ciò che non può essere installato su questo dispositivo è nascosto."

@@ -158,8 +158,10 @@ fn the_layout_chosen_in_settings_is_remembered_and_switches_at_once() {
     let websites = |store: &Store| store.get_tv_rows().iter().any(|row| row.title == "Web apps");
     assert!(websites(&store), "web apps are offered on a TV");
 
-    // Back to the desktop layout: at once, and saved.
+    // Back to the desktop layout: asked about first, then at once, and saved.
     app.set_interface(&ui, 1);
+    assert_eq!((ui.get_effective(), store.get_gate()), (Shell::Tv, 1));
+    app.gate_answer(&ui, true);
     assert_eq!(ui.get_effective(), Shell::Desktop);
     assert_eq!(store.get_device_name(), "This Linux computer");
     assert_eq!(State::load(&state_file).settings.interface, "desktop");
@@ -169,6 +171,7 @@ fn the_layout_chosen_in_settings_is_remembered_and_switches_at_once() {
     let (tv, tv_app, _) = start_unforced("android-tv", r#"{"settings":{"welcomed":true}}"#, false);
     assert_eq!(tv.get_effective(), Shell::Tv);
     tv_app.set_interface(&tv, 1);
+    tv_app.gate_answer(&tv, true);
     assert_eq!(tv.get_effective(), Shell::Desktop);
     tv_app.set_interface(&tv, 0);
     assert_eq!(tv.get_effective(), Shell::Tv);

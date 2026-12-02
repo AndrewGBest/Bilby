@@ -2053,5 +2053,9 @@
  "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.": "كان ملف إعداداتك تالفًا، لذا بدأ Bilby من جديد. القديم محفوظ باسم {}.",
  "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}ستضيف هذه الحزمة أيضًا {} كمكان دائم يثبّت منه Flatpak، وهو ما لا يسمح به Bilby للحزم. ثبّتها من مصدر Flatpak الخاص بصانعها بدلًا من ذلك، إن كنت تثق به.",
  "Checksum verified. Bilby is downloading it.": "تم التحقق من المجموع الاختباري. Bilby ينزّله الآن.",
- "Checksum verified. qBittorrent has it, and is downloading it.": "تم التحقق من المجموع الاختباري. استلمه qBittorrent وهو ينزّله الآن."
+ "Checksum verified. qBittorrent has it, and is downloading it.": "تم التحقق من المجموع الاختباري. استلمه qBittorrent وهو ينزّله الآن.",
+ "Stay": "البقاء",
+ "Leave": "المغادرة",
+ "Leave the TV layout?": "هل تغادر تخطيط التلفاز؟",
+ "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "تخطيط سطح المكتب مصمم للفأرة ولوحة المفاتيح. بجهاز التحكم وحده قد لا تتمكن من العودة إلى هذا التخطيط."
 }

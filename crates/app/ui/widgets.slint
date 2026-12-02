@@ -107,6 +107,9 @@ export component Button inherits Rectangle {
     in property <image> icon;
     in property <color> icon-color: Theme.text;
     callback clicked;
+    // Whether the keyboard is on it: a question can move between its answers.
+    out property <bool> has-focus: fs.has-focus;
+    forward-focus: fs;
     height: font-size * 2.9;
     border-radius: 10px;
     clip: root.progress >= 0;

@@ -1983,5 +1983,9 @@
  "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.": "설정 파일이 손상되어 Bilby가 처음부터 다시 시작했습니다. 이전 파일은 {}(으)로 보관했습니다.",
  "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}이 번들은 {}을(를) Flatpak의 영구 설치 소스로 추가하려 하지만, Bilby는 번들이 그렇게 하도록 허용하지 않습니다. 믿을 수 있다면 제작자의 Flatpak 소스에서 설치하세요.",
  "Checksum verified. Bilby is downloading it.": "체크섬 확인됨. Bilby가 내려받는 중입니다.",
- "Checksum verified. qBittorrent has it, and is downloading it.": "체크섬 확인됨. qBittorrent가 받아서 내려받는 중입니다."
+ "Checksum verified. qBittorrent has it, and is downloading it.": "체크섬 확인됨. qBittorrent가 받아서 내려받는 중입니다.",
+ "Stay": "머무르기",
+ "Leave": "나가기",
+ "Leave the TV layout?": "TV 레이아웃에서 나갈까요?",
+ "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "데스크톱 레이아웃은 마우스와 키보드용입니다. 리모컨만으로는 이 화면으로 돌아오지 못할 수 있습니다."
 }

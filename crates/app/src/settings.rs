@@ -324,7 +324,29 @@ impl App {
 
     /// Use the desktop or the TV layout, now and from the next start on. `mode` is 0 to
     /// let the store decide, 1 for desktop, 2 for TV.
+    /// Choose the layout. Leaving the TV layout is asked about first: the one it
+    /// leads to is for a mouse and keyboard, and with only a remote there may be no
+    /// way back.
     pub fn set_interface(self: &Arc<Self>, ui: &AppWindow, mode: i32) {
+        let name = ["", "desktop", "tv"].get(mode as usize).copied().unwrap_or("");
+        let on_tv = self.platform.read().unwrap().form_factor == FormFactor::Tv;
+        if on_tv && form_for(name, self.detected) != FormFactor::Tv {
+            self.ask(
+                ui,
+                1,
+                "Leave the TV layout?",
+                "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.",
+                Guarded::Interface(mode),
+            );
+            let store = ui.global::<Store>();
+            store.set_gate_no(l("Stay"));
+            store.set_gate_yes(l("Leave"));
+            return;
+        }
+        self.apply_interface(ui, mode);
+    }
+
+    pub(crate) fn apply_interface(self: &Arc<Self>, ui: &AppWindow, mode: i32) {
         let name = ["", "desktop", "tv"].get(mode as usize).copied().unwrap_or("");
         self.update_state(ui, |state| {
             state.settings.interface = name.to_string();

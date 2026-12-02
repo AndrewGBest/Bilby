@@ -1983,5 +1983,9 @@
  "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.": "你的设置文件已损坏，因此 Bilby 重新开始。旧文件保存为 {}。",
  "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.": "{}此软件包还会把 {} 添加为 Flatpak 的永久安装来源，Bilby 不允许软件包这样做。如果你信任其作者，请改从作者的 Flatpak 来源安装。",
  "Checksum verified. Bilby is downloading it.": "校验和已验证。Bilby 正在下载。",
- "Checksum verified. qBittorrent has it, and is downloading it.": "校验和已验证。qBittorrent 已收到，正在下载。"
+ "Checksum verified. qBittorrent has it, and is downloading it.": "校验和已验证。qBittorrent 已收到，正在下载。",
+ "Stay": "留下",
+ "Leave": "离开",
+ "Leave the TV layout?": "离开电视布局？",
+ "The desktop layout is made for a mouse and keyboard. With only a remote, you may not be able to come back to this one.": "桌面布局是为鼠标和键盘设计的。只用遥控器的话，你可能无法再回到这里。"
 }

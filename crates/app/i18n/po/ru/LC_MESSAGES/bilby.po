@@ -3533,6 +3533,10 @@ msgctxt "TvShell"
 msgid "Write a review"
 msgstr "Написать отзыв"
 
+msgctxt "GateOverlay"
+msgid "Yes, I am 18 or over"
+msgstr "Да, мне уже есть 18"
+
 msgctxt "Welcome"
 msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
 msgstr "Показаны приложения для {}. Всё, что нельзя установить на это устройство, скрыто."

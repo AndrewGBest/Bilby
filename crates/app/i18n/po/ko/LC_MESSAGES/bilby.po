@@ -3527,6 +3527,10 @@ msgctxt "TvShell"
 msgid "Write a review"
 msgstr "리뷰 쓰기"
 
+msgctxt "GateOverlay"
+msgid "Yes, I am 18 or over"
+msgstr "예, 만 18세 이상입니다"
+
 msgctxt "Welcome"
 msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
 msgstr "{}용 앱을 보고 있습니다. 이 기기에 설치할 수 없는 항목은 숨겨집니다."

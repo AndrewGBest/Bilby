@@ -1402,8 +1402,10 @@ export component TvShell inherits Rectangle {
                 } else if (root.sys-row == root.country-row && (event.text == Key.LeftArrow || event.text == Key.RightArrow || event.text == Key.Return || event.text == " ")) {
                     // A long list: Right or OK is the next country, Left the one before.
                     Store.step-country(event.text != Key.LeftArrow);
-                } else if (event.text == Key.Return || event.text == " " || event.text == Key.LeftArrow || event.text == Key.RightArrow) {
-                    // OK, Left or Right switches the focused setting.
+                } else if (event.text == Key.Return || event.text == " ") {
+                    // Only OK switches the focused setting: Right was pressed by
+                    // people moving along, and switched (or left the TV layout) by
+                    // surprise.
                     if (root.sys-row == 1) {
                         Store.set-ratings(!Store.show-ratings);
                     } else if (root.sys-row == 2) {

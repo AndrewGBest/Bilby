@@ -35,6 +35,9 @@ pub(crate) enum Guarded {
     /// Not a guard: a search plugin, by its name and text, was shown with where it
     /// came from, and the question is whether to keep it.
     AddPlugin(String, String),
+    /// Not a guard: the person chose to leave the TV layout for this one, and the
+    /// question is whether they mean it.
+    Interface(i32),
 }
 
 impl App {
@@ -189,6 +192,20 @@ impl App {
             }
             return;
         }
+        let layout = match &*self.pending.lock().unwrap() {
+            Some(Guarded::Interface(mode)) => Some(*mode),
+            _ => None,
+        };
+        if let Some(mode) = layout {
+            *self.pending.lock().unwrap() = None;
+            self.close_gate(ui);
+            if yes {
+                self.apply_interface(ui, mode);
+            } else {
+                self.refresh_settings(ui);
+            }
+            return;
+        }
         let plugin = match &*self.pending.lock().unwrap() {
             Some(Guarded::AddPlugin(name, text)) => Some((name.clone(), text.clone())),
             _ => None,
@@ -298,6 +315,7 @@ impl App {
             | Guarded::FinishUpdates
             | Guarded::UpdateSystem
             | Guarded::AddPlugin(..)
+            | Guarded::Interface(..)
             | Guarded::Changed(..)
             | Guarded::FirstFrom(..) => {}
         }
