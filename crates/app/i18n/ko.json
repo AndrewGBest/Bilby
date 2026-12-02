@@ -27,7 +27,6 @@
  "1 year ago": "1년 전",
  "1 {} ago": "1{} 전",
  "32-bit program": "32비트 프로그램",
- "A PIN guards these settings and adult content": "PIN이 이 설정과 성인 콘텐츠를 보호합니다",
  "A PIN is needed to install or remove apps on this device.": "이 기기에서 앱을 설치하거나 제거하려면 PIN이 필요합니다.",
  "A PIN is set": "PIN이 설정되어 있습니다",
  "A VPN from the makers of Proton Mail.": "Proton Mail 제작사가 만든 VPN.",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "Flatpak이 설치되어 있지 않습니다",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "아무것도 가리고 싶지 않은 분을 위한 설정입니다. 성인용 항목이 다른 항목과 함께 그대로 표시되고, 묻지 않고 열립니다.",
  "Forecasts and radar.": "일기 예보와 레이더.",
- "Four digits. It will be asked for to change these settings and to open adult content.": "숫자 네 자리입니다. 이 설정을 바꾸거나 성인 콘텐츠를 열 때 묻습니다.",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "숫자 네 자리입니다. PIN을 설정하면 이 카드의 설정을 바꾸거나 성인 콘텐츠를 열 때 성인인지 묻는 대신 PIN을 묻습니다.",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "MangoHud가 앱 위에 초당 프레임 수와 온도를 표시합니다.",
  "Free films and series, with adverts.": "광고가 있는 무료 영화와 시리즈.",
  "Free games that play in the browser.": "브라우저에서 즐기는 무료 게임.",
@@ -755,7 +752,6 @@
  "Set a PIN": "PIN 설정",
  "Set a PIN below so that it cannot simply be switched off.": "간단히 끌 수 없도록 아래에서 PIN을 설정하세요.",
  "Set a PIN first": "먼저 PIN을 설정하세요",
- "Set a PIN to guard these settings and adult content": "PIN을 설정해 이 설정과 성인 콘텐츠 보호",
  "Setting up ": "설정 중: ",
  "Settings": "설정",
  "Share files with nearby devices over the local network.": "로컬 네트워크로 주변 기기와 파일을 공유합니다.",
@@ -1978,5 +1974,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "이것은 프로그램입니다. 내 파일과 분리된 채 네트워크만 사용해 실행됩니다.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "이것은 프로그램입니다. 이 기기에서는 분리할 수 없습니다. 내 권한으로 실행되어 내가 할 수 있는 모든 것을 읽고 바꿀 수 있습니다. 작성자를 믿을 때만 추가하세요.",
  "{}, from {}": "{}, 출처: {}",
- "The address must start with https://": "주소는 https://로 시작해야 합니다"
+ "The address must start with https://": "주소는 https://로 시작해야 합니다",
+ "A PIN guards these settings, adult content and new sources": "PIN이 이 설정, 성인 콘텐츠, 새 소스를 보호합니다",
+ "Set a PIN to guard these settings, adult content and new sources": "PIN을 설정해 이 설정, 성인 콘텐츠, 새 소스를 보호하기",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "숫자 네 자리입니다. 이 설정을 바꾸거나, 성인 콘텐츠를 열거나, 앱을 가져올 곳을 추가할 때 묻습니다.",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "숫자 네 자리입니다. PIN을 설정하면 이 카드의 항목을 바꾸거나, 성인 콘텐츠를 열거나(성인인지 묻는 대신), 앱·프로그램·토렌트를 가져올 곳을 추가할 때 묻습니다."
 }

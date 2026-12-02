@@ -597,7 +597,7 @@ fn the_tv_has_a_settings_tab_with_every_setting_reachable_by_remote() {
         "Ratings and reviews",
         "Use the desktop layout, for a mouse and keyboard",
         "Family mode: nothing for adults is shown anywhere",
-        "Set a PIN to guard these settings and adult content",
+        "Set a PIN to guard these settings, adult content and new sources",
         "Sign in to Steam with a QR code, to see what you own",
         "Or sign in to Steam in a browser (Longboard)",
     ];

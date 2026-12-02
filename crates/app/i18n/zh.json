@@ -27,7 +27,6 @@
  "1 year ago": "1 年前",
  "1 {} ago": "1 {}前",
  "32-bit program": "32 位程序",
- "A PIN guards these settings and adult content": "PIN 保护这些设置和成人内容",
  "A PIN is needed to install or remove apps on this device.": "在此设备上安装或移除应用需要 PIN。",
  "A PIN is set": "已设置 PIN",
  "A VPN from the makers of Proton Mail.": "来自 Proton Mail 开发商的 VPN。",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "未安装 Flatpak",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "适合完全不想遮盖的人：成人内容会原样显示在其他内容之中，打开时也不再询问。",
  "Forecasts and radar.": "天气预报和雷达。",
- "Four digits. It will be asked for to change these settings and to open adult content.": "四位数字。更改这些设置和打开成人内容时需要输入。",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "四位数字。设置 PIN 后，更改此卡片中的任何设置或打开成人内容时都需要输入它，不再询问你是否成年。",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "由 MangoHud 在应用上显示每秒帧数和温度。",
  "Free films and series, with adverts.": "免费电影和剧集，含广告。",
  "Free games that play in the browser.": "可在浏览器中玩的免费游戏。",
@@ -755,7 +752,6 @@
  "Set a PIN": "设置 PIN",
  "Set a PIN below so that it cannot simply be switched off.": "请在下方设置 PIN，这样它就不会被随意关闭。",
  "Set a PIN first": "请先设置 PIN",
- "Set a PIN to guard these settings and adult content": "设置 PIN 以保护这些设置和成人内容",
  "Setting up ": "正在设置 ",
  "Settings": "设置",
  "Share files with nearby devices over the local network.": "通过本地网络与附近设备共享文件。",
@@ -1978,5 +1974,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "这是一个程序。它将在与你的文件隔离的环境中运行，只能访问网络。",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "这是一个程序。在此设备上无法隔离它：它以你的身份运行，可以读取和更改你能访问的一切。只有在信任其作者时才添加。",
  "{}, from {}": "{}，来自 {}",
- "The address must start with https://": "地址必须以 https:// 开头"
+ "The address must start with https://": "地址必须以 https:// 开头",
+ "A PIN guards these settings, adult content and new sources": "PIN 码保护这些设置、成人内容和新来源",
+ "Set a PIN to guard these settings, adult content and new sources": "设置 PIN 码来保护这些设置、成人内容和新来源",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "四位数字。更改这些设置、打开成人内容以及添加应用来源时都会要求输入。",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "四位数字。设置 PIN 码后，更改此卡片中的任何内容、打开成人内容（代替询问是否成年）以及添加应用、程序或种子的来源时都会要求输入。"
 }

@@ -29,6 +29,10 @@ any release may change how something works.
   your files. Plugins come only from https addresses. On Linux, a plugin now also
   sees nothing of your desktop session, other people's homes or mounted disks.
 
+- With a PIN set, it is also asked for before anything new can bring in apps or
+  programs: switching a source on, adding a list of your own, a search plugin,
+  qBittorrent, Prowlarr or Jackett, or the Internet Archive search.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

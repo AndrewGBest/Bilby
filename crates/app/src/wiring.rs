@@ -385,18 +385,22 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_launch, |app, ui| { app.launch(ui) });
     on!(on_play_video, |app, ui, index| { app.play_video(ui, index) });
     on!(on_stop_video, |app, ui| { app.stop_video(ui) });
-    on!(on_add_torrent_plugin, |app, ui, from| { app.add_torrent_plugin(ui, &from) });
+    on!(on_add_torrent_plugin, |app, ui, from| { app.request_setting(ui, Change::AddPlugin(from.into())) });
     on!(on_set_torrent_client, |app, ui, which| { app.set_torrent_client(ui, which) });
     on!(on_open_system_log, |app, ui| { app.open_system_log(ui) });
     on!(on_open_system_logs, |app, ui| { app.open_system_logs(ui) });
-    on!(on_connect_indexers, |app, ui, address, key| { app.connect_indexers(ui, &address, &key) });
-    on!(on_set_archive_search, |app, ui, on, unstated| { app.set_archive_search(ui, on, unstated) });
+    on!(on_connect_indexers, |app, ui, address, key| {
+        app.request_setting(ui, Change::ConnectIndexers(address.into(), key.into()))
+    });
+    on!(on_set_archive_search, |app, ui, on, unstated| {
+        app.request_setting(ui, Change::ArchiveSearch(on, unstated))
+    });
     on!(on_set_torrent_share, |app, ui, share| { app.set_torrent_share(ui, share) });
     on!(on_show_torrent_files, |app, ui| { app.show_torrent_files(ui) });
     on!(on_show_download_files, |app, ui, place| { app.show_download_files(ui, &place) });
     on!(on_forget_download, |app, ui, id| { app.forget_download(ui, &id) });
     on!(on_connect_qbittorrent, |app, ui, address, name, password| {
-        app.connect_qbittorrent(ui, &address, &name, &password)
+        app.request_setting(ui, Change::ConnectQbittorrent(address.into(), name.into(), password.into()))
     });
     on!(on_remove_torrent_plugin, |app, ui, name| { app.remove_torrent_plugin(ui, &name) });
     on!(on_connect_steam, |app, ui| {
@@ -526,7 +530,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         // Switching them on is heard at once; switching them off, of course, is not.
         app.play(sound::Sound::Toggle);
     });
-    on!(on_add_own_source, |app, ui, url| { app.add_own_source(ui, &url) });
+    on!(on_add_own_source, |app, ui, url| { app.request_setting(ui, Change::AddOwnSource(url.into())) });
     on!(on_remove_own_source, |app, ui, url| { app.remove_own_source(ui, &url) });
     on!(on_choose_downloads, |app, ui| { app.choose_downloads(ui) });
     on!(on_set_downloads, |app, ui, path| { app.set_downloads(ui, &path) });
@@ -643,21 +647,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_gate_answer, |app, ui, yes| { app.gate_answer(ui, yes) });
     on!(on_gate_pin, |app, ui, entry| { app.gate_pin(ui, &entry) });
     on!(on_gate_cancel, |app, ui| { app.gate_cancel(ui) });
-    on!(on_set_source, |app, ui, name, on| {
-        let name = name.to_string();
-        app.update_state(ui, |state| {
-            state.settings.disabled_sources.retain(|n| *n != name);
-            if !on {
-                state.settings.disabled_sources.push(name.clone());
-            }
-        });
-        // What is listed depends on it: build the catalog again and redraw.
-        app.rebuild_catalog();
-        app.collections.lock().unwrap().clear();
-        app.load_collections(ui);
-        app.refresh(ui);
-        app.refresh_settings(ui);
-    });
+    on!(on_set_source, |app, ui, name, on| { app.request_setting(ui, Change::Source(name.into(), on)) });
     on!(on_filter_results, |app, ui, name| {
         *app.result_filter.lock().unwrap() = source_named(name.as_str());
         app.refresh(ui);

@@ -29,8 +29,8 @@ msgid "1 star"
 msgstr "星 1 つ"
 
 msgctxt "TvShell"
-msgid "A PIN guards these settings and adult content"
-msgstr "PIN がこれらの設定と成人向けコンテンツを保護します"
+msgid "A PIN guards these settings, adult content and new sources"
+msgstr "PIN でこれらの設定、成人向けコンテンツ、新しい入手元を守っています"
 
 msgctxt "SettingsBody"
 msgid "A PIN is set"
@@ -1057,8 +1057,8 @@ msgid "Found by what they say they do. Not all of them may be alternatives."
 msgstr "各アプリの説明をもとに見つけました。すべてが代わりになるとは限りません。"
 
 msgctxt "SettingsBody"
-msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
-msgstr "4 桁の数字です。PIN を設定すると、このカードの設定を変更するときや成人向けコンテンツを開くときに、成人かどうかの質問の代わりに PIN を求められます。"
+msgid "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from."
+msgstr "4 桁の数字です。PIN を設定すると、このカードの変更、成人向けコンテンツを開くとき（成人かどうかの質問の代わりに）、アプリやプログラム、トレントの入手元を追加するときに求められます。"
 
 msgctxt "SettingsBody"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
@@ -2507,8 +2507,8 @@ msgid "Set a PIN below so that it cannot simply be switched off."
 msgstr "簡単にオフにできないよう、下で PIN を設定してください。"
 
 msgctxt "TvShell"
-msgid "Set a PIN to guard these settings and adult content"
-msgstr "PIN を設定して、これらの設定と成人向けコンテンツを保護します"
+msgid "Set a PIN to guard these settings, adult content and new sources"
+msgstr "PIN を設定して、これらの設定、成人向けコンテンツ、新しい入手元を守る"
 
 msgctxt "RecipePanel"
 msgid "Set up with: {}"

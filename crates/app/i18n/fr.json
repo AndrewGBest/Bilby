@@ -27,7 +27,6 @@
  "1 year ago": "il y a 1 an",
  "1 {} ago": "il y a 1 {}",
  "32-bit program": "Programme 32 bits",
- "A PIN guards these settings and adult content": "Un PIN protège ces réglages et le contenu pour adultes",
  "A PIN is needed to install or remove apps on this device.": "Un PIN est nécessaire pour installer ou supprimer des applications sur cet appareil.",
  "A PIN is set": "Un PIN est défini",
  "A VPN from the makers of Proton Mail.": "Un VPN par les créateurs de Proton Mail.",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "Flatpak n’est pas installé",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "Pour qui ne veut aucun masquage : les contenus pour adultes sont affichés tels quels, parmi tout le reste, et s’ouvrent sans question.",
  "Forecasts and radar.": "Prévisions et radar.",
- "Four digits. It will be asked for to change these settings and to open adult content.": "Quatre chiffres. Il sera demandé pour modifier ces réglages et pour ouvrir un contenu pour adultes.",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "Quatre chiffres. Une fois le PIN défini, il est demandé pour modifier quoi que ce soit dans cette section et pour ouvrir un contenu pour adultes, à la place de la question sur votre âge.",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "Images par seconde et températures, affichées sur l’application par MangoHud.",
  "Free films and series, with adverts.": "Films et séries gratuits, avec publicités.",
  "Free games that play in the browser.": "Des jeux gratuits jouables dans le navigateur.",
@@ -757,7 +754,6 @@
  "Set a PIN": "Définir un PIN",
  "Set a PIN below so that it cannot simply be switched off.": "Définissez un PIN ci-dessous pour qu’il ne puisse pas être simplement désactivé.",
  "Set a PIN first": "Définissez d’abord un PIN",
- "Set a PIN to guard these settings and adult content": "Définir un PIN pour protéger ces réglages et le contenu pour adultes",
  "Setting up ": "Configuration de ",
  "Settings": "Réglages",
  "Share files with nearby devices over the local network.": "Partagez des fichiers avec les appareils proches via le réseau local.",
@@ -1992,5 +1988,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "C'est un programme. Il s'exécutera à l'écart de vos fichiers, avec seulement l'accès au réseau.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "C'est un programme. Sur cet appareil, il ne peut pas être isolé : il s'exécute en votre nom et peut lire et modifier tout ce que vous pouvez. Ajoutez-le seulement si vous faites confiance à son auteur.",
  "{}, from {}": "{}, depuis {}",
- "The address must start with https://": "L'adresse doit commencer par https://"
+ "The address must start with https://": "L'adresse doit commencer par https://",
+ "A PIN guards these settings, adult content and new sources": "Un code PIN protège ces réglages, le contenu pour adultes et les nouvelles sources",
+ "Set a PIN to guard these settings, adult content and new sources": "Définissez un code PIN pour protéger ces réglages, le contenu pour adultes et les nouvelles sources",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "Quatre chiffres. Il sera demandé pour modifier ces réglages, ouvrir du contenu pour adultes et ajouter des endroits d'où viennent les applications.",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "Quatre chiffres. Une fois défini, le code PIN est demandé pour modifier quoi que ce soit dans cette carte, pour ouvrir du contenu pour adultes (à la place de la question sur l'âge) et pour ajouter un endroit d'où viennent des applications, des programmes ou des torrents."
 }

@@ -27,7 +27,6 @@
  "1 year ago": "1 साल पहले",
  "1 {} ago": "1 {} पहले",
  "32-bit program": "32-बिट प्रोग्राम",
- "A PIN guards these settings and adult content": "PIN इन सेटिंग्स और वयस्क सामग्री की सुरक्षा करता है",
  "A PIN is needed to install or remove apps on this device.": "इस डिवाइस पर ऐप इंस्टॉल करने या हटाने के लिए PIN चाहिए।",
  "A PIN is set": "PIN सेट है",
  "A VPN from the makers of Proton Mail.": "Proton Mail बनाने वालों का VPN।",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "Flatpak इंस्टॉल नहीं है",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "उनके लिए जिन्हें कोई परदा नहीं चाहिए: वयस्क चीज़ें जैसी हैं वैसी ही, बाकी सब के बीच दिखती हैं, और बिना पूछे खुलती हैं।",
  "Forecasts and radar.": "मौसम का पूर्वानुमान और रडार।",
- "Four digits. It will be asked for to change these settings and to open adult content.": "चार अंक। ये सेटिंग्स बदलने और वयस्क सामग्री खोलने के लिए यही माँगा जाएगा।",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "चार अंक। PIN सेट होने पर इस कार्ड में कुछ भी बदलने और वयस्क सामग्री खोलने के लिए यही माँगा जाता है, वयस्क होने के सवाल की जगह।",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "फ़्रेम प्रति सेकंड और तापमान, जिन्हें MangoHud ऐप के ऊपर दिखाता है।",
  "Free films and series, with adverts.": "मुफ़्त फ़िल्में और सीरीज़, विज्ञापनों के साथ।",
  "Free games that play in the browser.": "ब्राउज़र में चलने वाले मुफ़्त गेम।",
@@ -757,7 +754,6 @@
  "Set a PIN": "PIN सेट करें",
  "Set a PIN below so that it cannot simply be switched off.": "नीचे PIN सेट करें ताकि इसे यूँ ही बंद न किया जा सके।",
  "Set a PIN first": "पहले PIN सेट करें",
- "Set a PIN to guard these settings and adult content": "इन सेटिंग्स और वयस्क सामग्री की सुरक्षा के लिए PIN सेट करें",
  "Setting up ": "सेट अप हो रहा है: ",
  "Settings": "सेटिंग्स",
  "Share files with nearby devices over the local network.": "लोकल नेटवर्क पर आस-पास के डिवाइसों के साथ फ़ाइलें शेयर करें।",
@@ -1992,5 +1988,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "यह एक प्रोग्राम है। यह आपकी फ़ाइलों से अलग, केवल नेटवर्क के साथ चलेगा।",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "यह एक प्रोग्राम है। इस डिवाइस पर इसे अलग नहीं किया जा सकता: यह आपके रूप में चलता है और वह सब पढ़ और बदल सकता है जो आप कर सकते हैं। इसे तभी जोड़ें जब आपको इसके लेखक पर भरोसा हो।",
  "{}, from {}": "{}, {} से",
- "The address must start with https://": "पता https:// से शुरू होना चाहिए"
+ "The address must start with https://": "पता https:// से शुरू होना चाहिए",
+ "A PIN guards these settings, adult content and new sources": "एक PIN इन सेटिंग्स, वयस्क सामग्री और नए स्रोतों की रक्षा करता है",
+ "Set a PIN to guard these settings, adult content and new sources": "इन सेटिंग्स, वयस्क सामग्री और नए स्रोतों की रक्षा के लिए PIN सेट करें",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "चार अंक। इन सेटिंग्स को बदलने, वयस्क सामग्री खोलने और ऐप्स के नए स्रोत जोड़ने के लिए इसे पूछा जाएगा।",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "चार अंक। PIN सेट होने पर, इस कार्ड में कुछ भी बदलने, वयस्क सामग्री खोलने (वयस्क होने के सवाल की जगह) और ऐप्स, प्रोग्राम या टोरेंट का नया स्रोत जोड़ने के लिए इसे पूछा जाता है।"
 }

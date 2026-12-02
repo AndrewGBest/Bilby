@@ -27,7 +27,6 @@
  "1 year ago": "vor 1 Jahr",
  "1 {} ago": "vor 1 {}",
  "32-bit program": "32-Bit-Programm",
- "A PIN guards these settings and adult content": "Eine PIN schützt diese Einstellungen und Inhalte für Erwachsene",
  "A PIN is needed to install or remove apps on this device.": "Zum Installieren oder Entfernen von Apps auf diesem Gerät wird eine PIN benötigt.",
  "A PIN is set": "Eine PIN ist festgelegt",
  "A VPN from the makers of Proton Mail.": "Ein VPN von den Machern von Proton Mail.",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "Flatpak ist nicht installiert",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "Für alle, die gar keine Abdeckung möchten: Inhalte für Erwachsene werden unverdeckt zwischen allem anderen gezeigt und öffnen sich ohne Nachfrage.",
  "Forecasts and radar.": "Vorhersagen und Radar.",
- "Four digits. It will be asked for to change these settings and to open adult content.": "Vier Ziffern. Sie wird abgefragt, um diese Einstellungen zu ändern und um Inhalte für Erwachsene zu öffnen.",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "Vier Ziffern. Ist eine PIN festgelegt, wird sie abgefragt, um etwas in dieser Karte zu ändern und um Inhalte für Erwachsene zu öffnen – anstelle der Frage, ob du erwachsen bist.",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "Bilder pro Sekunde und Temperaturen, von MangoHud über die App gezeichnet.",
  "Free films and series, with adverts.": "Kostenlose Filme und Serien, mit Werbung.",
  "Free games that play in the browser.": "Kostenlose Spiele, die im Browser laufen.",
@@ -757,7 +754,6 @@
  "Set a PIN": "PIN festlegen",
  "Set a PIN below so that it cannot simply be switched off.": "Lege unten eine PIN fest, damit er nicht einfach ausgeschaltet werden kann.",
  "Set a PIN first": "Lege zuerst eine PIN fest",
- "Set a PIN to guard these settings and adult content": "PIN festlegen, um diese Einstellungen und Inhalte für Erwachsene zu schützen",
  "Setting up ": "Einrichten von ",
  "Settings": "Einstellungen",
  "Share files with nearby devices over the local network.": "Dateien über das lokale Netzwerk mit Geräten in der Nähe teilen.",
@@ -1992,5 +1988,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "Es ist ein Programm. Es läuft abgeschottet von deinen Dateien, nur mit Zugang zum Netz.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "Es ist ein Programm. Auf diesem Gerät lässt es sich nicht abschotten: Es läuft als du und kann alles lesen und ändern, was du kannst. Füge es nur hinzu, wenn du seinem Autor vertraust.",
  "{}, from {}": "{}, von {}",
- "The address must start with https://": "Die Adresse muss mit https:// beginnen"
+ "The address must start with https://": "Die Adresse muss mit https:// beginnen",
+ "A PIN guards these settings, adult content and new sources": "Eine PIN schützt diese Einstellungen, Inhalte für Erwachsene und neue Quellen",
+ "Set a PIN to guard these settings, adult content and new sources": "Lege eine PIN fest, um diese Einstellungen, Inhalte für Erwachsene und neue Quellen zu schützen",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "Vier Ziffern. Sie wird abgefragt, um diese Einstellungen zu ändern, Inhalte für Erwachsene zu öffnen und Orte hinzuzufügen, aus denen Apps kommen.",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "Vier Ziffern. Ist eine PIN gesetzt, wird sie abgefragt, um etwas in dieser Karte zu ändern, um Inhalte für Erwachsene zu öffnen (statt der Frage, ob du erwachsen bist) und um einen Ort hinzuzufügen, aus dem Apps, Programme oder Torrents kommen."
 }

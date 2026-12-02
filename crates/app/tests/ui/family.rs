@@ -166,6 +166,38 @@ fn a_pin_guards_the_settings_adult_content_and_installs() {
     assert_ne!(s.store().get_install_state(), 0, "then it goes ahead");
     assert!(s.saved().library.iter().any(|a| a.id == "github:lumen-labs/lumen"));
 
+    // Whatever lets new programs or apps in needs it as well: a source switched on,
+    // a search plugin, a list on somebody's server, a torrent client or indexer.
+    s.store().invoke_set_source("GitHub".into(), false);
+    assert!(s.store().get_gate() == 0 && s.saved().settings.disabled_sources.contains(&"GitHub".to_string()));
+    s.store().invoke_set_source("GitHub".into(), true);
+    assert_eq!(s.store().get_gate(), 2);
+    s.store().invoke_gate_cancel();
+    assert!(s.saved().settings.disabled_sources.contains(&"GitHub".to_string()), "still off without the PIN");
+    s.store().invoke_set_source("GitHub".into(), true);
+    enter("2580");
+    assert!(!s.saved().settings.disabled_sources.contains(&"GitHub".to_string()));
+    s.store().invoke_add_own_source("https://lists.example/apps.json".into());
+    assert_eq!(s.store().get_gate(), 2);
+    s.store().invoke_gate_cancel();
+    s.store().invoke_add_torrent_plugin("https://plugins.example/made_up.py".into());
+    assert_eq!(s.store().get_gate(), 2);
+    s.store().invoke_gate_cancel();
+    s.store().invoke_connect_qbittorrent("http://127.0.0.1:1".into(), "admin".into(), "secret".into());
+    assert_eq!(s.store().get_gate(), 2);
+    s.store().invoke_gate_cancel();
+    assert!(s.saved().settings.qbittorrent_address.is_empty(), "nothing kept without the PIN");
+    s.store().invoke_connect_indexers("http://127.0.0.1:1".into(), "key".into());
+    assert_eq!(s.store().get_gate(), 2);
+    s.store().invoke_gate_cancel();
+    assert!(s.saved().settings.indexers_address.is_empty());
+    s.store().invoke_set_archive_search(false, false);
+    assert_eq!(s.store().get_gate(), 0, "switching the Internet Archive off needs no PIN");
+    s.store().invoke_set_archive_search(true, false);
+    assert_eq!(s.store().get_gate(), 2);
+    s.store().invoke_gate_cancel();
+    assert!(s.saved().settings.archive_off);
+
     // Removing the PIN needs the PIN, and takes the install lock with it.
     s.store().invoke_remove_pin();
     assert_eq!(s.store().get_gate(), 2);

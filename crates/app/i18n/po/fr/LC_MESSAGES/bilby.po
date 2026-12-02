@@ -29,8 +29,8 @@ msgid "1 star"
 msgstr "1 étoile"
 
 msgctxt "TvShell"
-msgid "A PIN guards these settings and adult content"
-msgstr "Un PIN protège ces réglages et le contenu pour adultes"
+msgid "A PIN guards these settings, adult content and new sources"
+msgstr "Un code PIN protège ces réglages, le contenu pour adultes et les nouvelles sources"
 
 msgctxt "SettingsBody"
 msgid "A PIN is set"
@@ -1057,8 +1057,8 @@ msgid "Found by what they say they do. Not all of them may be alternatives."
 msgstr "Trouvées d’après ce qu’elles disent faire. Toutes ne sont peut-être pas des alternatives."
 
 msgctxt "SettingsBody"
-msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
-msgstr "Quatre chiffres. Une fois le PIN défini, il est demandé pour modifier quoi que ce soit dans cette section et pour ouvrir un contenu pour adultes, à la place de la question sur votre âge."
+msgid "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from."
+msgstr "Quatre chiffres. Une fois défini, le code PIN est demandé pour modifier quoi que ce soit dans cette carte, pour ouvrir du contenu pour adultes (à la place de la question sur l'âge) et pour ajouter un endroit d'où viennent des applications, des programmes ou des torrents."
 
 msgctxt "SettingsBody"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
@@ -2509,8 +2509,8 @@ msgid "Set a PIN below so that it cannot simply be switched off."
 msgstr "Définissez un PIN ci-dessous pour qu’il ne puisse pas être simplement désactivé."
 
 msgctxt "TvShell"
-msgid "Set a PIN to guard these settings and adult content"
-msgstr "Définir un PIN pour protéger ces réglages et le contenu pour adultes"
+msgid "Set a PIN to guard these settings, adult content and new sources"
+msgstr "Définissez un code PIN pour protéger ces réglages, le contenu pour adultes et les nouvelles sources"
 
 msgctxt "RecipePanel"
 msgid "Set up with: {}"

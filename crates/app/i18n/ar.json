@@ -27,7 +27,6 @@
  "1 year ago": "قبل سنة واحدة",
  "1 {} ago": "قبل 1 {}",
  "32-bit program": "برنامج 32 بت",
- "A PIN guards these settings and adult content": "رمز PIN يحمي هذه الإعدادات ومحتوى البالغين",
  "A PIN is needed to install or remove apps on this device.": "يلزم رمز PIN لتثبيت التطبيقات أو إزالتها على هذا الجهاز.",
  "A PIN is set": "تم تعيين رمز PIN",
  "A VPN from the makers of Proton Mail.": "خدمة VPN من صانعي Proton Mail.",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "Flatpak غير مثبّت",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "لمن لا يريد أي حجب: تظهر أشياء البالغين كما هي بين كل شيء آخر، وتُفتح دون سؤال.",
  "Forecasts and radar.": "توقعات الطقس والرادار.",
- "Four digits. It will be asked for to change these settings and to open adult content.": "أربعة أرقام. سيُطلب لتغيير هذه الإعدادات ولفتح محتوى البالغين.",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "أربعة أرقام. عند تعيين رمز PIN، يُطلب لتغيير أي شيء في هذه البطاقة ولفتح محتوى البالغين، بدلًا من السؤال عن كونك بالغًا.",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "الإطارات في الثانية ودرجات الحرارة، يرسمها MangoHud فوق التطبيق.",
  "Free films and series, with adverts.": "أفلام ومسلسلات مجانية، مع إعلانات.",
  "Free games that play in the browser.": "ألعاب مجانية تُلعب في المتصفح.",
@@ -765,7 +762,6 @@
  "Set a PIN": "تعيين رمز PIN",
  "Set a PIN below so that it cannot simply be switched off.": "عيّن رمز PIN أدناه حتى لا يمكن إيقافه ببساطة.",
  "Set a PIN first": "عيّن رمز PIN أولًا",
- "Set a PIN to guard these settings and adult content": "عيّن رمز PIN لحماية هذه الإعدادات ومحتوى البالغين",
  "Setting up ": "جارٍ إعداد ",
  "Settings": "الإعدادات",
  "Share files with nearby devices over the local network.": "شارك الملفات مع الأجهزة القريبة عبر الشبكة المحلية.",
@@ -2048,5 +2044,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "إنه برنامج. سيعمل معزولًا عن ملفاتك، مع الشبكة فقط.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "إنه برنامج. لا يمكن عزله على هذا الجهاز: فهو يعمل باسمك ويستطيع قراءة وتغيير كل ما تستطيعه. أضِفه فقط إن كنت تثق بمن كتبه.",
  "{}, from {}": "{}، من {}",
- "The address must start with https://": "يجب أن يبدأ العنوان بـ https://"
+ "The address must start with https://": "يجب أن يبدأ العنوان بـ https://",
+ "A PIN guards these settings, adult content and new sources": "رمز PIN يحمي هذه الإعدادات ومحتوى البالغين والمصادر الجديدة",
+ "Set a PIN to guard these settings, adult content and new sources": "عيّن رمز PIN لحماية هذه الإعدادات ومحتوى البالغين والمصادر الجديدة",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "أربعة أرقام. سيُطلب لتغيير هذه الإعدادات وفتح محتوى البالغين وإضافة أماكن تأتي منها التطبيقات.",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "أربعة أرقام. عند تعيين رمز PIN، يُطلب لتغيير أي شيء في هذه البطاقة، ولفتح محتوى البالغين (بدل السؤال عن كونك بالغًا)، ولإضافة مكان تأتي منه التطبيقات أو البرامج أو التورنت."
 }

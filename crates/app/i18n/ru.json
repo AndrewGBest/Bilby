@@ -27,7 +27,6 @@
  "1 year ago": "1 год назад",
  "1 {} ago": "1 {} назад",
  "32-bit program": "32-битная программа",
- "A PIN guards these settings and adult content": "PIN защищает эти настройки и контент для взрослых",
  "A PIN is needed to install or remove apps on this device.": "Для установки и удаления приложений на этом устройстве нужен PIN.",
  "A PIN is set": "PIN установлен",
  "A VPN from the makers of Proton Mail.": "VPN от создателей Proton Mail.",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "Flatpak не установлен",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "Для тех, кому скрывать ничего не нужно: контент для взрослых показывается как есть, среди всего остального, и открывается без вопросов.",
  "Forecasts and radar.": "Прогнозы и радар.",
- "Four digits. It will be asked for to change these settings and to open adult content.": "Четыре цифры. Он будет запрашиваться для изменения этих настроек и для открытия контента для взрослых.",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "Четыре цифры. Если PIN задан, он запрашивается для любых изменений в этой карточке и для открытия контента для взрослых — вместо вопроса о возрасте.",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "Кадры в секунду и температуры, которые MangoHud рисует поверх приложения.",
  "Free films and series, with adverts.": "Бесплатные фильмы и сериалы, с рекламой.",
  "Free games that play in the browser.": "Бесплатные игры прямо в браузере.",
@@ -759,7 +756,6 @@
  "Set a PIN": "Задать PIN",
  "Set a PIN below so that it cannot simply be switched off.": "Задайте PIN ниже, чтобы его нельзя было просто выключить.",
  "Set a PIN first": "Сначала задайте PIN",
- "Set a PIN to guard these settings and adult content": "Задайте PIN, чтобы защитить эти настройки и контент для взрослых",
  "Setting up ": "Настройка ",
  "Settings": "Настройки",
  "Share files with nearby devices over the local network.": "Обмен файлами с устройствами поблизости по локальной сети.",
@@ -2006,5 +2002,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "Это программа. Она будет работать отдельно от ваших файлов, только с доступом к сети.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "Это программа. На этом устройстве её нельзя изолировать: она работает от вашего имени и может читать и менять всё, что можете вы. Добавляйте её, только если доверяете автору.",
  "{}, from {}": "{}, из {}",
- "The address must start with https://": "Адрес должен начинаться с https://"
+ "The address must start with https://": "Адрес должен начинаться с https://",
+ "A PIN guards these settings, adult content and new sources": "PIN-код защищает эти настройки, контент для взрослых и новые источники",
+ "Set a PIN to guard these settings, adult content and new sources": "Задайте PIN-код, чтобы защитить эти настройки, контент для взрослых и новые источники",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "Четыре цифры. Его спросят, чтобы изменить эти настройки, открыть контент для взрослых и добавить места, откуда берутся приложения.",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "Четыре цифры. Если PIN-код задан, его спрашивают, чтобы изменить что-либо в этой карточке, открыть контент для взрослых (вместо вопроса о возрасте) и добавить место, откуда берутся приложения, программы или торренты."
 }

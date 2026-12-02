@@ -27,7 +27,6 @@
  "1 year ago": "1 年前",
  "1 {} ago": "1 {}前",
  "32-bit program": "32 ビットプログラム",
- "A PIN guards these settings and adult content": "PIN がこれらの設定と成人向けコンテンツを保護します",
  "A PIN is needed to install or remove apps on this device.": "このデバイスでアプリをインストールまたは削除するには PIN が必要です。",
  "A PIN is set": "PIN は設定済みです",
  "A VPN from the makers of Proton Mail.": "Proton Mail の開発元による VPN。",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "Flatpak がインストールされていません",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "隠さずに表示したい方向けです。成人向けのものもほかのものと並んでそのまま表示され、確認なしで開きます。",
  "Forecasts and radar.": "天気予報とレーダー。",
- "Four digits. It will be asked for to change these settings and to open adult content.": "4 桁の数字です。これらの設定を変更するときや成人向けコンテンツを開くときに求められます。",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "4 桁の数字です。PIN を設定すると、このカードの設定を変更するときや成人向けコンテンツを開くときに、成人かどうかの質問の代わりに PIN を求められます。",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "MangoHud がアプリの上にフレームレートと温度を表示します。",
  "Free films and series, with adverts.": "広告付きの無料の映画とドラマ。",
  "Free games that play in the browser.": "ブラウザーで遊べる無料ゲーム。",
@@ -755,7 +752,6 @@
  "Set a PIN": "PIN を設定",
  "Set a PIN below so that it cannot simply be switched off.": "簡単にオフにできないよう、下で PIN を設定してください。",
  "Set a PIN first": "先に PIN を設定してください",
- "Set a PIN to guard these settings and adult content": "PIN を設定して、これらの設定と成人向けコンテンツを保護します",
  "Setting up ": "セットアップ中： ",
  "Settings": "設定",
  "Share files with nearby devices over the local network.": "ローカルネットワーク経由で近くのデバイスとファイルを共有。",
@@ -1978,5 +1974,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "これはプログラムです。あなたのファイルから切り離され、ネットワークだけを使って動きます。",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "これはプログラムです。このデバイスでは切り離せません。あなたとして動き、あなたが扱えるものをすべて読み書きできます。作者を信頼できる場合にだけ追加してください。",
  "{}, from {}": "{}（{} から）",
- "The address must start with https://": "アドレスは https:// で始まる必要があります"
+ "The address must start with https://": "アドレスは https:// で始まる必要があります",
+ "A PIN guards these settings, adult content and new sources": "PIN でこれらの設定、成人向けコンテンツ、新しい入手元を守っています",
+ "Set a PIN to guard these settings, adult content and new sources": "PIN を設定して、これらの設定、成人向けコンテンツ、新しい入手元を守る",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "4 桁の数字です。これらの設定の変更、成人向けコンテンツを開くとき、アプリの入手元を追加するときに求められます。",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "4 桁の数字です。PIN を設定すると、このカードの変更、成人向けコンテンツを開くとき（成人かどうかの質問の代わりに）、アプリやプログラム、トレントの入手元を追加するときに求められます。"
 }

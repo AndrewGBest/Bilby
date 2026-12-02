@@ -2170,7 +2170,7 @@ export component TvShell inherits Rectangle {
                     }
                     TvSetting {
                         u: root.u;
-                        label: Store.has-pin ? @tr("A PIN guards these settings and adult content") : @tr("Set a PIN to guard these settings and adult content");
+                        label: Store.has-pin ? @tr("A PIN guards these settings, adult content and new sources") : @tr("Set a PIN to guard these settings, adult content and new sources");
                         value: Store.has-pin ? @tr("Change") : @tr("Set a PIN");
                         on: Store.has-pin;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 11;

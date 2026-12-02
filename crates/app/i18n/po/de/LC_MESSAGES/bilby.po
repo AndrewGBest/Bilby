@@ -29,8 +29,8 @@ msgid "1 star"
 msgstr "1 Stern"
 
 msgctxt "TvShell"
-msgid "A PIN guards these settings and adult content"
-msgstr "Eine PIN schützt diese Einstellungen und Inhalte für Erwachsene"
+msgid "A PIN guards these settings, adult content and new sources"
+msgstr "Eine PIN schützt diese Einstellungen, Inhalte für Erwachsene und neue Quellen"
 
 msgctxt "SettingsBody"
 msgid "A PIN is set"
@@ -1057,8 +1057,8 @@ msgid "Found by what they say they do. Not all of them may be alternatives."
 msgstr "Gefunden anhand ihrer eigenen Beschreibung. Nicht alle sind unbedingt Alternativen."
 
 msgctxt "SettingsBody"
-msgid "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult."
-msgstr "Vier Ziffern. Ist eine PIN festgelegt, wird sie abgefragt, um etwas in dieser Karte zu ändern und um Inhalte für Erwachsene zu öffnen – anstelle der Frage, ob du erwachsen bist."
+msgid "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from."
+msgstr "Vier Ziffern. Ist eine PIN gesetzt, wird sie abgefragt, um etwas in dieser Karte zu ändern, um Inhalte für Erwachsene zu öffnen (statt der Frage, ob du erwachsen bist) und um einen Ort hinzuzufügen, aus dem Apps, Programme oder Torrents kommen."
 
 msgctxt "SettingsBody"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
@@ -2509,8 +2509,8 @@ msgid "Set a PIN below so that it cannot simply be switched off."
 msgstr "Lege unten eine PIN fest, damit er nicht einfach ausgeschaltet werden kann."
 
 msgctxt "TvShell"
-msgid "Set a PIN to guard these settings and adult content"
-msgstr "PIN festlegen, um diese Einstellungen und Inhalte für Erwachsene zu schützen"
+msgid "Set a PIN to guard these settings, adult content and new sources"
+msgstr "Lege eine PIN fest, um diese Einstellungen, Inhalte für Erwachsene und neue Quellen zu schützen"
 
 msgctxt "RecipePanel"
 msgid "Set up with: {}"

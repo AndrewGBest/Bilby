@@ -27,7 +27,6 @@
  "1 year ago": "1 anno fa",
  "1 {} ago": "1 {} fa",
  "32-bit program": "Programma a 32 bit",
- "A PIN guards these settings and adult content": "Un PIN protegge queste impostazioni e i contenuti per adulti",
  "A PIN is needed to install or remove apps on this device.": "Su questo dispositivo serve un PIN per installare o rimuovere app.",
  "A PIN is set": "PIN impostato",
  "A VPN from the makers of Proton Mail.": "Una VPN dai creatori di Proton Mail.",
@@ -332,8 +331,6 @@
  "Flatpak is not installed": "Flatpak non è installato",
  "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.": "Per chi non vuole alcuna copertura: i contenuti per adulti sono mostrati così come sono, in mezzo a tutto il resto, e si aprono senza domande.",
  "Forecasts and radar.": "Previsioni e radar.",
- "Four digits. It will be asked for to change these settings and to open adult content.": "Quattro cifre. Verrà chiesto per modificare queste impostazioni e per aprire i contenuti per adulti.",
- "Four digits. With a PIN set, it is asked for to change anything in this card and to open adult content, in place of the question about being an adult.": "Quattro cifre. Con un PIN impostato, viene chiesto per modificare qualsiasi cosa in questa scheda e per aprire i contenuti per adulti, al posto della domanda sulla maggiore età.",
  "Frames a second and temperatures, drawn over the app by MangoHud.": "Fotogrammi al secondo e temperature, disegnati sull’app da MangoHud.",
  "Free films and series, with adverts.": "Film e serie gratis, con pubblicità.",
  "Free games that play in the browser.": "Giochi gratuiti da giocare nel browser.",
@@ -757,7 +754,6 @@
  "Set a PIN": "Imposta un PIN",
  "Set a PIN below so that it cannot simply be switched off.": "Imposta un PIN qui sotto, così non può essere semplicemente disattivata.",
  "Set a PIN first": "Prima imposta un PIN",
- "Set a PIN to guard these settings and adult content": "Imposta un PIN per proteggere queste impostazioni e i contenuti per adulti",
  "Setting up ": "Configurazione di ",
  "Settings": "Impostazioni",
  "Share files with nearby devices over the local network.": "Condividi file con i dispositivi vicini sulla rete locale.",
@@ -1992,5 +1988,9 @@
  "It is a program. It will run shut away from your files, with only the network.": "È un programma. Verrà eseguito isolato dai tuoi file, con il solo accesso alla rete.",
  "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.": "È un programma. Su questo dispositivo non può essere isolato: viene eseguito come te e può leggere e modificare tutto ciò che puoi tu. Aggiungilo solo se ti fidi di chi l'ha scritto.",
  "{}, from {}": "{}, da {}",
- "The address must start with https://": "L'indirizzo deve iniziare con https://"
+ "The address must start with https://": "L'indirizzo deve iniziare con https://",
+ "A PIN guards these settings, adult content and new sources": "Un PIN protegge queste impostazioni, i contenuti per adulti e le nuove fonti",
+ "Set a PIN to guard these settings, adult content and new sources": "Imposta un PIN per proteggere queste impostazioni, i contenuti per adulti e le nuove fonti",
+ "Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from.": "Quattro cifre. Verrà chiesto per cambiare queste impostazioni, aprire contenuti per adulti e aggiungere luoghi da cui arrivano le app.",
+ "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from.": "Quattro cifre. Con un PIN impostato, viene chiesto per cambiare qualsiasi cosa in questa scheda, per aprire contenuti per adulti (al posto della domanda sull'età) e per aggiungere un luogo da cui arrivano app, programmi o torrent."
 }

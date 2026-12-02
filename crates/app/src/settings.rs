@@ -15,8 +15,9 @@ use std::path::PathBuf;
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
-/// A change to the family and adult-content settings.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// A change to the settings a PIN guards: family and adult content, and whatever
+/// brings in programs or apps from somewhere new.
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Change {
     FamilyMode(bool),
     AdultOnHome(bool),
@@ -25,6 +26,18 @@ pub enum Change {
     AutoUpdate(bool),
     SetPin,
     RemovePin,
+    /// A torrent search plugin, from a file or an address: a program that runs.
+    AddPlugin(String),
+    /// A list of apps on somebody's server.
+    AddOwnSource(String),
+    /// qBittorrent at an address, with a name and password.
+    ConnectQbittorrent(String, String, String),
+    /// Prowlarr or Jackett at an address, with its key.
+    ConnectIndexers(String, String),
+    /// One of the places apps come from, switched on or off.
+    Source(String, bool),
+    /// The Internet Archive's torrents searched, and those with no rights stated.
+    ArchiveSearch(bool, bool),
 }
 
 /// The country the system is set to, for prices: the United States where it does not say.
@@ -714,14 +727,22 @@ impl App {
         use bilby_core::parental::{to_change_settings, Gate};
         let settings = self.state().settings;
         let has_pin = !settings.pin_hash.is_empty();
-        let stricter = matches!(
-            change,
-            Change::FamilyMode(true)
-                | Change::AdultOnHome(false)
-                | Change::AdultUncovered(false)
-                | Change::PinForInstalls(true)
-                | Change::AutoUpdate(false)
-        );
+        // Switching something off, or asking for no more than is already allowed,
+        // needs no PIN: only what lets more in does.
+        let stricter = match &change {
+            Change::FamilyMode(on) | Change::PinForInstalls(on) => *on,
+            Change::AdultOnHome(on) | Change::AdultUncovered(on) | Change::AutoUpdate(on) => !on,
+            Change::Source(_, on) => !on,
+            Change::ArchiveSearch(on, unstated) => {
+                (!on || !settings.archive_off) && (!unstated || !settings.archive_stated_only)
+            }
+            Change::SetPin
+            | Change::RemovePin
+            | Change::AddPlugin(_)
+            | Change::AddOwnSource(_)
+            | Change::ConnectQbittorrent(..)
+            | Change::ConnectIndexers(..) => false,
+        };
         if to_change_settings(has_pin, stricter) == Gate::Pin {
             self.ask(ui, 2, "Enter the PIN", "The PIN guards these settings.", Guarded::Setting(change));
             return;
@@ -741,14 +762,38 @@ impl App {
         self.apply_setting(ui, change);
     }
 
+    /// Switch one of the places apps come from on or off.
+    pub(crate) fn set_source(self: &Arc<Self>, ui: &AppWindow, name: &str, on: bool) {
+        self.update_state(ui, |state| {
+            state.settings.disabled_sources.retain(|n| n != name);
+            if !on {
+                state.settings.disabled_sources.push(name.to_string());
+            }
+        });
+        // What is listed depends on it: build the catalog again and redraw.
+        self.rebuild_catalog();
+        self.collections.lock().unwrap().clear();
+        self.load_collections(ui);
+        self.refresh(ui);
+        self.refresh_settings(ui);
+    }
+
     pub(crate) fn apply_setting(self: &Arc<Self>, ui: &AppWindow, change: Change) {
         match change {
+            Change::AddPlugin(from) => return self.add_torrent_plugin(ui, &from),
+            Change::AddOwnSource(address) => return self.add_own_source(ui, &address),
+            Change::ConnectQbittorrent(address, name, password) => {
+                return self.connect_qbittorrent(ui, &address, &name, &password)
+            }
+            Change::ConnectIndexers(address, key) => return self.connect_indexers(ui, &address, &key),
+            Change::Source(name, on) => return self.set_source(ui, &name, on),
+            Change::ArchiveSearch(on, unstated) => return self.set_archive_search(ui, on, unstated),
             Change::SetPin => {
                 *self.pending.lock().unwrap() = None;
                 let store = ui.global::<Store>();
                 store.set_gate_title(l("Choose a PIN"));
                 store.set_gate_text(
-                    "Four digits. It will be asked for to change these settings and to open adult content.".into(),
+                    l("Four digits. It will be asked for to change these settings, to open adult content and to add places apps come from."),
                 );
                 store.set_gate_error(SharedString::new());
                 store.set_gate(3);
