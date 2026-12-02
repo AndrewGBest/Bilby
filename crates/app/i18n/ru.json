@@ -2092,5 +2092,7 @@
  "Confirm signing out of GitHub": "Подтвердить выход из GitHub",
  "Confirm signing out of Steam": "Подтвердить выход из Steam",
  "Really forget it?": "Точно забыть?",
- "Really sign out?": "Точно выйти?"
+ "Really sign out?": "Точно выйти?",
+ "Add {}": "Добавить {}",
+ "Queued · take it out": "В очереди · убрать"
 }

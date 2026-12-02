@@ -199,3 +199,27 @@ fn the_banner_never_offers_what_is_already_installed() {
     let now = s.store().get_spotlight();
     assert!(!now.id.is_empty() && now.id != first.as_str() && !now.installed, "{} after {first}", now.id);
 }
+
+/// A tile's button says what its page's button will: "Download" where the file is only
+/// fetched, "Install" where it is installed.
+#[test]
+fn a_tile_and_its_page_use_the_same_verb() {
+    for preset in ["linux-x64-debian", "macos-arm64", "windows-x64"] {
+        let s = start(preset, Shell::Desktop);
+        let cards: Vec<AppCard> =
+            s.store().get_sections().iter().flat_map(|section| section.apps.iter().collect::<Vec<_>>()).collect();
+        let mut checked = 0;
+        for card in cards.iter().filter(|c| !c.has_update && !c.installed && c.source != "Web apps") {
+            s.app.open(&s.ui, &card.id);
+            let Some(best) = s.store().get_options().row_data(0) else { continue };
+            let page = best.verb.to_string();
+            if page != "Install" && page != "Download" {
+                continue;
+            }
+            let tile = if card.download_only { "Download" } else { "Install" };
+            assert_eq!(tile, page, "{preset}: {}", card.name);
+            checked += 1;
+        }
+        assert!(checked > 3, "{preset}: only {checked} pages compared");
+    }
+}

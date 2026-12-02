@@ -2176,5 +2176,7 @@
  "Confirm signing out of GitHub": "تأكيد تسجيل الخروج من GitHub",
  "Confirm signing out of Steam": "تأكيد تسجيل الخروج من Steam",
  "Really forget it?": "نسيانه فعلًا؟",
- "Really sign out?": "تسجيل الخروج فعلًا؟"
+ "Really sign out?": "تسجيل الخروج فعلًا؟",
+ "Add {}": "إضافة {}",
+ "Queued · take it out": "في الانتظار · إزالته"
 }

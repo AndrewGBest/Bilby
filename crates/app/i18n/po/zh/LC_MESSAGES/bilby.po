@@ -184,6 +184,14 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "添加到收藏"
 
+msgctxt "AppRow"
+msgid "Add {}"
+msgstr "添加 {}"
+
+msgctxt "AppTile"
+msgid "Add {}"
+msgstr "添加 {}"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "附加内容"
@@ -959,6 +967,14 @@ msgstr "“下载”会把种子交给此设备用来打开磁力链接的程序
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "下载大小"
+
+msgctxt "AppRow"
+msgid "Download {}"
+msgstr "下载 {}"
+
+msgctxt "AppTile"
+msgid "Download {}"
+msgstr "下载 {}"
 
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
@@ -2058,13 +2074,13 @@ msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "供 Steam 应用扫描的二维码"
 
-msgctxt "DetailsBody"
-msgid "Queued"
-msgstr "已排队"
-
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "已排队"
+
+msgctxt "DetailsBody"
+msgid "Queued · take it out"
+msgstr "排队中 · 移出"
 
 msgctxt "BilbyTray"
 msgid "Quit Bilby"

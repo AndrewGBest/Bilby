@@ -157,6 +157,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         install_when_loaded: Mutex::new(None),
         toast_generation: Arc::new(AtomicU64::new(0)),
         cancel_install: Arc::new(AtomicBool::new(false)),
+        install_started: Mutex::new(None),
         installing: Mutex::new(None),
         real_device: options.platform.is_none(),
         system_motion: options.platform.is_none() && bilby_core::platform::system_reduces_motion(),
@@ -382,7 +383,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_install, |app, ui, index| { app.install(ui, index) });
     on!(on_cancel_install, |app, ui| {
         let _ = ui;
-        app.cancel_install.store(true, Ordering::SeqCst);
+        let started = *app.install_started.lock().unwrap();
+        if !started.is_some_and(|at| at.elapsed() < std::time::Duration::from_secs(1)) {
+            app.cancel_install.store(true, Ordering::SeqCst);
+        }
     });
     on!(on_check_updates, |app, ui| { app.check_updates(ui, true) });
     on!(on_update_app, |app, ui, id| { app.update_app(ui, &id) });

@@ -184,6 +184,14 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "إضافة إلى المفضلة"
 
+msgctxt "AppRow"
+msgid "Add {}"
+msgstr "إضافة {}"
+
+msgctxt "AppTile"
+msgid "Add {}"
+msgstr "إضافة {}"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "الإضافات"
@@ -959,6 +967,14 @@ msgstr "زر التنزيل يسلّم التورنت إلى البرنامج ا
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "حجم التنزيل"
+
+msgctxt "AppRow"
+msgid "Download {}"
+msgstr "تنزيل {}"
+
+msgctxt "AppTile"
+msgid "Download {}"
+msgstr "تنزيل {}"
 
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
@@ -2068,13 +2084,13 @@ msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "رمز QR لمسحه بتطبيق Steam"
 
-msgctxt "DetailsBody"
-msgid "Queued"
-msgstr "في قائمة الانتظار"
-
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "في قائمة الانتظار"
+
+msgctxt "DetailsBody"
+msgid "Queued · take it out"
+msgstr "في الانتظار · إزالته"
 
 msgctxt "BilbyTray"
 msgid "Quit Bilby"

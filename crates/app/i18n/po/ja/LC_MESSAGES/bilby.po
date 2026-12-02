@@ -184,6 +184,14 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "お気に入りに追加"
 
+msgctxt "AppRow"
+msgid "Add {}"
+msgstr "{} を追加"
+
+msgctxt "AppTile"
+msgid "Add {}"
+msgstr "{} を追加"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "追加コンテンツ"
@@ -959,6 +967,14 @@ msgstr "「ダウンロード」は、このデバイスがマグネットリン
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "ダウンロードサイズ"
+
+msgctxt "AppRow"
+msgid "Download {}"
+msgstr "{} をダウンロード"
+
+msgctxt "AppTile"
+msgid "Download {}"
+msgstr "{} をダウンロード"
 
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
@@ -2058,13 +2074,13 @@ msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "Steam アプリで読み取る QR コード"
 
-msgctxt "DetailsBody"
-msgid "Queued"
-msgstr "待機中"
-
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "待機中"
+
+msgctxt "DetailsBody"
+msgid "Queued · take it out"
+msgstr "待機中 · 取り消す"
 
 msgctxt "BilbyTray"
 msgid "Quit Bilby"

@@ -81,6 +81,14 @@ pub struct InstallPlan {
     pub command: Option<String>,
 }
 
+/// Whether a file of this kind ("Portable archive · x86_64", as an option's label
+/// says) is only fetched, not installed: its button says "Download" (see `plan`), and a
+/// list's button for it says the same.
+pub fn only_downloaded(label: &str) -> bool {
+    let kind = label.split(" · ").next().unwrap_or(label);
+    [Format::Ipa, Format::Archive, Format::Binary, Format::ApkBundle, Format::Torrent].iter().any(|f| f.label() == kind)
+}
+
 pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
     let file = safe_file_name(&asset.name);
     let mut steps = vec![format!("Download {file}")];

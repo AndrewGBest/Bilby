@@ -2064,5 +2064,7 @@
  "Confirm signing out of GitHub": "GitHub से साइन आउट करने की पुष्टि करें",
  "Confirm signing out of Steam": "Steam से साइन आउट करने की पुष्टि करें",
  "Really forget it?": "सच में भूल जाएँ?",
- "Really sign out?": "सच में साइन आउट करें?"
+ "Really sign out?": "सच में साइन आउट करें?",
+ "Add {}": "{} जोड़ें",
+ "Queued · take it out": "कतार में · हटाएँ"
 }

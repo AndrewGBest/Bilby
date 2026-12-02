@@ -36,6 +36,7 @@ impl App {
         store.set_install_state(1);
         store.set_install_progress(0.0);
         self.cancel_install.store(false, Ordering::SeqCst);
+        *self.install_started.lock().unwrap() = Some(std::time::Instant::now());
         let cancel = self.cancel_install.clone();
         self.job(
             move |app| {
@@ -222,6 +223,7 @@ impl App {
         }
         *self.installing.lock().unwrap() = Some((details.summary.id.to_string(), asked_name.clone()));
         self.cancel_install.store(false, Ordering::SeqCst);
+        *self.install_started.lock().unwrap() = Some(std::time::Instant::now());
         self.show_activity(ui);
 
         let cancel = self.cancel_install.clone();

@@ -107,7 +107,7 @@ export component AppTile inherits Rectangle {
                 // A website is added, not installed: nothing is downloaded.
                 text: app.has-update ? @tr("Update") : app.source == @tr("Web apps") ? @tr("Add") : app.download-only ? @tr("Download") : @tr("Install");
                 primary: app.has-update;
-                accessible-label: (app.has-update ? @tr("Update {} now", app.name) : @tr("Install {} now", app.name));
+                accessible-label: (app.has-update ? @tr("Update {} now", app.name) : app.source == @tr("Web apps") ? @tr("Add {}", app.name) : app.download-only ? @tr("Download {}", app.name) : @tr("Install {} now", app.name));
                 clicked => { Store.quick-install(app.id); }
             }
         }
@@ -157,7 +157,7 @@ export component AppRow inherits Rectangle {
                 // A website is added, not installed: nothing is downloaded.
                 text: app.has-update ? @tr("Update") : app.source == @tr("Web apps") ? @tr("Add") : app.download-only ? @tr("Download") : @tr("Install");
                 primary: app.has-update;
-                accessible-label: (app.has-update ? @tr("Update {} now", app.name) : @tr("Install {} now", app.name));
+                accessible-label: (app.has-update ? @tr("Update {} now", app.name) : app.source == @tr("Web apps") ? @tr("Add {}", app.name) : app.download-only ? @tr("Download {}", app.name) : @tr("Install {} now", app.name));
                 clicked => { Store.quick-install(app.id); }
             }
         }

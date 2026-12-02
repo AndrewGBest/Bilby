@@ -184,6 +184,14 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "पसंदीदा में जोड़ें"
 
+msgctxt "AppRow"
+msgid "Add {}"
+msgstr "{} जोड़ें"
+
+msgctxt "AppTile"
+msgid "Add {}"
+msgstr "{} जोड़ें"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "ऐड-ऑन"
@@ -959,6 +967,14 @@ msgstr "डाउनलोड दबाने पर टॉरेंट उस �
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "डाउनलोड का आकार"
+
+msgctxt "AppRow"
+msgid "Download {}"
+msgstr "{} डाउनलोड करें"
+
+msgctxt "AppTile"
+msgid "Download {}"
+msgstr "{} डाउनलोड करें"
 
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
@@ -2060,13 +2076,13 @@ msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "Steam ऐप से स्कैन करने के लिए QR कोड"
 
-msgctxt "DetailsBody"
-msgid "Queued"
-msgstr "कतार में"
-
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "कतार में"
+
+msgctxt "DetailsBody"
+msgid "Queued · take it out"
+msgstr "कतार में · हटाएँ"
 
 msgctxt "BilbyTray"
 msgid "Quit Bilby"

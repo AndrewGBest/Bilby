@@ -2064,5 +2064,7 @@
  "Confirm signing out of GitHub": "Conferma la disconnessione da GitHub",
  "Confirm signing out of Steam": "Conferma la disconnessione da Steam",
  "Really forget it?": "Dimenticarlo davvero?",
- "Really sign out?": "Disconnettersi davvero?"
+ "Really sign out?": "Disconnettersi davvero?",
+ "Add {}": "Aggiungi {}",
+ "Queued · take it out": "In coda · togli"
 }

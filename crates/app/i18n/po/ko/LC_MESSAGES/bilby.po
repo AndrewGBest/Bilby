@@ -184,6 +184,14 @@ msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "즐겨찾기에 추가"
 
+msgctxt "AppRow"
+msgid "Add {}"
+msgstr "{} 추가"
+
+msgctxt "AppTile"
+msgid "Add {}"
+msgstr "{} 추가"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "추가 콘텐츠"
@@ -959,6 +967,14 @@ msgstr "다운로드를 누르면 이 기기가 마그넷 링크를 여는 프�
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "다운로드 크기"
+
+msgctxt "AppRow"
+msgid "Download {}"
+msgstr "{} 다운로드"
+
+msgctxt "AppTile"
+msgid "Download {}"
+msgstr "{} 다운로드"
 
 msgctxt "TvShell"
 msgid "Downloading…  {}%"
@@ -2058,13 +2074,13 @@ msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "Steam 앱으로 스캔할 QR 코드"
 
-msgctxt "DetailsBody"
-msgid "Queued"
-msgstr "대기 중"
-
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "대기 중"
+
+msgctxt "DetailsBody"
+msgid "Queued · take it out"
+msgstr "대기 중 · 빼기"
 
 msgctxt "BilbyTray"
 msgid "Quit Bilby"

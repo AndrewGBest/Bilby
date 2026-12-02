@@ -223,8 +223,10 @@ impl App {
             summary: i18n::exact(&app.summary).into(),
             // A repository package says which repository; the rest say which service.
             source: l(app.origin.clone().unwrap_or_else(|| app.id.source.label().to_string())),
+            // As its page's button will say: a file that is only fetched is downloaded.
             download_only: app.id.source == SourceKind::Torrent
-                || app.category.as_deref() == Some(bilby_core::catalog::OPERATING_SYSTEMS),
+                || app.category.as_deref() == Some(bilby_core::catalog::OPERATING_SYSTEMS)
+                || app.install_label.as_deref().is_some_and(install::only_downloaded),
             badge: l(app.install_label.clone().unwrap_or_default()),
             version: app.version.clone().unwrap_or_default().into(),
             popularity: l(popularity),

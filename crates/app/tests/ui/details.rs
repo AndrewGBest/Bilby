@@ -260,7 +260,8 @@ fn an_app_page_says_what_the_project_is() {
 #[test]
 fn an_app_can_be_installed_straight_from_a_list() {
     let s = start("linux-x64-fedora", Shell::Desktop);
-    s.activate("Install Kestrel now");
+    // (Its file here is an archive, only fetched: the tile says so, as the page does.)
+    s.activate("Download Kestrel");
     assert!(s.store().get_details_open(), "its page opens so the install can be watched");
     assert_eq!(s.store().get_app().id, "github:kestrel-sh/kestrel");
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
@@ -268,7 +269,7 @@ fn an_app_can_be_installed_straight_from_a_list() {
 
     // Once installed, the list offers nothing more to do for it.
     s.store().set_details_open(false);
-    assert!(!s.has("Install Kestrel now"));
+    assert!(!s.has("Download Kestrel"));
     // Opening a page the ordinary way never installs anything by itself.
     s.app.open(&s.ui, "github:lumen-labs/lumen");
     assert_eq!(s.store().get_install_state(), 0);

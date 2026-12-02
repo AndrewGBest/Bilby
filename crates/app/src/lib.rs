@@ -197,6 +197,10 @@ pub struct App {
     install_when_loaded: Mutex<Option<String>>,
     toast_generation: Arc<AtomicU64>,
     cancel_install: Arc<AtomicBool>,
+    /// When the install under way began. Install turns into Cancel in the same place, so
+    /// a cancel that comes hard on its heels is the second half of a double press on
+    /// Install, not a wish to stop it.
+    install_started: Mutex<Option<std::time::Instant>>,
     /// The app being downloaded and installed right now, if any: its id and name. Its
     /// page shows how far that has got however often it is left and come back to.
     installing: Mutex<Option<(String, String)>>,
