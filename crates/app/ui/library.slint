@@ -167,7 +167,7 @@ export component SystemCard inherits Rectangle {
             }
             if !compact && Store.system-state == 3 : VerticalLayout {
                 alignment: center;
-                Button { text: @tr("Update system"); clicked => { Store.system-update(); } }
+                Button { primary: true; text: @tr("Update system"); clicked => { Store.system-update(); } }
             }
             if !compact : VerticalLayout {
                 alignment: center;
@@ -185,7 +185,7 @@ export component SystemCard inherits Rectangle {
                 overflow: elide;
             }
         }
-        if compact && Store.system-state == 3 : Button { text: @tr("Update system"); clicked => { Store.system-update(); } }
+        if compact && Store.system-state == 3 : Button { primary: true; text: @tr("Update system"); clicked => { Store.system-update(); } }
         if compact : Button { text: @tr("System details"); primary: false; clicked => { Store.system-from = 2; Store.page = 4; } }
     }
 }
@@ -252,8 +252,8 @@ export component SystemBody inherits Rectangle {
                     if !compact : HorizontalLayout {
                         spacing: 10px;
                         alignment: start;
-                        if Store.system-state == 3 : Button { text: @tr("Update now"); clicked => { Store.system-update(); } }
-                        if Store.system-restart && Store.system-state != 3 && Store.system-state != 4 : Button { text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
+                        if Store.system-state == 3 : Button { primary: true; text: @tr("Update now"); clicked => { Store.system-update(); } }
+                        if Store.system-restart && Store.system-state != 3 && Store.system-state != 4 : Button { primary: true; text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
                         if Store.system-supported : Button {
                             text: @tr("Check again");
                             primary: false;
@@ -262,8 +262,8 @@ export component SystemBody inherits Rectangle {
                         }
                         if Store.system-handoff != "" : Button { text: Store.system-handoff; primary: false; clicked => { Store.system-handoff-open(); } }
                     }
-                    if compact && Store.system-state == 3 : Button { text: @tr("Update now"); clicked => { Store.system-update(); } }
-                    if compact && Store.system-restart && Store.system-state != 3 && Store.system-state != 4 : Button { text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
+                    if compact && Store.system-state == 3 : Button { primary: true; text: @tr("Update now"); clicked => { Store.system-update(); } }
+                    if compact && Store.system-restart && Store.system-state != 3 && Store.system-state != 4 : Button { primary: true; text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
                     if compact && Store.system-supported : Button {
                         text: @tr("Check again");
                         primary: false;
@@ -507,6 +507,7 @@ export component LibraryBody inherits Rectangle {
                 if !compact && Store.updates-waiting > 1 : VerticalLayout {
                     alignment: center;
                     Button {
+                        primary: true;
                         text: @tr("Update all");
                         enabled: root.can-update;
                         clicked => { Store.update-everything(); }
@@ -523,6 +524,7 @@ export component LibraryBody inherits Rectangle {
                 }
             }
             if compact && Store.updates-waiting > 1 : Button {
+                primary: true;
                 text: @tr("Update all");
                 enabled: root.can-update;
                 clicked => { Store.update-everything(); }

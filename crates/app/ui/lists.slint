@@ -237,7 +237,7 @@ export component Welcome inherits Rectangle {
         HorizontalLayout {
             alignment: start;
             padding-top: 4px;
-            Button { text: @tr("Got it"); clicked => { Store.dismiss-welcome(); } }
+            Button { primary: true; text: @tr("Got it"); clicked => { Store.dismiss-welcome(); } }
         }
     }
 }

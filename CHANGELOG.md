@@ -6,6 +6,17 @@ any release may change how something works.
 
 ## Unreleased
 
+- Fields, chips and switches have an outline that can be found with weak sight, and
+  only a page's main action is a filled button. On a phone, small buttons, chips,
+  switches and links take a press a little outside what is drawn, as a finger lands.
+  A chosen chip shows the keyboard's ring too, and a button that cannot be pressed
+  yet no longer looks like one under the pointer.
+- When the system asks for less motion (GNOME, KDE, GTK or macOS), Bilby moves less
+  too, and its own setting says why it stays on. [macOS not tried.]
+- Countries named in Chinese, Japanese or Korean (日本, 대한민국, 中国, 台灣, 香港) show
+  in Settings on a system without a font for them, and on a TV the chosen language
+  and country do too.
+
 - Counts read correctly in every language: "3 days ago", star and download counts,
   ratings, how many search results do not work here and how old the list of updates
   is now take the form each language needs for that number (Arabic said "34 days" in

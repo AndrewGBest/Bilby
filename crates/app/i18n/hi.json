@@ -2054,5 +2054,7 @@
  "The list of updates was fetched {n} day ago, so there may be more.": [
   "अपडेट की सूची {n} दिन पहले लाई गई थी, इसलिए और भी हो सकते हैं।",
   "अपडेट की सूची {n} दिन पहले लाई गई थी, इसलिए और भी हो सकते हैं।"
- ]
+ ],
+ "Your system asks for less motion, so it stays on.": "आपका सिस्टम कम एनिमेशन चाहता है, इसलिए यह चालू रहता है।",
+ "Working": "काम चल रहा है"
 }

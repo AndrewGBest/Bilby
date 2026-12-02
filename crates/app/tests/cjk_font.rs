@@ -11,17 +11,16 @@ fn the_cjk_font_has_every_character_the_cjk_translations_use() {
         let bytes = std::fs::read(here.join(format!("ui/fonts/NotoSansCJK-{weight}-subset.otf"))).unwrap();
         let font = FontRef::new(&bytes).unwrap();
         let charmap = font.charmap();
-        for language in ["zh", "ja", "ko"] {
-            let text = std::fs::read_to_string(here.join(format!("i18n/{language}.json"))).unwrap();
+        // The translations, and the countries' own names ("日本"), shown in any language.
+        let files = ["i18n/zh.json", "i18n/ja.json", "i18n/ko.json", "../core/data/countries.json"];
+        for language in files {
+            let text = std::fs::read_to_string(here.join(language)).unwrap();
             let missing: String = text
                 .chars()
                 .filter(|c| (*c as u32) >= 0x2E80 && !matches!(*c as u32, 0xFFF0..))
                 .filter(|c| charmap.map(*c).is_none())
                 .collect();
-            assert!(
-                missing.is_empty(),
-                "{weight} lacks what {language}.json uses: {missing} (run scripts/cjk-font.py)"
-            );
+            assert!(missing.is_empty(), "{weight} lacks what {language} uses: {missing} (run scripts/cjk-font.py)");
         }
     }
 }

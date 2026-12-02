@@ -3507,6 +3507,10 @@ msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Windows 설정"
 
+msgctxt "Busy"
+msgid "Working"
+msgstr "작업 중"
+
 msgctxt "DetailsBody"
 msgid "Works on"
 msgstr "지원 기기"
@@ -3590,6 +3594,14 @@ msgstr "{} 리뷰"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "{} 리뷰"
+
+msgctxt "SettingsBody"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "시스템에서 움직임 줄이기를 요청하므로 켜진 상태로 유지됩니다."
+
+msgctxt "TvShell"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "시스템에서 움직임 줄이기를 요청하므로 켜진 상태로 유지됩니다."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

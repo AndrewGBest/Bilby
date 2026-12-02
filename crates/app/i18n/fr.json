@@ -2054,5 +2054,7 @@
  "The list of updates was fetched {n} day ago, so there may be more.": [
   "La liste des mises à jour a été récupérée il y a {n} jour : il y en a peut-être d’autres.",
   "La liste des mises à jour a été récupérée il y a {n} jours : il y en a peut-être d’autres."
- ]
+ ],
+ "Your system asks for less motion, so it stays on.": "Votre système demande moins d’animations, donc ce réglage reste activé.",
+ "Working": "En cours"
 }

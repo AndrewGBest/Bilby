@@ -458,6 +458,58 @@ pub fn controller_attached() -> bool {
         })
 }
 
+/// The system asks for less motion: GNOME's or KDE's animations are off, GTK's own
+/// setting says so, or macOS's "Reduce motion" is on. Asked once, as Bilby starts.
+/// [Windows and Android are not asked yet. The macOS form is written from Apple's
+/// documentation, not tried on a Mac.]
+pub fn system_reduces_motion() -> bool {
+    let said = |program: &str, args: &[&str]| -> Option<String> {
+        let out = std::process::Command::new(program).args(args).stderr(std::process::Stdio::null()).output().ok()?;
+        out.status.success().then(|| String::from_utf8_lossy(&out.stdout).trim().to_string())
+    };
+    if cfg!(target_os = "macos") {
+        return said("defaults", &["read", "com.apple.universalaccess", "reduceMotion"]).as_deref() == Some("1");
+    }
+    if !cfg!(target_os = "linux") {
+        return false;
+    }
+    let gnome = said("gsettings", &["get", "org.gnome.desktop.interface", "enable-animations"]); // (not shown)
+    if gnome.as_deref() == Some("false") {
+        return true;
+    }
+    let config = std::env::var_os("XDG_CONFIG_HOME")
+        .map(std::path::PathBuf::from)
+        .or_else(|| std::env::var_os("HOME").map(|home| Path::new(&home).join(".config")));
+    config.is_some_and(|config| {
+        ["kdeglobals", "gtk-3.0/settings.ini", "gtk-4.0/settings.ini"]
+            .iter()
+            .any(|file| std::fs::read_to_string(config.join(file)).is_ok_and(|text| animations_off_in(&text)))
+    })
+}
+
+/// Whether a desktop's settings file turns animations off: KDE's `kdeglobals`
+/// (`AnimationDurationFactor=0` under `[KDE]`) or GTK's `settings.ini`
+/// (`gtk-enable-animations=false` under `[Settings]`).
+pub fn animations_off_in(text: &str) -> bool {
+    let mut section = "";
+    for line in text.lines().map(str::trim) {
+        if let Some(name) = line.strip_prefix('[').and_then(|rest| rest.strip_suffix(']')) {
+            section = name;
+            continue;
+        }
+        let Some((key, value)) = line.split_once('=') else { continue };
+        let off = match (section, key.trim()) {
+            ("KDE", "AnimationDurationFactor") => value.trim().parse::<f64>().is_ok_and(|factor| factor == 0.0),
+            ("Settings", "gtk-enable-animations") => matches!(value.trim(), "0" | "false"),
+            _ => false,
+        };
+        if off {
+            return true;
+        }
+    }
+    false
+}
+
 /// Does a device's list of keys (as `/sys/class/input/*/device/capabilities/key`
 /// gives it: words in hexadecimal, the highest first) hold any of a joystick's or a
 /// gamepad's buttons? Those are numbered 0x120 to 0x13f; a mouse's sit just below.
@@ -575,6 +627,17 @@ mod android {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_desktop_that_turns_animations_off_is_heard() {
+        assert!(animations_off_in("[General]\nfoo=1\n[KDE]\nAnimationDurationFactor=0\n"));
+        assert!(!animations_off_in("[KDE]\nAnimationDurationFactor=0.5\n"));
+        assert!(animations_off_in("[Settings]\ngtk-enable-animations = false\n"));
+        assert!(animations_off_in("[Settings]\ngtk-enable-animations=0"));
+        assert!(!animations_off_in("[Settings]\ngtk-enable-animations=true\n"));
+        // The same key in another section is something else.
+        assert!(!animations_off_in("[Other]\nAnimationDurationFactor=0\n"));
+    }
 
     #[test]
     fn only_a_device_with_a_controllers_buttons_is_a_controller() {

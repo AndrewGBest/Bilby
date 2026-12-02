@@ -3510,6 +3510,10 @@ msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Windows सेटिंग"
 
+msgctxt "Busy"
+msgid "Working"
+msgstr "काम चल रहा है"
+
 msgctxt "DetailsBody"
 msgid "Works on"
 msgstr "इन पर चलता है"
@@ -3593,6 +3597,14 @@ msgstr "{} पर आपकी समीक्षा"
 msgctxt "TvShell"
 msgid "Your review of {}"
 msgstr "{} पर आपकी समीक्षा"
+
+msgctxt "SettingsBody"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "आपका सिस्टम कम एनिमेशन चाहता है, इसलिए यह चालू रहता है।"
+
+msgctxt "TvShell"
+msgid "Your system asks for less motion, so it stays on."
+msgstr "आपका सिस्टम कम एनिमेशन चाहता है, इसलिए यह चालू रहता है।"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

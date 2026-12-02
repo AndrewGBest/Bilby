@@ -141,6 +141,25 @@ fn tab_reaches_everything_that_can_be_pressed() {
     assert!(misses.is_empty(), "Tab never reaches:\n{}", misses.join("\n"));
 }
 
+/// On a phone a small chip takes a press a little outside what is drawn, as a finger
+/// lands; with a mouse, only what is drawn does.
+#[test]
+fn a_finger_need_not_land_exactly_on_a_small_chip() {
+    for (preset, shell, takes) in [("android-arm64", Shell::Mobile, true), ("linux-x64-arch", Shell::Desktop, false)] {
+        let s = start(preset, shell);
+        let chip = s.labelled("Utilities").into_iter().next().expect("the Utilities chip");
+        let (at, size) = (chip.absolute_position(), chip.size());
+        assert!(size.height < 44.0, "{preset}: the chip is drawn smaller than a fingertip");
+        // Just under its bottom edge, where a finger aiming at it often lands. (Not
+        // above: the chips are the top of a scrolling row, which cuts off presses
+        // beyond its own edge.)
+        let position = slint::LogicalPosition::new(at.x + size.width / 2.0, at.y + size.height + 4.0);
+        s.ui.window().dispatch_event(WindowEvent::PointerPressed { position, button: PointerEventButton::Left });
+        s.ui.window().dispatch_event(WindowEvent::PointerReleased { position, button: PointerEventButton::Left });
+        assert_eq!(s.store().get_category() == "Utilities", takes, "{preset}");
+    }
+}
+
 #[test]
 fn mobile_has_bottom_navigation_and_back() {
     let s = start("android-arm64", Shell::Mobile);
