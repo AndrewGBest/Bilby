@@ -11,7 +11,7 @@
   Stores, package managers, developers' release pages and torrents, in one place,<br>
   with a plain word on how far each of them can be trusted.<br>
   For Linux, Windows, macOS and Android, on a desktop, a phone or a TV.<br>
-  No Bilby account. No server of ours. No tracking.
+  Serverless and client-only: no Bilby account, no server of ours, no tracking.
 </p>
 
 <p align="center">
@@ -305,9 +305,10 @@ Each source only appears on devices it applies to. A Windows user never sees the
 
 ## Your privacy
 
-Bilby has no server and no account of its own, so there is nobody for it to report to.
-Your library and settings are one file on your device. Bilby talks directly to the
-sources, and what leaves your device is what those requests carry:
+Bilby is serverless: it runs entirely on your device, with no server and no account of
+its own, so there is nobody for it to report to. Your library and settings are one file
+on your device. Bilby talks directly to the sources, and what leaves your device is
+what those requests carry:
 
 | When you | Bilby contacts | It learns |
 |---|---|---|
@@ -323,6 +324,13 @@ sources, and what leaves your device is what those requests carry:
 | Sign in to GitHub | GitHub | Which account is asking. Optional; it only raises GitHub's hourly limit, and Bilby asks for no access to the account |
 
 Ratings and reviews can be switched off in Settings, which stops both requests.
+
+### It will stay that way
+
+Features that use a server of Bilby's own may come later. Each will be optional,
+and each can be switched off in Settings. The store itself (finding, installing and
+updating apps) will always work serverless and client-only, with nothing of Bilby's
+to sign in to or to rely on.
 
 ## How ready is it
 

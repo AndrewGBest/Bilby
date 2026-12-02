@@ -37,8 +37,11 @@ You do not need to write Rust to be useful.
   request.
 - **For a new feature, a new source or a change to how something looks:** open an
   issue or a [discussion](https://github.com/AndrewGBest/Bilby/discussions) first.
-  Bilby leaves some things out on purpose (no server, no account, no tracking, no
-  list of approved apps), and [the comparison](docs/COMPARISON.md) and
+  Bilby leaves some things out on purpose (no account, no tracking, no list of
+  approved apps), and it is serverless: the store works on the device alone. A
+  feature that would use a server of Bilby's own must be optional, must be able to be
+  switched off in Settings, and must leave everything else working without it.
+  [The comparison](docs/COMPARISON.md) and
   [design notes](docs/DESIGN.md) explain the choices already made. It is quicker to
   agree on the idea before the code exists.
 - **For a security problem:** do not open an issue. See [SECURITY.md](SECURITY.md).
