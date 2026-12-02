@@ -2054,5 +2054,6 @@
  "Writes, draws and signs on PDFs, with a pen or the mouse.": "ペンやマウスで PDF に書き込み、描画、署名ができます。",
  "This app needs FUSE 2 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "このアプリの実行には FUSE 2 が必要ですが、このシステムにはありません。Bilby がアプリと一緒にインストールします。システムからパスワードを求められます。それができない場合は、Bilby がアプリを展開して FUSE なしで動くようにします。",
  "This app needs FUSE 3 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "このアプリの実行には FUSE 3 が必要ですが、このシステムにはありません。Bilby がアプリと一緒にインストールします。システムからパスワードを求められます。それができない場合は、Bilby がアプリを展開して FUSE なしで動くようにします。",
- "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.": "このアプリの実行には FUSE 3 が必要ですが、このシステムにはありません。Bilby が代わりにアプリを展開し、FUSE なしで動くようにします。操作は不要です。"
+ "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.": "このアプリの実行には FUSE 3 が必要ですが、このシステムにはありません。Bilby が代わりにアプリを展開し、FUSE なしで動くようにします。操作は不要です。",
+ "It needs macOS {} or later. This Mac has macOS {}.": "macOS {} 以降が必要です。この Mac は macOS {} です。"
 }

@@ -2054,5 +2054,6 @@
  "Writes, draws and signs on PDFs, with a pen or the mouse.": "用手写笔或鼠标在 PDF 上书写、绘图和签名。",
  "This app needs FUSE 2 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "此应用需要 FUSE 2 才能运行，而本系统没有。Bilby 会随应用一起为你安装它。系统会要求你输入密码。如果无法安装，Bilby 会解包该应用，使其无需 FUSE 也能运行。",
  "This app needs FUSE 3 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.": "此应用需要 FUSE 3 才能运行，而本系统没有。Bilby 会随应用一起为你安装它。系统会要求你输入密码。如果无法安装，Bilby 会解包该应用，使其无需 FUSE 也能运行。",
- "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.": "此应用需要 FUSE 3 才能运行，而本系统没有。Bilby 会改为解包该应用，使其无需 FUSE 也能运行。你无需做任何事。"
+ "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.": "此应用需要 FUSE 3 才能运行，而本系统没有。Bilby 会改为解包该应用，使其无需 FUSE 也能运行。你无需做任何事。",
+ "It needs macOS {} or later. This Mac has macOS {}.": "它需要 macOS {} 或更高版本。这台 Mac 是 macOS {}。"
 }

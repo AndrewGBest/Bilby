@@ -25,6 +25,9 @@ pub struct MacAppStore {
     api: String,
     /// Whose prices to ask for, in small letters as Apple writes them.
     country: String,
+    /// This Mac's macOS (major, minor), where known: an app that needs a newer one
+    /// is not offered.
+    macos: Option<(u32, u32)>,
 }
 
 impl MacAppStore {
@@ -33,7 +36,13 @@ impl MacAppStore {
     }
 
     pub fn with_api(http: Arc<dyn Http>, api: &str) -> MacAppStore {
-        MacAppStore { http, api: api.trim_end_matches('/').to_string(), country: "us".to_string() }
+        MacAppStore { http, api: api.trim_end_matches('/').to_string(), country: "us".to_string(), macos: None }
+    }
+
+    /// Say which macOS this Mac runs, to leave out what needs a newer one.
+    pub fn on_macos(mut self, macos: Option<(u32, u32)>) -> Self {
+        self.macos = macos;
+        self
     }
 
     /// Ask for the prices of this country (two letters, as in `CA`); anything that is
@@ -84,6 +93,8 @@ struct App {
     release_notes: Option<String>,
     #[serde(default)]
     screenshot_urls: Vec<String>,
+    /// The oldest macOS it runs on: "12.0".
+    minimum_os_version: Option<String>,
 }
 
 /// Only pictures Apple itself serves.
@@ -227,6 +238,14 @@ impl Source for MacAppStore {
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {
         let app = self.lookup(key)?;
+        // One that needs a newer macOS than this Mac's says so, not "Get".
+        let least = app.minimum_os_version.as_deref().and_then(crate::platform::macos_version);
+        if let (Some(least), Some(here)) = (least, self.macos) {
+            if here < least {
+                let (want, have) = (format!("{}.{}", least.0, least.1), format!("{}.{}", here.0, here.1));
+                return Err(Error::Unsupported(format!("It needs macOS {want} or later. This Mac has macOS {have}.")));
+            }
+        }
         let size = match &app.file_size_bytes {
             Some(serde_json::Value::String(text)) => text.parse().unwrap_or(0),
             Some(serde_json::Value::Number(n)) => n.as_u64().unwrap_or(0),

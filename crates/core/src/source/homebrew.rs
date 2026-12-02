@@ -27,6 +27,9 @@ pub struct Homebrew {
     http: Arc<dyn Http>,
     api: String,
     arch: Arch,
+    /// The Mac's macOS (major, minor), where known: which download is for it, and
+    /// whether an app's requirement is met.
+    macos: Option<(u32, u32)>,
 }
 
 impl Homebrew {
@@ -35,7 +38,7 @@ impl Homebrew {
     }
 
     pub fn with_api(http: Arc<dyn Http>, api: &str, platform: &Platform) -> Homebrew {
-        Homebrew { http, api: api.trim_end_matches('/').to_string(), arch: platform.arch }
+        Homebrew { http, api: api.trim_end_matches('/').to_string(), arch: platform.arch, macos: platform.macos }
     }
 
     fn cask(&self, key: &str) -> Result<Cask> {
@@ -88,6 +91,42 @@ struct Cask {
     /// Other downloads by macOS version and processor, e.g. `sequoia`, `arm64_sonoma`.
     #[serde(default)]
     variations: serde_json::Map<String, serde_json::Value>,
+    /// What it needs: a processor (`arch`: `[{"type": "arm", "bits": 64}]`) and a
+    /// macOS (`macos`: `{">=": ["14"]}`).
+    #[serde(default)]
+    depends_on: serde_json::Value,
+}
+
+/// The name Homebrew gives a macOS ("sonoma"), as its variations are keyed.
+fn codename(major: u32) -> Option<&'static str> {
+    Some(match major {
+        11 => "big_sur",
+        12 => "monterey",
+        13 => "ventura",
+        14 => "sonoma",
+        15 => "sequoia",
+        26 => "tahoe",
+        _ => return None,
+    })
+}
+
+/// A macOS as a cask names it: a number ("14", 14, "10.15") or a name ("sonoma").
+fn macos_named(value: &serde_json::Value) -> Option<(u32, u32)> {
+    if let Some(n) = value.as_u64() {
+        return Some((n as u32, 0));
+    }
+    let text = value.as_str()?.trim_start_matches(':');
+    if let Some(version) = crate::platform::macos_version(text) {
+        return Some(version);
+    }
+    (11..=26).find(|major| codename(*major) == Some(text)).map(|major| (major, 0))
+}
+
+/// The download a cask has for one Mac: where, its checksum, and its version.
+struct Download {
+    url: String,
+    sha256: Option<String>,
+    version: Option<String>,
 }
 
 impl Cask {
@@ -116,21 +155,48 @@ impl Cask {
         app
     }
 
-    /// The download for this processor and its checksum. The main entry is for Apple
-    /// silicon where the two differ; Intel Macs are listed under a macOS version name.
-    fn download(&self, arch: Arch) -> Option<(String, Option<String>)> {
-        let main = self.url.clone().map(|url| (url, self.sha256.clone()));
-        if arch != Arch::X86_64 {
-            return main;
-        }
-        let intel = self.variations.iter().find(|(name, v)| !name.starts_with("arm64") && v.get("url").is_some());
-        match intel {
-            Some((_, v)) => Some((
-                v["url"].as_str()?.to_string(),
-                v.get("sha256").and_then(|s| s.as_str()).map(str::to_string).or_else(|| self.sha256.clone()),
-            )),
-            None => main,
-        }
+    /// Can it run on this Mac at all? A processor or a macOS it says it needs, which
+    /// this one is not or has not; what it does not say is taken as no obstacle.
+    fn runs_on(&self, arch: Arch, macos: Option<(u32, u32)>) -> bool {
+        let needs = &self.depends_on;
+        let processor = needs.get("arch").and_then(|a| a.as_array()).is_none_or(|kinds| {
+            kinds.iter().any(|kind| match kind.get("type").and_then(|t| t.as_str()) {
+                Some("arm") => arch == Arch::Aarch64,
+                Some("intel") => arch == Arch::X86_64,
+                _ => true,
+            })
+        });
+        let least = needs.get("macos").and_then(|m| m.get(">=")).and_then(|v| v.as_array()?.first().cloned());
+        let system = match (least.as_ref().and_then(macos_named), macos) {
+            (Some(least), Some(here)) => here >= least,
+            _ => true,
+        };
+        processor && system
+    }
+
+    /// The download for this Mac: the variation named for its macOS (with `arm64_` in
+    /// front on Apple silicon) where the cask has one, else the main entry. A variation
+    /// carries its own version and checksum; one without a checksum is not checked,
+    /// rather than checked against the main entry's, which belongs to another file.
+    /// Homebrew-on-Linux's own (`x86_64_linux`) are never taken.
+    fn download(&self, arch: Arch, macos: Option<(u32, u32)>) -> Option<Download> {
+        let main =
+            || Download { url: self.url.clone()?, sha256: self.sha256.clone(), version: self.version.clone() }.into();
+        let wanted = macos.and_then(|(major, _)| codename(major)).map(|name| match arch {
+            Arch::Aarch64 => format!("arm64_{name}"),
+            _ => name.to_string(),
+        });
+        let Some(variation) = wanted.and_then(|name| self.variations.get(&name)) else { return main() };
+        let Some(url) = variation.get("url").and_then(|u| u.as_str()) else { return main() };
+        Some(Download {
+            url: url.to_string(),
+            sha256: variation.get("sha256").and_then(|s| s.as_str()).map(str::to_string),
+            version: variation
+                .get("version")
+                .and_then(|v| v.as_str())
+                .map(str::to_string)
+                .or_else(|| self.version.clone()),
+        })
     }
 }
 
@@ -187,7 +253,13 @@ impl Source for Homebrew {
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {
         let cask = self.cask(key)?;
-        let Some((url, sha256)) = cask.download(self.arch).filter(|(url, _)| url.starts_with("https://")) else {
+        // Nothing to offer a Mac it says it cannot run on.
+        if !cask.runs_on(self.arch, self.macos) {
+            return Ok(Vec::new());
+        }
+        let Some(Download { url, sha256, version }) =
+            cask.download(self.arch, self.macos).filter(|d| d.url.starts_with("https://"))
+        else {
             return Ok(Vec::new());
         };
         let file = url.split(['?', '#']).next().unwrap_or("").rsplit('/').next().unwrap_or("").replace("%20", " ");
@@ -195,7 +267,8 @@ impl Source for Homebrew {
         // "no_check" means the publisher replaces the file in place, so there is nothing to check against.
         let digest = sha256.filter(|s| s.len() == 64 && s.chars().all(|c| c.is_ascii_hexdigit()));
         Ok(vec![Release {
-            version: cask.version.clone().unwrap_or_else(|| "latest".to_string()),
+            // The chosen download's own version: what is recorded as installed.
+            version: version.unwrap_or_else(|| "latest".to_string()),
             published: String::new(),
             prerelease: false,
             downloads: None,
@@ -216,5 +289,52 @@ impl Source for Homebrew {
                 }),
             }],
         }])
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cask(json: &str) -> Cask {
+        serde_json::from_str(json).unwrap()
+    }
+
+    #[test]
+    fn a_cask_says_what_mac_it_needs_and_is_offered_only_there() {
+        // As Homebrew lists Whisky: Apple silicon only, macOS 14 or later.
+        let whisky = cask(
+            r#"{"token": "whisky", "url": "https://example.invalid/Whisky.zip", "version": "2.3.4",
+                "depends_on": {"arch": [{"type": "arm", "bits": 64}], "macos": {">=": ["14"]}}}"#,
+        );
+        assert!(whisky.runs_on(Arch::Aarch64, Some((15, 0))));
+        assert!(!whisky.runs_on(Arch::X86_64, Some((15, 0))), "not on an Intel Mac");
+        assert!(!whisky.runs_on(Arch::Aarch64, Some((13, 6))), "not on macOS 13");
+        assert!(whisky.runs_on(Arch::Aarch64, None), "a macOS not known is no obstacle");
+    }
+
+    #[test]
+    fn the_download_for_this_macs_system_is_chosen_with_its_own_version() {
+        // As Homebrew lists Logi Options+: the main entry is current and universal;
+        // the variations are older builds for older systems.
+        let logi = cask(
+            r#"{"token": "logi-options+", "url": "https://example.invalid/current.zip", "version": "2.9",
+                "sha256": "a", "variations": {
+                  "big_sur": {"url": "https://example.invalid/old.zip", "version": "1.60", "sha256": "b"},
+                  "monterey": {"url": "https://example.invalid/older.zip", "version": "1.93", "sha256": null},
+                  "x86_64_linux": {"url": "https://example.invalid/linux.tar.xz"}}}"#,
+        );
+        let on = |arch, macos| logi.download(arch, macos).map(|d| (d.url, d.version, d.sha256)).unwrap();
+        // An Intel Mac on Sonoma has no variation of its own: the current one.
+        assert_eq!(on(Arch::X86_64, Some((14, 0))).1.as_deref(), Some("2.9"));
+        // On Big Sur, its own, recorded as the version it is.
+        assert_eq!(
+            on(Arch::X86_64, Some((11, 7))),
+            ("https://example.invalid/old.zip".into(), Some("1.60".into()), Some("b".into()))
+        );
+        // A variation with no checksum is not checked against the main entry's.
+        assert_eq!(on(Arch::X86_64, Some((12, 0))).2, None);
+        // Never Homebrew-on-Linux's, nor an Intel one on Apple silicon.
+        assert_eq!(on(Arch::Aarch64, Some((11, 0))).0, "https://example.invalid/current.zip");
     }
 }

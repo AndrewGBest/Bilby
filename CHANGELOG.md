@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- On a Mac, Homebrew apps are offered only where they run (Whisky needs Apple silicon
+  and macOS 14), the download meant for this Mac's macOS is the one fetched, and the
+  version recorded is that download's own, so updates are found. A Mac App Store app
+  that needs a newer macOS says so instead of offering "Get". On Windows 10 on Arm,
+  which runs only 32-bit x86 programs, x64 builds are no longer offered. [macOS and
+  Windows on Arm not tried.]
+
 - Fewer things are offered that cannot run here: snaps and Flathub apps not built for
   this processor (Spotify on an arm64 Linux machine), Steam's "more like this" games
   that do not run here, Steam and GOG games on an arm64 Linux machine without Steam

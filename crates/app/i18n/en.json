@@ -1266,6 +1266,7 @@
   "It is a program. It will run shut away from your files, with only the network.",
   "It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.",
   "It is downloaded from other people, and every piece is checked",
+  "It needs macOS {} or later. This Mac has macOS {}.",
   "It needs the API key, which is in the program's own settings.",
   "It opens in Longboard, a browser made for remotes",
   "It opens in a window of its own.",
