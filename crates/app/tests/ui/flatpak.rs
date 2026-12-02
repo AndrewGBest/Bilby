@@ -76,7 +76,7 @@ fn a_flatpak_bundle_is_opened_installed_again_and_removed() {
     let calls = std::fs::read_to_string(&log).unwrap();
     assert_eq!(calls.lines().count(), 2);
     assert!(
-        calls.lines().all(|l| l.starts_with("install --user --noninteractive --assumeyes --reinstall ")),
+        calls.lines().all(|l| l.starts_with("install --user --noninteractive --reinstall ")),
         "{calls}"
     );
 
