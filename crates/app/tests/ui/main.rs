@@ -249,7 +249,7 @@ impl Session {
         // looks through the sections; so does this, staying on the one that has it.
         if found.is_empty() && self.store().get_page() == 3 {
             let showing = self.store().get_settings_section();
-            for section in 0..=6 {
+            for section in 0..=8 {
                 self.store().set_settings_section(section);
                 found = ElementHandle::find_by_accessible_label(&self.ui, label).collect();
                 if !found.is_empty() {
@@ -310,6 +310,35 @@ impl Session {
             item = here.parent_item(ParentItemTraversalMode::FindAllParents);
         }
         None
+    }
+
+    /// Down along the TV's settings to the row with this name, as a person would: the
+    /// rows' order is the layout's, not the test's. The row the remote is on is the one
+    /// a screen reader is told is selected. Only what is in view can be found, so the
+    /// list is given time to scroll to the row after each press.
+    fn tv_down_to(&self, name: &str) {
+        self.tv_move_to(name, Key::DownArrow);
+    }
+
+    /// The same, upwards.
+    fn tv_up_to(&self, name: &str) {
+        self.tv_move_to(name, Key::UpArrow);
+    }
+
+    fn tv_move_to(&self, name: &str, key: Key) {
+        for _ in 0..300 {
+            if self.tv_on(name) {
+                return;
+            }
+            self.press(key);
+            i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(400));
+        }
+        panic!("{key:?} never reached a TV setting called {name:?}");
+    }
+
+    /// Is the remote on the TV setting with this name?
+    fn tv_on(&self, name: &str) -> bool {
+        ElementHandle::find_by_accessible_label(&self.ui, name).any(|row| row.accessible_item_selected() == Some(true))
     }
 
     fn press(&self, key: impl Into<SharedString>) {
@@ -399,6 +428,24 @@ fn assert_fits(s: &Session, what: &str) {
             if sideways.contains(&label.as_str()) || label.starts_with("Browse ") {
                 continue;
             }
+            // And, on a phone, the languages and the row of Settings' sections.
+            if s.store().get_languages().iter().any(|choice| choice.label == label) {
+                continue;
+            }
+            let sections = [
+                "General",
+                "Sources",
+                "What is shown",
+                "Privacy",
+                "Accounts",
+                "Windows apps",
+                "Family",
+                "Updates",
+                "Storage",
+            ];
+            if s.store().get_page() >= 3 && (sections.contains(&label.as_str()) || label.starts_with("This device: ")) {
+                continue;
+            }
             assert!(right <= width + 0.5, "{what}: \"{label}\" ends at {right}, the window is {width} wide");
         }
     }
@@ -431,6 +478,9 @@ fn fake_flatpak(s: &Session) -> PathBuf {
 /// decide. `controller` is whether a game controller is attached.
 fn start_unforced(preset: &str, seed: &str, controller: bool) -> (AppWindow, Arc<App>, PathBuf) {
     init_backend();
+    // The demo's downloads at once, as in `start_on`: run alone, a test would otherwise
+    // wait for every made-up picture to arrive step by step.
+    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     let state_file = dirs.config.join("demo-state.json");
     std::fs::create_dir_all(&dirs.config).unwrap();

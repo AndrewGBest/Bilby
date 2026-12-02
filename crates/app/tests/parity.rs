@@ -43,7 +43,8 @@ fn used(files: &[&str]) -> BTreeSet<String> {
 }
 
 /// What the desktop and the phone layouts are both built from.
-const SHARED: [&str; 5] = ["details.slint", "lists.slint", "settings.slint", "library.slint", "widgets.slint"];
+const SHARED: [&str; 6] =
+    ["details.slint", "lists.slint", "settings.slint", "settings-page.slint", "library.slint", "widgets.slint"];
 
 fn with_shared(own: &str) -> BTreeSet<String> {
     let mut files = vec![own];

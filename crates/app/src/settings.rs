@@ -74,21 +74,26 @@ pub(crate) fn theme_mode(name: &str) -> i32 {
     }
 }
 
-/// 0 decide for me, 1 desktop, 2 TV: the saved layout choice as the interface shows it.
+/// 0 decide for me, 1 desktop, 2 TV, 3 phone: the saved layout choice as the
+/// interface shows it.
 pub(crate) fn interface_mode(saved: &str) -> i32 {
     match saved {
         "desktop" => 1,
         "tv" => 2,
+        "phone" => 3,
         _ => 0,
     }
 }
+
+/// The saved layout choices, in the order `interface_mode` numbers them.
+const LAYOUTS: [&str; 4] = ["", "desktop", "tv", "phone"]; // (not shown)
 
 /// The shape to behave as, given the saved layout choice and what was detected.
 pub(crate) fn form_for(saved: &str, detected: FormFactor) -> FormFactor {
     match saved {
         "tv" => FormFactor::Tv,
         // "Desktop" on a phone still means the phone's own layout.
-        "desktop" if detected == FormFactor::Tv => FormFactor::Desktop,
+        "desktop" | "phone" if detected == FormFactor::Tv => FormFactor::Desktop,
         _ => detected,
     }
 }
@@ -98,6 +103,16 @@ pub(crate) fn shell_for(form_factor: FormFactor) -> Shell {
         FormFactor::Desktop => Shell::Desktop,
         FormFactor::Mobile => Shell::Mobile,
         FormFactor::Tv => Shell::Tv,
+    }
+}
+
+/// The layout to show, and whether it may follow the window's width. "Phone" is a
+/// layout only: the phone's, at any width, while what is offered stays what suits
+/// this device.
+pub(crate) fn shell_chosen(saved: &str, form: FormFactor) -> (Shell, bool) {
+    match saved {
+        "phone" if form != FormFactor::Tv => (Shell::Mobile, false),
+        _ => (shell_for(form), form != FormFactor::Tv),
     }
 }
 
@@ -332,12 +347,12 @@ impl App {
     }
 
     /// Use the desktop or the TV layout, now and from the next start on. `mode` is 0 to
-    /// let the store decide, 1 for desktop, 2 for TV.
+    /// let the store decide, 1 for desktop, 2 for TV, 3 for the phone's layout.
     /// Choose the layout. Leaving the TV layout is asked about first: the one it
     /// leads to is for a mouse and keyboard, and with only a remote there may be no
     /// way back.
     pub fn set_interface(self: &Arc<Self>, ui: &AppWindow, mode: i32) {
-        let name = ["", "desktop", "tv"].get(mode as usize).copied().unwrap_or("");
+        let name = LAYOUTS.get(mode as usize).copied().unwrap_or("");
         let on_tv = self.platform.read().unwrap().form_factor == FormFactor::Tv;
         if on_tv && form_for(name, self.detected) != FormFactor::Tv {
             self.ask(
@@ -356,7 +371,7 @@ impl App {
     }
 
     pub(crate) fn apply_interface(self: &Arc<Self>, ui: &AppWindow, mode: i32) {
-        let name = ["", "desktop", "tv"].get(mode as usize).copied().unwrap_or("");
+        let name = LAYOUTS.get(mode as usize).copied().unwrap_or("");
         self.update_state(ui, |state| {
             state.settings.interface = name.to_string();
             // Having chosen is an answer to the question, too.
@@ -374,8 +389,9 @@ impl App {
         }
         let store = ui.global::<Store>();
         store.set_ask_tv(false);
-        store.set_shell(shell_for(form));
-        store.set_adaptive(form != FormFactor::Tv);
+        let (shell, adaptive) = shell_chosen(name, form);
+        store.set_shell(shell);
+        store.set_adaptive(adaptive);
         // A TV has no use for window borders; a desktop wants them back.
         if !self.inline {
             ui.window().set_fullscreen(form == FormFactor::Tv);

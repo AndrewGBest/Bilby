@@ -5,8 +5,8 @@ import { Store } from "types.slint";
 import { Busy, ChipRow, ChoiceChip, EmptyState, SearchField, Appear, FadeIn, Press } from "widgets.slint";
 import { AppRow, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
-import { LibraryBody, SystemBody } from "library.slint";
-import { SettingsBody } from "settings.slint";
+import { LibraryBody } from "library.slint";
+import { SettingsBody } from "settings-page.slint";
 import { Toast } from "overlays.slint";
 
 component Tab inherits Rectangle {
@@ -148,18 +148,8 @@ export component MobileShell inherits Rectangle {
                 padding-bottom: 8px;
                 spacing: 12px;
                 HorizontalLayout {
-                    if Store.page == 4 : Rectangle {
-                        width: 40px;
-                        accessible-role: button;
-                        accessible-label: @tr("Back");
-                        accessible-action-default => { Store.page = Store.system-from; }
-                        Press {
-                            clicked => { Store.page = Store.system-from; }
-                        }
-                        Image { x: 0; source: @image-url("icons/back.svg"); colorize: Theme.text; width: 22px; height: 22px; }
-                    }
                     Text {
-                        text: Store.page == 0 ? @tr("Discover") : Store.page == 1 ? @tr("Search") : Store.page == 2 ? @tr("Library") : Store.page == 4 ? @tr("This device") : @tr("Settings");
+                        text: Store.page == 0 ? @tr("Discover") : Store.page == 1 ? @tr("Search") : Store.page == 2 ? @tr("Library") : @tr("Settings");
                         color: Theme.text;
                         font-size: 26px;
                         font-weight: 700;
@@ -344,13 +334,10 @@ export component MobileShell inherits Rectangle {
                     shown: !Store.details-open && Store.page == 2;
                     LibraryBody { compact: true; }
                 }
+                // Settings and the device page, which is listed among them.
                 Appear {
-                    shown: !Store.details-open && Store.page == 3;
+                    shown: !Store.details-open && (Store.page == 3 || Store.page == 4);
                     SettingsBody { compact: true; }
-                }
-                Appear {
-                    shown: !Store.details-open && Store.page == 4;
-                    SystemBody { compact: true; }
                 }
             }
 
@@ -384,7 +371,11 @@ export component MobileShell inherits Rectangle {
                         label: @tr("Settings");
                         icon: @image-url("icons/settings.svg");
                         active: Store.page == 3 || (Store.page == 4 && Store.system-from == 3);
-                        clicked => { Store.page = 3; }
+                        // Settings opens on General, whichever section was open before.
+                        clicked => {
+                            Store.settings-section = 0;
+                            Store.page = 3;
+                        }
                     }
                 }
             }

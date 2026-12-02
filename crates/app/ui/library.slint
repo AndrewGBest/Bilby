@@ -166,7 +166,7 @@ export component SystemCard inherits Rectangle {
             }
             if !compact : VerticalLayout {
                 alignment: center;
-                Button { text: @tr("System details"); primary: false; clicked => { Store.system-from = 2; Store.page = 4; } }
+                Button { text: @tr("System details"); primary: false; clicked => { Store.system-from = 3; Store.page = 4; } }
             }
         }
         // An update started from this page is seen to be going from this page.
@@ -181,7 +181,7 @@ export component SystemCard inherits Rectangle {
             }
         }
         if compact && Store.system-state == 3 : Button { primary: true; text: @tr("Update system"); clicked => { Store.system-update(); } }
-        if compact : Button { text: @tr("System details"); primary: false; clicked => { Store.system-from = 2; Store.page = 4; } }
+        if compact : Button { text: @tr("System details"); primary: false; clicked => { Store.system-from = 3; Store.page = 4; } }
     }
 }
 
@@ -341,6 +341,21 @@ export component SystemBody inherits Rectangle {
                 Rectangle { height: 6px; }
                 for fact in Store.system-facts : InfoRow { name: fact.name; value: fact.value; }
                 InfoRow { name: "Bilby"; value: Store.app-version; }
+            }
+
+            // What the store goes by when it chooses what to offer.
+            VerticalLayout {
+                spacing: 0px;
+                Text { text: @tr("What the store goes by"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
+                Rectangle { height: 4px; }
+                Text {
+                    text: @tr("The store only lists apps with a file that can be installed here. This is what it detected.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                Rectangle { height: 6px; }
+                for fact in Store.facts : InfoRow { name: fact.name; value: fact.value; }
             }
         }
     }

@@ -456,6 +456,8 @@ export component Toggle inherits Rectangle {
 // A row of chips that may be wider than the screen: it slides sideways, and fades out
 // at an edge where more lies beyond, so it is seen to go on.
 export component ChipRow inherits Rectangle {
+    // What it lies on, for the fades at its edges to blend into.
+    in property <color> under: Theme.bg;
     in property <length> inset-left;
     in property <length> inset-right;
     in property <length> inset-bottom;
@@ -474,13 +476,13 @@ export component ChipRow inherits Rectangle {
         x: parent.width - self.width;
         width: 40px;
         height: parent.height - root.inset-bottom;
-        background: @linear-gradient(90deg, Theme.bg.with-alpha(0) 0%, Theme.bg 100%);
+        background: @linear-gradient(90deg, root.under.with-alpha(0) 0%, root.under 100%);
     }
     if row.content-x < -1px : Rectangle {
         x: 0;
         width: 40px;
         height: parent.height - root.inset-bottom;
-        background: @linear-gradient(90deg, Theme.bg 0%, Theme.bg.with-alpha(0) 100%);
+        background: @linear-gradient(90deg, root.under 0%, root.under.with-alpha(0) 100%);
     }
 }
 

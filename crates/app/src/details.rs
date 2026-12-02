@@ -57,6 +57,8 @@ impl App {
         let store = ui.global::<Store>();
         if id == SYSTEM_CARD {
             store.set_details_open(false);
+            // The device page is listed in Settings.
+            store.set_system_from(3);
             store.set_page(4);
             return;
         }
