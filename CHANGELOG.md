@@ -10,7 +10,8 @@ any release may change how something works.
   folder: a second one is named like "tool (2).tar.gz". A file is given its name
   there only once its checksum has been checked, so a file that failed the check
   never appears. Two downloads going at once no longer write into one file, and a
-  server can no longer send without end.
+  server can no longer send without end. Bilby's torrent client puts each torrent in
+  a folder of its own, and no longer tells the local network which torrents it has.
 
 - Bilby uses plain http only for devices on your own network (your qBittorrent,
   Prowlarr or Jackett, a list on your NAS). Anything on the internet is fetched over

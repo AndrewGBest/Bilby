@@ -131,7 +131,8 @@ impl Own {
                 ..Default::default()
             }),
             disable_trackers: self.alone,
-            disable_local_service_discovery: self.alone,
+            // Never said to the local network which torrents this device has.
+            disable_local_service_discovery: true,
             client_name_and_version: Some(format!("Bilby {}", env!("CARGO_PKG_VERSION"))), // (not shown)
             ..Default::default()
         };
@@ -197,8 +198,21 @@ impl Client for Own {
         let notes = self.notes.clone();
         self.with(|runtime, session| {
             asked.lock().unwrap_or_else(|e| e.into_inner()).entry(key.clone()).or_insert(None);
-            // Over what is there already: a download that was begun goes on.
-            let options = AddTorrentOptions { overwrite: true, initial_peers: first_peers, ..Default::default() };
+            // Each torrent in a folder of its own in the downloads folder, named for
+            // what it is (`torrent-<hash>`, `github-<owner>-<repo>`): what it brings
+            // can never take the place of a file the person keeps there. Within that
+            // folder, over what is there already: a download that was begun goes on.
+            let own: String = key
+                .chars()
+                .map(|c| if c.is_ascii_alphanumeric() || c == '.' || c == '_' { c } else { '-' })
+                .take(80)
+                .collect();
+            let options = AddTorrentOptions {
+                overwrite: true,
+                sub_folder: Some(own.trim_start_matches(['.', '-']).to_string()),
+                initial_peers: first_peers,
+                ..Default::default()
+            };
             // Without waiting for the torrent's description to arrive from others,
             // which can take a while: `progress` says how it is going.
             let session = session.clone();
@@ -441,6 +455,8 @@ mod tests {
             [(hash.as_str(), true)]
         );
         assert_eq!(std::fs::read(&progress.path).unwrap(), contents, "{}", progress.path);
+        // In a folder of its own, never straight in the downloads folder.
+        assert_eq!(std::path::Path::new(&progress.path).parent(), Some(root.join("fetched").join(&hash).as_path()));
         // All here, it is soon no longer shared: that is how the store is set.
         let stopped = || {
             taker
