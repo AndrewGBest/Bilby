@@ -62,7 +62,12 @@ fn squash(text: &str) -> String {
 /// The names an app goes by: what it is called, and the last part of its id
 /// (`org.videolan.VLC`, `VideoLAN.VLC` and `videolan/vlc` all end in "vlc").
 fn names(app: &AppSummary) -> Vec<String> {
-    let tail = app.id.key.rsplit(['/', '.']).next().unwrap_or(&app.id.key);
+    // A code host's project is named whole: "lazy.nvim" is not "nvim".
+    let tail = match app.id.source.is_forge() {
+        true => app.id.key.rsplit('/').next(),
+        false => app.id.key.rsplit(['/', '.']).next(),
+    }
+    .unwrap_or(&app.id.key);
     let mut names = vec![squash(&app.name), squash(tail)];
     names.retain(|n| n.chars().count() >= 3);
     names.dedup();
@@ -97,15 +102,37 @@ pub fn known_same(a: &crate::model::AppId, b: &crate::model::AppId) -> bool {
         })
 }
 
+/// Regions a game is published for one by one in winget ("RiotGames.LeagueOfLegends.EUW"):
+/// one game, which Bilby shows once.
+const REGIONS: &[&str] = &[
+    "EUW", "EUNE", "NA", "BR", "LAN", "LAS", "OCE", "RU", "TR", "JP", "KR", "PBE", "SG", "PH", "TW", "VN", "TH", "ME",
+];
+
+/// The winget id without its region, for a package published once per region.
+fn regional_stem(app: &AppSummary) -> Option<&str> {
+    if app.id.source != SourceKind::Winget {
+        return None;
+    }
+    let (stem, last) = app.id.key.rsplit_once('.')?;
+    (stem.contains('.') && REGIONS.contains(&last)).then_some(stem)
+}
+
 /// Could these two entries be one app from two sources?
 pub fn same_app(a: &AppSummary, b: &AppSummary) -> bool {
-    // A source lists each app once; two entries from it are two apps.
+    // A source lists each app once; two entries from it are two apps, but for one
+    // game published once per region.
     if a.id.source == b.id.source {
-        return false;
+        return regional_stem(a).is_some() && regional_stem(a) == regional_stem(b);
     }
     // What the store's own lists say comes before any guessing from names.
     if known_same(&a.id, &b.id) {
         return true;
+    }
+    // Anyone can name a torrent or a list of their own after a well-known app: a name
+    // alone does not make it that app.
+    let unchecked = |app: &AppSummary| matches!(app.id.source, SourceKind::Torrent | SourceKind::Own);
+    if unchecked(a) || unchecked(b) {
+        return false;
     }
     // A website is not a program: Plex's site and Plex's desktop app are two things to
     // choose between, not one app from two places.
@@ -141,8 +168,7 @@ pub fn group(apps: Vec<AppSummary>) -> Vec<Group> {
     for app in apps {
         // The same app must agree with everything already in the group, so a chain of
         // near-misses cannot pull unrelated things together.
-        let home =
-            groups.iter_mut().find(|g| g.members().all(|m| m.id.source != app.id.source) && same_app(&g.lead, &app));
+        let home = groups.iter_mut().find(|g| g.members().all(|m| same_app(m, &app)));
         match home {
             Some(group) => group.others.push(app),
             None => groups.push(Group { lead: app, others: Vec::new(), why: Why::Ranked }),
@@ -153,7 +179,10 @@ pub fn group(apps: Vec<AppSummary>) -> Vec<Group> {
     // page has a zip for Linux, Flathub has the app.
     for group in &mut groups {
         if by_hand(&group.lead) {
-            if let Some(easier) = group.others.iter().position(|other| !by_hand(other) && runs_here(other)) {
+            // (Never a torrent: it is not installed for the person either.)
+            let easier =
+                |other: &&AppSummary| !by_hand(other) && runs_here(other) && other.id.source != SourceKind::Torrent;
+            if let Some(easier) = group.others.iter().position(|other| easier(&other)) {
                 std::mem::swap(&mut group.lead, &mut group.others[easier]);
                 group.why = Why::Easier;
             }
@@ -181,6 +210,11 @@ pub fn source_label(app: &AppSummary) -> String {
         SourceKind::Pacman | SourceKind::Apt | SourceKind::Dnf | SourceKind::Zypper => {
             app.origin.clone().unwrap_or_else(|| app.id.source.label().to_string())
         }
+        // One of a game's regional packages says which region.
+        SourceKind::Winget => match (regional_stem(app), app.id.key.rsplit_once('.')) {
+            (Some(_), Some((_, region))) => format!("{} · {region}", SourceKind::Winget.label()),
+            _ => SourceKind::Winget.label().to_string(),
+        },
         other => other.label().to_string(),
     }
 }
@@ -192,6 +226,50 @@ mod tests {
 
     fn app(id: &str, name: &str) -> AppSummary {
         AppSummary::new(AppId::parse(id).unwrap(), name)
+    }
+
+    #[test]
+    fn a_name_alone_does_not_put_a_torrent_or_an_unrelated_project_into_an_apps_card() {
+        let mut vlc = app("flathub:org.videolan.VLC", "VLC");
+        vlc.install_label = Some("Flathub app".into());
+        let torrent = app("torrent:abc", "VLC");
+        let own = app("own:workshop/vlc", "VLC");
+        let groups = group(vec![vlc.clone(), torrent, own]);
+        assert_eq!(groups.len(), 3, "a torrent and one's own list named VLC stand by themselves");
+        // A plugin for Neovim, much starred, is not Neovim: its name is "lazy.nvim".
+        let neovim = app("flathub:io.neovim.nvim", "Neovim");
+        let mut lazy = app("github:folke/lazy.nvim", "lazy.nvim");
+        lazy.popularity = Some(16_000);
+        assert_eq!(group(vec![neovim, lazy]).len(), 2);
+    }
+
+    #[test]
+    fn a_new_entry_must_agree_with_every_member_of_a_group() {
+        // A (Flathub "Bar", id ending "Foo") and B (winget "Bar") are one app. C (a snap
+        // called "Foo") shares a name with A only: it does not join through A.
+        let a = app("flathub:org.app.Foo", "Bar");
+        let b = app("winget:Someone.Bar", "Bar");
+        let c = app("snap:foo", "Foo");
+        let groups = group(vec![a, b, c]);
+        assert_eq!(groups.len(), 2, "{:?}", groups.iter().map(|g| g.members().count()).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn a_game_published_once_per_region_is_one_result() {
+        let regions = ["EUW", "NA", "JP", "KR", "BR", "TR"];
+        let apps: Vec<AppSummary> = regions
+            .iter()
+            .map(|r| app(&format!("winget:RiotGames.LeagueOfLegends.{r}"), "League of Legends"))
+            .collect();
+        let groups = group(apps);
+        assert_eq!(groups.len(), 1, "six regional packages, one game");
+        assert_eq!(source_label(&groups[0].others[0]), format!("{} · NA", SourceKind::Winget.label()));
+        // A channel is not a region: Firefox's ESR is its own thing.
+        assert_eq!(
+            group(vec![app("winget:Mozilla.Firefox", "Firefox"), app("winget:Mozilla.Firefox.ESR", "Firefox ESR")])
+                .len(),
+            2
+        );
     }
 
     #[test]
