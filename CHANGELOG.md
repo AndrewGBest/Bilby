@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- On a TV, Back goes up one level at a time (from a setting to the list of sections,
+  then Home), and Left on an app's page no longer leaves it. Signing out, removing a
+  source or a plugin and forgetting Prowlarr ask for a second OK, as on a computer.
+
 - On a TV, nothing is drawn in the bottom edge that many sets cut off, as at the top
   and the sides; a screen reader names the tiles, the buttons and what each setting is
   set to; signing in to Steam in a browser leaves the highlight on Steam's row, not on

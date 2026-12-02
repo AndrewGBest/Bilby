@@ -609,8 +609,23 @@ export component TvShell inherits Rectangle {
     property <int> c-hand: Store.system-handoff != "" ? 1 : 0;
     property <int> r-hand: root.r-log + root.c-log;
     property <int> set-last: root.r-hand + root.c-hand - 1;
-    // Asked twice before installers in the person's own folder are removed.
-    property <bool> left-armed: false;
+    // A row whose OK cannot be taken back (sign out, remove, forget): the first OK only
+    // arms it, and it says "Press OK again"; the second acts. Left for a few seconds,
+    // or moved away from, it asks nothing again.
+    property <int> armed: -1;
+    function confirmed(row: int) -> bool {
+        if (root.armed == row) {
+            root.armed = -1;
+            return true;
+        }
+        root.armed = row;
+        return false;
+    }
+    Timer {
+        interval: 5s;
+        running: root.armed >= 0;
+        triggered => { root.armed = -1; }
+    }
     // What is typed on the keyboard for a setting: which one (`typing`: 1 to 3
     // qBittorrent's address, name and password, 4 and 5 the address and key of
     // Prowlarr or Jackett, 6 a source to add, 7 a plugin), and what was typed for
@@ -649,9 +664,6 @@ export component TvShell inherits Rectangle {
     }
     // OK on one of those rows.
     function extra-ok() {
-        if (root.sys-row != root.r-left) {
-            root.left-armed = false;
-        }
         if (root.sys-row == root.r-theme) {
             Store.set-theme(Math.mod(Store.theme-mode + 1, 3));
         } else if (root.sys-row == root.r-motion) {
@@ -680,10 +692,9 @@ export component TvShell inherits Rectangle {
         } else if (root.sys-row == root.r-measure) {
             Store.measure-storage();
         } else if (root.sys-row == root.r-left && root.c-left > 0) {
-            if (root.left-armed) {
+            if (root.confirmed(root.r-left)) {
                 Store.remove-leftovers();
             }
-            root.left-armed = !root.left-armed;
         } else if (root.sys-row == root.r-save) {
             Store.save-app-list();
         } else if (root.sys-row == root.r-bring) {
@@ -713,9 +724,13 @@ export component TvShell inherits Rectangle {
             Store.connect-indexers(root.ix-addr, root.ix-key);
             root.ix-key = "";
         } else if (root.sys-row == root.r-ix + 3 && root.c-ixf > 0) {
-            Store.connect-indexers("", "");
+            if (root.confirmed(root.sys-row)) {
+                Store.connect-indexers("", "");
+            }
         } else if (root.sys-row >= root.r-pl && root.sys-row < root.r-pladd) {
-            Store.remove-torrent-plugin(Store.torrent-plugins[root.sys-row - root.r-pl]);
+            if (root.confirmed(root.sys-row)) {
+                Store.remove-torrent-plugin(Store.torrent-plugins[root.sys-row - root.r-pl]);
+            }
         } else if (root.sys-row == root.r-pladd) {
             root.type-setting(7, "");
         } else if (root.sys-row == root.r-arch) {
@@ -723,7 +738,9 @@ export component TvShell inherits Rectangle {
         } else if (root.sys-row == root.r-arch + 1 && root.c-arch2 > 0) {
             Store.set-archive-search(true, !Store.archive-unstated);
         } else if (root.sys-row >= root.r-own && root.sys-row < root.r-ownadd) {
-            Store.remove-own-source(Store.own-sources[root.sys-row - root.r-own].id);
+            if (root.confirmed(root.sys-row)) {
+                Store.remove-own-source(Store.own-sources[root.sys-row - root.r-own].id);
+            }
         } else if (root.sys-row == root.r-ownadd) {
             root.type-setting(6, "");
         } else if (root.sys-row == root.r-gm && root.c-win > 0) {
@@ -736,7 +753,9 @@ export component TvShell inherits Rectangle {
             if (Store.gog-state != 0) {
                 Store.gog-cancel();
             } else if (Store.gog-signed-in) {
-                Store.gog-signout();
+                if (root.confirmed(root.r-gog)) {
+                    Store.gog-signout();
+                }
             } else {
                 Store.gog-signin();
             }
@@ -1383,6 +1402,11 @@ export component TvShell inherits Rectangle {
                     if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace || event.text == Key.Return || event.text == " ") {
                         Store.steam-cancel();
                     }
+                } else if ((event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace) && !root.set-nav) {
+                    // Back goes up one level: from a setting to the list of sections,
+                    // on the one it is in, as Left does.
+                    root.set-at = root.set-in;
+                    root.set-nav = true;
                 } else if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace) {
                     root.tab = 0;
                     root.activate-tab();
@@ -1407,12 +1431,14 @@ export component TvShell inherits Rectangle {
                     root.set-at = root.set-in;
                     root.set-nav = true;
                 } else if (event.text == Key.UpArrow) {
+                    root.armed = -1;
                     if (root.sys-row <= 1) {
                         root.enter-bar();
                     } else {
                         root.sys-row -= 1;
                     }
                 } else if (event.text == Key.DownArrow) {
+                    root.armed = -1;
                     root.sys-row = min(root.set-last, root.sys-row + 1);
                 } else if (root.sys-row == root.country-row && (event.text == Key.LeftArrow || event.text == Key.RightArrow || event.text == Key.Return || event.text == " ")) {
                     // A long list: Right or OK is the next country, Left the one before.
@@ -1466,7 +1492,9 @@ export component TvShell inherits Rectangle {
                         }
                     } else if (root.sys-row == 15) {
                         if (Store.has-token) {
-                            Store.save-token("");
+                            if (root.confirmed(15)) {
+                                Store.save-token("");
+                            }
                         } else if (Store.signin-state == 0) {
                             Store.github-signin();
                         } else {
@@ -1476,7 +1504,9 @@ export component TvShell inherits Rectangle {
                         if (Store.steam-state != 0) {
                             Store.steam-cancel();
                         } else if (Store.steam-signed-in) {
-                            Store.steam-signout();
+                            if (root.confirmed(16)) {
+                                Store.steam-signout();
+                            }
                         } else {
                             Store.steam-signin-qr();
                         }
@@ -1724,11 +1754,9 @@ export component TvShell inherits Rectangle {
                 } else if (root.sec == 4) {
                     // The details: nothing to press.
                 } else if (event.text == Key.LeftArrow) {
-                    if (root.act == 0) {
-                        Store.close-details();
-                    } else {
-                        root.act -= 1;
-                    }
+                    // Left moves along the buttons and stops at the first: leaving the
+                    // page is Back's work, not a press too many to the left.
+                    root.act = max(0, root.act - 1);
                 } else if (event.text == Key.RightArrow) {
                     root.act = min(root.last-act, root.act + 1);
                 } else if (event.text == Key.Return || event.text == " ") {
@@ -2228,7 +2256,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: Store.has-token ? @tr("Signed in to GitHub") : Store.signin-state != 0 ? @tr("Signing in to GitHub…") : @tr("Sign in to GitHub for more searches an hour");
-                        value: Store.has-token ? @tr("Sign out") : Store.signin-state != 0 ? @tr("Cancel") : @tr("Sign in");
+                        value: Store.has-token ? (root.armed == 15 ? @tr("Press OK again") : @tr("Sign out")) : Store.signin-state != 0 ? @tr("Cancel") : @tr("Sign in");
                         on: Store.has-token;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 15;
                     }
@@ -2249,7 +2277,7 @@ export component TvShell inherits Rectangle {
                     if root.steam-rows > 0 : TvSetting {
                         u: root.u;
                         label: Store.steam-signed-in ? @tr("Signed in to Steam  ·  {}", Store.steam-summary) : Store.steam-state == 3 ? @tr("Scan the code with the Steam app on your phone") : Store.steam-state != 0 ? @tr("Sign in on Steam's page in Longboard, then share your library") : @tr("Sign in to Steam with a QR code, to see what you own");
-                        value: Store.steam-state != 0 ? @tr("Cancel") : Store.steam-signed-in ? @tr("Sign out") : @tr("Show code");
+                        value: Store.steam-state != 0 ? @tr("Cancel") : Store.steam-signed-in ? (root.armed == 16 ? @tr("Press OK again") : @tr("Sign out")) : @tr("Show code");
                         on: Store.steam-signed-in;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 16;
                     }
@@ -2426,8 +2454,8 @@ export component TvShell inherits Rectangle {
                     if Store.storage-left != "" : Text { text: Store.storage-left; color: Theme.text-dim; font-size: 11 * u; wrap: word-wrap; }
                     if root.c-left > 0 : TvSetting {
                         u: root.u;
-                        label: root.left-armed ? @tr("Really remove them?") : @tr("Remove those installers");
-                        value: "›";
+                        label: @tr("Remove those installers");
+                        value: root.armed == root.r-left ? @tr("Press OK again") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-left;
                         clicked => { root.sys-row = root.r-left; root.extra-ok(); }
                     }
@@ -2514,7 +2542,7 @@ export component TvShell inherits Rectangle {
                     if root.c-ixf > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Forget this Prowlarr or Jackett");
-                        value: "›";
+                        value: root.armed == root.r-ix + 3 ? @tr("Press OK again") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix + 3;
                         clicked => { root.sys-row = root.r-ix + 3; root.extra-ok(); }
                     }
@@ -2523,7 +2551,7 @@ export component TvShell inherits Rectangle {
                     for plugin[i] in Store.torrent-plugins : TvSetting {
                         u: root.u;
                         label: @tr("Remove the plugin {}", plugin);
-                        value: "›";
+                        value: root.armed == root.r-pl + i ? @tr("Press OK again") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-pl + i;
                         clicked => { root.sys-row = root.r-pl + i; root.extra-ok(); }
                     }
@@ -2553,7 +2581,7 @@ export component TvShell inherits Rectangle {
                     for own[i] in Store.own-sources : TvSetting {
                         u: root.u;
                         label: @tr("Remove the source {}", own.label);
-                        value: "›";
+                        value: root.armed == root.r-own + i ? @tr("Press OK again") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-own + i;
                         clicked => { root.sys-row = root.r-own + i; root.extra-ok(); }
                     }
@@ -2622,7 +2650,7 @@ export component TvShell inherits Rectangle {
                     if root.c-gog > 0 : TvSetting {
                         u: root.u;
                         label: Store.gog-signed-in ? @tr("Signed in. Bilby knows {} in your GOG library and marks them Owned.", Store.gog-summary) : "GOG";
-                        value: Store.gog-state != 0 ? @tr("Stop waiting") : Store.gog-signed-in ? @tr("Sign out") : @tr("Sign in to GOG");
+                        value: Store.gog-state != 0 ? @tr("Stop waiting") : Store.gog-signed-in ? (root.armed == root.r-gog ? @tr("Press OK again") : @tr("Sign out")) : @tr("Sign in to GOG");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gog;
                         clicked => { root.sys-row = root.r-gog; root.extra-ok(); }
                     }
