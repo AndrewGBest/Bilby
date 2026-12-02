@@ -2114,5 +2114,6 @@
  "Reviews you wrote": "Reseñas que escribiste",
  "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "El servicio de valoraciones reconoce las reseñas escritas aquí por un número creado en este dispositivo. Para que las borren, dale este número; su página de privacidad explica cómo.",
  "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "El servicio de valoraciones reconoce las reseñas escritas aquí por este número: {}. Para que las borren, dale el número; odrs.gnome.org/privacy explica cómo.",
- "Your reviewer number": "Tu número de autor de reseñas"
+ "Your reviewer number": "Tu número de autor de reseñas",
+ "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners.": "Bilby no está hecho, respaldado ni vinculado por ninguna de las tiendas y proyectos que muestra. Sus nombres, logotipos y apps pertenecen a sus dueños."
 }

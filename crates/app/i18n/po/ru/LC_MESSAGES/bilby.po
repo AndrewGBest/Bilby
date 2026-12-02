@@ -429,6 +429,14 @@ msgid "Bilby installs updates to your apps as it finds them, when it opens and e
 msgstr "Bilby устанавливает обновления ваших приложений, как только находит их: при запуске и каждые несколько часов, пока он открыт. Обновления, которым нужен ваш пароль или которые открывают установщик, по-прежнему ждут вас в Библиотеке."
 
 msgctxt "SettingsCards"
+msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
+msgstr "Bilby не создан, не одобрен и не связан ни с одним из магазинов и проектов, которые он показывает. Их названия, логотипы и приложения принадлежат их владельцам."
+
+msgctxt "TvShell"
+msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
+msgstr "Bilby не создан, не одобрен и не связан ни с одним из магазинов и проектов, которые он показывает. Их названия, логотипы и приложения принадлежат их владельцам."
+
+msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
 msgstr "Bilby ведёт короткий список, составленный людьми: приложения и сайты, которые ищут почти все — браузер, видеоплеер, известные имена. Если включено, главная страница начинается с них в версии для этого устройства, а в поиске они стоят чуть выше. Если выключено, вы видите только то, что следует из данных самих источников."
 

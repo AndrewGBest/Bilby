@@ -2226,5 +2226,6 @@
  "Reviews you wrote": "المراجعات التي كتبتها",
  "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "تتعرّف خدمة التقييمات على المراجعات المكتوبة هنا برقم أُنشئ على هذا الجهاز. لحذفها، أعطها هذا الرقم؛ وتشرح صفحة الخصوصية الخاصة بها كيف.",
  "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "تتعرّف خدمة التقييمات على المراجعات المكتوبة هنا بهذا الرقم: {}. لحذفها، أعطها الرقم؛ ويشرح odrs.gnome.org/privacy كيف.",
- "Your reviewer number": "رقمك كمراجِع"
+ "Your reviewer number": "رقمك كمراجِع",
+ "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners.": "لم يصنع Bilby أيٌّ من المتاجر والمشاريع التي يعرضها، ولا تؤيده، ولا يرتبط بأيٍّ منها. أسماؤها وشعاراتها وتطبيقاتها ملك لأصحابها."
 }

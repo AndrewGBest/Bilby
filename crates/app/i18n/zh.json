@@ -2086,5 +2086,6 @@
  "Reviews you wrote": "你写的评价",
  "The ratings service knows the reviews written here by a number made on this device. To have them removed, give it this number; its privacy page says how.": "评分服务通过本设备生成的一个编号识别在这里写的评价。若要删除它们，请把这个编号提供给该服务；其隐私页面说明了方法。",
  "The ratings service knows the reviews written here by this number: {}. To have them removed, give it the number; odrs.gnome.org/privacy says how.": "评分服务通过这个编号识别在这里写的评价：{}。若要删除它们，请提供这个编号；odrs.gnome.org/privacy 说明了方法。",
- "Your reviewer number": "你的评价者编号"
+ "Your reviewer number": "你的评价者编号",
+ "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners.": "Bilby 并非由其显示的任何商店或项目制作、认可，也与它们无关。它们的名称、标志和应用归其所有者所有。"
 }

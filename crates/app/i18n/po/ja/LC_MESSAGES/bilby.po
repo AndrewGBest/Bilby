@@ -429,6 +429,14 @@ msgid "Bilby installs updates to your apps as it finds them, when it opens and e
 msgstr "Bilby は、起動時と、開いたままの間は数時間ごとにアップデートを確認し、見つけ次第アプリに適用します。パスワードが必要なものやインストーラーが開くものは、これまでどおりライブラリであなたを待ちます。"
 
 msgctxt "SettingsCards"
+msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
+msgstr "Bilby は、表示しているストアやプロジェクトが作ったものではなく、それらの承認も提携もありません。名前、ロゴ、アプリはそれぞれの所有者のものです。"
+
+msgctxt "TvShell"
+msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
+msgstr "Bilby は、表示しているストアやプロジェクトが作ったものではなく、それらの承認も提携もありません。名前、ロゴ、アプリはそれぞれの所有者のものです。"
+
+msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
 msgstr "Bilby には、ブラウザー、動画プレーヤー、有名どころなど、ほとんどの人が探すアプリやウェブサイトを人の手で選んだ短い一覧があります。オンにすると、ホームの最初にこのデバイス向けのバージョンで表示され、検索でも少し上に表示されます。オフにすると、提供元の数値だけに基づいて表示されます。"
 
