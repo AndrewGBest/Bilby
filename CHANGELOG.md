@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- Behind a proxy, the hosts your `NO_PROXY` names are reached without it, and devices
+  on your own network (your qBittorrent, Prowlarr or Jackett) never go through it.
+
 - A search shows what the quicker sources found at once and adds the rest as they
   answer, instead of showing nothing until the slowest has. The list of Windows
   programs from winget (four megabytes) is fetched when Bilby starts, and refreshed

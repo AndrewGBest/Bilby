@@ -168,6 +168,38 @@ fn plain_http_allowed(url: &str) -> bool {
     PLAIN_HTTP_ALLOWED.lock().unwrap_or_else(|e| e.into_inner()).iter().any(|known| known == url)
 }
 
+/// What `NO_PROXY` (or `no_proxy`) lists, as lowercase entries: `*`, or hosts and
+/// domains (`example.com`, `.example.com`), with any port left off.
+pub fn no_proxy_from_env() -> Vec<String> {
+    let said = std::env::var("NO_PROXY").or_else(|_| std::env::var("no_proxy")).unwrap_or_default();
+    no_proxy_list(&said)
+}
+
+fn no_proxy_list(said: &str) -> Vec<String> {
+    said.split([',', ' '])
+        .map(|entry| entry.trim().trim_start_matches("*.").trim_start_matches('.').to_ascii_lowercase())
+        .map(|entry| match entry.strip_prefix('[') {
+            Some(inside) => inside.split(']').next().unwrap_or("").to_string(),
+            None if entry.matches(':').count() == 1 => entry.split(':').next().unwrap_or("").to_string(),
+            None => entry,
+        })
+        .filter(|entry| !entry.is_empty())
+        .collect()
+}
+
+/// Is `url`'s host one that `NO_PROXY` says to reach without the proxy: itself, or
+/// within a domain listed? [Address ranges (`10.0.0.0/8`) are not read: private
+/// addresses are never sent to the proxy anyway.]
+fn bypasses_proxy(no_proxy: &[String], url: &str) -> bool {
+    let host = host_of(url);
+    let host = match host.strip_prefix('[') {
+        Some(inside) => inside.split(']').next().unwrap_or(""),
+        None => host.split(':').next().unwrap_or(""),
+    }
+    .to_ascii_lowercase();
+    no_proxy.iter().any(|entry| entry == "*" || host == *entry || host.ends_with(&format!(".{entry}")))
+}
+
 /// Real HTTP over rustls.
 #[cfg(feature = "net")]
 pub struct NetHttp {
@@ -180,6 +212,15 @@ pub struct NetHttp {
     local: ureq::Agent,
     /// The same, stopping at a redirect.
     local_stopping: ureq::Agent,
+    /// For a host the person's `NO_PROXY` names: https only, without the proxy.
+    direct: ureq::Agent,
+    direct_stopping: ureq::Agent,
+    /// For an address on the internet the person said may be fetched over plain
+    /// http (see `allow_plain_http`): through the proxy, if there is one.
+    plain: ureq::Agent,
+    plain_stopping: ureq::Agent,
+    /// What `NO_PROXY` says not to send through the proxy, as it was at start.
+    no_proxy: Vec<String>,
     github_token: Option<String>,
     /// Requests to URLs starting with this get GitHub's headers and the token.
     github_api: String,
@@ -201,21 +242,29 @@ impl NetHttp {
     /// For tests and unusual setups: a different API host (GitHub Enterprise, a local
     /// test server) and whether to honour the proxy environment variables.
     pub fn with_options(github_token: Option<String>, github_api: &str, proxy_from_env: bool) -> NetHttp {
-        let builder = || {
+        let with_proxy = |proxy: bool| {
             ureq::AgentBuilder::new()
                 .timeout_connect(Duration::from_secs(15))
                 .timeout_read(Duration::from_secs(30))
-                .try_proxy_from_env(proxy_from_env)
+                .try_proxy_from_env(proxy && proxy_from_env)
                 .user_agent(concat!("bilby/", env!("CARGO_PKG_VERSION")))
         };
-        let agent = builder().https_only(true).build();
+        let builder = || with_proxy(true);
+        // The person's own devices are never reached through a proxy: it is out on
+        // the internet, and they are not.
+        let direct = || with_proxy(false);
         NetHttp {
-            agent,
+            agent: builder().https_only(true).build(),
             stopping: builder().https_only(true).redirects(0).build(),
             // [A device on the network that redirects elsewhere over http is followed:
             // not seen done by any such program.]
-            local: builder().build(),
-            local_stopping: builder().redirects(0).build(),
+            local: direct().build(),
+            local_stopping: direct().redirects(0).build(),
+            direct: direct().https_only(true).build(),
+            direct_stopping: direct().https_only(true).redirects(0).build(),
+            plain: builder().build(),
+            plain_stopping: builder().redirects(0).build(),
+            no_proxy: no_proxy_from_env(),
             github_token: github_token.filter(|t| !t.trim().is_empty()),
             github_api: format!("{}/", github_api.trim_end_matches('/')),
             quota: std::sync::Mutex::new(None),
@@ -225,16 +274,21 @@ impl NetHttp {
     /// Plain http only to the person's own devices; anything else over it is
     /// refused (by `https_only`), since anyone on the way could change what comes.
     fn agent_for(&self, url: &str) -> &ureq::Agent {
-        match (url.starts_with("http://") && is_local(url)) || plain_http_allowed(url) {
-            true => &self.local,
-            false => &self.agent,
-        }
+        self.agents_for(url).0
     }
 
     fn stopping_for(&self, url: &str) -> &ureq::Agent {
-        match (url.starts_with("http://") && is_local(url)) || plain_http_allowed(url) {
-            true => &self.local_stopping,
-            false => &self.stopping,
+        self.agents_for(url).1
+    }
+
+    /// Which agents ask `url`, following redirects and stopping at them.
+    fn agents_for(&self, url: &str) -> (&ureq::Agent, &ureq::Agent) {
+        let bypass = is_local(url) || bypasses_proxy(&self.no_proxy, url);
+        match (plain_http_allowed(url) || (url.starts_with("http://") && is_local(url)), bypass) {
+            (true, true) => (&self.local, &self.local_stopping),
+            (true, false) => (&self.plain, &self.plain_stopping),
+            (false, true) => (&self.direct, &self.direct_stopping),
+            (false, false) => (&self.agent, &self.stopping),
         }
     }
 
@@ -719,6 +773,21 @@ impl<H: Http + ?Sized> Http for std::sync::Arc<H> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn no_proxy_is_read_as_curl_and_wget_read_it() {
+        let listed = no_proxy_list("example.com, .corp.example,*.lan.test, 10.1.2.3:8080,[::1]:80, ");
+        assert_eq!(listed, ["example.com", "corp.example", "lan.test", "10.1.2.3", "::1"]);
+        for bypassed in
+            ["https://example.com/x", "https://dl.example.com/x", "https://a.corp.example/", "http://10.1.2.3:9/"]
+        {
+            assert!(bypasses_proxy(&listed, bypassed), "{bypassed}");
+        }
+        for proxied in ["https://notexample.com/x", "https://example.org/", "https://corp.example.net/"] {
+            assert!(!bypasses_proxy(&listed, proxied), "{proxied}");
+        }
+        assert!(bypasses_proxy(&no_proxy_list("*"), "https://anything.example/"));
+    }
 
     #[test]
     fn plain_http_is_only_for_the_persons_own_network() {
