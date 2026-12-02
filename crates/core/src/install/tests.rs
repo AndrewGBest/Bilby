@@ -772,3 +772,26 @@ mod unpack_for_real {
         println!("PROGRAM {}", program.display());
     }
 }
+
+/// A bundle's header names where to get its runtime, as `flatpak build-bundle
+/// --runtime-repo` writes it (the bytes as Flatpak 1.18 laid them out); a bundle
+/// without one names nothing.
+#[test]
+fn a_flatpak_bundle_says_which_source_it_would_add() {
+    let folder = std::env::temp_dir().join(format!("bilby-bundle-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let mut with = b"flatpak\0\x01\0\x89\xe5\0u\x08\0ref\0\0\0\0\0app/org.example.Fake/x86_64/master\0\0s\x04\0\0metadata\0\0\0\0\0\0\0\0[Application]\nname=org.example.Fake\n\0\0s\t\0\0\0\0runtime-repo\0\0\0\0".to_vec();
+    with.extend_from_slice(b"file:///somewhere/fake.flatpakrepo\0\0s\r\0\0\0\0\0\0collection-id\0");
+    let without =
+        b"flatpak\0\x01\0\x89\xe5\0u\x08\0ref\0\0\0\0\0app/org.example.Fake/x86_64/master\0\0s\x04\0\0metadata\0"
+            .to_vec();
+    std::fs::write(folder.join("with.flatpak"), &with).unwrap();
+    std::fs::write(folder.join("without.flatpak"), &without).unwrap();
+    assert_eq!(
+        super::bundle_runtime_repo(&folder.join("with.flatpak")).as_deref(),
+        Some("file:///somewhere/fake.flatpakrepo")
+    );
+    assert_eq!(super::bundle_runtime_repo(&folder.join("without.flatpak")), None);
+    assert!(super::FLATHUB_REPO_FILES.contains(&"https://dl.flathub.org/repo/flathub.flatpakrepo"));
+    let _ = std::fs::remove_dir_all(&folder);
+}

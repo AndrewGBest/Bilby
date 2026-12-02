@@ -43,6 +43,10 @@ any release may change how something works.
   now under a name with the time in it, and Bilby says where. Settings are written
   private from the start and flushed to the disk before they replace the old file.
 
+- A Flatpak bundle that would add a place to install from other than Flathub is
+  refused, with that place named. Flatpak added such a place for good, often with its
+  signatures unchecked, even when the install then failed.
+
 - An app recipe or run recipe that came with Bilby is still used when the shared list
   fetched online does not have it yet.
 

@@ -2041,6 +2041,7 @@
   "{}Saved to {}",
   "{}Saved to {}. Open it to finish installing.",
   "{}Set up to run through Proton.",
+  "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.",
   "“{}” could not be read: {}",
   "“{}” is not a package name.",
   "“{}” is not an app id.",

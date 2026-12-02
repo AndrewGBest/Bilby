@@ -615,10 +615,20 @@ fn execute_step(
         ))),
         Action::FlatpakBundle => {
             let file = dest.display().to_string();
+            // A bundle can name a place to get its runtime from, and Flatpak adds that
+            // as a lasting source, signatures unchecked where it gives no key, before
+            // it asks anything, even when the install then fails. Only Flathub's own
+            // is let through.
+            if let Some(repo) = bundle_runtime_repo(&dest).filter(|repo| !FLATHUB_REPO_FILES.contains(&repo.as_str())) {
+                let _ = std::fs::remove_file(&dest);
+                return Err(Error::Unsupported(format!(
+                    "{verified}This bundle would also add {repo} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it."
+                )));
+            }
             let before = flatpak_app_ids(&dirs.flatpak_roots);
             // "--reinstall" so that installing again, or a newer version over an older
             // one, goes through: without it Flatpak refuses what is already installed.
-            let args = ["install", "--user", "--noninteractive", "--assumeyes", "--reinstall", &file];
+            let args = ["install", "--user", "--noninteractive", "--reinstall", &file];
             let said = run_program_said(&dirs.flatpak, &args, "Flatpak", &dest.with_extension("log"), progress);
             // Whether or not it went through, the bundle has done its work.
             let _ = std::fs::remove_file(&dest);
@@ -656,6 +666,26 @@ fn execute_step(
         | Action::Torrent
         | Action::OpenStore => unreachable!("handled above"),
     }
+}
+
+/// Where Flathub publishes the file that adds it as a source: a bundle may name these.
+const FLATHUB_REPO_FILES: [&str; 2] =
+    ["https://dl.flathub.org/repo/flathub.flatpakrepo", "https://flathub.org/repo/flathub.flatpakrepo"]; // (not shown)
+
+/// The place a Flatpak bundle names for getting its runtime (`flatpak build-bundle
+/// --runtime-repo`), read from the bundle's header. It is a GVariant dictionary at
+/// the start of the file, where the key is followed, after padding, by the address.
+pub(crate) fn bundle_runtime_repo(bundle: &Path) -> Option<String> {
+    use std::io::Read;
+    let mut head = Vec::new();
+    std::fs::File::open(bundle).ok()?.take(256 * 1024).read_to_end(&mut head).ok()?;
+    let key = b"runtime-repo\0"; // (not shown)
+    let at = head.windows(key.len()).position(|window| window == key)? + key.len();
+    let rest = &head[at..];
+    let start = rest.iter().position(|b| *b != 0)?;
+    let end = rest[start..].iter().position(|b| *b == 0).map_or(rest.len(), |end| start + end);
+    let repo = String::from_utf8_lossy(&rest[start..end]).trim().to_string();
+    (!repo.is_empty()).then_some(repo)
 }
 
 #[cfg(test)]
