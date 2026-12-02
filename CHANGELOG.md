@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- A torrent whose title names an app (Audacity 2.4.2) is offered on that app's page as
+  one more source, labelled with its version, never the one the page leads with.
+  Torrents of the same title are one result. An app with many sources shows them in a
+  row that slides, so its description keeps its room.
+
 - Trailers are decoded by Cisco's own build of OpenH264, which Bilby fetches from
   Cisco the first time one plays and checks against the checksum Cisco published;
   Bilby itself no longer contains an H.264 decoder. It can be switched off in Settings

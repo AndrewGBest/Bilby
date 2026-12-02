@@ -538,10 +538,13 @@ class made_up(object):
     let found = results.iter().find(|card| card.name == "Harbor Image 5").expect("the plugin's result is listed");
     assert_eq!(found.id, "torrent:00000000000000000000000000000000000000bb");
     assert_eq!((found.source.as_str(), found.author.as_str()), ("Torrents", "Made Up Site"));
-    assert!(results.iter().any(|card| card.name == "Harbor Image 4"));
-    // Its page is a torrent's page like any other.
+    // Another torrent of the same title is one more source on that card, not a card of
+    // its own.
+    assert!(!results.iter().any(|card| card.name == "Harbor Image 4"));
+    // Its page is a torrent's page like any other, offering the other torrent beside it.
     s.app.open(&s.ui, &found.id);
     assert_eq!(s.option_labels(), ["Torrent · any CPU"]);
+    assert_eq!(s.store().get_app_sources().row_count(), 2);
     assert_eq!(s.store().get_app().popularity, "120 seeders · 4 leechers");
 
     // In Family mode it is not asked: nothing says what on its site is for adults.
