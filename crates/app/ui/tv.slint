@@ -829,7 +829,7 @@ export component TvShell inherits Rectangle {
     property <int> sys-last: !Store.system-supported || sys-working ? 0 : sys-lead ? 2 : 1;
     changed sys-last => { root.sys-act = min(root.sys-act, root.sys-last); }
     property <bool> busy: Store.install-state == 1;
-    property <bool> is-update: Store.installed-version != "" && Store.installed-version != "installed" && Store.app.version != "" && Store.installed-version != Store.app.version;
+    property <bool> is-update: Store.installed-version != "" && Store.installed-version != "installed" && Store.app.version != "" && Store.newer(Store.app.id, Store.app.version, Store.installed-version);
     // An update is waiting with the tool that installed it, not with the store.
     property <bool> outside: Store.outside-update && !busy && !Store.queued;
     property <bool> open-instead: Store.can-open && !is-update && !outside && !busy;

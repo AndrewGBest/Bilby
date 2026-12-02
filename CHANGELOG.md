@@ -6,6 +6,15 @@ any release may change how something works.
 
 ## Unreleased
 
+- Versions are compared properly: a release candidate is newer than a beta, "source"
+  in a name is not a test build, an epoch outranks everything ("1:2.0"), and a
+  system's own packages are ordered as dpkg or rpm orders them. On Fedora and
+  openSUSE, packages with an epoch no longer all say "Update available"; no page calls
+  an older version an update; and the highest version is offered, not the first one
+  listed. On Debian and Ubuntu the update check counts updates that bring a new
+  package along (a new kernel). GitLab turning requests away is said, not taken for
+  "no releases", and a system tool that never answers is stopped after three minutes.
+
 - Downloading a file made for another device and installing an app no longer share
   one Cancel: each stops only itself, Bilby does not close in the middle of such a
   download, and when it ends it no longer clears another app's page. A folder chosen

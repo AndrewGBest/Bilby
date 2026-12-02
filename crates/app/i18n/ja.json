@@ -2043,5 +2043,7 @@
  "This app": "このアプリ",
  "Related": "関連",
  "Details and links": "詳細とリンク",
- "Files for other devices": "ほかのデバイス向けのファイル"
+ "Files for other devices": "ほかのデバイス向けのファイル",
+ "Try again in a little while.": "しばらくしてからもう一度お試しください。",
+ "{} did not answer in time, and was stopped.": "{} が時間内に応答しなかったため、停止しました。"
 }

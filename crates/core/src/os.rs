@@ -10,7 +10,7 @@
 //! | System | Check | Install |
 //! | --- | --- | --- |
 //! | pacman | `checkupdates` if installed, else `pacman -Qu` | `pacman -Syu --noconfirm` |
-//! | apt | `apt-get -s upgrade` | `apt-get update`, then `apt-get -y upgrade` |
+//! | apt | `apt-get -s --with-new-pkgs upgrade` | `apt-get update`, then `apt-get -y upgrade` |
 //! | dnf | `dnf check-update` | `dnf -y upgrade --refresh` |
 //! | Flatpak | `flatpak remote-ls --updates` | `flatpak update -y` |
 //! | Windows, macOS | not checked | opens the system's own update page |
@@ -75,9 +75,7 @@ impl Host for RealHost {
     }
 
     fn run(&self, program: &str, args: &[&str]) -> Result<Output> {
-        // Tools are asked to answer in English so their output can be read.
-        let out = Command::new(program).args(args).env("LC_ALL", "C").stdin(Stdio::null()).output()?;
-        Ok(Output { code: out.status.code().unwrap_or(-1), stdout: String::from_utf8_lossy(&out.stdout).into_owned() })
+        run_within(program, args, RUN_LIMIT)
     }
 
     fn stream(&self, program: &str, args: &[&str], line: &mut dyn FnMut(&str)) -> Result<i32> {
@@ -102,6 +100,49 @@ impl Host for RealHost {
         }
         Ok(child.wait()?.code().unwrap_or(-1))
     }
+}
+
+/// How long a tool asked a question (is there an update, what is installed) has to
+/// answer. Long enough for one that first refreshes its lists over the network; a tool
+/// stuck behind another's lock, or on a network that never answers, is stopped, and
+/// the check says so instead of never finishing.
+const RUN_LIMIT: std::time::Duration = std::time::Duration::from_secs(180);
+
+/// Run a tool and read its answer, stopping it when it takes longer than `limit`.
+fn run_within(program: &str, args: &[&str], limit: std::time::Duration) -> Result<Output> {
+    use std::io::Read;
+    // Tools are asked to answer in English so their output can be read.
+    let mut child = Command::new(program)
+        .args(args)
+        .env("LC_ALL", "C")
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()?;
+    // Read as it comes, on a thread of its own, so a long answer cannot fill the pipe
+    // and stall the tool while it is waited for.
+    let pipe = child.stdout.take();
+    let reader = std::thread::spawn(move || {
+        let mut text = Vec::new();
+        if let Some(mut pipe) = pipe {
+            let _ = pipe.read_to_end(&mut text);
+        }
+        text
+    });
+    let started = std::time::Instant::now();
+    let status = loop {
+        if let Some(status) = child.try_wait()? {
+            break status;
+        }
+        if started.elapsed() >= limit {
+            let _ = child.kill();
+            let _ = child.wait();
+            return Err(Error::Unsupported(format!("{program} did not answer in time, and was stopped.")));
+        }
+        std::thread::sleep(std::time::Duration::from_millis(25));
+    };
+    let stdout = reader.join().unwrap_or_default();
+    Ok(Output { code: status.code().unwrap_or(-1), stdout: String::from_utf8_lossy(&stdout).into_owned() })
 }
 
 /// A made-up machine: files and command results given up front. Used by the demo and by
@@ -684,7 +725,9 @@ fn pending_for(host: &dyn Host, manager: Manager) -> Result<Vec<Pending>> {
         // nothing is.
         Manager::Pacman => Ok(parse_pacman(&host.run("pacman", &["-Qu"])?.stdout)),
         Manager::Apt => {
-            let out = host.run("apt-get", &["-s", "-o", "Debug::NoLocking=true", "upgrade"])?;
+            // As the install runs it (`--with-new-pkgs`): an update that brings a new
+            // package along, as a new kernel does, is not held back and left unsaid.
+            let out = host.run("apt-get", &["-s", "-o", "Debug::NoLocking=true", "--with-new-pkgs", "upgrade"])?;
             if out.code != 0 {
                 return Err(failed("apt", &out));
             }
@@ -1082,7 +1125,7 @@ pub fn demo_host(platform: &Platform) -> FakeHost {
         Some(LinuxFamily::Debian) => host
             .program("apt-get")
             .command(
-                "apt-get -s -o Debug::NoLocking=true upgrade",
+                "apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade",
                 0,
                 "Reading package lists...\nInst linux-image-generic [6.8.0-47.47] (6.8.0-48.48 Ubuntu:24.04/noble-updates [amd64])\n\
                  Inst libgl1-mesa-dri [24.0.9-0ubuntu0.1] (24.0.9-0ubuntu0.2 Ubuntu:24.04/noble-updates [amd64])\n\
@@ -1092,7 +1135,7 @@ pub fn demo_host(platform: &Platform) -> FakeHost {
                  Inst harbor [5.0.3+ds1-2ubuntu1] (5.3.1+ds1-1 Ubuntu:24.04/noble-updates [amd64])\n\
                  Conf openssl (3.0.13-0ubuntu3.5 Ubuntu:24.04/noble-security [amd64])\n",
             )
-            .then("apt-get -s -o Debug::NoLocking=true upgrade", 0, "Reading package lists...\n"),
+            .then("apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade", 0, "Reading package lists...\n"),
         _ => host,
     };
     if platform.linux.as_ref().is_some_and(|l| l.flatpak) {
@@ -1111,6 +1154,19 @@ pub fn demo_host(platform: &Platform) -> FakeHost {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A tool that does not answer is stopped, and the check says so; one that does is
+    /// read as before.
+    #[cfg(unix)]
+    #[test]
+    fn a_tool_that_never_answers_is_stopped() {
+        let quick = run_within("sh", &["-c", "echo hello"], std::time::Duration::from_secs(10)).unwrap();
+        assert_eq!((quick.code, quick.stdout.trim()), (0, "hello"));
+        let started = std::time::Instant::now();
+        let stuck = run_within("sleep", &["30"], std::time::Duration::from_millis(300));
+        assert!(matches!(stuck, Err(Error::Unsupported(_))), "{stuck:?}");
+        assert!(started.elapsed() < std::time::Duration::from_secs(5), "it was not waited out");
+    }
 
     fn platform(name: &str) -> Platform {
         Platform::preset(name).unwrap()

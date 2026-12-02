@@ -2071,5 +2071,7 @@
  "This app": "यह ऐप",
  "Related": "संबंधित",
  "Details and links": "विवरण और लिंक",
- "Files for other devices": "दूसरे डिवाइस के लिए फ़ाइलें"
+ "Files for other devices": "दूसरे डिवाइस के लिए फ़ाइलें",
+ "Try again in a little while.": "थोड़ी देर बाद फिर कोशिश करें।",
+ "{} did not answer in time, and was stopped.": "{} ने समय पर जवाब नहीं दिया, इसलिए इसे रोक दिया गया।"
 }

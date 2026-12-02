@@ -336,6 +336,10 @@ export global Store {
     in property <string> device-name;
     in property <[Fact]> facts;
     in property <bool> demo;
+    // Is the version offered newer than the one installed, for this app? Answered by
+    // the store, which knows how its source numbers its versions: "different" is not
+    // "newer", and a step back is never called an update.
+    pure callback newer(string, string, string) -> bool;
     // The system asks for less motion, so Bilby moves less whatever its own setting.
     in property <bool> system-reduce-motion;
     in property <string> app-version;

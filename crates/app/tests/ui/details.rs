@@ -657,3 +657,22 @@ fn a_first_install_keeps_who_published_it_and_asks_nothing() {
     assert_eq!((s.store().get_gate(), s.store().get_install_state()), (0, 2), "{}", s.store().get_install_message());
     assert_eq!(s.saved().library[0].seen.clone().unwrap().publisher, "Sundial project");
 }
+
+/// A version that differs is not always newer: the page calls it an update only when
+/// the one offered is, as the update check decides.
+#[test]
+fn a_step_back_is_never_called_an_update() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    let offered = s.store().get_app().version.to_string();
+    assert_eq!(offered, "v3.4.0");
+    // Ahead of what is offered (a test build, say): installed, not "update".
+    s.store().set_installed_version("v3.5.0-beta.2".into());
+    assert!(s.has("Installed  ·  v3.5.0-beta.2"), "a newer one installed is not out of date");
+    // Behind it: an update.
+    s.store().set_installed_version("v3.3.0".into());
+    assert!(s.has("Update available  ·  you have v3.3.0, latest is v3.4.0"));
+    // The same version written another way: installed.
+    s.store().set_installed_version("3.4.0".into());
+    assert!(s.has("Installed  ·  3.4.0"));
+}

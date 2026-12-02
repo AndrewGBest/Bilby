@@ -2043,5 +2043,7 @@
  "This app": "이 앱",
  "Related": "관련 항목",
  "Details and links": "세부 정보 및 링크",
- "Files for other devices": "다른 기기용 파일"
+ "Files for other devices": "다른 기기용 파일",
+ "Try again in a little while.": "잠시 후 다시 시도하세요.",
+ "{} did not answer in time, and was stopped.": "{}이(가) 제때 응답하지 않아 중지했습니다."
 }
