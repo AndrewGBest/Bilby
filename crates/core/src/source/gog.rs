@@ -263,8 +263,7 @@ impl Product {
 
     fn lead(&self) -> String {
         let html = self.description.as_ref().and_then(|d| d.lead.as_deref()).unwrap_or("");
-        // (GOG pads its text with spaces written out as `&nbsp;`.)
-        let text = super::flathub::strip_html(html).replace("&nbsp;", " ").replace('\u{a0}', " ");
+        let text = super::flathub::strip_html(html);
         text.split_whitespace().collect::<Vec<_>>().join(" ").chars().take(160).collect()
     }
 

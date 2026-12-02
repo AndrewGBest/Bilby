@@ -934,3 +934,20 @@ fn results_can_be_sorted_narrowed_to_what_is_free_and_one_source_browsed_alone()
     s.store().invoke_search("kestrel".into());
     assert_eq!(names(&s), best);
 }
+
+/// The note above a search counts the tiles under it: an app found in two sources is
+/// one tile, and one app.
+#[test]
+fn a_searchs_count_is_the_number_of_tiles() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let mut grouped = false;
+    for query in ["player", "editor", "harbor", "backup"] {
+        s.app.search(&s.ui, query);
+        let note = s.store().get_search_note().to_string();
+        let said: usize = note.split_whitespace().next().and_then(|n| n.parse().ok()).unwrap_or(0);
+        let tiles = s.store().get_results().row_count();
+        assert_eq!(said, tiles, "{query}: {note}");
+        grouped |= s.store().get_results().iter().any(|card| card.more_sources > 0);
+    }
+    assert!(grouped, "one of these searches finds an app in two sources");
+}

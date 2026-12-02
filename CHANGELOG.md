@@ -6,6 +6,14 @@ any release may change how something works.
 
 ## Unreleased
 
+- GOG games' descriptions no longer show "&nbsp;" and other bits of HTML written out:
+  the characters they stand for are shown, as on GOG's own pages.
+- A tile's button stays inside the tile however many marks (stars, a sale price, a
+  caution) share its row; what does not fit is cut off at the edge instead.
+- Rows of chips that slide sideways (the order of a search's results, its sources,
+  the kinds of app) fade at an edge where there are more, so it is seen that they go on.
+- The number of apps a search says it found is the number of tiles it shows.
+
 - A tile's button says what its page's will: "Download" for a file that is only
   fetched, as the page always said, not "Install".
 - A double press on Install no longer cancels the install it started: Cancel takes

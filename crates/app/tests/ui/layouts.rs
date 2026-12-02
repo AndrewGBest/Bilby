@@ -260,3 +260,62 @@ fn window_width_picks_desktop_or_mobile() {
     ui.window().set_size(slint::LogicalSize::new(900.0, 800.0));
     assert_eq!(ui.get_effective(), Shell::Desktop);
 }
+
+/// A tile's own button stays inside the tile, however many chips (stars, a price, a
+/// caution) its row has to share with it.
+#[test]
+fn a_tiles_button_stays_inside_the_tile() {
+    use slint::private_unstable_api::re_exports::AccessibleRole;
+    let mut checked = 0;
+    // Tiles are narrowest just above where the phone layout takes over, and where a
+    // row of three becomes a row of two.
+    for width in [720.0, 780.0, 860.0, 1000.0] {
+        let s = start("windows-x64", Shell::Desktop);
+        s.ui.window().set_size(slint::LogicalSize::new(width, 3000.0));
+        let mut look = |what: &str| {
+            let buttons =
+                s.ui.root_element().query_descendants().match_accessible_role(AccessibleRole::Button).find_all();
+            // A tile is a button with a description: the app's summary.
+            for tile in buttons.iter().filter(|b| !b.accessible_description().unwrap_or_default().is_empty()) {
+                let name = tile.accessible_label().unwrap_or_default();
+                let (at, size) = (tile.absolute_position(), tile.size());
+                let own = [
+                    format!("Install {name} now"),
+                    format!("Download {name}"),
+                    format!("Add {name}"),
+                    format!("Update {name} now"),
+                ];
+                for button in
+                    buttons.iter().filter(|b| own.contains(&b.accessible_label().unwrap_or_default().to_string()))
+                {
+                    let (b_at, b_size) = (button.absolute_position(), button.size());
+                    if b_at.y < at.y || b_at.y > at.y + size.height {
+                        continue;
+                    }
+                    let (right, edge) = (b_at.x + b_size.width, at.x + size.width);
+                    assert!(right <= edge + 0.5, "{what}: {name}'s button ends at {right}, its tile at {edge}");
+                    checked += 1;
+                }
+            }
+        };
+        look(&format!("discover at {width}"));
+        // The fullest row a tile can have: stars, a sale price and a word of caution, as
+        // a game on Steam can.
+        let mut full = s.store().get_sections().row_data(0).unwrap().apps.row_data(0).unwrap();
+        full.name = "Fullrow".into();
+        full.summary = "A game with everything to say.".into();
+        (full.rating, full.rating_count) = ("4.8".into(), "120k".into());
+        (full.price, full.was, full.discount) = ("€59.99".into(), "€79.99".into(), "−25%".into());
+        full.alert = "Anti-cheat may not work".into();
+        let section =
+            bilby::Section { title: "Test".into(), apps: slint::ModelRc::new(slint::VecModel::from(vec![full])) };
+        s.store().set_sections(slint::ModelRc::new(slint::VecModel::from(vec![section])));
+        i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_secs(2));
+        look(&format!("the fullest tile at {width}"));
+        for query in ["harbor", "game", "player", "editor"] {
+            s.app.search(&s.ui, query);
+            look(&format!("{query} at {width}"));
+        }
+    }
+    assert!(checked > 10, "only {checked} tiles looked at");
+}
