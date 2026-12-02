@@ -260,9 +260,9 @@ impl App {
                 };
                 // An AppImage found on the computer is updated with an AppImage, to go
                 // over the file the person keeps, whatever else would suit this device.
-                let option = Some(&release)
-                    .filter(|_| !entry.found_at.is_empty())
-                    .and_then(|r| r.options.iter().position(|o| o.plan.action == install::Action::PlaceAppImage))
+                let option = (!entry.found_at.is_empty())
+                    .then(|| release.options.iter().position(|o| o.plan.action == install::Action::PlaceAppImage))
+                    .flatten()
                     .unwrap_or(0);
                 let quiet = app.unattended.load(Ordering::SeqCst);
                 if quiet && !install::unattended(&release.options[option].plan) {
