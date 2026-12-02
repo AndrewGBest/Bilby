@@ -2000,5 +2000,12 @@
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{}이(가) 바빠서 Bilby에게 기다려 달라고 했습니다. 몇 분 뒤에 다시 시도하세요.",
  "{} turned the request away (error {}).": "{}이(가) 요청을 거절했습니다(오류 {}).",
  "GOG did not know that sign-in. Try signing in again.": "GOG가 그 로그인을 알아보지 못했습니다. 다시 로그인하세요.",
- "Too many wrong tries. Try again in {} seconds.": "틀린 시도가 너무 많습니다. {}초 뒤에 다시 시도하세요."
+ "Too many wrong tries. Try again in {} seconds.": "틀린 시도가 너무 많습니다. {}초 뒤에 다시 시도하세요.",
+ "GitHub gave no checksum for it.": "GitHub가 그 체크섬을 주지 않았습니다.",
+ "GitHub has no build record for it.": "GitHub에 그 빌드 기록이 없습니다.",
+ "GitHub's answer could not be read.": "GitHub의 응답을 읽지 못했습니다.",
+ "Its checksum could not be read.": "그 체크섬을 읽지 못했습니다.",
+ "None of its build records holds.": "그 빌드 기록 중 유효한 것이 없습니다.",
+ "Sigstore's keys could not be read.": "Sigstore의 키를 읽지 못했습니다.",
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "이 Bilby 업데이트는 설치되지 않았습니다. Bilby의 자체 릴리스 과정에서 나왔다는 것을 확인할 수 없었습니다. {}"
 }

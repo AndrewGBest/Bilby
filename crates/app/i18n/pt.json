@@ -2014,5 +2014,12 @@
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} está ocupado e pediu ao Bilby que espere. Tente de novo em alguns minutos.",
  "{} turned the request away (error {}).": "{} recusou o pedido (erro {}).",
  "GOG did not know that sign-in. Try signing in again.": "A GOG não reconheceu esse login. Entre de novo.",
- "Too many wrong tries. Try again in {} seconds.": "Tentativas erradas demais. Tente de novo em {} segundos."
+ "Too many wrong tries. Try again in {} seconds.": "Tentativas erradas demais. Tente de novo em {} segundos.",
+ "GitHub gave no checksum for it.": "O GitHub não deu nenhuma soma de verificação para ela.",
+ "GitHub has no build record for it.": "O GitHub não tem registro de compilação para ela.",
+ "GitHub's answer could not be read.": "Não foi possível ler a resposta do GitHub.",
+ "Its checksum could not be read.": "Não foi possível ler a soma de verificação.",
+ "None of its build records holds.": "Nenhum dos registros de compilação dela é válido.",
+ "Sigstore's keys could not be read.": "Não foi possível ler as chaves do Sigstore.",
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Esta atualização do Bilby não foi instalada: não foi possível mostrar que ela vem do próprio processo de publicação do Bilby. {}"
 }

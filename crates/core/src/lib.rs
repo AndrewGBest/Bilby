@@ -45,6 +45,8 @@ pub mod needs;
 pub mod os;
 pub mod parental;
 pub mod platform;
+#[cfg(all(feature = "net", target_os = "linux"))]
+pub mod provenance;
 pub mod qbittorrent;
 pub mod rank;
 pub mod ratings;

@@ -15,7 +15,7 @@ workspace = true
 default = ["net"]
 # Real HTTP (rustls). Without it the crate is pure Rust: classification, compatibility,
 # planning and the demo catalog still work, which is what the cross-target checks use.
-net = ["dep:ureq"]
+net = ["dep:ureq", "dep:sigstore-verify"]
 # Bilby's own torrent client (the `librqbit` library, which needs an async runtime).
 # Apart from `net` so that what only reads and plans stays small.
 torrents = ["dep:librqbit", "dep:tokio"]
@@ -38,6 +38,12 @@ ureq = { version = "2", default-features = false, features = ["tls", "gzip"], op
 librqbit = { version = "9.1", default-features = false, features = ["rust-tls"], optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "time"], optional = true }
 sha1 = "0.11"
+
+# Checking that an update of Bilby itself was built by Bilby's own release workflow
+# (GitHub's build attestation, signed through Sigstore). Linux only: that is where
+# Bilby updates itself, as an AppImage. Its cryptography (aws-lc) is built from C.
+[target.'cfg(target_os = "linux")'.dependencies]
+sigstore-verify = { version = "0.17", default-features = false, features = ["aws-lc-rs"], optional = true }
 
 [target.'cfg(target_os = "android")'.dependencies]
 libc = "0.2"

@@ -2000,5 +2000,12 @@
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} が混み合っていて、Bilby に待つよう求めました。数分後にもう一度お試しください。",
  "{} turned the request away (error {}).": "{} がリクエストを拒否しました（エラー {}）。",
  "GOG did not know that sign-in. Try signing in again.": "GOG はそのサインインを認識しませんでした。もう一度サインインしてください。",
- "Too many wrong tries. Try again in {} seconds.": "間違いが多すぎます。{} 秒後にもう一度お試しください。"
+ "Too many wrong tries. Try again in {} seconds.": "間違いが多すぎます。{} 秒後にもう一度お試しください。",
+ "GitHub gave no checksum for it.": "GitHub はそのチェックサムを示していません。",
+ "GitHub has no build record for it.": "GitHub にはそのビルド記録がありません。",
+ "GitHub's answer could not be read.": "GitHub の応答を読み取れませんでした。",
+ "Its checksum could not be read.": "そのチェックサムを読み取れませんでした。",
+ "None of its build records holds.": "そのビルド記録はどれも有効ではありません。",
+ "Sigstore's keys could not be read.": "Sigstore の鍵を読み取れませんでした。",
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "この Bilby の更新はインストールされませんでした。Bilby 自身のリリース手順から来たことを確かめられませんでした。{}"
 }

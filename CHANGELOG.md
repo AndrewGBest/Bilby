@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- On Linux, Bilby installs an update of itself only when GitHub's signed build record
+  shows that Bilby's own release workflow built that very file (checked through
+  Sigstore and its public log). An update uploaded by hand, or swapped on GitHub, is
+  refused with the reason.
+
 - Releases are built with fixed versions of their tools, each checked against its
   checksum (the AppImage's tool and the runtime at the head of every AppImage, the
   Rust toolchain action and cargo-apk), and with exactly the dependencies Bilby's

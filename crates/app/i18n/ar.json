@@ -2070,5 +2070,12 @@
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} مشغول وطلب من Bilby الانتظار. حاول مرة أخرى بعد بضع دقائق.",
  "{} turned the request away (error {}).": "رفض {} الطلب (الخطأ {}).",
  "GOG did not know that sign-in. Try signing in again.": "لم يتعرّف GOG على تسجيل الدخول هذا. سجّل الدخول مرة أخرى.",
- "Too many wrong tries. Try again in {} seconds.": "محاولات خاطئة كثيرة. حاول مرة أخرى بعد {} ثانية."
+ "Too many wrong tries. Try again in {} seconds.": "محاولات خاطئة كثيرة. حاول مرة أخرى بعد {} ثانية.",
+ "GitHub gave no checksum for it.": "لم يقدّم GitHub مجموعًا اختباريًا لها.",
+ "GitHub has no build record for it.": "ليس لدى GitHub سجل بناء لها.",
+ "GitHub's answer could not be read.": "تعذّرت قراءة ردّ GitHub.",
+ "Its checksum could not be read.": "تعذّرت قراءة مجموعها الاختباري.",
+ "None of its build records holds.": "لا يصحّ أي من سجلات بنائها.",
+ "Sigstore's keys could not be read.": "تعذّرت قراءة مفاتيح Sigstore.",
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "لم يُثبَّت تحديث Bilby هذا: تعذّر إثبات أنه جاء من عملية الإصدار الخاصة بـ Bilby. {}"
 }

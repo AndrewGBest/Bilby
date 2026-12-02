@@ -2028,5 +2028,12 @@
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} занят и попросил Bilby подождать. Попробуйте через несколько минут.",
  "{} turned the request away (error {}).": "{} отклонил запрос (ошибка {}).",
  "GOG did not know that sign-in. Try signing in again.": "GOG не узнал этот вход. Войдите снова.",
- "Too many wrong tries. Try again in {} seconds.": "Слишком много неверных попыток. Попробуйте снова через {} с."
+ "Too many wrong tries. Try again in {} seconds.": "Слишком много неверных попыток. Попробуйте снова через {} с.",
+ "GitHub gave no checksum for it.": "GitHub не указал для неё контрольную сумму.",
+ "GitHub has no build record for it.": "У GitHub нет записи о её сборке.",
+ "GitHub's answer could not be read.": "Не удалось прочитать ответ GitHub.",
+ "Its checksum could not be read.": "Не удалось прочитать её контрольную сумму.",
+ "None of its build records holds.": "Ни одна из записей о её сборке не подтверждается.",
+ "Sigstore's keys could not be read.": "Не удалось прочитать ключи Sigstore.",
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Это обновление Bilby не установлено: не удалось подтвердить, что оно получено из собственного процесса выпуска Bilby. {}"
 }

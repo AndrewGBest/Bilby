@@ -358,6 +358,17 @@ impl App {
                         flatpak_app: None,
                     }
                 } else {
+                    // Bilby itself: only a file that Bilby's own release workflow built,
+                    // as GitHub's signed build record says, is put in place. The
+                    // download is then held to that file's checksum.
+                    #[cfg(target_os = "linux")]
+                    if app.real_device && app.store_app.as_ref().is_some_and(|own| *own == log_id) {
+                        bilby_core::provenance::check(
+                            http.as_ref(),
+                            &log_id.key,
+                            install::checkable_digest(&work_option.asset),
+                        )?;
+                    }
                     install::execute(
                         &work_option.plan,
                         &work_option.asset,

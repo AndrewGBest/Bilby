@@ -2014,5 +2014,12 @@
  "{} is busy and asked Bilby to wait. Try again in a few minutes.": "{} व्यस्त है और उसने Bilby से रुकने को कहा। कुछ मिनट बाद फिर कोशिश करें।",
  "{} turned the request away (error {}).": "{} ने अनुरोध ठुकरा दिया (त्रुटि {})।",
  "GOG did not know that sign-in. Try signing in again.": "GOG ने वह साइन-इन नहीं पहचाना। फिर से साइन इन करें।",
- "Too many wrong tries. Try again in {} seconds.": "बहुत सारी गलत कोशिशें। {} सेकंड बाद फिर कोशिश करें।"
+ "Too many wrong tries. Try again in {} seconds.": "बहुत सारी गलत कोशिशें। {} सेकंड बाद फिर कोशिश करें।",
+ "GitHub gave no checksum for it.": "GitHub ने इसका कोई चेकसम नहीं दिया।",
+ "GitHub has no build record for it.": "GitHub के पास इसका कोई बिल्ड रिकॉर्ड नहीं है।",
+ "GitHub's answer could not be read.": "GitHub का जवाब पढ़ा नहीं जा सका।",
+ "Its checksum could not be read.": "इसका चेकसम पढ़ा नहीं जा सका।",
+ "None of its build records holds.": "इसका कोई भी बिल्ड रिकॉर्ड सही नहीं निकला।",
+ "Sigstore's keys could not be read.": "Sigstore की कुंजियाँ पढ़ी नहीं जा सकीं।",
+ "This update of Bilby was not installed: it could not be shown to come from Bilby's own release process. {}": "Bilby का यह अपडेट इंस्टॉल नहीं किया गया: यह नहीं दिखाया जा सका कि यह Bilby की अपनी रिलीज़ प्रक्रिया से आया है। {}"
 }
