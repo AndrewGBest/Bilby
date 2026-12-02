@@ -3,7 +3,7 @@
 // Ctrl+K or Ctrl+F jumps to search, Escape goes back, Tab walks through everything.
 import { Theme } from "theme.slint";
 import { AppCard, Section, Store } from "types.slint";
-import { AppIcon, Button, Busy, Chip, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn, Press } from "widgets.slint";
+import { AppIcon, Button, Busy, Chip, ChipRow, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn, Press } from "widgets.slint";
 import { AppTile, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody, SystemBody } from "library.slint";
@@ -422,17 +422,13 @@ export component DesktopShell inherits Rectangle {
                                 if Store.ask-tv && !Store.show-welcome : TvQuestion { compact: false; }
                                 if Store.updates-count > 0 : UpdatesBanner { }
                                 if Store.spotlight.id != "" && Store.category == "" && !Store.show-welcome : Spotlight { app: Store.spotlight; }
-                                if Store.categories.length > 1 : Flickable {
+                                if Store.categories.length > 1 : ChipRow {
                                     height: 32px;
-                                    HorizontalLayout {
-                                        spacing: 8px;
-                                        alignment: start;
-                                        ChoiceChip { text: @tr("All"); selected: Store.category == ""; clicked => { Store.category = ""; Store.browse-category(""); } }
-                                        for name in Store.categories : ChoiceChip {
-                                            text: name;
-                                            selected: Store.category == name;
-                                            clicked => { Store.category = name; Store.browse-category(name); }
-                                        }
+                                    ChoiceChip { text: @tr("All"); selected: Store.category == ""; clicked => { Store.category = ""; Store.browse-category(""); } }
+                                    for name in Store.categories : ChoiceChip {
+                                        text: name;
+                                        selected: Store.category == name;
+                                        clicked => { Store.category = name; Store.browse-category(name); }
                                     }
                                 }
                                 // In a layout of their own without spacing: a section that is
@@ -525,35 +521,27 @@ export component DesktopShell inherits Rectangle {
                                 if Store.tv-categories.length > 0 && !Store.searching && Store.results.length == 0 : VerticalLayout {
                                     spacing: 8px;
                                     Text { text: @tr("Browse by kind"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
-                                    Flickable {
+                                    ChipRow {
                                         height: 32px;
-                                        HorizontalLayout {
-                                            spacing: 8px;
-                                            alignment: start;
-                                            for kind in Store.tv-categories : ChoiceChip {
-                                                text: kind.name;
-                                                accessible-label: @tr("Browse {}", kind.name);
-                                                clicked => { Store.open(kind.id); }
-                                            }
+                                        for kind in Store.tv-categories : ChoiceChip {
+                                            text: kind.name;
+                                            accessible-label: @tr("Browse {}", kind.name);
+                                            clicked => { Store.open(kind.id); }
                                         }
                                     }
                                 }
-                                if Store.recent.length > 0 && !Store.searching : Flickable {
+                                if Store.recent.length > 0 && !Store.searching : ChipRow {
                                     height: 32px;
-                                    HorizontalLayout {
-                                        spacing: 8px;
-                                        alignment: start;
-                                        VerticalLayout {
-                                            alignment: center;
-                                            Text { text: @tr("Recent"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
-                                        }
-                                        for q in Store.recent : ChoiceChip {
-                                            text: q;
-                                            accessible-label: @tr("Search again for {}", q);
-                                            clicked => {
-                                                Store.query = q;
-                                                Store.search(q);
-                                            }
+                                    VerticalLayout {
+                                        alignment: center;
+                                        Text { text: @tr("Recent"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
+                                    }
+                                    for q in Store.recent : ChoiceChip {
+                                        text: q;
+                                        accessible-label: @tr("Search again for {}", q);
+                                        clicked => {
+                                            Store.query = q;
+                                            Store.search(q);
                                         }
                                     }
                                 }

@@ -50,7 +50,7 @@ impl App {
                     store.set_search_note(l(format!(
                         "What Bilby has under {}: {}.",
                         i18n::tr(&title),
-                        plural(apps.len(), "app")
+                        plural(tiles(&apps), "app")
                     )));
                     *app.results.lock().unwrap() = (String::new(), apps.clone());
                 }
@@ -316,7 +316,7 @@ impl App {
                     results.1.push(app);
                 }
             }
-            results.1.len()
+            tiles(&results.1)
         };
         store.set_search_note(self.search_note(query, shown));
         self.refresh(ui);
@@ -372,9 +372,15 @@ impl App {
         }
         self.search_hidden.store(outcome.hidden, Ordering::SeqCst);
         *self.search_said.lock().unwrap() = (outcome.meant.clone(), outcome.about.clone());
-        store.set_search_note(self.search_note(query, apps.len()));
+        store.set_search_note(self.search_note(query, tiles(&apps)));
         store.set_search_error(l(outcome.errors.join("\n")));
         *self.results.lock().unwrap() = (query.to_string(), apps);
         self.refresh(ui);
     }
+}
+
+/// How many tiles these results make: one an app found in several sources is shown
+/// once, as the page groups them (see `refresh`), and counted once.
+fn tiles(apps: &[bilby_core::model::AppSummary]) -> usize {
+    bilby_core::merge::group(apps.to_vec()).len()
 }

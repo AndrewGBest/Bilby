@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { AppCard, Store } from "types.slint";
-import { AppIcon, Chip, ChoiceChip, Button, Press } from "widgets.slint";
+import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press } from "widgets.slint";
 
 // Card used in the desktop grid.
 export component AppTile inherits Rectangle {
@@ -77,9 +77,18 @@ export component AppTile inherits Rectangle {
         }
         HorizontalLayout {
             spacing: 6px;
-            VerticalLayout {
-                alignment: center;
-                HorizontalLayout {
+            // The chips have the room the button leaves them, and no more: what does
+            // not fit is cut off at the edge, and the button stays inside the tile.
+            Rectangle {
+                horizontal-stretch: 1;
+                min-width: 0px;
+                min-height: chips.preferred-height;
+                clip: true;
+                chips := HorizontalLayout {
+                    x: 0;
+                    y: (parent.height - self.preferred-height) / 2;
+                    width: self.preferred-width;
+                    height: self.preferred-height;
                     spacing: 6px;
                     alignment: start;
                     // Always in this order, so that the eye finds each in its place:
@@ -99,7 +108,6 @@ export component AppTile inherits Rectangle {
                     if app.more-sources > 0 && !(app.rating != "" && app.price != "") && app.alert == "" : Chip { text: @tr("{} sources", app.more-sources + 1); }
                 }
             }
-            Rectangle { horizontal-stretch: 1; }
             // As in any store: get it straight from the list.
             if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") : Button {
                 font-size: Theme.text-small;
@@ -243,68 +251,47 @@ export component Welcome inherits Rectangle {
 }
 
 // Under a search: the order the results are in, and only the free ones.
-export component ResultOrder inherits Flickable {
+export component ResultOrder inherits ChipRow {
     height: 36px;
-    content-width: order-chips.preferred-width;
-    HorizontalLayout {
-        alignment: start;
-        order-chips := HorizontalLayout {
-            spacing: 8px;
-            Text { text: @tr("Sort by"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 600; vertical-alignment: center; }
-            ChoiceChip { text: @tr("Best match"); selected: Store.result-order == 0; clicked => { Store.order-results(0); } }
-            ChoiceChip { text: @tr("Most popular"); selected: Store.result-order == 1; clicked => { Store.order-results(1); } }
-            ChoiceChip { text: @tr("Lowest price"); selected: Store.result-order == 2; clicked => { Store.order-results(2); } }
-            ChoiceChip { text: @tr("Highest price"); selected: Store.result-order == 3; clicked => { Store.order-results(3); } }
-            Rectangle { width: 8px; }
-            ChoiceChip { text: @tr("Free only"); selected: Store.free-only; clicked => { Store.set-free-only(!Store.free-only); } }
-        }
-    }
+    Text { text: @tr("Sort by"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 600; vertical-alignment: center; }
+    ChoiceChip { text: @tr("Best match"); selected: Store.result-order == 0; clicked => { Store.order-results(0); } }
+    ChoiceChip { text: @tr("Most popular"); selected: Store.result-order == 1; clicked => { Store.order-results(1); } }
+    ChoiceChip { text: @tr("Lowest price"); selected: Store.result-order == 2; clicked => { Store.order-results(2); } }
+    ChoiceChip { text: @tr("Highest price"); selected: Store.result-order == 3; clicked => { Store.order-results(3); } }
+    Rectangle { width: 8px; }
+    ChoiceChip { text: @tr("Free only"); selected: Store.free-only; clicked => { Store.set-free-only(!Store.free-only); } }
 }
 
 // One source by itself: what it puts forward, and searches narrowed to it.
-export component SourceBrowser inherits Flickable {
+export component SourceBrowser inherits ChipRow {
     height: 36px;
-    content-width: browse-chips.preferred-width;
-    HorizontalLayout {
-        alignment: start;
-        browse-chips := HorizontalLayout {
-            spacing: 8px;
-            Text {
-                text: Store.pinned-source != "" ? @tr("Browsing") : @tr("Browse one source");
-                color: Theme.text-dim;
-                font-size: Theme.text-small;
-                font-weight: 600;
-                vertical-alignment: center;
-            }
-            if Store.pinned-source != "" : ChoiceChip {
-                text: @tr("All sources");
-                selected: false;
-                clicked => { Store.browse-source(""); }
-            }
-            for source in Store.browse-sources : ChoiceChip {
-                text: source.label;
-                selected: source.on;
-                accessible-label: @tr("Browse {}", source.label);
-                clicked => { Store.browse-source(source.on ? "" : source.id); }
-            }
-        }
+    Text {
+        text: Store.pinned-source != "" ? @tr("Browsing") : @tr("Browse one source");
+        color: Theme.text-dim;
+        font-size: Theme.text-small;
+        font-weight: 600;
+        vertical-alignment: center;
+    }
+    if Store.pinned-source != "" : ChoiceChip {
+        text: @tr("All sources");
+        selected: false;
+        clicked => { Store.browse-source(""); }
+    }
+    for source in Store.browse-sources : ChoiceChip {
+        text: source.label;
+        selected: source.on;
+        accessible-label: @tr("Browse {}", source.label);
+        clicked => { Store.browse-source(source.on ? "" : source.id); }
     }
 }
 
 // Under a search: show everything, or only what one source gave.
-export component SourceFilter inherits Flickable {
+export component SourceFilter inherits ChipRow {
     height: 36px;
-    content-width: chips.preferred-width;
-    HorizontalLayout {
-        alignment: start;
-        chips := HorizontalLayout {
-            spacing: 8px;
-            ChoiceChip { text: @tr("All"); selected: Store.source-filter == ""; clicked => { Store.filter-results(""); } }
-            for source in Store.result-sources : ChoiceChip {
-                text: source.label + "  " + source.count;
-                selected: Store.source-filter == source.id;
-                clicked => { Store.filter-results(source.id); }
-            }
-        }
+    ChoiceChip { text: @tr("All"); selected: Store.source-filter == ""; clicked => { Store.filter-results(""); } }
+    for source in Store.result-sources : ChoiceChip {
+        text: source.label + "  " + source.count;
+        selected: Store.source-filter == source.id;
+        clicked => { Store.filter-results(source.id); }
     }
 }

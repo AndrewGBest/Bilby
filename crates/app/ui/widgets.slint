@@ -453,6 +453,37 @@ export component Toggle inherits Rectangle {
     }
 }
 
+// A row of chips that may be wider than the screen: it slides sideways, and fades out
+// at an edge where more lies beyond, so it is seen to go on.
+export component ChipRow inherits Rectangle {
+    in property <length> inset-left;
+    in property <length> inset-right;
+    in property <length> inset-bottom;
+    row := Flickable {
+        content-width: max(self.width, chips.preferred-width);
+        chips := HorizontalLayout {
+            padding-left: root.inset-left;
+            padding-right: root.inset-right;
+            padding-bottom: root.inset-bottom;
+            spacing: 8px;
+            alignment: start;
+            @children
+        }
+    }
+    if row.content-x > row.width - row.content-width + 1px : Rectangle {
+        x: parent.width - self.width;
+        width: 40px;
+        height: parent.height - root.inset-bottom;
+        background: @linear-gradient(90deg, Theme.bg.with-alpha(0) 0%, Theme.bg 100%);
+    }
+    if row.content-x < -1px : Rectangle {
+        x: 0;
+        width: 40px;
+        height: parent.height - root.inset-bottom;
+        background: @linear-gradient(90deg, Theme.bg 0%, Theme.bg.with-alpha(0) 100%);
+    }
+}
+
 // A setting that is on or off: what it is, a line on what it does, and its switch.
 // Anything put inside goes under the words (a note on why it is as it is).
 export component ToggleRow inherits HorizontalLayout {

@@ -639,14 +639,16 @@ pub fn strip_html(html: &str) -> String {
         rest = &rest[open + close + 1..];
     }
     out.push_str(rest);
-    let text = out
-        .replace("&amp;", "&")
-        .replace("&lt;", "<")
-        .replace("&gt;", ">")
-        .replace("&quot;", "\"")
-        .replace("&#39;", "'");
-    let mut lines: Vec<&str> = Vec::new();
-    for line in text.lines().map(str::trim) {
+    let text = decode_entities(&out);
+    let mut lines: Vec<String> = Vec::new();
+    for line in text.lines() {
+        // Spaces run together as a browser runs them (GOG pads with `&nbsp;`), all
+        // but the room kept after a list's bullet.
+        let words = |text: &str| text.split_whitespace().collect::<Vec<_>>().join(" ");
+        let line = match line.trim_start().strip_prefix('•') {
+            Some(item) => format!("•  {}", words(item)),
+            None => words(line),
+        };
         // One blank line between paragraphs at most.
         if line.is_empty() && lines.last().is_none_or(|l| l.is_empty()) {
             continue;
@@ -656,9 +658,73 @@ pub fn strip_html(html: &str) -> String {
     lines.join("\n").trim().to_string()
 }
 
+/// HTML's character references as the characters they stand for: the named ones
+/// stores use (`&nbsp;`, `&amp;`, `&mdash;`) and numbered ones (`&#39;`, `&#x1F430;`).
+/// In one pass, so `&amp;nbsp;` stays the text "&nbsp;". One not known is left as it is.
+pub fn decode_entities(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(at) = rest.find('&') {
+        out.push_str(&rest[..at]);
+        rest = &rest[at..];
+        let end = rest[1..].find(';').map(|i| i + 1).filter(|&i| i <= 10);
+        let decoded = end.and_then(|end| {
+            let name = &rest[1..end];
+            let character = match name {
+                "nbsp" => Some('\u{a0}'),
+                "amp" => Some('&'),
+                "lt" => Some('<'),
+                "gt" => Some('>'),
+                "quot" => Some('"'),
+                "apos" => Some('\''),
+                "mdash" => Some('—'),
+                "ndash" => Some('–'),
+                "hellip" => Some('…'),
+                "lsquo" => Some('‘'),
+                "rsquo" => Some('’'),
+                "ldquo" => Some('“'),
+                "rdquo" => Some('”'),
+                "copy" => Some('©'),
+                "reg" => Some('®'),
+                "trade" => Some('™'),
+                _ => {
+                    let number = name.strip_prefix('#')?;
+                    let code = match number.strip_prefix(['x', 'X']) {
+                        Some(hex) => u32::from_str_radix(hex, 16).ok(),
+                        None => number.parse().ok(),
+                    };
+                    code.and_then(char::from_u32)
+                }
+            }?;
+            Some((character, end))
+        });
+        match decoded {
+            Some((character, end)) => {
+                out.push(character);
+                rest = &rest[end + 1..];
+            }
+            None => {
+                out.push('&');
+                rest = &rest[1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_description_shows_the_characters_its_html_stands_for() {
+        // As GOG writes them: padding, a rabbit by number, an ampersand.
+        let gog = "<p>A&nbsp;&nbsp;&nbsp;game &amp; its comic &#x1F430; &#39;n&#39; more&hellip;</p>";
+        assert_eq!(strip_html(gog), "A game & its comic 🐰 'n' more…");
+        // Decoded once: what was written as "&amp;nbsp;" is the text "&nbsp;".
+        assert_eq!(decode_entities("&amp;nbsp; &unknown; & ; &#xZZ;"), "&nbsp; &unknown; & ; &#xZZ;");
+    }
 
     #[test]
     fn descriptions_lose_their_markup_and_keep_their_shape() {
