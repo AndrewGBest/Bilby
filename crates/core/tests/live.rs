@@ -168,3 +168,19 @@ fn live_category_lists() {
     let play = lists(&bilby_core::source::play::GooglePlay::new(net()), "games", Some("puzzle"), 10);
     assert!(play.iter().all(|app| app.icon_url.is_some()), "Google Play's pictures");
 }
+
+/// F-Droid's page still says which processor each build is for: VLC is built once per
+/// processor, and an arm64 phone is offered the arm64 build.
+#[test]
+#[ignore]
+fn live_fdroid_builds_per_processor() {
+    use bilby_core::source::Source;
+    let source = bilby_core::source::fdroid::FDroid::new(net());
+    let releases = source.releases("org.videolan.vlc").unwrap();
+    assert!(releases[0].assets.len() >= 2, "VLC's builds, one file each: {:?}", releases[0].assets);
+    let catalog = bilby_core::catalog::Catalog::demo(bilby_core::platform::Platform::preset("android-arm64").unwrap());
+    let options = catalog.resolve_release(&releases[0]).options;
+    assert!(!options.is_empty(), "something for an arm64 phone");
+    assert_eq!(options[0].info.arch, bilby_core::asset::TargetArch::One(bilby_core::platform::Arch::Aarch64));
+    eprintln!("offered on arm64: {}", options[0].asset.name);
+}

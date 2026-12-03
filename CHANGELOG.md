@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- An F-Droid app built once for each kind of processor (VLC, for one) is offered in
+  the build for this phone: F-Droid's suggested build was taken before, which on an
+  ARM phone could be the one for x86 computers.
 - A website's icon is fetched from the site only once its row has been on screen (or
   its page opened): a first start on a computer now contacts 4 websites, where it
   contacted 84.
