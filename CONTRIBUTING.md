@@ -181,8 +181,9 @@ script.
 
 ## Using AI tools
 
-You may use them; much of Bilby was written with one, directed and tried by the
-maintainer. The same rule applies to everyone:
+You may use them; most of Bilby was written with one, Anthropic's Claude, directed and
+tried by the maintainer (see [How Bilby is made](README.md#how-bilby-is-made)). The
+same rule applies to everyone:
 
 - You are the author of what you submit. Read all of it, understand it, and be able
   to explain and change it when a reviewer asks.

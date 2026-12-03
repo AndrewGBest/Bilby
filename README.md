@@ -428,6 +428,19 @@ try it on a real device and say what happened. Questions and ideas go in
 start with [CONTRIBUTING.md](CONTRIBUTING.md). Everyone taking part is expected to
 follow the [code of conduct](CODE_OF_CONDUCT.md).
 
+## How Bilby is made
+
+Most of Bilby's code is written by an AI, Anthropic's Claude, working under the
+maintainer's direction: the maintainer decides what Bilby does and how it should
+look and behave, reviews the work, and has it tried on real devices before it ships.
+Each commit an AI wrote says so (`Co-Authored-By: Claude`), so the history shows who
+did what.
+
+In some countries, the United States among them, code without enough human
+authorship is not protected by copyright. Bilby's licence covers what is: its design,
+the choices made in it, and the work as a whole. Using, sharing and changing Bilby is
+the same either way.
+
 ## Licence
 
 Bilby is free software under the [GNU General Public License, version 3](LICENSE)
