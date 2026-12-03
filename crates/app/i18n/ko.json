@@ -2110,5 +2110,9 @@
  "{}'s licence, which its installer would show": "{}의 라이선스 (설치 프로그램이 보여 줄 것)",
  "{}'s licence, which winget accepts for you": "{}의 라이선스 (winget이 대신 동의)",
  "{}, accepted {}": "{}, {}에 동의함",
- "The licence of {}": "{}의 라이선스"
+ "The licence of {}": "{}의 라이선스",
+ "{} took too long to answer. Try again.": "{}의 응답이 너무 오래 걸렸습니다. 다시 시도하세요.",
+ "{}: the connection was interrupted. Try again.": "{}: 연결이 끊겼습니다. 다시 시도하세요.",
+ "{}: the download stopped. Try again.": "{}: 다운로드가 멈췄습니다. 다시 시도하세요.",
+ "{}: the proxy refused the connection. Check your proxy settings.": "{}: 프록시가 연결을 거부했습니다. 프록시 설정을 확인하세요."
 }

@@ -2250,5 +2250,9 @@
  "{}'s licence, which its installer would show": "ترخيص {}، الذي كان مثبّته سيعرضه",
  "{}'s licence, which winget accepts for you": "ترخيص {}، الذي يقبله winget نيابةً عنك",
  "{}, accepted {}": "{}، قُبلت في {}",
- "The licence of {}": "ترخيص {}"
+ "The licence of {}": "ترخيص {}",
+ "{} took too long to answer. Try again.": "استغرق {} وقتًا طويلًا للرد. حاول مرة أخرى.",
+ "{}: the connection was interrupted. Try again.": "{}: انقطع الاتصال. حاول مرة أخرى.",
+ "{}: the download stopped. Try again.": "{}: توقف التنزيل. حاول مرة أخرى.",
+ "{}: the proxy refused the connection. Check your proxy settings.": "{}: رفض الخادم الوكيل الاتصال. تحقق من إعدادات الوكيل."
 }

@@ -165,6 +165,10 @@ impl Source for GitLab {
             Err(Error::Status { code: 429, .. }) => {
                 return Err(Error::RateLimited { source: "GitLab", hint: "Try again in a little while.".to_string() })
             }
+            // A project whose owner turned its Releases off: GitLab answers 403 (seen for
+            // four of the projects a search for "vlc" found on 2026-12-03). It publishes
+            // nothing there, which is not a failed search.
+            Err(Error::Status { code: 403, .. }) => return Ok(Vec::new()),
             other => other?,
         };
         let releases: Vec<ApiRelease> = serde_json::from_str(&body)?;

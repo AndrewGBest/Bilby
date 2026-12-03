@@ -242,28 +242,37 @@ impl NetHttp {
     /// For tests and unusual setups: a different API host (GitHub Enterprise, a local
     /// test server) and whether to honour the proxy environment variables.
     pub fn with_options(github_token: Option<String>, github_api: &str, proxy_from_env: bool) -> NetHttp {
-        let with_proxy = |proxy: bool| {
-            ureq::AgentBuilder::new()
-                .timeout_connect(Duration::from_secs(15))
-                .timeout_read(Duration::from_secs(30))
-                .try_proxy_from_env(proxy && proxy_from_env)
+        // Each agent: whether through the proxy the environment names, whether only
+        // https, and whether redirects are followed.
+        let make = |proxy: bool, https_only: bool, follow: bool| -> ureq::Agent {
+            ureq::Agent::config_builder()
+                .timeout_connect(Some(Duration::from_secs(15)))
+                // A server that goes quiet for this long, mid-answer or mid-download,
+                // has stalled: the request fails rather than waiting for ever.
+                .timeout_per_read(Some(Duration::from_secs(30)))
+                .proxy(if proxy && proxy_from_env { ureq::Proxy::try_from_env() } else { None })
                 .user_agent(concat!("bilby/", env!("CARGO_PKG_VERSION")))
+                .https_only(https_only)
+                .max_redirects(if follow { 10 } else { 0 })
+                // A refusal's headers say why (GitHub's allowance), so every answer
+                // comes back as an answer, and `status_of` sorts them.
+                .http_status_as_error(false)
+                .build()
+                .new_agent()
         };
-        let builder = || with_proxy(true);
         // The person's own devices are never reached through a proxy: it is out on
         // the internet, and they are not.
-        let direct = || with_proxy(false);
         NetHttp {
-            agent: builder().https_only(true).build(),
-            stopping: builder().https_only(true).redirects(0).build(),
+            agent: make(true, true, true),
+            stopping: make(true, true, false),
             // [A device on the network that redirects elsewhere over http is followed:
             // not seen done by any such program.]
-            local: direct().build(),
-            local_stopping: direct().redirects(0).build(),
-            direct: direct().https_only(true).build(),
-            direct_stopping: direct().https_only(true).redirects(0).build(),
-            plain: builder().build(),
-            plain_stopping: builder().redirects(0).build(),
+            local: make(false, false, true),
+            local_stopping: make(false, false, false),
+            direct: make(false, true, true),
+            direct_stopping: make(false, true, false),
+            plain: make(true, false, true),
+            plain_stopping: make(true, false, false),
             no_proxy: no_proxy_from_env(),
             github_token: github_token.filter(|t| !t.trim().is_empty()),
             github_api: format!("{}/", github_api.trim_end_matches('/')),
@@ -292,29 +301,29 @@ impl NetHttp {
         }
     }
 
-    fn request(&self, url: &str) -> ureq::Request {
+    fn request(&self, url: &str) -> ureq::RequestBuilder<ureq::typestate::WithoutBody> {
         let mut req = self.agent_for(url).get(url);
         // The Snap Store asks every client which kind of device it is; 16 is "any".
         if url.starts_with("https://api.snapcraft.io/") {
-            req = req.set("Snap-Device-Series", "16");
+            req = req.header("Snap-Device-Series", "16");
         }
         if url.starts_with(&self.github_api) {
-            req = req.set("Accept", "application/vnd.github+json").set("X-GitHub-Api-Version", "2022-11-28");
+            req = req.header("Accept", "application/vnd.github+json").header("X-GitHub-Api-Version", "2022-11-28");
             // The token is only ever sent to the API host, never to download redirects
             // or other sources.
             if let Some(token) = &self.github_token {
-                req = req.set("Authorization", &format!("Bearer {token}"));
+                req = req.header("Authorization", &format!("Bearer {token}"));
             }
         }
         req
     }
 
     /// Remember the allowance GitHub reports with every API response.
-    fn note_quota(&self, url: &str, resp: &ureq::Response) {
+    fn note_quota(&self, url: &str, resp: &Answer) {
         if !url.starts_with(&self.github_api) {
             return;
         }
-        let number = |name: &str| resp.header(name).and_then(|v| v.trim().parse::<u64>().ok());
+        let number = |name: &str| header(resp, name).and_then(|v| v.trim().parse::<u64>().ok());
         if let (Some(remaining), Some(limit)) = (number("x-ratelimit-remaining"), number("x-ratelimit-limit")) {
             let resets_at = number("x-ratelimit-reset").unwrap_or(0);
             *self.quota.lock().unwrap() = Some(Quota { remaining, limit, resets_at });
@@ -333,15 +342,15 @@ impl NetHttp {
     /// A request for an answer to read (not a file to download), held to
     /// [`ANSWER_DEADLINE`] in all: a server that trickles keeps a search waiting no
     /// longer than that, however it does it.
-    fn ask(&self, url: &str) -> Result<ureq::Response> {
+    fn ask(&self, url: &str) -> Result<Answer> {
         self.call_within(url, Some(ANSWER_DEADLINE))
     }
 
-    fn call(&self, url: &str) -> Result<ureq::Response> {
+    fn call(&self, url: &str) -> Result<Answer> {
         self.call_within(url, None)
     }
 
-    fn call_within(&self, url: &str, deadline: Option<Duration>) -> Result<ureq::Response> {
+    fn call_within(&self, url: &str, deadline: Option<Duration>) -> Result<Answer> {
         if self.github_spent(url) {
             let hint = match self.github_token.is_some() {
                 true => "Try again in a few minutes.",
@@ -350,23 +359,24 @@ impl NetHttp {
             return Err(Error::RateLimited { source: "GitHub", hint: hint.to_string() });
         }
         let request = match deadline {
-            Some(deadline) => self.request(url).timeout(deadline),
+            Some(deadline) => self.request(url).config().timeout_global(Some(deadline)).build(),
             None => self.request(url),
         };
         match request.call() {
-            Ok(resp) => {
+            Ok(resp) if resp.status().as_u16() < 400 => {
                 self.note_quota(url, &resp);
                 Ok(resp)
             }
-            Err(ureq::Error::Status(code, resp)) => {
+            Ok(resp) => {
+                let code = resp.status().as_u16();
                 self.note_quota(url, &resp);
                 let github = url.starts_with(&self.github_api);
                 let exhausted =
-                    resp.header("x-ratelimit-remaining") == Some("0") || resp.header("retry-after").is_some();
+                    header(&resp, "x-ratelimit-remaining") == Some("0") || header(&resp, "retry-after").is_some();
                 if github && (code == 429 || (code == 403 && exhausted)) {
                     // Told to wait without being told until when: a minute, or what
                     // `retry-after` says.
-                    let wait = resp.header("retry-after").and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(60);
+                    let wait = header(&resp, "retry-after").and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(60);
                     let now =
                         std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs());
                     let mut quota = self.quota.lock().unwrap();
@@ -388,14 +398,41 @@ impl NetHttp {
                     Err(Error::Status { code, url: url.to_string() })
                 }
             }
-            Err(ureq::Error::Transport(t)) if t.kind() == ureq::ErrorKind::InsecureRequestHttpsOnly => {
+            Err(ureq::Error::RequireHttpsOnly(went)) => {
                 // Where it was sent: the address asked for, or one it led to.
-                let went = t.url().map_or(url.to_string(), |at| at.to_string());
                 Err(Error::PlainHttp { url: url.to_string(), host: host_of(&went) })
             }
             Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
         }
     }
+}
+
+/// An answer from a server, whatever its status.
+#[cfg(feature = "net")]
+type Answer = ureq::http::Response<ureq::Body>;
+
+/// One of an answer's headers, as text.
+#[cfg(feature = "net")]
+fn header<'a>(answer: &'a Answer, name: &str) -> Option<&'a str> {
+    answer.headers().get(name).and_then(|value| value.to_str().ok())
+}
+
+/// The text of an answer, or the error its status is: what every request but the
+/// main one (`call_within`) makes of what came back.
+#[cfg(feature = "net")]
+fn text_of(url: &str, sent: std::result::Result<Answer, ureq::Error>) -> Result<String> {
+    match sent {
+        Ok(mut resp) if resp.status().as_u16() < 400 => read_text(&mut resp),
+        Ok(resp) if resp.status().as_u16() == 404 => Err(Error::NotFound(format!("Nothing was found at {url}"))),
+        Ok(resp) => Err(Error::Status { code: resp.status().as_u16(), url: url.to_string() }),
+        Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
+    }
+}
+
+/// An answer's body as text (at most 10 MB, as before).
+#[cfg(feature = "net")]
+fn read_text(answer: &mut Answer) -> Result<String> {
+    answer.body_mut().read_to_string().map_err(|e| Error::Network(e.to_string()))
 }
 
 /// The host of an address, for saying where something comes from.
@@ -408,21 +445,27 @@ fn host_of(url: &str) -> String {
 #[cfg(feature = "net")]
 fn describe_transport_error(url: &str, error: &ureq::Error) -> String {
     let host = url.split("://").nth(1).unwrap_or(url).split(['/', '?']).next().unwrap_or(url);
-    let kind = match error {
-        ureq::Error::Transport(t) => t.kind(),
-        ureq::Error::Status(..) => return format!("{host} answered with an error"),
-    };
-    match kind {
-        ureq::ErrorKind::InsecureRequestHttpsOnly => {
+    match error {
+        ureq::Error::StatusCode(..) => format!("{host} answered with an error"),
+        ureq::Error::RequireHttpsOnly(_) => {
             format!("{host} was asked for over plain http, which Bilby uses only for devices on your own network.")
         }
-        ureq::ErrorKind::Dns => format!("couldn't find {host}. Check your internet connection."),
-        ureq::ErrorKind::ConnectionFailed => format!("couldn't connect to {host}. Check your internet connection."),
-        ureq::ErrorKind::Io => format!("the connection to {host} was interrupted. Try again."),
-        ureq::ErrorKind::ProxyConnect | ureq::ErrorKind::ProxyUnauthorized | ureq::ErrorKind::InvalidProxyUrl => {
-            format!("the proxy refused the connection to {host}. Check your proxy settings.")
+        ureq::Error::HostNotFound => format!("couldn't find {host}. Check your internet connection."),
+        ureq::Error::ConnectionFailed => format!("couldn't connect to {host}. Check your internet connection."),
+        ureq::Error::Timeout(_) => format!("{host} took too long to answer. Try again."),
+        ureq::Error::Io(e)
+            if e.kind() == std::io::ErrorKind::TimedOut || e.kind() == std::io::ErrorKind::WouldBlock =>
+        {
+            format!("{host} took too long to answer. Try again.")
         }
-        _ => format!("couldn't reach {host} ({kind})."),
+        ureq::Error::Io(e) if e.kind() == std::io::ErrorKind::ConnectionRefused => {
+            format!("couldn't connect to {host}. Check your internet connection.")
+        }
+        ureq::Error::Io(_) => format!("{host}: the connection was interrupted. Try again."),
+        ureq::Error::ConnectProxyFailed(_) | ureq::Error::InvalidProxyUrl => {
+            format!("{host}: the proxy refused the connection. Check your proxy settings.")
+        }
+        other => format!("couldn't reach {host} ({other})."),
     }
 }
 
@@ -433,13 +476,14 @@ impl Http for NetHttp {
     }
 
     fn get(&self, url: &str) -> Result<String> {
-        self.ask(url)?.into_string().map_err(|e| Error::Network(e.to_string()))
+        read_text(&mut self.ask(url)?)
     }
 
     fn get_landed(&self, url: &str) -> Result<(String, String)> {
-        let answer = self.ask(url)?;
-        let landed = answer.get_url().to_string();
-        Ok((answer.into_string().map_err(|e| Error::Network(e.to_string()))?, landed))
+        use ureq::ResponseExt;
+        let mut answer = self.ask(url)?;
+        let landed = answer.get_uri().to_string();
+        Ok((read_text(&mut answer)?, landed))
     }
 
     fn lands_at(&self, url: &str) -> Result<String> {
@@ -447,15 +491,17 @@ impl Http for NetHttp {
         // Each answer is asked for and dropped unread: only where it points matters.
         for _ in 0..8 {
             let answer = match self.stopping_for(&here).get(&here).call() {
-                Ok(answer) => answer,
-                Err(ureq::Error::Status(404, _)) => {
+                Ok(answer) if answer.status().as_u16() == 404 => {
                     return Err(Error::NotFound(format!("Nothing was found at {here}")))
                 }
-                Err(ureq::Error::Status(code, _)) => return Err(Error::Status { code, url: here }),
+                Ok(answer) if answer.status().as_u16() >= 400 => {
+                    return Err(Error::Status { code: answer.status().as_u16(), url: here })
+                }
+                Ok(answer) => answer,
                 Err(e) => return Err(Error::Network(describe_transport_error(&here, &e))),
             };
-            let next = match answer.header("location") {
-                Some(next) if (300..400).contains(&answer.status()) => next.to_string(),
+            let next = match header(&answer, "location") {
+                Some(next) if answer.status().is_redirection() => next.to_string(),
                 _ => return Ok(here),
             };
             // A redirect may be written relative to the address that gave it.
@@ -475,12 +521,7 @@ impl Http for NetHttp {
     }
 
     fn post_json(&self, url: &str, body: &str) -> Result<String> {
-        match self.agent_for(url).post(url).set("Content-Type", "application/json").send_string(body) {
-            Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
-            Err(ureq::Error::Status(404, _)) => Err(Error::NotFound(format!("Nothing was found at {url}"))),
-            Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
-            Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
-        }
+        text_of(url, self.agent_for(url).post(url).header("Content-Type", "application/json").send(body))
     }
 
     fn get_private(&self, url: &str) -> Result<String> {
@@ -488,35 +529,35 @@ impl Http for NetHttp {
     }
 
     fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
-        match self.agent_for(url).get(url).set("Authorization", authorization).set("Accept", "application/json").call()
-        {
-            Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
-            Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
-            Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
-        }
+        let request =
+            self.agent_for(url).get(url).header("Authorization", authorization).header("Accept", "application/json");
+        text_of(url, request.call()).map_err(|e| match e {
+            // As before: a missing thing is a status like any other here.
+            Error::NotFound(_) => Error::Status { code: 404, url: url.to_string() },
+            other => other,
+        })
     }
 
     fn post_signed(&self, url: &str, authorization: &str, body: &str) -> Result<String> {
         let request = self
             .agent_for(url)
             .post(url)
-            .set("Authorization", authorization)
-            .set("Accept", "application/vnd.github+json")
-            .set("Content-Type", "application/json");
-        match request.send_string(body) {
-            Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
-            Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
-            Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
-        }
+            .header("Authorization", authorization)
+            .header("Accept", "application/vnd.github+json")
+            .header("Content-Type", "application/json");
+        text_of(url, request.send(body)).map_err(|e| match e {
+            Error::NotFound(_) => Error::Status { code: 404, url: url.to_string() },
+            other => other,
+        })
     }
 
     fn submit_json(&self, url: &str, body: &str) -> Result<String> {
-        match self.agent_for(url).post(url).set("Content-Type", "application/json").send_string(body) {
-            Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
+        match self.agent_for(url).post(url).header("Content-Type", "application/json").send(body) {
+            Ok(mut resp) if resp.status().as_u16() < 400 => read_text(&mut resp),
             // A refusal comes with its reason, which is what the person needs to see.
-            Err(ureq::Error::Status(code, resp)) => match resp.into_string() {
+            Ok(mut resp) => match read_text(&mut resp) {
                 Ok(text) if text.trim_start().starts_with('{') => Ok(text),
-                _ => Err(Error::Status { code, url: url.to_string() }),
+                _ => Err(Error::Status { code: resp.status().as_u16(), url: url.to_string() }),
             },
             Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
         }
@@ -526,44 +567,43 @@ impl Http for NetHttp {
         let request = self
             .agent_for(url)
             .post(url)
-            .set("Content-Type", "application/x-www-form-urlencoded")
-            .set("Accept", "application/json");
-        match request.send_string(body) {
-            Ok(resp) => resp.into_string().map_err(|e| Error::Network(e.to_string())),
-            Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
-            Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
-        }
+            .header("Content-Type", "application/x-www-form-urlencoded")
+            .header("Accept", "application/json");
+        text_of(url, request.send(body)).map_err(|e| match e {
+            Error::NotFound(_) => Error::Status { code: 404, url: url.to_string() },
+            other => other,
+        })
     }
 
     fn talk(&self, url: &str, form: &str, cookie: &str) -> Result<(String, Option<String>)> {
-        let mut request = self.agent_for(url).post(url).set("Content-Type", "application/x-www-form-urlencoded");
+        let mut request = self.agent_for(url).post(url).header("Content-Type", "application/x-www-form-urlencoded");
         // Such programs check where a request says it comes from: from themselves.
         if let Some(origin) = url.find("/api/").map(|at| &url[..at]) {
-            request = request.set("Referer", origin).set("Origin", origin);
+            request = request.header("Referer", origin).header("Origin", origin);
         }
         if !cookie.is_empty() {
-            request = request.set("Cookie", cookie);
+            request = request.header("Cookie", cookie);
         }
-        match request.send_string(form) {
-            Ok(resp) => {
+        match request.send(form) {
+            Ok(mut resp) if resp.status().as_u16() < 400 => {
                 // "NAME=value; HttpOnly; path=/": the first part is the cookie.
                 let handed =
-                    resp.header("set-cookie").and_then(|all| all.split(';').next()).map(|c| c.trim().to_string());
-                let text = resp.into_string().map_err(|e| Error::Network(e.to_string()))?;
+                    header(&resp, "set-cookie").and_then(|all| all.split(';').next()).map(|c| c.trim().to_string());
+                let text = read_text(&mut resp)?;
                 Ok((text, handed.filter(|c| c.contains('='))))
             }
-            Err(ureq::Error::Status(code, _)) => Err(Error::Status { code, url: url.to_string() }),
+            Ok(resp) => Err(Error::Status { code: resp.status().as_u16(), url: url.to_string() }),
             Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
         }
     }
 
     fn download(&self, url: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
         let resp = self.call(url)?;
-        let total = resp.header("content-length").and_then(|v| v.parse::<u64>().ok());
+        let total = header(&resp, "content-length").and_then(|v| v.parse::<u64>().ok());
         if total.is_some_and(|total| total > MOST_DOWNLOADED) {
             return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
         }
-        let mut reader = resp.into_reader();
+        let mut reader = resp.into_body().into_reader();
         // Write next to the destination and rename, so a cancelled download never
         // leaves something that looks complete. Named for this download alone:
         // `x.tar.gz` and `x.tar.xz` at once must not write into one file.
@@ -577,7 +617,15 @@ impl Http for NetHttp {
         let mut buf = vec![0u8; 64 * 1024];
         let mut done = 0u64;
         loop {
-            let n = reader.read(&mut buf).map_err(|e| Error::Network(e.to_string()))?;
+            let n = match reader.read(&mut buf) {
+                Ok(n) => n,
+                Err(_) => {
+                    // Gone quiet for half a minute, or cut off: what was written is no use.
+                    drop(file);
+                    let _ = std::fs::remove_file(&partial);
+                    return Err(Error::Network(format!("{}: the download stopped. Try again.", host_of(url))));
+                }
+            };
             if n == 0 {
                 break;
             }

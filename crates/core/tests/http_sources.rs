@@ -686,6 +686,9 @@ fn gitlab_projects_and_their_release_links_are_read() {
             Reply::json(&fixture("gitlab_projects.json")),
         ),
         ("/gl/projects/fdroid%2Ffdroidclient/releases?per_page=6", Reply::json(&fixture("gitlab_releases.json"))),
+        // A project whose owner turned its Releases off.
+        ("/gl/projects/someone%2Fno-releases/releases?per_page=6", Reply::status(403)),
+        ("/gl/projects/someone%2Fthrottled/releases?per_page=6", Reply::status(429)),
     ]);
     let source = GitLab::with_api(Arc::new(client(&server, Some("github-token"))), &server.url("/gl"));
     let hits = source.search("inkscape", 5).unwrap();
@@ -694,6 +697,8 @@ fn gitlab_projects_and_their_release_links_are_read() {
     assert!(hits[0].icon_url.as_deref().unwrap().starts_with("https://gitlab.com/"));
     assert!(source.search("ab", 5).unwrap().is_empty(), "GitLab refuses searches under three letters");
 
+    assert!(source.releases("someone/no-releases").unwrap().is_empty(), "Releases turned off: none, not a failure");
+    assert!(matches!(source.releases("someone/throttled"), Err(bilby_core::error::Error::RateLimited { .. })));
     let releases = source.releases("fdroid/fdroidclient").unwrap();
     assert_eq!(releases[0].version, "1.23.2");
     let names: Vec<&str> = releases[0].assets.iter().map(|a| a.name.as_str()).collect();
