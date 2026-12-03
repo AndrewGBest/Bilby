@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- An app's page no longer calls the version it offers "older" when a fix for an old
+  line came out after it (Godot 3.6.3 after 4.7.2): its list of versions is in the
+  same order as the one offered is chosen by.
+
 - On Android, Bilby installs apps itself, through Android's own installer: Install
   downloads the APK and Android asks you to confirm. The first time, Android's setting
   for letting Bilby install apps opens, and Bilby says what to do. An app removed

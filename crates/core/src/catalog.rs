@@ -96,6 +96,18 @@ struct Rated {
     components: crate::appstream::Components,
 }
 
+/// Releases highest version first, not whichever the source lists first: a fix for
+/// an old line (Godot 3.6.3) published after a new one (4.7.2) does not come before
+/// it. Only where every version can be read; otherwise the source's own order, newest
+/// first, stands.
+fn by_version(releases: &[Release]) -> Vec<&Release> {
+    let mut ordered: Vec<&Release> = releases.iter().collect();
+    if releases.iter().all(|r| crate::version::compare(&r.version, &r.version).is_some()) {
+        ordered.sort_by(|a, b| crate::version::compare(&b.version, &a.version).unwrap_or(std::cmp::Ordering::Equal));
+    }
+    ordered
+}
+
 /// One line for the search page: which source failed and why, without stuttering
 /// ("GitHub: GitHub's request limit ...").
 fn describe_source_error(source: SourceKind, error: &Error) -> String {
@@ -706,11 +718,7 @@ impl Catalog {
         // The highest version first, not whichever the source lists first: a fix for an
         // old line published after a new one is not offered over it. (Only where every
         // version can be read; otherwise the source's own order, newest first, stands.)
-        let mut ordered: Vec<&Release> = releases.iter().collect();
-        if releases.iter().all(|r| crate::version::compare(&r.version, &r.version).is_some()) {
-            ordered
-                .sort_by(|a, b| crate::version::compare(&b.version, &a.version).unwrap_or(std::cmp::Ordering::Equal));
-        }
+        let ordered = by_version(releases);
         // Stable first, then pre-releases; or simply newest first when the person opted in.
         let passes: &[Option<bool>] = if self.include_prereleases { &[None] } else { &[Some(false), Some(true)] };
         for want in passes {
@@ -966,8 +974,12 @@ impl Catalog {
         }
         summary.downloads = downloads_of(&releases).or(summary.downloads);
         summary.rating = summary.rating.or_else(|| self.rating_for(&summary.id));
-        let versions: Vec<ResolvedRelease> =
-            releases.iter().map(|r| self.resolve_release(r)).filter(|r| !r.options.is_empty()).collect();
+        // In the order the offered one is chosen by: the page's "newest" is the same one.
+        let versions: Vec<ResolvedRelease> = by_version(&releases)
+            .into_iter()
+            .map(|r| self.resolve_release(r))
+            .filter(|r| !r.options.is_empty())
+            .collect();
         // Test builds come and go at their own pace: the pace is of real versions.
         let history: Vec<String> =
             releases.iter().filter(|r| !r.prerelease && !r.published.is_empty()).map(|r| r.published.clone()).collect();
@@ -1731,6 +1743,10 @@ mod tests {
         let releases = [release("v1.9.5"), release("v2.0.0"), release("v1.9.4")];
         let c = demo("linux-x64-debian");
         assert_eq!(c.pick_release(&releases).0.unwrap().version, "v2.0.0");
+        // And the page's list of versions in the same order, so that what it calls the
+        // newest is what it offers (it called Godot 4.7.2 older than 3.6.3).
+        let listed: Vec<&str> = by_version(&releases).iter().map(|r| r.version.as_str()).collect();
+        assert_eq!(listed, ["v2.0.0", "v1.9.5", "v1.9.4"]);
         // Where a version cannot be read, the source's own order stands.
         let odd = [release("nightly"), release("v2.0.0")];
         assert_eq!(c.pick_release(&odd).0.unwrap().version, "nightly");
