@@ -18,24 +18,27 @@ export component Spotlight inherits Rectangle {
         clicked => { Store.open(app.id); }
     }
     HorizontalLayout {
-        padding: compact ? 14px : 24px;
-        spacing: compact ? 14px : 20px;
+        padding: compact ? 12px : 24px;
+        spacing: compact ? 12px : 20px;
         VerticalLayout {
             alignment: center;
-            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 60px : 88px; }
+            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 52px : 88px; }
         }
         VerticalLayout {
             alignment: center;
             spacing: 5px;
             horizontal-stretch: 1;
-            Text { text: @tr("Pick of the day"); color: white; font-size: Theme.text-small; font-weight: 700; }
+            // Every line may be cut short, so a long name on a narrow phone never pushes
+            // the button off the screen.
+            min-width: 0px;
+            Text { text: @tr("Pick of the day"); color: white; font-size: Theme.text-small; font-weight: 700; overflow: elide; }
             Text { text: app.name; color: white; font-size: compact ? 20px : 28px; font-weight: 800; overflow: elide; }
             Text { text: app.summary; color: white.with-alpha(0.9); font-size: Theme.text-label; overflow: elide; }
         }
         VerticalLayout {
             alignment: center;
             Rectangle {
-                width: compact ? 72px : 104px;
+                width: compact ? 64px : 104px;
                 height: compact ? 36px : 42px;
                 border-radius: self.height / 2;
                 background: view-ta.has-hover ? white : white.with-alpha(0.92);
