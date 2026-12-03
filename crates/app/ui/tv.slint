@@ -659,7 +659,8 @@ export component TvShell inherits Rectangle {
     property <int> r-left: root.r-measure + 1;
     property <int> r-save: root.r-left + root.c-left;
     property <int> r-bring: root.r-save + 1;
-    property <int> r-dls: root.r-bring + 1;
+    property <int> r-sync: root.r-bring + 1;
+    property <int> r-dls: root.r-sync + 1;
     property <int> set-last: root.r-dls + 2 * Store.downloads.length - 1;
     // The sections of the list, on the left: where each begins, to jump to. `set-nav`
     // is the remote being in that list, `set-at` the section it points at there; -1
@@ -694,7 +695,7 @@ export component TvShell inherits Rectangle {
     }
     // What is typed on the keyboard for a setting: which one (`typing`: 1 to 3
     // qBittorrent's address, name and password, 4 and 5 the address and key of
-    // Prowlarr or Jackett, 6 a source to add, 7 a plugin), and what was typed for
+    // Prowlarr or Jackett, 6 a source to add, 7 a plugin, 8 a synced folder), and what was typed for
     // those that are sent together.
     property <int> typing: 0;
     property <string> qb-addr: Store.qbittorrent-address;
@@ -724,6 +725,8 @@ export component TvShell inherits Rectangle {
             Store.add-own-source(Store.tv-typed);
         } else if (root.typing == 7 && Store.tv-typed != "") {
             Store.add-torrent-plugin(Store.tv-typed);
+        } else if (root.typing == 8) {
+            Store.set-sync-folder(Store.tv-typed);
         }
         Store.tv-typed = "";
         root.typing = 0;
@@ -765,6 +768,8 @@ export component TvShell inherits Rectangle {
             Store.save-app-list();
         } else if (root.sys-row == root.r-bring) {
             Store.bring-in-app-list();
+        } else if (root.sys-row == root.r-sync) {
+            root.type-setting(8, Store.sync-folder);
         } else if (root.sys-row == root.r-client) {
             // Round the clients there are: Bilby's own (where it has one), the
             // device's torrent app, qBittorrent.
@@ -2882,6 +2887,14 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-bring;
                         clicked => { root.sys-row = root.r-bring; root.extra-ok(); }
                     }
+                    // Each device's list in a folder kept in sync between them; the others' brought in.
+                    TvSetting {
+                        u: root.u;
+                        label: @tr("Keep my list in a synced folder");
+                        value: Store.sync-folder != "" ? Store.sync-folder : @tr("Off");
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-sync;
+                        clicked => { root.sys-row = root.r-sync; root.extra-ok(); }
+                    }
                     for row[i] in Store.downloads : one-dl := VerticalLayout {
                         TvSetting {
                             u: root.u;
@@ -4551,7 +4564,7 @@ export component TvShell inherits Rectangle {
             spacing: 8 * u;
             alignment: start;
             Text {
-                text: root.typing == 1 ? @tr("Address of qBittorrent's web interface") : root.typing == 2 ? @tr("Name to sign in to qBittorrent with") : root.typing == 3 ? @tr("Password to sign in to qBittorrent with") : root.typing == 4 ? @tr("Address of Prowlarr or Jackett") : root.typing == 5 ? @tr("API key of Prowlarr or Jackett") : root.typing == 6 ? @tr("Address of a list of apps") : @tr("A plugin's file or address");
+                text: root.typing == 1 ? @tr("Address of qBittorrent's web interface") : root.typing == 2 ? @tr("Name to sign in to qBittorrent with") : root.typing == 3 ? @tr("Password to sign in to qBittorrent with") : root.typing == 4 ? @tr("Address of Prowlarr or Jackett") : root.typing == 5 ? @tr("API key of Prowlarr or Jackett") : root.typing == 6 ? @tr("Address of a list of apps") : root.typing == 8 ? @tr("A synced folder's full path (empty to stop)") : @tr("A plugin's file or address");
                 color: Theme.text-dim;
                 font-size: 13 * u;
                 font-weight: 700;

@@ -426,6 +426,15 @@ impl App {
         let result = {
             let mut state = self.state.lock().unwrap();
             change(&mut state);
+            // The person's other devices see this one's list as it now is. (A folder
+            // that cannot be written to is said in Settings, not at every change.)
+            if !state.settings.sync_folder.is_empty() && !state.settings.device_id.is_empty() {
+                let _ = bilby_core::sync::write(
+                    std::path::Path::new(&state.settings.sync_folder),
+                    &state.settings.device_id,
+                    &state,
+                );
+            }
             match &self.state_unreadable {
                 Some(why) => Err(why.clone()),
                 None => state.save(&self.state_path).map_err(|e| e.to_string()),
@@ -623,6 +632,19 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             if hours > 0 && last.get().elapsed() >= std::time::Duration::from_secs(u64::from(hours) * 60 * 60) {
                 last.set(std::time::Instant::now());
                 app.check_everything(&ui);
+            }
+        });
+    }
+
+    // The person's other devices: what their lists have that this one has not, now and
+    // every quarter of an hour (the folder is kept in sync by something else).
+    app.sync_now(&ui);
+    let syncing = slint::Timer::default();
+    {
+        let (app, weak) = (app.clone(), ui.as_weak());
+        syncing.start(slint::TimerMode::Repeated, std::time::Duration::from_secs(15 * 60), move || {
+            if let Some(ui) = weak.upgrade() {
+                app.sync_now(&ui);
             }
         });
     }

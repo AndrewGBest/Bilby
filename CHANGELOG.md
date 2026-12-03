@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Your list of apps can be kept in a folder you keep in sync between your devices
+  (with Syncthing, Nextcloud or Dropbox, say; Settings › Storage): each device keeps its
+  own list there, and what your other devices have becomes favourites here, each as
+  this device has it, once. No server, and nothing goes anywhere but that folder.
+
 - The Library's favourites can be installed in one go ("Install them all"; on a TV,
   the first tile of the Favourites row): each not here yet, the best file for this
   device, one after another. Those that need you (a password, an installer, an archive

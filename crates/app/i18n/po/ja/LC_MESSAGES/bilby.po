@@ -80,6 +80,14 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "短いタイトル"
 
+msgctxt "TvShell"
+msgid "A synced folder's full path (empty to stop)"
+msgstr "同期フォルダーのフルパス（空にすると停止）"
+
+msgctxt "SettingsCards"
+msgid "A synced folder's full path, then Enter"
+msgstr "同期フォルダーのフルパスを入れて Enter"
+
 msgctxt "SettingsCards"
 msgid "API key"
 msgstr "API キー"
@@ -1185,6 +1193,10 @@ msgid "Flatpak"
 msgstr "Flatpak"
 
 msgctxt "SettingsCards"
+msgid "Folder kept in sync between your devices"
+msgstr "デバイス間で同期しているフォルダー"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "隠さずに表示したい方向けです。成人向けのものもほかのものと並んでそのまま表示され、確認なしで開きます。"
 
@@ -1545,6 +1557,10 @@ msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "ウィンドウを閉じても Bilby をシステムトレイに残す"
 
+msgctxt "TvShell"
+msgid "Keep my list in a synced folder"
+msgstr "リストを同期フォルダーに置く"
+
 msgctxt "SettingsCards"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
 msgstr "ダウンロードが終わった後もトレントを他の人と共有し続けます。オフの場合、どのトレントもそうであるように、ダウンロード中だけ共有されます。"
@@ -1576,6 +1592,10 @@ msgstr "{} をこのバージョンのままにする"
 msgctxt "DetailsBody"
 msgid "Kept at this version. Newer ones are not offered or installed."
 msgstr "このバージョンのままです。新しいバージョンは提案もインストールもされません。"
+
+msgctxt "SettingsCards"
+msgid "Kept in {}"
+msgstr "{} に置いています"
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
@@ -2081,6 +2101,10 @@ msgstr "OpenH264 Video Codec は Cisco Systems, Inc. が提供しています"
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "Longboard で開き、リモコンで操作します"
+
+msgctxt "SettingsCards"
+msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
+msgstr "または、デバイス間で同期しているフォルダー（Syncthing、Nextcloud、Dropbox など）に置くこともできます。各デバイスがそこに自分のリストを置き、ほかのデバイスのリストを取り込みます。ほかの場所には何も送られません。"
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -3247,6 +3271,10 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "停止"
 
+msgctxt "SettingsCards"
+msgid "Stop"
+msgstr "停止"
+
 msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "{} のダウンロードを停止"
@@ -3254,6 +3282,10 @@ msgstr "{} のダウンロードを停止"
 msgctxt "TvShell"
 msgid "Stop downloading {}"
 msgstr "{} のダウンロードを停止"
+
+msgctxt "SettingsCards"
+msgid "Stop keeping your list in that folder"
+msgstr "そのフォルダーへのリストの保存をやめる"
 
 msgctxt "SettingsCards"
 msgid "Stop waiting"

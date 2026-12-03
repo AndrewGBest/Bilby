@@ -654,3 +654,38 @@ fn privacy_shows_the_number_a_review_service_needs_to_remove_ones_reviews() {
     assert!(wrote.has("Reviews you wrote"));
     assert_eq!(wrote.store().get_reviewer_number(), number);
 }
+
+/// Two devices keeping their lists in one synced folder: what one has, the other is
+/// offered as a favourite, once.
+#[test]
+fn a_synced_folder_brings_one_devices_apps_to_another() {
+    let folder = std::env::temp_dir().join(format!("bilby-ui-sync-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&folder);
+    let first = start("linux-x64-arch", Shell::Desktop);
+    first.app.open(&first.ui, "github:tidewave/tidewave");
+    first.store().invoke_toggle_favourite();
+    first.store().invoke_set_sync_folder(folder.to_string_lossy().as_ref().into());
+    assert_eq!(first.store().get_sync_folder(), folder.to_string_lossy().as_ref());
+    assert!(
+        first.has(&format!("Kept in {}", folder.to_string_lossy())) || first.store().get_toast().contains("folder")
+    );
+
+    let second = start("windows-x64", Shell::Desktop);
+    second.store().invoke_set_sync_folder(folder.to_string_lossy().as_ref().into());
+    assert_eq!(
+        second.store().get_toast(),
+        "1 app from your other devices are in your favourites. Install them all from there."
+    );
+    assert!(second.saved().favourites.iter().any(|app| app.id == "github:tidewave/tidewave"));
+    // Taken off the list here, it does not come back.
+    second.app.open(&second.ui, "github:tidewave/tidewave");
+    second.store().invoke_toggle_favourite();
+    second.app.sync_now(&second.ui);
+    assert!(!second.saved().favourites.iter().any(|app| app.id == "github:tidewave/tidewave"));
+    // A path that is not whole is refused; empty stops.
+    second.store().invoke_set_sync_folder("relative/folder".into());
+    assert_eq!(second.store().get_toast(), "Type the folder's full path.");
+    second.store().invoke_set_sync_folder("".into());
+    assert!(second.saved().settings.sync_folder.is_empty());
+    let _ = std::fs::remove_dir_all(&folder);
+}

@@ -70,6 +70,7 @@ pub mod state;
 pub mod steam_account;
 pub mod steam_qr;
 pub mod storage;
+pub mod sync;
 pub mod torrent;
 #[cfg(feature = "torrents")]
 pub mod torrent_client;

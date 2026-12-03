@@ -50,6 +50,14 @@ pub struct Settings {
     pub qbittorrent_password: String,
     /// The first-run explanation was read and dismissed.
     pub welcomed: bool,
+    /// A folder kept in sync between the person's devices (Syncthing, Nextcloud,
+    /// Dropbox): each device keeps its list of apps there, and brings in the others'
+    /// (see `sync`). Empty for none.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub sync_folder: String,
+    /// This device's own name among them, made up once: its file in that folder.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub device_id: String,
     /// Do not look for updates when the store starts (saves requests on a tight allowance).
     pub skip_update_check_on_start: bool,
     /// Do not fetch or show star ratings.
@@ -236,6 +244,10 @@ pub struct State {
     pub library: Vec<InstalledApp>,
     pub recent_searches: Vec<String>,
     pub favourites: Vec<Favourite>,
+    /// Apps already brought in from the person's other devices (by the id each has
+    /// there): one they take off the list here does not come back.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub synced: Vec<String>,
     /// Torrents the person has brought (a pasted link, an opened file), so that
     /// their pages are still there the next time.
     pub torrents: Vec<crate::torrent::Torrent>,

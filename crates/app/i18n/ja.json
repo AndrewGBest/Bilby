@@ -2184,5 +2184,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "そのファイルは Bilby または winget が保存したアプリの一覧ではありません。",
  "{} No version for this device: {}.": "{} この端末向けの版がないもの：{}。",
  "{} Open these to install them: {}.": "{} 次を開いてインストールしてください：{}。",
- "{} from your list are now in your favourites. Install them all from there.": "一覧の {} をお気に入りに追加しました。そこからまとめてインストールできます。"
+ "{} from your list are now in your favourites. Install them all from there.": "一覧の {} をお気に入りに追加しました。そこからまとめてインストールできます。",
+ "A synced folder's full path (empty to stop)": "同期フォルダーのフルパス（空にすると停止）",
+ "A synced folder's full path, then Enter": "同期フォルダーのフルパスを入れて Enter",
+ "Folder kept in sync between your devices": "デバイス間で同期しているフォルダー",
+ "Keep my list in a synced folder": "リストを同期フォルダーに置く",
+ "Kept in {}": "{} に置いています",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "または、デバイス間で同期しているフォルダー（Syncthing、Nextcloud、Dropbox など）に置くこともできます。各デバイスがそこに自分のリストを置き、ほかのデバイスのリストを取り込みます。ほかの場所には何も送られません。",
+ "Stop keeping your list in that folder": "そのフォルダーへのリストの保存をやめる",
+ "Bilby could not write to that folder: {}": "Bilby はそのフォルダーに書き込めませんでした：{}",
+ "Type the folder's full path.": "フォルダーのフルパスを入力してください。",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "リストはそのフォルダーに置かれるようになりました。そこにあるほかのデバイスのリストも読み込みます。",
+ "Your list is no longer kept in a folder.": "リストはもうフォルダーに置かれません。",
+ "{} from your other devices are in your favourites. Install them all from there.": "ほかのデバイスの {} をお気に入りに追加しました。そこからまとめてインストールできます。"
 }

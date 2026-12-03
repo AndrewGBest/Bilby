@@ -2212,5 +2212,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "Esse arquivo não é uma lista de apps salva pelo Bilby nem pelo winget.",
  "{} No version for this device: {}.": "{} Sem versão para este dispositivo: {}.",
  "{} Open these to install them: {}.": "{} Abra estes para instalá-los: {}.",
- "{} from your list are now in your favourites. Install them all from there.": "{} da sua lista agora estão nos seus favoritos. Instale todos a partir de lá."
+ "{} from your list are now in your favourites. Install them all from there.": "{} da sua lista agora estão nos seus favoritos. Instale todos a partir de lá.",
+ "A synced folder's full path (empty to stop)": "O caminho completo de uma pasta sincronizada (vazio para parar)",
+ "A synced folder's full path, then Enter": "O caminho completo de uma pasta sincronizada e depois Enter",
+ "Folder kept in sync between your devices": "Pasta sincronizada entre seus dispositivos",
+ "Keep my list in a synced folder": "Manter minha lista numa pasta sincronizada",
+ "Kept in {}": "Mantida em {}",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "Ou mantenha-a numa pasta que você sincroniza entre seus dispositivos (com Syncthing, Nextcloud ou Dropbox, por exemplo): cada dispositivo guarda ali sua lista e traz as dos outros. Nada vai para outro lugar.",
+ "Stop keeping your list in that folder": "Parar de manter sua lista nessa pasta",
+ "Bilby could not write to that folder: {}": "O Bilby não conseguiu gravar nessa pasta: {}",
+ "Type the folder's full path.": "Digite o caminho completo da pasta.",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "Sua lista agora fica nessa pasta. As listas dos seus outros dispositivos ali também são lidas.",
+ "Your list is no longer kept in a folder.": "Sua lista não fica mais numa pasta.",
+ "{} from your other devices are in your favourites. Install them all from there.": "{} dos seus outros dispositivos estão nos seus favoritos. Instale todos a partir de lá."
 }

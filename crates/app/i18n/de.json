@@ -2212,5 +2212,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "Diese Datei ist keine von Bilby oder winget gespeicherte App-Liste.",
  "{} No version for this device: {}.": "{} Keine Version für dieses Gerät: {}.",
  "{} Open these to install them: {}.": "{} Öffne diese, um sie zu installieren: {}.",
- "{} from your list are now in your favourites. Install them all from there.": "{} von deiner Liste sind jetzt in deinen Favoriten. Installiere sie dort alle."
+ "{} from your list are now in your favourites. Install them all from there.": "{} von deiner Liste sind jetzt in deinen Favoriten. Installiere sie dort alle.",
+ "A synced folder's full path (empty to stop)": "Der vollständige Pfad eines synchronisierten Ordners (leer zum Beenden)",
+ "A synced folder's full path, then Enter": "Vollständiger Pfad eines synchronisierten Ordners, dann Eingabe",
+ "Folder kept in sync between your devices": "Zwischen deinen Geräten synchronisierter Ordner",
+ "Keep my list in a synced folder": "Meine Liste in einem synchronisierten Ordner halten",
+ "Kept in {}": "Liegt in {}",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "Oder halte sie in einem Ordner, den du zwischen deinen Geräten synchronisierst (etwa mit Syncthing, Nextcloud oder Dropbox): Jedes Gerät legt dort seine Liste ab und übernimmt die der anderen. Nichts geht anderswohin.",
+ "Stop keeping your list in that folder": "Deine Liste nicht mehr in diesem Ordner halten",
+ "Bilby could not write to that folder: {}": "Bilby konnte nicht in diesen Ordner schreiben: {}",
+ "Type the folder's full path.": "Gib den vollständigen Pfad des Ordners ein.",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "Deine Liste liegt jetzt in diesem Ordner. Die Listen deiner anderen Geräte dort werden auch gelesen.",
+ "Your list is no longer kept in a folder.": "Deine Liste liegt nicht mehr in einem Ordner.",
+ "{} from your other devices are in your favourites. Install them all from there.": "{} von deinen anderen Geräten sind in deinen Favoriten. Installiere sie dort alle."
 }

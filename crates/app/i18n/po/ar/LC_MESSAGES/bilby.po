@@ -80,6 +80,14 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "عنوان قصير"
 
+msgctxt "TvShell"
+msgid "A synced folder's full path (empty to stop)"
+msgstr "المسار الكامل لمجلد متزامن (اتركه فارغًا للإيقاف)"
+
+msgctxt "SettingsCards"
+msgid "A synced folder's full path, then Enter"
+msgstr "المسار الكامل لمجلد متزامن، ثم Enter"
+
 msgctxt "SettingsCards"
 msgid "API key"
 msgstr "مفتاح API"
@@ -1185,6 +1193,10 @@ msgid "Flatpak"
 msgstr "Flatpak"
 
 msgctxt "SettingsCards"
+msgid "Folder kept in sync between your devices"
+msgstr "مجلد متزامن بين أجهزتك"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "لمن لا يريد أي حجب: تظهر أشياء البالغين كما هي بين كل شيء آخر، وتُفتح دون سؤال."
 
@@ -1550,6 +1562,10 @@ msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "إبقاء Bilby في علبة النظام عند إغلاق نافذته"
 
+msgctxt "TvShell"
+msgid "Keep my list in a synced folder"
+msgstr "احفظ قائمتي في مجلد متزامن"
+
 msgctxt "SettingsCards"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
 msgstr "الاستمرار في مشاركة التورنت مع الآخرين بعد تنزيله. عند الإيقاف، يُشارَك فقط أثناء تنزيله، كما هو حال كل تورنت."
@@ -1581,6 +1597,10 @@ msgstr "إبقاء {} على هذا الإصدار"
 msgctxt "DetailsBody"
 msgid "Kept at this version. Newer ones are not offered or installed."
 msgstr "مُبقى على هذا الإصدار. لا تُعرض الإصدارات الأحدث ولا تُثبَّت."
+
+msgctxt "SettingsCards"
+msgid "Kept in {}"
+msgstr "محفوظة في {}"
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
@@ -2091,6 +2111,10 @@ msgstr "برنامج ترميز الفيديو OpenH264 مقدَّم من Cisco 
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "يُفتح في Longboard، ويُتحكَّم فيه بجهاز التحكم عن بُعد"
+
+msgctxt "SettingsCards"
+msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
+msgstr "أو احفظها في مجلد تزامنه بين أجهزتك (عبر Syncthing أو Nextcloud أو Dropbox مثلًا): يحفظ كل جهاز قائمته هناك ويجلب قوائم الأجهزة الأخرى. لا يذهب شيء إلى أي مكان آخر."
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -3262,6 +3286,10 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "إيقاف"
 
+msgctxt "SettingsCards"
+msgid "Stop"
+msgstr "إيقاف"
+
 msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "إيقاف تنزيل {}"
@@ -3269,6 +3297,10 @@ msgstr "إيقاف تنزيل {}"
 msgctxt "TvShell"
 msgid "Stop downloading {}"
 msgstr "إيقاف تنزيل {}"
+
+msgctxt "SettingsCards"
+msgid "Stop keeping your list in that folder"
+msgstr "التوقف عن حفظ قائمتك في ذلك المجلد"
 
 msgctxt "SettingsCards"
 msgid "Stop waiting"

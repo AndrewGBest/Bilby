@@ -2212,5 +2212,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "Ce fichier n’est pas une liste d’apps enregistrée par Bilby ou par winget.",
  "{} No version for this device: {}.": "{} Pas de version pour cet appareil : {}.",
  "{} Open these to install them: {}.": "{} Ouvre celles-ci pour les installer : {}.",
- "{} from your list are now in your favourites. Install them all from there.": "{} de ta liste sont maintenant dans tes favoris. Installe-les toutes depuis là."
+ "{} from your list are now in your favourites. Install them all from there.": "{} de ta liste sont maintenant dans tes favoris. Installe-les toutes depuis là.",
+ "A synced folder's full path (empty to stop)": "Le chemin complet d’un dossier synchronisé (vide pour arrêter)",
+ "A synced folder's full path, then Enter": "Le chemin complet d’un dossier synchronisé, puis Entrée",
+ "Folder kept in sync between your devices": "Dossier synchronisé entre tes appareils",
+ "Keep my list in a synced folder": "Garder ma liste dans un dossier synchronisé",
+ "Kept in {}": "Gardée dans {}",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "Ou garde-la dans un dossier que tu synchronises entre tes appareils (avec Syncthing, Nextcloud ou Dropbox, par exemple) : chaque appareil y garde sa liste et récupère celles des autres. Rien ne va ailleurs.",
+ "Stop keeping your list in that folder": "Ne plus garder ta liste dans ce dossier",
+ "Bilby could not write to that folder: {}": "Bilby n’a pas pu écrire dans ce dossier : {}",
+ "Type the folder's full path.": "Tape le chemin complet du dossier.",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "Ta liste est maintenant gardée dans ce dossier. Les listes de tes autres appareils y sont lues aussi.",
+ "Your list is no longer kept in a folder.": "Ta liste n’est plus gardée dans un dossier.",
+ "{} from your other devices are in your favourites. Install them all from there.": "{} de tes autres appareils sont dans tes favoris. Installe-les toutes depuis là."
 }
