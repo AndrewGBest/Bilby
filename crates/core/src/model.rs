@@ -170,6 +170,19 @@ impl AppId {
             crate::torrent::remember(torrent);
             return Some(id);
         }
+        // Flathub's own install links, which its website's Install button gives:
+        // `appstream://org.gimp.GIMP` and `flatpak+https://dl.flathub.org/repo/appstream/
+        // org.gimp.GIMP.flatpakref` (or the same without `flatpak+`). The app's page in
+        // Bilby, not an install: the person installs from there.
+        if let Some(name) = input.strip_prefix("appstream://").or_else(|| input.strip_prefix("appstream:")) {
+            let name = name.trim_end_matches(".desktop");
+            return valid_key(SourceKind::Flathub, name).then(|| AppId::new(SourceKind::Flathub, name));
+        }
+        let plain = input.strip_prefix("flatpak+").unwrap_or(input);
+        if let Some(file) = plain.strip_prefix("https://dl.flathub.org/repo/appstream/") {
+            let name = file.split(['?', '#']).next().unwrap_or("").trim_end_matches(".flatpakref");
+            return valid_key(SourceKind::Flathub, name).then(|| AppId::new(SourceKind::Flathub, name));
+        }
         let stripped = input.trim_start_matches("https://").trim_start_matches("http://").trim_start_matches("www.");
         if let Some(rest) = stripped.strip_prefix("aur.archlinux.org/packages/") {
             let name = rest.split(['/', '?', '#']).next().unwrap_or("");
@@ -718,6 +731,18 @@ mod tests {
         assert_eq!(gh("  sharkdp/bat ").as_deref(), Some("github:sharkdp/bat"));
         assert_eq!(gh("github:sharkdp/bat").as_deref(), Some("github:sharkdp/bat"));
         assert_eq!(gh("https://aur.archlinux.org/packages/paru-bin").as_deref(), Some("aur:paru-bin"));
+        // Flathub's install links, as its website's Install button gives them.
+        assert_eq!(gh("appstream://org.gimp.GIMP").as_deref(), Some("flathub:org.gimp.GIMP"));
+        assert_eq!(gh("appstream:org.gimp.GIMP.desktop").as_deref(), Some("flathub:org.gimp.GIMP"));
+        assert_eq!(
+            gh("flatpak+https://dl.flathub.org/repo/appstream/org.gimp.GIMP.flatpakref").as_deref(),
+            Some("flathub:org.gimp.GIMP")
+        );
+        assert_eq!(
+            gh("https://dl.flathub.org/repo/appstream/org.gimp.GIMP.flatpakref").as_deref(),
+            Some("flathub:org.gimp.GIMP")
+        );
+        assert_eq!(gh("appstream://../etc/passwd"), None, "not an app's id");
         assert_eq!(gh("aur:yay").as_deref(), Some("aur:yay"));
         // The Microsoft Store's pages, new and old, and its id in either case.
         assert_eq!(

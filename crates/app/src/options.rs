@@ -232,18 +232,23 @@ impl Options {
     }
 }
 
-/// Is this something handed to Bilby to open, and not an option: a magnet link,
-/// or a torrent file by its place or its `file://` address?
+/// Is this something handed to Bilby to open, and not an option: a magnet link, a
+/// torrent file or a Flathub app's `.flatpakref` by its place or its `file://`
+/// address, or one of Flathub's install links (`appstream://`, `flatpak+https://`)?
 fn opens(argument: &str) -> bool {
     let small = argument.to_lowercase();
-    small.starts_with("magnet:?") || (!small.starts_with('-') && small.ends_with(".torrent"))
+    small.starts_with("magnet:?") // (not shown)
+        || small.starts_with("appstream:") // (not shown)
+        || small.starts_with("flatpak+https://") // (not shown)
+        || (!small.starts_with('-') && (small.ends_with(".torrent") || small.ends_with(".flatpakref")))
     // (not shown)
 }
 
 /// What was handed over, as the search box takes it. A file is named in full: a
 /// Bilby that is already running, and is told of it, may be in another folder.
 fn handed(argument: &str) -> String {
-    if argument.to_lowercase().starts_with("magnet:?") {
+    let small = argument.to_lowercase();
+    if small.starts_with("magnet:?") || small.starts_with("appstream:") || small.starts_with("flatpak+https://") {
         // (not shown)
         return argument.to_string();
     }
@@ -281,5 +286,14 @@ mod tests {
         // Anything else that is no option is still turned away.
         assert!(Options::from_args(["notes.txt"].map(String::from).into_iter()).is_err());
         assert!(Options::from_args(["--x.torrent"].map(String::from).into_iter()).is_err());
+        // Flathub's install links and files, handed over by the desktop.
+        for handed in
+            ["appstream://org.gimp.GIMP", "flatpak+https://dl.flathub.org/repo/appstream/org.gimp.GIMP.flatpakref"]
+        {
+            let o = Options::from_args([handed].map(String::from).into_iter()).unwrap();
+            assert_eq!(o.search.as_deref(), Some(handed));
+        }
+        let o = Options::from_args(["org.gimp.GIMP.flatpakref"].map(String::from).into_iter()).unwrap();
+        assert!(o.search.unwrap().ends_with("/org.gimp.GIMP.flatpakref"), "named in full");
     }
 }

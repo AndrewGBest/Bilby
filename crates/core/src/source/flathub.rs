@@ -35,6 +35,21 @@ pub struct Flathub {
     arch: Option<&'static str>,
 }
 
+/// The app a `.flatpakref` file is for, where it is one of Flathub's: its `Name=`,
+/// when its `Url=` is Flathub's repository. (A file for any other repository is not
+/// Flathub's to vouch for, and is not taken as such.)
+pub fn app_of_flatpakref(text: &str) -> Option<String> {
+    let field = |key: &str| text.lines().find_map(|line| line.strip_prefix(key).map(|value| value.trim().to_string()));
+    let header = "[Flatpak Ref]"; // (not shown)
+    if !text.trim_start().starts_with(header) || field("IsRuntime=").as_deref() == Some("true") {
+        return None;
+    }
+    let url = field("Url=")?;
+    let name = field("Name=")?;
+    (url.trim_end_matches('/') == "https://dl.flathub.org/repo" && valid_key(SourceKind::Flathub, &name))
+        .then_some(name)
+}
+
 /// Flathub's subcategories of Game for a kind of game, as freedesktop names them.
 /// Racing has none of its own there.
 fn game_subcategories(kind: &str) -> &'static [&'static str] {
@@ -853,6 +868,16 @@ pub fn decode_entities(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_flatpakref_from_flathub_names_its_app() {
+        let gimp = "[Flatpak Ref]\nName=org.gimp.GIMP\nBranch=stable\nTitle=org.gimp.GIMP from flathub\nIsRuntime=false\nUrl=https://dl.flathub.org/repo/\nSuggestRemoteName=flathub\nGPGKey=mQINBFlD\n";
+        assert_eq!(app_of_flatpakref(gimp).as_deref(), Some("org.gimp.GIMP"));
+        let elsewhere = gimp.replace("https://dl.flathub.org/repo/", "https://example.org/repo/");
+        assert_eq!(app_of_flatpakref(&elsewhere), None, "another repository is not Flathub's to vouch for");
+        assert_eq!(app_of_flatpakref(&gimp.replace("IsRuntime=false", "IsRuntime=true")), None);
+        assert_eq!(app_of_flatpakref("Name=org.gimp.GIMP\nUrl=https://dl.flathub.org/repo/"), None, "not a flatpakref");
+    }
 
     #[test]
     fn a_description_shows_the_characters_its_html_stands_for() {

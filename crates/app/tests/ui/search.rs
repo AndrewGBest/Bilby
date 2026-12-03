@@ -1005,3 +1005,27 @@ fn a_tv_narrows_search_results_by_kind_with_tiles() {
     s.store().invoke_open("kind:".into());
     assert_eq!(s.store().get_kind_filter(), "");
 }
+
+/// Flathub's website's Install button gives a `.flatpakref` (or an `appstream://` link):
+/// handed to Bilby, it opens that app's page here, where it is installed as usual.
+#[test]
+fn flathubs_install_links_open_the_apps_page() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let file = s.dirs.downloads.join("io.quillpad.Quillpad.flatpakref");
+    std::fs::create_dir_all(&s.dirs.downloads).unwrap();
+    std::fs::write(
+        &file,
+        "[Flatpak Ref]\nName=io.quillpad.Quillpad\nBranch=stable\nIsRuntime=false\nUrl=https://dl.flathub.org/repo/\n",
+    )
+    .unwrap();
+    s.app.search(&s.ui, file.to_string_lossy().as_ref());
+    assert_eq!(s.store().get_app().id, "flathub:io.quillpad.Quillpad");
+    assert!(s.store().get_details_open());
+    s.app.search(&s.ui, "appstream://org.sundial.Sundial");
+    assert_eq!(s.store().get_app().id, "flathub:org.sundial.Sundial");
+    // A file for another repository is not taken as Flathub's.
+    let other = s.dirs.downloads.join("other.flatpakref");
+    std::fs::write(&other, "[Flatpak Ref]\nName=io.quillpad.Quillpad\nUrl=https://example.org/repo/\n").unwrap();
+    s.app.search(&s.ui, other.to_string_lossy().as_ref());
+    assert_eq!(s.store().get_toast(), "That file is not one of Flathub's apps.");
+}

@@ -2224,5 +2224,6 @@
  "Type the folder's full path.": "Escribe la ruta completa de la carpeta.",
  "Your list is kept in that folder now. Your other devices' lists there are read too.": "Tu lista se guarda ahora en esa carpeta. También se leen allí las listas de tus otros dispositivos.",
  "Your list is no longer kept in a folder.": "Tu lista ya no se guarda en una carpeta.",
- "{} from your other devices are in your favourites. Install them all from there.": "{} de tus otros dispositivos están en tus favoritos. Instálalas todas desde allí."
+ "{} from your other devices are in your favourites. Install them all from there.": "{} de tus otros dispositivos están en tus favoritos. Instálalas todas desde allí.",
+ "That file is not one of Flathub's apps.": "Ese archivo no es de una app de Flathub."
 }

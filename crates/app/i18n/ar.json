@@ -2336,5 +2336,6 @@
  "Type the folder's full path.": "اكتب المسار الكامل للمجلد.",
  "Your list is kept in that folder now. Your other devices' lists there are read too.": "قائمتك محفوظة الآن في ذلك المجلد. وتُقرأ كذلك قوائم أجهزتك الأخرى هناك.",
  "Your list is no longer kept in a folder.": "لم تعد قائمتك محفوظة في مجلد.",
- "{} from your other devices are in your favourites. Install them all from there.": "{} من أجهزتك الأخرى في مفضلتك. ثبّتها كلها من هناك."
+ "{} from your other devices are in your favourites. Install them all from there.": "{} من أجهزتك الأخرى في مفضلتك. ثبّتها كلها من هناك.",
+ "That file is not one of Flathub's apps.": "هذا الملف ليس لأحد تطبيقات Flathub."
 }
