@@ -294,6 +294,10 @@ mod tests {
             assert_eq!(o.search.as_deref(), Some(handed));
         }
         let o = Options::from_args(["org.gimp.GIMP.flatpakref"].map(String::from).into_iter()).unwrap();
-        assert!(o.search.unwrap().ends_with("/org.gimp.GIMP.flatpakref"), "named in full");
+        let named = o.search.unwrap();
+        assert!(
+            named.ends_with("org.gimp.GIMP.flatpakref") && std::path::Path::new(&named).is_absolute(),
+            "named in full"
+        );
     }
 }
