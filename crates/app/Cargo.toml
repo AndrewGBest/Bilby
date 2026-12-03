@@ -102,6 +102,12 @@ name = "android.permission.INTERNET"
 [[package.metadata.android.uses_permission]]
 name = "android.permission.REQUEST_INSTALL_PACKAGES"
 
+# Seeing which apps are installed: Android hides other apps' packages from an app
+# unless it says it needs them, and a store needs them all (to notice an app it
+# installed has been removed). One of the uses Android names for it.
+[[package.metadata.android.uses_permission]]
+name = "android.permission.QUERY_ALL_PACKAGES"
+
 # A TV has no touch screen, and a phone is not a TV: neither is required.
 [[package.metadata.android.uses_feature]]
 name = "android.hardware.touchscreen"

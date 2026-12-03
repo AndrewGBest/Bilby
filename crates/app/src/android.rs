@@ -183,3 +183,36 @@ fn load_installer(env: &mut jni::AttachGuard, activity: &JObject) -> jni::errors
         .l()?;
     env.new_global_ref(class)
 }
+
+/// Is this package installed? `None` when Android could not be asked. Android shows an
+/// app only the packages it may see: an app store may see them all
+/// (`QUERY_ALL_PACKAGES`, in the manifest), without which every one is "not found".
+pub fn has_package(name: &str) -> Option<bool> {
+    let app = APP.get()?;
+    let vm = unsafe { jni::JavaVM::from_raw(app.vm_as_ptr().cast()) }.ok()?;
+    let mut env = vm.attach_current_thread().ok()?;
+    let activity = unsafe { JObject::from_raw(app.activity_as_ptr().cast()) };
+    let asked = (|| -> jni::errors::Result<()> {
+        let manager =
+            env.call_method(&activity, "getPackageManager", "()Landroid/content/pm/PackageManager;", &[])?.l()?;
+        let package = env.new_string(name)?;
+        env.call_method(
+            &manager,
+            "getPackageInfo",
+            "(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;",
+            &[JValue::Object(&package), JValue::Int(0)],
+        )?;
+        Ok(())
+    })();
+    // Not installed: Android throws "NameNotFoundException", which is the answer. Any
+    // other trouble says nothing either way.
+    if env.exception_check().unwrap_or(false) {
+        let thrown = env.exception_occurred().ok();
+        let _ = env.exception_clear();
+        let not_found = thrown.is_some_and(|thrown| {
+            env.is_instance_of(&thrown, "android/content/pm/PackageManager$NameNotFoundException").unwrap_or(false)
+        });
+        return not_found.then_some(false);
+    }
+    asked.ok().map(|_| true)
+}
