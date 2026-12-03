@@ -26,6 +26,10 @@ COMMANDS:
     install <id> [n]       Download and install option n (default 1) of an app
     library                Apps installed through the store
     updates                Check the library for newer releases
+    upgrade [id]...        Install the updates the library's apps have (all, or these),
+                           as the app does: not one held back, nor a version skipped
+    remove <id>            Take an app out of the library, and uninstall what the store
+                           put on this computer for it
     export [file]          Write the library and favourites to a file (no settings, no token)
     import <file>          Add an exported library and favourites to this device
     classify <file name>   Explain how a release file name is interpreted
@@ -142,6 +146,8 @@ fn main() -> ExitCode {
             library(&catalog, &state_path, true);
             Ok(())
         }
+        Some("upgrade") => upgrade(&catalog, &dirs, &state_path, &args[1..]),
+        Some("remove") if args.len() == 2 => remove(&dirs, &state_path, &args[1]),
         Some("scan") => {
             scan(&args[1..]);
             Ok(())
@@ -317,7 +323,7 @@ fn install_cmd(
     choice: Option<&String>,
 ) -> Result<(), String> {
     let details = catalog.details(&parse_id(id)?).map_err(|e| e.to_string())?;
-    let release = details.release.ok_or_else(|| details.unavailable_reason.clone().unwrap_or_default())?;
+    let release = details.release.clone().ok_or_else(|| details.unavailable_reason.clone().unwrap_or_default())?;
     let n: usize = match choice {
         Some(c) => c.parse().map_err(|_| format!("\"{c}\" is not an option number"))?,
         None => 1,
@@ -356,26 +362,144 @@ fn install_cmd(
     )
     .map_err(|e| e.to_string())?;
     println!("{}", outcome.message);
-    if !matches!(
-        option.plan.action,
-        install::Action::ShowCommand
-            | install::Action::RunCommand
-            | install::Action::BuildFromAur
-            | install::Action::OpenStore
-    ) {
-        let mut state = state_to_change(state_path).map_err(|e| format!("installed, but {e}"))?;
-        let mut entry =
-            InstalledApp::new(&details.summary, &release.version, &option.label(), &option.asset.name, now_unix());
-        entry.path = outcome.file.as_ref().map(|p| p.display().to_string());
-        entry.store_managed = outcome.store_managed;
-        if let (true, Some(file)) = (outcome.store_managed, outcome.file.as_ref()) {
-            if install::add_menu_entry(dirs, &entry.id, &entry.name, file).is_ok() {
-                println!("Added to your app menu.");
+    record(dirs, state_path, &details, &release.version, option, &outcome)
+}
+
+/// Keep an install that went through in the library, as the app does (see
+/// `install::finish`): its entry, its menu entry, and the file of the version before
+/// taken away.
+fn record(
+    dirs: &Dirs,
+    state_path: &Path,
+    details: &bilby_core::model::AppDetails,
+    version: &str,
+    option: &bilby_core::model::InstallOption,
+    outcome: &install::Outcome,
+) -> Result<(), String> {
+    use install::finish::{self, Keeper, Step};
+    if finish::keeper(&option.plan.action) != Keeper::Library {
+        return Ok(());
+    }
+    let mut state = state_to_change(state_path).map_err(|e| format!("installed, but {e}"))?;
+    let id = details.summary.id.to_string();
+    let before = state.installed(&id).cloned();
+    let finished = finish::finish(finish::Done {
+        summary: &details.summary,
+        name: &details.summary.name,
+        version,
+        label: &option.label(),
+        file_name: &option.asset.name,
+        outcome,
+        before: before.as_ref(),
+        is_bilby: false,
+        kept_at: None,
+        seen: None,
+        offered: None,
+        now: now_unix(),
+    });
+    for step in &finished.steps {
+        match step {
+            Step::MenuEntry { id, name, file } => {
+                if install::add_menu_entry(dirs, id, name, file).is_ok() {
+                    println!("Added to your app menu.");
+                }
+            }
+            Step::RemoveOld(old) => {
+                install::remove_placed(dirs, old);
+            }
+            Step::BecomeBilby(_) => {}
+        }
+    }
+    state.record_install(finished.entry);
+    state.save(state_path).map_err(|e| format!("installed, but the library could not be saved: {e}"))
+}
+
+/// Install the updates the library's apps have: every one, or those named. As in the
+/// app: the best file for this computer, and not an app held at its version or an
+/// update the person chose to skip.
+fn upgrade(catalog: &Catalog, dirs: &Dirs, state_path: &Path, named: &[String]) -> Result<(), String> {
+    let state = State::load(state_path);
+    let wanted: Vec<&InstalledApp> = state
+        .library
+        .iter()
+        .filter(|app| named.is_empty() || named.iter().any(|id| id.eq_ignore_ascii_case(&app.id)))
+        .collect();
+    if let Some(unknown) = named.iter().find(|id| !wanted.iter().any(|app| app.id.eq_ignore_ascii_case(id))) {
+        return Err(format!("{unknown} is not in the library; see `bilby-cli library`"));
+    }
+    let apps: Vec<_> = wanted.iter().filter_map(|a| Some((AppId::parse(&a.id)?, a.version.clone()))).collect();
+    let statuses = catalog.check_updates(&apps);
+    let (mut done, mut failed) = (0, 0);
+    for (app, status) in wanted.iter().zip(statuses) {
+        let UpdateStatus::Available { version, .. } = status else { continue };
+        if app.held || version == app.skipped_version {
+            println!("{}: {version} is there, left as you asked", app.id);
+            continue;
+        }
+        println!("{}: {} → {version}", app.id, app.version);
+        let attempt = (|| -> Result<(), String> {
+            let details = catalog.details(&parse_id(&app.id)?).map_err(|e| e.to_string())?;
+            let release =
+                details.release.clone().ok_or_else(|| details.unavailable_reason.clone().unwrap_or_default())?;
+            let option = release.options.first().ok_or("nothing for this computer in the new version")?;
+            let http = catalog.http();
+            let outcome = install::execute(
+                &option.plan,
+                &option.asset,
+                http.as_ref(),
+                dirs,
+                &|path: &std::path::Path| match std::env::var_os("BILBY_NO_OPEN") {
+                    Some(_) => Ok(()),
+                    None => install::open_with_system(path),
+                },
+                &mut |_, _| true,
+            )
+            .map_err(|e| e.to_string())?;
+            record(dirs, state_path, &details, &release.version, option, &outcome)
+        })();
+        match attempt {
+            Ok(()) => done += 1,
+            Err(e) => {
+                failed += 1;
+                eprintln!("  could not be updated: {e}");
             }
         }
-        state.record_install(entry);
-        state.save(state_path).map_err(|e| format!("installed, but the library could not be saved: {e}"))?;
     }
+    match (done, failed) {
+        (0, 0) => println!("Everything is up to date."),
+        _ => println!("{done} updated, {failed} not."),
+    }
+    if failed > 0 {
+        return Err(format!("{failed} could not be updated"));
+    }
+    Ok(())
+}
+
+/// Take an app out of the library, and uninstall what the store put on this computer
+/// for it: a file it placed (in its own Applications folder only), its menu entry, a
+/// Flatpak. What the system's package manager installed is its to remove: the command
+/// is said.
+fn remove(dirs: &Dirs, state_path: &Path, id: &str) -> Result<(), String> {
+    let mut state = state_to_change(state_path)?;
+    let entry = state.remove(id).ok_or_else(|| format!("{id} is not in the library; see `bilby-cli library`"))?;
+    if let (true, Some(path)) = (entry.store_managed, entry.path.as_deref()) {
+        if install::remove_placed(dirs, Path::new(path)) {
+            println!("Removed {path}");
+        }
+    }
+    install::remove_menu_entry(dirs, &entry.id);
+    let bundled = Some(entry.flatpak.as_str()).filter(|f| install::flatpak_app_id_ok(f));
+    if let Some(app_id) = entry.id.strip_prefix("flathub:").or(bundled) {
+        let ran = std::process::Command::new(&dirs.flatpak)
+            .args(["uninstall", "--noninteractive", "--assumeyes", app_id])
+            .status();
+        match ran {
+            Ok(status) if status.success() => println!("Flatpak uninstalled {app_id}."),
+            _ => eprintln!("Flatpak could not uninstall {app_id}: run `flatpak uninstall {app_id}`."),
+        }
+    }
+    state.save(state_path).map_err(|e| format!("the library could not be saved: {e}"))?;
+    println!("{} is no longer in the library.", entry.name);
     Ok(())
 }
 

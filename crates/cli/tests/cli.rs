@@ -199,3 +199,35 @@ fn a_library_moves_between_devices_with_export_and_import() {
     assert!(!bad.status.success());
     assert!(String::from_utf8_lossy(&bad.stderr).contains("couldn't read"));
 }
+
+/// An older version in the library is upgraded as the app would (the file it replaces
+/// taken away), and a removed app leaves the library with the file the store placed.
+#[cfg(target_os = "linux")]
+#[test]
+fn upgrade_then_remove() {
+    let home = home();
+    let installed = run_in(&home, &["--demo", "install", "github:tidewave/tidewave"]);
+    assert!(installed.status.success(), "{}", String::from_utf8_lossy(&installed.stderr));
+    // As if it had been installed a version ago.
+    let state = find(&home, "demo-state.json").expect("the library");
+    let placed = find(&home, "Tidewave-3.4.0-x86_64.AppImage").expect("the placed file");
+    let older = placed.with_file_name("Tidewave-3.3.0-x86_64.AppImage");
+    std::fs::rename(&placed, &older).unwrap();
+    let text =
+        std::fs::read_to_string(&state).unwrap().replace("v3.4.0", "v3.3.0").replace("3.4.0-x86_64", "3.3.0-x86_64");
+    std::fs::write(&state, text).unwrap();
+
+    let upgraded = run_in(&home, &["--demo", "upgrade"]);
+    let said = String::from_utf8_lossy(&upgraded.stdout);
+    assert!(upgraded.status.success() && said.contains("v3.3.0 → v3.4.0") && said.contains("1 updated"), "{said}");
+    assert!(placed.is_file() && !older.exists(), "the new file in place of the old");
+    let again = run_in(&home, &["--demo", "upgrade"]);
+    assert!(String::from_utf8_lossy(&again.stdout).contains("Everything is up to date."));
+    let unknown = run_in(&home, &["--demo", "upgrade", "github:no/such"]);
+    assert!(!unknown.status.success());
+
+    let removed = run_in(&home, &["--demo", "remove", "github:tidewave/tidewave"]);
+    assert!(removed.status.success() && !placed.exists(), "{}", String::from_utf8_lossy(&removed.stdout));
+    assert!(String::from_utf8_lossy(&run_in(&home, &["--demo", "library"]).stdout).contains("Nothing here yet"));
+    assert!(!run_in(&home, &["--demo", "remove", "github:tidewave/tidewave"]).status.success(), "not there any more");
+}

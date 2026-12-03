@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- `bilby-cli upgrade [id]...` installs the updates the library's apps have (every one,
+  or those named), as the app does, leaving held apps and skipped versions alone; and
+  `bilby-cli remove <id>` takes an app out of the library with what the store put on
+  the computer for it.
 - An app's page no longer calls the version it offers "older" when a fix for an old
   line came out after it (Godot 3.6.3 after 4.7.2): its list of versions is in the
   same order as the one offered is chosen by.
