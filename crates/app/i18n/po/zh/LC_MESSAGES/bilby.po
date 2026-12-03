@@ -317,6 +317,14 @@ msgid "And {} more in the folder."
 msgstr "文件夹中还有 {} 个。"
 
 msgctxt "SettingsCards"
+msgid "Any age"
+msgstr "任何年龄"
+
+msgctxt "TvShell"
+msgid "Any age"
+msgstr "任何年龄"
+
+msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "应用菜单"
 
@@ -1193,6 +1201,18 @@ msgid "Folder kept in sync between your devices"
 msgstr "在你的设备之间同步的文件夹"
 
 msgctxt "SettingsCards"
+msgid "For ages"
+msgstr "适用年龄"
+
+msgctxt "TvShell"
+msgid "For ages (in Family mode)"
+msgstr "适用年龄（家庭模式下）"
+
+msgctxt "TvShell"
+msgid "For ages: what is rated for older children is left out too"
+msgstr "适用年龄：为较大儿童评级的内容也会被排除"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "适合完全不想遮盖的人：成人内容会原样显示在其他内容之中，打开时也不再询问。"
 
@@ -1259,6 +1279,10 @@ msgstr "GE-Proton"
 msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
+
+msgctxt "SettingsCards"
+msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
+msgstr "为较大儿童评级的游戏和应用也会被排除，依据你所在国家的评级（PEGI、ESRB、USK）或应用自身的评级。许多应用没有评级，这些应用会显示。"
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -3594,6 +3618,14 @@ msgstr "上下键在列表中移动。确定键更改高亮的设置。左键是
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "上下键阅读,按 OK 或返回关闭。"
+
+msgctxt "SettingsCards"
+msgid "Up to {}"
+msgstr "{} 岁及以下"
+
+msgctxt "TvShell"
+msgid "Up to {}"
+msgstr "{} 岁及以下"
 
 msgctxt "AppRow"
 msgid "Update"

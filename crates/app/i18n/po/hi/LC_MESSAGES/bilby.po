@@ -317,6 +317,14 @@ msgid "And {} more in the folder."
 msgstr "और {} फ़ोल्डर में हैं।"
 
 msgctxt "SettingsCards"
+msgid "Any age"
+msgstr "कोई भी उम्र"
+
+msgctxt "TvShell"
+msgid "Any age"
+msgstr "कोई भी उम्र"
+
+msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "ऐप मेन्यू"
 
@@ -1193,6 +1201,18 @@ msgid "Folder kept in sync between your devices"
 msgstr "आपके डिवाइसों के बीच सिंक होने वाला फ़ोल्डर"
 
 msgctxt "SettingsCards"
+msgid "For ages"
+msgstr "उम्र के लिए"
+
+msgctxt "TvShell"
+msgid "For ages (in Family mode)"
+msgstr "उम्र के लिए (फ़ैमिली मोड में)"
+
+msgctxt "TvShell"
+msgid "For ages: what is rated for older children is left out too"
+msgstr "उम्र के लिए: बड़े बच्चों के लिए रेटेड चीज़ें भी हटा दी जाती हैं"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "उनके लिए जिन्हें कोई परदा नहीं चाहिए: वयस्क चीज़ें जैसी हैं वैसी ही, बाकी सब के बीच दिखती हैं, और बिना पूछे खुलती हैं।"
 
@@ -1259,6 +1279,10 @@ msgstr "GE-Proton"
 msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
+
+msgctxt "SettingsCards"
+msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
+msgstr "बड़े बच्चों के लिए रेटेड गेम और ऐप भी हटा दिए जाते हैं, आपके देश की रेटिंग (PEGI, ESRB, USK) या ऐप की अपनी रेटिंग के अनुसार। बहुत से ऐप की कोई रेटिंग नहीं होती, और वे दिखाए जाते हैं।"
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -3597,6 +3621,14 @@ msgstr "ऊपर और नीचे से सूची में चलें
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "पढ़ने के लिए ऊपर और नीचे। बंद करने के लिए OK या वापस।"
+
+msgctxt "SettingsCards"
+msgid "Up to {}"
+msgstr "{} तक"
+
+msgctxt "TvShell"
+msgid "Up to {}"
+msgstr "{} तक"
 
 msgctxt "AppRow"
 msgid "Update"

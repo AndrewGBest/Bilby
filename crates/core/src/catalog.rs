@@ -523,8 +523,9 @@ impl Catalog {
                 if self.parental.family_mode || !self.parental.adult_on_home {
                     apps.retain(|app| !app.adult);
                 }
-                // Gambling and piracy are never recommended, whatever the settings.
-                apps.retain(|app| !app.restricted);
+                // Gambling and piracy are never recommended, whatever the settings; and
+                // in Family mode, nothing rated older than its age.
+                apps.retain(|app| !app.restricted && !self.parental.too_old(app));
                 for app in &mut apps {
                     app.rating = app.rating.or_else(|| self.rating_for(&app.id));
                 }
@@ -634,7 +635,7 @@ impl Catalog {
             if self.parental.family_mode || !self.parental.adult_on_home {
                 list.apps.retain(|app| !app.adult);
             }
-            list.apps.retain(|app| !app.restricted);
+            list.apps.retain(|app| !app.restricted && !self.parental.too_old(app));
             // Launchers and game tools have a page of their own: the whole of Games is
             // the games themselves (Bilby's own picks aside, which name the launchers).
             if kind == Some(("games", None)) && list.title != Self::PICKS {
@@ -870,7 +871,9 @@ impl Catalog {
             // Never what is for adults, in a list nobody searched for; and gambling
             // and piracy are never put forward, whatever the settings.
             .filter(|app| {
-                !app.restricted && !(app.adult && (self.parental.family_mode || !self.parental.adult_on_home))
+                !app.restricted
+                    && !(app.adult && (self.parental.family_mode || !self.parental.adult_on_home))
+                    && !self.parental.too_old(app)
             })
             .take(limit)
             .collect();
@@ -959,7 +962,7 @@ impl Catalog {
         };
         let mut summary = source.summary(&id.key).map_err(named)?;
         self.name_as_listed(&mut summary);
-        if (summary.adult || summary.restricted) && self.parental.family_mode {
+        if ((summary.adult || summary.restricted) && self.parental.family_mode) || self.parental.too_old(&summary) {
             return Err(Error::Unsupported("This is not available while Family mode is on.".into()));
         }
         let releases = source.releases(&id.key).map_err(named)?;
@@ -1216,7 +1219,7 @@ impl Catalog {
         }
         // Family mode: nothing for adults, and no word that anything was left out.
         if self.parental.family_mode {
-            hits.retain(|(app, _)| !app.adult && !app.restricted);
+            hits.retain(|(app, _)| !app.adult && !app.restricted && !self.parental.too_old(app));
         }
         let mut apps = crate::rank::sort(query, hits);
         // A service named outright ("plex"): every way of using it that is kept on

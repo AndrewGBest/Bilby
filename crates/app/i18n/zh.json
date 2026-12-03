@@ -2199,5 +2199,11 @@
  "That file is not one of Flathub's apps.": "该文件不属于 Flathub 的应用。",
  "Pick of the day": "今日推荐",
  "New on F-Droid": "F-Droid 新上架",
- "New on Steam": "Steam 新上架"
+ "New on Steam": "Steam 新上架",
+ "Any age": "任何年龄",
+ "For ages": "适用年龄",
+ "For ages (in Family mode)": "适用年龄（家庭模式下）",
+ "For ages: what is rated for older children is left out too": "适用年龄：为较大儿童评级的内容也会被排除",
+ "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "为较大儿童评级的游戏和应用也会被排除，依据你所在国家的评级（PEGI、ESRB、USK）或应用自身的评级。许多应用没有评级，这些应用会显示。",
+ "Up to {}": "{} 岁及以下"
 }

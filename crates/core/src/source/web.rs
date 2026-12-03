@@ -177,6 +177,7 @@ pub fn summary_of(host: &str) -> AppSummary {
         discount: None,
         controls: Default::default(),
         adult: known.is_some_and(|s| s.adult) || adult_host(host),
+        min_age: None,
         restricted: restricted_host(host),
     }
 }

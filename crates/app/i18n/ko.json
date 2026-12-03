@@ -2199,5 +2199,11 @@
  "That file is not one of Flathub's apps.": "이 파일은 Flathub 앱의 파일이 아닙니다.",
  "Pick of the day": "오늘의 추천",
  "New on F-Droid": "F-Droid 신규",
- "New on Steam": "Steam 신규"
+ "New on Steam": "Steam 신규",
+ "Any age": "모든 연령",
+ "For ages": "연령",
+ "For ages (in Family mode)": "연령(가족 모드에서)",
+ "For ages: what is rated for older children is left out too": "연령: 더 나이 많은 아이용으로 등급이 매겨진 것도 제외됩니다",
+ "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "더 나이 많은 아이용으로 등급이 매겨진 게임과 앱도 사용자 국가의 등급(PEGI, ESRB, USK) 또는 앱 자체 등급에 따라 제외됩니다. 등급이 없는 앱이 많으며, 그런 앱은 표시됩니다.",
+ "Up to {}": "{}세까지"
 }

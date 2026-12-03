@@ -45,6 +45,48 @@ pub struct Policy {
     pub family_mode: bool,
     /// Adult things may appear on the home page (covered, like everywhere).
     pub adult_on_home: bool,
+    /// In Family mode, the age of the youngest who uses the device: what is rated for
+    /// older people is left out as well. `None` for no age: only what is for adults.
+    pub up_to_age: Option<u8>,
+}
+
+/// The ages Family mode can be set to, where the rating systems draw their lines
+/// (PEGI 7, 12 and 16; ESRB's Teen falls above 12).
+pub const AGES: [u8; 3] = [7, 12, 16];
+
+impl Policy {
+    /// Is this left out in Family mode for its age? Something with no rating is not:
+    /// most apps have none, and hiding them all would leave little. (What is for
+    /// adults is left out whatever its rating says.)
+    pub fn too_old(&self, app: &crate::model::AppSummary) -> bool {
+        self.family_mode && self.up_to_age.is_some_and(|age| app.min_age.is_some_and(|min| min > age))
+    }
+}
+
+/// The youngest age a game rating is for, from the body that gave it (as Steam numbers
+/// them: 1 the ESRB, 5 Australia's board) and the rating itself. Most are an age
+/// already (PEGI "12", USK "16"); the ESRB and Australia use letters. `None` for a
+/// rating that is not known here.
+pub fn age_of_rating(agency: u32, rating: &str) -> Option<u8> {
+    let rating = rating.trim().to_ascii_lowercase();
+    if let Ok(age) = rating.parse::<u8>() {
+        return Some(age.min(18));
+    }
+    match (agency, rating.as_str()) {
+        // The ESRB: Early Childhood, Everyone, Everyone 10+, Teen, Mature 17+, Adults Only.
+        (1, "ec") => Some(3),
+        (1, "e") => Some(6),
+        (1, "e10") => Some(10),
+        (1, "t") => Some(13),
+        (1, "m") => Some(17),
+        (1, "ao") => Some(18),
+        // Australia: General, Parental Guidance, Mature, MA15+, R18+, X18+.
+        (5, "g") => Some(0),
+        (5, "pg") => Some(8),
+        (5, "m" | "ma15") => Some(15),
+        (5, "r18" | "x18") => Some(18),
+        _ => None,
+    }
 }
 
 /// What stands between the person and something guarded.
@@ -118,9 +160,33 @@ mod tests {
         assert_eq!(to_open_adult(usual, true, true, false), Gate::Pin);
         assert_eq!(to_open_adult(usual, true, false, true), Gate::Open, "entered earlier in this sitting");
         // Family mode is absolute.
-        let family = Policy { family_mode: true, adult_on_home: true };
+        let family = Policy { family_mode: true, adult_on_home: true, up_to_age: None };
         assert_eq!(to_open_adult(family, true, true, true), Gate::Blocked);
         assert_eq!(to_open_adult(family, false, true, false), Gate::Blocked);
+    }
+
+    #[test]
+    fn family_mode_with_an_age_leaves_out_what_is_rated_older() {
+        let rated = |age: Option<u8>| {
+            let mut app = crate::model::AppSummary::new(crate::model::AppId::parse("steam:1").unwrap(), "A game");
+            app.min_age = age;
+            app
+        };
+        let twelve = Policy { family_mode: true, adult_on_home: false, up_to_age: Some(12) };
+        assert!(twelve.too_old(&rated(Some(16))));
+        assert!(!twelve.too_old(&rated(Some(12))), "rated for twelve is for twelve");
+        assert!(!twelve.too_old(&rated(None)), "no rating, nothing to go by");
+        assert!(!Policy { family_mode: false, ..twelve }.too_old(&rated(Some(18))), "only in Family mode");
+        assert!(!Policy { up_to_age: None, ..twelve }.too_old(&rated(Some(16))), "no age chosen");
+        // Ratings as Steam gives them in the UK, the US, Germany and Australia.
+        assert_eq!(age_of_rating(2, "12"), Some(12));
+        assert_eq!(age_of_rating(1, "m"), Some(17));
+        assert_eq!(age_of_rating(1, "e10"), Some(10));
+        assert_eq!(age_of_rating(4, "6"), Some(6));
+        assert_eq!(age_of_rating(5, "ma15"), Some(15));
+        assert_eq!(age_of_rating(5, "m"), Some(15), "Australia's M is not the ESRB's");
+        assert_eq!(age_of_rating(1, "rp"), None, "rating pending");
+        assert_eq!(age_of_rating(9, "z"), None);
     }
 
     #[test]

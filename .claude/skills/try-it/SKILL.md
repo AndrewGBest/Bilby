@@ -25,7 +25,7 @@ report written beside it (what was on screen, as `key=value` lines).
 - `--as <platform>`: be another device; `cargo run -q -p bilby-cli -- --list-platforms`.
 - `--page discover|search|library|settings|system`, `--open <app id>`, `--search <words>`.
 - `--lang <code>`, `--theme light|dark`.
-- `--script "<steps>"`: `up down left right ok back tab wait click:X,Y wheel:X,Y text:WORD install:N`,
+- `--script "<steps>"`: `up down left right ok back tab wait click:X,Y wheel:X,Y text:WORD install:N section:N`,
   one step every quarter second. A page that loads from the network needs waiting
   for: put about forty `wait` before the first press.
 - `--settle <ms>`: how long to wait after the script before the picture (default 600).

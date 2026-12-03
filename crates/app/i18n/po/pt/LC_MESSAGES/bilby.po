@@ -317,6 +317,14 @@ msgid "And {} more in the folder."
 msgstr "E mais {} na pasta."
 
 msgctxt "SettingsCards"
+msgid "Any age"
+msgstr "Qualquer idade"
+
+msgctxt "TvShell"
+msgid "Any age"
+msgstr "Qualquer idade"
+
+msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "Menu de apps"
 
@@ -1193,6 +1201,18 @@ msgid "Folder kept in sync between your devices"
 msgstr "Pasta sincronizada entre seus dispositivos"
 
 msgctxt "SettingsCards"
+msgid "For ages"
+msgstr "Para idades"
+
+msgctxt "TvShell"
+msgid "For ages (in Family mode)"
+msgstr "Para idades (no modo família)"
+
+msgctxt "TvShell"
+msgid "For ages: what is rated for older children is left out too"
+msgstr "Para idades: o que é classificado para crianças mais velhas também fica de fora"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "Para quem não quer cobertura nenhuma: o conteúdo adulto é mostrado como é, no meio de todo o resto, e abre sem perguntar."
 
@@ -1259,6 +1279,10 @@ msgstr "GE-Proton"
 msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
+
+msgctxt "SettingsCards"
+msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
+msgstr "Jogos e apps classificados para crianças mais velhas também ficam de fora, pela classificação do seu país (PEGI, ESRB, USK) ou pela do próprio app. Muitos apps não têm classificação, e esses são mostrados."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -3597,6 +3621,14 @@ msgstr "Cima e Baixo percorrem a lista. OK altera a configuração destacada. Es
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "Cima e baixo para ler. OK ou Voltar para fechar."
+
+msgctxt "SettingsCards"
+msgid "Up to {}"
+msgstr "Até {}"
+
+msgctxt "TvShell"
+msgid "Up to {}"
+msgstr "Até {}"
 
 msgctxt "AppRow"
 msgid "Update"

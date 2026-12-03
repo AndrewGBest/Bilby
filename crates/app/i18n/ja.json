@@ -2199,5 +2199,11 @@
  "That file is not one of Flathub's apps.": "そのファイルは Flathub のアプリのものではありません。",
  "Pick of the day": "今日のおすすめ",
  "New on F-Droid": "F-Droid の新着",
- "New on Steam": "Steam の新着"
+ "New on Steam": "Steam の新着",
+ "Any age": "年齢を問わない",
+ "For ages": "対象年齢",
+ "For ages (in Family mode)": "対象年齢（ファミリーモードで）",
+ "For ages: what is rated for older children is left out too": "対象年齢：年上の子ども向けに区分されたものも除外します",
+ "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "年上の子ども向けに区分されたゲームやアプリも、あなたの国の区分（PEGI、ESRB、USK）またはアプリ自身の区分に従って除外します。区分のないアプリも多く、それらは表示されます。",
+ "Up to {}": "{} 歳まで"
 }

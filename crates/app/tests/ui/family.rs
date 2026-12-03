@@ -283,3 +283,65 @@ fn wrong_pins_in_a_row_make_the_next_wait() {
     );
     assert!(s.saved().settings.family_mode, "the right PIN is not taken while waiting");
 }
+
+/// Family mode with an age: what is rated for older children is left out too, here as
+/// everywhere on the page; choosing a younger age needs no PIN, an older one does.
+#[test]
+fn family_mode_for_an_age_leaves_out_what_is_rated_older() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    let reel = "flathub:org.reelstudio.Reel";
+    s.app.open(&s.ui, reel);
+    assert!(s.store().get_details_open(), "rated Teen, and no age chosen");
+    s.store().invoke_close_details();
+    s.store().invoke_set_family_mode(true);
+    s.store().set_page(3);
+    s.store().set_settings_section(6);
+    assert!(s.has("Any age") && s.has("Up to 12"));
+    s.store().invoke_set_family_age(12);
+    assert_eq!(s.store().get_family_age(), 12);
+    assert_eq!(s.saved().settings.family_age, Some(12));
+    s.app.open(&s.ui, reel);
+    // Teen is older than twelve: the page says it is not available, and nothing more.
+    let said = s.store().get_details_error();
+    assert!(said.contains("Family mode"), "{said:?} {}", s.store().get_app().name);
+    assert_eq!(s.store().get_options().row_count(), 0, "nothing to install");
+    s.store().invoke_close_details();
+    s.store().invoke_set_family_age(16);
+    s.app.open(&s.ui, reel);
+    assert!(s.store().get_details_open() && s.store().get_details_error().is_empty(), "and younger than sixteen");
+    s.store().invoke_close_details();
+
+    // With a PIN, a younger age is anyone's to choose; an older one, or none, asks.
+    s.store().invoke_set_pin();
+    s.store().invoke_gate_pin("2580".into());
+    s.store().invoke_gate_pin("2580".into());
+    s.store().invoke_set_family_age(7);
+    assert_eq!((s.store().get_gate(), s.saved().settings.family_age), (0, Some(7)));
+    s.store().invoke_set_family_age(0);
+    assert_eq!(s.store().get_gate(), 2, "the PIN is asked for");
+    assert_eq!(s.saved().settings.family_age, Some(7));
+}
+
+/// On a TV, the row under Family mode steps through the ages, with the remote.
+#[test]
+fn a_tv_steps_through_family_modes_ages() {
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    // To Settings, as the TV's own test of its settings goes there.
+    s.press(Key::UpArrow);
+    s.press(Key::UpArrow);
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert_eq!(s.store().get_page(), 3);
+    s.tv_down_to("Family mode: nothing for adults is shown anywhere");
+    s.press(Key::Return);
+    assert!(s.saved().settings.family_mode);
+    s.press(Key::DownArrow);
+    assert!(s.tv_on("For ages: what is rated for older children is left out too"));
+    for age in [7, 12, 16, 0] {
+        s.press(Key::Return);
+        assert_eq!(s.store().get_family_age(), age);
+    }
+    assert_eq!(s.saved().settings.family_age, None);
+}

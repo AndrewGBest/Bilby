@@ -983,6 +983,9 @@ export global Store {
     callback set-close-to-tray(bool);
     callback set-prefer-kind(int);
     callback set-family-mode(bool);
+    // Family mode's age: what is rated for older is left out too. 0 for no age.
+    in property <int> family-age;
+    callback set-family-age(int);
     callback set-adult-on-home(bool);
     callback set-adult-uncovered(bool);
     callback set-pin-for-installs(bool);

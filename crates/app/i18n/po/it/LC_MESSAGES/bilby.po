@@ -317,6 +317,14 @@ msgid "And {} more in the folder."
 msgstr "E altri {} nella cartella."
 
 msgctxt "SettingsCards"
+msgid "Any age"
+msgstr "Qualsiasi età"
+
+msgctxt "TvShell"
+msgid "Any age"
+msgstr "Qualsiasi età"
+
+msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "Menu delle app"
 
@@ -1193,6 +1201,18 @@ msgid "Folder kept in sync between your devices"
 msgstr "Cartella sincronizzata tra i tuoi dispositivi"
 
 msgctxt "SettingsCards"
+msgid "For ages"
+msgstr "Per età"
+
+msgctxt "TvShell"
+msgid "For ages (in Family mode)"
+msgstr "Per età (in modalità famiglia)"
+
+msgctxt "TvShell"
+msgid "For ages: what is rated for older children is left out too"
+msgstr "Per età: anche ciò che è classificato per bambini più grandi viene escluso"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "Per chi non vuole alcuna copertura: i contenuti per adulti sono mostrati così come sono, in mezzo a tutto il resto, e si aprono senza domande."
 
@@ -1259,6 +1279,10 @@ msgstr "GE-Proton"
 msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
+
+msgctxt "SettingsCards"
+msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
+msgstr "Anche giochi e app classificati per bambini più grandi vengono esclusi, secondo la classificazione del tuo paese (PEGI, ESRB, USK) o quella dell’app stessa. Molte app non hanno una classificazione, e quelle vengono mostrate."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -3597,6 +3621,14 @@ msgstr "Su e Giù scorrono l’elenco. OK cambia l’impostazione evidenziata. S
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "Su e giù per leggere. OK o Indietro per chiudere."
+
+msgctxt "SettingsCards"
+msgid "Up to {}"
+msgstr "Fino a {}"
+
+msgctxt "TvShell"
+msgid "Up to {}"
+msgstr "Fino a {}"
 
 msgctxt "AppRow"
 msgid "Update"

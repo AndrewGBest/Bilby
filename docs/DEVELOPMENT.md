@@ -104,7 +104,8 @@ cargo run -p bilby -- --demo --as android-tv --ui tv --size 1920x1080 \
 ```
 
 - `--script` replays keys (`up down left right ok back tab`), `click:X,Y`, `wheel:X,Y`, `text:WORD`,
-  `install:N` and `wait`, one step every quarter second.
+  `install:N`, `section:N` (a section of Settings, by its place among the chips) and `wait`,
+  one step every quarter second.
 - `--report` writes what ended up on screen as `key=value` lines.
 - `--page discover|search|library|settings|system` and `--open <app id>` start
   somewhere other than the home page.

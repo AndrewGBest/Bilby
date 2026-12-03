@@ -56,6 +56,9 @@ pub(crate) fn screenshot_after_script(
                         window.dispatch_event(WindowEvent::PointerScrolled { position, delta_x: 0.0, delta_y: -300.0 });
                     } else if let Some(index) = other.strip_prefix("video:") {
                         ui.global::<Store>().invoke_play_video(index.parse().unwrap_or(0));
+                    } else if let Some(section) = other.strip_prefix("section:") {
+                        // A section of Settings by its number, as its chips are in order.
+                        ui.global::<Store>().set_settings_section(section.parse().unwrap_or(0));
                     } else if let Some(title) = other.strip_prefix("category:") {
                         // A category by its name, with `_` for the spaces in it.
                         let title: slint::SharedString = title.replace('_', " ").into();

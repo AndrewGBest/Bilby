@@ -20,6 +20,8 @@ use std::sync::Arc;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Change {
     FamilyMode(bool),
+    /// Family mode's age (0 for none).
+    FamilyAge(u8),
     AdultOnHome(bool),
     AdultUncovered(bool),
     PinForInstalls(bool),
@@ -147,8 +149,11 @@ pub(crate) fn make_catalog(platform: &Platform, demo: bool, settings: &Settings,
     // (The made-up demo catalog has it off already: the list names real apps.)
     catalog.essentials = catalog.essentials && !settings.hide_essentials;
     catalog.prefer = bilby_core::compat::Prefer::named(&settings.prefer_kind);
-    catalog.parental =
-        bilby_core::parental::Policy { family_mode: settings.family_mode, adult_on_home: settings.adult_on_home };
+    catalog.parental = bilby_core::parental::Policy {
+        family_mode: settings.family_mode,
+        adult_on_home: settings.adult_on_home,
+        up_to_age: settings.family_age,
+    };
     // In the language Bilby is being shown in, which is set before any catalog is made.
     catalog.use_flatpak(dirs.flatpak_roots.clone(), i18n::language());
     Arc::new(catalog)
@@ -235,6 +240,7 @@ impl App {
                 .collect::<Vec<_>>(),
         )));
         store.set_family_mode(settings.family_mode);
+        store.set_family_age(i32::from(settings.family_age.unwrap_or(0)));
         store.set_adult_on_home(settings.adult_on_home);
         store.set_adult_uncovered(settings.adult_uncovered);
         store.set_has_pin(!settings.pin_hash.is_empty());
@@ -851,6 +857,8 @@ impl App {
         // needs no PIN: only what lets more in does.
         let stricter = match &change {
             Change::FamilyMode(on) | Change::PinForInstalls(on) => *on,
+            // A younger age hides more; no age, or an older one, lets more in.
+            Change::FamilyAge(age) => *age > 0 && settings.family_age.is_none_or(|now| *age <= now),
             Change::AdultOnHome(on) | Change::AdultUncovered(on) | Change::AutoUpdate(on) => !on,
             Change::Source(_, on) => !on,
             Change::ArchiveSearch(on, unstated) => {
@@ -953,6 +961,9 @@ impl App {
                 self.update_state(ui, |state| state.settings.family_mode = on);
                 let said = if on { "Family mode is on: nothing for adults is shown" } else { "Family mode is off" };
                 self.toast(ui, said, false);
+            }
+            Change::FamilyAge(age) => {
+                self.update_state(ui, |state| state.settings.family_age = Some(age).filter(|age| *age > 0));
             }
             Change::AdultOnHome(on) => {
                 self.update_state(ui, |state| {

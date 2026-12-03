@@ -317,6 +317,14 @@ msgid "And {} more in the folder."
 msgstr "フォルダーにあと {} 個あります。"
 
 msgctxt "SettingsCards"
+msgid "Any age"
+msgstr "年齢を問わない"
+
+msgctxt "TvShell"
+msgid "Any age"
+msgstr "年齢を問わない"
+
+msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "アプリメニュー"
 
@@ -1193,6 +1201,18 @@ msgid "Folder kept in sync between your devices"
 msgstr "デバイス間で同期しているフォルダー"
 
 msgctxt "SettingsCards"
+msgid "For ages"
+msgstr "対象年齢"
+
+msgctxt "TvShell"
+msgid "For ages (in Family mode)"
+msgstr "対象年齢（ファミリーモードで）"
+
+msgctxt "TvShell"
+msgid "For ages: what is rated for older children is left out too"
+msgstr "対象年齢：年上の子ども向けに区分されたものも除外します"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "隠さずに表示したい方向けです。成人向けのものもほかのものと並んでそのまま表示され、確認なしで開きます。"
 
@@ -1259,6 +1279,10 @@ msgstr "GE-Proton"
 msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
+
+msgctxt "SettingsCards"
+msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
+msgstr "年上の子ども向けに区分されたゲームやアプリも、あなたの国の区分（PEGI、ESRB、USK）またはアプリ自身の区分に従って除外します。区分のないアプリも多く、それらは表示されます。"
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -3594,6 +3618,14 @@ msgstr "上下でリストを移動します。OK で選択中の設定を変更
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "上下で読み、OK または戻るで閉じます。"
+
+msgctxt "SettingsCards"
+msgid "Up to {}"
+msgstr "{} 歳まで"
+
+msgctxt "TvShell"
+msgid "Up to {}"
+msgstr "{} 歳まで"
 
 msgctxt "AppRow"
 msgid "Update"

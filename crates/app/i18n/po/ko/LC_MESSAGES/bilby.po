@@ -317,6 +317,14 @@ msgid "And {} more in the folder."
 msgstr "폴더에 {}개 더 있습니다."
 
 msgctxt "SettingsCards"
+msgid "Any age"
+msgstr "모든 연령"
+
+msgctxt "TvShell"
+msgid "Any age"
+msgstr "모든 연령"
+
+msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "앱 메뉴"
 
@@ -1193,6 +1201,18 @@ msgid "Folder kept in sync between your devices"
 msgstr "기기 간에 동기화되는 폴더"
 
 msgctxt "SettingsCards"
+msgid "For ages"
+msgstr "연령"
+
+msgctxt "TvShell"
+msgid "For ages (in Family mode)"
+msgstr "연령(가족 모드에서)"
+
+msgctxt "TvShell"
+msgid "For ages: what is rated for older children is left out too"
+msgstr "연령: 더 나이 많은 아이용으로 등급이 매겨진 것도 제외됩니다"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "아무것도 가리고 싶지 않은 분을 위한 설정입니다. 성인용 항목이 다른 항목과 함께 그대로 표시되고, 묻지 않고 열립니다."
 
@@ -1259,6 +1279,10 @@ msgstr "GE-Proton"
 msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
+
+msgctxt "SettingsCards"
+msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
+msgstr "더 나이 많은 아이용으로 등급이 매겨진 게임과 앱도 사용자 국가의 등급(PEGI, ESRB, USK) 또는 앱 자체 등급에 따라 제외됩니다. 등급이 없는 앱이 많으며, 그런 앱은 표시됩니다."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -3594,6 +3618,14 @@ msgstr "위와 아래로 목록을 이동합니다. 확인은 강조된 설정�
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "위아래로 읽고, OK 또는 뒤로 가기로 닫습니다."
+
+msgctxt "SettingsCards"
+msgid "Up to {}"
+msgstr "{}세까지"
+
+msgctxt "TvShell"
+msgid "Up to {}"
+msgstr "{}세까지"
 
 msgctxt "AppRow"
 msgid "Update"

@@ -285,6 +285,13 @@ impl Appstream {
         details.values().any(|language| language["minimumAge"].as_u64().is_some_and(|age| age >= 18))
     }
 
+    /// The youngest age it is for, by its own content rating: the oldest of the ages
+    /// Flathub works out for each language's rating system, to be on the safe side.
+    fn min_age(&self) -> Option<u8> {
+        let details = self.content_rating_details.as_ref().and_then(|d| d.as_object())?;
+        details.values().filter_map(|language| language["minimumAge"].as_u64()).max().map(|age| age.min(18) as u8)
+    }
+
     fn verified(&self) -> bool {
         let value = self.metadata.as_ref().map(|m| &m["flathub::verification::verified"]);
         value.is_some_and(|v| v.as_bool() == Some(true) || v.as_str() == Some("true"))
@@ -394,6 +401,7 @@ impl Flathub {
             discount: None,
             controls: Default::default(),
             adult: false,
+            min_age: None,
             restricted: false,
             id: AppId::new(SourceKind::Flathub, id),
         }
@@ -627,12 +635,14 @@ impl Source for Flathub {
         let a = self.appstream(key)?;
         let verified = a.verified();
         let adult = a.adult();
+        let min_age = a.min_age();
         let ended = a.is_eol;
         let filed = a.categories.clone();
         let mut app = self.summary_from(a.id, a.name, a.summary, a.developer_name);
         crate::categories::map::file_freedesktop(&mut app, &filed);
         app.verified = verified;
         app.adult = adult;
+        app.min_age = min_age;
         if ended {
             app.warning = Some("Flathub says this app is at the end of its life. It gets no more updates.".to_string());
         }

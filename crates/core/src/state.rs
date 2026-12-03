@@ -116,6 +116,10 @@ pub struct Settings {
     pub prefer_kind: String,
     /// Family mode: nothing for adults anywhere, in any form.
     pub family_mode: bool,
+    /// In Family mode, the age of the youngest who uses the device: what is rated for
+    /// older people is left out too. None for no age.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub family_age: Option<u8>,
     /// Adult things may appear on the home page (covered, as everywhere).
     pub adult_on_home: bool,
     /// Adult things are shown as they are, like anything else: no cover, no section
@@ -717,6 +721,7 @@ mod tests {
             discount: None,
             controls: Default::default(),
             adult: false,
+            min_age: None,
             restricted: false,
         }
     }
