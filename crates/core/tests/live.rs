@@ -134,3 +134,33 @@ fn live_categories() {
     let found = snap.search("vlc", 5).unwrap();
     assert!(!found[0].categories.is_empty(), "Snap: {:?}", found[0].categories);
 }
+
+/// Each store still lists a kind of app as Bilby asks for it, and what it lists is
+/// filed under that kind.
+#[test]
+#[ignore]
+fn live_category_lists() {
+    use bilby_core::source::Source;
+    let lists = |source: &dyn Source, key: &str, game: Option<&str>, at_least: usize| {
+        let browsed =
+            source.browse(key, game, 20).unwrap_or_else(|| panic!("{:?}: nothing for {key} {game:?}", source.kind()));
+        assert!(browsed.apps.len() >= at_least, "{:?} {key}: {}", source.kind(), browsed.apps.len());
+        assert!(browsed.apps.iter().all(|app| !app.name.is_empty()), "{:?}", source.kind());
+        browsed.apps
+    };
+    let flathub = lists(&bilby_core::source::flathub::Flathub::new(net(), Vec::new()), "games", Some("strategy"), 10);
+    assert!(flathub.iter().any(|app| app.game_kind == Some("strategy")), "Flathub's strategy games");
+    lists(&bilby_core::source::flathub::Flathub::new(net(), Vec::new()), "browsers", None, 5);
+    let snap = lists(&bilby_core::source::snap::SnapStore::new(net()), "health", None, 5);
+    assert!(snap.iter().all(|app| app.categories.contains(&"health")), "Snap's health apps");
+    let steam = lists(&bilby_core::source::steam::Steam::new(net(), &linux()), "games", Some("racing"), 10);
+    assert!(steam.iter().all(|app| app.icon_url.is_some()), "Steam's pictures");
+    lists(&bilby_core::source::gog::Gog::new(net(), &linux()), "games", Some("rpg"), 10);
+    let fdroid = lists(&bilby_core::source::fdroid::FDroid::new(net()), "video", None, 10);
+    assert!(
+        fdroid.iter().all(|app| app.icon_url.is_some() && app.categories.contains(&"video")),
+        "F-Droid's video apps"
+    );
+    let play = lists(&bilby_core::source::play::GooglePlay::new(net()), "games", Some("puzzle"), 10);
+    assert!(play.iter().all(|app| app.icon_url.is_some()), "Google Play's pictures");
+}

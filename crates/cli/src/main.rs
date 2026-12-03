@@ -19,6 +19,8 @@ USAGE:
 COMMANDS:
     device                 Show what was detected about this machine
     discover               List featured apps that work here
+    category [name]        The kinds of app there are here, or every app of one kind
+                           (a category or a kind of game), each source's list in turn
     search <words>         Search all sources; only installable apps are listed
     show <id>              Files this machine can install from an app, and why others are hidden
     install <id> [n]       Download and install option n (default 1) of an app
@@ -119,6 +121,10 @@ fn main() -> ExitCode {
             discover(&catalog);
             Ok(())
         }
+        Some("category") if args.len() <= 2 => {
+            category(&catalog, args.get(1).map(String::as_str));
+            Ok(())
+        }
         Some("search") if args.len() > 1 => {
             search(&catalog, &args[1..].join(" "));
             Ok(())
@@ -201,6 +207,27 @@ fn discover(catalog: &Catalog) {
         println!("{}", section.title);
         for app in section.apps {
             println!("  {:<38} {}", app.id.to_string(), app.summary);
+        }
+        println!();
+    }
+}
+
+fn category(catalog: &Catalog, name: Option<&str>) {
+    let Some(name) = name else {
+        for title in catalog.categories() {
+            println!("{title}");
+        }
+        return;
+    };
+    let lists = catalog.category_lists(name, 30);
+    if lists.is_empty() {
+        println!("Nothing here is filed under \"{name}\".");
+    }
+    for list in lists {
+        println!("{} ({})", list.title, list.apps.len());
+        for app in list.apps {
+            let kinds = app.categories.iter().copied().chain(app.game_kind).collect::<Vec<_>>().join(" ");
+            println!("  {:<44} {:<24} {}", app.id.to_string(), kinds, app.name);
         }
         println!();
     }

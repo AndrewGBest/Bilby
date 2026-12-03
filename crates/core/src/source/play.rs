@@ -164,6 +164,42 @@ impl GooglePlay {
     }
 }
 
+/// The apps on a page of Google Play that lists a category, in its order: each
+/// app's name and picture. (Its stars are there too, but not how many gave them, so
+/// they wait for the app's own page.)
+fn listed_on(html: &str) -> Vec<AppSummary> {
+    let mut apps: Vec<AppSummary> = Vec::new();
+    for entry in html.split("href=\"/store/apps/details?id=").skip(1) {
+        let Some(key) = entry.split('"').next().filter(|key| crate::model::valid_key(SourceKind::GooglePlay, key))
+        else {
+            continue;
+        };
+        let entry = entry.split("href=\"/store/apps/details?id=").next().unwrap_or(entry);
+        // The texts between its tags, its name first.
+        let texts: Vec<&str> = entry
+            .split('>')
+            .skip(1)
+            .filter_map(|part| part.split('<').next())
+            .map(str::trim)
+            .filter(|text| !text.is_empty())
+            .collect();
+        let Some(name) = texts.first().map(|name| super::flathub::strip_html(name)) else { continue };
+        if apps.iter().any(|seen| seen.id.key == key) || name.trim().is_empty() {
+            continue;
+        }
+        let mut app = AppSummary::new(AppId::new(SourceKind::GooglePlay, key), name.trim().to_string());
+        app.homepage = store_page(key);
+        app.icon_url = entry
+            .split("src=\"")
+            .nth(1)
+            .and_then(|rest| rest.split('"').next())
+            .map(|url| url.split('=').next().unwrap_or(url))
+            .and_then(own_picture);
+        apps.push(app);
+    }
+    apps
+}
+
 impl Source for GooglePlay {
     fn kind(&self) -> SourceKind {
         SourceKind::GooglePlay
@@ -195,6 +231,36 @@ impl Source for GooglePlay {
             })
             .take(limit.max(1))
             .collect())
+    }
+
+    /// Google Play's own categories of this kind, from its pages that list them
+    /// (which its `robots.txt` leaves open to programs; its search it does not).
+    /// [Run against play.google.com/store/apps/category/VIDEO_PLAYERS: 31 apps.]
+    fn lists_kind(&self, key: &str) -> bool {
+        !crate::categories::map::names_under(&crate::categories::map::PLAY, crate::categories::map::play, key, None)
+            .is_empty()
+    }
+
+    fn browse(&self, key: &str, game: Option<&str>, limit: usize) -> Option<super::Browsed> {
+        let mut lists = Vec::new();
+        for id in
+            crate::categories::map::names_under(&crate::categories::map::PLAY, crate::categories::map::play, key, game)
+        {
+            let url = format!("{}/store/apps/category/{id}?hl=en&gl={}", self.site, self.country);
+            let mut listed = self.http.get(&url).map(|html| listed_on(&html)).unwrap_or_default();
+            for app in &mut listed {
+                crate::categories::map::file(app, [crate::categories::map::play(id)]);
+            }
+            lists.push(listed.into_iter());
+        }
+        let mut apps: Vec<AppSummary> = Vec::new();
+        for app in super::in_turn(lists) {
+            if !apps.iter().any(|seen| seen.id == app.id) {
+                apps.push(app);
+            }
+        }
+        apps.truncate(limit);
+        (!apps.is_empty()).then(|| super::Browsed { order: "As Google Play lists them".to_string(), apps })
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {
@@ -261,6 +327,19 @@ impl Source for GooglePlay {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_page_of_google_plays_that_lists_a_category_gives_each_apps_name_and_picture() {
+        let html = r#"<a href="/store/apps/details?id=com.lemon.lvoverseas" jslog="1"><div><img src="https://play-lh.googleusercontent.com/M78H=s256" alt=""></div><span>CapCut - Video Editor</span><span>3.6</span><span>star</span></a>
+            <a href="/store/apps/details?id=com.lemon.lvoverseas"><span>CapCut again</span></a>
+            <a href="/store/apps/details?id=org.videolan.vlc"><img src="https://elsewhere.example/x.png"><span>VLC</span></a>"#;
+        let apps = listed_on(html);
+        assert_eq!(apps.len(), 2, "each app once");
+        assert_eq!((apps[0].id.key.as_str(), apps[0].name.as_str()), ("com.lemon.lvoverseas", "CapCut - Video Editor"));
+        assert_eq!(apps[0].icon_url.as_deref(), Some("https://play-lh.googleusercontent.com/M78H=s256"));
+        assert_eq!(apps[1].icon_url, None, "only Google Play's own pictures");
+        assert_eq!(apps[0].rating, None, "stars without how many gave them wait for the app's page");
+    }
 
     #[test]
     fn installs_are_read_as_at_least_that_many() {

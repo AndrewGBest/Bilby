@@ -6,6 +6,15 @@ any release may change how something works.
 
 ## Unreleased
 
+- A category is filled from every source that can list its kind, not only Flathub:
+  the system's own packages (read from the distribution's catalogue on disk, with no
+  request), Flathub, the Snap Store, Steam, GOG, and on Android F-Droid and Google
+  Play. Bilby's own picks come first, then one app from each source in turn; the
+  chips above narrow it to one source, and on a TV each source has a row saying whose
+  list it is and in what order ("Top sellers on Steam"). Games can be narrowed to a
+  kind (strategy, racing, role-playing and so on), with launchers and game tools a
+  kind of their own. `bilby-cli category` lists the same in a terminal.
+
 - Every app found is filed under Bilby's kinds of app, from what its own store says
   of it: Flathub's and the system's catalogues (read from disk), the Snap Store,
   Steam, GOG, Google Play, the Mac App Store, the Microsoft Store, winget, GitHub and

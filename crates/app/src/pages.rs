@@ -410,6 +410,14 @@ impl App {
             tv_library.push(section("Favourites", state.favourites.iter().map(|f| self.favourite_card(f)).collect()));
         }
         store.set_tv_library_rows(ModelRc::new(VecModel::from(tv_library)));
+        // On the Games page and each kind's: the kinds of game, each a way to narrow it.
+        let narrowing = browsing.as_ref().map(|(title, _)| game_kinds(title)).unwrap_or_default();
+        store.set_game_kinds(ModelRc::new(VecModel::from(
+            narrowing
+                .into_iter()
+                .map(|(label, opens, on)| SourceChoice { id: opens.into(), label: l(label), on, count: 0 })
+                .collect::<Vec<_>>(),
+        )));
         // The kinds of app there are, each one a way in to all of that kind. They have a
         // page of their own, behind a button at the top: they are not a row among the rows.
         let kinds: Vec<AppCard> = self
@@ -433,14 +441,42 @@ impl App {
             // A search is under way: the page waits for it, empty, however often the
             // rest of the store is redrawn meanwhile (a picture arriving does that).
         } else if let Some((title, apps)) = browsed {
-            // A category in full: row after row of it, under its name.
-            let cards = self.cards(&apps);
-            let all: Vec<AppCard> = cards.iter().collect();
-            for (n, row) in all.chunks(8).enumerate() {
-                tv.push(Section {
-                    title: if n == 0 { l(&title) } else { SharedString::new() },
-                    apps: ModelRc::new(VecModel::from(row.to_vec())),
-                });
+            // A category in full. A game's kinds first, each a way to narrow it; then
+            // a row for each source's list, under what its order is, the first also
+            // under the category's name.
+            let kinds = game_kinds(&title);
+            if !kinds.is_empty() {
+                let tiles: Vec<AppCard> = kinds
+                    .iter()
+                    .map(|(label, opens, _)| {
+                        let id = format!("{CATEGORY_CARD}{opens}");
+                        AppCard { name: l(*label), tint: tint_for(&id), id: id.into(), ..Default::default() }
+                    })
+                    .collect();
+                tv.push(Section { title: l("Kinds of game"), apps: ModelRc::new(VecModel::from(tiles)) });
+            }
+            let lists = self.browsing_lists.lock().unwrap().clone();
+            if lists.is_empty() {
+                // A home page's row by this name: row after row of it.
+                let cards = self.cards(&apps);
+                let all: Vec<AppCard> = cards.iter().collect();
+                for (n, row) in all.chunks(8).enumerate() {
+                    tv.push(Section {
+                        title: if n == 0 { l(&title) } else { SharedString::new() },
+                        apps: ModelRc::new(VecModel::from(row.to_vec())),
+                    });
+                }
+            }
+            for (n, list) in lists.iter().enumerate() {
+                let order = l(&list.title);
+                // Bilby's own picks are simply the category's; a source's list says whose
+                // it is and in what order.
+                let title = match n {
+                    0 if list.title == bilby_core::catalog::Catalog::PICKS => l(&title),
+                    0 => format!("{} · {order}", l(&title)).into(),
+                    _ => order,
+                };
+                tv.push(Section { title, apps: self.cards(&list.apps) });
             }
         } else if found.is_empty() {
             tv.extend(home);
@@ -808,4 +844,18 @@ impl App {
             },
         );
     }
+}
+
+/// The kinds of game to narrow the Games page by: what each is called, the page it
+/// opens, and whether it is the one shown. All of them first, then each kind.
+/// Nothing for any other page.
+fn game_kinds(title: &str) -> Vec<(&'static str, &'static str, bool)> {
+    use bilby_core::categories::GAME_KINDS;
+    let games = bilby_core::categories::by_key("games").map(|c| c.title).unwrap_or("Games");
+    if title != games && !GAME_KINDS.iter().any(|kind| kind.title == title) {
+        return Vec::new();
+    }
+    let mut kinds = vec![("All games", games, title == games)];
+    kinds.extend(GAME_KINDS.iter().map(|kind| (kind.title, kind.title, kind.title == title)));
+    kinds
 }

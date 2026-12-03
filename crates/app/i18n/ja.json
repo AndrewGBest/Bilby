@@ -2125,5 +2125,15 @@
  "Shooter": "シューティング",
  "Simulation": "シミュレーション",
  "Sports": "スポーツ",
- "Strategy": "ストラテジー"
+ "Strategy": "ストラテジー",
+ "All games": "すべてのゲーム",
+ "As F-Droid's website lists them": "F-Droid のウェブサイトの並び順",
+ "As Google Play lists them": "Google Play の並び順",
+ "As the Snap Store lists them": "Snap Store の並び順",
+ "Best sellers on GOG": "GOG の売れ筋",
+ "Kinds of game": "ゲームの種類",
+ "Most installed on Flathub": "Flathub でインストール数が多い順",
+ "The system's packages, A to Z": "システムのパッケージ（名前順）",
+ "Top sellers on Steam": "Steam の売れ筋",
+ "Picked by Bilby": "Bilby のおすすめ"
 }

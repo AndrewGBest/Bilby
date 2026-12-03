@@ -179,6 +179,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         },
         update_queue: Mutex::new(std::collections::VecDeque::new()),
         browsing: Mutex::new(None),
+        browsing_lists: Mutex::new(Vec::new()),
         download_queue: Mutex::new(std::collections::VecDeque::new()),
         unattended: std::sync::atomic::AtomicBool::new(false),
         pictures_requested: Mutex::new(HashSet::new()),

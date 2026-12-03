@@ -2153,5 +2153,15 @@
  "Shooter": "शूटर",
  "Simulation": "सिमुलेशन",
  "Sports": "खेल",
- "Strategy": "रणनीति"
+ "Strategy": "रणनीति",
+ "All games": "सभी गेम",
+ "As F-Droid's website lists them": "जैसे F-Droid की वेबसाइट इन्हें दिखाती है",
+ "As Google Play lists them": "जैसे Google Play इन्हें दिखाता है",
+ "As the Snap Store lists them": "जैसे Snap Store इन्हें दिखाता है",
+ "Best sellers on GOG": "GOG पर सबसे ज़्यादा बिकने वाले",
+ "Kinds of game": "गेम के प्रकार",
+ "Most installed on Flathub": "Flathub पर सबसे ज़्यादा इंस्टॉल",
+ "The system's packages, A to Z": "सिस्टम के पैकेज, A से Z",
+ "Top sellers on Steam": "Steam पर सबसे ज़्यादा बिकने वाले",
+ "Picked by Bilby": "Bilby द्वारा चुने गए"
 }

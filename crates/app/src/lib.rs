@@ -228,6 +228,9 @@ pub struct App {
     /// The category being browsed in full: its title as the code has it, and its apps
     /// once they have been fetched.
     browsing: Mutex<Option<(String, Vec<AppSummary>)>>,
+    /// The same apps as each source listed them, under what its order is: a TV shows
+    /// a row for each.
+    browsing_lists: Mutex<Vec<bilby_core::index::Section>>,
     /// Downloads waiting their turn behind the one that is going.
     download_queue: Mutex<std::collections::VecDeque<Waiting>>,
     /// The queue was started by the store itself, not by the person: only updates

@@ -2125,5 +2125,15 @@
  "Shooter": "射击",
  "Simulation": "模拟",
  "Sports": "体育",
- "Strategy": "策略"
+ "Strategy": "策略",
+ "All games": "全部游戏",
+ "As F-Droid's website lists them": "按 F-Droid 网站的顺序",
+ "As Google Play lists them": "按 Google Play 的顺序",
+ "As the Snap Store lists them": "按 Snap Store 的顺序",
+ "Best sellers on GOG": "GOG 畅销榜",
+ "Kinds of game": "游戏类型",
+ "Most installed on Flathub": "Flathub 安装最多",
+ "The system's packages, A to Z": "系统软件包，按字母排序",
+ "Top sellers on Steam": "Steam 热销榜",
+ "Picked by Bilby": "Bilby 精选"
 }

@@ -76,6 +76,11 @@ impl Components {
         self.categories.get(package).map(Vec::as_slice).unwrap_or(&[])
     }
 
+    /// Is any package's app filed under these categories (by `wanted`)?
+    pub fn any_in(&self, wanted: impl Fn(&[String]) -> bool) -> bool {
+        self.categories.values().any(|names| wanted(names))
+    }
+
     /// Every package whose app is filed under these categories (by `wanted`), by name.
     pub fn packages_in(&self, wanted: impl Fn(&[String]) -> bool) -> Vec<&str> {
         let mut found: Vec<&str> =

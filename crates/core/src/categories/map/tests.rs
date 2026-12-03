@@ -24,43 +24,32 @@ fn freedesktop_categories_say_what_kind_an_app_is_the_narrowest_first() {
 #[test]
 fn every_stores_list_files_into_bilbys_categories() {
     // Snap's 20, as `/v2/snaps/categories` listed them on 2026-12-03.
-    let snap_all = [
-        "art-and-design",
-        "books-and-reference",
-        "development",
-        "devices-and-iot",
-        "education",
-        "entertainment",
-        "featured",
-        "finance",
-        "games",
-        "health-and-fitness",
-        "music-and-audio",
-        "news-and-weather",
-        "personalisation",
-        "photo-and-video",
-        "productivity",
-        "science",
-        "security",
-        "server-and-cloud",
-        "social",
-        "utilities",
-    ];
+    let snap_all = SNAP;
     for name in snap_all {
         assert!(real(snap(name)), "{name}");
         assert_eq!(snap(name).category.is_none(), name == "featured", "{name}: every one but the store's pick");
     }
     // F-Droid's 117.
-    let fdroid_all = include_str!("fdroid-categories.txt");
-    let unfiled: Vec<&str> = fdroid_all.lines().filter(|name| fdroid(name).category.is_none()).collect();
+    let fdroid_all = fdroid_names();
+    assert_eq!(fdroid_all.len(), 117);
+    let unfiled: Vec<&str> = fdroid_all.iter().copied().filter(|name| fdroid(name).category.is_none()).collect();
     assert!(unfiled.is_empty(), "F-Droid categories filed nowhere: {unfiled:?}");
-    assert!(fdroid_all.lines().all(|name| real(fdroid(name))));
+    assert!(fdroid_all.iter().all(|name| real(fdroid(name))));
+    assert!(PLAY.iter().all(|id| real(play(id))));
     assert_eq!(fdroid("Strategy Game"), game("strategy"));
     assert_eq!(fdroid("Workout").category, Some("health"));
     // Google Play, Apple, Microsoft, Steam, GOG.
     assert_eq!(play("VIDEO_PLAYERS").category, Some("video"));
     assert_eq!(play("GAME_ROLE_PLAYING"), game("rpg"));
     assert_eq!(play("GAME_CASINO"), NOTHING, "gambling is never recommended");
+    // Asked the other way: what to ask each store for, to fill a page.
+    assert_eq!(names_under(&SNAP, snap, "health", None), ["health-and-fitness"]);
+    assert_eq!(names_under(&PLAY, play, "games", Some("racing")), ["GAME_RACING"]);
+    assert_eq!(names_under(&PLAY, play, "video", None), ["ENTERTAINMENT", "VIDEO_PLAYERS"]);
+    assert!(names_under(&SNAP, snap, "games", Some("racing")).is_empty(), "the Snap Store has no kinds of game");
+    assert!(names_under(&fdroid_names(), fdroid, "games", Some("strategy")).contains(&"Strategy Game"));
+    assert!(freedesktop_holds(&["Game", "StrategyGame"], "games", Some("strategy")));
+    assert!(!freedesktop_holds(&["Game", "StrategyGame"], "games", Some("racing")));
     assert_eq!(apple("Graphics & Design").category, Some("graphics"));
     assert_eq!(apple("Role Playing"), game("rpg"));
     assert_eq!(msstore("Photo + video").category, Some("graphics"));

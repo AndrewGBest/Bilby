@@ -35,7 +35,55 @@ pub struct Flathub {
     arch: Option<&'static str>,
 }
 
+/// Flathub's subcategories of Game for a kind of game, as freedesktop names them.
+/// Racing has none of its own there.
+fn game_subcategories(kind: &str) -> &'static [&'static str] {
+    match kind {
+        "action" => &["ActionGame"],
+        "adventure" => &["AdventureGame"],
+        "arcade" => &["ArcadeGame"],
+        "puzzle" => &["LogicGame", "BlocksGame"],
+        "board" => &["BoardGame", "CardGame"],
+        "rpg" => &["RolePlaying"],
+        "shooter" => &["Shooter"],
+        "strategy" => &["StrategyGame"],
+        "simulation" => &["Simulation"],
+        "sports" => &["SportsGame"],
+        "kids" => &["KidsGame"],
+        "launchers" => &["LauncherStore"],
+        _ => &[],
+    }
+}
+
 impl Flathub {
+    /// Flathub's lists at these paths under `collection/`, taken in turn, page after
+    /// page, until there are `limit` apps or no more.
+    fn pages_of(&self, paths: &[String], limit: usize) -> Vec<AppSummary> {
+        const PAGE: usize = 50;
+        let mut apps: Vec<AppSummary> = Vec::new();
+        for page in 1..=limit.div_ceil(PAGE).max(1) {
+            let mut lists = Vec::new();
+            for path in paths {
+                let url = format!("{}/collection/{path}page={page}&per_page={PAGE}&locale={}", self.api, self.locale);
+                let hits = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<SearchResponse>(&text).ok());
+                lists.push(hits.map(|resp| self.summaries_of(resp.hits)).unwrap_or_default().into_iter());
+            }
+            let before = apps.len();
+            while lists.iter().any(|list| list.len() > 0) {
+                for app in lists.iter_mut().filter_map(Iterator::next) {
+                    if !apps.iter().any(|seen| seen.id == app.id) {
+                        apps.push(app);
+                    }
+                }
+            }
+            if apps.len() == before || apps.len() >= limit {
+                break;
+            }
+        }
+        apps.truncate(limit);
+        apps
+    }
+
     pub fn new(http: Arc<dyn Http>, roots: Vec<PathBuf>) -> Flathub {
         Flathub::with_api(http, FLATHUB_API, roots)
     }
@@ -481,36 +529,35 @@ impl Source for Flathub {
     fn collection(&self, title: &str, limit: usize) -> Vec<AppSummary> {
         let kind = KINDS.iter().find(|(name, _)| *name == title).map(|(_, paths)| paths.to_vec());
         let list = LISTS.iter().find(|(name, _)| *name == title).map(|(_, path)| vec![format!("{path}?")]);
-        // Or one of the store's categories, which says itself what Flathub calls it.
-        let category = crate::categories::find(title).filter(|c| !c.flathub.is_empty()).map(|c| c.flathub.to_vec());
-        let Some(paths) =
-            category.or(kind).map(|paths| paths.iter().map(|p| p.to_string()).collect::<Vec<_>>()).or(list)
-        else {
+        // (A category of Bilby's is `browse`'s.)
+        let Some(paths) = kind.map(|paths| paths.iter().map(|p| p.to_string()).collect::<Vec<_>>()).or(list) else {
             return Vec::new();
         };
-        const PAGE: usize = 50;
-        let mut apps: Vec<AppSummary> = Vec::new();
-        for page in 1..=limit.div_ceil(PAGE).max(1) {
-            let mut lists = Vec::new();
-            for path in &paths {
-                let url = format!("{}/collection/{path}page={page}&per_page={PAGE}&locale={}", self.api, self.locale);
-                let hits = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<SearchResponse>(&text).ok());
-                lists.push(hits.map(|resp| self.summaries_of(resp.hits)).unwrap_or_default().into_iter());
-            }
-            let before = apps.len();
-            while lists.iter().any(|list| list.len() > 0) {
-                for app in lists.iter_mut().filter_map(Iterator::next) {
-                    if !apps.iter().any(|seen| seen.id == app.id) {
-                        apps.push(app);
-                    }
+        self.pages_of(&paths, limit)
+    }
+
+    fn lists_kind(&self, key: &str) -> bool {
+        crate::categories::by_key(key).is_some_and(|category| !category.flathub.is_empty())
+    }
+
+    fn browse(&self, key: &str, game: Option<&str>, limit: usize) -> Option<super::Browsed> {
+        let paths: Vec<String> = match game {
+            Some(kind) => {
+                let names = game_subcategories(kind);
+                if names.is_empty() {
+                    return None;
                 }
+                let asked: Vec<String> = names.iter().map(|name| format!("subcategory={name}&")).collect();
+                vec![format!("category/Game/subcategories?{}", asked.concat())]
             }
-            if apps.len() == before || apps.len() >= limit {
-                break;
-            }
+            None => crate::categories::by_key(key)?.flathub.iter().map(|path| path.to_string()).collect(),
+        };
+        if paths.is_empty() {
+            return None;
         }
-        apps.truncate(limit);
-        apps
+        let apps = self.pages_of(&paths, limit);
+        // Flathub orders a category by how many installed it in the last month.
+        (!apps.is_empty()).then(|| super::Browsed { order: "Most installed on Flathub".to_string(), apps })
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

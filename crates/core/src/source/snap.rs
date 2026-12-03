@@ -285,6 +285,33 @@ impl Source for SnapStore {
             .collect())
     }
 
+    /// The Snap Store's own categories that are this kind, in the store's order.
+    /// [Run against api.snapcraft.io: `find?category=games` answered with 100.]
+    fn lists_kind(&self, key: &str) -> bool {
+        !crate::categories::map::names_under(&crate::categories::map::SNAP, crate::categories::map::snap, key, None)
+            .is_empty()
+    }
+
+    fn browse(&self, key: &str, game: Option<&str>, limit: usize) -> Option<super::Browsed> {
+        let map = crate::categories::map::snap;
+        let mut lists = Vec::new();
+        for name in crate::categories::map::names_under(&crate::categories::map::SNAP, map, key, game) {
+            let url = self.find(&format!("category={name}"));
+            let found = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Found>(&text).ok());
+            lists.push(found.map(|found| found.results).unwrap_or_default().into_iter());
+        }
+        let apps: Vec<AppSummary> = super::in_turn(lists)
+            .filter(|hit| crate::model::valid_key(SourceKind::Snap, &hit.name))
+            .map(|hit| {
+                let mut app = summary_of(&hit.name, &hit.snap, hit.revision.and_then(|r| r.version));
+                app.installed_version = self.installed_version(&hit.name);
+                app
+            })
+            .take(limit)
+            .collect();
+        (!apps.is_empty()).then(|| super::Browsed { order: "As the Snap Store lists them".to_string(), apps })
+    }
+
     fn tags(&self, key: &str) -> Vec<String> {
         let filed = self.info(key).map(|info| info.snap.categories).unwrap_or_default();
         // "featured" is the store's shop window, not a kind of app.

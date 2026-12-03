@@ -899,6 +899,41 @@ impl Source for SystemRepos {
         has_manager && self.backend.exists()
     }
 
+    /// Once the catalog is read, exactly. Before (reading it takes a moment, and this
+    /// is asked as a page is drawn), wherever there is one to read, for the kinds a
+    /// desktop distribution's catalog holds: on Arch's, health, shopping and whole
+    /// systems had nothing.
+    fn lists_kind(&self, key: &str) -> bool {
+        match self.kinds.get() {
+            Some(kinds) => kinds.any_in(|filed| crate::categories::map::freedesktop_holds(filed, key, None)),
+            None => !matches!(key, "health" | "shopping" | "systems") && self.appstream.iter().any(|dir| dir.is_dir()),
+        }
+    }
+
+    /// The packages the distribution's own catalog files under this kind, read from
+    /// disk: no request is made.
+    fn browse(&self, key: &str, game: Option<&str>, limit: usize) -> Option<super::Browsed> {
+        let names = self.kinds().packages_in(|filed| crate::categories::map::freedesktop_holds(filed, key, game));
+        if names.is_empty() {
+            return None;
+        }
+        let packages = self.packages();
+        let by_name: std::collections::HashMap<&str, &SystemPackage> =
+            packages.iter().map(|package| (package.name.as_str(), package)).collect();
+        let installed = self.backend.installed();
+        let apps: Vec<AppSummary> = names
+            .into_iter()
+            .filter_map(|name| by_name.get(name))
+            .take(limit)
+            .map(|package| {
+                let mut app = self.summary_of_without_lookup(package);
+                app.installed_version = installed.get(&package.name).cloned();
+                app
+            })
+            .collect();
+        (!apps.is_empty()).then(|| super::Browsed { order: "The system's packages, A to Z".to_string(), apps })
+    }
+
     fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>> {
         let words: Vec<String> = query.split_whitespace().map(str::to_lowercase).collect();
         if words.iter().map(String::len).sum::<usize>() < 2 {

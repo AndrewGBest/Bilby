@@ -2181,5 +2181,15 @@
  "Shooter": "Шутеры",
  "Simulation": "Симуляторы",
  "Sports": "Спорт",
- "Strategy": "Стратегии"
+ "Strategy": "Стратегии",
+ "All games": "Все игры",
+ "As F-Droid's website lists them": "В порядке сайта F-Droid",
+ "As Google Play lists them": "В порядке Google Play",
+ "As the Snap Store lists them": "В порядке Snap Store",
+ "Best sellers on GOG": "Бестселлеры GOG",
+ "Kinds of game": "Жанры игр",
+ "Most installed on Flathub": "Самые устанавливаемые на Flathub",
+ "The system's packages, A to Z": "Пакеты системы, от А до Я",
+ "Top sellers on Steam": "Лидеры продаж Steam",
+ "Picked by Bilby": "Выбор Bilby"
 }

@@ -532,7 +532,7 @@ impl Catalog {
             .iter()
             .filter(|category| category.suits(&self.platform))
             .filter(|category| {
-                (active.contains(&SourceKind::Flathub) && !category.flathub.is_empty())
+                self.sources.iter().any(|source| self.uses(source.as_ref()) && source.lists_kind(category.key))
                     || (self.essentials && !category.known(&active, &self.platform).is_empty())
                     // Or a recipe that came with the store is filed under it.
                     || (active.contains(&SourceKind::Recipe)
@@ -542,41 +542,107 @@ impl Catalog {
             .collect()
     }
 
-    /// A category, or one of the home page's rows, in full: the names everyone knows
-    /// first, then all that the sources file under it. Fetched over the network.
+    /// The title of a category's first list: what Bilby itself knows of the kind.
+    pub const PICKS: &'static str = "Picked by Bilby";
+
+    /// A category, a kind of game, or one of the home page's rows, in full: the names
+    /// everyone knows first, then each source's apps of the kind taken in turn, each
+    /// in its own order. Fetched over the network.
     pub fn category(&self, title: &str, limit: usize) -> Vec<AppSummary> {
-        let mut apps: Vec<AppSummary> = match crate::categories::find(title) {
-            Some(category) if self.essentials => category.known(&self.active_sources(), &self.platform),
+        Self::in_turn(self.category_lists(title, limit), limit)
+    }
+
+    /// A category's lists as one: Picked by Bilby first, then one from each source in
+    /// turn. The sources' own orders do not compare (installs on Flathub, sales on
+    /// Steam), so none is put above another.
+    pub fn in_turn(mut lists: Vec<Section>, limit: usize) -> Vec<AppSummary> {
+        let mut apps: Vec<AppSummary> = match lists.first() {
+            Some(first) if first.title == Self::PICKS => lists.remove(0).apps,
             _ => Vec::new(),
         };
-        // A row of the home page with this name holds what the bundled list adds to it.
-        for app in self.featured().into_iter().find(|row| row.title == title).map(|row| row.apps).unwrap_or_default() {
-            if !apps.iter().any(|seen| seen.id == app.id || seen.name.eq_ignore_ascii_case(&app.name)) {
-                apps.push(app);
-            }
-        }
-        for source in &self.sources {
-            if !self.uses(source.as_ref()) {
-                continue;
-            }
-            for app in source.collection(title, limit) {
-                // One of each name, as on the home page: not Spotify and Spotify again.
-                if !apps.iter().any(|seen| seen.id == app.id || seen.name.eq_ignore_ascii_case(&app.name)) {
-                    apps.push(app);
-                }
-            }
-        }
-        // As on the home page: adult things only where asked for, and never what is
-        // not recommended at all.
-        if self.parental.family_mode || !self.parental.adult_on_home {
-            apps.retain(|app| !app.adult);
-        }
-        apps.retain(|app| !app.restricted);
-        for app in &mut apps {
-            app.rating = app.rating.or_else(|| self.rating_for(&app.id));
-        }
+        let rest: Vec<std::vec::IntoIter<AppSummary>> = lists.into_iter().map(|list| list.apps.into_iter()).collect();
+        apps.extend(crate::source::in_turn(rest));
         apps.truncate(limit);
         apps
+    }
+
+    /// The same, a list at a time: Bilby's own picks (titled "Picked by Bilby", and
+    /// always first when there are any), then each source's, titled with what its
+    /// order is ("Top sellers on Steam"). The sources are asked at the same time.
+    pub fn category_lists(&self, title: &str, limit: usize) -> Vec<Section> {
+        let kind: Option<(&str, Option<&str>)> = crate::categories::find(title).map(|c| (c.key, None)).or_else(|| {
+            crate::categories::GAME_KINDS.iter().find(|k| k.title == title).map(|k| ("games", Some(k.key)))
+        });
+        let mut picks: Vec<AppSummary> =
+            match kind.and_then(|(key, game)| crate::categories::by_key(key).filter(|_| game.is_none())) {
+                Some(category) if self.essentials => category.known(&self.active_sources(), &self.platform),
+                _ => Vec::new(),
+            };
+        // A row of the home page with this name holds what the bundled list adds to it.
+        for app in self.featured().into_iter().find(|row| row.title == title).map(|row| row.apps).unwrap_or_default() {
+            if !picks.iter().any(|seen| seen.id == app.id || seen.name.eq_ignore_ascii_case(&app.name)) {
+                picks.push(app);
+            }
+        }
+        // Each source at once: one waiting on a slow store does not hold up the rest.
+        let each = limit.min(60);
+        let found: Vec<Section> = std::thread::scope(|scope| {
+            let asked: Vec<_> = self
+                .sources
+                .iter()
+                .filter(|source| self.uses(source.as_ref()))
+                .map(|source| {
+                    scope.spawn(move || {
+                        let mut lists = Vec::new();
+                        if let Some((key, game)) = kind {
+                            if let Some(browsed) = source.browse(key, game, each) {
+                                lists.push(Section { title: browsed.order, apps: browsed.apps });
+                            }
+                        }
+                        // Or a list of its own by this name (a recipe's category, a row):
+                        // not as well, which would show Flathub's games twice.
+                        let named = if lists.is_empty() { source.collection(title, each) } else { Vec::new() };
+                        if !named.is_empty() {
+                            lists.push(Section { title: source.kind().label().to_string(), apps: named });
+                        }
+                        lists
+                    })
+                })
+                .collect();
+            asked.into_iter().flat_map(|asked| asked.join().unwrap_or_default()).collect()
+        });
+        let mut lists = Vec::new();
+        if !picks.is_empty() {
+            lists.push(Section { title: Self::PICKS.to_string(), apps: picks });
+        }
+        lists.extend(found);
+        for list in &mut lists {
+            // As on the home page: adult things only where asked for, and never what is
+            // not recommended at all.
+            if self.parental.family_mode || !self.parental.adult_on_home {
+                list.apps.retain(|app| !app.adult);
+            }
+            list.apps.retain(|app| !app.restricted);
+            // Launchers and game tools have a page of their own: the whole of Games is
+            // the games themselves (Bilby's own picks aside, which name the launchers).
+            if kind == Some(("games", None)) && list.title != Self::PICKS {
+                list.apps.retain(|app| app.game_kind != Some("launchers"));
+            }
+            for app in &mut list.apps {
+                app.rating = app.rating.or_else(|| self.rating_for(&app.id));
+            }
+        }
+        // What Bilby picked is not shown again in a source's list: one of each.
+        let picked: Vec<AppId> = lists
+            .first()
+            .filter(|first| first.title == Self::PICKS)
+            .map(|first| first.apps.iter().map(|app| app.id.clone()).collect())
+            .unwrap_or_default();
+        for list in lists.iter_mut().skip(1) {
+            list.apps.retain(|app| !picked.contains(&app.id));
+        }
+        lists.retain(|list| !list.apps.is_empty());
+        lists
     }
 
     /// Sort a release's files into "works here" (best first) and "hidden, because ...".
@@ -1273,6 +1339,58 @@ mod tests {
         let mut all: Vec<String> = last.apps.iter().map(|app| app.id.to_string()).collect();
         all.sort();
         assert_eq!(all, ["recipe:slow-one", "web:quick.example"]);
+    }
+
+    /// A source that lists three games of each kind it is asked for, in its own order.
+    struct Lister(SourceKind, &'static str);
+    impl Source for Lister {
+        fn kind(&self) -> SourceKind {
+            self.0
+        }
+        fn available_on(&self, _: &Platform) -> bool {
+            true
+        }
+        fn lists_kind(&self, key: &str) -> bool {
+            key == "games"
+        }
+        fn browse(&self, key: &str, game: Option<&str>, _: usize) -> Option<crate::source::Browsed> {
+            let kind = game.unwrap_or("any");
+            let apps = (1..=3)
+                .map(|n| AppSummary::new(AppId::new(self.0, format!("{kind}-{n}")), format!("{} {kind} {n}", self.1)))
+                .collect();
+            (key == "games").then(|| crate::source::Browsed { order: format!("Top on {}", self.1), apps })
+        }
+        fn search(&self, _: &str, _: usize) -> Result<Vec<AppSummary>> {
+            Ok(Vec::new())
+        }
+        fn summary(&self, key: &str) -> Result<AppSummary> {
+            Err(Error::NotFound(key.to_string()))
+        }
+        fn releases(&self, key: &str) -> Result<Vec<Release>> {
+            Err(Error::NotFound(key.to_string()))
+        }
+    }
+
+    /// A category, or a kind of game, is filled by every source that lists it: each
+    /// source's list under what its order is, and all of them taken in turn, since
+    /// one store's best sellers and another's installs do not compare.
+    #[test]
+    fn a_category_takes_each_sources_own_list_in_turn() {
+        let platform = Platform::preset("linux-x64-arch").unwrap();
+        let steam: Arc<dyn Source> = Arc::new(Lister(SourceKind::Steam, "Steam"));
+        let gog: Arc<dyn Source> = Arc::new(Lister(SourceKind::Gog, "GOG"));
+        let mut catalog =
+            Catalog::with_sources(platform, Arc::new(crate::demo::DemoHttp), vec![steam, gog], Index::default());
+        catalog.essentials = false;
+        assert!(catalog.categories().contains(&"Games".to_string()));
+        assert!(!catalog.categories().contains(&"Music".to_string()), "nothing here fills it");
+        let lists = catalog.category_lists("Strategy", 10);
+        let titles: Vec<&str> = lists.iter().map(|list| list.title.as_str()).collect();
+        assert_eq!(titles, ["Top on Steam", "Top on GOG"]);
+        let names: Vec<String> = catalog.category("Strategy", 4).into_iter().map(|app| app.name).collect();
+        assert_eq!(names, ["Steam strategy 1", "GOG strategy 1", "Steam strategy 2", "GOG strategy 2"]);
+        assert_eq!(catalog.category("Games", 1)[0].name, "Steam any 1", "the whole category: no kind asked");
+        assert!(catalog.category("Nothing of the kind", 10).is_empty());
     }
 
     fn demo(preset: &str) -> Catalog {
