@@ -2223,5 +2223,13 @@
  "Look for updates while Bilby stays open": "Искать обновления, пока Bilby открыт",
  "Never": "Никогда",
  "Only when it opens": "Только при открытии",
- "Updates by itself": "Обновляется само"
+ "Updates by itself": "Обновляется само",
+ "Cancel the download": "Отменить загрузку",
+ "Pause downloading {}": "Приостановить загрузку {}",
+ "Pause the download": "Приостановить загрузку",
+ "Paused. Resume carries on from where it stopped.": "Приостановлено. «Продолжить» продолжит с того места, где остановилось.",
+ "Resume": "Продолжить",
+ "Resume downloading {}": "Продолжить загрузку {}",
+ "Paused": "Приостановлено",
+ "{} paused": "{}: приостановлено"
 }

@@ -1334,3 +1334,82 @@ fn an_f_droid_app_built_for_each_processor_offers_this_devices_build() {
     // 3.7.1 has only an x86_64 build: nothing for this phone.
     assert!(catalog.resolve_release(&releases[1]).options.is_empty());
 }
+
+/// A download that stops partway (paused, or the connection broken) keeps what came,
+/// and the next asks only for the rest: the file and its checksum are those of the whole.
+#[test]
+fn a_paused_download_carries_on_from_where_it_stopped() {
+    use bilby_core::http::Http;
+    use std::io::{BufRead, BufReader, Write};
+    let whole: Vec<u8> = (0..200_000u32).map(|n| (n % 251) as u8).collect();
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let served = whole.clone();
+    let asked = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+    let noted = asked.clone();
+    std::thread::spawn(move || {
+        for (n, stream) in listener.incoming().enumerate() {
+            let mut stream = stream.unwrap();
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let mut range = None;
+            loop {
+                let mut line = String::new();
+                reader.read_line(&mut line).unwrap();
+                if line.trim().is_empty() {
+                    break;
+                }
+                if let Some(from) = line.to_ascii_lowercase().strip_prefix("range: bytes=") {
+                    range = from.trim().trim_end_matches('-').parse::<usize>().ok();
+                }
+            }
+            noted.lock().unwrap().push(format!("{range:?}"));
+            match (n, range) {
+                // The first: half of it, then the connection is gone.
+                (0, None) => {
+                    let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", served.len());
+                    stream.write_all(head.as_bytes()).unwrap();
+                    stream.write_all(&served[..80_000]).unwrap();
+                }
+                // Then the rest, from where it stopped.
+                (_, Some(from)) => {
+                    let head = format!(
+                        "HTTP/1.1 206 Partial Content\r\nContent-Length: {}\r\nContent-Range: bytes {from}-{}/{}\r\n\r\n",
+                        served.len() - from,
+                        served.len() - 1,
+                        served.len()
+                    );
+                    stream.write_all(head.as_bytes()).unwrap();
+                    stream.write_all(&served[from..]).unwrap();
+                }
+                _ => {
+                    let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", served.len());
+                    stream.write_all(head.as_bytes()).unwrap();
+                    stream.write_all(&served).unwrap();
+                }
+            }
+        }
+    });
+    let dir = temp("resume");
+    let dest = dir.join("app.AppImage");
+    let http = bilby_core::http::NetHttp::with_options(None, "https://api.github.com", false);
+    bilby_core::http::allow_plain_http(&format!("http://127.0.0.1:{port}/app"));
+    let url = format!("http://127.0.0.1:{port}/app");
+    let first = http.download_resuming(&url, &dest, &mut |_, _| true);
+    assert!(first.is_err(), "cut off");
+    let kept = bilby_core::http::resume_file(&dest);
+    assert_eq!(std::fs::metadata(&kept).unwrap().len(), 80_000, "what came is kept");
+    let mut seen = Vec::new();
+    let hash = http
+        .download_resuming(&url, &dest, &mut |done, total| {
+            seen.push((done, total));
+            true
+        })
+        .unwrap();
+    assert_eq!(std::fs::read(&dest).unwrap(), whole, "the whole file");
+    assert!(!kept.exists());
+    use sha2::{Digest, Sha256};
+    assert_eq!(hash, bilby_core::http::hex(&Sha256::digest(&whole)), "the checksum of the whole");
+    assert_eq!(seen.first().unwrap().1, Some(200_000), "the size is the whole's");
+    assert!(seen.first().unwrap().0 > 80_000, "counted on from what was there");
+    assert_eq!(*asked.lock().unwrap(), ["None", "Some(80000)"], "only the rest was asked for");
+}

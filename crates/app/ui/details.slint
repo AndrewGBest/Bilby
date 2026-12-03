@@ -1377,10 +1377,13 @@ export component DetailsBody inherits Rectangle {
     // that is said first, and installing it is not what the page invites.
     property <bool> blocked: Store.app.alert != "";
     // Waiting its turn: a press takes it out of the queue, and the button says so.
-    property <string> action: mine && busy ? @tr("Cancel") : Store.queued ? @tr("Queued · take it out") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.installed-version != "" && (best.verb == @tr("Install") || best.verb == @tr("Build and install")) ? @tr("Reinstall") : blocked && best.verb == @tr("Install") ? @tr("Install anyway") : best.verb;
+    property <bool> paused: mine && Store.install-state == 4;
+    property <string> action: mine && busy ? @tr("Cancel") : paused ? @tr("Resume") : Store.queued ? @tr("Queued · take it out") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.installed-version != "" && (best.verb == @tr("Install") || best.verb == @tr("Build and install")) ? @tr("Reinstall") : blocked && best.verb == @tr("Install") ? @tr("Install anyway") : best.verb;
     function act() {
         if (mine && busy) {
             Store.cancel-install();
+        } else if (paused) {
+            Store.resume-install(Store.app.id);
         } else if (outside) {
             Store.update-app(Store.app.id);
         } else if (open-instead) {
@@ -1650,13 +1653,42 @@ export component DetailsBody inherits Rectangle {
             }
 
             if root.mine && root.busy : ProgressBar { value: Store.install-progress; }
+            // Paused, what has come is kept: Resume (the button above) carries on.
+            if root.mine && root.busy && Store.install-step == "" : HorizontalLayout {
+                alignment: start;
+                Button {
+                    text: @tr("Pause");
+                    primary: false;
+                    font-size: Theme.text-small;
+                    accessible-label: @tr("Pause downloading {}", Store.app.name);
+                    clicked => { Store.pause-install(); }
+                }
+            }
+            if root.paused : HorizontalLayout {
+                spacing: 12px;
+                Text {
+                    horizontal-stretch: 1;
+                    text: Store.install-message;
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                    vertical-alignment: center;
+                }
+                Button {
+                    text: @tr("Cancel");
+                    primary: false;
+                    font-size: Theme.text-small;
+                    accessible-label: @tr("Cancel downloading {}", Store.app.name);
+                    clicked => { Store.discard-paused(Store.app.id); }
+                }
+            }
             if root.mine && root.busy && Store.install-step != "" : Text {
                 text: Store.install-step;
                 color: Theme.text-dim;
                 font-size: Theme.text-body;
                 wrap: word-wrap;
             }
-            if root.mine && !root.busy && !root.more : HorizontalLayout {
+            if root.mine && !root.busy && !root.paused && !root.more : HorizontalLayout {
                 spacing: 8px;
                 VerticalLayout {
                     alignment: start;

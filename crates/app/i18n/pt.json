@@ -2195,5 +2195,13 @@
  "Look for updates while Bilby stays open": "Procurar atualizações enquanto o Bilby fica aberto",
  "Never": "Nunca",
  "Only when it opens": "Só ao abrir",
- "Updates by itself": "Atualiza-se sozinho"
+ "Updates by itself": "Atualiza-se sozinho",
+ "Cancel the download": "Cancelar o download",
+ "Pause downloading {}": "Pausar o download de {}",
+ "Pause the download": "Pausar o download",
+ "Paused. Resume carries on from where it stopped.": "Pausado. Retomar continua de onde parou.",
+ "Resume": "Retomar",
+ "Resume downloading {}": "Retomar o download de {}",
+ "Paused": "Pausado",
+ "{} paused": "{} pausado"
 }

@@ -30,7 +30,7 @@ OPTIONS:
     --screenshot <file.png>    Render one frame to a PNG and exit
     --script <steps>           With --screenshot: replay input first. Steps are separated by
                                spaces: up down left right ok back tab wait click:X,Y
-                               text:WORD install:N
+                               text:WORD install:N pause resume:ID
     --settle <ms>              With --screenshot: wait after the script (default 600)
     --report <file>            With --screenshot: also write the interface's state as text
     -V, --version              Print the version

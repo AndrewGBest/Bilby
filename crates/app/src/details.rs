@@ -198,7 +198,19 @@ impl App {
         store.set_options(ModelRc::default());
         store.set_hidden(ModelRc::default());
         // Still being downloaded from an earlier visit to this page: it shows.
-        store.set_install_state(if self.installing_is(id) { 1 } else { 0 });
+        // Under way, or paused partway (4: its page offers to resume).
+        let state = if self.installing_is(id) {
+            1
+        } else if self.is_paused(id) {
+            4
+        } else {
+            0
+        };
+        store.set_install_state(state);
+        if state == 4 {
+            store.set_install_index(0);
+            store.set_install_message(crate::text::l("Paused. Resume carries on from where it stopped."));
+        }
         store.set_queued(self.is_queued(id));
         store.set_installed_version(
             self.state.lock().unwrap().installed(id).map(|a| a.version.clone()).unwrap_or_default().into(),
@@ -552,7 +564,13 @@ impl App {
         card.badge = options.first().map(|o| o.label()).unwrap_or_default().into();
         store.set_app(at_the_top(card));
         let shown = store.get_app().id.to_string();
-        store.set_install_state(if self.installing_is(&shown) { 1 } else { 0 });
+        store.set_install_state(if self.installing_is(&shown) {
+            1
+        } else if self.is_paused(&shown) {
+            4
+        } else {
+            0
+        });
         store.set_options(ModelRc::new(VecModel::from(options.iter().map(option_row).collect::<Vec<_>>())));
         // Now that the kind of file is known: does this system have what it needs?
         self.show_app_sources(ui);

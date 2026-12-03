@@ -556,6 +556,10 @@ msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "Собрать и установить"
 
+msgctxt "ActivityBox"
+msgid "Cancel"
+msgstr "Отмена"
+
 msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "Отмена"
@@ -584,6 +588,10 @@ msgctxt "TvShell"
 msgid "Cancel"
 msgstr "Отмена"
 
+msgctxt "ActivityBox"
+msgid "Cancel downloading {}"
+msgstr "Отменить загрузку {}"
+
 msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "Отменить загрузку {}"
@@ -603,6 +611,10 @@ msgstr "Отменить вход"
 msgctxt "GateOverlay"
 msgid "Cancel the PIN"
 msgstr "Отменить ввод PIN"
+
+msgctxt "TvShell"
+msgid "Cancel the download"
+msgstr "Отменить загрузку"
 
 msgctxt "LibraryItem"
 msgid "Cancel updating {}"
@@ -2134,9 +2146,33 @@ msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "Вставить токен"
 
+msgctxt "ActivityBox"
+msgid "Pause"
+msgstr "Пауза"
+
+msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "Пауза"
+
 msgctxt "VideoControls"
 msgid "Pause"
 msgstr "Пауза"
+
+msgctxt "ActivityBox"
+msgid "Pause downloading {}"
+msgstr "Приостановить загрузку {}"
+
+msgctxt "DetailsBody"
+msgid "Pause downloading {}"
+msgstr "Приостановить загрузку {}"
+
+msgctxt "TvShell"
+msgid "Pause the download"
+msgstr "Приостановить загрузку"
+
+msgctxt "TvShell"
+msgid "Paused. Resume carries on from where it stopped."
+msgstr "Приостановлено. «Продолжить» продолжит с того места, где остановилось."
 
 msgctxt "SettingsCards"
 msgid "Performance figures"
@@ -2521,6 +2557,22 @@ msgstr "Перезагрузите устройство, чтобы заверш
 msgctxt "DesktopShell"
 msgid "Results"
 msgstr "Результаты"
+
+msgctxt "ActivityBox"
+msgid "Resume"
+msgstr "Продолжить"
+
+msgctxt "DetailsBody"
+msgid "Resume"
+msgstr "Продолжить"
+
+msgctxt "TvShell"
+msgid "Resume"
+msgstr "Продолжить"
+
+msgctxt "ActivityBox"
+msgid "Resume downloading {}"
+msgstr "Продолжить загрузку {}"
 
 msgctxt "TvShell"
 msgid "Review"

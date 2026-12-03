@@ -221,6 +221,10 @@ impl App {
 
     pub(crate) fn start_install(self: &Arc<Self>, ui: &AppWindow, waiting: Waiting, queued: bool) {
         let store = ui.global::<Store>();
+        // Kept whole, to be resumed from if it is paused.
+        let again = waiting.clone();
+        self.pausing.store(false, Ordering::SeqCst);
+        self.paused.lock().unwrap().retain(|paused| paused.details.summary.id != waiting.details.summary.id);
         let Waiting { details, option, version, index, name: asked_name, folder, requirement, lacks_fuse, seen } =
             waiting;
         // From the queue, the page that is open may be some other app's: its buttons
@@ -575,8 +579,21 @@ impl App {
                             app.toast(ui, &format!("{name} is in your library"), false);
                         }
                     }
+                    // Paused: what has come is kept, and it waits to be resumed.
+                    Err(Error::Cancelled) if app.pausing.swap(false, Ordering::SeqCst) => {
+                        let name = again.name.clone();
+                        app.paused.lock().unwrap().push(again);
+                        if on_page {
+                            store.set_install_state(4);
+                            store.set_install_message(l("Paused. Resume carries on from where it stopped."));
+                        }
+                        app.toast(ui, &format!("{name} paused"), false);
+                        app.show_activity(ui);
+                    }
                     Err(Error::Cancelled) => {
                         store.set_install_state(0);
+                        // What had come is not wanted.
+                        let _ = std::fs::remove_file(install::unfinished(&option.plan, &option.asset, &app.dirs_with(again.folder.clone())));
                         // Cancelling one stops the rest of an "Update all" too.
                         app.update_queue.lock().unwrap().clear();
                         app.toast(ui, "Download cancelled", false);
@@ -608,6 +625,50 @@ impl App {
                 app.update_next(ui);
             },
         );
+    }
+
+    /// Carry on with a paused install, from where its download stopped (its own turn,
+    /// if another is under way).
+    pub fn resume_install(self: &Arc<Self>, ui: &AppWindow, id: &str) {
+        let waiting = {
+            let mut paused = self.paused.lock().unwrap();
+            let at = paused.iter().position(|w| w.details.summary.id.to_string().eq_ignore_ascii_case(id));
+            at.map(|at| paused.remove(at))
+        };
+        let Some(waiting) = waiting else { return };
+        if self.installing.lock().unwrap().is_some() {
+            self.download_queue.lock().unwrap().push_back(waiting);
+            self.show_activity(ui);
+            return;
+        }
+        self.start_install(ui, waiting, false);
+    }
+
+    /// Let a paused install go: what its download had brought is thrown away.
+    pub fn discard_paused(self: &Arc<Self>, ui: &AppWindow, id: &str) {
+        let waiting = {
+            let mut paused = self.paused.lock().unwrap();
+            let at = paused.iter().position(|w| w.details.summary.id.to_string().eq_ignore_ascii_case(id));
+            at.map(|at| paused.remove(at))
+        };
+        let Some(waiting) = waiting else { return };
+        let _ = std::fs::remove_file(install::unfinished(
+            &waiting.option.plan,
+            &waiting.option.asset,
+            &self.dirs_with(waiting.folder.clone()),
+        ));
+        let store = ui.global::<Store>();
+        if store.get_app().id.as_str().eq_ignore_ascii_case(id) {
+            store.set_install_state(0);
+            store.set_install_message(SharedString::new());
+        }
+        self.toast(ui, "Download cancelled", false);
+        self.show_activity(ui);
+    }
+
+    /// Is this app's install paused?
+    pub(crate) fn is_paused(&self, id: &str) -> bool {
+        self.paused.lock().unwrap().iter().any(|w| w.details.summary.id.to_string().eq_ignore_ascii_case(id))
     }
 
     /// The folders for a download: as usual, but saving where the person said to,

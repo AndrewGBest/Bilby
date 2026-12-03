@@ -895,6 +895,11 @@ export global Store {
     callback select-version(int);
     callback install(int);
     callback cancel-install();
+    // Pause the install under way (what has come is kept), carry on with a paused one,
+    // or let a paused one go. A paused install's page has install-state 4.
+    callback pause-install();
+    callback resume-install(string);
+    callback discard-paused(string);
     callback check-updates();
     callback update-app(string);
     callback update-all();

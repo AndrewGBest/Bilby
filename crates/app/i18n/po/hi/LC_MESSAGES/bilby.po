@@ -556,6 +556,10 @@ msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "बिल्ड और इंस्टॉल करें"
 
+msgctxt "ActivityBox"
+msgid "Cancel"
+msgstr "रद्द करें"
+
 msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "रद्द करें"
@@ -584,6 +588,10 @@ msgctxt "TvShell"
 msgid "Cancel"
 msgstr "रद्द करें"
 
+msgctxt "ActivityBox"
+msgid "Cancel downloading {}"
+msgstr "{} का डाउनलोड रद्द करें"
+
 msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "{} का डाउनलोड रद्द करें"
@@ -603,6 +611,10 @@ msgstr "साइन इन रद्द करें"
 msgctxt "GateOverlay"
 msgid "Cancel the PIN"
 msgstr "PIN रद्द करें"
+
+msgctxt "TvShell"
+msgid "Cancel the download"
+msgstr "डाउनलोड रद्द करें"
 
 msgctxt "LibraryItem"
 msgid "Cancel updating {}"
@@ -2132,9 +2144,33 @@ msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "टोकन पेस्ट करें"
 
+msgctxt "ActivityBox"
+msgid "Pause"
+msgstr "रोकें"
+
+msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "रोकें"
+
 msgctxt "VideoControls"
 msgid "Pause"
 msgstr "रोकें"
+
+msgctxt "ActivityBox"
+msgid "Pause downloading {}"
+msgstr "{} का डाउनलोड रोकें"
+
+msgctxt "DetailsBody"
+msgid "Pause downloading {}"
+msgstr "{} का डाउनलोड रोकें"
+
+msgctxt "TvShell"
+msgid "Pause the download"
+msgstr "डाउनलोड रोकें"
+
+msgctxt "TvShell"
+msgid "Paused. Resume carries on from where it stopped."
+msgstr "रुका हुआ। फिर से शुरू करें दबाने पर यह वहीं से आगे बढ़ेगा जहाँ रुका था।"
 
 msgctxt "SettingsCards"
 msgid "Performance figures"
@@ -2519,6 +2555,22 @@ msgstr "पूरा करने के लिए यह डिवाइस र
 msgctxt "DesktopShell"
 msgid "Results"
 msgstr "नतीजे"
+
+msgctxt "ActivityBox"
+msgid "Resume"
+msgstr "फिर से शुरू करें"
+
+msgctxt "DetailsBody"
+msgid "Resume"
+msgstr "फिर से शुरू करें"
+
+msgctxt "TvShell"
+msgid "Resume"
+msgstr "फिर से शुरू करें"
+
+msgctxt "ActivityBox"
+msgid "Resume downloading {}"
+msgstr "{} का डाउनलोड फिर से शुरू करें"
 
 msgctxt "TvShell"
 msgid "Review"

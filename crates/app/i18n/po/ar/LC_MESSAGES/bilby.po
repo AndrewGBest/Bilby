@@ -556,6 +556,10 @@ msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "بناء وتثبيت"
 
+msgctxt "ActivityBox"
+msgid "Cancel"
+msgstr "إلغاء"
+
 msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "إلغاء"
@@ -584,6 +588,10 @@ msgctxt "TvShell"
 msgid "Cancel"
 msgstr "إلغاء"
 
+msgctxt "ActivityBox"
+msgid "Cancel downloading {}"
+msgstr "إلغاء تنزيل {}"
+
 msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "إلغاء تنزيل {}"
@@ -603,6 +611,10 @@ msgstr "إلغاء تسجيل الدخول"
 msgctxt "GateOverlay"
 msgid "Cancel the PIN"
 msgstr "إلغاء رمز PIN"
+
+msgctxt "TvShell"
+msgid "Cancel the download"
+msgstr "إلغاء التنزيل"
 
 msgctxt "LibraryItem"
 msgid "Cancel updating {}"
@@ -2140,9 +2152,33 @@ msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "لصق رمز"
 
+msgctxt "ActivityBox"
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
 msgctxt "VideoControls"
 msgid "Pause"
 msgstr "إيقاف مؤقت"
+
+msgctxt "ActivityBox"
+msgid "Pause downloading {}"
+msgstr "إيقاف تنزيل {} مؤقتًا"
+
+msgctxt "DetailsBody"
+msgid "Pause downloading {}"
+msgstr "إيقاف تنزيل {} مؤقتًا"
+
+msgctxt "TvShell"
+msgid "Pause the download"
+msgstr "إيقاف التنزيل مؤقتًا"
+
+msgctxt "TvShell"
+msgid "Paused. Resume carries on from where it stopped."
+msgstr "متوقف مؤقتًا. «استئناف» يكمل من حيث توقف."
 
 msgctxt "SettingsCards"
 msgid "Performance figures"
@@ -2527,6 +2563,22 @@ msgstr "أعد تشغيل هذا الجهاز للإكمال: شيء تم تحد
 msgctxt "DesktopShell"
 msgid "Results"
 msgstr "النتائج"
+
+msgctxt "ActivityBox"
+msgid "Resume"
+msgstr "استئناف"
+
+msgctxt "DetailsBody"
+msgid "Resume"
+msgstr "استئناف"
+
+msgctxt "TvShell"
+msgid "Resume"
+msgstr "استئناف"
+
+msgctxt "ActivityBox"
+msgid "Resume downloading {}"
+msgstr "استئناف تنزيل {}"
 
 msgctxt "TvShell"
 msgid "Review"

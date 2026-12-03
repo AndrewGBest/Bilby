@@ -113,6 +113,18 @@ impl App {
                 place: Default::default(),
             });
         }
+        // Paused partway through: to be resumed, or let go.
+        for paused in self.paused.lock().unwrap().iter() {
+            rows.push(ActivityRow {
+                id: paused.details.summary.id.to_string().into(),
+                name: paused.name.as_str().into(),
+                status: l("Paused"),
+                progress: -1.0,
+                state: 4,
+                kind: 0,
+                place: Default::default(),
+            });
+        }
         // What waits its turn behind the install under way.
         for waiting in self.download_queue.lock().unwrap().iter() {
             rows.push(ActivityRow {

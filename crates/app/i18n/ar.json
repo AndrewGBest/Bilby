@@ -2307,5 +2307,13 @@
  "Look for updates while Bilby stays open": "البحث عن تحديثات ما دام Bilby مفتوحًا",
  "Never": "أبدًا",
  "Only when it opens": "عند الفتح فقط",
- "Updates by itself": "يُحدَّث تلقائيًا"
+ "Updates by itself": "يُحدَّث تلقائيًا",
+ "Cancel the download": "إلغاء التنزيل",
+ "Pause downloading {}": "إيقاف تنزيل {} مؤقتًا",
+ "Pause the download": "إيقاف التنزيل مؤقتًا",
+ "Paused. Resume carries on from where it stopped.": "متوقف مؤقتًا. «استئناف» يكمل من حيث توقف.",
+ "Resume": "استئناف",
+ "Resume downloading {}": "استئناف تنزيل {}",
+ "Paused": "متوقف مؤقتًا",
+ "{} paused": "{} متوقف مؤقتًا"
 }

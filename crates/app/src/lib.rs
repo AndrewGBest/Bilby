@@ -129,6 +129,7 @@ impl UpdateTable {
 
 /// A download asked for while another was going: everything needed to start it when
 /// its turn comes, whatever page is open by then.
+#[derive(Clone)]
 struct Waiting {
     details: AppDetails,
     option: bilby_core::model::InstallOption,
@@ -200,6 +201,10 @@ pub struct App {
     /// Stops the install under way, and the download of a file for another device:
     /// each its own, so that Cancel on one never stops the other.
     cancel_install: Mutex<Arc<AtomicBool>>,
+    /// The stop asked for is a pause: what has come is kept, to carry on from.
+    pausing: AtomicBool,
+    /// Installs paused partway through their download, to be resumed or let go.
+    paused: Mutex<Vec<Waiting>>,
     cancel_hidden: Mutex<Arc<AtomicBool>>,
     /// Downloads of files for other devices under way: work like any other, which the
     /// window does not close on.

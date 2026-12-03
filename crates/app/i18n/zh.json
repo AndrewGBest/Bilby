@@ -2167,5 +2167,13 @@
  "Look for updates while Bilby stays open": "Bilby 保持打开时检查更新",
  "Never": "从不",
  "Only when it opens": "仅在打开时",
- "Updates by itself": "自动更新"
+ "Updates by itself": "自动更新",
+ "Cancel the download": "取消下载",
+ "Pause downloading {}": "暂停下载 {}",
+ "Pause the download": "暂停下载",
+ "Paused. Resume carries on from where it stopped.": "已暂停。“继续”会从停止的地方接着下载。",
+ "Resume": "继续",
+ "Resume downloading {}": "继续下载 {}",
+ "Paused": "已暂停",
+ "{} paused": "{} 已暂停"
 }

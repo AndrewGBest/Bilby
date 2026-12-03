@@ -2167,5 +2167,13 @@
  "Look for updates while Bilby stays open": "Bilby を開いている間に更新を確認",
  "Never": "しない",
  "Only when it opens": "開いたときだけ",
- "Updates by itself": "自動で更新"
+ "Updates by itself": "自動で更新",
+ "Cancel the download": "ダウンロードをキャンセル",
+ "Pause downloading {}": "{} のダウンロードを一時停止",
+ "Pause the download": "ダウンロードを一時停止",
+ "Paused. Resume carries on from where it stopped.": "一時停止中です。［再開］で止まったところから続けます。",
+ "Resume": "再開",
+ "Resume downloading {}": "{} のダウンロードを再開",
+ "Paused": "一時停止中",
+ "{} paused": "{} を一時停止しました"
 }
