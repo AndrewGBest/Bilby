@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- Discover has a pick of the day: one of Bilby's own suggestions, a different one each
+  day, as the banner on a computer, a smaller one on a phone, and the first row on a TV.
+- Discover shows the games Steam has just brought out that run on this device, and on
+  Android the apps F-Droid has added in the last ten days or so.
 - Flathub's Install button opens the app's page in Bilby: Bilby takes the `.flatpakref`
   file its website gives (and its `appstream://` and `flatpak+https://` links), and
   shows that app, to install from there as usual. Only Flathub's own are taken.

@@ -139,6 +139,108 @@ fn listed_on(html: &str) -> Vec<AppSummary> {
     apps
 }
 
+/// The most a list of F-Droid's changes may weigh to be fetched for the home page.
+const CHANGES_AT_MOST: u64 = 6_000_000;
+
+impl FDroid {
+    /// The apps F-Droid added lately, newest first. Its whole index is 76 MB; beside
+    /// it are lists of what changed since a day, and the widest of those that is not
+    /// too heavy (about ten days, five or six MB) names each new app in full.
+    /// [Run against f-droid.org's entry.json and diff of 2026-11-23.]
+    fn newly_added(&self, limit: usize) -> Vec<AppSummary> {
+        #[derive(Deserialize)]
+        struct Entry {
+            diffs: std::collections::HashMap<String, Diff>,
+        }
+        #[derive(Deserialize)]
+        struct Diff {
+            name: String,
+            #[serde(default)]
+            size: u64,
+        }
+        // A list of changes says a field (or a language of one, or a whole app) was
+        // taken away with `null`, so each app is read on its own, and an app that
+        // cannot be read is left out without the others.
+        #[derive(Deserialize)]
+        struct Changes {
+            #[serde(default)]
+            packages: std::collections::HashMap<String, serde_json::Value>,
+        }
+        #[derive(Deserialize)]
+        struct Changed {
+            metadata: Option<Metadata>,
+        }
+        type Said<T> = Option<std::collections::HashMap<String, Option<T>>>;
+        #[derive(Deserialize, Default)]
+        #[serde(default)]
+        struct Metadata {
+            added: Option<u64>,
+            name: Said<String>,
+            summary: Said<String>,
+            icon: Said<Icon>,
+            categories: Option<Vec<String>>,
+        }
+        #[derive(Deserialize)]
+        struct Icon {
+            name: String,
+        }
+        let Ok(text) = self.http.get(&format!("{}/repo/entry.json", self.site)) else { return Vec::new() };
+        let Ok(entry) = serde_json::from_str::<Entry>(&text) else { return Vec::new() };
+        // Each list is of the changes since the time it is named after.
+        let since = entry
+            .diffs
+            .iter()
+            .filter(|(_, diff)| diff.size <= CHANGES_AT_MOST && diff.name.starts_with('/') && !diff.name.contains(".."))
+            .filter_map(|(time, diff)| Some((time.parse::<u64>().ok()?, diff.name.clone())))
+            .min();
+        let Some((since, name)) = since else { return Vec::new() };
+        let Ok(text) = self.http.get(&format!("{}/repo{name}", self.site)) else { return Vec::new() }; // (not shown)
+        let Ok(changes) = serde_json::from_str::<Changes>(&text) else { return Vec::new() };
+        // In English where there is a choice, as F-Droid's own pages are by default.
+        fn english<T>(said: &Said<T>) -> Option<&T> {
+            let said = said.as_ref()?;
+            let given = |lang: &str| said.get(lang).and_then(Option::as_ref);
+            given("en-US").or_else(|| {
+                let mut langs: Vec<&String> =
+                    said.iter().filter(|(_, text)| text.is_some()).map(|(lang, _)| lang).collect();
+                langs.sort();
+                given(langs.first()?)
+            })
+        }
+        let mut found: Vec<(u64, AppSummary)> = changes
+            .packages
+            .into_iter()
+            .filter_map(|(key, changed)| {
+                let metadata = serde_json::from_value::<Changed>(changed).ok()?.metadata?;
+                let added = metadata.added?;
+                if added < since || check(&key).is_err() {
+                    return None;
+                }
+                let mut app =
+                    AppSummary::new(AppId::new(SourceKind::FDroid, key.clone()), english(&metadata.name)?.trim());
+                app.summary = english(&metadata.summary).map(|s| s.trim().to_string()).unwrap_or_default();
+                app.homepage = format!("https://f-droid.org/packages/{key}");
+                app.icon_url = english(&metadata.icon)
+                    .map(|icon| format!("https://f-droid.org/repo{}", icon.name))
+                    .filter(|url| url.ends_with(".png") && !url.contains(['?', ' ', '#']) && !url.contains(".."));
+                let names = crate::categories::map::fdroid_names();
+                let filed: Vec<_> = metadata
+                    .categories
+                    .iter()
+                    .flatten()
+                    .filter_map(|said| names.iter().find(|name| name.eq_ignore_ascii_case(said)))
+                    .map(|name| crate::categories::map::fdroid(name))
+                    .collect();
+                crate::categories::map::file(&mut app, filed);
+                Some((added, app))
+            })
+            .filter(|(_, app)| !app.name.is_empty())
+            .collect();
+        found.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.name.cmp(&b.1.name)));
+        found.into_iter().take(limit).map(|(_, app)| app).collect()
+    }
+}
+
 impl Source for FDroid {
     fn kind(&self) -> SourceKind {
         SourceKind::FDroid
@@ -187,6 +289,14 @@ impl Source for FDroid {
         }
         apps.truncate(limit);
         (!apps.is_empty()).then(|| super::Browsed { order: "As F-Droid's website lists them".to_string(), apps })
+    }
+
+    fn collections(&self, limit: usize) -> Vec<(String, Vec<AppSummary>)> {
+        let new = self.newly_added(limit);
+        if new.is_empty() {
+            return Vec::new();
+        }
+        vec![("New on F-Droid".to_string(), new)]
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {
@@ -300,6 +410,63 @@ fn arch_of_abi(abi: &str) -> TargetArch {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_apps_f_droid_added_lately_come_from_its_widest_light_list_of_changes() {
+        struct Repo;
+        impl Http for Repo {
+            fn get(&self, url: &str) -> Result<String> {
+                match url {
+                    "https://f-droid.org/repo/entry.json" => Ok(r#"{"timestamp":1796600000000,"index":{"name":"/index-v2.json","size":76324782},
+                        "diffs":{"1793989171752":{"name":"/diff/1793989171752.json","size":14061781},
+                                 "1795400000000":{"name":"/diff/1795400000000.json","size":5437000},
+                                 "1796064801709":{"name":"/diff/1796064801709.json","size":1240779}}}"#
+                        .to_string()),
+                    "https://f-droid.org/repo/diff/1795400000000.json" => Ok(r#"{"repo":{},"packages":{
+                        "app.justyo.android.floss":{"metadata":{"added":1796215983187,"name":{"en-US":"Yo - Just Yo"},
+                            "summary":{"en-US":"The simplest app in the world."},"categories":["Messaging"],
+                            "icon":{"en-US":{"name":"/app.justyo.android.floss/en-US/icon_VWu3B.png","sha256":"5","size":1}}},"versions":{}},
+                        "org.older.app":{"metadata":{"added":1790000000000,"lastUpdated":1796000000000,"name":{"en-US":"Older"}}},
+                        "org.updated.only":{"metadata":{"lastUpdated":1796000000000},"versions":{}},
+                        "org.removed":null,
+                        "org.summary.taken":{"metadata":{"added":1795600000000,"name":{"en-US":"Taken Away","fr":null},"summary":null}},
+                        "org.name.gone":{"metadata":{"added":1795600000000,"name":{"en-US":null}}},
+                        "de.only.german":{"metadata":{"added":1795500000000,"name":{"de":"Nur Deutsch"},
+                            "icon":{"de":{"name":"/x/../../etc/icon.png"}}}}}}"#
+                        .to_string()),
+                    _ => Err(Error::NotFound(url.to_string())),
+                }
+            }
+            fn download(
+                &self,
+                url: &str,
+                _: &std::path::Path,
+                _: &mut dyn FnMut(u64, Option<u64>) -> bool,
+            ) -> Result<String> {
+                Err(Error::NotFound(url.to_string()))
+            }
+        }
+        let fdroid = FDroid::new(Arc::new(Repo));
+        let lists = fdroid.collections(10);
+        assert_eq!(lists.len(), 1);
+        assert_eq!(lists[0].0, "New on F-Droid");
+        let new = &lists[0].1;
+        let names: Vec<&str> = new.iter().map(|app| app.name.as_str()).collect();
+        assert_eq!(
+            names,
+            ["Yo - Just Yo", "Taken Away", "Nur Deutsch"],
+            "newest first; not what was only updated, or added before, or has no name"
+        );
+        assert_eq!(new[0].id.to_string(), "fdroid:app.justyo.android.floss");
+        assert_eq!(new[0].summary, "The simplest app in the world.");
+        assert_eq!(
+            new[0].icon_url.as_deref(),
+            Some("https://f-droid.org/repo/app.justyo.android.floss/en-US/icon_VWu3B.png")
+        );
+        assert!(new[0].categories.contains(&"chat"), "{:?}", new[0].categories);
+        assert_eq!(new[2].icon_url, None, "a picture outside the repository is not taken");
+        assert_eq!(new[1].summary, "");
+    }
 
     #[test]
     fn each_builds_processors_are_read_from_the_apps_page() {

@@ -247,3 +247,23 @@ fn a_tile_and_its_page_use_the_same_verb() {
         assert!(checked > 3, "{preset}: only {checked} pages compared");
     }
 }
+
+/// The pick of the day is the desktop's banner, a smaller one on a phone, and on a TV
+/// a row of its own near the top of the home page.
+#[test]
+fn the_pick_of_the_day_is_in_every_layout() {
+    let desktop = start("linux-x64-fedora", Shell::Desktop);
+    let pick = desktop.store().get_spotlight();
+    assert!(!pick.id.is_empty());
+    assert!(desktop.has("Pick of the day"));
+    let phone = start("linux-x64-fedora", Shell::Mobile);
+    assert_eq!(phone.store().get_spotlight().id, pick.id);
+    assert!(phone.has("Pick of the day"));
+    assert!(phone.has(&format!("View {}", pick.name)));
+    let tv = start("linux-x64-fedora", Shell::Tv);
+    // Second: what was made for a TV stays on top.
+    let first = tv.store().get_tv_rows().row_data(1).unwrap();
+    assert_eq!(first.title, "Pick of the day");
+    assert_eq!(first.apps.row_count(), 1);
+    assert_eq!(first.apps.row_data(0).unwrap().id, pick.id);
+}

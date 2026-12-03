@@ -3,7 +3,7 @@
 import { Theme } from "theme.slint";
 import { Store } from "types.slint";
 import { Busy, ChipRow, ChoiceChip, EmptyState, SearchField, Appear, FadeIn, Press } from "widgets.slint";
-import { AppRow, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
+import { AppRow, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Spotlight, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody } from "library.slint";
 import { SettingsBody } from "settings-page.slint";
@@ -207,6 +207,12 @@ export component MobileShell inherits Rectangle {
                                     padding-right: 16px;
                                     padding-bottom: 8px;
                                     Welcome { compact: true; }
+                                }
+                                if Store.spotlight.id != "" && Store.category == "" && !Store.show-welcome : HorizontalLayout {
+                                    padding-left: 16px;
+                                    padding-right: 16px;
+                                    padding-bottom: 8px;
+                                    Spotlight { app: Store.spotlight; compact: true; }
                                 }
                                 for section in Store.sections : VerticalLayout {
                                     property <bool> in-view: Store.page == 0 && !Store.details-open && self.height > 0

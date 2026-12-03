@@ -1156,10 +1156,6 @@ msgctxt "LibraryBody"
 msgid "Favourites"
 msgstr "收藏"
 
-msgctxt "Spotlight"
-msgid "Featured"
-msgstr "精选"
-
 msgctxt "SettingsCards"
 msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "以后可能会有使用 Bilby 自有服务器的功能。每一项都是可选的，并在这里有自己的开关；没有它们，商店照样能用。"
@@ -2217,6 +2213,10 @@ msgstr "手机"
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
 msgstr "选择字母，然后选择搜索"
+
+msgctxt "Spotlight"
+msgid "Pick of the day"
+msgstr "今日推荐"
 
 msgctxt "DetailsBody"
 msgid "Picture {0} of {1}"

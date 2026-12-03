@@ -303,7 +303,6 @@
  "Family mode: nothing for adults is shown anywhere": "Modo família: nada para adultos é mostrado em lugar nenhum",
  "Favourites": "Favoritos",
  "Feature packed AUR helper.": "Auxiliar do AUR cheio de recursos.",
- "Featured": "Destaques",
  "Fedora Linux 42": "Fedora Linux 42",
  "Fedora Linux {}": "Fedora Linux {}",
  "Fedora {} {}": "Fedora {} {}",
@@ -2225,5 +2224,8 @@
  "Your list is kept in that folder now. Your other devices' lists there are read too.": "Sua lista agora fica nessa pasta. As listas dos seus outros dispositivos ali também são lidas.",
  "Your list is no longer kept in a folder.": "Sua lista não fica mais numa pasta.",
  "{} from your other devices are in your favourites. Install them all from there.": "{} dos seus outros dispositivos estão nos seus favoritos. Instale todos a partir de lá.",
- "That file is not one of Flathub's apps.": "Esse arquivo não é de um app do Flathub."
+ "That file is not one of Flathub's apps.": "Esse arquivo não é de um app do Flathub.",
+ "Pick of the day": "Escolha do dia",
+ "New on F-Droid": "Novidades no F-Droid",
+ "New on Steam": "Novidades na Steam"
 }

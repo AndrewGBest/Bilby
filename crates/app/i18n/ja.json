@@ -303,7 +303,6 @@
  "Family mode: nothing for adults is shown anywhere": "ファミリーモード：成人向けのものはどこにも表示されません",
  "Favourites": "お気に入り",
  "Feature packed AUR helper.": "多機能な AUR ヘルパー。",
- "Featured": "おすすめ",
  "Fedora Linux 42": "Fedora Linux 42",
  "Fedora Linux {}": "Fedora Linux {}",
  "Fedora {} {}": "Fedora {} {}",
@@ -2197,5 +2196,8 @@
  "Your list is kept in that folder now. Your other devices' lists there are read too.": "リストはそのフォルダーに置かれるようになりました。そこにあるほかのデバイスのリストも読み込みます。",
  "Your list is no longer kept in a folder.": "リストはもうフォルダーに置かれません。",
  "{} from your other devices are in your favourites. Install them all from there.": "ほかのデバイスの {} をお気に入りに追加しました。そこからまとめてインストールできます。",
- "That file is not one of Flathub's apps.": "そのファイルは Flathub のアプリのものではありません。"
+ "That file is not one of Flathub's apps.": "そのファイルは Flathub のアプリのものではありません。",
+ "Pick of the day": "今日のおすすめ",
+ "New on F-Droid": "F-Droid の新着",
+ "New on Steam": "Steam の新着"
 }

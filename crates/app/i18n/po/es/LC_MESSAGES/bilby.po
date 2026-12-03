@@ -1156,10 +1156,6 @@ msgctxt "LibraryBody"
 msgid "Favourites"
 msgstr "Favoritos"
 
-msgctxt "Spotlight"
-msgid "Featured"
-msgstr "Destacados"
-
 msgctxt "SettingsCards"
 msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Más adelante pueden llegar funciones que usen un servidor propio de Bilby. Cada una será opcional y tendrá aquí su propio interruptor, y la tienda sigue funcionando sin ellas."
@@ -2219,6 +2215,10 @@ msgstr "Teléfono"
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
 msgstr "Elige letras y luego elige buscar"
+
+msgctxt "Spotlight"
+msgid "Pick of the day"
+msgstr "Recomendación del día"
 
 msgctxt "DetailsBody"
 msgid "Picture {0} of {1}"

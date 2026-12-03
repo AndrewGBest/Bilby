@@ -303,7 +303,6 @@
  "Family mode: nothing for adults is shown anywhere": "家庭模式：任何地方都不显示成人内容",
  "Favourites": "收藏",
  "Feature packed AUR helper.": "功能丰富的 AUR 助手。",
- "Featured": "精选",
  "Fedora Linux 42": "Fedora Linux 42",
  "Fedora Linux {}": "Fedora Linux {}",
  "Fedora {} {}": "Fedora {} {}",
@@ -2197,5 +2196,8 @@
  "Your list is kept in that folder now. Your other devices' lists there are read too.": "你的列表现在保存在该文件夹中，也会读取其中其他设备的列表。",
  "Your list is no longer kept in a folder.": "你的列表不再保存在文件夹中。",
  "{} from your other devices are in your favourites. Install them all from there.": "来自你其他设备的 {} 已加入收藏，可在那里全部安装。",
- "That file is not one of Flathub's apps.": "该文件不属于 Flathub 的应用。"
+ "That file is not one of Flathub's apps.": "该文件不属于 Flathub 的应用。",
+ "Pick of the day": "今日推荐",
+ "New on F-Droid": "F-Droid 新上架",
+ "New on Steam": "Steam 新上架"
 }

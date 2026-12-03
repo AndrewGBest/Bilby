@@ -80,6 +80,21 @@ pub(crate) fn option_row(o: &InstallOption) -> OptionRow {
 }
 
 /// A card for the top of a page: the same app, with its picture at that size.
+/// The app of a day (days counted from 1970): each not yet on the device in turn, one a
+/// day; when all of them are, each of them in turn. `None` when there are none.
+pub(crate) fn of_the_day(cards: &[AppCard], day: u64) -> Option<AppCard> {
+    let new: Vec<&AppCard> = cards.iter().filter(|card| !card.installed).collect();
+    let from: Vec<&AppCard> = if new.is_empty() { cards.iter().collect() } else { new };
+    if from.is_empty() {
+        return None;
+    }
+    // Stepped through by a stride that shares no factor with the count: each comes up
+    // once in so many days, but neighbours in a row are not picked on neighbouring days.
+    let n = from.len() as u64;
+    let stride = [7u64, 5, 3, 1].into_iter().find(|s| !n.is_multiple_of(*s) || *s == 1).unwrap_or(1);
+    Some(from[((day % n) * stride % n) as usize].clone())
+}
+
 pub(crate) fn at_the_top(card: AppCard) -> AppCard {
     let large = large_picture_for(&card.id);
     if large.size().width > 0 {
@@ -376,6 +391,24 @@ fn alert_of(warning: &str) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_pick_of_the_day_goes_round_what_is_not_installed() {
+        let card = |id: &str, installed: bool| AppCard { id: id.into(), installed, ..Default::default() };
+        let cards: Vec<AppCard> = (0..10).map(|n| card(&format!("app:{n}"), n == 3)).collect();
+        let picks: Vec<String> = (0..9).map(|day| of_the_day(&cards, day).unwrap().id.to_string()).collect();
+        let mut each = picks.clone();
+        each.sort();
+        each.dedup();
+        assert_eq!(each.len(), 9, "every one not installed, once in nine days: {picks:?}");
+        assert!(!picks.contains(&"app:3".to_string()));
+        assert_eq!(of_the_day(&cards, 9).unwrap().id, of_the_day(&cards, 0).unwrap().id, "then round again");
+        assert_ne!(picks[1], "app:1", "the next day is not simply the next in the row");
+        // When everything is installed, one of them all the same; with nothing, none.
+        let all: Vec<AppCard> = (0..3).map(|n| card(&format!("app:{n}"), true)).collect();
+        assert!(of_the_day(&all, 5).is_some());
+        assert!(of_the_day(&[], 5).is_none());
+    }
 
     #[test]
     fn an_app_keeps_its_tint() {
