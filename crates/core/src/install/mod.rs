@@ -22,6 +22,7 @@ mod appimage;
 pub mod aur;
 mod browser;
 mod dirs;
+pub mod finish;
 mod flatpak;
 pub mod journal;
 mod launch;

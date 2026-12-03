@@ -461,39 +461,42 @@ impl App {
                             store.set_install_state(2);
                             store.set_install_message(l(outcome.message.as_str()));
                         }
-                        // A command to run, or another store taking over: nothing was
-                        // installed by this store, so nothing goes in its library.
-                        if matches!(option.plan.action, Action::ShowCommand | Action::OpenStore | Action::Torrent)
-                        {
-                            // How far the client has got with it is said on the page.
-                            if option.plan.action == Action::Torrent && on_page {
-                                app.watch_torrent(ui, &details.summary.id.to_string());
+                        use bilby_core::install::finish::{self, Keeper, Step};
+                        match finish::keeper(&option.plan.action) {
+                            // A command to run, or another store taking over: nothing was
+                            // installed by this store, so nothing goes in its library.
+                            Keeper::Nobody => {
+                                // How far the client has got with it is said on the page.
+                                if option.plan.action == Action::Torrent && on_page {
+                                    app.watch_torrent(ui, &details.summary.id.to_string());
+                                }
+                                app.start_queued(ui);
+                                return app.update_next(ui);
                             }
-                            app.start_queued(ui);
-                            return app.update_next(ui);
-                        }
-                        // The system's package manager installed it and keeps track of
-                        // it; the page says so, and the store's own library stays as it is.
-                        if matches!(option.plan.action, Action::RunCommand | Action::BuildFromAur) {
-                            // Built from the AUR: what is installed is looked at
-                            // again, and the next one waiting has its turn.
-                            if option.plan.action == Action::BuildFromAur {
-                                app.scan_installed(ui);
+                            // The system's package manager installed it and keeps track of
+                            // it; the page says so, and the store's own library stays as it is.
+                            Keeper::System => {
+                                // Built from the AUR: what is installed is looked at
+                                // again, and the next one waiting has its turn.
+                                if option.plan.action == Action::BuildFromAur {
+                                    app.scan_installed(ui);
+                                    app.toast(ui, &format!("{} is installed", details.summary.name), false);
+                                    app.start_queued(ui);
+                                    app.update_next(ui);
+                                    return app.update_next_aur(ui);
+                                }
+                                if on_page {
+                                    store.set_installed_version(if version.is_empty() {
+                                        "installed".into()
+                                    } else {
+                                        version.as_str().into()
+                                    });
+                                }
                                 app.toast(ui, &format!("{} is installed", details.summary.name), false);
                                 app.start_queued(ui);
-                                app.update_next(ui);
-                                return app.update_next_aur(ui);
+                                return app.update_next(ui);
                             }
-                            if on_page {
-                                store.set_installed_version(if version.is_empty() {
-                                    "installed".into()
-                                } else {
-                                    version.as_str().into()
-                                });
-                            }
-                            app.toast(ui, &format!("{} is installed", details.summary.name), false);
-                            app.start_queued(ui);
-                            return app.update_next(ui);
+                            Keeper::Library => {}
                         }
                         // Its name as its page gives it. Updated from the Library, the
                         // page that is open (if any) is some other app's: then its own.
@@ -503,91 +506,64 @@ impl App {
                         } else {
                             asked_name.clone()
                         };
-                        let mut entry = InstalledApp::new(
-                            &details.summary,
-                            &version,
-                            &option.label(),
-                            &option.asset.name,
-                            now_unix(),
-                        );
-                        entry.name = name.clone();
-                        entry.path = outcome.file.as_ref().map(|p| p.display().to_string());
-                        entry.store_managed = outcome.store_managed;
-                        entry.flatpak = outcome.flatpak_app.clone().unwrap_or_default();
-                        let id = entry.id.clone();
-                        let is_self = app.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(&id));
-                        let say = |message: String| {
-                            if on_page {
-                                store.set_install_message(l(message));
-                            }
-                        };
-                        if let (true, true, Some(file)) = (is_self, outcome.store_managed, outcome.file.as_ref()) {
-                            // A newer copy of the store itself. Its own menu entry is pointed
-                            // at the new file, so the next start is the new version, and it
-                            // offers to restart into it now. No second entry is made.
-                            let _ = install::register_self(&app.dirs, file, ICON_PNG);
-                            *app.self_new.lock().unwrap() = Some(file.clone());
-                            // Asked wherever the update was started from, the Library
-                            // included, where there is no Open button to find.
-                            // (Installed by the store itself with nobody asking, it is
-                            // offered with whatever else is left, when the round is over.)
-                            if !app.unattended.load(Ordering::SeqCst) {
-                                app.ask_restart_bilby(ui, &version);
-                            }
-                            say(format!("Bilby {version} is on this device. Press Open to restart into it; it also starts next time you open Bilby from your app menu."));
-                            let previous =
-                                app.state().installed(&id).filter(|a| a.store_managed).and_then(|a| a.path.clone());
-                            if let Some(previous) = previous.map(PathBuf::from) {
-                                if previous != *file {
-                                    install::remove_placed(&app.dirs, &previous);
+                        let id = details.summary.id.to_string();
+                        let before = app.state().installed(&id).cloned();
+                        let is_bilby = app.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(&id));
+                        // An app found on the computer gets its new version where the person
+                        // keeps it: the file is moved there now (never Bilby's own update).
+                        let kept_at = if is_bilby { None } else { app.written_over_found(&id, &outcome) };
+                        // What the core makes of it (see `install::finish`); carried out here.
+                        let offered = details.release.as_ref();
+                        let finished = finish::finish(finish::Done {
+                            summary: &details.summary,
+                            name: &name,
+                            version: &version,
+                            label: &option.label(),
+                            file_name: &option.asset.name,
+                            outcome: &outcome,
+                            before: before.as_ref(),
+                            is_bilby,
+                            kept_at,
+                            seen: seen.clone(),
+                            offered: offered.map(|release| {
+                                let label = release.options.first().map(|o| o.label()).unwrap_or_default();
+                                (release.version.as_str(), label)
+                            }),
+                            now: now_unix(),
+                        });
+                        let mut message = finished.message.clone();
+                        for step in &finished.steps {
+                            match step {
+                                // A newer copy of the store itself. It offers to restart into
+                                // it now, wherever the update was started from, the Library
+                                // included, where there is no Open button to find. (Installed
+                                // by the store itself with nobody asking, it is offered with
+                                // whatever else is left, when the round is over.)
+                                Step::BecomeBilby(file) => {
+                                    let _ = install::register_self(&app.dirs, file, ICON_PNG);
+                                    *app.self_new.lock().unwrap() = Some(file.clone());
+                                    if !app.unattended.load(Ordering::SeqCst) {
+                                        app.ask_restart_bilby(ui, &version);
+                                    }
                                 }
-                            }
-                        } else if let Some(kept) = app.written_over_found(&id, &outcome) {
-                            // An app found on the computer: its new version goes where
-                            // the person keeps it, over the old one.
-                            entry.path = Some(kept.display().to_string());
-                            entry.found_at = kept.display().to_string();
-                            entry.store_managed = false;
-                            say(format!("Updated where you keep it: {}", kept.display()));
-                        } else if let (true, Some(file)) = (outcome.store_managed, outcome.file.as_ref()) {
-                            // Start it from the app menu like anything else that is installed.
-                            if install::add_menu_entry(&app.dirs, &id, &name, file).is_ok() {
-                                // (The message ends in where the file is, with no full stop.)
-                                let said = outcome.message.trim_end_matches('.');
-                                say(format!("{said}. It is in your app menu."));
-                            }
-                            // The version this replaces was a different file: do not leave it behind.
-                            let previous =
-                                app.state().installed(&id).filter(|a| a.store_managed).and_then(|a| a.path.clone());
-                            if let Some(previous) = previous.map(PathBuf::from) {
-                                if previous != *file {
-                                    install::remove_placed(&app.dirs, &previous);
+                                // Said to be in the menu only once it is.
+                                Step::MenuEntry { id, name, file } => {
+                                    if install::add_menu_entry(&app.dirs, id, name, file).is_err() {
+                                        message = None;
+                                    }
+                                }
+                                Step::RemoveOld(old) => {
+                                    install::remove_placed(&app.dirs, old);
                                 }
                             }
                         }
-                        // Who published it and what its build did, as of this install: what
-                        // the next one is set against.
-                        // What the open page held for it is spent too.
+                        if let (Some(message), true) = (message, on_page) {
+                            store.set_install_message(l(message));
+                        }
+                        // What the open page held for it is spent.
                         let _ = app.guard.lock().unwrap().take_if(|(known, _, _)| *known == id);
-                        // Where nothing could be found out this time, the last word stands:
-                        // a change of hands must still be noticed at the next install.
-                        let before = app.state().installed(&id).and_then(|kept| kept.seen.clone());
-                        entry.seen = seen.clone().or(before);
-                        app.update_state(ui, |state| state.record_install(entry));
-                        // Installing an older version on purpose leaves an update pending.
-                        // Against the release the store would offer, not the first in
-                        // the list: that may be a nightly build, which is no update to
-                        // someone on the stable version.
-                        let offered = details.release.as_ref();
-                        let newest = offered.map(|r| r.version.clone()).unwrap_or_default();
-                        let status = if !newest.is_empty() && bilby_core::version::is_newer(&newest, &version) {
-                            let label =
-                                offered.and_then(|r| r.options.first()).map(|o| o.label()).unwrap_or_default();
-                            UpdateStatus::Available { version: newest, label }
-                        } else {
-                            UpdateStatus::UpToDate
-                        };
-                        app.updates.lock().unwrap().insert(id, status);
+                        app.update_state(ui, |state| state.record_install(finished.entry.clone()));
+                        app.updates.lock().unwrap().insert(id, finished.update.clone());
                         if on_page {
                             store.set_installed_version(version.as_str().into());
                         }
