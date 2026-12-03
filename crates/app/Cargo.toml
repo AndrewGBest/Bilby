@@ -45,7 +45,7 @@ rodio = { version = "0.21", default-features = false, features = ["playback"] }
 # Loads Cisco's own build, fetched at run time (see bilby_core::openh264): one
 # compiled in from source would not be covered by Cisco's H.264 licence.
 openh264 = { version = "0.9", default-features = false, features = ["libloading"] }
-symphonia-core = "0.5"
+symphonia-core = "0.6"
 symphonia-codec-aac = "0.5"
 
 # Asking a Wayland window system for leave to bring another program's window to the
