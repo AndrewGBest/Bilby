@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- On Debian, Ubuntu and their relatives, a package shows the version `apt install`
+  would actually install: not a newer one from backports (or another archive apt
+  takes only when asked), and as the person's own pins in `/etc/apt/preferences` say.
 - On a TV, anything typed with the on-screen keyboard can be typed on a phone
   instead: a code beside the keys opens a page on any phone on the same network, and
   what is sent there lands in what the TV was typing. The page is at a secret address
