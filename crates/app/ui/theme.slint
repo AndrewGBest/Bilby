@@ -46,4 +46,35 @@ export global Theme {
     out property <color> warn: dark ? #f2bd6b : #734600;
     out property <color> bad: dark ? #f38181 : #ad2222;
     out property <color> focus: dark ? #ffffff : #151821;
+
+    // The TV's own colours: a TV is always dark, so these have one value each.
+    // Its backdrop, from the top of the screen down, and the fade under its top bar.
+    out property <color> tv-sky-top: #151a26;
+    out property <color> tv-sky-bottom: #0b0d12;
+    out property <color> tv-fade: #131721;
+    // What covers the page behind a picture's play mark, or behind a whole overlay.
+    out property <color> tv-scrim: #000000a8;
+    out property <color> tv-scrim-deep: #05070bf0;
+    // Text and marks laid on something light (a chosen button, a toast).
+    out property <color> tv-on-light: #0e1014;
+    // How far along, laid over a button.
+    out property <color> tv-progress: #ffffff66;
+    // Words over a playing video.
+    out property <color> tv-over-video: #ffffffa0;
+    // Behind a code to scan: white, or a phone's camera may not read it.
+    out property <color> tv-qr-paper: #ffffff;
+    // A short message at the bottom of the screen.
+    out property <color> tv-toast: #eceef3;
+    out property <color> tv-toast-bad: #b3261e;
+    // The on-screen keyboard: its panel, and its keys (chosen, wide, the rest).
+    out property <color> tv-keys-panel: #141920fa;
+    out property <color> tv-keys-edge: #2b3441;
+    out property <color> tv-keys-shadow: #000000b0;
+    out property <color> tv-key-on: #f1f3f6;
+    out property <color> tv-key-wide: #1d242e;
+    out property <color> tv-key: #283140;
+    out property <color> tv-key-edge: #ffffff4d;
+    out property <color> tv-key-text-on: #0b0e13;
+    out property <color> tv-key-text-wide: #b7bfcb;
+    out property <color> tv-key-text: #f1f3f6;
 }

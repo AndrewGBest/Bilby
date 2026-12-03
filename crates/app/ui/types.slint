@@ -863,6 +863,12 @@ export global Store {
     in property <int> osk-at;
     // Show it afresh: small letters, the highlight on the first.
     callback osk-open();
+    // It is put away (Back, done, search): so is the page a phone could type from.
+    callback osk-closed();
+    // While it is up on a TV: a code to scan, and the address in it, for typing on a
+    // phone on the same network instead. Empty where that cannot be done.
+    in property <image> handoff-code;
+    in property <string> handoff-address;
     // 0 up, 1 down, 2 left, 3 right.
     callback osk-move(int);
     // OK on the highlighted key, or a tap on any key: true when it was "search".

@@ -1851,7 +1851,6 @@
  "Chosen": "चुना गया",
  "Sort and narrow": "क्रम और छँटाई",
  "What {} puts forward": "{} जो आगे रखता है",
- "Theme": "थीम",
  "Epic's Linux launcher as a volunteer packages it for Arch": "Epic का Linux लॉन्चर, जिसे एक स्वयंसेवक ने Arch के लिए पैक किया है",
  "Epic's Linux launcher as volunteers package it for Flathub": "Epic का Linux लॉन्चर, जिसे स्वयंसेवकों ने Flathub के लिए पैक किया है",
  "Epic's own launcher for Linux, which Epic calls a preview": "Linux के लिए Epic का अपना लॉन्चर, जिसे Epic पूर्वावलोकन कहता है",
@@ -2166,5 +2165,13 @@
  "Picked by Bilby": "Bilby द्वारा चुने गए",
  "All kinds": "सभी प्रकार",
  "Popular on the Microsoft Store": "Microsoft Store पर लोकप्रिय",
- "Flathub's catalog on this computer, A to Z": "इस कंप्यूटर पर Flathub की सूची, A से Z"
+ "Flathub's catalog on this computer, A to Z": "इस कंप्यूटर पर Flathub की सूची, A से Z",
+ "Theme of the computer and phone layouts": "कंप्यूटर और फ़ोन लेआउट की थीम",
+ "Code to scan with a phone on the same network": "उसी नेटवर्क पर फ़ोन से स्कैन करने का कोड",
+ "Or type on your phone": "या अपने फ़ोन पर टाइप करें",
+ "Scan it with a phone on the same network.": "उसी नेटवर्क पर किसी फ़ोन से इसे स्कैन करें।",
+ "Send to the TV": "टीवी पर भेजें",
+ "Sent. You can put your phone away.": "भेज दिया। अब आप फ़ोन रख सकते हैं।",
+ "Type it here, and it goes to the TV.": "यहाँ टाइप करें, और यह टीवी पर चला जाएगा।",
+ "Typed on your phone. Choose done (or search) to use it.": "फ़ोन पर टाइप हो गया। इस्तेमाल करने के लिए “हो गया” (या “खोजें”) चुनें।"
 }

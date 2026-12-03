@@ -1,7 +1,10 @@
 //! The on-screen keyboard of the TV layout, and the system's password asked for on it.
 
+use crate::text::l;
 use crate::{i18n, osk, App, AppWindow, OskKey, Store};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+use std::sync::atomic::Ordering;
+use std::sync::Arc;
 
 impl App {
     /// Draw the on-screen keyboard as it now stands.
@@ -102,6 +105,82 @@ impl App {
             5 => store.set_tv_typed(add(store.get_tv_typed(), 300)),
             _ => store.set_query(format!("{}{}", store.get_query(), text).into()),
         }
+    }
+
+    /// On a TV: while the keyboard is up, a phone on the same network may type for
+    /// it, through a page at a secret address shown as a code to scan (see
+    /// `bilby_core::handoff`). Never for the system's password, which would cross the
+    /// home network in plain text.
+    pub(crate) fn offer_handoff(self: &Arc<Self>, ui: &AppWindow) {
+        self.stop_handoff(ui);
+        let store = ui.global::<Store>();
+        if store.get_shell() != crate::Shell::Tv || self.password_reply.lock().unwrap().is_some() || self.inline {
+            return;
+        }
+        let page = bilby_core::handoff::Page {
+            what: l("Type it here, and it goes to the TV.").to_string(),
+            send: l("Send to the TV").to_string(),
+            done: l("Sent. You can put your phone away.").to_string(),
+        };
+        // No network (or only this device): the remote is the only way, as before.
+        let Ok(handoff) = bilby_core::handoff::start(page) else { return };
+        store.set_handoff_code(crate::pictures::code_image(handoff.url()));
+        store.set_handoff_address(handoff.url().into());
+        *self.handoff.lock().unwrap() = Some(handoff);
+        let generation = self.handoff_generation.fetch_add(1, Ordering::SeqCst) + 1;
+        self.wait_for_phone(generation);
+    }
+
+    /// Look for what the phone sent, a few times a second, until it comes or the
+    /// keyboard goes.
+    fn wait_for_phone(self: &Arc<Self>, generation: u64) {
+        let app = self.clone();
+        slint::Timer::single_shot(std::time::Duration::from_millis(400), move || {
+            if app.handoff_generation.load(Ordering::SeqCst) != generation {
+                return;
+            }
+            let Some(ui) = app.ui.upgrade() else { return };
+            let sent = app.handoff.lock().unwrap().as_ref().and_then(|handoff| handoff.take());
+            match sent {
+                Some(text) => {
+                    app.typed_on_phone(&ui, &text);
+                    app.stop_handoff(&ui);
+                }
+                None if app.handoff.lock().unwrap().is_some() => app.wait_for_phone(generation),
+                None => {}
+            }
+        });
+    }
+
+    /// The keyboard is put away: so is the page.
+    pub(crate) fn stop_handoff(&self, ui: &AppWindow) {
+        self.handoff_generation.fetch_add(1, Ordering::SeqCst);
+        *self.handoff.lock().unwrap() = None;
+        let store = ui.global::<Store>();
+        store.set_handoff_code(slint::Image::default());
+        store.set_handoff_address(SharedString::new());
+    }
+
+    /// What was typed on a phone takes the place of what had been typed on the TV.
+    pub fn typed_on_phone(&self, ui: &AppWindow, text: &str) {
+        let store = ui.global::<Store>();
+        if self.password_reply.lock().unwrap().is_some() {
+            return;
+        }
+        let cut = |limit: usize| -> SharedString { text.trim().chars().take(limit).collect::<String>().into() };
+        use bilby_core::reviewing::{TEXT_LIMIT, TITLE_LIMIT};
+        match store.get_osk_target() {
+            1 => store.set_review_title(cut(TITLE_LIMIT)),
+            2 => store.set_review_text(cut(TEXT_LIMIT)),
+            3 => store.set_review_name(cut(40)),
+            4 => store.set_same_query(cut(60)),
+            5 => store.set_tv_typed(cut(300)),
+            _ => store.set_query(cut(200)),
+        }
+        // The highlight goes to the key that finishes, as after typing on a keyboard.
+        self.osk.lock().unwrap().point_to(osk::Kind::Submit);
+        self.show_osk(ui);
+        self.toast(ui, "Typed on your phone. Choose done (or search) to use it.", false);
     }
 
     /// Ask for the system's password on screen, with the keyboard. `again`: the one

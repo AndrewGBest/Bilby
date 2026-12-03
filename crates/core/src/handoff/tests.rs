@@ -1,0 +1,84 @@
+use super::*;
+use std::io::{Read, Write};
+
+fn page() -> Page {
+    Page { what: "Address <of> Prowlarr".into(), send: "Send to the TV".into(), done: "Sent.".into() }
+}
+
+/// Ask the server one raw request; its whole answer.
+fn ask(url: &str, request: &str) -> String {
+    let rest = url.strip_prefix("http://").unwrap();
+    let host = rest.split('/').next().unwrap();
+    let mut stream = std::net::TcpStream::connect(host).unwrap();
+    stream.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+    stream.write_all(request.as_bytes()).unwrap();
+    let mut answer = String::new();
+    let _ = stream.read_to_string(&mut answer);
+    answer
+}
+
+fn path_of(url: &str) -> String {
+    format!("/{}", url.strip_prefix("http://").unwrap().split_once('/').unwrap().1)
+}
+
+#[test]
+fn a_phone_types_into_the_tv_through_the_secret_address_only() {
+    let handoff = start_on("127.0.0.1".parse().unwrap(), page()).unwrap();
+    let url = handoff.url().to_string();
+    let secret = path_of(&url);
+    assert_eq!(secret.len(), 1 + 32, "128 random bits, as hex: {url}");
+    // The page, with what is being typed, its words kept as words.
+    let got = ask(&url, &format!("GET {secret} HTTP/1.1\r\nHost: x\r\n\r\n"));
+    assert!(got.starts_with("HTTP/1.1 200"), "{got}");
+    assert!(got.contains("Address &lt;of&gt; Prowlarr") && got.contains("Send to the TV"));
+    assert!(got.contains("no-store") && got.contains("default-src 'none'"));
+    // Any other address: nothing.
+    let wrong = ask(&url, "GET /0123456789abcdef0123456789abcdef HTTP/1.1\r\n\r\n");
+    assert!(wrong.starts_with("HTTP/1.1 404"));
+    assert_eq!(handoff.take(), None, "nothing sent yet");
+    // What is sent arrives, decoded, and the page stops answering.
+    let body = "text=http%3A%2F%2Fnas.local%3A9696+%C3%A9";
+    let sent = ask(&url, &format!("POST {secret} HTTP/1.1\r\nContent-Length: {}\r\n\r\n{body}", body.len()));
+    assert!(sent.contains("Sent."), "{sent}");
+    let mut text = None;
+    for _ in 0..50 {
+        text = handoff.take();
+        if text.is_some() {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    assert_eq!(text.as_deref(), Some("http://nas.local:9696 é"));
+    std::thread::sleep(Duration::from_millis(300));
+    let host = url.strip_prefix("http://").unwrap().split('/').next().unwrap();
+    assert!(std::net::TcpStream::connect(host).is_err(), "no longer answering once sent");
+}
+
+#[test]
+fn too_many_wrong_addresses_and_it_stops_answering() {
+    let handoff = start_on("127.0.0.1".parse().unwrap(), page()).unwrap();
+    let url = handoff.url().to_string();
+    for _ in 0..WRONG_TRIES {
+        ask(&url, "GET /guess HTTP/1.1\r\n\r\n");
+    }
+    std::thread::sleep(Duration::from_millis(300));
+    let host = url.strip_prefix("http://").unwrap().split('/').next().unwrap();
+    assert!(std::net::TcpStream::connect(host).is_err(), "it gave up on everyone, the right address too");
+}
+
+#[test]
+fn put_away_and_it_stops_answering() {
+    let handoff = start_on("127.0.0.1".parse().unwrap(), page()).unwrap();
+    let host = handoff.url().strip_prefix("http://").unwrap().split('/').next().unwrap().to_string();
+    drop(handoff);
+    std::thread::sleep(Duration::from_millis(300));
+    assert!(std::net::TcpStream::connect(&host).is_err());
+}
+
+#[test]
+fn a_form_is_read_as_a_browser_sends_it() {
+    assert_eq!(field("a=1&text=one+two%21&b=2", "text").as_deref(), Some("one two!"));
+    assert_eq!(field("text=line%0D%0Anext", "text").as_deref(), Some("line\nnext"));
+    assert_eq!(field("text=50%", "text").as_deref(), Some("50%"), "a stray % is kept");
+    assert_eq!(field("other=1", "text"), None);
+}

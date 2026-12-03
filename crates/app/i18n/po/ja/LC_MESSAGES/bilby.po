@@ -756,6 +756,10 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "閉じる"
 
+msgctxt "TvShell"
+msgid "Code to scan with a phone on the same network"
+msgstr "同じネットワークのスマートフォンで読み取るコード"
+
 msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "提供元：{}"
@@ -1998,6 +2002,10 @@ msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
 msgstr "またはフォルダーのフルパスを入力して Enter キーを押してください"
 
+msgctxt "TvShell"
+msgid "Or type on your phone"
+msgstr "またはスマートフォンで入力"
+
 msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "ほかのデバイス"
@@ -2521,6 +2529,10 @@ msgstr "保存しました"
 msgctxt "SettingsCards"
 msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."
 msgstr "スマートフォンの Steam アプリでコードを読み取ります。入力は不要です。Steam は Bilby にアカウントのキーを渡し、Bilby はそれを一度だけ使って一覧を読み取り、その後破棄します。"
+
+msgctxt "TvShell"
+msgid "Scan it with a phone on the same network."
+msgstr "同じネットワークのスマートフォンで読み取ってください。"
 
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
@@ -3272,8 +3284,8 @@ msgid "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco th
 msgstr "映像は OpenH264 でデコードされます。Cisco のライセンスに従い、Bilby は初めて予告編を再生するときに Cisco から取得します。Cisco はこのデバイスが取得したことを知ります。オフにすると、予告編は別のプレーヤーで開きます。"
 
 msgctxt "TvShell"
-msgid "Theme"
-msgstr "テーマ"
+msgid "Theme of the computer and phone layouts"
+msgstr "パソコンとスマートフォンのレイアウトのテーマ"
 
 msgctxt "SettingsCards"
 msgid "These apply to every Windows app, unless an app below says otherwise."

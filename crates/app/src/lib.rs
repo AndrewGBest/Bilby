@@ -215,6 +215,10 @@ pub struct App {
     installing: Mutex<Option<(String, String)>>,
     /// The TV's on-screen keyboard: which face is up and which key is highlighted.
     osk: Mutex<osk::Model>,
+    /// While a TV's keyboard is up: the page a phone on the home network can type
+    /// into it from, and a count that tells an old wait for it to stop.
+    handoff: Mutex<Option<bilby_core::handoff::Handoff>>,
+    handoff_generation: std::sync::atomic::AtomicU64,
     /// The stand-in that asks for the system's password on screen, where there is one.
     asking: Option<askpass::Asking>,
     /// The password being typed on screen, and who is waiting for it.

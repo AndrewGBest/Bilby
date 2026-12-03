@@ -1851,7 +1851,6 @@
  "Chosen": "Escolhido",
  "Sort and narrow": "Ordenar e filtrar",
  "What {} puts forward": "O que {} destaca",
- "Theme": "Tema",
  "Epic's Linux launcher as a volunteer packages it for Arch": "O lançador de Epic para Linux, empacotado para Arch por um voluntário",
  "Epic's Linux launcher as volunteers package it for Flathub": "O lançador de Epic para Linux, empacotado para o Flathub por voluntários",
  "Epic's own launcher for Linux, which Epic calls a preview": "O próprio lançador da Epic para Linux, que a Epic chama de pré-visualização",
@@ -2166,5 +2165,13 @@
  "Picked by Bilby": "Escolhidos pelo Bilby",
  "All kinds": "Todos os tipos",
  "Popular on the Microsoft Store": "Populares na Microsoft Store",
- "Flathub's catalog on this computer, A to Z": "O catálogo do Flathub neste computador, de A a Z"
+ "Flathub's catalog on this computer, A to Z": "O catálogo do Flathub neste computador, de A a Z",
+ "Theme of the computer and phone layouts": "Tema dos layouts de computador e telefone",
+ "Code to scan with a phone on the same network": "Código para escanear com um telefone na mesma rede",
+ "Or type on your phone": "Ou digite no seu telefone",
+ "Scan it with a phone on the same network.": "Escaneie com um telefone na mesma rede.",
+ "Send to the TV": "Enviar para a TV",
+ "Sent. You can put your phone away.": "Enviado. Pode guardar o telefone.",
+ "Type it here, and it goes to the TV.": "Digite aqui e vai para a TV.",
+ "Typed on your phone. Choose done (or search) to use it.": "Digitado no seu telefone. Escolha “concluído” (ou “buscar”) para usar."
 }

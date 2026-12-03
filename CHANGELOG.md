@@ -6,6 +6,17 @@ any release may change how something works.
 
 ## Unreleased
 
+- On a TV, anything typed with the on-screen keyboard can be typed on a phone
+  instead: a code beside the keys opens a page on any phone on the same network, and
+  what is sent there lands in what the TV was typing. The page is at a secret address
+  that changes each time, answers only while the keyboard is up, stops once used, and
+  is never offered for the system's password.
+
+- On a TV: no text is smaller than the TV's smallest size any more; the top of the
+  page shows the highlighted app's picture beside its name; settings that do not apply
+  to the TV show their value dimmed; the Theme row says it is for the computer and
+  phone layouts (a TV is always dark); and the moving band of an update of unknown
+  length holds still when "Reduce motion" is on.
 - Search results can be narrowed to one kind of app ("All kinds", then each kind
   found with how many), as chips on a computer and a phone and as tiles in a TV's
   "Sort and narrow" row.

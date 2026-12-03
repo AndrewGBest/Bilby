@@ -1837,7 +1837,6 @@
  "Chosen": "選択中",
  "Sort and narrow": "並べ替えと絞り込み",
  "What {} puts forward": "{} のおすすめ",
- "Theme": "テーマ",
  "Epic's Linux launcher as a volunteer packages it for Arch": "有志が Arch 向けにパッケージした Epic の Linux 版ランチャー",
  "Epic's Linux launcher as volunteers package it for Flathub": "有志が Flathub 向けにパッケージした Epic の Linux 版ランチャー",
  "Epic's own launcher for Linux, which Epic calls a preview": "Epic 自身の Linux 版ランチャー(Epic はプレビュー版としています)",
@@ -2138,5 +2137,13 @@
  "Picked by Bilby": "Bilby のおすすめ",
  "All kinds": "すべての種類",
  "Popular on the Microsoft Store": "Microsoft Store で人気",
- "Flathub's catalog on this computer, A to Z": "このコンピューター上の Flathub のカタログ（名前順）"
+ "Flathub's catalog on this computer, A to Z": "このコンピューター上の Flathub のカタログ（名前順）",
+ "Theme of the computer and phone layouts": "パソコンとスマートフォンのレイアウトのテーマ",
+ "Code to scan with a phone on the same network": "同じネットワークのスマートフォンで読み取るコード",
+ "Or type on your phone": "またはスマートフォンで入力",
+ "Scan it with a phone on the same network.": "同じネットワークのスマートフォンで読み取ってください。",
+ "Send to the TV": "テレビに送る",
+ "Sent. You can put your phone away.": "送信しました。スマートフォンはしまって大丈夫です。",
+ "Type it here, and it goes to the TV.": "ここに入力すると、テレビに送られます。",
+ "Typed on your phone. Choose done (or search) to use it.": "スマートフォンで入力しました。「完了」（または「検索」）を選ぶと使えます。"
 }

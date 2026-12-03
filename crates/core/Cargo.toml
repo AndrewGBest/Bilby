@@ -38,6 +38,8 @@ ureq = { version = "3.5", default-features = false, features = ["rustls", "gzip"
 librqbit = { version = "9.1", default-features = false, features = ["rust-tls"], optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "time"], optional = true }
 sha1 = "0.11"
+# The secret address a phone types to the TV through (see `handoff`).
+getrandom = "0.3"
 # Unpacking Cisco's OpenH264, which Cisco publishes as .bz2. Pure Rust, decoding only.
 bzip2-rs = "0.1"
 
