@@ -26,7 +26,8 @@ fn a_phone_types_into_the_tv_through_the_secret_address_only() {
     let handoff = start_on("127.0.0.1".parse().unwrap(), page()).unwrap();
     let url = handoff.url().to_string();
     let secret = path_of(&url);
-    assert_eq!(secret.len(), 1 + 32, "128 random bits, as hex: {url}");
+    // (The address is never printed, even here: it holds the secret.)
+    assert_eq!(secret.len(), 1 + 32, "128 random bits, as hex");
     // The page, with what is being typed, its words kept as words.
     let got = ask(&url, &format!("GET {secret} HTTP/1.1\r\nHost: x\r\n\r\n"));
     assert!(got.starts_with("HTTP/1.1 200"), "{got}");
