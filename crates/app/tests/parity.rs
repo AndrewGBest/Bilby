@@ -55,9 +55,8 @@ fn with_shared(own: &str) -> BTreeSet<String> {
 #[test]
 fn the_phone_and_the_desktop_can_do_the_same_things() {
     let (desktop, phone) = (with_shared("desktop.slint"), with_shared("mobile.slint"));
-    // The big tile at the top of the home page is a desktop's way of showing the
-    // first row; the question "is this a TV?" is asked from the desktop layout only.
-    let desktop_only: BTreeSet<&str> = ["spotlight", "ask-tv"].into();
+    // The question "is this a TV?" is asked from the desktop layout only.
+    let desktop_only: BTreeSet<&str> = ["ask-tv"].into();
     let missing: Vec<&String> =
         desktop.difference(&phone).filter(|name| !desktop_only.contains(name.as_str())).collect();
     assert!(missing.is_empty(), "the phone layout does not use: {missing:?}");

@@ -751,11 +751,14 @@ fn discount_of(price: Option<&Price>) -> Option<Discount> {
     Discount::between(p.initial, p.amount, p.discount_percent, was)
 }
 
-/// One of the games Steam has on sale, as its front page lists them.
+/// One of the games Steam has on sale or has just brought out, as its front page lists them.
 #[derive(Deserialize)]
 struct Special {
     id: u64,
     name: String,
+    /// 0 for a game; a bundle or a package of several is another number.
+    #[serde(default, rename = "type")]
+    kind: u8,
     #[serde(default)]
     discount_percent: u8,
     #[serde(default)]
@@ -1114,57 +1117,81 @@ impl Source for Steam {
         (!apps.is_empty()).then(|| super::Browsed { order: "Top sellers on Steam".to_string(), apps })
     }
 
-    /// What Steam has on sale today that runs here, from its own front page.
+    /// What Steam has on sale today, and its new games, that run here: from its own
+    /// front page, one request for both.
     fn collections(&self, limit: usize) -> Vec<(String, Vec<AppSummary>)> {
         #[derive(Deserialize, Default)]
         #[serde(default)]
         struct Featured {
             specials: Specials,
+            new_releases: Specials,
         }
         #[derive(Deserialize, Default)]
         #[serde(default)]
         struct Specials {
+            #[serde(deserialize_with = "super::each")]
             items: Vec<Special>,
         }
         let url = format!("{}/featuredcategories?l=english&cc={}", self.api, self.country);
         let Ok(text) = self.http.get(&url) else { return Vec::new() };
         let Ok(featured) = serde_json::from_str::<Featured>(&text) else { return Vec::new() };
-        let on_sale: Vec<Special> = featured
-            .specials
-            .items
-            .into_iter()
-            .filter(|special| {
-                let on = Platforms {
-                    windows: special.windows_available,
-                    mac: special.mac_available,
-                    linux: special.linux_available,
-                };
-                self.runs_here(&on).is_some()
-            })
-            .take(limit)
-            .collect();
-        let adult = self.adult_among(&on_sale.iter().map(|special| special.id).collect::<Vec<u64>>());
-        let apps: Vec<AppSummary> = on_sale
+        // Games only (a bundle is another kind of thing), and only what runs here.
+        let runs_here = |items: Vec<Special>| -> Vec<Special> {
+            items
+                .into_iter()
+                .filter(|special| special.kind == 0)
+                .filter(|special| {
+                    let on = Platforms {
+                        windows: special.windows_available,
+                        mac: special.mac_available,
+                        linux: special.linux_available,
+                    };
+                    self.runs_here(&on).is_some()
+                })
+                .take(limit)
+                .collect()
+        };
+        let (on_sale, new) = (runs_here(featured.specials.items), runs_here(featured.new_releases.items));
+        let ids: Vec<u64> = on_sale.iter().chain(&new).map(|special| special.id).collect();
+        let adult = self.adult_among(&ids);
+        let game = |special: Special, discount: Option<Discount>| {
+            let mut app = AppSummary::new(AppId::new(SourceKind::Steam, special.id.to_string()), special.name);
+            app.price = Some(match special.final_price {
+                0 => "Free".to_string(), // (not shown)
+                cost => crate::region::money(cost, &special.currency),
+            });
+            app.discount = discount;
+            app.adult = adult.contains(&special.id);
+            app.homepage = format!("https://store.steampowered.com/app/{}", special.id);
+            app.icon_url = own_picture(special.header_image);
+            app.author = "Steam".to_string(); // (not shown)
+            app.categories = vec!["games"]; // (not shown)
+            self.mark_installed(app)
+        };
+        let sale_of = |special: &Special| {
+            let usual = special.original_price?;
+            let was = crate::region::money(usual, &special.currency);
+            Discount::between(usual, special.final_price, special.discount_percent, was)
+        };
+        let on_sale: Vec<AppSummary> = on_sale
             .into_iter()
             .filter_map(|special| {
-                let usual = special.original_price?;
-                let was = crate::region::money(usual, &special.currency);
-                let discount = Discount::between(usual, special.final_price, special.discount_percent, was)?;
-                let mut app = AppSummary::new(AppId::new(SourceKind::Steam, special.id.to_string()), special.name);
-                app.price = Some(crate::region::money(special.final_price, &special.currency));
-                app.discount = Some(discount);
-                app.adult = adult.contains(&special.id);
-                app.homepage = format!("https://store.steampowered.com/app/{}", special.id);
-                app.icon_url = own_picture(special.header_image);
-                app.author = "Steam".to_string(); // (not shown)
-                app.categories = vec!["games"]; // (not shown)
-                Some(self.mark_installed(app))
+                let discount = sale_of(&special)?;
+                Some(game(special, Some(discount)))
             })
             .collect();
-        if apps.is_empty() {
-            return Vec::new();
-        }
-        vec![("On sale".to_string(), apps)]
+        let new: Vec<AppSummary> = new
+            .into_iter()
+            .map(|special| {
+                let discount = sale_of(&special);
+                game(special, discount)
+            })
+            .collect();
+        [("On sale", on_sale), ("New on Steam", new)]
+            .into_iter()
+            .filter(|(_, apps)| !apps.is_empty())
+            .map(|(title, apps)| (title.to_string(), apps))
+            .collect()
     }
 
     fn search_hits_are_final(&self) -> Option<&'static str> {
@@ -1371,6 +1398,55 @@ mod tests {
         assert_eq!(found[1].4.iter().position(|t| *t == 9), Some(3), "Strategy, but far down");
         assert_eq!(tag_of_kind("strategy"), Some(9));
         assert_eq!(tag_of_kind("launchers"), None, "not a kind Steam tags");
+    }
+
+    #[test]
+    fn steams_front_page_gives_its_sale_and_its_new_games_that_run_here() {
+        struct Front;
+        impl Http for Front {
+            fn get(&self, url: &str) -> Result<String> {
+                let item = |id: u64, name: &str, kind: u8, usual: u64, now: u64, linux: bool| {
+                    format!(
+                        r#"{{"id":{id},"type":{kind},"name":"{name}","discounted":{},"discount_percent":0,"original_price":{usual},"final_price":{now},"currency":"USD","windows_available":true,"mac_available":false,"linux_available":{linux},"header_image":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{id}/header.jpg"}}"#,
+                        now < usual
+                    )
+                };
+                if url.contains("featuredcategories") {
+                    return Ok(format!(
+                        r#"{{"specials":{{"id":"cat_specials","name":"Specials","items":[{},{}]}},
+                            "new_releases":{{"id":"cat_newreleases","name":"New Releases","items":[{},{},{},{}]}},
+                            "top_sellers":{{"items":[]}},"genres":{{"items":[]}}}}"#,
+                        item(10, "Sale Game", 0, 1999, 999, true),
+                        item(11, "Full Price", 0, 1999, 1999, true),
+                        item(20, "Brand New", 0, 5999, 5999, true),
+                        item(21, "New And Cheaper", 0, 499, 399, true),
+                        item(22, "A Bundle", 2, 9406, 7655, true),
+                        item(23, "Free New", 0, 0, 0, true),
+                    ));
+                }
+                Err(Error::NotFound(url.to_string()))
+            }
+            fn download(&self, url: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+                Err(Error::NotFound(url.to_string()))
+            }
+        }
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        let steam = Steam::with_api(Arc::new(Front), STEAM_API, &linux, Vec::new(), false);
+        let lists = steam.collections(10);
+        let names = |title: &str| -> Vec<String> {
+            lists
+                .iter()
+                .find(|(t, _)| t == title)
+                .map(|(_, apps)| apps.iter().map(|a| a.name.clone()).collect())
+                .unwrap_or_default()
+        };
+        assert_eq!(names("On sale"), ["Sale Game"], "only what is cheaper than usual");
+        assert_eq!(names("New on Steam"), ["Brand New", "New And Cheaper", "Free New"], "games, not a bundle");
+        let new = &lists[1].1;
+        assert_eq!(new[0].price.as_deref(), Some("$59.99"));
+        assert!(new[0].discount.is_none() && new[1].discount.is_some(), "a new game on sale says so");
+        assert_eq!(new[2].price.as_deref(), Some("Free"));
+        assert_eq!(new[0].id.to_string(), "steam:20");
     }
 
     #[test]

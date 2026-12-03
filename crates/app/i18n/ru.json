@@ -303,7 +303,6 @@
  "Family mode: nothing for adults is shown anywhere": "Семейный режим: контент для взрослых нигде не показывается",
  "Favourites": "Избранное",
  "Feature packed AUR helper.": "Многофункциональный помощник AUR.",
- "Featured": "Рекомендуемое",
  "Fedora Linux 42": "Fedora Linux 42",
  "Fedora Linux {}": "Fedora Linux {}",
  "Fedora {} {}": "Fedora {} {}",
@@ -2253,5 +2252,8 @@
  "Your list is kept in that folder now. Your other devices' lists there are read too.": "Теперь твой список хранится в этой папке. Списки других твоих устройств там тоже читаются.",
  "Your list is no longer kept in a folder.": "Твой список больше не хранится в папке.",
  "{} from your other devices are in your favourites. Install them all from there.": "{} с других твоих устройств теперь в избранном. Установи их все оттуда.",
- "That file is not one of Flathub's apps.": "Этот файл не относится к приложениям Flathub."
+ "That file is not one of Flathub's apps.": "Этот файл не относится к приложениям Flathub.",
+ "Pick of the day": "Выбор дня",
+ "New on F-Droid": "Новое в F-Droid",
+ "New on Steam": "Новое в Steam"
 }

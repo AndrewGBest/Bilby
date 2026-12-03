@@ -16,6 +16,9 @@ use std::collections::{HashMap, HashSet};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
+/// How many apps at the start of each home row the pick of the day is chosen among.
+const PICKED_FROM_EACH_ROW: usize = 4;
+
 impl App {
     /// Discover, the TV rows and the library all depend on the same data; redraw them
     /// together so "Installed" and "Update" markers never disagree between pages.
@@ -23,6 +26,9 @@ impl App {
         let store = ui.global::<Store>();
         // The bundled starter list first, then the lists the sources keep themselves.
         let mut featured = self.catalog().featured();
+        // Bilby's own rows, before the sources' lists join them: what the pick of the
+        // day is chosen from, so it is never simply what a store is selling this week.
+        let own_rows = featured.clone();
         // What a row above already shows is not shown again further down: the same
         // few well-known apps would otherwise fill the start of every list.
         let mut seen: HashSet<String> = featured.iter().flat_map(|s| &s.apps).map(|a| a.id.to_string()).collect();
@@ -76,12 +82,24 @@ impl App {
         if !featured.iter().any(|s| i18n::tr(&s.title) == store.get_category().as_str()) {
             store.set_category(SharedString::new());
         }
-        // The banner offers something new: the first featured app that is not on the
-        // device already. Only when everything featured is installed does it fall
-        // back to the first of all.
-        let offered = || featured.iter().flat_map(|s| s.apps.iter()).map(|a| self.card(a));
-        let spotlight = offered().find(|card| !card.installed).or_else(|| offered().next()).unwrap_or_default();
-        store.set_spotlight(at_the_top(spotlight));
+        // The pick of the day: one of the first few of each of Bilby's own rows (the
+        // names worth knowing, not the end of a long list) that is not on the device
+        // already, a different one each day. Only when all of those are installed is it
+        // one of them.
+        let offered: Vec<AppCard> = {
+            let mut seen = HashSet::new();
+            own_rows
+                .iter()
+                .flat_map(|s| s.apps.iter().take(PICKED_FROM_EACH_ROW))
+                .filter(|a| !a.adult && seen.insert(a.id.to_string()))
+                .map(|a| self.card(a))
+                .collect()
+        };
+        // (Under test it is always the first day, so the page is the same whenever the
+        // tests run.)
+        let day = if self.inline { 0 } else { now_unix() / (24 * 60 * 60) };
+        let spotlight = crate::cards::of_the_day(&offered, day).unwrap_or_default();
+        store.set_spotlight(at_the_top(spotlight.clone()));
 
         let state = self.state();
         let updates = self.updates.lock().unwrap().clone();
@@ -537,6 +555,12 @@ impl App {
             }
         } else if found.is_empty() {
             tv.extend(home);
+            // The pick of the day, on its own as the banner is elsewhere: under the
+            // first row, since what was made for a TV stays on top of a TV's home.
+            if !spotlight.id.is_empty() {
+                let pick = Section { title: l("Pick of the day"), apps: ModelRc::new(VecModel::from(vec![spotlight])) };
+                tv.insert(1.min(tv.len()), pick);
+            }
             tv.extend(self.tv_browse_row(pinned));
         } else {
             const TOP: usize = 6;

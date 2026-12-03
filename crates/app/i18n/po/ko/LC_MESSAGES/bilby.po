@@ -1156,10 +1156,6 @@ msgctxt "LibraryBody"
 msgid "Favourites"
 msgstr "즐겨찾기"
 
-msgctxt "Spotlight"
-msgid "Featured"
-msgstr "추천"
-
 msgctxt "SettingsCards"
 msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Bilby 자체 서버를 쓰는 기능이 나중에 생길 수 있습니다. 모두 선택 사항이며 여기에 각자의 스위치가 있고, 그것들이 없어도 스토어는 계속 작동합니다."
@@ -2217,6 +2213,10 @@ msgstr "휴대폰"
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
 msgstr "글자를 고른 다음 검색을 선택하세요"
+
+msgctxt "Spotlight"
+msgid "Pick of the day"
+msgstr "오늘의 추천"
 
 msgctxt "DetailsBody"
 msgid "Picture {0} of {1}"
