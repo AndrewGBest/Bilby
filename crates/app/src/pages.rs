@@ -133,6 +133,7 @@ impl App {
         store.set_can_open(self.to_start(store.get_app().id.as_str(), store.get_app().name.as_str()).is_some());
         store.set_in_library(state.installed(store.get_app().id.as_str()).is_some());
         store.set_held(state.installed(store.get_app().id.as_str()).is_some_and(|app| app.held));
+        store.set_app_auto_update(auto_choice(state.installed(store.get_app().id.as_str())));
         store.set_can_uninstall(self.can_uninstall(&state, &store));
         self.show_outside_update(&store);
         store.set_queued(self.is_queued(store.get_app().id.as_str()));
@@ -906,4 +907,14 @@ fn game_kinds(title: &str) -> Vec<(&'static str, &'static str, bool)> {
     let mut kinds = vec![("All games", games, title == games)];
     kinds.extend(GAME_KINDS.iter().map(|kind| (kind.title, kind.title, kind.title == title)));
     kinds
+}
+
+/// An app's own word on updating with nobody asked, as the interface counts it: 0 as
+/// Settings says, 1 always, 2 never.
+pub(crate) fn auto_choice(app: Option<&bilby_core::state::InstalledApp>) -> i32 {
+    match app.and_then(|app| app.auto_update) {
+        None => 0,
+        Some(true) => 1,
+        Some(false) => 2,
+    }
 }

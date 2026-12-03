@@ -130,7 +130,6 @@
  "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.": "Bilby опирается на то, что сообщают источники: пометки «только для взрослых» в Steam, возрастной рейтинг самого приложения и собственный список известных сайтов для взрослых. Сайт, о котором он не знает, распознан не будет, а большинство источников вообще ничего не сообщает о возрасте.",
  "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.": "Bilby продолжает искать обновления оттуда. Его значок в трее снова открывает окно или завершает Bilby.",
  "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.": "Bilby добавил в систему FUSE: он нужен этому приложению для запуска. Заработает после перезагрузки.",
- "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.": "Bilby устанавливает обновления ваших приложений, как только находит их: при запуске и каждые несколько часов, пока он открыт. Обновления, которым нужен ваш пароль или которые открывают установщик, по-прежнему ждут вас в Библиотеке.",
  "Bilby is updated": "Bilby обновлён",
  "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.": "Bilby ведёт короткий список, составленный людьми: приложения и сайты, которые ищут почти все — браузер, видеоплеер, известные имена. Если включено, главная страница начинается с них в версии для этого устройства, а в поиске они стоят чуть выше. Если выключено, вы видите только то, что следует из данных самих источников.",
  "Bilby opens {} on this app": "Bilby откроет {} на странице этого приложения",
@@ -2213,5 +2212,16 @@
  "Android says it is not made for this device.": "Android сообщает, что оно не предназначено для этого устройства.",
  "There is not enough room on the device to install it.": "На устройстве недостаточно места для установки.",
  "{}Saved to {}. Only Android itself can install it.": "{}Сохранено в {}. Установить его может только сам Android.",
- "Nothing on this device can show that address.": "На этом устройстве нечем открыть этот адрес."
+ "Nothing on this device can show that address.": "На этом устройстве нечем открыть этот адрес.",
+ "Always": "Всегда",
+ "As in Settings (off)": "Как в настройках (выкл.)",
+ "As in Settings (on)": "Как в настройках (вкл.)",
+ "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.": "Bilby устанавливает обновления приложений, как только находит их. Обновления, которым нужен пароль или установщик, ждут тебя в Библиотеке. На странице каждого приложения это можно изменить для него.",
+ "Every 4 hours": "Каждые 4 часа",
+ "Every day": "Каждый день",
+ "Every hour": "Каждый час",
+ "Look for updates while Bilby stays open": "Искать обновления, пока Bilby открыт",
+ "Never": "Никогда",
+ "Only when it opens": "Только при открытии",
+ "Updates by itself": "Обновляется само"
 }

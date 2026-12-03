@@ -1922,6 +1922,22 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
+            // Updated with nobody asked: as Settings says, or always, or never, for this one.
+            if Store.in-library && Store.installed-version != "" && !Store.is-website && !Store.held : VerticalLayout {
+                spacing: 6px;
+                Text { text: @tr("Updates by itself"); color: Theme.text-dim; font-size: Theme.text-small; }
+                ChipRow {
+                    height: 36px;
+                    ChoiceChip {
+                        text: Store.auto-update ? @tr("As in Settings (on)") : @tr("As in Settings (off)");
+                        selected: Store.app-auto-update == 0;
+                        clicked => { Store.set-app-auto-update(0); }
+                    }
+                    ChoiceChip { text: @tr("Always"); selected: Store.app-auto-update == 1; clicked => { Store.set-app-auto-update(1); } }
+                    ChoiceChip { text: @tr("Never"); selected: Store.app-auto-update == 2; clicked => { Store.set-app-auto-update(2); } }
+                }
+            }
+
             if Store.can-uninstall : HorizontalLayout {
                 alignment: start;
                 // Asked twice, and only for the app it was first asked about.

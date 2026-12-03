@@ -482,6 +482,13 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         }
         app.refresh_settings(ui);
     });
+    // 0 only when Bilby opens, then every hour, 4 hours, day.
+    on!(on_set_check_every, |app, ui, choice| {
+        let hours = [0, 1, 4, 24][choice.clamp(0, 3) as usize];
+        app.update_state(ui, |state| state.settings.check_every_hours = Some(hours));
+        app.refresh_settings(ui);
+    });
+    on!(on_set_app_auto_update, |app, ui, choice| { app.set_app_auto_update(ui, choice) });
     on!(on_set_check_on_start, |app, ui, enabled| {
         app.update_state(ui, |state| state.settings.skip_update_check_on_start = !enabled);
         app.refresh_settings(ui);

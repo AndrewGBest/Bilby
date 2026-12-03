@@ -285,6 +285,14 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "同时显示上传者未注明权利的内容。每一项都标为“上传者未注明权利”：其中很多是别人的财产，由 Archive 像图书馆一样保存。"
 
 msgctxt "DetailsBody"
+msgid "Always"
+msgstr "始终"
+
+msgctxt "TvShell"
+msgid "Always"
+msgstr "始终"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "{} 的附加内容。需要先有该游戏才能使用。"
 
@@ -339,6 +347,22 @@ msgstr "你用 Bilby 安装的应用会显示在这里，你的收藏也在这�
 msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
 msgstr "你是在电视上使用吗？"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (off)"
+msgstr "同设置（关）"
+
+msgctxt "TvShell"
+msgid "As in Settings (off)"
+msgstr "同设置（关）"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (on)"
+msgstr "同设置（开）"
+
+msgctxt "TvShell"
+msgid "As in Settings (on)"
+msgstr "同设置（开）"
 
 msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
@@ -437,8 +461,8 @@ msgid "Bilby has opened none of it. Check that it is what you expected before yo
 msgstr "Bilby 没有打开其中任何文件。打开之前，请确认它是你想要的。"
 
 msgctxt "SettingsCards"
-msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
-msgstr "Bilby 会在发现更新时自动为你的应用安装：打开时检查一次，保持打开时每隔几小时再检查一次。需要你输入密码或会打开安装程序的更新，仍会在“应用库”中等你处理。"
+msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
+msgstr "Bilby 一找到更新就会为你的应用安装。需要密码或会打开安装程序的更新会在“资料库”中等你处理。每个应用的页面都可以为该应用另作设置。"
 
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -1044,6 +1068,30 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "以前的日志"
 
+msgctxt "SettingsCards"
+msgid "Every 4 hours"
+msgstr "每 4 小时"
+
+msgctxt "TvShell"
+msgid "Every 4 hours"
+msgstr "每 4 小时"
+
+msgctxt "SettingsCards"
+msgid "Every day"
+msgstr "每天"
+
+msgctxt "TvShell"
+msgid "Every day"
+msgstr "每天"
+
+msgctxt "SettingsCards"
+msgid "Every hour"
+msgstr "每小时"
+
+msgctxt "TvShell"
+msgid "Every hour"
+msgstr "每小时"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "在 {} 上安装的所有方式"
@@ -1619,6 +1667,14 @@ msgid "Loading the video…"
 msgstr "正在加载视频…"
 
 msgctxt "SettingsCards"
+msgid "Look for updates while Bilby stays open"
+msgstr "Bilby 保持打开时检查更新"
+
+msgctxt "TvShell"
+msgid "Look for updates while Bilby stays open"
+msgstr "Bilby 保持打开时检查更新"
+
+msgctxt "SettingsCards"
 msgid "Looking…"
 msgstr "正在查找…"
 
@@ -1721,6 +1777,14 @@ msgstr "需要 GameMode，而此设备上没有。安装后即可生效。"
 msgctxt "SettingsCards"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
 msgstr "需要 MangoHud，而此设备上没有。安装后即可生效。"
+
+msgctxt "DetailsBody"
+msgid "Never"
+msgstr "从不"
+
+msgctxt "TvShell"
+msgid "Never"
+msgstr "从不"
 
 msgctxt "PictureOverlay"
 msgid "Next picture"
@@ -1889,6 +1953,14 @@ msgstr "仅列出能在此设备上使用的应用。"
 msgctxt "SettingsCards"
 msgid "Only the store signed in to"
 msgstr "仅限所登录的商店"
+
+msgctxt "SettingsCards"
+msgid "Only when it opens"
+msgstr "仅在打开时"
+
+msgctxt "TvShell"
+msgid "Only when it opens"
+msgstr "仅在打开时"
 
 msgctxt "DetailsBody"
 msgid "Open"
@@ -3542,6 +3614,14 @@ msgstr "更新"
 msgctxt "TvShell"
 msgid "Updates"
 msgstr "更新"
+
+msgctxt "DetailsBody"
+msgid "Updates by itself"
+msgstr "自动更新"
+
+msgctxt "TvShell"
+msgid "Updates by itself"
+msgstr "自动更新"
 
 msgctxt "LibraryItem"
 msgid "Updating…"

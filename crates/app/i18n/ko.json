@@ -130,7 +130,6 @@
  "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.": "Bilby는 소스가 알려 주는 정보를 따릅니다. Steam의 성인 전용 표시, 앱 자체의 연령 등급, 그리고 잘 알려진 성인 사이트 목록입니다. 처음 보는 사이트는 알아보지 못하며, 대부분의 소스는 연령 정보를 전혀 제공하지 않습니다.",
  "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.": "Bilby는 그곳에서 계속 업데이트를 확인합니다. 트레이 아이콘으로 창을 다시 열거나 Bilby를 종료할 수 있습니다.",
  "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.": "이 앱을 실행하는 데 필요한 FUSE를 Bilby가 이 시스템에 추가했습니다. 다시 시작한 후부터 작동합니다.",
- "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.": "Bilby는 열릴 때, 그리고 열려 있는 동안 몇 시간마다 업데이트를 확인하고 찾는 대로 앱에 설치합니다. 비밀번호가 필요하거나 설치 프로그램을 여는 업데이트는 계속 라이브러리에서 기다립니다.",
  "Bilby is updated": "Bilby가 업데이트되었습니다",
  "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.": "Bilby에는 브라우저, 동영상 플레이어, 유명 서비스처럼 거의 모든 사람이 찾는 앱과 웹사이트를 사람이 직접 고른 짧은 목록이 있습니다. 켜면 홈 화면이 이 기기에 맞는 버전의 추천 앱으로 시작하고, 검색에서도 조금 더 위에 표시됩니다. 끄면 소스 자체의 수치에 따른 결과만 표시됩니다.",
  "Bilby opens {} on this app": "Bilby가 이 앱에서 {}을(를) 엽니다",
@@ -2157,5 +2156,16 @@
  "Android says it is not made for this device.": "Android에 따르면 이 기기용이 아닙니다.",
  "There is not enough room on the device to install it.": "기기에 설치할 공간이 부족합니다.",
  "{}Saved to {}. Only Android itself can install it.": "{}{}에 저장했습니다. Android만 설치할 수 있습니다.",
- "Nothing on this device can show that address.": "이 기기에는 해당 주소를 표시할 수 있는 앱이 없습니다."
+ "Nothing on this device can show that address.": "이 기기에는 해당 주소를 표시할 수 있는 앱이 없습니다.",
+ "Always": "항상",
+ "As in Settings (off)": "설정대로(끔)",
+ "As in Settings (on)": "설정대로(켬)",
+ "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.": "Bilby는 업데이트를 찾는 대로 앱에 설치합니다. 암호가 필요하거나 설치 프로그램이 열리는 업데이트는 보관함에서 기다립니다. 각 앱의 페이지에서 해당 앱만 다르게 정할 수 있습니다.",
+ "Every 4 hours": "4시간마다",
+ "Every day": "매일",
+ "Every hour": "매시간",
+ "Look for updates while Bilby stays open": "Bilby가 열려 있는 동안 업데이트 확인",
+ "Never": "안 함",
+ "Only when it opens": "열 때만",
+ "Updates by itself": "자동 업데이트"
 }

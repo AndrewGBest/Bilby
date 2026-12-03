@@ -134,6 +134,7 @@ impl App {
         store.set_can_open(self.to_start(id, &name).is_some());
         store.set_in_library(self.state.lock().unwrap().installed(id).is_some());
         store.set_held(self.state.lock().unwrap().installed(id).is_some_and(|app| app.held));
+        store.set_app_auto_update(crate::pages::auto_choice(self.state.lock().unwrap().installed(id)));
         store.set_can_uninstall(false);
         store.set_outside_update(false);
         store.set_details_open(true);

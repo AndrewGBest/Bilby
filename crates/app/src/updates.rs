@@ -70,8 +70,9 @@ impl App {
 
     /// With "update apps automatically" on: install what the last check found, with
     /// nobody asked. Updates that need the person stay waiting in the Library.
-    pub(crate) fn update_unattended(self: &Arc<Self>, ui: &AppWindow) {
-        if self.state().settings.auto_update && self.update_queue.lock().unwrap().is_empty() {
+    pub fn update_unattended(self: &Arc<Self>, ui: &AppWindow) {
+        // Any app that updates by itself (the setting, or its own word).
+        if self.state().any_updates_itself() && self.update_queue.lock().unwrap().is_empty() {
             self.start_updates(ui, true);
         }
     }
@@ -97,7 +98,7 @@ impl App {
     /// the system tray, a notification says so instead.
     pub fn offer_to_finish(self: &Arc<Self>, ui: &AppWindow) {
         let store = ui.global::<Store>();
-        if !self.state().settings.auto_update || store.get_gate() != 0 {
+        if !self.state().any_updates_itself() || store.get_gate() != 0 {
             return;
         }
         // Still at it: asked when it has finished.
@@ -183,10 +184,13 @@ impl App {
         }
         let waiting: Vec<String> = {
             let updates = self.updates.lock().unwrap();
-            self.state()
+            let state = self.state();
+            state
                 .library
                 .iter()
                 .filter(|app| matches!(updates.get(&app.id), Some(UpdateStatus::Available { .. })))
+                // With nobody asked, only the apps that update by themselves.
+                .filter(|app| !unattended || state.updates_itself(app))
                 .map(|app| app.id.clone())
                 .collect()
         };
@@ -469,6 +473,23 @@ impl App {
                 app.toast(ui, &message, bad);
             },
         );
+    }
+
+    /// Whether the open app updates with nobody asked: 0 as Settings says, 1 always,
+    /// 2 never.
+    pub fn set_app_auto_update(self: &Arc<Self>, ui: &AppWindow, choice: i32) {
+        let store = ui.global::<Store>();
+        let id = store.get_app().id.to_string();
+        let auto = match choice {
+            1 => Some(true),
+            2 => Some(false),
+            _ => None,
+        };
+        let mut known = false;
+        self.update_state(ui, |state| known = state.set_auto_update(&id, auto));
+        if known {
+            store.set_app_auto_update(choice.clamp(0, 2));
+        }
     }
 
     /// Keep the open app at the version that is installed, or go back to being

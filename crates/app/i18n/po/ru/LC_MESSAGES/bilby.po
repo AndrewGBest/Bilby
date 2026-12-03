@@ -285,6 +285,14 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "Показывать и то, для чего загрузивший не указал прав. Каждый такой результат помечен «Загрузивший не указал прав»: многое из этого — чья-то собственность, которую Archive хранит, как библиотека."
 
 msgctxt "DetailsBody"
+msgid "Always"
+msgstr "Всегда"
+
+msgctxt "TvShell"
+msgid "Always"
+msgstr "Всегда"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "Дополнение для {}. Без этой игры оно бесполезно."
 
@@ -339,6 +347,22 @@ msgstr "Здесь появляются приложения, установле
 msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
 msgstr "Вы используете это на телевизоре?"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (off)"
+msgstr "Как в настройках (выкл.)"
+
+msgctxt "TvShell"
+msgid "As in Settings (off)"
+msgstr "Как в настройках (выкл.)"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (on)"
+msgstr "Как в настройках (вкл.)"
+
+msgctxt "TvShell"
+msgid "As in Settings (on)"
+msgstr "Как в настройках (вкл.)"
 
 msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
@@ -437,8 +461,8 @@ msgid "Bilby has opened none of it. Check that it is what you expected before yo
 msgstr "Bilby ничего из этого не открывал. Убедитесь, что это то, чего вы ждали, прежде чем что-либо открывать."
 
 msgctxt "SettingsCards"
-msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
-msgstr "Bilby устанавливает обновления ваших приложений, как только находит их: при запуске и каждые несколько часов, пока он открыт. Обновления, которым нужен ваш пароль или которые открывают установщик, по-прежнему ждут вас в Библиотеке."
+msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
+msgstr "Bilby устанавливает обновления приложений, как только находит их. Обновления, которым нужен пароль или установщик, ждут тебя в Библиотеке. На странице каждого приложения это можно изменить для него."
 
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -1044,6 +1068,30 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "Прежние журналы"
 
+msgctxt "SettingsCards"
+msgid "Every 4 hours"
+msgstr "Каждые 4 часа"
+
+msgctxt "TvShell"
+msgid "Every 4 hours"
+msgstr "Каждые 4 часа"
+
+msgctxt "SettingsCards"
+msgid "Every day"
+msgstr "Каждый день"
+
+msgctxt "TvShell"
+msgid "Every day"
+msgstr "Каждый день"
+
+msgctxt "SettingsCards"
+msgid "Every hour"
+msgstr "Каждый час"
+
+msgctxt "TvShell"
+msgid "Every hour"
+msgstr "Каждый час"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Все способы установки на {}"
@@ -1623,6 +1671,14 @@ msgid "Loading the video…"
 msgstr "Загрузка видео…"
 
 msgctxt "SettingsCards"
+msgid "Look for updates while Bilby stays open"
+msgstr "Искать обновления, пока Bilby открыт"
+
+msgctxt "TvShell"
+msgid "Look for updates while Bilby stays open"
+msgstr "Искать обновления, пока Bilby открыт"
+
+msgctxt "SettingsCards"
 msgid "Looking…"
 msgstr "Поиск…"
 
@@ -1725,6 +1781,14 @@ msgstr "Нужен GameMode, которого нет на этом устрой�
 msgctxt "SettingsCards"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
 msgstr "Нужен MangoHud, которого нет на этом устройстве. Установите его, и это заработает."
+
+msgctxt "DetailsBody"
+msgid "Never"
+msgstr "Никогда"
+
+msgctxt "TvShell"
+msgid "Never"
+msgstr "Никогда"
 
 msgctxt "PictureOverlay"
 msgid "Next picture"
@@ -1893,6 +1957,14 @@ msgstr "Показаны только приложения, которые ра�
 msgctxt "SettingsCards"
 msgid "Only the store signed in to"
 msgstr "Только магазин, в который выполнен вход"
+
+msgctxt "SettingsCards"
+msgid "Only when it opens"
+msgstr "Только при открытии"
+
+msgctxt "TvShell"
+msgid "Only when it opens"
+msgstr "Только при открытии"
 
 msgctxt "DetailsBody"
 msgid "Open"
@@ -3548,6 +3620,14 @@ msgstr "Обновления"
 msgctxt "TvShell"
 msgid "Updates"
 msgstr "Обновления"
+
+msgctxt "DetailsBody"
+msgid "Updates by itself"
+msgstr "Обновляется само"
+
+msgctxt "TvShell"
+msgid "Updates by itself"
+msgstr "Обновляется само"
 
 msgctxt "LibraryItem"
 msgid "Updating…"

@@ -285,6 +285,14 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "اعرض أيضًا ما لم يذكر رافعه أي حقوق له. كل عنصر يُعلَّم بعبارة «لم يذكر الرافع أي حقوق»: كثير منه ملك لآخرين، يحتفظ به Archive كما تحتفظ المكتبة بالأشياء."
 
 msgctxt "DetailsBody"
+msgid "Always"
+msgstr "دائمًا"
+
+msgctxt "TvShell"
+msgid "Always"
+msgstr "دائمًا"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "إضافة للعبة {}. لا فائدة منها دون تلك اللعبة."
 
@@ -339,6 +347,22 @@ msgstr "التطبيقات التي تثبّتها باستخدام Bilby تظه
 msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
 msgstr "هل تستخدم هذا على تلفاز؟"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (off)"
+msgstr "كما في الإعدادات (متوقف)"
+
+msgctxt "TvShell"
+msgid "As in Settings (off)"
+msgstr "كما في الإعدادات (متوقف)"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (on)"
+msgstr "كما في الإعدادات (يعمل)"
+
+msgctxt "TvShell"
+msgid "As in Settings (on)"
+msgstr "كما في الإعدادات (يعمل)"
 
 msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
@@ -437,8 +461,8 @@ msgid "Bilby has opened none of it. Check that it is what you expected before yo
 msgstr "لم يفتح Bilby أيًّا منها. تأكد أنها ما كنت تتوقعه قبل أن تفتح أي شيء."
 
 msgctxt "SettingsCards"
-msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
-msgstr "يثبّت Bilby تحديثات تطبيقاتك فور العثور عليها، عند فتحه وكل بضع ساعات ما دام مفتوحًا. أما التحديثات التي تحتاج إلى كلمة مرورك أو تفتح برنامج تثبيت فتبقى في انتظارك في المكتبة."
+msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
+msgstr "يثبّت Bilby تحديثات تطبيقاتك فور العثور عليها. التحديثات التي تحتاج إلى كلمة مرورك أو تفتح مثبِّتًا تنتظرك في المكتبة. ويمكن لصفحة كل تطبيق أن تحدد غير ذلك له."
 
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -1044,6 +1068,30 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "السجلات السابقة"
 
+msgctxt "SettingsCards"
+msgid "Every 4 hours"
+msgstr "كل 4 ساعات"
+
+msgctxt "TvShell"
+msgid "Every 4 hours"
+msgstr "كل 4 ساعات"
+
+msgctxt "SettingsCards"
+msgid "Every day"
+msgstr "كل يوم"
+
+msgctxt "TvShell"
+msgid "Every day"
+msgstr "كل يوم"
+
+msgctxt "SettingsCards"
+msgid "Every hour"
+msgstr "كل ساعة"
+
+msgctxt "TvShell"
+msgid "Every hour"
+msgstr "كل ساعة"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "كل طرق التثبيت على {}"
@@ -1629,6 +1677,14 @@ msgid "Loading the video…"
 msgstr "جارٍ تحميل الفيديو…"
 
 msgctxt "SettingsCards"
+msgid "Look for updates while Bilby stays open"
+msgstr "البحث عن تحديثات ما دام Bilby مفتوحًا"
+
+msgctxt "TvShell"
+msgid "Look for updates while Bilby stays open"
+msgstr "البحث عن تحديثات ما دام Bilby مفتوحًا"
+
+msgctxt "SettingsCards"
 msgid "Looking…"
 msgstr "جارٍ البحث…"
 
@@ -1731,6 +1787,14 @@ msgstr "يحتاج إلى GameMode، وهو غير موجود على هذا ال
 msgctxt "SettingsCards"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
 msgstr "يحتاج إلى MangoHud، وهو غير موجود على هذا الجهاز. ثبّته وسيبدأ هذا بالعمل."
+
+msgctxt "DetailsBody"
+msgid "Never"
+msgstr "أبدًا"
+
+msgctxt "TvShell"
+msgid "Never"
+msgstr "أبدًا"
 
 msgctxt "PictureOverlay"
 msgid "Next picture"
@@ -1899,6 +1963,14 @@ msgstr "تُعرض فقط التطبيقات التي تعمل على هذا ا�
 msgctxt "SettingsCards"
 msgid "Only the store signed in to"
 msgstr "المتجر الذي سُجّل الدخول إليه فقط"
+
+msgctxt "SettingsCards"
+msgid "Only when it opens"
+msgstr "عند الفتح فقط"
+
+msgctxt "TvShell"
+msgid "Only when it opens"
+msgstr "عند الفتح فقط"
 
 msgctxt "DetailsBody"
 msgid "Open"
@@ -3557,6 +3629,14 @@ msgstr "التحديثات"
 msgctxt "TvShell"
 msgid "Updates"
 msgstr "التحديثات"
+
+msgctxt "DetailsBody"
+msgid "Updates by itself"
+msgstr "يُحدَّث تلقائيًا"
+
+msgctxt "TvShell"
+msgid "Updates by itself"
+msgstr "يُحدَّث تلقائيًا"
 
 msgctxt "LibraryItem"
 msgid "Updating…"

@@ -130,7 +130,6 @@
  "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.": "Bilby se fie à ce qu’indiquent ses sources : les mentions « réservé aux adultes » de Steam, la classification d’âge de l’application et sa propre liste de sites pour adultes connus. Un site qu’il ne connaît pas n’est pas reconnu, et la plupart des sources ne disent rien sur l’âge.",
  "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.": "Bilby continue d'y chercher des mises à jour. Son icône dans la zone de notification rouvre la fenêtre ou quitte Bilby.",
  "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.": "Bilby a ajouté FUSE à ce système, dont cette application a besoin pour fonctionner. Il sera actif après un redémarrage.",
- "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.": "Bilby installe les mises à jour de vos applications dès qu'il les trouve, à l'ouverture puis toutes les quelques heures tant qu'il reste ouvert. Les mises à jour qui demandent votre mot de passe ou ouvrent un installateur vous attendent toujours dans la Bibliothèque.",
  "Bilby is updated": "Bilby est à jour",
  "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.": "Bilby tient une courte liste, établie par des personnes, des applications et sites web que presque tout le monde cherche : un navigateur, un lecteur vidéo, les grands noms. Activé, la page d’accueil commence par eux, dans la version adaptée à cet appareil, et ils remontent un peu dans les recherches. Désactivé, seuls comptent les chiffres des sources.",
  "Bilby opens {} on this app": "Bilby ouvre {} sur cette application",
@@ -2185,5 +2184,16 @@
  "Android says it is not made for this device.": "Android indique qu’elle n’est pas faite pour cet appareil.",
  "There is not enough room on the device to install it.": "Il n’y a pas assez de place sur l’appareil pour l’installer.",
  "{}Saved to {}. Only Android itself can install it.": "{}Enregistré dans {}. Seul Android peut l’installer.",
- "Nothing on this device can show that address.": "Rien sur cet appareil ne peut afficher cette adresse."
+ "Nothing on this device can show that address.": "Rien sur cet appareil ne peut afficher cette adresse.",
+ "Always": "Toujours",
+ "As in Settings (off)": "Comme dans les réglages (désactivé)",
+ "As in Settings (on)": "Comme dans les réglages (activé)",
+ "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.": "Bilby installe les mises à jour de tes apps dès qu’il les trouve. Celles qui demandent ton mot de passe ou ouvrent un installateur t’attendent dans la Bibliothèque. La page de chaque app peut en décider autrement pour elle.",
+ "Every 4 hours": "Toutes les 4 heures",
+ "Every day": "Chaque jour",
+ "Every hour": "Toutes les heures",
+ "Look for updates while Bilby stays open": "Chercher des mises à jour tant que Bilby reste ouvert",
+ "Never": "Jamais",
+ "Only when it opens": "Seulement à l’ouverture",
+ "Updates by itself": "Se met à jour seule"
 }

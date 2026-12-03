@@ -285,6 +285,14 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "アップロードした人が権利を示していないものも表示します。それぞれ「アップロード者による権利の記載なし」と表示されます。多くは誰かの所有物で、Archive が図書館のように保管しているものです。"
 
 msgctxt "DetailsBody"
+msgid "Always"
+msgstr "常に"
+
+msgctxt "TvShell"
+msgid "Always"
+msgstr "常に"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "{} の追加コンテンツです。利用にはそのゲームが必要です。"
 
@@ -339,6 +347,22 @@ msgstr "Bilby でインストールしたアプリとお気に入りがここに
 msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
 msgstr "テレビでお使いですか？"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (off)"
+msgstr "設定どおり（オフ）"
+
+msgctxt "TvShell"
+msgid "As in Settings (off)"
+msgstr "設定どおり（オフ）"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (on)"
+msgstr "設定どおり（オン）"
+
+msgctxt "TvShell"
+msgid "As in Settings (on)"
+msgstr "設定どおり（オン）"
 
 msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
@@ -437,8 +461,8 @@ msgid "Bilby has opened none of it. Check that it is what you expected before yo
 msgstr "Bilby はどれも開いていません。何かを開く前に、期待どおりのものか確認してください。"
 
 msgctxt "SettingsCards"
-msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
-msgstr "Bilby は、起動時と、開いたままの間は数時間ごとにアップデートを確認し、見つけ次第アプリに適用します。パスワードが必要なものやインストーラーが開くものは、これまでどおりライブラリであなたを待ちます。"
+msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
+msgstr "Bilby は見つけた更新をすぐにインストールします。パスワードが必要な更新やインストーラーが開く更新はライブラリで待機します。各アプリのページで、そのアプリだけ別の設定にできます。"
 
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -1044,6 +1068,30 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "以前のログ"
 
+msgctxt "SettingsCards"
+msgid "Every 4 hours"
+msgstr "4 時間ごと"
+
+msgctxt "TvShell"
+msgid "Every 4 hours"
+msgstr "4 時間ごと"
+
+msgctxt "SettingsCards"
+msgid "Every day"
+msgstr "毎日"
+
+msgctxt "TvShell"
+msgid "Every day"
+msgstr "毎日"
+
+msgctxt "SettingsCards"
+msgid "Every hour"
+msgstr "1 時間ごと"
+
+msgctxt "TvShell"
+msgid "Every hour"
+msgstr "1 時間ごと"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{} にインストールするすべての方法"
@@ -1619,6 +1667,14 @@ msgid "Loading the video…"
 msgstr "動画を読み込み中…"
 
 msgctxt "SettingsCards"
+msgid "Look for updates while Bilby stays open"
+msgstr "Bilby を開いている間に更新を確認"
+
+msgctxt "TvShell"
+msgid "Look for updates while Bilby stays open"
+msgstr "Bilby を開いている間に更新を確認"
+
+msgctxt "SettingsCards"
 msgid "Looking…"
 msgstr "検索中…"
 
@@ -1721,6 +1777,14 @@ msgstr "GameMode が必要ですが、このデバイスにはありません。
 msgctxt "SettingsCards"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
 msgstr "MangoHud が必要ですが、このデバイスにはありません。インストールすると使えるようになります。"
+
+msgctxt "DetailsBody"
+msgid "Never"
+msgstr "しない"
+
+msgctxt "TvShell"
+msgid "Never"
+msgstr "しない"
 
 msgctxt "PictureOverlay"
 msgid "Next picture"
@@ -1889,6 +1953,14 @@ msgstr "このデバイスで使えるアプリだけが表示されます。"
 msgctxt "SettingsCards"
 msgid "Only the store signed in to"
 msgstr "サインインしたストアだけ"
+
+msgctxt "SettingsCards"
+msgid "Only when it opens"
+msgstr "開いたときだけ"
+
+msgctxt "TvShell"
+msgid "Only when it opens"
+msgstr "開いたときだけ"
 
 msgctxt "DetailsBody"
 msgid "Open"
@@ -3542,6 +3614,14 @@ msgstr "アップデート"
 msgctxt "TvShell"
 msgid "Updates"
 msgstr "アップデート"
+
+msgctxt "DetailsBody"
+msgid "Updates by itself"
+msgstr "自動で更新"
+
+msgctxt "TvShell"
+msgid "Updates by itself"
+msgstr "自動で更新"
 
 msgctxt "LibraryItem"
 msgid "Updating…"

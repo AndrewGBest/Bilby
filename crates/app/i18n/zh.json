@@ -130,7 +130,6 @@
  "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.": "Bilby 依据来源提供的信息判断：Steam 的仅限成人标记、应用自身的年龄分级，以及它收录的知名成人网站列表。它没听说过的网站无法识别，而且大多数来源根本不提供年龄信息。",
  "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.": "Bilby 会在那里继续检查更新。点击托盘图标可重新打开窗口或退出 Bilby。",
  "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.": "Bilby 已为此系统添加此应用运行所需的 FUSE。重启后生效。",
- "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.": "Bilby 会在发现更新时自动为你的应用安装：打开时检查一次，保持打开时每隔几小时再检查一次。需要你输入密码或会打开安装程序的更新，仍会在“应用库”中等你处理。",
  "Bilby is updated": "Bilby 已更新",
  "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.": "Bilby 有一份由人工挑选的简短列表，收录几乎人人都会找的应用和网站：浏览器、视频播放器和各大知名应用。开启后，首页会先展示它们适合此设备的版本，搜索时它们的排名也会略微靠前。关闭后，只按来源自身的数据显示。",
  "Bilby opens {} on this app": "Bilby 会在 {} 打开此应用",
@@ -2157,5 +2156,16 @@
  "Android says it is not made for this device.": "Android 表示它不适用于此设备。",
  "There is not enough room on the device to install it.": "设备空间不足，无法安装。",
  "{}Saved to {}. Only Android itself can install it.": "{}已保存到 {}。只有 Android 本身才能安装它。",
- "Nothing on this device can show that address.": "此设备上没有可以显示该地址的应用。"
+ "Nothing on this device can show that address.": "此设备上没有可以显示该地址的应用。",
+ "Always": "始终",
+ "As in Settings (off)": "同设置（关）",
+ "As in Settings (on)": "同设置（开）",
+ "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.": "Bilby 一找到更新就会为你的应用安装。需要密码或会打开安装程序的更新会在“资料库”中等你处理。每个应用的页面都可以为该应用另作设置。",
+ "Every 4 hours": "每 4 小时",
+ "Every day": "每天",
+ "Every hour": "每小时",
+ "Look for updates while Bilby stays open": "Bilby 保持打开时检查更新",
+ "Never": "从不",
+ "Only when it opens": "仅在打开时",
+ "Updates by itself": "自动更新"
 }

@@ -169,6 +169,13 @@ impl App {
         store.set_plays_trailers(cfg!(not(target_os = "android")));
         store.set_openh264(!settings.no_openh264);
         store.set_check_updates_on_start(!settings.skip_update_check_on_start);
+        // How often to look again while open: as one of the choices offered.
+        store.set_check_every(match self.state().check_every_hours() {
+            0 => 0,
+            1 => 1,
+            24 => 3,
+            _ => 2,
+        });
         store.set_has_token(!settings.github_token.trim().is_empty());
         store.set_sounds(!settings.mute_sounds);
         store.set_show_essentials(!settings.hide_essentials);

@@ -285,6 +285,14 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "वह भी दिखाएँ जिसके लिए अपलोड करने वाले ने कोई अधिकार नहीं बताए। हर एक पर \"अपलोड करने वाले ने अधिकार नहीं बताए\" लिखा होता है: इसमें बहुत कुछ किसी की संपत्ति है, जिसे Archive पुस्तकालय की तरह रखता है।"
 
 msgctxt "DetailsBody"
+msgid "Always"
+msgstr "हमेशा"
+
+msgctxt "TvShell"
+msgid "Always"
+msgstr "हमेशा"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "{} के लिए एक ऐड-ऑन। इसके काम आने के लिए वह गेम चाहिए।"
 
@@ -339,6 +347,22 @@ msgstr "Bilby से इंस्टॉल किए गए ऐप यहाँ 
 msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
 msgstr "क्या आप इसे TV पर इस्तेमाल कर रहे हैं?"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (off)"
+msgstr "सेटिंग के अनुसार (बंद)"
+
+msgctxt "TvShell"
+msgid "As in Settings (off)"
+msgstr "सेटिंग के अनुसार (बंद)"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (on)"
+msgstr "सेटिंग के अनुसार (चालू)"
+
+msgctxt "TvShell"
+msgid "As in Settings (on)"
+msgstr "सेटिंग के अनुसार (चालू)"
 
 msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
@@ -437,8 +461,8 @@ msgid "Bilby has opened none of it. Check that it is what you expected before yo
 msgstr "Bilby ने इनमें से कुछ नहीं खोला है। कुछ भी खोलने से पहले जाँच लें कि यह वही है जो आपने सोचा था।"
 
 msgctxt "SettingsCards"
-msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
-msgstr "Bilby आपके ऐप्स के अपडेट मिलते ही इंस्टॉल कर देता है: खुलने पर, और खुला रहने पर हर कुछ घंटों में। जिन अपडेट को आपका पासवर्ड चाहिए या जो इंस्टॉलर खोलते हैं, वे पहले की तरह लाइब्रेरी में आपका इंतज़ार करते हैं।"
+msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
+msgstr "Bilby आपके ऐप्स के अपडेट मिलते ही इंस्टॉल करता है। जिन अपडेट के लिए आपका पासवर्ड चाहिए या जो इंस्टॉलर खोलते हैं, वे लाइब्रेरी में आपका इंतज़ार करते हैं। हर ऐप के पेज पर उस ऐप के लिए अलग से तय किया जा सकता है।"
 
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -1044,6 +1068,30 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "पिछले लॉग"
 
+msgctxt "SettingsCards"
+msgid "Every 4 hours"
+msgstr "हर 4 घंटे"
+
+msgctxt "TvShell"
+msgid "Every 4 hours"
+msgstr "हर 4 घंटे"
+
+msgctxt "SettingsCards"
+msgid "Every day"
+msgstr "हर दिन"
+
+msgctxt "TvShell"
+msgid "Every day"
+msgstr "हर दिन"
+
+msgctxt "SettingsCards"
+msgid "Every hour"
+msgstr "हर घंटे"
+
+msgctxt "TvShell"
+msgid "Every hour"
+msgstr "हर घंटे"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{} पर इंस्टॉल करने के सभी तरीके"
@@ -1621,6 +1669,14 @@ msgid "Loading the video…"
 msgstr "वीडियो लोड हो रहा है…"
 
 msgctxt "SettingsCards"
+msgid "Look for updates while Bilby stays open"
+msgstr "Bilby खुला रहने तक अपडेट खोजें"
+
+msgctxt "TvShell"
+msgid "Look for updates while Bilby stays open"
+msgstr "Bilby खुला रहने तक अपडेट खोजें"
+
+msgctxt "SettingsCards"
 msgid "Looking…"
 msgstr "खोज रहा है…"
 
@@ -1723,6 +1779,14 @@ msgstr "इसके लिए GameMode चाहिए, जो इस डिव
 msgctxt "SettingsCards"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
 msgstr "इसके लिए MangoHud चाहिए, जो इस डिवाइस पर नहीं है। उसे इंस्टॉल करें और यह काम करने लगेगा।"
+
+msgctxt "DetailsBody"
+msgid "Never"
+msgstr "कभी नहीं"
+
+msgctxt "TvShell"
+msgid "Never"
+msgstr "कभी नहीं"
 
 msgctxt "PictureOverlay"
 msgid "Next picture"
@@ -1891,6 +1955,14 @@ msgstr "सिर्फ़ वही ऐप दिखते हैं जो इ
 msgctxt "SettingsCards"
 msgid "Only the store signed in to"
 msgstr "केवल वह स्टोर जिसमें साइन इन किया गया"
+
+msgctxt "SettingsCards"
+msgid "Only when it opens"
+msgstr "सिर्फ़ खुलने पर"
+
+msgctxt "TvShell"
+msgid "Only when it opens"
+msgstr "सिर्फ़ खुलने पर"
 
 msgctxt "DetailsBody"
 msgid "Open"
@@ -3545,6 +3617,14 @@ msgstr "अपडेट"
 msgctxt "TvShell"
 msgid "Updates"
 msgstr "अपडेट"
+
+msgctxt "DetailsBody"
+msgid "Updates by itself"
+msgstr "अपने-आप अपडेट होता है"
+
+msgctxt "TvShell"
+msgid "Updates by itself"
+msgstr "अपने-आप अपडेट होता है"
 
 msgctxt "LibraryItem"
 msgid "Updating…"

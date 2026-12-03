@@ -130,7 +130,6 @@
  "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.": "Bilby は提供元の情報をもとに判断します。Steam の成人向け表示、アプリ自身の年齢区分、そしてよく知られた成人向けサイトの一覧です。Bilby が知らないサイトは判別できず、ほとんどの提供元は年齢について何も示していません。",
  "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.": "Bilby はそこでアップデートの確認を続けます。トレイのアイコンからウィンドウを開き直したり、Bilby を終了したりできます。",
  "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.": "このアプリの実行に必要な FUSE を、Bilby がこのシステムに追加しました。再起動後に使えるようになります。",
- "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.": "Bilby は、起動時と、開いたままの間は数時間ごとにアップデートを確認し、見つけ次第アプリに適用します。パスワードが必要なものやインストーラーが開くものは、これまでどおりライブラリであなたを待ちます。",
  "Bilby is updated": "Bilby をアップデートしました",
  "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.": "Bilby には、ブラウザー、動画プレーヤー、有名どころなど、ほとんどの人が探すアプリやウェブサイトを人の手で選んだ短い一覧があります。オンにすると、ホームの最初にこのデバイス向けのバージョンで表示され、検索でも少し上に表示されます。オフにすると、提供元の数値だけに基づいて表示されます。",
  "Bilby opens {} on this app": "Bilby がこのアプリで {} を開きます",
@@ -2157,5 +2156,16 @@
  "Android says it is not made for this device.": "Android によると、この端末向けではありません。",
  "There is not enough room on the device to install it.": "端末にインストールするための空き容量が足りません。",
  "{}Saved to {}. Only Android itself can install it.": "{}{} に保存しました。インストールできるのは Android だけです。",
- "Nothing on this device can show that address.": "この端末にはそのアドレスを表示できるものがありません。"
+ "Nothing on this device can show that address.": "この端末にはそのアドレスを表示できるものがありません。",
+ "Always": "常に",
+ "As in Settings (off)": "設定どおり（オフ）",
+ "As in Settings (on)": "設定どおり（オン）",
+ "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.": "Bilby は見つけた更新をすぐにインストールします。パスワードが必要な更新やインストーラーが開く更新はライブラリで待機します。各アプリのページで、そのアプリだけ別の設定にできます。",
+ "Every 4 hours": "4 時間ごと",
+ "Every day": "毎日",
+ "Every hour": "1 時間ごと",
+ "Look for updates while Bilby stays open": "Bilby を開いている間に更新を確認",
+ "Never": "しない",
+ "Only when it opens": "開いたときだけ",
+ "Updates by itself": "自動で更新"
 }

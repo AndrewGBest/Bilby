@@ -602,19 +602,22 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     app.warm_up_sources(&ui);
     // Quietly look for updates at start-up (unless turned off): it is the reason to open
     // the store again.
-    let settings = app.state().settings;
-    if !settings.skip_update_check_on_start || settings.auto_update {
+    let state = app.state();
+    if !state.settings.skip_update_check_on_start || state.any_updates_itself() {
         app.check_everything(&ui);
     }
-    // Left open, as on a TV: look again every few hours, for "update apps automatically".
+    // Left open (as on a TV) or in the tray: look again as often as the person chose
+    // (see `State::check_every_hours`), asked every quarter of an hour.
     let again = slint::Timer::default();
     {
         let (app, weak) = (app.clone(), ui.as_weak());
-        again.start(slint::TimerMode::Repeated, std::time::Duration::from_secs(4 * 60 * 60), move || {
-            if let Some(ui) = weak.upgrade() {
-                if app.state().settings.auto_update {
-                    app.check_everything(&ui);
-                }
+        let last = std::cell::Cell::new(std::time::Instant::now());
+        again.start(slint::TimerMode::Repeated, std::time::Duration::from_secs(15 * 60), move || {
+            let Some(ui) = weak.upgrade() else { return };
+            let hours = app.state().check_every_hours();
+            if hours > 0 && last.get().elapsed() >= std::time::Duration::from_secs(u64::from(hours) * 60 * 60) {
+                last.set(std::time::Instant::now());
+                app.check_everything(&ui);
             }
         });
     }

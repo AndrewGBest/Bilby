@@ -267,3 +267,42 @@ fn an_app_can_be_kept_at_the_version_that_is_installed() {
     assert!(!s.store().get_held() && !s.saved().library[0].held);
     assert_eq!(s.store().get_updates_count(), 1);
 }
+
+/// Each app can update by itself or not, whatever the setting for every app says: an
+/// unattended round updates only the apps that do.
+#[test]
+fn each_app_updates_by_itself_or_not() {
+    // An AppImage on a computer that can run it as it is, which updates with nobody
+    // there (an archive, or one that needs FUSE put in first, waits for the person).
+    const OLD_TIDEWAVE: &str = r#"{"library":[{"id":"github:tidewave/tidewave","name":"Tidewave","author":"tidewave",
+      "summary":"Music player","version":"v3.3.0","label":"AppImage · x86_64","file":"Tidewave-3.3.0-x86_64.AppImage","installed_at":1700000000}]}"#;
+    // Always, with the setting off: updated with nobody asked.
+    let s = start_with("linux-x64-arch", Shell::Desktop, Some(OLD_TIDEWAVE));
+    s.app.check_updates(&s.ui, false);
+    let before = s.saved().library[0].version.clone();
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    assert!(s.has("Updates by itself") && s.has("As in Settings (off)"));
+    assert_eq!(s.store().get_app_auto_update(), 0);
+    s.app.update_unattended(&s.ui);
+    assert_eq!(s.saved().library[0].version, before, "as the setting says: off");
+    s.click("Always");
+    assert_eq!((s.store().get_app_auto_update(), s.saved().library[0].auto_update), (1, Some(true)));
+    s.app.update_unattended(&s.ui);
+    assert_ne!(s.saved().library[0].version, before, "updated by itself");
+
+    // Never, with the setting then switched on: left as it is.
+    let s = start_with("linux-x64-arch", Shell::Desktop, Some(OLD_TIDEWAVE));
+    s.app.check_updates(&s.ui, false);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.click("Never");
+    assert_eq!(s.saved().library[0].auto_update, Some(false));
+    s.store().invoke_set_auto_update(true);
+    assert!(s.has("As in Settings (on)"));
+    s.app.update_unattended(&s.ui);
+    assert_eq!(s.saved().library[0].version, before, "it said never");
+    assert_eq!(s.store().get_gate(), 0, "nothing updates by itself: nothing to offer to finish");
+
+    // How often to look: offered in Settings, kept.
+    s.store().invoke_set_check_every(3);
+    assert_eq!((s.store().get_check_every(), s.saved().settings.check_every_hours), (3, Some(24)));
+}

@@ -130,7 +130,6 @@
  "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.": "Bilby richtet sich nach den Angaben seiner Quellen: den Kennzeichnungen „nur für Erwachsene“ von Steam, der Altersfreigabe der App selbst und seiner Liste bekannter Websites für Erwachsene. Eine Website, die Bilby nicht kennt, wird nicht erkannt, und die meisten Quellen machen gar keine Altersangaben.",
  "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.": "Bilby sucht dort weiter nach Updates. Sein Symbol im Infobereich öffnet das Fenster wieder oder beendet Bilby.",
  "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.": "Bilby hat diesem System FUSE hinzugefügt, das diese App zum Laufen braucht. Es funktioniert nach einem Neustart.",
- "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.": "Bilby installiert Updates für deine Apps, sobald es sie findet: beim Öffnen und alle paar Stunden, solange es geöffnet bleibt. Updates, die dein Passwort brauchen oder ein Installationsprogramm öffnen, warten weiterhin in der Bibliothek auf dich.",
  "Bilby is updated": "Bilby wurde aktualisiert",
  "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.": "Bilby führt eine kurze, von Menschen ausgewählte Liste der Apps und Websites, die fast alle suchen: ein Browser, ein Videoplayer, die großen Namen. Eingeschaltet beginnt die Startseite mit ihnen in der Version für dieses Gerät, und in der Suche stehen sie etwas weiter oben. Ausgeschaltet siehst du nur, was die Zahlen der Quellen selbst sagen.",
  "Bilby opens {} on this app": "Bilby öffnet {} für diese App",
@@ -2185,5 +2184,16 @@
  "Android says it is not made for this device.": "Laut Android ist es nicht für dieses Gerät gemacht.",
  "There is not enough room on the device to install it.": "Auf dem Gerät ist nicht genug Platz, um es zu installieren.",
  "{}Saved to {}. Only Android itself can install it.": "{}Gespeichert unter {}. Nur Android selbst kann es installieren.",
- "Nothing on this device can show that address.": "Nichts auf diesem Gerät kann diese Adresse anzeigen."
+ "Nothing on this device can show that address.": "Nichts auf diesem Gerät kann diese Adresse anzeigen.",
+ "Always": "Immer",
+ "As in Settings (off)": "Wie in den Einstellungen (aus)",
+ "As in Settings (on)": "Wie in den Einstellungen (an)",
+ "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.": "Bilby installiert Updates deiner Apps, sobald es sie findet. Updates, die dein Passwort brauchen oder ein Installationsprogramm öffnen, warten in der Bibliothek auf dich. Auf der Seite jeder App kannst du es für diese App anders festlegen.",
+ "Every 4 hours": "Alle 4 Stunden",
+ "Every day": "Jeden Tag",
+ "Every hour": "Jede Stunde",
+ "Look for updates while Bilby stays open": "Nach Updates suchen, solange Bilby offen bleibt",
+ "Never": "Nie",
+ "Only when it opens": "Nur beim Öffnen",
+ "Updates by itself": "Aktualisiert sich selbst"
 }

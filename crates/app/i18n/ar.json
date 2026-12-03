@@ -130,7 +130,6 @@
  "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.": "يعتمد Bilby على ما تقوله مصادره: علامات «للبالغين فقط» في Steam، والتصنيف العمري للتطبيق نفسه، وقائمته لمواقع البالغين المعروفة. الموقع الذي لم يسمع به من قبل لا يتعرف عليه، ومعظم المصادر لا تذكر شيئًا عن العمر إطلاقًا.",
  "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.": "يواصل Bilby البحث عن التحديثات من هناك. أيقونته في علبة النظام تعيد فتح النافذة أو تنهي Bilby.",
  "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.": "أضاف Bilby إلى هذا النظام FUSE الذي يحتاجه هذا التطبيق ليعمل. يبدأ العمل بعد إعادة التشغيل.",
- "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.": "يثبّت Bilby تحديثات تطبيقاتك فور العثور عليها، عند فتحه وكل بضع ساعات ما دام مفتوحًا. أما التحديثات التي تحتاج إلى كلمة مرورك أو تفتح برنامج تثبيت فتبقى في انتظارك في المكتبة.",
  "Bilby is updated": "تم تحديث Bilby",
  "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.": "يحتفظ Bilby بقائمة قصيرة، اختارها أشخاص، للتطبيقات والمواقع التي يبحث عنها الجميع تقريبًا: متصفح، مشغّل فيديو، الأسماء الكبيرة. عند التشغيل، تبدأ الصفحة الرئيسية بها في النسخة المناسبة لهذا الجهاز، وتُرفع قليلًا في نتائج البحث. عند الإيقاف، ترى فقط ما تقوله أرقام المصادر نفسها.",
  "Bilby opens {} on this app": "يفتح Bilby {} على هذا التطبيق",
@@ -2297,5 +2296,16 @@
  "Android says it is not made for this device.": "يقول Android إنه غير مصمَّم لهذا الجهاز.",
  "There is not enough room on the device to install it.": "لا توجد مساحة كافية على الجهاز لتثبيته.",
  "{}Saved to {}. Only Android itself can install it.": "{}حُفظ في {}. وحده Android يستطيع تثبيته.",
- "Nothing on this device can show that address.": "لا يوجد على هذا الجهاز ما يمكنه عرض هذا العنوان."
+ "Nothing on this device can show that address.": "لا يوجد على هذا الجهاز ما يمكنه عرض هذا العنوان.",
+ "Always": "دائمًا",
+ "As in Settings (off)": "كما في الإعدادات (متوقف)",
+ "As in Settings (on)": "كما في الإعدادات (يعمل)",
+ "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.": "يثبّت Bilby تحديثات تطبيقاتك فور العثور عليها. التحديثات التي تحتاج إلى كلمة مرورك أو تفتح مثبِّتًا تنتظرك في المكتبة. ويمكن لصفحة كل تطبيق أن تحدد غير ذلك له.",
+ "Every 4 hours": "كل 4 ساعات",
+ "Every day": "كل يوم",
+ "Every hour": "كل ساعة",
+ "Look for updates while Bilby stays open": "البحث عن تحديثات ما دام Bilby مفتوحًا",
+ "Never": "أبدًا",
+ "Only when it opens": "عند الفتح فقط",
+ "Updates by itself": "يُحدَّث تلقائيًا"
 }
