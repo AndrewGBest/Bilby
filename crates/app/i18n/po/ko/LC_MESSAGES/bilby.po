@@ -756,6 +756,10 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "닫기"
 
+msgctxt "TvShell"
+msgid "Code to scan with a phone on the same network"
+msgstr "같은 네트워크의 휴대폰으로 스캔할 코드"
+
 msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "출처: {}"
@@ -1998,6 +2002,10 @@ msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
 msgstr "또는 폴더의 전체 경로를 입력하고 Enter를 누르세요"
 
+msgctxt "TvShell"
+msgid "Or type on your phone"
+msgstr "또는 휴대폰으로 입력"
+
 msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "다른 기기"
@@ -2521,6 +2529,10 @@ msgstr "저장됨"
 msgctxt "SettingsCards"
 msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."
 msgstr "휴대폰의 Steam 앱으로 코드를 스캔하세요. 입력할 것이 없습니다. Steam이 Bilby에 계정 키를 주며, Bilby는 목록을 읽는 데 한 번만 쓰고 버립니다."
+
+msgctxt "TvShell"
+msgid "Scan it with a phone on the same network."
+msgstr "같은 네트워크의 휴대폰으로 스캔하세요."
 
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
@@ -3272,8 +3284,8 @@ msgid "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco th
 msgstr "영상은 OpenH264가 디코딩합니다. Cisco 라이선스에 따라 Bilby는 예고편을 처음 재생할 때 Cisco에서 이를 받아 옵니다. Cisco는 이 기기가 받아 갔다는 것을 알게 됩니다. 끄면 예고편은 다른 플레이어에서 열립니다."
 
 msgctxt "TvShell"
-msgid "Theme"
-msgstr "테마"
+msgid "Theme of the computer and phone layouts"
+msgstr "컴퓨터 및 휴대폰 레이아웃의 테마"
 
 msgctxt "SettingsCards"
 msgid "These apply to every Windows app, unless an app below says otherwise."

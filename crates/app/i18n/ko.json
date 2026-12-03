@@ -1837,7 +1837,6 @@
  "Chosen": "선택됨",
  "Sort and narrow": "정렬 및 좁히기",
  "What {} puts forward": "{}의 추천",
- "Theme": "테마",
  "Epic's Linux launcher as a volunteer packages it for Arch": "자원봉사자가 Arch용으로 패키징한 Epic의 Linux 런처",
  "Epic's Linux launcher as volunteers package it for Flathub": "자원봉사자들이 Flathub용으로 패키징한 Epic의 Linux 런처",
  "Epic's own launcher for Linux, which Epic calls a preview": "Epic이 직접 만든 Linux용 런처로, Epic은 미리보기 버전이라고 합니다",
@@ -2138,5 +2137,13 @@
  "Picked by Bilby": "Bilby 추천",
  "All kinds": "모든 종류",
  "Popular on the Microsoft Store": "Microsoft Store 인기",
- "Flathub's catalog on this computer, A to Z": "이 컴퓨터의 Flathub 카탈로그, 이름순"
+ "Flathub's catalog on this computer, A to Z": "이 컴퓨터의 Flathub 카탈로그, 이름순",
+ "Theme of the computer and phone layouts": "컴퓨터 및 휴대폰 레이아웃의 테마",
+ "Code to scan with a phone on the same network": "같은 네트워크의 휴대폰으로 스캔할 코드",
+ "Or type on your phone": "또는 휴대폰으로 입력",
+ "Scan it with a phone on the same network.": "같은 네트워크의 휴대폰으로 스캔하세요.",
+ "Send to the TV": "TV로 보내기",
+ "Sent. You can put your phone away.": "보냈습니다. 휴대폰을 내려놓아도 됩니다.",
+ "Type it here, and it goes to the TV.": "여기에 입력하면 TV로 전송됩니다.",
+ "Typed on your phone. Choose done (or search) to use it.": "휴대폰으로 입력했습니다. 사용하려면 '완료'(또는 '검색')를 선택하세요."
 }

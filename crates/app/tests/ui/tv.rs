@@ -991,9 +991,10 @@ fn a_tv_sorts_and_narrows_a_search_and_browses_one_source_with_tiles() {
 fn a_tv_has_the_settings_the_other_layouts_have() {
     let s = start("linux-tv", Shell::Tv);
     s.store().set_page(3);
-    // The look of things is under General, the first section.
+    // The look of things is under General, the first section: on a TV, how the
+    // computer and phone layouts look, since a TV is always dark.
     s.press(Key::DownArrow);
-    s.tv_down_to("Theme");
+    s.tv_down_to("Theme of the computer and phone layouts");
     // OK on the theme goes round its three choices.
     assert_eq!(s.store().get_theme_mode(), 0);
     s.press(Key::Return);
@@ -1101,4 +1102,32 @@ fn on_a_tv_signing_out_takes_a_second_ok() {
     assert!(s.store().get_has_token(), "moving away undid the asking");
     s.press(Key::Return);
     assert!(!s.store().get_has_token(), "the second OK signs out");
+}
+
+/// What is typed on a phone takes the place of what had been typed with the remote,
+/// in whatever the keyboard was typing into, and the highlight goes to the key that
+/// finishes.
+#[test]
+fn what_a_phone_types_lands_where_the_keyboard_was_typing() {
+    let s = start("linux-tv", Shell::Tv);
+    let store = s.store();
+    // A setting (an address), typed partly with the remote first.
+    store.set_osk_target(5);
+    store.set_tv_typed("htt".into());
+    s.app.typed_on_phone(&s.ui, "  http://nas.local:9696  ");
+    assert_eq!(store.get_tv_typed(), "http://nas.local:9696");
+    let at = store.get_osk_at() as usize;
+    assert!(store.get_osk_keys().row_data(at).unwrap().go, "the highlight is on the key that finishes");
+    assert!(store.get_toast().contains("phone"), "{}", store.get_toast());
+    // A review's words, held to the ratings service's limit.
+    store.set_osk_target(2);
+    s.app.typed_on_phone(&s.ui, &"word ".repeat(2000));
+    assert_eq!(store.get_review_text().chars().count(), bilby_core::reviewing::TEXT_LIMIT);
+    // The search.
+    store.set_osk_target(0);
+    s.app.typed_on_phone(&s.ui, "firefox");
+    assert_eq!(store.get_query(), "firefox");
+    // Under test nothing answers on the network: no code is offered.
+    store.invoke_osk_open();
+    assert_eq!(store.get_handoff_address(), "");
 }

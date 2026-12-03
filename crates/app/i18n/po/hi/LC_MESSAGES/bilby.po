@@ -756,6 +756,10 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "बंद करें"
 
+msgctxt "TvShell"
+msgid "Code to scan with a phone on the same network"
+msgstr "उसी नेटवर्क पर फ़ोन से स्कैन करने का कोड"
+
 msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "स्रोत: {}"
@@ -2000,6 +2004,10 @@ msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
 msgstr "या फ़ोल्डर का पूरा पाथ लिखें और Enter दबाएँ"
 
+msgctxt "TvShell"
+msgid "Or type on your phone"
+msgstr "या अपने फ़ोन पर टाइप करें"
+
 msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "दूसरे डिवाइस"
@@ -2523,6 +2531,10 @@ msgstr "सेव हुआ"
 msgctxt "SettingsCards"
 msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."
 msgstr "अपने फ़ोन के Steam ऐप से कोड स्कैन करें। कुछ टाइप नहीं करना। Steam Bilby को आपके खाते की एक चाबी देता है, जिसे Bilby सूची पढ़ने के लिए एक बार इस्तेमाल करके फेंक देता है।"
+
+msgctxt "TvShell"
+msgid "Scan it with a phone on the same network."
+msgstr "उसी नेटवर्क पर किसी फ़ोन से इसे स्कैन करें।"
 
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
@@ -3275,8 +3287,8 @@ msgid "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco th
 msgstr "इनकी तस्वीरें OpenH264 डिकोड करता है, जिसे Bilby पहली बार कोई ट्रेलर चलने पर Cisco से लाता है, जैसा Cisco का लाइसेंस कहता है। Cisco को पता चलता है कि इस डिवाइस ने उसे लिया। बंद करने पर ट्रेलर किसी दूसरे प्लेयर में खुलते हैं।"
 
 msgctxt "TvShell"
-msgid "Theme"
-msgstr "थीम"
+msgid "Theme of the computer and phone layouts"
+msgstr "कंप्यूटर और फ़ोन लेआउट की थीम"
 
 msgctxt "SettingsCards"
 msgid "These apply to every Windows app, unless an app below says otherwise."

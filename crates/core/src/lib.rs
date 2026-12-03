@@ -35,6 +35,7 @@ pub mod found;
 pub mod github_login;
 pub mod gog_account;
 pub mod guard;
+pub mod handoff;
 pub mod http;
 pub mod icons;
 pub mod index;

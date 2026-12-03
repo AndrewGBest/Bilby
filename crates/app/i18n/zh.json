@@ -1837,7 +1837,6 @@
  "Chosen": "已选择",
  "Sort and narrow": "排序和筛选",
  "What {} puts forward": "{} 主推的内容",
- "Theme": "主题",
  "Epic's Linux launcher as a volunteer packages it for Arch": "Epic 的 Linux 启动器,由志愿者为 Arch 打包",
  "Epic's Linux launcher as volunteers package it for Flathub": "Epic 的 Linux 启动器,由志愿者为 Flathub 打包",
  "Epic's own launcher for Linux, which Epic calls a preview": "Epic 官方的 Linux 启动器,Epic 称之为预览版",
@@ -2138,5 +2137,13 @@
  "Picked by Bilby": "Bilby 精选",
  "All kinds": "全部类型",
  "Popular on the Microsoft Store": "Microsoft Store 热门",
- "Flathub's catalog on this computer, A to Z": "此电脑上的 Flathub 目录，按字母排序"
+ "Flathub's catalog on this computer, A to Z": "此电脑上的 Flathub 目录，按字母排序",
+ "Theme of the computer and phone layouts": "电脑和手机布局的主题",
+ "Code to scan with a phone on the same network": "用同一网络中的手机扫描的二维码",
+ "Or type on your phone": "或在手机上输入",
+ "Scan it with a phone on the same network.": "用同一网络中的手机扫描。",
+ "Send to the TV": "发送到电视",
+ "Sent. You can put your phone away.": "已发送。可以放下手机了。",
+ "Type it here, and it goes to the TV.": "在这里输入，内容会发送到电视。",
+ "Typed on your phone. Choose done (or search) to use it.": "已在手机上输入。选择“完成”（或“搜索”）即可使用。"
 }

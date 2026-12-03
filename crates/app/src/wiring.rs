@@ -169,6 +169,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         real_device: options.platform.is_none(),
         system_motion: options.platform.is_none() && bilby_core::platform::system_reduces_motion(),
         osk: Mutex::new(osk::Model::default()),
+        handoff: Mutex::new(None),
+        handoff_generation: std::sync::atomic::AtomicU64::new(0),
         asking,
         password: Mutex::new(String::new()),
         password_reply: Mutex::new(None),
@@ -333,7 +335,9 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_osk_open, |app, ui| {
         *app.osk.lock().unwrap() = osk::Model::default();
         app.show_osk(ui);
+        app.offer_handoff(ui);
     });
+    on!(on_osk_closed, |app, ui| { app.stop_handoff(ui) });
     on!(on_osk_move, |app, ui, dir| {
         if let Some(dir) = osk::Dir::from(dir) {
             app.osk.lock().unwrap().step(dir);

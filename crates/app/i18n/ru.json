@@ -1865,7 +1865,6 @@
  "Chosen": "Выбрано",
  "Sort and narrow": "Сортировка и отбор",
  "What {} puts forward": "Что предлагает {}",
- "Theme": "Тема",
  "Epic's Linux launcher as a volunteer packages it for Arch": "Лаунчер Epic для Linux в сборке добровольца для Arch",
  "Epic's Linux launcher as volunteers package it for Flathub": "Лаунчер Epic для Linux в сборке добровольцев для Flathub",
  "Epic's own launcher for Linux, which Epic calls a preview": "Собственный лаунчер Epic для Linux, который Epic называет предварительной версией",
@@ -2194,5 +2193,13 @@
  "Picked by Bilby": "Выбор Bilby",
  "All kinds": "Все виды",
  "Popular on the Microsoft Store": "Популярное в Microsoft Store",
- "Flathub's catalog on this computer, A to Z": "Каталог Flathub на этом компьютере, от А до Я"
+ "Flathub's catalog on this computer, A to Z": "Каталог Flathub на этом компьютере, от А до Я",
+ "Theme of the computer and phone layouts": "Тема для компьютера и телефона",
+ "Code to scan with a phone on the same network": "Код для сканирования телефоном в той же сети",
+ "Or type on your phone": "Или набери на телефоне",
+ "Scan it with a phone on the same network.": "Отсканируй его телефоном в той же сети.",
+ "Send to the TV": "Отправить на телевизор",
+ "Sent. You can put your phone away.": "Отправлено. Телефон можно отложить.",
+ "Type it here, and it goes to the TV.": "Набери здесь, и это появится на телевизоре.",
+ "Typed on your phone. Choose done (or search) to use it.": "Набрано на телефоне. Выбери «готово» (или «поиск»), чтобы использовать."
 }
