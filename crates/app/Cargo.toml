@@ -46,7 +46,7 @@ rodio = { version = "0.21", default-features = false, features = ["playback"] }
 # compiled in from source would not be covered by Cisco's H.264 licence.
 openh264 = { version = "0.9", default-features = false, features = ["libloading"] }
 symphonia-core = "0.5"
-symphonia-codec-aac = "0.5"
+symphonia-codec-aac = "0.6"
 
 # Asking a Wayland window system for leave to bring another program's window to the
 # front, with the serial of the press that asked for it (see src/activation.rs). The
