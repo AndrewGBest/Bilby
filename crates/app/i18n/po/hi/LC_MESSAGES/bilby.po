@@ -80,6 +80,14 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "छोटा सा शीर्षक"
 
+msgctxt "TvShell"
+msgid "A synced folder's full path (empty to stop)"
+msgstr "किसी सिंक फ़ोल्डर का पूरा पथ (रोकने के लिए खाली)"
+
+msgctxt "SettingsCards"
+msgid "A synced folder's full path, then Enter"
+msgstr "किसी सिंक फ़ोल्डर का पूरा पथ, फिर Enter"
+
 msgctxt "SettingsCards"
 msgid "API key"
 msgstr "API कुंजी"
@@ -1185,6 +1193,10 @@ msgid "Flatpak"
 msgstr "Flatpak"
 
 msgctxt "SettingsCards"
+msgid "Folder kept in sync between your devices"
+msgstr "आपके डिवाइसों के बीच सिंक होने वाला फ़ोल्डर"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "उनके लिए जिन्हें कोई परदा नहीं चाहिए: वयस्क चीज़ें जैसी हैं वैसी ही, बाकी सब के बीच दिखती हैं, और बिना पूछे खुलती हैं।"
 
@@ -1546,6 +1558,10 @@ msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "विंडो बंद होने पर Bilby को सिस्टम ट्रे में रखें"
 
+msgctxt "TvShell"
+msgid "Keep my list in a synced folder"
+msgstr "मेरी सूची किसी सिंक फ़ोल्डर में रखें"
+
 msgctxt "SettingsCards"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
 msgstr "डाउनलोड हो जाने के बाद भी टॉरेंट दूसरों के साथ साझा करते रहें। बंद होने पर यह सिर्फ़ डाउनलोड के दौरान साझा होता है, जैसा हर टॉरेंट में होता है।"
@@ -1577,6 +1593,10 @@ msgstr "{} को इसी संस्करण पर रखें"
 msgctxt "DetailsBody"
 msgid "Kept at this version. Newer ones are not offered or installed."
 msgstr "इसी संस्करण पर रखा गया है। नए संस्करण न सुझाए जाते हैं, न इंस्टॉल होते हैं।"
+
+msgctxt "SettingsCards"
+msgid "Kept in {}"
+msgstr "{} में रखी गई"
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
@@ -2083,6 +2103,10 @@ msgstr "OpenH264 वीडियो कोडेक Cisco Systems, Inc. द्�
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "Longboard में खुलता है, रिमोट से चलता है"
+
+msgctxt "SettingsCards"
+msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
+msgstr "या इसे ऐसे फ़ोल्डर में रखें जिसे आप अपने डिवाइसों के बीच सिंक करते हैं (जैसे Syncthing, Nextcloud या Dropbox से): हर डिवाइस वहाँ अपनी सूची रखता है और बाकियों की सूचियाँ ले आता है। कुछ भी और कहीं नहीं जाता।"
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -3250,6 +3274,10 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "रोकें"
 
+msgctxt "SettingsCards"
+msgid "Stop"
+msgstr "रोकें"
+
 msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "{} का डाउनलोड रोकें"
@@ -3257,6 +3285,10 @@ msgstr "{} का डाउनलोड रोकें"
 msgctxt "TvShell"
 msgid "Stop downloading {}"
 msgstr "{} का डाउनलोड रोकें"
+
+msgctxt "SettingsCards"
+msgid "Stop keeping your list in that folder"
+msgstr "उस फ़ोल्डर में अपनी सूची रखना बंद करें"
 
 msgctxt "SettingsCards"
 msgid "Stop waiting"

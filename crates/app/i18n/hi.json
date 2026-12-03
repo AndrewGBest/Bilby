@@ -2212,5 +2212,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "यह फ़ाइल Bilby या winget की सहेजी ऐप सूची नहीं है।",
  "{} No version for this device: {}.": "{} इस डिवाइस के लिए कोई संस्करण नहीं: {}।",
  "{} Open these to install them: {}.": "{} इन्हें इंस्टॉल करने के लिए खोलें: {}।",
- "{} from your list are now in your favourites. Install them all from there.": "आपकी सूची से {} अब आपके पसंदीदा में हैं। वहाँ से सब इंस्टॉल करें।"
+ "{} from your list are now in your favourites. Install them all from there.": "आपकी सूची से {} अब आपके पसंदीदा में हैं। वहाँ से सब इंस्टॉल करें।",
+ "A synced folder's full path (empty to stop)": "किसी सिंक फ़ोल्डर का पूरा पथ (रोकने के लिए खाली)",
+ "A synced folder's full path, then Enter": "किसी सिंक फ़ोल्डर का पूरा पथ, फिर Enter",
+ "Folder kept in sync between your devices": "आपके डिवाइसों के बीच सिंक होने वाला फ़ोल्डर",
+ "Keep my list in a synced folder": "मेरी सूची किसी सिंक फ़ोल्डर में रखें",
+ "Kept in {}": "{} में रखी गई",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "या इसे ऐसे फ़ोल्डर में रखें जिसे आप अपने डिवाइसों के बीच सिंक करते हैं (जैसे Syncthing, Nextcloud या Dropbox से): हर डिवाइस वहाँ अपनी सूची रखता है और बाकियों की सूचियाँ ले आता है। कुछ भी और कहीं नहीं जाता।",
+ "Stop keeping your list in that folder": "उस फ़ोल्डर में अपनी सूची रखना बंद करें",
+ "Bilby could not write to that folder: {}": "Bilby उस फ़ोल्डर में नहीं लिख सका: {}",
+ "Type the folder's full path.": "फ़ोल्डर का पूरा पथ लिखें।",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "आपकी सूची अब उस फ़ोल्डर में रखी जाती है। वहाँ आपके दूसरे डिवाइसों की सूचियाँ भी पढ़ी जाती हैं।",
+ "Your list is no longer kept in a folder.": "आपकी सूची अब किसी फ़ोल्डर में नहीं रखी जाती।",
+ "{} from your other devices are in your favourites. Install them all from there.": "आपके दूसरे डिवाइसों से {} आपके पसंदीदा में हैं। वहाँ से सब इंस्टॉल करें।"
 }

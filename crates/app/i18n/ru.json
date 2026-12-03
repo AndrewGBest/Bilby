@@ -2240,5 +2240,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "Этот файл — не список приложений, сохранённый Bilby или winget.",
  "{} No version for this device: {}.": "{} Нет версии для этого устройства: {}.",
  "{} Open these to install them: {}.": "{} Открой эти, чтобы установить: {}.",
- "{} from your list are now in your favourites. Install them all from there.": "{} из твоего списка теперь в избранном. Установи их все оттуда."
+ "{} from your list are now in your favourites. Install them all from there.": "{} из твоего списка теперь в избранном. Установи их все оттуда.",
+ "A synced folder's full path (empty to stop)": "Полный путь к синхронизируемой папке (пусто — выключить)",
+ "A synced folder's full path, then Enter": "Полный путь к синхронизируемой папке, затем Enter",
+ "Folder kept in sync between your devices": "Папка, синхронизируемая между твоими устройствами",
+ "Keep my list in a synced folder": "Хранить мой список в синхронизируемой папке",
+ "Kept in {}": "Хранится в {}",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "Или храни его в папке, которую синхронизируешь между устройствами (например, через Syncthing, Nextcloud или Dropbox): каждое устройство хранит там свой список и подхватывает списки других. Больше никуда ничего не уходит.",
+ "Stop keeping your list in that folder": "Перестать хранить список в этой папке",
+ "Bilby could not write to that folder: {}": "Bilby не смог записать в эту папку: {}",
+ "Type the folder's full path.": "Введи полный путь к папке.",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "Теперь твой список хранится в этой папке. Списки других твоих устройств там тоже читаются.",
+ "Your list is no longer kept in a folder.": "Твой список больше не хранится в папке.",
+ "{} from your other devices are in your favourites. Install them all from there.": "{} с других твоих устройств теперь в избранном. Установи их все оттуда."
 }

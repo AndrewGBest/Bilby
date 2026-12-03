@@ -2184,5 +2184,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "이 파일은 Bilby나 winget이 저장한 앱 목록이 아닙니다.",
  "{} No version for this device: {}.": "{} 이 기기용 버전 없음: {}.",
  "{} Open these to install them: {}.": "{} 설치하려면 다음을 여세요: {}.",
- "{} from your list are now in your favourites. Install them all from there.": "목록의 {}이(가) 즐겨찾기에 추가되었습니다. 그곳에서 모두 설치하세요."
+ "{} from your list are now in your favourites. Install them all from there.": "목록의 {}이(가) 즐겨찾기에 추가되었습니다. 그곳에서 모두 설치하세요.",
+ "A synced folder's full path (empty to stop)": "동기화 폴더의 전체 경로(비우면 중지)",
+ "A synced folder's full path, then Enter": "동기화 폴더의 전체 경로를 입력하고 Enter",
+ "Folder kept in sync between your devices": "기기 간에 동기화되는 폴더",
+ "Keep my list in a synced folder": "내 목록을 동기화 폴더에 보관",
+ "Kept in {}": "{}에 보관됨",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "또는 기기 간에 동기화하는 폴더(예: Syncthing, Nextcloud, Dropbox)에 보관하세요. 각 기기는 그곳에 자신의 목록을 두고 다른 기기의 목록을 가져옵니다. 다른 곳으로는 아무것도 가지 않습니다.",
+ "Stop keeping your list in that folder": "그 폴더에 목록 보관 중지",
+ "Bilby could not write to that folder: {}": "Bilby가 그 폴더에 쓰지 못했습니다: {}",
+ "Type the folder's full path.": "폴더의 전체 경로를 입력하세요.",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "이제 목록이 그 폴더에 보관됩니다. 그곳의 다른 기기 목록도 읽습니다.",
+ "Your list is no longer kept in a folder.": "더 이상 목록을 폴더에 보관하지 않습니다.",
+ "{} from your other devices are in your favourites. Install them all from there.": "다른 기기의 {}이(가) 즐겨찾기에 있습니다. 그곳에서 모두 설치하세요."
 }

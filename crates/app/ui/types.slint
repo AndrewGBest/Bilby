@@ -664,6 +664,10 @@ export global Store {
     callback remove-leftovers();
     callback save-app-list();
     callback bring-in-app-list();
+    // A folder kept in sync between the person's devices, where each keeps its list of
+    // apps and brings in the others'. Empty for none.
+    in property <string> sync-folder;
+    callback set-sync-folder(string);
 
     // --- library ----------------------------------------------------------------
     in property <[LibraryRow]> library;

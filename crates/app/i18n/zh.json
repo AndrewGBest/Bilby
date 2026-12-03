@@ -2184,5 +2184,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "该文件不是由 Bilby 或 winget 保存的应用列表。",
  "{} No version for this device: {}.": "{} 没有适用于此设备的版本：{}。",
  "{} Open these to install them: {}.": "{} 打开以下应用进行安装：{}。",
- "{} from your list are now in your favourites. Install them all from there.": "列表中的 {} 已加入你的收藏。可在那里全部安装。"
+ "{} from your list are now in your favourites. Install them all from there.": "列表中的 {} 已加入你的收藏。可在那里全部安装。",
+ "A synced folder's full path (empty to stop)": "同步文件夹的完整路径（留空则停止）",
+ "A synced folder's full path, then Enter": "同步文件夹的完整路径，然后按 Enter",
+ "Folder kept in sync between your devices": "在你的设备之间同步的文件夹",
+ "Keep my list in a synced folder": "将我的列表保存在同步文件夹中",
+ "Kept in {}": "保存在 {}",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "或者把它放在你在设备之间同步的文件夹中（例如用 Syncthing、Nextcloud 或 Dropbox）：每台设备都在那里保存自己的列表，并读取其他设备的列表。不会发送到其他任何地方。",
+ "Stop keeping your list in that folder": "停止将你的列表保存在该文件夹中",
+ "Bilby could not write to that folder: {}": "Bilby 无法写入该文件夹：{}",
+ "Type the folder's full path.": "请输入文件夹的完整路径。",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "你的列表现在保存在该文件夹中，也会读取其中其他设备的列表。",
+ "Your list is no longer kept in a folder.": "你的列表不再保存在文件夹中。",
+ "{} from your other devices are in your favourites. Install them all from there.": "来自你其他设备的 {} 已加入收藏，可在那里全部安装。"
 }

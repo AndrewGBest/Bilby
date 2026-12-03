@@ -80,6 +80,14 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "简短的标题"
 
+msgctxt "TvShell"
+msgid "A synced folder's full path (empty to stop)"
+msgstr "同步文件夹的完整路径（留空则停止）"
+
+msgctxt "SettingsCards"
+msgid "A synced folder's full path, then Enter"
+msgstr "同步文件夹的完整路径，然后按 Enter"
+
 msgctxt "SettingsCards"
 msgid "API key"
 msgstr "API 密钥"
@@ -1185,6 +1193,10 @@ msgid "Flatpak"
 msgstr "Flatpak"
 
 msgctxt "SettingsCards"
+msgid "Folder kept in sync between your devices"
+msgstr "在你的设备之间同步的文件夹"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "适合完全不想遮盖的人：成人内容会原样显示在其他内容之中，打开时也不再询问。"
 
@@ -1545,6 +1557,10 @@ msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "关闭窗口后让 Bilby 留在系统托盘"
 
+msgctxt "TvShell"
+msgid "Keep my list in a synced folder"
+msgstr "将我的列表保存在同步文件夹中"
+
 msgctxt "SettingsCards"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
 msgstr "下载完成后继续与他人分享种子。关闭时，只在下载期间分享，所有种子都是如此。"
@@ -1576,6 +1592,10 @@ msgstr "将 {} 保留在此版本"
 msgctxt "DetailsBody"
 msgid "Kept at this version. Newer ones are not offered or installed."
 msgstr "已保留在此版本。不会提供或安装更新的版本。"
+
+msgctxt "SettingsCards"
+msgid "Kept in {}"
+msgstr "保存在 {}"
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
@@ -2081,6 +2101,10 @@ msgstr "OpenH264 视频编解码器由 Cisco Systems, Inc. 提供"
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "在 Longboard 中打开，用遥控器操作"
+
+msgctxt "SettingsCards"
+msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
+msgstr "或者把它放在你在设备之间同步的文件夹中（例如用 Syncthing、Nextcloud 或 Dropbox）：每台设备都在那里保存自己的列表，并读取其他设备的列表。不会发送到其他任何地方。"
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -3247,6 +3271,10 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "停止"
 
+msgctxt "SettingsCards"
+msgid "Stop"
+msgstr "停止"
+
 msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "停止下载 {}"
@@ -3254,6 +3282,10 @@ msgstr "停止下载 {}"
 msgctxt "TvShell"
 msgid "Stop downloading {}"
 msgstr "停止下载 {}"
+
+msgctxt "SettingsCards"
+msgid "Stop keeping your list in that folder"
+msgstr "停止将你的列表保存在该文件夹中"
 
 msgctxt "SettingsCards"
 msgid "Stop waiting"

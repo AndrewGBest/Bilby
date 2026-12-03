@@ -176,6 +176,7 @@ impl App {
             24 => 3,
             _ => 2,
         });
+        store.set_sync_folder(settings.sync_folder.as_str().into());
         store.set_has_token(!settings.github_token.trim().is_empty());
         store.set_sounds(!settings.mute_sounds);
         store.set_show_essentials(!settings.hide_essentials);
@@ -675,6 +676,73 @@ impl App {
             Ok(()) => self.toast(ui, &format!("Your list of apps was saved to {}", file.display()), false),
             Err(e) => self.toast(ui, &format!("The list could not be saved: {e}"), true),
         }
+    }
+
+    /// Keep this device's list of apps in a folder kept in sync between the person's
+    /// devices, and bring in the others' (see `bilby_core::sync`). Empty to stop.
+    pub fn set_sync_folder(&self, ui: &AppWindow, folder: &str) {
+        let folder = folder.trim().to_string();
+        if !folder.is_empty() && !std::path::Path::new(&folder).is_absolute() {
+            return self.toast(ui, "Type the folder's full path.", true);
+        }
+        self.update_state(ui, |state| {
+            if state.settings.device_id.is_empty() {
+                state.settings.device_id = bilby_core::sync::new_device_id();
+            }
+            state.settings.sync_folder = folder.clone();
+        });
+        ui.global::<Store>().set_sync_folder(folder.as_str().into());
+        if folder.is_empty() {
+            return self.toast(ui, "Your list is no longer kept in a folder.", false);
+        }
+        // Written now (it is written at every change after this), and the others read.
+        let state = self.state();
+        match bilby_core::sync::write(std::path::Path::new(&folder), &state.settings.device_id, &state) {
+            Ok(()) => {
+                if !self.sync_now(ui) {
+                    self.toast(
+                        ui,
+                        "Your list is kept in that folder now. Your other devices' lists there are read too.",
+                        false,
+                    );
+                }
+            }
+            Err(e) => self.toast(ui, &format!("Bilby could not write to that folder: {e}"), true),
+        }
+    }
+
+    /// Bring in what the other devices' lists in the synced folder have that this one
+    /// has not been offered yet: as favourites, each as this device has it. Whether
+    /// anything came.
+    pub fn sync_now(&self, ui: &AppWindow) -> bool {
+        let state = self.state();
+        if state.settings.sync_folder.is_empty() || state.settings.device_id.is_empty() {
+            return false;
+        }
+        let folder = std::path::Path::new(&state.settings.sync_folder);
+        let others = bilby_core::sync::others(folder, &state.settings.device_id);
+        let platform = self.platform.read().unwrap().clone();
+        let (apps, seen) = bilby_core::sync::new_here(&state, others, &self.catalog().active_sources(), &platform);
+        if seen.is_empty() {
+            return false;
+        }
+        let count = apps.len();
+        self.update_state(ui, |state| {
+            state.synced.extend(seen);
+            state.favourites.extend(apps);
+        });
+        if count > 0 {
+            self.refresh(ui);
+            self.toast(
+                ui,
+                &format!(
+                    "{} from your other devices are in your favourites. Install them all from there.",
+                    plural(count, "app")
+                ),
+                false,
+            );
+        }
+        count > 0
     }
 
     /// Read a list of apps from the downloads folder: one Bilby saved on another

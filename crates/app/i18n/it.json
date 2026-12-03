@@ -2212,5 +2212,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "Quel file non è un elenco di app salvato da Bilby o da winget.",
  "{} No version for this device: {}.": "{} Nessuna versione per questo dispositivo: {}.",
  "{} Open these to install them: {}.": "{} Apri queste per installarle: {}.",
- "{} from your list are now in your favourites. Install them all from there.": "{} dal tuo elenco sono ora nei preferiti. Installale tutte da lì."
+ "{} from your list are now in your favourites. Install them all from there.": "{} dal tuo elenco sono ora nei preferiti. Installale tutte da lì.",
+ "A synced folder's full path (empty to stop)": "Il percorso completo di una cartella sincronizzata (vuoto per smettere)",
+ "A synced folder's full path, then Enter": "Il percorso completo di una cartella sincronizzata, poi Invio",
+ "Folder kept in sync between your devices": "Cartella sincronizzata tra i tuoi dispositivi",
+ "Keep my list in a synced folder": "Tieni il mio elenco in una cartella sincronizzata",
+ "Kept in {}": "Tenuto in {}",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "Oppure tienilo in una cartella che sincronizzi tra i tuoi dispositivi (con Syncthing, Nextcloud o Dropbox, ad esempio): ogni dispositivo vi tiene il proprio elenco e porta dentro quelli degli altri. Niente va altrove.",
+ "Stop keeping your list in that folder": "Smetti di tenere il tuo elenco in quella cartella",
+ "Bilby could not write to that folder: {}": "Bilby non è riuscito a scrivere in quella cartella: {}",
+ "Type the folder's full path.": "Scrivi il percorso completo della cartella.",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "Ora il tuo elenco è tenuto in quella cartella. Vengono letti anche gli elenchi dei tuoi altri dispositivi.",
+ "Your list is no longer kept in a folder.": "Il tuo elenco non è più tenuto in una cartella.",
+ "{} from your other devices are in your favourites. Install them all from there.": "{} dai tuoi altri dispositivi sono nei preferiti. Installale tutte da lì."
 }

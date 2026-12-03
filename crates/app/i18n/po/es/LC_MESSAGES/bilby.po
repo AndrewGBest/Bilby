@@ -80,6 +80,14 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "Un título breve"
 
+msgctxt "TvShell"
+msgid "A synced folder's full path (empty to stop)"
+msgstr "La ruta completa de una carpeta sincronizada (vacía para dejarlo)"
+
+msgctxt "SettingsCards"
+msgid "A synced folder's full path, then Enter"
+msgstr "La ruta completa de una carpeta sincronizada y luego Intro"
+
 msgctxt "SettingsCards"
 msgid "API key"
 msgstr "Clave de API"
@@ -1185,6 +1193,10 @@ msgid "Flatpak"
 msgstr "Flatpak"
 
 msgctxt "SettingsCards"
+msgid "Folder kept in sync between your devices"
+msgstr "Carpeta sincronizada entre tus dispositivos"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "Para quien no quiere nada cubierto: el contenido para adultos se muestra tal cual, entre todo lo demás, y se abre sin preguntar."
 
@@ -1546,6 +1558,10 @@ msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "Mantener Bilby en la bandeja del sistema al cerrar su ventana"
 
+msgctxt "TvShell"
+msgid "Keep my list in a synced folder"
+msgstr "Guardar mi lista en una carpeta sincronizada"
+
 msgctxt "SettingsCards"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
 msgstr "Seguir compartiendo un torrent con otros después de descargarlo. Desactivado, solo se comparte mientras se descarga, como todo torrent."
@@ -1577,6 +1593,10 @@ msgstr "Conservar {} en esta versión"
 msgctxt "DetailsBody"
 msgid "Kept at this version. Newer ones are not offered or installed."
 msgstr "Se conserva en esta versión. No se ofrecen ni se instalan otras más nuevas."
+
+msgctxt "SettingsCards"
+msgid "Kept in {}"
+msgstr "Guardada en {}"
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
@@ -2083,6 +2103,10 @@ msgstr "Códec de vídeo OpenH264 proporcionado por Cisco Systems, Inc."
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "Se abre en Longboard y se maneja con tu control remoto"
+
+msgctxt "SettingsCards"
+msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
+msgstr "O guárdala en una carpeta que sincronices entre tus dispositivos (con Syncthing, Nextcloud o Dropbox, por ejemplo): cada dispositivo guarda allí su lista y trae las de los demás. Nada va a ningún otro sitio."
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -3250,6 +3274,10 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "Detener"
 
+msgctxt "SettingsCards"
+msgid "Stop"
+msgstr "Detener"
+
 msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "Detener la descarga de {}"
@@ -3257,6 +3285,10 @@ msgstr "Detener la descarga de {}"
 msgctxt "TvShell"
 msgid "Stop downloading {}"
 msgstr "Detener la descarga de {}"
+
+msgctxt "SettingsCards"
+msgid "Stop keeping your list in that folder"
+msgstr "Dejar de guardar tu lista en esa carpeta"
 
 msgctxt "SettingsCards"
 msgid "Stop waiting"

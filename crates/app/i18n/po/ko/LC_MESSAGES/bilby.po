@@ -80,6 +80,14 @@ msgctxt "TvShell"
 msgid "A short title"
 msgstr "짧은 제목"
 
+msgctxt "TvShell"
+msgid "A synced folder's full path (empty to stop)"
+msgstr "동기화 폴더의 전체 경로(비우면 중지)"
+
+msgctxt "SettingsCards"
+msgid "A synced folder's full path, then Enter"
+msgstr "동기화 폴더의 전체 경로를 입력하고 Enter"
+
 msgctxt "SettingsCards"
 msgid "API key"
 msgstr "API 키"
@@ -1185,6 +1193,10 @@ msgid "Flatpak"
 msgstr "Flatpak"
 
 msgctxt "SettingsCards"
+msgid "Folder kept in sync between your devices"
+msgstr "기기 간에 동기화되는 폴더"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "아무것도 가리고 싶지 않은 분을 위한 설정입니다. 성인용 항목이 다른 항목과 함께 그대로 표시되고, 묻지 않고 열립니다."
 
@@ -1545,6 +1557,10 @@ msgctxt "SettingsCards"
 msgid "Keep Bilby in the system tray when its window is closed"
 msgstr "창을 닫아도 Bilby를 시스템 트레이에 유지"
 
+msgctxt "TvShell"
+msgid "Keep my list in a synced folder"
+msgstr "내 목록을 동기화 폴더에 보관"
+
 msgctxt "SettingsCards"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
 msgstr "내려받은 뒤에도 토렌트를 다른 사람과 계속 공유합니다. 끄면 모든 토렌트가 그렇듯 내려받는 동안에만 공유됩니다."
@@ -1576,6 +1592,10 @@ msgstr "{}을(를) 이 버전으로 유지"
 msgctxt "DetailsBody"
 msgid "Kept at this version. Newer ones are not offered or installed."
 msgstr "이 버전으로 유지됩니다. 더 새로운 버전은 제안되거나 설치되지 않습니다."
+
+msgctxt "SettingsCards"
+msgid "Kept in {}"
+msgstr "{}에 보관됨"
 
 msgctxt "TvShell"
 msgid "Kind of app to offer first when there is a choice"
@@ -2081,6 +2101,10 @@ msgstr "OpenH264 동영상 코덱은 Cisco Systems, Inc.가 제공합니다"
 msgctxt "TvShell"
 msgid "Opens in Longboard, driven with your remote"
 msgstr "Longboard에서 열리며 리모컨으로 조작합니다"
+
+msgctxt "SettingsCards"
+msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
+msgstr "또는 기기 간에 동기화하는 폴더(예: Syncthing, Nextcloud, Dropbox)에 보관하세요. 각 기기는 그곳에 자신의 목록을 두고 다른 기기의 목록을 가져옵니다. 다른 곳으로는 아무것도 가지 않습니다."
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -3247,6 +3271,10 @@ msgctxt "ActivityBox"
 msgid "Stop"
 msgstr "중지"
 
+msgctxt "SettingsCards"
+msgid "Stop"
+msgstr "중지"
+
 msgctxt "ActivityBox"
 msgid "Stop downloading {}"
 msgstr "{} 다운로드 중지"
@@ -3254,6 +3282,10 @@ msgstr "{} 다운로드 중지"
 msgctxt "TvShell"
 msgid "Stop downloading {}"
 msgstr "{} 다운로드 중지"
+
+msgctxt "SettingsCards"
+msgid "Stop keeping your list in that folder"
+msgstr "그 폴더에 목록 보관 중지"
 
 msgctxt "SettingsCards"
 msgid "Stop waiting"

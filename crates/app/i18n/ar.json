@@ -2324,5 +2324,17 @@
  "That file is not a list of apps saved by Bilby or by winget.": "هذا الملف ليس قائمة تطبيقات حفظها Bilby أو winget.",
  "{} No version for this device: {}.": "{} لا إصدار لهذا الجهاز: {}.",
  "{} Open these to install them: {}.": "{} افتح هذه لتثبيتها: {}.",
- "{} from your list are now in your favourites. Install them all from there.": "{} من قائمتك أصبحت في مفضلتك. ثبّتها كلها من هناك."
+ "{} from your list are now in your favourites. Install them all from there.": "{} من قائمتك أصبحت في مفضلتك. ثبّتها كلها من هناك.",
+ "A synced folder's full path (empty to stop)": "المسار الكامل لمجلد متزامن (اتركه فارغًا للإيقاف)",
+ "A synced folder's full path, then Enter": "المسار الكامل لمجلد متزامن، ثم Enter",
+ "Folder kept in sync between your devices": "مجلد متزامن بين أجهزتك",
+ "Keep my list in a synced folder": "احفظ قائمتي في مجلد متزامن",
+ "Kept in {}": "محفوظة في {}",
+ "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.": "أو احفظها في مجلد تزامنه بين أجهزتك (عبر Syncthing أو Nextcloud أو Dropbox مثلًا): يحفظ كل جهاز قائمته هناك ويجلب قوائم الأجهزة الأخرى. لا يذهب شيء إلى أي مكان آخر.",
+ "Stop keeping your list in that folder": "التوقف عن حفظ قائمتك في ذلك المجلد",
+ "Bilby could not write to that folder: {}": "تعذّر على Bilby الكتابة في ذلك المجلد: {}",
+ "Type the folder's full path.": "اكتب المسار الكامل للمجلد.",
+ "Your list is kept in that folder now. Your other devices' lists there are read too.": "قائمتك محفوظة الآن في ذلك المجلد. وتُقرأ كذلك قوائم أجهزتك الأخرى هناك.",
+ "Your list is no longer kept in a folder.": "لم تعد قائمتك محفوظة في مجلد.",
+ "{} from your other devices are in your favourites. Install them all from there.": "{} من أجهزتك الأخرى في مفضلتك. ثبّتها كلها من هناك."
 }

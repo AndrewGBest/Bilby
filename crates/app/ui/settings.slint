@@ -1255,6 +1255,25 @@ export component SettingsCards inherits Rectangle {
                     Button { text: @tr("Save my list"); primary: false; accessible-label: @tr("Save my list of apps to a file"); clicked => { Store.save-app-list(); } }
                     Button { text: @tr("Bring in a list"); primary: false; accessible-label: @tr("Bring in a list of apps from a file"); clicked => { Store.bring-in-app-list(); } }
                 }
+                Text {
+                    text: @tr("Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-small;
+                    wrap: word-wrap;
+                }
+                if Store.sync-folder != "" : HorizontalLayout {
+                    spacing: 12px;
+                    Text { horizontal-stretch: 1; text: @tr("Kept in {}", Store.sync-folder); color: Theme.text; font-size: Theme.text-body; wrap: char-wrap; vertical-alignment: center; }
+                    Button { text: @tr("Stop"); primary: false; accessible-label: @tr("Stop keeping your list in that folder"); clicked => { Store.set-sync-folder(""); } }
+                }
+                sync-input := TextField {
+                    placeholder: @tr("A synced folder's full path, then Enter");
+                    label: @tr("Folder kept in sync between your devices");
+                    accepted => {
+                        Store.set-sync-folder(self.text);
+                        self.text = "";
+                    }
+                }
             }
         }
     }
