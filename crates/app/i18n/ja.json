@@ -2145,5 +2145,17 @@
  "Send to the TV": "テレビに送る",
  "Sent. You can put your phone away.": "送信しました。スマートフォンはしまって大丈夫です。",
  "Type it here, and it goes to the TV.": "ここに入力すると、テレビに送られます。",
- "Typed on your phone. Choose done (or search) to use it.": "スマートフォンで入力しました。「完了」（または「検索」）を選ぶと使えます。"
+ "Typed on your phone. Choose done (or search) to use it.": "スマートフォンで入力しました。「完了」（または「検索」）を選ぶと使えます。",
+ "An app of the same name, signed by someone else, is already installed.": "同じ名前で別の人が署名したアプリがすでにインストールされています。",
+ "Android could not install it (status {}).": "Android はインストールできませんでした（状態 {}）。",
+ "Android could not install it: {}": "Android はインストールできませんでした：{}",
+ "Android could not open it: {}": "Android は開けませんでした：{}",
+ "Android gave no answer about installing it.": "Android からインストールの応答がありませんでした。",
+ "Android is not ready to install things yet.": "Android はまだインストールの準備ができていません。",
+ "Android is not ready to open things yet.": "Android はまだ開く準備ができていません。",
+ "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again.": "Bilby がアプリをインストールするには Android の許可が必要です。開いた画面で許可してから、もう一度［インストール］を押してください。",
+ "Android says it is not made for this device.": "Android によると、この端末向けではありません。",
+ "There is not enough room on the device to install it.": "端末にインストールするための空き容量が足りません。",
+ "{}Saved to {}. Only Android itself can install it.": "{}{} に保存しました。インストールできるのは Android だけです。",
+ "Nothing on this device can show that address.": "この端末にはそのアドレスを表示できるものがありません。"
 }

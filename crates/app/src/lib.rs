@@ -651,7 +651,14 @@ fn android_main(android_app: slint::android::AndroidApp) {
     let options = Options {
         dirs: Some(dirs),
         browser: Some(Arc::new(android::view)),
-        opener: Some(Arc::new(|what: &std::path::Path| android::view(&what.to_string_lossy()))),
+        // An APK is installed through Android's own installer; anything else, shown.
+        opener: Some(Arc::new(|what: &std::path::Path| {
+            if what.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("apk")) {
+                android::install_apk(what)
+            } else {
+                android::view(&what.to_string_lossy())
+            }
+        })),
         ..Default::default()
     };
     if let Err(e) = run(options) {

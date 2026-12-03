@@ -2145,5 +2145,17 @@
  "Send to the TV": "发送到电视",
  "Sent. You can put your phone away.": "已发送。可以放下手机了。",
  "Type it here, and it goes to the TV.": "在这里输入，内容会发送到电视。",
- "Typed on your phone. Choose done (or search) to use it.": "已在手机上输入。选择“完成”（或“搜索”）即可使用。"
+ "Typed on your phone. Choose done (or search) to use it.": "已在手机上输入。选择“完成”（或“搜索”）即可使用。",
+ "An app of the same name, signed by someone else, is already installed.": "已安装一个同名但由他人签名的应用。",
+ "Android could not install it (status {}).": "Android 无法安装（状态 {}）。",
+ "Android could not install it: {}": "Android 无法安装：{}",
+ "Android could not open it: {}": "Android 无法打开：{}",
+ "Android gave no answer about installing it.": "Android 未就安装给出答复。",
+ "Android is not ready to install things yet.": "Android 尚未准备好安装。",
+ "Android is not ready to open things yet.": "Android 尚未准备好打开内容。",
+ "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again.": "Android 需要你允许 Bilby 安装应用：在打开的页面中允许，然后再次点按“安装”。",
+ "Android says it is not made for this device.": "Android 表示它不适用于此设备。",
+ "There is not enough room on the device to install it.": "设备空间不足，无法安装。",
+ "{}Saved to {}. Only Android itself can install it.": "{}已保存到 {}。只有 Android 本身才能安装它。",
+ "Nothing on this device can show that address.": "此设备上没有可以显示该地址的应用。"
 }

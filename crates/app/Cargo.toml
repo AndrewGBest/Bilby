@@ -98,8 +98,9 @@ target_sdk_version = 34
 [[package.metadata.android.uses_permission]]
 name = "android.permission.INTERNET"
 
-# [Not asked for yet: handing a downloaded APK to Android's own installer is not
-# built. When it is, it needs android.permission.REQUEST_INSTALL_PACKAGES here.]
+# Handing a downloaded APK to Android's own installer (src/android.rs).
+[[package.metadata.android.uses_permission]]
+name = "android.permission.REQUEST_INSTALL_PACKAGES"
 
 # A TV has no touch screen, and a phone is not a TV: neither is required.
 [[package.metadata.android.uses_feature]]

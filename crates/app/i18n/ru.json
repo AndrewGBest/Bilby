@@ -2201,5 +2201,17 @@
  "Send to the TV": "Отправить на телевизор",
  "Sent. You can put your phone away.": "Отправлено. Телефон можно отложить.",
  "Type it here, and it goes to the TV.": "Набери здесь, и это появится на телевизоре.",
- "Typed on your phone. Choose done (or search) to use it.": "Набрано на телефоне. Выбери «готово» (или «поиск»), чтобы использовать."
+ "Typed on your phone. Choose done (or search) to use it.": "Набрано на телефоне. Выбери «готово» (или «поиск»), чтобы использовать.",
+ "An app of the same name, signed by someone else, is already installed.": "Уже установлено приложение с тем же именем, подписанное кем-то другим.",
+ "Android could not install it (status {}).": "Android не смог его установить (статус {}).",
+ "Android could not install it: {}": "Android не смог его установить: {}",
+ "Android could not open it: {}": "Android не смог его открыть: {}",
+ "Android gave no answer about installing it.": "Android не ответил насчёт установки.",
+ "Android is not ready to install things yet.": "Android ещё не готов к установке.",
+ "Android is not ready to open things yet.": "Android ещё не готов что-либо открывать.",
+ "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again.": "Android нужно твоё разрешение, чтобы Bilby устанавливал приложения: разреши это на открывшемся экране и снова нажми «Установить».",
+ "Android says it is not made for this device.": "Android сообщает, что оно не предназначено для этого устройства.",
+ "There is not enough room on the device to install it.": "На устройстве недостаточно места для установки.",
+ "{}Saved to {}. Only Android itself can install it.": "{}Сохранено в {}. Установить его может только сам Android.",
+ "Nothing on this device can show that address.": "На этом устройстве нечем открыть этот адрес."
 }

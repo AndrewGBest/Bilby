@@ -2173,5 +2173,17 @@
  "Send to the TV": "Invia alla TV",
  "Sent. You can put your phone away.": "Inviato. Puoi mettere via il telefono.",
  "Type it here, and it goes to the TV.": "Scrivilo qui e arriverà alla TV.",
- "Typed on your phone. Choose done (or search) to use it.": "Scritto sul telefono. Scegli «fine» (o «cerca») per usarlo."
+ "Typed on your phone. Choose done (or search) to use it.": "Scritto sul telefono. Scegli «fine» (o «cerca») per usarlo.",
+ "An app of the same name, signed by someone else, is already installed.": "È già installata un’app con lo stesso nome, firmata da qualcun altro.",
+ "Android could not install it (status {}).": "Android non è riuscito a installarlo (stato {}).",
+ "Android could not install it: {}": "Android non è riuscito a installarlo: {}",
+ "Android could not open it: {}": "Android non è riuscito ad aprirlo: {}",
+ "Android gave no answer about installing it.": "Android non ha dato risposta sull’installazione.",
+ "Android is not ready to install things yet.": "Android non è ancora pronto per installare.",
+ "Android is not ready to open things yet.": "Android non è ancora pronto ad aprire elementi.",
+ "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again.": "Android ha bisogno del tuo permesso perché Bilby installi app: consentilo nella schermata che si è aperta, poi premi di nuovo Installa.",
+ "Android says it is not made for this device.": "Android dice che non è fatto per questo dispositivo.",
+ "There is not enough room on the device to install it.": "Non c’è abbastanza spazio sul dispositivo per installarlo.",
+ "{}Saved to {}. Only Android itself can install it.": "{}Salvato in {}. Solo Android può installarlo.",
+ "Nothing on this device can show that address.": "Niente su questo dispositivo può mostrare quell’indirizzo."
 }

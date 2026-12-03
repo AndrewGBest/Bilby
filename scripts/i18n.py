@@ -69,7 +69,7 @@ COUNTED = [
 ]
 COUNTED_CALL = re.compile(r'\b(?:counted|trn|trn_shown)\(\s*(?:[^"()]*?,\s*)?"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"', re.S)
 # Parts of the app whose text nobody is shown: they talk to the system, not the person.
-NOT_SHOWN = {"main.rs", "android.rs", "askpass.rs", "instance.rs", "osk.rs", "sound.rs", "i18n.rs"}
+NOT_SHOWN = {"main.rs", "askpass.rs", "instance.rs", "osk.rs", "sound.rs", "i18n.rs"}
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 

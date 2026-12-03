@@ -2145,5 +2145,17 @@
  "Send to the TV": "TV로 보내기",
  "Sent. You can put your phone away.": "보냈습니다. 휴대폰을 내려놓아도 됩니다.",
  "Type it here, and it goes to the TV.": "여기에 입력하면 TV로 전송됩니다.",
- "Typed on your phone. Choose done (or search) to use it.": "휴대폰으로 입력했습니다. 사용하려면 '완료'(또는 '검색')를 선택하세요."
+ "Typed on your phone. Choose done (or search) to use it.": "휴대폰으로 입력했습니다. 사용하려면 '완료'(또는 '검색')를 선택하세요.",
+ "An app of the same name, signed by someone else, is already installed.": "같은 이름이지만 다른 사람이 서명한 앱이 이미 설치되어 있습니다.",
+ "Android could not install it (status {}).": "Android에서 설치하지 못했습니다(상태 {}).",
+ "Android could not install it: {}": "Android에서 설치하지 못했습니다: {}",
+ "Android could not open it: {}": "Android에서 열지 못했습니다: {}",
+ "Android gave no answer about installing it.": "Android가 설치에 대해 응답하지 않았습니다.",
+ "Android is not ready to install things yet.": "Android가 아직 설치할 준비가 되지 않았습니다.",
+ "Android is not ready to open things yet.": "Android가 아직 열 준비가 되지 않았습니다.",
+ "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again.": "Bilby가 앱을 설치하려면 Android 권한이 필요합니다. 열린 화면에서 허용한 다음 설치를 다시 누르세요.",
+ "Android says it is not made for this device.": "Android에 따르면 이 기기용이 아닙니다.",
+ "There is not enough room on the device to install it.": "기기에 설치할 공간이 부족합니다.",
+ "{}Saved to {}. Only Android itself can install it.": "{}{}에 저장했습니다. Android만 설치할 수 있습니다.",
+ "Nothing on this device can show that address.": "이 기기에는 해당 주소를 표시할 수 있는 앱이 없습니다."
 }

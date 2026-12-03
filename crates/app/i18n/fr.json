@@ -2173,5 +2173,17 @@
  "Send to the TV": "Envoyer à la TV",
  "Sent. You can put your phone away.": "Envoyé. Tu peux ranger ton téléphone.",
  "Type it here, and it goes to the TV.": "Tape-le ici, il arrivera sur la TV.",
- "Typed on your phone. Choose done (or search) to use it.": "Tapé sur ton téléphone. Choisis « terminé » (ou « chercher ») pour l’utiliser."
+ "Typed on your phone. Choose done (or search) to use it.": "Tapé sur ton téléphone. Choisis « terminé » (ou « chercher ») pour l’utiliser.",
+ "An app of the same name, signed by someone else, is already installed.": "Une app du même nom, signée par quelqu’un d’autre, est déjà installée.",
+ "Android could not install it (status {}).": "Android n’a pas pu l’installer (statut {}).",
+ "Android could not install it: {}": "Android n’a pas pu l’installer : {}",
+ "Android could not open it: {}": "Android n’a pas pu l’ouvrir : {}",
+ "Android gave no answer about installing it.": "Android n’a donné aucune réponse pour l’installation.",
+ "Android is not ready to install things yet.": "Android n’est pas encore prêt à installer.",
+ "Android is not ready to open things yet.": "Android n’est pas encore prêt à ouvrir des choses.",
+ "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again.": "Android a besoin de ton autorisation pour que Bilby installe des apps : autorise-le sur l’écran qui s’est ouvert, puis appuie de nouveau sur Installer.",
+ "Android says it is not made for this device.": "Android indique qu’elle n’est pas faite pour cet appareil.",
+ "There is not enough room on the device to install it.": "Il n’y a pas assez de place sur l’appareil pour l’installer.",
+ "{}Saved to {}. Only Android itself can install it.": "{}Enregistré dans {}. Seul Android peut l’installer.",
+ "Nothing on this device can show that address.": "Rien sur cet appareil ne peut afficher cette adresse."
 }

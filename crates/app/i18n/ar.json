@@ -2285,5 +2285,17 @@
  "Send to the TV": "إرسال إلى التلفاز",
  "Sent. You can put your phone away.": "تم الإرسال. يمكنك وضع هاتفك جانبًا.",
  "Type it here, and it goes to the TV.": "اكتبه هنا، وسيصل إلى التلفاز.",
- "Typed on your phone. Choose done (or search) to use it.": "تمت الكتابة على هاتفك. اختر «تم» (أو «بحث») لاستخدامه."
+ "Typed on your phone. Choose done (or search) to use it.": "تمت الكتابة على هاتفك. اختر «تم» (أو «بحث») لاستخدامه.",
+ "An app of the same name, signed by someone else, is already installed.": "تطبيق بالاسم نفسه، موقَّع من جهة أخرى، مثبَّت بالفعل.",
+ "Android could not install it (status {}).": "تعذّر على Android تثبيته (الحالة {}).",
+ "Android could not install it: {}": "تعذّر على Android تثبيته: {}",
+ "Android could not open it: {}": "تعذّر على Android فتحه: {}",
+ "Android gave no answer about installing it.": "لم يردّ Android بشأن التثبيت.",
+ "Android is not ready to install things yet.": "Android غير جاهز للتثبيت بعد.",
+ "Android is not ready to open things yet.": "Android غير جاهز لفتح الأشياء بعد.",
+ "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again.": "يحتاج Android إلى إذنك ليثبّت Bilby التطبيقات: اسمح بذلك في الشاشة التي فُتحت، ثم اضغط «تثبيت» مرة أخرى.",
+ "Android says it is not made for this device.": "يقول Android إنه غير مصمَّم لهذا الجهاز.",
+ "There is not enough room on the device to install it.": "لا توجد مساحة كافية على الجهاز لتثبيته.",
+ "{}Saved to {}. Only Android itself can install it.": "{}حُفظ في {}. وحده Android يستطيع تثبيته.",
+ "Nothing on this device can show that address.": "لا يوجد على هذا الجهاز ما يمكنه عرض هذا العنوان."
 }
