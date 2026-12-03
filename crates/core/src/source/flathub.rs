@@ -56,6 +56,49 @@ fn game_subcategories(kind: &str) -> &'static [&'static str] {
 }
 
 impl Flathub {
+    /// The copies of Flathub's catalog Flatpak keeps, for every installation and for
+    /// this processor: `<root>/appstream/flathub/<arch>/active/appstream.xml`.
+    fn catalog_files(&self) -> Vec<PathBuf> {
+        let arch = self.arch.unwrap_or("x86_64");
+        self.roots
+            .iter()
+            .map(|root| root.join("appstream").join("flathub").join(arch).join("active").join("appstream.xml"))
+            .collect()
+    }
+
+    /// This kind of app, as the catalog on this computer has it, A to Z.
+    /// [Read from Arch's /var/lib/flatpak: 4,874 apps.]
+    fn on_disk(&self, key: &str, game: Option<&str>, limit: usize) -> Vec<AppSummary> {
+        let mut apps: Vec<AppSummary> = Vec::new();
+        for file in self.catalog_files() {
+            let Some(text) = crate::appstream::read_maybe_gz(&file)
+                .or_else(|| crate::appstream::read_maybe_gz(&file.with_extension("xml.gz")))
+            else {
+                continue;
+            };
+            let found =
+                crate::appstream::listed_in(&text, |names| crate::categories::map::freedesktop_holds(names, key, game));
+            for listed in found.into_iter().filter(|listed| valid_key(SourceKind::Flathub, &listed.id)) {
+                if apps.iter().any(|seen| seen.id.key == listed.id) {
+                    continue;
+                }
+                let mut app = AppSummary::new(AppId::new(SourceKind::Flathub, listed.id.clone()), listed.name);
+                app.summary = listed.summary;
+                app.author = listed.developer;
+                app.homepage = format!("https://flathub.org/apps/{}", listed.id);
+                app.icon_url = listed.icon_url.filter(|url| url.starts_with("https://dl.flathub.org/"));
+                crate::categories::map::file_freedesktop(&mut app, &listed.categories);
+                if self.installed(&listed.id) {
+                    app.installed_version = Some("installed".to_string());
+                }
+                apps.push(app);
+            }
+        }
+        apps.sort_by_key(|app| app.name.to_lowercase());
+        apps.truncate(limit);
+        apps
+    }
+
     /// Flathub's lists at these paths under `collection/`, taken in turn, page after
     /// page, until there are `limit` apps or no more.
     fn pages_of(&self, paths: &[String], limit: usize) -> Vec<AppSummary> {
@@ -552,12 +595,17 @@ impl Source for Flathub {
             }
             None => crate::categories::by_key(key)?.flathub.iter().map(|path| path.to_string()).collect(),
         };
-        if paths.is_empty() {
-            return None;
+        let apps = if paths.is_empty() { Vec::new() } else { self.pages_of(&paths, limit) };
+        if !apps.is_empty() {
+            // Flathub orders a category by how many installed it in the last month.
+            return Some(super::Browsed { order: "Most installed on Flathub".to_string(), apps });
         }
-        let apps = self.pages_of(&paths, limit);
-        // Flathub orders a category by how many installed it in the last month.
-        (!apps.is_empty()).then(|| super::Browsed { order: "Most installed on Flathub".to_string(), apps })
+        // When Flathub's service does not answer (or has no list of this kind), the copy
+        // of its catalog Flatpak keeps on this computer still says what there is. It
+        // has no order of its own, so it comes A to Z, and only as the second choice.
+        let apps = self.on_disk(key, game, limit);
+        (!apps.is_empty())
+            .then(|| super::Browsed { order: "Flathub's catalog on this computer, A to Z".to_string(), apps })
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

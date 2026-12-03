@@ -380,6 +380,10 @@ export global Store {
     // On the Games page and each kind's: the kinds of game, `id` the page each opens.
     in property <[SourceChoice]> game-kinds;
     in property <string> source-filter;
+    // The kinds of app among search results (`id` a category's key, with `count`),
+    // and the one they are narrowed to ("" for all).
+    in property <[SourceChoice]> result-kinds;
+    in property <string> kind-filter;
     in property <[string]> recent;
 
     // --- details ----------------------------------------------------------------
@@ -962,6 +966,8 @@ export global Store {
     callback gate-pin(string);
     callback gate-cancel();
     callback filter-results(string);
+    // Narrow search results to one kind of app, by its key ("" for every kind).
+    callback filter-kind(string);
     // The order results are shown in (0 best match, 1 most popular, 2 lowest price,
     // 3 highest price), whether only what costs nothing is shown, and how many
     // there are before any narrowing.

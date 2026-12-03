@@ -256,6 +256,10 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "الكل"
 
+msgctxt "KindFilter"
+msgid "All kinds"
+msgstr "كل الأنواع"
+
 msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "كل المصادر"

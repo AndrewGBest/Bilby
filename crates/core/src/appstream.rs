@@ -192,8 +192,71 @@ impl Components {
     }
 }
 
+/// An app as an AppStream catalog describes it: enough for a tile.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Listed {
+    pub id: String,
+    pub name: String,
+    pub summary: String,
+    pub developer: String,
+    /// A picture on the catalog's own server (`<icon type="remote">`), the largest.
+    pub icon_url: Option<String>,
+    pub categories: Vec<String>,
+}
+
+/// The apps people open in an AppStream catalog's XML whose freedesktop categories
+/// `wanted` accepts, in the catalog's order. Names are the untranslated ones.
+pub fn listed_in(text: &str, wanted: impl Fn(&[String]) -> bool) -> Vec<Listed> {
+    let mut found = Vec::new();
+    for component in text.split("<component").skip(1) {
+        let component = component.split("</component>").next().unwrap_or(component);
+        let kind = component.split('>').next().unwrap_or("");
+        if !kind.contains("desktop") {
+            continue;
+        }
+        // Each `<tag>text</tag>` with no attributes: the untranslated one.
+        let plain = |tag: &str| -> Vec<String> {
+            component
+                .split(&format!("<{tag}>"))
+                .skip(1)
+                .filter_map(|rest| rest.split(&format!("</{tag}>")).next())
+                .map(|text| crate::source::flathub::strip_html(text).trim().to_string())
+                .collect()
+        };
+        let categories = plain("category");
+        if !wanted(&categories) {
+            continue;
+        }
+        let (Some(id), Some(name)) = (plain("id").into_iter().next(), plain("name").into_iter().next()) else {
+            continue;
+        };
+        // The developer's own `<name>` comes after the app's.
+        let developer = component
+            .split("<developer")
+            .nth(1)
+            .and_then(|rest| rest.split("<name>").nth(1))
+            .and_then(|rest| rest.split("</name>").next())
+            .map(|text| crate::source::flathub::strip_html(text).trim().to_string())
+            .unwrap_or_default();
+        let icon_url = component
+            .split("<icon")
+            .skip(1)
+            .filter_map(|rest| {
+                let (attributes, after) = rest.split_once('>')?;
+                let size: u32 = attributes.split("width=\"").nth(1)?.split('"').next()?.parse().ok()?;
+                let url = after.split('<').next()?.trim();
+                (attributes.contains("type=\"remote\"") && url.starts_with("https://")).then(|| (size, url.to_string()))
+            })
+            .max_by_key(|(size, _)| *size)
+            .map(|(_, url)| url);
+        let summary = plain("summary").into_iter().next().unwrap_or_default();
+        found.push(Listed { id, name, summary, developer, icon_url, categories });
+    }
+    found
+}
+
 /// The text of a file, unpacked when it is gzip. Catalogs are tens of megabytes at most.
-fn read_maybe_gz(path: &Path) -> Option<String> {
+pub(crate) fn read_maybe_gz(path: &Path) -> Option<String> {
     let bytes = std::fs::read(path).ok()?;
     if bytes.starts_with(&[0x1f, 0x8b]) {
         let mut text = String::new();
@@ -234,6 +297,34 @@ mod tests {
 </components>"#;
 
     const YAML: &str = "---\nFile: DEP-11\nVersion: '1.0'\nOrigin: ubuntu-noble-main\n---\nType: desktop-application\nID: org.gnome.Calculator\nPackage: gnome-calculator\nName:\n  C: Calculator\nCategories:\n  - Utility\n  - Calculator\nUrl:\n  homepage: https://github.com/GNOME/gnome-calculator\n---\nType: font\nID: org.example.font\nPackage: fonts-example\n";
+
+    #[test]
+    fn a_catalogs_apps_are_read_with_enough_for_a_tile() {
+        let xml = r#"<components>
+  <component type="desktop-application">
+    <id>ca.littlesvr.asunder</id>
+    <name>Asunder</name>
+    <name xml:lang="de">Asunder (de)</name>
+    <summary>A graphical Audio CD ripper &amp; encoder</summary>
+    <developer id="ca.littlesvr"><name>Andrew Smith et al.</name></developer>
+    <icon height="64" type="remote" width="64">https://dl.flathub.org/media/a/64/x.png</icon>
+    <icon height="128" type="remote" width="128">https://dl.flathub.org/media/a/128/x.png</icon>
+    <icon height="128" type="cached" width="128">x.png</icon>
+    <categories><category>AudioVideo</category><category>Audio</category></categories>
+  </component>
+  <component type="desktop-application"><id>org.example.Game</id><name>Game</name>
+    <categories><category>Game</category></categories></component>
+  <component type="runtime"><id>org.example.Platform</id><name>Platform</name></component>
+</components>"#;
+        let audio = listed_in(xml, |names| names.iter().any(|n| n == "Audio"));
+        assert_eq!(audio.len(), 1);
+        let app = &audio[0];
+        assert_eq!((app.id.as_str(), app.name.as_str()), ("ca.littlesvr.asunder", "Asunder"));
+        assert_eq!(app.summary, "A graphical Audio CD ripper & encoder");
+        assert_eq!(app.developer, "Andrew Smith et al.");
+        assert_eq!(app.icon_url.as_deref(), Some("https://dl.flathub.org/media/a/128/x.png"), "the largest remote one");
+        assert_eq!(listed_in(xml, |_| true).len(), 2, "apps only, not runtimes");
+    }
 
     #[test]
     fn packages_and_repositories_are_linked_to_their_ids() {

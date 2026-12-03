@@ -954,3 +954,54 @@ fn a_searchs_count_is_the_number_of_tiles() {
     }
     assert!(grouped, "one of these searches finds an app in two sources");
 }
+
+/// What a search found can be narrowed to one kind of app, and back to all of them.
+#[test]
+fn search_results_are_narrowed_by_kind() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let shown = |s: &Session| -> Vec<String> { s.store().get_results().iter().map(|a| a.id.to_string()).collect() };
+    // The made-up Flathub files Reel under video, and Quillpad and Sundial under office.
+    s.app.search(&s.ui, "your");
+    let kinds: Vec<(String, i32)> = s.store().get_result_kinds().iter().map(|k| (k.id.to_string(), k.count)).collect();
+    let keys: Vec<&str> = kinds.iter().map(|(key, _)| key.as_str()).collect();
+    let at = |key: &str| keys.iter().position(|k| *k == key).unwrap_or_else(|| panic!("{key} in {kinds:?}"));
+    assert!(at("video") < at("office"), "in the store's order of kinds: {kinds:?}");
+    assert!(!s.labelled("All kinds").is_empty(), "shown as chips");
+    let all = shown(&s);
+    s.store().invoke_filter_kind("office".into());
+    assert_eq!(s.store().get_kind_filter(), "office");
+    let office = shown(&s);
+    assert_eq!(office.len() as i32, kinds[at("office")].1, "as many as the chip says");
+    assert!(office.len() < all.len());
+    for id in ["flathub:io.quillpad.Quillpad", "flathub:org.sundial.Sundial"] {
+        assert!(office.iter().any(|shown| shown == id), "{id} in {office:?}");
+    }
+    assert!(!office.iter().any(|shown| shown == "flathub:org.reelstudio.Reel"));
+    s.store().invoke_filter_kind("".into());
+    assert_eq!(shown(&s), all, "every kind again");
+    // A new search starts with every kind.
+    s.store().invoke_filter_kind("video".into());
+    s.app.search(&s.ui, "your");
+    assert_eq!(s.store().get_kind_filter(), "");
+}
+
+/// On a TV the kinds are tiles in the row that sorts and narrows, pressed like any other.
+#[test]
+fn a_tv_narrows_search_results_by_kind_with_tiles() {
+    let s = start("linux-tv", Shell::Tv);
+    s.app.search(&s.ui, "your");
+    let narrow = |s: &Session| -> Vec<String> {
+        let rows = s.store().get_tv_rows();
+        let row = rows.iter().find(|row| row.title == "Sort and narrow").expect("the row");
+        row.apps.iter().map(|card| card.id.to_string()).collect()
+    };
+    let tiles = narrow(&s);
+    assert!(tiles.iter().any(|id| id == "kind:") && tiles.iter().any(|id| id == "kind:office"), "{tiles:?}");
+    s.store().invoke_open("kind:office".into());
+    assert_eq!(s.store().get_kind_filter(), "office");
+    let results: Vec<String> = s.store().get_results().iter().map(|a| a.id.to_string()).collect();
+    assert!(results.iter().any(|id| id == "flathub:io.quillpad.Quillpad"));
+    assert!(!results.iter().any(|id| id == "flathub:org.reelstudio.Reel"), "{results:?}");
+    s.store().invoke_open("kind:".into());
+    assert_eq!(s.store().get_kind_filter(), "");
+}

@@ -4,7 +4,7 @@
 import { Theme } from "theme.slint";
 import { AppCard, Section, Store } from "types.slint";
 import { AppIcon, Button, Busy, Chip, ChipRow, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn, Press } from "widgets.slint";
-import { AppTile, GameKinds, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
+import { AppTile, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody } from "library.slint";
 import { SettingsBody } from "settings-page.slint";
@@ -504,6 +504,7 @@ export component DesktopShell inherits Rectangle {
                                 if Store.browse-sources.length > 1 && !Store.searching && (!Store.searched || Store.pinned-source != "") : SourceBrowser { }
                                 if Store.game-kinds.length > 0 && !Store.searching : GameKinds { }
                                 if Store.result-sources.length > 1 && !Store.searching && Store.pinned-source == "" : SourceFilter { }
+                                if Store.result-kinds.length > 1 && !Store.searching : KindFilter { }
                                 if Store.results-found > 1 && !Store.searching : ResultOrder { }
                                 if Store.search-error != "" && !Store.searching : Rectangle {
                                     height: err.preferred-height + 24px;

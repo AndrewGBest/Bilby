@@ -751,6 +751,8 @@ fn flatpak_hit(a: &DemoFlatpak) -> Value {
         "developer_name": a.developer, "project_license": a.license,
         "installs_last_month": a.installs, "arches": ["x86_64", "aarch64"],
         "verification_verified": a.installs > 10_000, "trending": a.installs as f64 / 1000.0 - 15.0,
+        // As the real search writes them: the main one in lower case.
+        "main_categories": flatpak_kinds(a.id)[0].to_lowercase(), "sub_categories": [flatpak_kinds(a.id)[1]],
     })
 }
 

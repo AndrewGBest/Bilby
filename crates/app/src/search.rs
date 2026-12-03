@@ -82,6 +82,7 @@ impl App {
         let store = ui.global::<Store>();
         let kind = crate::settings::source_named(name).filter(|kind| self.catalog().active_sources().contains(kind));
         *self.pinned.lock().unwrap() = kind;
+        *self.kind_filter.lock().unwrap() = None;
         *self.result_filter.lock().unwrap() = kind;
         *self.browsing.lock().unwrap() = None;
         self.search_generation.fetch_add(1, Ordering::SeqCst);
@@ -132,6 +133,7 @@ impl App {
         *self.pinned.lock().unwrap() = None;
         // A search still under way has nowhere to show its answer.
         self.search_generation.fetch_add(1, Ordering::SeqCst);
+        *self.kind_filter.lock().unwrap() = None;
         *self.result_filter.lock().unwrap() = None;
         *self.results.lock().unwrap() = (String::new(), Vec::new());
         store.set_query(SharedString::new());
@@ -152,6 +154,7 @@ impl App {
         }
         // A pasted link or owner/repo goes straight to that app.
         // A new search starts unfiltered, unless one source is being browsed.
+        *self.kind_filter.lock().unwrap() = None;
         *self.result_filter.lock().unwrap() = *self.pinned.lock().unwrap();
         // A `.torrent` file, by where it is or by its address: read, then shown.
         if crate::torrents::names_a_file(&query) {
