@@ -200,8 +200,15 @@ impl App {
     pub fn load_pictures(self: &Arc<Self>, ui: &AppWindow) {
         let store = ui.global::<Store>();
         let mut shown: Vec<String> = Vec::new();
-        for section in store.get_sections().iter() {
+        // The home page's rows the person has had in view: a website's own icon is
+        // fetched from the site, which learns of the visit, so not for rows never seen.
+        let seen_rows = self.seen_rows.lock().unwrap().clone();
+        let mut seen: HashSet<String> = HashSet::new();
+        for section in store.get_sections().iter().chain(store.get_tv_rows().iter()) {
             shown.extend(section.apps.iter().map(|c| c.id.to_string()));
+            if seen_rows.contains(section.title.as_str()) {
+                seen.extend(section.apps.iter().map(|c| c.id.to_string()));
+            }
         }
         shown.extend(store.get_everything().iter().map(|r| r.card.id.to_string()));
         for section in store.get_tv_library_rows().iter() {
@@ -212,6 +219,14 @@ impl App {
         // The home page, the library and the open app: few enough that a project's
         // own logo is looked for. A page of search results is not.
         let few: HashSet<String> = shown.iter().cloned().collect();
+        // What is on a page of its own before the person: the open app, its like, the library.
+        let mut on_a_page: HashSet<String> = HashSet::new();
+        on_a_page.extend(store.get_everything().iter().map(|r| r.card.id.to_string()));
+        for section in store.get_tv_library_rows().iter() {
+            on_a_page.extend(section.apps.iter().map(|c| c.id.to_string()));
+        }
+        on_a_page.insert(store.get_app().id.to_string());
+        on_a_page.extend(store.get_similar().iter().map(|c| c.id.to_string()));
         shown.extend(store.get_results().iter().map(|c| c.id.to_string()));
 
         // For each app: its own logo (an address the source gave, or one found earlier
@@ -235,8 +250,8 @@ impl App {
                     // Bilby lists, or one on a page the person has before them. Not
                     // for an address typed into a search: the site would learn of it.
                     None if id.source == SourceKind::Web => {
-                        let known = bilby_core::source::web::listed(&id.key).is_some();
-                        if (known || few.contains(&id.to_string())) && requested.insert(own.clone()) {
+                        let before_them = seen.contains(&id.to_string()) || on_a_page.contains(&id.to_string());
+                        if before_them && requested.insert(own.clone()) {
                             wanted.push((own, id.clone(), Some(SITE_ICON.to_string())));
                         }
                     }

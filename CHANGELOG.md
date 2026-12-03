@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- A website's icon is fetched from the site only once its row has been on screen (or
+  its page opened): a first start on a computer now contacts 4 websites, where it
+  contacted 84.
 - On Debian, Ubuntu and their relatives, a package shows the version `apt install`
   would actually install: not a newer one from backports (or another archive apt
   takes only when asked), and as the person's own pins in `/etc/apt/preferences` say.

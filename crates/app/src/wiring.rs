@@ -182,6 +182,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         update_queue: Mutex::new(std::collections::VecDeque::new()),
         browsing: Mutex::new(None),
         browsing_lists: Mutex::new(Vec::new()),
+        seen_rows: Mutex::new(Default::default()),
         kind_filter: Mutex::new(None),
         download_queue: Mutex::new(std::collections::VecDeque::new()),
         unattended: std::sync::atomic::AtomicBool::new(false),
@@ -598,6 +599,11 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         show_tray(on);
     });
     on!(on_browse_category, |app, ui, name| { app.browse_category(ui, &name, false) });
+    on!(on_row_seen, |app, ui, title| {
+        if app.seen_rows.lock().unwrap().insert(title.to_string()) {
+            app.load_pictures(ui);
+        }
+    });
     on!(on_set_auto_update, |app, ui, on| { app.request_setting(ui, Change::AutoUpdate(on)) });
     on!(on_set_windows_apps, |app, ui, on| {
         if !app.real_device {

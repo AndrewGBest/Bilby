@@ -235,6 +235,8 @@ pub struct App {
     /// The same apps as each source listed them, under what its order is: a TV shows
     /// a row for each.
     browsing_lists: Mutex<Vec<bilby_core::index::Section>>,
+    /// The rows (by title) that have been in view: websites' icons are fetched for these.
+    seen_rows: Mutex<HashSet<String>>,
     /// The one kind of app search results are narrowed to (a category's key).
     kind_filter: Mutex<Option<&'static str>>,
     /// Downloads waiting their turn behind the one that is going.

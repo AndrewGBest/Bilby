@@ -423,7 +423,7 @@ export component DesktopShell inherits Rectangle {
                     // back returns to the same scroll position.
                     Appear {
                         shown: !Store.details-open && Store.page == 0;
-                        Flickable {
+                        home-flick := Flickable {
                             VerticalLayout {
                                 padding: 32px;
                                 padding-top: 14px;
@@ -448,6 +448,12 @@ export component DesktopShell inherits Rectangle {
                                 VerticalLayout {
                                     spacing: 0px;
                                     for section in Store.sections : VerticalLayout {
+                                        property <bool> in-view: Store.page == 0 && !Store.details-open && self.height > 0
+                                            && self.absolute-position.y < home-flick.absolute-position.y + home-flick.height
+                                            && self.absolute-position.y + self.height > home-flick.absolute-position.y;
+                                        // A row that comes into view says so: a website's icon is fetched
+                                        // from the site itself, so only for rows the person has seen.
+                                        changed in-view => { if (self.in-view) { Store.row-seen(section.title); } }
                                     if Store.category == "" || Store.category == section.title : VerticalLayout {
                                         spacing: 14px;
                                         padding-bottom: 28px;
