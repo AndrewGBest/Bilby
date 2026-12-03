@@ -2125,5 +2125,15 @@
  "Shooter": "슈팅",
  "Simulation": "시뮬레이션",
  "Sports": "스포츠",
- "Strategy": "전략"
+ "Strategy": "전략",
+ "All games": "모든 게임",
+ "As F-Droid's website lists them": "F-Droid 웹사이트에 나온 순서",
+ "As Google Play lists them": "Google Play에 나온 순서",
+ "As the Snap Store lists them": "Snap Store에 나온 순서",
+ "Best sellers on GOG": "GOG 베스트셀러",
+ "Kinds of game": "게임 종류",
+ "Most installed on Flathub": "Flathub 설치 수 순",
+ "The system's packages, A to Z": "시스템 패키지, 이름순",
+ "Top sellers on Steam": "Steam 최고 판매",
+ "Picked by Bilby": "Bilby 추천"
 }

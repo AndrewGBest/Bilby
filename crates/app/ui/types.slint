@@ -377,6 +377,8 @@ export global Store {
     in property <string> search-error;
     // The sources the current results came from, and the one being shown ("" for all).
     in property <[SourceChoice]> result-sources;
+    // On the Games page and each kind's: the kinds of game, `id` the page each opens.
+    in property <[SourceChoice]> game-kinds;
     in property <string> source-filter;
     in property <[string]> recent;
 

@@ -345,6 +345,107 @@ pub fn word(tag: &str) -> Filed {
     }
 }
 
+/// Does what a source said put an app under this category, and, when `game` is
+/// named, under this kind of game?
+pub fn holds(filed: Filed, key: &str, game: Option<&str>) -> bool {
+    filed.category == Some(key) && game.is_none_or(|kind| filed.game == Some(kind))
+}
+
+/// Of a store's own names for kinds of app, those that `file` puts under this
+/// category (and kind of game): what to ask that store for to fill a category page.
+pub fn names_under<'a>(names: &[&'a str], file: impl Fn(&str) -> Filed, key: &str, game: Option<&str>) -> Vec<&'a str> {
+    names.iter().copied().filter(|name| holds(file(name), key, game)).collect()
+}
+
+/// Do these freedesktop categories put an app under this category (and kind of game)?
+pub fn freedesktop_holds<S: AsRef<str>>(names: &[S], key: &str, game: Option<&str>) -> bool {
+    let (keys, kind) = freedesktop(names);
+    keys.contains(&key) && game.is_none_or(|wanted| kind == Some(wanted))
+}
+
+/// The Snap Store's 20 categories, as `/v2/snaps/categories` listed them on 2026-12-03.
+pub const SNAP: [&str; 20] = [
+    "art-and-design",
+    "books-and-reference",
+    "development",
+    "devices-and-iot",
+    "education",
+    "entertainment",
+    "featured",
+    "finance",
+    "games",
+    "health-and-fitness",
+    "music-and-audio",
+    "news-and-weather",
+    "personalisation",
+    "photo-and-video",
+    "productivity",
+    "science",
+    "security",
+    "server-and-cloud",
+    "social",
+    "utilities",
+];
+
+/// F-Droid's 117 categories, as `config/categories.yml` in fdroiddata names them.
+pub fn fdroid_names() -> Vec<&'static str> {
+    include_str!("map/fdroid-categories.txt").lines().filter(|name| !name.is_empty()).collect()
+}
+
+/// Google Play's 32 app and 17 game categories and "GAME", as the ids in its addresses.
+pub const PLAY: [&str; 50] = [
+    "ART_AND_DESIGN",
+    "AUTO_AND_VEHICLES",
+    "BEAUTY",
+    "BOOKS_AND_REFERENCE",
+    "BUSINESS",
+    "COMICS",
+    "COMMUNICATION",
+    "DATING",
+    "EDUCATION",
+    "ENTERTAINMENT",
+    "EVENTS",
+    "FINANCE",
+    "FOOD_AND_DRINK",
+    "HEALTH_AND_FITNESS",
+    "HOUSE_AND_HOME",
+    "LIBRARIES_AND_DEMO",
+    "LIFESTYLE",
+    "MAPS_AND_NAVIGATION",
+    "MEDICAL",
+    "MUSIC_AND_AUDIO",
+    "NEWS_AND_MAGAZINES",
+    "PARENTING",
+    "PERSONALIZATION",
+    "PHOTOGRAPHY",
+    "PRODUCTIVITY",
+    "SHOPPING",
+    "SOCIAL",
+    "SPORTS",
+    "TOOLS",
+    "TRAVEL_AND_LOCAL",
+    "VIDEO_PLAYERS",
+    "WEATHER",
+    "GAME",
+    "GAME_ACTION",
+    "GAME_ADVENTURE",
+    "GAME_ARCADE",
+    "GAME_BOARD",
+    "GAME_CARD",
+    "GAME_CASINO",
+    "GAME_CASUAL",
+    "GAME_EDUCATIONAL",
+    "GAME_MUSIC",
+    "GAME_PUZZLE",
+    "GAME_RACING",
+    "GAME_ROLE_PLAYING",
+    "GAME_SIMULATION",
+    "GAME_SPORTS",
+    "GAME_STRATEGY",
+    "GAME_TRIVIA",
+    "GAME_WORD",
+];
+
 /// File `app` from what its source says of it: its kinds (the first two, without
 /// repeats) and, for a game, its kind.
 pub fn file(app: &mut crate::model::AppSummary, said: impl IntoIterator<Item = Filed>) {

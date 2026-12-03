@@ -361,6 +361,50 @@ impl Gog {
     }
 }
 
+/// GOG's genres for a kind of game, by the slugs its catalogue filters on (its
+/// top-level genres, and the narrower ones beneath them that answered on 2026-12-02).
+fn genres_of_kind(kind: &str) -> &'static [&'static str] {
+    match kind {
+        "action" => &["action"],
+        "adventure" => &["adventure"],
+        "arcade" => &["arcade", "platformer"],
+        "puzzle" => &["puzzle"],
+        "board" => &["card-game"],
+        "rpg" => &["rpg"],
+        "shooter" => &["shooter"],
+        "strategy" => &["strategy"],
+        "simulation" => &["simulation", "managerial"],
+        "racing" => &["racing"],
+        "sports" => &["sports"],
+        "kids" => &["educational"],
+        _ => &[],
+    }
+}
+
+impl Gog {
+    /// GOG's best sellers that run here, in any of these genres (or all of them,
+    /// with none named), leaving out the game `except`.
+    fn bestselling(&self, genres: &[&str], except: Option<&str>, limit: usize) -> Vec<AppSummary> {
+        let genres = if genres.is_empty() { String::new() } else { format!("&genres=in:{}", genres.join(",")) };
+        let url = format!(
+            "{}/catalog?limit={}{genres}&order=desc:bestselling&productType=in:game,pack&countryCode={}&locale=en-US&currencyCode={}",
+            self.catalog,
+            (limit * 3).clamp(3, 48),
+            self.country,
+            crate::region::currency_of(&self.country)
+        );
+        let found = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Found>(&text).ok());
+        found
+            .map(|found| found.products)
+            .unwrap_or_default()
+            .iter()
+            .filter(|listed| self.made_for_here(listed) && (except.is_none() || listed.key().as_deref() != except))
+            .filter_map(Listed::summary)
+            .take(limit)
+            .collect()
+    }
+}
+
 impl Source for Gog {
     fn kind(&self) -> SourceKind {
         SourceKind::Gog
@@ -407,6 +451,27 @@ impl Source for Gog {
             .unwrap_or_default()
     }
 
+    fn lists_kind(&self, key: &str) -> bool {
+        key == "games"
+    }
+
+    /// GOG's best sellers that run here, of a kind of game (its genres) or of every
+    /// kind. [Run against catalog.gog.com with `genres=in:racing`: 97 games.]
+    fn browse(&self, key: &str, game: Option<&str>, limit: usize) -> Option<super::Browsed> {
+        if key != "games" {
+            return None;
+        }
+        let genres: &[&str] = match game {
+            None => &[],
+            Some(kind) => match genres_of_kind(kind) {
+                [] => return None,
+                genres => genres,
+            },
+        };
+        let apps = self.bestselling(genres, None, limit);
+        (!apps.is_empty()).then(|| super::Browsed { order: "Best sellers on GOG".to_string(), apps })
+    }
+
     /// GOG's best-selling games of the same kind: the first two genres it files
     /// the game under. [Run against catalog.gog.com with `genres=in:rpg`.]
     fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
@@ -418,23 +483,7 @@ impl Source for Gog {
         if genres.is_empty() {
             return Vec::new();
         }
-        let url = format!(
-            "{}/catalog?limit={}&genres=in:{}&order=desc:bestselling&productType=in:game,pack&countryCode={}&locale=en-US&currencyCode={}",
-            self.catalog,
-            (limit * 3).clamp(3, 48),
-            genres.join(","),
-            self.country,
-            crate::region::currency_of(&self.country)
-        );
-        let found = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Found>(&text).ok());
-        found
-            .map(|found| found.products)
-            .unwrap_or_default()
-            .iter()
-            .filter(|listed| self.made_for_here(listed) && listed.key().as_deref() != Some(key))
-            .filter_map(Listed::summary)
-            .take(limit)
-            .collect()
+        self.bestselling(&genres, Some(key), limit)
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {

@@ -58,6 +58,28 @@ fn category_chips_filter_discover() {
     assert!(s.has("Tidewave"));
 }
 
+/// The Games page can be narrowed to one kind of game, and back to all of them.
+#[test]
+fn the_games_page_is_narrowed_by_its_kinds() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    let kinds = |s: &Session| -> Vec<(String, bool)> {
+        s.store().get_game_kinds().iter().map(|kind| (kind.id.to_string(), kind.on)).collect()
+    };
+    assert!(kinds(&s).is_empty(), "only on the Games page");
+    s.store().invoke_open("category:Games".into());
+    let all = kinds(&s);
+    assert_eq!(all.first(), Some(&("Games".to_string(), true)), "all of them first, and chosen");
+    assert!(all.iter().any(|(kind, on)| kind == "Strategy" && !on), "{all:?}");
+    assert!(!s.labelled("All games").is_empty(), "shown as chips");
+    s.store().invoke_open("category:Strategy".into());
+    let chosen: Vec<String> = kinds(&s).into_iter().filter(|(_, on)| *on).map(|(kind, _)| kind).collect();
+    assert_eq!(chosen, ["Strategy"]);
+    assert!(s.store().get_search_note().contains("Strategy"), "{}", s.store().get_search_note());
+    // Another page has none.
+    s.store().invoke_open("category:Utilities".into());
+    assert!(kinds(&s).is_empty());
+}
+
 #[test]
 fn a_category_can_be_chosen_and_browsed_in_full() {
     // On a TV the categories have a page of their own; choosing one gives it the page.
@@ -87,6 +109,8 @@ fn a_category_can_be_chosen_and_browsed_in_full() {
     let browsed = rows(&s);
     assert_eq!(browsed[0].0, title, "the category's name heads the page");
     assert!(browsed.iter().all(|(_, apps)| !apps.is_empty()));
+    // Then each source's own list, saying whose it is and in what order.
+    assert!(browsed.iter().skip(1).any(|(row, _)| row == "Most installed on Flathub"), "{browsed:?}");
     // Back is Home again.
     s.store().invoke_leave_search();
     assert_eq!(s.store().get_page(), 0);

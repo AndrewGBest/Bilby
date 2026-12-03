@@ -2153,5 +2153,15 @@
  "Shooter": "Tir",
  "Simulation": "Simulation",
  "Sports": "Sport",
- "Strategy": "Stratégie"
+ "Strategy": "Stratégie",
+ "All games": "Tous les jeux",
+ "As F-Droid's website lists them": "Dans l’ordre du site d’F-Droid",
+ "As Google Play lists them": "Dans l’ordre de Google Play",
+ "As the Snap Store lists them": "Dans l’ordre du Snap Store",
+ "Best sellers on GOG": "Meilleures ventes sur GOG",
+ "Kinds of game": "Types de jeux",
+ "Most installed on Flathub": "Les plus installées sur Flathub",
+ "The system's packages, A to Z": "Les paquets du système, de A à Z",
+ "Top sellers on Steam": "Meilleures ventes sur Steam",
+ "Picked by Bilby": "Choisis par Bilby"
 }

@@ -375,6 +375,72 @@ fn reviewed(html: &str) -> std::collections::HashMap<u64, (u32, u32)> {
     found
 }
 
+/// Steam's tag for a kind of game (its numbers, from `tagdata/populartags`; Steam
+/// filters on one tag at a time here, so each kind is its plainest tag).
+fn tag_of_kind(kind: &str) -> Option<u32> {
+    Some(match kind {
+        "action" => 19,
+        "adventure" => 21,
+        "arcade" => 1773,
+        "puzzle" => 1664,
+        "board" => 1770,
+        "rpg" => 122,
+        "shooter" => 1774,
+        "strategy" => 9,
+        "simulation" => 599,
+        "racing" => 699,
+        "sports" => 701,
+        "kids" => 5350,
+        _ => return None,
+    })
+}
+
+/// A game on a page of Steam's search: number, name, the systems it is made for, its
+/// wide picture, and its tags, the weightiest first.
+type ListedGame = (u64, String, Platforms, Option<String>, Vec<u32>);
+
+/// The games on a page of Steam's search, in its order. A bundle (several numbers)
+/// is left out.
+fn listed_in(html: &str) -> Vec<ListedGame> {
+    let mut found: Vec<ListedGame> = Vec::new();
+    for entry in html.split("data-ds-appid=\"").skip(1) {
+        let Some(id) = entry.split('"').next().and_then(|id| id.parse::<u64>().ok()) else { continue };
+        let entry = entry.split("</a>").next().unwrap_or(entry);
+        let Some(name) = entry
+            .split("<span class=\"title\">")
+            .nth(1)
+            .and_then(|rest| rest.split('<').next())
+            .map(|name| super::flathub::strip_html(name).trim().to_string())
+            .filter(|name| !name.is_empty())
+        else {
+            continue;
+        };
+        let on = Platforms {
+            windows: entry.contains("platform_img win"), // (not shown)
+            mac: entry.contains("platform_img mac"),     // (not shown)
+            linux: entry.contains("platform_img linux"), // (not shown)
+        };
+        // The page names another of Steam's hosts for it; the same picture is on the
+        // one Bilby takes Steam's pictures from (tried on 2026-12-02).
+        let picture = entry
+            .split("<img src=\"")
+            .nth(1)
+            .and_then(|rest| rest.split('"').next())
+            .and_then(|url| url.strip_prefix("https://shared.fastly.steamstatic.com/"))
+            .map(|path| format!("https://shared.akamai.steamstatic.com/{path}"));
+        let tags: Vec<u32> = entry
+            .split("data-ds-tagids=\"[")
+            .nth(1)
+            .and_then(|rest| rest.split(']').next())
+            .map(|list| list.split(',').filter_map(|tag| tag.trim().parse().ok()).collect())
+            .unwrap_or_default();
+        if !found.iter().any(|(seen, ..)| *seen == id) {
+            found.push((id, name, on, picture, tags));
+        }
+    }
+    found
+}
+
 /// The same page inside the Steam app, for a link to one player's review of a game
 /// as this store builds it (`https://steamcommunity.com/profiles/<number>/recommended/<number>/`),
 /// or to one of a game's announcements:
@@ -985,6 +1051,69 @@ impl Source for Steam {
         self.summary_from(key, d)
     }
 
+    fn lists_kind(&self, key: &str) -> bool {
+        key == "games"
+    }
+
+    /// Steam's top sellers that run here, of a kind of game (by its tag) or of every
+    /// kind, from its own search page. [Run against store.steampowered.com:
+    /// `search/results/?tags=9&filter=topsellers` answered with 2,510 games.]
+    fn browse(&self, key: &str, game: Option<&str>, limit: usize) -> Option<super::Browsed> {
+        if key != "games" {
+            return None;
+        }
+        let tag = game.map(tag_of_kind);
+        if tag == Some(None) {
+            return None;
+        }
+        let tag = tag.flatten();
+        let asked = tag.map(|tag| format!("&tags={tag}")).unwrap_or_default();
+        // Some do not run here, and some are only a little of the kind, so more are
+        // asked for than are wanted.
+        let page = format!(
+            "{}/search/results/?infinite=1&count={}&start=0&cc={}&l=english&category1=998&filter=topsellers{asked}",
+            self.api.strip_suffix("/api").unwrap_or(&self.api),
+            (limit * 4).clamp(10, 100),
+            self.country
+        );
+        #[derive(Deserialize)]
+        struct Page {
+            #[serde(default)]
+            results_html: String,
+        }
+        let html = self.http.get(&page).ok().and_then(|text| serde_json::from_str::<Page>(&text).ok())?.results_html;
+        let thought = reviewed(&html);
+        // Players tag games, and a tag far down a game's list says little: Counter-Strike
+        // is tagged "Strategy". A game is of the kind when the tag is among its first
+        // three, as the page lists them (by weight).
+        let telling = |tags: &[u32]| tag.is_none_or(|tag| tags.iter().take(3).any(|t| *t == tag));
+        let listed: Vec<(u64, String, Platforms, Option<String>)> = listed_in(&html)
+            .into_iter()
+            .filter(|(_, _, on, _, tags)| self.runs_here(on).is_some() && telling(tags))
+            .map(|(id, name, on, picture, _)| (id, name, on, picture))
+            .take(limit)
+            .collect();
+        let adult = self.adult_among(&listed.iter().map(|(id, ..)| *id).collect::<Vec<u64>>());
+        let apps: Vec<AppSummary> = listed
+            .into_iter()
+            .map(|(id, name, _, picture)| {
+                let mut app = AppSummary::new(AppId::new(SourceKind::Steam, id.to_string()), name);
+                app.adult = adult.contains(&id);
+                app.homepage = format!("https://store.steampowered.com/app/{id}");
+                app.icon_url = own_picture(picture);
+                app.categories = vec!["games"];
+                app.game_kind =
+                    game.and_then(|kind| crate::categories::GAME_KINDS.iter().find(|k| k.key == kind)).map(|k| k.key);
+                if let Some((liked, count)) = thought.get(&id).copied().filter(|(_, count)| *count > 0) {
+                    app.popularity = Some(u64::from(count));
+                    app.rating = Some(Rating { stars: 5.0 * liked.min(100) as f32 / 100.0, count, spread: [0; 5] });
+                }
+                self.mark_installed(app)
+            })
+            .collect();
+        (!apps.is_empty()).then(|| super::Browsed { order: "Top sellers on Steam".to_string(), apps })
+    }
+
     /// What Steam has on sale today that runs here, from its own front page.
     fn collections(&self, limit: usize) -> Vec<(String, Vec<AppSummary>)> {
         #[derive(Deserialize, Default)]
@@ -1221,6 +1350,28 @@ pub fn run_link(id: &str) -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_page_of_steams_search_gives_each_games_number_name_systems_picture_and_tags() {
+        let html = r#"<a href="x" data-ds-appid="281990" data-ds-tagids="[9,1676,1685]" class="search_result_row">
+            <div class="search_capsule"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/281990/capsule_231x87.jpg?t=1" ></div>
+            <span class="title">Stellaris &amp; more</span><span class="platform_img win"></span><span class="platform_img linux"></span></a>
+            <a href="y" data-ds-appid="1,2" data-ds-tagids="[9]"><span class="title">A bundle</span></a>
+            <a href="z" data-ds-appid="730" data-ds-tagids="[1663,1774,3859,9]"><span class="title">Counter-Strike 2</span><span class="platform_img win"></span></a>"#;
+        let found = listed_in(html);
+        assert_eq!(found.len(), 2, "the bundle is left out");
+        let (id, name, on, picture, tags) = &found[0];
+        assert_eq!((*id, name.as_str(), on.windows, on.mac, on.linux), (281990, "Stellaris & more", true, false, true));
+        assert_eq!(
+            picture.as_deref(),
+            Some("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/capsule_231x87.jpg?t=1"),
+            "on the host Bilby takes Steam's pictures from"
+        );
+        assert_eq!(tags, &[9, 1676, 1685]);
+        assert_eq!(found[1].4.iter().position(|t| *t == 9), Some(3), "Strategy, but far down");
+        assert_eq!(tag_of_kind("strategy"), Some(9));
+        assert_eq!(tag_of_kind("launchers"), None, "not a kind Steam tags");
+    }
 
     #[test]
     fn on_an_arm_computer_a_game_runs_only_through_a_steam_installed_there() {

@@ -52,6 +52,30 @@ pub struct OnDevice {
     pub entry: Option<std::path::PathBuf>,
 }
 
+/// Several lists taken in turn, one from each until all are used up: a source's two
+/// lists of one kind ("ENTERTAINMENT" and "VIDEO_PLAYERS") read as one.
+pub(crate) fn in_turn<T>(mut lists: Vec<std::vec::IntoIter<T>>) -> impl Iterator<Item = T> {
+    let mut at = 0;
+    std::iter::from_fn(move || {
+        for _ in 0..lists.len() {
+            let i = at % lists.len();
+            at += 1;
+            if let Some(item) = lists[i].next() {
+                return Some(item);
+            }
+        }
+        None
+    })
+}
+
+/// A source's apps of one kind, and what their order is.
+#[derive(Debug, Clone)]
+pub struct Browsed {
+    /// "Popular on Flathub", "Top sellers on Steam": the order, and whose it is.
+    pub order: String,
+    pub apps: Vec<AppSummary>,
+}
+
 pub trait Source: Send + Sync {
     fn kind(&self) -> SourceKind;
 
@@ -89,6 +113,20 @@ pub trait Source: Send + Sync {
     /// source that does not say what kind of thing an app is.
     fn similar(&self, _key: &str, _limit: usize) -> Vec<AppSummary> {
         Vec::new()
+    }
+
+    /// What this source files under a kind of app (a category's key), or under a kind
+    /// of game (`game`, a key of `categories::GAME_KINDS`, with `key` "games"), in its
+    /// own order, and in a few words what that order is ("Popular on Flathub"). `None`
+    /// where it cannot list a kind, or has nothing of this one.
+    fn browse(&self, _key: &str, _game: Option<&str>, _limit: usize) -> Option<Browsed> {
+        None
+    }
+
+    /// Could `browse` find anything of this kind, as far as can be told without asking
+    /// anyone? Decides which categories are offered, so it has to be quick.
+    fn lists_kind(&self, _key: &str) -> bool {
+        false
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary>;
@@ -188,6 +226,12 @@ pub(crate) fn counted(counts: impl Iterator<Item = Option<u64>>) -> Option<u64> 
 
 #[cfg(test)]
 mod each_tests {
+    #[test]
+    fn lists_taken_in_turn_give_one_from_each_until_all_are_used_up() {
+        let lists = vec![vec![1, 2, 3].into_iter(), vec![].into_iter(), vec![10, 20].into_iter()];
+        assert_eq!(super::in_turn(lists).collect::<Vec<i32>>(), [1, 10, 2, 20, 3]);
+    }
+
     use serde::Deserialize;
 
     #[derive(Deserialize)]

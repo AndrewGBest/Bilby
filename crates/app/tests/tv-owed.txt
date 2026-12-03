@@ -20,6 +20,7 @@ dismiss-welcome = the welcome is not shown on a TV
 everything = tv-library-rows
 facts = the Information rows
 favourites = tv-library-rows
+game-kinds = a row of tiles above the Games page's rows
 interface-mode = set-interface, from its own button
 languages = next-language
 other-sources = tv-choices

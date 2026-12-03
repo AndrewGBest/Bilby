@@ -288,6 +288,16 @@ export component SourceBrowser inherits ChipRow {
     }
 }
 
+// On the Games page: its kinds, each a page of its own.
+export component GameKinds inherits ChipRow {
+    height: 36px;
+    for kind in Store.game-kinds : ChoiceChip {
+        text: kind.label;
+        selected: kind.on;
+        clicked => { Store.open("category:" + kind.id); }
+    }
+}
+
 // Under a search: show everything, or only what one source gave.
 export component SourceFilter inherits ChipRow {
     height: 36px;

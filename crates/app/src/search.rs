@@ -18,6 +18,7 @@ impl App {
         let mut titles: Vec<String> = self.catalog().categories();
         titles.extend(self.catalog().featured().into_iter().map(|row| row.title));
         titles.extend(self.collections.lock().unwrap().iter().map(|row| row.title.clone()));
+        titles.extend(bilby_core::categories::GAME_KINDS.iter().map(|kind| kind.title.to_string()));
         let Some(title) = titles.into_iter().find(|title| title == name || i18n::tr(title) == name) else {
             *self.browsing.lock().unwrap() = None;
             return self.refresh(ui);
@@ -26,6 +27,7 @@ impl App {
             return;
         }
         *self.browsing.lock().unwrap() = Some((title.clone(), Vec::new()));
+        self.browsing_lists.lock().unwrap().clear();
         if as_page {
             self.close_details(ui);
             *self.results.lock().unwrap() = (String::new(), Vec::new());
@@ -37,8 +39,9 @@ impl App {
         self.refresh(ui);
         let generation = self.search_generation.load(Ordering::SeqCst);
         self.job(
-            move |app| (app.catalog().category(&title, 200), title),
-            move |app, ui, (apps, title)| {
+            move |app| (app.catalog().category_lists(&title, 200), title),
+            move |app, ui, (lists, title)| {
+                let apps = bilby_core::catalog::Catalog::in_turn(lists.clone(), 200);
                 // Only if this is still the category that is wanted, and no search has
                 // begun since: a search's results are not to be overwritten by it.
                 let mut browsing = app.browsing.lock().unwrap();
@@ -59,6 +62,7 @@ impl App {
                 }
                 if wanted {
                     *browsing = Some((title, apps));
+                    *app.browsing_lists.lock().unwrap() = lists;
                 }
                 drop(browsing);
                 if wanted {
