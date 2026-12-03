@@ -682,6 +682,12 @@ fn the_tv_has_a_settings_tab_with_every_setting_reachable_by_remote() {
     if s.store().get_gate() != 0 {
         s.store().invoke_gate_answer(false);
     }
+    // Just below: how often to look while Bilby stays open. OK goes round the choices.
+    let every = s.store().get_check_every();
+    s.press(Key::DownArrow);
+    assert!(s.tv_on("Look for updates while Bilby stays open"));
+    s.press(Key::Return);
+    assert_eq!(s.store().get_check_every(), (every + 1) % 4);
     // Under What is shown: whether to show what does not run here.
     s.tv_up_to("Also show apps that do not run on this device");
     assert!(!s.saved().settings.show_everything);
@@ -945,10 +951,16 @@ fn a_tv_chooses_a_run_recipe_and_says_whether_it_worked() {
     s.press(Key::Return);
     assert_eq!(s.store().get_vote_state(), 4, "{}", s.store().get_toast());
     assert_eq!(s.saved().settings.recipe_votes.len(), 1);
+    // Whether it updates by itself, from the same list: OK goes round the choices.
+    assert!(s.has("Updates by itself"));
+    s.click("Updates by itself");
+    assert_eq!(s.store().get_app_auto_update(), 1);
+    assert!(s.has("Always"));
     // And the version is kept from the same list.
     assert!(!s.store().get_held());
     s.click("Keep this version");
     assert!(s.store().get_held() && s.has("Get updates again"));
+    assert!(!s.has("Updates by itself"), "one kept at its version updates in no way");
 }
 
 #[test]

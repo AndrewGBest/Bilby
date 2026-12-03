@@ -285,6 +285,14 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "Afficher aussi ce pour quoi le déposant n'a indiqué aucun droit. Chaque élément porte la mention « Aucun droit indiqué par le déposant » : une bonne part appartient à quelqu'un, et l'Archive le conserve comme une bibliothèque."
 
 msgctxt "DetailsBody"
+msgid "Always"
+msgstr "Toujours"
+
+msgctxt "TvShell"
+msgid "Always"
+msgstr "Toujours"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "Une extension pour {}. Elle nécessite ce jeu pour servir à quelque chose."
 
@@ -339,6 +347,22 @@ msgstr "Les applications installées avec Bilby apparaissent ici, tout comme vos
 msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
 msgstr "Utilisez-vous Bilby sur une TV ?"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (off)"
+msgstr "Comme dans les réglages (désactivé)"
+
+msgctxt "TvShell"
+msgid "As in Settings (off)"
+msgstr "Comme dans les réglages (désactivé)"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (on)"
+msgstr "Comme dans les réglages (activé)"
+
+msgctxt "TvShell"
+msgid "As in Settings (on)"
+msgstr "Comme dans les réglages (activé)"
 
 msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
@@ -437,8 +461,8 @@ msgid "Bilby has opened none of it. Check that it is what you expected before yo
 msgstr "Bilby n'a rien ouvert. Vérifiez que c'est bien ce que vous attendiez avant d'ouvrir quoi que ce soit."
 
 msgctxt "SettingsCards"
-msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
-msgstr "Bilby installe les mises à jour de vos applications dès qu'il les trouve, à l'ouverture puis toutes les quelques heures tant qu'il reste ouvert. Les mises à jour qui demandent votre mot de passe ou ouvrent un installateur vous attendent toujours dans la Bibliothèque."
+msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
+msgstr "Bilby installe les mises à jour de tes apps dès qu’il les trouve. Celles qui demandent ton mot de passe ou ouvrent un installateur t’attendent dans la Bibliothèque. La page de chaque app peut en décider autrement pour elle."
 
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -1044,6 +1068,30 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "Journaux précédents"
 
+msgctxt "SettingsCards"
+msgid "Every 4 hours"
+msgstr "Toutes les 4 heures"
+
+msgctxt "TvShell"
+msgid "Every 4 hours"
+msgstr "Toutes les 4 heures"
+
+msgctxt "SettingsCards"
+msgid "Every day"
+msgstr "Chaque jour"
+
+msgctxt "TvShell"
+msgid "Every day"
+msgstr "Chaque jour"
+
+msgctxt "SettingsCards"
+msgid "Every hour"
+msgstr "Toutes les heures"
+
+msgctxt "TvShell"
+msgid "Every hour"
+msgstr "Toutes les heures"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Toutes les façons d’installer sur {}"
@@ -1621,6 +1669,14 @@ msgid "Loading the video…"
 msgstr "Chargement de la vidéo…"
 
 msgctxt "SettingsCards"
+msgid "Look for updates while Bilby stays open"
+msgstr "Chercher des mises à jour tant que Bilby reste ouvert"
+
+msgctxt "TvShell"
+msgid "Look for updates while Bilby stays open"
+msgstr "Chercher des mises à jour tant que Bilby reste ouvert"
+
+msgctxt "SettingsCards"
 msgid "Looking…"
 msgstr "Recherche…"
 
@@ -1723,6 +1779,14 @@ msgstr "Nécessite GameMode, qui n’est pas sur cet appareil. Installez-le et c
 msgctxt "SettingsCards"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
 msgstr "Nécessite MangoHud, qui n’est pas sur cet appareil. Installez-le et cela fonctionnera."
+
+msgctxt "DetailsBody"
+msgid "Never"
+msgstr "Jamais"
+
+msgctxt "TvShell"
+msgid "Never"
+msgstr "Jamais"
 
 msgctxt "PictureOverlay"
 msgid "Next picture"
@@ -1891,6 +1955,14 @@ msgstr "Seules les applications qui fonctionnent sur cet appareil sont listées.
 msgctxt "SettingsCards"
 msgid "Only the store signed in to"
 msgstr "Seulement la boutique à laquelle on se connecte"
+
+msgctxt "SettingsCards"
+msgid "Only when it opens"
+msgstr "Seulement à l’ouverture"
+
+msgctxt "TvShell"
+msgid "Only when it opens"
+msgstr "Seulement à l’ouverture"
 
 msgctxt "DetailsBody"
 msgid "Open"
@@ -3545,6 +3617,14 @@ msgstr "Mises à jour"
 msgctxt "TvShell"
 msgid "Updates"
 msgstr "Mises à jour"
+
+msgctxt "DetailsBody"
+msgid "Updates by itself"
+msgstr "Se met à jour seule"
+
+msgctxt "TvShell"
+msgid "Updates by itself"
+msgstr "Se met à jour seule"
 
 msgctxt "LibraryItem"
 msgid "Updating…"

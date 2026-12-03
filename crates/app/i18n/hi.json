@@ -130,7 +130,6 @@
  "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.": "Bilby वही मानता है जो उसके स्रोत बताते हैं: Steam के केवल-वयस्क चिह्न, ऐप की अपनी आयु रेटिंग, और जानी-मानी वयस्क साइटों की उसकी सूची। जिस साइट के बारे में उसने कभी नहीं सुना, उसे वह नहीं पहचानता, और ज़्यादातर स्रोत आयु के बारे में कुछ बताते ही नहीं।",
  "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.": "Bilby वहीं से अपडेट खोजता रहता है। ट्रे का आइकन विंडो फिर खोलता है या Bilby बंद करता है।",
  "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.": "Bilby ने इस सिस्टम में FUSE जोड़ दिया है, जो इस ऐप को चलने के लिए चाहिए। यह रीस्टार्ट के बाद काम करने लगेगा।",
- "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.": "Bilby आपके ऐप्स के अपडेट मिलते ही इंस्टॉल कर देता है: खुलने पर, और खुला रहने पर हर कुछ घंटों में। जिन अपडेट को आपका पासवर्ड चाहिए या जो इंस्टॉलर खोलते हैं, वे पहले की तरह लाइब्रेरी में आपका इंतज़ार करते हैं।",
  "Bilby is updated": "Bilby अपडेट हो गया",
  "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.": "Bilby के पास लोगों की चुनी हुई एक छोटी सूची है, उन ऐप और वेबसाइटों की जिन्हें लगभग हर कोई ढूँढता है: ब्राउज़र, वीडियो प्लेयर, बड़े नाम। चालू होने पर होम पेज उन्हीं से शुरू होता है, इस डिवाइस के वर्शन में, और खोज में वे थोड़ा ऊपर दिखते हैं। बंद होने पर आपको सिर्फ़ वही मिलता है जो स्रोतों के अपने आँकड़े बताते हैं।",
  "Bilby opens {} on this app": "Bilby इस ऐप पर {} खोलता है",
@@ -2185,5 +2184,16 @@
  "Android says it is not made for this device.": "Android के अनुसार यह इस डिवाइस के लिए नहीं बना है।",
  "There is not enough room on the device to install it.": "इसे इंस्टॉल करने के लिए डिवाइस पर पर्याप्त जगह नहीं है।",
  "{}Saved to {}. Only Android itself can install it.": "{}{} में सहेजा गया। केवल Android ही इसे इंस्टॉल कर सकता है।",
- "Nothing on this device can show that address.": "इस डिवाइस पर ऐसा कुछ नहीं है जो वह पता दिखा सके।"
+ "Nothing on this device can show that address.": "इस डिवाइस पर ऐसा कुछ नहीं है जो वह पता दिखा सके।",
+ "Always": "हमेशा",
+ "As in Settings (off)": "सेटिंग के अनुसार (बंद)",
+ "As in Settings (on)": "सेटिंग के अनुसार (चालू)",
+ "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.": "Bilby आपके ऐप्स के अपडेट मिलते ही इंस्टॉल करता है। जिन अपडेट के लिए आपका पासवर्ड चाहिए या जो इंस्टॉलर खोलते हैं, वे लाइब्रेरी में आपका इंतज़ार करते हैं। हर ऐप के पेज पर उस ऐप के लिए अलग से तय किया जा सकता है।",
+ "Every 4 hours": "हर 4 घंटे",
+ "Every day": "हर दिन",
+ "Every hour": "हर घंटे",
+ "Look for updates while Bilby stays open": "Bilby खुला रहने तक अपडेट खोजें",
+ "Never": "कभी नहीं",
+ "Only when it opens": "सिर्फ़ खुलने पर",
+ "Updates by itself": "अपने-आप अपडेट होता है"
 }

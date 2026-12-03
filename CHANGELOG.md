@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Each app can update by itself or not, whatever the setting for every app says
+  ("Updates by itself" on its page: as in Settings, always, never; on a TV, in its
+  More list). Settings › Updates says how often to look for updates while Bilby stays
+  open: only when it opens, every hour, every 4 hours or every day.
+
 - `bilby-cli upgrade [id]...` installs the updates the library's apps have (every one,
   or those named), as the app does, leaving held apps and skipped versions alone; and
   `bilby-cli remove <id>` takes an app out of the library with what the store put on

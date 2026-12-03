@@ -285,6 +285,14 @@ msgid "Also show what its uploader stated no rights for. Each is marked \"Upload
 msgstr "Mostrar também aquilo para o qual quem enviou não informou direitos. Cada item é marcado como \"Quem enviou não informou direitos\": muito disso é propriedade de alguém, guardada pelo Archive como uma biblioteca guarda."
 
 msgctxt "DetailsBody"
+msgid "Always"
+msgstr "Sempre"
+
+msgctxt "TvShell"
+msgid "Always"
+msgstr "Sempre"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "Um complemento para {}. Precisa desse jogo para ter utilidade."
 
@@ -339,6 +347,22 @@ msgstr "Os apps que você instala com o Bilby aparecem aqui, assim como seus fav
 msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
 msgstr "Você está usando isto em uma TV?"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (off)"
+msgstr "Como nas configurações (desativado)"
+
+msgctxt "TvShell"
+msgid "As in Settings (off)"
+msgstr "Como nas configurações (desativado)"
+
+msgctxt "DetailsBody"
+msgid "As in Settings (on)"
+msgstr "Como nas configurações (ativado)"
+
+msgctxt "TvShell"
+msgid "As in Settings (on)"
+msgstr "Como nas configurações (ativado)"
 
 msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
@@ -437,8 +461,8 @@ msgid "Bilby has opened none of it. Check that it is what you expected before yo
 msgstr "O Bilby não abriu nada disso. Confira se é o que você esperava antes de abrir qualquer coisa."
 
 msgctxt "SettingsCards"
-msgid "Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library."
-msgstr "O Bilby instala as atualizações dos seus apps assim que as encontra, ao abrir e a cada poucas horas enquanto continuar aberto. As atualizações que precisam da sua senha ou abrem um instalador continuam esperando por você na Biblioteca."
+msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
+msgstr "O Bilby instala as atualizações dos seus apps assim que as encontra. As que precisam da sua senha ou abrem um instalador esperam por você na Biblioteca. A página de cada app pode definir outra coisa para ele."
 
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -1044,6 +1068,30 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "Registros anteriores"
 
+msgctxt "SettingsCards"
+msgid "Every 4 hours"
+msgstr "A cada 4 horas"
+
+msgctxt "TvShell"
+msgid "Every 4 hours"
+msgstr "A cada 4 horas"
+
+msgctxt "SettingsCards"
+msgid "Every day"
+msgstr "Todo dia"
+
+msgctxt "TvShell"
+msgid "Every day"
+msgstr "Todo dia"
+
+msgctxt "SettingsCards"
+msgid "Every hour"
+msgstr "A cada hora"
+
+msgctxt "TvShell"
+msgid "Every hour"
+msgstr "A cada hora"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Todas as formas de instalar em {}"
@@ -1621,6 +1669,14 @@ msgid "Loading the video…"
 msgstr "Carregando o vídeo…"
 
 msgctxt "SettingsCards"
+msgid "Look for updates while Bilby stays open"
+msgstr "Procurar atualizações enquanto o Bilby fica aberto"
+
+msgctxt "TvShell"
+msgid "Look for updates while Bilby stays open"
+msgstr "Procurar atualizações enquanto o Bilby fica aberto"
+
+msgctxt "SettingsCards"
 msgid "Looking…"
 msgstr "Procurando…"
 
@@ -1723,6 +1779,14 @@ msgstr "Precisa do GameMode, que não está neste dispositivo. Instale-o e isto 
 msgctxt "SettingsCards"
 msgid "Needs MangoHud, which is not on this device. Install it and this starts working."
 msgstr "Precisa do MangoHud, que não está neste dispositivo. Instale-o e isto passa a funcionar."
+
+msgctxt "DetailsBody"
+msgid "Never"
+msgstr "Nunca"
+
+msgctxt "TvShell"
+msgid "Never"
+msgstr "Nunca"
 
 msgctxt "PictureOverlay"
 msgid "Next picture"
@@ -1891,6 +1955,14 @@ msgstr "Só são listados os apps que funcionam neste dispositivo."
 msgctxt "SettingsCards"
 msgid "Only the store signed in to"
 msgstr "Só a loja em que se entra"
+
+msgctxt "SettingsCards"
+msgid "Only when it opens"
+msgstr "Só ao abrir"
+
+msgctxt "TvShell"
+msgid "Only when it opens"
+msgstr "Só ao abrir"
 
 msgctxt "DetailsBody"
 msgid "Open"
@@ -3545,6 +3617,14 @@ msgstr "Atualizações"
 msgctxt "TvShell"
 msgid "Updates"
 msgstr "Atualizações"
+
+msgctxt "DetailsBody"
+msgid "Updates by itself"
+msgstr "Atualiza-se sozinho"
+
+msgctxt "TvShell"
+msgid "Updates by itself"
+msgstr "Atualiza-se sozinho"
 
 msgctxt "LibraryItem"
 msgid "Updating…"

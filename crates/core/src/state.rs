@@ -93,8 +93,13 @@ pub struct Settings {
     /// search, and not installable here.
     pub show_everything: bool,
     /// Install updates to the library's apps as they are found, without being asked.
-    /// Off unless the person switched it on.
+    /// Off unless the person switched it on. (An app may say otherwise for itself.)
     pub auto_update: bool,
+    /// How often to look for updates while Bilby stays open (or in the tray), in hours;
+    /// 0 only when it opens. Not chosen: every 4 hours where anything updates by
+    /// itself, else only when it opens, as before there was a choice.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub check_every_hours: Option<u32>,
     /// Closing the window ends the store. Unless this is set it stays in the system
     /// tray instead, where there is one, and goes on keeping things up to date.
     pub quit_on_close: bool,
@@ -169,6 +174,10 @@ pub struct InstalledApp {
     /// from its page is still theirs to do, and ends this.)
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub held: bool,
+    /// Whether it is updated with nobody asked: `None` as the setting for every app
+    /// says, or always, or never, for this one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub auto_update: Option<bool>,
     /// Who published it and what its build did when it was installed, so that a
     /// change of hands is noticed before the next install (see `guard`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -319,6 +328,34 @@ impl State {
     }
 
     /// Add or replace the library entry for an app; newest first.
+    /// Is this app updated with nobody asked? Its own word, else the setting; never one
+    /// kept at its version.
+    pub fn updates_itself(&self, app: &InstalledApp) -> bool {
+        !app.held && app.auto_update.unwrap_or(self.settings.auto_update)
+    }
+
+    /// Does any app in the library update by itself?
+    pub fn any_updates_itself(&self) -> bool {
+        self.library.iter().any(|app| self.updates_itself(app))
+    }
+
+    /// How many hours between looks for updates while Bilby stays open; 0 for only
+    /// when it opens.
+    pub fn check_every_hours(&self) -> u32 {
+        self.settings.check_every_hours.unwrap_or(if self.any_updates_itself() { 4 } else { 0 })
+    }
+
+    /// Say whether an app is updated with nobody asked (`None`: as the setting says).
+    pub fn set_auto_update(&mut self, id: &str, auto: Option<bool>) -> bool {
+        match self.library.iter_mut().find(|app| app.id.eq_ignore_ascii_case(id)) {
+            Some(app) => {
+                app.auto_update = auto;
+                true
+            }
+            None => false,
+        }
+    }
+
     pub fn record_install(&mut self, app: InstalledApp) {
         self.library.retain(|a| !a.id.eq_ignore_ascii_case(&app.id));
         self.library.insert(0, app);
@@ -485,6 +522,7 @@ impl InstalledApp {
             found_at: String::new(),
             held: false,
             seen: None,
+            auto_update: None,
         }
     }
 }
@@ -548,6 +586,7 @@ mod tests {
             found_at: String::new(),
             held: false,
             seen: None,
+            auto_update: None,
         }
     }
 
@@ -693,6 +732,35 @@ mod tests {
         state.record_install(app("github:a/b", "v2"));
         assert!(!state.installed("github:a/b").unwrap().held, "a version put in by hand ends it");
         assert!(!serde_json::to_string(&state).unwrap().contains("held"));
+    }
+
+    #[test]
+    fn each_app_can_update_itself_or_not_whatever_the_setting() {
+        let mut state = State::default();
+        state.record_install(app("github:a/one", "1"));
+        state.record_install(app("github:a/two", "1"));
+        assert!(!state.any_updates_itself());
+        assert_eq!(state.check_every_hours(), 0, "nothing updates itself: only when Bilby opens");
+        // One app, always, with the setting off.
+        assert!(state.set_auto_update("github:A/One", Some(true)));
+        assert!(state.updates_itself(state.installed("github:a/one").unwrap()));
+        assert!(!state.updates_itself(state.installed("github:a/two").unwrap()));
+        assert_eq!(state.check_every_hours(), 4);
+        // The setting on, one app never; one kept at its version never either.
+        state.settings.auto_update = true;
+        state.set_auto_update("github:a/one", Some(false));
+        assert!(!state.updates_itself(state.installed("github:a/one").unwrap()));
+        assert!(state.updates_itself(state.installed("github:a/two").unwrap()));
+        state.hold("github:a/two", true);
+        assert!(!state.any_updates_itself());
+        // Chosen, the interval is the person's.
+        state.settings.check_every_hours = Some(24);
+        assert_eq!(state.check_every_hours(), 24);
+        // As the setting says, nothing is written for it.
+        state.set_auto_update("github:a/one", None);
+        let one = serde_json::to_string(state.installed("github:a/one").unwrap()).unwrap();
+        assert!(!one.contains("auto_update"), "{one}");
+        assert!(!state.set_auto_update("github:no/such", Some(true)));
     }
 
     #[test]

@@ -1024,9 +1024,21 @@ export component SettingsCards inherits Rectangle {
                 }
                 ToggleRow {
                     title: @tr("Update apps automatically");
-                    about: @tr("Bilby installs updates to your apps as it finds them, when it opens and every few hours while it stays open. Updates that need your password or open an installer still wait for you in the Library.");
+                    about: @tr("Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.");
                     checked: Store.auto-update;
                     toggled(on) => { Store.set-auto-update(on); }
+                }
+                VerticalLayout {
+                    spacing: 6px;
+                    Text { text: @tr("Look for updates while Bilby stays open"); color: Theme.text; font-size: Theme.text-label; wrap: word-wrap; }
+                    ChipRow {
+                        height: 36px;
+                        under: Theme.surface;
+                        ChoiceChip { text: @tr("Only when it opens"); selected: Store.check-every == 0; clicked => { Store.set-check-every(0); } }
+                        ChoiceChip { text: @tr("Every hour"); selected: Store.check-every == 1; clicked => { Store.set-check-every(1); } }
+                        ChoiceChip { text: @tr("Every 4 hours"); selected: Store.check-every == 2; clicked => { Store.set-check-every(2); } }
+                        ChoiceChip { text: @tr("Every day"); selected: Store.check-every == 3; clicked => { Store.set-check-every(3); } }
+                    }
                 }
                 HorizontalLayout {
                     spacing: 12px;

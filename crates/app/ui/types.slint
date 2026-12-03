@@ -908,6 +908,14 @@ export global Store {
     // The open app, which is in the library, is kept at the version installed: no
     // newer one is offered or installed. And the way to change that.
     in property <bool> held;
+    // Whether the open app updates with nobody asked: 0 as Settings says, 1 always,
+    // 2 never.
+    in property <int> app-auto-update;
+    callback set-app-auto-update(int);
+    // How often to look for updates while Bilby stays open: 0 only when it opens,
+    // 1 every hour, 2 every 4 hours, 3 every day.
+    in property <int> check-every;
+    callback set-check-every(int);
     callback toggle-hold();
     callback toggle-favourite();
     callback launch();
