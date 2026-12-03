@@ -157,6 +157,7 @@ impl From<Repo> for AppSummary {
             discount: None,
             controls: Default::default(),
             adult: false,
+            min_age: None,
             restricted: false,
         };
         crate::categories::map::file(&mut app, filed);

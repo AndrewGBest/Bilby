@@ -65,8 +65,11 @@ impl App {
         if settings.adult_uncovered && !settings.family_mode {
             return bilby_core::parental::Gate::Open;
         }
-        let policy =
-            bilby_core::parental::Policy { family_mode: settings.family_mode, adult_on_home: settings.adult_on_home };
+        let policy = bilby_core::parental::Policy {
+            family_mode: settings.family_mode,
+            adult_on_home: settings.adult_on_home,
+            up_to_age: settings.family_age,
+        };
         bilby_core::parental::to_open_adult(
             policy,
             !settings.pin_hash.is_empty(),

@@ -317,6 +317,14 @@ msgid "And {} more in the folder."
 msgstr "Et {} de plus dans le dossier."
 
 msgctxt "SettingsCards"
+msgid "Any age"
+msgstr "Tout âge"
+
+msgctxt "TvShell"
+msgid "Any age"
+msgstr "Tout âge"
+
+msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "Menu des applications"
 
@@ -1193,6 +1201,18 @@ msgid "Folder kept in sync between your devices"
 msgstr "Dossier synchronisé entre tes appareils"
 
 msgctxt "SettingsCards"
+msgid "For ages"
+msgstr "Pour les âges"
+
+msgctxt "TvShell"
+msgid "For ages (in Family mode)"
+msgstr "Pour les âges (en mode famille)"
+
+msgctxt "TvShell"
+msgid "For ages: what is rated for older children is left out too"
+msgstr "Pour les âges : ce qui est classé pour des enfants plus âgés est aussi écarté"
+
+msgctxt "SettingsCards"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "Pour qui ne veut aucun masquage : les contenus pour adultes sont affichés tels quels, parmi tout le reste, et s’ouvrent sans question."
 
@@ -1259,6 +1279,10 @@ msgstr "GE-Proton"
 msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
+
+msgctxt "SettingsCards"
+msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
+msgstr "Les jeux et apps classés pour des enfants plus âgés sont aussi écartés, selon la classification de ton pays (PEGI, ESRB, USK) ou celle de l’app elle-même. Beaucoup d’apps n’ont pas de classification, et celles-là sont affichées."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -3597,6 +3621,14 @@ msgstr "Haut et Bas parcourent la liste. OK modifie le réglage en surbrillance.
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "Haut et bas pour lire. OK ou Retour pour fermer."
+
+msgctxt "SettingsCards"
+msgid "Up to {}"
+msgstr "Jusqu’à {}"
+
+msgctxt "TvShell"
+msgid "Up to {}"
+msgstr "Jusqu’à {}"
 
 msgctxt "AppRow"
 msgid "Update"

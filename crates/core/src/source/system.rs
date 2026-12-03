@@ -879,6 +879,7 @@ impl SystemRepos {
             discount: None,
             controls: Default::default(),
             adult: false,
+            min_age: None,
             restricted: false,
         };
         // What kind of app it is, as the distribution's catalog files it.

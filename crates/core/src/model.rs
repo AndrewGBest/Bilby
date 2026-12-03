@@ -401,6 +401,7 @@ impl AppSummary {
             discount: None,
             controls: Default::default(),
             adult: false,
+            min_age: None,
             restricted: false,
         }
     }
@@ -517,6 +518,9 @@ pub struct AppSummary {
     /// descriptors, an age rating of 18, a site listed as adult). Hidden unless the
     /// person has said to show such things.
     pub adult: bool,
+    /// The youngest age its rating is for (PEGI 12, ESRB Teen, an app's own content
+    /// rating), where its source says: Family mode's age hides what is above it.
+    pub min_age: Option<u8>,
     /// Gambling or piracy: not for adults only, but not for a family either. Shown
     /// like anything else, never recommended, and gone in Family mode.
     pub restricted: bool,

@@ -971,6 +971,37 @@ export component SettingsCards inherits Rectangle {
                     checked: Store.family-mode;
                     toggled(on) => { Store.set-family-mode(on); }
                 }
+                if Store.family-mode : VerticalLayout {
+                    spacing: 6px;
+                    Text { text: @tr("For ages"); color: Theme.text; font-size: Theme.text-label; }
+                    Text {
+                        text: @tr("Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.");
+                        color: Theme.text-dim;
+                        font-size: Theme.text-small;
+                        wrap: word-wrap;
+                    }
+                    // Four in a row, or two rows of two where four do not fit (a narrow phone).
+                    if !compact || root.width >= 400px : HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        ChoiceChip { text: @tr("Any age"); selected: Store.family-age == 0; clicked => { Store.set-family-age(0); } }
+                        ChoiceChip { text: @tr("Up to {}", 7); selected: Store.family-age == 7; clicked => { Store.set-family-age(7); } }
+                        ChoiceChip { text: @tr("Up to {}", 12); selected: Store.family-age == 12; clicked => { Store.set-family-age(12); } }
+                        ChoiceChip { text: @tr("Up to {}", 16); selected: Store.family-age == 16; clicked => { Store.set-family-age(16); } }
+                    }
+                    if compact && root.width < 400px : HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        ChoiceChip { text: @tr("Any age"); selected: Store.family-age == 0; clicked => { Store.set-family-age(0); } }
+                        ChoiceChip { text: @tr("Up to {}", 7); selected: Store.family-age == 7; clicked => { Store.set-family-age(7); } }
+                    }
+                    if compact && root.width < 400px : HorizontalLayout {
+                        spacing: 8px;
+                        alignment: start;
+                        ChoiceChip { text: @tr("Up to {}", 12); selected: Store.family-age == 12; clicked => { Store.set-family-age(12); } }
+                        ChoiceChip { text: @tr("Up to {}", 16); selected: Store.family-age == 16; clicked => { Store.set-family-age(16); } }
+                    }
+                }
                 if !Store.family-mode : ToggleRow {
                     title: @tr("Adult content on the home page");
                     about: @tr("Off, adult things are only ever found by searching. On, they may also appear on the home page, covered like everywhere else.");

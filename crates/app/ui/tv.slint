@@ -634,7 +634,7 @@ export component TvShell inherits Rectangle {
     property <int> r-fam: root.r-wa + 4 * root.n-wa;
     // Updates: checking when Bilby opens, updating by itself, finding apps already
     // here, Bilby's own version, and the system's own update logs and updater.
-    property <int> r-check: root.r-fam + 6;
+    property <int> r-check: root.r-fam + 7;
     property <int> auto-row: root.r-check + 1;
     property <int> every-row: root.auto-row + 1;
     property <int> r-find: root.every-row + 1;
@@ -1589,20 +1589,25 @@ export component TvShell inherits Rectangle {
                     } else if (root.sys-row == root.r-fam) {
                         Store.set-family-mode(!Store.family-mode);
                     } else if (root.sys-row == root.r-fam + 1) {
-                        if (!Store.family-mode) {
-                            Store.set-adult-on-home(!Store.adult-on-home);
+                        // Round the ages: none, 7, 12, 16. Only in Family mode.
+                        if (Store.family-mode) {
+                            Store.set-family-age(Store.family-age == 0 ? 7 : Store.family-age == 7 ? 12 : Store.family-age == 12 ? 16 : 0);
                         }
                     } else if (root.sys-row == root.r-fam + 2) {
                         if (!Store.family-mode) {
-                            Store.set-adult-uncovered(!Store.adult-uncovered);
+                            Store.set-adult-on-home(!Store.adult-on-home);
                         }
                     } else if (root.sys-row == root.r-fam + 3) {
-                        Store.set-pin();
+                        if (!Store.family-mode) {
+                            Store.set-adult-uncovered(!Store.adult-uncovered);
+                        }
                     } else if (root.sys-row == root.r-fam + 4) {
+                        Store.set-pin();
+                    } else if (root.sys-row == root.r-fam + 5) {
                         if (Store.has-pin) {
                             Store.set-pin-for-installs(!Store.pin-for-installs);
                         }
-                    } else if (root.sys-row == root.r-fam + 5) {
+                    } else if (root.sys-row == root.r-fam + 6) {
                         if (Store.has-pin) {
                             Store.remove-pin();
                         }
@@ -2703,35 +2708,47 @@ export component TvShell inherits Rectangle {
                     }
                     TvSetting {
                         u: root.u;
+                        label: Store.family-mode ? @tr("For ages: what is rated for older children is left out too") : @tr("For ages (in Family mode)");
+                        value: Store.family-age == 0 ? @tr("Any age") : @tr("Up to {}", Store.family-age);
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 1;
+                        clicked => {
+                            root.sys-row = root.r-fam + 1;
+                            if (Store.family-mode) {
+                                Store.set-family-age(Store.family-age == 0 ? 7 : Store.family-age == 7 ? 12 : Store.family-age == 12 ? 16 : 0);
+                            }
+                        }
+                    }
+                    TvSetting {
+                        u: root.u;
                         label: Store.family-mode ? @tr("Adult content on Home (off in Family mode)") : @tr("Adult content on Home, covered until chosen");
                         on: Store.adult-on-home && !Store.family-mode;
-                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 1;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 2;
                     }
                     TvSetting {
                         u: root.u;
                         label: Store.family-mode ? @tr("Adult content uncovered (off in Family mode)") : @tr("Show adult content uncovered, with no question");
                         on: Store.adult-uncovered && !Store.family-mode;
-                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 2;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 3;
                     }
                     TvSetting {
                         u: root.u;
                         label: Store.has-pin ? @tr("A PIN guards these settings, adult content and new sources") : @tr("Set a PIN to guard these settings, adult content and new sources");
                         value: Store.has-pin ? @tr("Change") : @tr("Set a PIN");
                         on: Store.has-pin;
-                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 3;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 4;
                     }
                     TvSetting {
                         u: root.u;
                         label: Store.has-pin ? @tr("Ask for the PIN to install or remove apps") : @tr("Ask for the PIN to install or remove apps (set a PIN first)");
                         on: Store.pin-for-installs;
-                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 4;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 5;
                     }
                     TvSetting {
                         u: root.u;
                         label: Store.has-pin ? @tr("Remove the PIN") : @tr("No PIN is set");
                         value: Store.has-pin ? @tr("Remove") : "—";
                         on: false;
-                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 5;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 6;
                     }
                     Rectangle { height: 4 * u; }
                     Text { text: @tr("Updates"); color: Theme.text; font-size: 14 * u; font-weight: 700; }

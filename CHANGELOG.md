@@ -6,6 +6,11 @@ any release may change how something works.
 
 ## Unreleased
 
+- Family mode can be set for an age (up to 7, 12 or 16): games and apps rated for older
+  children are left out too, by Steam's rating in your country (PEGI, the ESRB, the USK
+  and others) or a Flathub app's own content rating. Apps with no rating are still
+  shown. A younger age needs no PIN; an older one, or none, does.
+
 - Discover has a pick of the day: one of Bilby's own suggestions, a different one each
   day, as the banner on a computer, a smaller one on a phone, and the first row on a TV.
 - Discover shows the games Steam has just brought out that run on this device, and on

@@ -2227,5 +2227,11 @@
  "That file is not one of Flathub's apps.": "Diese Datei gehört zu keiner App von Flathub.",
  "Pick of the day": "Tipp des Tages",
  "New on F-Droid": "Neu auf F-Droid",
- "New on Steam": "Neu auf Steam"
+ "New on Steam": "Neu auf Steam",
+ "Any age": "Jedes Alter",
+ "For ages": "Für das Alter",
+ "For ages (in Family mode)": "Für das Alter (im Familienmodus)",
+ "For ages: what is rated for older children is left out too": "Für das Alter: Was für ältere Kinder eingestuft ist, wird auch ausgelassen",
+ "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "Spiele und Apps, die für ältere Kinder eingestuft sind, werden auch ausgelassen, nach der Einstufung in deinem Land (PEGI, ESRB, USK) oder der eigenen der App. Viele Apps haben keine Einstufung; diese werden angezeigt.",
+ "Up to {}": "Bis {}"
 }

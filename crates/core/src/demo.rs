@@ -784,6 +784,13 @@ fn flatpak_appstream(app: &DemoFlatpak) -> Value {
         "urls": { "homepage": format!("https://example.invalid/{}", app.name.to_lowercase()) },
         "metadata": { "flathub::verification::verified": if app.installs > 10_000 { "true" } else { "false" } },
         "categories": flatpak_kinds(app.id),
+        // As Flathub works it out from the app's own statement: Reel shares what people
+        // make with anyone, which the ESRB's scale puts at Teen.
+        "content_rating_details": if app.id == "org.reelstudio.Reel" {
+            json!({ "en_US": { "contentRatingSystem": "ESRB", "minimumAge": 13, "minimumAgeText": "Teen" } })
+        } else {
+            Value::Null
+        },
     })
 }
 

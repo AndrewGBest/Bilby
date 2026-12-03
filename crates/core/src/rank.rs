@@ -265,6 +265,7 @@ mod tests {
             discount: None,
             controls: Default::default(),
             adult: false,
+            min_age: None,
             restricted: false,
         }
     }

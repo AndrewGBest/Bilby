@@ -169,9 +169,11 @@ impl Steam {
         self
     }
 
-    /// Which of these apps Steam marks as adult only. One request for the lot; if it
-    /// fails, none are marked, and each is still checked when its page is opened.
-    fn adult_among(&self, ids: &[u64]) -> Vec<u64> {
+    /// What Steam says of each of these apps' age: whether it is for adults only, and
+    /// the youngest age its rating in the person's country is for. One request for the
+    /// lot; if it fails, nothing is marked, and each is still checked when its page is
+    /// opened. [Run against Steam with GB, US, DE, AU and BR on 2026-12-03.]
+    fn rated_among(&self, ids: &[u64]) -> std::collections::HashMap<u64, Rated> {
         #[derive(Deserialize, Default)]
         #[serde(default)]
         struct Items {
@@ -183,29 +185,53 @@ impl Steam {
         struct Item {
             appid: u64,
             content_descriptorids: Vec<u32>,
+            game_rating: Option<GameRating>,
+        }
+        #[derive(Deserialize, Default)]
+        #[serde(default)]
+        struct GameRating {
+            rating: Option<String>,
+            agency: u32,
+            required_age: u8,
         }
         #[derive(Deserialize)]
         struct Answer {
             response: Items,
         }
         if ids.is_empty() {
-            return Vec::new();
+            return Default::default();
         }
         let wanted: Vec<String> = ids.iter().map(|id| format!("{{\"appid\":{id}}}")).collect();
+        // The country decides whose rating it is (PEGI, ESRB, USK...).
+        let country: String = self.country.chars().filter(char::is_ascii_alphabetic).take(2).collect();
         let input = format!(
-            "{{\"ids\":[{}],\"context\":{{\"language\":\"english\",\"country_code\":\"US\"}},\"data_request\":{{\"include_basic_info\":true}}}}",
-            wanted.join(",")
+            "{{\"ids\":[{}],\"context\":{{\"language\":\"english\",\"country_code\":\"{}\"}},\"data_request\":{{\"include_basic_info\":true,\"include_ratings\":true}}}}",
+            wanted.join(","),
+            country.to_ascii_uppercase()
         );
         let url = format!("{}/IStoreBrowseService/GetItems/v1?input_json={}", self.browse, url_encode(&input));
-        let Ok(text) = self.http.get(&url) else { return Vec::new() };
-        let Ok(answer) = serde_json::from_str::<Answer>(&text) else { return Vec::new() };
+        let Ok(text) = self.http.get(&url) else { return Default::default() };
+        let Ok(answer) = serde_json::from_str::<Answer>(&text) else { return Default::default() };
         answer
             .response
             .store_items
             .into_iter()
-            .filter(|item| adult_only(&item.content_descriptorids))
-            .map(|item| item.appid)
+            .map(|item| {
+                let rating = item.game_rating.unwrap_or_default();
+                let rated =
+                    rating.rating.as_deref().and_then(|said| crate::parental::age_of_rating(rating.agency, said));
+                let age = rated.max(Some(rating.required_age).filter(|age| *age > 0));
+                (item.appid, Rated { adult: adult_only(&item.content_descriptorids), age })
+            })
             .collect()
+    }
+
+    /// Mark an app as Steam rates it, where it does.
+    fn mark_rated(app: &mut AppSummary, id: u64, rated: &std::collections::HashMap<u64, Rated>) {
+        if let Some(rated) = rated.get(&id) {
+            app.adult = rated.adult;
+            app.min_age = rated.age;
+        }
     }
 
     fn details(&self, key: &str) -> Result<Details> {
@@ -310,6 +336,11 @@ impl Steam {
         app.controls = controls_of(d.controller_support.as_deref());
         app.icon_url = own_picture(d.header_image.clone());
         app.adult = adult_only(&d.content_descriptors.ids);
+        // Its age in the person's country (the page's own details give every country's).
+        if let Some(rated) = self.rated_among(&[d.steam_appid]).get(&d.steam_appid) {
+            app.adult |= rated.adult;
+            app.min_age = rated.age;
+        }
         // A game's kind, or what kind of software it is, from its genres.
         crate::categories::map::file(
             &mut app,
@@ -751,6 +782,13 @@ fn discount_of(price: Option<&Price>) -> Option<Discount> {
     Discount::between(p.initial, p.amount, p.discount_percent, was)
 }
 
+/// Whether a game is for adults only, and the youngest age its rating is for.
+#[derive(Debug, Clone, Copy, Default)]
+struct Rated {
+    adult: bool,
+    age: Option<u8>,
+}
+
 /// One of the games Steam has on sale or has just brought out, as its front page lists them.
 #[derive(Deserialize)]
 struct Special {
@@ -850,7 +888,7 @@ impl Source for Steam {
             .filter(|hit| hit.kind == "app" && self.runs_here(&hit.platforms).is_some())
             .take(limit)
             .collect();
-        let adult = self.adult_among(&hits.iter().map(|hit| hit.id).collect::<Vec<u64>>());
+        let rated = self.rated_among(&hits.iter().map(|hit| hit.id).collect::<Vec<u64>>());
         // How many players reviewed each, and how many of them liked it: the search
         // above does not say, and without it a game a million people play would be
         // placed below one from another store that three hundred reviewed. Steam's
@@ -879,7 +917,7 @@ impl Source for Steam {
             .into_iter()
             .map(|hit| {
                 let mut app = AppSummary::new(AppId::new(SourceKind::Steam, hit.id.to_string()), hit.name);
-                app.adult = adult.contains(&hit.id);
+                Self::mark_rated(&mut app, hit.id, &rated);
                 app.homepage = format!("https://store.steampowered.com/app/{}", hit.id);
                 // A search hit's price being absent means free to play.
                 app.price = price_text(hit.price.as_ref(), true);
@@ -1096,12 +1134,12 @@ impl Source for Steam {
             .map(|(id, name, on, picture, _)| (id, name, on, picture))
             .take(limit)
             .collect();
-        let adult = self.adult_among(&listed.iter().map(|(id, ..)| *id).collect::<Vec<u64>>());
+        let rated = self.rated_among(&listed.iter().map(|(id, ..)| *id).collect::<Vec<u64>>());
         let apps: Vec<AppSummary> = listed
             .into_iter()
             .map(|(id, name, _, picture)| {
                 let mut app = AppSummary::new(AppId::new(SourceKind::Steam, id.to_string()), name);
-                app.adult = adult.contains(&id);
+                Self::mark_rated(&mut app, id, &rated);
                 app.homepage = format!("https://store.steampowered.com/app/{id}");
                 app.icon_url = own_picture(picture);
                 app.categories = vec!["games"];
@@ -1153,7 +1191,7 @@ impl Source for Steam {
         };
         let (on_sale, new) = (runs_here(featured.specials.items), runs_here(featured.new_releases.items));
         let ids: Vec<u64> = on_sale.iter().chain(&new).map(|special| special.id).collect();
-        let adult = self.adult_among(&ids);
+        let rated = self.rated_among(&ids);
         let game = |special: Special, discount: Option<Discount>| {
             let mut app = AppSummary::new(AppId::new(SourceKind::Steam, special.id.to_string()), special.name);
             app.price = Some(match special.final_price {
@@ -1161,7 +1199,7 @@ impl Source for Steam {
                 cost => crate::region::money(cost, &special.currency),
             });
             app.discount = discount;
-            app.adult = adult.contains(&special.id);
+            Self::mark_rated(&mut app, special.id, &rated);
             app.homepage = format!("https://store.steampowered.com/app/{}", special.id);
             app.icon_url = own_picture(special.header_image);
             app.author = "Steam".to_string(); // (not shown)
@@ -1447,6 +1485,46 @@ mod tests {
         assert!(new[0].discount.is_none() && new[1].discount.is_some(), "a new game on sale says so");
         assert_eq!(new[2].price.as_deref(), Some("Free"));
         assert_eq!(new[0].id.to_string(), "steam:20");
+    }
+
+    #[test]
+    fn a_games_age_is_its_rating_in_the_persons_country() {
+        struct Ratings;
+        impl Http for Ratings {
+            fn get(&self, url: &str) -> Result<String> {
+                // As Steam answered for the UK and the US, shortened.
+                let uk = url.contains("%22GB%22");
+                if !url.contains("GetItems") || !url.contains("include_ratings") {
+                    return Err(Error::NotFound(url.to_string()));
+                }
+                Ok(if uk {
+                    r#"{"response":{"store_items":[
+                        {"appid":1174180,"content_descriptorids":[5],"game_rating":{"rating":"18","agency":2,"required_age":0}},
+                        {"appid":413150,"game_rating":{"rating":"12","agency":2,"required_age":0}},
+                        {"appid":1145360},
+                        {"appid":99,"content_descriptorids":[3,4]}]}}"#
+                } else {
+                    r#"{"response":{"store_items":[
+                        {"appid":1174180,"content_descriptorids":[5],"game_rating":{"rating":"m","agency":1,"required_age":17}},
+                        {"appid":413150,"game_rating":{"rating":"e10","agency":1,"required_age":0}}]}}"#
+                }
+                .to_string())
+            }
+            fn download(&self, url: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+                Err(Error::NotFound(url.to_string()))
+            }
+        }
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        let mut steam = Steam::with_api(Arc::new(Ratings), STEAM_API, &linux, Vec::new(), false);
+        steam.country = "gb".to_string();
+        let uk = steam.rated_among(&[1174180, 413150, 1145360, 99]);
+        assert_eq!(uk[&1174180].age, Some(18));
+        assert_eq!(uk[&413150].age, Some(12));
+        assert_eq!(uk[&1145360].age, None, "no rating given");
+        assert!(uk[&99].adult && !uk[&413150].adult);
+        steam.country = "US".to_string();
+        let us = steam.rated_among(&[1174180, 413150]);
+        assert_eq!((us[&1174180].age, us[&413150].age), (Some(17), Some(10)), "the ESRB's M and E10+");
     }
 
     #[test]
