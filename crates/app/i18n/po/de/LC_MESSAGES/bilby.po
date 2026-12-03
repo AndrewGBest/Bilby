@@ -556,6 +556,10 @@ msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "Bauen und installieren"
 
+msgctxt "ActivityBox"
+msgid "Cancel"
+msgstr "Abbrechen"
+
 msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -584,6 +588,10 @@ msgctxt "TvShell"
 msgid "Cancel"
 msgstr "Abbrechen"
 
+msgctxt "ActivityBox"
+msgid "Cancel downloading {}"
+msgstr "Download von {} abbrechen"
+
 msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "Download von {} abbrechen"
@@ -603,6 +611,10 @@ msgstr "Anmeldung abbrechen"
 msgctxt "GateOverlay"
 msgid "Cancel the PIN"
 msgstr "PIN-Eingabe abbrechen"
+
+msgctxt "TvShell"
+msgid "Cancel the download"
+msgstr "Download abbrechen"
 
 msgctxt "LibraryItem"
 msgid "Cancel updating {}"
@@ -2132,9 +2144,33 @@ msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "Token einfügen"
 
+msgctxt "ActivityBox"
+msgid "Pause"
+msgstr "Pause"
+
+msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "Pause"
+
 msgctxt "VideoControls"
 msgid "Pause"
 msgstr "Pause"
+
+msgctxt "ActivityBox"
+msgid "Pause downloading {}"
+msgstr "Download von {} pausieren"
+
+msgctxt "DetailsBody"
+msgid "Pause downloading {}"
+msgstr "Download von {} pausieren"
+
+msgctxt "TvShell"
+msgid "Pause the download"
+msgstr "Download pausieren"
+
+msgctxt "TvShell"
+msgid "Paused. Resume carries on from where it stopped."
+msgstr "Pausiert. Fortsetzen macht dort weiter, wo es aufgehört hat."
 
 msgctxt "SettingsCards"
 msgid "Performance figures"
@@ -2519,6 +2555,22 @@ msgstr "Starte dieses Gerät neu, um abzuschließen: Etwas, das aktualisiert wur
 msgctxt "DesktopShell"
 msgid "Results"
 msgstr "Ergebnisse"
+
+msgctxt "ActivityBox"
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgctxt "DetailsBody"
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgctxt "TvShell"
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgctxt "ActivityBox"
+msgid "Resume downloading {}"
+msgstr "Download von {} fortsetzen"
 
 msgctxt "TvShell"
 msgid "Review"

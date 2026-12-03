@@ -161,6 +161,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         install_when_loaded: Mutex::new(None),
         toast_generation: Arc::new(AtomicU64::new(0)),
         cancel_install: Mutex::new(Arc::new(AtomicBool::new(false))),
+        pausing: AtomicBool::new(false),
+        paused: Mutex::new(Vec::new()),
         cancel_hidden: Mutex::new(Arc::new(AtomicBool::new(false))),
         hidden_downloads: std::sync::atomic::AtomicUsize::new(0),
         same_asked: Mutex::new(String::new()),
@@ -410,6 +412,16 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             flag.lock().unwrap().store(true, Ordering::SeqCst);
         }
     });
+    // Pause the install under way: stopped as a cancel is, what has come kept.
+    on!(on_pause_install, |app, ui| {
+        let _ = ui;
+        if app.installing.lock().unwrap().is_some() {
+            app.pausing.store(true, Ordering::SeqCst);
+            app.cancel_install.lock().unwrap().store(true, Ordering::SeqCst);
+        }
+    });
+    on!(on_resume_install, |app, ui, id| { app.resume_install(ui, &id) });
+    on!(on_discard_paused, |app, ui, id| { app.discard_paused(ui, &id) });
     on!(on_check_updates, |app, ui| { app.check_updates(ui, true) });
     on!(on_update_app, |app, ui, id| { app.update_app(ui, &id) });
     on!(on_update_all, |app, ui| { app.update_all(ui) });

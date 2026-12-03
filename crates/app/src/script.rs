@@ -68,6 +68,11 @@ pub(crate) fn screenshot_after_script(
                         ui.global::<Store>().invoke_find_apps();
                     } else if let Some(id) = other.strip_prefix("update:") {
                         ui.global::<Store>().invoke_update_app(id.into());
+                    } else if other == "pause" {
+                        // Pause the install under way, as its Pause button does.
+                        ui.global::<Store>().invoke_pause_install();
+                    } else if let Some(id) = other.strip_prefix("resume:") {
+                        ui.global::<Store>().invoke_resume_install(id.into());
                     } else if let Some(index) = other.strip_prefix("install:") {
                         // The same callback the Install button calls; independent of layout.
                         ui.global::<Store>().invoke_install(index.parse().unwrap_or(0));

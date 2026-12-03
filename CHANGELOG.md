@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- A download can be paused and resumed: Pause on its page or in Activity (on a TV, in
+  its More list) keeps what has come, and Resume (or installing it again) carries on
+  from there. A download the network broke off carries on the same way next time.
+
 - Each app can update by itself or not, whatever the setting for every app says
   ("Updates by itself" on its page: as in Settings, always, never; on a TV, in its
   More list). Settings › Updates says how often to look for updates while Bilby stays

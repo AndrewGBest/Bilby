@@ -2195,5 +2195,13 @@
  "Look for updates while Bilby stays open": "Bilby खुला रहने तक अपडेट खोजें",
  "Never": "कभी नहीं",
  "Only when it opens": "सिर्फ़ खुलने पर",
- "Updates by itself": "अपने-आप अपडेट होता है"
+ "Updates by itself": "अपने-आप अपडेट होता है",
+ "Cancel the download": "डाउनलोड रद्द करें",
+ "Pause downloading {}": "{} का डाउनलोड रोकें",
+ "Pause the download": "डाउनलोड रोकें",
+ "Paused. Resume carries on from where it stopped.": "रुका हुआ। फिर से शुरू करें दबाने पर यह वहीं से आगे बढ़ेगा जहाँ रुका था।",
+ "Resume": "फिर से शुरू करें",
+ "Resume downloading {}": "{} का डाउनलोड फिर से शुरू करें",
+ "Paused": "रुका हुआ",
+ "{} paused": "{} रुका हुआ है"
 }

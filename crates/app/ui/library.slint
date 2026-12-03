@@ -419,12 +419,43 @@ component ActivityBox inherits Rectangle {
                 // first of them, and there is one at a time.
                 if i == 0 && Store.activity-install : VerticalLayout {
                     alignment: center;
-                    Button {
-                        text: @tr("Stop");
-                        primary: false;
-                        font-size: Theme.text-small;
-                        accessible-label: @tr("Stop {}", row.name);
-                        clicked => { Store.cancel-install(); }
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Button {
+                            text: @tr("Pause");
+                            primary: false;
+                            font-size: Theme.text-small;
+                            accessible-label: @tr("Pause downloading {}", row.name);
+                            clicked => { Store.pause-install(); }
+                        }
+                        Button {
+                            text: @tr("Stop");
+                            primary: false;
+                            font-size: Theme.text-small;
+                            accessible-label: @tr("Stop {}", row.name);
+                            clicked => { Store.cancel-install(); }
+                        }
+                    }
+                }
+                // Paused partway: carried on from where it stopped, or let go.
+                if row.state == 4 : VerticalLayout {
+                    alignment: center;
+                    HorizontalLayout {
+                        spacing: 8px;
+                        Button {
+                            text: @tr("Resume");
+                            primary: true;
+                            font-size: Theme.text-small;
+                            accessible-label: @tr("Resume downloading {}", row.name);
+                            clicked => { Store.resume-install(row.id); }
+                        }
+                        Button {
+                            text: @tr("Cancel");
+                            primary: false;
+                            font-size: Theme.text-small;
+                            accessible-label: @tr("Cancel downloading {}", row.name);
+                            clicked => { Store.discard-paused(row.id); }
+                        }
                     }
                 }
                 // A download: where it is once it is here, and off the list (or

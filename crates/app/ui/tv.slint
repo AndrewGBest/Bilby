@@ -867,7 +867,7 @@ export component TvShell inherits Rectangle {
     // An update is waiting with the tool that installed it, not with the store.
     property <bool> outside: Store.outside-update && !busy && !Store.queued;
     property <bool> open-instead: Store.can-open && !is-update && !outside && !busy;
-    property <string> main-action: busy ? @tr("Cancel") : Store.queued ? @tr("Queued") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.options.length == 0 ? "" : Store.installed-version != "" && !Store.is-website ? @tr("Install again") : Store.app.alert != "" && Store.options[0].verb == @tr("Install") ? @tr("Install anyway") : Store.options[0].verb;
+    property <string> main-action: busy ? @tr("Cancel") : Store.install-state == 4 ? @tr("Resume") : Store.queued ? @tr("Queued") : outside ? @tr("Update") : open-instead ? @tr("Open") : is-update ? @tr("Update") : Store.options.length == 0 ? "" : Store.installed-version != "" && !Store.is-website ? @tr("Install again") : Store.app.alert != "" && Store.options[0].verb == @tr("Install") ? @tr("Install anyway") : Store.options[0].verb;
     // The buttons on an app's page, left to right: the main one, Favourite, Other files
     // (when there are any) and Remove (when the app is in the library).
     // Other versions of the service and other sources of the app come first in the
@@ -913,7 +913,10 @@ export component TvShell inherits Rectangle {
     // what a torrent brought.
     property <int> o-rec: root.c-base;
     property <int> o-vote: root.o-rec + root.c-rec;
-    property <int> o-hold: root.o-vote + root.c-vote;
+    // Pause the download under way, or let a paused one go.
+    property <int> c-pause: root.busy || Store.install-state == 4 ? 1 : 0;
+    property <int> o-pause: root.o-vote + root.c-vote;
+    property <int> o-hold: root.o-pause + root.c-pause;
     property <int> o-skip: root.o-hold + root.c-hold;
     property <int> o-steam: root.o-skip + root.c-skip;
     property <int> o-tor: root.o-steam + root.c-steam;
@@ -981,6 +984,12 @@ export component TvShell inherits Rectangle {
                 Store.github-cancel();
             }
         // Each row by where its group starts and how many it has, not by order.
+        } else if (root.m == root.o-pause && root.c-pause > 0) {
+            if (root.busy) {
+                Store.pause-install();
+            } else {
+                Store.discard-paused(Store.app.id);
+            }
         } else if (root.m == root.o-hold && root.c-hold > 0) {
             Store.toggle-hold();
         } else if (root.m == root.o-hold + 1 && root.c-hold > 1) {
@@ -1272,6 +1281,8 @@ export component TvShell inherits Rectangle {
             Store.retry-details();
         } else if (root.busy) {
             Store.cancel-install();
+        } else if (Store.install-state == 4) {
+            Store.resume-install(Store.app.id);
         } else if (Store.queued) {
             Store.install(0);
         } else if (root.outside) {
@@ -3736,6 +3747,15 @@ export component TvShell inherits Rectangle {
                             focused: root.m == root.o-vote + 1;
                             name: Store.vote-state == 1 ? @tr("It did not") : @tr("Not now");
                             clicked => { root.m = root.o-vote + 1; root.more-ok(); }
+                        }
+                        if root.c-pause > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.more-y(root.o-pause);
+                            width: parent.width;
+                            focused: root.m == root.o-pause;
+                            name: root.busy ? @tr("Pause the download") : @tr("Cancel the download");
+                            note: root.busy ? "" : @tr("Paused. Resume carries on from where it stopped.");
+                            clicked => { root.m = root.o-pause; root.more-ok(); }
                         }
                         if root.c-hold > 0 : TvMoreRow {
                             u: root.u;

@@ -49,6 +49,19 @@ pub trait Http: Send + Sync {
     /// Returns the SHA-256 of what was written, as lowercase hex.
     fn download(&self, url: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String>;
 
+    /// The same, for a download the person may pause and pick up again: what has come
+    /// is kept beside `dest` (see [`resume_file`]) when it stops, for whatever reason,
+    /// and the next download to `dest` asks only for the rest. (Throwing that away, on
+    /// a cancel, is the caller's.) Where resuming is not built, an ordinary download.
+    fn download_resuming(
+        &self,
+        url: &str,
+        dest: &Path,
+        progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+    ) -> Result<String> {
+        self.download(url, dest, progress)
+    }
+
     /// POST a JSON body and return the text answer. Only for sources whose search is a
     /// POST (Flathub); nothing here changes anything on the server.
     fn post_json(&self, url: &str, _body: &str) -> Result<String> {
@@ -351,6 +364,11 @@ impl NetHttp {
     }
 
     fn call_within(&self, url: &str, deadline: Option<Duration>) -> Result<Answer> {
+        self.call_from(url, deadline, 0)
+    }
+
+    /// The same, asking only for what comes after the first `from` bytes (0: all).
+    fn call_from(&self, url: &str, deadline: Option<Duration>, from: u64) -> Result<Answer> {
         if self.github_spent(url) {
             let hint = match self.github_token.is_some() {
                 true => "Try again in a few minutes.",
@@ -358,9 +376,13 @@ impl NetHttp {
             };
             return Err(Error::RateLimited { source: "GitHub", hint: hint.to_string() });
         }
+        let mut request = self.request(url);
+        if from > 0 {
+            request = request.header("Range", &format!("bytes={from}-"));
+        }
         let request = match deadline {
-            Some(deadline) => self.request(url).config().timeout_global(Some(deadline)).build(),
-            None => self.request(url),
+            Some(deadline) => request.config().timeout_global(Some(deadline)).build(),
+            None => request,
         };
         match request.call() {
             Ok(resp) if resp.status().as_u16() < 400 => {
@@ -597,6 +619,75 @@ impl Http for NetHttp {
         }
     }
 
+    fn download_resuming(
+        &self,
+        url: &str,
+        dest: &Path,
+        progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+    ) -> Result<String> {
+        use std::io::{Read, Write};
+        let partial = resume_file(dest);
+        let had = std::fs::metadata(&partial).map(|file| file.len()).unwrap_or(0);
+        let resp = self.call_from(url, None, had)?;
+        // Carried on only where the server sent the rest of this very file ("206",
+        // from where it stopped); otherwise from the start.
+        let carried_on = had > 0
+            && resp.status().as_u16() == 206
+            && header(&resp, "content-range").is_some_and(|range| range.starts_with(&format!("bytes {had}-"))); // (not shown)
+        let rest = header(&resp, "content-length").and_then(|v| v.parse::<u64>().ok());
+        let mut done = if carried_on { had } else { 0 };
+        let total = rest.map(|rest| rest + done);
+        if total.is_some_and(|total| total > MOST_DOWNLOADED) {
+            return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
+        }
+        if let Some(parent) = dest.parent() {
+            std::fs::create_dir_all(parent)?;
+        }
+        let mut hasher = Sha256::new();
+        let mut file = if carried_on {
+            // What came before counts in the checksum of the whole.
+            let mut before = std::fs::File::open(&partial)?;
+            let mut buf = vec![0u8; 64 * 1024];
+            loop {
+                let n = before.read(&mut buf)?;
+                if n == 0 {
+                    break;
+                }
+                hasher.update(&buf[..n]);
+            }
+            std::fs::OpenOptions::new().append(true).open(&partial)?
+        } else {
+            std::fs::File::create(&partial)?
+        };
+        let mut reader = resp.into_body().into_reader();
+        let mut buf = vec![0u8; 64 * 1024];
+        loop {
+            // Gone quiet or cut off: what has come is kept, to carry on from.
+            let n = reader
+                .read(&mut buf)
+                .map_err(|_| Error::Network(format!("{}: the download stopped. Try again.", host_of(url))))?;
+            if n == 0 {
+                break;
+            }
+            file.write_all(&buf[..n])?;
+            hasher.update(&buf[..n]);
+            done += n as u64;
+            if done > MOST_DOWNLOADED {
+                drop(file);
+                let _ = std::fs::remove_file(&partial);
+                return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
+            }
+            // Paused or cancelled: kept, as said above.
+            if !progress(done, total) {
+                return Err(Error::Cancelled);
+            }
+        }
+        file.flush()?;
+        drop(file);
+        std::fs::rename(&partial, dest)?;
+        Ok(hex(&hasher.finalize()))
+    }
+
     fn download(&self, url: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
         let resp = self.call(url)?;
         let total = header(&resp, "content-length").and_then(|v| v.parse::<u64>().ok());
@@ -655,6 +746,14 @@ impl Http for NetHttp {
 /// The most one download may be: far more than any release file, and less than a
 /// server sending without end could fill a disk with.
 pub const MOST_DOWNLOADED: u64 = 32 << 30;
+
+/// Where an unfinished download to `dest` is kept between tries (see
+/// `Http::download_resuming`): beside it, `<name>.part`.
+pub fn resume_file(dest: &Path) -> std::path::PathBuf {
+    let mut name = dest.file_name().unwrap_or_default().to_os_string();
+    name.push(".part");
+    dest.with_file_name(name)
+}
 
 /// A name beside `dest` for the download on its way there, its own among any
 /// others going at once: `dest`'s whole name, this process and a count.
@@ -769,6 +868,15 @@ impl<H: Http> Http for CachedHttp<H> {
         self.inner.download(url, dest, progress)
     }
 
+    fn download_resuming(
+        &self,
+        url: &str,
+        dest: &Path,
+        progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+    ) -> Result<String> {
+        self.inner.download_resuming(url, dest, progress)
+    }
+
     fn quota(&self) -> Option<Quota> {
         self.inner.quota()
     }
@@ -818,6 +926,14 @@ impl<H: Http + ?Sized> Http for std::sync::Arc<H> {
     }
     fn download(&self, url: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
         (**self).download(url, dest, progress)
+    }
+    fn download_resuming(
+        &self,
+        url: &str,
+        dest: &Path,
+        progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+    ) -> Result<String> {
+        (**self).download_resuming(url, dest, progress)
     }
 }
 

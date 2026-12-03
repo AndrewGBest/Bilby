@@ -573,13 +573,15 @@ fn execute_step(
     // Fetched under a name of its own, and given its real one only once it has been
     // checked: a file in the downloads folder is never one that failed its check,
     // and never takes the place of one the person already has there.
-    let staged = crate::http::part_beside(&folder.join(format!(".{}", safe_file_name(&asset.name))));
+    let staged = staged_for(&folder, asset);
     journal::note(format!("Fetching {}", asset.url)); // (not shown)
     let actual = match asset.url.strip_prefix(crate::torrent::DOWNLOADED) {
         // A file a torrent brought, already on this device: copied from where it
         // lies, which must be the person's downloads folder and nowhere else.
         Some(lying) => copy_downloaded(Path::new(lying), &staged, dirs)?,
-        None => http.download(&asset.url, &staged, progress)?,
+        // Paused (or stopped by the network), what has come is kept beside it, and
+        // the next install of the same file carries on from there.
+        None => http.download_resuming(&asset.url, &staged, progress)?,
     };
     let size = std::fs::metadata(&staged).map(|file| file.len()).unwrap_or(0);
     journal::note(format!("Fetched {size} bytes, SHA-256 {actual}")); // (not shown)
@@ -759,6 +761,21 @@ pub fn checked_torrent(http: &dyn Http, asset: &Asset, dirs: &Dirs) -> Result<Op
 
 /// A name in `folder` that nothing has yet: `name` itself, or else "name (2).ext",
 /// "name (3).ext" and so on, as a browser names a second download of one file.
+/// Where a file is fetched to before it is checked: under a name of its own, the same
+/// each time for the same address, so that a paused download is found again.
+fn staged_for(folder: &Path, asset: &Asset) -> PathBuf {
+    use sha2::{Digest, Sha256};
+    let address = crate::http::hex(&Sha256::digest(asset.url.as_bytes()));
+    folder.join(format!(".{}.{}.download", safe_file_name(&asset.name), &address[..12]))
+}
+
+/// What a paused (or broken-off) download of this file has fetched so far, to be thrown
+/// away when the person cancels it: beside where it is fetched to.
+pub fn unfinished(plan: &InstallPlan, asset: &Asset, dirs: &Dirs) -> PathBuf {
+    let folder = if plan.action == Action::FlatpakBundle { dirs.cache.join("bundles") } else { dirs.downloads.clone() };
+    crate::http::resume_file(&staged_for(&folder, asset))
+}
+
 pub(crate) fn free_name(folder: &Path, name: &str) -> PathBuf {
     let first = folder.join(name);
     if std::fs::symlink_metadata(&first).is_err() {

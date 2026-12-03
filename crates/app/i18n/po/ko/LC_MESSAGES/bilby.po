@@ -556,6 +556,10 @@ msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "빌드 및 설치"
 
+msgctxt "ActivityBox"
+msgid "Cancel"
+msgstr "취소"
+
 msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "취소"
@@ -584,6 +588,10 @@ msgctxt "TvShell"
 msgid "Cancel"
 msgstr "취소"
 
+msgctxt "ActivityBox"
+msgid "Cancel downloading {}"
+msgstr "{} 다운로드 취소"
+
 msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "{} 다운로드 취소"
@@ -603,6 +611,10 @@ msgstr "로그인 취소"
 msgctxt "GateOverlay"
 msgid "Cancel the PIN"
 msgstr "PIN 입력 취소"
+
+msgctxt "TvShell"
+msgid "Cancel the download"
+msgstr "다운로드 취소"
 
 msgctxt "LibraryItem"
 msgid "Cancel updating {}"
@@ -2130,9 +2142,33 @@ msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "토큰 붙여 넣기"
 
+msgctxt "ActivityBox"
+msgid "Pause"
+msgstr "일시정지"
+
+msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "일시정지"
+
 msgctxt "VideoControls"
 msgid "Pause"
 msgstr "일시정지"
+
+msgctxt "ActivityBox"
+msgid "Pause downloading {}"
+msgstr "{} 다운로드 일시 중지"
+
+msgctxt "DetailsBody"
+msgid "Pause downloading {}"
+msgstr "{} 다운로드 일시 중지"
+
+msgctxt "TvShell"
+msgid "Pause the download"
+msgstr "다운로드 일시 중지"
+
+msgctxt "TvShell"
+msgid "Paused. Resume carries on from where it stopped."
+msgstr "일시 중지됨. 다시 시작하면 멈춘 곳부터 이어서 받습니다."
 
 msgctxt "SettingsCards"
 msgid "Performance figures"
@@ -2517,6 +2553,22 @@ msgstr "마치려면 이 기기를 다시 시작하세요. 업데이트된 항�
 msgctxt "DesktopShell"
 msgid "Results"
 msgstr "결과"
+
+msgctxt "ActivityBox"
+msgid "Resume"
+msgstr "다시 시작"
+
+msgctxt "DetailsBody"
+msgid "Resume"
+msgstr "다시 시작"
+
+msgctxt "TvShell"
+msgid "Resume"
+msgstr "다시 시작"
+
+msgctxt "ActivityBox"
+msgid "Resume downloading {}"
+msgstr "{} 다운로드 다시 시작"
 
 msgctxt "TvShell"
 msgid "Review"

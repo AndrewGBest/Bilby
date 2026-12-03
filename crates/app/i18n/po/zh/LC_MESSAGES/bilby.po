@@ -556,6 +556,10 @@ msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "构建并安装"
 
+msgctxt "ActivityBox"
+msgid "Cancel"
+msgstr "取消"
+
 msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "取消"
@@ -584,6 +588,10 @@ msgctxt "TvShell"
 msgid "Cancel"
 msgstr "取消"
 
+msgctxt "ActivityBox"
+msgid "Cancel downloading {}"
+msgstr "取消下载 {}"
+
 msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "取消下载 {}"
@@ -603,6 +611,10 @@ msgstr "取消登录"
 msgctxt "GateOverlay"
 msgid "Cancel the PIN"
 msgstr "取消输入 PIN"
+
+msgctxt "TvShell"
+msgid "Cancel the download"
+msgstr "取消下载"
 
 msgctxt "LibraryItem"
 msgid "Cancel updating {}"
@@ -2130,9 +2142,33 @@ msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "粘贴令牌"
 
+msgctxt "ActivityBox"
+msgid "Pause"
+msgstr "暂停"
+
+msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "暂停"
+
 msgctxt "VideoControls"
 msgid "Pause"
 msgstr "暂停"
+
+msgctxt "ActivityBox"
+msgid "Pause downloading {}"
+msgstr "暂停下载 {}"
+
+msgctxt "DetailsBody"
+msgid "Pause downloading {}"
+msgstr "暂停下载 {}"
+
+msgctxt "TvShell"
+msgid "Pause the download"
+msgstr "暂停下载"
+
+msgctxt "TvShell"
+msgid "Paused. Resume carries on from where it stopped."
+msgstr "已暂停。“继续”会从停止的地方接着下载。"
 
 msgctxt "SettingsCards"
 msgid "Performance figures"
@@ -2517,6 +2553,22 @@ msgstr "重启此设备以完成更新：有些已更新的程序仍在以旧版
 msgctxt "DesktopShell"
 msgid "Results"
 msgstr "结果"
+
+msgctxt "ActivityBox"
+msgid "Resume"
+msgstr "继续"
+
+msgctxt "DetailsBody"
+msgid "Resume"
+msgstr "继续"
+
+msgctxt "TvShell"
+msgid "Resume"
+msgstr "继续"
+
+msgctxt "ActivityBox"
+msgid "Resume downloading {}"
+msgstr "继续下载 {}"
 
 msgctxt "TvShell"
 msgid "Review"

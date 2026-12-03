@@ -556,6 +556,10 @@ msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "ビルドしてインストール"
 
+msgctxt "ActivityBox"
+msgid "Cancel"
+msgstr "キャンセル"
+
 msgctxt "DetailsBody"
 msgid "Cancel"
 msgstr "キャンセル"
@@ -584,6 +588,10 @@ msgctxt "TvShell"
 msgid "Cancel"
 msgstr "キャンセル"
 
+msgctxt "ActivityBox"
+msgid "Cancel downloading {}"
+msgstr "{} のダウンロードをキャンセル"
+
 msgctxt "DetailsBody"
 msgid "Cancel downloading {}"
 msgstr "{} のダウンロードをキャンセル"
@@ -603,6 +611,10 @@ msgstr "サインインをキャンセル"
 msgctxt "GateOverlay"
 msgid "Cancel the PIN"
 msgstr "PIN の入力をキャンセル"
+
+msgctxt "TvShell"
+msgid "Cancel the download"
+msgstr "ダウンロードをキャンセル"
 
 msgctxt "LibraryItem"
 msgid "Cancel updating {}"
@@ -2130,9 +2142,33 @@ msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "トークンを貼り付け"
 
+msgctxt "ActivityBox"
+msgid "Pause"
+msgstr "一時停止"
+
+msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "一時停止"
+
 msgctxt "VideoControls"
 msgid "Pause"
 msgstr "一時停止"
+
+msgctxt "ActivityBox"
+msgid "Pause downloading {}"
+msgstr "{} のダウンロードを一時停止"
+
+msgctxt "DetailsBody"
+msgid "Pause downloading {}"
+msgstr "{} のダウンロードを一時停止"
+
+msgctxt "TvShell"
+msgid "Pause the download"
+msgstr "ダウンロードを一時停止"
+
+msgctxt "TvShell"
+msgid "Paused. Resume carries on from where it stopped."
+msgstr "一時停止中です。［再開］で止まったところから続けます。"
 
 msgctxt "SettingsCards"
 msgid "Performance figures"
@@ -2517,6 +2553,22 @@ msgstr "完了するにはこのデバイスを再起動してください。ア
 msgctxt "DesktopShell"
 msgid "Results"
 msgstr "結果"
+
+msgctxt "ActivityBox"
+msgid "Resume"
+msgstr "再開"
+
+msgctxt "DetailsBody"
+msgid "Resume"
+msgstr "再開"
+
+msgctxt "TvShell"
+msgid "Resume"
+msgstr "再開"
+
+msgctxt "ActivityBox"
+msgid "Resume downloading {}"
+msgstr "{} のダウンロードを再開"
 
 msgctxt "TvShell"
 msgid "Review"
