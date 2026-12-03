@@ -888,6 +888,8 @@ export global Store {
     callback open(string);
     // Fetch everything in the category of this name ("" for none in particular).
     callback browse-category(string);
+    // A row of apps (by its title) has come into view: its websites' icons may be fetched.
+    callback row-seen(string);
     callback close-details();
     callback retry-details();
     callback select-version(int);

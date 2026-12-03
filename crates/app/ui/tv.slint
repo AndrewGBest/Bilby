@@ -3034,6 +3034,11 @@ export component TvShell inherits Rectangle {
                     animate y { duration: Theme.smooth; easing: ease-out; }
                     for section[r] in rows : Rectangle {
                         property <int> n: section.apps.length;
+                        // The rows on screen say so (the one pointed at and the two below):
+                        // a website's icon is fetched from the site, so only once seen.
+                        property <bool> in-view: r >= root.cur-row && r < root.cur-row + 3;
+                        init => { if (self.in-view) { Store.row-seen(section.title); } }
+                        changed in-view => { if (self.in-view) { Store.row-seen(section.title); } }
                         // Keep the focused tile in view: scroll once it passes the third column.
                         property <int> shift: r == root.cur-row ? max(0, root.cur-col - 2) : 0;
                         y: r * row-h;
