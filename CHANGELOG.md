@@ -6,6 +6,14 @@ any release may change how something works.
 
 ## Unreleased
 
+- Behind an HTTP proxy every source works: the Snap Store used to turn Bilby away
+  there (a fault in the network library Bilby used, now replaced). A download that
+  stalls for half a minute is stopped and says so, as before.
+- A GitLab search no longer fails because one of the projects it found has turned off
+  its Releases.
+- Three network messages (a connection interrupted, a download stopped, a proxy
+  refusing) are now translated.
+
 - Licences an install accepts for you are never accepted unseen: winget's, a Windows
   program's whose installer runs quietly through Proton, and Microsoft's for the
   runtimes and fonts a run recipe puts in. The app's page lists each with where to

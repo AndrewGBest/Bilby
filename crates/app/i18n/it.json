@@ -2138,5 +2138,9 @@
  "{}'s licence, which its installer would show": "La licenza di {}, che il suo programma di installazione mostrerebbe",
  "{}'s licence, which winget accepts for you": "La licenza di {}, che winget accetta per te",
  "{}, accepted {}": "{}, accettata il {}",
- "The licence of {}": "La licenza di {}"
+ "The licence of {}": "La licenza di {}",
+ "{} took too long to answer. Try again.": "{} ha impiegato troppo a rispondere. Riprova.",
+ "{}: the connection was interrupted. Try again.": "{}: la connessione si è interrotta. Riprova.",
+ "{}: the download stopped. Try again.": "{}: il download si è fermato. Riprova.",
+ "{}: the proxy refused the connection. Check your proxy settings.": "{}: il proxy ha rifiutato la connessione. Controlla le impostazioni del proxy."
 }

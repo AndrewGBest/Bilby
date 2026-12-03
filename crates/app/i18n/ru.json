@@ -2166,5 +2166,9 @@
  "{}'s licence, which its installer would show": "Лицензия {}, которую показал бы её установщик",
  "{}'s licence, which winget accepts for you": "Лицензия {}, которую winget принимает за вас",
  "{}, accepted {}": "{}, принята {}",
- "The licence of {}": "Лицензия {}"
+ "The licence of {}": "Лицензия {}",
+ "{} took too long to answer. Try again.": "{} слишком долго не отвечает. Попробуй ещё раз.",
+ "{}: the connection was interrupted. Try again.": "{}: соединение прервалось. Попробуй ещё раз.",
+ "{}: the download stopped. Try again.": "{}: загрузка остановилась. Попробуй ещё раз.",
+ "{}: the proxy refused the connection. Check your proxy settings.": "{}: прокси отклонил соединение. Проверь настройки прокси."
 }

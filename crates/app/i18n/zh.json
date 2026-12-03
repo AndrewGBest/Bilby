@@ -2110,5 +2110,9 @@
  "{}'s licence, which its installer would show": "{} 的许可，即其安装程序会显示的那份",
  "{}'s licence, which winget accepts for you": "{} 的许可，由 winget 替你接受",
  "{}, accepted {}": "{}，接受于 {}",
- "The licence of {}": "{} 的许可"
+ "The licence of {}": "{} 的许可",
+ "{} took too long to answer. Try again.": "{} 响应时间过长。请重试。",
+ "{}: the connection was interrupted. Try again.": "{}：连接中断。请重试。",
+ "{}: the download stopped. Try again.": "{}：下载已停止。请重试。",
+ "{}: the proxy refused the connection. Check your proxy settings.": "{}：代理拒绝了连接。请检查代理设置。"
 }

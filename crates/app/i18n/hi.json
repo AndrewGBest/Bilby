@@ -2138,5 +2138,9 @@
  "{}'s licence, which its installer would show": "{} का लाइसेंस, जो उसका इंस्टॉलर दिखाता",
  "{}'s licence, which winget accepts for you": "{} का लाइसेंस, जिसे winget आपकी ओर से स्वीकार करता है",
  "{}, accepted {}": "{}, {} को स्वीकार किया",
- "The licence of {}": "{} का लाइसेंस"
+ "The licence of {}": "{} का लाइसेंस",
+ "{} took too long to answer. Try again.": "{} ने जवाब देने में बहुत देर लगाई। फिर से कोशिश करें।",
+ "{}: the connection was interrupted. Try again.": "{}: कनेक्शन टूट गया। फिर से कोशिश करें।",
+ "{}: the download stopped. Try again.": "{}: डाउनलोड रुक गया। फिर से कोशिश करें।",
+ "{}: the proxy refused the connection. Check your proxy settings.": "{}: प्रॉक्सी ने कनेक्शन मना कर दिया। अपनी प्रॉक्सी सेटिंग देखें।"
 }
