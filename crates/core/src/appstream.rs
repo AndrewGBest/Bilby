@@ -19,6 +19,8 @@ pub struct Components {
     by_package: HashMap<String, String>,
     /// `github.com/owner/repo`, lower-cased.
     by_repo: HashMap<String, String>,
+    /// What each package's app is filed under: freedesktop's categories.
+    categories: HashMap<String, Vec<String>>,
 }
 
 /// Where distributions keep their catalogs, current locations first.
@@ -69,6 +71,19 @@ impl Components {
         self.by_package.is_empty() && self.by_repo.is_empty()
     }
 
+    /// The freedesktop categories of the app a package installs, as the catalog files it.
+    pub fn categories_of_package(&self, package: &str) -> &[String] {
+        self.categories.get(package).map(Vec::as_slice).unwrap_or(&[])
+    }
+
+    /// Every package whose app is filed under these categories (by `wanted`), by name.
+    pub fn packages_in(&self, wanted: impl Fn(&[String]) -> bool) -> Vec<&str> {
+        let mut found: Vec<&str> =
+            self.categories.iter().filter(|(_, names)| wanted(names)).map(|(package, _)| package.as_str()).collect();
+        found.sort_unstable();
+        found
+    }
+
     pub fn id_of_package(&self, package: &str) -> Option<&str> {
         self.by_package.get(package).map(String::as_str)
     }
@@ -78,10 +93,15 @@ impl Components {
         self.by_repo.get(&format!("github.com/{}", key.to_lowercase())).map(String::as_str)
     }
 
-    fn add(&mut self, id: &str, packages: &[String], urls: &[String]) {
+    fn add(&mut self, id: &str, packages: &[String], urls: &[String], categories: &[String]) {
         let id = id.trim();
         if id.is_empty() {
             return;
+        }
+        if !categories.is_empty() {
+            for package in packages {
+                self.categories.entry(package.trim().to_string()).or_insert_with(|| categories.to_vec());
+            }
         }
         for package in packages {
             self.by_package.entry(package.trim().to_string()).or_insert_with(|| id.to_string());
@@ -123,7 +143,7 @@ impl Components {
                 })
                 .collect();
             if let Some(id) = texts("id").first() {
-                self.add(id, &texts("pkgname"), &urls);
+                self.add(id, &texts("pkgname"), &urls, &texts("category"));
             }
         }
     }
@@ -132,7 +152,21 @@ impl Components {
     pub fn add_yaml(&mut self, text: &str) {
         for document in text.split("\n---") {
             let (mut id, mut kind, mut packages, mut urls) = (String::new(), String::new(), Vec::new(), Vec::new());
+            let mut categories = Vec::new();
+            let mut in_categories = false;
             for line in document.lines() {
+                // `Categories:`, then `  - AudioVideo` lines.
+                if in_categories {
+                    if let Some(name) = line.trim_start().strip_prefix("- ").filter(|_| line.starts_with(' ')) {
+                        categories.push(name.trim().to_string());
+                        continue;
+                    }
+                    in_categories = false;
+                }
+                if line.trim_end() == "Categories:" {
+                    in_categories = true;
+                    continue;
+                }
                 let value = |key: &str| line.strip_prefix(key).map(|v| v.trim().trim_matches(['\'', '"']).to_string());
                 if let Some(v) = value("ID:") {
                     id = v;
@@ -147,7 +181,7 @@ impl Components {
                 }
             }
             if kind.contains("application") {
-                self.add(&id, &packages, &urls);
+                self.add(&id, &packages, &urls, &categories);
             }
         }
     }
@@ -175,6 +209,10 @@ mod tests {
     <id>org.mozilla.firefox</id>
     <pkgname>firefox</pkgname>
     <name>Firefox</name>
+    <categories>
+      <category>Network</category>
+      <category>WebBrowser</category>
+    </categories>
     <url type="homepage">https://www.mozilla.org/firefox/</url>
   </component>
   <component type="desktop-application">
@@ -190,7 +228,7 @@ mod tests {
   </component>
 </components>"#;
 
-    const YAML: &str = "---\nFile: DEP-11\nVersion: '1.0'\nOrigin: ubuntu-noble-main\n---\nType: desktop-application\nID: org.gnome.Calculator\nPackage: gnome-calculator\nName:\n  C: Calculator\nUrl:\n  homepage: https://github.com/GNOME/gnome-calculator\n---\nType: font\nID: org.example.font\nPackage: fonts-example\n";
+    const YAML: &str = "---\nFile: DEP-11\nVersion: '1.0'\nOrigin: ubuntu-noble-main\n---\nType: desktop-application\nID: org.gnome.Calculator\nPackage: gnome-calculator\nName:\n  C: Calculator\nCategories:\n  - Utility\n  - Calculator\nUrl:\n  homepage: https://github.com/GNOME/gnome-calculator\n---\nType: font\nID: org.example.font\nPackage: fonts-example\n";
 
     #[test]
     fn packages_and_repositories_are_linked_to_their_ids() {
@@ -198,6 +236,11 @@ mod tests {
         c.add_xml(XML);
         c.add_yaml(YAML);
         assert_eq!(c.id_of_package("firefox"), Some("org.mozilla.firefox"));
+        // What each is filed under, from either kind of catalog.
+        assert_eq!(c.categories_of_package("firefox"), ["Network", "WebBrowser"]);
+        assert_eq!(c.categories_of_package("gnome-calculator"), ["Utility", "Calculator"]);
+        assert!(c.categories_of_package("notes").is_empty());
+        assert_eq!(c.packages_in(|names| names.iter().any(|n| n == "WebBrowser")), ["firefox"]);
         assert_eq!(c.id_of_package("notes-git"), Some("io.example.Notes.desktop"));
         assert_eq!(c.id_of_repo("example/notes"), Some("io.example.Notes.desktop"), "whatever its case");
         assert_eq!(c.id_of_repo("wrong/place"), None, "a bug tracker is not the project's home");

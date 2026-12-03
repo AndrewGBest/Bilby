@@ -200,8 +200,11 @@ impl Catalog {
             asked.into_iter().filter_map(|answer| answer.join().ok()).collect()
         });
         let tags: Vec<String> = filed.iter().flat_map(|(tags, _)| tags.clone()).collect();
-        let words =
-            telling_words(&format!("{} {} {}", app.category.as_deref().unwrap_or(""), tags.join(" "), app.summary));
+        let words = {
+            let kinds: Vec<&str> =
+                app.categories.iter().filter_map(|key| crate::categories::by_key(key)).map(|c| c.title).collect();
+            telling_words(&format!("{} {} {}", kinds.join(" "), tags.join(" "), app.summary))
+        };
         let shared = |other: &AppSummary| {
             let theirs = telling_words(&format!("{} {}", other.name, other.summary));
             words.iter().filter(|word| theirs.contains(word)).count()

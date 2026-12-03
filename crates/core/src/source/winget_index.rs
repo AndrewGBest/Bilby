@@ -494,6 +494,22 @@ pub fn agreements_in(text: &str, app: &crate::model::AppSummary) -> Vec<crate::a
     found
 }
 
+/// The tags a version's description file lists (`Tags:` and its `- tag` lines).
+pub fn tags_in(text: &str) -> Vec<String> {
+    let mut inside = false;
+    let mut tags = Vec::new();
+    for line in text.lines() {
+        if !line.starts_with([' ', '-']) {
+            inside = line.trim_end() == "Tags:";
+            continue;
+        }
+        if let Some(tag) = line.trim_start().strip_prefix("- ").filter(|_| inside) {
+            tags.push(tag.trim().trim_matches(['"', '\'']).to_string());
+        }
+    }
+    tags
+}
+
 /// What a version's description file says: (publisher, summary, homepage, licence).
 pub fn description_in(text: &str) -> (String, String, String, String) {
     let top = |key: &str| {

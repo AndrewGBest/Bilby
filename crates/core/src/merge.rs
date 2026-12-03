@@ -272,6 +272,19 @@ pub fn group(apps: Vec<AppSummary>) -> Vec<Group> {
             None => groups.push(Group { lead: app, others: Vec::new(), why: Why::Ranked }),
         }
     }
+    // One app's card is of the kinds any of its sources files it under: Steam may say
+    // what kind of game it is where Flathub does not.
+    for group in &mut groups {
+        let said: Vec<crate::categories::map::Filed> = group
+            .others
+            .iter()
+            .flat_map(|other| {
+                let game = other.game_kind;
+                other.categories.iter().map(move |key| crate::categories::map::Filed { category: Some(key), game })
+            })
+            .collect();
+        crate::categories::map::file(&mut group.lead, said);
+    }
     // A Windows build does not lead where the same app is made for this system: GIMP
     // from Flathub, not GIMP's Windows installer through Proton. (On Windows the
     // others cannot run, so nothing changes there.)

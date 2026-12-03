@@ -100,7 +100,8 @@ impl Package {
             popularity: Some(self.num_votes),
             homepage: format!("https://aur.archlinux.org/packages/{}", self.name),
             license: self.license.first().cloned(),
-            category: None,
+            categories: Vec::new(),
+            game_kind: None,
             version: Some(self.version.clone()),
             install_label: None,
             warning: match (self.out_of_date, &self.maintainer) {
@@ -181,7 +182,11 @@ impl Source for Aur {
     }
 
     fn summary(&self, key: &str) -> Result<AppSummary> {
-        Ok(self.info(key)?.summary())
+        let pkg = self.info(key)?;
+        let mut app = pkg.summary();
+        // Its keywords, where one plainly names a kind of app.
+        crate::categories::map::file(&mut app, pkg.keywords.iter().map(|word| crate::categories::map::word(word)));
+        Ok(app)
     }
 
     /// Many names in one question, as the AUR allows: a computer may have dozens of

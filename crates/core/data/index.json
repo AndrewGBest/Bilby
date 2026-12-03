@@ -1,6 +1,6 @@
 {
   "apps": [
-    {"id": "github:AndrewGBest/Longboard", "name": "Longboard", "author": "AndrewGBest", "summary": "A web browser for the TV, driven with a remote. Websites added from this store open in it.", "category": "Handy tools", "os": ["linux"], "tv": true},
+    {"id": "github:AndrewGBest/Longboard", "name": "Longboard", "author": "AndrewGBest", "summary": "A web browser for the TV, driven with a remote. Websites added from this store open in it.", "category": "Utilities", "os": ["linux"], "tv": true},
     {"id": "flathub:com.valvesoftware.Steam", "name": "Steam", "author": "Valve", "summary": "Your games, with Big Picture mode made for a TV and a controller.", "category": "Games", "os": ["linux"], "tv": true},
     {"id": "winget:Valve.Steam", "name": "Steam", "author": "Valve", "summary": "Your games, with Big Picture mode made for a TV and a controller.", "category": "Games", "os": ["windows"], "tv": true},
     {"id": "brew:steam", "name": "Steam", "author": "Valve", "summary": "Your games, with Big Picture mode made for a TV and a controller.", "category": "Games", "os": ["macos"], "tv": true},
@@ -22,10 +22,10 @@
     {"id": "flathub:io.github.streetpea.Chiaki4deck", "name": "chiaki-ng", "author": "Street Pea", "summary": "Play your PlayStation on this screen, over your network.", "category": "Games", "os": ["linux"], "tv": true},
     {"id": "flathub:io.github.unknownskl.greenlight", "name": "Greenlight", "author": "UnknownSKL", "summary": "Xbox cloud gaming, and games streamed from your own Xbox.", "category": "Games", "os": ["linux"], "tv": true},
     {"id": "flathub:org.pegasus_frontend.Pegasus", "name": "Pegasus", "author": "Mátyás Mustoha", "summary": "One library for all your games, browsed with a controller.", "category": "Games", "os": ["linux"], "tv": true},
-    {"id": "github:localsend/localsend", "name": "LocalSend", "author": "localsend", "summary": "Share files with nearby devices over the local network.", "category": "Handy tools", "os": ["windows", "linux", "macos", "android"]},
-    {"id": "github:rustdesk/rustdesk", "name": "RustDesk", "author": "rustdesk", "summary": "Open-source remote desktop.", "category": "Handy tools", "os": ["windows", "linux", "macos", "android"]},
-    {"id": "github:syncthing/syncthing", "name": "Syncthing", "author": "syncthing", "summary": "Continuous file synchronization between your devices.", "category": "Handy tools", "os": ["windows", "linux", "macos"]},
-    {"id": "github:ImranR98/Obtainium", "name": "Obtainium", "author": "ImranR98", "summary": "Get Android app updates directly from their source.", "category": "Handy tools", "os": ["android"]},
+    {"id": "github:localsend/localsend", "name": "LocalSend", "author": "localsend", "summary": "Share files with nearby devices over the local network.", "category": "Utilities", "os": ["windows", "linux", "macos", "android"]},
+    {"id": "github:rustdesk/rustdesk", "name": "RustDesk", "author": "rustdesk", "summary": "Open-source remote desktop.", "category": "Utilities", "os": ["windows", "linux", "macos", "android"]},
+    {"id": "github:syncthing/syncthing", "name": "Syncthing", "author": "syncthing", "summary": "Continuous file synchronization between your devices.", "category": "Utilities", "os": ["windows", "linux", "macos"]},
+    {"id": "github:ImranR98/Obtainium", "name": "Obtainium", "author": "ImranR98", "summary": "Get Android app updates directly from their source.", "category": "Utilities", "os": ["android"]},
     {"id": "github:helix-editor/helix", "name": "Helix", "author": "helix-editor", "summary": "A post-modern modal text editor.", "category": "Developer tools", "os": ["windows", "linux", "macos"]},
     {"id": "github:neovim/neovim", "name": "Neovim", "author": "neovim", "summary": "Vim-fork focused on extensibility and usability.", "category": "Developer tools", "os": ["windows", "linux", "macos"]},
     {"id": "github:BurntSushi/ripgrep", "name": "ripgrep", "author": "BurntSushi", "summary": "Recursively search directories for a regex pattern.", "category": "Developer tools", "os": ["windows", "linux", "macos"]},
@@ -40,7 +40,7 @@
     {"id": "github:yuliskov/SmartTube", "name": "SmartTube", "author": "yuliskov", "summary": "A YouTube player made for Android TV.", "category": "Music and video", "os": ["android"], "tv": true, "tv_only": true},
     {"id": "github:TeamNewPipe/NewPipe", "name": "NewPipe", "author": "TeamNewPipe", "summary": "A lightweight streaming front-end for Android.", "category": "Music and video", "os": ["android"]},
     {"id": "github:mpv-android/mpv-android", "name": "mpv for Android", "author": "mpv-android", "summary": "Video player for Android based on libmpv.", "category": "Music and video", "os": ["android"]},
-    {"id": "aur:paru", "name": "paru", "author": "AUR", "summary": "Feature packed AUR helper.", "category": "Arch User Repository", "os": ["arch"]},
-    {"id": "aur:yay", "name": "yay", "author": "AUR", "summary": "Yet another yogurt. Pacman wrapper and AUR helper written in Go.", "category": "Arch User Repository", "os": ["arch"]}
+    {"id": "aur:paru", "name": "paru", "author": "AUR", "summary": "Feature packed AUR helper.", "category": "Developer tools", "os": ["arch"]},
+    {"id": "aur:yay", "name": "yay", "author": "AUR", "summary": "Yet another yogurt. Pacman wrapper and AUR helper written in Go.", "category": "Developer tools", "os": ["arch"]}
   ]
 }

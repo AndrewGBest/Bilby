@@ -765,11 +765,32 @@ pub struct SystemRepos {
     platform: Platform,
     /// Parsed databases, kept until the files on disk change.
     cache: Mutex<Option<(Fingerprint, Arc<Vec<SystemPackage>>)>>,
+    /// Where the distribution keeps its AppStream catalog, and the catalog once read:
+    /// what kind of app each package is, with no network request.
+    appstream: Vec<std::path::PathBuf>,
+    kinds: std::sync::OnceLock<crate::appstream::Components>,
 }
 
 impl SystemRepos {
     pub fn new(backend: Backend, platform: Platform) -> SystemRepos {
-        SystemRepos { backend, platform, cache: Mutex::new(None) }
+        SystemRepos {
+            backend,
+            platform,
+            cache: Mutex::new(None),
+            appstream: crate::appstream::system_dirs(),
+            kinds: std::sync::OnceLock::new(),
+        }
+    }
+
+    /// Read the AppStream catalog from these folders instead (a test's).
+    pub fn with_appstream(mut self, dirs: Vec<std::path::PathBuf>) -> SystemRepos {
+        self.appstream = dirs;
+        self
+    }
+
+    /// The distribution's AppStream catalog, read the first time it is needed.
+    pub fn kinds(&self) -> &crate::appstream::Components {
+        self.kinds.get_or_init(|| crate::appstream::Components::load(&self.appstream))
     }
 
     /// Every package the system's package manager could install, parsed once and
@@ -812,7 +833,7 @@ impl SystemRepos {
 
     /// Without reading the installed-package records (callers that list many do it once).
     fn summary_of_without_lookup(&self, package: &SystemPackage) -> AppSummary {
-        AppSummary {
+        let mut app = AppSummary {
             id: AppId::new(self.backend.kind(), package.name.clone()),
             name: package.name.clone(),
             author: package.repo.clone(),
@@ -820,7 +841,8 @@ impl SystemRepos {
             popularity: None,
             homepage: package.homepage.clone(),
             license: (!package.license.is_empty()).then(|| package.license.clone()),
-            category: None,
+            categories: Vec::new(),
+            game_kind: None,
             version: Some(package.version.clone()),
             install_label: None,
             warning: None,
@@ -839,7 +861,10 @@ impl SystemRepos {
             controls: Default::default(),
             adult: false,
             restricted: false,
-        }
+        };
+        // What kind of app it is, as the distribution's catalog files it.
+        crate::categories::map::file_freedesktop(&mut app, self.kinds().categories_of_package(&package.name));
+        app
     }
 }
 

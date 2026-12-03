@@ -410,6 +410,8 @@ impl Source for Winget {
                     app.homepage = homepage;
                 }
                 app.agreements = super::winget_index::agreements_in(&text, &app);
+                let tags = super::winget_index::tags_in(&text);
+                crate::categories::map::file(&mut app, tags.iter().map(|tag| crate::categories::map::word(tag)));
             }
             return Ok(app);
         }

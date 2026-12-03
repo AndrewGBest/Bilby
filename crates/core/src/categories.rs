@@ -17,7 +17,7 @@ pub struct Category {
     /// Its name, as shown.
     pub title: &'static str,
     /// What the hand-kept lists call it (see [`essentials::Essential::shelf`]).
-    key: &'static str,
+    pub key: &'static str,
     /// Flathub's lists of it, as paths under its `collection/`.
     pub flathub: &'static [&'static str],
     /// Offered on a TV. Nobody writes code from the sofa.
@@ -26,7 +26,7 @@ pub struct Category {
 
 /// Every category, in the order they are shown: what people watch, hear and play
 /// first, then what they do, then what they work with.
-pub const ALL: [Category; 13] = [
+pub const ALL: [Category; 14] = [
     Category {
         title: "Video",
         key: "video",
@@ -62,12 +62,65 @@ pub const ALL: [Category; 13] = [
         flathub: &["category/Education?", "category/Science?"],
         tv: true,
     },
+    // Exercise, sleep, medication and the like: freedesktop's HealthFitness, and a
+    // category at Snap, F-Droid, Google Play, Apple and Microsoft. Mostly filled on a
+    // phone; hidden where nothing fills it.
+    Category { title: "Health and fitness", key: "health", flathub: &[], tv: false },
     Category { title: "Developer tools", key: "develop", flathub: &["category/Development?"], tv: false },
     Category { title: "Utilities", key: "utilities", flathub: &["category/Utility?", "category/System?"], tv: true },
     // Whole systems to put on a computer, which their makers give away as images:
     // filled by recipes, and fetched by torrent from the makers' own sites.
     Category { title: "Operating systems", key: "systems", flathub: &[], tv: false },
 ];
+
+pub mod map;
+
+/// A kind of game: the one category with a second level, because every store has one
+/// for games and they agree closely (freedesktop's game categories, Apple's 16,
+/// Google's 17, Microsoft's 20 genres, F-Droid's game kinds, GOG's genres, Steam's
+/// genre tags). Launchers and game tools stand apart from the games they start.
+pub struct GameKind {
+    pub title: &'static str,
+    pub key: &'static str,
+}
+
+pub const GAME_KINDS: [GameKind; 13] = [
+    GameKind { title: "Action", key: "action" },
+    GameKind { title: "Adventure", key: "adventure" },
+    GameKind { title: "Arcade and platform", key: "arcade" },
+    GameKind { title: "Puzzle and word", key: "puzzle" },
+    GameKind { title: "Board and card", key: "board" },
+    GameKind { title: "Role-playing", key: "rpg" },
+    GameKind { title: "Shooter", key: "shooter" },
+    GameKind { title: "Strategy", key: "strategy" },
+    GameKind { title: "Simulation", key: "simulation" },
+    GameKind { title: "Racing", key: "racing" },
+    GameKind { title: "Sports", key: "sports" },
+    GameKind { title: "Kids and family", key: "kids" },
+    GameKind { title: "Launchers and game tools", key: "launchers" },
+];
+
+/// The home page's rows of kinds, each a named group of categories: "Music and video"
+/// is two of them. A row and a category that mean the same have the same name.
+pub const ROWS: [(&str, &[&str]); 7] = [
+    ("Web browsers", &["browsers"]),
+    ("Music and video", &["video", "music"]),
+    ("Chat and social", &["chat"]),
+    ("Games", &["games"]),
+    ("Work and create", &["office", "graphics"]),
+    ("Utilities", &["utilities"]),
+    ("Developer tools", &["develop"]),
+];
+
+/// The categories a home row (or the bundled index, which files apps by row) holds.
+pub fn row_keys(row: &str) -> &'static [&'static str] {
+    ROWS.iter().find(|(title, _)| *title == row).map(|(_, keys)| *keys).unwrap_or(&[])
+}
+
+/// The category with this key.
+pub fn by_key(key: &str) -> Option<&'static Category> {
+    ALL.iter().find(|category| category.key == key)
+}
 
 /// Every key a hand-kept list may file an app under.
 pub fn keys() -> Vec<&'static str> {
@@ -79,7 +132,7 @@ pub fn find(title: &str) -> Option<&'static Category> {
 }
 
 /// The category a listed website belongs in, by what the site is for.
-fn key_of_site(site: &web::Site) -> &'static str {
+pub(crate) fn key_of_site(site: &web::Site) -> &'static str {
     match site.kind.as_str() {
         "watch" => "video",
         "listen" => "music",
@@ -126,6 +179,17 @@ impl Category {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn health_and_the_kinds_of_game_are_kept_apart_from_the_rest() {
+        assert!(find("Health and fitness").is_some_and(|c| c.key == "health" && by_key("health").is_some()));
+        let keys: Vec<&str> = GAME_KINDS.iter().map(|k| k.key).collect();
+        let mut once = keys.clone();
+        once.sort_unstable();
+        once.dedup();
+        assert_eq!(once.len(), keys.len());
+        assert!(keys.iter().all(|key| by_key(key).is_none()), "a kind of game is not a category");
+    }
 
     #[test]
     fn every_category_is_one_plain_kind_of_app() {

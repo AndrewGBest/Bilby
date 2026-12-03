@@ -86,6 +86,9 @@ struct Described {
     author: Option<Named>,
     #[serde(rename = "aggregateRating", default)]
     rating: Option<Rated>,
+    /// Its category, as the ids in Google Play's addresses: "VIDEO_PLAYERS".
+    #[serde(rename = "applicationCategory", default)]
+    category: Option<String>,
     #[serde(default)]
     offers: Option<Vec<Offer>>,
 }
@@ -204,6 +207,7 @@ impl Source for GooglePlay {
         app.summary = described.description.unwrap_or_default().trim().chars().take(160).collect();
         app.homepage = store_page(key);
         app.icon_url = described.image.as_deref().and_then(own_picture);
+        crate::categories::map::file(&mut app, described.category.as_deref().map(crate::categories::map::play));
         if let Some(rated) = described.rating {
             let (stars, count) = (number(&rated.value).unwrap_or(0.0) as f32, number(&rated.count).unwrap_or(0.0));
             if count >= 5.0 && stars > 0.0 {

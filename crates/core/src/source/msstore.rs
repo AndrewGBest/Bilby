@@ -242,7 +242,15 @@ impl Product {
         app.version = self.version.clone().filter(|version| !version.trim().is_empty());
         app.price = self.price();
         app.icon_url = self.icon();
-        app.category = self.categories.as_ref().and_then(|all| all.first().cloned());
+        let filed: Vec<_> =
+            self.categories.iter().flatten().map(|name| crate::categories::map::msstore(name)).collect();
+        app.categories = filed.iter().filter_map(|f| f.category).fold(Vec::new(), |mut keys, key| {
+            if !keys.contains(&key) && keys.len() < 2 {
+                keys.push(key);
+            }
+            keys
+        });
+        app.game_kind = filed.iter().find_map(|f| f.game);
         let stars = self.average_rating.as_ref().and_then(Value::as_f64).unwrap_or(0.0) as f32;
         let count = self.rating_count.as_ref().or(self.ratings_count.as_ref()).and_then(count_of).unwrap_or(0);
         if count >= 5 && stars > 0.0 {
