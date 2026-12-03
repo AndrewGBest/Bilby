@@ -548,7 +548,7 @@ fn a_list_of_apps_goes_to_another_device_and_becomes_favourites_there() {
     second.store().invoke_bring_in_app_list();
     assert_eq!(
         second.store().get_toast(),
-        "2 apps from your list are now in your favourites. Open each to install it here."
+        "2 apps from your list are now in your favourites. Install them all from there."
     );
     let state = second.saved();
     let marked: Vec<&str> = state.favourites.iter().map(|app| app.id.as_str()).collect();
@@ -559,7 +559,44 @@ fn a_list_of_apps_goes_to_another_device_and_becomes_favourites_there() {
     assert_eq!(second.store().get_toast(), "Everything on that list is already here.");
     std::fs::write(second.dirs.downloads.join("bilby-apps.json"), "{\"something\": 1}").unwrap();
     second.store().invoke_bring_in_app_list();
-    assert_eq!(second.store().get_toast(), "That file is not a list of apps saved by Bilby.");
+    assert_eq!(second.store().get_toast(), "That file is not a list of apps saved by Bilby or by winget.");
+}
+
+/// A list from a Windows computer (winget's export) brought to a Linux one: each app as
+/// this device has it, and those with no version here named.
+#[test]
+fn a_windows_list_of_apps_becomes_this_devices_versions() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    std::fs::create_dir_all(&s.dirs.downloads).unwrap();
+    let export = r#"{"Sources":[{"Packages":[{"PackageIdentifier":"Mozilla.Firefox"},{"PackageIdentifier":"VideoLAN.VLC"},
+        {"PackageIdentifier":"Some.WindowsOnlyTool"}]}]}"#;
+    std::fs::write(s.dirs.downloads.join("bilby-apps.json"), export).unwrap();
+    s.store().invoke_bring_in_app_list();
+    let toast = s.store().get_toast().to_string();
+    assert!(toast.starts_with("2 apps from your list are now in your favourites."), "{toast}");
+    assert!(toast.ends_with("No version for this device: WindowsOnlyTool."), "{toast}");
+    let marked: Vec<String> = s.saved().favourites.iter().map(|app| app.id.clone()).collect();
+    assert!(marked.iter().all(|id| !id.starts_with("winget:")), "this device's versions: {marked:?}");
+    assert!(s.saved().favourites.iter().any(|app| app.name == "VLC"));
+}
+
+/// Every favourite not here yet is installed in one go, one after another; one that
+/// needs the person (an archive to unpack) is named, for its own page.
+#[test]
+fn favourites_are_installed_in_one_go() {
+    let s = start("linux-x64-arch", Shell::Desktop);
+    for id in ["github:tidewave/tidewave", "github:kestrel-sh/kestrel"] {
+        s.app.open(&s.ui, id);
+        s.store().invoke_toggle_favourite();
+    }
+    assert_eq!(s.store().get_favourites_to_install(), 2);
+    s.click("Library");
+    s.click("Install all 2 favourites that are not here yet");
+    let library: Vec<String> = s.saved().library.iter().map(|app| app.id.clone()).collect();
+    assert_eq!(library, ["github:tidewave/tidewave"], "the AppImage, with nobody there");
+    let toast = s.store().get_toast().to_string();
+    assert!(toast.contains("Open these to install them: Kestrel") || toast.contains("Kestrel"), "{toast}");
+    assert_eq!(s.store().get_favourites_to_install(), 1);
 }
 
 #[test]

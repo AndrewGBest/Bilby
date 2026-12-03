@@ -1144,3 +1144,26 @@ fn what_a_phone_types_lands_where_the_keyboard_was_typing() {
     store.invoke_osk_open();
     assert_eq!(store.get_handoff_address(), "");
 }
+
+/// On a TV, the Library's Favourites row starts with a tile that installs them all,
+/// while some are not here yet.
+#[test]
+fn a_tv_installs_its_favourites_from_a_tile() {
+    let s = start("linux-tv", Shell::Tv);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.store().invoke_toggle_favourite();
+    let favourites = |s: &Session| -> Vec<String> {
+        let rows = s.store().get_tv_library_rows();
+        let row = rows.iter().find(|row| row.title == "Favourites").expect("the row");
+        row.apps.iter().map(|card| card.id.to_string()).collect()
+    };
+    let ids = favourites(&s);
+    assert_eq!(ids.first().map(String::as_str), Some("install:favourites"), "{ids:?}");
+    assert!(ids.contains(&"github:tidewave/tidewave".to_string()));
+    s.store().invoke_open("install:favourites".into());
+    let toast = s.store().get_toast().to_string();
+    assert!(
+        toast.starts_with("Installing 1 app") || toast.starts_with("None of them") || toast.contains("Open these"),
+        "{toast}"
+    );
+}

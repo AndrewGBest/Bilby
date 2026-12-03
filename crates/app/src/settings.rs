@@ -677,9 +677,10 @@ impl App {
         }
     }
 
-    /// Read a list saved on another device from the downloads folder. Its apps
-    /// become favourites here, not library entries: they are not installed on
-    /// this device, and each is one press from being so.
+    /// Read a list of apps from the downloads folder: one Bilby saved on another
+    /// device, or `winget export`'s file from a Windows computer (saved under the same
+    /// name). Its apps become favourites here, each as this device has it, not library
+    /// entries: they are not installed here yet ("Install them all" does that).
     pub fn bring_in_app_list(&self, ui: &AppWindow) {
         let file = self.downloads_folder().join(APP_LIST);
         let text = match std::fs::read_to_string(&file) {
@@ -692,27 +693,14 @@ impl App {
                 )
             }
         };
-        let Ok(list) = serde_json::from_str::<bilby_core::state::Backup>(&text) else {
-            return self.toast(ui, "That file is not a list of apps saved by Bilby.", true);
+        let Some(wanted) = bilby_core::bundle::read(&text) else {
+            return self.toast(ui, "That file is not a list of apps saved by Bilby or by winget.", true);
         };
-        if list.bilby_backup == 0 {
-            return self.toast(ui, "That file is not a list of apps saved by Bilby.", true);
-        }
-        let wanted: Vec<bilby_core::state::Favourite> = list
-            .library
-            .iter()
-            .map(|app| bilby_core::state::Favourite {
-                id: app.id.clone(),
-                name: app.name.clone(),
-                author: app.author.clone(),
-                summary: app.summary.clone(),
-            })
-            .chain(list.favourites)
-            .filter(|app| AppId::parse(&app.id).is_some_and(|id| bilby_core::model::valid_key(id.source, &id.key)))
-            .collect();
+        let platform = self.platform.read().unwrap().clone();
+        let here = bilby_core::bundle::for_here(wanted, &self.catalog().active_sources(), &platform);
         let mut added = 0;
         self.update_state(ui, |state| {
-            for app in wanted {
+            for app in here.apps {
                 // What is already here, installed or marked, stays as it is.
                 if state.installed(&app.id).is_none() && !state.is_favourite(&app.id) {
                     state.favourites.push(app);
@@ -721,13 +709,16 @@ impl App {
             }
         });
         self.refresh(ui);
-        let said = match added {
+        let mut said = match added {
             0 => "Everything on that list is already here.".to_string(),
             n => {
-                format!("{} from your list are now in your favourites. Open each to install it here.", plural(n, "app"))
+                format!("{} from your list are now in your favourites. Install them all from there.", plural(n, "app"))
             }
         };
-        self.toast(ui, &said, false);
+        if !here.missing.is_empty() {
+            said = format!("{said} No version for this device: {}.", here.missing.join(", "));
+        }
+        self.toast(ui, &said, !here.missing.is_empty() && added == 0);
     }
 
     /// Choose the folder downloads go to, with the system's own dialog.

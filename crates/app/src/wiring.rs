@@ -422,6 +422,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     });
     on!(on_resume_install, |app, ui, id| { app.resume_install(ui, &id) });
     on!(on_discard_paused, |app, ui, id| { app.discard_paused(ui, &id) });
+    on!(on_install_favourites, |app, ui| { app.install_favourites(ui) });
     on!(on_check_updates, |app, ui| { app.check_updates(ui, true) });
     on!(on_update_app, |app, ui, id| { app.update_app(ui, &id) });
     on!(on_update_all, |app, ui| { app.update_all(ui) });

@@ -111,6 +111,8 @@ pub(crate) const SORT_CARD: &str = "sort:"; // (not shown)
 pub(crate) const FREE_CARD: &str = "free:"; // (not shown)
 pub(crate) const SOURCE_CARD: &str = "source:"; // (not shown)
 pub(crate) const KIND_CARD: &str = "kind:"; // (not shown)
+/// A TV's tile that installs every favourite not here yet.
+pub(crate) const INSTALL_ALL_CARD: &str = "install:favourites"; // (not shown)
 pub(crate) const BROWSE_CARD: &str = "browse:"; // (not shown)
 
 impl App {

@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- The Library's favourites can be installed in one go ("Install them all"; on a TV,
+  the first tile of the Favourites row): each not here yet, the best file for this
+  device, one after another. Those that need you (a password, an installer, an archive
+  to unpack) are named, for their own page.
+- A list of apps from a Windows computer (`winget export -o bilby-apps.json`) can be
+  brought in like Bilby's own: each app becomes this device's version of it (Firefox
+  from Flathub on Linux, say), and those with no version here are named.
 - A download can be paused and resumed: Pause on its page or in Activity (on a TV, in
   its More list) keeps what has come, and Resume (or installing it again) carries on
   from there. A download the network broke off carries on the same way next time.

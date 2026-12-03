@@ -900,6 +900,9 @@ export global Store {
     callback pause-install();
     callback resume-install(string);
     callback discard-paused(string);
+    // Install every favourite that is not here yet, one after another; how many there are.
+    callback install-favourites();
+    in property <int> favourites-to-install;
     callback check-updates();
     callback update-app(string);
     callback update-all();

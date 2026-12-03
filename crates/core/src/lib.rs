@@ -25,6 +25,7 @@ pub mod appstream;
 pub mod archive;
 pub mod asset;
 pub mod bbcode;
+pub mod bundle;
 pub mod catalog;
 pub mod categories;
 pub mod compat;
