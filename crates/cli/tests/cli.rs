@@ -202,11 +202,12 @@ fn a_library_moves_between_devices_with_export_and_import() {
 
 /// An older version in the library is upgraded as the app would (the file it replaces
 /// taken away), and a removed app leaves the library with the file the store placed.
+/// (As an Arch computer, where the demo's best file is an AppImage, whatever runs it.)
 #[cfg(target_os = "linux")]
 #[test]
 fn upgrade_then_remove() {
     let home = home();
-    let installed = run_in(&home, &["--demo", "install", "github:tidewave/tidewave"]);
+    let installed = run_in(&home, &["--demo", "--as", "linux-x64-arch", "install", "github:tidewave/tidewave"]);
     assert!(installed.status.success(), "{}", String::from_utf8_lossy(&installed.stderr));
     // As if it had been installed a version ago.
     let state = find(&home, "demo-state.json").expect("the library");
@@ -217,17 +218,17 @@ fn upgrade_then_remove() {
         std::fs::read_to_string(&state).unwrap().replace("v3.4.0", "v3.3.0").replace("3.4.0-x86_64", "3.3.0-x86_64");
     std::fs::write(&state, text).unwrap();
 
-    let upgraded = run_in(&home, &["--demo", "upgrade"]);
+    let upgraded = run_in(&home, &["--demo", "--as", "linux-x64-arch", "upgrade"]);
     let said = String::from_utf8_lossy(&upgraded.stdout);
     assert!(upgraded.status.success() && said.contains("v3.3.0 → v3.4.0") && said.contains("1 updated"), "{said}");
     assert!(placed.is_file() && !older.exists(), "the new file in place of the old");
-    let again = run_in(&home, &["--demo", "upgrade"]);
+    let again = run_in(&home, &["--demo", "--as", "linux-x64-arch", "upgrade"]);
     assert!(String::from_utf8_lossy(&again.stdout).contains("Everything is up to date."));
-    let unknown = run_in(&home, &["--demo", "upgrade", "github:no/such"]);
+    let unknown = run_in(&home, &["--demo", "--as", "linux-x64-arch", "upgrade", "github:no/such"]);
     assert!(!unknown.status.success());
 
-    let removed = run_in(&home, &["--demo", "remove", "github:tidewave/tidewave"]);
+    let removed = run_in(&home, &["--demo", "--as", "linux-x64-arch", "remove", "github:tidewave/tidewave"]);
     assert!(removed.status.success() && !placed.exists(), "{}", String::from_utf8_lossy(&removed.stdout));
-    assert!(String::from_utf8_lossy(&run_in(&home, &["--demo", "library"]).stdout).contains("Nothing here yet"));
-    assert!(!run_in(&home, &["--demo", "remove", "github:tidewave/tidewave"]).status.success(), "not there any more");
+    assert!(String::from_utf8_lossy(&run_in(&home, &["--demo", "--as", "linux-x64-arch", "library"]).stdout).contains("Nothing here yet"));
+    assert!(!run_in(&home, &["--demo", "--as", "linux-x64-arch", "remove", "github:tidewave/tidewave"]).status.success(), "not there any more");
 }
