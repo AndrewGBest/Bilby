@@ -55,7 +55,8 @@ pub enum Backend {
     /// `local_dir` has one `name-version` directory per installed package.
     Pacman { sync_dir: PathBuf, conf: PathBuf, local_dir: PathBuf },
     /// `status` is dpkg's record of what is installed.
-    Apt { lists_dir: PathBuf, status: PathBuf },
+    /// `etc` holds apt's own settings: the person's pins in `preferences`.
+    Apt { lists_dir: PathBuf, status: PathBuf, etc: PathBuf },
     /// Fedora and its relatives. dnf keeps its lists in a format of its own, so it is
     /// asked for them: `dnf` is the program, `rpm` the one that says what is installed,
     /// and `cache_dirs` are watched to notice a refresh.
@@ -76,7 +77,11 @@ impl Backend {
         }
     }
     pub fn system_apt() -> Backend {
-        Backend::Apt { lists_dir: "/var/lib/apt/lists".into(), status: "/var/lib/dpkg/status".into() }
+        Backend::Apt {
+            lists_dir: "/var/lib/apt/lists".into(),
+            status: "/var/lib/dpkg/status".into(),
+            etc: "/etc/apt".into(),
+        }
     }
 
     pub fn system_dnf() -> Backend {
@@ -320,11 +325,16 @@ impl Backend {
                 }
                 out
             }
-            Backend::Apt { .. } => {
-                let mut newest: HashMap<String, SystemPackage> = HashMap::new();
+            Backend::Apt { lists_dir, etc, .. } => {
+                // What apt would install: the version of highest priority, the newest
+                // among those (see `apt_pin`).
+                let pins = super::apt_pin::read_preferences(etc);
+                let mut newest: HashMap<String, (i32, SystemPackage)> = HashMap::new();
                 for (path, _, _) in self.files() {
                     let Ok(text) = read_maybe_compressed(&path) else { continue };
-                    let repo = apt_repo_label(&path.file_name().unwrap_or_default().to_string_lossy());
+                    let name = path.file_name().unwrap_or_default().to_string_lossy().to_string();
+                    let repo = apt_repo_label(&name);
+                    let archive = super::apt_pin::archive_of(lists_dir, &name);
                     for package in parse_apt_packages(&text, &repo) {
                         // Lists for a foreign architecture (multiarch i386 on amd64) are
                         // not what "apt install name" would pick.
@@ -334,18 +344,27 @@ impl Backend {
                             continue;
                         }
                         // The same package in "noble" and "noble-updates": apt takes the
-                        // newer, by dpkg's ordering.
-                        match newest.get(&package.name) {
-                            Some(have)
-                                if crate::version::compare_deb(&package.version, &have.version)
-                                    != std::cmp::Ordering::Greater => {}
-                            _ => {
-                                newest.insert(package.name.clone(), package);
+                        // newer, by dpkg's ordering, of those of the highest priority. One
+                        // pinned below zero is never installed from there.
+                        let priority = super::apt_pin::priority(&pins, &package.name, &archive);
+                        if priority < 0 {
+                            continue;
+                        }
+                        let better = match newest.get(&package.name) {
+                            Some((had, have)) => {
+                                priority > *had
+                                    || (priority == *had
+                                        && crate::version::compare_deb(&package.version, &have.version)
+                                            == std::cmp::Ordering::Greater)
                             }
+                            None => true,
+                        };
+                        if better {
+                            newest.insert(package.name.clone(), (priority, package));
                         }
                     }
                 }
-                let mut out: Vec<_> = newest.into_values().collect();
+                let mut out: Vec<_> = newest.into_values().map(|(_, package)| package).collect();
                 out.sort_by(|a, b| a.name.cmp(&b.name));
                 out
             }
@@ -1342,6 +1361,41 @@ mod tests {
     const APT_MAIN: &str = "Package: ripgrep\nArchitecture: amd64\nVersion: 14.1.0-1\nPriority: optional\nSection: universe/utils\nInstalled-Size: 5000\nDepends: libc6 (>= 2.34)\nFilename: pool/universe/r/rust-ripgrep/ripgrep_14.1.0-1_amd64.deb\nSize: 1300000\nSHA256: abc\nHomepage: https://github.com/BurntSushi/ripgrep\nDescription: Recursively searches directories for a regex pattern\n ripgrep is a line-oriented search tool.\n .\n Second paragraph.\nDescription-md5: 0123\n\nPackage: fonts-thing\nArchitecture: all\nVersion: 1.0-2\nDescription: Some fonts\n\nPackage: only-i386\nArchitecture: i386\nVersion: 1.0\nDescription: Foreign architecture\n\nPackage: broken-no-version\nDescription: skipped\n";
     const APT_UPDATES: &str = "Package: ripgrep\nArchitecture: amd64\nVersion: 14.1.1-1ubuntu0.1\nDescription: Recursively searches directories for a regex pattern\n";
 
+    /// apt installs its candidate, not simply the newest: backports is asked for by name
+    /// only, unless the person pins it up.
+    #[test]
+    fn apt_shows_the_version_apt_would_install() {
+        let d = dir("apt-pin");
+        let list = |suite: &str| format!("deb.debian.org_debian_dists_{suite}_main_binary-amd64_Packages");
+        std::fs::write(
+            d.join(list("bookworm")),
+            "Package: ripgrep\nArchitecture: amd64\nVersion: 13.0.0-4\nDescription: x\n",
+        )
+        .unwrap();
+        std::fs::write(
+            d.join(list("bookworm-backports")),
+            "Package: ripgrep\nArchitecture: amd64\nVersion: 14.1.1-1~bpo12+1\nDescription: x\n",
+        )
+        .unwrap();
+        std::fs::write(
+            d.join("deb.debian.org_debian_dists_bookworm-backports_InRelease"),
+            "Suite: bookworm-backports\nNotAutomatic: yes\nButAutomaticUpgrades: yes\n",
+        )
+        .unwrap();
+        let platform = Platform::preset("linux-x64-debian").unwrap();
+        let repos = |etc: std::path::PathBuf| {
+            SystemRepos::new(Backend::Apt { lists_dir: d.clone(), status: d.join("status"), etc }, platform.clone())
+        };
+        let version =
+            |repos: &SystemRepos| repos.packages().iter().find(|p| p.name == "ripgrep").unwrap().version.clone();
+        assert_eq!(version(&repos(d.join("no-etc"))), "13.0.0-4", "not backports' newer one");
+        let etc = d.join("etc");
+        std::fs::create_dir_all(&etc).unwrap();
+        std::fs::write(etc.join("preferences"), "Package: *\nPin: release a=bookworm-backports\nPin-Priority: 500\n")
+            .unwrap();
+        assert_eq!(version(&repos(etc)), "14.1.1-1~bpo12+1", "pinned up, it is what apt installs");
+    }
+
     #[test]
     fn apt_lists_plain_and_compressed() {
         let d = dir("apt");
@@ -1365,7 +1419,7 @@ mod tests {
         )
         .unwrap();
         let repos = SystemRepos::new(
-            Backend::Apt { lists_dir: d.clone(), status: d.join("status") },
+            Backend::Apt { lists_dir: d.clone(), status: d.join("status"), etc: d.join("etc") },
             Platform::preset("linux-x64-debian").unwrap(),
         );
         assert!(repos.available_on(&Platform::preset("linux-x64-debian").unwrap()));
@@ -1414,7 +1468,11 @@ mod tests {
         assert!(!repos.available_on(&Platform::preset("linux-x64-arch").unwrap()), "pacman but no databases yet");
         assert!(repos.packages().is_empty());
         let missing = SystemRepos::new(
-            Backend::Apt { lists_dir: "/definitely/not/here".into(), status: "/definitely/not/here".into() },
+            Backend::Apt {
+                lists_dir: "/definitely/not/here".into(),
+                status: "/definitely/not/here".into(),
+                etc: "/definitely/not/here".into(),
+            },
             Platform::preset("linux-x64-debian").unwrap(),
         );
         assert!(!missing.available_on(&Platform::preset("linux-x64-debian").unwrap()));
@@ -1483,7 +1541,11 @@ mod tests {
         std::fs::create_dir_all(&info).unwrap();
         std::fs::write(info.join("vlc:amd64.list"), "/usr/bin/vlc\n/usr/share/applications/vlc.desktop\n").unwrap();
         std::fs::write(info.join("libc6:amd64.list"), "/usr/lib/libc.so.6\n").unwrap();
-        let apt = Backend::Apt { lists_dir: dir.join("lists"), status: dir.join("dpkg").join("status") };
+        let apt = Backend::Apt {
+            lists_dir: dir.join("lists"),
+            status: dir.join("dpkg").join("status"),
+            etc: dir.join("etc"),
+        };
         assert_eq!(apps(&apt), [("vlc".to_string(), "VLC media player".to_string())]);
         // Each comes with the entry that says how it is started.
         assert_eq!(apt.installed_entries(&menu)[0].2, Some(menu.join("vlc.desktop")));

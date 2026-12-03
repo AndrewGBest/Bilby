@@ -2,6 +2,7 @@
 //! winget, ...) means implementing [`Source`]; nothing else in the app changes.
 
 pub mod appstore;
+pub mod apt_pin;
 pub mod aur;
 pub mod fdroid;
 pub mod flathub;
