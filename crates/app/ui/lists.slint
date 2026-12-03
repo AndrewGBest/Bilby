@@ -298,6 +298,17 @@ export component GameKinds inherits ChipRow {
     }
 }
 
+// Under a search: every kind of app it found, or only one kind.
+export component KindFilter inherits ChipRow {
+    height: 36px;
+    ChoiceChip { text: @tr("All kinds"); selected: Store.kind-filter == ""; clicked => { Store.filter-kind(""); } }
+    for kind in Store.result-kinds : ChoiceChip {
+        text: kind.label + "  " + kind.count;
+        selected: Store.kind-filter == kind.id;
+        clicked => { Store.filter-kind(kind.id); }
+    }
+}
+
 // Under a search: show everything, or only what one source gave.
 export component SourceFilter inherits ChipRow {
     height: 36px;

@@ -284,6 +284,37 @@ impl Source for MicrosoftStore {
         Ok(found.iter().filter(|product| product.stands_alone()).take(limit.max(1)).map(Product::summary).collect())
     }
 
+    fn lists_kind(&self, key: &str) -> bool {
+        key == "games"
+    }
+
+    /// The Store's most popular games, as its search lists them with no words and
+    /// only games asked for. It has no list of one kind of game, nor of any other kind
+    /// of app: its search takes a `category` and answers the same whatever it is.
+    /// [Run against storeedgefd on 2026-12-02: `mediaType=games` gave 20 games.]
+    fn browse(&self, key: &str, game: Option<&str>, limit: usize) -> Option<super::Browsed> {
+        if key != "games" || game.is_some() {
+            return None;
+        }
+        let url = format!("{}/search?{}&query=&mediaType=games", self.api, self.market());
+        let answer: Answer<Found> = serde_json::from_str(&self.http.get(&url).ok()?).ok()?;
+        let found = answer.payload.map(|found| found.search_results).unwrap_or_default();
+        let apps: Vec<AppSummary> = found
+            .iter()
+            .filter(|product| product.stands_alone())
+            .take(limit.max(1))
+            .map(|product| {
+                let mut app = product.summary();
+                crate::categories::map::file(
+                    &mut app,
+                    [crate::categories::map::Filed { category: Some("games"), game: None }],
+                );
+                app
+            })
+            .collect();
+        (!apps.is_empty()).then(|| super::Browsed { order: "Popular on the Microsoft Store".to_string(), apps })
+    }
+
     fn summary(&self, key: &str) -> Result<AppSummary> {
         Ok(self.lookup(key)?.summary())
     }

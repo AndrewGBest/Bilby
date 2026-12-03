@@ -256,6 +256,10 @@ msgctxt "SourceFilter"
 msgid "All"
 msgstr "すべて"
 
+msgctxt "KindFilter"
+msgid "All kinds"
+msgstr "すべての種類"
+
 msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "すべての提供元"

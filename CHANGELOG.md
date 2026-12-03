@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+- Search results can be narrowed to one kind of app ("All kinds", then each kind
+  found with how many), as chips on a computer and a phone and as tiles in a TV's
+  "Sort and narrow" row.
+- The Games page also lists what is popular on the Microsoft Store (on Windows); and
+  when Flathub's service does not answer, a category is filled from the copy of
+  Flathub's catalogue that Flatpak keeps on the computer, A to Z.
+
 - A category is filled from every source that can list its kind, not only Flathub:
   the system's own packages (read from the distribution's catalogue on disk, with no
   request), Flathub, the Snap Store, Steam, GOG, and on Android F-Droid and Google

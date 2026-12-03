@@ -180,6 +180,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         update_queue: Mutex::new(std::collections::VecDeque::new()),
         browsing: Mutex::new(None),
         browsing_lists: Mutex::new(Vec::new()),
+        kind_filter: Mutex::new(None),
         download_queue: Mutex::new(std::collections::VecDeque::new()),
         unattended: std::sync::atomic::AtomicBool::new(false),
         pictures_requested: Mutex::new(HashSet::new()),
@@ -686,6 +687,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_set_source, |app, ui, name, on| { app.request_setting(ui, Change::Source(name.into(), on)) });
     on!(on_filter_results, |app, ui, name| {
         *app.result_filter.lock().unwrap() = source_named(name.as_str());
+        app.refresh(ui);
+    });
+    on!(on_filter_kind, |app, ui, key| {
+        *app.kind_filter.lock().unwrap() = bilby_core::categories::by_key(key.as_str()).map(|category| category.key);
         app.refresh(ui);
     });
     on!(on_order_results, |app, ui, order| {

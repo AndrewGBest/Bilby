@@ -161,6 +161,10 @@ fn live_category_lists() {
         fdroid.iter().all(|app| app.icon_url.is_some() && app.categories.contains(&"video")),
         "F-Droid's video apps"
     );
+    let microsoft = bilby_core::source::msstore::MicrosoftStore::new(net());
+    let games = lists(&microsoft, "games", None, 10);
+    assert!(games.iter().all(|app| app.categories.contains(&"games")), "the Microsoft Store's games");
+    assert!(microsoft.browse("games", Some("racing"), 10).is_none(), "it has no kinds of game to list");
     let play = lists(&bilby_core::source::play::GooglePlay::new(net()), "games", Some("puzzle"), 10);
     assert!(play.iter().all(|app| app.icon_url.is_some()), "Google Play's pictures");
 }

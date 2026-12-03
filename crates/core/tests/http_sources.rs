@@ -1262,3 +1262,39 @@ fn a_games_own_announcements_are_read_from_steam_as_plain_text() {
     // Nothing is asked for a key that is not a number, and a feed that fails is no news.
     assert!(steam.news("620/../x").is_empty() && steam.news("999").is_empty());
 }
+
+/// When Flathub's service gives no list of a kind, the copy of its catalog Flatpak
+/// keeps on the computer still fills the category: what is there, A to Z.
+#[test]
+fn flathubs_catalog_on_this_computer_fills_a_category_when_its_service_is_silent() {
+    use bilby_core::source::flathub::Flathub;
+    let server = Server::start(vec![]);
+    let roots = temp("flathub-catalog");
+    let active = roots.join("appstream").join("flathub").join("x86_64").join("active");
+    std::fs::create_dir_all(&active).unwrap();
+    std::fs::create_dir_all(roots.join("app").join("org.example.Zither")).unwrap();
+    std::fs::write(
+        active.join("appstream.xml"),
+        r#"<components>
+  <component type="desktop-application"><id>org.example.Zither</id><name>Zither</name><summary>Plays music</summary>
+    <categories><category>AudioVideo</category><category>Audio</category></categories></component>
+  <component type="desktop-application"><id>org.example.Accordion</id><name>Accordion</name>
+    <icon type="remote" width="128" height="128">https://dl.flathub.org/media/a.png</icon>
+    <categories><category>AudioVideo</category><category>Audio</category></categories></component>
+  <component type="desktop-application"><id>org.example.Chess</id><name>Chess</name>
+    <categories><category>Game</category><category>BoardGame</category></categories></component>
+</components>"#,
+    )
+    .unwrap();
+    let source = Flathub::with_api(Arc::new(client(&server, None)), &server.url("/fh"), vec![roots])
+        .for_arch(bilby_core::platform::Arch::X86_64);
+    let music = source.browse("music", None, 10).expect("from the catalog on disk");
+    assert_eq!(music.order, "Flathub's catalog on this computer, A to Z");
+    let names: Vec<&str> = music.apps.iter().map(|app| app.name.as_str()).collect();
+    assert_eq!(names, ["Accordion", "Zither"]);
+    assert_eq!(music.apps[0].icon_url.as_deref(), Some("https://dl.flathub.org/media/a.png"));
+    assert_eq!(music.apps[1].installed_version.as_deref(), Some("installed"));
+    let board = source.browse("games", Some("board"), 10).unwrap();
+    assert_eq!((board.apps.len(), board.apps[0].game_kind), (1, Some("board")));
+    assert!(source.browse("games", Some("racing"), 10).is_none());
+}

@@ -221,6 +221,42 @@ impl App {
             .flat_map(|g| g.members())
             .filter_map(|m| Some((m.id.to_string(), m.version.clone()?)))
             .collect();
+        // The kinds of app these results are, for narrowing them by kind: each app
+        // counted under each of its kinds, its card's (which has its sources') kinds.
+        // Not on a category's own page, which is all of one kind already.
+        let mut kinds: Vec<(&'static str, i32)> = Vec::new();
+        if browsing.is_none() {
+            for group in &groups {
+                for key in &group.lead.categories {
+                    match kinds.iter_mut().find(|(seen, _)| seen == key) {
+                        Some((_, n)) => *n += 1,
+                        None => kinds.push((key, 1)),
+                    }
+                }
+            }
+        }
+        // In the store's own order of kinds.
+        kinds.sort_by_key(|(key, _)| bilby_core::categories::ALL.iter().position(|c| c.key == *key));
+        let kind = self.kind_filter.lock().unwrap().filter(|key| kinds.iter().any(|(k, _)| k == key));
+        store.set_kind_filter(kind.unwrap_or_default().into());
+        store.set_result_kinds(ModelRc::new(VecModel::from(if kinds.len() > 1 {
+            kinds
+                .iter()
+                .filter_map(|(key, n)| {
+                    let title = bilby_core::categories::by_key(key)?.title;
+                    Some(SourceChoice { id: (*key).into(), label: l(title), on: kind == Some(*key), count: *n })
+                })
+                .collect::<Vec<_>>()
+        } else {
+            Vec::new()
+        })));
+        let of_kind: Option<std::collections::HashSet<String>> = kind.map(|key| {
+            groups
+                .iter()
+                .filter(|group| group.lead.categories.contains(&key))
+                .flat_map(|group| group.members().map(|m| m.id.to_string()).collect::<Vec<_>>())
+                .collect()
+        });
         let cards: Vec<AppCard> = match filter {
             // Narrowed to one source, each entry is shown as that source has it.
             Some(kind) => results.iter().filter(|app| app.id.source == kind).map(|app| self.card(app)).collect(),
@@ -234,6 +270,9 @@ impl App {
                 .collect(),
         };
         let mut cards = cards;
+        if let Some(of_kind) = &of_kind {
+            cards.retain(|card| of_kind.contains(card.id.as_str()));
+        }
         if filter.is_none() {
             // A service was named ("youtube"): where the search found none of the ways
             // to use it, the first that works here is put at the head of the list. Its
@@ -534,6 +573,15 @@ impl App {
                         let id = format!("{}{}", crate::cards::SOURCE_CARD, kind.prefix());
                         narrow.push(tile(id, kind.label(), filter == Some(kind), n.to_string()));
                     }
+                }
+            }
+            let kinds = store.get_result_kinds();
+            if kinds.row_count() > 1 {
+                narrow.push(tile(crate::cards::KIND_CARD.to_string(), "All kinds", kind.is_none(), String::new()));
+                for choice in kinds.iter() {
+                    let id = format!("{}{}", crate::cards::KIND_CARD, choice.id);
+                    let title = bilby_core::categories::by_key(&choice.id).map(|c| c.title).unwrap_or_default();
+                    narrow.push(tile(id, title, choice.on, choice.count.to_string()));
                 }
             }
             tv.push(Section { title: l("Sort and narrow"), apps: ModelRc::new(VecModel::from(narrow)) });

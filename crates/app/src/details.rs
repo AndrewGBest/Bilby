@@ -84,6 +84,10 @@ impl App {
             drop(refine);
             return self.refresh(ui);
         }
+        if let Some(key) = id.strip_prefix(crate::cards::KIND_CARD) {
+            *self.kind_filter.lock().unwrap() = bilby_core::categories::by_key(key).map(|category| category.key);
+            return self.refresh(ui);
+        }
         if let Some(name) = id.strip_prefix(crate::cards::SOURCE_CARD) {
             *self.result_filter.lock().unwrap() = crate::settings::source_named(name);
             return self.refresh(ui);
