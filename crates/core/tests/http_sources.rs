@@ -1298,3 +1298,39 @@ fn flathubs_catalog_on_this_computer_fills_a_category_when_its_service_is_silent
     assert_eq!((board.apps.len(), board.apps[0].game_kind), (1, Some("board")));
     assert!(source.browse("games", Some("racing"), 10).is_none());
 }
+
+/// An app built once per processor under one version (as VLC is): one release, with
+/// a file for each processor, so that a phone is offered its own and not the one F-Droid
+/// happens to suggest.
+#[test]
+fn an_f_droid_app_built_for_each_processor_offers_this_devices_build() {
+    use bilby_core::source::fdroid::FDroid;
+    let package = r#"{"packageName":"org.videolan.vlc","suggestedVersionCode":13070208,"packages":[
+        {"versionName":"3.7.2","versionCode":13070208},{"versionName":"3.7.2","versionCode":13070207},
+        {"versionName":"3.7.2","versionCode":13070206},{"versionName":"3.7.1","versionCode":13070108}]}"#;
+    let page = r#"<ul class="package-versions-list">
+        <li class="package-version"><b>Version 3.7.2</b> (13070208)<code class="package-nativecode">x86_64</code></li>
+        <li class="package-version"><b>Version 3.7.2</b> (13070207)<code class="package-nativecode">x86</code></li>
+        <li class="package-version"><b>Version 3.7.2</b> (13070206)<code class="package-nativecode">arm64-v8a</code></li>
+        <li class="package-version"><b>Version 3.7.1</b> (13070108)<code class="package-nativecode">x86_64</code></li>
+    </ul>"#;
+    let server = Server::start(vec![
+        ("/fd/api/v1/packages/org.videolan.vlc", Reply::json(package)),
+        ("/fd/en/packages/org.videolan.vlc/", Reply::json(page)),
+    ]);
+    let source = FDroid::with_api(Arc::new(client(&server, None)), &server.url("/fs"), &server.url("/fd"));
+    let releases = source.releases("org.videolan.vlc").unwrap();
+    assert_eq!(releases.len(), 2, "one release a version");
+    assert_eq!(releases[0].assets.len(), 3, "a file for each of 3.7.2's builds");
+    // On an arm64 phone, the build offered is the arm64 one.
+    let catalog = bilby_core::catalog::Catalog::demo(Platform::preset("android-arm64").unwrap());
+    let resolved = catalog.resolve_release(&releases[0]);
+    assert!(
+        resolved.options[0].asset.url.ends_with("/repo/org.videolan.vlc_13070206.apk"),
+        "{:?}",
+        resolved.options[0].asset.url
+    );
+    assert_eq!(resolved.options.len(), 1, "the x86 builds are not offered on an ARM phone");
+    // 3.7.1 has only an x86_64 build: nothing for this phone.
+    assert!(catalog.resolve_release(&releases[1]).options.is_empty());
+}

@@ -208,37 +208,118 @@ impl Source for FDroid {
         versions.dedup_by_key(|v| v.code);
         // The version F-Droid suggests first, then newer to older.
         versions.sort_by_key(|v| (Some(v.code) != package.suggested, std::cmp::Reverse(v.code)));
-        Ok(versions
-            .into_iter()
-            .take(VERSIONS)
-            .map(|v| Release {
-                version: v.name,
-                published: String::new(),
-                prerelease: package.suggested.is_some_and(|suggested| v.code > suggested),
-                downloads: None,
-                notes: String::new(),
-                assets: vec![Asset {
-                    name: format!("{key}_{}.apk", v.code),
-                    size: 0,
-                    url: format!("{}/repo/{key}_{}.apk", self.site, v.code),
-                    digest: None,
-                    info: Some(AssetInfo {
-                        format: Format::Apk,
-                        os: TargetOs::Known(Os::Android),
-                        arch: TargetArch::Universal,
-                        libc: None,
-                        tv: false,
-                        debug: false,
-                    }),
-                }],
-            })
-            .collect())
+        // Which processors each build is for, from the app's page: an app may be built
+        // once per processor under one version (VLC: four builds of 3.7.2), and the one
+        // F-Droid suggests is only one of them. Without the page, each build is taken
+        // to be for any processor, as before.
+        let processors = self
+            .http
+            .get(&format!("{}/en/packages/{key}/", self.site))
+            .map(|html| native_code(&html))
+            .unwrap_or_default();
+        // One release a version, with a file for each of its builds.
+        let mut releases: Vec<Release> = Vec::new();
+        for v in versions {
+            let builds: Vec<TargetArch> = match processors.get(&v.code) {
+                // Its own code for these processors only: a file for each.
+                Some(abis) if !abis.is_empty() => abis.iter().map(|abi| arch_of_abi(abi)).collect(),
+                _ => vec![TargetArch::Universal],
+            };
+            let assets = builds.into_iter().map(|arch| Asset {
+                name: format!("{key}_{}.apk", v.code),
+                size: 0,
+                url: format!("{}/repo/{key}_{}.apk", self.site, v.code),
+                digest: None,
+                info: Some(AssetInfo {
+                    format: Format::Apk,
+                    os: TargetOs::Known(Os::Android),
+                    arch,
+                    libc: None,
+                    tv: false,
+                    debug: false,
+                }),
+            });
+            let count = releases.len();
+            match releases.iter_mut().find(|release| release.version == v.name) {
+                Some(release) => release.assets.extend(assets),
+                None if count < VERSIONS => releases.push(Release {
+                    version: v.name,
+                    published: String::new(),
+                    prerelease: package.suggested.is_some_and(|suggested| v.code > suggested),
+                    downloads: None,
+                    notes: String::new(),
+                    assets: assets.collect(),
+                }),
+                None => {}
+            }
+        }
+        Ok(releases)
+    }
+}
+
+/// Each build's processors (version code → Android's names for them, "arm64-v8a"), as
+/// the app's page on F-Droid's website lists them. A build with no code of its own for
+/// any processor lists none. [Read from f-droid.org/en/packages/org.videolan.vlc/.]
+fn native_code(html: &str) -> std::collections::HashMap<u64, Vec<String>> {
+    let mut found = std::collections::HashMap::new();
+    for version in html.split("<li class=\"package-version\"").skip(1) {
+        let version = version.split("</li>").next().unwrap_or(version);
+        // "<b>Version 3.7.2</b> (13070208)"
+        let Some(code) = version
+            .split("</b> (")
+            .nth(1)
+            .and_then(|rest| rest.split(')').next())
+            .and_then(|code| code.trim().parse::<u64>().ok())
+        else {
+            continue;
+        };
+        let abis: Vec<String> = version
+            .split("<code class=\"package-nativecode\">")
+            .skip(1)
+            .filter_map(|rest| rest.split('<').next())
+            .map(|abi| abi.trim().to_string())
+            .filter(|abi| !abi.is_empty())
+            .collect();
+        found.insert(code, abis);
+    }
+    found
+}
+
+/// Android's name for a processor, as Bilby's.
+fn arch_of_abi(abi: &str) -> TargetArch {
+    use crate::platform::Arch;
+    match abi {
+        "arm64-v8a" => TargetArch::One(Arch::Aarch64),
+        "armeabi-v7a" | "armeabi" => TargetArch::One(Arch::Arm32),
+        "x86_64" => TargetArch::One(Arch::X86_64),
+        "x86" => TargetArch::One(Arch::X86),
+        _ => TargetArch::Foreign("a processor Android rarely runs on"),
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn each_builds_processors_are_read_from_the_apps_page() {
+        let html = r#"<ul class="package-versions-list">
+			<li class="package-version" id="latest"><a name="suggested"></a>
+				<div class="package-version-header"><a name="3.7.2"></a><a name="13070208"></a>
+					<b>Version 3.7.2</b> (13070208) <span class="suggested-badge">suggested</span></div>
+				<p class="package-version-nativecode"><code class="package-nativecode">x86_64</code></p>
+			</li>
+			<li class="package-version"><div class="package-version-header"><b>Version 3.7.2</b> (13070206)</div>
+				<p class="package-version-nativecode"><code class="package-nativecode">arm64-v8a</code>
+				<code class="package-nativecode">armeabi-v7a</code></p></li>
+			<li class="package-version"><div class="package-version-header"><b>Version 1.0</b> (100)</div></li>
+		</ul>"#;
+        let found = native_code(html);
+        assert_eq!(found[&13070208], ["x86_64"]);
+        assert_eq!(found[&13070206], ["arm64-v8a", "armeabi-v7a"]);
+        assert!(found[&100].is_empty(), "no code of its own: for any processor");
+        assert_eq!(arch_of_abi("arm64-v8a"), TargetArch::One(crate::platform::Arch::Aarch64));
+    }
 
     #[test]
     fn a_page_of_f_droids_website_that_lists_a_category_gives_each_app() {
