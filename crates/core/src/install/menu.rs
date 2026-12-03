@@ -273,7 +273,7 @@ pub fn self_entry_path(dirs: &Dirs) -> PathBuf {
 /// What the store offers to open, beside whatever program the person already has
 /// for it: torrent files and magnet links, each of which gets its page. It is
 /// offered, in "Open with", and never made the one that opens them unasked.
-pub const OPENS: &str = "application/x-bittorrent;x-scheme-handler/magnet;"; // (not shown)
+pub const OPENS: &str = "application/x-bittorrent;x-scheme-handler/magnet;application/vnd.flatpak.ref;x-scheme-handler/appstream;x-scheme-handler/flatpak+https;"; // (not shown)
 
 /// Put the store itself in the app menu, so a downloaded AppImage shows up among the
 /// system's apps (and on a TV launcher such as Plasma Bigscreen) after its first run.

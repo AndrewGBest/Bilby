@@ -6,6 +6,9 @@ any release may change how something works.
 
 ## Unreleased
 
+- Flathub's Install button opens the app's page in Bilby: Bilby takes the `.flatpakref`
+  file its website gives (and its `appstream://` and `flatpak+https://` links), and
+  shows that app, to install from there as usual. Only Flathub's own are taken.
 - Your list of apps can be kept in a folder you keep in sync between your devices
   (with Syncthing, Nextcloud or Dropbox, say; Settings › Storage): each device keeps its
   own list there, and what your other devices have becomes favourites here, each as

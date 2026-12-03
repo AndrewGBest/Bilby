@@ -1829,6 +1829,7 @@
   "That could not be saved: {}",
   "That file is not a list of apps saved by Bilby or by winget.",
   "That file is not in your downloads folder any more.",
+  "That file is not one of Flathub's apps.",
   "That file lists no apps Bilby can use. Each needs an id, a name and at least one release with a file.",
   "That folder cannot be used: it must be a full path that this account can write to.",
   "That is Bilby itself, which you are using. To remove it, delete its file.",

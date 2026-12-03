@@ -2196,5 +2196,6 @@
  "Type the folder's full path.": "フォルダーのフルパスを入力してください。",
  "Your list is kept in that folder now. Your other devices' lists there are read too.": "リストはそのフォルダーに置かれるようになりました。そこにあるほかのデバイスのリストも読み込みます。",
  "Your list is no longer kept in a folder.": "リストはもうフォルダーに置かれません。",
- "{} from your other devices are in your favourites. Install them all from there.": "ほかのデバイスの {} をお気に入りに追加しました。そこからまとめてインストールできます。"
+ "{} from your other devices are in your favourites. Install them all from there.": "ほかのデバイスの {} をお気に入りに追加しました。そこからまとめてインストールできます。",
+ "That file is not one of Flathub's apps.": "そのファイルは Flathub のアプリのものではありません。"
 }

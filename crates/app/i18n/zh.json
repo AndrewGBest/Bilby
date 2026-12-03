@@ -2196,5 +2196,6 @@
  "Type the folder's full path.": "请输入文件夹的完整路径。",
  "Your list is kept in that folder now. Your other devices' lists there are read too.": "你的列表现在保存在该文件夹中，也会读取其中其他设备的列表。",
  "Your list is no longer kept in a folder.": "你的列表不再保存在文件夹中。",
- "{} from your other devices are in your favourites. Install them all from there.": "来自你其他设备的 {} 已加入收藏，可在那里全部安装。"
+ "{} from your other devices are in your favourites. Install them all from there.": "来自你其他设备的 {} 已加入收藏，可在那里全部安装。",
+ "That file is not one of Flathub's apps.": "该文件不属于 Flathub 的应用。"
 }

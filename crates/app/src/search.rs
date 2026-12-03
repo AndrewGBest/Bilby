@@ -160,6 +160,19 @@ impl App {
         if crate::torrents::names_a_file(&query) {
             return self.open_torrent_file(ui, &query);
         }
+        // A Flathub app's `.flatpakref` (its website's Install button gives one): its page.
+        let flatpakref =
+            query.to_lowercase().ends_with(".flatpakref") && (!query.contains("://") || query.starts_with("file://"));
+        if flatpakref {
+            let path = query.strip_prefix("file://").unwrap_or(&query);
+            let app = std::fs::read_to_string(path)
+                .ok()
+                .and_then(|text| bilby_core::source::flathub::app_of_flatpakref(&text));
+            return match app {
+                Some(app) => self.open(ui, &format!("flathub:{app}")),
+                None => self.toast(ui, "That file is not one of Flathub's apps.", true),
+            };
+        }
         if let Some(id) = AppId::from_user_input(&query) {
             // A link opens even when its source is switched off: the person asked for it.
             if self.catalog().available_sources().contains(&id.source) {

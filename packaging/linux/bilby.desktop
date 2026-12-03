@@ -8,5 +8,5 @@ Icon=bilby
 Terminal=false
 Categories=System;PackageManager;
 Keywords=apps;store;install;update;software;torrent;
-MimeType=application/x-bittorrent;x-scheme-handler/magnet;
+MimeType=application/x-bittorrent;x-scheme-handler/magnet;application/vnd.flatpak.ref;x-scheme-handler/appstream;x-scheme-handler/flatpak+https;
 StartupWMClass=bilby
