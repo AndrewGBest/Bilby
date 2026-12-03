@@ -47,11 +47,12 @@ fn tv_is_driven_entirely_by_the_remote() {
     assert!(s.store().get_details_open());
     assert_eq!(s.store().get_app().id, second.id);
 
-    // OK installs the focused (best) option; APK hand-off is not implemented, and the
-    // interface says so instead of pretending.
+    // OK installs the focused (best) option. Only Android itself installs an APK, and
+    // this test runs on a computer acting the TV: the interface says so instead of
+    // pretending.
     s.press(Key::Return);
     assert_eq!(s.store().get_install_state(), 3);
-    assert!(s.store().get_install_message().contains("not implemented"));
+    assert!(s.store().get_install_message().contains("Only Android itself can install it"));
 
     // Back returns to the grid; Down and OK opens the first app of the next row.
     s.press(Key::Escape);

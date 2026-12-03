@@ -617,16 +617,27 @@ fn execute_step(
                 std::fs::copy(&dest, &target)?;
                 std::fs::remove_file(&dest)?;
             }
-            Ok(Outcome { message: format!("{verified}Installed to {}", target.display()), file: Some(target), store_managed: true, flatpak_app: None })
+            Ok(Outcome {
+                message: format!("{verified}Installed to {}", target.display()),
+                file: Some(target),
+                store_managed: true,
+                flatpak_app: None,
+            })
         }
         // A package for pacman: Arch has no installer that opens one, so pacman is
         // asked directly, through the password prompt. It brings in what the
         // package needs from the repositories.
-        Action::OpenFile if dest.to_string_lossy().contains(".pkg.tar") => { // (not shown)
+        Action::OpenFile if dest.to_string_lossy().contains(".pkg.tar") => {
+            // (not shown)
             let file = dest.to_string_lossy().into_owned();
             journal::note(format!("Installing {file} with pacman"));
             run_program(&dirs.elevate, &["pacman", "-U", "--noconfirm", &file], "pacman", progress)?;
-            Ok(Outcome { message: format!("{verified}Installed."), file: Some(dest), store_managed: false, flatpak_app: None })
+            Ok(Outcome {
+                message: format!("{verified}Installed."),
+                file: Some(dest),
+                store_managed: false,
+                flatpak_app: None,
+            })
         }
         Action::OpenFile => {
             // The download succeeded either way; a missing handler is not a failure.
@@ -639,10 +650,28 @@ fn execute_step(
         Action::Reveal => {
             // Failing to open a file manager is not a failed download.
             let _ = open(&dirs.downloads);
-            Ok(Outcome { message: format!("{verified}Saved to {}", dest.display()), file: Some(dest), store_managed: false, flatpak_app: None })
+            Ok(Outcome {
+                message: format!("{verified}Saved to {}", dest.display()),
+                file: Some(dest),
+                store_managed: false,
+                flatpak_app: None,
+            })
+        }
+        // On Android, opening an APK installs it through Android's own installer, which
+        // asks the person first; this returns once it is installed (see the app's
+        // `android::install_apk`). Elsewhere (a preview of a phone on a computer) there
+        // is no installer to hand it to.
+        Action::AndroidInstaller if cfg!(target_os = "android") => {
+            open(&dest)?;
+            Ok(Outcome {
+                message: format!("{verified}Installed."),
+                file: Some(dest),
+                store_managed: false,
+                flatpak_app: None,
+            })
         }
         Action::AndroidInstaller => Err(Error::Unsupported(format!(
-            "{verified}Saved to {}. Handing APKs to Android's installer is not implemented in this build yet; open the file to install it.",
+            "{verified}Saved to {}. Only Android itself can install it.",
             dest.display()
         ))),
         Action::FlatpakBundle => {

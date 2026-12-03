@@ -2173,5 +2173,17 @@
  "Send to the TV": "टीवी पर भेजें",
  "Sent. You can put your phone away.": "भेज दिया। अब आप फ़ोन रख सकते हैं।",
  "Type it here, and it goes to the TV.": "यहाँ टाइप करें, और यह टीवी पर चला जाएगा।",
- "Typed on your phone. Choose done (or search) to use it.": "फ़ोन पर टाइप हो गया। इस्तेमाल करने के लिए “हो गया” (या “खोजें”) चुनें।"
+ "Typed on your phone. Choose done (or search) to use it.": "फ़ोन पर टाइप हो गया। इस्तेमाल करने के लिए “हो गया” (या “खोजें”) चुनें।",
+ "An app of the same name, signed by someone else, is already installed.": "इसी नाम का, किसी और के हस्ताक्षर वाला ऐप पहले से इंस्टॉल है।",
+ "Android could not install it (status {}).": "Android इसे इंस्टॉल नहीं कर सका (स्थिति {})।",
+ "Android could not install it: {}": "Android इसे इंस्टॉल नहीं कर सका: {}",
+ "Android could not open it: {}": "Android इसे खोल नहीं सका: {}",
+ "Android gave no answer about installing it.": "Android ने इंस्टॉल करने के बारे में कोई जवाब नहीं दिया।",
+ "Android is not ready to install things yet.": "Android अभी इंस्टॉल करने के लिए तैयार नहीं है।",
+ "Android is not ready to open things yet.": "Android अभी चीज़ें खोलने के लिए तैयार नहीं है।",
+ "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again.": "Bilby को ऐप इंस्टॉल करने के लिए Android को आपकी अनुमति चाहिए: खुली स्क्रीन पर अनुमति दें, फिर इंस्टॉल फिर से दबाएँ।",
+ "Android says it is not made for this device.": "Android के अनुसार यह इस डिवाइस के लिए नहीं बना है।",
+ "There is not enough room on the device to install it.": "इसे इंस्टॉल करने के लिए डिवाइस पर पर्याप्त जगह नहीं है।",
+ "{}Saved to {}. Only Android itself can install it.": "{}{} में सहेजा गया। केवल Android ही इसे इंस्टॉल कर सकता है।",
+ "Nothing on this device can show that address.": "इस डिवाइस पर ऐसा कुछ नहीं है जो वह पता दिखा सके।"
 }
