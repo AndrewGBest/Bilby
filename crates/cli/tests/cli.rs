@@ -229,6 +229,10 @@ fn upgrade_then_remove() {
 
     let removed = run_in(&home, &["--demo", "--as", "linux-x64-arch", "remove", "github:tidewave/tidewave"]);
     assert!(removed.status.success() && !placed.exists(), "{}", String::from_utf8_lossy(&removed.stdout));
-    assert!(String::from_utf8_lossy(&run_in(&home, &["--demo", "--as", "linux-x64-arch", "library"]).stdout).contains("Nothing here yet"));
-    assert!(!run_in(&home, &["--demo", "--as", "linux-x64-arch", "remove", "github:tidewave/tidewave"]).status.success(), "not there any more");
+    assert!(String::from_utf8_lossy(&run_in(&home, &["--demo", "--as", "linux-x64-arch", "library"]).stdout)
+        .contains("Nothing here yet"));
+    assert!(
+        !run_in(&home, &["--demo", "--as", "linux-x64-arch", "remove", "github:tidewave/tidewave"]).status.success(),
+        "not there any more"
+    );
 }
