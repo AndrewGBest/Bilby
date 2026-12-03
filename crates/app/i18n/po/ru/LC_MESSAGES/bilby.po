@@ -1411,6 +1411,10 @@ msgctxt "TvShell"
 msgid "Install again"
 msgstr "Установить снова"
 
+msgctxt "LibraryBody"
+msgid "Install all {} favourites that are not here yet"
+msgstr "Установить все избранные ({}), которых здесь ещё нет"
+
 msgctxt "DetailsBody"
 msgid "Install anyway"
 msgstr "Всё равно установить"
@@ -1438,6 +1442,10 @@ msgstr "Журнал установки"
 msgctxt "TvShell"
 msgid "Install log"
 msgstr "Журнал установки"
+
+msgctxt "LibraryBody"
+msgid "Install them all"
+msgstr "Установить все"
 
 msgctxt "AppRow"
 msgid "Install {} now"

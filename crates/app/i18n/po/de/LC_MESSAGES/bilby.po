@@ -1410,6 +1410,10 @@ msgctxt "TvShell"
 msgid "Install again"
 msgstr "Erneut installieren"
 
+msgctxt "LibraryBody"
+msgid "Install all {} favourites that are not here yet"
+msgstr "Alle {} Favoriten installieren, die noch nicht hier sind"
+
 msgctxt "DetailsBody"
 msgid "Install anyway"
 msgstr "Trotzdem installieren"
@@ -1437,6 +1441,10 @@ msgstr "Installationsprotokoll"
 msgctxt "TvShell"
 msgid "Install log"
 msgstr "Installationsprotokoll"
+
+msgctxt "LibraryBody"
+msgid "Install them all"
+msgstr "Alle installieren"
 
 msgctxt "AppRow"
 msgid "Install {} now"

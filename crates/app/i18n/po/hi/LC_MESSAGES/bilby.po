@@ -1410,6 +1410,10 @@ msgctxt "TvShell"
 msgid "Install again"
 msgstr "फिर से इंस्टॉल करें"
 
+msgctxt "LibraryBody"
+msgid "Install all {} favourites that are not here yet"
+msgstr "जो {} पसंदीदा अभी यहाँ नहीं हैं, सब इंस्टॉल करें"
+
 msgctxt "DetailsBody"
 msgid "Install anyway"
 msgstr "फिर भी इंस्टॉल करें"
@@ -1437,6 +1441,10 @@ msgstr "इंस्टॉल का लॉग"
 msgctxt "TvShell"
 msgid "Install log"
 msgstr "इंस्टॉल का लॉग"
+
+msgctxt "LibraryBody"
+msgid "Install them all"
+msgstr "सब इंस्टॉल करें"
 
 msgctxt "AppRow"
 msgid "Install {} now"

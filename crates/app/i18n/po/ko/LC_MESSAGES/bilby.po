@@ -1409,6 +1409,10 @@ msgctxt "TvShell"
 msgid "Install again"
 msgstr "다시 설치"
 
+msgctxt "LibraryBody"
+msgid "Install all {} favourites that are not here yet"
+msgstr "아직 여기에 없는 즐겨찾기 {}개 모두 설치"
+
 msgctxt "DetailsBody"
 msgid "Install anyway"
 msgstr "그래도 설치"
@@ -1436,6 +1440,10 @@ msgstr "설치 로그"
 msgctxt "TvShell"
 msgid "Install log"
 msgstr "설치 로그"
+
+msgctxt "LibraryBody"
+msgid "Install them all"
+msgstr "모두 설치"
 
 msgctxt "AppRow"
 msgid "Install {} now"

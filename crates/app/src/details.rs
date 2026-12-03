@@ -84,6 +84,9 @@ impl App {
             drop(refine);
             return self.refresh(ui);
         }
+        if id == crate::cards::INSTALL_ALL_CARD {
+            return self.install_favourites(ui);
+        }
         if let Some(key) = id.strip_prefix(crate::cards::KIND_CARD) {
             *self.kind_filter.lock().unwrap() = bilby_core::categories::by_key(key).map(|category| category.key);
             return self.refresh(ui);

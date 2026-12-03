@@ -1409,6 +1409,10 @@ msgctxt "TvShell"
 msgid "Install again"
 msgstr "再次安装"
 
+msgctxt "LibraryBody"
+msgid "Install all {} favourites that are not here yet"
+msgstr "安装尚未在此处的全部 {} 个收藏"
+
 msgctxt "DetailsBody"
 msgid "Install anyway"
 msgstr "仍然安装"
@@ -1436,6 +1440,10 @@ msgstr "安装日志"
 msgctxt "TvShell"
 msgid "Install log"
 msgstr "安装日志"
+
+msgctxt "LibraryBody"
+msgid "Install them all"
+msgstr "全部安装"
 
 msgctxt "AppRow"
 msgid "Install {} now"

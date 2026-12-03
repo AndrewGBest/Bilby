@@ -129,6 +129,10 @@ impl App {
         store.set_library(ModelRc::new(VecModel::from(rows)));
         let favourites: Vec<AppCard> = state.favourites.iter().map(|f| self.favourite_card(f)).collect();
         store.set_favourites(ModelRc::new(VecModel::from(favourites)));
+        // How many of them are not on this device yet: "Install them all" is for those.
+        store.set_favourites_to_install(
+            state.favourites.iter().filter(|f| state.installed(&f.id).is_none()).count() as i32
+        );
         store.set_is_favourite(state.is_favourite(store.get_app().id.as_str()));
         store.set_can_open(self.to_start(store.get_app().id.as_str(), store.get_app().name.as_str()).is_some());
         store.set_in_library(state.installed(store.get_app().id.as_str()).is_some());
@@ -447,7 +451,20 @@ impl App {
             tv_library.push(section("Downloads", downloads));
         }
         if !state.favourites.is_empty() {
-            tv_library.push(section("Favourites", state.favourites.iter().map(|f| self.favourite_card(f)).collect()));
+            // First in the row, where some are not here yet: a tile to install them all.
+            let mut cards: Vec<AppCard> = Vec::new();
+            if state.favourites.iter().any(|f| state.installed(&f.id).is_none()) {
+                let id = crate::cards::INSTALL_ALL_CARD;
+                cards.push(AppCard {
+                    name: l("Install them all"),
+                    initials: "↓".into(),
+                    tint: tint_for(id),
+                    id: id.into(),
+                    ..Default::default()
+                });
+            }
+            cards.extend(state.favourites.iter().map(|f| self.favourite_card(f)));
+            tv_library.push(section("Favourites", cards));
         }
         store.set_tv_library_rows(ModelRc::new(VecModel::from(tv_library)));
         // On the Games page and each kind's: the kinds of game, each a way to narrow it.

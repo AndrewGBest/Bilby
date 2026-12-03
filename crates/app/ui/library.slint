@@ -602,11 +602,24 @@ export component LibraryBody inherits Rectangle {
             }
             // What is on the device that the store did not install: opened from here
             // like any other app, to start, update or remove.
-            if Store.favourites.length > 0 : Text {
-                text: @tr("Favourites");
-                color: Theme.text;
-                font-size: compact ? 16px : 20px;
-                font-weight: 700;
+            if Store.favourites.length > 0 : HorizontalLayout {
+                spacing: 12px;
+                Text {
+                    horizontal-stretch: 1;
+                    text: @tr("Favourites");
+                    color: Theme.text;
+                    font-size: compact ? 16px : 20px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+                // Each one not here yet, the best file for this device, one after another.
+                if Store.favourites-to-install > 0 : Button {
+                    text: @tr("Install them all");
+                    primary: false;
+                    font-size: Theme.text-small;
+                    accessible-label: @tr("Install all {} favourites that are not here yet", Store.favourites-to-install);
+                    clicked => { Store.install-favourites(); }
+                }
             }
             if Store.favourites.length > 0 : Rectangle {
                 border-radius: Theme.corner-large;

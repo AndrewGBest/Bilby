@@ -4,7 +4,7 @@
 use crate::cards::HIDDEN_BASE;
 use crate::gate::Guarded;
 use crate::options::Picked;
-use crate::text::l;
+use crate::text::{l, plural};
 use crate::{App, AppWindow, Store, Waiting, ICON_PNG};
 use bilby_core::catalog::UpdateStatus;
 use bilby_core::install::{self, Action, Dirs};
@@ -178,6 +178,80 @@ impl App {
             return;
         }
         self.start_install(ui, waiting, false);
+    }
+
+    /// Install every favourite that is not installed yet, one after another, each the
+    /// best file for this device. Those that need the person (a password, an installer
+    /// to click through, FUSE put in first) are left for their own page.
+    pub fn install_favourites(self: &Arc<Self>, ui: &AppWindow) {
+        if self.needs_pin_to_install("install:favourites") {
+            return self.toast(ui, "A PIN is needed to install apps on this device: install each from its page.", true);
+        }
+        let state = self.state();
+        let wanted: Vec<(AppId, String)> = state
+            .favourites
+            .iter()
+            .filter(|app| {
+                state.installed(&app.id).is_none() && !self.installing_is(&app.id) && !self.is_queued(&app.id)
+            })
+            .filter_map(|app| Some((AppId::parse(&app.id)?, app.name.clone())))
+            .collect();
+        if wanted.is_empty() {
+            return self.toast(ui, "Every one of your favourites is already here.", false);
+        }
+        self.toast(ui, &format!("Looking up {}…", plural(wanted.len(), "app")), false);
+        let lacks_fuse = self.lacks_fuse.load(Ordering::SeqCst);
+        self.job(
+            move |app| {
+                let catalog = app.catalog();
+                let (mut ready, mut left) = (Vec::new(), Vec::new());
+                for (id, name) in wanted {
+                    let found = catalog.details(&id).ok().and_then(|details| {
+                        let release = details.release.clone()?;
+                        let option = release.options.first().cloned()?;
+                        Some((details, option, release.version))
+                    });
+                    match found {
+                        // Only what can be done with nobody there.
+                        Some((details, option, version))
+                            if install::unattended(&option.plan)
+                                && !(option.plan.action == Action::PlaceAppImage && lacks_fuse) =>
+                        {
+                            let seen = Some(catalog.seen_now(&details.summary));
+                            ready.push(Waiting {
+                                details,
+                                option,
+                                version,
+                                index: 0,
+                                name,
+                                folder: None,
+                                requirement: None,
+                                lacks_fuse: false,
+                                seen,
+                            });
+                        }
+                        _ => left.push(name),
+                    }
+                }
+                (ready, left)
+            },
+            |app, ui, (ready, left)| {
+                let count = ready.len();
+                app.download_queue.lock().unwrap().extend(ready);
+                if app.installing.lock().unwrap().is_none() {
+                    app.start_queued(ui);
+                }
+                app.show_activity(ui);
+                let mut said = match count {
+                    0 => "None of them can be installed with nobody there.".to_string(),
+                    n => format!("Installing {}, one after another.", plural(n, "app")),
+                };
+                if !left.is_empty() {
+                    said = format!("{said} Open these to install them: {}.", left.join(", "));
+                }
+                app.toast(ui, &said, false);
+            },
+        );
     }
 
     /// For tests, where a download is over before the next thing can be asked for:

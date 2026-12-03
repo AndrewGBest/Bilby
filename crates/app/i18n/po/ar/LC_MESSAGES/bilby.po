@@ -1414,6 +1414,10 @@ msgctxt "TvShell"
 msgid "Install again"
 msgstr "إعادة التثبيت"
 
+msgctxt "LibraryBody"
+msgid "Install all {} favourites that are not here yet"
+msgstr "تثبيت المفضلة غير الموجودة هنا بعد، وعددها {}"
+
 msgctxt "DetailsBody"
 msgid "Install anyway"
 msgstr "ثبّت على أي حال"
@@ -1441,6 +1445,10 @@ msgstr "سجل التثبيت"
 msgctxt "TvShell"
 msgid "Install log"
 msgstr "سجل التثبيت"
+
+msgctxt "LibraryBody"
+msgid "Install them all"
+msgstr "تثبيتها كلها"
 
 msgctxt "AppRow"
 msgid "Install {} now"
