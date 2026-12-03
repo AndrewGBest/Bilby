@@ -8,6 +8,8 @@ any release may change how something works.
 
 - On Android, Bilby installs apps itself, through Android's own installer: Install
   downloads the APK and Android asks you to confirm. The first time, Android's setting
+  for letting Bilby install apps opens, and Bilby says what to do. An app removed
+  outside Bilby (from Android's settings, say) leaves its library.
   for letting Bilby install apps opens, and Bilby says what to do.
 - An F-Droid app built once for each kind of processor (VLC, for one) is offered in
   the build for this phone: F-Droid's suggested build was taken before, which on an

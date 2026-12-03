@@ -85,11 +85,33 @@ impl App {
                     }
                 }
                 app.give_web_apps_their_own_windows();
-                (Elsewhere { apps, packages, entries }, aur)
+                // On Android: an app Bilby installed that has since been removed (from
+                // Android's own settings, say) leaves the library.
+                #[cfg(target_os = "android")]
+                let gone: Vec<String> = app
+                    .state()
+                    .library
+                    .iter()
+                    .filter(|entry| entry.file.ends_with(".apk"))
+                    .filter_map(|entry| bilby_core::model::AppId::parse(&entry.id))
+                    .filter(|id| id.source == SourceKind::FDroid)
+                    .filter(|id| crate::android::has_package(&id.key) == Some(false))
+                    .map(|id| id.to_string())
+                    .collect();
+                #[cfg(not(target_os = "android"))]
+                let gone: Vec<String> = Vec::new();
+                (Elsewhere { apps, packages, entries }, aur, gone)
             },
-            |app, ui, (found, aur)| {
+            |app, ui, (found, aur, gone)| {
                 *app.elsewhere.write().unwrap() = found;
                 *app.aur.lock().unwrap() = aur;
+                if !gone.is_empty() {
+                    app.update_state(ui, |state| {
+                        for id in &gone {
+                            state.remove(id);
+                        }
+                    });
+                }
                 app.refresh(ui);
                 // A page that is open may be one of them: it says so now.
                 let store = ui.global::<Store>();
