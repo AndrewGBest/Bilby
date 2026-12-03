@@ -310,6 +310,11 @@ impl Steam {
         app.controls = controls_of(d.controller_support.as_deref());
         app.icon_url = own_picture(d.header_image.clone());
         app.adult = adult_only(&d.content_descriptors.ids);
+        // A game's kind, or what kind of software it is, from its genres.
+        crate::categories::map::file(
+            &mut app,
+            d.genres.iter().map(|genre| crate::categories::map::steam(&genre.description)),
+        );
         // What the person should know before pressing the button, most important first.
         let mut notices: Vec<String> = Vec::new();
         if d.release_date.as_ref().is_some_and(|r| r.coming_soon) {
@@ -859,7 +864,7 @@ impl Source for Steam {
                 app.discount = discount_of(d.price_overview.as_ref());
                 app.icon_url = own_picture(d.header_image);
                 app.homepage = format!("https://store.steampowered.com/app/{}", d.steam_appid);
-                app.category = Some("Games".to_string());
+                app.categories = vec!["games"];
                 Some(self.mark_installed(app))
             })
             .collect()
@@ -1023,7 +1028,7 @@ impl Source for Steam {
                 app.homepage = format!("https://store.steampowered.com/app/{}", special.id);
                 app.icon_url = own_picture(special.header_image);
                 app.author = "Steam".to_string(); // (not shown)
-                app.category = Some("Games".to_string()); // (not shown)
+                app.categories = vec!["games"]; // (not shown)
                 Some(self.mark_installed(app))
             })
             .collect();

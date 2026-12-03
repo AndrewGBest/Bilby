@@ -173,10 +173,10 @@ fn the_home_page_adds_the_lists_a_source_keeps() {
 
     // What Flathub files under a kind joins the row of that kind, among the rows of
     // kinds and ahead of the web apps, and is not then repeated in the lists after it.
-    let tools = s.store().get_sections().iter().find(|section| section.title == "Handy tools").expect("{titles:?}");
+    let tools = s.store().get_sections().iter().find(|section| section.title == "Utilities").expect("{titles:?}");
     let tool = tools.apps.row_data(tools.apps.row_count() - 1).unwrap().id;
     assert!(tool.starts_with("flathub:"), "{tool}");
-    assert!(titles.iter().position(|t| t == "Handy tools") < titles.iter().position(|t| t == "Web apps"));
+    assert!(titles.iter().position(|t| t == "Utilities") < titles.iter().position(|t| t == "Web apps"));
     let listed =
         s.store().get_sections().iter().filter(|section| section.apps.iter().any(|app| app.id == tool)).count();
     assert_eq!(listed, 1, "in one row only");

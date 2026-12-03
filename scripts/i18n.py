@@ -118,8 +118,9 @@ def rust_strings():
     app = os.path.join(ROOT, "crates/app/src")
     paths += sorted(os.path.join(app, name) for name in os.listdir(app) if name.endswith(".rs") and name not in NOT_SHOWN)
     for path in paths:
-        # recipe.rs speaks to whoever writes a recipe, at a terminal.
-        if path.endswith(("demo.rs", "i18n.rs", "tests.rs", "recipe.rs")):
+        # recipe.rs speaks to whoever writes a recipe, at a terminal; categories/map.rs
+        # holds other stores' names for kinds of app, compared and never shown.
+        if path.endswith(("demo.rs", "i18n.rs", "tests.rs", "recipe.rs", os.path.join("categories", "map.rs"))):
             continue
         source = open(path, encoding="utf-8").read()
         tests = source.find("#[cfg(test)]")

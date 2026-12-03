@@ -112,7 +112,8 @@ pub fn summary_of(recipe: &Recipe) -> AppSummary {
     summary.author = recipe.author.trim().to_string();
     summary.homepage = recipe.homepage.clone();
     summary.license = recipe.license.clone();
-    summary.category = recipe.category.clone();
+    summary.categories =
+        recipe.category.as_deref().and_then(crate::categories::find).map(|c| vec![c.key]).unwrap_or_default();
     summary.icon_url = recipe.icon.clone();
     // The maker's site, for the app's page and its tile: it is where the files
     // come from, which is what the person is trusting.

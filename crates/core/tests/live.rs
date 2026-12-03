@@ -110,3 +110,27 @@ fn live_cisco_openh264() {
     assert!(std::fs::metadata(&kept).unwrap().len() > 100_000);
     let _ = std::fs::remove_dir_all(&folder);
 }
+
+/// Each store still says what kind of app each is, as Bilby files it.
+#[test]
+#[ignore]
+fn live_categories() {
+    use bilby_core::source::Source;
+    let kinds = |source: &dyn Source, query: &str, wanted: &str| {
+        let found = source.search(query, 10).unwrap_or_else(|e| panic!("{:?}: {e}", source.kind()));
+        let hit = found.iter().find(|app| app.name.to_lowercase().contains(wanted)).expect(wanted).clone();
+        let page = source.summary(&hit.id.key).unwrap_or_else(|e| panic!("{:?}: {e}", source.kind()));
+        (hit, page)
+    };
+    let (vlc, _) = kinds(&bilby_core::source::flathub::Flathub::new(net(), Vec::new()), "vlc", "vlc");
+    assert_eq!(vlc.categories, ["video"], "Flathub's VLC");
+    let (_, portal) = kinds(&bilby_core::source::steam::Steam::new(net(), &linux()), "portal 2", "portal");
+    assert!(portal.categories.contains(&"games") && portal.game_kind.is_some(), "Steam: {portal:?}");
+    let (witcher, _) = kinds(&bilby_core::source::gog::Gog::new(net(), &linux()), "witcher", "witcher: enhanced");
+    assert_eq!((witcher.categories.as_slice(), witcher.game_kind), (&["games"][..], Some("rpg")), "GOG");
+    let (pages, _) = kinds(&bilby_core::source::appstore::MacAppStore::new(net()), "pages", "pages");
+    assert_eq!(pages.categories, ["office"], "Mac App Store's Pages");
+    let snap = bilby_core::source::snap::SnapStore::new(net());
+    let found = snap.search("vlc", 5).unwrap();
+    assert!(!found[0].categories.is_empty(), "Snap: {:?}", found[0].categories);
+}

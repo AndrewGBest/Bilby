@@ -95,6 +95,9 @@ struct App {
     screenshot_urls: Vec<String>,
     /// The oldest macOS it runs on: "12.0".
     minimum_os_version: Option<String>,
+    /// What it is filed under, its primary category first: "Graphics & Design".
+    #[serde(default)]
+    genres: Vec<String>,
 }
 
 /// Only pictures Apple itself serves.
@@ -107,6 +110,7 @@ impl App {
         let mut app =
             AppSummary::new(AppId::new(SourceKind::MacAppStore, self.track_id.to_string()), self.track_name.clone());
         app.author = self.seller_name.clone().or_else(|| self.artist_name.clone()).unwrap_or_default();
+        crate::categories::map::file(&mut app, self.genres.iter().map(|g| crate::categories::map::apple(g)));
         // The first line of the description is the nearest thing to a one-line summary.
         app.summary =
             self.description.as_deref().unwrap_or("").lines().next().unwrap_or("").chars().take(160).collect();

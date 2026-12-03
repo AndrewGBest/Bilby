@@ -738,7 +738,7 @@ fn a_homebrew_cask_becomes_a_checked_download_for_this_mac() {
 #[test]
 fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     use bilby_core::source::snap::SnapStore;
-    let fields = "title,summary,description,publisher,version,media,download,license,confinement";
+    let fields = "title,summary,description,publisher,version,media,download,license,confinement,categories";
     let find = format!("/snap/find?q=vlc&fields={fields}");
     let info = format!("/snap/info/vlc?fields={fields}");
     let find_arm = format!("/snap/find?q=vlc&fields={fields}&architecture=arm64");
@@ -753,6 +753,8 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     let hits = source.search("vlc", 5).unwrap();
     assert_eq!(hits[0].id, AppId::new(SourceKind::Snap, "vlc"));
     assert_eq!((hits[0].name.as_str(), hits[0].author.as_str()), ("VLC", "VideoLAN"));
+    // Filed under Bilby's kind for the Snap Store's "photo-and-video".
+    assert_eq!(hits[0].categories, ["graphics"]);
     let release = &source.releases("vlc").unwrap()[0];
     assert!(!release.version.is_empty() && release.assets[0].size > 0);
     assert_eq!(release.assets[0].info.as_ref().unwrap().format, bilby_core::asset::Format::SnapStore);
@@ -1197,6 +1199,8 @@ fn a_google_play_page_is_read_and_google_play_is_never_searched() {
     assert!(rating.stars > 4.0 && rating.count > 1_000_000, "{rating:?}");
     assert_eq!(app.downloads, Some(100_000_000));
     assert_eq!(app.popularity, Some(100_000_000));
+    // Its page files it under Google Play's "GAME_ARCADE".
+    assert_eq!((app.categories.as_slice(), app.game_kind), (&["games"][..], Some("arcade")));
     assert!(app.icon_url.as_deref().unwrap().starts_with("https://play-lh.googleusercontent.com/"));
     let release = &source.releases("com.mojang.minecraftpe").unwrap()[0];
     assert_eq!(release.assets[0].url, "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe");

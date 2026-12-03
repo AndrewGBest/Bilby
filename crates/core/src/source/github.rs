@@ -128,7 +128,9 @@ struct ApiAsset {
 
 impl From<Repo> for AppSummary {
     fn from(r: Repo) -> AppSummary {
-        AppSummary {
+        // Its topics, where one plainly names a kind of app ("video-player").
+        let filed: Vec<_> = r.topics.iter().map(|topic| crate::categories::map::word(topic)).collect();
+        let mut app = AppSummary {
             id: AppId::new(SourceKind::GitHub, r.full_name),
             name: r.name,
             author: r.owner.login,
@@ -136,7 +138,8 @@ impl From<Repo> for AppSummary {
             popularity: Some(r.stargazers_count),
             homepage: r.html_url,
             license: r.license.and_then(|l| l.spdx_id).filter(|id| id != "NOASSERTION"),
-            category: None,
+            categories: Vec::new(),
+            game_kind: None,
             version: None,
             install_label: None,
             warning: r.archived.then(|| "Its owner has archived this project: it is no longer maintained.".to_string()),
@@ -155,7 +158,9 @@ impl From<Repo> for AppSummary {
             controls: Default::default(),
             adult: false,
             restricted: false,
-        }
+        };
+        crate::categories::map::file(&mut app, filed);
+        app
     }
 }
 

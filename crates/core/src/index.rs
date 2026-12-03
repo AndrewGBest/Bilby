@@ -120,7 +120,8 @@ impl Index {
                         popularity: None,
                         homepage: String::new(),
                         license: None,
-                        category: Some(e.category.clone()),
+                        categories: crate::categories::row_keys(&e.category).to_vec(),
+                        game_kind: None,
                         version: None,
                         install_label: Self::install_label(e, p),
                         warning: None,
@@ -168,6 +169,15 @@ impl Index {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_bundled_app_is_filed_under_a_row_of_kinds() {
+        // Not under a source ("Arch User Repository"): a row is a kind of app.
+        let index = Index::bundled();
+        for entry in &index.apps {
+            assert!(!crate::categories::row_keys(&entry.category).is_empty(), "{}: {}", entry.name, entry.category);
+        }
+    }
 
     #[test]
     fn bundled_index_parses_and_ids_are_valid() {

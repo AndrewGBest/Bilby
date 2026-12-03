@@ -6,6 +6,12 @@ any release may change how something works.
 
 ## Unreleased
 
+- Every app found is filed under Bilby's kinds of app, from what its own store says
+  of it: Flathub's and the system's catalogues (read from disk), the Snap Store,
+  Steam, GOG, Google Play, the Mac App Store, the Microsoft Store, winget, GitHub and
+  the AUR. Games carry their kind (strategy, role-playing, racing and so on). The home
+  page's "Handy tools" and "Chat, calls and mail" rows are now "Utilities" and "Chat
+  and social", as the categories are named, and Health and fitness is a category.
 - Behind an HTTP proxy every source works: the Snap Store used to turn Bilby away
   there (a fault in the network library Bilby used, now replaced). A download that
   stalls for half a minute is stopped and says so, as before.

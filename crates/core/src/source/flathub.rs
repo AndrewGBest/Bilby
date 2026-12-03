@@ -122,6 +122,12 @@ struct Hit {
     developer_name: Option<String>,
     project_license: Option<String>,
     installs_last_month: Option<u64>,
+    /// What it is filed under: its main category (one, or several, in lower case) and
+    /// its narrower ones ("Player").
+    #[serde(default)]
+    main_categories: serde_json::Value,
+    #[serde(default)]
+    sub_categories: Vec<String>,
     /// The developer has proved to Flathub that the app is theirs.
     #[serde(default)]
     verification_verified: bool,
@@ -263,7 +269,8 @@ impl Flathub {
             popularity: None,
             homepage: format!("https://flathub.org/apps/{id}"),
             license: None,
-            category: None,
+            categories: Vec::new(),
+            game_kind: None,
             version: None,
             install_label: Some(Format::FlathubApp.label().to_string()),
             warning: None,
@@ -333,6 +340,15 @@ impl Flathub {
                 app.icon_url = own_media(h.icon);
                 app.verified = h.verification_verified;
                 app.momentum = h.trending.map(|t| if t > 0.0 { 0.75 } else { 0.25 });
+                let main: Vec<String> = match &h.main_categories {
+                    serde_json::Value::String(one) => vec![one.clone()],
+                    serde_json::Value::Array(all) => {
+                        all.iter().filter_map(|v| v.as_str().map(str::to_string)).collect()
+                    }
+                    _ => Vec::new(),
+                };
+                let names: Vec<&String> = main.iter().chain(&h.sub_categories).collect();
+                crate::categories::map::file_freedesktop(&mut app, &names);
                 app
             })
             .collect()
@@ -351,12 +367,12 @@ const KINDS: [(&str, &[&str]); 7] = [
     ("Web browsers", &["category/Network/subcategories?subcategory=WebBrowser&"]),
     ("Music and video", &["category/AudioVideo?"]),
     (
-        "Chat, calls and mail",
+        "Chat and social",
         &["category/Network/subcategories?subcategory=Chat&subcategory=InstantMessaging&subcategory=Email&subcategory=VideoConference&"],
     ),
     ("Games", &["category/Game?"]),
     ("Work and create", &["category/Office?", "category/Graphics?"]),
-    ("Handy tools", &["category/Utility?"]),
+    ("Utilities", &["category/Utility?"]),
     ("Developer tools", &["category/Development?"]),
 ];
 
@@ -386,7 +402,7 @@ impl Source for Flathub {
     /// its narrowest kind where it names one ("Player"), else its broad one.
     /// [Run against flathub.org for VLC: Spotify, FreeTube, Kodi and mpv came back.]
     fn similar(&self, key: &str, limit: usize) -> Vec<AppSummary> {
-        const BROAD: [&str; 10] = [
+        const BROAD: [&str; 11] = [
             "AudioVideo",
             "Development",
             "Education",
@@ -397,6 +413,7 @@ impl Source for Flathub {
             "Science",
             "System",
             "Utility",
+            "HealthFitness",
         ]; // (not shown)
         let Ok(app) = self.appstream(key) else { return Vec::new() };
         let plain = |name: &&String| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric());
@@ -501,7 +518,9 @@ impl Source for Flathub {
         let verified = a.verified();
         let adult = a.adult();
         let ended = a.is_eol;
+        let filed = a.categories.clone();
         let mut app = self.summary_from(a.id, a.name, a.summary, a.developer_name);
+        crate::categories::map::file_freedesktop(&mut app, &filed);
         app.verified = verified;
         app.adult = adult;
         if ended {

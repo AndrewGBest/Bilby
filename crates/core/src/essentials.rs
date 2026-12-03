@@ -146,16 +146,7 @@ impl Essential {
 
 /// Is this the title of one of the rows that hold a kind of app ("Games")?
 pub fn is_kind_row(title: &str) -> bool {
-    [
-        "Web browsers",
-        "Music and video",
-        "Chat, calls and mail",
-        "Games",
-        "Work and create",
-        "Handy tools",
-        "Developer tools",
-    ]
-    .contains(&title)
+    crate::categories::ROWS.iter().any(|(row, _)| *row == title)
 }
 
 /// The row a listed website belongs in, by what the site is for: websites sit among
@@ -196,26 +187,26 @@ pub fn rows(sources: &[SourceKind], platform: &Platform) -> Vec<(String, Vec<App
         FormFactor::Tv => [
             ("media", "Music and video"),
             ("games", "Games"),
-            ("tools", "Handy tools"),
-            ("chat", "Chat, calls and mail"),
+            ("tools", "Utilities"),
+            ("chat", "Chat and social"),
             ("browse", "Web browsers"),
             ("work", "Work and create"),
         ],
         FormFactor::Mobile => [
-            ("chat", "Chat, calls and mail"),
+            ("chat", "Chat and social"),
             ("media", "Music and video"),
             ("games", "Games"),
             ("browse", "Web browsers"),
-            ("tools", "Handy tools"),
+            ("tools", "Utilities"),
             ("work", "Work and create"),
         ],
         FormFactor::Desktop => [
             ("browse", "Web browsers"),
             ("media", "Music and video"),
-            ("chat", "Chat, calls and mail"),
+            ("chat", "Chat and social"),
             ("games", "Games"),
             ("work", "Work and create"),
-            ("tools", "Handy tools"),
+            ("tools", "Utilities"),
         ],
     };
     // Websites the list does not name go in the row of their kind too, after the apps.
@@ -329,7 +320,7 @@ mod tests {
                 media.iter().position(|a| a.id.to_string() == "web:vimeo.com").expect("Vimeo with the video apps");
             assert!(media.iter().position(|a| a.id.source != SourceKind::Web).is_some_and(|app| app < vimeo));
             assert!(row("Games").iter().any(|a| a.id.to_string() == "web:lichess.org"));
-            assert!(row("Handy tools").iter().any(|a| a.id.to_string() == "web:duckduckgo.com"));
+            assert!(row("Utilities").iter().any(|a| a.id.to_string() == "web:duckduckgo.com"));
         }
         // Without the websites source there are none.
         let without = rows(&[SourceKind::Flathub], &device("linux-x64-debian"));
@@ -395,7 +386,7 @@ mod tests {
                 && has(&touch_rows[0].1, "WhatsApp")
                 && has(&touch_rows[0].1, "Google Maps")
         );
-        assert_eq!(touch_rows[1].0, "Chat, calls and mail");
+        assert_eq!(touch_rows[1].0, "Chat and social");
 
         // The lift in a search follows the device too.
         let office = AppId::parse("flathub:org.libreoffice.LibreOffice").unwrap();

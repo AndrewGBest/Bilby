@@ -369,7 +369,8 @@ impl AppSummary {
             popularity: None,
             homepage: String::new(),
             license: None,
-            category: None,
+            categories: Vec::new(),
+            game_kind: None,
             version: None,
             install_label: None,
             warning: None,
@@ -455,7 +456,11 @@ pub struct AppSummary {
     pub popularity: Option<u64>,
     pub homepage: String,
     pub license: Option<String>,
-    pub category: Option<String>,
+    /// The kinds of app it is, as its source files it: keys of `categories::ALL`, the
+    /// most telling first, at most two.
+    pub categories: Vec<&'static str>,
+    /// For a game, its kind: a key of `categories::GAME_KINDS`.
+    pub game_kind: Option<&'static str>,
     /// Version if the source's listing already knows it (the AUR does, GitHub search does not).
     pub version: Option<String>,
     /// Short label for the file that would be installed, e.g. "AppImage · x86_64".

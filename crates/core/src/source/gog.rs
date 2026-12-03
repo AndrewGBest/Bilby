@@ -244,7 +244,9 @@ impl Listed {
         app.discount = self.price.as_ref().and_then(listed_discount);
         app.icon_url = self.cover_vertical.as_deref().and_then(own_picture);
         app.homepage = "https://www.gog.com/".to_string();
-        app.category = Some("Games".to_string());
+        app.categories = vec!["games"];
+        // Its kind, from the genres GOG files it under.
+        app.game_kind = self.genres.iter().find_map(|genre| crate::categories::map::gog(&genre.slug).game);
         if let Some(rating) = stars(self.reviews_rating.unwrap_or(0.0) / 10.0, self.reviews_count.unwrap_or(0)) {
             app.rating = Some(rating);
             app.popularity = Some(rating.count as u64);
@@ -442,7 +444,7 @@ impl Source for Gog {
             product.title.clone().unwrap_or_default().trim().to_string(),
         );
         app.summary = product.lead();
-        app.category = Some("Games".to_string());
+        app.categories = vec!["games"];
         let slug = product.slug.as_deref().filter(|slug| slug_ok(slug));
         app.homepage = slug.map(store_page).unwrap_or_else(|| "https://www.gog.com/".to_string());
         let images = product.images.as_ref();
@@ -581,7 +583,7 @@ impl Source for Gog {
                     AppId::new(SourceKind::Gog, add_on.id.to_string()),
                     add_on.title.trim().to_string(),
                 );
-                app.category = Some("Games".to_string());
+                app.categories = vec!["games"];
                 app.homepage = add_on
                     .slug
                     .as_deref()

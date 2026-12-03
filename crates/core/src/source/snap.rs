@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 pub const SNAP_API: &str = "https://api.snapcraft.io/v2/snaps";
-const FIELDS: &str = "title,summary,description,publisher,version,media,download,license,confinement";
+const FIELDS: &str = "title,summary,description,publisher,version,media,download,license,confinement,categories";
 
 pub struct SnapStore {
     http: Arc<dyn Http>,
@@ -193,6 +193,7 @@ fn summary_of(name: &str, snap: &Snap, version: Option<String>) -> AppSummary {
         AppSummary::new(AppId::new(SourceKind::Snap, name), snap.title.clone().unwrap_or_else(|| name.to_string()));
     app.summary = snap.summary.clone().unwrap_or_default();
     app.license = snap.license.clone().filter(|l| !l.is_empty() && l != "unset");
+    crate::categories::map::file(&mut app, snap.categories.iter().map(|c| crate::categories::map::snap(&c.name)));
     app.homepage = format!("https://snapcraft.io/{name}");
     app.version = version;
     if let Some(publisher) = &snap.publisher {
