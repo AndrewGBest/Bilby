@@ -6,6 +6,8 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.3.0 (2026-12-04)
+
 ### New
 
 - On Android, Bilby installs apps itself, through Android's own installer: Install
@@ -246,6 +248,9 @@ any release may change how something works.
 
 ### Searching, and what is offered
 
+- A request that fails because the server had closed a connection it was keeping open
+  is asked again by itself, once, instead of ending in "the connection was
+  interrupted".
 - A search shows what the quicker sources found at once and adds the rest as they
   answer, instead of showing nothing until the slowest has. The list of Windows
   programs from winget (four megabytes) is fetched when Bilby starts, and refreshed
@@ -389,6 +394,9 @@ any release may change how something works.
 
 ### On a TV
 
+- On a TV, the file the remote is on in "Versions and files" says what is different about
+  its security from what the page says (not sandboxed, say), and whether its download is
+  checked, as each file does on a computer or a phone.
 - On a TV: no text is smaller than the TV's smallest size any more; the top of the
   page shows the highlighted app's picture beside its name; settings that do not apply
   to the TV show their value dimmed; the Theme row says it is for the computer and
