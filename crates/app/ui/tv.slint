@@ -3085,7 +3085,8 @@ export component TvShell inherits Rectangle {
             VerticalLayout {
                 x: margin + (parent.picture > 0 ? parent.picture + 24 * u : 0);
                 y: (root.has-search ? 110 : 74) * u;
-                width: 520 * u;
+                // Narrower where the library's three buttons share the line with it.
+                width: (root.lib-has-actions && root.lib-apps-apart ? 400 : 520) * u;
                 height: (root.has-search ? 106 : 140) * u;
                 spacing: 5 * u;
                 alignment: start;
@@ -3107,12 +3108,15 @@ export component TvShell inherits Rectangle {
                     font-size: 14 * u;
                 }
             }
-            // The library's own buttons, beside the focused app.
+            // The library's own buttons, beside the focused app. They are set against
+            // the right edge: counted from the app's picture and name, the last of them
+            // ran off the screen.
             if root.lib-has-actions : HorizontalLayout {
-                x: margin + 548 * u + (parent.picture > 0 ? parent.picture + 24 * u : 0);
+                x: margin;
+                width: parent.width - 2 * margin;
                 y: 78 * u;
                 spacing: 12 * u;
-                alignment: start;
+                alignment: end;
                 if root.lib-can-update-all : TvButton {
                     u: root.u;
                     text: @tr("Update all");

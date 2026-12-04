@@ -208,6 +208,19 @@ fn the_system_firmware_and_apps_each_have_their_own_update_button() {
     assert_eq!((packages(&s), firmware(&s)), (0, 0));
 }
 
+/// The TV's Library has all three of its buttons on the screen, the last one whole.
+#[test]
+fn the_tv_librarys_update_buttons_all_fit_on_the_screen() {
+    const OLD_TIDEWAVE: &str = r#"{"settings":{"welcomed":true},"library":[{"id":"github:tidewave/tidewave","name":"Tidewave",
+      "version":"v3.3.0","label":"AppImage · x86_64","file":"Tidewave-3.3.0-x86_64.AppImage","installed_at":1700000000}]}"#;
+    let s = start_with("linux-x64-fedora", Shell::Tv, Some(OLD_TIDEWAVE));
+    s.app.check_updates(&s.ui, false);
+    s.app.check_system(&s.ui, false);
+    s.store().set_page(2);
+    assert!(s.has("Update all") && s.has("Update apps") && s.has("Check for updates"));
+    assert_fits(&s, "the TV's library");
+}
+
 /// On a TV the same buttons are side by side, and the remote reaches each.
 #[test]
 fn a_tv_remote_reaches_update_system_and_update_firmware() {
