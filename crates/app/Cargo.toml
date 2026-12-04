@@ -38,7 +38,7 @@ bilby-core = { path = "../core", features = ["torrents"] }
 slint = { version = "1.19", default-features = false, features = ["unstable-winit-030", "system-tray"] }
 # The quiet sounds that go with moving about. Playback only: the sounds are made in
 # code, so no decoders are needed.
-rodio = { version = "0.21", default-features = false, features = ["playback"] }
+rodio = { version = "0.23", default-features = false, features = ["playback"] }
 # Playing a store's trailers in the store's own window (see src/video.rs): a decoder
 # for the pictures (H.264; Cisco's OpenH264, built from its source and carried in the
 # program) and one for the sound (AAC). Reading the stream itself is Bilby's own code.
