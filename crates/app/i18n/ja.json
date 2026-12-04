@@ -2209,5 +2209,6 @@
  "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.": "Bilby は今そのフォルダーに書き込めません。フォルダーが戻れば、リストはまたそこに書き込まれます。",
  "{} (cannot be written just now)": "{}（今は書き込めません）",
  "A PIN guards this device: switch automatic updates on in Settings first.": "このデバイスは PIN で保護されています。先に設定で自動アップデートをオンにしてください。",
- "{} is not there": "{} がありません"
+ "{} is not there": "{} がありません",
+ "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.": "このシステムの新しいリリースが出ています：{}。移行にはシステム自身のアップグレードツールを使います（Ubuntu では「ソフトウェアの更新」、または端末で do-release-upgrade）。先にここで待っているアップデートをインストールしてください。"
 }
