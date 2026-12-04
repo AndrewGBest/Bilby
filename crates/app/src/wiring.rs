@@ -204,7 +204,9 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         system,
         system_check: Mutex::new(None),
         collections: Mutex::new(Vec::new()),
+        later: Mutex::new(Vec::new()),
         later_asked: AtomicBool::new(false),
+        later_wanted: AtomicBool::new(false),
         self_program: options.self_program.clone(),
         signin_generation: AtomicU64::new(0),
         steam_libraries: options.steam_libraries.clone(),
@@ -631,9 +633,14 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             app.load_pictures(ui);
         }
         // The last row has come into view: what would be shown after it is fetched now.
-        let sections = ui.global::<Store>().get_sections();
+        // (Of the home page itself: a search's rows, or a category opened in full, may
+        // bear the same name and are not its end.)
+        let store = ui.global::<Store>();
+        let home =
+            store.get_results().row_count() == 0 && !store.get_searching() && app.browsing.lock().unwrap().is_none();
+        let sections = store.get_sections();
         let last = sections.row_data(sections.row_count().saturating_sub(1));
-        if last.is_some_and(|row| row.title == title) {
+        if home && last.is_some_and(|row| row.title == title) {
             app.load_later_collections(ui);
         }
     });

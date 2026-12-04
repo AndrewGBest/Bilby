@@ -797,6 +797,32 @@ fn flatpak_appstream(app: &DemoFlatpak) -> Value {
 /// Delay per tenth of a demo download, so progress is visible. Tests set it to 0.
 pub static DOWNLOAD_STEP_MS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(60);
 
+/// F-Droid as the demo has it: its list of what is new, and the pages of the apps on
+/// it. It files nothing under kinds and is not browsed: the demo has no stand-in for
+/// F-Droid's category pages, and the made-up catalog's categories stay its own.
+pub struct NewOnFDroid(pub crate::source::fdroid::FDroid);
+
+impl crate::source::Source for NewOnFDroid {
+    fn kind(&self) -> crate::model::SourceKind {
+        self.0.kind()
+    }
+    fn available_on(&self, platform: &crate::platform::Platform) -> bool {
+        self.0.available_on(platform)
+    }
+    fn search(&self, query: &str, limit: usize) -> Result<Vec<crate::model::AppSummary>> {
+        self.0.search(query, limit)
+    }
+    fn summary(&self, key: &str) -> Result<crate::model::AppSummary> {
+        self.0.summary(key)
+    }
+    fn releases(&self, key: &str) -> Result<Vec<crate::model::Release>> {
+        self.0.releases(key)
+    }
+    fn later_collections(&self, limit: usize) -> Vec<(String, Vec<crate::model::AppSummary>)> {
+        self.0.later_collections(limit)
+    }
+}
+
 pub struct DemoHttp;
 
 /// A torrent client that fetches nothing, for trying the store's own offline: what
@@ -994,6 +1020,10 @@ impl Http for DemoHttp {
         }
         if url.starts_with("https://search.f-droid.org/api/search_apps") {
             return Ok(r#"{"apps":[]}"#.to_string());
+        }
+        // The versions of the two made-up apps on that list.
+        if url.starts_with("https://f-droid.org/api/v1/packages/org.example.") {
+            return Ok(r#"{"suggestedVersionCode":12,"packages":[{"versionName":"1.2","versionCode":12}]}"#.to_string());
         }
         // F-Droid's list of what changed lately, with two made-up apps added.
         if url == "https://f-droid.org/repo/entry.json" {
