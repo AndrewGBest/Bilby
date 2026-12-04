@@ -3085,8 +3085,9 @@ export component TvShell inherits Rectangle {
             VerticalLayout {
                 x: margin + (parent.picture > 0 ? parent.picture + 24 * u : 0);
                 y: (root.has-search ? 110 : 74) * u;
-                // Narrower where the library's three buttons share the line with it.
-                width: (root.lib-has-actions && root.lib-apps-apart ? 400 : 520) * u;
+                // The library's buttons share the line: the name ends before them,
+                // however long their words are in the person's language.
+                width: min(520 * u, parent.width - margin - self.x - (root.lib-has-actions ? lib-buttons.preferred-width + 24 * u : 0));
                 height: (root.has-search ? 106 : 140) * u;
                 spacing: 5 * u;
                 alignment: start;
@@ -3111,28 +3112,30 @@ export component TvShell inherits Rectangle {
             // The library's own buttons, beside the focused app. They are set against
             // the right edge: counted from the app's picture and name, the last of them
             // ran off the screen.
-            if root.lib-has-actions : HorizontalLayout {
+            lib-buttons := HorizontalLayout {
                 x: margin;
                 width: parent.width - 2 * margin;
                 y: 78 * u;
                 spacing: 12 * u;
                 alignment: end;
-                if root.lib-can-update-all : TvButton {
+                if root.lib-has-actions && root.lib-can-update-all : TvButton {
                     u: root.u;
                     text: @tr("Update all");
                     primary: true;
                     focused: root.zone == 2 && root.lib-act == 0;
                     clicked => { Store.update-everything(); }
                 }
-                if root.lib-apps-apart : TvButton {
+                if root.lib-has-actions && root.lib-apps-apart : TvButton {
                     u: root.u;
                     text: @tr("Update apps");
                     focused: root.zone == 2 && root.lib-act == 1;
                     clicked => { Store.update-all(); }
                 }
-                TvButton {
+                // Beside "Update all" it is the short "Check again": three buttons in
+                // French or German would otherwise leave the app's name a few letters.
+                if root.lib-has-actions : TvButton {
                     u: root.u;
-                    text: Store.checking-updates ? @tr("Checking…") : @tr("Check for updates");
+                    text: Store.checking-updates ? @tr("Checking…") : root.lib-can-update-all ? @tr("Check again") : @tr("Check for updates");
                     primary: !root.lib-can-update-all;
                     focused: root.zone == 2 && root.lib-act == root.lib-leads;
                     clicked => { Store.check-updates(); }
