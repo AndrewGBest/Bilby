@@ -55,16 +55,33 @@ fn a_phone_types_into_the_tv_through_the_secret_address_only() {
     assert!(std::net::TcpStream::connect(host).is_err(), "no longer answering once sent");
 }
 
+/// Ask for a path from another of this machine's own addresses (127.0.0.2), as another
+/// device on the network would: the answer's first line, or nothing when it was hung
+/// up on. (Through curl, which can be told where to connect from.)
+#[cfg(target_os = "linux")]
+fn ask_as_another_device(url: &str, path: &str) -> String {
+    let host = url.strip_prefix("http://").unwrap().split('/').next().unwrap();
+    let out = std::process::Command::new("curl")
+        .args(["-s", "-i", "-m", "3", "--interface", "127.0.0.2", &format!("http://{host}{path}")])
+        .output()
+        .expect("curl is needed for this test");
+    String::from_utf8_lossy(&out.stdout).lines().next().unwrap_or("").to_string()
+}
+
+/// A device that keeps asking for wrong addresses is no longer listened to, even for
+/// the right one. The person's phone, which did nothing of the kind, still is.
+/// (Linux: it has every 127.x address to stand in for a second device.)
+#[cfg(target_os = "linux")]
 #[test]
-fn too_many_wrong_addresses_and_it_stops_answering() {
+fn a_device_guessing_addresses_is_shut_out_and_nobody_else() {
     let handoff = start_on("127.0.0.1".parse().unwrap(), page()).unwrap();
     let url = handoff.url().to_string();
     for _ in 0..WRONG_TRIES {
-        ask(&url, "GET /guess HTTP/1.1\r\n\r\n");
+        assert!(ask_as_another_device(&url, "/guess").starts_with("HTTP/1.1 404"));
     }
-    std::thread::sleep(Duration::from_millis(300));
-    let host = url.strip_prefix("http://").unwrap().split('/').next().unwrap();
-    assert!(std::net::TcpStream::connect(host).is_err(), "it gave up on everyone, the right address too");
+    let right = format!("GET {} HTTP/1.1\r\n\r\n", path_of(&url));
+    assert_eq!(ask_as_another_device(&url, &path_of(&url)), "", "hung up on unheard");
+    assert!(ask(&url, &right).starts_with("HTTP/1.1 200"), "the phone is still answered");
 }
 
 #[test]
