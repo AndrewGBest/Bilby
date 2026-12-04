@@ -2238,5 +2238,5 @@
  "{} (cannot be written just now)": "{} (अभी लिखा नहीं जा सकता)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "यह डिवाइस PIN से सुरक्षित है: पहले सेटिंग्स में अपने-आप अपडेट चालू करें।",
  "{} is not there": "{} वहाँ नहीं है",
- "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.": "इस सिस्टम का नया रिलीज़ आ गया है: {}। उस पर सिस्टम का अपना अपग्रेडर ले जाता है (Ubuntu पर Software Updater, या टर्मिनल में do-release-upgrade)। पहले यहाँ प्रतीक्षा कर रहे अपडेट इंस्टॉल करें।"
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "इस सिस्टम का नया रिलीज़ आ गया है: {}। उस पर Ubuntu का अपना अपग्रेडर ले जाता है।"
 }

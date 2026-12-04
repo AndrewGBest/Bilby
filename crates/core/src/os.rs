@@ -46,6 +46,12 @@ pub trait Host: Send + Sync {
     fn has(&self, program: &str) -> bool;
     /// Run a program to the end and collect what it printed.
     fn run(&self, program: &str, args: &[&str]) -> Result<Output>;
+    /// The same, for a question that is not worth waiting long for: given up on
+    /// after `seconds`.
+    fn run_briefly(&self, program: &str, args: &[&str], seconds: u64) -> Result<Output> {
+        let _ = seconds;
+        self.run(program, args)
+    }
     /// Run a program, passing on each line as it is printed. Returns its exit code.
     fn stream(&self, program: &str, args: &[&str], line: &mut dyn FnMut(&str)) -> Result<i32>;
 }
@@ -78,6 +84,10 @@ impl Host for RealHost {
 
     fn run(&self, program: &str, args: &[&str]) -> Result<Output> {
         run_within(program, args, RUN_LIMIT)
+    }
+
+    fn run_briefly(&self, program: &str, args: &[&str], seconds: u64) -> Result<Output> {
+        run_within(program, args, std::time::Duration::from_secs(seconds))
     }
 
     fn stream(&self, program: &str, args: &[&str], line: &mut dyn FnMut(&str)) -> Result<i32> {
@@ -776,7 +786,15 @@ fn newer_ubuntu(host: &dyn Host, report: &Report) -> Option<String> {
     if !report.managers.contains(&Manager::Apt) || !host.has("do-release-upgrade") {
         return None;
     }
-    let out = host.run("do-release-upgrade", &["-c"]).ok()?;
+    // Ubuntu itself: on what is built from it (Mint, Pop!_OS) the tool would speak of
+    // Ubuntu's releases, and their own upgraders are the way.
+    let about = host.read("/etc/os-release").or_else(|| host.read("/usr/lib/os-release"))?;
+    if os_release_value(&about, "ID")? != "ubuntu" {
+        return None;
+    }
+    // It asks Ubuntu's servers. Not long: the list of updates waits for this answer,
+    // and on a network that answers nothing it must not wait minutes.
+    let out = host.run_briefly("do-release-upgrade", &["-c"], 20).ok()?;
     let said = out.stdout.lines().find_map(|line| line.trim().strip_prefix("New release '"))?; // (not shown)
     let name = said.split('\'').next()?.trim();
     // (A name, not whatever else a line might hold.)
@@ -1335,15 +1353,26 @@ mod tests {
         let platform = Platform::preset("linux-x64-debian").unwrap();
         // As Ubuntu 22.04 answered in a container.
         let said = "Checking for a new Ubuntu release\nNew release '24.04.5 LTS' available.\nRun 'do-release-upgrade' to upgrade to it.\n";
+        const UBUNTU: &str = "NAME=\"Ubuntu\"\nID=ubuntu\nVERSION_ID=\"22.04\"\n";
         let host = FakeHost::default()
+            .file("/etc/os-release", UBUNTU)
             .program("apt-get")
             .program("do-release-upgrade")
             .command("apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade", 0, "")
             .command("do-release-upgrade -c", 0, said);
         let report = describe(&host, &platform);
         assert_eq!(check(&host, &report).newer_release.as_deref(), Some("24.04.5 LTS"));
+        // On what is built from Ubuntu, its tool speaks of Ubuntu's releases: not said.
+        let mint = FakeHost::default()
+            .file("/etc/os-release", "NAME=\"Linux Mint\"\nID=linuxmint\nID_LIKE=\"ubuntu debian\"\n")
+            .program("apt-get")
+            .program("do-release-upgrade")
+            .command("apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade", 0, "")
+            .command("do-release-upgrade -c", 0, said);
+        assert_eq!(check(&mint, &describe(&mint, &platform)).newer_release, None);
         // None out, the tool missing (Debian), or an answer that is not a name.
         let none = FakeHost::default()
+            .file("/etc/os-release", UBUNTU)
             .program("apt-get")
             .program("do-release-upgrade")
             .command("apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade", 0, "")
@@ -1356,6 +1385,7 @@ mod tests {
         );
         assert_eq!(check(&debian, &describe(&debian, &platform)).newer_release, None);
         let odd = FakeHost::default()
+            .file("/etc/os-release", UBUNTU)
             .program("apt-get")
             .program("do-release-upgrade")
             .command("apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade", 0, "")

@@ -49,8 +49,8 @@ impl App {
         // A whole new release, where moving to it is the system's own upgrader's work:
         // said under the updates, which are still worth installing first.
         if let Some(newer) = check.as_ref().and_then(|c| c.newer_release.as_deref()) {
-            let said = l("A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.")
-                .replace("{}", newer);
+            let said =
+                l("A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.").replace("{}", newer);
             let note = match report.note.is_empty() {
                 true => said,
                 false => format!("{} {said}", crate::i18n::tr(&report.note)),

@@ -2238,5 +2238,5 @@
  "{} (cannot be written just now)": "{} (écriture impossible pour l’instant)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "Un code PIN protège cet appareil : active d’abord les mises à jour automatiques dans les Réglages.",
  "{} is not there": "{} est introuvable",
- "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.": "Une version plus récente de ce système est sortie : {}. Son propre outil de mise à niveau y passe (sur Ubuntu, le Gestionnaire de mises à jour, ou do-release-upgrade dans un terminal). Installe d’abord les mises à jour en attente ici."
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Une version plus récente de ce système est sortie : {}. L’outil de mise à niveau d’Ubuntu y passe."
 }
