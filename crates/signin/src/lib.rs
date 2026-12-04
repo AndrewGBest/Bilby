@@ -100,15 +100,22 @@ pub const GOG_START: &str = "https://auth.gog.com/auth?client_id=468999770962156
 pub const GOG_DONE: &str = "https://embed.gog.com/on_login_success?";
 
 /// May the sign-in window go to this address? GOG's own sites, and the "are you a
-/// robot" check its sign-in page shows.
+/// robot" check its sign-in page shows: Cloudflare's Turnstile since late 2026, in a
+/// frame of its own (blocked, "Log in now" does nothing at all); Google's reCAPTCHA
+/// before that, and still let through in case a page of GOG's uses it.
+/// [Found out by a real sign-in on 2026-12-04, when the button did nothing.]
 pub fn gog_may_visit(url: &str) -> bool {
-    if url == "about:blank" {
+    // A frame with no address of its own, or one the page writes in place
+    // ("srcdoc"): Cloudflare's check is built in such a frame.
+    if url == "about:blank" || url == "about:srcdoc" {
         return true;
     }
     let Some(host) = https_host(url) else { return false };
     let path = url.strip_prefix("https://").and_then(|rest| rest.find('/').map(|at| &rest[at..])).unwrap_or("/");
     host == "gog.com"
         || host.ends_with(".gog.com")
+        // Only where Cloudflare keeps the check itself, not the whole of that host.
+        || (host == "challenges.cloudflare.com" && path.starts_with("/cdn-cgi/challenge-platform/"))
         || host == "www.recaptcha.net"
         || (host == "www.google.com" && path.starts_with("/recaptcha/"))
 }
@@ -201,6 +208,11 @@ pub fn run(site: Site, data_dir: &Path) -> ! {
         .with_devtools(false)
         .with_navigation_handler(move |url| {
             if site == Site::Gog {
+                // [Any frame's move is seen here, not only the window's own: a frame
+                // of the human check could send itself to this address with a code of
+                // its maker's and have Bilby signed in to another account. The check's
+                // makers are trusted not to. The window library says only where a
+                // move goes, not which frame makes it.]
                 if let Some(result) = gog_result(&url) {
                     let _ = arrived.send_event(Happened::Done(result));
                     return false;
@@ -432,12 +444,21 @@ mod tests {
     }
 
     #[test]
+    fn what_gogs_window_was_let_through_for_steams_is_not() {
+        for no in ["about:srcdoc", "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/"] {
+            assert!(gog_may_visit(no) && !steam_may_visit(no), "{no}");
+        }
+    }
+
+    #[test]
     fn the_gog_window_only_goes_to_gog_and_hands_over_only_the_code() {
         for ok in [
             GOG_START,
             "https://login.gog.com/login",
             "https://www.gog.com/",
             "https://www.recaptcha.net/recaptcha/api2/anchor",
+            "https://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/if/ov2/av0/rcv/x/0x4AAA/auto/",
+            "about:srcdoc",
         ] {
             assert!(gog_may_visit(ok), "{ok}");
         }
@@ -446,6 +467,16 @@ mod tests {
             "https://gog.com.example.org/",
             "https://evilgog.com/",
             "https://login.gog.com@example.org/",
+            "https://cloudflare.com/",
+            "https://challenges.cloudflare.com/",
+            "https://challenges.cloudflare.com/somewhere/else",
+            "http://challenges.cloudflare.com/cdn-cgi/challenge-platform/h/g/turnstile/",
+            "https://challenges.cloudflare.com@example.org/cdn-cgi/challenge-platform/",
+            "about:srcdoc#x",
+            "about:srcdoc?x",
+            "about:config",
+            "blob:https://example.org/1",
+            "https://challenges.cloudflare.com.example.org/",
         ] {
             assert!(!gog_may_visit(no), "{no}");
         }
