@@ -362,10 +362,13 @@ pub struct Outcome {
 /// Does this step fetch a file into the downloads folder? Package managers, Flatpak,
 /// other stores and web apps do not: they have their own places, or none.
 pub fn saves_a_file(action: &Action) -> bool {
-    matches!(
-        action,
-        Action::OpenFile | Action::PlaceAppImage | Action::Reveal | Action::AndroidInstaller | Action::WindowsApp
-    )
+    match action {
+        // On Android an APK to install is a parcel in Bilby's own folder (see
+        // `parcel_folder`): there is no place to choose for it.
+        Action::AndroidInstaller => !cfg!(target_os = "android"),
+        Action::OpenFile | Action::PlaceAppImage | Action::Reveal | Action::WindowsApp => true,
+        _ => false,
+    }
 }
 
 /// Can this step finish with nobody there? Putting an AppImage in place, Flatpak, a
@@ -782,6 +785,19 @@ fn parcel_folder(plan: &InstallPlan, dirs: &Dirs) -> PathBuf {
         Action::FlatpakBundle => dirs.cache.join("bundles"),
         Action::AndroidInstaller if cfg!(target_os = "android") => dirs.cache.join("apks"), // (not shown)
         _ => dirs.downloads.clone(),
+    }
+}
+
+/// Throw away the parcels left from before: Bilby closed (or was closed) while one was
+/// being fetched or installed, and nothing carries those on. Done once, at the start,
+/// before anything is fetched. Only Bilby's own two folders for them, and only files.
+pub fn sweep_parcels(dirs: &Dirs) {
+    for folder in [dirs.cache.join("bundles"), dirs.cache.join("apks")] {
+        for entry in std::fs::read_dir(&folder).into_iter().flatten().flatten() {
+            if entry.file_type().is_ok_and(|kind| kind.is_file()) {
+                let _ = std::fs::remove_file(entry.path());
+            }
+        }
     }
 }
 

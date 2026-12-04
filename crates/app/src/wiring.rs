@@ -32,6 +32,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     if !options.inline {
         bilby_core::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
     }
+    // Parcels left from a run that ended mid-install are of no use to this one.
+    bilby_core::install::sweep_parcels(&dirs);
     // The made-up catalog and a preview of another device never look at what is
     // really on this computer: not at its Flatpaks either, which would otherwise
     // turn up in a made-up library, even a phone's. (A test brings folders of its own.)
