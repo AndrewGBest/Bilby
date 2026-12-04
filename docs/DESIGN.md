@@ -16,7 +16,7 @@ One codebase, in Rust, with three interfaces: desktop (pointer and keyboard), ph
 ### Entirely on the device
 
 Bilby is serverless and client-only: it has no server, no account, no telemetry and no
-hosted catalog, and the design keeps it that way. The app talks only to the sources
+hosted catalog, and the design keeps the store itself that way. The app talks only to the sources
 themselves, and everything it remembers lives in one file on the device (`state.json`:
 settings, library, recent searches). That one decision shapes the rest:
 
@@ -849,7 +849,7 @@ current list of what has been tried on which system.
 | Linux | Released as an AppImage; in use on a Linux TV with a remote | A package in the AUR |
 | Windows | Released as a single program; the full test suite passes there on every push | Signing by a registered developer |
 | macOS | Released as a disk image for Apple silicon; the full test suite passes there on every push | Signing and notarisation |
-| Android phone, tablet and TV | Released as one package for 64-bit ARM; run in an emulator ([details](ANDROID.md)) | The hand-over to Android's installer, and trying it on real devices |
+| Android phone, tablet and TV | Released as one package for 64-bit ARM; run in an emulator ([details](ANDROID.md)) | Trying it on real phones and TVs |
 | iOS | The core compiles for iOS on every push | See below |
 
 ### iOS
@@ -922,7 +922,7 @@ no Slint dependency and could be licensed separately if that were ever wanted.
    and ask Windows directly which processor it runs on (`IsWow64Process2`), for an
    x64 build of Bilby running on Windows on Arm.
 6. Moving to a distribution's next release from inside Bilby (today Ubuntu's is
-   announced, with the command to run).
+   announced, and its own upgrader does the moving).
 7. Top charts, and Open for packages the system installed.
 8. More sources: self-hosted Forgejo and Gitea, Nix; more of what winget lists for
    Linux (`.msi` installers and archives); and Android apps on Linux through a

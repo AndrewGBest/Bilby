@@ -273,8 +273,8 @@ Each release lists a `SHA256SUMS` file to check a download against, and
   itself or never, whatever the setting for all of them says.
 - Your list of apps can live in a folder you keep in sync between your devices
   (Syncthing, Nextcloud, Dropbox): what one device adds, the others offer. A list from
-  a Windows computer (`winget export`) can be brought in the same way, and the
-  favourites installed in one go.
+  a Windows computer (`winget export`) can be brought in from Settings; either way the
+  apps arrive as favourites, which can be installed in one go.
 
 **Use it from the sofa**
 
@@ -395,7 +395,7 @@ is written and tested but not yet tried on a real machine. Plainly:
 | **Windows programs on Linux** | One program from winget has been installed and opened through Proton on Arch. Installers that are `.msi` files or archives are not handled yet |
 | **Writing reviews, signing in to GOG** | Written and tested against stand-ins. Nobody has yet sent a real review or completed a GOG sign-in |
 | **iOS** | Could only ever browse, not install ([why](docs/DESIGN.md#ios)) |
-| **System updates** | A real update of over a hundred packages was installed through the app on Arch. Finds updates correctly on Debian. openSUSE Tumbleweed was updated for real inside a container, and Ubuntu's notice of a newer release was seen in one. Fedora's have not been installed through the app. Firmware updates were run against fwupd's own test device, never on real firmware |
+| **System updates** | A real update of over a hundred packages was installed through the app on Arch. Finds updates correctly on Debian. On openSUSE Tumbleweed the one update waiting was installed for real inside a container, and Ubuntu's notice of a newer release was seen in one. Fedora's have not been installed through the app. Firmware updates were run against fwupd's own test device, never on real firmware |
 | **TV** | Works with arrow keys, OK and Back. Used on a Linux TV with a physical remote by the project's owner, whose reports shaped the layout; not tried on other TVs or remotes |
 
 Bilby does not review apps itself. Some sources do (Flathub, Steam, the Mac App Store,
