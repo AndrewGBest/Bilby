@@ -567,9 +567,7 @@ fn execute_step(
         });
     }
 
-    // A Flatpak bundle is only a parcel: Flatpak copies the app out of it into its own
-    // place, so it is kept out of the downloads folder and thrown away afterwards.
-    let folder = if plan.action == Action::FlatpakBundle { dirs.cache.join("bundles") } else { dirs.downloads.clone() };
+    let folder = parcel_folder(plan, dirs);
     // Fetched under a name of its own, and given its real one only once it has been
     // checked: a file in the downloads folder is never one that failed its check,
     // and never takes the place of one the person already has there.
@@ -664,10 +662,13 @@ fn execute_step(
         // `android::install_apk`). Elsewhere (a preview of a phone on a computer) there
         // is no installer to hand it to.
         Action::AndroidInstaller if cfg!(target_os = "android") => {
-            open(&dest)?;
+            let installed = open(&dest);
+            // The parcel has done its work (or will not): Android keeps its own copy.
+            let _ = std::fs::remove_file(&dest);
+            installed?;
             Ok(Outcome {
                 message: format!("{verified}Installed."),
-                file: Some(dest),
+                file: None,
                 store_managed: false,
                 flatpak_app: None,
             })
@@ -769,16 +770,31 @@ fn staged_for(folder: &Path, asset: &Asset) -> PathBuf {
     folder.join(format!(".{}.{}.download", safe_file_name(&asset.name), &address[..12]))
 }
 
+/// Where the file for this install is fetched to. Most go to the downloads folder,
+/// where the person finds them. Two are only parcels, kept in Bilby's own folder and
+/// thrown away afterwards: a Flatpak bundle (Flatpak copies the app out of it), and on
+/// Android an APK about to be installed. The downloads folder there is storage other
+/// apps may write to (on Android 7 to 10, any app allowed at shared storage), and a
+/// file swapped between its check and Android's installer would be installed in its
+/// place; nothing else can write where Bilby keeps its own.
+fn parcel_folder(plan: &InstallPlan, dirs: &Dirs) -> PathBuf {
+    match plan.action {
+        Action::FlatpakBundle => dirs.cache.join("bundles"),
+        Action::AndroidInstaller if cfg!(target_os = "android") => dirs.cache.join("apks"), // (not shown)
+        _ => dirs.downloads.clone(),
+    }
+}
+
 /// What a paused (or broken-off) download of this file has fetched so far: beside where
 /// it is fetched to.
 pub fn unfinished(plan: &InstallPlan, asset: &Asset, dirs: &Dirs) -> PathBuf {
-    let folder = if plan.action == Action::FlatpakBundle { dirs.cache.join("bundles") } else { dirs.downloads.clone() };
+    let folder = parcel_folder(plan, dirs);
     crate::http::resume_file(&staged_for(&folder, asset))
 }
 
 /// Throw that away, with what was kept about it: the person cancelled it.
 pub fn discard_unfinished(plan: &InstallPlan, asset: &Asset, dirs: &Dirs) {
-    let folder = if plan.action == Action::FlatpakBundle { dirs.cache.join("bundles") } else { dirs.downloads.clone() };
+    let folder = parcel_folder(plan, dirs);
     crate::http::forget_resume(&staged_for(&folder, asset));
 }
 
