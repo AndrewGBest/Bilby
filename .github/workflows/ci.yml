@@ -121,6 +121,13 @@ jobs:
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK" "platforms;android-34" "build-tools;34.0.0" > /dev/null
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK" >> "$GITHUB_ENV"
+      # The committed installer.dex is what its Java source makes: a binary nobody
+      # can read is otherwise taken on trust. With the Java and build-tools the
+      # script names, the same source gives the same bytes.
+      - name: The installer's dex matches its source
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64" PATH="$JAVA_HOME_17_X64/bin:$PATH"
+          sh scripts/android-dex.sh --check
       - run: command -v cargo-apk || cargo install cargo-apk --version 0.10.0 --locked
       - run: cargo apk build --lib
         working-directory: crates/app
