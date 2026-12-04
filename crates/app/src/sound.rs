@@ -101,6 +101,7 @@ impl Player {
 /// which is later than a click wants to be, shifts a trailer's sound against its
 /// pictures, and is refused by some devices; only if the system's own way fails is the
 /// library's tried, with its other devices.
+#[cfg(not(target_os = "android"))]
 pub fn device() -> Option<rodio::MixerDeviceSink> {
     let mut stream = rodio::DeviceSinkBuilder::from_default_device()
         .and_then(|device| device.with_buffer_size(rodio::cpal::BufferSize::Default).open_stream())
@@ -114,6 +115,7 @@ pub fn device() -> Option<rodio::MixerDeviceSink> {
 /// "high efficiency" AAC (which adds the high notes, and sometimes stereo, on top).
 /// The decoder refuses the extras outright; the plain sound alone is a little duller
 /// and is far better than silence. `None` when the settings are of another kind.
+#[cfg(not(target_os = "android"))]
 pub fn plain_aac(config: &[u8]) -> Option<Vec<u8>> {
     let bits = u16::from_be_bytes([*config.first()?, *config.get(1)?]);
     let kind = bits >> 11;
