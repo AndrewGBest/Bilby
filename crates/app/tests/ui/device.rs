@@ -208,6 +208,35 @@ fn the_system_firmware_and_apps_each_have_their_own_update_button() {
     assert_eq!((packages(&s), firmware(&s)), (0, 0));
 }
 
+/// The TV's Library has all three of its buttons on the screen, the last one whole,
+/// and an app's long name ends before the first of them.
+#[test]
+fn the_tv_librarys_update_buttons_all_fit_on_the_screen() {
+    const NAME: &str = "Tidewave, with a name that goes on for a good deal longer than most";
+    let state = format!(
+        r#"{{"settings":{{"welcomed":true}},"library":[{{"id":"github:tidewave/tidewave","name":"{NAME}",
+      "version":"v3.3.0","label":"AppImage · x86_64","file":"Tidewave-3.3.0-x86_64.AppImage","installed_at":1700000000}}]}}"#
+    );
+    let s = start_with("linux-x64-fedora", Shell::Tv, Some(&state));
+    s.app.check_updates(&s.ui, false);
+    s.app.check_system(&s.ui, false);
+    s.store().set_page(2);
+    s.press(Key::DownArrow);
+    s.press(Key::DownArrow);
+    assert!(s.has("Update all") && s.has("Update apps") && s.has("Check again"));
+    assert_fits(&s, "the TV's library");
+    let root = s.ui.root_element();
+    let left_of = |label: &str| {
+        let found = root.query_descendants().match_accessible_label(label).find_all();
+        found.iter().map(|e| e.absolute_position().x).fold(f32::MAX, f32::min)
+    };
+    // The name is on the app's tile too; the large one at the top is the tallest.
+    let names = root.query_descendants().match_accessible_label(NAME).find_all();
+    let large = names.iter().max_by(|a, b| a.size().height.total_cmp(&b.size().height)).expect("the app's name");
+    let ends = large.absolute_position().x + large.size().width;
+    assert!(ends <= left_of("Update all"), "the name ends at {ends}, the buttons start at {}", left_of("Update all"));
+}
+
 /// On a TV the same buttons are side by side, and the remote reaches each.
 #[test]
 fn a_tv_remote_reaches_update_system_and_update_firmware() {
