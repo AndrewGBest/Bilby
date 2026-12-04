@@ -913,8 +913,7 @@ no Slint dependency and could be licensed separately if that were ever wanted.
 
 ## 12. Next steps, in order of value
 
-1. On Android: the hand-over to Android's installer, and trying the package on real
-   phones and TVs.
+1. On Android: trying the package on real phones and TVs.
 2. Signed releases for Windows and macOS.
 3. A package of Bilby in the AUR.
 4. Regenerate the bundled starter list at build time, with file names, so Discover
@@ -922,7 +921,8 @@ no Slint dependency and could be licensed separately if that were ever wanted.
 5. Read an APK's own manifest after download, for exact processor and TV support,
    and ask Windows directly which processor it runs on (`IsWow64Process2`), for an
    x64 build of Bilby running on Windows on Arm.
-6. System updates on openSUSE, and moving to a distribution's next release.
+6. Moving to a distribution's next release from inside Bilby (today Ubuntu's is
+   announced, with the command to run).
 7. Top charts, and Open for packages the system installed.
 8. More sources: self-hosted Forgejo and Gitea, Nix; more of what winget lists for
    Linux (`.msi` installers and archives); and Android apps on Linux through a

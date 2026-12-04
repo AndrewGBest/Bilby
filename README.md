@@ -171,7 +171,8 @@ Each release lists a `SHA256SUMS` file to check a download against, and
   you to confirm you are an adult. It appears on the home page only if you ask for
   that. Those who want no cover at all can switch it off.
 - **Family mode** removes adult content altogether, and gambling and piracy sites
-  with it: not listed, not covered, not openable. A four-digit **PIN** can guard that, the other family settings, adult
+  with it: not listed, not covered, not openable. It can be set for an age (up to 7,
+  12 or 16), which also leaves out what is rated for older children. A four-digit **PIN** can guard that, the other family settings, adult
   content, and, if you want, installing or removing anything.
 
 **Install it**
@@ -264,7 +265,16 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 - That includes what came from the AUR: every AUR package on the computer is in the
   Library, and one with a newer version there is rebuilt from the Update button.
   Snaps are listed too, and update themselves.
-- On Linux, Bilby can update the system itself too, through pacman, apt, dnf and Flatpak.
+- On Linux, Bilby can update the system itself too, through pacman, apt, dnf, zypper
+  and Flatpak, and the device's firmware where fwupd is installed. "Update all" does
+  everything (apps, system, firmware); the system, the firmware and the apps each have
+  a button of their own as well. On Ubuntu it says when a newer release is out.
+- A download can be paused and carried on later, and each app can be set to update by
+  itself or never, whatever the setting for all of them says.
+- Your list of apps can live in a folder you keep in sync between your devices
+  (Syncthing, Nextcloud, Dropbox): what one device adds, the others offer. A list from
+  a Windows computer (`winget export`) can be brought in the same way, and the
+  favourites installed in one go.
 
 **Use it from the sofa**
 
@@ -381,11 +391,11 @@ is written and tested but not yet tried on a real machine. Plainly:
 | **Windows, macOS** | Downloads are published and the tests pass on both. Nobody has checked the window by eye yet, so expect rough edges |
 | **winget** (Windows) | Written without a Windows machine to try it on. English-language Windows only |
 | **Homebrew** (macOS) | Searching and choosing the right download work against the real catalog. Installing from it has not been tried on a Mac |
-| **Android** (phone, tablet, TV) | A package is published. It has been run in an Android 14 emulator, not on a real phone or TV. Installing a downloaded app is not done yet: Bilby downloads the file but does not hand it to Android's installer ([details](docs/ANDROID.md)) |
+| **Android** (phone, tablet, TV) | A package is published. It has been run in an Android 14 emulator, not on a real phone or TV. There, an F-Droid app was installed from start to finish through Android's own installer, which asks you each time ([details](docs/ANDROID.md)) |
 | **Windows programs on Linux** | One program from winget has been installed and opened through Proton on Arch. Installers that are `.msi` files or archives are not handled yet |
 | **Writing reviews, signing in to GOG** | Written and tested against stand-ins. Nobody has yet sent a real review or completed a GOG sign-in |
 | **iOS** | Could only ever browse, not install ([why](docs/DESIGN.md#ios)) |
-| **System updates** | Finds updates correctly on Debian. Installing them has not been run on a real system. Not available on openSUSE yet |
+| **System updates** | A real update of over a hundred packages was installed through the app on Arch. Finds updates correctly on Debian. openSUSE Tumbleweed was updated for real inside a container, and Ubuntu's notice of a newer release was seen in one. Fedora's have not been installed through the app. Firmware updates were run against fwupd's own test device, never on real firmware |
 | **TV** | Works with arrow keys, OK and Back. Used on a Linux TV with a physical remote by the project's owner, whose reports shaped the layout; not tried on other TVs or remotes |
 
 Bilby does not review apps itself. Some sources do (Flathub, Steam, the Mac App Store,
@@ -415,9 +425,10 @@ only as trustworthy as whoever published it.
   (a Flatpak, an AppImage, a system package), Bilby offers first what suits the
   system: its own packages on most, Flatpak on a read-only system such as Fedora
   Kinoite. Settings lets you choose which kind leads instead.
-- **From a terminal.** `bilby-cli` can search, show, install and check for updates, and
-  can export your library to move it to another device. It does not do everything the
-  app does: system updates and signing in are in the app only.
+- **From a terminal.** `bilby-cli` can search, show, install, update your apps
+  (`upgrade`) and the system (`system update`), and export your library to move it to
+  another device. It does not do everything the app does: signing in is in the app
+  only.
 
 ## Learn more
 

@@ -54,7 +54,7 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 | Self-hosted Forgejo/Gitea, added by URL | Komi | Not yet. The Codeberg code already speaks the Forgejo API; what is missing is letting the user add a host |
 | GitLab, F-Droid repositories, SourceHut, others | Obtainium | GitLab and F-Droid: yes. SourceHut: not yet |
 | Private repositories with per-host tokens | Komi, Obtainium | Partly: one GitHub token |
-| System package managers | UniGetUI, GNOME Software, Discover | Yes for pacman, apt, Flatpak (Flathub), Snap, winget and Homebrew casks; dnf and zypper not yet |
+| System package managers | UniGetUI, GNOME Software, Discover | Yes for pacman, apt, Flatpak (Flathub), Snap, winget and Homebrew casks, and for dnf and zypper, whose installs have been tried least |
 | AUR | none read | Yes |
 
 ### Discovery and search
@@ -99,11 +99,11 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 | Signature, certificate or attestation checks | Komi, Obtainium, AppImageUpdate, Zapstore | Not yet |
 | Shows what will happen before doing it | not described elsewhere | Yes |
 | AppImage in the app menu | Gear Lever, AppImageLauncher, AM | **New**; the replaced version's file is deleted on update |
-| Silent install on Android (Shizuku, root) | Komi; Obtainium and Zapstore in the background | Not yet: Bilby's Android package does not hand files to Android's installer yet |
-| Pause and resume downloads | Komi | Not yet (downloads can be cancelled) |
+| Silent install on Android (Shizuku, root) | Komi; Obtainium and Zapstore in the background | Not silent: Bilby hands the file to Android's own installer, which asks each time. Installing without asking (Shizuku, root): not yet |
+| Pause and resume downloads | Komi | Yes: carried on only if the server still has the very same file |
 | Download mirrors | Komi | **By design** for now: a mirror is a third party serving the files |
 | Proxy | Komi (settings screen) | From the `HTTPS_PROXY` / `ALL_PROXY` environment variables, which the HTTP library reads; untested behind a real proxy, and there is no settings screen |
-| Bulk install | UniGetUI | Not yet |
+| Bulk install | UniGetUI | Yes for favourites ("Install them all"), which is also how a list brought from another device or from `winget export` arrives |
 
 ### Updates
 
@@ -140,8 +140,7 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 
 ## What to do next, in order
 
-1. **Installing APKs on Android**, through Android's own installer.
+1. **Trying the Android package on real phones and TVs.**
 2. **Self-hosted Forgejo/Gitea hosts** and a second token.
 3. **Reading Obtainium's export format** when importing a library.
-4. **Pause and resume** for downloads.
-5. **A native speaker's review** of each translation.
+4. **A native speaker's review** of each translation.
