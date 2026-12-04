@@ -9,7 +9,7 @@ obvious and what has gone wrong before.
 
 ```sh
 cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace
-python3 scripts/i18n.py --check
+python3 scripts/i18n.py --check && python3 scripts/changelog.py --check
 ```
 
 About three minutes. `cargo test -p bilby --test ui <name>` runs one interface test.
@@ -53,8 +53,8 @@ If it can be seen or pressed, also look at it in the real app:
   what was not tried, in square brackets, where code was written without running it
   against the real thing.
 - Commit subjects are a short sentence about what is different for someone using
-  Bilby. A change they would notice also gets a line under "Unreleased" in
-  `CHANGELOG.md`.
+  Bilby. A change they would notice also gets a file of its own in `changelog.d/`
+  (see its README), not a line in `CHANGELOG.md`: the release joins them.
 - Report honestly what was verified and what was not. Trying it in the real app
   counts; passing tests alone often do not.
 

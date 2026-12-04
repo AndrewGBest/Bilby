@@ -16,10 +16,12 @@ new version. So stop and say so at the first step that fails; never retry by del
 
 1. **Start clean.** On `main`, up to date with `origin/main`, nothing uncommitted. If
    there is unreleased work on another branch, ask before going on.
-2. **Changelog.** In `CHANGELOG.md`, move the lines under "Unreleased" to a new heading
-   `## X.Y.Z (YYYY-MM-DD)` with today's date, and leave "Unreleased" empty above it.
-   Compare with `git log <last tag>..HEAD`: add anything a person using Bilby would
-   notice that is missing. This section becomes the release's notes.
+2. **Changelog.** `python3 scripts/changelog.py --release X.Y.Z` moves every waiting
+   change (the files in `changelog.d/`, and any lines still under "Unreleased") to a
+   new heading `## X.Y.Z (YYYY-MM-DD)` in `CHANGELOG.md` and empties the folder. Then
+   read the new section: put related lines together, and compare with
+   `git log <last tag>..HEAD`, adding anything a person using Bilby would notice that
+   is missing. This section becomes the release's notes.
 3. **Version.** Change `version` under `[workspace.package]` in `Cargo.toml`, then
    `cargo update --workspace --offline` so `Cargo.lock` follows.
 4. **Check.** The full check from `CLAUDE.md`, and build the Android library

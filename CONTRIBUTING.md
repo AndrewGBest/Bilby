@@ -172,8 +172,10 @@ script.
 - Write the commit subject as a short sentence about what is different for someone
   using Bilby: "A web app opens in front when Longboard is already running", not
   "fix focus bug". Put the reasoning in the body.
-- Add a line to the "Unreleased" section of [CHANGELOG.md](CHANGELOG.md) when the
-  change is one a person using Bilby would notice.
+- When the change is one a person using Bilby would notice, add a small file to
+  [changelog.d](changelog.d/README.md) with the line as it should read in the
+  changelog. A file of its own, not a line in `CHANGELOG.md`: two changes made at the
+  same time then never conflict there.
 - Pull requests are squashed when merged, so you need not tidy the commits inside
   one.
 - CI must pass. If it fails for a reason that is not yours, say so and we will sort

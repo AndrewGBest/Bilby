@@ -38,6 +38,7 @@ jobs:
       # Every text in the interface has been gathered for translating, and what Slint
       # reads matches the translations.
       - run: python3 scripts/i18n.py --check
+      - run: python3 scripts/changelog.py --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
       # The documentation builds, and its links lead somewhere.
       - run: cargo doc --workspace --no-deps --document-private-items

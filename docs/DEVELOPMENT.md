@@ -88,7 +88,7 @@ Before committing, run what CI runs:
 
 ```sh
 cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace
-python3 scripts/i18n.py --check
+python3 scripts/i18n.py --check && python3 scripts/changelog.py --check
 ```
 
 [CONTRIBUTING.md](../CONTRIBUTING.md) says how changes are reviewed and how the code
