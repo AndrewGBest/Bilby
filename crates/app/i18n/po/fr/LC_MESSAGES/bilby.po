@@ -1185,6 +1185,14 @@ msgid "Files that won't work on this device"
 msgstr "Fichiers qui ne fonctionnent pas sur cet appareil"
 
 msgctxt "SettingsCards"
+msgid "Find a keyring app"
+msgstr "Trouver une application de trousseau"
+
+msgctxt "TvShell"
+msgid "Find a keyring app"
+msgstr "Trouver une application de trousseau"
+
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "Trouver des applis"
 
@@ -1875,6 +1883,14 @@ msgstr "Aucune application pour cet appareil"
 msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "Aucune application pour cet appareil"
+
+msgctxt "SettingsCards"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "Aucun trousseau n'a été trouvé sur ce système : Bilby conserve donc vos connexions dans un fichier privé que vous seul pouvez lire. Un trousseau les conserve chiffrées et s'ouvre avec votre session."
+
+msgctxt "TvShell"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "Aucun trousseau n'a été trouvé sur ce système : Bilby conserve donc vos connexions dans un fichier privé que vous seul pouvez lire. Un trousseau les conserve chiffrées et s'ouvre avec votre session."
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
@@ -3998,6 +4014,14 @@ msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "D’où viennent les applications"
 
+msgctxt "SettingsCards"
+msgid "Where sign-ins are kept"
+msgstr "Où les connexions sont conservées"
+
+msgctxt "TvShell"
+msgid "Where sign-ins are kept"
+msgstr "Où les connexions sont conservées"
+
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "Position dans la vidéo"
@@ -4123,12 +4147,28 @@ msgid "Your reviewer number"
 msgstr "Votre numéro d’auteur d’avis"
 
 msgctxt "SettingsCards"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "Vos connexions sont conservées dans le trousseau de votre système, chiffrées, et non dans les fichiers de Bilby."
+
+msgctxt "TvShell"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "Vos connexions sont conservées dans le trousseau de votre système, chiffrées, et non dans les fichiers de Bilby."
+
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Votre système demande moins d’animations, donc ce réglage reste activé."
 
 msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Votre système demande moins d’animations, donc ce réglage reste activé."
+
+msgctxt "SettingsCards"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les connexions qui y sont conservées ne sont pas utilisées tant que Bilby n'est pas redémarré avec le trousseau déverrouillé, et une connexion faite entre-temps est conservée dans un fichier privé que vous seul pouvez lire."
+
+msgctxt "TvShell"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les connexions qui y sont conservées ne sont pas utilisées tant que Bilby n'est pas redémarré avec le trousseau déverrouillé, et une connexion faite entre-temps est conservée dans un fichier privé que vous seul pouvez lire."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

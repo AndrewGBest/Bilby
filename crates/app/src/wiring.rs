@@ -54,7 +54,26 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         .state_file
         .clone()
         .unwrap_or_else(|| dirs.config.join(if options.demo { "demo-state.json" } else { "state.json" }));
-    let (state, opened) = State::open(&state_path);
+    let (mut state, opened) = State::open(&state_path);
+    // Sign-ins are kept in the system's keyring where one answers. Only the real
+    // device asks it: the demo and a preview of another device keep to a file of their
+    // own, and a test says where.
+    let real = options.platform.is_none() && !options.demo;
+    if real && state.settings.keys_id.is_empty() {
+        state.settings.keys_id = bilby_core::sync::new_device_id();
+    }
+    let vault: Arc<dyn bilby_core::secrets::Vault> = match &options.vault {
+        Some(vault) => vault.clone(),
+        None if real => bilby_core::secrets::open(&dirs.config, &state.settings.keys_id),
+        None => Arc::new(bilby_core::secrets::FileVault::new(dirs.config.join("secrets.json"))),
+    };
+    let keeper = bilby_core::secrets::Keeper::new(vault);
+    keeper.fill(&mut state.settings, bilby_core::secrets::AT_START);
+    // Worth saying only where a keyring could be had: a phone keeps each app's files
+    // from the others by itself.
+    let keys_in_file = keeper.place() == bilby_core::secrets::Place::File
+        && (real || options.vault.is_some())
+        && !matches!(platform.os, bilby_core::platform::Os::Android | bilby_core::platform::Os::Ios);
     // A list of the person's own that they added over plain http, having been asked
     // then, is read over it again without asking each time.
     for own in state.settings.own_sources.iter().filter(|own| own.url.starts_with("http://")) {
@@ -159,6 +178,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         },
         state_path,
         state: Mutex::new(state),
+        keeper,
+        keys_in_file,
+        // Asked of the real device only: a preview of another has no desktop to ask.
+        plasma: real && bilby_core::platform::plasma_session(&|name| std::env::var(name).ok()),
         results: Mutex::new((String::new(), Vec::new())),
         updates: Mutex::new(UpdateTable::default()),
         last_checked: AtomicU64::new(0),
@@ -305,6 +328,11 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     let theme = options.theme.clone().unwrap_or_else(|| app.state().settings.theme);
     ui.global::<Theme>().set_mode(if shell == Shell::Tv { 2 } else { theme_mode(&theme) });
     app.refresh(&ui);
+    // A sign-in read from the settings file moves into the keyring now, not at some
+    // later save: what Settings says of where sign-ins are kept is then true.
+    if app.keeper.moving() {
+        app.update_state(&ui, |_| {});
+    }
     app.refresh_settings(&ui);
     app.load_pictures(&ui);
     app.load_collections(&ui);
@@ -525,6 +553,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         }
     });
     on!(on_github_signin, |app, ui| { app.github_signin(ui) });
+    on!(on_find_keyring, |app, ui| { app.find_keyring(ui) });
     on!(on_github_cancel, |app, ui| { app.github_cancel(ui) });
     on!(on_same_search, |app, ui, words| { app.same_search(ui, words.as_str()) });
     on!(on_same_pick, |app, ui, id| { app.same_pick(ui, id.as_str()) });

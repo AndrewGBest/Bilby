@@ -2240,5 +2240,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Eine neuere Version dieses Systems ist erschienen: {}. Ubuntus eigener Upgrader wechselt dorthin.",
  "Update apps": "Apps aktualisieren",
  "Update firmware": "Firmware aktualisieren",
- "Updates installed.": "Updates installiert."
+ "Updates installed.": "Updates installiert.",
+ "Find a keyring app": "Schlüsselbund-App finden",
+ "Where sign-ins are kept": "Wo Anmeldungen aufbewahrt werden",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "Auf diesem System wurde kein Schlüsselbund gefunden, deshalb bewahrt Bilby deine Anmeldungen in einer privaten Datei auf, die nur du lesen kannst. Ein Schlüsselbund bewahrt sie verschlüsselt auf und öffnet sich mit deiner Anmeldung am System.",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "Deine Anmeldungen werden im Schlüsselbund deines Systems aufbewahrt, verschlüsselt, und nicht in Bilbys eigenen Dateien.",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "Ein Passwortmanager, der auch die Anmeldungen anderer Apps aufbewahren kann, sobald das in seinen Einstellungen eingeschaltet ist.",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "KDEs eigener Schlüsselbund: bewahrt Anmeldungen verschlüsselt auf und öffnet sich mit deiner Anmeldung am System.",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Bewahrt Anmeldungen verschlüsselt auf und öffnet sich mit deiner Anmeldung am System. Funktioniert auf jedem Desktop.",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "Schlüsselbund-Apps für dieses System. Bilby verwendet eine beim nächsten Start.",
+ "The system's keyring could not be used: {}": "Der Schlüsselbund des Systems konnte nicht verwendet werden: {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantwortet. Dort aufbewahrte Anmeldungen werden erst wieder verwendet, wenn Bilby mit entsperrtem Schlüsselbund neu gestartet wird, und eine inzwischen vorgenommene Anmeldung wird in einer privaten Datei aufbewahrt, die nur du lesen kannst."
 }

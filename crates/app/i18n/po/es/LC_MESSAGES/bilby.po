@@ -1185,6 +1185,14 @@ msgid "Files that won't work on this device"
 msgstr "Archivos que no funcionan en este dispositivo"
 
 msgctxt "SettingsCards"
+msgid "Find a keyring app"
+msgstr "Buscar una app de llavero"
+
+msgctxt "TvShell"
+msgid "Find a keyring app"
+msgstr "Buscar una app de llavero"
+
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "Buscar apps"
 
@@ -1875,6 +1883,14 @@ msgstr "No hay apps para este dispositivo"
 msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "No hay apps para este dispositivo"
+
+msgctxt "SettingsCards"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "No se encontró ningún llavero en este sistema, así que Bilby guarda tus inicios de sesión en un archivo privado que solo tú puedes leer. Un llavero los guarda cifrados y se abre al iniciar tu sesión."
+
+msgctxt "TvShell"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "No se encontró ningún llavero en este sistema, así que Bilby guarda tus inicios de sesión en un archivo privado que solo tú puedes leer. Un llavero los guarda cifrados y se abre al iniciar tu sesión."
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
@@ -3998,6 +4014,14 @@ msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "De dónde vienen las apps"
 
+msgctxt "SettingsCards"
+msgid "Where sign-ins are kept"
+msgstr "Dónde se guardan los inicios de sesión"
+
+msgctxt "TvShell"
+msgid "Where sign-ins are kept"
+msgstr "Dónde se guardan los inicios de sesión"
+
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "Punto del vídeo"
@@ -4123,12 +4147,28 @@ msgid "Your reviewer number"
 msgstr "Tu número de autor de reseñas"
 
 msgctxt "SettingsCards"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "Tus inicios de sesión se guardan en el llavero de tu sistema, cifrados, y no en los archivos de Bilby."
+
+msgctxt "TvShell"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "Tus inicios de sesión se guardan en el llavero de tu sistema, cifrados, y no en los archivos de Bilby."
+
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Tu sistema pide menos movimiento, así que se mantiene activado."
 
 msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Tu sistema pide menos movimiento, así que se mantiene activado."
+
+msgctxt "SettingsCards"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "El llavero de tu sistema está bloqueado o no respondió. Los inicios de sesión guardados allí no se usan hasta que Bilby se inicie de nuevo con el llavero desbloqueado, y uno hecho mientras tanto se guarda en un archivo privado que solo tú puedes leer."
+
+msgctxt "TvShell"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "El llavero de tu sistema está bloqueado o no respondió. Los inicios de sesión guardados allí no se usan hasta que Bilby se inicie de nuevo con el llavero desbloqueado, y uno hecho mientras tanto se guarda en un archivo privado que solo tú puedes leer."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

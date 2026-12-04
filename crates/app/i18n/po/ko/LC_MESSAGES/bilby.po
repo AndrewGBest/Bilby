@@ -1185,6 +1185,14 @@ msgid "Files that won't work on this device"
 msgstr "이 기기에서 작동하지 않는 파일"
 
 msgctxt "SettingsCards"
+msgid "Find a keyring app"
+msgstr "키링 앱 찾기"
+
+msgctxt "TvShell"
+msgid "Find a keyring app"
+msgstr "키링 앱 찾기"
+
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "앱 찾기"
 
@@ -1873,6 +1881,14 @@ msgstr "이 기기용 앱이 없습니다"
 msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "이 기기용 앱이 없습니다"
+
+msgctxt "SettingsCards"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "이 시스템에서 키링을 찾지 못해 Bilby는 로그인 정보를 본인만 읽을 수 있는 비공개 파일에 보관합니다. 키링은 이를 암호화해 보관하고 시스템에 로그인하면 열립니다."
+
+msgctxt "TvShell"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "이 시스템에서 키링을 찾지 못해 Bilby는 로그인 정보를 본인만 읽을 수 있는 비공개 파일에 보관합니다. 키링은 이를 암호화해 보관하고 시스템에 로그인하면 열립니다."
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
@@ -3995,6 +4011,14 @@ msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "앱을 가져오는 곳"
 
+msgctxt "SettingsCards"
+msgid "Where sign-ins are kept"
+msgstr "로그인 정보가 보관되는 곳"
+
+msgctxt "TvShell"
+msgid "Where sign-ins are kept"
+msgstr "로그인 정보가 보관되는 곳"
+
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "동영상 위치"
@@ -4120,12 +4144,28 @@ msgid "Your reviewer number"
 msgstr "내 리뷰 작성자 번호"
 
 msgctxt "SettingsCards"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "로그인 정보는 시스템 키링에 암호화되어 보관되며 Bilby 자체 파일에는 저장되지 않습니다."
+
+msgctxt "TvShell"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "로그인 정보는 시스템 키링에 암호화되어 보관되며 Bilby 자체 파일에는 저장되지 않습니다."
+
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "시스템에서 움직임 줄이기를 요청하므로 켜진 상태로 유지됩니다."
 
 msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "시스템에서 움직임 줄이기를 요청하므로 켜진 상태로 유지됩니다."
+
+msgctxt "SettingsCards"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "시스템 키링이 잠겨 있거나 응답하지 않았습니다. 키링을 잠금 해제한 상태로 Bilby를 다시 시작할 때까지 그곳에 보관된 로그인 정보는 사용되지 않으며, 그동안 한 로그인은 본인만 읽을 수 있는 비공개 파일에 보관됩니다."
+
+msgctxt "TvShell"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "시스템 키링이 잠겨 있거나 응답하지 않았습니다. 키링을 잠금 해제한 상태로 Bilby를 다시 시작할 때까지 그곳에 보관된 로그인 정보는 사용되지 않으며, 그동안 한 로그인은 본인만 읽을 수 있는 비공개 파일에 보관됩니다."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

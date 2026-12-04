@@ -27,7 +27,8 @@ settings, library, recent searches). That one decision shapes the rest:
   there is nothing to leak.
 - Tests hold it to this. A GitHub token is sent to GitHub's API and to no other host
   (`the_token_goes_to_the_api_and_nowhere_else`), and the state file is readable only
-  by its owner.
+  by its owner. Sign-ins are kept in the system's keyring where there is one, and
+  then not in that file at all (`secrets`).
 
 Features that use a server of Bilby's own may be added later. Those planned are an
 optional Bilby account (added like the sign-ins to GitHub, Steam and GOG, with extra

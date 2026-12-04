@@ -2268,5 +2268,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Вышел более новый выпуск этой системы: {}. На него переходят собственным средством обновления Ubuntu.",
  "Update apps": "Обновить приложения",
  "Update firmware": "Обновить прошивку",
- "Updates installed.": "Обновления установлены."
+ "Updates installed.": "Обновления установлены.",
+ "Find a keyring app": "Найти приложение-связку ключей",
+ "Where sign-ins are kept": "Где хранятся данные входа",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "В этой системе не найдена связка ключей, поэтому Bilby хранит данные входа в личном файле, который можете прочитать только вы. Связка ключей хранит их зашифрованными и открывается при входе в систему.",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "Данные входа хранятся в связке ключей вашей системы, в зашифрованном виде, а не в файлах Bilby.",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "Менеджер паролей, который может хранить и данные входа других приложений, если включить это в его настройках.",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "Собственная связка ключей KDE: хранит данные входа зашифрованными и открывается при входе в систему.",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Хранит данные входа зашифрованными и открывается при входе в систему. Работает на любом рабочем столе.",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "Приложения-связки ключей для этой системы. Bilby начнёт использовать одно из них при следующем запуске.",
+ "The system's keyring could not be used: {}": "Не удалось использовать связку ключей системы: {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Связка ключей вашей системы заблокирована или не ответила. Хранящиеся в ней данные входа не используются, пока Bilby не будет запущен снова с разблокированной связкой, а вход, выполненный за это время, хранится в личном файле, который можете прочитать только вы."
 }

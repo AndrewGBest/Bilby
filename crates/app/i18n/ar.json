@@ -2352,5 +2352,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "صدر إصدار أحدث من هذا النظام: {}. ينتقل إليه مُرقّي Ubuntu نفسه.",
  "Update apps": "تحديث التطبيقات",
  "Update firmware": "تحديث البرامج الثابتة",
- "Updates installed.": "تم تثبيت التحديثات."
+ "Updates installed.": "تم تثبيت التحديثات.",
+ "Find a keyring app": "ابحث عن تطبيق حلقة مفاتيح",
+ "Where sign-ins are kept": "أين تُحفظ بيانات تسجيل الدخول",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "لم يُعثر على حلقة مفاتيح في هذا النظام، لذا يحفظ Bilby بيانات تسجيل دخولك في ملف خاص لا يقرؤه أحد سواك. حلقة المفاتيح تحفظها مشفّرة وتُفتح عند تسجيل دخولك إلى النظام.",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "تُحفظ بيانات تسجيل دخولك مشفّرة في حلقة مفاتيح نظامك، لا في ملفات Bilby.",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "مدير كلمات مرور يستطيع أيضًا حفظ بيانات تسجيل دخول التطبيقات الأخرى، بعد تفعيل ذلك في إعداداته.",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "حلقة مفاتيح KDE نفسها: تحفظ بيانات تسجيل الدخول مشفّرة وتُفتح عند تسجيل دخولك إلى النظام.",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "تحفظ بيانات تسجيل الدخول مشفّرة وتُفتح عند تسجيل دخولك إلى النظام. تعمل على أي سطح مكتب.",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "تطبيقات حلقة المفاتيح لهذا النظام. سيستخدم Bilby أحدها عند تشغيله في المرة القادمة.",
+ "The system's keyring could not be used: {}": "تعذّر استخدام حلقة مفاتيح النظام: {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيانات تسجيل الدخول المحفوظة فيها لا تُستخدم حتى يُشغَّل Bilby من جديد وهي غير مقفلة، وأي تسجيل دخول يتم في هذه الأثناء يُحفظ في ملف خاص لا يقرؤه أحد سواك."
 }

@@ -108,7 +108,14 @@ fn main() -> ExitCode {
     // What is kept about an unfinished download goes where only Bilby writes.
     bilby_core::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
     let state_path = dirs.config.join(if demo { "demo-state.json" } else { "state.json" });
-    let saved = State::load(&state_path);
+    let mut saved = State::load(&state_path);
+    // A sign-in the app has put in the system's keyring is read from there (read
+    // only: what the command line saves is the library, never a sign-in).
+    // Not asked for where the token is given another way, and not waited for long.
+    if !pretending && !demo && !saved.settings.keys_id.is_empty() && std::env::var_os("GITHUB_TOKEN").is_none() {
+        let vault = bilby_core::secrets::open(&dirs.config, &saved.settings.keys_id);
+        bilby_core::secrets::Keeper::new(vault).fill(&mut saved.settings, std::time::Duration::from_secs(3));
+    }
     // Windows programs, set up to run here through Proton: on the real device only.
     if !pretending && !demo {
         platform.offer_windows(!saved.settings.hide_windows_apps);

@@ -1185,6 +1185,14 @@ msgid "Files that won't work on this device"
 msgstr "Dateien, die auf diesem Gerät nicht funktionieren"
 
 msgctxt "SettingsCards"
+msgid "Find a keyring app"
+msgstr "Schlüsselbund-App finden"
+
+msgctxt "TvShell"
+msgid "Find a keyring app"
+msgstr "Schlüsselbund-App finden"
+
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "Apps finden"
 
@@ -1875,6 +1883,14 @@ msgstr "Keine Apps für dieses Gerät"
 msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "Keine Apps für dieses Gerät"
+
+msgctxt "SettingsCards"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "Auf diesem System wurde kein Schlüsselbund gefunden, deshalb bewahrt Bilby deine Anmeldungen in einer privaten Datei auf, die nur du lesen kannst. Ein Schlüsselbund bewahrt sie verschlüsselt auf und öffnet sich mit deiner Anmeldung am System."
+
+msgctxt "TvShell"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "Auf diesem System wurde kein Schlüsselbund gefunden, deshalb bewahrt Bilby deine Anmeldungen in einer privaten Datei auf, die nur du lesen kannst. Ein Schlüsselbund bewahrt sie verschlüsselt auf und öffnet sich mit deiner Anmeldung am System."
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
@@ -3998,6 +4014,14 @@ msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "Woher Apps kommen"
 
+msgctxt "SettingsCards"
+msgid "Where sign-ins are kept"
+msgstr "Wo Anmeldungen aufbewahrt werden"
+
+msgctxt "TvShell"
+msgid "Where sign-ins are kept"
+msgstr "Wo Anmeldungen aufbewahrt werden"
+
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "Stelle im Video"
@@ -4123,12 +4147,28 @@ msgid "Your reviewer number"
 msgstr "Deine Rezensentennummer"
 
 msgctxt "SettingsCards"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "Deine Anmeldungen werden im Schlüsselbund deines Systems aufbewahrt, verschlüsselt, und nicht in Bilbys eigenen Dateien."
+
+msgctxt "TvShell"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "Deine Anmeldungen werden im Schlüsselbund deines Systems aufbewahrt, verschlüsselt, und nicht in Bilbys eigenen Dateien."
+
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Dein System wünscht weniger Bewegung, daher bleibt es eingeschaltet."
 
 msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Dein System wünscht weniger Bewegung, daher bleibt es eingeschaltet."
+
+msgctxt "SettingsCards"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantwortet. Dort aufbewahrte Anmeldungen werden erst wieder verwendet, wenn Bilby mit entsperrtem Schlüsselbund neu gestartet wird, und eine inzwischen vorgenommene Anmeldung wird in einer privaten Datei aufbewahrt, die nur du lesen kannst."
+
+msgctxt "TvShell"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantwortet. Dort aufbewahrte Anmeldungen werden erst wieder verwendet, wenn Bilby mit entsperrtem Schlüsselbund neu gestartet wird, und eine inzwischen vorgenommene Anmeldung wird in einer privaten Datei aufbewahrt, die nur du lesen kannst."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

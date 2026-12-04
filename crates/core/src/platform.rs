@@ -433,6 +433,15 @@ fn running_commands() -> Vec<String> {
         .collect()
 }
 
+/// Is this a KDE Plasma desktop? It brings a keyring of its own (KWallet), which is the
+/// one to offer first there.
+pub fn plasma_session(env: &dyn Fn(&str) -> Option<String>) -> bool {
+    ["XDG_CURRENT_DESKTOP", "XDG_SESSION_DESKTOP", "DESKTOP_SESSION"]
+        .iter()
+        .filter_map(|name| env(name))
+        .any(|session| session.to_lowercase().split([':', ';', ' ']).any(|part| part == "kde" || part == "plasma"))
+}
+
 /// Is this desktop system set up to be used from the sofa? Returns what gave it away.
 ///
 /// A TV is not something a computer reports, so this looks for the sessions people run

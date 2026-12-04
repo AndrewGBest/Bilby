@@ -2,7 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
-import { ChipRow, ChoiceChip, Button, Busy, ConfirmButton, Press, Toggle, ToggleRow, SafetyRows, SafetyTally, TextField } from "widgets.slint";
+import { Callout, ChipRow, ChoiceChip, Button, Busy, ConfirmButton, Press, Toggle, ToggleRow, SafetyRows, SafetyTally, TextField } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
 // One app out of several for the same service, chosen from a list that drops down.
@@ -702,6 +702,33 @@ export component SettingsCards inherits Rectangle {
                     text: @tr("Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
+                    wrap: word-wrap;
+                }
+            }
+
+            // Where sign-ins are kept, said before any of them is asked for.
+            if Store.settings-section == 4 && Store.keys-in-file : SettingsCard {
+                title: @tr("Where sign-ins are kept");
+                Callout {
+                    text: @tr("No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.");
+                }
+                if Store.keyring-apps : HorizontalLayout {
+                    alignment: start;
+                    Button { text: @tr("Find a keyring app"); clicked => { Store.find-keyring(); } }
+                }
+            }
+            if Store.settings-section == 4 && Store.keys-trouble : SettingsCard {
+                title: @tr("Where sign-ins are kept");
+                Callout {
+                    text: @tr("Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.");
+                }
+            }
+            if Store.settings-section == 4 && Store.keys-in-keyring : SettingsCard {
+                title: @tr("Where sign-ins are kept");
+                Text {
+                    text: @tr("Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
             }

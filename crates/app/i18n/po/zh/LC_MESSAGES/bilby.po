@@ -1185,6 +1185,14 @@ msgid "Files that won't work on this device"
 msgstr "无法在此设备上使用的文件"
 
 msgctxt "SettingsCards"
+msgid "Find a keyring app"
+msgstr "查找密钥环应用"
+
+msgctxt "TvShell"
+msgid "Find a keyring app"
+msgstr "查找密钥环应用"
+
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "查找应用"
 
@@ -1873,6 +1881,14 @@ msgstr "没有适合此设备的应用"
 msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "没有适合此设备的应用"
+
+msgctxt "SettingsCards"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "此系统上未找到密钥环，因此 Bilby 将您的登录信息保存在只有您能读取的私有文件中。密钥环会加密保存它们，并在您登录系统时打开。"
+
+msgctxt "TvShell"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "此系统上未找到密钥环，因此 Bilby 将您的登录信息保存在只有您能读取的私有文件中。密钥环会加密保存它们，并在您登录系统时打开。"
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
@@ -3995,6 +4011,14 @@ msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "应用来源"
 
+msgctxt "SettingsCards"
+msgid "Where sign-ins are kept"
+msgstr "登录信息保存在哪里"
+
+msgctxt "TvShell"
+msgid "Where sign-ins are kept"
+msgstr "登录信息保存在哪里"
+
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "视频位置"
@@ -4120,12 +4144,28 @@ msgid "Your reviewer number"
 msgstr "你的评价者编号"
 
 msgctxt "SettingsCards"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "您的登录信息加密保存在系统的密钥环中，而不在 Bilby 自己的文件里。"
+
+msgctxt "TvShell"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "您的登录信息加密保存在系统的密钥环中，而不在 Bilby 自己的文件里。"
+
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "你的系统要求减少动效，因此此项保持开启。"
 
 msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "你的系统要求减少动效，因此此项保持开启。"
+
+msgctxt "SettingsCards"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "系统的密钥环已锁定或没有响应。在密钥环解锁的情况下重新启动 Bilby 之前，保存在其中的登录信息不会被使用；在此期间进行的登录会保存在只有您能读取的私有文件中。"
+
+msgctxt "TvShell"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "系统的密钥环已锁定或没有响应。在密钥环解锁的情况下重新启动 Bilby 之前，保存在其中的登录信息不会被使用；在此期间进行的登录会保存在只有您能读取的私有文件中。"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

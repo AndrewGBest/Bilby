@@ -2212,5 +2212,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "이 시스템의 새 릴리스가 나왔습니다: {}. Ubuntu 자체 업그레이드 도구로 옮겨 갑니다.",
  "Update apps": "앱 업데이트",
  "Update firmware": "펌웨어 업데이트",
- "Updates installed.": "업데이트가 설치되었습니다."
+ "Updates installed.": "업데이트가 설치되었습니다.",
+ "Find a keyring app": "키링 앱 찾기",
+ "Where sign-ins are kept": "로그인 정보가 보관되는 곳",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "이 시스템에서 키링을 찾지 못해 Bilby는 로그인 정보를 본인만 읽을 수 있는 비공개 파일에 보관합니다. 키링은 이를 암호화해 보관하고 시스템에 로그인하면 열립니다.",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "로그인 정보는 시스템 키링에 암호화되어 보관되며 Bilby 자체 파일에는 저장되지 않습니다.",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "비밀번호 관리자입니다. 설정에서 켜면 다른 앱의 로그인 정보도 보관할 수 있습니다.",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "KDE 자체 키링: 로그인 정보를 암호화해 보관하고 시스템에 로그인하면 열립니다.",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "로그인 정보를 암호화해 보관하고 시스템에 로그인하면 열립니다. 어떤 데스크톱에서도 작동합니다.",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "이 시스템용 키링 앱입니다. Bilby는 다음에 시작할 때부터 사용합니다.",
+ "The system's keyring could not be used: {}": "시스템 키링을 사용할 수 없습니다: {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "시스템 키링이 잠겨 있거나 응답하지 않았습니다. 키링을 잠금 해제한 상태로 Bilby를 다시 시작할 때까지 그곳에 보관된 로그인 정보는 사용되지 않으며, 그동안 한 로그인은 본인만 읽을 수 있는 비공개 파일에 보관됩니다."
 }

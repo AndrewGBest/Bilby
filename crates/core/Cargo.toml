@@ -19,6 +19,9 @@ net = ["dep:ureq", "dep:sigstore-verify"]
 # Bilby's own torrent client (the `librqbit` library, which needs an async runtime).
 # Apart from `net` so that what only reads and plans stays small.
 torrents = ["dep:librqbit", "dep:tokio"]
+# Keeping sign-ins in the system's keyring (see src/secrets.rs). A feature of its own:
+# a phone has no such keyring, and the cross-target checks build without it.
+keyring = ["dep:keyring"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
@@ -51,3 +54,9 @@ sigstore-verify = { version = "0.17", default-features = false, features = ["aws
 
 [target.'cfg(target_os = "android")'.dependencies]
 libc = "0.2"
+
+# The system's keyring: the Secret Service on Linux (spoken to with `zbus`, which the
+# interface already brings for screen readers), the Keychain on a Mac, the Credential
+# Manager on Windows. Its simple mode is all that is used: set, get, delete.
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+keyring = { version = "4.2", optional = true }
