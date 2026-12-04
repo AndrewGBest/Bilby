@@ -1626,7 +1626,7 @@ fn a_request_down_a_connection_the_server_closed_is_asked_again_once() {
                 }
             };
             let Some(path) = request(nth) else { continue };
-            if path == "/never" {
+            if path.starts_with("/never") {
                 // Heard, and hung up on.
                 continue;
             }
@@ -1652,6 +1652,10 @@ fn a_request_down_a_connection_the_server_closed_is_asked_again_once() {
 
     let failed = http.get(&at("/never")).unwrap_err().to_string();
     assert!(failed.contains("interrupted"), "{failed}");
-    let tries = asked.lock().unwrap().iter().filter(|a| a.starts_with("/never")).count();
-    assert_eq!(tries, 2, "twice, and no more");
+    let tries = |path: &str| asked.lock().unwrap().iter().filter(|a| a.starts_with(path)).count();
+    assert_eq!(tries("/never"), 2, "twice, and no more");
+
+    // A private request may carry a code that works once: it is never sent twice.
+    assert!(http.get_private(&at("/never-private")).is_err());
+    assert_eq!(tries("/never-private"), 1);
 }

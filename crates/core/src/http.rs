@@ -371,6 +371,18 @@ impl NetHttp {
     /// only if the file is still the one `tag` named (its ETag or date): a server whose
     /// file has changed since then answers with the whole new one.
     fn call_from(&self, url: &str, deadline: Option<Duration>, from: u64, tag: Option<&str>) -> Result<Answer> {
+        self.call_trying(url, deadline, from, tag, true)
+    }
+
+    /// The same, saying whether a request the server hung up on may be asked again.
+    fn call_trying(
+        &self,
+        url: &str,
+        deadline: Option<Duration>,
+        from: u64,
+        tag: Option<&str>,
+        again: bool,
+    ) -> Result<Answer> {
         if self.github_spent(url) {
             let hint = match self.github_token.is_some() {
                 true => "Try again in a few minutes.",
@@ -393,12 +405,13 @@ impl NetHttp {
             };
             request.call()
         };
-        // A connection kept from an earlier request may have been closed by the server
-        // in the meantime (many close one left idle for five seconds), which shows only
-        // when the next request goes down it and nothing comes back. Asking again, once,
-        // on a new connection is safe: a GET changes nothing on the server.
+        // A connection kept from an earlier request is looked at before it is used
+        // again, but the server may close it just after that look (many close one left
+        // idle for five seconds): the request goes down it and nothing comes back. It is
+        // asked again, once, on a new connection. Not a private request: one of those
+        // hands over a code that works a single time, which must not be sent twice.
         let answered = match ask() {
-            Err(ureq::Error::Io(lost)) if hung_up(&lost) => ask(),
+            Err(ureq::Error::Io(lost)) if again && hung_up(&lost) => ask(),
             other => other,
         };
         match answered {
@@ -571,7 +584,7 @@ impl Http for NetHttp {
     }
 
     fn get_private(&self, url: &str) -> Result<String> {
-        self.get(url)
+        read_text(&mut self.call_trying(url, Some(ANSWER_DEADLINE), 0, None, false)?)
     }
 
     fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
