@@ -493,6 +493,38 @@ fn a_tv_remote_reads_reviews_and_picks_an_older_version() {
     assert!(!s.has("Change version") && s.store().get_details_open());
 }
 
+/// A file that is not the first may be less safe than what the page says (not
+/// sandboxed, where the first is a package of the system's). The TV says so on the file
+/// the remote is on, before OK is pressed, as a desk does on every file's row.
+#[test]
+fn on_a_tv_the_file_the_remote_is_on_says_what_is_different_about_its_security() {
+    let s = start("linux-x64-fedora", Shell::Tv);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    let options: Vec<bilby::OptionRow> = s.store().get_options().iter().collect();
+    let said = |row: &bilby::OptionRow| row.safety.iter().map(|fact| fact.text.to_string()).collect::<Vec<_>>();
+    assert_eq!((said(&options[0]).len(), said(&options[1]).len(), said(&options[2]).len()), (0, 1, 2));
+    let checked = "✓  Checked against the publisher's SHA-256 after download";
+    assert!(options[1].verified, "the demo's release publishes a SHA-256 for it");
+    let shown =
+        |text: &str| ["A protection", "Worth knowing", "A risk"].iter().any(|mark| s.has(&format!("{mark}: {text}")));
+    let own = "Not sandboxed. It can access your files and anything else you can.";
+    assert!(!shown(own), "not on the page, which speaks of the first file");
+    // Main button, star, then Versions and files: OK opens the list on the first file.
+    s.press(Key::RightArrow);
+    s.press(Key::RightArrow);
+    s.press(Key::Return);
+    assert!(!shown(own), "the first file is what the page describes");
+    s.press(Key::DownArrow);
+    assert!(shown(own), "the second file says what is different about it");
+    assert!(s.has(checked), "and that its download is checked");
+    s.press(Key::DownArrow);
+    assert!(shown(&said(&options[2])[1]), "and the third says all of its own");
+    s.press(Key::UpArrow);
+    s.press(Key::UpArrow);
+    assert!(!shown(own), "back on the first, nothing more is said");
+    assert!(!s.has(checked) || options[0].verified);
+}
+
 #[test]
 fn a_tv_remote_can_switch_version_from_the_versions_list() {
     let s = start("linux-tv", Shell::Tv);

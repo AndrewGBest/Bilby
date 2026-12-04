@@ -4503,9 +4503,15 @@ export component TvShell inherits Rectangle {
                     property <int> i: j + root.pre;
                     property <bool> focused: i == root.opt;
                     changed focused => { if (self.focused) { root.files-at = self.y + self.height; } }
+                    // A list opened again, or made anew for another version, starts with
+                    // the remote already on a row: no change tells the list where it is.
+                    init => { if (self.focused) { root.files-at = self.y + self.height; } }
                     property <bool> mine: Store.install-index == j && Store.install-state != 0;
                     visible: !root.ver-open && root.nfiles > 0;
-                    height: self.visible ? 54 * u : 0;
+                    // The file the remote is on opens out to say what is different about
+                    // it from what the page says of the first one, as each file's row
+                    // does on a desk: whoever picks it has read it before pressing OK.
+                    height: self.visible ? 54 * u + own-safety.preferred-height : 0;
                     Rectangle {
                         x: focused ? -3 * u : 0;
                         width: parent.width + (focused ? 6 * u : 0);
@@ -4516,11 +4522,34 @@ export component TvShell inherits Rectangle {
                         animate x, width, border-width { duration: Theme.quick; }
                         TouchArea {
                             clicked => {
-                                root.opt = i;
-                                Store.install(j);
+                                // A pointer or a finger on a file the remote is not on:
+                                // if there is something to read about it first, the
+                                // press only opens it out, and the next one installs.
+                                if (!focused && (option.safety.length > 0 || option.verified)) {
+                                    root.opt = i;
+                                } else {
+                                    root.opt = i;
+                                    Store.install(j);
+                                }
                             }
                         }
+                        own-safety := VerticalLayout {
+                            x: 14 * u;
+                            y: 54 * u;
+                            width: parent.width - 28 * u;
+                            height: self.preferred-height;
+                            if focused && option.safety.length > 0 : SafetyRows { facts: option.safety; font-size: 12 * u; }
+                            if focused && option.verified : Text {
+                                text: "✓  " + @tr("Checked against the publisher's SHA-256 after download");
+                                color: Theme.ok;
+                                font-size: 12 * u;
+                                wrap: word-wrap;
+                            }
+                            if focused && (option.safety.length > 0 || option.verified) : Rectangle { height: 10 * u; }
+                        }
                         HorizontalLayout {
+                            y: 0;
+                            height: 54 * u;
                             padding-left: 14 * u;
                             padding-right: 14 * u;
                             spacing: 10 * u;

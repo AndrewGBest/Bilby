@@ -708,6 +708,10 @@ msgctxt "OptionCard"
 msgid "Checked against the publisher's SHA-256 after download"
 msgstr "ダウンロード後に配布元の SHA-256 と照合します"
 
+msgctxt "TvShell"
+msgid "Checked against the publisher's SHA-256 after download"
+msgstr "ダウンロード後に配布元の SHA-256 と照合します"
+
 msgctxt "SettingsCards"
 msgid "Checking for updates"
 msgstr "アップデートの確認"
