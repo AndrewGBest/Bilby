@@ -131,7 +131,9 @@ fn a_pin_guards_the_settings_adult_content_and_installs() {
     assert!(s.store().get_has_pin());
     let saved = s.saved().settings;
     assert_eq!(saved.pin_hash.len(), 64);
-    assert!(!std::fs::read_to_string(&s.state_file).unwrap().contains("2580"), "the PIN itself is not kept");
+    // (As a value of its own: the hash is sixty-four hex digits, which now and then
+    // have "2580" among them by chance.)
+    assert!(!std::fs::read_to_string(&s.state_file).unwrap().contains("\"2580\""), "the PIN itself is not kept");
 
     // Family mode goes on without the PIN, and comes off only with it.
     s.store().invoke_set_family_mode(true);

@@ -33,7 +33,8 @@ impl App {
         // few well-known apps would otherwise fill the start of every list.
         let mut seen: HashSet<String> = featured.iter().flat_map(|s| &s.apps).map(|a| a.id.to_string()).collect();
         let on_tv = self.platform.read().unwrap().form_factor == FormFactor::Tv;
-        for mut section in self.collections.lock().unwrap().iter().cloned() {
+        let later = self.later.lock().unwrap().clone();
+        for mut section in self.collections.lock().unwrap().iter().cloned().chain(later) {
             section.apps.retain(|app| seen.insert(app.id.to_string()));
             if section.apps.is_empty() {
                 continue;
@@ -871,14 +872,18 @@ impl App {
     /// add them to the home page. The page is usable before they arrive.
     pub fn load_collections(self: &Arc<Self>, ui: &AppWindow) {
         let _ = ui;
-        // (And what is fetched at the end of the page is asked for again when the
-        // person comes there: the lists were made anew.)
+        // What is fetched at the end of the page belonged to the lists as they were.
+        self.later.lock().unwrap().clear();
         self.later_asked.store(false, Ordering::SeqCst);
         self.job(
             |app| app.catalog().collections(24),
             |app, ui, sections| {
                 *app.collections.lock().unwrap() = sections;
                 app.refresh(ui);
+                // The person had come to the end before: its lists again, at once.
+                if app.later_wanted.load(Ordering::SeqCst) {
+                    app.load_later_collections(ui);
+                }
             },
         );
     }
@@ -887,16 +892,25 @@ impl App {
     /// end of the home page, and add them there. Once: they then stay with the rest.
     pub fn load_later_collections(self: &Arc<Self>, ui: &AppWindow) {
         let _ = ui;
+        self.later_wanted.store(true, Ordering::SeqCst);
         if self.later_asked.swap(true, Ordering::SeqCst) {
             return;
         }
+        let asked_of = self.catalog();
         self.job(
-            |app| app.catalog().later_collections(24),
-            |app, ui, sections| {
+            move |_| {
+                asked_of.later_collections(24).into_iter().map(|list| (list, asked_of.clone())).collect::<Vec<_>>()
+            },
+            |app, ui, lists| {
+                // The catalog was made anew meanwhile (a source switched off): what the
+                // old one answered is not shown, and the new one has been asked.
+                let current = app.catalog();
+                let sections: Vec<CoreSection> =
+                    lists.into_iter().filter(|(_, of)| Arc::ptr_eq(of, &current)).map(|(list, _)| list).collect();
                 if sections.is_empty() {
                     return;
                 }
-                app.collections.lock().unwrap().extend(sections);
+                *app.later.lock().unwrap() = sections;
                 app.refresh(ui);
             },
         );

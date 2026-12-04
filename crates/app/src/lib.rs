@@ -385,8 +385,16 @@ pub struct App {
     /// Lists fetched from the sources (popular on Flathub, ...), shown under the
     /// bundled ones once they arrive.
     collections: Mutex<Vec<CoreSection>>,
-    /// The lists fetched only at the end of the home page have been asked for.
+    /// The lists fetched only once the person has come to the end of the home page
+    /// (see `Source::later_collections`), kept apart from the others: those arrive in
+    /// their own time and must not take these away.
+    later: Mutex<Vec<CoreSection>>,
+    /// They have been asked for, of the catalog as it now is.
     later_asked: AtomicBool,
+    /// The person has come to the end of the home page at some point: after the lists
+    /// are made anew (a setting changed), these are fetched again without waiting for
+    /// the last row to leave the screen and come back.
+    later_wanted: AtomicBool,
     /// The store's own file, when it can be put in the app menu.
     self_program: Option<PathBuf>,
     /// Bumped when a sign-in to GitHub starts or is cancelled, so an older one stops.

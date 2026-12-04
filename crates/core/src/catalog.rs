@@ -323,10 +323,9 @@ impl Catalog {
         for backend in crate::demo::system_repos() {
             catalog.sources.insert(0, Arc::new(SystemRepos::new(backend, platform.clone())));
         }
-        // F-Droid, for its list of what is new (the demo answers for that alone: its
-        // search finds nothing made up).
+        // F-Droid, for its list of what is new and nothing else (see `demo::NewOnFDroid`).
         let shared = catalog.http.clone();
-        catalog.sources.push(Arc::new(crate::source::fdroid::FDroid::new(shared)));
+        catalog.sources.push(Arc::new(crate::demo::NewOnFDroid(crate::source::fdroid::FDroid::new(shared))));
         // The list of what everyone expects names real apps; this catalog is made up.
         catalog.essentials = false;
         catalog
