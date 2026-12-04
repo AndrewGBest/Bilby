@@ -114,7 +114,8 @@ def main():
         parts += [""]
     with open(os.path.join(ROOT, "crates/core/data/NOTICES.md"), encoding="utf-8") as f:
         parts += ["---", "", f.read().strip(), ""]
-    with open(sys.argv[1], "w", encoding="utf-8") as f:
+    # The same file on every system: Windows would end each line its own way.
+    with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(parts))
     print(f"{sys.argv[1]}: {len(packages)} crates, {len(by_text)} licence texts, {len(without)} without a file")
 

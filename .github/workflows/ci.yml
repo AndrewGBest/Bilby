@@ -59,16 +59,19 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y $LINUX_PACKAGES
+      # The notices every release carries, made and handed to the build exactly as a
+      # release does it (release.yml), so the tests below are built with them inside.
+      # It went wrong on Windows alone, in two ways, and that was found out only
+      # while a release was being made.
+      - name: Notices
+        shell: bash
+        run: |
+          python3 scripts/notices.py THIRD-PARTY-NOTICES.md || python scripts/notices.py THIRD-PARTY-NOTICES.md
+          echo "BILBY_NOTICES=$GITHUB_WORKSPACE/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
       # Unit tests, the local-HTTP network tests, the naming corpus, the CLI tests and
       # the headless UI tests. None of them need the internet. On Linux, tests/binary.rs
       # also runs the real application under xvfb.
       - run: cargo test --workspace --locked
-      # The notices every release carries are made by this script on each system a
-      # release is built on. It is run here too: it once failed on Windows alone, and
-      # was only found out when a release was being made.
-      - name: Notices
-        shell: bash
-        run: python3 scripts/notices.py "$RUNNER_TEMP/notices.md" || python scripts/notices.py "$RUNNER_TEMP/notices.md"
       # A screen reader can find the app's buttons by their names (see the script).
       - if: runner.os == 'Linux'
         run: |
