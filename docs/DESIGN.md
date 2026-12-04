@@ -42,9 +42,6 @@ never part of it:
   does today.
 - Nothing the core needs moves onto a server: the catalog, the library and the
   settings stay on the device.
-- Money never changes what Bilby says about an app: a sponsored app is marked as
-  sponsored, and its safety marks and its place in a search are worked out as for any
-  other.
 
 ### Built on what works elsewhere
 

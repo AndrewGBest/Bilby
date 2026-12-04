@@ -362,9 +362,7 @@ None of this exists yet. It is planned, and written here so that it surprises no
   free and some paid. Bilby will never ask you to make one.
 - **Affiliate links and sponsored apps**, to help pay for Bilby. An affiliate link tells
   a store that you came from Bilby when you go there; a sponsored app is one its maker
-  paid to have shown, and is marked as sponsored wherever it shows. Both can be switched
-  off completely in Settings. Neither changes what Bilby says about how far an app can
-  be trusted.
+  paid to have shown. Both can be switched off completely in Settings.
 
 What does not change: the store itself (finding, installing and updating apps, your
 library, your settings) works serverless and client-only, with no account and nothing

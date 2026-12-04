@@ -17,7 +17,7 @@ use them, and none exists yet:
   what the account needs; whoever does not tells it nothing.
 - **Affiliate links.** Going to a store through one tells that store you came from
   Bilby.
-- **Sponsored apps**, marked as sponsored wherever they show.
+- **Sponsored apps**: apps their makers paid to have shown.
 
 Affiliate links and sponsored apps can be switched off completely in Settings. Each of
 the three will have its own switch there and will be described on this page, with
