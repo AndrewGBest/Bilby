@@ -29,8 +29,11 @@ settings, library, recent searches). That one decision shapes the rest:
   (`the_token_goes_to_the_api_and_nowhere_else`), and the state file is readable only
   by its owner.
 
-Features that use a server of Bilby's own may be added later, and they will be extras
-on top of this, never part of it:
+Features that use a server of Bilby's own may be added later. Those planned are an
+optional Bilby account (added like the sign-ins to GitHub, Steam and GOG, with extra
+features, some free and some paid) and, to pay for Bilby, affiliate links and sponsored
+apps, which Settings can switch off completely. They will be extras on top of this,
+never part of it:
 
 - Each is optional and can be switched off in Settings, and switched off it sends
   nothing.
@@ -39,6 +42,9 @@ on top of this, never part of it:
   does today.
 - Nothing the core needs moves onto a server: the catalog, the library and the
   settings stay on the device.
+- Money never changes what Bilby says about an app: a sponsored app is marked as
+  sponsored, and its safety marks and its place in a search are worked out as for any
+  other.
 
 ### Built on what works elsewhere
 

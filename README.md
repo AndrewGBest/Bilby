@@ -343,12 +343,23 @@ recipe puts in. None is accepted unseen. The app's page lists each with where to
 it, Bilby asks before the first install that accepts one, and Settings › Privacy keeps
 every one you accepted, to read again.
 
-### It will stay that way
+### What may come later, and what will not change
 
-Features that use a server of Bilby's own may come later. Each will be optional,
-and each can be switched off in Settings. The store itself (finding, installing and
-updating apps) will always work serverless and client-only, with nothing of Bilby's
-to sign in to or to rely on.
+None of this exists yet. It is planned, and written here so that it surprises nobody:
+
+- **A Bilby account, for those who want one.** It would be added in Settings like the
+  sign-ins Bilby already has (GitHub, Steam, GOG), and would bring extra features, some
+  free and some paid. Bilby will never ask you to make one.
+- **Affiliate links and sponsored apps**, to help pay for Bilby. An affiliate link tells
+  a store that you came from Bilby when you go there; a sponsored app is one its maker
+  paid to have shown, and is marked as sponsored wherever it shows. Both can be switched
+  off completely in Settings. Neither changes what Bilby says about how far an app can
+  be trusted.
+
+What does not change: the store itself (finding, installing and updating apps, your
+library, your settings) works serverless and client-only, with no account and nothing
+of Bilby's to rely on. Anything that uses a server of Bilby's own is optional, has its
+own switch in Settings, and sends nothing while it is off.
 
 
 Bilby is not made by, endorsed by or affiliated with any of the stores and projects it
