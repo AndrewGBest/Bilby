@@ -371,6 +371,18 @@ impl NetHttp {
     /// only if the file is still the one `tag` named (its ETag or date): a server whose
     /// file has changed since then answers with the whole new one.
     fn call_from(&self, url: &str, deadline: Option<Duration>, from: u64, tag: Option<&str>) -> Result<Answer> {
+        self.call_trying(url, deadline, from, tag, true)
+    }
+
+    /// The same, saying whether a request the server hung up on may be asked again.
+    fn call_trying(
+        &self,
+        url: &str,
+        deadline: Option<Duration>,
+        from: u64,
+        tag: Option<&str>,
+        again: bool,
+    ) -> Result<Answer> {
         if self.github_spent(url) {
             let hint = match self.github_token.is_some() {
                 true => "Try again in a few minutes.",
@@ -378,19 +390,31 @@ impl NetHttp {
             };
             return Err(Error::RateLimited { source: "GitHub", hint: hint.to_string() });
         }
-        let mut request = self.request(url);
-        if from > 0 {
-            // As it is, not packed: the bytes on disk are counted as the file's own.
-            request = request.header("Range", &format!("bytes={from}-")).header("Accept-Encoding", "identity");
-            if let Some(tag) = tag {
-                request = request.header("If-Range", tag);
+        let ask = || {
+            let mut request = self.request(url);
+            if from > 0 {
+                // As it is, not packed: the bytes on disk are counted as the file's own.
+                request = request.header("Range", &format!("bytes={from}-")).header("Accept-Encoding", "identity");
+                if let Some(tag) = tag {
+                    request = request.header("If-Range", tag);
+                }
             }
-        }
-        let request = match deadline {
-            Some(deadline) => request.config().timeout_global(Some(deadline)).build(),
-            None => request,
+            let request = match deadline {
+                Some(deadline) => request.config().timeout_global(Some(deadline)).build(),
+                None => request,
+            };
+            request.call()
         };
-        match request.call() {
+        // A connection kept from an earlier request is looked at before it is used
+        // again, but the server may close it just after that look (many close one left
+        // idle for five seconds): the request goes down it and nothing comes back. It is
+        // asked again, once, on a new connection. Not a private request: one of those
+        // hands over a code that works a single time, which must not be sent twice.
+        let answered = match ask() {
+            Err(ureq::Error::Io(lost)) if again && hung_up(&lost) => ask(),
+            other => other,
+        };
+        match answered {
             Ok(resp) if resp.status().as_u16() < 400 => {
                 self.note_quota(url, &resp);
                 Ok(resp)
@@ -433,6 +457,13 @@ impl NetHttp {
             Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
         }
     }
+}
+
+/// Whether a request failed because the other end had closed the connection.
+#[cfg(feature = "net")]
+fn hung_up(error: &std::io::Error) -> bool {
+    use std::io::ErrorKind::{BrokenPipe, ConnectionAborted, ConnectionReset, UnexpectedEof};
+    matches!(error.kind(), UnexpectedEof | ConnectionReset | ConnectionAborted | BrokenPipe)
 }
 
 /// An answer from a server, whatever its status.
@@ -553,7 +584,7 @@ impl Http for NetHttp {
     }
 
     fn get_private(&self, url: &str) -> Result<String> {
-        self.get(url)
+        read_text(&mut self.call_trying(url, Some(ANSWER_DEADLINE), 0, None, false)?)
     }
 
     fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
