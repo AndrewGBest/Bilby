@@ -160,7 +160,7 @@ export component OptionCard inherits Rectangle {
     in property <bool> plain;
     property <bool> busy: Store.install-state == 1;
     property <bool> mine: Store.install-index == index && Store.install-state != 0;
-    property <bool> show-steps: false;
+    in-out property <bool> show-steps: false;
     border-radius: Theme.corner-large;
     background: Theme.surface;
     border-width: 1px;
@@ -1021,11 +1021,17 @@ component SourceRow inherits HorizontalLayout {
 // button, never competing with it.
 component MoreLink inherits HorizontalLayout {
     in-out property <bool> more;
+    // All that lies behind it is files left out as not for this device: it says so,
+    // and how many, in place of promising versions and files there are none of.
+    in property <bool> only-hidden;
+    // The app comes one way, in one version, with nothing left out: there are no
+    // other versions or files to promise, only what installing it will do.
+    in property <bool> only-one;
     Rectangle {
         height: 26px;
         width: more-label.preferred-width;
         accessible-role: button;
-        accessible-label: @tr("Other versions and files");
+        accessible-label: root.only-hidden ? @tr("Files that won't work on this device") : root.only-one ? @tr("What will happen?") : @tr("Other versions and files");
         accessible-expandable: true;
         accessible-expanded: root.more;
         accessible-action-default => { root.more = !root.more; }
@@ -1034,7 +1040,7 @@ component MoreLink inherits HorizontalLayout {
             clicked => { root.more = !root.more; }
         }
         more-label := Text {
-            text: root.more ? @tr("Hide other versions and files") + "  ▴" : @tr("Other versions and files") + "  ▾";
+            text: root.only-hidden ? (root.more ? @tr("Hide {n} file for other devices" | "Hide {n} files for other devices" % Store.hidden.length) + "  ▴" : @tr("Show {n} file for other devices" | "Show {n} files for other devices" % Store.hidden.length) + "  ▾") : root.only-one ? (root.more ? @tr("Hide steps") + "  ▴" : @tr("What will happen?") + "  ▾") : root.more ? @tr("Hide other versions and files") + "  ▴" : @tr("Other versions and files") + "  ▾";
             color: Theme.accent;
             font-size: Theme.text-body;
             font-weight: 600;
@@ -1365,6 +1371,14 @@ export component DetailsBody inherits Rectangle {
     }
     property <length> pad: compact ? 16px : 32px;
     property <bool> has-option: Store.options.length > 0;
+    // The link beside the main button says what really lies behind it. Other versions
+    // and files, where there are some. Where nothing here can be installed and files
+    // were left out as not for this device, those, by name and number. And where the
+    // app comes one way in one version with nothing left out, what installing it will
+    // do: that is all there is to open, and it is not called versions and files.
+    property <bool> has-more: !Store.is-website && (Store.versions.length > 1 || root.has-option || Store.hidden.length > 0);
+    property <bool> only-hidden: Store.versions.length <= 1 && !root.has-option && Store.hidden.length > 0;
+    property <bool> only-one: Store.versions.length <= 1 && Store.options.length == 1 && Store.hidden.length == 0;
     property <OptionRow> best: Store.options[0];
     property <bool> busy: Store.install-state == 1;
     property <bool> mine: Store.install-index == 0 && Store.install-state != 0;
@@ -1511,9 +1525,11 @@ export component DetailsBody inherits Rectangle {
                     alignment: start;
                     spacing: 4px;
                     if Store.app.source != "" && !Store.details-loading : SourceRow { alignment: end; }
-                    if (root.has-option || Store.hidden.length > 0 || Store.versions.length > 1) && !Store.is-website : MoreLink {
+                    if root.has-more : MoreLink {
                         alignment: end;
                         more <=> root.more;
+                        only-hidden: root.only-hidden;
+                        only-one: root.only-one;
                     }
                 }
             }
@@ -1528,9 +1544,11 @@ export component DetailsBody inherits Rectangle {
                 wrap: word-wrap;
                 horizontal-alignment: compact ? center : right;
             }
-            if compact && (root.has-option || Store.hidden.length > 0 || Store.versions.length > 1) && !Store.is-website : MoreLink {
+            if compact && root.has-more : MoreLink {
                 alignment: start;
                 more <=> root.more;
+                only-hidden: root.only-hidden;
+                only-one: root.only-one;
             }
             // An add-on is of no use without its game: said first, with the way there.
             if Store.add-on-to.id != "" : Rectangle {
@@ -1588,18 +1606,29 @@ export component DetailsBody inherits Rectangle {
 
             if root.more && root.has-option : VerticalLayout {
                 spacing: 10px;
-                Text { text: @tr("Every way to install on {}", Store.platform-title); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
+                // (One way is not "every way": it needs no heading, and what was
+                // asked for, its steps, is open already.)
+                if !root.only-one : Text { text: @tr("Every way to install on {}", Store.platform-title); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
                 for option[i] in Store.options : OptionCard {
                     option: option;
                     index: i;
                     recommended: i == 0;
                     compact: root.compact;
+                    show-steps: root.only-one;
                 }
             }
 
             if root.more && Store.hidden.length > 0 : VerticalLayout {
                 spacing: 8px;
-                Rectangle {
+                // Opened for these alone, they are here at once under their own
+                // heading; beside versions and other files they stay a press away.
+                if root.only-hidden : Text {
+                    text: @tr("Files that won't work on this device");
+                    color: Theme.text-dim;
+                    font-size: Theme.text-small;
+                    font-weight: 700;
+                }
+                if !root.only-hidden : Rectangle {
                     height: 32px;
                     accessible-role: button;
                     accessible-label: @tr("Files that won't work on this device");
@@ -1619,7 +1648,7 @@ export component DetailsBody inherits Rectangle {
                         vertical-alignment: center;
                     }
                 }
-                if root.show-hidden : VerticalLayout {
+                if root.show-hidden || root.only-hidden : VerticalLayout {
                     spacing: 6px;
                     for row[i] in Store.hidden : HorizontalLayout {
                         spacing: 10px;
