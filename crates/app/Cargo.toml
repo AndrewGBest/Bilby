@@ -63,9 +63,8 @@ bilby-signin = { path = "../signin" }
 
 [target.'cfg(target_os = "android")'.dependencies]
 slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility"] }
-# Asking Android's Java side to open things (see src/android.rs). The version the
-# Android backend underneath already uses.
-jni = "0.21"
+# Asking Android's Java side to open things and to install (see src/android.rs).
+jni = "0.22"
 
 [dev-dependencies]
 i-slint-backend-testing = "=1.19.0"
