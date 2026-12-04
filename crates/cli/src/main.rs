@@ -34,8 +34,10 @@ COMMANDS:
     import <file>          Add an exported library and favourites to this device
     classify <file name>   Explain how a release file name is interpreted
     system                 Say what updates wait for the system itself (its packages, Flatpaks)
-    system update          Install them, through the system's own tools; asks for the
-                           password as the desktop does, or needs none run as root
+    system update          Install the system's packages and Flatpaks, through the system's
+                           own tools; asks for the password as the desktop does, or
+                           needs none run as root
+    system firmware        Install waiting firmware through fwupd (never part of `update`)
     doctor                 Check that the sources answer and that every featured app
                            really has something for this machine
     recipe check <file>... Follow recipes against the real websites and say what was found
@@ -582,8 +584,6 @@ fn import(state_path: &Path, file: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// A self-check against whatever the catalog talks to. Each line is one thing a person
-/// would otherwise discover by something not working.
 /// What waits for the system itself, and installing it: the same code the app's
 /// device page runs.
 fn system(catalog: &Catalog, what: Option<&str>) -> Result<(), String> {
@@ -611,24 +611,47 @@ fn system(catalog: &Catalog, what: Option<&str>) -> Result<(), String> {
             }
             Ok(())
         }
+        // The system's packages and Flatpaks. The tools are run whatever the lists on
+        // disk say is waiting: each fetches fresh lists itself, which a check without
+        // a password cannot (a server just set up knows of nothing waiting). Firmware
+        // is left out: it is asked for by name, never brought along.
         Some("update") => {
-            if check.pending.is_empty() {
-                println!("Nothing is waiting.");
+            let mut packages = report.clone();
+            packages.managers.retain(|manager| *manager != os::Manager::Firmware);
+            if packages.managers.is_empty() {
+                return Err("there is nothing here but firmware; see `bilby-cli system firmware`".to_string());
+            }
+            os::update(&host, &packages, &mut |line| println!("{line}")).map_err(|e| e.to_string())?;
+            said_after(&host, &report);
+            Ok(())
+        }
+        // The firmware of this device and what is plugged into it, through fwupd.
+        Some("firmware") => {
+            let waiting: Vec<os::Pending> =
+                check.pending.iter().filter(|p| p.manager == os::Manager::Firmware).cloned().collect();
+            if waiting.is_empty() {
+                println!("No firmware is waiting.");
                 return Ok(());
             }
-            os::update_waiting(&host, &report, &check.pending, &mut |line| println!("{line}"))
-                .map_err(|e| e.to_string())?;
-            let after = os::check(&host, &report);
-            println!("Done. {} still waiting.", after.pending.len());
-            if after.restart_needed {
-                println!("Restart this device to finish.");
-            }
+            os::update_waiting(&host, &report, &waiting, &mut |line| println!("{line}")).map_err(|e| e.to_string())?;
+            said_after(&host, &report);
             Ok(())
         }
         Some(other) => Err(format!("`system {other}` is not something bilby-cli does; see `bilby-cli help`")),
     }
 }
 
+/// How things stand once the tools have run.
+fn said_after(host: &dyn bilby_core::os::Host, report: &bilby_core::os::Report) {
+    let after = bilby_core::os::check(host, report);
+    println!("Done. {} still waiting.", after.pending.len());
+    if after.restart_needed {
+        println!("Restart this device to finish.");
+    }
+}
+
+/// A self-check against whatever the catalog talks to. Each line is one thing a person
+/// would otherwise discover by something not working.
 fn doctor(catalog: &Catalog, demo: bool) -> Result<(), String> {
     // Probe with an app the featured list says exists for this machine.
     let first = catalog.featured().into_iter().flat_map(|s| s.apps).find(|a| a.id.source == SourceKind::GitHub);

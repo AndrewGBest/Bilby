@@ -441,15 +441,17 @@ pub fn describe(host: &dyn Host, platform: &Platform) -> Report {
                     report.managers.push(Manager::Dnf);
                 }
                 // openSUSE (which may have dnf beside it, but is looked after with zypper).
-                if linux.is_some_and(|l| l.rpm) && host.has("zypper") && !host.has("transactional-update") {
+                // Only where the system says it is one: zypper can be installed on
+                // Fedora too, with nothing behind it.
+                let about =
+                    host.read("/etc/os-release").or_else(|| host.read("/usr/lib/os-release")).unwrap_or_default();
+                let id = os_release_value(&about, "ID").unwrap_or_default();
+                let like = os_release_value(&about, "ID_LIKE").unwrap_or_default();
+                let suse = id.contains("suse") || like.contains("suse"); // (not shown)
+                if suse && linux.is_some_and(|l| l.rpm) && host.has("zypper") && !host.has("transactional-update") {
                     report.managers.retain(|manager| *manager != Manager::Dnf);
                     report.managers.push(Manager::Zypper);
                     // Tumbleweed and Slowroll move as a whole: see `update_commands`.
-                    let id = host
-                        .read("/etc/os-release")
-                        .or_else(|| host.read("/usr/lib/os-release"))
-                        .and_then(|about| os_release_value(&about, "ID"))
-                        .unwrap_or_default();
                     report.rolling = id.contains("tumbleweed") || id.contains("slowroll");
                     // (not shown)
                 }
@@ -475,7 +477,7 @@ pub fn describe(host: &dyn Host, platform: &Platform) -> Report {
                 report.note = "This system updates as one whole image. Use its own updater for the system itself; \
                                apps from Flathub are updated here."
                     .to_string();
-            } else if report.managers.iter().all(|m| *m == Manager::Flatpak) {
+            } else if report.managers.iter().all(|m| matches!(m, Manager::Flatpak | Manager::Firmware)) {
                 report.note =
                     "Bilby does not know how to update this kind of Linux yet. Use its own updater.".to_string();
             }
@@ -632,13 +634,13 @@ fn parse_fwupd(text: &str) -> Vec<Pending> {
     // (It may say a line or two before the JSON.)
     let Some(json) = text.find('{').map(|at| &text[at..]) else { return Vec::new() };
     let Ok(answer) = serde_json::from_str::<serde_json::Value>(json) else { return Vec::new() };
-    let devices = answer["Devices"].as_array().cloned().unwrap_or_default();
+    let devices = answer["Devices"].as_array().cloned().unwrap_or_default(); // (not shown)
     devices
         .iter()
         .filter_map(|device| {
-            let newest = device["Releases"].as_array()?.first()?;
+            let newest = device["Releases"].as_array()?.first()?; // (not shown)
             Some(Pending {
-                name: device["Name"].as_str().filter(|name| !name.trim().is_empty())?.trim().to_string(),
+                name: device["Name"].as_str().filter(|name| !name.trim().is_empty())?.trim().to_string(), // (not shown)
                 from: device["Version"].as_str().unwrap_or_default().to_string(),
                 to: newest["Version"].as_str()?.to_string(),
                 manager: Manager::Firmware,
@@ -855,9 +857,11 @@ fn pending_for(host: &dyn Host, manager: Manager) -> Result<Vec<Pending>> {
             // From the list fwupd keeps itself (its own timer refreshes it). 0: updates
             // listed. 2: nothing to do. Never asks anything.
             let out = host.run("fwupdmgr", &["get-updates", "--json", "--no-unreported-check"])?;
+            // (Anything else: fwupd cannot work here, in a container or with no
+            // devices it knows. That is nothing waiting, not a check that failed.)
             match out.code {
                 0 | 2 => Ok(parse_fwupd(&out.stdout)),
-                _ => Err(failed("fwupd", &out)),
+                _ => Ok(Vec::new()),
             }
         }
         Manager::Flatpak => {
@@ -896,8 +900,11 @@ fn restart_needed(host: &dyn Host) -> bool {
     if image_staged(host) {
         return true;
     }
-    // Debian and Ubuntu leave a note.
-    if host.exists("/var/run/reboot-required") || host.exists("/run/reboot-required") {
+    // Debian and Ubuntu leave a note; so does zypper.
+    if host.exists("/var/run/reboot-required")
+        || host.exists("/run/reboot-required")
+        || host.exists("/run/reboot-needed")
+    {
         return true;
     }
     // Firmware written but not yet in use: fwupd marks the device.
@@ -1030,6 +1037,9 @@ fn run_updater(
 ) -> Result<()> {
     match host.stream(program, args, line)? {
         0 => Ok(()),
+        // zypper's way of saying it is done and a restart is wanted (102), or that it
+        // updated itself (103): not failures.
+        102 | 103 if manager == Manager::Zypper => Ok(()),
         // pkexec's own codes: the prompt was closed, or permission was refused.
         126 | 127 if program == "pkexec" => {
             Err(Error::Unsupported("Nothing was changed: the password prompt was closed or refused.".to_string()))
@@ -1178,7 +1188,11 @@ pub fn refresh_lists(host: &dyn Host, report: &Report, line: &mut dyn FnMut(&str
     if !report.managers.contains(&Manager::Apt) {
         return Ok(());
     }
-    match host.stream("pkexec", &["apt-get", "update"], line)? {
+    let ran = match is_root(host) {
+        true => host.stream("apt-get", &["update"], line)?,
+        false => host.stream("pkexec", &["apt-get", "update"], line)?,
+    };
+    match ran {
         0 => Ok(()),
         126 | 127 => Err(Error::Unsupported(
             "The password prompt was closed, so the list of updates was not refreshed.".to_string(),
@@ -1295,9 +1309,6 @@ pub fn demo_host(platform: &Platform) -> FakeHost {
 mod tests {
     use super::*;
 
-    /// A tool that does not answer is stopped, and the check says so; one that does is
-    /// read as before.
-    #[cfg(unix)]
     #[test]
     fn firmware_is_checked_and_updated_through_fwupd() {
         // As fwupd answered for its own test device, shortened.
@@ -1383,8 +1394,28 @@ On two lines.</description><license/><source url="http://download.opensuse.org/u
         assert!(!report.rolling);
         assert_eq!(update_commands(&report)[0].2[..3], ["zypper", "--non-interactive", "update"]);
         assert!(update_one_command(&found[0]).is_none(), "only all together");
+        // zypper on a Fedora (it can be installed there) does not take dnf's place.
+        let fedora = FakeHost::default()
+            .file("/etc/os-release", "NAME=\"Fedora Linux\"\nID=fedora\nVERSION_ID=44\n")
+            .program("zypper")
+            .program("dnf");
+        assert_eq!(describe(&fedora, &platform).managers, [Manager::Dnf]);
+        // It ends with 102 when it is done and wants a restart: done, not failed.
+        let done = FakeHost::default()
+            .file("/etc/os-release", "ID=\"opensuse-leap\"\n")
+            .file("/proc/self/status", "Name:\tbilby\nUid:\t0\t0\t0\t0\n")
+            .program("zypper")
+            .command("zypper --non-interactive update --auto-agree-with-licenses", 102, "");
+        let report = describe(&done, &platform);
+        assert!(update(&done, &report, &mut |_| {}).is_ok(), "run as it is by root, and 102 is success");
+        // A system Bilby cannot update is still said to be one, with fwupd installed.
+        let unknown = FakeHost::default().program("fwupdmgr");
+        assert!(describe(&unknown, &platform).note.contains("does not know how to update"));
     }
 
+    /// A tool that does not answer is stopped, and the check says so; one that does is
+    /// read as before.
+    #[cfg(unix)]
     #[test]
     fn a_tool_that_never_answers_is_stopped() {
         let quick = run_within("sh", &["-c", "echo hello"], std::time::Duration::from_secs(10)).unwrap();
