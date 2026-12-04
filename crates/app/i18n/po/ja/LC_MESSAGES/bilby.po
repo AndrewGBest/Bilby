@@ -3663,6 +3663,18 @@ msgctxt "TvShell"
 msgid "Update all"
 msgstr "すべてアップデート"
 
+msgctxt "LibraryBody"
+msgid "Update all: apps, system and firmware"
+msgstr "すべてアップデート：アプリ、システム、ファームウェア"
+
+msgctxt "LibraryBody"
+msgid "Update apps"
+msgstr "アプリをアップデート"
+
+msgctxt "TvShell"
+msgid "Update apps"
+msgstr "アプリをアップデート"
+
 msgctxt "SettingsCards"
 msgid "Update apps automatically"
 msgstr "アプリを自動でアップデートする"
@@ -3704,14 +3716,26 @@ msgid "Update available: you have {}"
 msgstr "アップデートがあります：現在 {}"
 
 msgctxt "SystemBody"
-msgid "Update now"
-msgstr "今すぐアップデート"
-
-msgctxt "TvShell"
-msgid "Update now"
-msgstr "今すぐアップデート"
+msgid "Update firmware"
+msgstr "ファームウェアをアップデート"
 
 msgctxt "SystemCard"
+msgid "Update firmware"
+msgstr "ファームウェアをアップデート"
+
+msgctxt "TvShell"
+msgid "Update firmware"
+msgstr "ファームウェアをアップデート"
+
+msgctxt "SystemBody"
+msgid "Update system"
+msgstr "システムをアップデート"
+
+msgctxt "SystemCard"
+msgid "Update system"
+msgstr "システムをアップデート"
+
+msgctxt "TvShell"
 msgid "Update system"
 msgstr "システムをアップデート"
 

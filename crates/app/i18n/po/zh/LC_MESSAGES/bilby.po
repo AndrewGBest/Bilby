@@ -3663,6 +3663,18 @@ msgctxt "TvShell"
 msgid "Update all"
 msgstr "全部更新"
 
+msgctxt "LibraryBody"
+msgid "Update all: apps, system and firmware"
+msgstr "全部更新：应用、系统和固件"
+
+msgctxt "LibraryBody"
+msgid "Update apps"
+msgstr "更新应用"
+
+msgctxt "TvShell"
+msgid "Update apps"
+msgstr "更新应用"
+
 msgctxt "SettingsCards"
 msgid "Update apps automatically"
 msgstr "自动更新应用"
@@ -3704,14 +3716,26 @@ msgid "Update available: you have {}"
 msgstr "有可用更新：当前版本 {}"
 
 msgctxt "SystemBody"
-msgid "Update now"
-msgstr "立即更新"
-
-msgctxt "TvShell"
-msgid "Update now"
-msgstr "立即更新"
+msgid "Update firmware"
+msgstr "更新固件"
 
 msgctxt "SystemCard"
+msgid "Update firmware"
+msgstr "更新固件"
+
+msgctxt "TvShell"
+msgid "Update firmware"
+msgstr "更新固件"
+
+msgctxt "SystemBody"
+msgid "Update system"
+msgstr "更新系统"
+
+msgctxt "SystemCard"
+msgid "Update system"
+msgstr "更新系统"
+
+msgctxt "TvShell"
 msgid "Update system"
 msgstr "更新系统"
 

@@ -992,7 +992,6 @@
  "Update available: you have {}": "Aggiornamento disponibile: hai la {}",
  "Update available: {}": "Aggiornamento disponibile: {}",
  "Update failed: {}": "Aggiornamento non riuscito: {}",
- "Update now": "Aggiorna ora",
  "Update system": "Aggiorna il sistema",
  "Update {}": "Aggiorna {}",
  "Update {} now": "Aggiorna {} ora",
@@ -2238,5 +2237,8 @@
  "{} (cannot be written just now)": "{} (non scrivibile in questo momento)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "Un PIN protegge questo dispositivo: attiva prima gli aggiornamenti automatici nelle Impostazioni.",
  "{} is not there": "{} non c’è",
- "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "È uscita una versione più recente di questo sistema: {}. Vi si passa con lo strumento di aggiornamento di Ubuntu."
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "È uscita una versione più recente di questo sistema: {}. Vi si passa con lo strumento di aggiornamento di Ubuntu.",
+ "Update all: apps, system and firmware": "Aggiorna tutto: app, sistema e firmware",
+ "Update apps": "Aggiorna le app",
+ "Update firmware": "Aggiorna il firmware"
 }

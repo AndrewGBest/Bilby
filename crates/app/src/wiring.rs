@@ -750,6 +750,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     });
     on!(on_system_check, |app, ui| { app.check_system(ui, true) });
     on!(on_system_update, |app, ui| { app.update_system(ui) });
+    on!(on_firmware_update, |app, ui| { app.update_firmware(ui) });
     on!(on_system_restart_now, |app, ui| { app.ask_restart_for_updates(ui) });
     on!(on_system_handoff_open, |app, ui| {
         if let Some(handoff) = &app.system.handoff {

@@ -995,7 +995,6 @@
  "Update available: you have {}": "Есть обновление: у вас {}",
  "Update available: {}": "Есть обновление: {}",
  "Update failed: {}": "Не удалось обновить: {}",
- "Update now": "Обновить сейчас",
  "Update system": "Обновить систему",
  "Update {}": "Обновить {}",
  "Update {} now": "Обновить {} сейчас",
@@ -2266,5 +2265,8 @@
  "{} (cannot be written just now)": "{} (сейчас запись невозможна)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "Это устройство защищено PIN-кодом: сначала включи автоматические обновления в Настройках.",
  "{} is not there": "{} отсутствует",
- "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Вышел более новый выпуск этой системы: {}. На него переходят собственным средством обновления Ubuntu."
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Вышел более новый выпуск этой системы: {}. На него переходят собственным средством обновления Ubuntu.",
+ "Update all: apps, system and firmware": "Обновить всё: приложения, систему и прошивку",
+ "Update apps": "Обновить приложения",
+ "Update firmware": "Обновить прошивку"
 }

@@ -28,6 +28,28 @@ pub(crate) fn system_step(line: &str) -> Option<String> {
         .then(|| name.split_whitespace().next().unwrap_or(name).to_string())
 }
 
+/// Which of the system's waiting updates to install.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SystemPart {
+    /// Its packages and Flatpaks, and its firmware.
+    Everything,
+    /// Its packages and Flatpaks.
+    Packages,
+    /// Its firmware and that of what is plugged in.
+    Firmware,
+}
+
+impl SystemPart {
+    fn takes(self, manager: bilby_core::os::Manager) -> bool {
+        let firmware = manager == bilby_core::os::Manager::Firmware;
+        match self {
+            SystemPart::Everything => true,
+            SystemPart::Packages => !firmware,
+            SystemPart::Firmware => firmware,
+        }
+    }
+}
+
 impl App {
     /// Put the system's details and the last look for updates on screen. `state` is
     /// what is going on right now: 0 for "as last found", 1 checking, 4 installing.
@@ -67,6 +89,11 @@ impl App {
             })
             .collect();
         store.set_system_updates(ModelRc::new(VecModel::from(rows)));
+        // How many of them are firmware, and how many the system's own: each has its
+        // button.
+        let firmware = pending.iter().filter(|p| p.manager == bilby_core::os::Manager::Firmware).count();
+        store.set_system_firmware(firmware as i32);
+        store.set_system_packages((pending.len() - firmware) as i32);
         store.set_system_restart(check.as_ref().is_some_and(|c| c.restart_needed));
         let problems = check.as_ref().map(|c| c.problems.join(" ")).unwrap_or_default();
         let (state, headline) = match (state, &check) {
@@ -206,15 +233,39 @@ impl App {
     }
 
     /// Install every waiting system update, then look again.
+    /// Install the system's own waiting updates (its packages, Flatpaks), firmware not
+    /// among them.
     pub fn update_system(self: &Arc<Self>, ui: &AppWindow) {
+        self.update_system_part(ui, SystemPart::Packages)
+    }
+
+    /// Install the firmware waiting, and nothing else.
+    pub fn update_firmware(self: &Arc<Self>, ui: &AppWindow) {
+        self.update_system_part(ui, SystemPart::Firmware)
+    }
+
+    /// Install what waits for the system: all of it, or one part.
+    pub(crate) fn update_system_part(self: &Arc<Self>, ui: &AppWindow, part: SystemPart) {
         if self.system.managers.is_empty() || matches!(ui.global::<Store>().get_system_state(), 1 | 4) {
+            return;
+        }
+        // Only what was asked for. (With nothing of that part waiting there is nothing
+        // to do: an empty list would mean "run every tool".)
+        let wanted: Vec<bilby_core::os::Pending> = self
+            .system_check
+            .lock()
+            .unwrap()
+            .as_ref()
+            .map(|c| c.pending.iter().filter(|p| part.takes(p.manager)).cloned().collect())
+            .unwrap_or_default();
+        if wanted.is_empty() {
             return;
         }
         self.show_system(ui, 4, "");
         let store = ui.global::<Store>();
         store.set_system_progress(0.0);
         store.set_system_step(SharedString::new());
-        let pending = self.system_check.lock().unwrap().as_ref().map(|c| c.pending.clone()).unwrap_or_default();
+        let pending = wanted;
         let waiting = pending.len();
         let (weak, inline) = (self.ui.clone(), self.inline);
         self.job(

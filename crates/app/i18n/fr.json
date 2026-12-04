@@ -992,7 +992,6 @@
  "Update available: you have {}": "Mise à jour disponible : vous avez la {}",
  "Update available: {}": "Mise à jour disponible : {}",
  "Update failed: {}": "Échec de la mise à jour : {}",
- "Update now": "Mettre à jour maintenant",
  "Update system": "Mettre à jour le système",
  "Update {}": "Mettre à jour {}",
  "Update {} now": "Mettre à jour {} maintenant",
@@ -2238,5 +2237,8 @@
  "{} (cannot be written just now)": "{} (écriture impossible pour l’instant)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "Un code PIN protège cet appareil : active d’abord les mises à jour automatiques dans les Réglages.",
  "{} is not there": "{} est introuvable",
- "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Une version plus récente de ce système est sortie : {}. L’outil de mise à niveau d’Ubuntu y passe."
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Une version plus récente de ce système est sortie : {}. L’outil de mise à niveau d’Ubuntu y passe.",
+ "Update all: apps, system and firmware": "Tout mettre à jour : apps, système et firmware",
+ "Update apps": "Mettre à jour les apps",
+ "Update firmware": "Mettre à jour le firmware"
 }
