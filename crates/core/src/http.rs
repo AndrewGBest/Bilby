@@ -380,7 +380,8 @@ impl NetHttp {
         }
         let mut request = self.request(url);
         if from > 0 {
-            request = request.header("Range", &format!("bytes={from}-"));
+            // As it is, not packed: the bytes on disk are counted as the file's own.
+            request = request.header("Range", &format!("bytes={from}-")).header("Accept-Encoding", "identity");
             if let Some(tag) = tag {
                 request = request.header("If-Range", tag);
             }
@@ -666,7 +667,8 @@ impl Http for NetHttp {
             Ok(resp) => resp,
             // The server will not give the rest (the part is already the whole file, or
             // the file there is now shorter): from the start, once.
-            Err(Error::Status { .. }) if had > 0 => {
+            // (Only that: a server in passing trouble does not cost the part.)
+            Err(Error::Status { code: 416, .. }) if had > 0 => {
                 forget_resume(dest);
                 return self.download_resuming(url, dest, progress);
             }

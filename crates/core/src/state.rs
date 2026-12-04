@@ -475,6 +475,8 @@ impl State {
         }
         for favourite in backup.favourites {
             if ok(&favourite.id) && !self.is_favourite(&favourite.id) {
+                // It came by a list: see `Favourite::brought`.
+                let favourite = Favourite { brought: true, ..favourite };
                 self.favourites.push(favourite);
                 favourites += 1;
             }
@@ -525,10 +527,10 @@ impl InstalledApp {
         self.found_at.clear();
         self.flatpak.clear();
         self.seen = None;
-        // Nor does a list from elsewhere decide what updates here with nobody asked,
-        // or what is held back: that is said on this device, by its person.
+        // Nor does a list from elsewhere decide what updates here with nobody asked:
+        // that is said on this device, by its person. (What was kept at its version
+        // stays kept: that only ever holds an update back.)
         self.auto_update = None;
-        self.held = false;
     }
 
     pub fn new(summary: &AppSummary, version: &str, label: &str, file: &str, now: u64) -> InstalledApp {
