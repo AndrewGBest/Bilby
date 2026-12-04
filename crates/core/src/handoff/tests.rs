@@ -62,7 +62,7 @@ fn a_phone_types_into_the_tv_through_the_secret_address_only() {
 fn ask_as_another_device(url: &str, path: &str) -> String {
     let host = url.strip_prefix("http://").unwrap().split('/').next().unwrap();
     let out = std::process::Command::new("curl")
-        .args(["-s", "-i", "-m", "3", "--interface", "127.0.0.2", &format!("http://{host}{path}")])
+        .args(["-s", "-i", "-m", "3", "--noproxy", "*", "--interface", "127.0.0.2", &format!("http://{host}{path}")])
         .output()
         .expect("curl is needed for this test");
     String::from_utf8_lossy(&out.stdout).lines().next().unwrap_or("").to_string()
@@ -99,4 +99,29 @@ fn a_form_is_read_as_a_browser_sends_it() {
     assert_eq!(field("text=line%0D%0Anext", "text").as_deref(), Some("line\nnext"));
     assert_eq!(field("text=50%", "text").as_deref(), Some("50%"), "a stray % is kept");
     assert_eq!(field("other=1", "text"), None);
+}
+
+/// A request that trickles in has five seconds in all, not five for every letter: the
+/// phone is answered soon after, and is not kept waiting behind it.
+#[test]
+fn a_request_that_dawdles_is_let_go() {
+    let handoff = start_on("127.0.0.1".parse().unwrap(), page()).unwrap();
+    let url = handoff.url().to_string();
+    let host = url.strip_prefix("http://").unwrap().split('/').next().unwrap().to_string();
+    let slow = std::thread::spawn(move || {
+        let mut stream = std::net::TcpStream::connect(host).unwrap();
+        // A letter every second, never a whole line.
+        for _ in 0..12 {
+            if stream.write_all(b"G").is_err() {
+                break;
+            }
+            std::thread::sleep(Duration::from_secs(1));
+        }
+    });
+    std::thread::sleep(Duration::from_millis(200));
+    let began = Instant::now();
+    let answer = ask(&url, &format!("GET {} HTTP/1.1\r\n\r\n", path_of(&url)));
+    assert!(answer.starts_with("HTTP/1.1 200"), "{answer}");
+    assert!(began.elapsed() < Duration::from_secs(8), "after {:?}", began.elapsed());
+    let _ = slow.join();
 }

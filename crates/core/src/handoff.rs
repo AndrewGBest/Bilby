@@ -27,9 +27,31 @@ const MOST: usize = 8 * 1024;
 /// for each device by itself: another device on the network asking for nonsense does
 /// not close the page to the person's phone.
 const WRONG_TRIES: u32 = 20;
-/// How long one request has to arrive in full. One that dawdles is let go, so that it
-/// cannot hold the page while the phone waits its turn.
+/// How long one request has to arrive in full, from its first letter to its last. One
+/// that dawdles is let go, so that it cannot hold the page while the phone waits.
 const ONE_REQUEST: Duration = Duration::from_secs(5);
+/// Connections one device may open and say nothing on (or not finish) before it is no
+/// longer listened to. A phone's browser opens a few of these by itself; far more is
+/// somebody keeping the page busy.
+const IDLE_TRIES: u32 = 40;
+
+/// A connection read against the clock: every read gets what is left of the time the
+/// whole request has, and none once that is spent.
+struct Hurried {
+    stream: TcpStream,
+    until: Instant,
+}
+
+impl Read for Hurried {
+    fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
+        let left = self.until.saturating_duration_since(Instant::now());
+        if left.is_zero() {
+            return Err(std::io::ErrorKind::TimedOut.into());
+        }
+        self.stream.set_read_timeout(Some(left))?;
+        self.stream.read(buf)
+    }
+}
 
 /// The page, answering while this is kept; dropping it stops it.
 pub struct Handoff {
@@ -107,13 +129,16 @@ pub struct Page {
 fn serve(listener: TcpListener, secret: &str, page: &Page, stop: &AtomicBool, tell: &mpsc::Sender<String>) {
     let started = Instant::now();
     let mut wrong: std::collections::HashMap<IpAddr, u32> = std::collections::HashMap::new();
+    let mut idle: std::collections::HashMap<IpAddr, u32> = std::collections::HashMap::new();
     while !stop.load(Ordering::SeqCst) && started.elapsed() < OPEN_FOR {
         let Ok((stream, from)) = listener.accept() else {
             std::thread::sleep(Duration::from_millis(150));
             continue;
         };
         // A device that has guessed too often is hung up on unheard.
-        if wrong.get(&from.ip()).is_some_and(|tries| *tries >= WRONG_TRIES) {
+        let shut_out = wrong.get(&from.ip()).is_some_and(|tries| *tries >= WRONG_TRIES)
+            || idle.get(&from.ip()).is_some_and(|tries| *tries >= IDLE_TRIES);
+        if shut_out {
             continue;
         }
         match answer(stream, secret, page) {
@@ -122,6 +147,7 @@ fn serve(listener: TcpListener, secret: &str, page: &Page, stop: &AtomicBool, te
                 return;
             }
             Answered::Wrong => *wrong.entry(from.ip()).or_default() += 1,
+            Answered::Nothing => *idle.entry(from.ip()).or_default() += 1,
             Answered::Page => {}
         }
     }
@@ -129,6 +155,8 @@ fn serve(listener: TcpListener, secret: &str, page: &Page, stop: &AtomicBool, te
 
 enum Answered {
     Page,
+    /// Nothing came on the connection, or not a whole request in its time.
+    Nothing,
     Sent(String),
     Wrong,
 }
@@ -136,28 +164,27 @@ enum Answered {
 /// One request: the page, the words sent from it, or nothing for a wrong address.
 fn answer(stream: TcpStream, secret: &str, page: &Page) -> Answered {
     let _ = stream.set_nonblocking(false);
-    let _ = stream.set_read_timeout(Some(ONE_REQUEST));
-    let began = Instant::now();
     let Ok(mut stream_out) = stream.try_clone() else { return Answered::Page };
-    // Headers and body are read through one buffer: it may hold some of the body.
-    let mut reader = BufReader::new(stream.take(MOST as u64 + 16 * 1024));
+    // Headers and body are read through one buffer: it may hold some of the body. All
+    // of it against one clock.
+    let hurried = Hurried { stream, until: Instant::now() + ONE_REQUEST };
+    let mut reader = BufReader::new(hurried.take(MOST as u64 + 16 * 1024));
     let mut line = String::new();
     // A browser may open a connection ahead of time and send nothing on it: not a
     // wrong guess, only nothing.
     if reader.read_line(&mut line).is_err() || line.trim().is_empty() {
-        return Answered::Page;
+        return Answered::Nothing;
     }
     let mut parts = line.split_whitespace();
     let (method, path) = (parts.next().unwrap_or(""), parts.next().unwrap_or(""));
     let mut length = 0usize;
     loop {
         let mut header = String::new();
-        if reader.read_line(&mut header).is_err() || header.trim().is_empty() {
-            break;
-        }
-        // (Each line may take its time; all of them together may not.)
-        if began.elapsed() > ONE_REQUEST {
-            return Answered::Page;
+        match reader.read_line(&mut header) {
+            // Cut off or out of time before the headers ended: not a request.
+            Err(_) => return Answered::Nothing,
+            Ok(_) if header.trim().is_empty() => break,
+            Ok(_) => {}
         }
         if let Some((name, value)) = header.split_once(':') {
             if name.trim().eq_ignore_ascii_case("content-length") {
@@ -175,7 +202,7 @@ fn answer(stream: TcpStream, secret: &str, page: &Page) -> Answered {
         ("POST", true) if length <= MOST => {
             let mut body = vec![0u8; length];
             if reader.read_exact(&mut body).is_err() {
-                return Answered::Page;
+                return Answered::Nothing;
             }
             let text = field(&String::from_utf8_lossy(&body), "text");
             let _ = reply(stream, "200 OK", &thanks(page));
