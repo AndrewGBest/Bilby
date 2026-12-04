@@ -475,6 +475,10 @@ export component TvShell inherits Rectangle {
     // system's tools have waiting too, and is there with nothing in the store's own
     // library.
     property <bool> lib-can-update-all: Store.updates-count + Store.system-updates.length > 1 && Store.updating-id == "" && Store.system-state != 1 && Store.system-state != 4;
+    // "Update apps", where apps wait beside the system or firmware.
+    property <bool> lib-apps-apart: root.lib-can-update-all && Store.updates-count > 0 && Store.system-updates.length > 0;
+    property <int> lib-leads: (root.lib-can-update-all ? 1 : 0) + (root.lib-apps-apart ? 1 : 0);
+    changed lib-leads => { root.lib-act = min(root.lib-act, root.lib-leads); }
     property <bool> lib-has-actions: root.on-library && (Store.library.length > 0 || root.lib-can-update-all);
     // The buttons can go while one is focused (everything updated, nothing of the
     // store's own in the library): the focus goes back to the apps.
@@ -867,8 +871,13 @@ export component TvShell inherits Rectangle {
     property <bool> sys-working: Store.system-state == 1 || Store.system-state == 4;
     // Updates are in place and wait for a restart: the first button offers one.
     property <bool> sys-can-restart: Store.system-restart && !root.sys-can-update;
-    property <bool> sys-lead: root.sys-can-update || root.sys-can-restart;
-    property <int> sys-last: !Store.system-supported || sys-working ? 0 : sys-lead ? 2 : 1;
+    // The buttons that lead: "Update system" and "Update firmware", each where it has
+    // something to do, or "Restart now"; then "Check again"; then the way out.
+    property <bool> sys-upd: root.sys-can-update && Store.system-packages > 0;
+    property <bool> sys-fw: root.sys-can-update && Store.system-firmware > 0;
+    property <int> sys-leads: root.sys-can-update ? (root.sys-upd ? 1 : 0) + (root.sys-fw ? 1 : 0) : root.sys-can-restart ? 1 : 0;
+    property <bool> sys-lead: root.sys-leads > 0;
+    property <int> sys-last: !Store.system-supported || sys-working ? 0 : root.sys-leads + 1;
     changed sys-last => { root.sys-act = min(root.sys-act, root.sys-last); }
     property <bool> busy: Store.install-state == 1;
     property <bool> is-update: Store.installed-version != "" && Store.installed-version != "installed" && Store.app.version != "" && Store.newer(Store.app.id, Store.app.version, Store.installed-version);
@@ -1689,8 +1698,10 @@ export component TvShell inherits Rectangle {
                 } else if (event.text == Key.Return || event.text == " ") {
                     if (root.sys-act == root.sys-last) {
                         Store.set-interface(1);
-                    } else if (root.sys-can-update && root.sys-act == 0) {
+                    } else if (root.sys-upd && root.sys-act == 0) {
                         Store.system-update();
+                    } else if (root.sys-fw && root.sys-act == (root.sys-upd ? 1 : 0)) {
+                        Store.firmware-update();
                     } else if (root.sys-can-restart && root.sys-act == 0) {
                         Store.system-restart-now();
                     } else {
@@ -1931,10 +1942,12 @@ export component TvShell inherits Rectangle {
                 if (event.text == Key.LeftArrow) {
                     root.lib-act = max(0, root.lib-act - 1);
                 } else if (event.text == Key.RightArrow) {
-                    root.lib-act = min(root.lib-can-update-all ? 1 : 0, root.lib-act + 1);
+                    root.lib-act = min(root.lib-leads, root.lib-act + 1);
                 } else if (event.text == Key.Return || event.text == " ") {
                     if (root.lib-can-update-all && root.lib-act == 0) {
                         Store.update-everything();
+                    } else if (root.lib-apps-apart && root.lib-act == 1) {
+                        Store.update-all();
                     } else {
                         Store.check-updates();
                     }
@@ -2146,12 +2159,19 @@ export component TvShell inherits Rectangle {
                     spacing: 12 * u;
                     alignment: start;
                     padding-top: 6 * u;
-                    if root.sys-can-update && !root.sys-working : TvButton {
+                    if root.sys-upd && !root.sys-working : TvButton {
                         u: root.u;
-                        text: @tr("Update now");
+                        text: @tr("Update system");
                         primary: true;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == 0;
                         clicked => { Store.system-update(); }
+                    }
+                    if root.sys-fw && !root.sys-working : TvButton {
+                        u: root.u;
+                        text: @tr("Update firmware");
+                        primary: !root.sys-upd;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == (root.sys-upd ? 1 : 0);
+                        clicked => { Store.firmware-update(); }
                     }
                     if root.sys-can-restart && !root.sys-working : TvButton {
                         u: root.u;
@@ -2160,11 +2180,32 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == 0;
                         clicked => { Store.system-restart-now(); }
                     }
-                    if Store.system-supported && !root.sys-working : TvButton {
+                    // With two buttons leading, the rest go on a line below: four in a
+                    // row would run into the facts beside them. Right and Left still
+                    // go through them all in order.
+                    if root.sys-leads < 2 && Store.system-supported && !root.sys-working : TvButton {
                         u: root.u;
                         text: @tr("Check again");
                         primary: !root.sys-lead;
-                        focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == (root.sys-lead ? 1 : 0);
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == root.sys-leads;
+                        clicked => { Store.system-check(); }
+                    }
+                    if root.sys-leads < 2 : TvButton {
+                        u: root.u;
+                        text: @tr("Desktop layout");
+                        primary: false;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == root.sys-last;
+                        clicked => { Store.set-interface(1); }
+                    }
+                }
+                if root.sys-leads >= 2 : HorizontalLayout {
+                    spacing: 12 * u;
+                    alignment: start;
+                    if Store.system-supported && !root.sys-working : TvButton {
+                        u: root.u;
+                        text: @tr("Check again");
+                        primary: false;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == root.sys-leads;
                         clicked => { Store.system-check(); }
                     }
                     TvButton {
@@ -3067,11 +3108,17 @@ export component TvShell inherits Rectangle {
                     focused: root.zone == 2 && root.lib-act == 0;
                     clicked => { Store.update-everything(); }
                 }
+                if root.lib-apps-apart : TvButton {
+                    u: root.u;
+                    text: @tr("Update apps");
+                    focused: root.zone == 2 && root.lib-act == 1;
+                    clicked => { Store.update-all(); }
+                }
                 TvButton {
                     u: root.u;
                     text: Store.checking-updates ? @tr("Checking…") : @tr("Check for updates");
                     primary: !root.lib-can-update-all;
-                    focused: root.zone == 2 && root.lib-act == (root.lib-can-update-all ? 1 : 0);
+                    focused: root.zone == 2 && root.lib-act == root.lib-leads;
                     clicked => { Store.check-updates(); }
                 }
             }

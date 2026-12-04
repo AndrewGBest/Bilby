@@ -1023,6 +1023,12 @@ export global Store {
     callback system-check();
     // Updates are in place and wait for a restart: ask, then restart the device.
     callback system-restart-now();
+    // The system's own updates (packages, Flatpaks), without firmware.
     callback system-update();
+    // The firmware waiting, and nothing else.
+    callback firmware-update();
+    // How many of the system's waiting updates are its own, and how many firmware.
+    in property <int> system-packages;
+    in property <int> system-firmware;
     callback system-handoff-open();
 }

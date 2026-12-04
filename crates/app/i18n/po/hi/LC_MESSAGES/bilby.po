@@ -3666,6 +3666,18 @@ msgctxt "TvShell"
 msgid "Update all"
 msgstr "सभी अपडेट करें"
 
+msgctxt "LibraryBody"
+msgid "Update all: apps, system and firmware"
+msgstr "सब अपडेट करें: ऐप, सिस्टम और फ़र्मवेयर"
+
+msgctxt "LibraryBody"
+msgid "Update apps"
+msgstr "ऐप अपडेट करें"
+
+msgctxt "TvShell"
+msgid "Update apps"
+msgstr "ऐप अपडेट करें"
+
 msgctxt "SettingsCards"
 msgid "Update apps automatically"
 msgstr "ऐप्स को अपने आप अपडेट करें"
@@ -3707,14 +3719,26 @@ msgid "Update available: you have {}"
 msgstr "अपडेट उपलब्ध: आपके पास {} है"
 
 msgctxt "SystemBody"
-msgid "Update now"
-msgstr "अभी अपडेट करें"
-
-msgctxt "TvShell"
-msgid "Update now"
-msgstr "अभी अपडेट करें"
+msgid "Update firmware"
+msgstr "फ़र्मवेयर अपडेट करें"
 
 msgctxt "SystemCard"
+msgid "Update firmware"
+msgstr "फ़र्मवेयर अपडेट करें"
+
+msgctxt "TvShell"
+msgid "Update firmware"
+msgstr "फ़र्मवेयर अपडेट करें"
+
+msgctxt "SystemBody"
+msgid "Update system"
+msgstr "सिस्टम अपडेट करें"
+
+msgctxt "SystemCard"
+msgid "Update system"
+msgstr "सिस्टम अपडेट करें"
+
+msgctxt "TvShell"
 msgid "Update system"
 msgstr "सिस्टम अपडेट करें"
 

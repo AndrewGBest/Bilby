@@ -347,11 +347,11 @@ fn a_tv_remote_reaches_the_system_page_and_updates_from_it() {
     s.press(Key::RightArrow);
     s.press(Key::Return);
     assert_eq!(s.store().get_page(), 4);
-    assert!(s.has("Update now") && s.has("Check again"));
+    assert!(s.has("Update system") && s.has("Check again"));
     // The first button is the update.
     s.press(Key::Return);
     assert_eq!(s.store().get_system_headline(), "Up to date");
-    assert!(!s.has("Update now"));
+    assert!(!s.has("Update system"));
     // Back returns to the apps.
     s.press(Key::Escape);
     assert_eq!(s.store().get_page(), 0);

@@ -989,7 +989,6 @@
  "Update available: you have {}": "업데이트 가능: 현재 {}",
  "Update available: {}": "업데이트 가능: {}",
  "Update failed: {}": "업데이트 실패: {}",
- "Update now": "지금 업데이트",
  "Update system": "시스템 업데이트",
  "Update {}": "{} 업데이트",
  "Update {} now": "지금 {} 업데이트",
@@ -2210,5 +2209,8 @@
  "{} (cannot be written just now)": "{} (지금은 쓸 수 없음)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "이 기기는 PIN으로 보호됩니다. 먼저 설정에서 자동 업데이트를 켜세요.",
  "{} is not there": "{}이(가) 없습니다",
- "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "이 시스템의 새 릴리스가 나왔습니다: {}. Ubuntu 자체 업그레이드 도구로 옮겨 갑니다."
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "이 시스템의 새 릴리스가 나왔습니다: {}. Ubuntu 자체 업그레이드 도구로 옮겨 갑니다.",
+ "Update all: apps, system and firmware": "모두 업데이트: 앱, 시스템, 펌웨어",
+ "Update apps": "앱 업데이트",
+ "Update firmware": "펌웨어 업데이트"
 }

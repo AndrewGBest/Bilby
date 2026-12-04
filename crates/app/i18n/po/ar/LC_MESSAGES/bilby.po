@@ -3678,6 +3678,18 @@ msgctxt "TvShell"
 msgid "Update all"
 msgstr "تحديث الكل"
 
+msgctxt "LibraryBody"
+msgid "Update all: apps, system and firmware"
+msgstr "تحديث الكل: التطبيقات والنظام والبرامج الثابتة"
+
+msgctxt "LibraryBody"
+msgid "Update apps"
+msgstr "تحديث التطبيقات"
+
+msgctxt "TvShell"
+msgid "Update apps"
+msgstr "تحديث التطبيقات"
+
 msgctxt "SettingsCards"
 msgid "Update apps automatically"
 msgstr "تحديث التطبيقات تلقائيًا"
@@ -3719,14 +3731,26 @@ msgid "Update available: you have {}"
 msgstr "يتوفر تحديث: لديك {}"
 
 msgctxt "SystemBody"
-msgid "Update now"
-msgstr "تحديث الآن"
-
-msgctxt "TvShell"
-msgid "Update now"
-msgstr "تحديث الآن"
+msgid "Update firmware"
+msgstr "تحديث البرامج الثابتة"
 
 msgctxt "SystemCard"
+msgid "Update firmware"
+msgstr "تحديث البرامج الثابتة"
+
+msgctxt "TvShell"
+msgid "Update firmware"
+msgstr "تحديث البرامج الثابتة"
+
+msgctxt "SystemBody"
+msgid "Update system"
+msgstr "تحديث النظام"
+
+msgctxt "SystemCard"
+msgid "Update system"
+msgstr "تحديث النظام"
+
+msgctxt "TvShell"
 msgid "Update system"
 msgstr "تحديث النظام"
 

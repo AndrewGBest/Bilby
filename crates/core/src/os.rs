@@ -231,7 +231,11 @@ impl Host for FakeHost {
 
     fn run(&self, program: &str, args: &[&str]) -> Result<Output> {
         let line = command_line(program, args);
-        if !self.streamed.lock().unwrap().is_empty() {
+        // What a tool answers after an update is what it answers once *its* update has
+        // run: updating the packages leaves the firmware waiting, and the other way.
+        // (`checkupdates` asks for pacman.)
+        let tool = if program == "checkupdates" { "pacman" } else { program }; // (not shown)
+        if self.streamed.lock().unwrap().iter().any(|ran| ran.split_whitespace().any(|word| word == tool)) {
             if let Some(out) = self.after_update.get(&line) {
                 return Ok(out.clone());
             }
@@ -1314,7 +1318,16 @@ pub fn demo_host(platform: &Platform) -> FakeHost {
                 "\nkernel.x86_64  6.11.6-300.fc41  updates\nmesa-dri-drivers.x86_64  24.2.6-1.fc41  updates\n\
                  firefox.x86_64  132.0-2.fc41  updates\nsystemd.x86_64  256.8-1.fc41  updates\nopenssl-libs.x86_64  1:3.2.2-9.fc41  updates\n",
             )
-            .then("dnf -q check-update", 0, ""),
+            .then("dnf -q check-update", 0, "")
+            // And a firmware update, for a keyboard that is plugged in.
+            .program("fwupdmgr")
+            .command(
+                "fwupdmgr get-updates --json --no-unreported-check",
+                0,
+                r#"{"Devices":[{"Name":"Example Keyboard K2","Version":"1.0.4","Releases":[{"Version":"1.1.0"}]}]}"#,
+            )
+            .then("fwupdmgr get-updates --json --no-unreported-check", 2, "")
+            .command("fwupdmgr get-devices --json --no-unreported-check", 0, r#"{"Devices":[]}"#),
         Some(LinuxFamily::Debian) => host
             .program("apt-get")
             .command(
@@ -1597,19 +1610,25 @@ On two lines.</description><license/><source url="http://download.opensuse.org/u
 
     #[test]
     fn updates_are_found_installed_and_then_gone() {
+        // (The Fedora one also has a keyboard's firmware waiting, updated last.)
         for (preset, command, waiting) in [
             ("linux-x64-arch", "pkexec pacman -Syu --noconfirm", 7),
-            ("linux-x64-fedora", "pkexec dnf -y upgrade --refresh", 6),
+            ("linux-x64-fedora", "pkexec dnf -y upgrade --refresh", 7),
         ] {
             let host = demo_host(&platform(preset));
             let report = describe(&host, &platform(preset));
             let before = check(&host, &report);
             assert_eq!(before.pending.len(), waiting, "{preset}: its packages and one Flatpak app");
+            let firmware = before.pending.iter().filter(|p| p.manager == Manager::Firmware).count();
             assert!(before.problems.is_empty() && !before.restart_needed);
 
             let mut said = Vec::new();
             update(&host, &report, &mut |line| said.push(line.to_string())).unwrap();
-            assert_eq!(*host.streamed.lock().unwrap(), [command, "flatpak update -y --noninteractive"]);
+            let mut ran = vec![command, "flatpak update -y --noninteractive"];
+            if firmware > 0 {
+                ran.push("fwupdmgr update -y --no-reboot-check --no-unreported-check");
+            }
+            assert_eq!(*host.streamed.lock().unwrap(), ran);
             assert!(said.iter().any(|l| l.starts_with("Updating through")));
             assert_eq!(check(&host, &report).pending, [], "{preset}: nothing is waiting afterwards");
         }
@@ -1736,7 +1755,11 @@ On two lines.</description><license/><source url="http://download.opensuse.org/u
     fn image_based_systems_and_other_devices_are_left_to_their_own_updaters() {
         let host = demo_host(&platform("linux-x64-fedora")).file("/run/ostree-booted", "");
         let report = describe(&host, &platform("linux-x64-fedora"));
-        assert_eq!(report.managers, [Manager::Flatpak], "dnf must not be used on an image-based system");
+        assert_eq!(
+            report.managers,
+            [Manager::Flatpak, Manager::Firmware],
+            "dnf must not be used on an image-based system"
+        );
         assert!(report.note.contains("whole image") && report.note.contains("own updater"));
     }
 
@@ -1752,7 +1775,7 @@ On two lines.</description><license/><source url="http://download.opensuse.org/u
             .command("rpm-ostree status --json", 0, running)
             .then("rpm-ostree status --json", 0, staged);
         let report = describe(&host, &platform("linux-x64-fedora"));
-        assert_eq!(report.managers, [Manager::RpmOstree, Manager::Flatpak], "and never dnf");
+        assert_eq!(report.managers, [Manager::RpmOstree, Manager::Flatpak, Manager::Firmware], "and never dnf");
         assert!(report.note.contains("takes over"));
         let before = check(&host, &report);
         let system: Vec<&Pending> = before.pending.iter().filter(|p| p.manager == Manager::RpmOstree).collect();
@@ -1778,7 +1801,7 @@ On two lines.</description><license/><source url="http://download.opensuse.org/u
             .command("rpm-ostree status --json", 0, running);
         let report = describe(&current, &platform("linux-x64-fedora"));
         let found = check(&current, &report);
-        assert!(found.problems.is_empty() && found.pending.iter().all(|p| p.manager == Manager::Flatpak));
+        assert!(found.problems.is_empty() && found.pending.iter().all(|p| p.manager != Manager::RpmOstree));
         // How far the image has come is read from what the tool prints.
         let mut progress = Progress::new(1);
         progress.line("Updating through rpm-ostree…");

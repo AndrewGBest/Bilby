@@ -62,8 +62,9 @@ impl App {
     pub fn update_everything(self: &Arc<Self>, ui: &AppWindow) {
         self.update_all(ui);
         let system = self.system_check.lock().unwrap().as_ref().is_some_and(|c| !c.pending.is_empty());
+        // (Firmware too: this is the one button that is everything.)
         if system {
-            self.update_system(ui);
+            self.update_system_part(ui, crate::device::SystemPart::Everything);
         }
         self.update_aur_packages(ui);
     }
@@ -93,7 +94,11 @@ impl App {
                 .count()
         };
         let check = self.system_check.lock().unwrap().clone();
-        let system = check.as_ref().map(|c| c.pending.len()).unwrap_or(0);
+        // (Firmware is not something the store would have installed by itself.)
+        let system = check
+            .as_ref()
+            .map(|c| c.pending.iter().filter(|p| p.manager != bilby_core::os::Manager::Firmware).count())
+            .unwrap_or(0);
         let device = check.as_ref().is_some_and(|c| c.restart_needed);
         let _ = ui;
         (apps + system, self.self_new.lock().unwrap().is_some(), device)

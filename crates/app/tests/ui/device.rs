@@ -23,12 +23,12 @@ fn the_system_s_updates_are_in_the_library_and_on_their_own_page() {
     assert!(s.has("Version: Rolling release: always the newest") && s.has("Memory: 16 GB"));
 
     // Installing them: the made-up machine has none left afterwards.
-    s.click("Update now");
+    s.click("Update system");
     assert_eq!((s.store().get_system_state(), s.store().get_system_headline().as_str()), (2, "Up to date"));
     assert_eq!(s.store().get_system_updates().row_count(), 0);
     assert_eq!(s.store().get_toast(), "The system is up to date.");
     assert!(s.store().get_system_log().contains("Updating through pacman"));
-    assert!(!s.has("Update now"), "nothing left to press");
+    assert!(!s.has("Update system"), "nothing left to press");
     // All of what the updater said is in a file of its own, which a button opens.
     let file = std::path::PathBuf::from(s.store().get_system_log_file().to_string());
     assert!(file.starts_with(s.dirs.cache.join("logs")), "{file:?}");
@@ -60,7 +60,7 @@ fn an_update_still_going_from_before_is_shown_as_going() {
     assert_eq!((s.store().get_system_state(), s.store().get_system_headline().as_str()), (4, "Installing updates…"));
     assert_eq!(s.store().get_system_step(), "Started earlier and still going");
     s.store().set_page(4);
-    assert!(!s.has("Update now"), "not offered again while it is being installed");
+    assert!(!s.has("Update system"), "not offered again while it is being installed");
     s.app.update_system(&s.ui);
     assert_eq!(s.store().get_system_state(), 4);
 }
@@ -77,6 +77,8 @@ fn updates_that_wait_for_a_restart_offer_one_and_ask_first() {
             .command("rpm-ostree status --json", 0, staged)
             .command("flatpak update --user", 0, "Nothing to do.\n")
             .command("flatpak update --system", 0, "Nothing to do.\n")
+            // (And no firmware waiting: the made-up Fedora has some otherwise.)
+            .command("fwupdmgr get-updates --json --no-unreported-check", 2, "")
     };
     let seed = Some(r#"{"settings":{"welcomed":true}}"#);
     for shell in [Shell::Desktop, Shell::Tv] {
@@ -84,7 +86,7 @@ fn updates_that_wait_for_a_restart_offer_one_and_ask_first() {
         s.app.check_system(&s.ui, false);
         assert_eq!(s.store().get_system_headline(), "Restart to finish updating");
         s.store().set_page(4);
-        assert!(s.has("Restart now") && !s.has("Update now"), "{shell:?}");
+        assert!(s.has("Restart now") && !s.has("Update system"), "{shell:?}");
         // It asks before it does it; "later" changes nothing.
         match shell {
             Shell::Tv => s.press(Key::Return),
@@ -155,4 +157,69 @@ fn the_device_page_has_one_home_listed_above_the_settings() {
     assert_eq!(phone.store().get_page(), 4);
     phone.click("Sources");
     assert_eq!((phone.store().get_page(), phone.store().get_settings_section()), (3, 1));
+}
+
+/// The system's own updates and firmware each have their button: one leaves the other
+/// waiting. "Update all" in the Library is everything, firmware too; "Update apps" is
+/// the apps alone.
+#[test]
+fn the_system_firmware_and_apps_each_have_their_own_update_button() {
+    const OLD_TIDEWAVE: &str = r#"{"settings":{"welcomed":true},"library":[{"id":"github:tidewave/tidewave","name":"Tidewave",
+      "version":"v3.3.0","label":"AppImage · x86_64","file":"Tidewave-3.3.0-x86_64.AppImage","installed_at":1700000000}]}"#;
+    let firmware = |s: &Session| s.store().get_system_firmware();
+    let packages = |s: &Session| s.store().get_system_packages();
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start_with("linux-x64-fedora", shell, Some(OLD_TIDEWAVE));
+        s.app.check_updates(&s.ui, false);
+        s.app.check_system(&s.ui, false);
+        assert_eq!((packages(&s), firmware(&s)), (6, 1), "{shell:?}: five packages and a Flatpak, and a keyboard");
+        s.store().set_page(4);
+        assert!(s.has("Update system") && s.has("Update firmware"), "{shell:?}");
+        // The system alone: the firmware still waits.
+        s.click("Update system");
+        assert_eq!((packages(&s), firmware(&s)), (0, 1), "{shell:?}");
+        assert!(!s.has("Update system") && s.has("Update firmware"), "{shell:?}");
+        assert_eq!(s.store().get_system_headline(), "1 update available");
+        // Then the firmware alone.
+        s.click("Update firmware");
+        assert_eq!((packages(&s), firmware(&s)), (0, 0), "{shell:?}");
+        assert!(s.store().get_system_log().contains("Updating through fwupd"));
+        assert!(!s.has("Update firmware"));
+    }
+
+    // In the Library: the apps alone, the system and its firmware untouched.
+    let s = start_with("linux-x64-fedora", Shell::Desktop, Some(OLD_TIDEWAVE));
+    s.app.check_updates(&s.ui, false);
+    s.app.check_system(&s.ui, false);
+    s.store().set_page(2);
+    assert!(s.has("Update all: apps, system and firmware") && s.has("Update apps"));
+    s.click("Update apps");
+    assert_ne!(s.saved().library[0].version, "v3.3.0", "the app is updated");
+    assert_eq!((packages(&s), firmware(&s)), (6, 1), "and nothing else");
+    // And everything, firmware too.
+    let s = start_with("linux-x64-fedora", Shell::Desktop, Some(OLD_TIDEWAVE));
+    s.app.check_updates(&s.ui, false);
+    s.app.check_system(&s.ui, false);
+    s.store().set_page(2);
+    s.click("Update all: apps, system and firmware");
+    assert_ne!(s.saved().library[0].version, "v3.3.0");
+    assert_eq!((packages(&s), firmware(&s)), (0, 0));
+}
+
+/// On a TV the same buttons are side by side, and the remote reaches each.
+#[test]
+fn a_tv_remote_reaches_update_system_and_update_firmware() {
+    let s = start("linux-x64-fedora", Shell::Tv);
+    s.app.check_system(&s.ui, false);
+    s.store().set_page(4);
+    assert!(s.has("Update system") && s.has("Update firmware") && s.has("Check again"));
+    // Right once from the first button is the firmware's; OK installs it alone.
+    s.press(Key::RightArrow);
+    s.press(Key::Return);
+    assert_eq!((s.store().get_system_packages(), s.store().get_system_firmware()), (6, 0));
+    // The system's is now the only one that leads: OK on the first button.
+    s.press(Key::LeftArrow);
+    s.press(Key::Return);
+    assert_eq!(s.store().get_system_packages(), 0);
+    assert!(!s.has("Update system") && !s.has("Update firmware"));
 }

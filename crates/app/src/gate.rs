@@ -248,7 +248,11 @@ impl App {
             self.close_gate(ui);
             if yes {
                 // Asked for by the person now: passwords and installers may appear.
-                self.update_everything(ui);
+                // Not firmware: that is never brought along by a question that came
+                // up by itself, only by a button the person went to.
+                self.update_all(ui);
+                self.update_system(ui);
+                self.update_aur_packages(ui);
             } else {
                 self.toast(ui, "They wait in your Library until you are ready.", false);
             }

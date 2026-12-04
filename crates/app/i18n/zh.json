@@ -989,7 +989,6 @@
  "Update available: you have {}": "有可用更新：当前版本 {}",
  "Update available: {}": "有可用更新：{}",
  "Update failed: {}": "更新失败：{}",
- "Update now": "立即更新",
  "Update system": "更新系统",
  "Update {}": "更新 {}",
  "Update {} now": "立即更新 {}",
@@ -2210,5 +2209,8 @@
  "{} (cannot be written just now)": "{}（暂时无法写入）",
  "A PIN guards this device: switch automatic updates on in Settings first.": "此设备受 PIN 保护：请先在设置中开启自动更新。",
  "{} is not there": "{} 不存在",
- "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "此系统有更新的版本：{}。请用 Ubuntu 自带的升级工具升级。"
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "此系统有更新的版本：{}。请用 Ubuntu 自带的升级工具升级。",
+ "Update all: apps, system and firmware": "全部更新：应用、系统和固件",
+ "Update apps": "更新应用",
+ "Update firmware": "更新固件"
 }

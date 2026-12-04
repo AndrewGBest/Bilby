@@ -3663,6 +3663,18 @@ msgctxt "TvShell"
 msgid "Update all"
 msgstr "모두 업데이트"
 
+msgctxt "LibraryBody"
+msgid "Update all: apps, system and firmware"
+msgstr "모두 업데이트: 앱, 시스템, 펌웨어"
+
+msgctxt "LibraryBody"
+msgid "Update apps"
+msgstr "앱 업데이트"
+
+msgctxt "TvShell"
+msgid "Update apps"
+msgstr "앱 업데이트"
+
 msgctxt "SettingsCards"
 msgid "Update apps automatically"
 msgstr "앱 자동 업데이트"
@@ -3704,14 +3716,26 @@ msgid "Update available: you have {}"
 msgstr "업데이트 가능: 현재 {}"
 
 msgctxt "SystemBody"
-msgid "Update now"
-msgstr "지금 업데이트"
-
-msgctxt "TvShell"
-msgid "Update now"
-msgstr "지금 업데이트"
+msgid "Update firmware"
+msgstr "펌웨어 업데이트"
 
 msgctxt "SystemCard"
+msgid "Update firmware"
+msgstr "펌웨어 업데이트"
+
+msgctxt "TvShell"
+msgid "Update firmware"
+msgstr "펌웨어 업데이트"
+
+msgctxt "SystemBody"
+msgid "Update system"
+msgstr "시스템 업데이트"
+
+msgctxt "SystemCard"
+msgid "Update system"
+msgstr "시스템 업데이트"
+
+msgctxt "TvShell"
 msgid "Update system"
 msgstr "시스템 업데이트"
 
