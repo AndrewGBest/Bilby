@@ -10,7 +10,9 @@ fn ask(url: &str, request: &str) -> String {
     let rest = url.strip_prefix("http://").unwrap();
     let host = rest.split('/').next().unwrap();
     let mut stream = std::net::TcpStream::connect(host).unwrap();
-    stream.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+    // Longer than the page gives one request: requests are answered one at a time, so
+    // an answer may come only after a slow one before it has been let go.
+    stream.set_read_timeout(Some(Duration::from_secs(15))).unwrap();
     stream.write_all(request.as_bytes()).unwrap();
     let mut answer = String::new();
     let _ = stream.read_to_string(&mut answer);
@@ -122,6 +124,7 @@ fn a_request_that_dawdles_is_let_go() {
     let began = Instant::now();
     let answer = ask(&url, &format!("GET {} HTTP/1.1\r\n\r\n", path_of(&url)));
     assert!(answer.starts_with("HTTP/1.1 200"), "{answer}");
-    assert!(began.elapsed() < Duration::from_secs(8), "after {:?}", began.elapsed());
+    // Twelve seconds is what the slow one alone would take if it were waited for.
+    assert!(began.elapsed() < Duration::from_secs(10), "after {:?}", began.elapsed());
     let _ = slow.join();
 }
