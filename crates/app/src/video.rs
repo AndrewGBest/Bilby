@@ -64,8 +64,8 @@ struct Player {
 
 struct Sound {
     // Dropping the stream ends the sound.
-    _stream: rodio::OutputStream,
-    sink: Arc<rodio::Sink>,
+    _stream: rodio::MixerDeviceSink,
+    sink: Arc<rodio::Player>,
 }
 
 impl Player {
@@ -172,21 +172,29 @@ fn sound(
     folder: &Path,
     list: &video::Playlist,
     first_piece: usize,
-    sink: &rodio::Sink,
+    sink: &rodio::Player,
     stop: &AtomicBool,
 ) -> Result<(), String> {
-    use symphonia_core::audio::SampleBuffer;
-    use symphonia_core::codecs::{CodecParameters, Decoder, DecoderOptions, CODEC_TYPE_AAC};
-    use symphonia_core::formats::Packet;
+    use symphonia_core::codecs::audio::well_known::CODEC_ID_AAC;
+    use symphonia_core::codecs::audio::{AudioCodecParameters, AudioDecoder, AudioDecoderOptions};
+    use symphonia_core::packet::PacketRef;
+    use symphonia_core::units::{Duration as Ticks, Timestamp};
     let track =
         video::track(&fetch(http, folder, &list.init, stop)?).ok_or("its sound is of a kind Bilby cannot read")?;
     let Codec::Aac { config, .. } = &track.codec else {
         return Err("its sound is of a kind Bilby cannot decode".to_string());
     };
-    let mut settings = CodecParameters::new();
-    settings.for_codec(CODEC_TYPE_AAC).with_extra_data(config.clone().into_boxed_slice());
-    let mut decoder =
-        symphonia_codec_aac::AacDecoder::try_new(&settings, &DecoderOptions::default()).map_err(|e| e.to_string())?;
+    let mut settings = AudioCodecParameters::new();
+    settings.for_codec(CODEC_ID_AAC).with_extra_data(config.clone().into_boxed_slice());
+    let mut decoder = symphonia_codec_aac::AacDecoder::try_new(&settings, &AudioDecoderOptions::default())
+        .or_else(|refused| {
+            // "High efficiency" AAC is refused whole; the plain sound under it plays.
+            let plain = crate::sound::plain_aac(config).ok_or(refused)?;
+            let mut settings = AudioCodecParameters::new();
+            settings.for_codec(CODEC_ID_AAC).with_extra_data(plain.into_boxed_slice());
+            symphonia_codec_aac::AacDecoder::try_new(&settings, &AudioDecoderOptions::default())
+        })
+        .map_err(|e| e.to_string())?;
     let mut ticks = 0u64;
     for piece in &list.segments[first_piece.min(list.segments.len())..] {
         while sink.len() > 4 && !stop.load(Ordering::SeqCst) {
@@ -199,16 +207,16 @@ fn sound(
         let mut heard: Vec<f32> = Vec::new();
         let (mut rate, mut channels) = (0, 0);
         for (range, duration) in video::samples(&track, &bytes) {
-            let packet = Packet::new_from_slice(0, ticks, duration as u64, &bytes[range]);
+            let packet = PacketRef::new(0, Timestamp::new(ticks as i64), Ticks::new(duration as u64), &bytes[range]);
             ticks += duration as u64;
-            let Ok(decoded) = decoder.decode(&packet) else { continue };
-            let spec = *decoded.spec();
-            (rate, channels) = (spec.rate, spec.channels.count() as u16);
-            let mut samples = SampleBuffer::<f32>::new(decoded.capacity() as u64, spec);
-            samples.copy_interleaved_ref(decoded);
-            heard.extend_from_slice(samples.samples());
+            let Ok(decoded) = decoder.decode_ref(&packet) else { continue };
+            (rate, channels) = (decoded.spec().rate(), decoded.spec().channels().count() as u16);
+            // Left and right in turn, as the player takes them.
+            let mut samples: Vec<f32> = Vec::new();
+            decoded.copy_to_vec_interleaved(&mut samples);
+            heard.extend_from_slice(&samples);
         }
-        if rate > 0 && channels > 0 {
+        if let (Some(rate), Some(channels)) = (std::num::NonZero::new(rate), std::num::NonZero::new(channels)) {
             sink.append(rodio::buffer::SamplesBuffer::new(channels, rate, heard));
         }
     }
@@ -242,9 +250,8 @@ impl App {
         let view = ui.window().size().height;
 
         // The sound's device is opened here; a machine without one plays the pictures alone.
-        let sound_out = rodio::OutputStreamBuilder::open_default_stream().ok().map(|mut stream| {
-            stream.log_on_drop(false);
-            let sink = Arc::new(rodio::Sink::connect_new(stream.mixer()));
+        let sound_out = crate::sound::device().map(|stream| {
+            let sink = Arc::new(rodio::Player::connect_new(stream.mixer()));
             sink.pause();
             sink.set_volume(volume);
             Sound { _stream: stream, sink }
