@@ -80,9 +80,10 @@ impl Player {
             // Opened on the first sound, not before: most sessions on a server or in
             // a test never make one.
             let Ok(first) = heard.recv() else { return };
-            let Ok(mut stream) = rodio::OutputStreamBuilder::open_default_stream() else { return };
+            let Ok(mut stream) = rodio::DeviceSinkBuilder::open_default_sink() else { return };
             stream.log_on_drop(false);
-            let play = |sound: Sound| stream.mixer().add(rodio::buffer::SamplesBuffer::new(1, RATE, samples(sound)));
+            let (Some(one), Some(rate)) = (std::num::NonZero::new(1u16), std::num::NonZero::new(RATE)) else { return };
+            let play = |sound: Sound| stream.mixer().add(rodio::buffer::SamplesBuffer::new(one, rate, samples(sound)));
             play(first);
             while let Ok(sound) = heard.recv() {
                 play(sound);
