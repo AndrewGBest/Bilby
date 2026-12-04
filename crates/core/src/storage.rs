@@ -106,8 +106,28 @@ pub fn measure(dirs: &Dirs, downloads: &Path, library: &[InstalledApp]) -> Repor
             report.leftovers.push((lying, bytes));
         }
     }
+    // Parts of downloads that were never finished and that nothing will carry on: a
+    // paused one is forgotten when Bilby closes, and a newer version has another
+    // address. (A day old, so that one going on or paused just now is left alone.)
+    if let Ok(entries) = std::fs::read_dir(downloads) {
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().to_string();
+            let stale = entry.metadata().ok().and_then(|m| m.modified().ok()).and_then(|at| at.elapsed().ok());
+            if name.starts_with('.')
+                && name.ends_with(".download.part")
+                && stale.is_some_and(|age| age.as_secs() > UNFINISHED_FOR)
+            {
+                let path = entry.path();
+                let bytes = size_of(&path);
+                report.leftovers.push((path, bytes));
+            }
+        }
+    }
     report
 }
+
+/// How long an unfinished part lies before it counts as left behind, in seconds.
+const UNFINISHED_FOR: u64 = 24 * 60 * 60;
 
 /// Remove the installers [`measure`] found left behind: those files and no others.
 /// How many went and how much room that gave back.

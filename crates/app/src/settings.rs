@@ -149,11 +149,11 @@ pub(crate) fn make_catalog(platform: &Platform, demo: bool, settings: &Settings,
     // (The made-up demo catalog has it off already: the list names real apps.)
     catalog.essentials = catalog.essentials && !settings.hide_essentials;
     catalog.prefer = bilby_core::compat::Prefer::named(&settings.prefer_kind);
-    catalog.parental = bilby_core::parental::Policy {
+    catalog.set_parental(bilby_core::parental::Policy {
         family_mode: settings.family_mode,
         adult_on_home: settings.adult_on_home,
         up_to_age: settings.family_age,
-    };
+    });
     // In the language Bilby is being shown in, which is set before any catalog is made.
     catalog.use_flatpak(dirs.flatpak_roots.clone(), i18n::language());
     Arc::new(catalog)
@@ -691,6 +691,13 @@ impl App {
         if !folder.is_empty() && !std::path::Path::new(&folder).is_absolute() {
             return self.toast(ui, "Type the folder's full path.", true);
         }
+        // Made now if it is not there (only now: see `sync::write`).
+        if !folder.is_empty() {
+            if let Err(e) = std::fs::create_dir_all(&folder) {
+                return self.toast(ui, &format!("Bilby could not write to that folder: {e}"), true);
+            }
+        }
+        ui.global::<Store>().set_sync_problem(false);
         self.update_state(ui, |state| {
             if state.settings.device_id.is_empty() {
                 state.settings.device_id = bilby_core::sync::new_device_id();

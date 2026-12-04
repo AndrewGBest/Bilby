@@ -65,6 +65,17 @@ pub fn valid_hash(hash: &str) -> bool {
     hash.len() == 40 && hash.bytes().all(|b| b.is_ascii_hexdigit())
 }
 
+/// Where a file handed over by the desktop is: its place as typed, or, given as a
+/// `file://` address (as "Open with" gives it), that address's path with its
+/// `%20`s turned back into what they stand for.
+pub fn local_path(input: &str) -> std::path::PathBuf {
+    match input.trim().strip_prefix("file://") {
+        // (A plus sign in a path is a plus sign, not the space it is in a magnet link.)
+        Some(path) => std::path::PathBuf::from(percent_decoded(&path.replace('+', "%2B"))),
+        None => std::path::PathBuf::from(input.trim()),
+    }
+}
+
 fn percent_decoded(text: &str) -> String {
     let bytes = text.as_bytes();
     let mut out = Vec::with_capacity(bytes.len());

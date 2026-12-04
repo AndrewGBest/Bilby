@@ -30,6 +30,9 @@ pub struct Steam {
     store: String,
     /// Whose prices to ask for.
     country: String,
+    /// Family mode is on with an age: a game's rating is then looked for harder, and
+    /// one that cannot be learnt is not shown. Shared with the catalog, which sets it.
+    ages_matter: std::sync::Arc<std::sync::atomic::AtomicBool>,
     os: Os,
     /// This machine's processor: Steam's games are built for x86 processors.
     arch: crate::platform::Arch,
@@ -153,6 +156,7 @@ impl Steam {
             protondb,
             store,
             country: "US".to_string(),
+            ages_matter: Default::default(),
             os: platform.os,
             arch: platform.arch,
             libraries,
@@ -169,11 +173,48 @@ impl Steam {
         self
     }
 
+    /// Share the catalog's word on whether ages matter (see `ages_matter`).
+    pub fn rating_for(mut self, ages_matter: std::sync::Arc<std::sync::atomic::AtomicBool>) -> Self {
+        self.ages_matter = ages_matter;
+        self
+    }
+
     /// What Steam says of each of these apps' age: whether it is for adults only, and
     /// the youngest age its rating in the person's country is for. One request for the
     /// lot; if it fails, nothing is marked, and each is still checked when its page is
     /// opened. [Run against Steam with GB, US, DE, AU and BR on 2026-12-03.]
     fn rated_among(&self, ids: &[u64]) -> std::collections::HashMap<u64, Rated> {
+        if ids.is_empty() {
+            return Default::default();
+        }
+        let ages_matter = self.ages_matter.load(std::sync::atomic::Ordering::Relaxed);
+        // The country decides whose rating it is (PEGI, ESRB, USK...).
+        let country: String = self.country.chars().filter(char::is_ascii_alphabetic).take(2).collect();
+        let Some(mut rated) = self.rated_in(ids, &country) else {
+            // Steam did not say. Where Family mode goes by age, what cannot be
+            // vouched for is taken to be for adults, not waved through.
+            return match ages_matter {
+                true => ids.iter().map(|id| (*id, Rated { adult: false, age: Some(18) })).collect(),
+                false => Default::default(),
+            };
+        };
+        // Many games have no rating in many countries; Germany's are required by law,
+        // so where ages matter, the ones left over are asked for there. [Checked
+        // 2026-12-03: of eight well-known games the US rated four and Germany all.]
+        if ages_matter && !country.eq_ignore_ascii_case(FALLBACK_RATINGS) {
+            let unrated: Vec<u64> =
+                ids.iter().copied().filter(|id| rated.get(id).is_none_or(|r| r.age.is_none())).collect();
+            if !unrated.is_empty() {
+                for (id, elsewhere) in self.rated_in(&unrated, FALLBACK_RATINGS).unwrap_or_default() {
+                    rated.entry(id).or_default().age = elsewhere.age;
+                }
+            }
+        }
+        rated
+    }
+
+    /// The same, as one country rates them. `None` where Steam gave no answer.
+    fn rated_in(&self, ids: &[u64], country: &str) -> Option<std::collections::HashMap<u64, Rated>> {
         #[derive(Deserialize, Default)]
         #[serde(default)]
         struct Items {
@@ -187,43 +228,46 @@ impl Steam {
             content_descriptorids: Vec<u32>,
             game_rating: Option<GameRating>,
         }
+        // (Each field on its own: one odd value must not lose the rating beside it.)
         #[derive(Deserialize, Default)]
         #[serde(default)]
         struct GameRating {
-            rating: Option<String>,
-            agency: u32,
-            required_age: u8,
+            rating: Option<serde_json::Value>,
+            agency: Option<serde_json::Value>,
+            required_age: Option<serde_json::Value>,
         }
         #[derive(Deserialize)]
         struct Answer {
             response: Items,
         }
-        if ids.is_empty() {
-            return Default::default();
-        }
         let wanted: Vec<String> = ids.iter().map(|id| format!("{{\"appid\":{id}}}")).collect();
-        // The country decides whose rating it is (PEGI, ESRB, USK...).
-        let country: String = self.country.chars().filter(char::is_ascii_alphabetic).take(2).collect();
         let input = format!(
             "{{\"ids\":[{}],\"context\":{{\"language\":\"english\",\"country_code\":\"{}\"}},\"data_request\":{{\"include_basic_info\":true,\"include_ratings\":true}}}}",
             wanted.join(","),
             country.to_ascii_uppercase()
         );
         let url = format!("{}/IStoreBrowseService/GetItems/v1?input_json={}", self.browse, url_encode(&input));
-        let Ok(text) = self.http.get(&url) else { return Default::default() };
-        let Ok(answer) = serde_json::from_str::<Answer>(&text) else { return Default::default() };
-        answer
-            .response
-            .store_items
-            .into_iter()
-            .map(|item| {
-                let rating = item.game_rating.unwrap_or_default();
-                let rated =
-                    rating.rating.as_deref().and_then(|said| crate::parental::age_of_rating(rating.agency, said));
-                let age = rated.max(Some(rating.required_age).filter(|age| *age > 0));
-                (item.appid, Rated { adult: adult_only(&item.content_descriptorids), age })
-            })
-            .collect()
+        let text = self.http.get(&url).ok()?;
+        let answer = serde_json::from_str::<Answer>(&text).ok()?;
+        let number = |value: &Option<serde_json::Value>| value.as_ref().and_then(serde_json::Value::as_u64);
+        Some(
+            answer
+                .response
+                .store_items
+                .into_iter()
+                .map(|item| {
+                    let rating = item.game_rating.unwrap_or_default();
+                    let agency = number(&rating.agency).unwrap_or(0) as u32;
+                    let rated = rating
+                        .rating
+                        .as_ref()
+                        .and_then(serde_json::Value::as_str)
+                        .and_then(|said| crate::parental::age_of_rating(agency, said));
+                    let required = number(&rating.required_age).filter(|age| *age > 0).map(|age| age.min(18) as u8);
+                    (item.appid, Rated { adult: adult_only(&item.content_descriptorids), age: rated.max(required) })
+                })
+                .collect(),
+        )
     }
 
     /// Mark an app as Steam rates it, where it does.
@@ -781,6 +825,9 @@ fn discount_of(price: Option<&Price>) -> Option<Discount> {
         .unwrap_or_else(|| crate::region::money(p.initial, &p.currency));
     Discount::between(p.initial, p.amount, p.discount_percent, was)
 }
+
+/// The country whose ratings fill in where the person's own has none.
+const FALLBACK_RATINGS: &str = "DE"; // (not shown)
 
 /// Whether a game is for adults only, and the youngest age its rating is for.
 #[derive(Debug, Clone, Copy, Default)]
@@ -1494,8 +1541,11 @@ mod tests {
             fn get(&self, url: &str) -> Result<String> {
                 // As Steam answered for the UK and the US, shortened.
                 let uk = url.contains("%22GB%22");
-                if !url.contains("GetItems") || !url.contains("include_ratings") {
+                if !url.contains("GetItems") || !url.contains("include_ratings") || url.contains("%22XX%22") {
                     return Err(Error::NotFound(url.to_string()));
+                }
+                if url.contains("%22DE%22") {
+                    return Ok(r#"{"response":{"store_items":[{"appid":1145360,"game_rating":{"rating":"12","agency":4,"required_age":"0"}}]}}"#.to_string());
                 }
                 Ok(if uk {
                     r#"{"response":{"store_items":[
@@ -1525,6 +1575,13 @@ mod tests {
         steam.country = "US".to_string();
         let us = steam.rated_among(&[1174180, 413150]);
         assert_eq!((us[&1174180].age, us[&413150].age), (Some(17), Some(10)), "the ESRB's M and E10+");
+        // Where Family mode goes by age: a game its own country does not rate is asked
+        // about in Germany, and when Steam does not answer at all, nothing is waved through.
+        steam.ages_matter.store(true, std::sync::atomic::Ordering::Relaxed);
+        steam.country = "gb".to_string();
+        assert_eq!(steam.rated_among(&[1174180, 413150, 1145360, 99])[&1145360].age, Some(12), "Germany's USK 12");
+        steam.country = "xx".to_string();
+        assert_eq!(steam.rated_among(&[5])[&5].age, Some(18), "no answer: taken to be for adults");
     }
 
     #[test]

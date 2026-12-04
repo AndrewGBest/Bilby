@@ -1167,3 +1167,30 @@ fn a_tv_installs_its_favourites_from_a_tile() {
         "{toast}"
     );
 }
+
+/// A secret typed on the TV (qBittorrent's password, an indexer's key) is never offered
+/// to a phone to type: the phone's page is plain http on the home network.
+#[test]
+fn a_secret_is_never_typed_on_a_phone() {
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    s.store().invoke_set_torrent_client(2);
+    s.press(Key::UpArrow);
+    s.press(Key::UpArrow);
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert_eq!(s.store().get_page(), 3);
+    // An address may be typed on a phone.
+    s.tv_down_to("Address of qBittorrent's web interface");
+    s.press(Key::Return);
+    assert!(!s.store().get_osk_secret() && s.app.phone_may_type(&s.ui));
+    s.press(Key::Escape);
+    // The password may not, and what a phone sent anyway goes nowhere.
+    s.tv_down_to("Password to sign in to qBittorrent with");
+    s.press(Key::Return);
+    assert!(s.store().get_osk_secret(), "the password row marks what is typed as a secret");
+    assert!(!s.app.phone_may_type(&s.ui));
+    s.app.typed_on_phone(&s.ui, "hunter2");
+    assert_eq!(s.store().get_tv_typed(), "");
+}

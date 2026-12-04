@@ -549,6 +549,9 @@ export global Store {
     // What the on-screen keyboard types into: 0 the search, 1 a review's title,
     // 2 its text, 3 the name shown next to it.
     in-out property <int> osk-target;
+    // What is being typed is a secret (a password, a key): shown as a count, and
+    // never offered to a phone to type, which would send it across the home network.
+    in-out property <bool> osk-secret;
     // 0 writing, 1 being sent, 2 done.
     in property <int> review-state;
     // Why the review cannot be sent yet, or why it was refused.
@@ -667,6 +670,8 @@ export global Store {
     // A folder kept in sync between the person's devices, where each keeps its list of
     // apps and brings in the others'. Empty for none.
     in property <string> sync-folder;
+    // The last try to write this device's list there failed (the folder is gone).
+    in property <bool> sync-problem;
     callback set-sync-folder(string);
 
     // --- library ----------------------------------------------------------------

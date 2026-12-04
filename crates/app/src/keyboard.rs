@@ -107,14 +107,22 @@ impl App {
         }
     }
 
+    /// May a phone type what the TV's keyboard is typing just now? Only on a TV, and
+    /// never a secret: the system's password, or one the TV shows only as a count.
+    pub fn phone_may_type(&self, ui: &AppWindow) -> bool {
+        let store = ui.global::<Store>();
+        let secret = self.password_reply.lock().unwrap().is_some() || store.get_osk_secret();
+        store.get_shell() == crate::Shell::Tv && !secret
+    }
+
     /// On a TV: while the keyboard is up, a phone on the same network may type for
     /// it, through a page at a secret address shown as a code to scan (see
-    /// `bilby_core::handoff`). Never for the system's password, which would cross the
-    /// home network in plain text.
+    /// `bilby_core::handoff`). Never for a secret (the system's password, a torrent
+    /// client's, an indexer's key), which would cross the home network in plain text.
     pub(crate) fn offer_handoff(self: &Arc<Self>, ui: &AppWindow) {
         self.stop_handoff(ui);
         let store = ui.global::<Store>();
-        if store.get_shell() != crate::Shell::Tv || self.password_reply.lock().unwrap().is_some() || self.inline {
+        if !self.phone_may_type(ui) || self.inline {
             return;
         }
         let page = bilby_core::handoff::Page {
@@ -164,7 +172,7 @@ impl App {
     /// What was typed on a phone takes the place of what had been typed on the TV.
     pub fn typed_on_phone(&self, ui: &AppWindow, text: &str) {
         let store = ui.global::<Store>();
-        if self.password_reply.lock().unwrap().is_some() {
+        if !self.phone_may_type(ui) {
             return;
         }
         let cut = |limit: usize| -> SharedString { text.trim().chars().take(limit).collect::<String>().into() };

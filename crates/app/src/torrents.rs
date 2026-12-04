@@ -37,7 +37,7 @@ impl App {
         let input = input.trim().to_string();
         self.job(
             move |app| -> Result<AppId, String> {
-                let local = Path::new(input.strip_prefix("file://").unwrap_or(&input)).to_path_buf();
+                let local = bilby_core::torrent::local_path(&input);
                 let file = if input.starts_with("https://") || input.starts_with("http://") {
                     let kept = app.dirs.cache.join("torrents").join("fetched.torrent");
                     if let Some(folder) = kept.parent() {

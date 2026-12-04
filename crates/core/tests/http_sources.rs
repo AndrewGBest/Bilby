@@ -1351,7 +1351,7 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
         for (n, stream) in listener.incoming().enumerate() {
             let mut stream = stream.unwrap();
             let mut reader = BufReader::new(stream.try_clone().unwrap());
-            let mut range = None;
+            let (mut range, mut if_range) = (None, String::new());
             loop {
                 let mut line = String::new();
                 reader.read_line(&mut line).unwrap();
@@ -1361,12 +1361,15 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
                 if let Some(from) = line.to_ascii_lowercase().strip_prefix("range: bytes=") {
                     range = from.trim().trim_end_matches('-').parse::<usize>().ok();
                 }
+                if let Some(tag) = line.strip_prefix("If-Range: ").or_else(|| line.strip_prefix("if-range: ")) {
+                    if_range = tag.trim().to_string();
+                }
             }
-            noted.lock().unwrap().push(format!("{range:?}"));
+            noted.lock().unwrap().push(format!("{range:?} {if_range}").trim().to_string());
             match (n, range) {
                 // The first: half of it, then the connection is gone.
                 (0, None) => {
-                    let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", served.len());
+                    let head = format!("HTTP/1.1 200 OK\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n", served.len());
                     stream.write_all(head.as_bytes()).unwrap();
                     stream.write_all(&served[..80_000]).unwrap();
                 }
@@ -1411,5 +1414,181 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
     assert_eq!(hash, bilby_core::http::hex(&Sha256::digest(&whole)), "the checksum of the whole");
     assert_eq!(seen.first().unwrap().1, Some(200_000), "the size is the whole's");
     assert!(seen.first().unwrap().0 > 80_000, "counted on from what was there");
-    assert_eq!(*asked.lock().unwrap(), ["None", "Some(80000)"], "only the rest was asked for");
+    assert_eq!(
+        *asked.lock().unwrap(),
+        ["None", "Some(80000) \"one\""],
+        "only the rest was asked for, and only of the file the first answer named"
+    );
+    assert!(!bilby_core::http::resume_tag(&dest).exists(), "nothing is left beside it");
+}
+
+/// A part is carried on only where the server named the file it belongs to, and still
+/// has that file: one replaced at the same address since comes whole, and a part
+/// nothing vouches for is started again.
+#[test]
+fn a_download_is_not_joined_to_a_different_file() {
+    use bilby_core::http::Http;
+    use std::io::{BufRead, BufReader, Write};
+    let old: Vec<u8> = vec![b'a'; 100_000];
+    let new: Vec<u8> = vec![b'b'; 120_000];
+    let plain: Vec<u8> = vec![b'c'; 90_000];
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let (was, now, untagged) = (old.clone(), new.clone(), plain.clone());
+    let asked = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+    let noted = asked.clone();
+    std::thread::spawn(move || {
+        for (n, stream) in listener.incoming().enumerate() {
+            let mut stream = stream.unwrap();
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let (mut path, mut range, mut if_range) = (String::new(), false, String::new());
+            loop {
+                let mut line = String::new();
+                reader.read_line(&mut line).unwrap();
+                if line.trim().is_empty() {
+                    break;
+                }
+                if line.starts_with("GET ") {
+                    path = line.split_whitespace().nth(1).unwrap_or("").to_string();
+                }
+                range |= line.to_ascii_lowercase().starts_with("range:");
+                if let Some(tag) = line.strip_prefix("If-Range: ").or_else(|| line.strip_prefix("if-range: ")) {
+                    if_range = tag.trim().to_string();
+                }
+            }
+            noted.lock().unwrap().push(format!("{path} range={range} {if_range}").trim().to_string());
+            let (head, body): (String, &[u8]) = match (path.as_str(), n) {
+                // A tagged file, cut off half way.
+                ("/app", 0) => (
+                    format!("HTTP/1.1 200 OK\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n", was.len()),
+                    &was[..50_000],
+                ),
+                // It has been replaced since: the tag no longer holds, so the whole new one comes.
+                ("/app", _) => {
+                    (format!("HTTP/1.1 200 OK\r\nETag: \"two\"\r\nContent-Length: {}\r\n\r\n", now.len()), &now[..])
+                }
+                // A file the server gives no name or date for, cut off; then whole.
+                ("/plain", 2) => {
+                    (format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", untagged.len()), &untagged[..40_000])
+                }
+                _ => (format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", untagged.len()), &untagged[..]),
+            };
+            stream.write_all(head.as_bytes()).unwrap();
+            stream.write_all(body).unwrap();
+        }
+    });
+    let dir = temp("resume-changed");
+    let http = bilby_core::http::NetHttp::with_options(None, "https://api.github.com", false);
+    let url = format!("http://127.0.0.1:{port}/app");
+    bilby_core::http::allow_plain_http(&url);
+    let dest = dir.join("app.AppImage");
+    assert!(http.download_resuming(&url, &dest, &mut |_, _| true).is_err(), "cut off");
+    http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
+    assert_eq!(std::fs::read(&dest).unwrap(), new, "the new file alone, not the old one's start with its end");
+
+    let url = format!("http://127.0.0.1:{port}/plain");
+    bilby_core::http::allow_plain_http(&url);
+    let dest = dir.join("plain.AppImage");
+    assert!(http.download_resuming(&url, &dest, &mut |_, _| true).is_err(), "cut off");
+    http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
+    assert_eq!(std::fs::read(&dest).unwrap(), plain);
+    let asked = asked.lock().unwrap().clone();
+    assert_eq!(asked[1], "/app range=true \"one\"", "{asked:?}");
+    assert_eq!(asked[3], "/plain range=false", "nothing vouches for the part: asked for whole. {asked:?}");
+}
+
+/// A part that is not what Bilby left (planted beside the download, or changed since)
+/// is not built on; and a server that refuses the rest does not block the download.
+#[test]
+fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
+    use bilby_core::http::Http;
+    use std::io::{BufRead, BufReader, Write};
+    let whole: Vec<u8> = (0..60_000u32).map(|n| (n % 241) as u8).collect();
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let served = whole.clone();
+    let asked = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+    let noted = asked.clone();
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let mut stream = stream.unwrap();
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let (mut path, mut range) = (String::new(), None);
+            loop {
+                let mut line = String::new();
+                reader.read_line(&mut line).unwrap();
+                if line.trim().is_empty() {
+                    break;
+                }
+                if line.starts_with("GET ") {
+                    path = line.split_whitespace().nth(1).unwrap_or("").to_string();
+                }
+                if let Some(from) = line.to_ascii_lowercase().strip_prefix("range: bytes=") {
+                    range = from.trim().trim_end_matches('-').parse::<usize>().ok();
+                }
+            }
+            noted.lock().unwrap().push(format!("{path} {range:?}"));
+            let cut = path == "/cut"
+                && range.is_none()
+                && noted.lock().unwrap().iter().filter(|a| a.starts_with("/cut")).count() == 1;
+            match range {
+                // Nothing lies beyond the end of the file.
+                Some(from) if from >= served.len() => {
+                    stream.write_all(b"HTTP/1.1 416 Range Not Satisfiable\r\nContent-Length: 0\r\n\r\n").unwrap();
+                }
+                Some(from) => {
+                    let head = format!(
+                        "HTTP/1.1 206 Partial Content\r\nETag: \"one\"\r\nContent-Length: {}\r\nContent-Range: bytes {from}-{}/{}\r\n\r\n",
+                        served.len() - from,
+                        served.len() - 1,
+                        served.len()
+                    );
+                    stream.write_all(head.as_bytes()).unwrap();
+                    stream.write_all(&served[from..]).unwrap();
+                }
+                None => {
+                    let head = format!("HTTP/1.1 200 OK\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n", served.len());
+                    stream.write_all(head.as_bytes()).unwrap();
+                    stream.write_all(if cut { &served[..20_000] } else { &served[..] }).unwrap();
+                }
+            }
+        }
+    });
+    let dir = temp("resume-planted");
+    std::fs::create_dir_all(&dir).unwrap();
+    let http = bilby_core::http::NetHttp::with_options(None, "https://api.github.com", false);
+    let asked_for =
+        |path: &str| -> Vec<String> { asked.lock().unwrap().iter().filter(|a| a.starts_with(path)).cloned().collect() };
+
+    // Planted: a part nobody left a note for.
+    let url = format!("http://127.0.0.1:{port}/planted");
+    bilby_core::http::allow_plain_http(&url);
+    let dest = dir.join("planted.AppImage");
+    std::fs::write(bilby_core::http::resume_file(&dest), b"someone else's start").unwrap();
+    http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
+    assert_eq!(std::fs::read(&dest).unwrap(), whole);
+    assert_eq!(asked_for("/planted"), ["/planted None"]);
+
+    // Cut off, then the part is changed behind Bilby's back: not built on.
+    let url = format!("http://127.0.0.1:{port}/cut");
+    bilby_core::http::allow_plain_http(&url);
+    let dest = dir.join("cut.AppImage");
+    assert!(http.download_resuming(&url, &dest, &mut |_, _| true).is_err());
+    let part = bilby_core::http::resume_file(&dest);
+    assert_eq!(std::fs::metadata(&part).unwrap().len(), 20_000);
+    std::fs::write(&part, vec![b'x'; 20_000]).unwrap();
+    http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
+    assert_eq!(std::fs::read(&dest).unwrap(), whole);
+    assert_eq!(asked_for("/cut"), ["/cut None", "/cut None"], "the changed part was not carried on from");
+
+    // Stopped by the person on the very last piece: the part is the whole file, the
+    // server has nothing more to give, and the download still finishes.
+    let url = format!("http://127.0.0.1:{port}/whole");
+    bilby_core::http::allow_plain_http(&url);
+    let dest = dir.join("whole.AppImage");
+    let stopped = http.download_resuming(&url, &dest, &mut |done, total| Some(done) != total);
+    assert!(stopped.is_err(), "stopped as the last piece came");
+    http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
+    assert_eq!(std::fs::read(&dest).unwrap(), whole);
+    assert_eq!(asked_for("/whole"), ["/whole None", "/whole Some(60000)", "/whole None"]);
 }

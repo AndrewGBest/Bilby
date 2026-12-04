@@ -689,3 +689,33 @@ fn a_synced_folder_brings_one_devices_apps_to_another() {
     assert!(second.saved().settings.sync_folder.is_empty());
     let _ = std::fs::remove_dir_all(&folder);
 }
+
+/// "Install them all" never skips what an app's own Install button asks first: an app
+/// from a source nobody vets is left for its page until that source's warning has been
+/// read, and always when it came by a list, whose writer chose it and named it.
+#[test]
+fn install_them_all_leaves_what_needs_a_look_for_its_page() {
+    // The warning for GitHub has not been read on this device.
+    let unread = r#"{"settings":{"welcomed":true,"warned_sources":[]},
+        "favourites":[{"id":"github:tidewave/tidewave","name":"Tidewave"}]}"#;
+    let s = start_with("linux-x64-arch", Shell::Desktop, Some(unread));
+    s.store().invoke_install_favourites();
+    assert!(s.saved().library.is_empty(), "not installed with the warning unread");
+    assert!(s.store().get_toast().contains("Tidewave"), "{}", s.store().get_toast());
+
+    // Read, but this one came by a list, under a name the list gave it.
+    let brought = r#"{"settings":{"welcomed":true},
+        "favourites":[{"id":"github:tidewave/tidewave","name":"Firefox","brought":true}]}"#;
+    let s = start_with("linux-x64-arch", Shell::Desktop, Some(brought));
+    s.store().invoke_install_favourites();
+    assert!(s.saved().library.is_empty(), "not installed unseen");
+    // Its page has been opened: it goes by its real name, and is the person's own now.
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    let favourite = s.saved().favourites[0].clone();
+    assert_eq!((favourite.name.as_str(), favourite.brought), ("Tidewave", false));
+    s.store().invoke_close_details();
+    // Pressed twice in a row, it is installed once.
+    s.store().invoke_install_favourites();
+    s.store().invoke_install_favourites();
+    assert_eq!(s.saved().library.len(), 1);
+}

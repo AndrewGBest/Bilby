@@ -24,6 +24,7 @@ fn each_device_keeps_its_list_in_the_folder_and_brings_in_the_others() {
         name: "Firefox".into(),
         author: String::new(),
         summary: String::new(),
+        brought: false,
     });
     write(&folder, "bbbb", &windows).unwrap();
 
@@ -43,4 +44,34 @@ fn each_device_keeps_its_list_in_the_folder_and_brings_in_the_others() {
     let (apps, _) = new_here(&windows, theirs, &[SourceKind::Flathub, SourceKind::Winget], &windows_os);
     assert!(apps.iter().any(|app| app.name == "GIMP"), "{apps:?}");
     assert_ne!(new_device_id(), new_device_id());
+}
+
+#[test]
+fn what_cannot_be_had_yet_is_offered_later_and_a_folder_that_went_is_not_made_again() {
+    let folder = temp("later");
+    let mut windows = State::default();
+    windows.favourites.push(Favourite {
+        id: "winget:Mozilla.Firefox".into(),
+        name: "Firefox".into(),
+        author: String::new(),
+        summary: String::new(),
+        brought: false,
+    });
+    write(&folder, "bbbb", &windows).unwrap();
+    let mut linux = State::default();
+    let platform = Platform::preset("linux-x64-arch").unwrap();
+    // With Flathub switched off there is no Firefox for this device: nothing comes,
+    // and nothing is remembered as offered.
+    let (apps, seen) = new_here(&linux, others(&folder, "aaaa"), &[SourceKind::Pacman], &platform);
+    assert!(apps.is_empty() && seen.is_empty(), "{apps:?} {seen:?}");
+    linux.synced.extend(seen);
+    // Switched on, it is offered: as something that came by a list.
+    let (apps, seen) = new_here(&linux, others(&folder, "aaaa"), &[SourceKind::Flathub], &platform);
+    assert_eq!(apps.len(), 1);
+    assert!(apps[0].brought);
+    assert_eq!(seen, ["winget:Mozilla.Firefox"]);
+    // The folder goes (a stick pulled out): writing fails, and does not make it again.
+    std::fs::remove_dir_all(&folder).unwrap();
+    assert!(write(&folder, "aaaa", &linux).is_err());
+    assert!(!folder.exists());
 }

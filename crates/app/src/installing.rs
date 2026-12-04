@@ -17,6 +17,19 @@ use std::path::PathBuf;
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
+/// Would installing this accept licences the person has not read yet? (winget's, which
+/// it is told to accept.)
+fn owes_licences(
+    app: &bilby_core::model::AppSummary,
+    plan: &install::InstallPlan,
+    accepted: &[bilby_core::agreements::Accepted],
+) -> bool {
+    use bilby_core::agreements::{self, How};
+    plan.action == Action::RunCommand
+        && app.id.source == bilby_core::model::SourceKind::Winget
+        && !agreements::not_yet(&agreements::of_app(app, How::Winget), accepted).is_empty()
+}
+
 impl App {
     /// Fetch a file the store would not install on this device. It is checked like any
     /// other download and shown in the downloads folder; nothing is run or recorded.
@@ -41,6 +54,7 @@ impl App {
         *self.cancel_hidden.lock().unwrap() = cancel.clone();
         *self.install_started.lock().unwrap() = Some(std::time::Instant::now());
         self.hidden_downloads.fetch_add(1, Ordering::SeqCst);
+        let kept = asset.clone();
         self.job(
             move |app| {
                 let http = app.catalog().http();
@@ -65,7 +79,11 @@ impl App {
                 }
                 match result {
                     Ok(outcome) => app.toast(ui, &outcome.message, false),
-                    Err(Error::Cancelled) => app.toast(ui, "Download cancelled", false),
+                    Err(Error::Cancelled) => {
+                        // What had come is not wanted, and nothing here carries it on.
+                        install::discard_unfinished(&install::save_only(), &kept, &app.dirs_with(None));
+                        app.toast(ui, "Download cancelled", false)
+                    }
                     Err(e) => app.toast(ui, &format!("Download failed: {e}"), true),
                 }
             },
@@ -188,14 +206,16 @@ impl App {
             return self.toast(ui, "A PIN is needed to install apps on this device: install each from its page.", true);
         }
         let state = self.state();
-        let wanted: Vec<(AppId, String)> = state
+        let wanted: Vec<(AppId, String, bool)> = state
             .favourites
             .iter()
             .filter(|app| {
                 state.installed(&app.id).is_none() && !self.installing_is(&app.id) && !self.is_queued(&app.id)
             })
-            .filter_map(|app| Some((AppId::parse(&app.id)?, app.name.clone())))
+            .filter_map(|app| Some((AppId::parse(&app.id)?, app.name.clone(), app.brought)))
             .collect();
+        let warned = state.settings.warned_sources.clone();
+        let accepted = state.accepted.clone();
         if wanted.is_empty() {
             return self.toast(ui, "Every one of your favourites is already here.", false);
         }
@@ -205,7 +225,16 @@ impl App {
             move |app| {
                 let catalog = app.catalog();
                 let (mut ready, mut left) = (Vec::new(), Vec::new());
-                for (id, name) in wanted {
+                for (id, name, brought) in wanted {
+                    // What the Install button on its page would ask first is not skipped
+                    // here: a source nobody vets needs its warning read, and anything
+                    // from one that came by a list needs a look at its page; licences it
+                    // accepts for the person are read there too.
+                    let unvetted = bilby_core::safety::before_first_install(id.source).is_some();
+                    if unvetted && (brought || !warned.iter().any(|seen| seen == id.source.prefix())) {
+                        left.push(name);
+                        continue;
+                    }
                     let found = catalog.details(&id).ok().and_then(|details| {
                         let release = details.release.clone()?;
                         let option = release.options.first().cloned()?;
@@ -215,7 +244,8 @@ impl App {
                         // Only what can be done with nobody there.
                         Some((details, option, version))
                             if install::unattended(&option.plan)
-                                && !(option.plan.action == Action::PlaceAppImage && lacks_fuse) =>
+                                && !(option.plan.action == Action::PlaceAppImage && lacks_fuse)
+                                && !owes_licences(&details.summary, &option.plan, &accepted) =>
                         {
                             let seen = Some(catalog.seen_now(&details.summary));
                             ready.push(Waiting {
@@ -235,7 +265,14 @@ impl App {
                 }
                 (ready, left)
             },
-            |app, ui, (ready, left)| {
+            |app, ui, (mut ready, left)| {
+                // Pressed twice while the first was still looking things up: what the
+                // first press queued (or has since installed) is not queued again.
+                let state = app.state();
+                ready.retain(|waiting| {
+                    let id = waiting.details.summary.id.to_string();
+                    state.installed(&id).is_none() && !app.installing_is(&id) && !app.is_queued(&id)
+                });
                 let count = ready.len();
                 app.download_queue.lock().unwrap().extend(ready);
                 if app.installing.lock().unwrap().is_none() {
@@ -667,7 +704,7 @@ impl App {
                     Err(Error::Cancelled) => {
                         store.set_install_state(0);
                         // What had come is not wanted.
-                        let _ = std::fs::remove_file(install::unfinished(&option.plan, &option.asset, &app.dirs_with(again.folder.clone())));
+                        install::discard_unfinished(&option.plan, &option.asset, &app.dirs_with(again.folder.clone()));
                         // Cancelling one stops the rest of an "Update all" too.
                         app.update_queue.lock().unwrap().clear();
                         app.toast(ui, "Download cancelled", false);
@@ -711,6 +748,12 @@ impl App {
         };
         let Some(waiting) = waiting else { return };
         if self.installing.lock().unwrap().is_some() {
+            // Behind the one that is going: its page says queued, not paused.
+            let store = ui.global::<Store>();
+            if store.get_app().id.as_str().eq_ignore_ascii_case(id) {
+                store.set_install_state(0);
+                store.set_queued(true);
+            }
             self.download_queue.lock().unwrap().push_back(waiting);
             self.show_activity(ui);
             return;
@@ -726,11 +769,11 @@ impl App {
             at.map(|at| paused.remove(at))
         };
         let Some(waiting) = waiting else { return };
-        let _ = std::fs::remove_file(install::unfinished(
+        install::discard_unfinished(
             &waiting.option.plan,
             &waiting.option.asset,
             &self.dirs_with(waiting.folder.clone()),
-        ));
+        );
         let store = ui.global::<Store>();
         if store.get_app().id.as_str().eq_ignore_ascii_case(id) {
             store.set_install_state(0);

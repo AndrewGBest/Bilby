@@ -440,6 +440,10 @@ msgctxt "DetailsBody"
 msgid "Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
 msgstr "Bilby는 라이선스에 동의하는 첫 설치 전에 묻습니다. 동의한 모든 라이선스는 설정 › 개인정보에 나열됩니다."
 
+msgctxt "SettingsCards"
+msgid "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back."
+msgstr "Bilby가 지금 그 폴더에 쓸 수 없습니다. 폴더가 돌아오면 목록이 다시 그곳에 기록됩니다."
+
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "Bilby가 다운로드한 파일이 정품인지 확인합니다"
@@ -4256,6 +4260,10 @@ msgstr[0] "업데이트 {n}개 사용 가능"
 msgctxt "TvShell"
 msgid "{}  Press OK to try again."
 msgstr "{}  OK를 눌러 다시 시도하세요."
+
+msgctxt "TvShell"
+msgid "{} (cannot be written just now)"
+msgstr "{} (지금은 쓸 수 없음)"
 
 msgctxt "SamePanel"
 msgid "{} ({}) and {} ({}) are the same app."

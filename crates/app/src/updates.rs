@@ -82,8 +82,15 @@ impl App {
     pub(crate) fn left_for_the_person(&self, ui: &AppWindow) -> (usize, bool, bool) {
         let apps = {
             let updates = self.updates.lock().unwrap();
-            let library = self.state().library;
-            library.iter().filter(|app| matches!(updates.get(&app.id), Some(UpdateStatus::Available { .. }))).count()
+            // Only what would have been updated with nobody asked: an app the person
+            // keeps as it is, or updates by hand, is not waiting on anyone.
+            let state = self.state();
+            state
+                .library
+                .iter()
+                .filter(|app| state.updates_itself(app))
+                .filter(|app| matches!(updates.get(&app.id), Some(UpdateStatus::Available { .. })))
+                .count()
         };
         let check = self.system_check.lock().unwrap().clone();
         let system = check.as_ref().map(|c| c.pending.len()).unwrap_or(0);
@@ -485,6 +492,11 @@ impl App {
             2 => Some(false),
             _ => None,
         };
+        // Letting an app install with nobody asked is what the PIN is for, here as in
+        // Settings: with one set, "always" is chosen there, PIN in hand.
+        if auto == Some(true) && !self.state().settings.pin_hash.is_empty() && !self.state().settings.auto_update {
+            return self.toast(ui, "A PIN guards this device: switch automatic updates on in Settings first.", true);
+        }
         let mut known = false;
         self.update_state(ui, |state| known = state.set_auto_update(&id, auto));
         if known {

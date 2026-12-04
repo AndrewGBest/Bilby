@@ -6,13 +6,36 @@ any release may change how something works.
 
 ## Unreleased
 
+- A paused or broken-off download is carried on only if the server still has the very
+  same file, and only from a part Bilby itself left: otherwise it starts again. One
+  that had in fact finished no longer blocks the install, a cancelled one leaves nothing
+  behind, and old unfinished parts are counted in Settings › Storage and removed with
+  the other leftovers.
+- "Install them all" leaves an app for its own page where its Install button would ask
+  something first: a source nobody vets whose warning has not been read, licences to
+  accept, and anything from such a source that came by a list or a synced folder, until
+  its page has been opened. Pressing it twice installs each app once.
+- On a TV, a password or key is never offered to a phone to type.
+- With a PIN set, an app cannot be told to always update by itself from its own page;
+  a list brought in from elsewhere no longer decides what updates by itself; and an app
+  set to never update is not counted as waiting for you.
+- Family mode with an age: a Steam game your country does not rate goes by Germany's
+  rating, ratings written "12+" and Japan's letters are read, and a game whose rating
+  cannot be fetched is not shown.
+- A synced folder offers an app again once this device can have it, is not made anew
+  when it has gone (a stick pulled out), and Settings says when it cannot be written.
+- An app's page no longer calls the newest real version "older" when a test build of
+  the next one is out. A `.flatpakref` or `.torrent` opened from a folder with spaces
+  or accents in its name is read. On a TV, pausing a download returns to the page.
+- On Android, only Android's own installer can tell Bilby how an install went.
+
 - Family mode can be set for an age (up to 7, 12 or 16): games and apps rated for older
   children are left out too, by Steam's rating in your country (PEGI, the ESRB, the USK
   and others) or a Flathub app's own content rating. Apps with no rating are still
   shown. A younger age needs no PIN; an older one, or none, does.
 
 - Discover has a pick of the day: one of Bilby's own suggestions, a different one each
-  day, as the banner on a computer, a smaller one on a phone, and the first row on a TV.
+  day, as the banner on a computer, a smaller one on a phone, and a row near the top on a TV.
 - Discover shows the games Steam has just brought out that run on this device, and on
   Android the apps F-Droid has added in the last ten days or so.
 - Flathub's Install button opens the app's page in Bilby: Bilby takes the `.flatpakref`

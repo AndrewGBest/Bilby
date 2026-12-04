@@ -69,7 +69,8 @@ impl Policy {
 /// rating that is not known here.
 pub fn age_of_rating(agency: u32, rating: &str) -> Option<u8> {
     let rating = rating.trim().to_ascii_lowercase();
-    if let Ok(age) = rating.parse::<u8>() {
+    // "12+", "18+" (Russia, Taiwan) are ages too.
+    if let Ok(age) = rating.trim_end_matches('+').parse::<u8>() {
         return Some(age.min(18));
     }
     match (agency, rating.as_str()) {
@@ -85,6 +86,12 @@ pub fn age_of_rating(agency: u32, rating: &str) -> Option<u8> {
         (5, "pg") => Some(8),
         (5, "m" | "ma15") => Some(15),
         (5, "r18" | "x18") => Some(18),
+        // Japan's CERO: A (all), B (12), C (15), D (17), Z (18).
+        (7, "a") => Some(0),
+        (7, "b") => Some(12),
+        (7, "c") => Some(15),
+        (7, "d") => Some(17),
+        (7, "z") => Some(18),
         _ => None,
     }
 }
@@ -186,6 +193,7 @@ mod tests {
         assert_eq!(age_of_rating(5, "ma15"), Some(15));
         assert_eq!(age_of_rating(5, "m"), Some(15), "Australia's M is not the ESRB's");
         assert_eq!(age_of_rating(1, "rp"), None, "rating pending");
+        assert_eq!(age_of_rating(7, "12+"), Some(12));
         assert_eq!(age_of_rating(9, "z"), None);
     }
 

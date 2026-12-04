@@ -25,6 +25,9 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class Installer extends BroadcastReceiver {
     static final String ACTION = "io.github.andrewgbest.bilby.INSTALL_STATUS";
+    /** The name of the word an answer must carry, and the word: made anew at each start. */
+    static final String WORD = "io.github.andrewgbest.bilby.WORD";
+    static final String SECRET = new java.math.BigInteger(128, new java.security.SecureRandom()).toString(16);
     /** Not answered yet. */
     public static final int WAITING = -999;
     /** Android is asking the person; the answer follows. */
@@ -79,8 +82,10 @@ public class Installer extends BroadcastReceiver {
                 out.close();
                 in.close();
             }
-            // Only this app hears the answer.
-            Intent answer = new Intent(ACTION).setPackage(app.getPackageName());
+            // Only this app hears the answer, and it carries a word only this run of
+            // Bilby knows: before Android 13 any app may send this receiver something,
+            // and what it sends must not be taken for Android's answer.
+            Intent answer = new Intent(ACTION).setPackage(app.getPackageName()).putExtra(WORD, SECRET);
             int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
             PendingIntent pending = PendingIntent.getBroadcast(app, id, answer, flags);
             STATUS.put(id, WAITING);
@@ -109,6 +114,10 @@ public class Installer extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         int id = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1);
+        // Not Android answering about an install Bilby began: not acted on.
+        if (!SECRET.equals(intent.getStringExtra(WORD)) || !STATUS.containsKey(id)) {
+            return;
+        }
         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE);
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             // Android's own screen asking the person: shown now.

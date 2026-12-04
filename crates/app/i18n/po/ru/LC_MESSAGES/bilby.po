@@ -440,6 +440,10 @@ msgctxt "DetailsBody"
 msgid "Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
 msgstr "Bilby спрашивает перед первой установкой, которая принимает лицензию. Все принятые вами перечислены в разделе Настройки › Конфиденциальность."
 
+msgctxt "SettingsCards"
+msgid "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back."
+msgstr "Bilby сейчас не может записать в эту папку. Твой список снова будет записан туда, когда папка вернётся."
+
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "Bilby проверяет подлинность загруженного файла"
@@ -4282,6 +4286,10 @@ msgstr[2] "Доступно {n} обновлений"
 msgctxt "TvShell"
 msgid "{}  Press OK to try again."
 msgstr "{}  Нажмите OK, чтобы повторить."
+
+msgctxt "TvShell"
+msgid "{} (cannot be written just now)"
+msgstr "{} (сейчас запись невозможна)"
 
 msgctxt "SamePanel"
 msgid "{} ({}) and {} ({}) are the same app."

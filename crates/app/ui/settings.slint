@@ -1297,6 +1297,12 @@ export component SettingsCards inherits Rectangle {
                     Text { horizontal-stretch: 1; text: @tr("Kept in {}", Store.sync-folder); color: Theme.text; font-size: Theme.text-body; wrap: char-wrap; vertical-alignment: center; }
                     Button { text: @tr("Stop"); primary: false; accessible-label: @tr("Stop keeping your list in that folder"); clicked => { Store.set-sync-folder(""); } }
                 }
+                if Store.sync-folder != "" && Store.sync-problem : Text {
+                    text: @tr("Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.");
+                    color: Theme.warn;
+                    font-size: Theme.text-small;
+                    wrap: word-wrap;
+                }
                 sync-input := TextField {
                     placeholder: @tr("A synced folder's full path, then Enter");
                     label: @tr("Folder kept in sync between your devices");

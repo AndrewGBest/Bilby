@@ -73,6 +73,9 @@ pub struct Catalog {
     pub prefer: crate::compat::Prefer,
     /// Family mode and whether adult things may be on the home page. See `parental`.
     pub parental: crate::parental::Policy,
+    /// Whether Family mode goes by age just now, shared with the sources that look
+    /// ratings up harder when it does. Set with [`Catalog::set_parental`].
+    ages_matter: Arc<std::sync::atomic::AtomicBool>,
     /// Star ratings, once loaded, and the catalog that links packages to rated ids.
     /// Shared, so a rebuilt catalog keeps what an earlier one fetched.
     ratings: Arc<std::sync::RwLock<Option<Rated>>>,
@@ -104,6 +107,16 @@ fn by_version(releases: &[Release]) -> Vec<&Release> {
     let mut ordered: Vec<&Release> = releases.iter().collect();
     if releases.iter().all(|r| crate::version::compare(&r.version, &r.version).is_some()) {
         ordered.sort_by(|a, b| crate::version::compare(&b.version, &a.version).unwrap_or(std::cmp::Ordering::Equal));
+    }
+    ordered
+}
+
+/// The versions as an app's page lists them: highest first, real versions before test
+/// builds unless the person asked for those too.
+fn as_listed(releases: &[Release], with_test_builds: bool) -> Vec<&Release> {
+    let mut ordered = by_version(releases);
+    if !with_test_builds {
+        ordered.sort_by_key(|r| r.prerelease);
     }
     ordered
 }
@@ -179,6 +192,7 @@ impl Catalog {
             essentials: true,
             prefer: Default::default(),
             parental: crate::parental::Policy::default(),
+            ages_matter: Default::default(),
             featured_cache: std::sync::Mutex::new(None),
             ratings: Arc::default(),
             appstream_dirs: Vec::new(),
@@ -224,6 +238,7 @@ impl Catalog {
             essentials: true,
             prefer: Default::default(),
             parental: crate::parental::Policy::default(),
+            ages_matter: Default::default(),
             featured_cache: std::sync::Mutex::new(None),
             ratings: Arc::default(),
             appstream_dirs: Vec::new(),
@@ -277,7 +292,11 @@ impl Catalog {
         }));
         // Other stores, handed over to: they install and run what they sell.
         let shared = catalog.http.clone();
-        catalog.sources.push(Arc::new(crate::source::steam::Steam::new(shared.clone(), &platform).in_country(country)));
+        catalog.sources.push(Arc::new(
+            crate::source::steam::Steam::new(shared.clone(), &platform)
+                .in_country(country)
+                .rating_for(catalog.ages_matter.clone()),
+        ));
         catalog.sources.push(Arc::new(
             crate::source::appstore::MacAppStore::new(shared.clone()).in_country(country).on_macos(platform.macos),
         ));
@@ -510,6 +529,13 @@ impl Catalog {
             }
         }
         found
+    }
+
+    /// What the person chose about adult things and ages.
+    pub fn set_parental(&mut self, policy: crate::parental::Policy) {
+        self.parental = policy;
+        let by_age = policy.family_mode && policy.up_to_age.is_some();
+        self.ages_matter.store(by_age, std::sync::atomic::Ordering::Relaxed);
     }
 
     pub fn collections(&self, limit: usize) -> Vec<Section> {
@@ -978,7 +1004,9 @@ impl Catalog {
         summary.downloads = downloads_of(&releases).or(summary.downloads);
         summary.rating = summary.rating.or_else(|| self.rating_for(&summary.id));
         // In the order the offered one is chosen by: the page's "newest" is the same one.
-        let versions: Vec<ResolvedRelease> = by_version(&releases)
+        // (Real versions before test builds, as there, unless the person asked for those:
+        // the newest stable one is not "older" because a release candidate is out.)
+        let versions: Vec<ResolvedRelease> = as_listed(&releases, self.include_prereleases)
             .into_iter()
             .map(|r| self.resolve_release(r))
             .filter(|r| !r.options.is_empty())
@@ -1750,6 +1778,15 @@ mod tests {
         // newest is what it offers (it called Godot 4.7.2 older than 3.6.3).
         let listed: Vec<&str> = by_version(&releases).iter().map(|r| r.version.as_str()).collect();
         assert_eq!(listed, ["v2.0.0", "v1.9.5", "v1.9.4"]);
+        // A release candidate out for the next version does not make the newest real
+        // one "older": the page lists real versions first, as the choice is made.
+        let mut candidate = release("v3.0.0-rc1");
+        candidate.prerelease = true;
+        let with_candidate = [candidate, release("v2.0.0"), release("v1.9.5")];
+        let listed: Vec<&str> = as_listed(&with_candidate, false).iter().map(|r| r.version.as_str()).collect();
+        assert_eq!(listed, ["v2.0.0", "v1.9.5", "v3.0.0-rc1"]);
+        assert_eq!(c.pick_release(&with_candidate).0.unwrap().version, "v2.0.0");
+        assert_eq!(as_listed(&with_candidate, true)[0].version, "v3.0.0-rc1");
         // Where a version cannot be read, the source's own order stands.
         let odd = [release("nightly"), release("v2.0.0")];
         assert_eq!(c.pick_release(&odd).0.unwrap().version, "nightly");

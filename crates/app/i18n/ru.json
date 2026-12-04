@@ -2261,5 +2261,9 @@
  "For ages (in Family mode)": "Для возраста (в семейном режиме)",
  "For ages: what is rated for older children is left out too": "Для возраста: то, что рассчитано на детей постарше, тоже скрыто",
  "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "Игры и приложения, рассчитанные на детей постарше, тоже скрываются — по рейтингу в твоей стране (PEGI, ESRB, USK) или по собственному рейтингу приложения. У многих приложений рейтинга нет, и они показываются.",
- "Up to {}": "До {}"
+ "Up to {}": "До {}",
+ "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.": "Bilby сейчас не может записать в эту папку. Твой список снова будет записан туда, когда папка вернётся.",
+ "{} (cannot be written just now)": "{} (сейчас запись невозможна)",
+ "A PIN guards this device: switch automatic updates on in Settings first.": "Это устройство защищено PIN-кодом: сначала включи автоматические обновления в Настройках.",
+ "{} is not there": "{} отсутствует"
 }

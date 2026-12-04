@@ -440,6 +440,10 @@ msgctxt "DetailsBody"
 msgid "Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
 msgstr "在首次需要接受许可的安装前，Bilby 会先询问。你接受过的每一项都列在“设置 › 隐私”中。"
 
+msgctxt "SettingsCards"
+msgid "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back."
+msgstr "Bilby 暂时无法写入该文件夹。文件夹恢复后，你的列表会再次写入。"
+
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "Bilby 会检查下载的是否为正版文件"
@@ -4256,6 +4260,10 @@ msgstr[0] "{n} 个可用更新"
 msgctxt "TvShell"
 msgid "{}  Press OK to try again."
 msgstr "{}  按 OK 重试。"
+
+msgctxt "TvShell"
+msgid "{} (cannot be written just now)"
+msgstr "{}（暂时无法写入）"
 
 msgctxt "SamePanel"
 msgid "{} ({}) and {} ({}) are the same app."

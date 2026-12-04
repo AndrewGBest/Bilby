@@ -205,6 +205,11 @@ pub struct Favourite {
     pub author: String,
     #[serde(default)]
     pub summary: String,
+    /// It came by a list (a file brought in, another device's), and its page has not
+    /// been opened here yet: "Install them all" leaves it for that page where nobody
+    /// vets its source, since whoever wrote the list chose it, not the person.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub brought: bool,
 }
 
 impl Favourite {
@@ -214,6 +219,7 @@ impl Favourite {
             name: app.name.clone(),
             author: app.author.clone(),
             summary: app.summary.clone(),
+            brought: false,
         }
     }
 }
@@ -519,6 +525,10 @@ impl InstalledApp {
         self.found_at.clear();
         self.flatpak.clear();
         self.seen = None;
+        // Nor does a list from elsewhere decide what updates here with nobody asked,
+        // or what is held back: that is said on this device, by its person.
+        self.auto_update = None;
+        self.held = false;
     }
 
     pub fn new(summary: &AppSummary, version: &str, label: &str, file: &str, now: u64) -> InstalledApp {

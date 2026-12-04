@@ -429,11 +429,13 @@ impl App {
             // The person's other devices see this one's list as it now is. (A folder
             // that cannot be written to is said in Settings, not at every change.)
             if !state.settings.sync_folder.is_empty() && !state.settings.device_id.is_empty() {
-                let _ = bilby_core::sync::write(
+                let written = bilby_core::sync::write(
                     std::path::Path::new(&state.settings.sync_folder),
                     &state.settings.device_id,
                     &state,
                 );
+                // Said in Settings beside the folder, not at every change.
+                ui.global::<Store>().set_sync_problem(written.is_err());
             }
             match &self.state_unreadable {
                 Some(why) => Err(why.clone()),

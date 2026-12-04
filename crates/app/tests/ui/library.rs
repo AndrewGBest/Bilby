@@ -302,6 +302,27 @@ fn each_app_updates_by_itself_or_not() {
     assert_eq!(s.saved().library[0].version, before, "it said never");
     assert_eq!(s.store().get_gate(), 0, "nothing updates by itself: nothing to offer to finish");
 
+    // An app that never updates by itself is not "waiting for you to finish" beside
+    // others that do, and a PIN stands before "Always" as before the setting itself.
+    const TWO: &str = r#"{"settings":{"welcomed":true,"auto_update":true},"library":[
+      {"id":"github:tidewave/tidewave","name":"Tidewave","version":"v3.3.0","label":"AppImage · x86_64","file":"Tidewave-3.3.0-x86_64.AppImage","installed_at":1700000000,"auto_update":false},
+      {"id":"github:marquee-tv/marquee","name":"Marquee","version":"v999.0","installed_at":1700000000}]}"#;
+    let s = start_with("linux-x64-arch", Shell::Desktop, Some(TWO));
+    s.app.check_updates(&s.ui, false);
+    s.app.update_unattended(&s.ui);
+    s.app.offer_to_finish(&s.ui);
+    assert_eq!(s.store().get_gate(), 0, "{}", s.store().get_gate_text());
+    assert_eq!(s.saved().library[0].version, "v3.3.0");
+
+    let s = start_with("linux-x64-arch", Shell::Desktop, Some(OLD_TIDEWAVE));
+    s.store().invoke_set_pin();
+    s.store().invoke_gate_pin("2580".into());
+    s.store().invoke_gate_pin("2580".into());
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.click("Always");
+    assert_eq!(s.saved().library[0].auto_update, None, "not without the PIN's say");
+    assert!(s.store().get_toast().contains("PIN"), "{}", s.store().get_toast());
+
     // How often to look: offered in Settings, kept.
     s.store().invoke_set_check_every(3);
     assert_eq!((s.store().get_check_every(), s.saved().settings.check_every_hours), (3, Some(24)));
