@@ -504,8 +504,7 @@ export component LibraryBody inherits Rectangle {
     property <bool> can-update: Store.updating-id == "" && Store.system-state != 1 && Store.system-state != 4;
     // Everything waiting, whoever looks after it: with more than one thing there is an
     // "Update all". And "Update apps" where apps wait beside the system or firmware.
-    // (Apps the system installed are among its rows already: counted there, once.)
-    property <int> all-waiting: Store.updates-count + Store.system-updates.length;
+    property <int> all-waiting: Store.all-waiting;
     property <bool> apps-apart: Store.updates-count > 0 && Store.system-updates.length > 0;
     if Store.everything.length == 0 && Store.favourites.length == 0 && !Store.system-supported && Store.downloads.length == 0 && Store.activity.length == 0 : EmptyState {
         title: @tr("Your library is empty");
