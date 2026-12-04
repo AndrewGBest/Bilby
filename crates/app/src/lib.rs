@@ -385,6 +385,8 @@ pub struct App {
     /// Lists fetched from the sources (popular on Flathub, ...), shown under the
     /// bundled ones once they arrive.
     collections: Mutex<Vec<CoreSection>>,
+    /// The lists fetched only at the end of the home page have been asked for.
+    later_asked: AtomicBool,
     /// The store's own file, when it can be put in the app menu.
     self_program: Option<PathBuf>,
     /// Bumped when a sign-in to GitHub starts or is cancelled, so an older one stops.

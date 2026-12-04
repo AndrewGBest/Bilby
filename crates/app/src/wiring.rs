@@ -204,6 +204,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         system,
         system_check: Mutex::new(None),
         collections: Mutex::new(Vec::new()),
+        later_asked: AtomicBool::new(false),
         self_program: options.self_program.clone(),
         signin_generation: AtomicU64::new(0),
         steam_libraries: options.steam_libraries.clone(),
@@ -628,6 +629,12 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_row_seen, |app, ui, title| {
         if app.seen_rows.lock().unwrap().insert(title.to_string()) {
             app.load_pictures(ui);
+        }
+        // The last row has come into view: what would be shown after it is fetched now.
+        let sections = ui.global::<Store>().get_sections();
+        let last = sections.row_data(sections.row_count().saturating_sub(1));
+        if last.is_some_and(|row| row.title == title) {
+            app.load_later_collections(ui);
         }
     });
     on!(on_set_auto_update, |app, ui, on| { app.request_setting(ui, Change::AutoUpdate(on)) });

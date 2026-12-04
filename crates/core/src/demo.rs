@@ -992,6 +992,19 @@ impl Http for DemoHttp {
                 summary = app.summary,
             ));
         }
+        if url.starts_with("https://search.f-droid.org/api/search_apps") {
+            return Ok(r#"{"apps":[]}"#.to_string());
+        }
+        // F-Droid's list of what changed lately, with two made-up apps added.
+        if url == "https://f-droid.org/repo/entry.json" {
+            return Ok(r#"{"diffs":{"1796000000000":{"name":"/diff/1796000000000.json","size":4000}}}"#.to_string());
+        }
+        if url == "https://f-droid.org/repo/diff/1796000000000.json" {
+            return Ok(r#"{"packages":{
+                "org.example.pebble":{"metadata":{"added":1796100000000,"name":{"en-US":"Pebble Notes"},"summary":{"en-US":"Notes kept on your phone. (Fictional app.)"},"categories":["Writing"]}},
+                "org.example.lantern":{"metadata":{"added":1796050000000,"name":{"en-US":"Lantern"},"summary":{"en-US":"A torch with a dimmer. (Fictional app.)"}}}}}"#
+                .to_string());
+        }
         if let Some(id) = url.strip_prefix("https://flathub.org/api/v2/appstream/") {
             return FLATPAKS
                 .iter()
