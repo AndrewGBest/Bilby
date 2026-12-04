@@ -21,7 +21,15 @@ path = "src/main.rs"
 
 [dependencies]
 bilby-core = { path = "../core" }
-slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-software", "renderer-femtovg", "accessibility"] }
+# Drawn with Skia, for its text: small light letters on a dark page come out even, where
+# FemtoVG draws their thin strokes fainter than the round ones. Skia tries the graphics
+# card (Vulkan, Direct3D or Metal), then OpenGL, then draws in software by itself.
+# [Slint does not go on to another renderer if Skia cannot start at all; FemtoVG and
+# the plain software renderer are kept for `SLINT_BACKEND=winit-femtovg` or
+# `winit-software`, which a person can set, and which tests and the docs' pictures use.]
+# On Linux, Skia needs the system's freetype and C++ library beside the fontconfig
+# Bilby needed before; a desktop that has fontconfig has both.
+slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-software", "renderer-femtovg", "renderer-skia", "accessibility"] }
 png = "0.18"
 # Translations are kept as JSON; the system says which language it is set to.
 serde_json = "1"

@@ -72,6 +72,43 @@ def texts_of(package):
     return found
 
 
+# What Skia is called here, for each licence file kept for it (see the README beside
+# them). A file that is there and not named here, or named here and not there, stops
+# the script: a licence text left out by an oversight is the thing to prevent.
+SKIA = [
+    ("skia.txt", "Skia, which Bilby draws with (and skcms, which is part of it)"),
+    ("libpng.txt", "libpng, built into Skia"),
+    ("libjpeg-turbo.txt", "libjpeg-turbo, built into Skia"),
+    ("libjpeg-turbo-ijg.txt", "libjpeg-turbo: the Independent JPEG Group's own notes, which its licence points to"),
+    ("zlib.txt", "zlib, built into Skia"),
+    ("expat.txt", "Expat, built into Skia"),
+    ("wuffs.txt", "Wuffs, built into Skia"),
+    ("vulkan-memory-allocator.txt", "Vulkan Memory Allocator, built into Skia on Linux and Android"),
+    ("d3d12-memory-allocator.txt", "D3D12 Memory Allocator, built into Skia on Windows"),
+    ("spirv-cross.txt", "SPIRV-Cross, built into Skia on Windows"),
+]
+
+
+def inside_skia():
+    """The licences of Skia and of what is built into it: not crates, so kept as files."""
+    folder = os.path.join(ROOT, "packaging/licences/skia")
+    kept = sorted(name for name in os.listdir(folder) if name.endswith(".txt"))
+    named = sorted(name for name, _ in SKIA)
+    if kept != named:
+        sys.exit(f"packaging/licences/skia holds {kept}, and notices.py names {named}")
+    parts = [
+        "---",
+        "",
+        "Bilby draws with Skia, which comes ready-made with other libraries built into",
+        "it. These are their licences.",
+        "",
+    ]
+    for name, what in SKIA:
+        with open(os.path.join(folder, name), encoding="utf-8") as f:
+            parts += ["**" + what + "**", "", "```text", f.read().strip(), "```", ""]
+    return parts
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -112,6 +149,7 @@ def main():
         ]
         parts += [f"- {named}: {licence}, copyright {authors}" for named, licence, authors in without]
         parts += [""]
+    parts += inside_skia()
     with open(os.path.join(ROOT, "crates/core/data/NOTICES.md"), encoding="utf-8") as f:
         parts += ["---", "", f.read().strip(), ""]
     # The same file on every system: Windows would end each line its own way.
