@@ -167,6 +167,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         toast_generation: Arc::new(AtomicU64::new(0)),
         cancel_install: Mutex::new(Arc::new(AtomicBool::new(false))),
         pausing: AtomicBool::new(false),
+        pause_next: AtomicBool::new(false),
         paused: Mutex::new(Vec::new()),
         cancel_hidden: Mutex::new(Arc::new(AtomicBool::new(false))),
         hidden_downloads: std::sync::atomic::AtomicUsize::new(0),
