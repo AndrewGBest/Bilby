@@ -4503,6 +4503,9 @@ export component TvShell inherits Rectangle {
                     property <int> i: j + root.pre;
                     property <bool> focused: i == root.opt;
                     changed focused => { if (self.focused) { root.files-at = self.y + self.height; } }
+                    // A list opened again, or made anew for another version, starts with
+                    // the remote already on a row: no change tells the list where it is.
+                    init => { if (self.focused) { root.files-at = self.y + self.height; } }
                     property <bool> mine: Store.install-index == j && Store.install-state != 0;
                     visible: !root.ver-open && root.nfiles > 0;
                     // The file the remote is on opens out to say what is different about
@@ -4519,8 +4522,15 @@ export component TvShell inherits Rectangle {
                         animate x, width, border-width { duration: Theme.quick; }
                         TouchArea {
                             clicked => {
-                                root.opt = i;
-                                Store.install(j);
+                                // A pointer or a finger on a file the remote is not on:
+                                // if there is something to read about it first, the
+                                // press only opens it out, and the next one installs.
+                                if (!focused && (option.safety.length > 0 || option.verified)) {
+                                    root.opt = i;
+                                } else {
+                                    root.opt = i;
+                                    Store.install(j);
+                                }
                             }
                         }
                         own-safety := VerticalLayout {

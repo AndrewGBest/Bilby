@@ -502,7 +502,9 @@ fn on_a_tv_the_file_the_remote_is_on_says_what_is_different_about_its_security()
     s.app.open(&s.ui, "github:tidewave/tidewave");
     let options: Vec<bilby::OptionRow> = s.store().get_options().iter().collect();
     let said = |row: &bilby::OptionRow| row.safety.iter().map(|fact| fact.text.to_string()).collect::<Vec<_>>();
-    assert!(said(&options[0]).is_empty() && !said(&options[1]).is_empty() && !said(&options[2]).is_empty());
+    assert_eq!((said(&options[0]).len(), said(&options[1]).len(), said(&options[2]).len()), (0, 1, 2));
+    let checked = "✓  Checked against the publisher's SHA-256 after download";
+    assert!(options[1].verified, "the demo's release publishes a SHA-256 for it");
     let shown =
         |text: &str| ["A protection", "Worth knowing", "A risk"].iter().any(|mark| s.has(&format!("{mark}: {text}")));
     let own = "Not sandboxed. It can access your files and anything else you can.";
@@ -514,11 +516,13 @@ fn on_a_tv_the_file_the_remote_is_on_says_what_is_different_about_its_security()
     assert!(!shown(own), "the first file is what the page describes");
     s.press(Key::DownArrow);
     assert!(shown(own), "the second file says what is different about it");
+    assert!(s.has(checked), "and that its download is checked");
     s.press(Key::DownArrow);
     assert!(shown(&said(&options[2])[1]), "and the third says all of its own");
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     assert!(!shown(own), "back on the first, nothing more is said");
+    assert!(!s.has(checked) || options[0].verified);
 }
 
 #[test]
