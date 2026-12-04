@@ -1369,14 +1369,17 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
             match (n, range) {
                 // The first: half of it, then the connection is gone.
                 (0, None) => {
-                    let head = format!("HTTP/1.1 200 OK\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n", served.len());
+                    let head = format!(
+                        "HTTP/1.1 200 OK\r\nConnection: close\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n",
+                        served.len()
+                    );
                     stream.write_all(head.as_bytes()).unwrap();
                     stream.write_all(&served[..80_000]).unwrap();
                 }
                 // Then the rest, from where it stopped.
                 (_, Some(from)) => {
                     let head = format!(
-                        "HTTP/1.1 206 Partial Content\r\nContent-Length: {}\r\nContent-Range: bytes {from}-{}/{}\r\n\r\n",
+                        "HTTP/1.1 206 Partial Content\r\nConnection: close\r\nContent-Length: {}\r\nContent-Range: bytes {from}-{}/{}\r\n\r\n",
                         served.len() - from,
                         served.len() - 1,
                         served.len()
@@ -1385,7 +1388,8 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
                     stream.write_all(&served[from..]).unwrap();
                 }
                 _ => {
-                    let head = format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", served.len());
+                    let head =
+                        format!("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: {}\r\n\r\n", served.len());
                     stream.write_all(head.as_bytes()).unwrap();
                     stream.write_all(&served).unwrap();
                 }
@@ -1460,18 +1464,29 @@ fn a_download_is_not_joined_to_a_different_file() {
             let (head, body): (String, &[u8]) = match (path.as_str(), n) {
                 // A tagged file, cut off half way.
                 ("/app", 0) => (
-                    format!("HTTP/1.1 200 OK\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n", was.len()),
+                    format!(
+                        "HTTP/1.1 200 OK\r\nConnection: close\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n",
+                        was.len()
+                    ),
                     &was[..50_000],
                 ),
                 // It has been replaced since: the tag no longer holds, so the whole new one comes.
-                ("/app", _) => {
-                    (format!("HTTP/1.1 200 OK\r\nETag: \"two\"\r\nContent-Length: {}\r\n\r\n", now.len()), &now[..])
-                }
+                ("/app", _) => (
+                    format!(
+                        "HTTP/1.1 200 OK\r\nConnection: close\r\nETag: \"two\"\r\nContent-Length: {}\r\n\r\n",
+                        now.len()
+                    ),
+                    &now[..],
+                ),
                 // A file the server gives no name or date for, cut off; then whole.
-                ("/plain", 2) => {
-                    (format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", untagged.len()), &untagged[..40_000])
-                }
-                _ => (format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\n\r\n", untagged.len()), &untagged[..]),
+                ("/plain", 2) => (
+                    format!("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: {}\r\n\r\n", untagged.len()),
+                    &untagged[..40_000],
+                ),
+                _ => (
+                    format!("HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: {}\r\n\r\n", untagged.len()),
+                    &untagged[..],
+                ),
             };
             stream.write_all(head.as_bytes()).unwrap();
             stream.write_all(body).unwrap();
@@ -1528,17 +1543,23 @@ fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
                 }
             }
             noted.lock().unwrap().push(format!("{path} {range:?}"));
+            // Every answer says the connection ends with it, as it does here: unsaid,
+            // the next request is now and then sent down the one just hung up on.
             let cut = path == "/cut"
                 && range.is_none()
                 && noted.lock().unwrap().iter().filter(|a| a.starts_with("/cut")).count() == 1;
             match range {
                 // Nothing lies beyond the end of the file.
                 Some(from) if from >= served.len() => {
-                    stream.write_all(b"HTTP/1.1 416 Range Not Satisfiable\r\nContent-Length: 0\r\n\r\n").unwrap();
+                    stream
+                        .write_all(
+                            b"HTTP/1.1 416 Range Not Satisfiable\r\nConnection: close\r\nContent-Length: 0\r\n\r\n",
+                        )
+                        .unwrap();
                 }
                 Some(from) => {
                     let head = format!(
-                        "HTTP/1.1 206 Partial Content\r\nETag: \"one\"\r\nContent-Length: {}\r\nContent-Range: bytes {from}-{}/{}\r\n\r\n",
+                        "HTTP/1.1 206 Partial Content\r\nConnection: close\r\nETag: \"one\"\r\nContent-Length: {}\r\nContent-Range: bytes {from}-{}/{}\r\n\r\n",
                         served.len() - from,
                         served.len() - 1,
                         served.len()
@@ -1547,7 +1568,10 @@ fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
                     stream.write_all(&served[from..]).unwrap();
                 }
                 None => {
-                    let head = format!("HTTP/1.1 200 OK\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n", served.len());
+                    let head = format!(
+                        "HTTP/1.1 200 OK\r\nConnection: close\r\nETag: \"one\"\r\nContent-Length: {}\r\n\r\n",
+                        served.len()
+                    );
                     stream.write_all(head.as_bytes()).unwrap();
                     stream.write_all(if cut { &served[..20_000] } else { &served[..] }).unwrap();
                 }
