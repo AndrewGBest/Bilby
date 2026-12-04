@@ -2266,7 +2266,7 @@
  "A PIN guards this device: switch automatic updates on in Settings first.": "Это устройство защищено PIN-кодом: сначала включи автоматические обновления в Настройках.",
  "{} is not there": "{} отсутствует",
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Вышел более новый выпуск этой системы: {}. На него переходят собственным средством обновления Ubuntu.",
- "Update all: apps, system and firmware": "Обновить всё: приложения, систему и прошивку",
  "Update apps": "Обновить приложения",
- "Update firmware": "Обновить прошивку"
+ "Update firmware": "Обновить прошивку",
+ "Updates installed.": "Обновления установлены."
 }

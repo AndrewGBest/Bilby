@@ -3664,10 +3664,6 @@ msgid "Update all"
 msgstr "全部更新"
 
 msgctxt "LibraryBody"
-msgid "Update all: apps, system and firmware"
-msgstr "全部更新：应用、系统和固件"
-
-msgctxt "LibraryBody"
 msgid "Update apps"
 msgstr "更新应用"
 

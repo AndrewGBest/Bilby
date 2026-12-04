@@ -178,11 +178,13 @@ fn the_system_firmware_and_apps_each_have_their_own_update_button() {
         // The system alone: the firmware still waits.
         s.click("Update system");
         assert_eq!((packages(&s), firmware(&s)), (0, 1), "{shell:?}");
+        assert_eq!(s.store().get_toast(), "Updates installed.", "not an error, and not \"up to date\"");
         assert!(!s.has("Update system") && s.has("Update firmware"), "{shell:?}");
         assert_eq!(s.store().get_system_headline(), "1 update available");
         // Then the firmware alone.
         s.click("Update firmware");
         assert_eq!((packages(&s), firmware(&s)), (0, 0), "{shell:?}");
+        assert_eq!(s.store().get_toast(), "The system is up to date.");
         assert!(s.store().get_system_log().contains("Updating through fwupd"));
         assert!(!s.has("Update firmware"));
     }
@@ -192,7 +194,7 @@ fn the_system_firmware_and_apps_each_have_their_own_update_button() {
     s.app.check_updates(&s.ui, false);
     s.app.check_system(&s.ui, false);
     s.store().set_page(2);
-    assert!(s.has("Update all: apps, system and firmware") && s.has("Update apps"));
+    assert!(s.has("Update all") && s.has("Update apps"));
     s.click("Update apps");
     assert_ne!(s.saved().library[0].version, "v3.3.0", "the app is updated");
     assert_eq!((packages(&s), firmware(&s)), (6, 1), "and nothing else");
@@ -201,7 +203,7 @@ fn the_system_firmware_and_apps_each_have_their_own_update_button() {
     s.app.check_updates(&s.ui, false);
     s.app.check_system(&s.ui, false);
     s.store().set_page(2);
-    s.click("Update all: apps, system and firmware");
+    s.click("Update all");
     assert_ne!(s.saved().library[0].version, "v3.3.0");
     assert_eq!((packages(&s), firmware(&s)), (0, 0));
 }
@@ -222,4 +224,28 @@ fn a_tv_remote_reaches_update_system_and_update_firmware() {
     s.press(Key::Return);
     assert_eq!(s.store().get_system_packages(), 0);
     assert!(!s.has("Update system") && !s.has("Update firmware"));
+}
+
+/// One part installed and waiting for a restart, the other still to do: the restart is
+/// offered beside the update, on every layout, and the TV's remote reaches both.
+#[test]
+fn a_restart_is_offered_while_the_other_part_still_waits() {
+    let platform = Platform::preset("linux-x64-fedora").unwrap();
+    let machine = || bilby_core::os::demo_host(&platform).file("/run/reboot-required", "");
+    let seed = Some(r#"{"settings":{"welcomed":true}}"#);
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let s = start_on("linux-x64-fedora", shell, seed, Some(Arc::new(machine())));
+        s.app.check_system(&s.ui, false);
+        s.store().set_page(4);
+        assert!(s.has("Update system") && s.has("Update firmware") && s.has("Restart now"), "{shell:?}");
+    }
+    // On the TV: system, firmware, restart, in that order; the third asks before restarting.
+    let s = start_on("linux-x64-fedora", Shell::Tv, seed, Some(Arc::new(machine())));
+    s.app.check_system(&s.ui, false);
+    s.store().set_page(4);
+    s.press(Key::RightArrow);
+    s.press(Key::RightArrow);
+    s.press(Key::Return);
+    assert_ne!(s.store().get_gate(), 0, "the restart asks first");
+    assert_eq!((s.store().get_system_packages(), s.store().get_system_firmware()), (6, 1), "nothing was installed");
 }
