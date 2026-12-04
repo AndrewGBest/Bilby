@@ -254,7 +254,7 @@ export component SystemBody inherits Rectangle {
                         alignment: start;
                         if Store.system-state == 3 && Store.system-packages > 0 : Button { primary: true; text: @tr("Update system"); clicked => { Store.system-update(); } }
                         if Store.system-state == 3 && Store.system-firmware > 0 : Button { primary: Store.system-packages == 0; text: @tr("Update firmware"); clicked => { Store.firmware-update(); } }
-                        if Store.system-restart && Store.system-state != 3 && Store.system-state != 4 : Button { primary: true; text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
+                        if Store.system-restart && Store.system-state != 1 && Store.system-state != 4 : Button { primary: Store.system-state != 3; text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
                         if Store.system-supported : Button {
                             text: @tr("Check again");
                             primary: false;
@@ -265,7 +265,7 @@ export component SystemBody inherits Rectangle {
                     }
                     if compact && Store.system-state == 3 && Store.system-packages > 0 : Button { primary: true; text: @tr("Update system"); clicked => { Store.system-update(); } }
                     if compact && Store.system-state == 3 && Store.system-firmware > 0 : Button { primary: Store.system-packages == 0; text: @tr("Update firmware"); clicked => { Store.firmware-update(); } }
-                    if compact && Store.system-restart && Store.system-state != 3 && Store.system-state != 4 : Button { primary: true; text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
+                    if compact && Store.system-restart && Store.system-state != 1 && Store.system-state != 4 : Button { primary: Store.system-state != 3; text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
                     if compact && Store.system-supported : Button {
                         text: @tr("Check again");
                         primary: false;
@@ -504,7 +504,8 @@ export component LibraryBody inherits Rectangle {
     property <bool> can-update: Store.updating-id == "" && Store.system-state != 1 && Store.system-state != 4;
     // Everything waiting, whoever looks after it: with more than one thing there is an
     // "Update all". And "Update apps" where apps wait beside the system or firmware.
-    property <int> all-waiting: Store.updates-waiting + Store.system-updates.length;
+    // (Apps the system installed are among its rows already: counted there, once.)
+    property <int> all-waiting: Store.updates-count + Store.system-updates.length;
     property <bool> apps-apart: Store.updates-count > 0 && Store.system-updates.length > 0;
     if Store.everything.length == 0 && Store.favourites.length == 0 && !Store.system-supported && Store.downloads.length == 0 && Store.activity.length == 0 : EmptyState {
         title: @tr("Your library is empty");
@@ -563,7 +564,6 @@ export component LibraryBody inherits Rectangle {
                     Button {
                         primary: true;
                         text: @tr("Update all");
-                        accessible-label: @tr("Update all: apps, system and firmware");
                         enabled: root.can-update;
                         clicked => { Store.update-everything(); }
                     }
@@ -590,7 +590,6 @@ export component LibraryBody inherits Rectangle {
             if compact && root.all-waiting > 1 : Button {
                 primary: true;
                 text: @tr("Update all");
-                accessible-label: @tr("Update all: apps, system and firmware");
                 enabled: root.can-update;
                 clicked => { Store.update-everything(); }
             }

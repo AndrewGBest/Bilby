@@ -2238,7 +2238,7 @@
  "A PIN guards this device: switch automatic updates on in Settings first.": "Um PIN protege este dispositivo: ative primeiro as atualizações automáticas nas Configurações.",
  "{} is not there": "{} não está lá",
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Há uma versão mais nova deste sistema: {}. O atualizador do próprio Ubuntu passa para ela.",
- "Update all: apps, system and firmware": "Atualizar tudo: apps, sistema e firmware",
  "Update apps": "Atualizar apps",
- "Update firmware": "Atualizar firmware"
+ "Update firmware": "Atualizar firmware",
+ "Updates installed.": "Atualizações instaladas."
 }

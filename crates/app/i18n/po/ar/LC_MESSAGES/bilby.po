@@ -3679,10 +3679,6 @@ msgid "Update all"
 msgstr "تحديث الكل"
 
 msgctxt "LibraryBody"
-msgid "Update all: apps, system and firmware"
-msgstr "تحديث الكل: التطبيقات والنظام والبرامج الثابتة"
-
-msgctxt "LibraryBody"
 msgid "Update apps"
 msgstr "تحديث التطبيقات"
 

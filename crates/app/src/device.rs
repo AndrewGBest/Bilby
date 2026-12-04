@@ -187,9 +187,20 @@ impl App {
                 }
                 // "Update automatically": what needs no password is installed now; the
                 // rest is the person's to finish.
+                // (Firmware aside: it is never installed with nobody there, and its
+                // waiting does not hold up what can be.)
                 let waiting: Vec<bilby_core::os::Manager> = {
                     let check = app.system_check.lock().unwrap();
-                    check.as_ref().map(|c| c.pending.iter().map(|p| p.manager).collect()).unwrap_or_default()
+                    check
+                        .as_ref()
+                        .map(|c| {
+                            c.pending
+                                .iter()
+                                .map(|p| p.manager)
+                                .filter(|manager| *manager != bilby_core::os::Manager::Firmware)
+                                .collect()
+                        })
+                        .unwrap_or_default()
                 };
                 let alone = !waiting.is_empty() && waiting.iter().all(|manager| !manager.asks_for_password());
                 if app.state().settings.auto_update && !asked && !installing && alone {
@@ -232,7 +243,6 @@ impl App {
         });
     }
 
-    /// Install every waiting system update, then look again.
     /// Install the system's own waiting updates (its packages, Flatpaks), firmware not
     /// among them.
     pub fn update_system(self: &Arc<Self>, ui: &AppWindow) {
@@ -310,9 +320,12 @@ impl App {
                 log.end(&result);
                 (result, log.tail(), bilby_core::os::check(app.host.as_ref(), &app.system))
             },
-            |app, ui, (result, log, check)| {
+            move |app, ui, (result, log, check)| {
                 let restart = check.restart_needed;
-                let left = check.pending.len();
+                // Of the part that was asked for: the other part still waiting is not
+                // something that failed.
+                let left = check.pending.iter().filter(|p| part.takes(p.manager)).count();
+                let others = check.pending.len() - left;
                 *app.system_check.lock().unwrap() = Some(check);
                 app.show_system(ui, 0, if log.is_empty() { " " } else { &log });
                 // The Library's card and the top bar say what is waiting now.
@@ -329,6 +342,8 @@ impl App {
                         true,
                     ),
                     Ok(()) if restart => app.toast(ui, "Updates installed. Restart this device to finish.", false),
+                    // (The firmware, or the system's own, is still to do: not "up to date".)
+                    Ok(()) if others > 0 => app.toast(ui, "Updates installed.", false),
                     Ok(()) => app.toast(ui, "The system is up to date.", false),
                     Err(e) => app.toast(ui, &e.to_string(), true),
                 }

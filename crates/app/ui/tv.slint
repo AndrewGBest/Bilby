@@ -870,12 +870,15 @@ export component TvShell inherits Rectangle {
     // handled), and always last, the way out of the TV layout.
     property <bool> sys-working: Store.system-state == 1 || Store.system-state == 4;
     // Updates are in place and wait for a restart: the first button offers one.
-    property <bool> sys-can-restart: Store.system-restart && !root.sys-can-update;
+    // (Offered beside the update buttons too: one part installed and waiting for a
+    // restart, the other still to do.)
+    property <bool> sys-can-restart: Store.system-restart && Store.system-state != 1 && Store.system-state != 4;
     // The buttons that lead: "Update system" and "Update firmware", each where it has
     // something to do, or "Restart now"; then "Check again"; then the way out.
     property <bool> sys-upd: root.sys-can-update && Store.system-packages > 0;
     property <bool> sys-fw: root.sys-can-update && Store.system-firmware > 0;
-    property <int> sys-leads: root.sys-can-update ? (root.sys-upd ? 1 : 0) + (root.sys-fw ? 1 : 0) : root.sys-can-restart ? 1 : 0;
+    property <int> sys-updates: (root.sys-upd ? 1 : 0) + (root.sys-fw ? 1 : 0);
+    property <int> sys-leads: root.sys-updates + (root.sys-can-restart ? 1 : 0);
     property <bool> sys-lead: root.sys-leads > 0;
     property <int> sys-last: !Store.system-supported || sys-working ? 0 : root.sys-leads + 1;
     changed sys-last => { root.sys-act = min(root.sys-act, root.sys-last); }
@@ -1702,7 +1705,7 @@ export component TvShell inherits Rectangle {
                         Store.system-update();
                     } else if (root.sys-fw && root.sys-act == (root.sys-upd ? 1 : 0)) {
                         Store.firmware-update();
-                    } else if (root.sys-can-restart && root.sys-act == 0) {
+                    } else if (root.sys-can-restart && root.sys-act == root.sys-updates) {
                         Store.system-restart-now();
                     } else {
                         Store.system-check();
@@ -2176,8 +2179,8 @@ export component TvShell inherits Rectangle {
                     if root.sys-can-restart && !root.sys-working : TvButton {
                         u: root.u;
                         text: @tr("Restart now");
-                        primary: true;
-                        focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == 0;
+                        primary: root.sys-updates == 0;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == root.sys-updates;
                         clicked => { Store.system-restart-now(); }
                     }
                     // With two buttons leading, the rest go on a line below: four in a

@@ -2210,7 +2210,7 @@
  "A PIN guards this device: switch automatic updates on in Settings first.": "このデバイスは PIN で保護されています。先に設定で自動アップデートをオンにしてください。",
  "{} is not there": "{} がありません",
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "このシステムの新しいリリースが出ています：{}。移行には Ubuntu 自身のアップグレードツールを使います。",
- "Update all: apps, system and firmware": "すべてアップデート：アプリ、システム、ファームウェア",
  "Update apps": "アプリをアップデート",
- "Update firmware": "ファームウェアをアップデート"
+ "Update firmware": "ファームウェアをアップデート",
+ "Updates installed.": "アップデートをインストールしました。"
 }

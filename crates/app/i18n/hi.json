@@ -2238,7 +2238,7 @@
  "A PIN guards this device: switch automatic updates on in Settings first.": "यह डिवाइस PIN से सुरक्षित है: पहले सेटिंग्स में अपने-आप अपडेट चालू करें।",
  "{} is not there": "{} वहाँ नहीं है",
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "इस सिस्टम का नया रिलीज़ आ गया है: {}। उस पर Ubuntu का अपना अपग्रेडर ले जाता है।",
- "Update all: apps, system and firmware": "सब अपडेट करें: ऐप, सिस्टम और फ़र्मवेयर",
  "Update apps": "ऐप अपडेट करें",
- "Update firmware": "फ़र्मवेयर अपडेट करें"
+ "Update firmware": "फ़र्मवेयर अपडेट करें",
+ "Updates installed.": "अपडेट इंस्टॉल हो गए।"
 }

@@ -3670,10 +3670,6 @@ msgid "Update all"
 msgstr "Обновить все"
 
 msgctxt "LibraryBody"
-msgid "Update all: apps, system and firmware"
-msgstr "Обновить всё: приложения, систему и прошивку"
-
-msgctxt "LibraryBody"
 msgid "Update apps"
 msgstr "Обновить приложения"
 

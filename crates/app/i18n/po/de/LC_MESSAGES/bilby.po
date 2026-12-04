@@ -3667,10 +3667,6 @@ msgid "Update all"
 msgstr "Alle aktualisieren"
 
 msgctxt "LibraryBody"
-msgid "Update all: apps, system and firmware"
-msgstr "Alles aktualisieren: Apps, System und Firmware"
-
-msgctxt "LibraryBody"
 msgid "Update apps"
 msgstr "Apps aktualisieren"
 
