@@ -80,8 +80,7 @@ impl Player {
             // Opened on the first sound, not before: most sessions on a server or in
             // a test never make one.
             let Ok(first) = heard.recv() else { return };
-            let Ok(mut stream) = rodio::DeviceSinkBuilder::open_default_sink() else { return };
-            stream.log_on_drop(false);
+            let Some(stream) = device() else { return };
             let (Some(one), Some(rate)) = (std::num::NonZero::new(1u16), std::num::NonZero::new(RATE)) else { return };
             let play = |sound: Sound| stream.mixer().add(rodio::buffer::SamplesBuffer::new(one, rate, samples(sound)));
             play(first);
@@ -97,9 +96,63 @@ impl Player {
     }
 }
 
+/// The device sounds are played through, opened the way the system likes it. The
+/// library would ask for a buffer of a twentieth of a second of its own choosing,
+/// which is later than a click wants to be, shifts a trailer's sound against its
+/// pictures, and is refused by some devices; only if the system's own way fails is the
+/// library's tried, with its other devices.
+pub fn device() -> Option<rodio::MixerDeviceSink> {
+    let mut stream = rodio::DeviceSinkBuilder::from_default_device()
+        .and_then(|device| device.with_buffer_size(rodio::cpal::BufferSize::Default).open_stream())
+        .or_else(|_| rodio::DeviceSinkBuilder::open_default_sink())
+        .ok()?;
+    stream.log_on_drop(false);
+    Some(stream)
+}
+
+/// The settings of an AAC sound with its extras left off: only the plain sound under
+/// "high efficiency" AAC (which adds the high notes, and sometimes stereo, on top).
+/// The decoder refuses the extras outright; the plain sound alone is a little duller
+/// and is far better than silence. `None` when the settings are of another kind.
+pub fn plain_aac(config: &[u8]) -> Option<Vec<u8>> {
+    let bits = u16::from_be_bytes([*config.first()?, *config.get(1)?]);
+    let kind = bits >> 11;
+    let rate = (bits >> 7) & 0xf;
+    let channels = (bits >> 3) & 0xf;
+    // 2 is plain AAC (extras may be named after it), 5 and 29 name the extras first.
+    // A rate written out in full, or channels described at length, are left alone.
+    if !matches!(kind, 2 | 5 | 29) || rate == 15 || channels == 0 {
+        return None;
+    }
+    let plain = (2u16 << 11) | (rate << 7) | (channels << 3);
+    Some(plain.to_be_bytes().to_vec())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn high_efficiency_aac_is_played_as_the_plain_sound_under_it() {
+        use symphonia_core::codecs::audio::well_known::CODEC_ID_AAC;
+        use symphonia_core::codecs::audio::{AudioCodecParameters, AudioDecoderOptions};
+        let takes = |config: &[u8]| {
+            let mut settings = AudioCodecParameters::new();
+            settings.for_codec(CODEC_ID_AAC).with_extra_data(config.to_vec().into_boxed_slice());
+            symphonia_codec_aac::AacDecoder::try_new(&settings, &AudioDecoderOptions::default()).is_ok()
+        };
+        // Kind 5 (the high notes added), 24 kHz underneath, stereo, 48 kHz with them.
+        let high_efficiency = [0x2b, 0x11, 0x88, 0x00];
+        assert!(!takes(&high_efficiency), "the decoder took it whole: this way round is no longer needed");
+        let plain = plain_aac(&high_efficiency).expect("its plain settings");
+        assert_eq!(plain, [0x13, 0x10], "plain AAC, 24 kHz, stereo");
+        assert!(takes(&plain));
+        // Plain AAC stays as it is; other kinds and too little are left alone.
+        assert_eq!(plain_aac(&[0x12, 0x10]), Some(vec![0x12, 0x10]));
+        assert_eq!(plain_aac(&[0xb0, 0x00]), None);
+        assert_eq!(plain_aac(&[0x12]), None);
+        assert_eq!(plain_aac(&[]), None);
+    }
 
     #[test]
     fn the_sounds_are_short_quiet_and_start_and_end_in_silence() {

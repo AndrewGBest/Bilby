@@ -187,6 +187,13 @@ fn sound(
     let mut settings = AudioCodecParameters::new();
     settings.for_codec(CODEC_ID_AAC).with_extra_data(config.clone().into_boxed_slice());
     let mut decoder = symphonia_codec_aac::AacDecoder::try_new(&settings, &AudioDecoderOptions::default())
+        .or_else(|refused| {
+            // "High efficiency" AAC is refused whole; the plain sound under it plays.
+            let plain = crate::sound::plain_aac(config).ok_or(refused)?;
+            let mut settings = AudioCodecParameters::new();
+            settings.for_codec(CODEC_ID_AAC).with_extra_data(plain.into_boxed_slice());
+            symphonia_codec_aac::AacDecoder::try_new(&settings, &AudioDecoderOptions::default())
+        })
         .map_err(|e| e.to_string())?;
     let mut ticks = 0u64;
     for piece in &list.segments[first_piece.min(list.segments.len())..] {
@@ -243,8 +250,7 @@ impl App {
         let view = ui.window().size().height;
 
         // The sound's device is opened here; a machine without one plays the pictures alone.
-        let sound_out = rodio::DeviceSinkBuilder::open_default_sink().ok().map(|mut stream| {
-            stream.log_on_drop(false);
+        let sound_out = crate::sound::device().map(|stream| {
             let sink = Arc::new(rodio::Player::connect_new(stream.mixer()));
             sink.pause();
             sink.set_volume(volume);
