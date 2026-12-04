@@ -1185,6 +1185,14 @@ msgid "Files that won't work on this device"
 msgstr "फ़ाइलें जो इस डिवाइस पर नहीं चलेंगी"
 
 msgctxt "SettingsCards"
+msgid "Find a keyring app"
+msgstr "कीरिंग ऐप खोजें"
+
+msgctxt "TvShell"
+msgid "Find a keyring app"
+msgstr "कीरिंग ऐप खोजें"
+
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "ऐप खोजें"
 
@@ -1875,6 +1883,14 @@ msgstr "इस डिवाइस के लिए कोई ऐप नहीं
 msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "इस डिवाइस के लिए कोई ऐप नहीं"
+
+msgctxt "SettingsCards"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "इस सिस्टम पर कोई कीरिंग नहीं मिली, इसलिए Bilby आपके साइन-इन एक निजी फ़ाइल में रखता है जिसे केवल आप पढ़ सकते हैं। कीरिंग उन्हें एन्क्रिप्ट करके रखती है और आपके लॉगिन के साथ खुलती है।"
+
+msgctxt "TvShell"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "इस सिस्टम पर कोई कीरिंग नहीं मिली, इसलिए Bilby आपके साइन-इन एक निजी फ़ाइल में रखता है जिसे केवल आप पढ़ सकते हैं। कीरिंग उन्हें एन्क्रिप्ट करके रखती है और आपके लॉगिन के साथ खुलती है।"
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
@@ -3998,6 +4014,14 @@ msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "ऐप कहाँ से आते हैं"
 
+msgctxt "SettingsCards"
+msgid "Where sign-ins are kept"
+msgstr "साइन-इन कहाँ रखे जाते हैं"
+
+msgctxt "TvShell"
+msgid "Where sign-ins are kept"
+msgstr "साइन-इन कहाँ रखे जाते हैं"
+
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "वीडियो में जगह"
@@ -4123,12 +4147,28 @@ msgid "Your reviewer number"
 msgstr "आपका समीक्षक नंबर"
 
 msgctxt "SettingsCards"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "आपके साइन-इन आपके सिस्टम की कीरिंग में एन्क्रिप्ट करके रखे जाते हैं, Bilby की अपनी फ़ाइलों में नहीं।"
+
+msgctxt "TvShell"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "आपके साइन-इन आपके सिस्टम की कीरिंग में एन्क्रिप्ट करके रखे जाते हैं, Bilby की अपनी फ़ाइलों में नहीं।"
+
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "आपका सिस्टम कम एनिमेशन चाहता है, इसलिए यह चालू रहता है।"
 
 msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "आपका सिस्टम कम एनिमेशन चाहता है, इसलिए यह चालू रहता है।"
+
+msgctxt "SettingsCards"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "आपके सिस्टम की कीरिंग लॉक है या उसने जवाब नहीं दिया। वहाँ रखे साइन-इन तब तक उपयोग में नहीं आएँगे जब तक Bilby को कीरिंग अनलॉक करके दोबारा शुरू न किया जाए, और इस बीच किया गया साइन-इन एक निजी फ़ाइल में रखा जाता है जिसे केवल आप पढ़ सकते हैं।"
+
+msgctxt "TvShell"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "आपके सिस्टम की कीरिंग लॉक है या उसने जवाब नहीं दिया। वहाँ रखे साइन-इन तब तक उपयोग में नहीं आएँगे जब तक Bilby को कीरिंग अनलॉक करके दोबारा शुरू न किया जाए, और इस बीच किया गया साइन-इन एक निजी फ़ाइल में रखा जाता है जिसे केवल आप पढ़ सकते हैं।"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

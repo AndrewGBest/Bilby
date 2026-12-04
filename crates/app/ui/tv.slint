@@ -629,10 +629,14 @@ export component TvShell inherits Rectangle {
     property <int> r-gog: root.r-steam + root.steam-rows;
     // Windows programs, where they can run: whether to offer them, and while they are
     // offered which Proton runs them, two general choices, then four rows for each.
-    property <int> win-row: Store.windows-possible ? root.r-gog + root.c-gog : -1;
+    // Where sign-ins are kept, when that is a file: a row that shows the keyrings to
+    // install. (With a keyring it is only said, and is no row.)
+    property <int> c-keys: Store.keys-in-file && Store.keyring-apps ? 1 : 0;
+    property <int> r-keys: root.r-gog + root.c-gog;
+    property <int> win-row: Store.windows-possible ? root.r-keys + root.c-keys : -1;
     property <int> proton-row: Store.windows-possible && Store.windows-apps ? root.win-row + 1 : -1;
     property <int> c-win: Store.windows-possible && Store.windows-apps ? 1 : 0;
-    property <int> r-gm: root.r-gog + root.c-gog + (Store.windows-possible ? 1 : 0) + root.c-win;
+    property <int> r-gm: root.r-keys + root.c-keys + (Store.windows-possible ? 1 : 0) + root.c-win;
     property <int> r-wa: root.r-gm + 2 * root.c-win;
     property <int> n-wa: root.c-win * Store.windows-installed.length;
     // Family and adult content: six rows.
@@ -837,6 +841,8 @@ export component TvShell inherits Rectangle {
             } else {
                 Store.gog-signin();
             }
+        } else if (root.sys-row == root.r-keys && root.c-keys > 0) {
+            Store.find-keyring();
         } else if (root.sys-row >= root.r-dls && root.sys-row <= root.set-last) {
             if (Math.mod(root.sys-row - root.r-dls, 2) == 0) {
                 Store.show-download-files(Store.downloads[Math.floor((root.sys-row - root.r-dls) / 2)].place);
@@ -2684,6 +2690,33 @@ export component TvShell inherits Rectangle {
                         value: Store.gog-state != 0 ? @tr("Stop waiting") : Store.gog-signed-in ? (root.armed == root.r-gog ? @tr("Press OK again") : @tr("Sign out")) : @tr("Sign in to GOG");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gog;
                         clicked => { root.sys-row = root.r-gog; root.extra-ok(); }
+                    }
+                    // Where sign-ins are kept. A file, because no keyring answered:
+                    // said, with the keyrings to install a press away.
+                    if Store.keys-in-file : Text {
+                        text: @tr("No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.");
+                        color: Theme.warn;
+                        font-size: 12 * u;
+                        wrap: word-wrap;
+                    }
+                    if root.c-keys > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Where sign-ins are kept");
+                        value: @tr("Find a keyring app");
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-keys;
+                        clicked => { root.sys-row = root.r-keys; root.extra-ok(); }
+                    }
+                    if Store.keys-trouble : Text {
+                        text: @tr("Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.");
+                        color: Theme.warn;
+                        font-size: 12 * u;
+                        wrap: word-wrap;
+                    }
+                    if Store.keys-in-keyring : Text {
+                        text: @tr("Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.");
+                        color: Theme.text-dim;
+                        font-size: 12 * u;
+                        wrap: word-wrap;
                     }
                     if Store.quota-text != "" : Text { text: Store.quota-text; color: Theme.text-dim; font-size: 12 * u; wrap: word-wrap; }
                     if Store.windows-possible : Rectangle { height: 4 * u; }

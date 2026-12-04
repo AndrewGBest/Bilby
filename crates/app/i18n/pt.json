@@ -2240,5 +2240,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Há uma versão mais nova deste sistema: {}. O atualizador do próprio Ubuntu passa para ela.",
  "Update apps": "Atualizar apps",
  "Update firmware": "Atualizar firmware",
- "Updates installed.": "Atualizações instaladas."
+ "Updates installed.": "Atualizações instaladas.",
+ "Find a keyring app": "Encontrar um app de chaveiro",
+ "Where sign-ins are kept": "Onde os logins são guardados",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "Nenhum chaveiro foi encontrado neste sistema, então o Bilby guarda seus logins em um arquivo privado que só você pode ler. Um chaveiro os guarda criptografados e abre com o seu login.",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "Seus logins são guardados no chaveiro do seu sistema, criptografados, e não nos arquivos do Bilby.",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "Um gerenciador de senhas que também pode guardar os logins de outros apps, depois de ativado nas configurações dele.",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "O chaveiro do próprio KDE: guarda os logins criptografados e abre com o seu login.",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Guarda os logins criptografados e abre com o seu login. Funciona em qualquer ambiente de trabalho.",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "Apps de chaveiro para este sistema. O Bilby usará um na próxima vez que iniciar.",
+ "The system's keyring could not be used: {}": "Não foi possível usar o chaveiro do sistema: {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "O chaveiro do seu sistema está bloqueado ou não respondeu. Os logins guardados nele não são usados até o Bilby ser iniciado de novo com o chaveiro desbloqueado, e um login feito nesse meio-tempo fica em um arquivo privado que só você pode ler."
 }

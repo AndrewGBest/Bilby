@@ -2240,5 +2240,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "इस सिस्टम का नया रिलीज़ आ गया है: {}। उस पर Ubuntu का अपना अपग्रेडर ले जाता है।",
  "Update apps": "ऐप अपडेट करें",
  "Update firmware": "फ़र्मवेयर अपडेट करें",
- "Updates installed.": "अपडेट इंस्टॉल हो गए।"
+ "Updates installed.": "अपडेट इंस्टॉल हो गए।",
+ "Find a keyring app": "कीरिंग ऐप खोजें",
+ "Where sign-ins are kept": "साइन-इन कहाँ रखे जाते हैं",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "इस सिस्टम पर कोई कीरिंग नहीं मिली, इसलिए Bilby आपके साइन-इन एक निजी फ़ाइल में रखता है जिसे केवल आप पढ़ सकते हैं। कीरिंग उन्हें एन्क्रिप्ट करके रखती है और आपके लॉगिन के साथ खुलती है।",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "आपके साइन-इन आपके सिस्टम की कीरिंग में एन्क्रिप्ट करके रखे जाते हैं, Bilby की अपनी फ़ाइलों में नहीं।",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "एक पासवर्ड मैनेजर जो अपनी सेटिंग में चालू करने पर दूसरे ऐप के साइन-इन भी रख सकता है।",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "KDE की अपनी कीरिंग: साइन-इन एन्क्रिप्ट करके रखती है और आपके लॉगिन के साथ खुलती है।",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "साइन-इन एन्क्रिप्ट करके रखता है और आपके लॉगिन के साथ खुलता है। किसी भी डेस्कटॉप पर चलता है।",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "इस सिस्टम के लिए कीरिंग ऐप। Bilby अगली बार शुरू होने पर इनमें से एक का उपयोग करेगा।",
+ "The system's keyring could not be used: {}": "सिस्टम की कीरिंग का उपयोग नहीं हो सका: {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "आपके सिस्टम की कीरिंग लॉक है या उसने जवाब नहीं दिया। वहाँ रखे साइन-इन तब तक उपयोग में नहीं आएँगे जब तक Bilby को कीरिंग अनलॉक करके दोबारा शुरू न किया जाए, और इस बीच किया गया साइन-इन एक निजी फ़ाइल में रखा जाता है जिसे केवल आप पढ़ सकते हैं।"
 }

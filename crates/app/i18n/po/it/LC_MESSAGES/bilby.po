@@ -1185,6 +1185,14 @@ msgid "Files that won't work on this device"
 msgstr "File che non funzionano su questo dispositivo"
 
 msgctxt "SettingsCards"
+msgid "Find a keyring app"
+msgstr "Trova un'app portachiavi"
+
+msgctxt "TvShell"
+msgid "Find a keyring app"
+msgstr "Trova un'app portachiavi"
+
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "Trova app"
 
@@ -1875,6 +1883,14 @@ msgstr "Nessuna app per questo dispositivo"
 msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "Nessuna app per questo dispositivo"
+
+msgctxt "SettingsCards"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "Su questo sistema non è stato trovato alcun portachiavi, quindi Bilby conserva i tuoi accessi in un file privato che solo tu puoi leggere. Un portachiavi li conserva cifrati e si apre con il tuo accesso al sistema."
+
+msgctxt "TvShell"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "Su questo sistema non è stato trovato alcun portachiavi, quindi Bilby conserva i tuoi accessi in un file privato che solo tu puoi leggere. Un portachiavi li conserva cifrati e si apre con il tuo accesso al sistema."
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
@@ -3998,6 +4014,14 @@ msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "Da dove provengono le app"
 
+msgctxt "SettingsCards"
+msgid "Where sign-ins are kept"
+msgstr "Dove sono conservati gli accessi"
+
+msgctxt "TvShell"
+msgid "Where sign-ins are kept"
+msgstr "Dove sono conservati gli accessi"
+
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "Punto del video"
@@ -4123,12 +4147,28 @@ msgid "Your reviewer number"
 msgstr "Il tuo numero di recensore"
 
 msgctxt "SettingsCards"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "I tuoi accessi sono conservati nel portachiavi del sistema, cifrati, e non nei file di Bilby."
+
+msgctxt "TvShell"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "I tuoi accessi sono conservati nel portachiavi del sistema, cifrati, e non nei file di Bilby."
+
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Il sistema chiede meno movimento, quindi resta attivo."
 
 msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Il sistema chiede meno movimento, quindi resta attivo."
+
+msgctxt "SettingsCards"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Bilby non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
+
+msgctxt "TvShell"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Bilby non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

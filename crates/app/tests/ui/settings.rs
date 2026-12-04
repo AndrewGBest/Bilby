@@ -719,3 +719,125 @@ fn install_them_all_leaves_what_needs_a_look_for_its_page() {
     s.store().invoke_install_favourites();
     assert_eq!(s.saved().library.len(), 1);
 }
+
+/// A keyring that is a list in memory.
+#[derive(Default)]
+struct PretendKeyring(Mutex<std::collections::BTreeMap<String, String>>);
+
+impl bilby_core::secrets::Vault for PretendKeyring {
+    fn place(&self) -> bilby_core::secrets::Place {
+        bilby_core::secrets::Place::Keyring
+    }
+    fn get(&self, name: &str) -> bilby_core::Result<Option<String>> {
+        Ok(self.0.lock().unwrap().get(name).cloned())
+    }
+    fn set(&self, name: &str, value: &str) -> bilby_core::Result<()> {
+        self.0.lock().unwrap().insert(name.to_string(), value.to_string());
+        Ok(())
+    }
+    fn forget(&self, name: &str) -> bilby_core::Result<()> {
+        self.0.lock().unwrap().remove(name);
+        Ok(())
+    }
+}
+
+/// With a keyring, a sign-in written in the settings file moves into it at the first
+/// save and is found there at the next start; Settings says where sign-ins are kept.
+#[test]
+fn a_sign_in_moves_from_the_settings_file_into_the_keyring_and_settings_says_so() {
+    init_backend();
+    let dirs = dirs_in(&temp_root());
+    let file = dirs.config.join("demo-state.json");
+    std::fs::create_dir_all(&dirs.config).unwrap();
+    std::fs::write(&file, r#"{"settings":{"welcomed":true,"github_token":"token-from-before"}}"#).unwrap();
+    let keyring = Arc::new(PretendKeyring::default());
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let options = Options {
+            demo: true,
+            inline: true,
+            platform: Some(Platform::preset("linux-x64-arch").unwrap()),
+            shell: Some(shell),
+            dirs: Some(dirs.clone()),
+            vault: Some(keyring.clone()),
+            ..Default::default()
+        };
+        let (ui, _app) = build(&options).unwrap();
+        let store = ui.global::<Store>();
+        assert!(store.get_has_token(), "{shell:?}: signed in, wherever the token is kept");
+        assert!(store.get_keys_in_keyring() && !store.get_keys_in_file(), "{shell:?}");
+        store.set_page(3);
+        store.set_settings_section(4);
+        // (A TV's settings are walked with the remote; what they say there is looked
+        // at in the real app.)
+        let said = "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.";
+        assert!(shell == Shell::Tv || ElementHandle::find_by_accessible_label(&ui, said).next().is_some(), "{shell:?}");
+        // By the time Settings says so it is true: the token left the file for the
+        // keyring as Bilby started, not at some later save.
+        let written = std::fs::read_to_string(&file).unwrap();
+        assert!(!written.contains("token-from-before"), "{shell:?}, at the start: {written}");
+        store.invoke_set_sounds(false);
+        let written = std::fs::read_to_string(&file).unwrap();
+        assert!(!written.contains("token-from-before"), "{shell:?}: {written}");
+        assert_eq!(keyring.0.lock().unwrap().get("github-token").map(String::as_str), Some("token-from-before"));
+    }
+}
+
+/// Without a keyring, Settings says the sign-ins are in a private file, and offers the
+/// keyrings this system can install, on every layout.
+#[test]
+fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_install() {
+    init_backend();
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let dirs = dirs_in(&temp_root());
+        let vault = Arc::new(bilby_core::secrets::FileVault::new(dirs.config.join("secrets.json")));
+        let options = Options {
+            demo: true,
+            inline: true,
+            platform: Some(Platform::preset("linux-x64-arch").unwrap()),
+            shell: Some(shell),
+            dirs: Some(dirs.clone()),
+            vault: Some(vault),
+            ..Default::default()
+        };
+        let (ui, _app) = build(&options).unwrap();
+        let store = ui.global::<Store>();
+        assert!(store.get_keys_in_file() && !store.get_keys_in_keyring() && store.get_keyring_apps(), "{shell:?}");
+        store.set_page(3);
+        store.set_settings_section(4);
+        let warned = "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only \
+                      you can read. A keyring keeps them encrypted and opens with your login.";
+        assert!(
+            shell == Shell::Tv || ElementHandle::find_by_accessible_label(&ui, warned).next().is_some(),
+            "{shell:?}"
+        );
+        store.invoke_find_keyring();
+        assert_eq!(store.get_page(), 1, "{shell:?}: the keyrings are shown as a search's results are");
+        let offered: Vec<String> = match shell {
+            Shell::Tv => store
+                .get_tv_rows()
+                .iter()
+                .flat_map(|row| row.apps.iter().map(|app| app.name.to_string()).collect::<Vec<_>>())
+                .collect(),
+            _ => store.get_results().iter().map(|app| app.name.to_string()).collect(),
+        };
+        // (A TV's rows go on with the ways to sort them.)
+        assert_eq!(offered[..3], ["GNOME Keyring", "KeePassXC", "KWallet"], "{shell:?}");
+    }
+
+    // The demo, or a preview of another device, says nothing: it has no keyring to ask.
+    let plain = start("linux-x64-arch", Shell::Desktop);
+    assert!(!plain.store().get_keys_in_file() && !plain.store().get_keys_in_keyring());
+    // Nor does a phone, which keeps each app's files from the others by itself.
+    let dirs = dirs_in(&temp_root());
+    let vault = Arc::new(bilby_core::secrets::FileVault::new(dirs.config.join("secrets.json")));
+    let options = Options {
+        demo: true,
+        inline: true,
+        platform: Some(Platform::preset("android-arm64").unwrap()),
+        dirs: Some(dirs),
+        vault: Some(vault),
+        ..Default::default()
+    };
+    let (phone, _app) = build(&options).unwrap();
+    assert!(!phone.global::<Store>().get_keys_in_file());
+}

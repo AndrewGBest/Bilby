@@ -103,6 +103,10 @@ pub struct Options {
     /// (an AppImage). `run` fills this in; tests pass a stand-in.
     pub self_program: Option<PathBuf>,
     pub catalog_factory: Option<CatalogFactory>,
+    /// Where sign-ins are kept, instead of the system's keyring (see
+    /// `bilby_core::secrets`). For tests: the real keyring is asked only on the real
+    /// device, never by the demo or a preview of another device.
+    pub vault: Option<std::sync::Arc<dyn bilby_core::secrets::Vault>>,
     /// The app id the store looks at for its own updates. Defaults to its GitHub
     /// repository; the demo catalog has no such project, so tests name a stand-in.
     pub store_app: Option<String>,

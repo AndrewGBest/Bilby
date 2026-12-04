@@ -2240,5 +2240,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Une version plus récente de ce système est sortie : {}. L’outil de mise à niveau d’Ubuntu y passe.",
  "Update apps": "Mettre à jour les apps",
  "Update firmware": "Mettre à jour le firmware",
- "Updates installed.": "Mises à jour installées."
+ "Updates installed.": "Mises à jour installées.",
+ "Find a keyring app": "Trouver une application de trousseau",
+ "Where sign-ins are kept": "Où les connexions sont conservées",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "Aucun trousseau n'a été trouvé sur ce système : Bilby conserve donc vos connexions dans un fichier privé que vous seul pouvez lire. Un trousseau les conserve chiffrées et s'ouvre avec votre session.",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "Vos connexions sont conservées dans le trousseau de votre système, chiffrées, et non dans les fichiers de Bilby.",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "Un gestionnaire de mots de passe qui peut aussi conserver les connexions d'autres applications, une fois cela activé dans ses réglages.",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "Le trousseau de KDE : conserve les connexions chiffrées et s'ouvre avec votre session.",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Conserve les connexions chiffrées et s'ouvre avec votre session. Fonctionne sur tous les bureaux.",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "Applications de trousseau pour ce système. Bilby en utilisera une à son prochain démarrage.",
+ "The system's keyring could not be used: {}": "Le trousseau du système n'a pas pu être utilisé : {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les connexions qui y sont conservées ne sont pas utilisées tant que Bilby n'est pas redémarré avec le trousseau déverrouillé, et une connexion faite entre-temps est conservée dans un fichier privé que vous seul pouvez lire."
 }

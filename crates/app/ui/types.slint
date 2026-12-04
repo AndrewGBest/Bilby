@@ -739,6 +739,15 @@ export global Store {
     in property <bool> openh264;
     in property <bool> check-updates-on-start;
     in property <bool> has-token;
+    // Where sign-ins are kept: no keyring answered, so a private file; or the
+    // system's keyring. (Neither on a phone, which has no keyring to speak of.)
+    in property <bool> keys-in-file;
+    in property <bool> keys-in-keyring;
+    // There is a keyring, and it is locked or refused: some sign-ins are not in use,
+    // or are in the settings file after all.
+    in property <bool> keys-trouble;
+    // There are keyrings this system can install, to show.
+    in property <bool> keyring-apps;
     // Signing in to GitHub with a code: 0 not signing in, 1 asking GitHub for a code,
     // 2 waiting for the person to enter `signin-code` at github.com/login/device.
     // Signing in to Steam on Steam's own page: 0 not signing in, 1 its page is open
@@ -950,6 +959,7 @@ export global Store {
     callback open-downloads();
     callback save-token(string);
     callback github-signin();
+    callback find-keyring();
     callback github-cancel();
     callback steam-signin();
     callback steam-signin-qr();

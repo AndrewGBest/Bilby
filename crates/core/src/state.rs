@@ -14,8 +14,18 @@ pub const MAX_RECENT_SEARCHES: usize = 6;
 pub struct Settings {
     /// `system`, `light` or `dark`. Anything else is treated as `system`.
     pub theme: String,
-    /// Optional personal access token; raises GitHub's hourly request limit.
+    /// Optional personal access token; raises GitHub's hourly request limit. (Kept in
+    /// the system's keyring where there is one, and then not written here: `secrets`.)
     pub github_token: String,
+    /// This install's own id for what it keeps in the system's keyring, so that
+    /// another copy of Bilby run in another home never touches it. Made when first
+    /// needed.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub keys_id: String,
+    /// Sign-ins the person signed out of while the system's keyring could not be told
+    /// (by the names `secrets` keeps them under): forgotten there at the next start.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub signed_out: Vec<String>,
     /// The person allowed that sign-in to write in their name, so that Bilby can
     /// file a report for them (see `report`).
     pub github_writes: bool,
@@ -263,6 +273,41 @@ pub struct State {
     pub torrents: Vec<crate::torrent::Torrent>,
 }
 
+/// Write a file only the person can read, atomically: a crash, or the power going,
+/// mid-write leaves the previous file whole, and the new one is private from the moment
+/// it exists.
+pub(crate) fn write_private(path: &Path, bytes: &[u8]) -> Result<()> {
+    use std::io::Write;
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent)?;
+    }
+    // Named for this process: the CLI and the app may save at the same moment.
+    let mut name = path.file_name().unwrap_or_default().to_os_string();
+    name.push(format!(".{}.tmp", std::process::id()));
+    let tmp = path.with_file_name(name);
+    let mut options = std::fs::OpenOptions::new();
+    options.write(true).create(true).truncate(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
+    let written = (|| -> Result<()> {
+        let mut file = options.open(&tmp)?;
+        file.write_all(bytes)?;
+        // On the disk before it takes the old file's place.
+        file.sync_all()?;
+        Ok(())
+    })();
+    if let Err(e) = written.and_then(|()| std::fs::rename(&tmp, path).map_err(Into::into)) {
+        let _ = std::fs::remove_file(&tmp);
+        return Err(e);
+    }
+    // The rename itself on the disk too, where the system allows asking.
+    #[cfg(unix)]
+    if let Some(parent) = path.parent() {
+        let _ = std::fs::File::open(parent).and_then(|folder| folder.sync_all());
+    }
+    Ok(())
+}
+
 impl State {
     /// Load from `path`, for reading only: whatever went wrong, a state is returned.
     /// Whoever will save it again uses [`State::open`], which says what went wrong.
@@ -311,35 +356,7 @@ impl State {
     /// file whole. The file can hold a token, so it is private to the person from
     /// the moment it exists.
     pub fn save(&self, path: &Path) -> Result<()> {
-        use std::io::Write;
-        if let Some(parent) = path.parent() {
-            std::fs::create_dir_all(parent)?;
-        }
-        // Named for this process: the CLI and the app may save at the same moment.
-        let mut name = path.file_name().unwrap_or_default().to_os_string();
-        name.push(format!(".{}.tmp", std::process::id()));
-        let tmp = path.with_file_name(name);
-        let mut options = std::fs::OpenOptions::new();
-        options.write(true).create(true).truncate(true);
-        #[cfg(unix)]
-        std::os::unix::fs::OpenOptionsExt::mode(&mut options, 0o600);
-        let written = (|| -> Result<()> {
-            let mut file = options.open(&tmp)?;
-            file.write_all(serde_json::to_string_pretty(self)?.as_bytes())?;
-            // On the disk before it takes the old file's place.
-            file.sync_all()?;
-            Ok(())
-        })();
-        if let Err(e) = written.and_then(|()| std::fs::rename(&tmp, path).map_err(Into::into)) {
-            let _ = std::fs::remove_file(&tmp);
-            return Err(e);
-        }
-        // The rename itself on the disk too, where the system allows asking.
-        #[cfg(unix)]
-        if let Some(parent) = path.parent() {
-            let _ = std::fs::File::open(parent).and_then(|folder| folder.sync_all());
-        }
-        Ok(())
+        write_private(path, serde_json::to_string_pretty(self)?.as_bytes())
     }
 
     /// An app's entry. Ids are compared without regard to capitals: the sources do

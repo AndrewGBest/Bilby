@@ -1185,6 +1185,14 @@ msgid "Files that won't work on this device"
 msgstr "ملفات لن تعمل على هذا الجهاز"
 
 msgctxt "SettingsCards"
+msgid "Find a keyring app"
+msgstr "ابحث عن تطبيق حلقة مفاتيح"
+
+msgctxt "TvShell"
+msgid "Find a keyring app"
+msgstr "ابحث عن تطبيق حلقة مفاتيح"
+
+msgctxt "SettingsCards"
 msgid "Find apps"
 msgstr "البحث عن تطبيقات"
 
@@ -1883,6 +1891,14 @@ msgstr "لا تطبيقات لهذا الجهاز"
 msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "لا تطبيقات لهذا الجهاز"
+
+msgctxt "SettingsCards"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "لم يُعثر على حلقة مفاتيح في هذا النظام، لذا يحفظ Bilby بيانات تسجيل دخولك في ملف خاص لا يقرؤه أحد سواك. حلقة المفاتيح تحفظها مشفّرة وتُفتح عند تسجيل دخولك إلى النظام."
+
+msgctxt "TvShell"
+msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "لم يُعثر على حلقة مفاتيح في هذا النظام، لذا يحفظ Bilby بيانات تسجيل دخولك في ملف خاص لا يقرؤه أحد سواك. حلقة المفاتيح تحفظها مشفّرة وتُفتح عند تسجيل دخولك إلى النظام."
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
@@ -4010,6 +4026,14 @@ msgctxt "SettingsCards"
 msgid "Where apps come from"
 msgstr "من أين تأتي التطبيقات"
 
+msgctxt "SettingsCards"
+msgid "Where sign-ins are kept"
+msgstr "أين تُحفظ بيانات تسجيل الدخول"
+
+msgctxt "TvShell"
+msgid "Where sign-ins are kept"
+msgstr "أين تُحفظ بيانات تسجيل الدخول"
+
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "الموضع في الفيديو"
@@ -4135,12 +4159,28 @@ msgid "Your reviewer number"
 msgstr "رقمك كمراجِع"
 
 msgctxt "SettingsCards"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "تُحفظ بيانات تسجيل دخولك مشفّرة في حلقة مفاتيح نظامك، لا في ملفات Bilby."
+
+msgctxt "TvShell"
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
+msgstr "تُحفظ بيانات تسجيل دخولك مشفّرة في حلقة مفاتيح نظامك، لا في ملفات Bilby."
+
+msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "يطلب نظامك حركة أقل، لذا يبقى هذا مفعّلًا."
 
 msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "يطلب نظامك حركة أقل، لذا يبقى هذا مفعّلًا."
+
+msgctxt "SettingsCards"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيانات تسجيل الدخول المحفوظة فيها لا تُستخدم حتى يُشغَّل Bilby من جديد وهي غير مقفلة، وأي تسجيل دخول يتم في هذه الأثناء يُحفظ في ملف خاص لا يقرؤه أحد سواك."
+
+msgctxt "TvShell"
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيانات تسجيل الدخول المحفوظة فيها لا تُستخدم حتى يُشغَّل Bilby من جديد وهي غير مقفلة، وأي تسجيل دخول يتم في هذه الأثناء يُحفظ في ملف خاص لا يقرؤه أحد سواك."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

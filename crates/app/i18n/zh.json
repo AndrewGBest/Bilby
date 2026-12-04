@@ -2212,5 +2212,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "此系统有更新的版本：{}。请用 Ubuntu 自带的升级工具升级。",
  "Update apps": "更新应用",
  "Update firmware": "更新固件",
- "Updates installed.": "更新已安装。"
+ "Updates installed.": "更新已安装。",
+ "Find a keyring app": "查找密钥环应用",
+ "Where sign-ins are kept": "登录信息保存在哪里",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "此系统上未找到密钥环，因此 Bilby 将您的登录信息保存在只有您能读取的私有文件中。密钥环会加密保存它们，并在您登录系统时打开。",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "您的登录信息加密保存在系统的密钥环中，而不在 Bilby 自己的文件里。",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "一款密码管理器，在其设置中开启后，也能保存其他应用的登录信息。",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "KDE 自带的密钥环：加密保存登录信息，并在您登录系统时打开。",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "加密保存登录信息，并在您登录系统时打开。适用于任何桌面环境。",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "适用于此系统的密钥环应用。Bilby 下次启动时会使用其中之一。",
+ "The system's keyring could not be used: {}": "无法使用系统的密钥环：{}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "系统的密钥环已锁定或没有响应。在密钥环解锁的情况下重新启动 Bilby 之前，保存在其中的登录信息不会被使用；在此期间进行的登录会保存在只有您能读取的私有文件中。"
 }

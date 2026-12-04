@@ -73,6 +73,38 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_cor
 impl App {
     /// Sign in to GitHub with a code: show it, then wait for the person to enter it at
     /// GitHub. The token that comes back is kept exactly like a pasted one.
+    /// The keyrings this system can install, its own desktop's first.
+    pub(crate) fn keyrings_to_offer(&self) -> Vec<bilby_core::model::AppSummary> {
+        let catalog = self.catalog();
+        let mut apps =
+            bilby_core::secrets::keyring_apps(&catalog.active_sources(), &self.platform.read().unwrap(), self.plasma);
+        // What each is, in the person's language.
+        apps.iter_mut().for_each(|app| app.summary = crate::text::l(&app.summary).to_string());
+        apps
+    }
+
+    /// From the note that sign-ins are kept in a file: the keyrings to choose from,
+    /// shown as a search's results are.
+    pub fn find_keyring(self: &Arc<Self>, ui: &AppWindow) {
+        let apps = self.keyrings_to_offer();
+        if apps.is_empty() {
+            return;
+        }
+        let store = ui.global::<Store>();
+        *self.pinned.lock().unwrap() = None;
+        *self.kind_filter.lock().unwrap() = None;
+        *self.result_filter.lock().unwrap() = None;
+        *self.browsing.lock().unwrap() = None;
+        self.search_generation.fetch_add(1, Ordering::SeqCst);
+        self.close_details(ui);
+        store.set_query(SharedString::new());
+        store.set_search_error(SharedString::new());
+        store.set_page(1);
+        let outcome = bilby_core::catalog::SearchOutcome { apps, ..Default::default() };
+        self.show_search(ui, "", &outcome);
+        store.set_search_note(crate::text::l("Keyring apps for this system. Bilby uses one the next time it starts."));
+    }
+
     pub fn github_signin(self: &Arc<Self>, ui: &AppWindow) {
         self.github_signin_for(ui, false)
     }

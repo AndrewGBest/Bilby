@@ -2240,5 +2240,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Hay una versión más nueva de este sistema: {}. El propio actualizador de Ubuntu pasa a ella.",
  "Update apps": "Actualizar apps",
  "Update firmware": "Actualizar firmware",
- "Updates installed.": "Actualizaciones instaladas."
+ "Updates installed.": "Actualizaciones instaladas.",
+ "Find a keyring app": "Buscar una app de llavero",
+ "Where sign-ins are kept": "Dónde se guardan los inicios de sesión",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "No se encontró ningún llavero en este sistema, así que Bilby guarda tus inicios de sesión en un archivo privado que solo tú puedes leer. Un llavero los guarda cifrados y se abre al iniciar tu sesión.",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "Tus inicios de sesión se guardan en el llavero de tu sistema, cifrados, y no en los archivos de Bilby.",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "Un gestor de contraseñas que también puede guardar los inicios de sesión de otras apps, una vez activado en sus ajustes.",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "El llavero propio de KDE: guarda los inicios de sesión cifrados y se abre al iniciar tu sesión.",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Guarda los inicios de sesión cifrados y se abre al iniciar tu sesión. Funciona en cualquier escritorio.",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "Apps de llavero para este sistema. Bilby usará una la próxima vez que se inicie.",
+ "The system's keyring could not be used: {}": "No se pudo usar el llavero del sistema: {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "El llavero de tu sistema está bloqueado o no respondió. Los inicios de sesión guardados allí no se usan hasta que Bilby se inicie de nuevo con el llavero desbloqueado, y uno hecho mientras tanto se guarda en un archivo privado que solo tú puedes leer."
 }

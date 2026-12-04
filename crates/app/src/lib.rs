@@ -188,6 +188,13 @@ pub struct App {
     /// is written over it, or the library, PIN and Family mode in it would be lost.
     state_unreadable: Option<String>,
     state: Mutex<State>,
+    /// Where sign-ins are kept (the system's keyring, or a private file), and what
+    /// moves between there and the settings.
+    keeper: bilby_core::secrets::Keeper,
+    /// No keyring answered on a device that could have one: said in Settings.
+    keys_in_file: bool,
+    /// The real device runs KDE's Plasma, whose own keyring is then offered first.
+    plasma: bool,
     results: Mutex<(String, Vec<AppSummary>)>,
     updates: Mutex<UpdateTable>,
     last_checked: AtomicU64,
@@ -452,7 +459,8 @@ impl App {
             }
             match &self.state_unreadable {
                 Some(why) => Err(why.clone()),
-                None => state.save(&self.state_path).map_err(|e| e.to_string()),
+                // Sign-ins go to the keyring, where there is one, and not into the file.
+                None => self.keeper.stow(&state).save(&self.state_path).map_err(|e| e.to_string()),
             }
         };
         if let Err(e) = result {

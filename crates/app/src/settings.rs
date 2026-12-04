@@ -183,6 +183,10 @@ impl App {
         });
         store.set_sync_folder(settings.sync_folder.as_str().into());
         store.set_has_token(!settings.github_token.trim().is_empty());
+        store.set_keys_in_file(self.keys_in_file);
+        store.set_keys_in_keyring(self.keeper.all_in_keyring());
+        store.set_keys_trouble(self.keeper.in_trouble());
+        store.set_keyring_apps(self.keys_in_file && !self.keyrings_to_offer().is_empty());
         store.set_sounds(!settings.mute_sounds);
         store.set_show_essentials(!settings.hide_essentials);
         store.set_show_everything(settings.show_everything);

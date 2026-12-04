@@ -2240,5 +2240,15 @@
  "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "È uscita una versione più recente di questo sistema: {}. Vi si passa con lo strumento di aggiornamento di Ubuntu.",
  "Update apps": "Aggiorna le app",
  "Update firmware": "Aggiorna il firmware",
- "Updates installed.": "Aggiornamenti installati."
+ "Updates installed.": "Aggiornamenti installati.",
+ "Find a keyring app": "Trova un'app portachiavi",
+ "Where sign-ins are kept": "Dove sono conservati gli accessi",
+ "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.": "Su questo sistema non è stato trovato alcun portachiavi, quindi Bilby conserva i tuoi accessi in un file privato che solo tu puoi leggere. Un portachiavi li conserva cifrati e si apre con il tuo accesso al sistema.",
+ "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.": "I tuoi accessi sono conservati nel portachiavi del sistema, cifrati, e non nei file di Bilby.",
+ "A password manager that can keep other apps' sign-ins too, once that is switched on in its settings.": "Un gestore di password che può conservare anche gli accessi di altre app, una volta attivato nelle sue impostazioni.",
+ "KDE's own keyring: keeps sign-ins encrypted and opens with your login.": "Il portachiavi di KDE: conserva gli accessi cifrati e si apre con il tuo accesso al sistema.",
+ "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Conserva gli accessi cifrati e si apre con il tuo accesso al sistema. Funziona su qualsiasi desktop.",
+ "Keyring apps for this system. Bilby uses one the next time it starts.": "App portachiavi per questo sistema. Bilby ne userà una al prossimo avvio.",
+ "The system's keyring could not be used: {}": "Impossibile usare il portachiavi del sistema: {}",
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Bilby non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
 }
