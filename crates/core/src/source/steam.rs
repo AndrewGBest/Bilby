@@ -205,8 +205,18 @@ impl Steam {
             let unrated: Vec<u64> =
                 ids.iter().copied().filter(|id| rated.get(id).is_none_or(|r| r.age.is_none())).collect();
             if !unrated.is_empty() {
-                for (id, elsewhere) in self.rated_in(&unrated, FALLBACK_RATINGS).unwrap_or_default() {
-                    rated.entry(id).or_default().age = elsewhere.age;
+                match self.rated_in(&unrated, FALLBACK_RATINGS) {
+                    Some(elsewhere) => {
+                        for (id, there) in elsewhere {
+                            rated.entry(id).or_default().age = there.age;
+                        }
+                    }
+                    // No answer there either: not vouched for, as above.
+                    None => {
+                        for id in unrated {
+                            rated.entry(id).or_default().age = Some(18);
+                        }
+                    }
                 }
             }
         }

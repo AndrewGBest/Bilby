@@ -100,6 +100,8 @@ fn main() -> ExitCode {
     let pretending = platform.is_some();
     let mut platform = platform.unwrap_or_else(Platform::detect);
     let dirs = Dirs::for_current_user();
+    // What is kept about an unfinished download goes where only Bilby writes.
+    bilby_core::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
     let state_path = dirs.config.join(if demo { "demo-state.json" } else { "state.json" });
     let saved = State::load(&state_path);
     // Windows programs, set up to run here through Proton: on the real device only.
