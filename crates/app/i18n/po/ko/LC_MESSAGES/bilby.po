@@ -708,6 +708,10 @@ msgctxt "OptionCard"
 msgid "Checked against the publisher's SHA-256 after download"
 msgstr "다운로드 후 게시자의 SHA-256과 대조해 확인함"
 
+msgctxt "TvShell"
+msgid "Checked against the publisher's SHA-256 after download"
+msgstr "다운로드 후 게시자의 SHA-256과 대조해 확인함"
+
 msgctxt "SettingsCards"
 msgid "Checking for updates"
 msgstr "업데이트 확인"

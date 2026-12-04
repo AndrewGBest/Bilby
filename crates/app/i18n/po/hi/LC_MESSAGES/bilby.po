@@ -708,6 +708,10 @@ msgctxt "OptionCard"
 msgid "Checked against the publisher's SHA-256 after download"
 msgstr "डाउनलोड के बाद प्रकाशक के SHA-256 से जाँचा गया"
 
+msgctxt "TvShell"
+msgid "Checked against the publisher's SHA-256 after download"
+msgstr "डाउनलोड के बाद प्रकाशक के SHA-256 से जाँचा गया"
+
 msgctxt "SettingsCards"
 msgid "Checking for updates"
 msgstr "अपडेट जाँचना"
