@@ -993,6 +993,9 @@ pub fn check(host: &dyn Host, report: &Report) -> Check {
 
 /// The commands that install everything waiting, in order. Those that change the system
 /// run through `pkexec`, which shows the desktop's own password prompt.
+/// [pacman's was run for real through the app on Arch: 106 packages, a new kernel
+/// among them. zypper's "dist-upgrade" was run for real in a Tumbleweed container, with
+/// one update waiting. apt's and dnf's have not been run on a real system.]
 pub fn update_commands(report: &Report) -> Vec<(Manager, &'static str, Vec<&'static str>)> {
     // One command, so one password prompt. The text is fixed; nothing is spliced into it.
     const APT: &str = "apt-get update && DEBIAN_FRONTEND=noninteractive apt-get -y \

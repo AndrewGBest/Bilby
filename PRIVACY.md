@@ -9,9 +9,20 @@ Nothing. Bilby has no server, no account and no tracking of its own, and sends
 nothing to the people who make it: no usage figures, no crash reports, no device id.
 There is nobody at Bilby to ask for your data, because there is none.
 
-Features that use a server of Bilby's own may come later. Each will be optional, will
-have its own switch in Settings, and will be described here before it ships; with it
-switched off, Bilby works as it does today.
+That is how it is today. Three things are planned that would change it for those who
+use them, and none exists yet:
+
+- **An optional Bilby account**, added in Settings like the sign-ins to GitHub, Steam
+  or GOG, with extra features, some free and some paid. Whoever makes one tells Bilby
+  what the account needs; whoever does not tells it nothing.
+- **Affiliate links.** Going to a store through one tells that store you came from
+  Bilby.
+- **Sponsored apps**: apps their makers paid to have shown.
+
+Affiliate links and sponsored apps can be switched off completely in Settings. Each of
+the three will have its own switch there and will be described on this page, with
+exactly what it sends and to whom, before it ships. With all of them off, and without
+an account, Bilby works as it does today and its makers learn nothing.
 
 ## What stays on your device
 

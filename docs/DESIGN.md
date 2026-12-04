@@ -16,7 +16,7 @@ One codebase, in Rust, with three interfaces: desktop (pointer and keyboard), ph
 ### Entirely on the device
 
 Bilby is serverless and client-only: it has no server, no account, no telemetry and no
-hosted catalog, and the design keeps it that way. The app talks only to the sources
+hosted catalog, and the design keeps the store itself that way. The app talks only to the sources
 themselves, and everything it remembers lives in one file on the device (`state.json`:
 settings, library, recent searches). That one decision shapes the rest:
 
@@ -29,8 +29,11 @@ settings, library, recent searches). That one decision shapes the rest:
   (`the_token_goes_to_the_api_and_nowhere_else`), and the state file is readable only
   by its owner.
 
-Features that use a server of Bilby's own may be added later, and they will be extras
-on top of this, never part of it:
+Features that use a server of Bilby's own may be added later. Those planned are an
+optional Bilby account (added like the sign-ins to GitHub, Steam and GOG, with extra
+features, some free and some paid) and, to pay for Bilby, affiliate links and sponsored
+apps, which Settings can switch off completely. They will be extras on top of this,
+never part of it:
 
 - Each is optional and can be switched off in Settings, and switched off it sends
   nothing.
@@ -843,7 +846,7 @@ current list of what has been tried on which system.
 | Linux | Released as an AppImage; in use on a Linux TV with a remote | A package in the AUR |
 | Windows | Released as a single program; the full test suite passes there on every push | Signing by a registered developer |
 | macOS | Released as a disk image for Apple silicon; the full test suite passes there on every push | Signing and notarisation |
-| Android phone, tablet and TV | Released as one package for 64-bit ARM; run in an emulator ([details](ANDROID.md)) | The hand-over to Android's installer, and trying it on real devices |
+| Android phone, tablet and TV | Released as one package for 64-bit ARM; run in an emulator ([details](ANDROID.md)) | Trying it on real phones and TVs |
 | iOS | The core compiles for iOS on every push | See below |
 
 ### iOS
@@ -907,8 +910,7 @@ no Slint dependency and could be licensed separately if that were ever wanted.
 
 ## 12. Next steps, in order of value
 
-1. On Android: the hand-over to Android's installer, and trying the package on real
-   phones and TVs.
+1. On Android: trying the package on real phones and TVs.
 2. Signed releases for Windows and macOS.
 3. A package of Bilby in the AUR.
 4. Regenerate the bundled starter list at build time, with file names, so Discover
@@ -916,7 +918,8 @@ no Slint dependency and could be licensed separately if that were ever wanted.
 5. Read an APK's own manifest after download, for exact processor and TV support,
    and ask Windows directly which processor it runs on (`IsWow64Process2`), for an
    x64 build of Bilby running on Windows on Arm.
-6. System updates on openSUSE, and moving to a distribution's next release.
+6. Moving to a distribution's next release from inside Bilby (today Ubuntu's is
+   announced, and its own upgrader does the moving).
 7. Top charts, and Open for packages the system installed.
 8. More sources: self-hosted Forgejo and Gitea, Nix; more of what winget lists for
    Linux (`.msi` installers and archives); and Android apps on Linux through a

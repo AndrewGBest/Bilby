@@ -6,117 +6,84 @@ any release may change how something works.
 
 ## Unreleased
 
-- On Ubuntu, the device page says when a newer release of the system is out (by Ubuntu's
-  own check, which follows your choice of long-term releases or every one), and that
-  Ubuntu's own upgrader moves to it. `bilby-cli system` says it too.
+### New
 
+- On Android, Bilby installs apps itself, through Android's own installer: Install
+  downloads the APK and Android asks you to confirm. The first time, Android's setting
+  for letting Bilby install apps opens, and Bilby says what to do. An app removed
+  outside Bilby (from Android's settings, say) leaves its library. The file is kept in
+  Bilby's own private storage until Android has it, so no other app can swap it on the
+  way.
+- An F-Droid app built once for each kind of processor (VLC, for one) is offered in
+  the build for this phone: F-Droid's suggested build was taken before, which on an
+  ARM phone could be the one for x86 computers.
+- A download can be paused and resumed: Pause on its page or in Activity (on a TV, in
+  its More list) keeps what has come, and Resume (or installing it again) carries on
+  from there. A download the network broke off carries on the same way next time. It is
+  carried on only if the server still has the very same file; otherwise it starts again.
+  Unfinished parts left behind are counted in Settings › Storage.
+- Each app can update by itself or not, whatever the setting for every app says
+  ("Updates by itself" on its page: as in Settings, always, never; on a TV, in its More
+  list). Settings › Updates says how often to look for updates while Bilby stays open:
+  only when it opens, every hour, every 4 hours or every day. With a PIN set, "Always"
+  needs automatic updates switched on in Settings first.
+- Updates have a button for each kind: "Update all" in the Library is everything (apps,
+  the system and firmware), "Update apps" the apps alone, and the system's card and
+  page have "Update system" and "Update firmware", each only when it has something to
+  do. A question that comes up by itself never brings firmware along.
 - Firmware updates: where fwupd is installed, updates for the device's firmware and for
   what is plugged into it are listed with the system's, and installed through fwupd,
   which asks for your password itself. Never with nobody there, and a restart it needs
   is said.
 - openSUSE's system updates are checked and installed with zypper: a Leap release takes
   its updates, and Tumbleweed and Slowroll are moved on as a whole, as their makers say to.
+- On Ubuntu, the device page says when a newer release of the system is out (by Ubuntu's
+  own check, which follows your choice of long-term releases or every one), and that
+  Ubuntu's own upgrader moves to it. `bilby-cli system` says it too.
 - `bilby-cli system` says what updates wait for the system itself, `bilby-cli
   system update` installs its packages and Flatpaks, and `bilby-cli system firmware`
   its firmware; run as root, they need no password prompt.
-- Inside a container, Bilby no longer says a restart is needed because of the host's kernel.
-
-- A paused or broken-off download is carried on only if the server still has the very
-  same file, and only from a part Bilby itself left: otherwise it starts again. One
-  that had in fact finished no longer blocks the install, a cancelled one leaves nothing
-  behind, and old unfinished parts are counted in Settings › Storage and removed with
-  the other leftovers.
-- "Install them all" leaves an app for its own page where its Install button would ask
-  something first: a source nobody vets whose warning has not been read, licences to
-  accept, and anything from such a source that came by a list or a synced folder, until
-  its page has been opened. Pressing it twice installs each app once.
-- On a TV, a password or key is never offered to a phone to type.
-- With a PIN set, an app cannot be told to always update by itself from its own page;
-  a list brought in from elsewhere no longer decides what updates by itself; and an app
-  set to never update is not counted as waiting for you.
-- Family mode with an age: a Steam game your country does not rate goes by Germany's
-  rating, ratings written "12+" and Japan's letters are read, and a game whose rating
-  cannot be fetched is not shown.
-- A synced folder offers an app again once this device can have it, is not made anew
-  when it has gone (a stick pulled out), and Settings says when it cannot be written.
-- An app's page no longer calls the newest real version "older" when a test build of
-  the next one is out. A `.flatpakref` or `.torrent` opened from a folder with spaces
-  or accents in its name is read. On a TV, pausing a download returns to the page.
-- On Android, only Android's own installer can tell Bilby how an install went.
-
-- Family mode can be set for an age (up to 7, 12 or 16): games and apps rated for older
-  children are left out too, by Steam's rating in your country (PEGI, the ESRB, the USK
-  and others) or a Flathub app's own content rating. Apps with no rating are still
-  shown. A younger age needs no PIN; an older one, or none, does.
-
-- Discover has a pick of the day: one of Bilby's own suggestions, a different one each
-  day, as the banner on a computer, a smaller one on a phone, and a row near the top on a TV.
-- Discover shows the games Steam has just brought out that run on this device, and on
-  Android the apps F-Droid has added in the last ten days or so.
-- Flathub's Install button opens the app's page in Bilby: Bilby takes the `.flatpakref`
-  file its website gives (and its `appstream://` and `flatpak+https://` links), and
-  shows that app, to install from there as usual. Only Flathub's own are taken.
-- Your list of apps can be kept in a folder you keep in sync between your devices
-  (with Syncthing, Nextcloud or Dropbox, say; Settings › Storage): each device keeps its
-  own list there, and what your other devices have becomes favourites here, each as
-  this device has it, once. No server, and nothing goes anywhere but that folder.
-
-- The Library's favourites can be installed in one go ("Install them all"; on a TV,
-  the first tile of the Favourites row): each not here yet, the best file for this
-  device, one after another. Those that need you (a password, an installer, an archive
-  to unpack) are named, for their own page.
-- A list of apps from a Windows computer (`winget export -o bilby-apps.json`) can be
-  brought in like Bilby's own: each app becomes this device's version of it (Firefox
-  from Flathub on Linux, say), and those with no version here are named.
-- A download can be paused and resumed: Pause on its page or in Activity (on a TV, in
-  its More list) keeps what has come, and Resume (or installing it again) carries on
-  from there. A download the network broke off carries on the same way next time.
-
-- Each app can update by itself or not, whatever the setting for every app says
-  ("Updates by itself" on its page: as in Settings, always, never; on a TV, in its
-  More list). Settings › Updates says how often to look for updates while Bilby stays
-  open: only when it opens, every hour, every 4 hours or every day.
-
 - `bilby-cli upgrade [id]...` installs the updates the library's apps have (every one,
   or those named), as the app does, leaving held apps and skipped versions alone; and
   `bilby-cli remove <id>` takes an app out of the library with what the store put on
   the computer for it.
-- An app's page no longer calls the version it offers "older" when a fix for an old
-  line came out after it (Godot 3.6.3 after 4.7.2): its list of versions is in the
-  same order as the one offered is chosen by.
-
-- On Android, Bilby installs apps itself, through Android's own installer: Install
-  downloads the APK and Android asks you to confirm. The first time, Android's setting
-  for letting Bilby install apps opens, and Bilby says what to do. An app removed
-  outside Bilby (from Android's settings, say) leaves its library.
-  for letting Bilby install apps opens, and Bilby says what to do.
-- An F-Droid app built once for each kind of processor (VLC, for one) is offered in
-  the build for this phone: F-Droid's suggested build was taken before, which on an
-  ARM phone could be the one for x86 computers.
-- A website's icon is fetched from the site only once its row has been on screen (or
-  its page opened): a first start on a computer now contacts 4 websites, where it
-  contacted 84.
-- On Debian, Ubuntu and their relatives, a package shows the version `apt install`
-  would actually install: not a newer one from backports (or another archive apt
-  takes only when asked), and as the person's own pins in `/etc/apt/preferences` say.
-- On a TV, anything typed with the on-screen keyboard can be typed on a phone
-  instead: a code beside the keys opens a page on any phone on the same network, and
-  what is sent there lands in what the TV was typing. The page is at a secret address
-  that changes each time, answers only while the keyboard is up, stops once used, and
-  is never offered for the system's password.
-
-- On a TV: no text is smaller than the TV's smallest size any more; the top of the
-  page shows the highlighted app's picture beside its name; settings that do not apply
-  to the TV show their value dimmed; the Theme row says it is for the computer and
-  phone layouts (a TV is always dark); and the moving band of an update of unknown
-  length holds still when "Reduce motion" is on.
+- The Library's favourites can be installed in one go ("Install them all"; on a TV, the
+  first tile of the Favourites row): each not here yet, the best file for this device,
+  one after another. Those that need you (a password, an installer, an archive to
+  unpack) are named, for their own page. An app whose Install button would ask something
+  first (a source nobody vets, licences to accept), or that came by a list and has not
+  been looked at yet, is left for its own page.
+- A list of apps from a Windows computer (`winget export -o bilby-apps.json`) can be
+  brought in like Bilby's own: each app becomes this device's version of it (Firefox
+  from Flathub on Linux, say), and those with no version here are named.
+- Your list of apps can be kept in a folder you keep in sync between your devices (with
+  Syncthing, Nextcloud or Dropbox, say; Settings › Storage): each device keeps its own
+  list there, and what your other devices have becomes favourites here, each as this
+  device has it, once. No server, and nothing goes anywhere but that folder. Settings
+  says when the folder cannot be written.
+- Flathub's Install button opens the app's page in Bilby: Bilby takes the `.flatpakref`
+  file its website gives (and its `appstream://` and `flatpak+https://` links), and
+  shows that app, to install from there as usual. Only Flathub's own are taken.
+- Discover has a pick of the day: one of Bilby's own suggestions, a different one each
+  day, as the banner on a computer, a smaller one on a phone, and a row near the top on a TV.
+- Discover shows the games Steam has just brought out that run on this device, and on
+  Android the apps F-Droid has added in the last ten days or so. F-Droid's list is
+  fetched when you come to the end of Discover, not at every start.
+- Family mode can be set for an age (up to 7, 12 or 16): games and apps rated for older
+  children are left out too, by Steam's rating in your country (PEGI, the ESRB, the USK
+  and others) or a Flathub app's own content rating. Apps with no rating are still
+  shown. A younger age needs no PIN; an older one, or none, does. A Steam game your
+  country does not rate goes by Germany's rating, and one whose rating cannot be fetched
+  is not shown.
+- On a TV, anything typed with the on-screen keyboard can be typed on a phone instead: a
+  code beside the keys opens a page on any phone on the same network, and what is sent
+  there lands in what the TV was typing. The page is at a secret address that changes
+  each time, answers only while the keyboard is up, stops once used, and is never
+  offered for the system's password. Never a password or a key; and a device on your
+  network that only guesses at the page is shut out by itself.
 - Search results can be narrowed to one kind of app ("All kinds", then each kind
   found with how many), as chips on a computer and a phone and as tiles in a TV's
   "Sort and narrow" row.
-- The Games page also lists what is popular on the Microsoft Store (on Windows); and
-  when Flathub's service does not answer, a category is filled from the copy of
-  Flathub's catalogue that Flatpak keeps on the computer, A to Z.
-
 - A category is filled from every source that can list its kind, not only Flathub:
   the system's own packages (read from the distribution's catalogue on disk, with no
   request), Flathub, the Snap Store, Steam, GOG, and on Android F-Droid and Google
@@ -125,46 +92,29 @@ any release may change how something works.
   list it is and in what order ("Top sellers on Steam"). Games can be narrowed to a
   kind (strategy, racing, role-playing and so on), with launchers and game tools a
   kind of their own. `bilby-cli category` lists the same in a terminal.
-
 - Every app found is filed under Bilby's kinds of app, from what its own store says
   of it: Flathub's and the system's catalogues (read from disk), the Snap Store,
   Steam, GOG, Google Play, the Mac App Store, the Microsoft Store, winget, GitHub and
   the AUR. Games carry their kind (strategy, role-playing, racing and so on). The home
   page's "Handy tools" and "Chat, calls and mail" rows are now "Utilities" and "Chat
   and social", as the categories are named, and Health and fitness is a category.
-- Behind an HTTP proxy every source works: the Snap Store used to turn Bilby away
-  there (a fault in the network library Bilby used, now replaced). A download that
-  stalls for half a minute is stopped and says so, as before.
-- A GitLab search no longer fails because one of the projects it found has turned off
-  its Releases.
-- Three network messages (a connection interrupted, a download stopped, a proxy
-  refusing) are now translated.
-
+- The Games page also lists what is popular on the Microsoft Store (on Windows); and
+  when Flathub's service does not answer, a category is filled from the copy of
+  Flathub's catalogue that Flatpak keeps on the computer, A to Z.
+- A torrent whose title names an app (Audacity 2.4.2) is offered on that app's page as
+  one more source, labelled with its version, never the one the page leads with.
+  Torrents of the same title are one result. An app with many sources shows them in a
+  row that slides, so its description keeps its room.
 - Licences an install accepts for you are never accepted unseen: winget's, a Windows
   program's whose installer runs quietly through Proton, and Microsoft's for the
   runtimes and fonts a run recipe puts in. The app's page lists each with where to
   read it, Bilby asks before the first install that accepts one, and Settings ›
   Privacy lists every one you accepted, with the day. Where its licence was not
   accepted, a recipe's piece is not put in.
-
-- The README's privacy table now lists everything Bilby sends and to whom, among it
-  what a torrent download makes public, and PRIVACY.md says it in short. Settings ›
-  Privacy shows the number the ratings service needs to remove your reviews.
-
-- About says whose Bilby is, that it comes with no warranty, and whose lists it
-  carries, and opens Bilby's licence with the notices owed to everything it is built
-  from. Each release carries them too, inside the program and beside it.
-
-- A torrent whose title names an app (Audacity 2.4.2) is offered on that app's page as
-  one more source, labelled with its version, never the one the page leads with.
-  Torrents of the same title are one result. An app with many sources shows them in a
-  row that slides, so its description keeps its room.
-
 - Trailers are decoded by Cisco's own build of OpenH264, which Bilby fetches from
   Cisco the first time one plays and checks against the checksum Cisco published;
   Bilby itself no longer contains an H.264 decoder. It can be switched off in Settings
   › Privacy, and trailers then open in another player. About credits Cisco.
-
 - Settings come in nine sections, in the same order on a desktop, a phone and a TV:
   General, Sources, What is shown, Privacy, Accounts, Windows apps, Family, Updates
   and Storage. The device has one page, listed above them and drawn apart, which
@@ -173,168 +123,50 @@ any release may change how something works.
   optional server feature will be switched. Layout offers Phone as well, and on a
   phone the languages are one row that slides, as two long names no longer fit side
   by side on a small screen.
+- On Linux, games whose anti-cheat keeps them from being played say so: their tile
+  reads "Blocked on Linux" (League of Legends, VALORANT, Fortnite, Apex Legends,
+  Destiny 2, GTA V, Roblox, …) or "Anti-cheat fails on Linux", and their page says in red whose
+  report that is and why ("AreWeAntiCheatYet reports that it does not work on Linux
+  because its makers have set its anti-cheat, Vanguard, to refuse Proton"), before
+  what players say of how the game runs alone, with a button to the report. It covers
+  Steam, GOG and Riot's and Roblox's installers at winget, from the list players keep
+  at AreWeAntiCheatYet, fetched again once a day.
+- A Steam game's page on Linux leads with what Valve found when it tested the game on
+  SteamOS: that it works, or that it does not and whether its anti-cheat is why.
+  Valve's word comes before the anti-cheat list and players' reports. A game that
+  needs another account or launcher as well says so ("Steam says it also needs: EA
+  Account").
+- The other game launchers are found and grouped the way Battle.net is: GOG Galaxy,
+  Amazon Games, the EA app, Ubisoft Connect and the Rockstar Games Launcher each
+  list the other ways to play their games (Heroic, Minigalaxy, Lutris); Epic's lists
+  Legendary; Xbox lists Xbox Cloud Gaming, the Xbox app and Greenlight. Roblox
+  offers Sober on Linux, where Roblox's own app is blocked. On Windows, League of
+  Legends and VALORANT offer Riot's installer for each region. On Windows,
+  Playnite's GitHub and winget listings are one app. Lutris's and Bottles' own pages are no longer
+  taken for versions of Battle.net.
+- Battle.net is found: searching "battle.net", "battlenet" or "blizzard" puts
+  Blizzard's launcher first, on Linux too, and its page lists the other ways to use
+  it (its website, Lutris, Bottles, battlenet-proton). On Linux it is set up the way
+  Bottles and Lutris set it up: Microsoft's WebView2 and the other pieces it needs
+  are put in first, and it starts with the settings that keep its window from
+  coming up blank. winget listings named after their installer ("Battle.net Setup")
+  go by the app's name.
+- On Linux, searching "epic games" or "epic" finds Epic's own Linux launcher first,
+  fetched from Epic's website, with its Flatpak and AUR packages as other sources of
+  it. Searching a service by name puts its own app first on a computer or a phone,
+  as it already did on a TV.
 
-- On a Mac, Homebrew apps are offered only where they run (Whisky needs Apple silicon
-  and macOS 14), the download meant for this Mac's macOS is the one fetched, and the
-  version recorded is that download's own, so updates are found. A Mac App Store app
-  that needs a newer macOS says so instead of offering "Get". On Windows 10 on Arm,
-  which runs only 32-bit x86 programs, x64 builds are no longer offered. [macOS and
-  Windows on Arm not tried.]
-
-- Fewer things are offered that cannot run here: snaps and Flathub apps not built for
-  this processor (Spotify on an arm64 Linux machine), Steam's "more like this" games
-  that do not run here, Steam and GOG games on an arm64 Linux machine without Steam
-  installed, and Windows programs on Linux that have no installer Proton can run. An
-  AppImage that only needs FUSE 3's mounting tool is offered FUSE 3, not FUSE 2, and
-  the message about FUSE is now in every language.
-
-- One search result in a shape a store has changed no longer makes the whole store's
-  answer fail: it is left out and the rest are shown. Every store is now also asked
-  one search each day in CI, which opens an issue when one stops answering as Bilby
-  expects.
-
-- Searching does better with what people type: on Linux, an app made for Linux leads
-  its card over its Windows installer (GIMP), and an app's numbered versions in winget
-  are one result; a slip of the fingers ("firfox") brings up what was meant first even
-  when the words found other things; and "edit a pdf" leads to PDF editors (PDF
-  Arranger, Xournal++, LibreOffice, PDF24), not PDF readers.
-
-- Search results are grouped more carefully: a torrent or a list of your own named
-  like a well-known app is no longer shown as that app, an entry must match every
-  other in a group, not only the first, a plugin named "lazy.nvim" is no longer taken
-  for Neovim, and a game published once per region (League of Legends) is one result,
-  each region named where you choose.
-
-- A game whose anti-cheat keeps it from being played on Linux leads with that: the
-  warning is said right under its button, the button reads "Install anyway" and is no
-  longer the filled one, nothing says it "works on" Linux, and its tile offers no
-  quick install. On the TV likewise. A screen reader now reads an app page's main
-  button as it is written ("Reinstall", "Queued · take it out"). A game's notices from
-  Steam (not released yet, another account it needs) are translated each by itself.
-
-- Versions are compared properly: a release candidate is newer than a beta, "source"
-  in a name is not a test build, an epoch outranks everything ("1:2.0"), and a
-  system's own packages are ordered as dpkg or rpm orders them. On Fedora and
-  openSUSE, packages with an epoch no longer all say "Update available"; no page calls
-  an older version an update; and the highest version is offered, not the first one
-  listed. On Debian and Ubuntu the update check counts updates that bring a new
-  package along (a new kernel). GitLab turning requests away is said, not taken for
-  "no releases", and a system tool that never answers is stopped after three minutes.
-
-- Downloading a file made for another device and installing an app no longer share
-  one Cancel: each stops only itself, Bilby does not close in the middle of such a
-  download, and when it ends it no longer clears another app's page. A folder chosen
-  for one download is used for that one only. A category that finishes loading after
-  a search has begun no longer replaces the search's results, and an earlier search
-  for "the same app" no longer replaces the answer to a later one.
-
-- On a TV, "More" on an app's page is in groups under headings (this app, related,
-  details and links, files for other devices), the highlighted part of a page with
-  nothing to press is outlined like everything else, and a page that has scrolled up
-  fades out under the bar instead of being cut through a line.
-
-- On a TV, Back goes up one level at a time (from a setting to the list of sections,
-  then Home), and Left on an app's page no longer leaves it. Signing out, removing a
-  source or a plugin and forgetting Prowlarr ask for a second OK, as on a computer.
-
-- On a TV, nothing is drawn in the bottom edge that many sets cut off, as at the top
-  and the sides; a screen reader names the tiles, the buttons and what each setting is
-  set to; signing in to Steam in a browser leaves the highlight on Steam's row, not on
-  "Remove the PIN"; and the kind of app to offer first no longer changes unseen where
-  it does not apply.
-
-- Three bits of small text are easier to read: why a file will not work on this
-  device, the captions in the security details, and "Featured" on the home page's
-  banner.
-
-- GOG games' descriptions no longer show "&nbsp;" and other bits of HTML written out:
-  the characters they stand for are shown, as on GOG's own pages.
-- A tile's button stays inside the tile however many marks (stars, a sale price, a
-  caution) share its row; what does not fit is cut off at the edge instead.
-- Rows of chips that slide sideways (the order of a search's results, its sources,
-  the kinds of app) fade at an edge where there are more, so it is seen that they go on.
-- The number of apps a search says it found is the number of tiles it shows.
-
-- A tile's button says what its page's will: "Download" for a file that is only
-  fetched, as the page always said, not "Install".
-- A double press on Install no longer cancels the install it started: Cancel takes
-  presses only after its first second. "Queued" says what a press does ("take it out").
-
-- An app has one name wherever it shows: the one in the store's own list ("Kestrel"),
-  on its page, in a search and in the install log, not its repository's ("kestrel").
-- An app's page says each thing once: About no longer opens with the line already
-  under the name, the age of the last version is not said twice, and the Information
-  table leaves out what the top of the page shows. On a phone, the figures that slide
-  sideways fade at the edge while there are more, and where it comes from lines up
-  with the rest of the page.
-
-- Whether an app can be used here is said right under its main button, on a computer
-  and on a phone: not for this device (with what does the same job), what it needs
-  first, a caution about the file. It used to come after the pictures.
-
-- The smallest text (on a few labels) is a little larger, the same size as the rest of
-  the fine print.
-
-- On an app's page only the main button is filled: sending a review, a "same app"
-  report or leave at GitHub no longer compete with it. "Did it work?" offers both
-  answers alike, and "Not now".
-
-- An app page's warnings (not for this device, something else needed first, a note
-  on the file offered) all look the same: in a tinted box, read out as one.
-
-- Every box to type in (Settings, the review form) looks the same, as tall as the
-  button beside it, with an outline that can be found and the keyboard's ring.
-
-- Removing a source, a plugin or a Prowlarr connection, and signing out of Steam, GOG
-  or GitHub, ask first, as removing and uninstalling apps already did. A question
-  left unanswered for a few seconds, or asked on another app's page, no longer acts
-  on a later press.
-
-- Fields, chips and switches have an outline that can be found with weak sight, and
-  only a page's main action is a filled button. On a phone, small buttons, chips,
-  switches and links take a press a little outside what is drawn, as a finger lands.
-  A chosen chip shows the keyboard's ring too, and a button that cannot be pressed
-  yet no longer looks like one under the pointer.
-- When the system asks for less motion (GNOME, KDE, GTK or macOS), Bilby moves less
-  too, and its own setting says why it stays on. [macOS not tried.]
-- Countries named in Chinese, Japanese or Korean (日本, 대한민국, 中国, 台灣, 香港) show
-  in Settings on a system without a font for them, and on a TV the chosen language
-  and country do too.
-
-- Counts read correctly in every language: "3 days ago", star and download counts,
-  ratings, how many search results do not work here and how old the list of updates
-  is now take the form each language needs for that number (Arabic said "34 days" in
-  the form for three to ten). A search's note is translated sentence by sentence, so
-  it no longer falls back to English when torrents are still being looked for.
-  German speaks to the person as "du" throughout.
-
-- Everything on the desktop and phone pages can be reached with Tab and pressed with
-  Return or Space: the links on an app's page ("Show all", "Other versions and
-  files", the security and technical details), its pictures and videos, the phone's
-  tabs, rows and Back button, the device in the sidebar and the video controls. A
-  ring shows where the keyboard is.
-
-- Text that stayed in English whatever the language is translated: the kind of file
-  on an app's page ("Portable archive"), what a download count covers, the source of
-  apps found on the device in the Library, and a few lines on This computer. A test
-  now goes through the pages in German and fails on anything left in English.
-
-- Chinese, Japanese and Korean show on a system without a font for them: Bilby carries
-  a cut-down Noto Sans CJK (1.2 MB) for its own text, and the language names in
-  Settings are always readable, Arabic's no longer turned round. [App names and descriptions in those scripts from
-  the stores still need a font on the system.]
+### Safety and privacy
 
 - On Linux, Bilby installs an update of itself only when GitHub's signed build record
   shows that Bilby's own release workflow built that very file (checked through
   Sigstore and its public log). An update uploaded by hand, or swapped on GitHub, is
   refused with the reason.
-
 - Releases are built with fixed versions of their tools, each checked against its
   checksum (the AppImage's tool and the runtime at the head of every AppImage, the
   Rust toolchain action and cargo-apk), and with exactly the dependencies Bilby's
   lock file names. The Android package is signed in a step of its own, so that the
   key is never in reach of the build.
-
 - Smaller safety fixes:
   - after three wrong PINs in a row, the next is taken only after a wait that grows;
   - adult content opened with the PIN is locked again when the window is closed to
@@ -348,41 +180,9 @@ any release may change how something works.
   - on Windows, notifications get their text safely (they most likely never showed);
   - Android no longer asks for permission to install packages, which it does not
     use yet.
-
 - A saved qBittorrent password or Prowlarr/Jackett key is no longer sent to a new
   address you type. The folders where store sign-ins keep their cookies are private
   to you.
-
-- Error messages blame the right thing. A website that cannot be reached is no longer
-  called a recipe that needs mending. A busy or failing server says so ("…is busy and
-  asked Bilby to wait", "…has a problem of its own") rather than "HTTP 503", and what
-  was fetched before is shown in the meantime.
-
-- Behind a proxy, the hosts your `NO_PROXY` names are reached without it, and devices
-  on your own network (your qBittorrent, Prowlarr or Jackett) never go through it.
-
-- A search shows what the quicker sources found at once and adds the rest as they
-  answer, instead of showing nothing until the slowest has. The list of Windows
-  programs from winget (four megabytes) is fetched when Bilby starts, and refreshed
-  in the background, rather than inside the first search of the day. No one answer
-  may take more than 45 seconds in all.
-
-- Bilby asks GitHub less. Once GitHub says its hourly allowance is spent, Bilby
-  stops asking until the time GitHub gives, and shows what it fetched before. A
-  search checks five GitHub projects rather than eight when you are not signed in,
-  and answers are kept for an hour rather than half an hour.
-
-- A website's picture is no longer fetched for an address typed into a search, nor
-  ever from a device on your own network, and a site that turned Bilby away is left
-  alone for a day instead of being asked again at every start.
-
-- A download never takes the place of a file of the same name in your downloads
-  folder: a second one is named like "tool (2).tar.gz". A file is given its name
-  there only once its checksum has been checked, so a file that failed the check
-  never appears. Two downloads going at once no longer write into one file, and a
-  server can no longer send without end. Bilby's torrent client puts each torrent in
-  a folder of its own, and no longer tells the local network which torrents it has.
-
 - Bilby fetches from the internet over https, redirects included. When something you
   asked for (an install, a search plugin, a list of your own) comes only over plain
   http, Bilby stops and says what that means: anyone on the way can see it and swap
@@ -391,108 +191,246 @@ any release may change how something works.
   Jackett, a list on your NAS) are used over http without asking. Apps from a list
   served over http are never updated by themselves. Links on a Linux TV open in
   Longboard only when they are https, as everywhere else.
-
-- On Linux, games whose anti-cheat keeps them from being played say so: their tile
-  reads "Blocked on Linux" (League of Legends, VALORANT, Fortnite, Apex Legends,
-  Destiny 2, GTA V, Roblox, …) or "Anti-cheat fails on Linux", and their page says in red whose
-  report that is and why ("AreWeAntiCheatYet reports that it does not work on Linux
-  because its makers have set its anti-cheat, Vanguard, to refuse Proton"), before
-  what players say of how the game runs alone, with a button to the report. It covers
-  Steam, GOG and Riot's and Roblox's installers at winget, from the list players keep
-  at AreWeAntiCheatYet, fetched again once a day.
-
-- A Steam game's page on Linux leads with what Valve found when it tested the game on
-  SteamOS: that it works, or that it does not and whether its anti-cheat is why.
-  Valve's word comes before the anti-cheat list and players' reports. A game that
-  needs another account or launcher as well says so ("Steam says it also needs: EA
-  Account").
-
-- Screen readers can read Bilby: every button, tab and switch is announced by its
-  name. Before, the names were there but never handed to the system.
-
+- A download never takes the place of a file of the same name in your downloads
+  folder: a second one is named like "tool (2).tar.gz". A file is given its name
+  there only once its checksum has been checked, so a file that failed the check
+  never appears. Two downloads going at once no longer write into one file, and a
+  server can no longer send without end. Bilby's torrent client puts each torrent in
+  a folder of its own, and no longer tells the local network which torrents it has.
+- A website's picture is no longer fetched for an address typed into a search, nor
+  ever from a device on your own network, and a site that turned Bilby away is left
+  alone for a day instead of being asked again at every start.
+- A website's icon is fetched from the site only once its row has been on screen (or
+  its page opened): a first start on a computer now contacts 4 websites, where it
+  contacted 84.
 - Adding a torrent search plugin first shows where it comes from and its SHA-256, to
   compare with what its maker publishes, and says whether it will run shut away from
   your files. Plugins come only from https addresses. On Linux, a plugin now also
   sees nothing of your desktop session, other people's homes or mounted disks.
-
 - With a PIN set, it is also asked for before anything new can bring in apps or
   programs: switching a source on, adding a list of your own, a search plugin,
   qBittorrent, Prowlarr or Jackett, or the Internet Archive search.
-
 - The PIN entered for one install counts for that install only. Stepping back from
   a question after it no longer leaves the next app free to install without it, and
   a program from a torrent is no longer asked about twice when a PIN is set.
-
 - A settings file that is there but cannot be read (no permission, a failing disk)
   is no longer replaced by a fresh one, which lost the library, the PIN and Family
   mode: Bilby says so and saves nothing over it. A damaged one is still set aside,
   now under a name with the time in it, and Bilby says where. Settings are written
   private from the start and flushed to the disk before they replace the old file.
-
 - A Flatpak bundle that would add a place to install from other than Flathub is
   refused, with that place named. Flatpak added such a place for good, often with its
   signatures unchecked, even when the install then failed.
-
 - An AUR build script can no longer name a folder outside Bilby's own, or an option
   for pacman, among what it needs.
-
 - A library backup no longer carries where files are on the device it came from, and
   restoring one ignores any such thing written into it, so a shared backup cannot
   make Open or an update act on a file of its choosing.
-
 - A torrent file a project publishes with its checksum is now fetched and checked by
   Bilby before Bilby's torrent client or qBittorrent gets it. It was marked as checked
   before, but the client fetched it unchecked.
+- In Family mode a search no longer asks torrent search plugins, qBittorrent, Prowlarr
+  or Jackett, as it already did not ask the Internet Archive: none of them says what
+  is for adults. The README and Settings now say plainly where torrents in a search
+  come from, the Internet Archive included.
+- The README's privacy table now lists everything Bilby sends and to whom, among it
+  what a torrent download makes public, and PRIVACY.md says it in short. Settings ›
+  Privacy shows the number the ratings service needs to remove your reviews.
+- About says whose Bilby is, that it comes with no warranty, and whose lists it
+  carries, and opens Bilby's licence with the notices owed to everything it is built
+  from. Each release carries them too, inside the program and beside it.
+- Bilby asks GitHub less. Once GitHub says its hourly allowance is spent, Bilby
+  stops asking until the time GitHub gives, and shows what it fetched before. A
+  search checks five GitHub projects rather than eight when you are not signed in,
+  and answers are kept for an hour rather than half an hour.
 
+### Searching, and what is offered
+
+- A search shows what the quicker sources found at once and adds the rest as they
+  answer, instead of showing nothing until the slowest has. The list of Windows
+  programs from winget (four megabytes) is fetched when Bilby starts, and refreshed
+  in the background, rather than inside the first search of the day. No one answer
+  may take more than 45 seconds in all.
+- Searching does better with what people type: on Linux, an app made for Linux leads
+  its card over its Windows installer (GIMP), and an app's numbered versions in winget
+  are one result; a slip of the fingers ("firfox") brings up what was meant first even
+  when the words found other things; and "edit a pdf" leads to PDF editors (PDF
+  Arranger, Xournal++, LibreOffice, PDF24), not PDF readers.
+- Search results are grouped more carefully: a torrent or a list of your own named
+  like a well-known app is no longer shown as that app, an entry must match every
+  other in a group, not only the first, a plugin named "lazy.nvim" is no longer taken
+  for Neovim, and a game published once per region (League of Legends) is one result,
+  each region named where you choose.
+- Fewer things are offered that cannot run here: snaps and Flathub apps not built for
+  this processor (Spotify on an arm64 Linux machine), Steam's "more like this" games
+  that do not run here, Steam and GOG games on an arm64 Linux machine without Steam
+  installed, and Windows programs on Linux that have no installer Proton can run. An
+  AppImage that only needs FUSE 3's mounting tool is offered FUSE 3, not FUSE 2, and
+  the message about FUSE is now in every language.
+- On a Mac, Homebrew apps are offered only where they run (Whisky needs Apple silicon
+  and macOS 14), the download meant for this Mac's macOS is the one fetched, and the
+  version recorded is that download's own, so updates are found. A Mac App Store app
+  that needs a newer macOS says so instead of offering "Get". On Windows 10 on Arm,
+  which runs only 32-bit x86 programs, x64 builds are no longer offered. [macOS and
+  Windows on Arm not tried.]
+- One search result in a shape a store has changed no longer makes the whole store's
+  answer fail: it is left out and the rest are shown. Every store is now also asked
+  one search each day in CI, which opens an issue when one stops answering as Bilby
+  expects.
+- Versions are compared properly: a release candidate is newer than a beta, "source"
+  in a name is not a test build, an epoch outranks everything ("1:2.0"), and a
+  system's own packages are ordered as dpkg or rpm orders them. On Fedora and
+  openSUSE, packages with an epoch no longer all say "Update available"; no page calls
+  an older version an update; and the highest version is offered, not the first one
+  listed. On Debian and Ubuntu the update check counts updates that bring a new
+  package along (a new kernel). GitLab turning requests away is said, not taken for
+  "no releases", and a system tool that never answers is stopped after three minutes.
+- A game whose anti-cheat keeps it from being played on Linux leads with that: the
+  warning is said right under its button, the button reads "Install anyway" and is no
+  longer the filled one, nothing says it "works on" Linux, and its tile offers no
+  quick install. On the TV likewise. A screen reader now reads an app page's main
+  button as it is written ("Reinstall", "Queued · take it out"). A game's notices from
+  Steam (not released yet, another account it needs) are translated each by itself.
+- On Debian, Ubuntu and their relatives, a package shows the version `apt install`
+  would actually install: not a newer one from backports (or another archive apt
+  takes only when asked), and as the person's own pins in `/etc/apt/preferences` say.
+- An app's page no longer calls the version it offers "older" when a fix for an old line
+  came out after it (Godot 3.6.3 after 4.7.2): its list of versions is in the same order
+  as the one offered is chosen by. Nor when a test build of the next version is out.
+- The number of apps a search says it found is the number of tiles it shows.
+- Epic's Linux launcher as volunteers package it for Flathub and the AUR is marked
+  unofficial, as everything not made by a service's owner is. It is still offered
+  right after Epic's own.
+- An app recipe or run recipe that came with Bilby is still used when the shared list
+  fetched online does not have it yet.
+- A GitLab search no longer fails because one of the projects it found has turned off
+  its Releases.
+- A Steam search no longer fails when Steam's answer writes a critics' score as a
+  number.
+- Behind an HTTP proxy every source works: the Snap Store used to turn Bilby away
+  there (a fault in the network library Bilby used, now replaced). A download that
+  stalls for half a minute is stopped and says so, as before.
+- Behind a proxy, the hosts your `NO_PROXY` names are reached without it, and devices
+  on your own network (your qBittorrent, Prowlarr or Jackett) never go through it.
+- Error messages blame the right thing. A website that cannot be reached is no longer
+  called a recipe that needs mending. A busy or failing server says so ("…is busy and
+  asked Bilby to wait", "…has a problem of its own") rather than "HTTP 503", and what
+  was fetched before is shown in the meantime.
+- A `.flatpakref` or `.torrent` opened from a folder with spaces or accents in its name is
+  read.
+- Inside a container, Bilby no longer says a restart is needed because of the host's kernel.
+
+### Looking at it and using it
+
+- Screen readers can read Bilby: every button, tab and switch is announced by its
+  name. Before, the names were there but never handed to the system.
+- Everything on the desktop and phone pages can be reached with Tab and pressed with
+  Return or Space: the links on an app's page ("Show all", "Other versions and
+  files", the security and technical details), its pictures and videos, the phone's
+  tabs, rows and Back button, the device in the sidebar and the video controls. A
+  ring shows where the keyboard is.
+- A yes-or-no question can be answered from the keyboard: it starts on "No", Tab
+  moves to the other answer, Return answers, and Y or N say which. Asked whether you
+  are 18 or over, neither answer is drawn as the expected one.
+- Fields, chips and switches have an outline that can be found with weak sight, and
+  only a page's main action is a filled button. On a phone, small buttons, chips,
+  switches and links take a press a little outside what is drawn, as a finger lands.
+  A chosen chip shows the keyboard's ring too, and a button that cannot be pressed
+  yet no longer looks like one under the pointer.
+- When the system asks for less motion (GNOME, KDE, GTK or macOS), Bilby moves less
+  too, and its own setting says why it stays on. [macOS not tried.]
+- Every box to type in (Settings, the review form) looks the same, as tall as the
+  button beside it, with an outline that can be found and the keyboard's ring.
+- An app page's warnings (not for this device, something else needed first, a note
+  on the file offered) all look the same: in a tinted box, read out as one.
+- On an app's page only the main button is filled: sending a review, a "same app"
+  report or leave at GitHub no longer compete with it. "Did it work?" offers both
+  answers alike, and "Not now".
+- Whether an app can be used here is said right under its main button, on a computer
+  and on a phone: not for this device (with what does the same job), what it needs
+  first, a caution about the file. It used to come after the pictures.
+- An app's page says each thing once: About no longer opens with the line already
+  under the name, the age of the last version is not said twice, and the Information
+  table leaves out what the top of the page shows. On a phone, the figures that slide
+  sideways fade at the edge while there are more, and where it comes from lines up
+  with the rest of the page.
+- An app has one name wherever it shows: the one in the store's own list ("Kestrel"),
+  on its page, in a search and in the install log, not its repository's ("kestrel").
+- A double press on Install no longer cancels the install it started: Cancel takes
+  presses only after its first second. "Queued" says what a press does ("take it out").
+- A tile's button says what its page's will: "Download" for a file that is only
+  fetched, as the page always said, not "Install".
+- Rows of chips that slide sideways (the order of a search's results, its sources,
+  the kinds of app) fade at an edge where there are more, so it is seen that they go on.
+- A tile's button stays inside the tile however many marks (stars, a sale price, a
+  caution) share its row; what does not fit is cut off at the edge instead.
+- GOG games' descriptions no longer show "&nbsp;" and other bits of HTML written out:
+  the characters they stand for are shown, as on GOG's own pages.
+- Three bits of small text are easier to read: why a file will not work on this
+  device, the captions in the security details, and "Featured" on the home page's
+  banner.
+- The smallest text (on a few labels) is a little larger, the same size as the rest of
+  the fine print.
+- Removing a source, a plugin or a Prowlarr connection, and signing out of Steam, GOG
+  or GitHub, ask first, as removing and uninstalling apps already did. A question
+  left unanswered for a few seconds, or asked on another app's page, no longer acts
+  on a later press.
+- Downloading a file made for another device and installing an app no longer share
+  one Cancel: each stops only itself, Bilby does not close in the middle of such a
+  download, and when it ends it no longer clears another app's page. A folder chosen
+  for one download is used for that one only. A category that finishes loading after
+  a search has begun no longer replaces the search's results, and an earlier search
+  for "the same app" no longer replaces the answer to a later one.
 - An update from the Library, or one Bilby makes by itself, no longer takes over the
   app page you have open, where pressing Install could then install the updated app
   instead. Updates are now checked for a change of hands like any install: one Bilby
   makes by itself is left for you, and one you ask for opens the app's page and asks.
   What was known of who publishes an app is kept when an update cannot find it out.
 
+### On a TV
+
+- On a TV: no text is smaller than the TV's smallest size any more; the top of the
+  page shows the highlighted app's picture beside its name; settings that do not apply
+  to the TV show their value dimmed; the Theme row says it is for the computer and
+  phone layouts (a TV is always dark); and the moving band of an update of unknown
+  length holds still when "Reduce motion" is on.
+- On a TV, "More" on an app's page is in groups under headings (this app, related,
+  details and links, files for other devices), the highlighted part of a page with
+  nothing to press is outlined like everything else, and a page that has scrolled up
+  fades out under the bar instead of being cut through a line.
+- On a TV, Back goes up one level at a time (from a setting to the list of sections,
+  then Home), and Left on an app's page no longer leaves it. Signing out, removing a
+  source or a plugin and forgetting Prowlarr ask for a second OK, as on a computer.
+- On a TV, nothing is drawn in the bottom edge that many sets cut off, as at the top
+  and the sides; a screen reader names the tiles, the buttons and what each setting is
+  set to; signing in to Steam in a browser leaves the highlight on Steam's row, not on
+  "Remove the PIN"; and the kind of app to offer first no longer changes unseen where
+  it does not apply.
 - On a TV, only OK changes a setting: Right, pressed on the way somewhere, no longer
   switches it, or leaves the TV layout. Leaving the TV layout now asks first, with
   "Stay" chosen.
-- A yes-or-no question can be answered from the keyboard: it starts on "No", Tab
-  moves to the other answer, Return answers, and Y or N say which. Asked whether you
-  are 18 or over, neither answer is drawn as the expected one.
 
-- In Family mode a search no longer asks torrent search plugins, qBittorrent, Prowlarr
-  or Jackett, as it already did not ask the Internet Archive: none of them says what
-  is for adults. The README and Settings now say plainly where torrents in a search
-  come from, the Internet Archive included.
+### Languages
 
-- Epic's Linux launcher as volunteers package it for Flathub and the AUR is marked
-  unofficial, as everything not made by a service's owner is. It is still offered
-  right after Epic's own.
-
-- An app recipe or run recipe that came with Bilby is still used when the shared list
-  fetched online does not have it yet.
-
-- The other game launchers are found and grouped the way Battle.net is: GOG Galaxy,
-  Amazon Games, the EA app, Ubisoft Connect and the Rockstar Games Launcher each
-  list the other ways to play their games (Heroic, Minigalaxy, Lutris); Epic's lists
-  Legendary; Xbox lists Xbox Cloud Gaming, the Xbox app and Greenlight. Roblox
-  offers Sober on Linux, where Roblox's own app is blocked. On Windows, League of
-  Legends and VALORANT offer Riot's installer for each region. On Windows,
-  Playnite's GitHub and winget listings are one app. Lutris's and Bottles' own pages are no longer
-  taken for versions of Battle.net.
-
-- Battle.net is found: searching "battle.net", "battlenet" or "blizzard" puts
-  Blizzard's launcher first, on Linux too, and its page lists the other ways to use
-  it (its website, Lutris, Bottles, battlenet-proton). On Linux it is set up the way
-  Bottles and Lutris set it up: Microsoft's WebView2 and the other pieces it needs
-  are put in first, and it starts with the settings that keep its window from
-  coming up blank. winget listings named after their installer ("Battle.net Setup")
-  go by the app's name.
-
-- A Steam search no longer fails when Steam's answer writes a critics' score as a
-  number.
-
-- On Linux, searching "epic games" or "epic" finds Epic's own Linux launcher first,
-  fetched from Epic's website, with its Flatpak and AUR packages as other sources of
-  it. Searching a service by name puts its own app first on a computer or a phone,
-  as it already did on a TV.
+- Chinese, Japanese and Korean show on a system without a font for them: Bilby carries
+  a cut-down Noto Sans CJK (1.2 MB) for its own text, and the language names in
+  Settings are always readable, Arabic's no longer turned round. [App names and descriptions in those scripts from
+  the stores still need a font on the system.]
+- Countries named in Chinese, Japanese or Korean (日本, 대한민국, 中国, 台灣, 香港) show
+  in Settings on a system without a font for them, and on a TV the chosen language
+  and country do too.
+- Counts read correctly in every language: "3 days ago", star and download counts,
+  ratings, how many search results do not work here and how old the list of updates
+  is now take the form each language needs for that number (Arabic said "34 days" in
+  the form for three to ten). A search's note is translated sentence by sentence, so
+  it no longer falls back to English when torrents are still being looked for.
+  German speaks to the person as "du" throughout.
+- Text that stayed in English whatever the language is translated: the kind of file
+  on an app's page ("Portable archive"), what a download count covers, the source of
+  apps found on the device in the Library, and a few lines on This computer. A test
+  now goes through the pages in German and fails on anything left in English.
+- Three network messages (a connection interrupted, a download stopped, a proxy
+  refusing) are now translated.
 
 ## 0.2.1 (2026-11-29)
 
