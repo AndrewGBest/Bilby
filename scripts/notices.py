@@ -34,7 +34,10 @@ LICENCE_FILE = re.compile(r"^(licen[cs]e|copying|notice|copyright|unlicense)([-_
 def metadata():
     out = subprocess.run(
         ["cargo", "metadata", "--format-version", "1", "--locked"],
-        cwd=ROOT, check=True, capture_output=True, text=True,
+        cwd=ROOT, check=True, capture_output=True,
+        # Said, not left to the system: Windows would read it as its own old encoding,
+        # and stop at the first author's name written with a letter that has none there.
+        encoding="utf-8",
     ).stdout
     return json.loads(out)
 
