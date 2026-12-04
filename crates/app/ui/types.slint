@@ -1028,6 +1028,8 @@ export global Store {
     // The firmware waiting, and nothing else.
     callback firmware-update();
     // How many of the system's waiting updates are its own, and how many firmware.
+    // Every update waiting, of every kind (apps, system, firmware, the AUR's).
+    in property <int> all-waiting;
     in property <int> system-packages;
     in property <int> system-firmware;
     callback system-handoff-open();

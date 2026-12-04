@@ -94,6 +94,9 @@ impl App {
         let firmware = pending.iter().filter(|p| p.manager == bilby_core::os::Manager::Firmware).count();
         store.set_system_firmware(firmware as i32);
         store.set_system_packages((pending.len() - firmware) as i32);
+        // (Kept in step here too: this is shown again whenever a check comes back.)
+        let aur = self.aur.lock().unwrap().pending.len();
+        store.set_all_waiting(store.get_updates_count() + (pending.len() + aur) as i32);
         store.set_system_restart(check.as_ref().is_some_and(|c| c.restart_needed));
         let problems = check.as_ref().map(|c| c.problems.join(" ")).unwrap_or_default();
         let (state, headline) = match (state, &check) {

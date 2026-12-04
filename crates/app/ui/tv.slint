@@ -474,7 +474,7 @@ export component TvShell inherits Rectangle {
     // An update is an update, whoever installed the app: the button counts what the
     // system's tools have waiting too, and is there with nothing in the store's own
     // library.
-    property <bool> lib-can-update-all: Store.updates-count + Store.system-updates.length > 1 && Store.updating-id == "" && Store.system-state != 1 && Store.system-state != 4;
+    property <bool> lib-can-update-all: Store.all-waiting > 1 && Store.updating-id == "" && Store.system-state != 1 && Store.system-state != 4;
     // "Update apps", where apps wait beside the system or firmware.
     property <bool> lib-apps-apart: root.lib-can-update-all && Store.updates-count > 0 && Store.system-updates.length > 0;
     property <int> lib-leads: (root.lib-can-update-all ? 1 : 0) + (root.lib-apps-apart ? 1 : 0);
@@ -2176,7 +2176,7 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == (root.sys-upd ? 1 : 0);
                         clicked => { Store.firmware-update(); }
                     }
-                    if root.sys-can-restart && !root.sys-working : TvButton {
+                    if root.sys-can-restart && root.sys-updates < 2 && !root.sys-working : TvButton {
                         u: root.u;
                         text: @tr("Restart now");
                         primary: root.sys-updates == 0;
@@ -2204,6 +2204,15 @@ export component TvShell inherits Rectangle {
                 if root.sys-leads >= 2 : HorizontalLayout {
                     spacing: 12 * u;
                     alignment: start;
+                    // (Restart comes down here when both update buttons are above:
+                    // three in a row is one too many in some languages.)
+                    if root.sys-can-restart && root.sys-updates == 2 && !root.sys-working : TvButton {
+                        u: root.u;
+                        text: @tr("Restart now");
+                        primary: false;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == root.sys-updates;
+                        clicked => { Store.system-restart-now(); }
+                    }
                     if Store.system-supported && !root.sys-working : TvButton {
                         u: root.u;
                         text: @tr("Check again");

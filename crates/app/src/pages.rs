@@ -143,6 +143,12 @@ impl App {
         rows.sort_by_key(|r| r.status != 3);
         let update_count = rows.iter().filter(|r| r.status == 3).count();
         store.set_updates_count(update_count as i32);
+        // Everything waiting, whoever looks after it: the library's own, what the
+        // system's tools have (firmware too), and what came from the AUR. With more
+        // than one, there is an "Update all".
+        let system = self.system_check.lock().unwrap().as_ref().map_or(0, |check| check.pending.len());
+        let aur = self.aur.lock().unwrap().pending.len();
+        store.set_all_waiting((update_count + system + aur) as i32);
         let mut everything = rows.clone();
         store.set_library(ModelRc::new(VecModel::from(rows)));
         let favourites: Vec<AppCard> = state.favourites.iter().map(|f| self.favourite_card(f)).collect();
