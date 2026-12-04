@@ -23,8 +23,13 @@ use std::time::{Duration, Instant};
 const OPEN_FOR: Duration = Duration::from_secs(10 * 60);
 /// The most that may be sent: far more than an address or a review.
 const MOST: usize = 8 * 1024;
-/// Wrong addresses asked for before it stops answering anyone.
+/// Wrong addresses one device may ask for before it is no longer listened to. Counted
+/// for each device by itself: another device on the network asking for nonsense does
+/// not close the page to the person's phone.
 const WRONG_TRIES: u32 = 20;
+/// How long one request has to arrive in full. One that dawdles is let go, so that it
+/// cannot hold the page while the phone waits its turn.
+const ONE_REQUEST: Duration = Duration::from_secs(5);
 
 /// The page, answering while this is kept; dropping it stops it.
 pub struct Handoff {
@@ -101,18 +106,22 @@ pub struct Page {
 
 fn serve(listener: TcpListener, secret: &str, page: &Page, stop: &AtomicBool, tell: &mpsc::Sender<String>) {
     let started = Instant::now();
-    let mut wrong = 0;
-    while !stop.load(Ordering::SeqCst) && started.elapsed() < OPEN_FOR && wrong < WRONG_TRIES {
-        let Ok((stream, _)) = listener.accept() else {
+    let mut wrong: std::collections::HashMap<IpAddr, u32> = std::collections::HashMap::new();
+    while !stop.load(Ordering::SeqCst) && started.elapsed() < OPEN_FOR {
+        let Ok((stream, from)) = listener.accept() else {
             std::thread::sleep(Duration::from_millis(150));
             continue;
         };
+        // A device that has guessed too often is hung up on unheard.
+        if wrong.get(&from.ip()).is_some_and(|tries| *tries >= WRONG_TRIES) {
+            continue;
+        }
         match answer(stream, secret, page) {
             Answered::Sent(text) => {
                 let _ = tell.send(text);
                 return;
             }
-            Answered::Wrong => wrong += 1,
+            Answered::Wrong => *wrong.entry(from.ip()).or_default() += 1,
             Answered::Page => {}
         }
     }
@@ -127,7 +136,8 @@ enum Answered {
 /// One request: the page, the words sent from it, or nothing for a wrong address.
 fn answer(stream: TcpStream, secret: &str, page: &Page) -> Answered {
     let _ = stream.set_nonblocking(false);
-    let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
+    let _ = stream.set_read_timeout(Some(ONE_REQUEST));
+    let began = Instant::now();
     let Ok(mut stream_out) = stream.try_clone() else { return Answered::Page };
     // Headers and body are read through one buffer: it may hold some of the body.
     let mut reader = BufReader::new(stream.take(MOST as u64 + 16 * 1024));
@@ -144,6 +154,10 @@ fn answer(stream: TcpStream, secret: &str, page: &Page) -> Answered {
         let mut header = String::new();
         if reader.read_line(&mut header).is_err() || header.trim().is_empty() {
             break;
+        }
+        // (Each line may take its time; all of them together may not.)
+        if began.elapsed() > ONE_REQUEST {
+            return Answered::Page;
         }
         if let Some((name, value)) = header.split_once(':') {
             if name.trim().eq_ignore_ascii_case("content-length") {
