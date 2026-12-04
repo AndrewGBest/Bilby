@@ -80,7 +80,17 @@ pub fn view(url: &str) -> Result<()> {
         Err(jni::errors::Error::CaughtJavaException { .. }) => {
             Err(Error::Unsupported("Nothing on this device can show that address.".to_string()))
         }
-        Err(e) => Err(Error::Unsupported(format!("Android could not open it: {e}"))),
+        Err(e) => Err(Error::Unsupported(format!("Android could not open it: {}", in_short(&e)))),
+    }
+}
+
+/// What went wrong, in a line for the person. What Java threw is given by its own
+/// message: the whole error would put a page of stack trace on the screen.
+fn in_short(error: &jni::errors::Error) -> String {
+    match error {
+        jni::errors::Error::CaughtJavaException { name, msg, .. } if msg.is_empty() => name.clone(),
+        jni::errors::Error::CaughtJavaException { msg, .. } => msg.clone(),
+        other => other.to_string(),
     }
 }
 
@@ -157,6 +167,8 @@ pub fn install_apk(apk: &std::path::Path) -> Result<()> {
                         .and_then(|text| JString::cast_local(env, text).ok())
                         .and_then(|text| text.try_to_string(env).ok())
                         .unwrap_or_default();
+                    // Trouble asking for the words must not hide what the number says.
+                    env.exception_clear();
                     return Ok(Err(Error::Unsupported(match other {
                         5 => "An app of the same name, signed by someone else, is already installed.".to_string(),
                         6 => "There is not enough room on the device to install it.".to_string(),
@@ -168,7 +180,7 @@ pub fn install_apk(apk: &std::path::Path) -> Result<()> {
             }
         }
     });
-    asked.map_err(|e| failed(&e.to_string()))?
+    asked.map_err(|e| failed(&in_short(&e)))?
 }
 
 /// Write the Java part beside the app's own code, read-only (Android refuses one that
@@ -230,21 +242,21 @@ pub fn has_package(name: &str) -> Option<bool> {
             )?
             .l()?;
         let package = env.new_string(name)?;
-        env.call_method(
+        let found = env.call_method(
             &manager,
             jni_str!("getPackageInfo"),
             jni_sig!("(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;"),
             &[JValue::Object(&package), JValue::Int(0)],
-        )?;
-        Ok(())
+        );
+        // Not installed: Android throws "NameNotFoundException", which is the answer. It
+        // is looked at and cleared here: left to be caught on the way out, every app
+        // that is not there would cost a stack trace put into words.
+        let Some(thrown) = env.exception_occurred() else { return found.map(|_| Some(true)) };
+        env.exception_clear();
+        let missing =
+            env.is_instance_of(&thrown, jni_str!("android/content/pm/PackageManager$NameNotFoundException"))?;
+        // Any other trouble says nothing either way.
+        Ok(missing.then_some(false))
     });
-    match asked {
-        Ok(()) => Some(true),
-        // Not installed: Android throws "NameNotFoundException", which is the answer. Any
-        // other trouble says nothing either way.
-        Err(jni::errors::Error::CaughtJavaException { name, .. }) if name.ends_with("NameNotFoundException") => {
-            Some(false)
-        }
-        Err(_) => None,
-    }
+    asked.ok().flatten()
 }
