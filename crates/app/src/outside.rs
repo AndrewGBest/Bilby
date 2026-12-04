@@ -48,6 +48,7 @@ impl App {
             SourceKind::Pacman => Manager::Pacman,
             SourceKind::Apt => Manager::Apt,
             SourceKind::Dnf => Manager::Dnf,
+            SourceKind::Zypper => Manager::Zypper,
             _ => return None,
         };
         let check = self.system_check.lock().unwrap();

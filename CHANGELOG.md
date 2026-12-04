@@ -12,8 +12,9 @@ any release may change how something works.
   is said.
 - openSUSE's system updates are checked and installed with zypper: a Leap release takes
   its updates, and Tumbleweed and Slowroll are moved on as a whole, as their makers say to.
-- `bilby-cli system` says what updates wait for the system itself, and `bilby-cli
-  system update` installs them; run as root, it needs no password prompt.
+- `bilby-cli system` says what updates wait for the system itself, `bilby-cli
+  system update` installs its packages and Flatpaks, and `bilby-cli system firmware`
+  its firmware; run as root, they need no password prompt.
 - Inside a container, Bilby no longer says a restart is needed because of the host's kernel.
 
 - A paused or broken-off download is carried on only if the server still has the very
