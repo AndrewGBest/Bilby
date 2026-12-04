@@ -1592,3 +1592,66 @@ fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
     assert_eq!(std::fs::read(&dest).unwrap(), whole);
     assert_eq!(asked_for("/whole"), ["/whole None", "/whole Some(60000)", "/whole None"]);
 }
+
+/// A server may close a connection it had kept open, just as the next request goes down
+/// it. That request is asked again on a new connection, once; a server that hangs up
+/// every time is an error after the second try, not a loop.
+#[test]
+fn a_request_down_a_connection_the_server_closed_is_asked_again_once() {
+    use bilby_core::http::Http;
+    use std::io::{BufRead, BufReader, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    let asked = std::sync::Arc::new(std::sync::Mutex::new(Vec::<String>::new()));
+    let noted = asked.clone();
+    std::thread::spawn(move || {
+        for (nth, stream) in listener.incoming().enumerate() {
+            let mut stream = stream.unwrap();
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            // The path asked for, or nothing once the other end has gone.
+            let mut request = |nth: usize| -> Option<String> {
+                let mut path = None;
+                loop {
+                    let mut line = String::new();
+                    if reader.read_line(&mut line).unwrap_or(0) == 0 {
+                        return None;
+                    }
+                    if line.starts_with("GET ") {
+                        path = line.split_whitespace().nth(1).map(str::to_string);
+                    }
+                    if line.trim().is_empty() {
+                        noted.lock().unwrap().push(format!("{} on connection {nth}", path.clone().unwrap_or_default()));
+                        return path;
+                    }
+                }
+            };
+            let Some(path) = request(nth) else { continue };
+            if path == "/never" {
+                // Heard, and hung up on.
+                continue;
+            }
+            if nth == 0 {
+                // The first connection is kept: answered without a word about closing,
+                // then closed as the next request arrives on it.
+                stream.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 5\r\n\r\nfirst").unwrap();
+                let _ = request(nth);
+                continue;
+            }
+            stream.write_all(b"HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 6\r\n\r\nsecond").unwrap();
+        }
+    });
+    let http = bilby_core::http::NetHttp::with_options(None, "https://api.github.com", false);
+    let at = |path: &str| {
+        let url = format!("http://127.0.0.1:{port}{path}");
+        bilby_core::http::allow_plain_http(&url);
+        url
+    };
+    assert_eq!(http.get(&at("/one")).unwrap(), "first");
+    assert_eq!(http.get(&at("/two")).unwrap(), "second", "asked again on a new connection");
+    assert_eq!(*asked.lock().unwrap(), ["/one on connection 0", "/two on connection 0", "/two on connection 1"]);
+
+    let failed = http.get(&at("/never")).unwrap_err().to_string();
+    assert!(failed.contains("interrupted"), "{failed}");
+    let tries = asked.lock().unwrap().iter().filter(|a| a.starts_with("/never")).count();
+    assert_eq!(tries, 2, "twice, and no more");
+}
