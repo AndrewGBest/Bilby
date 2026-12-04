@@ -203,6 +203,9 @@ pub struct App {
     cancel_install: Mutex<Arc<AtomicBool>>,
     /// The stop asked for is a pause: what has come is kept, to carry on from.
     pausing: AtomicBool,
+    /// For tests, where a download is over before Pause could be pressed: the next
+    /// one pauses itself part-way, as if it had been.
+    pause_next: AtomicBool,
     /// Installs paused partway through their download, to be resumed or let go.
     paused: Mutex<Vec<Waiting>>,
     cancel_hidden: Mutex<Arc<AtomicBool>>,

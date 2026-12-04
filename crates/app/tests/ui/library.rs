@@ -327,3 +327,52 @@ fn each_app_updates_by_itself_or_not() {
     s.store().invoke_set_check_every(3);
     assert_eq!((s.store().get_check_every(), s.saved().settings.check_every_hours), (3, Some(24)));
 }
+
+/// A download paused part-way is kept: its page and the Library's Activity offer to
+/// carry it on, and carrying it on installs the app. Let go instead, nothing is installed.
+#[test]
+fn a_download_is_paused_resumed_or_let_go_from_its_page_and_the_library() {
+    let id = "github:tidewave/tidewave";
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let s = start("linux-x64-arch", shell);
+        s.app.open(&s.ui, id);
+        s.app.pause_the_next_download();
+        s.store().invoke_install(0);
+        assert_eq!(s.store().get_install_state(), 4, "{shell:?}: paused, not failed and not done");
+        assert!(s.saved().library.is_empty(), "{shell:?}");
+        assert_eq!(s.store().get_toast(), "Tidewave paused", "{shell:?}");
+        // Its page says Resume where it said Install.
+        assert!(s.has("Resume"), "{shell:?}");
+        // Carried on: installed.
+        s.store().invoke_resume_install(id.into());
+        assert_ne!(s.store().get_install_state(), 4, "{shell:?}");
+        assert_eq!(s.saved().library.len(), 1, "{shell:?}");
+    }
+
+    // In the Library's Activity, by name; and let go from there.
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.app.open(&s.ui, id);
+    s.app.pause_the_next_download();
+    s.store().invoke_install(0);
+    s.store().invoke_close_details();
+    s.store().set_page(2);
+    assert!(s.has("Resume downloading Tidewave"), "the Activity list offers it");
+    s.store().invoke_discard_paused(id.into());
+    assert!(!s.has("Resume downloading Tidewave"));
+    assert!(s.saved().library.is_empty());
+    s.app.open(&s.ui, id);
+    assert_eq!(s.store().get_install_state(), 0, "its page offers Install again");
+
+    // Resumed while another download is going: it waits its turn, and its page says so.
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.app.open(&s.ui, id);
+    s.app.pause_the_next_download();
+    s.store().invoke_install(0);
+    s.app.hold_download(&s.ui, Some(("github:kestrel-sh/kestrel".into(), "Kestrel".into())));
+    s.store().invoke_resume_install(id.into());
+    assert_eq!(s.store().get_install_state(), 0);
+    assert!(s.store().get_queued(), "queued behind the one that is going, not still paused");
+    assert!(s.saved().library.is_empty());
+    s.app.hold_download(&s.ui, None);
+    assert_eq!(s.saved().library.len(), 1, "installed when its turn came");
+}

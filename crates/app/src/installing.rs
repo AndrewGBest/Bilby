@@ -304,6 +304,13 @@ impl App {
         self.show_activity(ui);
     }
 
+    /// For tests: the next download pauses itself part-way, as if Pause had been
+    /// pressed while it was going (under test a download is over at once).
+    #[doc(hidden)]
+    pub fn pause_the_next_download(&self) {
+        self.pause_next.store(true, Ordering::SeqCst);
+    }
+
     /// An app's name as its page gives it, when that page is the one open.
     pub(crate) fn name_on_page(&self, store: &Store, app: &AppSummary) -> String {
         let shown = store.get_app();
@@ -399,6 +406,11 @@ impl App {
                                 });
                             }
                         }
+                    }
+                    // (A test's stand-in for Pause pressed while it is going.)
+                    if app.pause_next.swap(false, Ordering::SeqCst) {
+                        app.pausing.store(true, Ordering::SeqCst);
+                        return false;
                     }
                     !cancel.load(Ordering::SeqCst)
                 };
