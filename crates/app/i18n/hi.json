@@ -788,7 +788,6 @@
  "Sign in to Steam in a browser": "ब्राउज़र में Steam में साइन इन करें",
  "Sign in to Steam with a QR code": "QR कोड से Steam में साइन इन करें",
  "Sign in to Steam with a QR code, to see what you own": "अपने गेम देखने के लिए QR कोड से Steam में साइन इन करें",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "साइन इन करके देखें कि GOG के कौन से गेम आपके पास पहले से हैं। GOG का अपना साइन-इन पेज एक छोटी विंडो में खुलता है; Bilby GOG से एक बार सूची माँगता है और सिर्फ़ वही रखता है, इसी डिवाइस पर।",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "साइन इन करके देखें कि कौन-से Steam गेम पहले से आपके पास हैं। Bilby सिर्फ़ आपके गेम की सूची रखता है, इसी डिवाइस पर। तरीका चुनें:",
  "Sign in with GitHub": "GitHub से साइन इन करें",
  "Sign in with a QR code": "QR कोड से साइन इन करें",
@@ -2250,5 +2249,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "साइन-इन एन्क्रिप्ट करके रखता है और आपके लॉगिन के साथ खुलता है। किसी भी डेस्कटॉप पर चलता है।",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "इस सिस्टम के लिए कीरिंग ऐप। Bilby अगली बार शुरू होने पर इनमें से एक का उपयोग करेगा।",
  "The system's keyring could not be used: {}": "सिस्टम की कीरिंग का उपयोग नहीं हो सका: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "आपके सिस्टम की कीरिंग लॉक है या उसने जवाब नहीं दिया। वहाँ रखे साइन-इन तब तक उपयोग में नहीं आएँगे जब तक Bilby को कीरिंग अनलॉक करके दोबारा शुरू न किया जाए, और इस बीच किया गया साइन-इन एक निजी फ़ाइल में रखा जाता है जिसे केवल आप पढ़ सकते हैं।"
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "आपके सिस्टम की कीरिंग लॉक है या उसने जवाब नहीं दिया। वहाँ रखे साइन-इन तब तक उपयोग में नहीं आएँगे जब तक Bilby को कीरिंग अनलॉक करके दोबारा शुरू न किया जाए, और इस बीच किया गया साइन-इन एक निजी फ़ाइल में रखा जाता है जिसे केवल आप पढ़ सकते हैं।",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "यह देखने के लिए साइन इन करें कि आपके पास पहले से कौन-से GOG गेम हैं। GOG का अपना साइन-इन पेज एक छोटी विंडो में खुलता है। Bilby वह कुंजी, जो GOG उसे देता है, आपके अन्य साइन-इन वाली ही जगह पर रखता है ताकि आपके गेम ला सके; साइन आउट करने पर वह हटा दी जाती है।",
+ "The system's keyring did not answer.": "सिस्टम की कीरिंग ने जवाब नहीं दिया।",
+ "Could not sign in to GOG: {}": "GOG में साइन इन नहीं हो सका: {}"
 }

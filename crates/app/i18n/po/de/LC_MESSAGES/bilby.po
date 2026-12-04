@@ -3147,8 +3147,8 @@ msgid "Sign in to Steam with a QR code, to see what you own"
 msgstr "Mit QR-Code bei Steam anmelden, um zu sehen, was du besitzt"
 
 msgctxt "SettingsCards"
-msgid "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device."
-msgstr "Melde dich an, um zu sehen, welche GOG-Spiele du schon besitzt. Die Anmeldeseite von GOG öffnet sich in einem kleinen Fenster; Bilby fragt GOG einmal nach der Liste und speichert nur diese, auf diesem Gerät."
+msgid "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it."
+msgstr "Melde dich an, um zu sehen, welche GOG-Spiele du schon besitzt. GOGs eigene Anmeldeseite öffnet sich in einem kleinen Fenster. Bilby bewahrt den Schlüssel, den GOG ihm gibt, am selben Ort wie deine anderen Anmeldungen auf, um deine Spiele abrufen zu können; beim Abmelden wird er entfernt."
 
 msgctxt "SettingsCards"
 msgid "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:"

@@ -800,7 +800,6 @@
  "Sign in to Steam in a browser": "تسجيل الدخول إلى Steam في متصفح",
  "Sign in to Steam with a QR code": "تسجيل الدخول إلى Steam برمز QR",
  "Sign in to Steam with a QR code, to see what you own": "تسجيل الدخول إلى Steam برمز QR، لمعرفة ما تملكه",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "سجّل الدخول لترى ألعاب GOG التي تملكها بالفعل. تُفتح صفحة تسجيل الدخول الخاصة بـ GOG في نافذة صغيرة؛ يطلب Bilby القائمة من GOG مرة واحدة ويحتفظ بها وحدها، على هذا الجهاز.",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "سجّل الدخول لمعرفة ألعاب Steam التي تملكها. يحتفظ Bilby فقط بقائمة ما تملكه، على هذا الجهاز. اختر الطريقة:",
  "Sign in with GitHub": "تسجيل الدخول عبر GitHub",
  "Sign in with a QR code": "تسجيل الدخول برمز QR",
@@ -2362,5 +2361,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "تحفظ بيانات تسجيل الدخول مشفّرة وتُفتح عند تسجيل دخولك إلى النظام. تعمل على أي سطح مكتب.",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "تطبيقات حلقة المفاتيح لهذا النظام. سيستخدم Bilby أحدها عند تشغيله في المرة القادمة.",
  "The system's keyring could not be used: {}": "تعذّر استخدام حلقة مفاتيح النظام: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيانات تسجيل الدخول المحفوظة فيها لا تُستخدم حتى يُشغَّل Bilby من جديد وهي غير مقفلة، وأي تسجيل دخول يتم في هذه الأثناء يُحفظ في ملف خاص لا يقرؤه أحد سواك."
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيانات تسجيل الدخول المحفوظة فيها لا تُستخدم حتى يُشغَّل Bilby من جديد وهي غير مقفلة، وأي تسجيل دخول يتم في هذه الأثناء يُحفظ في ملف خاص لا يقرؤه أحد سواك.",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "سجّل الدخول لترى ألعاب GOG التي تملكها. تُفتح صفحة تسجيل الدخول الخاصة بـ GOG في نافذة صغيرة. يحفظ Bilby المفتاح الذي يعطيه إياه GOG في المكان نفسه الذي تُحفظ فيه بيانات تسجيل دخولك الأخرى، ليتمكن من جلب ألعابك؛ وتسجيل الخروج يزيله.",
+ "The system's keyring did not answer.": "لم تستجب حلقة مفاتيح النظام.",
+ "Could not sign in to GOG: {}": "تعذّر تسجيل الدخول إلى GOG: {}"
 }

@@ -788,7 +788,6 @@
  "Sign in to Steam in a browser": "Im Browser bei Steam anmelden",
  "Sign in to Steam with a QR code": "Mit QR-Code bei Steam anmelden",
  "Sign in to Steam with a QR code, to see what you own": "Mit QR-Code bei Steam anmelden, um zu sehen, was du besitzt",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "Melde dich an, um zu sehen, welche GOG-Spiele du schon besitzt. Die Anmeldeseite von GOG öffnet sich in einem kleinen Fenster; Bilby fragt GOG einmal nach der Liste und speichert nur diese, auf diesem Gerät.",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "Melde dich an, um zu sehen, welche Steam-Spiele du schon besitzt. Bilby speichert nur die Liste deiner Spiele, auf diesem Gerät. Wähle, wie:",
  "Sign in with GitHub": "Mit GitHub anmelden",
  "Sign in with a QR code": "Mit QR-Code anmelden",
@@ -2250,5 +2249,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Bewahrt Anmeldungen verschlüsselt auf und öffnet sich mit deiner Anmeldung am System. Funktioniert auf jedem Desktop.",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "Schlüsselbund-Apps für dieses System. Bilby verwendet eine beim nächsten Start.",
  "The system's keyring could not be used: {}": "Der Schlüsselbund des Systems konnte nicht verwendet werden: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantwortet. Dort aufbewahrte Anmeldungen werden erst wieder verwendet, wenn Bilby mit entsperrtem Schlüsselbund neu gestartet wird, und eine inzwischen vorgenommene Anmeldung wird in einer privaten Datei aufbewahrt, die nur du lesen kannst."
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantwortet. Dort aufbewahrte Anmeldungen werden erst wieder verwendet, wenn Bilby mit entsperrtem Schlüsselbund neu gestartet wird, und eine inzwischen vorgenommene Anmeldung wird in einer privaten Datei aufbewahrt, die nur du lesen kannst.",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Melde dich an, um zu sehen, welche GOG-Spiele du schon besitzt. GOGs eigene Anmeldeseite öffnet sich in einem kleinen Fenster. Bilby bewahrt den Schlüssel, den GOG ihm gibt, am selben Ort wie deine anderen Anmeldungen auf, um deine Spiele abrufen zu können; beim Abmelden wird er entfernt.",
+ "The system's keyring did not answer.": "Der Schlüsselbund des Systems hat nicht geantwortet.",
+ "Could not sign in to GOG: {}": "Die Anmeldung bei GOG ist fehlgeschlagen: {}"
 }

@@ -788,7 +788,6 @@
  "Sign in to Steam in a browser": "Se connecter à Steam dans un navigateur",
  "Sign in to Steam with a QR code": "Se connecter à Steam avec un code QR",
  "Sign in to Steam with a QR code, to see what you own": "Se connecter à Steam avec un code QR, pour voir ce que vous possédez",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "Connectez-vous pour voir quels jeux GOG vous possédez déjà. La page de connexion de GOG s’ouvre dans une petite fenêtre ; Bilby demande la liste à GOG une seule fois et ne conserve que cela, sur cet appareil.",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "Connectez-vous pour voir quels jeux Steam vous possédez déjà. Bilby ne conserve que la liste de ce que vous possédez, sur cet appareil. Choisissez comment :",
  "Sign in with GitHub": "Se connecter avec GitHub",
  "Sign in with a QR code": "Se connecter avec un code QR",
@@ -2250,5 +2249,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Conserve les connexions chiffrées et s'ouvre avec votre session. Fonctionne sur tous les bureaux.",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "Applications de trousseau pour ce système. Bilby en utilisera une à son prochain démarrage.",
  "The system's keyring could not be used: {}": "Le trousseau du système n'a pas pu être utilisé : {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les connexions qui y sont conservées ne sont pas utilisées tant que Bilby n'est pas redémarré avec le trousseau déverrouillé, et une connexion faite entre-temps est conservée dans un fichier privé que vous seul pouvez lire."
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les connexions qui y sont conservées ne sont pas utilisées tant que Bilby n'est pas redémarré avec le trousseau déverrouillé, et une connexion faite entre-temps est conservée dans un fichier privé que vous seul pouvez lire.",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Connectez-vous pour voir quels jeux GOG vous possédez déjà. La page de connexion de GOG s'ouvre dans une petite fenêtre. Bilby conserve la clé que GOG lui donne, au même endroit que vos autres connexions, afin de pouvoir récupérer vos jeux ; la déconnexion la supprime.",
+ "The system's keyring did not answer.": "Le trousseau du système n'a pas répondu.",
+ "Could not sign in to GOG: {}": "Impossible de se connecter à GOG : {}"
 }

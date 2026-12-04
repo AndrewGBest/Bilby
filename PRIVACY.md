@@ -30,7 +30,8 @@ Your library, your settings and your search history are kept in one file in Bilb
 folder on your device, readable only by you. Uninstalling
 Bilby and removing that folder removes them.
 
-Sign-ins (a GitHub sign-in, a torrent client's password, a Prowlarr or Jackett key) are
+Sign-ins (a GitHub sign-in, GOG's key to your account there, a torrent client's password,
+a Prowlarr or Jackett key) are
 kept in your system's keyring where there is one: encrypted, opened by your login, and
 not in Bilby's own files, so not in a backup or a synced folder of them either. Where
 no keyring answers, they are kept in a file only you can read, and Settings › Accounts

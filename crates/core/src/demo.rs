@@ -1263,7 +1263,13 @@ impl Http for DemoHttp {
         }
         // Signing in to the fictional GOG: its one-time code is swapped for a key.
         if url.starts_with(crate::gog_account::TOKEN_URL) && url.contains("code=one-time-code-1") {
-            return Ok(json!({ "access_token": "demo-gog-key", "user_id": "48628349957132247" }).to_string());
+            return Ok(json!({
+                "access_token": "demo-gog-key",
+                // The key that lasts, as GOG gives one with every sign-in.
+                "refresh_token": "demo-gog-lasting-key",
+                "user_id": "48628349957132247",
+            })
+            .to_string());
         }
         if url.starts_with(crate::steam_qr::OWNED_URL) && url.contains("steamid=76561198000000001") {
             return Ok(

@@ -788,7 +788,6 @@
  "Sign in to Steam in a browser": "Iniciar sesión en Steam en un navegador",
  "Sign in to Steam with a QR code": "Iniciar sesión en Steam con un código QR",
  "Sign in to Steam with a QR code, to see what you own": "Iniciar sesión en Steam con un código QR, para ver lo que tienes",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "Inicia sesión para ver qué juegos de GOG ya tienes. La página de inicio de sesión de GOG se abre en una ventana pequeña; Bilby le pide la lista a GOG una sola vez y solo guarda eso, en este dispositivo.",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "Inicia sesión para ver qué juegos de Steam ya tienes. Bilby solo guarda la lista de lo que tienes, en este dispositivo. Elige cómo:",
  "Sign in with GitHub": "Iniciar sesión con GitHub",
  "Sign in with a QR code": "Iniciar sesión con un código QR",
@@ -2250,5 +2249,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Guarda los inicios de sesión cifrados y se abre al iniciar tu sesión. Funciona en cualquier escritorio.",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "Apps de llavero para este sistema. Bilby usará una la próxima vez que se inicie.",
  "The system's keyring could not be used: {}": "No se pudo usar el llavero del sistema: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "El llavero de tu sistema está bloqueado o no respondió. Los inicios de sesión guardados allí no se usan hasta que Bilby se inicie de nuevo con el llavero desbloqueado, y uno hecho mientras tanto se guarda en un archivo privado que solo tú puedes leer."
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "El llavero de tu sistema está bloqueado o no respondió. Los inicios de sesión guardados allí no se usan hasta que Bilby se inicie de nuevo con el llavero desbloqueado, y uno hecho mientras tanto se guarda en un archivo privado que solo tú puedes leer.",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Inicia sesión para ver qué juegos de GOG ya tienes. La página de inicio de sesión de GOG se abre en una ventana pequeña. Bilby guarda la clave que le da GOG, en el mismo lugar que tus otros inicios de sesión, para poder obtener tus juegos; al cerrar sesión se elimina.",
+ "The system's keyring did not answer.": "El llavero del sistema no respondió.",
+ "Could not sign in to GOG: {}": "No se pudo iniciar sesión en GOG: {}"
 }

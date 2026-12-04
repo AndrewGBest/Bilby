@@ -216,13 +216,14 @@ impl App {
     }
 
     /// Sign in to GOG on GOG's own page, in a small window of the store's, to learn
-    /// what the account owns. The store receives a one-time code, asks GOG once for
-    /// the list, and keeps only the list.
+    /// what the account owns. The store receives a one-time code, swaps it for GOG's
+    /// key to the account, asks GOG for the list, and keeps both: the list in the
+    /// settings, the key where sign-ins are kept.
     pub fn gog_signin(self: &Arc<Self>, ui: &AppWindow) {
         let generation = self.gog_generation.fetch_add(1, Ordering::SeqCst) + 1;
         ui.global::<Store>().set_gog_state(1);
         self.job(
-            move |app| -> bilby_core::Result<Option<bilby_core::gog_account::Account>> {
+            move |app| -> bilby_core::Result<Option<(bilby_core::gog_account::Account, String)>> {
                 use bilby_core::gog_account;
                 let Some(line) = (app.signin)("gog", &app.dirs.config.join("gog-session"))? else { return Ok(None) };
                 let code = gog_account::code_of(&line)
@@ -235,7 +236,15 @@ impl App {
                 }
                 ui.global::<Store>().set_gog_state(0);
                 match result {
-                    Ok(Some(account)) => {
+                    Ok(Some((account, lasting))) => {
+                        // GOG's key to the account goes where sign-ins are kept, and
+                        // nowhere else. Kept only now, when the sign-in is known not
+                        // to have been called off meanwhile: put away earlier, a key
+                        // would be left there with nobody signed in. And not kept,
+                        // the person is not signed in: half would be worse.
+                        if let Err(e) = app.keeper.put(bilby_core::secrets::GOG, &lasting) {
+                            return app.toast(ui, &format!("Could not sign in to GOG: {e}"), true);
+                        }
                         let count = account.owned.len();
                         *app.gog.write().unwrap() = Some(account.clone());
                         app.update_state(ui, |state| state.gog = Some(account));
@@ -262,6 +271,9 @@ impl App {
     pub fn gog_signout(&self, ui: &AppWindow) {
         self.gog_generation.fetch_add(1, Ordering::SeqCst);
         *self.gog.write().unwrap() = None;
+        // Before the save, which writes down a key the keyring could not be told to
+        // forget, to be forgotten at the next start.
+        self.keeper.forget(bilby_core::secrets::GOG);
         self.update_state(ui, |state| state.gog = None);
         let _ = std::fs::remove_dir_all(self.dirs.config.join("gog-session"));
         self.refresh_settings(ui);

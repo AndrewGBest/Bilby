@@ -785,7 +785,6 @@
  "Sign in to Steam in a browser": "在浏览器中登录 Steam",
  "Sign in to Steam with a QR code": "用二维码登录 Steam",
  "Sign in to Steam with a QR code, to see what you own": "用二维码登录 Steam，查看你拥有的内容",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "登录后可查看你已经拥有哪些 GOG 游戏。GOG 自己的登录页面会在一个小窗口中打开；Bilby 只向 GOG 请求一次列表，并且只把这份列表保存在此设备上。",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "登录后可查看你已拥有哪些 Steam 游戏。Bilby 只在此设备上保存你拥有的游戏列表。请选择方式：",
  "Sign in with GitHub": "使用 GitHub 登录",
  "Sign in with a QR code": "用二维码登录",
@@ -2222,5 +2221,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "加密保存登录信息，并在您登录系统时打开。适用于任何桌面环境。",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "适用于此系统的密钥环应用。Bilby 下次启动时会使用其中之一。",
  "The system's keyring could not be used: {}": "无法使用系统的密钥环：{}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "系统的密钥环已锁定或没有响应。在密钥环解锁的情况下重新启动 Bilby 之前，保存在其中的登录信息不会被使用；在此期间进行的登录会保存在只有您能读取的私有文件中。"
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "系统的密钥环已锁定或没有响应。在密钥环解锁的情况下重新启动 Bilby 之前，保存在其中的登录信息不会被使用；在此期间进行的登录会保存在只有您能读取的私有文件中。",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "登录以查看您已拥有哪些 GOG 游戏。GOG 自己的登录页面会在一个小窗口中打开。Bilby 会把 GOG 给它的密钥与您的其他登录信息保存在同一处，以便获取您的游戏；退出登录会将其删除。",
+ "The system's keyring did not answer.": "系统的密钥环没有响应。",
+ "Could not sign in to GOG: {}": "无法登录 GOG：{}"
 }

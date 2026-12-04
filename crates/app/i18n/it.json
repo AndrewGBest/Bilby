@@ -788,7 +788,6 @@
  "Sign in to Steam in a browser": "Accedi a Steam in un browser",
  "Sign in to Steam with a QR code": "Accedi a Steam con un codice QR",
  "Sign in to Steam with a QR code, to see what you own": "Accedi a Steam con un codice QR per vedere cosa possiedi",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "Accedi per vedere quali giochi GOG possiedi già. La pagina di accesso di GOG si apre in una piccola finestra; Bilby chiede l'elenco a GOG una sola volta e conserva solo quello, su questo dispositivo.",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "Accedi per vedere quali giochi Steam possiedi già. Bilby conserva solo l'elenco di ciò che possiedi, su questo dispositivo. Scegli come:",
  "Sign in with GitHub": "Accedi con GitHub",
  "Sign in with a QR code": "Accedi con un codice QR",
@@ -2250,5 +2249,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Conserva gli accessi cifrati e si apre con il tuo accesso al sistema. Funziona su qualsiasi desktop.",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "App portachiavi per questo sistema. Bilby ne userà una al prossimo avvio.",
  "The system's keyring could not be used: {}": "Impossibile usare il portachiavi del sistema: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Bilby non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Bilby non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere.",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Accedi per vedere quali giochi GOG possiedi già. La pagina di accesso di GOG si apre in una piccola finestra. Bilby conserva la chiave che GOG gli dà, nello stesso posto degli altri tuoi accessi, per poter recuperare i tuoi giochi; uscendo viene rimossa.",
+ "The system's keyring did not answer.": "Il portachiavi del sistema non ha risposto.",
+ "Could not sign in to GOG: {}": "Impossibile accedere a GOG: {}"
 }

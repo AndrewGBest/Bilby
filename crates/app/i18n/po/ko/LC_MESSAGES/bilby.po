@@ -3144,8 +3144,8 @@ msgid "Sign in to Steam with a QR code, to see what you own"
 msgstr "QR 코드로 Steam에 로그인해 보유한 게임 보기"
 
 msgctxt "SettingsCards"
-msgid "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device."
-msgstr "로그인하면 이미 가지고 있는 GOG 게임을 확인할 수 있습니다. GOG의 로그인 페이지가 작은 창으로 열립니다. Bilby는 GOG에 목록을 한 번만 요청하고, 그 목록만 이 기기에 보관합니다."
+msgid "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it."
+msgstr "로그인하면 이미 보유한 GOG 게임을 확인할 수 있습니다. GOG 자체 로그인 페이지가 작은 창에서 열립니다. Bilby는 GOG가 준 키를 다른 로그인 정보와 같은 곳에 보관해 게임을 가져올 수 있게 하며, 로그아웃하면 삭제됩니다."
 
 msgctxt "SettingsCards"
 msgid "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:"

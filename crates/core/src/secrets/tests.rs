@@ -368,7 +368,8 @@ fn every_entry_has_a_name_a_person_would_know_in_their_keyrings_list() {
     assert_eq!(label("github-token"), "GitHub sign-in");
     assert_eq!(label("qbittorrent-password"), "qBittorrent password");
     assert_eq!(label("indexers-key"), "Prowlarr or Jackett key");
-    assert_eq!(label("gog"), "gog", "a name not listed is shown as it is");
+    assert_eq!(label("gog"), "GOG sign-in");
+    assert_eq!(label("something-else"), "something-else", "a name not listed is shown as it is");
 }
 
 #[test]
@@ -389,4 +390,47 @@ fn a_system_without_a_keyring_is_offered_the_ones_it_can_install_its_own_desktop
     // Windows, a Mac and a phone bring their own.
     assert!(names("windows-x64", &[SourceKind::Winget], false).is_empty());
     assert!(names("android-arm64", &[SourceKind::FDroid], false).is_empty());
+}
+
+#[test]
+fn a_stores_key_is_kept_by_name_and_signing_out_forgets_it_now_or_at_the_next_start() {
+    let keyring = Arc::new(Pretend::default());
+    let mut state = State::default();
+    let keeper = started(&keyring, &mut state);
+    assert_eq!(keeper.take(GOG), None);
+    keeper.put(GOG, "gog-key").unwrap();
+    assert_eq!(keyring.has("gog").as_deref(), Some("gog-key"));
+    assert_eq!(keeper.take(GOG).as_deref(), Some("gog-key"));
+    let text = serde_json::to_string(&keeper.stow(&state)).unwrap();
+    assert!(!text.contains("gog-key"), "never in the settings file: {text}");
+    assert_eq!(label(GOG), "GOG sign-in");
+
+    // A keyring that will not take it: an error, so the person is not half signed in.
+    *keyring.full.lock().unwrap() = true;
+    assert!(keeper.put(GOG, "other").is_err());
+    *keyring.full.lock().unwrap() = false;
+
+    // Signed out while the keyring is locked: owed, and not offered meanwhile.
+    *keyring.locked.lock().unwrap() = true;
+    keeper.forget(GOG);
+    let written = keeper.stow(&state);
+    assert_eq!(written.settings.signed_out, ["gog"]);
+    assert_eq!(keeper.take(GOG), None);
+    *keyring.locked.lock().unwrap() = false;
+    assert_eq!(keeper.take(GOG), None, "not even once the keyring answers again");
+    // The next start forgets it.
+    let mut read = written.clone();
+    let keeper = started(&keyring, &mut read);
+    assert_eq!(keyring.has("gog"), None);
+    assert!(keeper.stow(&read).settings.signed_out.is_empty());
+
+    // Without a keyring it is kept in the private file, and forgotten from there.
+    let dir = std::env::temp_dir().join(format!("bilby-secrets-store-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let keeper = Keeper::new(Arc::new(FileVault::new(dir.join("secrets.json"))));
+    keeper.put(GOG, "gog-key").unwrap();
+    assert!(std::fs::read_to_string(dir.join("secrets.json")).unwrap().contains("gog-key"));
+    keeper.forget(GOG);
+    assert!(!dir.join("secrets.json").exists());
+    let _ = std::fs::remove_dir_all(&dir);
 }

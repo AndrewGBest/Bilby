@@ -785,7 +785,6 @@
  "Sign in to Steam in a browser": "ブラウザーで Steam にサインイン",
  "Sign in to Steam with a QR code": "QR コードで Steam にサインイン",
  "Sign in to Steam with a QR code, to see what you own": "QR コードで Steam にサインインして、持っているゲームを確認",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "サインインすると、すでに持っている GOG のゲームがわかります。GOG のサインインページが小さなウィンドウで開きます。Bilby は GOG に一度だけ一覧を問い合わせ、その一覧だけをこのデバイスに保存します。",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "サインインすると、すでに持っている Steam ゲームがわかります。Bilby が保存するのは持っているものの一覧だけで、このデバイス上に保存されます。方法を選んでください：",
  "Sign in with GitHub": "GitHub でサインイン",
  "Sign in with a QR code": "QR コードでサインイン",
@@ -2222,5 +2221,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "サインイン情報を暗号化して保存し、ログイン時に開きます。どのデスクトップでも使えます。",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "このシステムで使えるキーリングアプリ。Bilby は次回の起動時から使います。",
  "The system's keyring could not be used: {}": "システムのキーリングを使用できませんでした: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "システムのキーリングがロックされているか、応答しませんでした。キーリングのロックを解除して Bilby を起動し直すまで、そこに保存されたサインイン情報は使われません。その間に行ったサインインは、あなただけが読める非公開ファイルに保存されます。"
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "システムのキーリングがロックされているか、応答しませんでした。キーリングのロックを解除して Bilby を起動し直すまで、そこに保存されたサインイン情報は使われません。その間に行ったサインインは、あなただけが読める非公開ファイルに保存されます。",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "サインインすると、すでに持っている GOG のゲームがわかります。GOG のサインインページが小さなウィンドウで開きます。Bilby は GOG から受け取ったキーを、ほかのサインイン情報と同じ場所に保存し、あなたのゲームを取得できるようにします。サインアウトすると削除されます。",
+ "The system's keyring did not answer.": "システムのキーリングが応答しませんでした。",
+ "Could not sign in to GOG: {}": "GOG にサインインできませんでした: {}"
 }
