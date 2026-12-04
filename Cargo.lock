@@ -706,7 +706,7 @@ dependencies = [
  "i-slint-backend-testing",
  "i-slint-core",
  "image",
- "jni 0.21.1",
+ "jni 0.22.4",
  "openh264",
  "png",
  "rodio",
