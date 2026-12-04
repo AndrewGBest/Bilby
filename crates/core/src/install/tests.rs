@@ -330,7 +330,7 @@ mod planning_and_installing {
         assert!(crate::install::copy_downloaded(&dirs.downloads.join("missing"), &to, &dirs).is_err());
     }
 
-    fn temp_dirs(tag: &str) -> Dirs {
+    pub(super) fn temp_dirs(tag: &str) -> Dirs {
         let root = std::env::temp_dir().join(format!("bilby-install-{tag}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         Dirs {
@@ -858,4 +858,25 @@ fn a_program_that_closes_at_once_says_why_and_leaves_no_file() {
     assert!(said.contains("libfoo.so.3"), "{said}");
     assert!(!std::env::temp_dir().join(format!("bilby-launch-{}.log", std::process::id())).exists());
     let _ = std::fs::remove_dir_all(&folder);
+}
+
+#[test]
+fn parcels_left_from_an_earlier_run_are_thrown_away_and_nothing_else() {
+    let dirs = planning_and_installing::temp_dirs("sweep");
+    let (bundles, apks) = (dirs.cache.join("bundles"), dirs.cache.join("apks"));
+    for folder in [&bundles, &apks, &dirs.downloads, &dirs.cache.join("http")] {
+        std::fs::create_dir_all(folder).unwrap();
+    }
+    std::fs::write(bundles.join("left.flatpak"), "x").unwrap();
+    std::fs::write(apks.join(".left.apk.0123456789ab.download.part"), "x").unwrap();
+    std::fs::write(dirs.downloads.join("mine.apk"), "x").unwrap();
+    std::fs::write(dirs.cache.join("http").join("kept.json"), "x").unwrap();
+    sweep_parcels(&dirs);
+    assert!(
+        std::fs::read_dir(&bundles).unwrap().next().is_none() && std::fs::read_dir(&apks).unwrap().next().is_none()
+    );
+    assert!(dirs.downloads.join("mine.apk").exists(), "the person's own downloads are theirs");
+    assert!(dirs.cache.join("http").join("kept.json").exists());
+    // Nothing there to sweep is nothing to do.
+    sweep_parcels(&planning_and_installing::temp_dirs("sweep-none"));
 }
