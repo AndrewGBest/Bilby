@@ -440,6 +440,10 @@ msgctxt "DetailsBody"
 msgid "Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
 msgstr "Bilby は、それを承諾する最初のインストールの前に確認します。承諾したものはすべて［設定 › プライバシー］に一覧されます。"
 
+msgctxt "SettingsCards"
+msgid "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back."
+msgstr "Bilby は今そのフォルダーに書き込めません。フォルダーが戻れば、リストはまたそこに書き込まれます。"
+
 msgctxt "TvShell"
 msgid "Bilby checks the download is the genuine file"
 msgstr "Bilby がダウンロードしたファイルが本物か確認します"
@@ -4256,6 +4260,10 @@ msgstr[0] "{n} 件のアップデートがあります"
 msgctxt "TvShell"
 msgid "{}  Press OK to try again."
 msgstr "{}  OK を押すともう一度試します。"
+
+msgctxt "TvShell"
+msgid "{} (cannot be written just now)"
+msgstr "{}（今は書き込めません）"
 
 msgctxt "SamePanel"
 msgid "{} ({}) and {} ({}) are the same app."

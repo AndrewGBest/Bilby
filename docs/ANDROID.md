@@ -11,7 +11,7 @@ phone layout on a phone and the TV layout on a TV.
 | Starting, searching, opening an app's page | Run for real in an Android 14 emulator |
 | F-Droid and Google Play as sources | Shown. Google Play is handed over to; Bilby does not search it |
 | Opening a link or another store's page | Through Android's own "view" request (`crates/app/src/android.rs`) |
-| Installing a downloaded `.apk` | Not yet: the file is downloaded, but handing it to Android's installer is still to do |
+| Installing a downloaded `.apk` | Through Android's own installer, which asks the person each time. Run for real in an Android 14 emulator (an F-Droid app, start to "Installed") |
 | A real phone or an Android TV | Not tried |
 
 ## Build it

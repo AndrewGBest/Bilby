@@ -364,11 +364,13 @@ impl NetHttp {
     }
 
     fn call_within(&self, url: &str, deadline: Option<Duration>) -> Result<Answer> {
-        self.call_from(url, deadline, 0)
+        self.call_from(url, deadline, 0, None)
     }
 
-    /// The same, asking only for what comes after the first `from` bytes (0: all).
-    fn call_from(&self, url: &str, deadline: Option<Duration>, from: u64) -> Result<Answer> {
+    /// The same, asking only for what comes after the first `from` bytes (0: all), and
+    /// only if the file is still the one `tag` named (its ETag or date): a server whose
+    /// file has changed since then answers with the whole new one.
+    fn call_from(&self, url: &str, deadline: Option<Duration>, from: u64, tag: Option<&str>) -> Result<Answer> {
         if self.github_spent(url) {
             let hint = match self.github_token.is_some() {
                 true => "Try again in a few minutes.",
@@ -379,6 +381,9 @@ impl NetHttp {
         let mut request = self.request(url);
         if from > 0 {
             request = request.header("Range", &format!("bytes={from}-"));
+            if let Some(tag) = tag {
+                request = request.header("If-Range", tag);
+            }
         }
         let request = match deadline {
             Some(deadline) => request.config().timeout_global(Some(deadline)).build(),
@@ -627,10 +632,47 @@ impl Http for NetHttp {
     ) -> Result<String> {
         use std::io::{Read, Write};
         let partial = resume_file(dest);
-        let had = std::fs::metadata(&partial).map(|file| file.len()).unwrap_or(0);
-        let resp = self.call_from(url, None, had)?;
-        // Carried on only where the server sent the rest of this very file ("206",
-        // from where it stopped); otherwise from the start.
+        let note_file = resume_tag(dest);
+        // Carried on only from a part Bilby itself left, of a file the server named (an
+        // ETag, or its date), and only if the server still has that file. The note says
+        // how long the part was and its checksum: a part that is not that (planted
+        // beside it, or changed since) is not built on, nor is one of a file replaced
+        // at the same address. Otherwise the download starts again.
+        let mut hasher = Sha256::new();
+        let note = Note::read(&note_file);
+        let mut had = 0;
+        if let Some(note) = &note {
+            if let Ok(mut before) = std::fs::File::open(&partial) {
+                let mut buf = vec![0u8; 64 * 1024];
+                let mut length = 0u64;
+                loop {
+                    let n = before.read(&mut buf)?;
+                    if n == 0 {
+                        break;
+                    }
+                    hasher.update(&buf[..n]);
+                    length += n as u64;
+                }
+                if length == note.length && length > 0 && hex(&hasher.clone().finalize()) == note.sha256 {
+                    had = length;
+                }
+            }
+        }
+        if had == 0 {
+            hasher = Sha256::new();
+        }
+        let tag = note.as_ref().map(|note| note.tag.as_str()).filter(|_| had > 0);
+        let resp = match self.call_from(url, None, had, tag) {
+            Ok(resp) => resp,
+            // The server will not give the rest (the part is already the whole file, or
+            // the file there is now shorter): from the start, once.
+            Err(Error::Status { .. }) if had > 0 => {
+                forget_resume(dest);
+                return self.download_resuming(url, dest, progress);
+            }
+            Err(e) => return Err(e),
+        };
+        // ("206", from where it stopped; anything else is the whole file again.)
         let carried_on = had > 0
             && resp.status().as_u16() == 206
             && header(&resp, "content-range").is_some_and(|range| range.starts_with(&format!("bytes {had}-"))); // (not shown)
@@ -643,48 +685,73 @@ impl Http for NetHttp {
         if let Some(parent) = dest.parent() {
             std::fs::create_dir_all(parent)?;
         }
-        let mut hasher = Sha256::new();
+        // What the server calls this file, for the next try. A weak ETag ("W/…") does
+        // not promise the same bytes, so the date is used; with neither, nothing is
+        // kept to carry on from.
+        let named = match (carried_on, &note) {
+            (true, Some(note)) => Some(note.tag.clone()),
+            _ => header(&resp, "etag")
+                .filter(|tag| !tag.starts_with("W/")) // (not shown)
+                .or_else(|| header(&resp, "last-modified"))
+                .map(str::to_string),
+        };
         let mut file = if carried_on {
-            // What came before counts in the checksum of the whole.
-            let mut before = std::fs::File::open(&partial)?;
-            let mut buf = vec![0u8; 64 * 1024];
-            loop {
-                let n = before.read(&mut buf)?;
-                if n == 0 {
-                    break;
-                }
-                hasher.update(&buf[..n]);
-            }
             std::fs::OpenOptions::new().append(true).open(&partial)?
         } else {
+            hasher = Sha256::new();
+            let _ = std::fs::remove_file(&note_file);
             std::fs::File::create(&partial)?
+        };
+        // Stopped part way (paused, cancelled, cut off): what came is kept with its note.
+        let keep = |file: std::fs::File, hasher: &Sha256, done: u64| {
+            drop(file);
+            match &named {
+                Some(tag) if done > 0 => {
+                    Note { tag: tag.clone(), length: done, sha256: hex(&hasher.clone().finalize()) }.write(&note_file)
+                }
+                _ => forget_resume(dest),
+            }
         };
         let mut reader = resp.into_body().into_reader();
         let mut buf = vec![0u8; 64 * 1024];
         loop {
-            // Gone quiet or cut off: what has come is kept, to carry on from.
-            let n = reader
-                .read(&mut buf)
-                .map_err(|_| Error::Network(format!("{}: the download stopped. Try again.", host_of(url))))?;
+            let n = match reader.read(&mut buf) {
+                Ok(n) => n,
+                Err(_) => {
+                    keep(file, &hasher, done);
+                    return Err(Error::Network(format!("{}: the download stopped. Try again.", host_of(url))));
+                }
+            };
             if n == 0 {
                 break;
             }
-            file.write_all(&buf[..n])?;
+            if let Err(e) = file.write_all(&buf[..n]) {
+                // (A full disk: nothing half-written is kept to trip over.)
+                drop(file);
+                forget_resume(dest);
+                return Err(e.into());
+            }
             hasher.update(&buf[..n]);
             done += n as u64;
             if done > MOST_DOWNLOADED {
                 drop(file);
-                let _ = std::fs::remove_file(&partial);
+                forget_resume(dest);
                 return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
             }
-            // Paused or cancelled: kept, as said above.
             if !progress(done, total) {
+                keep(file, &hasher, done);
                 return Err(Error::Cancelled);
             }
+        }
+        // Shorter than the server said it would be: cut off, not finished.
+        if total.is_some_and(|total| done < total) {
+            keep(file, &hasher, done);
+            return Err(Error::Network(format!("{}: the download stopped. Try again.", host_of(url))));
         }
         file.flush()?;
         drop(file);
         std::fs::rename(&partial, dest)?;
+        let _ = std::fs::remove_file(&note_file);
         Ok(hex(&hasher.finalize()))
     }
 
@@ -753,6 +820,67 @@ pub fn resume_file(dest: &Path) -> std::path::PathBuf {
     let mut name = dest.file_name().unwrap_or_default().to_os_string();
     name.push(".part");
     dest.with_file_name(name)
+}
+
+/// Where the note about that unfinished file is kept (see `Http::download_resuming`):
+/// in the folder given to [`keep_resume_notes_in`], which is Bilby's own and nobody
+/// else's to write in, under a name made from where the part is; beside the part
+/// (`<name>.part.tag`) only where no such folder was given.
+pub fn resume_tag(dest: &Path) -> std::path::PathBuf {
+    match RESUME_NOTES.get() {
+        Some(folder) => {
+            let part = resume_file(dest);
+            folder.join(format!("{}.note", &hex(&Sha256::digest(part.to_string_lossy().as_bytes()))[..32]))
+        }
+        None => {
+            let mut name = dest.file_name().unwrap_or_default().to_os_string();
+            name.push(".part.tag");
+            dest.with_file_name(name)
+        }
+    }
+}
+
+static RESUME_NOTES: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
+
+/// Keep the notes about unfinished downloads in this folder (Bilby's own cache), made
+/// if need be. Said once, at the start.
+pub fn keep_resume_notes_in(folder: &Path) {
+    if std::fs::create_dir_all(folder).is_ok() {
+        let _ = RESUME_NOTES.set(folder.to_path_buf());
+    }
+}
+
+/// What is kept about an unfinished download: what the server called the file, and how
+/// long the part was and its checksum when Bilby left it.
+struct Note {
+    tag: String,
+    length: u64,
+    sha256: String,
+}
+
+impl Note {
+    fn read(file: &Path) -> Option<Note> {
+        let text = std::fs::read_to_string(file).ok()?;
+        let mut lines = text.lines();
+        let (sha256, length, tag) = (lines.next()?, lines.next()?.parse().ok()?, lines.next()?);
+        (!tag.trim().is_empty()).then(|| Note { tag: tag.trim().to_string(), length, sha256: sha256.to_string() })
+    }
+
+    fn write(&self, file: &Path) {
+        // (The cache may have been cleared since the start.)
+        if let Some(folder) = file.parent() {
+            let _ = std::fs::create_dir_all(folder);
+        }
+        if std::fs::write(file, format!("{}\n{}\n{}\n", self.sha256, self.length, self.tag)).is_err() {
+            let _ = std::fs::remove_file(file);
+        }
+    }
+}
+
+/// Throw away an unfinished download to `dest`, and what was kept about it.
+pub fn forget_resume(dest: &Path) {
+    let _ = std::fs::remove_file(resume_file(dest));
+    let _ = std::fs::remove_file(resume_tag(dest));
 }
 
 /// A name beside `dest` for the download on its way there, its own among any

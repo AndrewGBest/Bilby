@@ -1021,6 +1021,15 @@ fn flathubs_install_links_open_the_apps_page() {
     s.app.search(&s.ui, file.to_string_lossy().as_ref());
     assert_eq!(s.store().get_app().id, "flathub:io.quillpad.Quillpad");
     assert!(s.store().get_details_open());
+    // As the desktop hands it over: an address, with what is not plain letters encoded.
+    let spaced = s.dirs.downloads.join("io.quillpad.Quillpad (1).flatpakref");
+    std::fs::copy(&file, &spaced).unwrap();
+    s.store().invoke_close_details();
+    let address =
+        format!("file://{}", spaced.to_string_lossy().replace(' ', "%20").replace('(', "%28").replace(')', "%29"));
+    s.app.search(&s.ui, &address);
+    assert!(s.store().get_details_open(), "{}", s.store().get_toast());
+    assert_eq!(s.store().get_app().id, "flathub:io.quillpad.Quillpad");
     s.app.search(&s.ui, "appstream://org.sundial.Sundial");
     assert_eq!(s.store().get_app().id, "flathub:org.sundial.Sundial");
     // A file for another repository is not taken as Flathub's.

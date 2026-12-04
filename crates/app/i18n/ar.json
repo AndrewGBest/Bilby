@@ -2345,5 +2345,9 @@
  "For ages (in Family mode)": "للأعمار (في وضع العائلة)",
  "For ages: what is rated for older children is left out too": "للأعمار: يُستبعد أيضًا ما صُنّف لأطفال أكبر سنًا",
  "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "تُستبعد أيضًا الألعاب والتطبيقات المصنفة لأطفال أكبر سنًا، حسب التصنيف في بلدك (PEGI أو ESRB أو USK) أو تصنيف التطبيق نفسه. كثير من التطبيقات بلا تصنيف، وتلك تُعرض.",
- "Up to {}": "حتى {}"
+ "Up to {}": "حتى {}",
+ "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.": "لا يستطيع Bilby الكتابة في ذلك المجلد الآن. ستُكتب قائمتك هناك من جديد عند عودة المجلد.",
+ "{} (cannot be written just now)": "{} (تتعذّر الكتابة الآن)",
+ "A PIN guards this device: switch automatic updates on in Settings first.": "هذا الجهاز محمي برمز PIN: فعِّل التحديثات التلقائية من الإعدادات أولًا.",
+ "{} is not there": "{} غير موجود"
 }

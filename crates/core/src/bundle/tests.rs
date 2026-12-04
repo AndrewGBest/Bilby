@@ -49,6 +49,7 @@ fn bilbys_own_list_is_read_and_anything_else_is_not() {
         name: "GIMP".into(),
         author: String::new(),
         summary: String::new(),
+        brought: false,
     });
     let text = state.backup_json().unwrap();
     let wanted = read(&text).unwrap();

@@ -2233,5 +2233,9 @@
  "For ages (in Family mode)": "Für das Alter (im Familienmodus)",
  "For ages: what is rated for older children is left out too": "Für das Alter: Was für ältere Kinder eingestuft ist, wird auch ausgelassen",
  "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "Spiele und Apps, die für ältere Kinder eingestuft sind, werden auch ausgelassen, nach der Einstufung in deinem Land (PEGI, ESRB, USK) oder der eigenen der App. Viele Apps haben keine Einstufung; diese werden angezeigt.",
- "Up to {}": "Bis {}"
+ "Up to {}": "Bis {}",
+ "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.": "Bilby kann gerade nicht in diesen Ordner schreiben. Deine Liste wird dort wieder abgelegt, sobald der Ordner zurück ist.",
+ "{} (cannot be written just now)": "{} (gerade nicht beschreibbar)",
+ "A PIN guards this device: switch automatic updates on in Settings first.": "Eine PIN schützt dieses Gerät: Schalte zuerst die automatischen Updates in den Einstellungen ein.",
+ "{} is not there": "{} ist nicht da"
 }

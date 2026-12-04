@@ -560,6 +560,7 @@ export component TvShell inherits Rectangle {
             // The on-screen keyboard comes up: a remote has no letters.
             root.zone = 1;
             scope.focus();
+            Store.osk-secret = false;
             Store.osk-open();
             root.osk = true;
         } else if (root.tab == 3) {
@@ -707,6 +708,8 @@ export component TvShell inherits Rectangle {
         root.typing = which;
         Store.tv-typed = start;
         Store.osk-target = 5;
+        // qBittorrent's password and the indexers' key are secrets.
+        Store.osk-secret = which == 3 || which == 5;
         Store.osk-open();
         root.osk = true;
     }
@@ -992,6 +995,9 @@ export component TvShell inherits Rectangle {
         } else if (root.m == root.o-pause && root.c-pause > 0) {
             if (root.busy) {
                 Store.pause-install();
+                // Back to the page, where the main button now says Resume: this row
+                // turns into "Cancel the download", and a second OK must not land on it.
+                root.more = false;
             } else {
                 Store.discard-paused(Store.app.id);
             }
@@ -1057,6 +1063,7 @@ export component TvShell inherits Rectangle {
                 // The other listing's name is typed on the keyboard.
                 Store.same-query = "";
                 Store.osk-target = 4;
+                Store.osk-secret = false;
                 Store.osk-open();
                 root.osk = true;
             } else {
@@ -1166,6 +1173,7 @@ export component TvShell inherits Rectangle {
     }
     function w-type(field: int) {
         Store.osk-target = field;
+        Store.osk-secret = false;
         Store.osk-open();
         root.osk = true;
     }
@@ -2908,7 +2916,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Keep my list in a synced folder");
-                        value: Store.sync-folder != "" ? Store.sync-folder : @tr("Off");
+                        value: Store.sync-folder == "" ? @tr("Off") : Store.sync-problem ? @tr("{} (cannot be written just now)", Store.sync-folder) : Store.sync-folder;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-sync;
                         clicked => { root.sys-row = root.r-sync; root.extra-ok(); }
                     }
@@ -4598,7 +4606,7 @@ export component TvShell inherits Rectangle {
                 Text {
                     x: 12 * u;
                     width: parent.width - 24 * u;
-                    text: (root.typing == 3 || root.typing == 5 ? @tr("{n} character typed" | "{n} characters typed" % Store.tv-typed.character-count) : Store.tv-typed) + "▏";
+                    text: (Store.osk-secret ? @tr("{n} character typed" | "{n} characters typed" % Store.tv-typed.character-count) : Store.tv-typed) + "▏";
                     color: Theme.text;
                     font-size: 15 * u;
                     vertical-alignment: center;

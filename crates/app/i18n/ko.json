@@ -2205,5 +2205,9 @@
  "For ages (in Family mode)": "연령(가족 모드에서)",
  "For ages: what is rated for older children is left out too": "연령: 더 나이 많은 아이용으로 등급이 매겨진 것도 제외됩니다",
  "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "더 나이 많은 아이용으로 등급이 매겨진 게임과 앱도 사용자 국가의 등급(PEGI, ESRB, USK) 또는 앱 자체 등급에 따라 제외됩니다. 등급이 없는 앱이 많으며, 그런 앱은 표시됩니다.",
- "Up to {}": "{}세까지"
+ "Up to {}": "{}세까지",
+ "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.": "Bilby가 지금 그 폴더에 쓸 수 없습니다. 폴더가 돌아오면 목록이 다시 그곳에 기록됩니다.",
+ "{} (cannot be written just now)": "{} (지금은 쓸 수 없음)",
+ "A PIN guards this device: switch automatic updates on in Settings first.": "이 기기는 PIN으로 보호됩니다. 먼저 설정에서 자동 업데이트를 켜세요.",
+ "{} is not there": "{}이(가) 없습니다"
 }

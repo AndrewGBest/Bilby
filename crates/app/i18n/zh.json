@@ -2205,5 +2205,9 @@
  "For ages (in Family mode)": "适用年龄（家庭模式下）",
  "For ages: what is rated for older children is left out too": "适用年龄：为较大儿童评级的内容也会被排除",
  "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "为较大儿童评级的游戏和应用也会被排除，依据你所在国家的评级（PEGI、ESRB、USK）或应用自身的评级。许多应用没有评级，这些应用会显示。",
- "Up to {}": "{} 岁及以下"
+ "Up to {}": "{} 岁及以下",
+ "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.": "Bilby 暂时无法写入该文件夹。文件夹恢复后，你的列表会再次写入。",
+ "{} (cannot be written just now)": "{}（暂时无法写入）",
+ "A PIN guards this device: switch automatic updates on in Settings first.": "此设备受 PIN 保护：请先在设置中开启自动更新。",
+ "{} is not there": "{} 不存在"
 }

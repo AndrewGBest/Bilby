@@ -2205,5 +2205,9 @@
  "For ages (in Family mode)": "対象年齢（ファミリーモードで）",
  "For ages: what is rated for older children is left out too": "対象年齢：年上の子ども向けに区分されたものも除外します",
  "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.": "年上の子ども向けに区分されたゲームやアプリも、あなたの国の区分（PEGI、ESRB、USK）またはアプリ自身の区分に従って除外します。区分のないアプリも多く、それらは表示されます。",
- "Up to {}": "{} 歳まで"
+ "Up to {}": "{} 歳まで",
+ "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.": "Bilby は今そのフォルダーに書き込めません。フォルダーが戻れば、リストはまたそこに書き込まれます。",
+ "{} (cannot be written just now)": "{}（今は書き込めません）",
+ "A PIN guards this device: switch automatic updates on in Settings first.": "このデバイスは PIN で保護されています。先に設定で自動アップデートをオンにしてください。",
+ "{} is not there": "{} がありません"
 }

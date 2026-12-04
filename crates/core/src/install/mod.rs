@@ -769,11 +769,17 @@ fn staged_for(folder: &Path, asset: &Asset) -> PathBuf {
     folder.join(format!(".{}.{}.download", safe_file_name(&asset.name), &address[..12]))
 }
 
-/// What a paused (or broken-off) download of this file has fetched so far, to be thrown
-/// away when the person cancels it: beside where it is fetched to.
+/// What a paused (or broken-off) download of this file has fetched so far: beside where
+/// it is fetched to.
 pub fn unfinished(plan: &InstallPlan, asset: &Asset, dirs: &Dirs) -> PathBuf {
     let folder = if plan.action == Action::FlatpakBundle { dirs.cache.join("bundles") } else { dirs.downloads.clone() };
     crate::http::resume_file(&staged_for(&folder, asset))
+}
+
+/// Throw that away, with what was kept about it: the person cancelled it.
+pub fn discard_unfinished(plan: &InstallPlan, asset: &Asset, dirs: &Dirs) {
+    let folder = if plan.action == Action::FlatpakBundle { dirs.cache.join("bundles") } else { dirs.downloads.clone() };
+    crate::http::forget_resume(&staged_for(&folder, asset));
 }
 
 pub(crate) fn free_name(folder: &Path, name: &str) -> PathBuf {

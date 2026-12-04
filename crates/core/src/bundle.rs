@@ -86,6 +86,7 @@ pub fn for_here(wanted: Vec<Wanted>, sources: &[SourceKind], platform: &Platform
                 name: known.name.clone(),
                 author: summary.author,
                 summary: known.summary.clone(),
+                brought: true,
             }),
             // Its own store is one this device uses.
             None if sources.contains(&id.source) => Some(Favourite {
@@ -93,6 +94,7 @@ pub fn for_here(wanted: Vec<Wanted>, sources: &[SourceKind], platform: &Platform
                 name: app.name.clone(),
                 author: String::new(),
                 summary: String::new(),
+                brought: true,
             }),
             None => None,
         };

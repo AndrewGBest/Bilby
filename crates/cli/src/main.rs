@@ -427,6 +427,9 @@ fn upgrade(catalog: &Catalog, dirs: &Dirs, state_path: &Path, named: &[String]) 
     if let Some(unknown) = named.iter().find(|id| !wanted.iter().any(|app| app.id.eq_ignore_ascii_case(id))) {
         return Err(format!("{unknown} is not in the library; see `bilby-cli library`"));
     }
+    // (Only what has an id that can be read: each answer below is matched to its app
+    // by its place in the list.)
+    let wanted: Vec<_> = wanted.into_iter().filter(|a| AppId::parse(&a.id).is_some()).collect();
     let apps: Vec<_> = wanted.iter().filter_map(|a| Some((AppId::parse(&a.id)?, a.version.clone()))).collect();
     let statuses = catalog.check_updates(&apps);
     let (mut done, mut failed) = (0, 0);
@@ -477,8 +480,8 @@ fn upgrade(catalog: &Catalog, dirs: &Dirs, state_path: &Path, named: &[String]) 
 
 /// Take an app out of the library, and uninstall what the store put on this computer
 /// for it: a file it placed (in its own Applications folder only), its menu entry, a
-/// Flatpak. What the system's package manager installed is its to remove: the command
-/// is said.
+/// Flatpak. What the system's package manager installed is its to remove: that it is
+/// still there is said.
 fn remove(dirs: &Dirs, state_path: &Path, id: &str) -> Result<(), String> {
     let mut state = state_to_change(state_path)?;
     let entry = state.remove(id).ok_or_else(|| format!("{id} is not in the library; see `bilby-cli library`"))?;
@@ -500,6 +503,13 @@ fn remove(dirs: &Dirs, state_path: &Path, id: &str) -> Result<(), String> {
     }
     state.save(state_path).map_err(|e| format!("the library could not be saved: {e}"))?;
     println!("{} is no longer in the library.", entry.name);
+    let systems = AppId::parse(&entry.id).is_some_and(|id| {
+        use bilby_core::model::SourceKind::*;
+        matches!(id.source, Pacman | Apt | Dnf | Zypper | Aur | Snap | Winget | Homebrew)
+    });
+    if systems {
+        println!("It is still installed: your system's own package manager put it there, and removes it.");
+    }
     Ok(())
 }
 

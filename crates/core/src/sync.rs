@@ -11,6 +11,9 @@ use crate::platform::Platform;
 use crate::state::{Favourite, State};
 use std::path::{Path, PathBuf};
 
+/// The most a list of apps in the folder may weigh to be read.
+const LARGEST_LIST: u64 = 4 << 20;
+
 /// This device's file in the folder.
 pub fn own_file(folder: &Path, device_id: &str) -> PathBuf {
     folder.join(format!("bilby-{device_id}.json"))
@@ -29,8 +32,14 @@ pub fn new_device_id() -> String {
 
 /// Write this device's list into the folder (written beside and renamed, so another
 /// device never reads half of it).
+///
+/// The folder has to be there: one that has gone (a stick pulled out, a share not
+/// mounted) is not made again, or the list would be written under the empty place
+/// where it was, on this device's own disk.
 pub fn write(folder: &Path, device_id: &str, state: &State) -> crate::Result<()> {
-    std::fs::create_dir_all(folder)?;
+    if !folder.is_dir() {
+        return Err(crate::Error::NotFound(format!("{} is not there", folder.display())));
+    }
     let file = own_file(folder, device_id);
     let part = file.with_extension("json.part");
     std::fs::write(&part, state.backup_json()?)?;
@@ -53,6 +62,8 @@ pub fn others(folder: &Path, device_id: &str) -> Vec<Wanted> {
     files.sort();
     files
         .iter()
+        // A list of apps is small: anything else by that name is not read.
+        .filter(|file| std::fs::metadata(file).is_ok_and(|m| m.is_file() && m.len() <= LARGEST_LIST))
         .filter_map(|file| std::fs::read_to_string(file).ok())
         .filter_map(|text| bundle::read(&text))
         .flatten()
@@ -61,7 +72,9 @@ pub fn others(folder: &Path, device_id: &str) -> Vec<Wanted> {
 
 /// What the other devices have that this one has not yet been offered: each as this
 /// device has it, not installed here, not a favourite here, and never brought in
-/// before. With the ids (as the other devices name them) to remember as brought in.
+/// before. With the ids (as the other devices name them) to remember as brought in:
+/// only those this device has a version of now, so that one it cannot have yet (its
+/// store switched off here) is offered once it can.
 pub fn new_here(
     state: &State,
     others: Vec<Wanted>,
@@ -72,12 +85,16 @@ pub fn new_here(
         .into_iter()
         .filter(|wanted| !state.synced.iter().any(|seen| seen.eq_ignore_ascii_case(&wanted.id)))
         .collect();
-    let seen: Vec<String> = fresh.iter().map(|wanted| wanted.id.clone()).collect();
-    let apps = bundle::for_here(fresh, sources, platform)
-        .apps
-        .into_iter()
-        .filter(|app| state.installed(&app.id).is_none() && !state.is_favourite(&app.id))
-        .collect();
+    let (mut apps, mut seen): (Vec<Favourite>, Vec<String>) = (Vec::new(), Vec::new());
+    for wanted in fresh {
+        let id = wanted.id.clone();
+        let Some(app) = bundle::for_here(vec![wanted], sources, platform).apps.pop() else { continue };
+        seen.push(id);
+        let known = |id: &str| apps.iter().any(|other: &Favourite| other.id.eq_ignore_ascii_case(id));
+        if state.installed(&app.id).is_none() && !state.is_favourite(&app.id) && !known(&app.id) {
+            apps.push(app);
+        }
+    }
     (apps, seen)
 }
 

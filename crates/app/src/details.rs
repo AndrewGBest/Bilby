@@ -438,6 +438,18 @@ impl App {
     }
 
     pub(crate) fn show_details(&self, ui: &AppWindow, details: AppDetails) {
+        // A favourite that came by a list has now been looked at: it goes by the name
+        // its store gives it, not the one the list gave, and is the person's own.
+        let id = details.summary.id.to_string();
+        if self.state().favourites.iter().any(|f| f.brought && f.id.eq_ignore_ascii_case(&id)) {
+            let name = details.summary.name.clone();
+            self.update_state(ui, |state| {
+                for favourite in state.favourites.iter_mut().filter(|f| f.id.eq_ignore_ascii_case(&id)) {
+                    favourite.brought = false;
+                    favourite.name = name.clone();
+                }
+            });
+        }
         let store = ui.global::<Store>();
         // A Steam game that costs money and is not known to be the person's leads
         // with its page in Steam, where it is bought, not with an install that
@@ -875,6 +887,7 @@ impl App {
             name: card.name.to_string(),
             author: card.author.to_string(),
             summary: card.summary.to_string(),
+            brought: false,
         };
         let mut added = false;
         self.update_state(ui, |state| added = state.toggle_favourite(favourite));

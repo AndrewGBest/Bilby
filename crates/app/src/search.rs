@@ -164,9 +164,12 @@ impl App {
         let flatpakref =
             query.to_lowercase().ends_with(".flatpakref") && (!query.contains("://") || query.starts_with("file://"));
         if flatpakref {
-            let path = query.strip_prefix("file://").unwrap_or(&query);
-            let app = std::fs::read_to_string(path)
-                .ok()
+            // (Such a file is a few lines: anything large by that name is not read.)
+            let path = bilby_core::torrent::local_path(&query);
+            let small = std::fs::metadata(&path).is_ok_and(|file| file.is_file() && file.len() <= 64 * 1024);
+            let app = small
+                .then(|| std::fs::read_to_string(&path).ok())
+                .flatten()
                 .and_then(|text| bilby_core::source::flathub::app_of_flatpakref(&text));
             return match app {
                 Some(app) => self.open(ui, &format!("flathub:{app}")),

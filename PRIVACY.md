@@ -31,6 +31,9 @@ was asked of it, and its own privacy policy applies. The
 - the Internet Archive, with every search, unless switched off;
 - ProtonDB, the ratings service GNOME and KDE use, and Cisco (once, for the trailer
   decoder), as described there;
+- nobody, for two things that stay with you: a TV's page for typing on a phone is
+  answered only on your own network, and never for a password; a list of your apps
+  kept in a synced folder is a file there, readable by whoever can read that folder;
 - for a torrent, everyone else sharing it: they see your network address and which
   torrent you are fetching, in public;
 - Steam, GOG and GitHub, only if you sign in to them, and only for what the README
