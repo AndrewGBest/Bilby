@@ -609,6 +609,9 @@ fn system(catalog: &Catalog, what: Option<&str>) -> Result<(), String> {
             if check.restart_needed {
                 println!("A restart is needed to finish an earlier update.");
             }
+            if let Some(newer) = &check.newer_release {
+                println!("A newer release of this system is out: {newer}. Its own upgrader moves to it.");
+            }
             Ok(())
         }
         // The system's packages and Flatpaks. The tools are run whatever the lists on

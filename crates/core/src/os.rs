@@ -528,6 +528,9 @@ pub struct Check {
     /// When the list of available packages was last fetched, where checking relies on
     /// it (apt, and pacman without `checkupdates`).
     pub lists_fetched: Option<u64>,
+    /// A whole new release of the system is out, by its own word, where Bilby does not
+    /// move to it itself: its name ("24.04.5 LTS").
+    pub newer_release: Option<String>,
     /// An update of the system is being installed right now, by whoever started it:
     /// one begun before Bilby was closed and opened again, say.
     pub installing: bool,
@@ -765,6 +768,23 @@ fn newer_release(host: &dyn Host) -> Option<Pending> {
     })
 }
 
+/// Ubuntu's own answer to whether a newer release is out for this one (it follows the
+/// person's choice of long-term releases only, or every one): `do-release-upgrade -c`
+/// says "New release '24.04.5 LTS' available." Moving to it is left to Ubuntu's own
+/// upgrader, which asks its questions as it goes. [Run in an Ubuntu 22.04 container.]
+fn newer_ubuntu(host: &dyn Host, report: &Report) -> Option<String> {
+    if !report.managers.contains(&Manager::Apt) || !host.has("do-release-upgrade") {
+        return None;
+    }
+    let out = host.run("do-release-upgrade", &["-c"]).ok()?;
+    let said = out.stdout.lines().find_map(|line| line.trim().strip_prefix("New release '"))?; // (not shown)
+    let name = said.split('\'').next()?.trim();
+    // (A name, not whatever else a line might hold.)
+    let plain =
+        !name.is_empty() && name.len() <= 40 && name.chars().all(|c| c.is_ascii_alphanumeric() || " .-".contains(c));
+    plain.then(|| name.to_string())
+}
+
 /// Is a whole-image system in the middle of changing itself? Its updater works on
 /// after the program that asked has gone, and says so when asked how things stand.
 pub fn image_changing(host: &dyn Host) -> bool {
@@ -937,6 +957,7 @@ pub fn check(host: &dyn Host, report: &Report) -> Check {
         }
     }
     check.restart_needed = restart_needed(host);
+    check.newer_release = newer_ubuntu(host, report);
     check.installing = report.managers.contains(&Manager::RpmOstree) && image_changing(host);
     check.lists_fetched = if report.managers.contains(&Manager::Apt) {
         host.modified("/var/lib/apt/periodic/update-success-stamp").or_else(|| host.modified("/var/lib/apt/lists"))
@@ -1308,6 +1329,39 @@ pub fn demo_host(platform: &Platform) -> FakeHost {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ubuntu_says_when_a_newer_release_is_out() {
+        let platform = Platform::preset("linux-x64-debian").unwrap();
+        // As Ubuntu 22.04 answered in a container.
+        let said = "Checking for a new Ubuntu release\nNew release '24.04.5 LTS' available.\nRun 'do-release-upgrade' to upgrade to it.\n";
+        let host = FakeHost::default()
+            .program("apt-get")
+            .program("do-release-upgrade")
+            .command("apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade", 0, "")
+            .command("do-release-upgrade -c", 0, said);
+        let report = describe(&host, &platform);
+        assert_eq!(check(&host, &report).newer_release.as_deref(), Some("24.04.5 LTS"));
+        // None out, the tool missing (Debian), or an answer that is not a name.
+        let none = FakeHost::default()
+            .program("apt-get")
+            .program("do-release-upgrade")
+            .command("apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade", 0, "")
+            .command("do-release-upgrade -c", 1, "Checking for a new Ubuntu release\nNo new release found.\n");
+        assert_eq!(check(&none, &describe(&none, &platform)).newer_release, None);
+        let debian = FakeHost::default().program("apt-get").command(
+            "apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade",
+            0,
+            "",
+        );
+        assert_eq!(check(&debian, &describe(&debian, &platform)).newer_release, None);
+        let odd = FakeHost::default()
+            .program("apt-get")
+            .program("do-release-upgrade")
+            .command("apt-get -s -o Debug::NoLocking=true --with-new-pkgs upgrade", 0, "")
+            .command("do-release-upgrade -c", 0, "New release '<b>$(rm)</b>' available.");
+        assert_eq!(check(&odd, &describe(&odd, &platform)).newer_release, None);
+    }
 
     #[test]
     fn firmware_is_checked_and_updated_through_fwupd() {

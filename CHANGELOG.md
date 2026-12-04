@@ -6,6 +6,10 @@ any release may change how something works.
 
 ## Unreleased
 
+- On Ubuntu, the device page says when a newer release of the system is out (by Ubuntu's
+  own check, which follows your choice of long-term releases or every one), and that
+  Ubuntu's own upgrader moves to it. `bilby-cli system` says it too.
+
 - Firmware updates: where fwupd is installed, updates for the device's firmware and for
   what is plugged into it are listed with the system's, and installed through fwupd,
   which asks for your password itself. Never with nobody there, and a restart it needs

@@ -2237,5 +2237,6 @@
  "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.": "O Bilby não consegue gravar nessa pasta agora. Sua lista voltará a ser gravada lá quando a pasta estiver de volta.",
  "{} (cannot be written just now)": "{} (não pode ser gravada agora)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "Um PIN protege este dispositivo: ative primeiro as atualizações automáticas nas Configurações.",
- "{} is not there": "{} não está lá"
+ "{} is not there": "{} não está lá",
+ "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.": "Há uma versão mais nova deste sistema: {}. O atualizador do próprio sistema passa para ela (no Ubuntu, o Atualizador de programas, ou do-release-upgrade num terminal). Instale primeiro as atualizações que esperam aqui."
 }

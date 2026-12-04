@@ -46,6 +46,17 @@ impl App {
             store.set_system_log(log.into());
         }
         let check = self.system_check.lock().unwrap().clone();
+        // A whole new release, where moving to it is the system's own upgrader's work:
+        // said under the updates, which are still worth installing first.
+        if let Some(newer) = check.as_ref().and_then(|c| c.newer_release.as_deref()) {
+            let said = l("A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.")
+                .replace("{}", newer);
+            let note = match report.note.is_empty() {
+                true => said,
+                false => format!("{} {said}", crate::i18n::tr(&report.note)),
+            };
+            store.set_system_note(note.into());
+        }
         let pending = check.as_ref().map(|c| c.pending.clone()).unwrap_or_default();
         let rows: Vec<SystemUpdate> = pending
             .iter()

@@ -927,6 +927,7 @@
   "A modern video player for Mac.",
   "A music player for your own collection.",
   "A newer Bilby is installed. Restart Bilby to start using it.",
+  "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.",
   "A package for Linux. Installing it changes the system: do so only if you trust where it came from.",
   "A post-modern modal text editor.",
   "A private YouTube player",
