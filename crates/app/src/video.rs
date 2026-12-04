@@ -99,13 +99,47 @@ fn fetch(http: &dyn Http, folder: &Path, url: &str, stop: &AtomicBool) -> Result
     bytes
 }
 
+/// How many pieces are fetched ahead of the one being played. A piece lasts a few
+/// seconds, so this is that many times a few seconds for the network to be slow in.
+const AHEAD: usize = 2;
+
+/// The pieces of a stream, fetched one after another ahead of whoever plays them, each
+/// handed over whole and in order. Fetched only when its turn came, the next piece
+/// held the pictures up at every join for as long as it took to arrive: the few
+/// pictures kept ready were used up in a fifth of a second, the picture stood still,
+/// and then jumped on to catch up with the sound.
+fn ahead(
+    http: Arc<dyn Http>,
+    folder: PathBuf,
+    pieces: Vec<String>,
+    stop: Arc<AtomicBool>,
+) -> Receiver<Result<Vec<u8>, String>> {
+    // (One more than this is under way while these wait to be taken.)
+    let (fetched, coming) = sync_channel(AHEAD);
+    std::thread::spawn(move || {
+        for piece in pieces {
+            if stop.load(Ordering::SeqCst) {
+                return;
+            }
+            let got = fetch(http.as_ref(), &folder, &piece, &stop);
+            // A piece that could not be had ends it: what comes after cannot be played
+            // without it. So does nobody being left to take them.
+            let lost = got.is_err();
+            if fetched.send(got).is_err() || lost {
+                return;
+            }
+        }
+    });
+    coming
+}
+
 /// Fetch and decode the pictures, one piece after another, into the queue. The queue
 /// is short, so this waits whenever it is a few pictures ahead of what is on screen.
 fn pictures(
     http: &dyn Http,
     folder: &Path,
     list: &video::Playlist,
-    (first_piece, starts): (usize, Duration),
+    (pieces, starts): (Receiver<Result<Vec<u8>, String>>, Duration),
     frames: &SyncSender<Frame>,
     stop: &AtomicBool,
     cisco: &Path,
@@ -138,8 +172,8 @@ fn pictures(
         frames.send(Frame { at, pixels }).is_ok()
     };
     let mut lasts = 0;
-    for piece in &list.segments[first_piece.min(list.segments.len())..] {
-        let bytes = fetch(http, folder, piece, stop)?;
+    for bytes in pieces {
+        let bytes = bytes?;
         let mut first = true;
         for (range, duration) in video::samples(&track, &bytes) {
             if stop.load(Ordering::SeqCst) {
@@ -171,7 +205,7 @@ fn sound(
     http: &dyn Http,
     folder: &Path,
     list: &video::Playlist,
-    first_piece: usize,
+    pieces: Receiver<Result<Vec<u8>, String>>,
     sink: &rodio::Player,
     stop: &AtomicBool,
 ) -> Result<(), String> {
@@ -196,14 +230,14 @@ fn sound(
         })
         .map_err(|e| e.to_string())?;
     let mut ticks = 0u64;
-    for piece in &list.segments[first_piece.min(list.segments.len())..] {
+    for bytes in pieces {
         while sink.len() > 4 && !stop.load(Ordering::SeqCst) {
             std::thread::sleep(Duration::from_millis(100));
         }
         if stop.load(Ordering::SeqCst) {
             return Ok(());
         }
-        let bytes = fetch(http, folder, piece, stop)?;
+        let bytes = bytes?;
         let mut heard: Vec<f32> = Vec::new();
         let (mut rate, mut channels) = (0, 0);
         for (range, duration) in video::samples(&track, &bytes) {
@@ -276,17 +310,22 @@ impl App {
                 // The sound goes its own way: without it the video is silent, not stopped.
                 if let (Some(sink), Some(heard)) = (sink, master.audio.as_deref().and_then(|url| read(url).ok())) {
                     let (http, folder, stop) = (http.clone(), folder.clone(), stop_too.clone());
-                    let piece = heard.piece_at(starts + 0.01).0;
+                    let piece = heard.piece_at(starts + 0.01).0.min(heard.segments.len());
+                    let coming = ahead(http.clone(), folder.clone(), heard.segments[piece..].to_vec(), stop.clone());
                     std::thread::spawn(move || {
-                        let _ = sound(http.as_ref(), &folder, &heard, piece, &sink, &stop);
+                        let _ = sound(http.as_ref(), &folder, &heard, coming, &sink, &stop);
                     });
                 }
+                // The pictures' pieces start coming at once, while the decoder is made ready.
+                let from_piece = piece.min(seen.segments.len());
+                let coming =
+                    ahead(http.clone(), folder.clone(), seen.segments[from_piece..].to_vec(), stop_too.clone());
                 let cisco = bilby_core::openh264::fetch(http.as_ref(), &codecs).map_err(|e| e.to_string())?;
                 pictures(
                     http.as_ref(),
                     &folder,
                     &seen,
-                    (piece, Duration::from_secs_f32(starts)),
+                    (coming, Duration::from_secs_f32(starts)),
                     &send,
                     &stop_too,
                     &cisco,
@@ -478,5 +517,94 @@ impl App {
         store.set_video_frame(slint::Image::default());
         store.set_video_time(slint::SharedString::new());
         store.set_video_progress(0.0);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use bilby_core::{Error, Result};
+
+    /// A server whose every piece takes a while to arrive, and which notes when each
+    /// was asked for.
+    struct Slow {
+        each: Duration,
+        asked: Mutex<Vec<(String, Instant)>>,
+    }
+
+    impl Http for Slow {
+        fn get(&self, url: &str) -> Result<String> {
+            Err(Error::NotFound(url.to_string()))
+        }
+        fn download(&self, url: &str, dest: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+            self.asked.lock().unwrap().push((url.to_string(), Instant::now()));
+            std::thread::sleep(self.each);
+            if url.ends_with("missing") {
+                return Err(Error::NotFound(url.to_string()));
+            }
+            std::fs::write(dest, url.as_bytes())?;
+            Ok(String::new())
+        }
+    }
+
+    fn folder(tag: &str) -> PathBuf {
+        std::env::temp_dir().join(format!("bilby-video-{tag}-{}", std::process::id()))
+    }
+
+    /// The fault this mends: the next pieces are asked for while one is being played,
+    /// and the next is here to be taken at once when its turn comes.
+    #[test]
+    fn the_next_pieces_are_fetched_while_one_is_being_played() {
+        let http = Arc::new(Slow { each: Duration::from_millis(20), asked: Mutex::default() });
+        let pieces: Vec<String> = (0..6).map(|n| format!("https://example.org/piece-{n}")).collect();
+        let stop = Arc::new(AtomicBool::new(false));
+        let dir = folder("ahead");
+        let coming = ahead(http.clone(), dir.clone(), pieces.clone(), stop);
+        // The first piece is being "played": nothing more is asked of the fetcher.
+        assert_eq!(coming.recv().unwrap().unwrap(), pieces[0].as_bytes());
+        // Those ahead are asked for all the same, long before their turn: the two that
+        // wait and the one under way. (Waited for, not timed: a slow machine is slow.)
+        let asked = || http.asked.lock().unwrap().iter().map(|(url, _)| url.clone()).collect::<Vec<_>>();
+        let until = Instant::now() + Duration::from_secs(20);
+        while asked().len() < AHEAD + 2 && Instant::now() < until {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        // And no further: the fetcher stands still until a piece is taken.
+        std::thread::sleep(Duration::from_millis(150));
+        assert_eq!(asked(), pieces[..=AHEAD + 1], "the one played, the ones waiting, and one under way");
+        // The next is here already: taken without waiting for the network at all.
+        assert_eq!(coming.try_recv().unwrap().unwrap(), pieces[1].as_bytes());
+        // The rest come whole and in order.
+        let rest: Vec<Vec<u8>> = coming.iter().map(|piece| piece.unwrap()).collect();
+        assert_eq!(rest, pieces[2..].iter().map(|url| url.as_bytes().to_vec()).collect::<Vec<_>>());
+        let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn a_piece_that_cannot_be_had_ends_the_stream_and_stopping_ends_the_fetching() {
+        let http = Arc::new(Slow { each: Duration::from_millis(5), asked: Mutex::default() });
+        let pieces =
+            ["https://example.org/a", "https://example.org/missing", "https://example.org/c"].map(String::from);
+        let dir = folder("lost");
+        let coming = ahead(http.clone(), dir.clone(), pieces.to_vec(), Arc::new(AtomicBool::new(false)));
+        assert!(coming.recv().unwrap().is_ok());
+        assert!(coming.recv().unwrap().is_err(), "said to whoever is playing");
+        assert!(coming.recv().is_err(), "and nothing after it");
+        assert_eq!(http.asked.lock().unwrap().len(), 2, "what follows a lost piece is not asked for");
+        let _ = std::fs::remove_dir_all(dir);
+
+        // Stopped: of fifty pieces, only those already fetched or under way come, and
+        // the fetcher ends (taking what is left would never return otherwise).
+        let http = Arc::new(Slow { each: Duration::from_millis(10), asked: Mutex::default() });
+        let many: Vec<String> = (0..50).map(|n| format!("https://example.org/{n}")).collect();
+        let stop = Arc::new(AtomicBool::new(false));
+        let dir = folder("stop");
+        let coming = ahead(http.clone(), dir.clone(), many, stop.clone());
+        assert!(coming.recv().unwrap().is_ok());
+        stop.store(true, Ordering::SeqCst);
+        let after = coming.iter().count();
+        assert!(after <= AHEAD + 1, "{after} more came after stopping");
+        assert!(http.asked.lock().unwrap().len() <= AHEAD + 2);
+        let _ = std::fs::remove_dir_all(dir);
     }
 }
