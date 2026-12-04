@@ -785,7 +785,6 @@
  "Sign in to Steam in a browser": "브라우저에서 Steam에 로그인",
  "Sign in to Steam with a QR code": "QR 코드로 Steam에 로그인",
  "Sign in to Steam with a QR code, to see what you own": "QR 코드로 Steam에 로그인해 보유한 게임 보기",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "로그인하면 이미 가지고 있는 GOG 게임을 확인할 수 있습니다. GOG의 로그인 페이지가 작은 창으로 열립니다. Bilby는 GOG에 목록을 한 번만 요청하고, 그 목록만 이 기기에 보관합니다.",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "로그인하면 이미 보유한 Steam 게임을 확인할 수 있습니다. Bilby는 보유 목록만 이 기기에 보관합니다. 방법을 선택하세요:",
  "Sign in with GitHub": "GitHub로 로그인",
  "Sign in with a QR code": "QR 코드로 로그인",
@@ -2222,5 +2221,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "로그인 정보를 암호화해 보관하고 시스템에 로그인하면 열립니다. 어떤 데스크톱에서도 작동합니다.",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "이 시스템용 키링 앱입니다. Bilby는 다음에 시작할 때부터 사용합니다.",
  "The system's keyring could not be used: {}": "시스템 키링을 사용할 수 없습니다: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "시스템 키링이 잠겨 있거나 응답하지 않았습니다. 키링을 잠금 해제한 상태로 Bilby를 다시 시작할 때까지 그곳에 보관된 로그인 정보는 사용되지 않으며, 그동안 한 로그인은 본인만 읽을 수 있는 비공개 파일에 보관됩니다."
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "시스템 키링이 잠겨 있거나 응답하지 않았습니다. 키링을 잠금 해제한 상태로 Bilby를 다시 시작할 때까지 그곳에 보관된 로그인 정보는 사용되지 않으며, 그동안 한 로그인은 본인만 읽을 수 있는 비공개 파일에 보관됩니다.",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "로그인하면 이미 보유한 GOG 게임을 확인할 수 있습니다. GOG 자체 로그인 페이지가 작은 창에서 열립니다. Bilby는 GOG가 준 키를 다른 로그인 정보와 같은 곳에 보관해 게임을 가져올 수 있게 하며, 로그아웃하면 삭제됩니다.",
+ "The system's keyring did not answer.": "시스템 키링이 응답하지 않았습니다.",
+ "Could not sign in to GOG: {}": "GOG에 로그인할 수 없습니다: {}"
 }

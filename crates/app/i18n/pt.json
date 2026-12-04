@@ -788,7 +788,6 @@
  "Sign in to Steam in a browser": "Entrar no Steam pelo navegador",
  "Sign in to Steam with a QR code": "Entrar no Steam com um código QR",
  "Sign in to Steam with a QR code, to see what you own": "Entrar no Steam com um código QR para ver o que você tem",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "Entre para ver quais jogos da GOG você já tem. A página de login da própria GOG abre em uma janela pequena; o Bilby pede a lista à GOG uma única vez e guarda só isso, neste dispositivo.",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "Entre para ver quais jogos do Steam você já tem. O Bilby guarda apenas a lista do que você tem, neste dispositivo. Escolha como:",
  "Sign in with GitHub": "Entrar com o GitHub",
  "Sign in with a QR code": "Entrar com um código QR",
@@ -2250,5 +2249,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Guarda os logins criptografados e abre com o seu login. Funciona em qualquer ambiente de trabalho.",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "Apps de chaveiro para este sistema. O Bilby usará um na próxima vez que iniciar.",
  "The system's keyring could not be used: {}": "Não foi possível usar o chaveiro do sistema: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "O chaveiro do seu sistema está bloqueado ou não respondeu. Os logins guardados nele não são usados até o Bilby ser iniciado de novo com o chaveiro desbloqueado, e um login feito nesse meio-tempo fica em um arquivo privado que só você pode ler."
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "O chaveiro do seu sistema está bloqueado ou não respondeu. Os logins guardados nele não são usados até o Bilby ser iniciado de novo com o chaveiro desbloqueado, e um login feito nesse meio-tempo fica em um arquivo privado que só você pode ler.",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Faça login para ver quais jogos da GOG você já tem. A página de login da própria GOG abre em uma janela pequena. O Bilby guarda a chave que a GOG lhe dá, no mesmo lugar que seus outros logins, para poder buscar seus jogos; sair a remove.",
+ "The system's keyring did not answer.": "O chaveiro do sistema não respondeu.",
+ "Could not sign in to GOG: {}": "Não foi possível fazer login na GOG: {}"
 }

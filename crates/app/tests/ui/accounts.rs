@@ -3,7 +3,7 @@
 use super::*;
 
 #[test]
-fn signing_in_to_gog_keeps_only_the_list_of_what_the_account_owns() {
+fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_are_kept() {
     let s = start("linux-x64-debian", Shell::Desktop);
     s.store().set_page(3);
     assert!(!s.store().get_gog_signed_in());
@@ -12,7 +12,13 @@ fn signing_in_to_gog_keeps_only_the_list_of_what_the_account_owns() {
     assert_eq!(s.store().get_gog_summary(), "2 games");
     assert_eq!(s.saved().gog.unwrap().owned, [1207658924, 1495134320]);
     let kept = std::fs::read_to_string(&s.state_file).unwrap();
-    assert!(!kept.contains("demo-gog-key") && !kept.contains("one-time-code"), "no key to the account is kept");
+    assert!(
+        !kept.contains("demo-gog-key") && !kept.contains("one-time-code") && !kept.contains("demo-gog-lasting-key")
+    );
+    // The key that lasts is where sign-ins are kept (a test's own file, here), so that
+    // the account's games can be fetched later; never in the settings.
+    let vault = s.dirs.config.join("secrets.json");
+    assert!(std::fs::read_to_string(&vault).unwrap().contains("demo-gog-lasting-key"));
     assert!(s.app.owns(&AppId::parse("gog:1207658924").unwrap()));
     assert!(!s.app.owns(&AppId::parse("gog:7").unwrap()));
 
@@ -21,6 +27,7 @@ fn signing_in_to_gog_keeps_only_the_list_of_what_the_account_owns() {
     s.click("Confirm signing out of GOG");
     assert!(!s.store().get_gog_signed_in() && s.saved().gog.is_none());
     assert!(!s.dirs.config.join("gog-session").exists(), "the sign-in window's own data goes too");
+    assert!(!vault.exists(), "and so does GOG's key");
     assert!(!s.app.owns(&AppId::parse("gog:1207658924").unwrap()));
 }
 
@@ -253,4 +260,47 @@ fn licences_an_install_accepts_are_shown_asked_about_once_and_kept_to_read() {
     again.store().set_settings_section(3);
     assert!(again.has("Licences you accepted"));
     assert!(again.has(&format!("Read Microsoft's core fonts licence (corefonts), accepted {}", accepted[1].on)));
+}
+
+/// A keyring that takes nothing.
+struct Refusing;
+
+impl bilby_core::secrets::Vault for Refusing {
+    fn place(&self) -> bilby_core::secrets::Place {
+        bilby_core::secrets::Place::Keyring
+    }
+    fn get(&self, _: &str) -> bilby_core::Result<Option<String>> {
+        Ok(None)
+    }
+    fn set(&self, _: &str, _: &str) -> bilby_core::Result<()> {
+        Err(bilby_core::Error::Unsupported("The keyring is full.".into()))
+    }
+    fn forget(&self, _: &str) -> bilby_core::Result<()> {
+        Ok(())
+    }
+}
+
+/// GOG's key could not be kept: the person is not signed in, and is told. Signed in
+/// without the key, Bilby would say it can fetch their games and not be able to.
+#[test]
+fn a_gog_key_that_cannot_be_kept_is_not_a_sign_in() {
+    init_backend();
+    let dirs = dirs_in(&temp_root());
+    let options = Options {
+        demo: true,
+        inline: true,
+        platform: Some(Platform::preset("linux-x64-debian").unwrap()),
+        dirs: Some(dirs.clone()),
+        vault: Some(Arc::new(Refusing)),
+        signin: Some(Arc::new(|_site: &str, _session: &std::path::Path| {
+            Ok(Some(r#"{"code":"one-time-code-1"}"#.to_string()))
+        })),
+        ..Default::default()
+    };
+    let (ui, _app) = build(&options).unwrap();
+    let store = ui.global::<Store>();
+    store.invoke_gog_signin();
+    assert!(!store.get_gog_signed_in(), "{}", store.get_toast());
+    assert!(store.get_toast().starts_with("Could not sign in to GOG:"), "{}", store.get_toast());
+    assert!(State::load(&dirs.config.join("demo-state.json")).gog.is_none());
 }

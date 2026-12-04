@@ -58,10 +58,19 @@ const KEPT: [(&str, &str, Field); 3] = [
     ("indexers-key", "Prowlarr or Jackett key", |s| &mut s.indexers_key), // (not shown)
 ];
 
+/// Sign-ins that have no place in the settings, each a store's key to the person's
+/// account there: the name it is kept under and what the keyring's list calls it.
+pub const GOG: &str = "gog"; // (not shown)
+const STORES: [(&str, &str); 1] = [(GOG, "GOG sign-in")]; // (not shown)
+
 /// What the person sees an entry called in their keyring's own list.
 #[cfg(any(test, all(feature = "keyring", not(any(target_os = "android", target_os = "ios")))))]
 fn label(name: &str) -> &str {
-    KEPT.iter().find(|(kept, _, _)| *kept == name).map_or(name, |(_, label, _)| label)
+    KEPT.iter()
+        .map(|(kept, label, _)| (*kept, *label))
+        .chain(STORES)
+        .find(|(kept, _)| *kept == name)
+        .map_or(name, |(_, label)| label)
 }
 
 /// What is known of one sign-in's place in the keyring, this run.
@@ -207,6 +216,41 @@ impl Keeper {
 }
 
 impl Keeper {
+    /// Keep a store's key to the person's account (in the keyring, or without one in
+    /// the private file `secrets.json`). An error when it could not be kept: the
+    /// person is then not signed in, and is told.
+    pub fn put(&self, name: &'static str, value: &str) -> Result<()> {
+        let (vault, value) = (self.vault.clone(), value.to_string());
+        let kept = self
+            .ask(self.patience, move || vault.set(name, &value))
+            .unwrap_or_else(|| Err(crate::error::Error::Unsupported("The system's keyring did not answer.".into())));
+        if kept.is_ok() {
+            self.owed.lock().unwrap().retain(|other| *other != name);
+        }
+        kept
+    }
+
+    /// A store's key, if one is kept. `None` too when the keyring could not be asked.
+    pub fn take(&self, name: &'static str) -> Option<String> {
+        if self.owed.lock().unwrap().contains(&name) {
+            return None;
+        }
+        let vault = self.vault.clone();
+        self.ask(self.patience, move || vault.get(name)).and_then(|kept| kept.ok()).flatten()
+    }
+
+    /// Signed out of a store: its key is forgotten, now or, where the keyring cannot
+    /// be told now, at the next start (the next save writes that it is owed).
+    pub fn forget(&self, name: &'static str) {
+        let vault = self.vault.clone();
+        if !matches!(self.ask(self.patience, move || vault.forget(name)), Some(Ok(()))) {
+            let mut owed = self.owed.lock().unwrap();
+            if !owed.contains(&name) {
+                owed.push(name);
+            }
+        }
+    }
+
     /// After the settings are read. With a keyring: a sign-out still owed is carried
     /// out, a sign-in still written in the settings file is noted to be moved (see
     /// [`Keeper::moving`]), and one the keyring holds is brought into the settings in
@@ -215,13 +259,27 @@ impl Keeper {
     /// nothing the keyring holds is touched. With a file for a vault nothing moves:
     /// the settings file is that private file.
     pub fn fill(&self, settings: &mut Settings, wait: std::time::Duration) {
-        let named = |name: &str| KEPT.iter().map(|(kept, _, _)| *kept).find(|kept| *kept == name);
+        let named = |name: &str| {
+            KEPT.iter()
+                .map(|(kept, _, _)| *kept)
+                .chain(STORES.iter().map(|(store, _)| *store))
+                .find(|kept| *kept == name)
+        };
         *self.owed.lock().unwrap() = settings.signed_out.iter().filter_map(|name| named(name)).collect();
         let mut seen = self.seen.lock().unwrap();
         for (name, _, field) in KEPT {
             seen.insert(name, !field(settings).is_empty());
         }
         drop(seen);
+        // A store signed out of while its key could not be forgotten: now it is.
+        for (store, _) in STORES {
+            if self.owed.lock().unwrap().contains(&store) {
+                let vault = self.vault.clone();
+                if matches!(self.ask(wait, move || vault.forget(store)), Some(Ok(()))) {
+                    self.owed.lock().unwrap().retain(|other| *other != store);
+                }
+            }
+        }
         if self.place() != Place::Keyring {
             return;
         }
@@ -265,7 +323,8 @@ impl Keeper {
         match asked {
             Some(found) => {
                 let mut owed = self.owed.lock().unwrap();
-                owed.clear();
+                // (What is owed to a store was seen to above, and stands.)
+                owed.retain(|name| STORES.iter().any(|(store, _)| store == name));
                 for (name, state, value, still_owed) in found {
                     if still_owed {
                         owed.push(name);

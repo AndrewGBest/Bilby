@@ -791,7 +791,6 @@
  "Sign in to Steam in a browser": "Войти в Steam через браузер",
  "Sign in to Steam with a QR code": "Войти в Steam по QR-коду",
  "Sign in to Steam with a QR code, to see what you own": "Войти в Steam по QR-коду, чтобы видеть свои игры",
- "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window; Bilby asks GOG once for the list and keeps only that, on this device.": "Войдите, чтобы увидеть, какие игры GOG у вас уже есть. Страница входа самого GOG откроется в небольшом окне; Bilby один раз запрашивает у GOG список и хранит только его, на этом устройстве.",
  "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "Войдите, чтобы видеть, какие игры Steam у вас уже есть. Bilby хранит только список ваших игр — на этом устройстве. Выберите способ:",
  "Sign in with GitHub": "Войти через GitHub",
  "Sign in with a QR code": "Войти по QR-коду",
@@ -2278,5 +2277,8 @@
  "Keeps sign-ins encrypted and opens with your login. Works on any desktop.": "Хранит данные входа зашифрованными и открывается при входе в систему. Работает на любом рабочем столе.",
  "Keyring apps for this system. Bilby uses one the next time it starts.": "Приложения-связки ключей для этой системы. Bilby начнёт использовать одно из них при следующем запуске.",
  "The system's keyring could not be used: {}": "Не удалось использовать связку ключей системы: {}",
- "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Связка ключей вашей системы заблокирована или не ответила. Хранящиеся в ней данные входа не используются, пока Bilby не будет запущен снова с разблокированной связкой, а вход, выполненный за это время, хранится в личном файле, который можете прочитать только вы."
+ "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Связка ключей вашей системы заблокирована или не ответила. Хранящиеся в ней данные входа не используются, пока Bilby не будет запущен снова с разблокированной связкой, а вход, выполненный за это время, хранится в личном файле, который можете прочитать только вы.",
+ "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Войдите, чтобы увидеть, какие игры GOG у вас уже есть. Страница входа GOG откроется в небольшом окне. Bilby хранит ключ, который выдаёт GOG, там же, где и другие ваши данные входа, чтобы получать ваши игры; при выходе он удаляется.",
+ "The system's keyring did not answer.": "Связка ключей системы не ответила.",
+ "Could not sign in to GOG: {}": "Не удалось войти в GOG: {}"
 }

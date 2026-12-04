@@ -2,10 +2,11 @@
 //!
 //! GOG signs people in the way its own launcher does: its sign-in page is shown in a
 //! browser window, and once the person has signed in there GOG sends that window to
-//! an address carrying a one-time code. The store swaps the code for a key, asks GOG
-//! once which games the account owns, and throws the key away. What is kept is the
-//! account's number and the ids of what it owns: nothing that could act as the
-//! account.
+//! an address carrying a one-time code. The store swaps the code for a key and asks
+//! GOG which games the account owns. In the settings go the account's number and the
+//! ids of what it owns: nothing that could act as the account. The key that lasts is
+//! handed to whoever called, to be kept in the system's keyring (`secrets`), so that
+//! the account's games can be fetched later without signing in again.
 //!
 //! The addresses and the launcher's public id are the ones Heroic, Lutris and
 //! Minigalaxy use. The sign-in page and the refusal of a wrong code were tried
@@ -49,11 +50,16 @@ pub fn code_of(line: &str) -> Option<String> {
     ((8..=400).contains(&code.len()) && code.chars().all(plain)).then(|| code.to_string())
 }
 
-/// Swap the code for a key, ask what the account owns, and forget the key.
-pub fn library(http: &dyn Http, code: &str) -> Result<Account> {
+/// Swap the code for a key and ask what the account owns. With the account comes the
+/// key that lasts (GOG's "refresh token"), for whoever called to keep in the system's
+/// keyring, and nowhere else: with it Bilby can fetch what the account owns later
+/// without asking the person to sign in again. An error where GOG gave none.
+pub fn library(http: &dyn Http, code: &str) -> Result<(Account, String)> {
     #[derive(Deserialize)]
     struct Token {
         access_token: String,
+        #[serde(default)]
+        refresh_token: String,
         #[serde(default)]
         user_id: serde_json::Value,
     }
@@ -90,7 +96,14 @@ pub fn library(http: &dyn Http, code: &str) -> Result<Account> {
     let mut owned = serde_json::from_str::<Owned>(&answer).map_err(|_| unreadable())?.owned;
     owned.sort_unstable();
     owned.dedup();
-    Ok(Account { user, owned })
+    // Whatever letters and signs GOG writes its keys in, as long as it is one unbroken
+    // word of them. With none, there is nothing to stay signed in with: said, not
+    // passed over, or the person would be told they are signed in when they are not.
+    let lasting = token.refresh_token;
+    if lasting.is_empty() || lasting.len() > 4000 || !lasting.chars().all(|c| c.is_ascii_graphic()) {
+        return Err(unreadable());
+    }
+    Ok((Account { user, owned }, lasting))
 }
 
 #[cfg(test)]
@@ -113,6 +126,9 @@ mod tests {
         }
         fn get_private(&self, url: &str) -> Result<String> {
             self.asked.lock().unwrap().push(url.to_string());
+            if url.contains("code=code-without-a-lasting-key") {
+                return Ok(r#"{"access_token":"KEY","user_id":"48628349957132247"}"#.into());
+            }
             if url.contains("code=good-code-1") {
                 Ok(r#"{"expires_in":3600,"token_type":"bearer","access_token":"KEY","user_id":"48628349957132247","refresh_token":"R"}"#.into())
             } else {
@@ -128,7 +144,8 @@ mod tests {
     #[test]
     fn a_code_becomes_the_list_of_what_the_account_owns() {
         let gog = Gog::default();
-        let account = library(&gog, "good-code-1").unwrap();
+        let (account, lasting) = library(&gog, "good-code-1").unwrap();
+        assert_eq!(lasting, "R", "the key that lasts is handed over, to be kept in the keyring");
         assert_eq!(account.user, "48628349957132247");
         assert_eq!(account.owned, [1, 1207658924, 1495134320]);
         assert!(account.owns_key("1207658924") && !account.owns_key("2") && !account.owns_key("x"));
@@ -136,7 +153,7 @@ mod tests {
         assert!(asked[0].starts_with("https://auth.gog.com/token?client_id=46899977096215655&"));
         assert!(asked[0].contains("redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient"));
         assert_eq!(asked[1], "https://embed.gog.com/user/data/games as Bearer KEY");
-        // Nothing that could act as the account is kept.
+        // Nothing that could act as the account is in what goes into the settings file.
         let kept = serde_json::to_string(&account).unwrap();
         assert!(!kept.contains("KEY") && !kept.contains("\"R\""));
     }
@@ -144,6 +161,8 @@ mod tests {
     #[test]
     fn a_refused_code_is_an_error_and_an_odd_line_is_no_code() {
         assert!(library(&Gog::default(), "wrong-code").is_err());
+        // An answer with no lasting key is not a sign-in: there is nothing to keep.
+        assert!(library(&Gog::default(), "code-without-a-lasting-key").is_err());
         assert_eq!(code_of(r#"{"code":"Abc_123-xyz"}"#).as_deref(), Some("Abc_123-xyz"));
         assert!(code_of(r#"{"code":"a b"}"#).is_none());
         assert!(code_of(r#"{"code":"short"}"#).is_none());
