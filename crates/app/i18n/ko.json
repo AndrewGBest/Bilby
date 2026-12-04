@@ -2210,5 +2210,5 @@
  "{} (cannot be written just now)": "{} (지금은 쓸 수 없음)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "이 기기는 PIN으로 보호됩니다. 먼저 설정에서 자동 업데이트를 켜세요.",
  "{} is not there": "{}이(가) 없습니다",
- "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.": "이 시스템의 새 릴리스가 나왔습니다: {}. 시스템 자체 업그레이드 도구로 옮겨 갑니다(Ubuntu에서는 소프트웨어 업데이터 또는 터미널의 do-release-upgrade). 먼저 여기에서 기다리는 업데이트를 설치하세요."
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "이 시스템의 새 릴리스가 나왔습니다: {}. Ubuntu 자체 업그레이드 도구로 옮겨 갑니다."
 }

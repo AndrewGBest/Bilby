@@ -2350,5 +2350,5 @@
  "{} (cannot be written just now)": "{} (تتعذّر الكتابة الآن)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "هذا الجهاز محمي برمز PIN: فعِّل التحديثات التلقائية من الإعدادات أولًا.",
  "{} is not there": "{} غير موجود",
- "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.": "صدر إصدار أحدث من هذا النظام: {}. ينتقل إليه مُرقّي النظام نفسه (في Ubuntu: محدّث البرمجيات، أو do-release-upgrade في الطرفية). ثبّت أولًا التحديثات المنتظرة هنا."
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "صدر إصدار أحدث من هذا النظام: {}. ينتقل إليه مُرقّي Ubuntu نفسه."
 }

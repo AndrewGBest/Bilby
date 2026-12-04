@@ -2266,5 +2266,5 @@
  "{} (cannot be written just now)": "{} (сейчас запись невозможна)",
  "A PIN guards this device: switch automatic updates on in Settings first.": "Это устройство защищено PIN-кодом: сначала включи автоматические обновления в Настройках.",
  "{} is not there": "{} отсутствует",
- "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.": "Вышел более новый выпуск этой системы: {}. На него переходят её собственным средством обновления (в Ubuntu — «Обновление приложений» или do-release-upgrade в терминале). Сначала установи обновления, ожидающие здесь."
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "Вышел более новый выпуск этой системы: {}. На него переходят собственным средством обновления Ubuntu."
 }

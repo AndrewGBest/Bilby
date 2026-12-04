@@ -2210,5 +2210,5 @@
  "{} (cannot be written just now)": "{}（暂时无法写入）",
  "A PIN guards this device: switch automatic updates on in Settings first.": "此设备受 PIN 保护：请先在设置中开启自动更新。",
  "{} is not there": "{} 不存在",
- "A newer release of this system is out: {}. Its own upgrader moves to it (on Ubuntu, Software Updater, or do-release-upgrade in a terminal). Install the updates waiting here first.": "此系统有更新的版本：{}。请用系统自带的升级工具升级（在 Ubuntu 上是“软件更新器”，或在终端运行 do-release-upgrade）。请先安装此处等待的更新。"
+ "A newer release of this system is out: {}. Ubuntu's own upgrader moves to it.": "此系统有更新的版本：{}。请用 Ubuntu 自带的升级工具升级。"
 }
