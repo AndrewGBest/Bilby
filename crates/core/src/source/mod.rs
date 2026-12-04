@@ -201,6 +201,13 @@ pub trait Source: Send + Sync {
         Vec::new()
     }
 
+    /// More such lists, which cost enough to fetch (megabytes) that they are asked for
+    /// only once the person has come to where they would be shown: the end of the
+    /// home page. Nothing by default.
+    fn later_collections(&self, _limit: usize) -> Vec<(String, Vec<AppSummary>)> {
+        Vec::new()
+    }
+
     /// One of those lists by its title, as long as the source can make it: a category
     /// to browse in full, where [`Source::collections`] gives a home page's few.
     fn collection(&self, title: &str, limit: usize) -> Vec<AppSummary> {

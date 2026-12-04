@@ -267,3 +267,35 @@ fn the_pick_of_the_day_is_in_every_layout() {
     assert_eq!(first.apps.row_count(), 1);
     assert_eq!(first.apps.row_data(0).unwrap().id, pick.id);
 }
+
+/// A list that costs megabytes to fetch (what F-Droid added lately) is not asked for
+/// when Bilby starts: only once the person has come to the end of the home page, where
+/// it is then shown.
+#[test]
+fn a_heavy_list_is_fetched_only_at_the_end_of_the_home_page() {
+    let titles = |s: &Session| -> Vec<String> {
+        s.store().get_sections().iter().map(|section| section.title.to_string()).collect()
+    };
+    // (That nothing is asked at the start cannot be seen here: in a test's window every
+    // row counts as in view before the page is laid out. In the real app, set as an
+    // Android phone: no file fetched without scrolling, one on reaching the end.)
+    // Asked once, however often the end is seen.
+    let s = start("linux-x64-debian", Shell::Desktop);
+    let rows = titles(&s);
+    s.store().invoke_row_seen(rows.last().unwrap().as_str().into());
+    s.store().invoke_row_seen(rows.last().unwrap().as_str().into());
+    assert!(s.app.later_lists_asked());
+    assert_eq!(titles(&s), rows, "nothing of the kind on this device: the page is as it was");
+
+    // On an Android phone and TV the list is then shown after the last row, newest first.
+    for shell in [Shell::Mobile, Shell::Tv] {
+        let s = start("android-arm64", shell);
+        let rows = titles(&s);
+        s.store().invoke_row_seen(rows.last().unwrap().as_str().into());
+        let now = titles(&s);
+        assert_eq!(now.last().map(String::as_str), Some("New on F-Droid"), "{shell:?}: {now:?}");
+        assert_eq!(now.iter().filter(|t| *t == "New on F-Droid").count(), 1, "once");
+        let row = s.store().get_sections().row_data(now.len() - 1).unwrap();
+        assert_eq!(row.apps.row_data(0).unwrap().name, "Pebble Notes", "newest first");
+    }
+}

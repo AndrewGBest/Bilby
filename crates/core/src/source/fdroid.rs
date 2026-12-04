@@ -291,7 +291,9 @@ impl Source for FDroid {
         (!apps.is_empty()).then(|| super::Browsed { order: "As F-Droid's website lists them".to_string(), apps })
     }
 
-    fn collections(&self, limit: usize) -> Vec<(String, Vec<AppSummary>)> {
+    /// What it added lately: five or six megabytes to learn, so only when the person
+    /// has come to the end of the home page, not at every start.
+    fn later_collections(&self, limit: usize) -> Vec<(String, Vec<AppSummary>)> {
         let new = self.newly_added(limit);
         if new.is_empty() {
             return Vec::new();
@@ -447,7 +449,8 @@ mod tests {
             }
         }
         let fdroid = FDroid::new(Arc::new(Repo));
-        let lists = fdroid.collections(10);
+        assert!(fdroid.collections(10).is_empty(), "not fetched with the home page's first rows");
+        let lists = fdroid.later_collections(10);
         assert_eq!(lists.len(), 1);
         assert_eq!(lists[0].0, "New on F-Droid");
         let new = &lists[0].1;

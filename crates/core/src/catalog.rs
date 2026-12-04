@@ -323,6 +323,10 @@ impl Catalog {
         for backend in crate::demo::system_repos() {
             catalog.sources.insert(0, Arc::new(SystemRepos::new(backend, platform.clone())));
         }
+        // F-Droid, for its list of what is new (the demo answers for that alone: its
+        // search finds nothing made up).
+        let shared = catalog.http.clone();
+        catalog.sources.push(Arc::new(crate::source::fdroid::FDroid::new(shared)));
         // The list of what everyone expects names real apps; this catalog is made up.
         catalog.essentials = false;
         catalog
@@ -539,12 +543,22 @@ impl Catalog {
     }
 
     pub fn collections(&self, limit: usize) -> Vec<Section> {
+        self.lists_of(|source| source.collections(limit))
+    }
+
+    /// The sources' lists that are fetched only once the person has reached the end of
+    /// the home page (see `Source::later_collections`), kept to the same rules.
+    pub fn later_collections(&self, limit: usize) -> Vec<Section> {
+        self.lists_of(|source| source.later_collections(limit))
+    }
+
+    fn lists_of(&self, lists: impl Fn(&dyn Source) -> Vec<(String, Vec<AppSummary>)>) -> Vec<Section> {
         let mut sections = Vec::new();
         for source in &self.sources {
             if !self.uses(source.as_ref()) {
                 continue;
             }
-            for (title, mut apps) in source.collections(limit) {
+            for (title, mut apps) in lists(source.as_ref()) {
                 // The home page carries adult things only where the person asked for that.
                 if self.parental.family_mode || !self.parental.adult_on_home {
                     apps.retain(|app| !app.adult);

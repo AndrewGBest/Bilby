@@ -871,6 +871,9 @@ impl App {
     /// add them to the home page. The page is usable before they arrive.
     pub fn load_collections(self: &Arc<Self>, ui: &AppWindow) {
         let _ = ui;
+        // (And what is fetched at the end of the page is asked for again when the
+        // person comes there: the lists were made anew.)
+        self.later_asked.store(false, Ordering::SeqCst);
         self.job(
             |app| app.catalog().collections(24),
             |app, ui, sections| {
@@ -878,6 +881,31 @@ impl App {
                 app.refresh(ui);
             },
         );
+    }
+
+    /// Fetch the lists that are only worth their weight once the person has come to the
+    /// end of the home page, and add them there. Once: they then stay with the rest.
+    pub fn load_later_collections(self: &Arc<Self>, ui: &AppWindow) {
+        let _ = ui;
+        if self.later_asked.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        self.job(
+            |app| app.catalog().later_collections(24),
+            |app, ui, sections| {
+                if sections.is_empty() {
+                    return;
+                }
+                app.collections.lock().unwrap().extend(sections);
+                app.refresh(ui);
+            },
+        );
+    }
+
+    /// For tests: whether the lists fetched at the end of the home page were asked for.
+    #[doc(hidden)]
+    pub fn later_lists_asked(&self) -> bool {
+        self.later_asked.load(Ordering::SeqCst)
     }
 
     /// Fetch star ratings in the background (at most once a day), unless turned off.
