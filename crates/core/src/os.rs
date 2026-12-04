@@ -12,7 +12,9 @@
 //! | pacman | `checkupdates` if installed, else `pacman -Qu` | `pacman -Syu --noconfirm` |
 //! | apt | `apt-get -s --with-new-pkgs upgrade` | `apt-get update`, then `apt-get -y upgrade` |
 //! | dnf | `dnf check-update` | `dnf -y upgrade --refresh` |
+//! | zypper | `zypper -x list-updates` | `zypper update`; `dist-upgrade` on Tumbleweed |
 //! | Flatpak | `flatpak remote-ls --updates` | `flatpak update -y` |
+//! | firmware (fwupd) | `fwupdmgr get-updates --json` | `fwupdmgr update -y` |
 //! | Windows, macOS | not checked | opens the system's own update page |
 //!
 //! One app can be updated by itself ([`update_one`]) where that leaves the system
@@ -265,6 +267,8 @@ pub struct Report {
     pub handoff: Option<Handoff>,
     /// Why updates cannot be handled here, when they cannot.
     pub note: String,
+    /// A rolling openSUSE (Tumbleweed, Slowroll), which is moved on as a whole.
+    pub rolling: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -272,16 +276,22 @@ pub enum Manager {
     Pacman,
     Apt,
     Dnf,
+    /// openSUSE's.
+    Zypper,
     /// A system that is one whole image (Fedora Atomic and those built on it).
     RpmOstree,
     Flatpak,
+    /// The firmware of the device and of what is plugged into it, through fwupd.
+    Firmware,
 }
 
 impl Manager {
     /// Does updating through it show the system's password prompt? Then it waits for
     /// the person: nothing that asks is started while nobody is there.
     pub fn asks_for_password(self) -> bool {
-        matches!(self, Manager::Pacman | Manager::Apt | Manager::Dnf)
+        // (fwupd asks through the desktop's prompt itself, and firmware is never
+        // changed while nobody is there: it may restart the device.)
+        matches!(self, Manager::Pacman | Manager::Apt | Manager::Dnf | Manager::Zypper | Manager::Firmware)
     }
 
     pub fn label(self) -> &'static str {
@@ -289,8 +299,10 @@ impl Manager {
             Manager::Pacman => "pacman",
             Manager::Apt => "apt",
             Manager::Dnf => "dnf",
+            Manager::Zypper => "zypper",
             Manager::RpmOstree => "rpm-ostree",
             Manager::Flatpak => "Flatpak",
+            Manager::Firmware => "fwupd",
         }
     }
 }
@@ -428,6 +440,19 @@ pub fn describe(host: &dyn Host, platform: &Platform) -> Report {
                 if linux.is_some_and(|l| l.rpm) && host.has("dnf") {
                     report.managers.push(Manager::Dnf);
                 }
+                // openSUSE (which may have dnf beside it, but is looked after with zypper).
+                if linux.is_some_and(|l| l.rpm) && host.has("zypper") && !host.has("transactional-update") {
+                    report.managers.retain(|manager| *manager != Manager::Dnf);
+                    report.managers.push(Manager::Zypper);
+                    // Tumbleweed and Slowroll move as a whole: see `update_commands`.
+                    let id = host
+                        .read("/etc/os-release")
+                        .or_else(|| host.read("/usr/lib/os-release"))
+                        .and_then(|about| os_release_value(&about, "ID"))
+                        .unwrap_or_default();
+                    report.rolling = id.contains("tumbleweed") || id.contains("slowroll");
+                    // (not shown)
+                }
             }
             // One that is built with rpm-ostree is updated with it: the new image is
             // fetched beside the running one and takes over at the next start.
@@ -437,6 +462,10 @@ pub fn describe(host: &dyn Host, platform: &Platform) -> Report {
             }
             if host.has("flatpak") {
                 report.managers.push(Manager::Flatpak);
+            }
+            // Firmware, on any kind of system that has fwupd.
+            if host.has("fwupdmgr") {
+                report.managers.push(Manager::Firmware);
             }
             if ostree {
                 report.note = "This system updates as one whole image. Bilby fetches the new one; it takes over \
@@ -567,6 +596,56 @@ fn parse_dnf(text: &str) -> Vec<Pending> {
         }
     }
     pending
+}
+
+/// What `zypper -x list-updates` prints: one `<update kind="package" name="…"
+/// edition="new" edition-old="old" …>` for each. [Run against openSUSE Tumbleweed
+/// 20261202 in a container.]
+fn parse_zypper(text: &str) -> Vec<Pending> {
+    let said = |tag: &str, key: &str| -> Option<String> {
+        let rest = tag.split_once(&format!(" {key}=\""))?.1;
+        Some(rest.split('"').next()?.replace("&amp;", "&"))
+    };
+    text.split("<update ")
+        .skip(1)
+        .filter_map(|rest| {
+            // (With the space each attribute is looked for after.)
+            let tag = format!(" {}", rest.split('>').next()?);
+            let tag = tag.as_str();
+            if said(tag, "kind").as_deref() != Some("package") {
+                return None;
+            }
+            Some(Pending {
+                name: said(tag, "name").filter(|name| !name.is_empty())?,
+                from: said(tag, "edition-old").unwrap_or_default(),
+                to: said(tag, "edition")?,
+                manager: Manager::Zypper,
+                release: None,
+            })
+        })
+        .collect()
+}
+
+/// What `fwupdmgr get-updates --json` prints: each device with the releases newer than
+/// what it has, newest first. [Run against fwupd's own test device, a pretend webcam.]
+fn parse_fwupd(text: &str) -> Vec<Pending> {
+    // (It may say a line or two before the JSON.)
+    let Some(json) = text.find('{').map(|at| &text[at..]) else { return Vec::new() };
+    let Ok(answer) = serde_json::from_str::<serde_json::Value>(json) else { return Vec::new() };
+    let devices = answer["Devices"].as_array().cloned().unwrap_or_default();
+    devices
+        .iter()
+        .filter_map(|device| {
+            let newest = device["Releases"].as_array()?.first()?;
+            Some(Pending {
+                name: device["Name"].as_str().filter(|name| !name.trim().is_empty())?.trim().to_string(),
+                from: device["Version"].as_str().unwrap_or_default().to_string(),
+                to: newest["Version"].as_str()?.to_string(),
+                manager: Manager::Firmware,
+                release: None,
+            })
+        })
+        .collect()
 }
 
 /// `application<TAB>version`, as `flatpak remote-ls --updates --columns=application,version` prints.
@@ -741,6 +820,15 @@ fn pending_for(host: &dyn Host, manager: Manager) -> Result<Vec<Pending>> {
                 _ => Err(failed("dnf", &out)),
             }
         }
+        Manager::Zypper => {
+            // From the lists already on disk (refreshing them needs a password; the
+            // system's own timer does it). As XML, which says both versions.
+            let out = host.run("zypper", &["--non-interactive", "--no-refresh", "-x", "list-updates"])?;
+            match out.code {
+                0 => Ok(parse_zypper(&out.stdout)),
+                _ => Err(failed("zypper", &out)),
+            }
+        }
         Manager::RpmOstree => {
             // A newer image already fetched and waiting for a restart is not waiting
             // to be installed again.
@@ -761,6 +849,15 @@ fn pending_for(host: &dyn Host, manager: Manager) -> Result<Vec<Pending>> {
                 77 => Ok(Vec::new()),
                 _ if out.stdout.contains("No updates") || out.stdout.contains("No upgrade") => Ok(Vec::new()),
                 _ => Err(failed("rpm-ostree", &out)),
+            }
+        }
+        Manager::Firmware => {
+            // From the list fwupd keeps itself (its own timer refreshes it). 0: updates
+            // listed. 2: nothing to do. Never asks anything.
+            let out = host.run("fwupdmgr", &["get-updates", "--json", "--no-unreported-check"])?;
+            match out.code {
+                0 | 2 => Ok(parse_fwupd(&out.stdout)),
+                _ => Err(failed("fwupd", &out)),
             }
         }
         Manager::Flatpak => {
@@ -803,6 +900,19 @@ fn restart_needed(host: &dyn Host) -> bool {
     if host.exists("/var/run/reboot-required") || host.exists("/run/reboot-required") {
         return true;
     }
+    // Firmware written but not yet in use: fwupd marks the device.
+    if host.has("fwupdmgr") {
+        let waits = host.run("fwupdmgr", &["get-devices", "--json", "--no-unreported-check"]).is_ok_and(|out| {
+            out.code == 0 && (out.stdout.contains("\"needs-reboot\"") || out.stdout.contains("\"needs-shutdown\""))
+        });
+        if waits {
+            return true;
+        }
+    }
+    // Inside a container the kernel is the host's, and never has its files here.
+    if host.exists("/run/.containerenv") || host.exists("/.dockerenv") {
+        return false;
+    }
     // Elsewhere: the running kernel's own files are gone once a newer one replaced it.
     match first_line(host.read("/proc/sys/kernel/osrelease")) {
         Some(kernel) => host.exists("/usr/lib/modules") && !host.exists(&format!("/usr/lib/modules/{kernel}")),
@@ -841,12 +951,33 @@ pub fn update_commands(report: &Report) -> Vec<(Manager, &'static str, Vec<&'sta
         Manager::Pacman => (*manager, "pkexec", vec!["pacman", "-Syu", "--noconfirm"]),
         Manager::Apt => (*manager, "pkexec", vec!["sh", "-c", APT]),
         Manager::Dnf => (*manager, "pkexec", vec!["dnf", "-y", "upgrade", "--refresh"]),
+        // A rolling openSUSE is moved on as a whole ("dist-upgrade", as its makers say
+        // to: a plain update can leave it half way between two snapshots); a Leap
+        // release takes its updates.
+        Manager::Zypper if report.rolling => {
+            (*manager, "pkexec", vec!["zypper", "--non-interactive", "dist-upgrade", "--auto-agree-with-licenses"])
+        }
+        Manager::Zypper => {
+            (*manager, "pkexec", vec!["zypper", "--non-interactive", "update", "--auto-agree-with-licenses"])
+        }
         // It asks for a password itself where the system wants one, which for the
         // person who set the device up it usually does not.
         Manager::RpmOstree => (*manager, "rpm-ostree", vec!["upgrade"]),
         Manager::Flatpak => (*manager, "flatpak", vec!["update", "-y", "--noninteractive"]),
+        // It asks for the password itself. A restart it needs is said afterwards, not
+        // made: `--no-reboot-check` keeps it from asking on a terminal nobody sees.
+        Manager::Firmware => (*manager, "fwupdmgr", vec!["update", "-y", "--no-reboot-check", "--no-unreported-check"]),
     };
     report.managers.iter().map(command).collect()
+}
+
+/// Is this running as the administrator? (By the process's own word on Linux.)
+fn is_root(host: &dyn Host) -> bool {
+    host.read("/proc/self/status").is_some_and(|status| {
+        status
+            .lines()
+            .any(|line| line.strip_prefix("Uid:").is_some_and(|ids| ids.split_whitespace().nth(1) == Some("0")))
+    })
 }
 
 const NO_PASSWORD_PROMPT: &str =
@@ -866,7 +997,14 @@ pub fn update_waiting(host: &dyn Host, report: &Report, pending: &[Pending], lin
         return Err(Error::Unsupported("There is nothing here that Bilby can update.".to_string()));
     }
     let wanted = |manager: &Manager| pending.is_empty() || pending.iter().any(|p| p.manager == *manager);
+    // Already the administrator (a server's root shell, `sudo bilby-cli`): there is
+    // nobody to ask, and the tools are run as they are.
+    let root = is_root(host);
     for (manager, program, args) in update_commands(report).into_iter().filter(|(manager, _, _)| wanted(manager)) {
+        let (program, args) = match (program, root) {
+            ("pkexec", true) => (args[0], args[1..].to_vec()),
+            _ => (program, args),
+        };
         if program == "pkexec" && !host.has("pkexec") {
             return Err(Error::Unsupported(NO_PASSWORD_PROMPT.to_string()));
         }
@@ -937,7 +1075,9 @@ pub fn update_one_command(pending: &Pending) -> Option<(&'static str, Vec<&str>)
             ],
         )),
         Manager::Dnf => Some(("pkexec", vec!["dnf", "-y", "upgrade", name])),
-        Manager::Pacman | Manager::RpmOstree => None,
+        // (zypper's too are only updated together: on a rolling openSUSE one package
+        // moved alone can break what it shares libraries with.)
+        Manager::Pacman | Manager::Zypper | Manager::RpmOstree | Manager::Firmware => None,
     }
 }
 
@@ -1158,6 +1298,93 @@ mod tests {
     /// A tool that does not answer is stopped, and the check says so; one that does is
     /// read as before.
     #[cfg(unix)]
+    #[test]
+    fn firmware_is_checked_and_updated_through_fwupd() {
+        // As fwupd answered for its own test device, shortened.
+        let listed = r#"Idle…
+{"Devices": [{"Name": "Integrated Webcam™", "DeviceId": "08d460be0f1f9f128413f816022a6439e0078018", "Version": "1.2.2", "Flags": ["updatable", "supported", "can-verify"], "Releases": [{"Version": "1.2.4", "Urgency": "medium"}]}]}"#;
+        let found = parse_fwupd(listed);
+        assert_eq!(found.len(), 1);
+        assert_eq!(
+            (found[0].from.as_str(), found[0].to.as_str(), found[0].manager),
+            ("1.2.2", "1.2.4", Manager::Firmware)
+        );
+        assert!(found[0].name.contains("Webcam"));
+        assert!(parse_fwupd("{\"Devices\": []}").is_empty() && parse_fwupd("No updates available").is_empty());
+
+        let platform = Platform::preset("linux-x64-arch").unwrap();
+        let host = FakeHost::default()
+            .program("fwupdmgr")
+            .command("fwupdmgr get-updates --json --no-unreported-check", 0, listed)
+            .command(
+                "fwupdmgr get-devices --json --no-unreported-check",
+                0,
+                r#"{"Devices":[{"Flags":["updatable","needs-reboot"]}]}"#,
+            );
+        let report = describe(&host, &platform);
+        assert!(report.managers.contains(&Manager::Firmware));
+        let checked = check(&host, &report);
+        assert_eq!(checked.pending.len(), 1);
+        assert!(checked.restart_needed, "firmware written and waiting for a restart");
+        assert!(Manager::Firmware.asks_for_password(), "never with nobody there");
+        let commands = update_commands(&report);
+        let firmware = commands.iter().find(|(manager, _, _)| *manager == Manager::Firmware).unwrap();
+        assert_eq!((firmware.1, &firmware.2[..2]), ("fwupdmgr", &["update", "-y"][..]));
+        // Nothing to do is not a failure (fwupd ends with 2).
+        let none =
+            FakeHost::default().program("fwupdmgr").command("fwupdmgr get-updates --json --no-unreported-check", 2, "");
+        assert!(check(&none, &describe(&none, &platform)).problems.is_empty());
+    }
+
+    #[test]
+    fn opensuse_is_checked_and_updated_with_zypper_as_a_whole_where_it_rolls() {
+        // As Tumbleweed 20261202 answered in a container.
+        let listed = r#"<?xml version='1.0'?>
+<stream>
+<message type="info">Loading repository data...</message>
+<update-status version="0.6">
+<update-list>
+<update kind="package" name="openSUSE-build-key" edition="1.0-69.1" arch="x86_64" edition-old="1.0-68.1"><summary>The public gpg keys</summary><description>Keys &amp; more.
+On two lines.</description><license/><source url="http://download.opensuse.org/update/tumbleweed/" alias="repo-update"/></update>
+<update kind="patch" name="openSUSE-2026-1" edition="1"><summary>x</summary></update>
+</update-list>
+</update-status>
+</stream>"#;
+        let found = parse_zypper(listed);
+        assert_eq!(found.len(), 1, "packages, not patches");
+        assert_eq!(
+            (found[0].name.as_str(), found[0].from.as_str(), found[0].to.as_str()),
+            ("openSUSE-build-key", "1.0-68.1", "1.0-69.1")
+        );
+        assert!(parse_zypper("<stream><update-status><update-list/></update-status></stream>").is_empty());
+
+        // (An rpm system; which one, the machine's own files say.)
+        let platform = Platform::preset("linux-x64-fedora").unwrap();
+        let tumbleweed = FakeHost::default()
+            .file(
+                "/etc/os-release",
+                "NAME=\"openSUSE Tumbleweed\"\nID=\"opensuse-tumbleweed\"\nVERSION_ID=\"20261202\"\n",
+            )
+            .program("zypper")
+            .program("dnf")
+            .program("pkexec")
+            .command("zypper --non-interactive --no-refresh -x list-updates", 0, listed);
+        let report = describe(&tumbleweed, &platform);
+        assert_eq!(report.managers, [Manager::Zypper], "not dnf, though it is there");
+        assert!(report.rolling);
+        assert_eq!(check(&tumbleweed, &report).pending.len(), 1);
+        let commands = update_commands(&report);
+        assert_eq!(commands[0].2[..3], ["zypper", "--non-interactive", "dist-upgrade"]);
+        // A Leap release takes its updates.
+        let leap = FakeHost::default()
+            .file("/etc/os-release", "NAME=\"openSUSE Leap\"\nID=\"opensuse-leap\"\nVERSION_ID=\"15.6\"\n")
+            .program("zypper");
+        let report = describe(&leap, &platform);
+        assert!(!report.rolling);
+        assert_eq!(update_commands(&report)[0].2[..3], ["zypper", "--non-interactive", "update"]);
+        assert!(update_one_command(&found[0]).is_none(), "only all together");
+    }
+
     #[test]
     fn a_tool_that_never_answers_is_stopped() {
         let quick = run_within("sh", &["-c", "echo hello"], std::time::Duration::from_secs(10)).unwrap();

@@ -33,6 +33,9 @@ COMMANDS:
     export [file]          Write the library and favourites to a file (no settings, no token)
     import <file>          Add an exported library and favourites to this device
     classify <file name>   Explain how a release file name is interpreted
+    system                 Say what updates wait for the system itself (its packages, Flatpaks)
+    system update          Install them, through the system's own tools; asks for the
+                           password as the desktop does, or needs none run as root
     doctor                 Check that the sources answer and that every featured app
                            really has something for this machine
     recipe check <file>... Follow recipes against the real websites and say what was found
@@ -137,6 +140,7 @@ fn main() -> ExitCode {
         }
         Some("show") if args.len() == 2 => show(&catalog, &args[1]),
         Some("install") if args.len() >= 2 => install_cmd(&catalog, &dirs, &state_path, &args[1], args.get(2)),
+        Some("system") if args.len() <= 2 && !demo => system(&catalog, args.get(1).map(String::as_str)),
         Some("doctor") => doctor(&catalog, demo),
         Some("export") if args.len() <= 2 => export(&state_path, args.get(1)),
         Some("import") if args.len() == 2 => import(&state_path, &args[1]),
@@ -580,6 +584,51 @@ fn import(state_path: &Path, file: &str) -> Result<(), String> {
 
 /// A self-check against whatever the catalog talks to. Each line is one thing a person
 /// would otherwise discover by something not working.
+/// What waits for the system itself, and installing it: the same code the app's
+/// device page runs.
+fn system(catalog: &Catalog, what: Option<&str>) -> Result<(), String> {
+    use bilby_core::os;
+    let host = os::RealHost;
+    let report = os::describe(&host, &catalog.platform);
+    if report.managers.is_empty() {
+        return Err(match report.note.is_empty() {
+            true => "there is nothing here that Bilby can update".to_string(),
+            false => report.note.clone(),
+        });
+    }
+    let check = os::check(&host, &report);
+    for problem in &check.problems {
+        eprintln!("{problem}");
+    }
+    match what {
+        None => {
+            println!("{}: {} waiting", report.name, check.pending.len());
+            for pending in &check.pending {
+                println!("  {:<40} {} → {}  ({})", pending.name, pending.from, pending.to, pending.manager.label());
+            }
+            if check.restart_needed {
+                println!("A restart is needed to finish an earlier update.");
+            }
+            Ok(())
+        }
+        Some("update") => {
+            if check.pending.is_empty() {
+                println!("Nothing is waiting.");
+                return Ok(());
+            }
+            os::update_waiting(&host, &report, &check.pending, &mut |line| println!("{line}"))
+                .map_err(|e| e.to_string())?;
+            let after = os::check(&host, &report);
+            println!("Done. {} still waiting.", after.pending.len());
+            if after.restart_needed {
+                println!("Restart this device to finish.");
+            }
+            Ok(())
+        }
+        Some(other) => Err(format!("`system {other}` is not something bilby-cli does; see `bilby-cli help`")),
+    }
+}
+
 fn doctor(catalog: &Catalog, demo: bool) -> Result<(), String> {
     // Probe with an app the featured list says exists for this machine.
     let first = catalog.featured().into_iter().flat_map(|s| s.apps).find(|a| a.id.source == SourceKind::GitHub);

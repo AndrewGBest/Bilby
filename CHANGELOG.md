@@ -6,6 +6,16 @@ any release may change how something works.
 
 ## Unreleased
 
+- Firmware updates: where fwupd is installed, updates for the device's firmware and for
+  what is plugged into it are listed with the system's, and installed through fwupd,
+  which asks for your password itself. Never with nobody there, and a restart it needs
+  is said.
+- openSUSE's system updates are checked and installed with zypper: a Leap release takes
+  its updates, and Tumbleweed and Slowroll are moved on as a whole, as their makers say to.
+- `bilby-cli system` says what updates wait for the system itself, and `bilby-cli
+  system update` installs them; run as root, it needs no password prompt.
+- Inside a container, Bilby no longer says a restart is needed because of the host's kernel.
+
 - A paused or broken-off download is carried on only if the server still has the very
   same file, and only from a part Bilby itself left: otherwise it starts again. One
   that had in fact finished no longer blocks the install, a cancelled one leaves nothing
