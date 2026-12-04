@@ -76,7 +76,9 @@ jobs:
         shell: bash
         run: |
           python3 scripts/notices.py THIRD-PARTY-NOTICES.md || python scripts/notices.py THIRD-PARTY-NOTICES.md
-          echo "BILBY_NOTICES=$PWD/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
+          # The workspace as the system itself writes it: on Windows this shell's own
+          # `$PWD` is "/d/a/…", which the build, run outside this shell, cannot open.
+          echo "BILBY_NOTICES=$GITHUB_WORKSPACE/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
       - run: cargo build --locked --release --target ${{ matrix.target }} -p bilby -p bilby-cli
       # The sign-in window. On Windows and macOS it is part of bilby itself; on Linux it
       # is its own program, so bilby starts on systems without WebKitGTK.

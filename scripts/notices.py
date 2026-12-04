@@ -34,7 +34,10 @@ LICENCE_FILE = re.compile(r"^(licen[cs]e|copying|notice|copyright|unlicense)([-_
 def metadata():
     out = subprocess.run(
         ["cargo", "metadata", "--format-version", "1", "--locked"],
-        cwd=ROOT, check=True, capture_output=True, text=True,
+        cwd=ROOT, check=True, capture_output=True,
+        # Said, not left to the system: Windows would read it as its own old encoding,
+        # and stop at the first author's name written with a letter that has none there.
+        encoding="utf-8",
     ).stdout
     return json.loads(out)
 
@@ -111,7 +114,8 @@ def main():
         parts += [""]
     with open(os.path.join(ROOT, "crates/core/data/NOTICES.md"), encoding="utf-8") as f:
         parts += ["---", "", f.read().strip(), ""]
-    with open(sys.argv[1], "w", encoding="utf-8") as f:
+    # The same file on every system: Windows would end each line its own way.
+    with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(parts))
     print(f"{sys.argv[1]}: {len(packages)} crates, {len(by_text)} licence texts, {len(without)} without a file")
 
