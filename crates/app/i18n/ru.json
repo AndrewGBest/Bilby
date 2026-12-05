@@ -2311,5 +2311,9 @@
  "See it where it was written": "Открыть там, где он написан",
  "OK: read the full review": "OK: прочитать отзыв целиком",
  "OK: see it where it was written": "OK: открыть там, где он написан",
- "Reviews are written by other people, on {}.": "Отзывы пишут другие люди, на {}."
+ "Reviews are written by other people, on {}.": "Отзывы пишут другие люди, на {}.",
+ "When you close this window": "Когда вы закрываете это окно",
+ "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby может остаться в системном трее, где продолжит искать обновления, или закрыться полностью. Это можно изменить в настройках.",
+ "Close Bilby": "Закрыть Bilby",
+ "Keep it in the tray": "Оставить в трее"
 }

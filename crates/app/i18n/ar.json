@@ -2395,5 +2395,9 @@
  "See it where it was written": "عرضها حيث كُتبت",
  "OK: read the full review": "موافق: قراءة المراجعة كاملة",
  "OK: see it where it was written": "موافق: عرضها حيث كُتبت",
- "Reviews are written by other people, on {}.": "المراجعات يكتبها أشخاص آخرون على {}."
+ "Reviews are written by other people, on {}.": "المراجعات يكتبها أشخاص آخرون على {}.",
+ "When you close this window": "عند إغلاق هذه النافذة",
+ "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "يمكن أن يبقى Bilby في علبة النظام حيث يواصل البحث عن التحديثات، أو أن يُغلق تمامًا. يمكنك تغيير ذلك في الإعدادات.",
+ "Close Bilby": "إغلاق Bilby",
+ "Keep it in the tray": "إبقاؤه في العلبة"
 }

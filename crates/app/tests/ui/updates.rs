@@ -128,6 +128,9 @@ fn apps_can_be_updated_automatically_and_what_needs_the_person_waits() {
     assert!(s.store().get_close_to_tray() && !s.saved().settings.quit_on_close);
     s.store().invoke_set_close_to_tray(false);
     assert!(!s.store().get_close_to_tray() && s.saved().settings.quit_on_close);
+    // Chosen in Settings, it is not asked again when the window is closed.
+    assert!(s.saved().settings.asked_about_close && !s.app.ask_about_closing(&s.ui));
+    assert_eq!(s.store().get_gate(), 0);
 
     // Kept, and with a PIN on installs it still asks nothing: it was agreed to in
     // Settings, which the PIN guards.
@@ -472,4 +475,54 @@ fn updating_bilby_from_the_library_also_asks_to_restart() {
     let launched = started.lock().unwrap().clone();
     assert_eq!(launched.len(), 1, "Restart now starts the new copy");
     assert!(launched[0].starts_with(&dirs.applications));
+}
+
+/// The first time the window is closed the person is asked whether Bilby stays in
+/// the tray or closes; the answer is kept, and it is asked once.
+#[test]
+fn closing_the_window_asks_once_what_closing_means() {
+    let seed = Some(r#"{"settings":{"welcomed":true}}"#);
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start_with("linux-x64-fedora", shell, seed);
+        assert!(!s.saved().settings.asked_about_close);
+        assert!(s.app.ask_about_closing(&s.ui), "{shell:?}");
+        assert_eq!(s.store().get_gate(), 1);
+        assert_eq!(s.store().get_gate_title(), "When you close this window");
+        assert_eq!(
+            (s.store().get_gate_yes().as_str(), s.store().get_gate_no().as_str()),
+            ("Keep it in the tray", "Close Bilby")
+        );
+        assert!(s.has("Keep it in the tray") && s.has("Close Bilby"), "{shell:?}");
+        // Put aside without an answer: nothing is decided, and it is asked again.
+        s.store().invoke_gate_cancel();
+        assert_eq!(s.store().get_gate(), 0);
+        assert!(!s.saved().settings.asked_about_close);
+        assert!(s.app.ask_about_closing(&s.ui));
+        // "Keep it in the tray": remembered, shown in Settings, and not asked again.
+        s.store().invoke_gate_answer(true);
+        assert_eq!(s.store().get_gate(), 0);
+        let saved = s.saved().settings;
+        assert!(saved.asked_about_close && !saved.quit_on_close);
+        assert!(s.store().get_close_to_tray());
+        assert!(!s.app.ask_about_closing(&s.ui));
+    }
+    // With another question on screen, that one stands: the window stays, and what
+    // was waiting on its answer still is.
+    let s = start_with("linux-x64-fedora", Shell::Desktop, seed);
+    s.app.ask_restart_for_updates(&s.ui);
+    assert_eq!(s.store().get_gate_title(), "Restart to finish updating");
+    assert!(s.app.ask_about_closing(&s.ui), "the window stays");
+    assert_eq!(s.store().get_gate_title(), "Restart to finish updating");
+    assert!(!s.saved().settings.asked_about_close);
+    s.store().invoke_gate_answer(false);
+    assert_eq!(s.store().get_gate(), 0);
+    // The TV layout has no tray to speak of, and is not asked.
+    let s = start_with("linux-x64-fedora", Shell::Tv, seed);
+    assert!(!s.app.ask_about_closing(&s.ui));
+    assert_eq!(s.store().get_gate(), 0);
+    // Someone who switched the tray off before there was a question has chosen.
+    let s =
+        start_with("linux-x64-fedora", Shell::Desktop, Some(r#"{"settings":{"welcomed":true,"quit_on_close":true}}"#));
+    assert!(!s.app.ask_about_closing(&s.ui));
+    assert_eq!(s.store().get_gate(), 0);
 }

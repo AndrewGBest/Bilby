@@ -2283,5 +2283,9 @@
  "See it where it was written": "वहाँ देखें जहाँ यह लिखी गई थी",
  "OK: read the full review": "OK: पूरी समीक्षा पढ़ें",
  "OK: see it where it was written": "OK: वहाँ देखें जहाँ यह लिखी गई थी",
- "Reviews are written by other people, on {}.": "समीक्षाएँ अन्य लोगों ने {} पर लिखी हैं।"
+ "Reviews are written by other people, on {}.": "समीक्षाएँ अन्य लोगों ने {} पर लिखी हैं।",
+ "When you close this window": "जब आप यह विंडो बंद करें",
+ "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby सिस्टम ट्रे में रह सकता है, जहाँ वह अपडेट खोजता रहता है, या पूरी तरह बंद हो सकता है। आप इसे सेटिंग्स में बदल सकते हैं।",
+ "Close Bilby": "Bilby बंद करें",
+ "Keep it in the tray": "ट्रे में रखें"
 }

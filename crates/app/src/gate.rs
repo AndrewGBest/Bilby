@@ -23,6 +23,9 @@ pub(crate) enum Guarded {
     Changed(i32),
     /// Not a guard: FUSE was added and the question is whether to restart now.
     Restart,
+    /// Not a guard: the window was closed for the first time, and the question is
+    /// whether Bilby stays in the system tray or closes.
+    CloseOrTray,
     /// Not a guard: a newer Bilby is in place and the question is whether to restart
     /// Bilby into it now.
     RestartBilby,
@@ -145,6 +148,69 @@ impl App {
         store.set_gate_text(text.into());
         store.set_gate_no(l("Cancel"));
         store.set_gate_yes(l("Download anyway"));
+    }
+
+    /// The window is being closed. The first time, where there is a tray to stay in,
+    /// the person is asked what closing should mean: the answer is theirs, and a
+    /// program that stays running unasked is a surprise. True when the question was
+    /// put (and the window must stay for the answer). Not asked of someone who has
+    /// already chosen in Settings, by switching the tray off.
+    pub fn ask_about_closing(&self, ui: &AppWindow) -> bool {
+        let settings = self.state().settings;
+        if settings.asked_about_close || settings.quit_on_close {
+            return false;
+        }
+        let store = ui.global::<Store>();
+        // Not in the TV layout, whose Settings have no word of a tray: there closing
+        // does what it did before.
+        if store.get_shell() == crate::Shell::Tv {
+            return false;
+        }
+        // Another question is on screen and something waits on its answer (an
+        // install on its PIN, a restart): that one stands, and the window with it.
+        // Putting this one over it would drop what was waiting without a word.
+        if store.get_gate() != 0 {
+            return true;
+        }
+        // Closed from the taskbar while minimised: brought up, to be seen.
+        ui.window().set_minimized(false);
+        self.ask(
+            ui,
+            1,
+            "When you close this window",
+            "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.",
+            Guarded::CloseOrTray,
+        );
+        store.set_gate_no(l("Close Bilby"));
+        store.set_gate_yes(l("Keep it in the tray"));
+        true
+    }
+
+    /// What closing the window means from now on, as the person chose it.
+    pub(crate) fn choose_on_close(&self, ui: &AppWindow, keep_in_tray: bool) {
+        self.update_state(ui, |state| {
+            state.settings.quit_on_close = !keep_in_tray;
+            state.settings.asked_about_close = true;
+        });
+        self.refresh_settings(ui);
+        crate::tray::show_tray(keep_in_tray);
+    }
+
+    /// Close the window, which the person asked for before the question came: into
+    /// the tray, or for good. Not for good while something is being installed, which
+    /// that would cut off.
+    fn close_as_chosen(&self, ui: &AppWindow) {
+        if !self.state().settings.quit_on_close {
+            self.window_closed_to_tray();
+            let _ = ui.hide();
+            return;
+        }
+        if self.working(ui) {
+            self.toast(ui, "Something is still being installed. Close Bilby when it has finished.", true);
+            return;
+        }
+        let _ = ui.hide();
+        let _ = slint::quit_event_loop();
     }
 
     /// FUSE has been added and works from the next restart: now, or later?
@@ -309,6 +375,13 @@ impl App {
             }
             return;
         }
+        if matches!(*self.pending.lock().unwrap(), Some(Guarded::CloseOrTray)) {
+            *self.pending.lock().unwrap() = None;
+            self.close_gate(ui);
+            self.choose_on_close(ui, yes);
+            self.close_as_chosen(ui);
+            return;
+        }
         if matches!(*self.pending.lock().unwrap(), Some(Guarded::RestartBilby)) {
             *self.pending.lock().unwrap() = None;
             self.close_gate(ui);
@@ -419,6 +492,7 @@ impl App {
             }
             Guarded::Setting(change) => self.apply_setting(ui, change),
             Guarded::Restart
+            | Guarded::CloseOrTray
             | Guarded::RestartBilby
             | Guarded::FinishUpdates
             | Guarded::UpdateSystem
