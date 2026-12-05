@@ -2208,7 +2208,7 @@ export component DetailsBody inherits Rectangle {
                     }
                 }
                 if Store.reviews.length > 0 || Store.app.rating-spread.length > 0 : Text {
-                    text: Store.is-steam ? @tr("Reviews are written by people who own the game, on Steam.") : Store.reviews.length > 0 ? @tr("Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use.") : @tr("Ratings come from the ratings service the GNOME and KDE app stores use.");
+                    text: Store.is-steam ? @tr("Reviews are written by people who own the game, on Steam.") : Store.reviews.length > 0 && Store.reviews-from != "" ? @tr("Reviews are written by other people, on {}.", Store.reviews-from) : Store.reviews.length > 0 ? @tr("Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use.") : @tr("Ratings come from the ratings service the GNOME and KDE app stores use.");
                     color: Theme.text-dim;
                     font-size: Theme.text-tiny;
                     wrap: word-wrap;

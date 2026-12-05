@@ -4415,7 +4415,7 @@ export component TvShell inherits Rectangle {
                     }
                 }
                 Text {
-                    text: Store.is-steam ? @tr("Reviews are written by people who own the game, on Steam.") : @tr("Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use.");
+                    text: Store.is-steam ? @tr("Reviews are written by people who own the game, on Steam.") : Store.reviews-from != "" ? @tr("Reviews are written by other people, on {}.", Store.reviews-from) : @tr("Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use.");
                     color: Theme.text-dim;
                     font-size: 12 * u;
                     wrap: word-wrap;

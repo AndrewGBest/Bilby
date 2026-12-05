@@ -181,6 +181,7 @@ impl App {
         store.set_news(ModelRc::default());
         store.set_add_ons(ModelRc::default());
         store.set_add_ons_free(false);
+        store.set_reviews_from(SharedString::new());
         store.set_add_on_to(AppCard::default());
         self.clear_same(ui);
         self.clear_recipes(ui);
@@ -447,6 +448,10 @@ impl App {
                         })
                         .collect();
                     store.set_reviews(ModelRc::new(VecModel::from(rows)));
+                    // Whose they are: the store's own, or the shared service's.
+                    let shown = AppId::parse(&store.get_app().id);
+                    let own = shown.filter(|id| app.catalog().reviews_are_the_stores(id));
+                    store.set_reviews_from(own.map(|id| id.source.label()).unwrap_or_default().into());
                     app.show_review_places(ui, places);
                     let mut card = store.get_app();
                     card.icon = picture_for(&card.id);

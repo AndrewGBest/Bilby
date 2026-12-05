@@ -2310,5 +2310,6 @@
  "See review {} where it was written": "Открыть отзыв {} там, где он написан",
  "See it where it was written": "Открыть там, где он написан",
  "OK: read the full review": "OK: прочитать отзыв целиком",
- "OK: see it where it was written": "OK: открыть там, где он написан"
+ "OK: see it where it was written": "OK: открыть там, где он написан",
+ "Reviews are written by other people, on {}.": "Отзывы пишут другие люди, на {}."
 }

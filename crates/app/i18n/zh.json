@@ -2254,5 +2254,6 @@
  "See review {} where it was written": "在原处查看第 {} 条评价",
  "See it where it was written": "在原处查看",
  "OK: read the full review": "确定：阅读完整评价",
- "OK: see it where it was written": "确定：在原处查看"
+ "OK: see it where it was written": "确定：在原处查看",
+ "Reviews are written by other people, on {}.": "评价由其他人在 {} 上撰写。"
 }
