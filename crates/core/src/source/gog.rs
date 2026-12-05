@@ -687,71 +687,11 @@ impl Source for Gog {
     }
 
     fn reviews(&self, key: &str) -> Vec<Review> {
-        #[derive(Deserialize)]
-        struct Page {
-            #[serde(rename = "_embedded")]
-            embedded: Items,
-        }
-        #[derive(Deserialize)]
-        struct Items {
-            #[serde(default)]
-            items: Vec<Item>,
-        }
-        #[derive(Deserialize)]
-        struct Item {
-            content: Option<Content>,
-            reviewer: Option<Reviewer>,
-            date: Option<String>,
-            rating: Option<Stars>,
-        }
-        #[derive(Deserialize)]
-        struct Content {
-            title: Option<String>,
-            description: Option<String>,
-        }
-        #[derive(Deserialize)]
-        struct Reviewer {
-            username: Option<String>,
-        }
-        #[derive(Deserialize)]
-        struct Stars {
-            value: Option<f32>,
-        }
-        if !crate::model::valid_key(SourceKind::Gog, key) {
-            return Vec::new();
-        }
-        let url = format!("{}/products/{key}/reviews?language=in:en-US&limit=20&order=desc:votes", self.reviews);
-        // GOG gives a review no page of its own: they are read on the game's page.
-        // (The game is already known from opening its page: no second asking.)
-        let page_of_game = self
-            .lookup(key)
-            .ok()
-            .and_then(|product| product.slug)
-            .filter(|slug| slug_ok(slug))
-            .map(|slug| store_page(&slug))
-            .unwrap_or_default();
-        let Some(page) = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Page>(&text).ok()) else {
-            return Vec::new();
-        };
-        page.embedded
-            .items
-            .into_iter()
-            .filter_map(|item| {
-                let content = item.content?;
-                let text = content.description.unwrap_or_default().trim().to_string();
-                let stars = item.rating.and_then(|r| r.value).unwrap_or(0.0).round().clamp(0.0, 5.0) as u8;
-                (!text.is_empty() && stars >= 1).then(|| Review {
-                    stars,
-                    title: content.title.unwrap_or_default().trim().to_string(),
-                    text,
-                    author: item.reviewer.and_then(|r| r.username).unwrap_or_default(),
-                    date: item.date.unwrap_or_default().chars().take(10).collect(),
-                    version: String::new(),
-                    link: page_of_game.clone(),
-                    cut: false,
-                })
-            })
-            .collect()
+        self.reviews_spoken(key, "en")
+    }
+
+    fn reviews_in(&self, key: &str, language: &str) -> Vec<Review> {
+        crate::ratings::own_language_first(language, |code| self.reviews_spoken(key, code))
     }
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {
@@ -827,6 +767,93 @@ impl Source for Gog {
             notes: String::new(),
             assets,
         }])
+    }
+}
+
+impl Gog {
+    /// The game's reviews written in one language (one of Bilby's, by its code).
+    fn reviews_spoken(&self, key: &str, code: &str) -> Vec<Review> {
+        #[derive(Deserialize)]
+        struct Page {
+            #[serde(rename = "_embedded")]
+            embedded: Items,
+        }
+        #[derive(Deserialize)]
+        struct Items {
+            #[serde(default)]
+            items: Vec<Item>,
+        }
+        #[derive(Deserialize)]
+        struct Item {
+            content: Option<Content>,
+            reviewer: Option<Reviewer>,
+            date: Option<String>,
+            rating: Option<Stars>,
+        }
+        #[derive(Deserialize)]
+        struct Content {
+            title: Option<String>,
+            description: Option<String>,
+        }
+        #[derive(Deserialize)]
+        struct Reviewer {
+            username: Option<String>,
+        }
+        #[derive(Deserialize)]
+        struct Stars {
+            value: Option<f32>,
+        }
+        if !crate::model::valid_key(SourceKind::Gog, key) {
+            return Vec::new();
+        }
+        // As GOG names languages. [Asked of the real service on 2026-12-05: these
+        // answered with reviews in that language, or with none.]
+        let said = match code {
+            "en" => "en-US",   // (not shown)
+            "es" => "es-ES",   // (not shown)
+            "fr" => "fr-FR",   // (not shown)
+            "de" => "de-DE",   // (not shown)
+            "pt" => "pt-BR",   // (not shown)
+            "it" => "it-IT",   // (not shown)
+            "ru" => "ru-RU",   // (not shown)
+            "zh" => "zh-Hans", // (not shown)
+            "ja" => "ja-JP",   // (not shown)
+            "ko" => "ko-KR",   // (not shown)
+            _ => return Vec::new(),
+        };
+        let url = format!("{}/products/{key}/reviews?language=in:{said}&limit=20&order=desc:votes", self.reviews);
+        // GOG gives a review no page of its own: they are read on the game's page.
+        // (The game is already known from opening its page: no second asking.)
+        let page_of_game = self
+            .lookup(key)
+            .ok()
+            .and_then(|product| product.slug)
+            .filter(|slug| slug_ok(slug))
+            .map(|slug| store_page(&slug))
+            .unwrap_or_default();
+        let Some(page) = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Page>(&text).ok()) else {
+            return Vec::new();
+        };
+        page.embedded
+            .items
+            .into_iter()
+            .filter_map(|item| {
+                let content = item.content?;
+                let text = content.description.unwrap_or_default().trim().to_string();
+                let stars = item.rating.and_then(|r| r.value).unwrap_or(0.0).round().clamp(0.0, 5.0) as u8;
+                (!text.is_empty() && stars >= 1).then(|| Review {
+                    stars,
+                    title: content.title.unwrap_or_default().trim().to_string(),
+                    text,
+                    author: item.reviewer.and_then(|r| r.username).unwrap_or_default(),
+                    date: item.date.unwrap_or_default().chars().take(10).collect(),
+                    version: String::new(),
+                    link: page_of_game.clone(),
+                    cut: false,
+                    language: code.to_string(),
+                })
+            })
+            .collect()
     }
 }
 

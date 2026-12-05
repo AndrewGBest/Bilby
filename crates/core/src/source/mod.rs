@@ -234,6 +234,14 @@ pub trait Source: Send + Sync {
         Vec::new()
     }
 
+    /// The same for someone who reads `language` (one of Bilby's, by its code):
+    /// reviews in that language first, where the source can be asked for them, and
+    /// in English to fill up where there are few. A source that cannot tell gives
+    /// what it has.
+    fn reviews_in(&self, key: &str, _language: &str) -> Vec<crate::ratings::Review> {
+        self.reviews(key)
+    }
+
     fn origins(&self) -> Vec<String> {
         Vec::new()
     }

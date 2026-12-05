@@ -383,6 +383,7 @@ impl Source for MicrosoftStore {
                     version: String::new(),
                     link: String::new(),
                     cut: false,
+                    language: String::new(),
                 })
             })
             .take(20)

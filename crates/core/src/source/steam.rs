@@ -1311,76 +1311,11 @@ impl Source for Steam {
     /// What people who own the game wrote of it. Steam has no stars: a review either
     /// recommends the game or does not, which is its title here.
     fn reviews(&self, key: &str) -> Vec<crate::ratings::Review> {
-        #[derive(Deserialize)]
-        struct Answer {
-            #[serde(default)]
-            reviews: Vec<Written>,
-        }
-        #[derive(Deserialize)]
-        struct Written {
-            #[serde(default)]
-            review: String,
-            #[serde(default)]
-            voted_up: bool,
-            #[serde(default)]
-            timestamp_created: i64,
-            #[serde(default)]
-            author: Player,
-        }
-        #[derive(Deserialize, Default)]
-        struct Player {
-            /// Who wrote it, as Steam numbers its accounts.
-            #[serde(default)]
-            steamid: String,
-            /// Minutes played, all told.
-            #[serde(default)]
-            playtime_forever: u64,
-        }
-        if !crate::model::valid_key(SourceKind::Steam, key) {
-            return Vec::new();
-        }
-        // Beside the store's other answers, not under "/api".
-        let store = self.api.trim_end_matches("/api"); // (not shown)
-        let url = format!("{store}/ajaxappreviews/{key}?json=1&language=english&num_per_page=20&filter=all");
-        let answer: Option<Answer> = self.http.get(&url).ok().and_then(|body| serde_json::from_str(&body).ok());
-        answer
-            .map(|answer| answer.reviews)
-            .unwrap_or_default()
-            .into_iter()
-            .filter(|written| !written.review.trim().is_empty())
-            .map(|written| {
-                let hours = written.author.playtime_forever / 60;
-                // Written with BBCode marks ([h1], [list], [spoiler]): read as plain text.
-                let whole = crate::bbcode::plain(&written.review);
-                let whole = whole.as_str();
-                // People write at length on Steam: the opening of a long one is
-                // shown, with the way to the whole of it on Steam's own page.
-                let long = whole.chars().count() > 700;
-                let account = &written.author.steamid;
-                let numbered = !account.is_empty() && account.bytes().all(|b| b.is_ascii_digit());
-                crate::ratings::Review {
-                    stars: 0,
-                    title: if written.voted_up { "Recommended" } else { "Not recommended" }.to_string(),
-                    text: match long {
-                        true => opening(whole),
-                        false => whole.to_string(),
-                    },
-                    author: match hours {
-                        0 => String::new(),
-                        1 => "1 hour played".to_string(),
-                        hours => format!("{hours} hours played"),
-                    },
-                    date: crate::model::date_from_unix(written.timestamp_created),
-                    version: String::new(),
-                    // Each review has a page of its own on Steam, long or short.
-                    link: match numbered {
-                        true => format!("https://steamcommunity.com/profiles/{account}/recommended/{key}/"),
-                        false => String::new(),
-                    },
-                    cut: long && numbered,
-                }
-            })
-            .collect()
+        self.reviews_spoken(key, "en")
+    }
+
+    fn reviews_in(&self, key: &str, language: &str) -> Vec<crate::ratings::Review> {
+        crate::ratings::own_language_first(language, |code| self.reviews_spoken(key, code))
     }
 
     /// The game's own description, from the answer its page is already made of.
@@ -1471,6 +1406,100 @@ pub fn run_link(id: &str) -> Option<PathBuf> {
     crate::model::valid_key(SourceKind::Steam, id).then(|| Path::new(&format!("steam://rungameid/{id}")).to_path_buf())
 }
 
+impl Steam {
+    /// The game's reviews written in one language (one of Bilby's, by its code). None
+    /// for a language Steam has no reviews in.
+    fn reviews_spoken(&self, key: &str, code: &str) -> Vec<crate::ratings::Review> {
+        #[derive(Deserialize)]
+        struct Answer {
+            #[serde(default)]
+            reviews: Vec<Written>,
+        }
+        #[derive(Deserialize)]
+        struct Written {
+            #[serde(default)]
+            review: String,
+            #[serde(default)]
+            voted_up: bool,
+            #[serde(default)]
+            timestamp_created: i64,
+            #[serde(default)]
+            author: Player,
+        }
+        #[derive(Deserialize, Default)]
+        struct Player {
+            /// Who wrote it, as Steam numbers its accounts.
+            #[serde(default)]
+            steamid: String,
+            /// Minutes played, all told.
+            #[serde(default)]
+            playtime_forever: u64,
+        }
+        if !crate::model::valid_key(SourceKind::Steam, key) {
+            return Vec::new();
+        }
+        // Beside the store's other answers, not under "/api".
+        let store = self.api.trim_end_matches("/api"); // (not shown)
+
+        // As Steam names languages. [Each asked of the real service on 2026-12-05;
+        // it has none in Arabic or Hindi.]
+        let said = match code {
+            "en" => "english",   // (not shown)
+            "es" => "spanish",   // (not shown)
+            "fr" => "french",    // (not shown)
+            "de" => "german",    // (not shown)
+            "pt" => "brazilian", // (not shown)
+            "it" => "italian",   // (not shown)
+            "ru" => "russian",   // (not shown)
+            "zh" => "schinese",  // (not shown)
+            "ja" => "japanese",  // (not shown)
+            "ko" => "koreana",   // (not shown)
+            _ => return Vec::new(),
+        };
+        let url = format!("{store}/ajaxappreviews/{key}?json=1&language={said}&num_per_page=20&filter=all");
+        let answer: Option<Answer> = self.http.get(&url).ok().and_then(|body| serde_json::from_str(&body).ok());
+        answer
+            .map(|answer| answer.reviews)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|written| !written.review.trim().is_empty())
+            .map(|written| {
+                let hours = written.author.playtime_forever / 60;
+                // Written with BBCode marks ([h1], [list], [spoiler]): read as plain text.
+                let whole = crate::bbcode::plain(&written.review);
+                let whole = whole.as_str();
+                // People write at length on Steam: the opening of a long one is
+                // shown, with the way to the whole of it on Steam's own page.
+                let long = whole.chars().count() > 700;
+                let account = &written.author.steamid;
+                let numbered = !account.is_empty() && account.bytes().all(|b| b.is_ascii_digit());
+                crate::ratings::Review {
+                    stars: 0,
+                    title: if written.voted_up { "Recommended" } else { "Not recommended" }.to_string(),
+                    text: match long {
+                        true => opening(whole),
+                        false => whole.to_string(),
+                    },
+                    author: match hours {
+                        0 => String::new(),
+                        1 => "1 hour played".to_string(),
+                        hours => format!("{hours} hours played"),
+                    },
+                    date: crate::model::date_from_unix(written.timestamp_created),
+                    version: String::new(),
+                    // Each review has a page of its own on Steam, long or short.
+                    link: match numbered {
+                        true => format!("https://steamcommunity.com/profiles/{account}/recommended/{key}/"),
+                        false => String::new(),
+                    },
+                    cut: long && numbered,
+                    language: code.to_string(),
+                }
+            })
+            .collect()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1528,6 +1557,13 @@ mod tests {
         assert!(reviews[1].cut && reviews[1].text.chars().count() < 1200);
         // An account that is not a number makes no address.
         assert!(reviews[2].link.is_empty() && !reviews[2].cut);
+        // Each says which language it is in: the one that was asked for.
+        assert!(reviews.iter().all(|r| r.language == "en"));
+        // A language Steam has no reviews in is not asked for.
+        let steam = Steam::new(Arc::new(Reviews), &linux);
+        assert!(steam.reviews_spoken("620", "hi").is_empty());
+        // Someone who reads Hindi gets the English ones.
+        assert_eq!(steam.reviews_in("620", "hi").len(), 3);
     }
 
     #[test]

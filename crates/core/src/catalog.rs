@@ -891,11 +891,17 @@ impl Catalog {
     /// app, else from the app's own store where that publishes reviews. A source that
     /// has none answers without a request.
     pub fn reviews(&self, id: &AppId) -> Vec<crate::ratings::Review> {
+        self.reviews_in(id, "en")
+    }
+
+    /// The same for someone who reads `language` (one of Bilby's, by its code):
+    /// reviews in their language first, and English ones after where those are few.
+    pub fn reviews_in(&self, id: &AppId, language: &str) -> Vec<crate::ratings::Review> {
         match self.rated_as(id) {
-            Some((appstream_id, _)) => {
-                crate::ratings::fetch_reviews(self.http.as_ref(), &appstream_id).unwrap_or_default()
-            }
-            None => self.source(id.source).map(|source| source.reviews(&id.key)).unwrap_or_default(),
+            Some((appstream_id, _)) => crate::ratings::own_language_first(language, |code| {
+                crate::ratings::fetch_reviews_in(self.http.as_ref(), &appstream_id, code).unwrap_or_default()
+            }),
+            None => self.source(id.source).map(|source| source.reviews_in(&id.key, language)).unwrap_or_default(),
         }
     }
 
