@@ -2254,5 +2254,6 @@
  "See review {} where it was written": "レビュー {} を書かれた場所で見る",
  "See it where it was written": "書かれた場所で見る",
  "OK: read the full review": "OK：レビュー全文を読む",
- "OK: see it where it was written": "OK：書かれた場所で見る"
+ "OK: see it where it was written": "OK：書かれた場所で見る",
+ "Reviews are written by other people, on {}.": "レビューは他の人が {} で書いたものです。"
 }

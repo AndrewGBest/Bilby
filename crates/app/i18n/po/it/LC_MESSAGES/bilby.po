@@ -2719,6 +2719,14 @@ msgid "Reviews are written by other people and come from the ratings service the
 msgstr "Le recensioni sono scritte da altre persone e provengono dal servizio di valutazione usato dagli store di app di GNOME e KDE."
 
 msgctxt "DetailsBody"
+msgid "Reviews are written by other people, on {}."
+msgstr "Le recensioni sono scritte da altre persone, su {}."
+
+msgctxt "TvShell"
+msgid "Reviews are written by other people, on {}."
+msgstr "Le recensioni sono scritte da altre persone, su {}."
+
+msgctxt "DetailsBody"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "Le recensioni sono scritte su Steam da chi possiede il gioco."
 

@@ -2394,5 +2394,6 @@
  "See review {} where it was written": "عرض المراجعة {} حيث كُتبت",
  "See it where it was written": "عرضها حيث كُتبت",
  "OK: read the full review": "موافق: قراءة المراجعة كاملة",
- "OK: see it where it was written": "موافق: عرضها حيث كُتبت"
+ "OK: see it where it was written": "موافق: عرضها حيث كُتبت",
+ "Reviews are written by other people, on {}.": "المراجعات يكتبها أشخاص آخرون على {}."
 }

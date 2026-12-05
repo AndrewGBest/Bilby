@@ -2254,5 +2254,6 @@
  "See review {} where it was written": "리뷰 {}을(를) 작성된 곳에서 보기",
  "See it where it was written": "작성된 곳에서 보기",
  "OK: read the full review": "확인: 리뷰 전체 읽기",
- "OK: see it where it was written": "확인: 작성된 곳에서 보기"
+ "OK: see it where it was written": "확인: 작성된 곳에서 보기",
+ "Reviews are written by other people, on {}.": "리뷰는 다른 사람들이 {}에서 작성한 것입니다."
 }

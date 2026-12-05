@@ -824,6 +824,12 @@ impl Catalog {
         self.rated_as(id).map(|(_, rating)| rating)
     }
 
+    /// Do this app's reviews come from its own store, and not from the ratings
+    /// service several app stores share? (So that the page can say whose they are.)
+    pub fn reviews_are_the_stores(&self, id: &AppId) -> bool {
+        self.rated_as(id).is_none()
+    }
+
     /// The id the ratings service knows the app by, and its rating. `None` when
     /// ratings are off, or the service does not know the app.
     fn rated_as(&self, id: &AppId) -> Option<(String, crate::model::Rating)> {

@@ -765,6 +765,9 @@ export global Store {
     in property <bool> steam-signed-in;
     // The app on the page is a Steam game.
     in property <bool> is-steam;
+    // The store the reviews on the page were written at ("GOG"), when they are its
+    // own. Empty when they come from the ratings service app stores share.
+    in property <string> reviews-from;
     // Go to where the Steam account is connected (Settings, Accounts).
     callback connect-steam();
     // "312 games and tools", when signed in.

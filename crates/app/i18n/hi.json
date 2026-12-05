@@ -2282,5 +2282,6 @@
  "See review {} where it was written": "समीक्षा {} वहाँ देखें जहाँ वह लिखी गई थी",
  "See it where it was written": "वहाँ देखें जहाँ यह लिखी गई थी",
  "OK: read the full review": "OK: पूरी समीक्षा पढ़ें",
- "OK: see it where it was written": "OK: वहाँ देखें जहाँ यह लिखी गई थी"
+ "OK: see it where it was written": "OK: वहाँ देखें जहाँ यह लिखी गई थी",
+ "Reviews are written by other people, on {}.": "समीक्षाएँ अन्य लोगों ने {} पर लिखी हैं।"
 }

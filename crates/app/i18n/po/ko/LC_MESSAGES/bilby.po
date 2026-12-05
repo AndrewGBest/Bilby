@@ -2716,6 +2716,14 @@ msgid "Reviews are written by other people and come from the ratings service the
 msgstr "리뷰는 다른 사람들이 작성한 것이며 GNOME과 KDE 앱 스토어가 사용하는 평점 서비스에서 가져옵니다."
 
 msgctxt "DetailsBody"
+msgid "Reviews are written by other people, on {}."
+msgstr "리뷰는 다른 사람들이 {}에서 작성한 것입니다."
+
+msgctxt "TvShell"
+msgid "Reviews are written by other people, on {}."
+msgstr "리뷰는 다른 사람들이 {}에서 작성한 것입니다."
+
+msgctxt "DetailsBody"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "리뷰는 게임을 보유한 사람들이 Steam에서 작성한 것입니다."
 
