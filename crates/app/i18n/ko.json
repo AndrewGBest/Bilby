@@ -2250,5 +2250,9 @@
  "To add to {}. Each is installed from its own page, and needs the app itself.": "{}에 추가하는 항목입니다. 각각 자체 페이지에서 설치하며 앱 본체가 필요합니다.",
  "An add-on for {}. It is of no use without it.": "{}용 추가 기능입니다. 본체 없이는 쓸모가 없습니다.",
  "See the app": "앱 보기",
- "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub에서 설치했습니다. 이 항목이 추가되는 앱이 다음에 시작할 때 찾아냅니다."
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub에서 설치했습니다. 이 항목이 추가되는 앱이 다음에 시작할 때 찾아냅니다.",
+ "See review {} where it was written": "리뷰 {}을(를) 작성된 곳에서 보기",
+ "See it where it was written": "작성된 곳에서 보기",
+ "OK: read the full review": "확인: 리뷰 전체 읽기",
+ "OK: see it where it was written": "확인: 작성된 곳에서 보기"
 }

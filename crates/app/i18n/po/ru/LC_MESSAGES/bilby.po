@@ -1985,6 +1985,14 @@ msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
 msgstr "OK — пауза · Влево и Вправо — перемотка · Вверх и Вниз — звук · Назад — закрыть"
 
+msgctxt "TvShell"
+msgid "OK: read the full review"
+msgstr "OK: прочитать отзыв целиком"
+
+msgctxt "TvShell"
+msgid "OK: see it where it was written"
+msgstr "OK: открыть там, где он написан"
+
 msgctxt "SettingsCards"
 msgid "Off"
 msgstr "Выкл."
@@ -2880,6 +2888,14 @@ msgstr "Открыть страницу: {}"
 msgctxt "SourceRow"
 msgid "See it there"
 msgstr "Открыть страницу"
+
+msgctxt "DetailsBody"
+msgid "See it where it was written"
+msgstr "Открыть там, где он написан"
+
+msgctxt "DetailsBody"
+msgid "See review {} where it was written"
+msgstr "Открыть отзыв {} там, где он написан"
 
 msgctxt "DetailsBody"
 msgid "See the app"

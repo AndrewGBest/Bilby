@@ -1979,6 +1979,14 @@ msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
 msgstr "OK 暂停 · 左右键移动 · 上下键调节音量 · 返回键关闭"
 
+msgctxt "TvShell"
+msgid "OK: read the full review"
+msgstr "确定：阅读完整评价"
+
+msgctxt "TvShell"
+msgid "OK: see it where it was written"
+msgstr "确定：在原处查看"
+
 msgctxt "SettingsCards"
 msgid "Off"
 msgstr "关"
@@ -2874,6 +2882,14 @@ msgstr "在 {} 上查看"
 msgctxt "SourceRow"
 msgid "See it there"
 msgstr "前往查看"
+
+msgctxt "DetailsBody"
+msgid "See it where it was written"
+msgstr "在原处查看"
+
+msgctxt "DetailsBody"
+msgid "See review {} where it was written"
+msgstr "在原处查看第 {} 条评价"
 
 msgctxt "DetailsBody"
 msgid "See the app"

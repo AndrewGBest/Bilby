@@ -721,6 +721,15 @@ impl Source for Gog {
             return Vec::new();
         }
         let url = format!("{}/products/{key}/reviews?language=in:en-US&limit=20&order=desc:votes", self.reviews);
+        // GOG gives a review no page of its own: they are read on the game's page.
+        // (The game is already known from opening its page: no second asking.)
+        let page_of_game = self
+            .lookup(key)
+            .ok()
+            .and_then(|product| product.slug)
+            .filter(|slug| slug_ok(slug))
+            .map(|slug| store_page(&slug))
+            .unwrap_or_default();
         let Some(page) = self.http.get(&url).ok().and_then(|text| serde_json::from_str::<Page>(&text).ok()) else {
             return Vec::new();
         };
@@ -738,7 +747,8 @@ impl Source for Gog {
                     author: item.reviewer.and_then(|r| r.username).unwrap_or_default(),
                     date: item.date.unwrap_or_default().chars().take(10).collect(),
                     version: String::new(),
-                    link: String::new(),
+                    link: page_of_game.clone(),
+                    cut: false,
                 })
             })
             .collect()

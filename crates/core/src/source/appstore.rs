@@ -233,7 +233,9 @@ impl Source for MacAppStore {
                     author: text(entry.author.and_then(|author| author.name)),
                     date: text(entry.updated).chars().take(10).collect(),
                     version: text(entry.version),
-                    link: String::new(),
+                    // Apple gives a review no page of its own: where they all are.
+                    link: format!("https://apps.apple.com/app/id{key}?see-all=reviews"),
+                    cut: false,
                 })
             })
             .take(20)

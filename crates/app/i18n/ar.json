@@ -2390,5 +2390,9 @@
  "To add to {}. Each is installed from its own page, and needs the app itself.": "للإضافة إلى {}. يُثبَّت كل منها من صفحته الخاصة ويحتاج إلى التطبيق نفسه.",
  "An add-on for {}. It is of no use without it.": "إضافة لـ {}. لا فائدة منها بدونه.",
  "See the app": "عرض التطبيق",
- "Installed from Flathub. The app it adds to will find it the next time it starts.": "ثُبِّت من Flathub. سيجده التطبيق الذي يُضاف إليه عند تشغيله في المرة القادمة."
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "ثُبِّت من Flathub. سيجده التطبيق الذي يُضاف إليه عند تشغيله في المرة القادمة.",
+ "See review {} where it was written": "عرض المراجعة {} حيث كُتبت",
+ "See it where it was written": "عرضها حيث كُتبت",
+ "OK: read the full review": "موافق: قراءة المراجعة كاملة",
+ "OK: see it where it was written": "موافق: عرضها حيث كُتبت"
 }

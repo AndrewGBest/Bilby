@@ -1979,6 +1979,14 @@ msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
 msgstr "OK 일시정지 · 좌우 이동 · 상하 음량 · 뒤로 닫기"
 
+msgctxt "TvShell"
+msgid "OK: read the full review"
+msgstr "확인: 리뷰 전체 읽기"
+
+msgctxt "TvShell"
+msgid "OK: see it where it was written"
+msgstr "확인: 작성된 곳에서 보기"
+
 msgctxt "SettingsCards"
 msgid "Off"
 msgstr "끔"
@@ -2874,6 +2882,14 @@ msgstr "{}에서 보기"
 msgctxt "SourceRow"
 msgid "See it there"
 msgstr "페이지 보기"
+
+msgctxt "DetailsBody"
+msgid "See it where it was written"
+msgstr "작성된 곳에서 보기"
+
+msgctxt "DetailsBody"
+msgid "See review {} where it was written"
+msgstr "리뷰 {}을(를) 작성된 곳에서 보기"
 
 msgctxt "DetailsBody"
 msgid "See the app"

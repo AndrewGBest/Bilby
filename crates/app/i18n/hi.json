@@ -2278,5 +2278,9 @@
  "To add to {}. Each is installed from its own page, and needs the app itself.": "{} में जोड़ने के लिए। हर एक अपने पेज से इंस्टॉल होता है और उसे ऐप की ज़रूरत होती है।",
  "An add-on for {}. It is of no use without it.": "{} के लिए एक ऐड-ऑन। इसके बिना यह किसी काम का नहीं।",
  "See the app": "ऐप देखें",
- "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub से इंस्टॉल किया गया। जिस ऐप में यह जुड़ता है, वह अगली बार शुरू होने पर इसे पा लेगा।"
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub से इंस्टॉल किया गया। जिस ऐप में यह जुड़ता है, वह अगली बार शुरू होने पर इसे पा लेगा।",
+ "See review {} where it was written": "समीक्षा {} वहाँ देखें जहाँ वह लिखी गई थी",
+ "See it where it was written": "वहाँ देखें जहाँ यह लिखी गई थी",
+ "OK: read the full review": "OK: पूरी समीक्षा पढ़ें",
+ "OK: see it where it was written": "OK: वहाँ देखें जहाँ यह लिखी गई थी"
 }

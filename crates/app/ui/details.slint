@@ -2156,6 +2156,13 @@ export component DetailsBody inherits Rectangle {
                     height: body.preferred-height;
                     accessible-role: text;
                     accessible-label: @tr("Review {0}: {1}", i + 1, review.title);
+                    // Pressed anywhere, a review opens where it was written. Not a stop
+                    // of its own for the Tab key: the line under it says where it
+                    // leads, is one, and is what a screen reader is given to press.
+                    if review.link != "" : TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { Store.open-url(review.link); }
+                    }
                     body := VerticalLayout {
                         width: parent.width;
                         padding: 14px;
@@ -2174,21 +2181,22 @@ export component DetailsBody inherits Rectangle {
                             }
                         }
                         if review.text != "" : Text { text: review.text; color: Theme.text; font-size: Theme.text-body; wrap: word-wrap; }
-                        // Only its opening is here: the rest is where it was written.
+                        // Where it was written: for the rest of it, when only its
+                        // opening is here, and to see it as its writer left it.
                         if review.link != "" : HorizontalLayout {
                             alignment: start;
                             Rectangle {
                                 height: 22px;
                                 width: whole.preferred-width;
                                 accessible-role: button;
-                                accessible-label: @tr("Read the full review {}", i + 1);
+                                accessible-label: review.cut ? @tr("Read the full review {}", i + 1) : @tr("See review {} where it was written", i + 1);
                                 accessible-action-default => { Store.open-url(review.link); }
                                 Press {
                                     mouse-cursor: pointer;
                                     clicked => { Store.open-url(review.link); }
                                 }
                                 whole := Text {
-                                    text: @tr("Read the full review") + "  ↗";
+                                    text: (review.cut ? @tr("Read the full review") : @tr("See it where it was written")) + "  ↗";
                                     color: Theme.accent;
                                     font-size: Theme.text-body;
                                     font-weight: 600;

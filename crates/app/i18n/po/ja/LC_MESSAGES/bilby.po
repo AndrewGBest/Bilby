@@ -1979,6 +1979,14 @@ msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
 msgstr "OK で一時停止 · 左右で移動 · 上下で音量 · 戻るで閉じる"
 
+msgctxt "TvShell"
+msgid "OK: read the full review"
+msgstr "OK：レビュー全文を読む"
+
+msgctxt "TvShell"
+msgid "OK: see it where it was written"
+msgstr "OK：書かれた場所で見る"
+
 msgctxt "SettingsCards"
 msgid "Off"
 msgstr "オフ"
@@ -2874,6 +2882,14 @@ msgstr "{} で見る"
 msgctxt "SourceRow"
 msgid "See it there"
 msgstr "ページを見る"
+
+msgctxt "DetailsBody"
+msgid "See it where it was written"
+msgstr "書かれた場所で見る"
+
+msgctxt "DetailsBody"
+msgid "See review {} where it was written"
+msgstr "レビュー {} を書かれた場所で見る"
 
 msgctxt "DetailsBody"
 msgid "See the app"

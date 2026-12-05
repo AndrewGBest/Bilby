@@ -2250,5 +2250,9 @@
  "To add to {}. Each is installed from its own page, and needs the app itself.": "用于添加到 {}。每一项都从各自的页面安装，并且需要应用本身。",
  "An add-on for {}. It is of no use without it.": "{} 的附加组件。没有它就毫无用处。",
  "See the app": "查看应用",
- "Installed from Flathub. The app it adds to will find it the next time it starts.": "已从 Flathub 安装。它所扩展的应用下次启动时会找到它。"
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "已从 Flathub 安装。它所扩展的应用下次启动时会找到它。",
+ "See review {} where it was written": "在原处查看第 {} 条评价",
+ "See it where it was written": "在原处查看",
+ "OK: read the full review": "确定：阅读完整评价",
+ "OK: see it where it was written": "确定：在原处查看"
 }

@@ -40,8 +40,12 @@ pub struct Review {
     pub date: String,
     /// The app's version the review is about, or empty.
     pub version: String,
-    /// Where the whole of it can be read, when only its opening is given here.
+    /// Where it was written, to be read there: its own page where the service gives
+    /// each review one (Steam), else the page of the app's reviews. Empty where
+    /// reviews have no page at all (the ratings service Flathub's reviews come from).
     pub link: String,
+    /// Only its opening is given here: the rest is at `link`.
+    pub cut: bool,
 }
 
 #[derive(Deserialize)]
@@ -97,6 +101,7 @@ pub fn parse_reviews(json: &str) -> Result<Vec<Review>> {
                     .unwrap_or_default(),
                 version: tidy(r.version, 30).trim_start_matches("unknown").to_string(),
                 link: String::new(),
+                cut: false,
             })
         })
         .take(REVIEWS_SHOWN)
@@ -273,6 +278,7 @@ mod tests {
                 date: "2026-11-04".into(),
                 version: "4.2.0".into(),
                 link: String::new(),
+                cut: false,
             }
         );
         assert_eq!((reviews[1].stars, reviews[1].title.as_str(), reviews[1].author.as_str()), (2, "Crashed  once", ""));
