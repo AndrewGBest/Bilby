@@ -880,3 +880,311 @@ fn parcels_left_from_an_earlier_run_are_thrown_away_and_nothing_else() {
     // Nothing there to sweep is nothing to do.
     sweep_parcels(&planning_and_installing::temp_dirs("sweep-none"));
 }
+
+mod gog_games {
+    use super::planning_and_installing::temp_dirs;
+    use crate::asset::{AssetInfo, Format, TargetArch, TargetOs};
+    use crate::error::{Error, Result};
+    use crate::http::Http;
+    use crate::install::{gog, plan, Action};
+    use crate::model::Asset;
+    use crate::platform::{Os, Platform};
+    use std::io::Write;
+    use std::path::Path;
+    use std::sync::Mutex;
+
+    /// An installer as GOG makes them for Linux: a script, then a zip holding the game
+    /// under `data/noarch/` beside things that are the installer's own.
+    fn installer(with_start: bool) -> Vec<u8> {
+        let mut bytes = b"#!/bin/sh\n# This script was generated using Makeself\nexit 0\n".to_vec();
+        let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        let plain = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+        let mut put = |name: &str, mode: u32, text: &[u8]| {
+            zip.start_file(name, plain.unix_permissions(mode)).unwrap();
+            zip.write_all(text).unwrap();
+        };
+        if with_start {
+            put("data/noarch/start.sh", 0o755, b"#!/bin/sh\nexec ./game/run\n");
+        }
+        put("data/noarch/game/run", 0o755, b"the game");
+        put("data/noarch/game/data.bin", 0o644, b"its data");
+        put("data/noarch/gameinfo", 0o644, b"A Game\n1.0\n");
+        put("data/noarch/support/icon.png", 0o644, b"\x89PNG its picture");
+        put("meta/config.lua", 0o644, b"the installer's own");
+        put("scripts/mojosetup_init.lua", 0o644, b"the installer's own");
+        drop(put);
+        // A library under a second name, as these installers have them; and two
+        // links that lead out of the game's folder.
+        zip.start_file("data/noarch/game/libs/libthing.so.1.2", plain.unix_permissions(0o644)).unwrap();
+        zip.write_all(b"a library").unwrap();
+        zip.add_symlink("data/noarch/game/libs/libthing.so.1", "libthing.so.1.2", plain).unwrap();
+        zip.add_symlink("data/noarch/game/libs/out", "../../../../elsewhere", plain).unwrap();
+        zip.add_symlink("data/noarch/game/passwd", "/etc/passwd", plain).unwrap();
+        // Links that each read as staying inside, and together lead out: "here", then
+        // "up from here" twice, and a file to be written through them. And a link to
+        // a link that comes after it, which is fine; one to nothing; one to itself.
+        zip.add_symlink("data/noarch/here", ".", plain).unwrap();
+        zip.add_symlink("data/noarch/up", "here/..", plain).unwrap();
+        zip.add_symlink("data/noarch/upper", "up/..", plain).unwrap();
+        zip.start_file("data/noarch/up/escaped", plain.unix_permissions(0o644)).unwrap();
+        zip.write_all(b"written outside").unwrap();
+        zip.add_symlink("data/noarch/climbs", "here/..", plain).unwrap();
+        // Up and out, and back in by the name the folder has while it is unpacked.
+        zip.add_symlink("data/noarch/round", "here/../7.unpacking/start.sh", plain).unwrap();
+        zip.add_symlink("data/noarch/game/libs/libthing.so", "libthing.so.1", plain).unwrap();
+        zip.add_symlink("data/noarch/game/libs/nothing", "not-there", plain).unwrap();
+        zip.add_symlink("data/noarch/game/libs/self", "self", plain).unwrap();
+        bytes.extend(zip.finish().unwrap().into_inner());
+        bytes
+    }
+
+    /// A Windows game says itself how it is started; only a program inside its own
+    /// folder is believed.
+    #[test]
+    fn a_windows_game_is_started_as_its_own_file_says() {
+        let root = std::env::temp_dir().join(format!("bilby-gog-task-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let game = root.join("drive_c").join("GOG Games").join("A Game");
+        std::fs::create_dir_all(game.join("DOSBOX")).unwrap();
+        std::fs::write(game.join("DOSBOX").join("dosbox.exe"), b"MZ").unwrap();
+        let info = |path: &str, from: &str| {
+            let text = serde_json::json!({ "gameId": "7", "playTasks": [
+                { "category": "tool", "path": "other.exe", "type": "FileTask" },
+                { "isPrimary": true, "type": "FileTask", "path": path, "workingDir": from,
+                  "arguments": "-conf \"..\\a game.conf\" -noconsole -c \"exit\" \"\" \"say \\\"hi\\\"\" \"C:\\dir\\\\\" end" },
+            ]});
+            std::fs::write(game.join("goggame-7.info"), text.to_string()).unwrap();
+        };
+        info("DOSBOX\\dosbox.exe", "DOSBOX");
+        let task = gog::play_task(&root, 7).unwrap();
+        assert_eq!(task.program, game.join("DOSBOX").join("dosbox.exe"));
+        assert_eq!(task.from, game.join("DOSBOX"));
+        assert_eq!(
+            task.arguments,
+            ["-conf", "..\\a game.conf", "-noconsole", "-c", "exit", "", "say \"hi\"", "C:\\dir\\", "end"]
+        );
+        // Spelled with other capitals than the file has, as Windows allows.
+        info("dosbox\\DOSBox.EXE", "Dosbox");
+        let task = gog::play_task(&root, 7).unwrap();
+        assert_eq!(task.program, game.join("DOSBOX").join("dosbox.exe"));
+        assert_eq!(task.from, game.join("DOSBOX"));
+        // No folder said: the program's own.
+        info("DOSBOX\\dosbox.exe", "");
+        assert_eq!(gog::play_task(&root, 7).unwrap().from, game.join("DOSBOX"));
+        // Another game's file, a program that is not there, and ways out of the folder.
+        assert_eq!(gog::play_task(&root, 8), None);
+        for (path, from) in [
+            ("DOSBOX\\gone.exe", "DOSBOX"),
+            ("..\\..\\windows\\system32\\cmd.exe", ""),
+            ("C:\\windows\\system32\\cmd.exe", ""),
+            ("DOSBOX\\dosbox.exe", "..\\.."),
+        ] {
+            info(path, from);
+            assert_eq!(gog::play_task(&root, 7), None, "{path} from {from}");
+        }
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    #[test]
+    fn a_linux_installer_is_unpacked_without_being_run() {
+        let dirs = temp_dirs("gog-unpack");
+        std::fs::create_dir_all(&dirs.downloads).unwrap();
+        let file = dirs.downloads.join("a_game_1_0.sh");
+        std::fs::write(&file, installer(true)).unwrap();
+        let into = dirs.applications.join("GOG").join("7");
+        let start = gog::unpack(&file, &into, &mut |_, _| true).unwrap();
+        assert_eq!(start, into.join("start.sh"));
+        assert_eq!(std::fs::read(into.join("game").join("data.bin")).unwrap(), b"its data");
+        // A link is a link again, and reads as what it points to; one that leads
+        // out of the game's folder is not made at all.
+        #[cfg(unix)]
+        {
+            let link = into.join("game").join("libs").join("libthing.so.1");
+            assert!(std::fs::symlink_metadata(&link).unwrap().file_type().is_symlink());
+            assert_eq!(std::fs::read(&link).unwrap(), b"a library");
+            assert!(std::fs::symlink_metadata(into.join("game").join("libs").join("out")).is_err());
+            assert!(std::fs::symlink_metadata(into.join("game").join("passwd")).is_err());
+            // A link to a link is made, whichever came first in the installer.
+            assert_eq!(std::fs::read(into.join("game").join("libs").join("libthing.so")).unwrap(), b"a library");
+            assert!(std::fs::symlink_metadata(into.join("game").join("libs").join("nothing")).is_err());
+            assert!(std::fs::symlink_metadata(into.join("game").join("libs").join("self")).is_err());
+            // "here" is harmless and stays. The file "written through" the link up is
+            // inside, in a folder of that name: no link was there to be written
+            // through. Nothing was written beside the game's folder.
+            assert!(std::fs::symlink_metadata(into.join("here")).unwrap().file_type().is_symlink());
+            assert!(std::fs::symlink_metadata(into.join("up")).unwrap().is_dir());
+            assert_eq!(std::fs::read(into.join("up").join("escaped")).unwrap(), b"written outside");
+            // ("upper" is "up from that folder": the game's own folder, and fine.)
+            assert_eq!(std::fs::canonicalize(into.join("upper")).unwrap(), std::fs::canonicalize(&into).unwrap());
+            // The same climb with no folder in its way leads out, and is not made.
+            assert!(std::fs::symlink_metadata(into.join("climbs")).is_err());
+            assert!(std::fs::symlink_metadata(into.join("round")).is_err());
+            assert!(!into.parent().unwrap().join("escaped").exists());
+            assert!(!into.parent().unwrap().parent().unwrap().join("escaped").exists());
+        }
+        // Installed again over itself: what the person has there that the game did
+        // not come with is still there, and the game's own files are the new ones.
+        std::fs::create_dir_all(into.join("game").join("saves")).unwrap();
+        std::fs::write(into.join("game").join("saves").join("one.sav"), b"hours of play").unwrap();
+        std::fs::write(into.join("game").join("data.bin"), b"changed").unwrap();
+        gog::unpack(&file, &into, &mut |_, _| true).unwrap();
+        assert_eq!(std::fs::read(into.join("game").join("saves").join("one.sav")).unwrap(), b"hours of play");
+        assert_eq!(std::fs::read(into.join("game").join("data.bin")).unwrap(), b"its data");
+        assert!(!into.with_extension("replaced").exists() && !into.with_extension("unpacking").exists());
+        // Cut short at the worst moment, the game is in the folder set aside and
+        // nowhere else: the next install starts from it, and the save is still there.
+        std::fs::rename(&into, into.with_extension("replaced")).unwrap();
+        gog::unpack(&file, &into, &mut |_, _| true).unwrap();
+        assert_eq!(std::fs::read(into.join("game").join("saves").join("one.sav")).unwrap(), b"hours of play");
+        assert!(!into.with_extension("replaced").exists() && !into.with_extension("unpacking").exists());
+        // Only the game: what is the installer's own stays in the installer.
+        assert!(!into.join("meta").exists() && !into.join("scripts").exists() && !into.join("data").exists());
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = |name: &str| std::fs::metadata(into.join(name)).unwrap().permissions().mode() & 0o111;
+            assert!(mode("start.sh") != 0 && mode("game/run") != 0, "what is run can be run");
+            assert_eq!(mode("game/data.bin"), 0, "and what is not, is not");
+        }
+        // Removing the game is removing its folder, and nothing beside it.
+        assert_eq!(gog::folder_of(&dirs, &start), Some(into.clone()));
+        assert_eq!(gog::folder_of(&dirs, &dirs.applications.join("GOG")), None);
+        assert_eq!(gog::folder_of(&dirs, &dirs.applications.join("Other").join("x")), None);
+
+        // An installer that is not one leaves the game that was there as it was.
+        std::fs::write(&file, b"#!/bin/sh\nnot a zip at all").unwrap();
+        assert!(gog::unpack(&file, &into, &mut |_, _| true).is_err());
+        std::fs::write(&file, installer(false)).unwrap();
+        let odd = gog::unpack(&file, &into, &mut |_, _| true).unwrap_err().to_string();
+        assert!(odd.contains("not one of GOG's installers"), "{odd}");
+        assert!(into.join("start.sh").is_file() && !into.with_extension("unpacking").exists());
+        // Stopped part way: the same.
+        std::fs::write(&file, installer(true)).unwrap();
+        assert!(matches!(gog::unpack(&file, &into, &mut |_, _| false), Err(Error::Cancelled)));
+        assert!(into.join("start.sh").is_file() && !into.with_extension("unpacking").exists());
+    }
+
+    /// GOG, for a game numbered 7 with one installer for Linux.
+    struct Gog {
+        installer: Vec<u8>,
+        asked: Mutex<Vec<String>>,
+    }
+
+    impl Http for Gog {
+        fn get(&self, url: &str) -> Result<String> {
+            self.asked.lock().unwrap().push(url.to_string());
+            if url == "https://api.gog.com/products/7?expand=downloads" {
+                let size = self.installer.len();
+                return Ok(format!(
+                    r#"{{"id":7,"downloads":{{"installers":[{{"os":"linux","language":"en","version":"1.0","total_size":{size},
+                    "files":[{{"id":"en3installer0","size":{size},"downlink":"https://api.gog.com/products/7/downlink/installer/en3installer0"}}]}}]}}}}"#
+                ));
+            }
+            Err(Error::NotFound(url.to_string()))
+        }
+        fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
+            self.asked.lock().unwrap().push(format!("{url} as {authorization}"));
+            match authorization {
+                "Bearer LENT" => Ok(r#"{"downlink":"https://cdn.example.net/a/a_game_1_0.sh?token=t"}"#.to_string()),
+                _ => Err(Error::Status { code: 401, url: url.to_string() }),
+            }
+        }
+        fn download(&self, url: &str, dest: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+            self.asked.lock().unwrap().push(format!("download {}", url.split('?').next().unwrap_or(url)));
+            std::fs::write(dest, &self.installer)?;
+            Ok(String::new())
+        }
+    }
+
+    fn game(os: &str) -> Asset {
+        Asset {
+            name: "GOG installer".to_string(),
+            size: 0,
+            url: gog::name_of(7, os),
+            digest: None,
+            info: Some(AssetInfo {
+                format: Format::GogGame,
+                os: TargetOs::Known(Os::Linux),
+                arch: TargetArch::Unknown,
+                libc: None,
+                tv: false,
+                debug: false,
+            }),
+        }
+    }
+
+    #[test]
+    fn a_game_from_the_persons_gog_library_is_planned_and_named() {
+        assert_eq!(gog::name_of(7, "linux"), "gog-game://7/linux");
+        assert_eq!(gog::parts_of("gog-game://1207658924/windows"), Some((1207658924, "windows")));
+        for not in [
+            "gog-game://7/plan9",
+            "gog-game://x/linux",
+            "gog-game://7",
+            "https://gog.com/7/linux",
+            "gog-game://-7/linux",
+        ] {
+            assert_eq!(gog::parts_of(not), None, "{not}");
+        }
+        let asset = game("windows");
+        let on_linux = plan(&asset, asset.info.as_ref().unwrap(), &Platform::preset("linux-x64-arch").unwrap());
+        assert_eq!((on_linux.action, on_linux.verb.as_str()), (Action::GogGame, "Install"));
+        assert!(on_linux.steps[2].contains("Proton"), "{:?}", on_linux.steps);
+        let asset = game("linux");
+        let native = plan(&asset, asset.info.as_ref().unwrap(), &Platform::preset("linux-x64-arch").unwrap());
+        assert!(native.steps[2].contains("unpacked"), "{:?}", native.steps);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_game_is_fetched_with_the_lent_key_and_set_up_and_not_without_one() {
+        let dirs = temp_dirs("gog-game");
+        let gog = Gog { installer: installer(true), asked: Mutex::default() };
+        let asset = game("linux");
+        let opened = |_: &Path| -> Result<()> { Ok(()) };
+        // No key lent: nothing is asked of GOG at all.
+        crate::gog_account::take_back();
+        let refused =
+            gog::carry_out(&gog, &dirs, &asset, &opened, &[], false, &mut |_, _| true).unwrap_err().to_string();
+        assert!(refused.contains("Sign in to GOG"), "{refused}");
+        assert!(gog.asked.lock().unwrap().is_empty());
+
+        crate::gog_account::lend("LENT");
+        let outcome = gog::carry_out(&gog, &dirs, &asset, &opened, &[], false, &mut |_, _| true);
+        crate::gog_account::take_back();
+        let outcome = outcome.unwrap();
+        let start = dirs.applications.join("GOG").join("7").join("start.sh");
+        assert_eq!(outcome.file.as_deref(), Some(start.as_path()));
+        assert!(outcome.store_managed && start.is_file());
+        // The installer is kept, where GOG's downloads are kept.
+        assert!(dirs.downloads.join("GOG").join("7").join("a_game_1_0.sh").is_file());
+        assert_eq!(
+            *gog.asked.lock().unwrap(),
+            [
+                "https://api.gog.com/products/7?expand=downloads",
+                "https://api.gog.com/products/7/downlink/installer/en3installer0 as Bearer LENT",
+                "download https://cdn.example.net/a/a_game_1_0.sh",
+            ]
+        );
+        // Only saved, as for a game made for another system: fetched and checked the
+        // same way (here, already there), and nothing set up.
+        crate::gog_account::lend("LENT");
+        let saved = gog::carry_out(&gog, &dirs, &asset, &opened, &[], true, &mut |_, _| true);
+        crate::gog_account::take_back();
+        let saved = saved.unwrap();
+        assert!(!saved.store_managed && saved.message.contains("Saved to"), "{}", saved.message);
+        assert_eq!(saved.file.as_deref(), Some(dirs.downloads.join("GOG").join("7").join("a_game_1_0.sh").as_path()));
+        // Its menu entry is made without the game being started: what starts it is a
+        // script, and asked for an icon as an AppImage is, it would run. (This one
+        // leaves a mark if it is ever run.) The game's own picture is used.
+        std::fs::write(&start, format!("#!/bin/sh\ntouch '{}'\n", dirs.cache.join("was-run").display())).unwrap();
+        let entry = crate::install::add_menu_entry(&dirs, "gog:7", "A Game", &start).unwrap();
+        assert!(!dirs.cache.join("was-run").exists(), "the game was started to make its menu entry");
+        let written = std::fs::read_to_string(&entry).unwrap();
+        assert!(written.contains("Icon=") && written.contains("gog-7.png"), "{written}");
+        // Removing the game takes its folder, and leaves the installer that was kept.
+        assert!(crate::install::remove_placed(&dirs, &start));
+        assert!(!dirs.applications.join("GOG").join("7").exists());
+        assert!(dirs.downloads.join("GOG").join("7").join("a_game_1_0.sh").is_file());
+    }
+}

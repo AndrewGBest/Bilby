@@ -2285,5 +2285,22 @@
  "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG больше не узнаёт этот вход. Войдите в GOG заново в Настройках.",
  "GOG says this account does not own that game, or is signed out.": "GOG сообщает, что у этого аккаунта нет этой игры или выполнен выход.",
  "That is not an address of GOG's for this game.": "Это не адрес GOG для этой игры.",
- "{} could not be fetched from GOG. Try again.": "Не удалось получить {} с GOG. Попробуйте ещё раз."
+ "{} could not be fetched from GOG. Try again.": "Не удалось получить {} с GOG. Попробуйте ещё раз.",
+ "Bilby fetches the game's installer from GOG, with your sign-in there": "Bilby получает установщик игры с GOG, используя ваш вход там",
+ "Each file is checked against what GOG says it should be": "Каждый файл сверяется с тем, каким он должен быть по данным GOG",
+ "Fetched from GOG and checked. Its installer is open: follow it to finish.": "Получено с GOG и проверено. Установщик открыт: следуйте ему, чтобы закончить.",
+ "Fetched from GOG, checked, and set up to run through Proton.": "Получено с GOG, проверено и настроено для запуска через Proton.",
+ "Fetched from GOG, checked, and unpacked into your Applications folder.": "Получено с GOG, проверено и распаковано в вашу папку приложений.",
+ "Fetching the installer from GOG ({} files).": "Получение установщика с GOG (файлов: {}).",
+ "GOG has no installer of this game for that system.": "У GOG нет установщика этой игры для этой системы.",
+ "GOG installer": "Установщик GOG",
+ "GOG's installer has no files.": "В установщике GOG нет файлов.",
+ "It is set up to run on Linux through Proton, in a folder of its own": "Настраивается для запуска в Linux через Proton, в собственной папке",
+ "It is unpacked into a folder of its own in your Applications folder": "Распаковывается в собственную папку в вашей папке приложений",
+ "Sign in to GOG in Settings to install the games you own there.": "Войдите в GOG в Настройках, чтобы устанавливать игры, которые у вас там есть.",
+ "That is not a game from a GOG library.": "Это не игра из библиотеки GOG.",
+ "The installer is opened, and installs the game as it would from GOG's website": "Открывается установщик, который устанавливает игру так же, как с сайта GOG",
+ "This is not one of GOG's installers for Linux.": "Это не один из установщиков GOG для Linux.",
+ "Checked against what GOG says it should be. Saved to {}": "Проверено по данным GOG. Сохранено в {}",
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "То, что осталось в {} от прежней установки, не удалось перенести в папку игры."
 }

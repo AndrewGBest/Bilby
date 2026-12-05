@@ -197,7 +197,7 @@ and appears only on the systems it applies to:
 | Steam | ✓ | ✓ | ✓ | | Bilby hands over to the Steam app |
 | Mac App Store | | ✓ | | | Bilby hands over to the App Store app |
 | Microsoft Store | ✓ | | | | Bilby hands over to the Store app |
-| GOG | ✓ | ✓ | ✓ | | Bilby opens the game's page on gog.com |
+| GOG | ✓ | ✓ | ✓ | | Bilby opens the game's page on gog.com; a game the person owns it fetches and sets up itself |
 | Google Play | | | | ✓ | Bilby hands over to Google Play |
 | Web apps | ✓ | ✓ | ✓ | | Adds the site among the device's apps |
 

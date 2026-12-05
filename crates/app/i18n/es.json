@@ -2257,5 +2257,22 @@
  "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG ya no reconoce este inicio de sesión. Vuelve a iniciar sesión en GOG en Ajustes.",
  "GOG says this account does not own that game, or is signed out.": "GOG dice que esta cuenta no tiene ese juego, o que se ha cerrado la sesión.",
  "That is not an address of GOG's for this game.": "Esa no es una dirección de GOG para este juego.",
- "{} could not be fetched from GOG. Try again.": "No se pudo obtener {} de GOG. Inténtalo de nuevo."
+ "{} could not be fetched from GOG. Try again.": "No se pudo obtener {} de GOG. Inténtalo de nuevo.",
+ "Bilby fetches the game's installer from GOG, with your sign-in there": "Bilby obtiene el instalador del juego de GOG, con tu inicio de sesión allí",
+ "Each file is checked against what GOG says it should be": "Cada archivo se comprueba con lo que GOG dice que debe ser",
+ "Fetched from GOG and checked. Its installer is open: follow it to finish.": "Obtenido de GOG y comprobado. Su instalador está abierto: síguelo para terminar.",
+ "Fetched from GOG, checked, and set up to run through Proton.": "Obtenido de GOG, comprobado y preparado para ejecutarse con Proton.",
+ "Fetched from GOG, checked, and unpacked into your Applications folder.": "Obtenido de GOG, comprobado y descomprimido en tu carpeta Aplicaciones.",
+ "Fetching the installer from GOG ({} files).": "Obteniendo el instalador de GOG ({} archivos).",
+ "GOG has no installer of this game for that system.": "GOG no tiene un instalador de este juego para ese sistema.",
+ "GOG installer": "Instalador de GOG",
+ "GOG's installer has no files.": "El instalador de GOG no tiene archivos.",
+ "It is set up to run on Linux through Proton, in a folder of its own": "Se prepara para ejecutarse en Linux con Proton, en una carpeta propia",
+ "It is unpacked into a folder of its own in your Applications folder": "Se descomprime en una carpeta propia dentro de tu carpeta Aplicaciones",
+ "Sign in to GOG in Settings to install the games you own there.": "Inicia sesión en GOG en Ajustes para instalar los juegos que tienes allí.",
+ "That is not a game from a GOG library.": "Eso no es un juego de una biblioteca de GOG.",
+ "The installer is opened, and installs the game as it would from GOG's website": "Se abre el instalador, que instala el juego como lo haría desde el sitio web de GOG",
+ "This is not one of GOG's installers for Linux.": "Este no es uno de los instaladores de GOG para Linux.",
+ "Checked against what GOG says it should be. Saved to {}": "Comprobado con lo que GOG dice que debe ser. Guardado en {}",
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "Lo que queda en {} de una instalación anterior no se pudo mover a la carpeta del juego."
 }

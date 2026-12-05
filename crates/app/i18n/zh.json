@@ -2229,5 +2229,22 @@
  "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG 已不再识别此登录。请在“设置”中重新登录 GOG。",
  "GOG says this account does not own that game, or is signed out.": "GOG 表示此账号未拥有该游戏，或已退出登录。",
  "That is not an address of GOG's for this game.": "这不是 GOG 为该游戏提供的地址。",
- "{} could not be fetched from GOG. Try again.": "无法从 GOG 获取 {}。请重试。"
+ "{} could not be fetched from GOG. Try again.": "无法从 GOG 获取 {}。请重试。",
+ "Bilby fetches the game's installer from GOG, with your sign-in there": "Bilby 使用您在 GOG 的登录，从 GOG 获取游戏的安装程序",
+ "Each file is checked against what GOG says it should be": "每个文件都会与 GOG 给出的校验值核对",
+ "Fetched from GOG and checked. Its installer is open: follow it to finish.": "已从 GOG 获取并核对。安装程序已打开：按其提示完成安装。",
+ "Fetched from GOG, checked, and set up to run through Proton.": "已从 GOG 获取、核对，并设置为通过 Proton 运行。",
+ "Fetched from GOG, checked, and unpacked into your Applications folder.": "已从 GOG 获取、核对，并解压到您的应用程序文件夹。",
+ "Fetching the installer from GOG ({} files).": "正在从 GOG 获取安装程序（{} 个文件）。",
+ "GOG has no installer of this game for that system.": "GOG 没有该游戏适用于此系统的安装程序。",
+ "GOG installer": "GOG 安装程序",
+ "GOG's installer has no files.": "GOG 的安装程序没有任何文件。",
+ "It is set up to run on Linux through Proton, in a folder of its own": "它会被设置为在 Linux 上通过 Proton 运行，并放在自己的文件夹中",
+ "It is unpacked into a folder of its own in your Applications folder": "它会被解压到您的应用程序文件夹中属于它自己的文件夹",
+ "Sign in to GOG in Settings to install the games you own there.": "请在“设置”中登录 GOG，以安装您在那里拥有的游戏。",
+ "That is not a game from a GOG library.": "这不是 GOG 游戏库中的游戏。",
+ "The installer is opened, and installs the game as it would from GOG's website": "安装程序会被打开，并像从 GOG 网站下载时那样安装游戏",
+ "This is not one of GOG's installers for Linux.": "这不是 GOG 的 Linux 安装程序。",
+ "Checked against what GOG says it should be. Saved to {}": "已按 GOG 提供的信息校验。已保存到 {}",
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "{} 中上次安装留下的内容无法移入游戏文件夹。"
 }

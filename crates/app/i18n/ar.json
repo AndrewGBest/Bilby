@@ -2369,5 +2369,22 @@
  "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "لم يعد GOG يتعرّف على تسجيل الدخول هذا. سجّل الدخول إلى GOG مجددًا من الإعدادات.",
  "GOG says this account does not own that game, or is signed out.": "يقول GOG إن هذا الحساب لا يملك تلك اللعبة، أو أنه سجّل الخروج.",
  "That is not an address of GOG's for this game.": "هذا ليس عنوانًا من عناوين GOG لهذه اللعبة.",
- "{} could not be fetched from GOG. Try again.": "تعذّر جلب {} من GOG. حاول مجددًا."
+ "{} could not be fetched from GOG. Try again.": "تعذّر جلب {} من GOG. حاول مجددًا.",
+ "Bilby fetches the game's installer from GOG, with your sign-in there": "يجلب Bilby برنامج تثبيت اللعبة من GOG، بتسجيل دخولك هناك",
+ "Each file is checked against what GOG says it should be": "يُتحقَّق من كل ملف وفق ما يقول GOG إنه يجب أن يكون عليه",
+ "Fetched from GOG and checked. Its installer is open: follow it to finish.": "جُلب من GOG وتم التحقق منه. برنامج التثبيت مفتوح: اتبعه لإتمام التثبيت.",
+ "Fetched from GOG, checked, and set up to run through Proton.": "جُلب من GOG وتم التحقق منه وإعداده ليعمل عبر Proton.",
+ "Fetched from GOG, checked, and unpacked into your Applications folder.": "جُلب من GOG وتم التحقق منه وفُكّ في مجلد التطبيقات لديك.",
+ "Fetching the installer from GOG ({} files).": "جارٍ جلب برنامج التثبيت من GOG ({} ملفات).",
+ "GOG has no installer of this game for that system.": "ليس لدى GOG برنامج تثبيت لهذه اللعبة لذلك النظام.",
+ "GOG installer": "برنامج تثبيت GOG",
+ "GOG's installer has no files.": "برنامج تثبيت GOG لا يحتوي على ملفات.",
+ "It is set up to run on Linux through Proton, in a folder of its own": "تُعَدّ لتعمل على Linux عبر Proton، في مجلد خاص بها",
+ "It is unpacked into a folder of its own in your Applications folder": "تُفَكّ في مجلد خاص بها داخل مجلد التطبيقات لديك",
+ "Sign in to GOG in Settings to install the games you own there.": "سجّل الدخول إلى GOG من الإعدادات لتثبيت الألعاب التي تملكها هناك.",
+ "That is not a game from a GOG library.": "هذه ليست لعبة من مكتبة GOG.",
+ "The installer is opened, and installs the game as it would from GOG's website": "يُفتح برنامج التثبيت ويثبّت اللعبة كما يفعل من موقع GOG",
+ "This is not one of GOG's installers for Linux.": "هذا ليس أحد برامج تثبيت GOG لنظام Linux.",
+ "Checked against what GOG says it should be. Saved to {}": "تم التحقق مما تذكره GOG. حُفظ في {}",
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "تعذّر نقل ما بقي في {} من تثبيت سابق إلى مجلد اللعبة."
 }

@@ -44,6 +44,9 @@ pub enum Format {
     FlathubApp,
     /// A torrent, downloaded by a torrent client.
     Torrent,
+    /// A game from the person's own GOG library: its installer is fetched from GOG
+    /// with their sign-in and set up by the store (see `install::gog`).
+    GogGame,
 }
 
 impl Format {
@@ -73,6 +76,7 @@ impl Format {
             Format::StoreApp => "Installed by its store",
             Format::FlathubApp => "Flatpak",
             Format::Torrent => "Torrent",
+            Format::GogGame => "GOG installer",
         }
     }
 
@@ -94,7 +98,7 @@ impl Format {
             | Format::FlathubApp => Os::Linux,
             Format::Dmg | Format::MacPkg => Os::MacOs,
             Format::Ipa => Os::Ios,
-            Format::Archive | Format::Binary | Format::StoreApp | Format::Torrent => return None,
+            Format::Archive | Format::Binary | Format::StoreApp | Format::Torrent | Format::GogGame => return None,
         })
     }
 }

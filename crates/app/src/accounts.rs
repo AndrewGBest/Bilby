@@ -247,6 +247,7 @@ impl App {
                         }
                         let count = account.owned.len();
                         *app.gog.write().unwrap() = Some(account.clone());
+                        app.share_gog_library();
                         app.update_state(ui, |state| state.gog = Some(account));
                         app.refresh_settings(ui);
                         app.refresh(ui);
@@ -258,6 +259,37 @@ impl App {
                 }
             },
         );
+    }
+
+    /// Tell the catalog which GOG games the person owns, so that it offers their
+    /// installers: after signing in or out, at the start, and whenever the catalog is
+    /// made anew.
+    pub(crate) fn share_gog_library(&self) {
+        let owned = self.gog.read().unwrap().as_ref().map(|account| account.owned.clone()).unwrap_or_default();
+        self.catalog().set_gog_owned(owned);
+    }
+
+    /// Before a game from the person's GOG library is installed: GOG's lasting key is
+    /// swapped for a working one, the new lasting key is kept in place of the old
+    /// (GOG gives a new one each time, and the old stops working), and the working
+    /// one is lent to the install. Whoever calls takes it back when the install is
+    /// over (`gog_account::take_back`).
+    pub(crate) fn lend_gog_key(&self) -> bilby_core::Result<()> {
+        use bilby_core::{gog_account, secrets};
+        let signed_out = || Error::Unsupported("Sign in to GOG in Settings to install the games you own there.".into());
+        let lasting = self.keeper.take(secrets::GOG).ok_or_else(signed_out)?;
+        let keys = gog_account::renew(self.catalog().http().as_ref(), &lasting)?;
+        // Kept before anything else is done with it. Where it cannot be kept (the
+        // keyring is locked, or does not answer), the old one no longer works and the
+        // person is in truth signed out: the install they asked for goes ahead with
+        // the working key in hand, and they are told, not left to find out.
+        if let Err(e) = self.keeper.put(secrets::GOG, &keys.lasting) {
+            bilby_core::install::journal::note(format!(
+                "Your GOG sign-in could not be kept ({e}). This install goes on; sign in to GOG again in Settings before the next."
+            ));
+        }
+        gog_account::lend(&keys.access);
+        Ok(())
     }
 
     /// Stop waiting for a GOG sign-in, closing the sign-in window if it is open.
@@ -274,6 +306,7 @@ impl App {
         // Before the save, which writes down a key the keyring could not be told to
         // forget, to be forgotten at the next start.
         self.keeper.forget(bilby_core::secrets::GOG);
+        self.share_gog_library();
         self.update_state(ui, |state| state.gog = None);
         let _ = std::fs::remove_dir_all(self.dirs.config.join("gog-session"));
         self.refresh_settings(ui);

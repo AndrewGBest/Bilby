@@ -307,9 +307,11 @@ pub fn programs_in(prefix: &Path) -> HashSet<PathBuf> {
     }
     let drive = prefix.join("drive_c");
     let mut found = HashSet::new();
-    const PLACES: [&str; 2] = [
+    // (The third is where every installer from GOG puts its game.)
+    const PLACES: [&str; 3] = [
         "Program Files",       // (not shown)
         "Program Files (x86)", // (not shown)
+        "GOG Games",           // (not shown)
     ];
     for place in PLACES {
         walk(&drive.join(place), 3, &mut found);
@@ -560,6 +562,18 @@ pub fn write_launcher(folder: &Path, runner: &Path, program: &Path) -> Result<Pa
 /// The same, for a program that is told something each time it starts (by its run
 /// recipe): those words come before whatever the person passes.
 pub fn write_launcher_with(folder: &Path, runner: &Path, program: &Path, arguments: &[String]) -> Result<PathBuf> {
+    write_launcher_from(folder, runner, program, arguments, None)
+}
+
+/// The same, for a program that must be started from a folder of its own (`from`): it
+/// reads files beside itself by names that only mean something there.
+pub fn write_launcher_from(
+    folder: &Path,
+    runner: &Path,
+    program: &Path,
+    arguments: &[String],
+    from: Option<&Path>,
+) -> Result<PathBuf> {
     // Inside single quotes nothing has a meaning but the quote itself.
     let quoted = |path: &Path| format!("'{}'", path.display().to_string().replace('\'', "'\\''"));
     let prefix = folder.join("prefix");
@@ -575,6 +589,9 @@ pub fn write_launcher_with(folder: &Path, runner: &Path, program: &Path, argumen
     let general = folder.parent().map(|root| root.join(".settings")).unwrap_or_default();
     for choices in [recipe_file(folder), general, app_choices(folder)] {
         script.push_str(&format!("[ -r {0} ] && . {0}\n", quoted(&choices)));
+    }
+    if let Some(from) = from {
+        script.push_str(&format!("cd {} || exit 1\n", quoted(from)));
     }
     let told_each_time: String = arguments.iter().map(|word| format!(" {}", quoted(Path::new(word)))).collect();
     let start = format!("{} {}{told_each_time} \"$@\"", quoted(runner), quoted(program));

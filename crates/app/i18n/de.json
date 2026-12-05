@@ -2257,5 +2257,22 @@
  "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG kennt diese Anmeldung nicht mehr. Melde dich in den Einstellungen erneut bei GOG an.",
  "GOG says this account does not own that game, or is signed out.": "GOG sagt, dass dieses Konto das Spiel nicht besitzt oder abgemeldet ist.",
  "That is not an address of GOG's for this game.": "Das ist keine Adresse von GOG für dieses Spiel.",
- "{} could not be fetched from GOG. Try again.": "{} konnte nicht von GOG geladen werden. Versuch es noch einmal."
+ "{} could not be fetched from GOG. Try again.": "{} konnte nicht von GOG geladen werden. Versuch es noch einmal.",
+ "Bilby fetches the game's installer from GOG, with your sign-in there": "Bilby lädt das Installationsprogramm des Spiels von GOG, mit deiner Anmeldung dort",
+ "Each file is checked against what GOG says it should be": "Jede Datei wird mit dem verglichen, was GOG dafür angibt",
+ "Fetched from GOG and checked. Its installer is open: follow it to finish.": "Von GOG geladen und geprüft. Das Installationsprogramm ist geöffnet: Folge ihm, um fertig zu werden.",
+ "Fetched from GOG, checked, and set up to run through Proton.": "Von GOG geladen, geprüft und für die Ausführung mit Proton eingerichtet.",
+ "Fetched from GOG, checked, and unpacked into your Applications folder.": "Von GOG geladen, geprüft und in deinen Ordner „Applications“ entpackt.",
+ "Fetching the installer from GOG ({} files).": "Das Installationsprogramm wird von GOG geladen ({} Dateien).",
+ "GOG has no installer of this game for that system.": "GOG hat für dieses System kein Installationsprogramm für dieses Spiel.",
+ "GOG installer": "GOG-Installationsprogramm",
+ "GOG's installer has no files.": "Das Installationsprogramm von GOG enthält keine Dateien.",
+ "It is set up to run on Linux through Proton, in a folder of its own": "Es wird so eingerichtet, dass es unter Linux mit Proton läuft, in einem eigenen Ordner",
+ "It is unpacked into a folder of its own in your Applications folder": "Es wird in einen eigenen Ordner in deinem Ordner „Applications“ entpackt",
+ "Sign in to GOG in Settings to install the games you own there.": "Melde dich in den Einstellungen bei GOG an, um die Spiele zu installieren, die du dort besitzt.",
+ "That is not a game from a GOG library.": "Das ist kein Spiel aus einer GOG-Bibliothek.",
+ "The installer is opened, and installs the game as it would from GOG's website": "Das Installationsprogramm wird geöffnet und installiert das Spiel wie von GOGs Website aus",
+ "This is not one of GOG's installers for Linux.": "Das ist keines von GOGs Installationsprogrammen für Linux.",
+ "Checked against what GOG says it should be. Saved to {}": "Mit den Angaben von GOG abgeglichen. Gespeichert in {}",
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "Was in {} von einer früheren Installation übrig ist, konnte nicht in den Ordner des Spiels verschoben werden."
 }

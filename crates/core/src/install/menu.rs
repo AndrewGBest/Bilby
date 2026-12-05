@@ -72,6 +72,24 @@ pub(super) fn appimage_icon(dirs: &Dirs, id: &str, appimage: &Path) -> Option<Pa
     if crate::winrun::folder_of(dirs, appimage).is_some() {
         return None;
     }
+    // Nor is what starts a game unpacked from one of GOG's installers: asked for its
+    // icon, it starts the game, and the install waits for the game to be closed.
+    // [It did, with the first real game that could start.] Its picture lies in its
+    // folder, where every such game has one.
+    if let Some(folder) = super::gog::folder_of(dirs, appimage) {
+        let icon = std::fs::canonicalize(folder.join("support").join("icon.png")).ok()?;
+        let whole = std::fs::canonicalize(&folder).ok()?;
+        if !icon.starts_with(&whole) || !icon.is_file() {
+            return None;
+        }
+        let slug: String =
+            id.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '-' }).collect();
+        let kept = dirs.applications.join(".icons");
+        std::fs::create_dir_all(&kept).ok()?;
+        let to = kept.join(format!("{slug}.png"));
+        std::fs::copy(&icon, &to).ok()?;
+        return Some(to);
+    }
     use std::process::{Command, Stdio};
     if !cfg!(target_os = "linux") {
         return None;
