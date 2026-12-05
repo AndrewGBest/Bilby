@@ -2321,5 +2321,10 @@
  "The language pack from {} to {} is not on this device.": "Языкового пакета с {} на {} нет на этом устройстве.",
  "There is nothing to translate between.": "Переводить не с чего и не на что.",
  "Game controller": "Игровой контроллер",
- "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "Игровой контроллер: крестовина или стик перемещают, нижняя кнопка — ОК, правая — Назад. Отключите, если каждое нажатие считается дважды: так бывает, когда что-то ещё (например, Steam) уже превращает контроллер в нажатия клавиш."
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "Игровой контроллер: крестовина или стик перемещают, нижняя кнопка — ОК, правая — Назад. Отключите, если каждое нажатие считается дважды: так бывает, когда что-то ещё (например, Steam) уже превращает контроллер в нажатия клавиш.",
+ "That is not a game's number in the umu database.": "Это не номер игры в базе данных umu.",
+ "The umu database knows it as {}: Proton's fixes for it apply.": "База данных umu знает её как {}: исправления Proton для неё применяются.",
+ "Asking the umu database whether it knows this game.": "Спрашиваем базу данных umu, знает ли она эту игру.",
+ "That could not be written down: {}": "Это не удалось записать: {}",
+ "The umu database did not answer: {}": "База данных umu не ответила: {}"
 }

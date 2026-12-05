@@ -2265,5 +2265,10 @@
  "The language pack from {} to {} is not on this device.": "{}에서 {}(으)로의 언어 팩이 이 기기에 없습니다.",
  "There is nothing to translate between.": "번역할 언어가 없습니다.",
  "Game controller": "게임 컨트롤러",
- "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "게임 컨트롤러: 방향 패드나 스틱으로 이동하고, 아래 버튼은 확인, 오른쪽 버튼은 뒤로입니다. 누를 때마다 두 번씩 입력되면 끄세요. 다른 것(예: Steam)이 이미 컨트롤러를 키 입력으로 바꾸고 있을 때 생깁니다."
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "게임 컨트롤러: 방향 패드나 스틱으로 이동하고, 아래 버튼은 확인, 오른쪽 버튼은 뒤로입니다. 누를 때마다 두 번씩 입력되면 끄세요. 다른 것(예: Steam)이 이미 컨트롤러를 키 입력으로 바꾸고 있을 때 생깁니다.",
+ "That is not a game's number in the umu database.": "umu 데이터베이스의 게임 번호가 아닙니다.",
+ "The umu database knows it as {}: Proton's fixes for it apply.": "umu 데이터베이스에 {}(으)로 등록되어 있습니다. Proton의 해당 게임용 수정이 적용됩니다.",
+ "Asking the umu database whether it knows this game.": "umu 데이터베이스에 이 게임을 아는지 묻는 중입니다.",
+ "That could not be written down: {}": "이를 기록할 수 없습니다: {}",
+ "The umu database did not answer: {}": "umu 데이터베이스가 응답하지 않았습니다: {}"
 }

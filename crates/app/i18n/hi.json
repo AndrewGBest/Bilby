@@ -2293,5 +2293,10 @@
  "The language pack from {} to {} is not on this device.": "{} से {} का भाषा पैक इस डिवाइस पर नहीं है।",
  "There is nothing to translate between.": "अनुवाद करने के लिए कुछ नहीं है।",
  "Game controller": "गेम कंट्रोलर",
- "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "गेम कंट्रोलर: इसका डी-पैड या स्टिक घुमाता है, नीचे का बटन OK है और दायाँ बटन वापस। अगर हर दबाव दो बार गिना जाए तो इसे बंद करें; ऐसा तब होता है जब कोई और चीज़ (जैसे Steam) पहले से कंट्रोलर को कुंजी दबाव में बदल रही हो।"
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "गेम कंट्रोलर: इसका डी-पैड या स्टिक घुमाता है, नीचे का बटन OK है और दायाँ बटन वापस। अगर हर दबाव दो बार गिना जाए तो इसे बंद करें; ऐसा तब होता है जब कोई और चीज़ (जैसे Steam) पहले से कंट्रोलर को कुंजी दबाव में बदल रही हो।",
+ "That is not a game's number in the umu database.": "यह umu डेटाबेस में किसी गेम का नंबर नहीं है।",
+ "The umu database knows it as {}: Proton's fixes for it apply.": "umu डेटाबेस इसे {} के नाम से जानता है: इसके लिए Proton के सुधार लागू होते हैं।",
+ "Asking the umu database whether it knows this game.": "umu डेटाबेस से पूछा जा रहा है कि क्या वह इस गेम को जानता है।",
+ "That could not be written down: {}": "यह लिखा नहीं जा सका: {}",
+ "The umu database did not answer: {}": "umu डेटाबेस ने जवाब नहीं दिया: {}"
 }

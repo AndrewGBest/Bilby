@@ -2293,5 +2293,10 @@
  "The language pack from {} to {} is not on this device.": "O pacote de idioma de {} para {} não está neste dispositivo.",
  "There is nothing to translate between.": "Não há nada para traduzir.",
  "Game controller": "Comando de jogo",
- "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "Comando de jogo: o botão direcional ou o manípulo movem, o botão de baixo é OK e o da direita Voltar. Desative isto se cada pressão contar duas vezes, o que acontece quando outra coisa (o Steam, por exemplo) já transforma o comando em teclas."
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "Comando de jogo: o botão direcional ou o manípulo movem, o botão de baixo é OK e o da direita Voltar. Desative isto se cada pressão contar duas vezes, o que acontece quando outra coisa (o Steam, por exemplo) já transforma o comando em teclas.",
+ "That is not a game's number in the umu database.": "Esse não é o número de um jogo na base de dados umu.",
+ "The umu database knows it as {}: Proton's fixes for it apply.": "A base de dados umu conhece-o como {}: aplicam-se as correções do Proton para ele.",
+ "Asking the umu database whether it knows this game.": "A perguntar à base de dados umu se conhece este jogo.",
+ "That could not be written down: {}": "Não foi possível registar isso: {}",
+ "The umu database did not answer: {}": "A base de dados umu não respondeu: {}"
 }

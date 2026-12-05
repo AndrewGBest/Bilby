@@ -2405,5 +2405,10 @@
  "The language pack from {} to {} is not on this device.": "حزمة اللغة من {} إلى {} ليست على هذا الجهاز.",
  "There is nothing to translate between.": "لا يوجد ما يُترجم بينه.",
  "Game controller": "يد التحكم",
- "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "يد التحكم: الأسهم أو العصا للتنقل، والزر السفلي للموافقة والأيمن للرجوع. أوقف هذا إذا احتُسبت كل ضغطة مرتين، ويحدث ذلك عندما يحوّل شيء آخر (مثل Steam) يد التحكم إلى ضغطات مفاتيح."
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "يد التحكم: الأسهم أو العصا للتنقل، والزر السفلي للموافقة والأيمن للرجوع. أوقف هذا إذا احتُسبت كل ضغطة مرتين، ويحدث ذلك عندما يحوّل شيء آخر (مثل Steam) يد التحكم إلى ضغطات مفاتيح.",
+ "That is not a game's number in the umu database.": "هذا ليس رقم لعبة في قاعدة بيانات umu.",
+ "The umu database knows it as {}: Proton's fixes for it apply.": "تعرفها قاعدة بيانات umu باسم {}: تُطبَّق إصلاحات Proton الخاصة بها.",
+ "Asking the umu database whether it knows this game.": "يُسأل قاعدة بيانات umu إن كانت تعرف هذه اللعبة.",
+ "That could not be written down: {}": "تعذّر تدوين ذلك: {}",
+ "The umu database did not answer: {}": "لم تُجب قاعدة بيانات umu: {}"
 }

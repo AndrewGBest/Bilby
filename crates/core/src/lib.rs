@@ -77,6 +77,7 @@ pub mod torrent;
 pub mod torrent_client;
 pub mod torrent_search;
 pub mod translate;
+pub mod umu;
 pub mod version;
 pub mod video;
 pub mod winrun;
