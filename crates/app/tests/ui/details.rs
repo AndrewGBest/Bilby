@@ -90,9 +90,9 @@ fn app_without_a_build_for_this_machine_says_so() {
     assert!(s.store().get_unavailable().contains("Linux"));
     assert_eq!(s.store().get_options().row_count(), 0);
     assert_eq!(s.store().get_hidden().row_count(), 3);
-    s.click("Other versions and files");
-    assert!(s.has("Files that won't work on this device"));
-    // They can still be had: saved to the downloads folder, not installed.
+    // Nothing but these lies behind the link, so it names them, and one press lists
+    // them. They can still be had: saved to the downloads folder, not installed.
+    assert!(!s.has("Other versions and files"));
     s.activate("Files that won't work on this device");
     s.activate("Download anyway: WinspectSetup-0.77-x64.exe");
     assert!(s.store().get_toast().starts_with("Checksum verified. Saved to "), "{}", s.store().get_toast());
@@ -705,4 +705,53 @@ fn a_game_blocked_here_leads_with_the_block() {
     s.store().set_details_open(false);
     s.store().set_sections(slint::ModelRc::new(slint::VecModel::from(vec![section])));
     assert!(s.has("Blockedgame") && !s.has("Install Blockedgame now"));
+}
+
+/// The link beside the main button says what really lies behind it. An app that comes
+/// one way, in one version, with nothing left out, is not said to have other versions
+/// and files: its link is "What will happen?", and one press shows the steps.
+#[test]
+fn an_app_that_comes_one_way_is_not_said_to_have_other_versions_and_files() {
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("linux-x64-arch", shell);
+        // One package, one version, nothing left out.
+        s.app.open(&s.ui, "pacman:harbor");
+        assert_eq!((s.store().get_options().row_count(), s.store().get_hidden().row_count()), (1, 0));
+        assert!(!s.has("Other versions and files"), "{shell:?}");
+        let steps: Vec<String> =
+            s.store().get_options().iter().next().unwrap().steps.iter().map(|step| step.to_string()).collect();
+        assert!(!steps.is_empty());
+        let first = format!("1.  {}", steps[0]);
+        assert!(!s.has(&first), "{shell:?}: not before it is asked for");
+        s.click("What will happen?");
+        assert!(s.has(&first), "{shell:?}: the steps, at one press");
+        // Several files, two versions and files left out: the link is the usual one.
+        s.app.open(&s.ui, "github:kestrel-sh/kestrel");
+        assert!(s.has("Other versions and files"), "{shell:?}");
+    }
+    // A TV has a button for versions and files only where there are some to choose.
+    let tv = start("linux-x64-arch", Shell::Tv);
+    tv.app.open(&tv.ui, "pacman:harbor");
+    assert!(!tv.has("Versions and files"));
+    tv.app.open(&tv.ui, "github:kestrel-sh/kestrel");
+    assert!(tv.has("Versions and files"));
+}
+
+/// Where all that lies behind it is files left out as not for this device, the link
+/// says that, with how many, and opens straight onto them: it does not promise
+/// versions and files and then show one more small link somewhere else.
+#[test]
+fn a_page_with_only_files_for_other_devices_names_them_and_opens_onto_them() {
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("android-arm64", shell);
+        s.app.open(&s.ui, "github:lumen-labs/lumen");
+        let hidden: Vec<String> = s.store().get_hidden().iter().map(|row| row.file.to_string()).collect();
+        assert_eq!((s.store().get_options().row_count(), hidden.len()), (0, 12));
+        assert!(!s.has("Other versions and files"), "{shell:?}");
+        assert!(!s.has(&hidden[0]), "{shell:?}: not listed before it is asked for");
+        s.click("Files that won't work on this device");
+        assert!(s.has(&hidden[0]) && s.has(&hidden[11]), "{shell:?}: all of them, at once");
+        s.click("Files that won't work on this device");
+        assert!(!s.has(&hidden[0]), "{shell:?}: and put away again");
+    }
 }

@@ -899,7 +899,12 @@ export component TvShell inherits Rectangle {
     // Other versions of the service and other sources of the app come first in the
     // Versions list, above this release's files.
     property <int> choices: Store.tv-choices.length;
-    property <bool> has-files: (Store.options.length > 0 && !Store.is-website) || root.choices > 0;
+    // Something to choose among: another version, another file, files left out as not
+    // for this TV, or another way to use the app. The one file the main button
+    // installs is not a choice, and has no button of its own.
+    // (Files left out with nothing to install are reached from More: here they would
+    // be a list with nothing in it for the remote to rest on.)
+    property <bool> has-files: (!Store.is-website && (Store.options.length > 1 || Store.versions.length > 1 || (Store.options.length > 0 && Store.hidden.length > 0))) || root.choices > 0;
     property <bool> has-reviews: Store.reviews.length > 0;
     // Something the app needs first, which the store can install (FUSE, Steam).
     property <bool> has-helper: Store.helper-id != "";
