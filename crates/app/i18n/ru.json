@@ -2315,5 +2315,9 @@
  "When you close this window": "Когда вы закрываете это окно",
  "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby может остаться в системном трее, где продолжит искать обновления, или закрыться полностью. Это можно изменить в настройках.",
  "Close Bilby": "Закрыть Bilby",
- "Keep it in the tray": "Оставить в трее"
+ "Keep it in the tray": "Оставить в трее",
+ "That is too long to translate here.": "Это слишком длинно, чтобы перевести здесь.",
+ "The language pack from {} to {} could not be read: {}": "Не удалось прочитать языковой пакет с {} на {}: {}",
+ "The language pack from {} to {} is not on this device.": "Языкового пакета с {} на {} нет на этом устройстве.",
+ "There is nothing to translate between.": "Переводить не с чего и не на что."
 }

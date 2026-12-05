@@ -2259,5 +2259,9 @@
  "When you close this window": "关闭此窗口时",
  "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby 可以留在系统托盘中继续检查更新，也可以完全关闭。你可以在设置中更改。",
  "Close Bilby": "关闭 Bilby",
- "Keep it in the tray": "保留在托盘中"
+ "Keep it in the tray": "保留在托盘中",
+ "That is too long to translate here.": "内容太长，无法在此翻译。",
+ "The language pack from {} to {} could not be read: {}": "无法读取从 {} 到 {} 的语言包：{}",
+ "The language pack from {} to {} is not on this device.": "此设备上没有从 {} 到 {} 的语言包。",
+ "There is nothing to translate between.": "没有可翻译的语言。"
 }

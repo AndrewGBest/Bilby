@@ -76,6 +76,7 @@ pub mod torrent;
 #[cfg(feature = "torrents")]
 pub mod torrent_client;
 pub mod torrent_search;
+pub mod translate;
 pub mod version;
 pub mod video;
 pub mod winrun;

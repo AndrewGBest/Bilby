@@ -2287,5 +2287,9 @@
  "When you close this window": "Quando fechar esta janela",
  "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "O Bilby pode ficar na bandeja do sistema, onde continua a procurar atualizações, ou fechar por completo. Pode alterar isto nas Definições.",
  "Close Bilby": "Fechar o Bilby",
- "Keep it in the tray": "Manter na bandeja"
+ "Keep it in the tray": "Manter na bandeja",
+ "That is too long to translate here.": "É demasiado longo para traduzir aqui.",
+ "The language pack from {} to {} could not be read: {}": "Não foi possível ler o pacote de idioma de {} para {}: {}",
+ "The language pack from {} to {} is not on this device.": "O pacote de idioma de {} para {} não está neste dispositivo.",
+ "There is nothing to translate between.": "Não há nada para traduzir."
 }
