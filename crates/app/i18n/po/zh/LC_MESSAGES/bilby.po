@@ -301,6 +301,14 @@ msgid "Always"
 msgstr "始终"
 
 msgctxt "DetailsBody"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "{} 的附加组件。没有它就毫无用处。"
+
+msgctxt "TvShell"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "{} 的附加组件。没有它就毫无用处。"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "{} 的附加内容。需要先有该游戏才能使用。"
 
@@ -2868,6 +2876,14 @@ msgid "See it there"
 msgstr "前往查看"
 
 msgctxt "DetailsBody"
+msgid "See the app"
+msgstr "查看应用"
+
+msgctxt "TvShell"
+msgid "See the app"
+msgstr "查看应用"
+
+msgctxt "DetailsBody"
 msgid "See the game"
 msgstr "查看游戏"
 
@@ -3572,6 +3588,10 @@ msgstr "评价的标题"
 msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "评价的标题"
+
+msgctxt "AddOnsPanel"
+msgid "To add to {}. Each is installed from its own page, and needs the app itself."
+msgstr "用于添加到 {}。每一项都从各自的页面安装，并且需要应用本身。"
 
 msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."

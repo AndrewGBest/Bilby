@@ -301,6 +301,14 @@ msgid "Always"
 msgstr "常に"
 
 msgctxt "DetailsBody"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "{} 用のアドオンです。本体がなければ役に立ちません。"
+
+msgctxt "TvShell"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "{} 用のアドオンです。本体がなければ役に立ちません。"
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "{} の追加コンテンツです。利用にはそのゲームが必要です。"
 
@@ -2868,6 +2876,14 @@ msgid "See it there"
 msgstr "ページを見る"
 
 msgctxt "DetailsBody"
+msgid "See the app"
+msgstr "アプリを見る"
+
+msgctxt "TvShell"
+msgid "See the app"
+msgstr "アプリを見る"
+
+msgctxt "DetailsBody"
 msgid "See the game"
 msgstr "ゲームを見る"
 
@@ -3572,6 +3588,10 @@ msgstr "レビューのタイトル"
 msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "レビューのタイトル"
+
+msgctxt "AddOnsPanel"
+msgid "To add to {}. Each is installed from its own page, and needs the app itself."
+msgstr "{} に追加するもの。それぞれ専用のページからインストールし、アプリ本体が必要です。"
 
 msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."

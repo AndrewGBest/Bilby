@@ -732,7 +732,7 @@ component AddOnsPanel inherits VerticalLayout {
     spacing: 10px;
     Text { text: @tr("Add-ons"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
     Text {
-        text: @tr("Sold separately, to add to {}. Each needs the game itself.", Store.app.name);
+        text: Store.add-ons-free ? @tr("To add to {}. Each is installed from its own page, and needs the app itself.", Store.app.name) : @tr("Sold separately, to add to {}. Each needs the game itself.", Store.app.name);
         color: Theme.text-dim;
         font-size: Theme.text-small;
         wrap: word-wrap;
@@ -1567,14 +1567,14 @@ export component DetailsBody inherits Rectangle {
                     spacing: 10px;
                     Text {
                         horizontal-stretch: 1;
-                        text: @tr("An add-on for {}. It needs that game to be of any use.", Store.add-on-to.name);
+                        text: Store.add-ons-free ? @tr("An add-on for {}. It is of no use without it.", Store.add-on-to.name) : @tr("An add-on for {}. It needs that game to be of any use.", Store.add-on-to.name);
                         color: Theme.text;
                         font-size: Theme.text-body;
                         wrap: word-wrap;
                         vertical-alignment: center;
                     }
                     Text {
-                        text: @tr("See the game") + "  ›";
+                        text: (Store.add-ons-free ? @tr("See the app") : @tr("See the game")) + "  ›";
                         color: Theme.accent;
                         font-size: Theme.text-body;
                         font-weight: 600;

@@ -2246,5 +2246,9 @@
  "The installer is opened, and installs the game as it would from GOG's website": "설치 프로그램이 열리고, GOG 웹사이트에서 받은 것처럼 게임을 설치합니다",
  "This is not one of GOG's installers for Linux.": "GOG의 Linux용 설치 프로그램이 아닙니다.",
  "Checked against what GOG says it should be. Saved to {}": "GOG가 알려 준 값과 대조했습니다. {}에 저장됨",
- "What is left in {} from an earlier install could not be moved into the game's folder.": "이전 설치에서 {}에 남은 것을 게임 폴더로 옮기지 못했습니다."
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "이전 설치에서 {}에 남은 것을 게임 폴더로 옮기지 못했습니다.",
+ "To add to {}. Each is installed from its own page, and needs the app itself.": "{}에 추가하는 항목입니다. 각각 자체 페이지에서 설치하며 앱 본체가 필요합니다.",
+ "An add-on for {}. It is of no use without it.": "{}용 추가 기능입니다. 본체 없이는 쓸모가 없습니다.",
+ "See the app": "앱 보기",
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub에서 설치했습니다. 이 항목이 추가되는 앱이 다음에 시작할 때 찾아냅니다."
 }

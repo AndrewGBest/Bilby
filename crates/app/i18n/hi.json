@@ -2274,5 +2274,9 @@
  "The installer is opened, and installs the game as it would from GOG's website": "इंस्टॉलर खुलता है और गेम को वैसे ही इंस्टॉल करता है जैसे GOG की वेबसाइट से करता",
  "This is not one of GOG's installers for Linux.": "यह Linux के लिए GOG के इंस्टॉलर में से नहीं है।",
  "Checked against what GOG says it should be. Saved to {}": "GOG के बताए अनुसार जाँचा गया। {} में सहेजा गया",
- "What is left in {} from an earlier install could not be moved into the game's folder.": "पिछली स्थापना से {} में जो बचा है, उसे गेम के फ़ोल्डर में नहीं ले जाया जा सका।"
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "पिछली स्थापना से {} में जो बचा है, उसे गेम के फ़ोल्डर में नहीं ले जाया जा सका।",
+ "To add to {}. Each is installed from its own page, and needs the app itself.": "{} में जोड़ने के लिए। हर एक अपने पेज से इंस्टॉल होता है और उसे ऐप की ज़रूरत होती है।",
+ "An add-on for {}. It is of no use without it.": "{} के लिए एक ऐड-ऑन। इसके बिना यह किसी काम का नहीं।",
+ "See the app": "ऐप देखें",
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub से इंस्टॉल किया गया। जिस ऐप में यह जुड़ता है, वह अगली बार शुरू होने पर इसे पा लेगा।"
 }

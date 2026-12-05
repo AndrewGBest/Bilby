@@ -938,12 +938,12 @@ impl Catalog {
         apps
     }
 
-    /// What is sold to add to a game, at the store its page is from.
+    /// What there is to add to a game or an app, at the store its page is from.
     pub fn add_ons(&self, id: &AppId) -> Vec<AppSummary> {
         self.source(id.source).map(|s| s.add_ons(&id.key)).unwrap_or_default()
     }
 
-    /// The game an add-on is for.
+    /// The game or app an add-on is for.
     pub fn add_on_to(&self, id: &AppId) -> Option<AppSummary> {
         self.source(id.source).ok().and_then(|s| s.add_on_to(&id.key))
     }

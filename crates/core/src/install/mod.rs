@@ -542,24 +542,46 @@ fn execute_step(
 
     if plan.action == Action::Flatpak {
         let id = asset.name.as_str();
-        let install = |place: &[&str], progress: &mut dyn FnMut(u64, Option<u64>) -> bool| {
+        let install = |place: &[&str], what: &str, progress: &mut dyn FnMut(u64, Option<u64>) -> bool| {
             let mut args = vec!["install"];
             args.extend_from_slice(place);
             // Not "--noninteractive": that also silences how far it has got. Nothing
             // is asked all the same: every question is answered with yes.
-            args.extend_from_slice(&["--assumeyes", "--or-update", "flathub", id]);
+            args.extend_from_slice(&["--assumeyes", "--or-update", "flathub", what]);
             run_flatpak(dirs, &args, progress)
         };
-        match install(&[], progress) {
+        let mut done = install(&[], id, progress);
+        // An add-on Flathub has in several versions: Flatpak asks which, and with
+        // nobody to answer, gives up. The one its app takes is asked for by its full
+        // name. [The first one tried for real, in six versions, failed without this.]
+        let mut what = id.to_string();
+        let asked_which = "No ref chosen"; // (not shown)
+        if matches!(&done, Err(Error::Unsupported(why)) if why.contains(asked_which)) {
+            if let Some(version) = flatpak::add_on_to_install(dirs, id) {
+                journal::note(format!("Flathub has several versions of it. Installing {version}.")); // (not shown)
+                what = version;
+                done = install(&[], &what, progress);
+            }
+        }
+        let twice = "multiple installations"; // (not shown)
+        match done {
             // Flathub is set up twice on this device, for everyone and for this person
             // alone (installing a Flatpak file for one person adds the second), and
             // Flatpak will not choose between them unasked. For this person, then:
             // that never needs a password.
-            Err(Error::Unsupported(why)) if why.contains("multiple installations") => install(&["--user"], progress)?, // (not shown)
+            Err(Error::Unsupported(why)) if why.contains(twice) => install(&["--user"], &what, progress)?, // (not shown)
             done => done?,
         }
+        // An add-on is not an app with an entry in the menu: its app uses it.
+        let roots = &dirs.flatpak_roots;
+        let add_on =
+            crate::source::flathub::is_installed(roots, id) && !crate::source::flathub::can_be_started(roots, id);
         return Ok(Outcome {
-            message: "Installed from Flathub. It is in your app menu.".to_string(),
+            message: match add_on {
+                true => "Installed from Flathub. The app it adds to will find it the next time it starts.",
+                false => "Installed from Flathub. It is in your app menu.",
+            }
+            .to_string(),
             file: None,
             store_managed: false,
             flatpak_app: None,

@@ -594,6 +594,8 @@ export global Store {
     // What is sold to add to the open game (its DLC), each opened like any app; and,
     // on an add-on's own page, the game it is for (no id where it is not one).
     in property <[AppCard]> add-ons;
+    // They cost nothing and are installed like apps (Flathub's), not sold (a game's).
+    in property <bool> add-ons-free;
     in property <AppCard> add-on-to;
     in property <string> warning;
     in property <string> homepage;

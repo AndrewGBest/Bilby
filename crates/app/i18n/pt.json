@@ -2274,5 +2274,9 @@
  "The installer is opened, and installs the game as it would from GOG's website": "O instalador é aberto e instala o jogo como faria a partir do site da GOG",
  "This is not one of GOG's installers for Linux.": "Este não é um dos instaladores da GOG para Linux.",
  "Checked against what GOG says it should be. Saved to {}": "Verificado com o que a GOG diz que deve ser. Guardado em {}",
- "What is left in {} from an earlier install could not be moved into the game's folder.": "O que resta em {} de uma instalação anterior não pôde ser movido para a pasta do jogo."
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "O que resta em {} de uma instalação anterior não pôde ser movido para a pasta do jogo.",
+ "To add to {}. Each is installed from its own page, and needs the app itself.": "Para adicionar a {}. Cada um instala-se a partir da sua própria página e precisa da própria aplicação.",
+ "An add-on for {}. It is of no use without it.": "Um suplemento para {}. Não serve para nada sem ela.",
+ "See the app": "Ver a aplicação",
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Instalado a partir do Flathub. A aplicação a que se junta irá encontrá-lo da próxima vez que iniciar."
 }

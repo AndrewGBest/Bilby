@@ -297,7 +297,7 @@ Each source only appears on devices it applies to. A Windows user never sees the
 | **GitLab** | Windows, macOS, Linux | The same, for projects on GitLab.com |
 | **winget** | Windows; Linux through Proton | The Windows Package Manager's catalog. On Linux, the programs whose installers Proton can run |
 | **Homebrew** | macOS | Thousands of Mac apps. Bilby downloads each from its publisher and checks it; Homebrew itself is not needed |
-| **Flathub** | Linux with Flatpak | Its whole catalog, with ratings, reviews and install counts |
+| **Flathub** | Linux with Flatpak | Its whole catalog, with ratings, reviews and install counts. An app's add-ons (another Proton for Steam, a plugin) are listed on its page, each installed and removed from a page of its own |
 | **Your distribution** | Arch (pacman), Debian and Ubuntu (apt), Fedora (dnf) and openSUSE (zypper) families | Every package your system is already set up to install |
 | **The AUR** | Arch-based systems | Community build scripts, built and updated by Bilby without a terminal |
 | **Snap Store** | Linux with snapd | Its whole catalog |

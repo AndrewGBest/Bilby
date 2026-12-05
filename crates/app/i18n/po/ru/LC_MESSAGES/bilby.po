@@ -301,6 +301,14 @@ msgid "Always"
 msgstr "Всегда"
 
 msgctxt "DetailsBody"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "Дополнение для {}. Без него оно бесполезно."
+
+msgctxt "TvShell"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "Дополнение для {}. Без него оно бесполезно."
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "Дополнение для {}. Без этой игры оно бесполезно."
 
@@ -2874,6 +2882,14 @@ msgid "See it there"
 msgstr "Открыть страницу"
 
 msgctxt "DetailsBody"
+msgid "See the app"
+msgstr "Открыть приложение"
+
+msgctxt "TvShell"
+msgid "See the app"
+msgstr "Открыть приложение"
+
+msgctxt "DetailsBody"
 msgid "See the game"
 msgstr "Открыть игру"
 
@@ -3582,6 +3598,10 @@ msgstr "Заголовок вашего отзыва"
 msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "Заголовок вашего отзыва"
+
+msgctxt "AddOnsPanel"
+msgid "To add to {}. Each is installed from its own page, and needs the app itself."
+msgstr "Дополнения для {}. Каждое устанавливается со своей страницы и требует самого приложения."
 
 msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."

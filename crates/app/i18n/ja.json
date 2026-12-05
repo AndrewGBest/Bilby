@@ -2246,5 +2246,9 @@
  "The installer is opened, and installs the game as it would from GOG's website": "インストーラーが開き、GOG のウェブサイトから入手した場合と同じようにゲームをインストールします",
  "This is not one of GOG's installers for Linux.": "これは GOG の Linux 用インストーラーではありません。",
  "Checked against what GOG says it should be. Saved to {}": "GOG の情報と照合済み。{} に保存しました",
- "What is left in {} from an earlier install could not be moved into the game's folder.": "以前のインストールで {} に残ったものを、ゲームのフォルダーに移せませんでした。"
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "以前のインストールで {} に残ったものを、ゲームのフォルダーに移せませんでした。",
+ "To add to {}. Each is installed from its own page, and needs the app itself.": "{} に追加するもの。それぞれ専用のページからインストールし、アプリ本体が必要です。",
+ "An add-on for {}. It is of no use without it.": "{} 用のアドオンです。本体がなければ役に立ちません。",
+ "See the app": "アプリを見る",
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub からインストールしました。追加先のアプリは次回の起動時にこれを見つけます。"
 }

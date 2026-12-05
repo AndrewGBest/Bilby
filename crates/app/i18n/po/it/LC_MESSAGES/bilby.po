@@ -301,6 +301,14 @@ msgid "Always"
 msgstr "Sempre"
 
 msgctxt "DetailsBody"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "Un componente aggiuntivo per {}. Senza di essa non serve a nulla."
+
+msgctxt "TvShell"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "Un componente aggiuntivo per {}. Senza di essa non serve a nulla."
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "Un contenuto aggiuntivo per {}. Serve quel gioco perché sia utile."
 
@@ -2871,6 +2879,14 @@ msgid "See it there"
 msgstr "Vedi la pagina"
 
 msgctxt "DetailsBody"
+msgid "See the app"
+msgstr "Vedi l'app"
+
+msgctxt "TvShell"
+msgid "See the app"
+msgstr "Vedi l'app"
+
+msgctxt "DetailsBody"
 msgid "See the game"
 msgstr "Vedi il gioco"
 
@@ -3577,6 +3593,10 @@ msgstr "Titolo della tua recensione"
 msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "Titolo della tua recensione"
+
+msgctxt "AddOnsPanel"
+msgid "To add to {}. Each is installed from its own page, and needs the app itself."
+msgstr "Da aggiungere a {}. Ognuno si installa dalla propria pagina e richiede l'app stessa."
 
 msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
