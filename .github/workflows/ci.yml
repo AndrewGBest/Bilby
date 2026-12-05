@@ -72,6 +72,12 @@ jobs:
       # the headless UI tests. None of them need the internet. On Linux, tests/binary.rs
       # also runs the real application under xvfb.
       - run: cargo test --workspace --locked
+      # The disk image a release publishes for macOS, made here the way a release makes
+      # it (from this build, which is larger than a release's): it once failed only
+      # while a release was being made.
+      - name: macOS disk image
+        if: runner.os == 'macOS'
+        run: sh packaging/macos/build-dmg.sh target/debug/bilby 0.0.0 THIRD-PARTY-NOTICES.md "$RUNNER_TEMP/bilby-ci.dmg"
       # A screen reader can find the app's buttons by their names (see the script).
       - if: runner.os == 'Linux'
         run: |
