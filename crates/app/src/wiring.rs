@@ -163,6 +163,9 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
 
     let torrent_folders = (dirs.downloads.clone(), dirs.config.join("torrent-client"));
     let torrent_share = state.settings.torrent_share;
+    // Where language packs for translating reviews are kept: beside the settings,
+    // since the person asked for each and it is theirs to keep.
+    let packs_folder = dirs.config.join("language-packs"); // (not shown)
     let app = Arc::new(App {
         ui: ui.as_weak(),
         catalog: RwLock::new(catalog),
@@ -265,6 +268,9 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
                 }
             })
         }),
+        fetching_packs: std::sync::atomic::AtomicBool::new(false),
+        translator: bilby_core::translate::Translator::new(packs_folder),
+        reviews: Mutex::new(Vec::new()),
         in_tray: std::sync::atomic::AtomicBool::new(false),
         offered: std::sync::atomic::AtomicBool::new(false),
         notified: Mutex::new(String::new()),
@@ -630,6 +636,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.update_state(ui, |state| state.settings.ignore_gamepad = !on);
         app.refresh_settings(ui);
     });
+    on!(on_translate_review, |app, ui, index| { app.translate_review(ui, index) });
+    on!(on_remove_language_packs, |app, ui| { app.remove_language_packs(ui) });
     on!(on_set_sounds, |app, ui, on| {
         app.update_state(ui, |state| state.settings.mute_sounds = !on);
         app.refresh_settings(ui);

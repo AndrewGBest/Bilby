@@ -1184,6 +1184,14 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "以后可能会有使用 Bilby 自有服务器的功能。每一项都是可选的，并在这里有自己的开关；没有它们，商店照样能用。"
 
+msgctxt "DetailsBody"
+msgid "Fetching the language pack… {}%"
+msgstr "正在获取语言包… {}%"
+
+msgctxt "TvShell"
+msgid "Fetching the language pack… {}%"
+msgstr "正在获取语言包… {}%"
+
 msgctxt "TvShell"
 msgid "Files for other devices"
 msgstr "适用于其他设备的文件"
@@ -1678,6 +1686,14 @@ msgctxt "TvShell"
 msgid "Language"
 msgstr "语言"
 
+msgctxt "SettingsCards"
+msgid "Language packs for translating reviews: {}"
+msgstr "用于翻译评价的语言包：{}"
+
+msgctxt "TvShell"
+msgid "Language packs for translating reviews: {}"
+msgstr "用于翻译评价的语言包：{}"
+
 msgctxt "LibraryBody"
 msgid "Last checked {}"
 msgstr "上次检查：{}"
@@ -1994,6 +2010,14 @@ msgstr "确定：阅读完整评价"
 msgctxt "TvShell"
 msgid "OK: see it where it was written"
 msgstr "确定：在原处查看"
+
+msgctxt "TvShell"
+msgid "OK: show it as it was written"
+msgstr "确定：显示原文"
+
+msgctxt "TvShell"
+msgid "OK: translate"
+msgstr "确定：翻译"
 
 msgctxt "SettingsCards"
 msgid "Off"
@@ -2624,6 +2648,14 @@ msgid "Remove the installers of apps that are installed"
 msgstr "删除已安装应用的安装包"
 
 msgctxt "SettingsCards"
+msgid "Remove the language packs"
+msgstr "移除语言包"
+
+msgctxt "TvShell"
+msgid "Remove the language packs"
+msgstr "移除语言包"
+
+msgctxt "SettingsCards"
 msgid "Remove the plugin {}"
 msgstr "移除插件 {}"
 
@@ -2706,6 +2738,10 @@ msgstr "评价 {0}：{1}"
 msgctxt "TvShell"
 msgid "Review {0}: {1}"
 msgstr "评价 {0}：{1}"
+
+msgctxt "DetailsBody"
+msgid "Review {} was translated on this device. Show it as it was written"
+msgstr "第 {} 条评价已在此设备上翻译。显示原文"
 
 msgctxt "TvShell"
 msgid "Review: {}"
@@ -3118,6 +3154,10 @@ msgstr "在所在文件夹中显示已下载的文件"
 msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "显示安装日志"
+
+msgctxt "DetailsBody"
+msgid "Show the original"
+msgstr "显示原文"
 
 msgctxt "VerdictLine"
 msgid "Show the security details"
@@ -3656,6 +3696,22 @@ msgstr "种子"
 msgctxt "SettingsCards"
 msgid "Trailers"
 msgstr "预告片"
+
+msgctxt "DetailsBody"
+msgid "Translate"
+msgstr "翻译"
+
+msgctxt "DetailsBody"
+msgid "Translate review {}"
+msgstr "翻译第 {} 条评价"
+
+msgctxt "DetailsBody"
+msgid "Translating…"
+msgstr "正在翻译…"
+
+msgctxt "TvShell"
+msgid "Translating…"
+msgstr "正在翻译…"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."

@@ -51,6 +51,9 @@ was asked of it, and its own privacy policy applies. The
 - the Internet Archive, with every search, unless switched off;
 - ProtonDB, the ratings service GNOME and KDE use, and Cisco (once, for the trailer
   decoder), as described there;
+- GitHub, for a language pack, the first time you ask for a review to be translated
+  from or into a language: GitHub learns that a pack was fetched and for which two
+  languages (the review itself is translated on your device and goes nowhere);
 - the umu database (Open Wine Components), when a Windows game from your GOG library
   is installed or updated on Linux: asked, with GOG's number for the game, whether
   it knows that game;

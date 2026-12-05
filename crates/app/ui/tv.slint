@@ -661,8 +661,11 @@ export component TvShell inherits Rectangle {
     property <int> r-cache: root.r-dl + 3;
     property <int> c-recent: Store.recent.length > 0 ? 1 : 0;
     property <int> r-recent: root.r-dl + 4;
+    // The language packs fetched for translating reviews, where there are any.
+    property <int> c-packs: Store.language-packs != "" ? 1 : 0;
+    property <int> r-packs: root.r-recent + root.c-recent;
     property <int> c-act: Store.activity.length > 0 ? 1 : 0;
-    property <int> r-act: root.r-recent + root.c-recent;
+    property <int> r-act: root.r-packs + root.c-packs;
     property <int> r-measure: root.r-act + root.c-act;
     property <int> c-left: Store.storage-left-count > 0 ? 1 : 0;
     property <int> r-left: root.r-measure + 1;
@@ -763,6 +766,8 @@ export component TvShell inherits Rectangle {
             Store.clear-cache();
         } else if (root.sys-row == root.r-recent && root.c-recent > 0) {
             Store.clear-recent();
+        } else if (root.sys-row == root.r-packs && root.c-packs > 0) {
+            Store.remove-language-packs();
         } else if (root.sys-row == root.r-menu && root.c-menu > 0) {
             Store.set-in-menu(!Store.in-menu);
         } else if (root.sys-row == root.r-find) {
@@ -1155,6 +1160,10 @@ export component TvShell inherits Rectangle {
     // Reading what people wrote: one review at a time, large enough for the sofa.
     property <bool> reading: false;
     property <int> rev: 0;
+    // In the reader, a review that can be both translated and opened where it was
+    // written has two things OK can do: which one it does now (0 translate, 1 open).
+    property <int> rev-act: 0;
+    property <bool> rev-both: root.rev < Store.reviews.length && Store.reviews[root.rev].translatable && Store.reviews[root.rev].link != "";
     changed has-reviews => {
         if (!root.has-reviews) {
             root.reading = false;
@@ -1860,12 +1869,25 @@ export component TvShell inherits Rectangle {
                         root.w-ok();
                     }
                 } else if (root.reading) {
-                    // OK on a review opens it where it was written.
-                    if ((event.text == Key.Return || event.text == " ") && Store.reviews[root.rev].link != "") {
+                    // OK on a review translates it, or opens it where it was written.
+                    // Where it can do either, up and down choose which, and left and
+                    // right go from review to review.
+                    if ((event.text == Key.Return || event.text == " ") && Store.reviews[root.rev].translatable && (root.rev-act == 0 || !root.rev-both)) {
+                        Store.translate-review(root.rev);
+                    } else if ((event.text == Key.Return || event.text == " ") && Store.reviews[root.rev].link != "") {
                         Store.open-url(Store.reviews[root.rev].link);
+                    } else if (root.rev-both && event.text == Key.DownArrow && root.rev-act == 0) {
+                        root.rev-act = 1;
+                    } else if (root.rev-both && event.text == Key.UpArrow && root.rev-act == 1) {
+                        root.rev-act = 0;
                     } else if (event.text == Key.DownArrow || event.text == Key.RightArrow) {
-                        root.rev = min(Store.reviews.length - 1, root.rev + 1);
+                        // (On the last review there is no next: what OK does stays as chosen.)
+                        if (root.rev < Store.reviews.length - 1) {
+                            root.rev += 1;
+                            root.rev-act = 0;
+                        }
                     } else if (event.text == Key.UpArrow || event.text == Key.LeftArrow) {
+                        root.rev-act = 0;
                         if (root.rev == 0) {
                             root.reading = false;
                         } else {
@@ -1915,6 +1937,7 @@ export component TvShell inherits Rectangle {
                             root.w-open();
                         } else {
                             root.reading = true;
+                            root.rev-act = 0;
                         }
                     }
                 } else if (root.sec == 5) {
@@ -2966,6 +2989,19 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-recent;
                         clicked => { root.sys-row = root.r-recent; root.extra-ok(); }
                     }
+                    if root.c-packs > 0 : Text {
+                        text: @tr("Language packs for translating reviews: {}", Store.language-packs);
+                        color: Theme.text-dim;
+                        font-size: 12 * u;
+                        wrap: word-wrap;
+                    }
+                    if root.c-packs > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Remove the language packs");
+                        value: "›";
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-packs;
+                        clicked => { root.sys-row = root.r-packs; root.extra-ok(); }
+                    }
                     if root.c-act > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Clear what has finished");
@@ -3589,12 +3625,14 @@ export component TvShell inherits Rectangle {
                                 root.sec = 3;
                                 root.rev = i;
                                 root.reading = true;
+                            root.rev-act = 0;
                             }
                             TouchArea {
                                 clicked => {
                                     root.sec = 3;
                                     root.rev = i;
                                     root.reading = true;
+                            root.rev-act = 0;
                                 }
                             }
                             VerticalLayout {
@@ -4406,9 +4444,15 @@ export component TvShell inherits Rectangle {
                             }
                         }
                         Text { text: Store.reviews[root.rev].meta; color: Theme.text-dim; font-size: 12 * u; overflow: elide; }
+                        if Store.reviews[root.rev].translatable : Text {
+                            text: Store.translating == root.rev ? (Store.translating-progress > 0 ? @tr("Fetching the language pack… {}%", round(Store.translating-progress * 100)) : @tr("Translating…")) : Store.reviews[root.rev].translated ? @tr("OK: show it as it was written") : @tr("OK: translate");
+                            color: !root.rev-both || root.rev-act == 0 ? Theme.accent : Theme.text-dim;
+                            font-size: 12 * u;
+                            font-weight: 600;
+                        }
                         if Store.reviews[root.rev].link != "" : Text {
                             text: (Store.reviews[root.rev].cut ? @tr("OK: read the full review") : @tr("OK: see it where it was written")) + "  ↗";
-                            color: Theme.accent;
+                            color: !root.rev-both || root.rev-act == 1 ? Theme.accent : Theme.text-dim;
                             font-size: 12 * u;
                             font-weight: 600;
                         }

@@ -1261,6 +1261,20 @@ export component SettingsCards inherits Rectangle {
                     Button { text: @tr("Clear cached catalog data"); primary: false; clicked => { Store.clear-cache(); } }
                     if Store.recent.length > 0 : Button { text: @tr("Clear search history"); primary: false; clicked => { Store.clear-recent(); } }
                 }
+                // The language packs fetched for translating reviews, and taking them off.
+                if Store.language-packs != "" : VerticalLayout {
+                    spacing: 6px;
+                    Text {
+                        text: @tr("Language packs for translating reviews: {}", Store.language-packs);
+                        color: Theme.text-dim;
+                        font-size: Theme.text-small;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        Button { text: @tr("Remove the language packs"); primary: false; clicked => { Store.remove-language-packs(); } }
+                    }
+                }
             }
 
             if Store.settings-section == 8 : SettingsCard {

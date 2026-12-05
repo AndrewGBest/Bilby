@@ -241,6 +241,10 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 - Read ratings and reviews on an app's page, and write a review of your own from a
   desktop or a TV. Where an app can be reviewed in more than one place, you choose
   which, or all of them.
+- Reviews come in your language first, and one in another language can be translated
+  where it stands. The translating is done on your device, by the open models
+  Firefox's translator uses; the first translation from a language asks before it
+  fetches that language's pack (15 to 37 MB), and no part of a review is sent anywhere.
 - A review of a Steam or GOG game is posted on Steam or GOG itself, under your own
   account there: you write it and press "Post on Steam". The store's own page sends
   it, inside Bilby's small sign-in window, so Bilby never holds your sign-in; the
@@ -337,6 +341,7 @@ what those requests carry:
 | Download a torrent | Everyone sharing that torrent, the trackers it names, and the network of torrent clients that finds them (the DHT) | **Your network address, and which torrent you are fetching: in public, to anyone who looks**, which is what copyright holders watch for. Bilby tells the others it is "Bilby" and its version. It never waits for others to connect, tells the local network nothing, and stops sharing when the download ends, unless you choose to keep sharing |
 | Have ratings switched on | The ratings service GNOME and KDE use | That *someone* downloaded the full list of ratings, once a day |
 | Open an app that has reviews | The same service | Which app's reviews were asked for. No user id is sent |
+| Translate a review, the first time for a language | GitHub, where Bilby keeps its copies of Mozilla's translation models (the repository `bilby-language-packs`) | That this device fetched a language pack, and for which two languages. Asked first. The review itself is translated on your device and goes nowhere |
 | Write a review | The ratings service GNOME and KDE use, for apps it covers | Your review, the name you chose to sign it with, your language, which system you use and which version of the app, and a random number made on this device, which the service needs to tell reviewers apart. The service keeps your network address in its log for five years ([its privacy page](https://odrs.gnome.org/privacy)); to have your reviews removed, give it that number, which Settings › Privacy shows. For a store that takes reviews only on its own page, Bilby sends nothing: it opens the page |
 | Post a review on Steam or GOG | Steam or GOG, from their own page in Bilby's sign-in window | Your review, posted in public under your account there, as if you had written it on their site. The sign-in stays inside that window's own storage on this device, limited to that store's addresses; Bilby hands the window your words and hears back only "posted" or why not. Sign out removes it |
 | Sign in to Steam | Steam | That this device signed in, as with any browser or app. Optional. With a QR code, Steam gives Bilby a key to the account, which Bilby uses once to read the list and then discards; in a browser, no key reaches Bilby at all. Either way only the list of what you own is kept, on this device, and Sign out removes it |

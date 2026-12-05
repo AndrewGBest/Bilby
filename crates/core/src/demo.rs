@@ -1036,6 +1036,9 @@ impl Http for DemoHttp {
                 .to_string());
         }
         if let Some(id) = url.strip_prefix("https://flathub.org/api/v2/appstream/") {
+            // (Asked in another language, with `?locale=`: the same made-up app. In
+            // any language but English its page would not load at all.)
+            let id = id.split('?').next().unwrap_or(id);
             return FLATPAKS
                 .iter()
                 .find(|a| a.id == id)
@@ -1295,6 +1298,13 @@ impl Http for DemoHttp {
                 .and_then(|v| v["app_id"].as_str().map(str::to_string))
                 .unwrap_or_default();
             let Some(app) = FLATPAKS.iter().find(|a| a.id == asked) else { return Ok("[]".to_string()) };
+            // Its reviews are in English, and the service keeps to the language asked
+            // for: asked for another, it has none.
+            let in_english =
+                serde_json::from_str::<Value>(body).is_ok_and(|v| v["locale"].as_str().unwrap_or("en") == "en");
+            if !in_english {
+                return Ok("[]".to_string());
+            }
             let review = |rating: u32, who: &str, days_before: u64, title: &str, text: String| {
                 json!({
                     "app_id": app.id, "rating": rating, "summary": title, "description": text, "user_display": who,

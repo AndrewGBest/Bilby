@@ -76,6 +76,12 @@ pub(crate) fn screenshot_after_script(
                         ui.global::<Store>().invoke_pause_install();
                     } else if let Some(id) = other.strip_prefix("resume:") {
                         ui.global::<Store>().invoke_resume_install(id.into());
+                    } else if let Some(index) = other.strip_prefix("translate:") {
+                        // The same callback a review's "Translate" calls.
+                        ui.global::<Store>().invoke_translate_review(index.parse().unwrap_or(0));
+                    } else if other == "yes" || other == "no" {
+                        // The answer to the question on screen, as its buttons give it.
+                        ui.global::<Store>().invoke_gate_answer(other == "yes");
                     } else if let Some(index) = other.strip_prefix("install:") {
                         // The same callback the Install button calls; independent of layout.
                         ui.global::<Store>().invoke_install(index.parse().unwrap_or(0));
@@ -153,6 +159,25 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
         format!("runs={} {}", store.get_runs_state(), store.get_runs()),
         format!("warning={}", store.get_warning().replace('\n', " / ")),
         format!("source_notes={}", store.get_source_notes()),
+        // Each review's first words, with whether it can be and has been translated.
+        format!(
+            "reviews={}",
+            store
+                .get_reviews()
+                .iter()
+                .map(|r| {
+                    let words: String = r.text.chars().take(60).collect();
+                    let state = match (r.translated, r.translatable) {
+                        (true, _) => "translated",      // (not shown)
+                        (false, true) => "can be",      // (not shown)
+                        (false, false) => "as written", // (not shown)
+                    };
+                    format!("[{state}] {}", words.replace('\n', " "))
+                })
+                .collect::<Vec<_>>()
+                .join(" | ")
+        ),
+        format!("language_packs={}", store.get_language_packs()),
         format!("similar={}", store.get_similar().iter().map(|c| c.name.to_string()).collect::<Vec<_>>().join(" | ")),
         format!("similar_kind={}", store.get_similar_kind()),
         format!("results={}", store.get_results().row_count()),

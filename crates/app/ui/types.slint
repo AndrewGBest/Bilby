@@ -223,6 +223,10 @@ export struct ReviewRow {
     link: string,
     // Only its opening is shown: the rest is at the link.
     cut: bool,
+    // It is in another language than the person's, and Bilby can translate it.
+    translatable: bool,
+    // What is shown is Bilby's translation, not what was written.
+    translated: bool,
 }
 
 // Somewhere a review of the open app can be left.
@@ -799,6 +803,13 @@ export global Store {
     // Recommend the hand-kept list of apps nearly everyone expects.
     // The quiet sounds of moving about.
     in property <bool> sounds;
+    // The review being translated just now (its place in the list), or -1; and how
+    // far a language pack being fetched for it has come, from 0 to 1 (0 while none is).
+    in property <int> translating: -1;
+    in property <float> translating-progress;
+    // The language packs on the device, in a line ("German → English, 72 MB in all"),
+    // or nothing when there are none.
+    in property <string> language-packs;
     // A game controller moves about in the store.
     in property <bool> gamepad;
     in property <bool> show-essentials;
@@ -1001,6 +1012,11 @@ export global Store {
     // Make a sound: 0 the highlight moved, 1 a press, 2 stepping back, 3 a switch.
     callback play(int);
     callback set-sounds(bool);
+    // Translate the review at this place in the list, or show it as it was written
+    // again.
+    callback translate-review(int);
+    // Take the language packs off the device.
+    callback remove-language-packs();
     callback set-gamepad(bool);
     callback set-essentials(bool);
     callback set-show-everything(bool);

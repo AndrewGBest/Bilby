@@ -1184,6 +1184,14 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Bilby 独自のサーバーを使う機能が今後加わるかもしれません。どれも任意で、ここにそれぞれのスイッチがあり、それらがなくてもストアは動き続けます。"
 
+msgctxt "DetailsBody"
+msgid "Fetching the language pack… {}%"
+msgstr "言語パックを取得中… {}%"
+
+msgctxt "TvShell"
+msgid "Fetching the language pack… {}%"
+msgstr "言語パックを取得中… {}%"
+
 msgctxt "TvShell"
 msgid "Files for other devices"
 msgstr "ほかのデバイス向けのファイル"
@@ -1678,6 +1686,14 @@ msgctxt "TvShell"
 msgid "Language"
 msgstr "言語"
 
+msgctxt "SettingsCards"
+msgid "Language packs for translating reviews: {}"
+msgstr "レビュー翻訳用の言語パック: {}"
+
+msgctxt "TvShell"
+msgid "Language packs for translating reviews: {}"
+msgstr "レビュー翻訳用の言語パック: {}"
+
 msgctxt "LibraryBody"
 msgid "Last checked {}"
 msgstr "最終確認：{}"
@@ -1994,6 +2010,14 @@ msgstr "OK：レビュー全文を読む"
 msgctxt "TvShell"
 msgid "OK: see it where it was written"
 msgstr "OK：書かれた場所で見る"
+
+msgctxt "TvShell"
+msgid "OK: show it as it was written"
+msgstr "OK：原文を表示"
+
+msgctxt "TvShell"
+msgid "OK: translate"
+msgstr "OK：翻訳"
 
 msgctxt "SettingsCards"
 msgid "Off"
@@ -2624,6 +2648,14 @@ msgid "Remove the installers of apps that are installed"
 msgstr "インストール済みアプリのインストーラーを削除"
 
 msgctxt "SettingsCards"
+msgid "Remove the language packs"
+msgstr "言語パックを削除"
+
+msgctxt "TvShell"
+msgid "Remove the language packs"
+msgstr "言語パックを削除"
+
+msgctxt "SettingsCards"
 msgid "Remove the plugin {}"
 msgstr "プラグイン {} を削除"
 
@@ -2706,6 +2738,10 @@ msgstr "レビュー {0}：{1}"
 msgctxt "TvShell"
 msgid "Review {0}: {1}"
 msgstr "レビュー {0}：{1}"
+
+msgctxt "DetailsBody"
+msgid "Review {} was translated on this device. Show it as it was written"
+msgstr "レビュー {} はこのデバイスで翻訳しました。原文を表示"
 
 msgctxt "TvShell"
 msgid "Review: {}"
@@ -3118,6 +3154,10 @@ msgstr "ダウンロードしたファイルをフォルダーで表示"
 msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "インストールログを表示"
+
+msgctxt "DetailsBody"
+msgid "Show the original"
+msgstr "原文を表示"
 
 msgctxt "VerdictLine"
 msgid "Show the security details"
@@ -3656,6 +3696,22 @@ msgstr "トレント"
 msgctxt "SettingsCards"
 msgid "Trailers"
 msgstr "予告編"
+
+msgctxt "DetailsBody"
+msgid "Translate"
+msgstr "翻訳"
+
+msgctxt "DetailsBody"
+msgid "Translate review {}"
+msgstr "レビュー {} を翻訳"
+
+msgctxt "DetailsBody"
+msgid "Translating…"
+msgstr "翻訳中…"
+
+msgctxt "TvShell"
+msgid "Translating…"
+msgstr "翻訳中…"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."

@@ -188,6 +188,7 @@ impl App {
         store.set_keys_trouble(self.keeper.in_trouble());
         store.set_keyring_apps(self.keys_in_file && !self.keyrings_to_offer().is_empty());
         store.set_sounds(!settings.mute_sounds);
+        store.set_language_packs(self.language_packs_line().into());
         store.set_gamepad(!settings.ignore_gamepad);
         store.set_show_essentials(!settings.hide_essentials);
         store.set_show_everything(settings.show_everything);

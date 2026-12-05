@@ -88,6 +88,38 @@ fn every_page_is_in_german() {
     app.open(&ui, "github:tidewave/tidewave");
     look("app page");
     app.close_details(&ui);
+    // An app whose reviews are in English: each says so, and can be translated. The
+    // first time that needs a language pack, and the person is asked before one is
+    // fetched; a no fetches nothing and leaves the review as it was written.
+    app.load_ratings(&ui);
+    app.open(&ui, "flathub:io.quillpad.Quillpad");
+    look("app page with reviews");
+    {
+        use slint::Model;
+        let reviews = store.get_reviews();
+        assert!(
+            reviews.row_count() > 0,
+            "the demo app has reviews (page: {:?}, rating {:?}, error {:?})",
+            store.get_app().name,
+            store.get_app().rating,
+            store.get_details_error()
+        );
+        let first = reviews.row_data(0).unwrap();
+        assert!(first.translatable && !first.translated, "an English review, read in German");
+        assert!(first.meta.contains("English"), "{}", first.meta);
+        let written = first.text.to_string();
+        store.invoke_translate_review(0);
+        assert_eq!(store.get_gate(), 1);
+        assert_eq!(store.get_gate_title(), "Ein Sprachpaket herunterladen?");
+        look("the question before a language pack");
+        store.invoke_gate_answer(false);
+        assert_eq!(store.get_gate(), 0);
+        let after = store.get_reviews().row_data(0).unwrap();
+        assert!(!after.translated && after.text == written.as_str());
+        assert_eq!(store.get_language_packs(), "", "nothing was fetched");
+        assert!(!dirs.config.join("language-packs").exists());
+    }
+    app.close_details(&ui);
     store.set_page(2);
     look("library");
     store.set_page(3);

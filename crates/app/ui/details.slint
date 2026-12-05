@@ -2204,6 +2204,29 @@ export component DetailsBody inherits Rectangle {
                                 }
                             }
                         }
+                        // In another language than the person's: translated where it
+                        // stands, on this device, and back again.
+                        if review.translatable : HorizontalLayout {
+                            alignment: start;
+                            Rectangle {
+                                height: 22px;
+                                width: into.preferred-width;
+                                accessible-role: button;
+                                accessible-label: review.translated ? @tr("Review {} was translated on this device. Show it as it was written", i + 1) : @tr("Translate review {}", i + 1);
+                                accessible-action-default => { Store.translate-review(i); }
+                                Press {
+                                    mouse-cursor: pointer;
+                                    clicked => { Store.translate-review(i); }
+                                }
+                                into := Text {
+                                    text: Store.translating == i ? (Store.translating-progress > 0 ? @tr("Fetching the language pack… {}%", round(Store.translating-progress * 100)) : @tr("Translating…")) : review.translated ? @tr("Show the original") : @tr("Translate");
+                                    color: Theme.accent;
+                                    font-size: Theme.text-body;
+                                    font-weight: 600;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
                         if review.meta != "" : Text { text: review.meta; color: Theme.text-dim; font-size: Theme.text-tiny; overflow: elide; }
                     }
                 }

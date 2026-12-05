@@ -1184,6 +1184,14 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Des fonctions utilisant un serveur propre à Bilby pourront venir plus tard. Chacune sera facultative et aura ici son propre interrupteur, et la boutique continue de fonctionner sans elles."
 
+msgctxt "DetailsBody"
+msgid "Fetching the language pack… {}%"
+msgstr "Téléchargement du pack de langue… {} %"
+
+msgctxt "TvShell"
+msgid "Fetching the language pack… {}%"
+msgstr "Téléchargement du pack de langue… {} %"
+
 msgctxt "TvShell"
 msgid "Files for other devices"
 msgstr "Fichiers pour d’autres appareils"
@@ -1680,6 +1688,14 @@ msgctxt "TvShell"
 msgid "Language"
 msgstr "Langue"
 
+msgctxt "SettingsCards"
+msgid "Language packs for translating reviews: {}"
+msgstr "Packs de langue pour traduire les avis : {}"
+
+msgctxt "TvShell"
+msgid "Language packs for translating reviews: {}"
+msgstr "Packs de langue pour traduire les avis : {}"
+
 msgctxt "LibraryBody"
 msgid "Last checked {}"
 msgstr "Dernière vérification : {}"
@@ -1997,6 +2013,14 @@ msgstr "OK : lire l'avis en entier"
 msgctxt "TvShell"
 msgid "OK: see it where it was written"
 msgstr "OK : le voir là où il a été écrit"
+
+msgctxt "TvShell"
+msgid "OK: show it as it was written"
+msgstr "OK : l'afficher tel qu'il a été écrit"
+
+msgctxt "TvShell"
+msgid "OK: translate"
+msgstr "OK : traduire"
 
 msgctxt "SettingsCards"
 msgid "Off"
@@ -2627,6 +2651,14 @@ msgid "Remove the installers of apps that are installed"
 msgstr "Supprimer les installateurs des applications déjà installées"
 
 msgctxt "SettingsCards"
+msgid "Remove the language packs"
+msgstr "Supprimer les packs de langue"
+
+msgctxt "TvShell"
+msgid "Remove the language packs"
+msgstr "Supprimer les packs de langue"
+
+msgctxt "SettingsCards"
 msgid "Remove the plugin {}"
 msgstr "Supprimer le plugin {}"
 
@@ -2709,6 +2741,10 @@ msgstr "Avis {0} : {1}"
 msgctxt "TvShell"
 msgid "Review {0}: {1}"
 msgstr "Avis {0} : {1}"
+
+msgctxt "DetailsBody"
+msgid "Review {} was translated on this device. Show it as it was written"
+msgstr "L'avis {} a été traduit sur cet appareil. L'afficher tel qu'il a été écrit"
 
 msgctxt "TvShell"
 msgid "Review: {}"
@@ -3121,6 +3157,10 @@ msgstr "Afficher les fichiers téléchargés dans leur dossier"
 msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "Afficher le journal d'installation"
+
+msgctxt "DetailsBody"
+msgid "Show the original"
+msgstr "Afficher l'original"
 
 msgctxt "VerdictLine"
 msgid "Show the security details"
@@ -3661,6 +3701,22 @@ msgstr "Torrents"
 msgctxt "SettingsCards"
 msgid "Trailers"
 msgstr "Bandes-annonces"
+
+msgctxt "DetailsBody"
+msgid "Translate"
+msgstr "Traduire"
+
+msgctxt "DetailsBody"
+msgid "Translate review {}"
+msgstr "Traduire l'avis {}"
+
+msgctxt "DetailsBody"
+msgid "Translating…"
+msgstr "Traduction…"
+
+msgctxt "TvShell"
+msgid "Translating…"
+msgstr "Traduction…"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."
