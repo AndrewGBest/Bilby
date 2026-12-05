@@ -2291,5 +2291,7 @@
  "That is too long to translate here.": "Das ist zu lang, um es hier zu übersetzen.",
  "The language pack from {} to {} could not be read: {}": "Das Sprachpaket von {} nach {} konnte nicht gelesen werden: {}",
  "The language pack from {} to {} is not on this device.": "Das Sprachpaket von {} nach {} ist nicht auf diesem Gerät.",
- "There is nothing to translate between.": "Es gibt nichts zu übersetzen."
+ "There is nothing to translate between.": "Es gibt nichts zu übersetzen.",
+ "Game controller": "Gamecontroller",
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "Gamecontroller: Steuerkreuz oder Stick bewegen, die untere Taste ist OK und die rechte Zurück. Schalte das aus, wenn jeder Druck doppelt zählt; das passiert, wenn etwas anderes (zum Beispiel Steam) den Controller schon in Tastendrücke umsetzt."
 }

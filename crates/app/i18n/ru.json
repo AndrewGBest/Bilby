@@ -2319,5 +2319,7 @@
  "That is too long to translate here.": "Это слишком длинно, чтобы перевести здесь.",
  "The language pack from {} to {} could not be read: {}": "Не удалось прочитать языковой пакет с {} на {}: {}",
  "The language pack from {} to {} is not on this device.": "Языкового пакета с {} на {} нет на этом устройстве.",
- "There is nothing to translate between.": "Переводить не с чего и не на что."
+ "There is nothing to translate between.": "Переводить не с чего и не на что.",
+ "Game controller": "Игровой контроллер",
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "Игровой контроллер: крестовина или стик перемещают, нижняя кнопка — ОК, правая — Назад. Отключите, если каждое нажатие считается дважды: так бывает, когда что-то ещё (например, Steam) уже превращает контроллер в нажатия клавиш."
 }

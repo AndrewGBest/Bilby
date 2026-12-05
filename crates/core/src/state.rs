@@ -97,6 +97,10 @@ pub struct Settings {
     pub warned_sources: Vec<String>,
     /// No sounds as the person moves about. They are on, and quiet, unless this is set.
     pub mute_sounds: bool,
+    /// A game controller is not read. It is, unless this is set: for whoever has
+    /// something else turning their controller into key presses already (Steam does,
+    /// for one), where every press would count twice.
+    pub ignore_gamepad: bool,
     /// Lists of apps on the person's own servers or storage, added by address.
     pub own_sources: Vec<OwnSource>,
     /// Where downloaded files go, when the person chose somewhere other than the

@@ -1309,6 +1309,14 @@ msgid "GOG"
 msgstr "GOG"
 
 msgctxt "SettingsCards"
+msgid "Game controller"
+msgstr "게임 컨트롤러"
+
+msgctxt "SettingsCards"
+msgid "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses."
+msgstr "게임 컨트롤러: 방향 패드나 스틱으로 이동하고, 아래 버튼은 확인, 오른쪽 버튼은 뒤로입니다. 누를 때마다 두 번씩 입력되면 끄세요. 다른 것(예: Steam)이 이미 컨트롤러를 키 입력으로 바꾸고 있을 때 생깁니다."
+
+msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "더 나이 많은 아이용으로 등급이 매겨진 게임과 앱도 사용자 국가의 등급(PEGI, ESRB, USK) 또는 앱 자체 등급에 따라 제외됩니다. 등급이 없는 앱이 많으며, 그런 앱은 표시됩니다."
 

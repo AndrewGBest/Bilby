@@ -2263,5 +2263,7 @@
  "That is too long to translate here.": "内容太长，无法在此翻译。",
  "The language pack from {} to {} could not be read: {}": "无法读取从 {} 到 {} 的语言包：{}",
  "The language pack from {} to {} is not on this device.": "此设备上没有从 {} 到 {} 的语言包。",
- "There is nothing to translate between.": "没有可翻译的语言。"
+ "There is nothing to translate between.": "没有可翻译的语言。",
+ "Game controller": "游戏手柄",
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "游戏手柄：方向键或摇杆用于移动，下方按键是确定，右侧按键是返回。如果每次按键都被算作两次，请关闭此项；当其他程序（例如 Steam）已经把手柄转换成按键时会出现这种情况。"
 }

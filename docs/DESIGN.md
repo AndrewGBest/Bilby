@@ -689,6 +689,12 @@ is attached: "Are you using this on a TV?". The answer is remembered.
 Choosing the TV layout is more than appearance: TV builds of apps are preferred, and
 websites open in Longboard.
 
+A game controller drives Bilby as a remote does (`crates/app/src/gamepad.rs`): its
+D-pad and left stick are the arrows, its lower button OK and its right one Back,
+handed to the window as the same key presses. Only while Bilby's window is in front:
+a controller is read wherever the keyboard's attention is, and someone playing a
+game must not be moving about in Bilby behind it. Not on Android.
+
 ### The operating system's own updates (`os.rs`)
 
 KDE Discover and GNOME Software update the system as well as apps, and so does Bilby.

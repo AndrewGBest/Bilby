@@ -1309,6 +1309,14 @@ msgid "GOG"
 msgstr "GOG"
 
 msgctxt "SettingsCards"
+msgid "Game controller"
+msgstr "Controller di gioco"
+
+msgctxt "SettingsCards"
+msgid "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses."
+msgstr "Controller di gioco: la croce direzionale o la levetta spostano, il tasto in basso è OK e quello a destra Indietro. Disattivalo se ogni pressione conta due volte, cosa che succede quando qualcos'altro (Steam, per esempio) trasforma già il controller in pressioni di tasti."
+
+msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "Anche giochi e app classificati per bambini più grandi vengono esclusi, secondo la classificazione del tuo paese (PEGI, ESRB, USK) o quella dell’app stessa. Molte app non hanno una classificazione, e quelle vengono mostrate."
 

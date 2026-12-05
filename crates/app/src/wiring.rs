@@ -626,6 +626,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             app.play(sound);
         }
     });
+    on!(on_set_gamepad, |app, ui, on| {
+        app.update_state(ui, |state| state.settings.ignore_gamepad = !on);
+        app.refresh_settings(ui);
+    });
     on!(on_set_sounds, |app, ui, on| {
         app.update_state(ui, |state| state.settings.mute_sounds = !on);
         app.refresh_settings(ui);

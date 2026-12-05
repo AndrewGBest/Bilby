@@ -799,6 +799,8 @@ export global Store {
     // Recommend the hand-kept list of apps nearly everyone expects.
     // The quiet sounds of moving about.
     in property <bool> sounds;
+    // A game controller moves about in the store.
+    in property <bool> gamepad;
     in property <bool> show-essentials;
     // Also show what does not run on this device (marked, and not installable).
     in property <bool> show-everything;
@@ -999,6 +1001,7 @@ export global Store {
     // Make a sound: 0 the highlight moved, 1 a press, 2 stepping back, 3 a switch.
     callback play(int);
     callback set-sounds(bool);
+    callback set-gamepad(bool);
     callback set-essentials(bool);
     callback set-show-everything(bool);
     callback set-auto-update(bool);

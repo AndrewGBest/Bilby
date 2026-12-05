@@ -2403,5 +2403,7 @@
  "That is too long to translate here.": "هذا أطول من أن يُترجم هنا.",
  "The language pack from {} to {} could not be read: {}": "تعذّرت قراءة حزمة اللغة من {} إلى {}: {}",
  "The language pack from {} to {} is not on this device.": "حزمة اللغة من {} إلى {} ليست على هذا الجهاز.",
- "There is nothing to translate between.": "لا يوجد ما يُترجم بينه."
+ "There is nothing to translate between.": "لا يوجد ما يُترجم بينه.",
+ "Game controller": "يد التحكم",
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "يد التحكم: الأسهم أو العصا للتنقل، والزر السفلي للموافقة والأيمن للرجوع. أوقف هذا إذا احتُسبت كل ضغطة مرتين، ويحدث ذلك عندما يحوّل شيء آخر (مثل Steam) يد التحكم إلى ضغطات مفاتيح."
 }

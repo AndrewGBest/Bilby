@@ -2291,5 +2291,7 @@
  "That is too long to translate here.": "यह यहाँ अनुवाद करने के लिए बहुत लंबा है।",
  "The language pack from {} to {} could not be read: {}": "{} से {} का भाषा पैक पढ़ा नहीं जा सका: {}",
  "The language pack from {} to {} is not on this device.": "{} से {} का भाषा पैक इस डिवाइस पर नहीं है।",
- "There is nothing to translate between.": "अनुवाद करने के लिए कुछ नहीं है।"
+ "There is nothing to translate between.": "अनुवाद करने के लिए कुछ नहीं है।",
+ "Game controller": "गेम कंट्रोलर",
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "गेम कंट्रोलर: इसका डी-पैड या स्टिक घुमाता है, नीचे का बटन OK है और दायाँ बटन वापस। अगर हर दबाव दो बार गिना जाए तो इसे बंद करें; ऐसा तब होता है जब कोई और चीज़ (जैसे Steam) पहले से कंट्रोलर को कुंजी दबाव में बदल रही हो।"
 }

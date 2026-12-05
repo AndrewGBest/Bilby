@@ -30,6 +30,8 @@ use std::sync::{Arc, Mutex, RwLock};
 slint::include_modules!();
 
 // Starting up.
+#[cfg(not(target_os = "android"))]
+mod gamepad;
 mod options;
 mod script;
 mod tray;
@@ -608,6 +610,11 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             }
             None => slint::CloseRequestResponse::HideWindow,
         });
+    }
+    // A game controller drives the store as a remote's arrows, OK and Back do.
+    #[cfg(not(target_os = "android"))]
+    if real {
+        gamepad::listen(&ui);
     }
     // On a desktop the store stays in the system tray when its window is closed,
     // unless that is switched off in Settings. Not on a TV, which has no tray.

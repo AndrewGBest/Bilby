@@ -2291,5 +2291,7 @@
  "That is too long to translate here.": "C'est trop long pour être traduit ici.",
  "The language pack from {} to {} could not be read: {}": "Le pack de langue de {} vers {} n'a pas pu être lu : {}",
  "The language pack from {} to {} is not on this device.": "Le pack de langue de {} vers {} n'est pas sur cet appareil.",
- "There is nothing to translate between.": "Il n'y a rien à traduire."
+ "There is nothing to translate between.": "Il n'y a rien à traduire.",
+ "Game controller": "Manette de jeu",
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "Manette de jeu : sa croix directionnelle ou son stick déplace, son bouton du bas est OK et celui de droite Retour. Désactivez ceci si chaque appui compte deux fois, ce qui arrive quand autre chose (Steam, par exemple) transforme déjà la manette en appuis de touches."
 }
