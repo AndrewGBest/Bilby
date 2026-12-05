@@ -253,6 +253,12 @@ export component SettingsCards inherits Rectangle {
                     toggled(on) => { Store.set-sounds(on); }
                 }
                 ToggleRow {
+                    about: @tr("Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.");
+                    label: @tr("Game controller");
+                    checked: Store.gamepad;
+                    toggled(on) => { Store.set-gamepad(on); }
+                }
+                ToggleRow {
                     about: @tr("Reduce motion: pages and buttons change at once instead of moving.");
                     label: @tr("Reduce motion");
                     checked: Theme.reduce-motion;

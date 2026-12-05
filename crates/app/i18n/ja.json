@@ -2263,5 +2263,7 @@
  "That is too long to translate here.": "長すぎるため、ここでは翻訳できません。",
  "The language pack from {} to {} could not be read: {}": "{} から {} への言語パックを読み込めませんでした: {}",
  "The language pack from {} to {} is not on this device.": "{} から {} への言語パックはこのデバイスにありません。",
- "There is nothing to translate between.": "翻訳する言語がありません。"
+ "There is nothing to translate between.": "翻訳する言語がありません。",
+ "Game controller": "ゲームコントローラー",
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "ゲームコントローラー：十字キーまたはスティックで移動し、下のボタンが決定、右のボタンが戻るです。1 回の操作が 2 回分になる場合はオフにしてください。ほかのもの（たとえば Steam）がすでにコントローラーをキー入力に変換していると起こります。"
 }
