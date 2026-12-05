@@ -2252,5 +2252,10 @@
  "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "आपके सिस्टम की कीरिंग लॉक है या उसने जवाब नहीं दिया। वहाँ रखे साइन-इन तब तक उपयोग में नहीं आएँगे जब तक Bilby को कीरिंग अनलॉक करके दोबारा शुरू न किया जाए, और इस बीच किया गया साइन-इन एक निजी फ़ाइल में रखा जाता है जिसे केवल आप पढ़ सकते हैं।",
  "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "यह देखने के लिए साइन इन करें कि आपके पास पहले से कौन-से GOG गेम हैं। GOG का अपना साइन-इन पेज एक छोटी विंडो में खुलता है। Bilby वह कुंजी, जो GOG उसे देता है, आपके अन्य साइन-इन वाली ही जगह पर रखता है ताकि आपके गेम ला सके; साइन आउट करने पर वह हटा दी जाती है।",
  "The system's keyring did not answer.": "सिस्टम की कीरिंग ने जवाब नहीं दिया।",
- "Could not sign in to GOG: {}": "GOG में साइन इन नहीं हो सका: {}"
+ "Could not sign in to GOG: {}": "GOG में साइन इन नहीं हो सका: {}",
+ "GOG named a file in a way Bilby will not save it under.": "GOG ने फ़ाइल को ऐसा नाम दिया है जिससे Bilby उसे नहीं सहेजेगा।",
+ "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG अब इस साइन-इन को नहीं पहचानता। सेटिंग में GOG में फिर से साइन इन करें।",
+ "GOG says this account does not own that game, or is signed out.": "GOG के अनुसार इस खाते के पास वह गेम नहीं है, या साइन आउट हो चुका है।",
+ "That is not an address of GOG's for this game.": "यह इस गेम के लिए GOG का पता नहीं है।",
+ "{} could not be fetched from GOG. Try again.": "GOG से {} नहीं लाया जा सका। फिर से कोशिश करें।"
 }

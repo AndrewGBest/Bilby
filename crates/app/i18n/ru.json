@@ -2280,5 +2280,10 @@
  "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Связка ключей вашей системы заблокирована или не ответила. Хранящиеся в ней данные входа не используются, пока Bilby не будет запущен снова с разблокированной связкой, а вход, выполненный за это время, хранится в личном файле, который можете прочитать только вы.",
  "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Войдите, чтобы увидеть, какие игры GOG у вас уже есть. Страница входа GOG откроется в небольшом окне. Bilby хранит ключ, который выдаёт GOG, там же, где и другие ваши данные входа, чтобы получать ваши игры; при выходе он удаляется.",
  "The system's keyring did not answer.": "Связка ключей системы не ответила.",
- "Could not sign in to GOG: {}": "Не удалось войти в GOG: {}"
+ "Could not sign in to GOG: {}": "Не удалось войти в GOG: {}",
+ "GOG named a file in a way Bilby will not save it under.": "GOG назвал файл так, что Bilby не станет сохранять его под этим именем.",
+ "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG больше не узнаёт этот вход. Войдите в GOG заново в Настройках.",
+ "GOG says this account does not own that game, or is signed out.": "GOG сообщает, что у этого аккаунта нет этой игры или выполнен выход.",
+ "That is not an address of GOG's for this game.": "Это не адрес GOG для этой игры.",
+ "{} could not be fetched from GOG. Try again.": "Не удалось получить {} с GOG. Попробуйте ещё раз."
 }

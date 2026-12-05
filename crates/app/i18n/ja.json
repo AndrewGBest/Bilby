@@ -2224,5 +2224,10 @@
  "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "システムのキーリングがロックされているか、応答しませんでした。キーリングのロックを解除して Bilby を起動し直すまで、そこに保存されたサインイン情報は使われません。その間に行ったサインインは、あなただけが読める非公開ファイルに保存されます。",
  "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "サインインすると、すでに持っている GOG のゲームがわかります。GOG のサインインページが小さなウィンドウで開きます。Bilby は GOG から受け取ったキーを、ほかのサインイン情報と同じ場所に保存し、あなたのゲームを取得できるようにします。サインアウトすると削除されます。",
  "The system's keyring did not answer.": "システムのキーリングが応答しませんでした。",
- "Could not sign in to GOG: {}": "GOG にサインインできませんでした: {}"
+ "Could not sign in to GOG: {}": "GOG にサインインできませんでした: {}",
+ "GOG named a file in a way Bilby will not save it under.": "GOG がファイルに付けた名前では、Bilby は保存しません。",
+ "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG はこのサインインを認識しなくなりました。設定で GOG にサインインし直してください。",
+ "GOG says this account does not own that game, or is signed out.": "GOG によると、このアカウントはそのゲームを所有していないか、サインアウトしています。",
+ "That is not an address of GOG's for this game.": "それはこのゲーム用の GOG のアドレスではありません。",
+ "{} could not be fetched from GOG. Try again.": "GOG から {} を取得できませんでした。もう一度お試しください。"
 }

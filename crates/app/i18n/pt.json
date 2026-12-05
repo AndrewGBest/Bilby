@@ -2252,5 +2252,10 @@
  "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "O chaveiro do seu sistema está bloqueado ou não respondeu. Os logins guardados nele não são usados até o Bilby ser iniciado de novo com o chaveiro desbloqueado, e um login feito nesse meio-tempo fica em um arquivo privado que só você pode ler.",
  "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Faça login para ver quais jogos da GOG você já tem. A página de login da própria GOG abre em uma janela pequena. O Bilby guarda a chave que a GOG lhe dá, no mesmo lugar que seus outros logins, para poder buscar seus jogos; sair a remove.",
  "The system's keyring did not answer.": "O chaveiro do sistema não respondeu.",
- "Could not sign in to GOG: {}": "Não foi possível fazer login na GOG: {}"
+ "Could not sign in to GOG: {}": "Não foi possível fazer login na GOG: {}",
+ "GOG named a file in a way Bilby will not save it under.": "A GOG deu a um arquivo um nome com o qual o Bilby não o salvará.",
+ "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "A GOG não reconhece mais este login. Faça login na GOG de novo em Configurações.",
+ "GOG says this account does not own that game, or is signed out.": "A GOG diz que esta conta não tem esse jogo, ou que saiu da conta.",
+ "That is not an address of GOG's for this game.": "Esse não é um endereço da GOG para este jogo.",
+ "{} could not be fetched from GOG. Try again.": "Não foi possível obter {} da GOG. Tente de novo."
 }

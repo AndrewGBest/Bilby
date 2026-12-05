@@ -2252,5 +2252,10 @@
  "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les connexions qui y sont conservées ne sont pas utilisées tant que Bilby n'est pas redémarré avec le trousseau déverrouillé, et une connexion faite entre-temps est conservée dans un fichier privé que vous seul pouvez lire.",
  "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Connectez-vous pour voir quels jeux GOG vous possédez déjà. La page de connexion de GOG s'ouvre dans une petite fenêtre. Bilby conserve la clé que GOG lui donne, au même endroit que vos autres connexions, afin de pouvoir récupérer vos jeux ; la déconnexion la supprime.",
  "The system's keyring did not answer.": "Le trousseau du système n'a pas répondu.",
- "Could not sign in to GOG: {}": "Impossible de se connecter à GOG : {}"
+ "Could not sign in to GOG: {}": "Impossible de se connecter à GOG : {}",
+ "GOG named a file in a way Bilby will not save it under.": "GOG a donné à un fichier un nom sous lequel Bilby ne l'enregistrera pas.",
+ "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG ne reconnaît plus cette connexion. Reconnectez-vous à GOG dans les Réglages.",
+ "GOG says this account does not own that game, or is signed out.": "GOG indique que ce compte ne possède pas ce jeu, ou qu'il est déconnecté.",
+ "That is not an address of GOG's for this game.": "Ce n'est pas une adresse de GOG pour ce jeu.",
+ "{} could not be fetched from GOG. Try again.": "Impossible de récupérer {} depuis GOG. Réessayez."
 }
