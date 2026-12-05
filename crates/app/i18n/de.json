@@ -2252,5 +2252,10 @@
  "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantwortet. Dort aufbewahrte Anmeldungen werden erst wieder verwendet, wenn Bilby mit entsperrtem Schlüsselbund neu gestartet wird, und eine inzwischen vorgenommene Anmeldung wird in einer privaten Datei aufbewahrt, die nur du lesen kannst.",
  "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "Melde dich an, um zu sehen, welche GOG-Spiele du schon besitzt. GOGs eigene Anmeldeseite öffnet sich in einem kleinen Fenster. Bilby bewahrt den Schlüssel, den GOG ihm gibt, am selben Ort wie deine anderen Anmeldungen auf, um deine Spiele abrufen zu können; beim Abmelden wird er entfernt.",
  "The system's keyring did not answer.": "Der Schlüsselbund des Systems hat nicht geantwortet.",
- "Could not sign in to GOG: {}": "Die Anmeldung bei GOG ist fehlgeschlagen: {}"
+ "Could not sign in to GOG: {}": "Die Anmeldung bei GOG ist fehlgeschlagen: {}",
+ "GOG named a file in a way Bilby will not save it under.": "GOG hat eine Datei so benannt, dass Bilby sie unter diesem Namen nicht speichert.",
+ "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG kennt diese Anmeldung nicht mehr. Melde dich in den Einstellungen erneut bei GOG an.",
+ "GOG says this account does not own that game, or is signed out.": "GOG sagt, dass dieses Konto das Spiel nicht besitzt oder abgemeldet ist.",
+ "That is not an address of GOG's for this game.": "Das ist keine Adresse von GOG für dieses Spiel.",
+ "{} could not be fetched from GOG. Try again.": "{} konnte nicht von GOG geladen werden. Versuch es noch einmal."
 }

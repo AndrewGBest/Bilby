@@ -2224,5 +2224,10 @@
  "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "系统的密钥环已锁定或没有响应。在密钥环解锁的情况下重新启动 Bilby 之前，保存在其中的登录信息不会被使用；在此期间进行的登录会保存在只有您能读取的私有文件中。",
  "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "登录以查看您已拥有哪些 GOG 游戏。GOG 自己的登录页面会在一个小窗口中打开。Bilby 会把 GOG 给它的密钥与您的其他登录信息保存在同一处，以便获取您的游戏；退出登录会将其删除。",
  "The system's keyring did not answer.": "系统的密钥环没有响应。",
- "Could not sign in to GOG: {}": "无法登录 GOG：{}"
+ "Could not sign in to GOG: {}": "无法登录 GOG：{}",
+ "GOG named a file in a way Bilby will not save it under.": "GOG 给文件起的名称，Bilby 不会以此保存。",
+ "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG 已不再识别此登录。请在“设置”中重新登录 GOG。",
+ "GOG says this account does not own that game, or is signed out.": "GOG 表示此账号未拥有该游戏，或已退出登录。",
+ "That is not an address of GOG's for this game.": "这不是 GOG 为该游戏提供的地址。",
+ "{} could not be fetched from GOG. Try again.": "无法从 GOG 获取 {}。请重试。"
 }

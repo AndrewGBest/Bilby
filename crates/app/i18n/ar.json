@@ -2364,5 +2364,10 @@
  "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.": "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيانات تسجيل الدخول المحفوظة فيها لا تُستخدم حتى يُشغَّل Bilby من جديد وهي غير مقفلة، وأي تسجيل دخول يتم في هذه الأثناء يُحفظ في ملف خاص لا يقرؤه أحد سواك.",
  "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.": "سجّل الدخول لترى ألعاب GOG التي تملكها. تُفتح صفحة تسجيل الدخول الخاصة بـ GOG في نافذة صغيرة. يحفظ Bilby المفتاح الذي يعطيه إياه GOG في المكان نفسه الذي تُحفظ فيه بيانات تسجيل دخولك الأخرى، ليتمكن من جلب ألعابك؛ وتسجيل الخروج يزيله.",
  "The system's keyring did not answer.": "لم تستجب حلقة مفاتيح النظام.",
- "Could not sign in to GOG: {}": "تعذّر تسجيل الدخول إلى GOG: {}"
+ "Could not sign in to GOG: {}": "تعذّر تسجيل الدخول إلى GOG: {}",
+ "GOG named a file in a way Bilby will not save it under.": "سمّى GOG ملفًا باسم لن يحفظه Bilby به.",
+ "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "لم يعد GOG يتعرّف على تسجيل الدخول هذا. سجّل الدخول إلى GOG مجددًا من الإعدادات.",
+ "GOG says this account does not own that game, or is signed out.": "يقول GOG إن هذا الحساب لا يملك تلك اللعبة، أو أنه سجّل الخروج.",
+ "That is not an address of GOG's for this game.": "هذا ليس عنوانًا من عناوين GOG لهذه اللعبة.",
+ "{} could not be fetched from GOG. Try again.": "تعذّر جلب {} من GOG. حاول مجددًا."
 }
