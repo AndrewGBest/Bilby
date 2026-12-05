@@ -100,9 +100,28 @@ pub fn carry_out(
     }
     if os == "windows" && cfg!(target_os = "linux") {
         let mut launcher = crate::winrun::install(http, dirs, &asset.url, first, accepted, progress)?;
+        let folder = crate::winrun::folder_for(dirs, &asset.url);
+        // Which game it is to the fixes Proton shares with Lutris and Heroic, where
+        // their database knows it by GOG's number: it then runs with what people
+        // have already worked out for it. Not known there, it runs as any program
+        // does. With the database out of reach nothing is changed: a game known at
+        // an earlier install stays known. None of this can fail an install that is
+        // otherwise done.
+        super::journal::note("Asking the umu database whether it knows this game.");
+        let store = "gog"; // (not shown)
+        match crate::umu::lookup(http, store, &id.to_string()) {
+            Ok(known) => {
+                if let Some(game) = &known {
+                    super::journal::note(format!("The umu database knows it as {game}: Proton's fixes for it apply."));
+                }
+                if let Err(e) = crate::winrun::set_game(&folder, known.as_deref().map(|game| (game, store))) {
+                    super::journal::note(format!("That could not be written down: {e}"));
+                }
+            }
+            Err(e) => super::journal::note(format!("The umu database did not answer: {e}")),
+        }
         // The game says itself how it is started (which program, told what, from
         // which folder): that, over a guess from what the installer left behind.
-        let folder = crate::winrun::folder_for(dirs, &asset.url);
         if let (Some(task), Some(runner)) = (play_task(&folder.join("prefix"), id), crate::winrun::find_runner(dirs)) {
             super::journal::note("Started the way the game itself says it is."); // (not shown)
             launcher =

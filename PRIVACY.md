@@ -51,6 +51,9 @@ was asked of it, and its own privacy policy applies. The
 - the Internet Archive, with every search, unless switched off;
 - ProtonDB, the ratings service GNOME and KDE use, and Cisco (once, for the trailer
   decoder), as described there;
+- the umu database (Open Wine Components), when a Windows game from your GOG library
+  is installed or updated on Linux: asked, with GOG's number for the game, whether
+  it knows that game;
 - nobody, for two things that stay with you: a TV's page for typing on a phone is
   answered only on your own network, and never for a password; a list of your apps
   kept in a synced folder is a file there, readable by whoever can read that folder;

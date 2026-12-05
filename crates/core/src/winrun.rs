@@ -412,6 +412,33 @@ pub fn set_recipe(folder: &Path, recipe: Option<&crate::runrecipe::RunRecipe>) -
     }
 }
 
+/// Where it is kept which game a program is, to the fixes Proton shares with Lutris
+/// and Heroic (see `umu`), for its launcher to read. Read before its run recipe, so
+/// that a recipe which names the game has the last word.
+pub fn game_file(folder: &Path) -> PathBuf {
+    folder.join("game") // (not shown)
+}
+
+/// Say which game a program is (its number in the umu database, and the store it
+/// came from as the database names it), or with `None` that it is none known. Both
+/// are checked before they are written where a shell reads them.
+pub fn set_game(folder: &Path, game: Option<(&str, &str)>) -> Result<()> {
+    match game {
+        Some((id, store)) if crate::umu::id_ok(id) && crate::umu::store_ok(store) => {
+            let text = format!(
+                "# Written by Bilby: which game this is in the umu database.\nexport GAMEID='{id}'\nexport STORE='{store}'\n"
+            );
+            std::fs::write(game_file(folder), text)?;
+            Ok(())
+        }
+        Some(_) => Err(Error::Unsupported("That is not a game's number in the umu database.".to_string())),
+        None => match std::fs::remove_file(game_file(folder)) {
+            Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(e.into()),
+            _ => Ok(()),
+        },
+    }
+}
+
 /// Where what a program's run recipe sets is kept, for its launcher to read.
 pub fn recipe_file(folder: &Path) -> PathBuf {
     folder.join("recipe")
@@ -422,6 +449,11 @@ pub fn recipe_file(folder: &Path) -> PathBuf {
 /// single quotes, inside which nothing has a meaning.
 pub fn write_recipe(folder: &Path, recipe: &crate::runrecipe::RunRecipe) -> Result<()> {
     let mut text = format!("# Written by Bilby from the run recipe \"{}\". Rewritten on every install.\n", recipe.id);
+    // A recipe that names the game and no store means no store: one written down
+    // for the game before (see `set_game`) is not to go with another game's number.
+    if recipe.umu.as_ref().is_some_and(|umu| umu.store.is_empty()) {
+        text.push_str("unset STORE\n");
+    }
     for (name, value) in told_by(recipe) {
         text.push_str(&format!("export {name}='{}'\n", value.replace('\'', "'\\''")));
     }
@@ -579,15 +611,15 @@ pub fn write_launcher_from(
     let prefix = folder.join("prefix");
     let mut script = String::from("#!/bin/sh\n# Written by Bilby: starts a Windows program through Proton.\n");
     script.push_str("BILBY_GAMEMODE=\n");
-    // Whose Windows this is, first; then what its run recipe sets, where it has
-    // one; then how it is run: the general choices, and this program's own over
+    // Whose Windows this is, first; then which game it is, where that is known;
+    // then what its run recipe sets, where it has one; then how it is run: the general choices, and this program's own over
     // them. So the person's choice of Proton stands over a recipe's. Read each time
     // it starts, so that a change in Settings needs nothing rewritten.
     for (name, value) in told(&prefix) {
         script.push_str(&format!("export {name}={}\n", quoted(Path::new(&value))));
     }
     let general = folder.parent().map(|root| root.join(".settings")).unwrap_or_default();
-    for choices in [recipe_file(folder), general, app_choices(folder)] {
+    for choices in [game_file(folder), recipe_file(folder), general, app_choices(folder)] {
         script.push_str(&format!("[ -r {0} ] && . {0}\n", quoted(&choices)));
     }
     if let Some(from) = from {
@@ -1003,6 +1035,46 @@ mod tests {
             std::fs::read_dir(runner.parent().unwrap()).unwrap().flatten().map(|e| e.file_name()).collect();
         assert_eq!(written, ["umu-run"]);
         assert!(!dirs.applications.join("evil").exists() && !root(&dirs).join("evil").exists());
+    }
+
+    /// A game the umu database knows is started as that game; a run recipe that
+    /// names the game has the last word; and only a number that is one is written.
+    #[test]
+    #[cfg(unix)]
+    fn a_known_game_is_started_as_that_game() {
+        use std::os::unix::fs::PermissionsExt;
+        let dirs = dirs("known-game");
+        let folder = root(&dirs).join("a-game");
+        std::fs::create_dir_all(folder.join("prefix")).unwrap();
+        let fake = folder.join("fake-umu-run");
+        std::fs::write(&fake, "#!/bin/sh\necho \"id=$GAMEID store=$STORE\" > \"$WINEPREFIX/../told\"\n").unwrap();
+        std::fs::set_permissions(&fake, std::fs::Permissions::from_mode(0o755)).unwrap();
+        let run = write_launcher(&folder, &fake, &folder.join("game.exe")).unwrap();
+        let told = || {
+            assert!(std::process::Command::new(&run).status().unwrap().success());
+            std::fs::read_to_string(folder.join("told")).unwrap().trim().to_string()
+        };
+        assert_eq!(told(), "id=umu-default store=");
+        set_game(&folder, Some(("umu-61500", "gog"))).unwrap();
+        assert_eq!(told(), "id=umu-61500 store=gog");
+        // What its run recipe says of which game it is comes after, and stands.
+        std::fs::write(recipe_file(&folder), "export GAMEID='umu-other'\nexport STORE='none'\n").unwrap();
+        assert_eq!(told(), "id=umu-other store=none");
+        // A recipe that names the game and no store: no store, not the one before.
+        let recipe: crate::runrecipe::RunRecipe =
+            serde_json::from_str(r#"{"id":"a-game","name":"A Game","umu":{"id":"umu-another"}}"#).unwrap();
+        write_recipe(&folder, &recipe).unwrap();
+        assert_eq!(told(), "id=umu-another store=");
+        std::fs::remove_file(recipe_file(&folder)).unwrap();
+        // Not a number of the database's: refused, and what was there stays.
+        for (id, store) in [("61500", "gog"), ("umu-x'; touch /tmp/x; '", "gog"), ("umu-61500", "GOG; x")] {
+            assert!(set_game(&folder, Some((id, store))).is_err(), "{id} {store}");
+        }
+        assert_eq!(told(), "id=umu-61500 store=gog");
+        // No longer known: as any program.
+        set_game(&folder, None).unwrap();
+        set_game(&folder, None).unwrap();
+        assert_eq!(told(), "id=umu-default store=");
     }
 
     #[test]

@@ -2265,5 +2265,10 @@
  "The language pack from {} to {} is not on this device.": "此设备上没有从 {} 到 {} 的语言包。",
  "There is nothing to translate between.": "没有可翻译的语言。",
  "Game controller": "游戏手柄",
- "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "游戏手柄：方向键或摇杆用于移动，下方按键是确定，右侧按键是返回。如果每次按键都被算作两次，请关闭此项；当其他程序（例如 Steam）已经把手柄转换成按键时会出现这种情况。"
+ "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.": "游戏手柄：方向键或摇杆用于移动，下方按键是确定，右侧按键是返回。如果每次按键都被算作两次，请关闭此项；当其他程序（例如 Steam）已经把手柄转换成按键时会出现这种情况。",
+ "That is not a game's number in the umu database.": "这不是 umu 数据库中的游戏编号。",
+ "The umu database knows it as {}: Proton's fixes for it apply.": "umu 数据库将其识别为 {}：将应用 Proton 针对它的修复。",
+ "Asking the umu database whether it knows this game.": "正在询问 umu 数据库是否认识这款游戏。",
+ "That could not be written down: {}": "无法记下这一点：{}",
+ "The umu database did not answer: {}": "umu 数据库没有应答：{}"
 }
