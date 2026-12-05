@@ -121,6 +121,9 @@ pub struct Settings {
     /// Closing the window ends the store. Unless this is set it stays in the system
     /// tray instead, where there is one, and goes on keeping things up to date.
     pub quit_on_close: bool,
+    /// The person has said which of the two they want: asked the first time they
+    /// closed the window, or by changing the setting themselves. Asked once.
+    pub asked_about_close: bool,
     /// The kind of app to offer first on Linux: "" (what suits the system),
     /// "flatpak", "appimage" or "system".
     pub prefer_kind: String,

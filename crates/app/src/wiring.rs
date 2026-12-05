@@ -10,7 +10,6 @@ use crate::settings::{
     apply_language, form_for, make_catalog, shell_chosen, source_named, system_language, theme_mode, Change,
 };
 use crate::text::l;
-use crate::tray::show_tray;
 use crate::{askpass, i18n, osk, sound, App, AppWindow, Current, Elsewhere, Fact, Shell, Store, Theme, UpdateTable};
 use bilby_core::install::{self, Dirs};
 use bilby_core::model::{AppId, SourceKind};
@@ -656,9 +655,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.refresh(ui);
     });
     on!(on_set_close_to_tray, |app, ui, on| {
-        app.update_state(ui, |state| state.settings.quit_on_close = !on);
-        app.refresh_settings(ui);
-        show_tray(on);
+        // Chosen here, it is not asked again when the window is closed.
+        app.choose_on_close(ui, on);
     });
     on!(on_browse_category, |app, ui, name| { app.browse_category(ui, &name, false) });
     on!(on_row_seen, |app, ui, title| {

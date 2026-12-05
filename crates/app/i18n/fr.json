@@ -2283,5 +2283,9 @@
  "See it where it was written": "Le voir là où il a été écrit",
  "OK: read the full review": "OK : lire l'avis en entier",
  "OK: see it where it was written": "OK : le voir là où il a été écrit",
- "Reviews are written by other people, on {}.": "Les avis sont rédigés par d'autres personnes, sur {}."
+ "Reviews are written by other people, on {}.": "Les avis sont rédigés par d'autres personnes, sur {}.",
+ "When you close this window": "Quand vous fermez cette fenêtre",
+ "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby peut rester dans la zone de notification, où il continue de chercher les mises à jour, ou se fermer complètement. Vous pouvez changer cela dans les Paramètres.",
+ "Close Bilby": "Fermer Bilby",
+ "Keep it in the tray": "Le garder dans la zone de notification"
 }

@@ -71,6 +71,10 @@ pub(crate) fn set_up_tray(ui: &AppWindow, app: &Arc<App>) {
     // goes on running there; without it, nothing is left and the program ends.
     let (closing, weak) = (app.clone(), ui.as_weak());
     ui.window().on_close_requested(move || {
+        // The first time: which is it to be? The window stays for the answer.
+        if weak.upgrade().is_some_and(|ui| closing.ask_about_closing(&ui)) {
+            return slint::CloseRequestResponse::KeepWindowShown;
+        }
         if tray_showing() {
             closing.window_closed_to_tray();
             return slint::CloseRequestResponse::HideWindow;

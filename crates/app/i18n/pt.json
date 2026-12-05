@@ -2283,5 +2283,9 @@
  "See it where it was written": "Ver onde foi escrita",
  "OK: read the full review": "OK: ler a avaliação completa",
  "OK: see it where it was written": "OK: ver onde foi escrita",
- "Reviews are written by other people, on {}.": "As avaliações são escritas por outras pessoas, em {}."
+ "Reviews are written by other people, on {}.": "As avaliações são escritas por outras pessoas, em {}.",
+ "When you close this window": "Quando fechar esta janela",
+ "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "O Bilby pode ficar na bandeja do sistema, onde continua a procurar atualizações, ou fechar por completo. Pode alterar isto nas Definições.",
+ "Close Bilby": "Fechar o Bilby",
+ "Keep it in the tray": "Manter na bandeja"
 }

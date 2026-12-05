@@ -2255,5 +2255,9 @@
  "See it where it was written": "書かれた場所で見る",
  "OK: read the full review": "OK：レビュー全文を読む",
  "OK: see it where it was written": "OK：書かれた場所で見る",
- "Reviews are written by other people, on {}.": "レビューは他の人が {} で書いたものです。"
+ "Reviews are written by other people, on {}.": "レビューは他の人が {} で書いたものです。",
+ "When you close this window": "このウィンドウを閉じるとき",
+ "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby はシステムトレイに残ってアップデートの確認を続けることも、完全に終了することもできます。設定で変更できます。",
+ "Close Bilby": "Bilby を終了",
+ "Keep it in the tray": "トレイに残す"
 }
