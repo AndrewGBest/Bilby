@@ -2257,5 +2257,22 @@
  "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG अब इस साइन-इन को नहीं पहचानता। सेटिंग में GOG में फिर से साइन इन करें।",
  "GOG says this account does not own that game, or is signed out.": "GOG के अनुसार इस खाते के पास वह गेम नहीं है, या साइन आउट हो चुका है।",
  "That is not an address of GOG's for this game.": "यह इस गेम के लिए GOG का पता नहीं है।",
- "{} could not be fetched from GOG. Try again.": "GOG से {} नहीं लाया जा सका। फिर से कोशिश करें।"
+ "{} could not be fetched from GOG. Try again.": "GOG से {} नहीं लाया जा सका। फिर से कोशिश करें।",
+ "Bilby fetches the game's installer from GOG, with your sign-in there": "Bilby आपके GOG साइन-इन से गेम का इंस्टॉलर GOG से लाता है",
+ "Each file is checked against what GOG says it should be": "हर फ़ाइल की जाँच उससे की जाती है जो GOG बताता है",
+ "Fetched from GOG and checked. Its installer is open: follow it to finish.": "GOG से लाया गया और जाँचा गया। इसका इंस्टॉलर खुला है: पूरा करने के लिए उसका पालन करें।",
+ "Fetched from GOG, checked, and set up to run through Proton.": "GOG से लाया गया, जाँचा गया और Proton से चलने के लिए तैयार किया गया।",
+ "Fetched from GOG, checked, and unpacked into your Applications folder.": "GOG से लाया गया, जाँचा गया और आपके एप्लिकेशन फ़ोल्डर में खोला गया।",
+ "Fetching the installer from GOG ({} files).": "GOG से इंस्टॉलर लाया जा रहा है ({} फ़ाइलें)।",
+ "GOG has no installer of this game for that system.": "GOG के पास उस सिस्टम के लिए इस गेम का इंस्टॉलर नहीं है।",
+ "GOG installer": "GOG इंस्टॉलर",
+ "GOG's installer has no files.": "GOG के इंस्टॉलर में कोई फ़ाइल नहीं है।",
+ "It is set up to run on Linux through Proton, in a folder of its own": "इसे Linux पर Proton से चलने के लिए, इसके अपने फ़ोल्डर में तैयार किया जाता है",
+ "It is unpacked into a folder of its own in your Applications folder": "इसे आपके एप्लिकेशन फ़ोल्डर में इसके अपने फ़ोल्डर में खोला जाता है",
+ "Sign in to GOG in Settings to install the games you own there.": "वहाँ आपके पास जो गेम हैं उन्हें इंस्टॉल करने के लिए सेटिंग में GOG में साइन इन करें।",
+ "That is not a game from a GOG library.": "यह किसी GOG लाइब्रेरी का गेम नहीं है।",
+ "The installer is opened, and installs the game as it would from GOG's website": "इंस्टॉलर खुलता है और गेम को वैसे ही इंस्टॉल करता है जैसे GOG की वेबसाइट से करता",
+ "This is not one of GOG's installers for Linux.": "यह Linux के लिए GOG के इंस्टॉलर में से नहीं है।",
+ "Checked against what GOG says it should be. Saved to {}": "GOG के बताए अनुसार जाँचा गया। {} में सहेजा गया",
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "पिछली स्थापना से {} में जो बचा है, उसे गेम के फ़ोल्डर में नहीं ले जाया जा सका।"
 }

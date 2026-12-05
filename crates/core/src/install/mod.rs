@@ -24,6 +24,7 @@ mod browser;
 mod dirs;
 pub mod finish;
 mod flatpak;
+pub mod gog;
 pub mod journal;
 mod launch;
 mod menu;
@@ -69,6 +70,9 @@ pub enum Action {
     WindowsApp,
     /// Hand a torrent's link to a torrent client, which does the downloading.
     Torrent,
+    /// Fetch a game's installer from GOG with the person's sign-in, and set it up
+    /// (see `gog`).
+    GogGame,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -203,6 +207,28 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
                     format!("From then on {manager} keeps it up to date with the rest of the system"),
                 ],
                 command: Some(command),
+            };
+        }
+        Format::GogGame => {
+            let made_for = gog::parts_of(&asset.url).map(|(_, os)| os);
+            let last = match (made_for, p.os) {
+                (Some("windows"), crate::platform::Os::Linux) => {
+                    "It is set up to run on Linux through Proton, in a folder of its own"
+                }
+                (Some("linux"), crate::platform::Os::Linux) => {
+                    "It is unpacked into a folder of its own in your Applications folder"
+                }
+                _ => "The installer is opened, and installs the game as it would from GOG's website",
+            };
+            return InstallPlan {
+                action: Action::GogGame,
+                verb: "Install".to_string(),
+                steps: vec![
+                    "Bilby fetches the game's installer from GOG, with your sign-in there".to_string(),
+                    "Each file is checked against what GOG says it should be".to_string(),
+                    last.to_string(),
+                ],
+                command: None,
             };
         }
         Format::StoreApp => {
@@ -463,6 +489,13 @@ fn execute_step(
     if plan.action == Action::BuildFromAur {
         let name = asset.name.split_whitespace().next().unwrap_or(&asset.name);
         return aur::carry_out(&crate::os::RealHost, http, dirs, name, progress);
+    }
+    // A GOG game's installer for another system, only saved: fetched the same way.
+    if plan.action == Action::Reveal && gog::parts_of(&asset.url).is_some() {
+        return gog::carry_out(http, dirs, asset, open, accepted, true, progress);
+    }
+    if plan.action == Action::GogGame {
+        return gog::carry_out(http, dirs, asset, open, accepted, false, progress);
     }
 
     if plan.action == Action::Torrent {
@@ -731,6 +764,7 @@ fn execute_step(
         | Action::WebApp
         | Action::Flatpak
         | Action::Torrent
+        | Action::GogGame
         | Action::OpenStore => unreachable!("handled above"), // (not shown)
     }
 }

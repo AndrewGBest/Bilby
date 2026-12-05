@@ -1096,6 +1096,14 @@ fn microsoft_store_apps_and_games_are_found_and_handed_to_the_store_app() {
 #[test]
 fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website() {
     use bilby_core::source::gog::Gog;
+    // A game GOG no longer sells: it says the game runs nowhere, and still lists its
+    // installers for those who own it.
+    let unsold = fixture("gog_product.json")
+        .replacen("\"id\": 1453375253", "\"id\": 7", 1)
+        .replace("\"windows\": true", "\"windows\": false")
+        .replace("\"osx\": true", "\"osx\": false")
+        .replace("\"linux\": true", "\"linux\": false");
+    assert!(unsold.contains("\"id\": 7") && !unsold.contains("\"linux\": true"), "the stand-in was not made");
     let search = "/cat/catalog?limit=10&query=like:stardew&order=desc:score&productType=in:game,pack&countryCode=US&locale=en-US&currencyCode=USD";
     let server = Server::start(vec![
         (search, Reply::json(&fixture("gog_search.json"))),
@@ -1103,6 +1111,7 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
             "/api/products/1453375253?expand=description,screenshots,downloads",
             Reply::json(&fixture("gog_product.json")),
         ),
+        ("/api/products/7?expand=description,screenshots,downloads", Reply::json(&unsold)),
         (
             "/api/products/1453375253/prices?countryCode=US",
             Reply::json(
@@ -1173,6 +1182,40 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
         assert!(bilby_core::install::store_link_ok(&asset.url) && asset.size > 1_000_000);
     }
     assert_eq!(release.published.len(), 10);
+
+    // For an account that owns the game, each system's installer comes before GOG's
+    // page: fetched from GOG with that account's sign-in, not opened in a browser.
+    let owned = Arc::new(std::sync::RwLock::new(vec![7u64, 1453375253]));
+    let mine = on("linux-x64-debian").owned_by(owned.clone());
+    let release = &mine.releases("1453375253").unwrap()[0];
+    let offered: Vec<(&str, &str)> = release.assets.iter().map(|a| (a.name.as_str(), a.url.as_str())).collect();
+    let page = "https://www.gog.com/en/game/stardew_valley";
+    assert_eq!(
+        offered,
+        [
+            ("GOG installer", "gog-game://1453375253/windows"),
+            ("Get it on GOG", page),
+            ("GOG installer", "gog-game://1453375253/mac"),
+            ("Get it on GOG", page),
+            ("GOG installer", "gog-game://1453375253/linux"),
+            ("Get it on GOG", page),
+        ]
+    );
+    // On this Linux computer its plan is to fetch and unpack it, not to open a page.
+    let linux = Platform::preset("linux-x64-debian").unwrap();
+    let installer = &release.assets[4];
+    let plan = bilby_core::install::plan(installer, installer.info.as_ref().unwrap(), &linux);
+    assert_eq!(plan.action, bilby_core::install::Action::GogGame);
+    assert!(bilby_core::compat::evaluate(installer.info.as_ref().unwrap(), &linux).usable());
+    // A game GOG no longer sells is offered to no one but those who own it: to them,
+    // for every system it has an installer for.
+    assert!(source.releases("7").unwrap()[0].assets.is_empty());
+    let unsold = &mine.releases("7").unwrap()[0];
+    assert_eq!(unsold.assets.iter().filter(|a| a.name == "GOG installer").count(), 3);
+    assert!(unsold.assets.iter().any(|a| a.url == "gog-game://7/linux"));
+    // Signed out again (the list is the catalog's, and shared): GOG's page alone.
+    owned.write().unwrap().clear();
+    assert_eq!(mine.releases("1453375253").unwrap()[0].assets.len(), 3);
     assert!(matches!(source.summary("../secrets"), Err(Error::NotFound(_))));
     assert!(matches!(source.summary("42"), Err(Error::NotFound(_))));
     assert!(source.reviews("x/../y").is_empty());

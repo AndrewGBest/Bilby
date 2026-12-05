@@ -31,6 +31,8 @@ pub struct Gog {
     catalog: String,
     api: String,
     reviews: String,
+    /// The games the person's account owns (see `Catalog::set_gog_owned`).
+    owned: Arc<std::sync::RwLock<Vec<u64>>>,
 }
 
 /// What is said of a GOG game that is made for Windows only, on Linux. GOG has no
@@ -301,7 +303,14 @@ impl Gog {
             catalog: tidy(catalog),
             api: tidy(api),
             reviews: tidy(reviews),
+            owned: Default::default(),
         }
+    }
+
+    /// Share the catalog's list of the games the person's account owns.
+    pub fn owned_by(mut self, owned: Arc<std::sync::RwLock<Vec<u64>>>) -> Self {
+        self.owned = owned;
+        self
     }
 
     /// Ask for the prices of this country (two letters, as in `CA`); anything that is
@@ -745,15 +754,30 @@ impl Source for Gog {
         let installers = product.downloads.as_ref().map(|d| d.installers.as_slice()).unwrap_or(&[]);
         // One entry per system the game is made for: this device is offered its own.
         let mut systems = product.systems();
+        // A game the person owns is also for every system GOG has an installer of it
+        // for, whatever GOG says of where it runs: for a game it no longer sells it
+        // says "nowhere", and still hands its owners the installers.
+        // [Seen on a real account: Stargunner, with installers for all three.]
+        let mine = self.owned.read().unwrap().binary_search(&product.id).is_ok();
+        if mine {
+            for (named, os) in [("windows", Os::Windows), ("mac", Os::MacOs), ("linux", Os::Linux)] {
+                if !systems.contains(&os) && installers.iter().any(|i| i.os == named) {
+                    systems.push(os);
+                }
+            }
+        }
         // On Linux a game made for Windows only is offered all the same: what is
         // handed over to is its page at GOG, and it is run through Proton.
         let through_proton = self.os == Os::Linux && systems.contains(&Os::Windows) && !systems.contains(&Os::Linux);
         if through_proton {
             systems.push(Os::Linux);
         }
+        // A game the person's account owns: its installer itself, fetched with their
+        // sign-in, comes before GOG's page. (Where GOG lists an installer for that
+        // system; a few games have none to download.)
         let assets = systems
             .into_iter()
-            .map(|os| {
+            .flat_map(|os| {
                 let named = match os {
                     Os::Windows => "windows",
                     Os::MacOs => "mac",
@@ -762,20 +786,23 @@ impl Source for Gog {
                 };
                 let of_os = || installers.iter().filter(|i| i.os == named);
                 let size = of_os().find(|i| i.language == "en").or_else(|| of_os().next()).map_or(0, |i| i.total_size);
-                Asset {
-                    name: "Get it on GOG".to_string(),
+                let asset = |name: &str, url: String, format: Format| Asset {
+                    name: name.to_string(),
                     size,
-                    url: store_page(&slug),
+                    url,
                     digest: None,
                     info: Some(AssetInfo {
-                        format: Format::StoreApp,
+                        format,
                         os: TargetOs::Known(os),
                         arch: TargetArch::Unknown,
                         libc: None,
                         tv: false,
                         debug: false,
                     }),
-                }
+                };
+                let installer = (mine && of_os().next().is_some())
+                    .then(|| asset("GOG installer", crate::install::gog::name_of(product.id, named), Format::GogGame));
+                installer.into_iter().chain([asset("Get it on GOG", store_page(&slug), Format::StoreApp)])
             })
             .collect();
         Ok(vec![Release {

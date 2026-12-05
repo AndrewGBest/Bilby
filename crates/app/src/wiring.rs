@@ -321,6 +321,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     app.scan_installed(&ui);
     *app.steam.write().unwrap() = app.state().steam;
     *app.gog.write().unwrap() = app.state().gog;
+    app.share_gog_library();
     app.apply_menu_entry(&ui);
     app.show_system(&ui, 0, "");
 

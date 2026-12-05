@@ -41,6 +41,10 @@ ureq = { version = "3.5", default-features = false, features = ["rustls", "gzip"
 librqbit = { version = "9.1", default-features = false, features = ["rust-tls"], optional = true }
 tokio = { version = "1", features = ["rt-multi-thread", "time"], optional = true }
 sha1 = "0.11"
+# GOG's installers for Linux are a zip with a script in front: the game is taken out
+# of it without the script being run. Reading only, and only the one way of packing
+# those installers use, through the `flate2` already here.
+zip = { version = "9.9", default-features = false, features = ["deflate-flate2"] }
 # GOG says what each of its downloads should add up to as an MD5, and nothing stronger.
 # The same family as the two above.
 md-5 = "0.11"

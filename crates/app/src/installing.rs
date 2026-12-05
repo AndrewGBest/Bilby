@@ -59,14 +59,25 @@ impl App {
             move |app| {
                 let http = app.catalog().http();
                 let mut progress = |_: u64, _: Option<u64>| !cancel.load(Ordering::SeqCst);
-                install::execute(
+                // A GOG game's installer for another system is fetched with the
+                // person's sign-in, like one that is installed here.
+                let from_gog =
+                    asset.info.as_ref().is_some_and(|info| info.format == bilby_core::asset::Format::GogGame);
+                if from_gog {
+                    app.lend_gog_key()?;
+                }
+                let done = install::execute(
                     &install::save_only(),
                     &asset,
                     http.as_ref(),
                     &app.dirs_with(None),
                     app.opener.as_ref(),
                     &mut progress,
-                )
+                );
+                if from_gog {
+                    bilby_core::gog_account::take_back();
+                }
+                done
             },
             move |app, ui, result| {
                 app.hidden_downloads.fetch_sub(1, Ordering::SeqCst);
@@ -510,7 +521,14 @@ impl App {
                             install::checkable_digest(&work_option.asset),
                         )?;
                     }
-                    install::execute_accepting(
+                    // A game from the person's GOG library is fetched with their
+                    // sign-in: the key is lent for this one install, and taken back
+                    // however it ends.
+                    let from_gog = work_option.plan.action == install::Action::GogGame;
+                    if from_gog {
+                        app.lend_gog_key()?;
+                    }
+                    let done = install::execute_accepting(
                         &work_option.plan,
                         &work_option.asset,
                         http.as_ref(),
@@ -518,7 +536,11 @@ impl App {
                         app.opener.as_ref(),
                         &app.accepted_keys(),
                         &mut progress,
-                    )?
+                    );
+                    if from_gog {
+                        bilby_core::gog_account::take_back();
+                    }
+                    done?
                 };
                 // On a read-only system, once the file is here and is seen to need it:
                 // FUSE is added on top of the image, to work from the next restart.

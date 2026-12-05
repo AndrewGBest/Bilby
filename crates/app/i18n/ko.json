@@ -2229,5 +2229,22 @@
  "GOG no longer knows this sign-in. Sign in to GOG again in Settings.": "GOG가 이 로그인을 더 이상 인식하지 못합니다. 설정에서 GOG에 다시 로그인하세요.",
  "GOG says this account does not own that game, or is signed out.": "GOG에 따르면 이 계정은 해당 게임을 보유하고 있지 않거나 로그아웃되었습니다.",
  "That is not an address of GOG's for this game.": "이 게임에 대한 GOG의 주소가 아닙니다.",
- "{} could not be fetched from GOG. Try again.": "GOG에서 {}을(를) 가져올 수 없습니다. 다시 시도하세요."
+ "{} could not be fetched from GOG. Try again.": "GOG에서 {}을(를) 가져올 수 없습니다. 다시 시도하세요.",
+ "Bilby fetches the game's installer from GOG, with your sign-in there": "Bilby가 GOG 로그인을 사용해 GOG에서 게임 설치 프로그램을 가져옵니다",
+ "Each file is checked against what GOG says it should be": "각 파일을 GOG가 알려 주는 값과 대조합니다",
+ "Fetched from GOG and checked. Its installer is open: follow it to finish.": "GOG에서 가져와 확인했습니다. 설치 프로그램이 열려 있습니다. 안내에 따라 마치세요.",
+ "Fetched from GOG, checked, and set up to run through Proton.": "GOG에서 가져와 확인하고 Proton으로 실행되도록 설정했습니다.",
+ "Fetched from GOG, checked, and unpacked into your Applications folder.": "GOG에서 가져와 확인하고 애플리케이션 폴더에 풀었습니다.",
+ "Fetching the installer from GOG ({} files).": "GOG에서 설치 프로그램을 가져오는 중({}개 파일).",
+ "GOG has no installer of this game for that system.": "GOG에는 해당 시스템용 이 게임 설치 프로그램이 없습니다.",
+ "GOG installer": "GOG 설치 프로그램",
+ "GOG's installer has no files.": "GOG의 설치 프로그램에 파일이 없습니다.",
+ "It is set up to run on Linux through Proton, in a folder of its own": "Linux에서 Proton으로 실행되도록 전용 폴더에 설정됩니다",
+ "It is unpacked into a folder of its own in your Applications folder": "애플리케이션 폴더 안의 전용 폴더에 풀립니다",
+ "Sign in to GOG in Settings to install the games you own there.": "설정에서 GOG에 로그인하면 보유한 게임을 설치할 수 있습니다.",
+ "That is not a game from a GOG library.": "GOG 라이브러리의 게임이 아닙니다.",
+ "The installer is opened, and installs the game as it would from GOG's website": "설치 프로그램이 열리고, GOG 웹사이트에서 받은 것처럼 게임을 설치합니다",
+ "This is not one of GOG's installers for Linux.": "GOG의 Linux용 설치 프로그램이 아닙니다.",
+ "Checked against what GOG says it should be. Saved to {}": "GOG가 알려 준 값과 대조했습니다. {}에 저장됨",
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "이전 설치에서 {}에 남은 것을 게임 폴더로 옮기지 못했습니다."
 }

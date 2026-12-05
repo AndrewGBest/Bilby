@@ -76,6 +76,9 @@ pub struct Catalog {
     /// Whether Family mode goes by age just now, shared with the sources that look
     /// ratings up harder when it does. Set with [`Catalog::set_parental`].
     ages_matter: Arc<std::sync::atomic::AtomicBool>,
+    /// The games the person's GOG account owns, shared with the GOG source: for
+    /// these it offers the installer itself, not only GOG's page.
+    gog_owned: Arc<std::sync::RwLock<Vec<u64>>>,
     /// Star ratings, once loaded, and the catalog that links packages to rated ids.
     /// Shared, so a rebuilt catalog keeps what an earlier one fetched.
     ratings: Arc<std::sync::RwLock<Option<Rated>>>,
@@ -193,6 +196,7 @@ impl Catalog {
             prefer: Default::default(),
             parental: crate::parental::Policy::default(),
             ages_matter: Default::default(),
+            gog_owned: Default::default(),
             featured_cache: std::sync::Mutex::new(None),
             ratings: Arc::default(),
             appstream_dirs: Vec::new(),
@@ -239,6 +243,7 @@ impl Catalog {
             prefer: Default::default(),
             parental: crate::parental::Policy::default(),
             ages_matter: Default::default(),
+            gog_owned: Default::default(),
             featured_cache: std::sync::Mutex::new(None),
             ratings: Arc::default(),
             appstream_dirs: Vec::new(),
@@ -301,7 +306,11 @@ impl Catalog {
             crate::source::appstore::MacAppStore::new(shared.clone()).in_country(country).on_macos(platform.macos),
         ));
         catalog.sources.push(Arc::new(crate::source::msstore::MicrosoftStore::new(shared.clone()).in_country(country)));
-        catalog.sources.push(Arc::new(crate::source::gog::Gog::new(shared.clone(), &platform).in_country(country)));
+        catalog.sources.push(Arc::new(
+            crate::source::gog::Gog::new(shared.clone(), &platform)
+                .in_country(country)
+                .owned_by(catalog.gog_owned.clone()),
+        ));
         catalog.sources.push(Arc::new(crate::source::play::GooglePlay::new(shared).in_country(country)));
         // Apps on no store, fetched from their makers' websites by following recipes:
         // the shared ones, and any in the person's own folder.
@@ -532,6 +541,13 @@ impl Catalog {
             }
         }
         found
+    }
+
+    /// The games the person's GOG account owns (none, signed out): for these the GOG
+    /// source offers the game's installer to be fetched with their sign-in.
+    pub fn set_gog_owned(&self, mut owned: Vec<u64>) {
+        owned.sort_unstable();
+        *self.gog_owned.write().unwrap() = owned;
     }
 
     /// What the person chose about adult things and ages.

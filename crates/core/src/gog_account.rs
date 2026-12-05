@@ -276,11 +276,23 @@ pub fn size_in(checksums: &str) -> Option<u64> {
 
 /// What a download is called, from where it is: the last part of the address, before
 /// any `?`, made safe to be a file's name. `None` where that leaves nothing usable.
+///
+/// The address writes some letters as `%28`: read back as what they stand for first.
+/// [The first real Windows installer was refused without this: its name has brackets
+/// in it, and GOG's address spells them `%28` and `%29`.] A letter that is then not
+/// one of the plain ones becomes `_`; one that could lead out of the folder (a slash,
+/// either way) is a name not taken at all.
 pub fn file_name(url: &str) -> Option<String> {
     let path = url.split(['?', '#']).next()?;
-    let last = path.rsplit('/').next()?;
-    let name: String =
-        last.chars().filter(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-' | '(' | ')')).collect();
+    // (A `+` stays a `+` here: the decoder would make it a space.)
+    let last = crate::torrent::percent_decoded(&path.rsplit('/').next()?.replace('+', "%2B"));
+    if last.chars().any(|c| matches!(c, '/' | '\\') || c.is_control()) {
+        return None;
+    }
+    let name: String = last
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-' | '(' | ')') { c } else { '_' })
+        .collect();
     // Not a name Windows keeps for itself, nor one that ends as Windows would cut it,
     // nor one Bilby uses beside a download for what has come of it so far.
     let stem = name.split('.').next().unwrap_or_default().to_ascii_uppercase();
@@ -289,8 +301,29 @@ pub fn file_name(url: &str) -> Option<String> {
             && (stem.starts_with("COM") || stem.starts_with("LPT"))
             && stem.ends_with(|c: char| c.is_ascii_digit()));
     let ours = name.ends_with(".part") || name.ends_with(".coming");
-    let fits = !name.is_empty() && name.len() <= 150 && !name.starts_with('.') && !name.ends_with('.') && name == last;
+    let fits = !name.is_empty() && name.len() <= 150 && !name.starts_with('.') && !name.ends_with('.');
     (fits && !kept_by_windows && !ours).then_some(name)
+}
+
+/// The account's working key, lent for the length of one install. An install is
+/// carried out far from where sign-ins are kept (`secrets`), by a step that is given
+/// the file to install and little else: whoever starts it renews the key, lends it
+/// here, and takes it back when the install is over. Kept in memory only.
+static LENT: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+
+/// Lend the working key to the install about to start.
+pub fn lend(access: &str) {
+    *LENT.lock().unwrap() = Some(access.to_string());
+}
+
+/// The install is over: the key is no longer there to be used.
+pub fn take_back() {
+    *LENT.lock().unwrap() = None;
+}
+
+/// The working key, while one is lent.
+pub fn lent() -> Option<String> {
+    LENT.lock().unwrap().clone()
 }
 
 /// The MD5 of a file, in small letters, read a piece at a time: these files run to
@@ -585,13 +618,23 @@ mod tests {
             Some("setup_game_1.0_(64bit)_(12345).exe")
         );
         assert_eq!(file_name("https://cdn.example.net/a/game.sh").as_deref(), Some("game.sh"));
+        // As GOG's addresses really spell a name with brackets in it.
+        assert_eq!(
+            file_name("https://cdn.example.net/a/setup_game_1.0_%28a%29_%2812345%29.exe?t=1").as_deref(),
+            Some("setup_game_1.0_(a)_(12345).exe")
+        );
+        // What is not a plain letter is written as one.
+        assert_eq!(file_name("https://cdn.example.net/a/na me+%E2%84%A2.exe").as_deref(), Some("na_me__.exe"));
         // Nothing that could leave the folder it is saved in, or hide there.
         for bad in [
             "https://cdn.example.net/a/..",
             "https://cdn.example.net/a/.hidden",
             "https://cdn.example.net/a/",
             "https://cdn.example.net/a/na%2Fme.exe",
-            "https://cdn.example.net/a/na me.exe",
+            "https://cdn.example.net/a/na%5Cme.exe",
+            "https://cdn.example.net/a/%2E%2E",
+            "https://cdn.example.net/a/%2Ehidden",
+            "https://cdn.example.net/a/na%00me.exe",
         ] {
             assert_eq!(file_name(bad), None, "{bad}");
         }

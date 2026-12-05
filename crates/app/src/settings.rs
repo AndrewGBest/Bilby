@@ -366,6 +366,7 @@ impl App {
             Err(shared) => shared,
         };
         *self.catalog.write().unwrap() = fresh;
+        self.share_gog_library();
     }
 
     /// Use the desktop or the TV layout, now and from the next start on. `mode` is 0 to
