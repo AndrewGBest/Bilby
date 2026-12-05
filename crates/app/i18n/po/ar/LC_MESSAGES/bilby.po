@@ -1184,6 +1184,14 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "قد تأتي لاحقًا ميزات تستخدم خادمًا خاصًا بـ Bilby. ستكون كل منها اختيارية ولها مفتاحها هنا، ويظل المتجر يعمل بدونها."
 
+msgctxt "DetailsBody"
+msgid "Fetching the language pack… {}%"
+msgstr "جارٍ جلب حزمة اللغة… {}%"
+
+msgctxt "TvShell"
+msgid "Fetching the language pack… {}%"
+msgstr "جارٍ جلب حزمة اللغة… {}%"
+
 msgctxt "TvShell"
 msgid "Files for other devices"
 msgstr "ملفات لأجهزة أخرى"
@@ -1688,6 +1696,14 @@ msgctxt "TvShell"
 msgid "Language"
 msgstr "اللغة"
 
+msgctxt "SettingsCards"
+msgid "Language packs for translating reviews: {}"
+msgstr "حزم اللغات لترجمة المراجعات: {}"
+
+msgctxt "TvShell"
+msgid "Language packs for translating reviews: {}"
+msgstr "حزم اللغات لترجمة المراجعات: {}"
+
 msgctxt "LibraryBody"
 msgid "Last checked {}"
 msgstr "آخر تحقق {}"
@@ -2009,6 +2025,14 @@ msgstr "موافق: قراءة المراجعة كاملة"
 msgctxt "TvShell"
 msgid "OK: see it where it was written"
 msgstr "موافق: عرضها حيث كُتبت"
+
+msgctxt "TvShell"
+msgid "OK: show it as it was written"
+msgstr "موافق: عرضها كما كُتبت"
+
+msgctxt "TvShell"
+msgid "OK: translate"
+msgstr "موافق: ترجمة"
 
 msgctxt "SettingsCards"
 msgid "Off"
@@ -2639,6 +2663,14 @@ msgid "Remove the installers of apps that are installed"
 msgstr "إزالة ملفات تثبيت التطبيقات المثبّتة"
 
 msgctxt "SettingsCards"
+msgid "Remove the language packs"
+msgstr "إزالة حزم اللغات"
+
+msgctxt "TvShell"
+msgid "Remove the language packs"
+msgstr "إزالة حزم اللغات"
+
+msgctxt "SettingsCards"
 msgid "Remove the plugin {}"
 msgstr "إزالة الإضافة {}"
 
@@ -2721,6 +2753,10 @@ msgstr "المراجعة {0}: {1}"
 msgctxt "TvShell"
 msgid "Review {0}: {1}"
 msgstr "المراجعة {0}: {1}"
+
+msgctxt "DetailsBody"
+msgid "Review {} was translated on this device. Show it as it was written"
+msgstr "تُرجمت المراجعة {} على هذا الجهاز. عرضها كما كُتبت"
 
 msgctxt "TvShell"
 msgid "Review: {}"
@@ -3133,6 +3169,10 @@ msgstr "إظهار الملفات المنزّلة في مجلدها"
 msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "إظهار سجل التثبيت"
+
+msgctxt "DetailsBody"
+msgid "Show the original"
+msgstr "عرض الأصل"
 
 msgctxt "VerdictLine"
 msgid "Show the security details"
@@ -3681,6 +3721,22 @@ msgstr "تورنت"
 msgctxt "SettingsCards"
 msgid "Trailers"
 msgstr "المقاطع الدعائية"
+
+msgctxt "DetailsBody"
+msgid "Translate"
+msgstr "ترجمة"
+
+msgctxt "DetailsBody"
+msgid "Translate review {}"
+msgstr "ترجمة المراجعة {}"
+
+msgctxt "DetailsBody"
+msgid "Translating…"
+msgstr "جارٍ الترجمة…"
+
+msgctxt "TvShell"
+msgid "Translating…"
+msgstr "جارٍ الترجمة…"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."

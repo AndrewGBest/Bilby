@@ -427,6 +427,8 @@ impl App {
                                 }
                             }
                             ReviewRow {
+                                translatable: app.can_translate(&r.language),
+                                translated: false,
                                 // (A store without stars gives none: its verdict is the title.)
                                 stars: match r.stars {
                                     0 => SharedString::new(),
@@ -448,6 +450,9 @@ impl App {
                         })
                         .collect();
                     store.set_reviews(ModelRc::new(VecModel::from(rows)));
+                    // As they were written, for translating and for going back.
+                    *app.reviews.lock().unwrap() = reviews.clone();
+                    store.set_translating(-1);
                     // Whose they are: the store's own, or the shared service's.
                     let shown = AppId::parse(&store.get_app().id);
                     let own = shown.filter(|id| app.catalog().reviews_are_the_stores(id));

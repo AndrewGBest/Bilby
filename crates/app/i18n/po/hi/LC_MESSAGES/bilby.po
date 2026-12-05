@@ -1184,6 +1184,14 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "आगे चलकर Bilby के अपने सर्वर का उपयोग करने वाली सुविधाएँ आ सकती हैं। हर एक वैकल्पिक होगी और यहाँ उसका अपना स्विच होगा, और स्टोर उनके बिना भी चलता रहेगा।"
 
+msgctxt "DetailsBody"
+msgid "Fetching the language pack… {}%"
+msgstr "भाषा पैक लाया जा रहा है… {}%"
+
+msgctxt "TvShell"
+msgid "Fetching the language pack… {}%"
+msgstr "भाषा पैक लाया जा रहा है… {}%"
+
 msgctxt "TvShell"
 msgid "Files for other devices"
 msgstr "दूसरे डिवाइस के लिए फ़ाइलें"
@@ -1680,6 +1688,14 @@ msgctxt "TvShell"
 msgid "Language"
 msgstr "भाषा"
 
+msgctxt "SettingsCards"
+msgid "Language packs for translating reviews: {}"
+msgstr "समीक्षाएँ अनुवाद करने के लिए भाषा पैक: {}"
+
+msgctxt "TvShell"
+msgid "Language packs for translating reviews: {}"
+msgstr "समीक्षाएँ अनुवाद करने के लिए भाषा पैक: {}"
+
 msgctxt "LibraryBody"
 msgid "Last checked {}"
 msgstr "पिछली जाँच {}"
@@ -1997,6 +2013,14 @@ msgstr "OK: पूरी समीक्षा पढ़ें"
 msgctxt "TvShell"
 msgid "OK: see it where it was written"
 msgstr "OK: वहाँ देखें जहाँ यह लिखी गई थी"
+
+msgctxt "TvShell"
+msgid "OK: show it as it was written"
+msgstr "OK: जैसा लिखा गया था वैसा दिखाएँ"
+
+msgctxt "TvShell"
+msgid "OK: translate"
+msgstr "OK: अनुवाद करें"
 
 msgctxt "SettingsCards"
 msgid "Off"
@@ -2627,6 +2651,14 @@ msgid "Remove the installers of apps that are installed"
 msgstr "इंस्टॉल हो चुके ऐप्स के इंस्टॉलर हटाएँ"
 
 msgctxt "SettingsCards"
+msgid "Remove the language packs"
+msgstr "भाषा पैक हटाएँ"
+
+msgctxt "TvShell"
+msgid "Remove the language packs"
+msgstr "भाषा पैक हटाएँ"
+
+msgctxt "SettingsCards"
 msgid "Remove the plugin {}"
 msgstr "प्लगइन {} हटाएँ"
 
@@ -2709,6 +2741,10 @@ msgstr "समीक्षा {0}: {1}"
 msgctxt "TvShell"
 msgid "Review {0}: {1}"
 msgstr "समीक्षा {0}: {1}"
+
+msgctxt "DetailsBody"
+msgid "Review {} was translated on this device. Show it as it was written"
+msgstr "समीक्षा {} इस डिवाइस पर अनुवादित हुई। जैसी लिखी गई थी वैसी दिखाएँ"
 
 msgctxt "TvShell"
 msgid "Review: {}"
@@ -3121,6 +3157,10 @@ msgstr "डाउनलोड की गई फ़ाइलें उनके �
 msgctxt "DetailsBody"
 msgid "Show the install log"
 msgstr "इंस्टॉल का लॉग दिखाएँ"
+
+msgctxt "DetailsBody"
+msgid "Show the original"
+msgstr "मूल दिखाएँ"
 
 msgctxt "VerdictLine"
 msgid "Show the security details"
@@ -3661,6 +3701,22 @@ msgstr "टॉरेंट"
 msgctxt "SettingsCards"
 msgid "Trailers"
 msgstr "ट्रेलर"
+
+msgctxt "DetailsBody"
+msgid "Translate"
+msgstr "अनुवाद करें"
+
+msgctxt "DetailsBody"
+msgid "Translate review {}"
+msgstr "समीक्षा {} का अनुवाद करें"
+
+msgctxt "DetailsBody"
+msgid "Translating…"
+msgstr "अनुवाद हो रहा है…"
+
+msgctxt "TvShell"
+msgid "Translating…"
+msgstr "अनुवाद हो रहा है…"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."

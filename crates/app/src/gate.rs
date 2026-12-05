@@ -23,6 +23,9 @@ pub(crate) enum Guarded {
     Changed(i32),
     /// Not a guard: FUSE was added and the question is whether to restart now.
     Restart,
+    /// Not a guard: translating the review at this place needs a language pack that
+    /// is not on the device, and the question is whether to fetch it.
+    FetchPacks(i32),
     /// Not a guard: the window was closed for the first time, and the question is
     /// whether Bilby stays in the system tray or closes.
     CloseOrTray,
@@ -375,6 +378,18 @@ impl App {
             }
             return;
         }
+        let fetch_for = match &*self.pending.lock().unwrap() {
+            Some(Guarded::FetchPacks(index)) => Some(*index),
+            _ => None,
+        };
+        if let Some(index) = fetch_for {
+            *self.pending.lock().unwrap() = None;
+            self.close_gate(ui);
+            if yes {
+                self.fetch_packs_and_translate(ui, index);
+            }
+            return;
+        }
         if matches!(*self.pending.lock().unwrap(), Some(Guarded::CloseOrTray)) {
             *self.pending.lock().unwrap() = None;
             self.close_gate(ui);
@@ -492,6 +507,7 @@ impl App {
             }
             Guarded::Setting(change) => self.apply_setting(ui, change),
             Guarded::Restart
+            | Guarded::FetchPacks(..)
             | Guarded::CloseOrTray
             | Guarded::RestartBilby
             | Guarded::FinishUpdates

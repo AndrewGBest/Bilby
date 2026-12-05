@@ -128,9 +128,13 @@ pub fn parse_reviews(json: &str) -> Result<Vec<Review>> {
                 version: tidy(r.version, 30).trim_start_matches("unknown").to_string(),
                 link: String::new(),
                 cut: false,
-                // "de_DE.UTF-8" is "de".
+                // "de_DE.UTF-8" is "de". (Chinese as written in Taiwan and Hong Kong
+                // is not the Chinese Bilby's own "zh" is: left unsaid, not mislabelled.)
                 language: r
                     .locale
+                    .filter(|locale| {
+                        !["zh_TW", "zh_HK", "zh-Hant", "zh_Hant"].iter().any(|other| locale.starts_with(other))
+                    })
                     .unwrap_or_default()
                     .split(['_', '-', '.', '@'])
                     .next()
@@ -348,9 +352,10 @@ mod tests {
         }
         // The service says where each writer's system was set to: its language.
         let json = r#"[{"rating":80,"summary":"Gut","locale":"de_DE.UTF-8"},{"rating":80,"summary":"Bien","locale":"fr"},
-            {"rating":80,"summary":"Odd","locale":"../x"},{"rating":80,"summary":"None"}]"#;
+            {"rating":80,"summary":"Odd","locale":"../x"},{"rating":80,"summary":"None"},
+            {"rating":80,"summary":"繁體","locale":"zh_TW.UTF-8"},{"rating":80,"summary":"简体","locale":"zh_CN"}]"#;
         let said: Vec<String> = parse_reviews(json).unwrap().into_iter().map(|r| r.language).collect();
-        assert_eq!(said, ["de", "fr", "", ""]);
+        assert_eq!(said, ["de", "fr", "", "", "", "zh"]);
     }
 
     #[test]

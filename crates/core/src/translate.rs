@@ -6,7 +6,8 @@
 //! its plain mode: no part of a review leaves the device to be translated.
 //!
 //! A model translates one way between English and one other language, and is a
-//! "language pack": a folder of three or four files, some 35 to 50 MB,
+//! "language pack": a folder of three or four files, some 20 to 50 MB on the device
+//! (14 to 37 MB to fetch),
 //!
 //! ```text
 //! <packs>/<from>-<to>/model.<…>.bin       the model
@@ -15,8 +16,17 @@
 //! ```
 //!
 //! German to Japanese is two packs, German to English and English to Japanese, one
-//! after the other. This module only reads packs that are there: fetching one is
-//! another's work, and none is fetched unless the person asks.
+//! after the other. A pack is fetched ([`fetch_pack`]) only when the person asks for
+//! a translation that needs it, from Bilby's own copies of Mozilla's files (the
+//! repository `bilby-language-packs`: Mozilla's hosting is for Firefox, not for
+//! other programs), and each file is checked twice against the list before it is
+//! used: as it came, and as it unpacks.
+//!
+//! What those checks are worth, said plainly: the list and the files come from the
+//! same repository, so they catch a file damaged or cut short on the way, and a
+//! file swapped without the list. They do not catch the repository itself being
+//! changed by someone who can write to it; a pack is trusted as far as that
+//! repository is, which is Bilby's maintainer's, as Bilby's own releases are.
 //!
 //! [Tried for real on Arch on 2026-12-05 with Mozilla's packs for German, Japanese and
 //! Arabic: a review of a few sentences is translated in about a second, readably.
@@ -152,6 +162,248 @@ fn pieces_of(sentence: &str) -> Vec<&str> {
         pieces.push(rest);
     }
     pieces
+}
+
+/// The list of packs there are to fetch: Bilby's copies of Mozilla's models.
+pub const PACKS_LIST: &str = "https://raw.githubusercontent.com/AndrewGBest/bilby-language-packs/published/index.json"; // (not shown)
+
+/// The only place a pack's files are fetched from: that repository's releases.
+const PACKS_FROM: &str = "https://github.com/AndrewGBest/bilby-language-packs/releases/download/"; // (not shown)
+
+/// A language as the packs name it, for one of Bilby's own codes: the same, but
+/// that Chinese is named by its writing there, and Bilby's is the simplified one.
+pub fn as_packs_name(language: &str) -> &str {
+    match language {
+        "zh" => "zh-Hans", // (not shown)
+        other => other,
+    }
+}
+
+/// One file of a pack, as the list describes it.
+#[derive(Debug, Clone, PartialEq, serde::Deserialize)]
+pub struct OfferedFile {
+    pub name: String,
+    pub url: String,
+    /// As fetched (compressed): how large, and its SHA-256.
+    pub size: u64,
+    pub sha256: String,
+    /// As unpacked: the same two.
+    pub unpacked_size: u64,
+    pub unpacked_sha256: String,
+}
+
+/// A pack there is to fetch.
+#[derive(Debug, Clone, PartialEq, serde::Deserialize)]
+pub struct Offered {
+    pub from: String,
+    pub to: String,
+    pub files: Vec<OfferedFile>,
+}
+
+impl Offered {
+    /// How much there is to fetch for it, in bytes.
+    pub fn to_fetch(&self) -> u64 {
+        self.files.iter().map(|file| file.size).sum()
+    }
+}
+
+/// Is this a pack as the list should describe one? Languages that are languages, to
+/// or from English; files named as a pack's files are, each kind once; fetched from
+/// the packs' own repository and nowhere else; of a pack's size; with checksums that
+/// are checksums. Asked of every pack in the list, and again of the one handed to
+/// [`fetch_pack`], since its names become paths.
+fn described_properly(pack: &Offered) -> bool {
+    let checksum =
+        |text: &str| text.len() == 64 && text.chars().all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase());
+    let plain = |name: &str| {
+        !name.is_empty()
+            && name.len() <= 80
+            && !name.starts_with('.')
+            && name.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-'))
+    };
+    let kinds: [(&str, &str, u64); 5] = [
+        ("model.", ".bin", LARGEST_MODEL),    // (not shown)
+        ("vocab.", ".spm", LARGEST_WORDS),    // (not shown)
+        ("srcvocab.", ".spm", LARGEST_WORDS), // (not shown)
+        ("trgvocab.", ".spm", LARGEST_WORDS), // (not shown)
+        ("lex.", ".bin", LARGEST_MODEL),      // (not shown)
+    ];
+    let languages = way(&pack.from, &pack.to).is_some_and(|way| way.len() == 1);
+    let mut seen = [false; 5];
+    let files = pack.files.iter().all(|file| {
+        let kind = kinds.iter().position(|(start, end, _)| file.name.starts_with(start) && file.name.ends_with(end));
+        let Some(kind) = kind.filter(|kind| !std::mem::replace(&mut seen[*kind], true)) else { return false };
+        plain(&file.name)
+            && file
+                .url
+                .strip_prefix(PACKS_FROM)
+                .is_some_and(|rest| rest.split_once('/').is_some_and(|(release, name)| plain(release) && plain(name)))
+            && (1..=kinds[kind].2).contains(&file.unpacked_size)
+            && (1..=kinds[kind].2).contains(&file.size)
+            && checksum(&file.sha256)
+            && checksum(&file.unpacked_sha256)
+    });
+    // A model, and its words: one vocabulary, or one for each side.
+    languages && files && seen[0] && (seen[1] != (seen[2] && seen[3])) && seen[2] == seen[3]
+}
+
+/// The packs the list offers, each checked: a pack the list describes in a way this
+/// does not hold with is left out, not half believed. What is held with: languages
+/// that are languages; files named as a pack's files are, each kind once; fetched
+/// from the packs' own repository and nowhere else; of a pack's size; with
+/// checksums that are checksums.
+pub fn offered(list: &str) -> Result<Vec<Offered>> {
+    #[derive(serde::Deserialize)]
+    struct List {
+        format: u32,
+        #[serde(default)]
+        packs: Vec<serde_json::Value>,
+    }
+    let list: List = serde_json::from_str(list)?;
+    if list.format != 1 {
+        return Err(Error::Unsupported(
+            "The list of language packs is in a newer form than this Bilby reads.".to_string(),
+        ));
+    }
+    Ok(list
+        .packs
+        .into_iter()
+        .filter_map(|pack| serde_json::from_value::<Offered>(pack).ok())
+        .filter(described_properly)
+        .collect())
+}
+
+/// Fetch one pack into the folder packs are kept in, and say so only when every file
+/// of it is there and is what the list says: each is checked as it came (its size
+/// and SHA-256) and as it unpacks (the same two), and the pack takes its place
+/// whole or not at all. A pack that was there before is replaced.
+pub fn fetch_pack(
+    http: &dyn crate::http::Http,
+    packs: &Path,
+    pack: &Offered,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<()> {
+    use sha2::Digest;
+    use std::io::{Read, Write};
+    // (Asked again here, of whatever is handed in: this is what becomes paths.)
+    if !described_properly(pack) {
+        return Err(Error::Unsupported("There is no such language pack.".to_string()));
+    }
+    // What an earlier fetch left half done, of this pack or another (the program
+    // was closed while it ran): nothing can use it, and nothing else shows it.
+    tidy(packs);
+    let wrong = |name: &str| {
+        Error::Unsupported(format!("{name} did not arrive as the list of language packs says it should be."))
+    };
+    let into = pack_folder(packs, &pack.from, &pack.to);
+    let coming = into.with_extension("coming");
+    let _ = std::fs::remove_dir_all(&coming);
+    std::fs::create_dir_all(&coming)?;
+    let whole = pack.to_fetch().max(1);
+    let mut before = 0u64;
+    let done = (|| -> Result<()> {
+        for file in &pack.files {
+            let packed = coming.join(format!(".{}.zst", file.name));
+            let sum = http.download(&file.url, &packed, &mut |so_far, _| progress(before + so_far, Some(whole)))?;
+            if sum != file.sha256 || std::fs::metadata(&packed)?.len() != file.size {
+                return Err(wrong(&file.name));
+            }
+            // Unpacked no further than the list says it goes: a file that unpacks to
+            // more is not the file, and is not written out to find that out.
+            let mut unpacking = ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&packed)?)
+                .map_err(|_| wrong(&file.name))?
+                .take(file.unpacked_size + 1);
+            let dest = coming.join(&file.name);
+            let mut out = std::fs::File::create(&dest)?;
+            let mut hasher = sha2::Sha256::new();
+            let mut piece = vec![0u8; 1024 * 1024];
+            let mut written = 0u64;
+            loop {
+                let read = unpacking.read(&mut piece).map_err(|_| wrong(&file.name))?;
+                if read == 0 {
+                    break;
+                }
+                written += read as u64;
+                hasher.update(&piece[..read]);
+                out.write_all(&piece[..read])?;
+            }
+            if written != file.unpacked_size || crate::http::hex(&hasher.finalize()) != file.unpacked_sha256 {
+                return Err(wrong(&file.name));
+            }
+            std::fs::remove_file(&packed)?;
+            before += file.size;
+        }
+        // And together they are a pack.
+        files_in(&coming)
+            .map(|_| ())
+            .ok_or_else(|| Error::Unsupported("The language pack that arrived is not whole.".to_string()))
+    })();
+    if let Err(e) = done {
+        let _ = std::fs::remove_dir_all(&coming);
+        return Err(e);
+    }
+    let old = into.with_extension("replaced");
+    let _ = std::fs::remove_dir_all(&old);
+    let was_there = std::fs::symlink_metadata(&into).is_ok();
+    if was_there {
+        std::fs::rename(&into, &old)?;
+    }
+    if let Err(e) = std::fs::rename(&coming, &into) {
+        if was_there {
+            let _ = std::fs::rename(&old, &into);
+        }
+        let _ = std::fs::remove_dir_all(&coming);
+        return Err(e.into());
+    }
+    let _ = std::fs::remove_dir_all(&old);
+    Ok(())
+}
+
+/// Remove what a fetch that never finished left in the packs' folder: folders named
+/// `….coming` and `….replaced`. Not to be called while a fetch is running.
+pub fn tidy(packs: &Path) {
+    let Ok(entries) = std::fs::read_dir(packs) else { return };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().to_string();
+        if name.ends_with(".coming") || name.ends_with(".replaced") {
+            let _ = std::fs::remove_dir_all(entry.path());
+        }
+    }
+}
+
+/// The packs on the device: each as the two languages it goes between, and how much
+/// room it takes.
+pub fn packs_here(packs: &Path) -> Vec<(String, String, u64)> {
+    let Ok(entries) = std::fs::read_dir(packs) else { return Vec::new() };
+    let mut found: Vec<(String, String, u64)> = entries
+        .flatten()
+        .filter_map(|entry| {
+            let name = entry.file_name().to_string_lossy().to_string();
+            // ("en-zh-Hans" is English to "zh-Hans": English is always one side.)
+            let (from, to) = match name.strip_prefix("en-") {
+                Some(to) => ("en", to),
+                None => (name.strip_suffix("-en")?, "en"),
+            };
+            way(from, to).filter(|way| way.len() == 1)?;
+            let files = files_in(&entry.path())?;
+            let room = [Some(&files.model), Some(&files.words_from), Some(&files.words_to), files.short_list.as_ref()]
+                .into_iter()
+                .flatten()
+                .collect::<std::collections::HashSet<_>>()
+                .into_iter()
+                .filter_map(|file| std::fs::metadata(file).ok())
+                .map(|about| about.len())
+                .sum();
+            Some((from.to_string(), to.to_string(), room))
+        })
+        .collect();
+    found.sort();
+    found
+}
+
+/// Take a pack off the device. True when it was there.
+pub fn remove_pack(packs: &Path, from: &str, to: &str) -> bool {
+    way(from, to).is_some_and(|way| way.len() == 1) && std::fs::remove_dir_all(pack_folder(packs, from, to)).is_ok()
 }
 
 type Engine = std::sync::Arc<fxtranslate::engine::Engine>;
@@ -386,6 +638,184 @@ mod tests {
         assert!(translator.translate(&"a".repeat(MOST_LETTERS + 1), "de", "en").is_err());
         assert!(translator.translate("Hallo", "de", "de").is_err());
         let _ = std::fs::remove_dir_all(&packs);
+    }
+
+    /// A stand-in for the packs' repository: a list, and the files it names.
+    struct Packs {
+        list: String,
+        files: std::collections::HashMap<String, Vec<u8>>,
+    }
+
+    impl crate::http::Http for Packs {
+        fn get(&self, url: &str) -> Result<String> {
+            match url == PACKS_LIST {
+                true => Ok(self.list.clone()),
+                false => Err(Error::NotFound(url.to_string())),
+            }
+        }
+        fn download(
+            &self,
+            url: &str,
+            dest: &Path,
+            progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+        ) -> Result<String> {
+            use sha2::Digest;
+            let bytes = self.files.get(url).ok_or_else(|| Error::NotFound(url.to_string()))?;
+            std::fs::write(dest, bytes)?;
+            if !progress(bytes.len() as u64, Some(bytes.len() as u64)) {
+                return Err(Error::Cancelled);
+            }
+            Ok(crate::http::hex(&sha2::Sha256::digest(bytes)))
+        }
+    }
+
+    /// A pack as the list would describe it, made of these files, and the stand-in
+    /// that serves it.
+    fn a_pack(from: &str, to: &str, contents: &[(&str, &[u8])]) -> (Packs, String) {
+        use sha2::Digest;
+        let sum = |bytes: &[u8]| crate::http::hex(&sha2::Sha256::digest(bytes));
+        let mut files = std::collections::HashMap::new();
+        let mut described = Vec::new();
+        for (name, plain) in contents {
+            let packed = ruzstd::encoding::compress_to_vec(*plain, ruzstd::encoding::CompressionLevel::Fastest);
+            let url = format!("{PACKS_FROM}packs-1/{from}-{to}.{name}.zst");
+            described.push(serde_json::json!({
+                "name": name, "url": url, "size": packed.len(), "sha256": sum(&packed),
+                "unpacked_size": plain.len(), "unpacked_sha256": sum(plain),
+            }));
+            files.insert(url, packed);
+        }
+        let list = serde_json::json!({ "format": 1, "packs": [{ "from": from, "to": to, "files": described }] });
+        (Packs { list: list.to_string(), files }, list.to_string())
+    }
+
+    #[test]
+    fn a_pack_is_fetched_checked_twice_and_put_in_place_whole() {
+        let packs = std::env::temp_dir().join(format!("bilby-fetch-packs-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&packs);
+        let contents: [(&str, &[u8]); 3] = [
+            ("model.deen.intgemm.alphas.bin", b"the model"),
+            ("vocab.deen.spm", b"its words"),
+            ("lex.50.50.deen.s2t.bin", b"a list"),
+        ];
+        let (http, list) = a_pack("de", "en", &contents);
+        use crate::http::Http;
+        let found = offered(&http.get(PACKS_LIST).unwrap()).unwrap();
+        assert_eq!(found.len(), 1);
+        assert_eq!((found[0].from.as_str(), found[0].to.as_str(), found[0].files.len()), ("de", "en", 3));
+        assert!(found[0].to_fetch() > 0);
+        assert_eq!(missing(&packs, "de", "en"), Some(vec![("de".to_string(), "en".to_string())]));
+        // What a fetch that never finished left behind, of another pack: gone with
+        // the next fetch.
+        std::fs::create_dir_all(packs.join("fr-en.coming")).unwrap();
+        std::fs::create_dir_all(packs.join("en-ja.replaced")).unwrap();
+        let mut last = (0, None);
+        fetch_pack(&http, &packs, &found[0], &mut |so_far, of| {
+            last = (so_far, of);
+            true
+        })
+        .unwrap();
+        assert_eq!(last.1, Some(found[0].to_fetch()), "progress is of the whole pack");
+        assert!(!packs.join("fr-en.coming").exists() && !packs.join("en-ja.replaced").exists());
+        // A pack handed in with a file named as no pack's file is: refused before
+        // anything is fetched or written.
+        let mut odd = found[0].clone();
+        odd.files[0].name = "../model.deen.bin".to_string();
+        assert!(fetch_pack(&http, &packs, &odd, &mut |_, _| true).is_err());
+        assert_eq!(std::fs::read(packs.join("de-en").join("model.deen.intgemm.alphas.bin")).unwrap(), b"the model");
+        assert_eq!(missing(&packs, "de", "en"), Some(vec![]));
+        // Nothing but the pack's own files is left: no packed copies, no folder half made.
+        let mut names: Vec<String> = std::fs::read_dir(packs.join("de-en"))
+            .unwrap()
+            .flatten()
+            .map(|e| e.file_name().to_string_lossy().to_string())
+            .collect();
+        names.sort();
+        assert_eq!(names, ["lex.50.50.deen.s2t.bin", "model.deen.intgemm.alphas.bin", "vocab.deen.spm"]);
+        assert!(!packs.join("de-en.coming").exists());
+        assert_eq!(
+            packs_here(&packs).iter().map(|(from, to, _)| format!("{from}-{to}")).collect::<Vec<_>>(),
+            ["de-en"]
+        );
+        assert_eq!(packs_here(&packs)[0].2, 9 + 9 + 6);
+
+        // A file that is not what the list says, as it came or as it unpacks: nothing
+        // is put in place, and the pack that was there stays.
+        let other = |change: &dyn Fn(&mut serde_json::Value)| -> Offered {
+            let mut value: serde_json::Value = serde_json::from_str(&list).unwrap();
+            change(&mut value["packs"][0]["files"][0]);
+            serde_json::from_value(value["packs"][0].clone()).unwrap()
+        };
+        for wrong in [
+            other(&|file| file["sha256"] = "0".repeat(64).into()),
+            other(&|file| file["unpacked_sha256"] = "0".repeat(64).into()),
+            other(&|file| file["unpacked_size"] = 3.into()),
+            other(&|file| file["size"] = 3.into()),
+        ] {
+            let said = fetch_pack(&http, &packs, &wrong, &mut |_, _| true).unwrap_err().to_string();
+            assert!(said.contains("did not arrive as the list"), "{said}");
+            assert!(!packs.join("de-en.coming").exists());
+            assert_eq!(std::fs::read(packs.join("de-en").join("vocab.deen.spm")).unwrap(), b"its words");
+        }
+        // Stopped by the person: the same.
+        assert!(matches!(fetch_pack(&http, &packs, &found[0], &mut |_, _| false), Err(Error::Cancelled)));
+        assert!(!packs.join("de-en.coming").exists() && packs.join("de-en").is_dir());
+        // Taken off the device again.
+        assert!(remove_pack(&packs, "de", "en") && !remove_pack(&packs, "de", "en"));
+        assert!(packs_here(&packs).is_empty());
+        assert!(!remove_pack(&packs, "..", "en"));
+        let _ = std::fs::remove_dir_all(&packs);
+    }
+
+    #[test]
+    fn only_a_pack_the_list_describes_properly_is_offered() {
+        let (_, list) = a_pack("de", "en", &[("model.deen.bin", b"m"), ("vocab.deen.spm", b"v")]);
+        let with = |change: &dyn Fn(&mut serde_json::Value)| -> usize {
+            let mut value: serde_json::Value = serde_json::from_str(&list).unwrap();
+            change(&mut value);
+            offered(&value.to_string()).map(|packs| packs.len()).unwrap_or(99)
+        };
+        assert_eq!(with(&|_| {}), 1);
+        // Fetched from anywhere but the packs' own repository; a name that is a path;
+        // a language that is none, or not to or from English; a checksum that is not
+        // one; no vocabulary, or two; a size no pack has.
+        let file = |value: &mut serde_json::Value, n: usize| value["packs"][0]["files"][n].take();
+        assert_eq!(with(&|v| v["packs"][0]["files"][0]["url"] = "https://example.org/model.deen.bin.zst".into()), 0);
+        assert_eq!(with(&|v| v["packs"][0]["files"][0]["url"] = format!("{PACKS_FROM}../../x/y").into()), 0);
+        assert_eq!(with(&|v| v["packs"][0]["files"][0]["name"] = "model.../../x.bin".into()), 0);
+        assert_eq!(with(&|v| v["packs"][0]["from"] = "../de".into()), 0);
+        assert_eq!(with(&|v| v["packs"][0]["to"] = "fr".into()), 0);
+        assert_eq!(with(&|v| v["packs"][0]["files"][1]["sha256"] = "xyz".into()), 0);
+        assert_eq!(with(&|v| v["packs"][0]["files"][1]["unpacked_size"] = (LARGEST_WORDS + 1).into()), 0);
+        assert_eq!(
+            with(&|v| {
+                let model = file(v, 0);
+                v["packs"][0]["files"] = serde_json::json!([model]);
+            }),
+            0
+        );
+        assert_eq!(
+            with(&|v| {
+                let mut second = v["packs"][0]["files"][1].clone();
+                second["name"] = "vocab.other.spm".into();
+                v["packs"][0]["files"].as_array_mut().unwrap().push(second);
+            }),
+            0
+        );
+        // A list in a form this does not read is said to be, not read as empty.
+        assert_eq!(with(&|v| v["format"] = 2.into()), 99);
+        assert!(offered("not a list").is_err());
+        // One pack described wrongly does not cost the others.
+        assert_eq!(
+            with(&|v| {
+                let mut bad = v["packs"][0].clone();
+                bad["from"] = "xx/..".into();
+                v["packs"].as_array_mut().unwrap().push(bad);
+            }),
+            1
+        );
+        assert_eq!(as_packs_name("zh"), "zh-Hans");
+        assert_eq!(as_packs_name("de"), "de");
     }
 
     /// With real packs, and built as Bilby is released (unoptimised, the engine is a

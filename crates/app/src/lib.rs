@@ -34,6 +34,7 @@ slint::include_modules!();
 mod gamepad;
 mod options;
 mod script;
+mod translating;
 mod tray;
 mod wiring;
 
@@ -285,6 +286,14 @@ pub struct App {
     fuse_just_staged: std::sync::atomic::AtomicBool,
     restart: Restart,
     notifier: Notifier,
+    /// A language pack is being fetched: one at a time, whatever page asked for it
+    /// (two at once, of the same pack, would each undo the other's work).
+    fetching_packs: std::sync::atomic::AtomicBool,
+    /// Translates reviews on the device, with the language packs that are there.
+    translator: bilby_core::translate::Translator,
+    /// The reviews on the open page as they were written, in the order shown: what a
+    /// translation is made from, and gone back to.
+    reviews: Mutex<Vec<bilby_core::ratings::Review>>,
     /// The window is closed and the store is in the system tray.
     in_tray: std::sync::atomic::AtomicBool,
     /// "Finish the updates now?" has been asked since the window was last opened.
