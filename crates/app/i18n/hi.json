@@ -2322,5 +2322,9 @@
  "A language pack is being fetched. Remove them when it is here.": "एक भाषा पैक लाया जा रहा है। आ जाने पर उन्हें हटाएँ।",
  "Some language packs could not be removed. Close Bilby and try again.": "कुछ भाषा पैक हटाए नहीं जा सके। Bilby बंद करके फिर कोशिश करें।",
  "Show the original": "मूल दिखाएँ",
- "Review {} was translated on this device. Show it as it was written": "समीक्षा {} इस डिवाइस पर अनुवादित हुई। जैसी लिखी गई थी वैसी दिखाएँ"
+ "Review {} was translated on this device. Show it as it was written": "समीक्षा {} इस डिवाइस पर अनुवादित हुई। जैसी लिखी गई थी वैसी दिखाएँ",
+ "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "इस टीवी का Longboard उस समय से पहले का है जब वह आपको GOG में साइन इन करा सकता था। रिमोट से साइन इन करने के लिए Longboard अपडेट करें; इसकी जगह साइन-इन विंडो खुल रही है।",
+ "Longboard did not answer. Try signing in to GOG again.": "Longboard ने जवाब नहीं दिया। GOG में फिर से साइन इन करके देखें।",
+ "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "साइन इन के लिए Longboard इस्तेमाल नहीं हो सका ({})। इसकी जगह साइन-इन विंडो खुल रही है।",
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "रिमोट से चलने वाला Longboard इस टीवी पर नहीं है, और उसे इंस्टॉल करने के लिए इस डिवाइस का PIN चाहिए। इसकी जगह साइन-इन विंडो खुल रही है।"
 }

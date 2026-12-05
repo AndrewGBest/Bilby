@@ -2294,5 +2294,9 @@
  "A language pack is being fetched. Remove them when it is here.": "언어 팩을 받는 중입니다. 다 받은 뒤 제거하세요.",
  "Some language packs could not be removed. Close Bilby and try again.": "일부 언어 팩을 제거하지 못했습니다. Bilby를 닫고 다시 시도하세요.",
  "Show the original": "원문 보기",
- "Review {} was translated on this device. Show it as it was written": "리뷰 {}은(는) 이 기기에서 번역했습니다. 원문 보기"
+ "Review {} was translated on this device. Show it as it was written": "리뷰 {}은(는) 이 기기에서 번역했습니다. 원문 보기",
+ "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "이 TV의 Longboard는 GOG 로그인을 지원하기 전 버전입니다. 리모컨으로 로그인하려면 Longboard를 업데이트하세요. 대신 로그인 창을 엽니다.",
+ "Longboard did not answer. Try signing in to GOG again.": "Longboard가 응답하지 않았습니다. GOG에 다시 로그인해 보세요.",
+ "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Longboard로 로그인할 수 없습니다({}). 대신 로그인 창을 엽니다.",
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "리모컨으로 조작할 수 있는 Longboard가 이 TV에 없으며, 설치하려면 이 기기의 PIN이 필요합니다. 대신 로그인 창을 엽니다."
 }

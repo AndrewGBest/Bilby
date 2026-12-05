@@ -2294,5 +2294,9 @@
  "A language pack is being fetched. Remove them when it is here.": "言語パックを取得中です。届いてから削除してください。",
  "Some language packs could not be removed. Close Bilby and try again.": "一部の言語パックを削除できませんでした。Bilby を終了してもう一度お試しください。",
  "Show the original": "原文を表示",
- "Review {} was translated on this device. Show it as it was written": "レビュー {} はこのデバイスで翻訳しました。原文を表示"
+ "Review {} was translated on this device. Show it as it was written": "レビュー {} はこのデバイスで翻訳しました。原文を表示",
+ "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "このテレビの Longboard は、GOG へのサインインに対応する前のものです。リモコンでサインインするには Longboard を更新してください。代わりにサインインウィンドウを開きます。",
+ "Longboard did not answer. Try signing in to GOG again.": "Longboard が応答しませんでした。もう一度 GOG にサインインしてみてください。",
+ "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Longboard をサインインに使えませんでした（{}）。代わりにサインインウィンドウを開きます。",
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "リモコンで操作できる Longboard はこのテレビに入っておらず、インストールにはこのデバイスの PIN が必要です。代わりにサインインウィンドウを開きます。"
 }

@@ -50,6 +50,68 @@ pub fn code_of(line: &str) -> Option<String> {
     ((8..=400).contains(&code.len()) && code.chars().all(plain)).then(|| code.to_string())
 }
 
+/// What Longboard is asked for, by name, to sign the person in to GOG on a TV: it
+/// shows GOG's own sign-in page, which a remote can drive there, and with the
+/// person's say-so hands back the one-time code that page ends with. Longboard
+/// decides what the name means; the store cannot ask it for anything else.
+pub const HAND_BACK: &str = "gog-sign-in"; // (not shown)
+
+/// What to pass Longboard for that, the answer to be written to `to`.
+pub fn longboard_args(to: &std::path::Path) -> Vec<String> {
+    vec![format!("--hand-back={HAND_BACK}"), format!("--hand-back-to={}", to.display())]
+}
+
+/// How asking Longboard for a sign-in ended.
+#[derive(Debug, PartialEq)]
+pub enum HandedBack {
+    /// The one-time code GOG's sign-in page ended with.
+    Code(String),
+    /// The person said no, closed Longboard, or stopped waiting.
+    Declined,
+    /// This Longboard never said it had taken the request up: it is one from before
+    /// it knew how, and is showing a page the store will hear nothing from.
+    NotUnderstood,
+}
+
+/// Wait for Longboard's answer in `file`. A Longboard that knows what was asked for
+/// says so at once, with an empty file `<file>.asked`: one that has not within
+/// `understood_within` is too old to answer at all, and the store is told so rather
+/// than left waiting. `going` is asked now and then whether to keep waiting.
+pub fn await_hand_back(
+    file: &std::path::Path,
+    understood_within: std::time::Duration,
+    limit: std::time::Duration,
+    going: &dyn Fn() -> bool,
+) -> Result<HandedBack> {
+    let started = std::time::Instant::now();
+    let mark = std::path::PathBuf::from(format!("{}.asked", file.display()));
+    let mut understood = false;
+    loop {
+        if let Ok(text) = std::fs::read_to_string(file) {
+            if crate::steam_account::declined(&text) {
+                return Ok(HandedBack::Declined);
+            }
+            if let Some(code) = code_of(&text) {
+                return Ok(HandedBack::Code(code));
+            }
+            if !text.trim().is_empty() {
+                return Err(Error::Parse("Longboard's answer could not be read.".into()));
+            }
+        }
+        if !going() {
+            return Ok(HandedBack::Declined);
+        }
+        understood = understood || mark.exists();
+        if !understood && started.elapsed() >= understood_within {
+            return Ok(HandedBack::NotUnderstood);
+        }
+        if started.elapsed() >= limit {
+            return Err(Error::Unsupported("Longboard did not answer. Try signing in to GOG again.".into()));
+        }
+        std::thread::sleep(std::time::Duration::from_millis(300));
+    }
+}
+
 /// Swap the code for a key and ask what the account owns. With the account comes the
 /// key that lasts (GOG's "refresh token"), for whoever called to keep in the system's
 /// keyring, and nowhere else: with it Bilby can fetch what the account owns later
@@ -442,6 +504,42 @@ pub fn fetch(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn longboards_answer_is_a_code_a_no_or_silence_from_one_too_old() {
+        use std::time::Duration;
+        let dir = std::env::temp_dir().join(format!("bilby-gog-hand-back-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("gog.json");
+        let (soon, long) = (Duration::from_millis(40), Duration::from_secs(5));
+        assert_eq!(
+            longboard_args(&file),
+            ["--hand-back=gog-sign-in".to_string(), format!("--hand-back-to={}", file.display())]
+        );
+        // Never a word, not even that it was asked: a Longboard from before it knew how.
+        assert_eq!(await_hand_back(&file, soon, long, &|| true).unwrap(), HandedBack::NotUnderstood);
+        // It said it was asked, and the person is taking their time: waited for, until
+        // whoever asked stops waiting.
+        std::fs::write(dir.join("gog.json.asked"), b"").unwrap();
+        let asked = std::cell::Cell::new(0);
+        let still = || {
+            asked.set(asked.get() + 1);
+            asked.get() < 3
+        };
+        assert_eq!(await_hand_back(&file, soon, long, &still).unwrap(), HandedBack::Declined);
+        assert!(asked.get() >= 3, "it went on waiting past the time a too-old one is given");
+        // And then never answers at all.
+        assert!(await_hand_back(&file, soon, Duration::from_millis(400), &|| true).is_err());
+        // A yes, a no, and something that is neither.
+        std::fs::write(&file, r#"{"code":"Abc_123-xyz"}"#).unwrap();
+        assert_eq!(await_hand_back(&file, soon, long, &|| true).unwrap(), HandedBack::Code("Abc_123-xyz".to_string()));
+        std::fs::write(&file, r#"{"declined":true}"#).unwrap();
+        assert_eq!(await_hand_back(&file, soon, long, &|| true).unwrap(), HandedBack::Declined);
+        std::fs::write(&file, r#"{"code":"x y"}"#).unwrap();
+        assert!(await_hand_back(&file, soon, long, &|| true).is_err());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
     use std::path::Path;
     use std::sync::Mutex;
 

@@ -2434,5 +2434,9 @@
  "A language pack is being fetched. Remove them when it is here.": "تُجلب حزمة لغة الآن. أزلها عندما تصل.",
  "Some language packs could not be removed. Close Bilby and try again.": "تعذّرت إزالة بعض حزم اللغات. أغلق Bilby وحاول مجددًا.",
  "Show the original": "عرض الأصل",
- "Review {} was translated on this device. Show it as it was written": "تُرجمت المراجعة {} على هذا الجهاز. عرضها كما كُتبت"
+ "Review {} was translated on this device. Show it as it was written": "تُرجمت المراجعة {} على هذا الجهاز. عرضها كما كُتبت",
+ "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "نسخة Longboard على هذا التلفاز أقدم من أن تسجّل دخولك إلى GOG. حدّث Longboard لتسجيل الدخول بجهاز التحكم؛ تُفتح نافذة تسجيل الدخول بدلًا منه.",
+ "Longboard did not answer. Try signing in to GOG again.": "لم يُجب Longboard. حاول تسجيل الدخول إلى GOG مجددًا.",
+ "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "تعذّر استخدام Longboard لتسجيل الدخول ({}). تُفتح نافذة تسجيل الدخول بدلًا منه.",
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard الذي يمكن التحكم به بجهاز التحكم غير موجود على هذا التلفاز، وتثبيته يحتاج إلى رمز PIN لهذا الجهاز. تُفتح نافذة تسجيل الدخول بدلًا منه."
 }
