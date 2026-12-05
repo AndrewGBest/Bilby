@@ -40,6 +40,18 @@ where
     Ok(items.into_iter().filter_map(|item| serde_json::from_value(item).ok()).collect())
 }
 
+/// A field a store sends as `null` where it has nothing, read as nothing: the empty
+/// list or text, not a failure of the whole answer. (Flathub does for an add-on,
+/// which has no categories and no pictures, and the add-on's page would not load.)
+pub(crate) fn or_nothing<'de, D, T>(answer: D) -> std::result::Result<T, D::Error>
+where
+    D: serde::Deserializer<'de>,
+    T: serde::de::DeserializeOwned + Default,
+{
+    use serde::Deserialize;
+    Ok(Option::<T>::deserialize(answer)?.unwrap_or_default())
+}
+
 /// An app found on the device, as the source that looks after it knows it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct OnDevice {
@@ -160,14 +172,16 @@ pub trait Source: Send + Sync {
         Vec::new()
     }
 
-    /// What is sold to add to a game (its DLC), as the store lists it: each an
-    /// entry of its own with its name and price, whose page is opened like any
-    /// other. Empty for anything that has none.
+    /// What there is to add to an app, as the store lists it: each an entry of its
+    /// own, whose page is opened like any other. A game's DLC, with its name and
+    /// price; on Flathub an app's add-ons (another Proton for Steam, a plugin), which
+    /// cost nothing. Empty for anything that has none.
     fn add_ons(&self, _key: &str) -> Vec<AppSummary> {
         Vec::new()
     }
 
-    /// The game this is an add-on to, when it is one: it is of no use without it.
+    /// The game or app this is an add-on to, when it is one: it is of no use
+    /// without it.
     fn add_on_to(&self, _key: &str) -> Option<AppSummary> {
         None
     }

@@ -2386,5 +2386,9 @@
  "The installer is opened, and installs the game as it would from GOG's website": "يُفتح برنامج التثبيت ويثبّت اللعبة كما يفعل من موقع GOG",
  "This is not one of GOG's installers for Linux.": "هذا ليس أحد برامج تثبيت GOG لنظام Linux.",
  "Checked against what GOG says it should be. Saved to {}": "تم التحقق مما تذكره GOG. حُفظ في {}",
- "What is left in {} from an earlier install could not be moved into the game's folder.": "تعذّر نقل ما بقي في {} من تثبيت سابق إلى مجلد اللعبة."
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "تعذّر نقل ما بقي في {} من تثبيت سابق إلى مجلد اللعبة.",
+ "To add to {}. Each is installed from its own page, and needs the app itself.": "للإضافة إلى {}. يُثبَّت كل منها من صفحته الخاصة ويحتاج إلى التطبيق نفسه.",
+ "An add-on for {}. It is of no use without it.": "إضافة لـ {}. لا فائدة منها بدونه.",
+ "See the app": "عرض التطبيق",
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "ثُبِّت من Flathub. سيجده التطبيق الذي يُضاف إليه عند تشغيله في المرة القادمة."
 }

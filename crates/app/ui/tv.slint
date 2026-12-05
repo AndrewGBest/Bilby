@@ -3861,8 +3861,8 @@ export component TvShell inherits Rectangle {
                             y: root.more-y(0);
                             width: parent.width;
                             focused: root.m == 0;
-                            name: @tr("An add-on for {}. It needs that game to be of any use.", Store.add-on-to.name);
-                            note: @tr("See the game");
+                            name: Store.add-ons-free ? @tr("An add-on for {}. It is of no use without it.", Store.add-on-to.name) : @tr("An add-on for {}. It needs that game to be of any use.", Store.add-on-to.name);
+                            note: Store.add-ons-free ? @tr("See the app") : @tr("See the game");
                             clicked => { root.m = 0; root.more-ok(); }
                         }
                         if root.c-rec > 0 : TvMoreRow {

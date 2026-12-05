@@ -180,6 +180,7 @@ impl App {
         store.set_technical(ModelRc::default());
         store.set_news(ModelRc::default());
         store.set_add_ons(ModelRc::default());
+        store.set_add_ons_free(false);
         store.set_add_on_to(AppCard::default());
         self.clear_same(ui);
         self.clear_recipes(ui);
@@ -707,14 +708,16 @@ impl App {
         );
     }
 
-    /// A game's add-ons, and for an add-on the game it is for. Extra: without an
+    /// A game's or an app's add-ons, and for an add-on what it is for. Extra: without an
     /// answer the page has neither.
     pub(crate) fn load_add_ons(self: &Arc<Self>, ui: &AppWindow) {
         let Some(id) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.id.clone()) else { return };
-        if !matches!(id.source, SourceKind::Steam | SourceKind::Gog) {
+        if !matches!(id.source, SourceKind::Steam | SourceKind::Gog | SourceKind::Flathub) {
             return;
         }
-        let _ = ui;
+        // Flathub's are not sold, and are for apps as much as for games: the page
+        // words them so.
+        ui.global::<Store>().set_add_ons_free(id.source == SourceKind::Flathub);
         let shown = id.to_string();
         self.job(
             move |app| {

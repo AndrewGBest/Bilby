@@ -881,6 +881,44 @@ fn parcels_left_from_an_earlier_run_are_thrown_away_and_nothing_else() {
     sweep_parcels(&planning_and_installing::temp_dirs("sweep-none"));
 }
 
+/// Which version of an add-on to install, where Flathub has several.
+mod add_on_versions {
+    use crate::install::flatpak::{extension_of, version_to_install, versions_listed, versions_wanted};
+
+    #[test]
+    fn the_version_its_app_takes_is_chosen_else_the_newest() {
+        // As `flatpak remote-ls flathub --all --columns=ref` lists them.
+        let listing = "runtime/com.example.Code.tool.fish.Sources/x86_64/25.08\n\
+            runtime/com.example.Code.tool.fish/x86_64/9.08\n\
+            runtime/com.example.Code.tool.fish/x86_64/24.08\n\
+            runtime/com.example.Code.tool.fish/x86_64/25.08\n\
+            runtime/com.example.Code.tool.fish/aarch64/26.08\n\
+            runtime/com.example.Code.tool.fish/x86_64/bad;name\n\
+            app/com.example.Code/x86_64/stable\n";
+        let there = versions_listed(listing, "com.example.Code.tool.fish", "x86_64");
+        assert_eq!(there, ["9.08", "24.08", "25.08"]);
+        // As the add-on and its app describe themselves.
+        let add_on = "[Runtime]\nname=com.example.Code.tool.fish\n\n[ExtensionOf]\nref=app/com.example.Code/x86_64/stable\nruntime=x\n";
+        assert_eq!(extension_of(add_on).as_deref(), Some("app/com.example.Code/x86_64/stable"));
+        assert_eq!(extension_of("[Runtime]\nref=app/a.b.C/x86_64/stable\n"), None, "said elsewhere, it is not that");
+        assert_eq!(extension_of("[ExtensionOf]\nref=app/a.b.C/../../x\n"), None);
+        assert_eq!(extension_of("[ExtensionOf]\nref=runtime/a.b.C/x86_64/1 --user\n"), None);
+        let app = "[Application]\nname=com.example.Code\n\n[Extension com.example.Code.tool]\ndirectory=tools\nversion=24.08\n\n\
+            [Extension com.example.Code.Debug]\nversion=1\n\n[Extension com.example.Other]\nversions=7;8\n";
+        assert_eq!(versions_wanted(app, "com.example.Code.tool.fish"), ["24.08"]);
+        assert_eq!(versions_wanted(app, "com.example.Other"), ["7", "8"]);
+        // (A name that only begins with the same letters is another add-on's.)
+        assert!(versions_wanted(app, "com.example.Code.toolbox").is_empty());
+        let wanted = |said: &[&str]| -> Vec<String> { said.iter().map(|v| v.to_string()).collect() };
+        // The one the app takes; where it takes none that is there, the newest by
+        // its numbers (not by its letters: "9.08" is the oldest here).
+        assert_eq!(version_to_install(&wanted(&["24.08"]), &there).as_deref(), Some("24.08"));
+        assert_eq!(version_to_install(&wanted(&["26.08"]), &there).as_deref(), Some("25.08"));
+        assert_eq!(version_to_install(&[], &wanted(&["21.08", "stable", "25.08"])).as_deref(), Some("stable"));
+        assert_eq!(version_to_install(&wanted(&["1"]), &[]), None);
+    }
+}
+
 mod gog_games {
     use super::planning_and_installing::temp_dirs;
     use crate::asset::{AssetInfo, Format, TargetArch, TargetOs};

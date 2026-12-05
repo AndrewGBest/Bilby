@@ -301,6 +301,14 @@ msgid "Always"
 msgstr "항상"
 
 msgctxt "DetailsBody"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "{}용 추가 기능입니다. 본체 없이는 쓸모가 없습니다."
+
+msgctxt "TvShell"
+msgid "An add-on for {}. It is of no use without it."
+msgstr "{}용 추가 기능입니다. 본체 없이는 쓸모가 없습니다."
+
+msgctxt "DetailsBody"
 msgid "An add-on for {}. It needs that game to be of any use."
 msgstr "{}의 추가 콘텐츠입니다. 해당 게임이 있어야 쓸 수 있습니다."
 
@@ -2868,6 +2876,14 @@ msgid "See it there"
 msgstr "페이지 보기"
 
 msgctxt "DetailsBody"
+msgid "See the app"
+msgstr "앱 보기"
+
+msgctxt "TvShell"
+msgid "See the app"
+msgstr "앱 보기"
+
+msgctxt "DetailsBody"
 msgid "See the game"
 msgstr "게임 보기"
 
@@ -3572,6 +3588,10 @@ msgstr "리뷰 제목"
 msgctxt "TvShell"
 msgid "Title of your review"
 msgstr "리뷰 제목"
+
+msgctxt "AddOnsPanel"
+msgid "To add to {}. Each is installed from its own page, and needs the app itself."
+msgstr "{}에 추가하는 항목입니다. 각각 자체 페이지에서 설치하며 앱 본체가 필요합니다."
 
 msgctxt "GitHubLeave"
 msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."

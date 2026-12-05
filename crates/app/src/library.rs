@@ -207,7 +207,8 @@ impl App {
         }
         // A Flatpak is run by Flatpak, whoever installed it.
         if let Some(app_id) = id.strip_prefix("flathub:") {
-            return bilby_core::source::flathub::is_installed(&self.dirs.flatpak_roots, app_id)
+            // (An add-on from Flathub has nothing to start: no Open for it.)
+            return bilby_core::source::flathub::can_be_started(&self.dirs.flatpak_roots, app_id)
                 .then(|| self.dirs.flatpak.clone());
         }
         // So is one that arrived as a bundle from the developer's own page.

@@ -2246,5 +2246,9 @@
  "The installer is opened, and installs the game as it would from GOG's website": "安装程序会被打开，并像从 GOG 网站下载时那样安装游戏",
  "This is not one of GOG's installers for Linux.": "这不是 GOG 的 Linux 安装程序。",
  "Checked against what GOG says it should be. Saved to {}": "已按 GOG 提供的信息校验。已保存到 {}",
- "What is left in {} from an earlier install could not be moved into the game's folder.": "{} 中上次安装留下的内容无法移入游戏文件夹。"
+ "What is left in {} from an earlier install could not be moved into the game's folder.": "{} 中上次安装留下的内容无法移入游戏文件夹。",
+ "To add to {}. Each is installed from its own page, and needs the app itself.": "用于添加到 {}。每一项都从各自的页面安装，并且需要应用本身。",
+ "An add-on for {}. It is of no use without it.": "{} 的附加组件。没有它就毫无用处。",
+ "See the app": "查看应用",
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "已从 Flathub 安装。它所扩展的应用下次启动时会找到它。"
 }

@@ -7,6 +7,8 @@
 //! * `GET /api/v2/appstream/{app_id}`
 //! * `GET /api/v2/summary/{app_id}`
 //! * `GET /api/v2/stats/{app_id}`: installs in total and in the last month
+//! * `GET /api/v2/addon/{app_id}`: the ids of an app's add-ons (this one was read
+//!   from the live service, for Steam and for VLC)
 //!
 //! Flathub apps arrive with what release pages lack: a proper icon, screenshots, and
 //! an id that ratings services know.
@@ -183,7 +185,15 @@ impl Flathub {
 }
 
 /// Is this Flatpak app on the device, in the system-wide or the per-user installation?
+/// An add-on is kept among the runtimes, and is looked for there too.
 pub fn is_installed(roots: &[PathBuf], id: &str) -> bool {
+    valid_key(SourceKind::Flathub, id)
+        && roots.iter().any(|root| root.join("app").join(id).is_dir() || root.join("runtime").join(id).is_dir())
+}
+
+/// Is it on the device as something that can be started? An add-on is there to be
+/// used by its app, and has nothing to open.
+pub fn can_be_started(roots: &[PathBuf], id: &str) -> bool {
     valid_key(SourceKind::Flathub, id) && roots.iter().any(|root| root.join("app").join(id).is_dir())
 }
 
@@ -248,27 +258,30 @@ struct Hit {
 #[derive(Deserialize)]
 struct Appstream {
     id: String,
-    #[serde(default)]
+    // (An add-on has `null` where an app has a list or a text: see `or_nothing`.)
+    #[serde(default, deserialize_with = "super::or_nothing")]
     name: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::or_nothing")]
     summary: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::or_nothing")]
     description: String,
     developer_name: Option<String>,
     icon: Option<String>,
     project_license: Option<String>,
+    /// For an add-on: the app it adds to.
+    extends: Option<String>,
     /// What kind of thing it is, as desktops file apps: "AudioVideo", "Player".
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::or_nothing")]
     categories: Vec<String>,
     /// The words its makers expect it to be searched by: "Player", "DVD".
     #[serde(default)]
     keywords: Option<Vec<String>>,
     /// Flathub says it is at the end of its life: no more updates come.
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::or_nothing")]
     is_eol: bool,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::or_nothing")]
     releases: Vec<AppRelease>,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::or_nothing")]
     screenshots: Vec<Screenshot>,
     urls: Option<Urls>,
     /// Extra facts Flathub adds, among them whether the developer is verified.
@@ -314,7 +327,7 @@ struct AppRelease {
 
 #[derive(Deserialize)]
 struct Screenshot {
-    #[serde(default)]
+    #[serde(default, deserialize_with = "super::or_nothing")]
     sizes: Vec<ScreenshotSize>,
 }
 
@@ -510,6 +523,45 @@ impl Source for Flathub {
     fn tags(&self, key: &str) -> Vec<String> {
         let Ok(app) = self.appstream(key) else { return Vec::new() };
         app.categories.into_iter().chain(app.keywords.unwrap_or_default()).collect()
+    }
+
+    /// Flathub lists an app's add-ons by id (each twice over: once is kept), and has
+    /// for each what it has for an app. One it cannot describe is left out.
+    /// [Read from the real answers for Steam on 2026-12-04: six add-ons.]
+    fn add_ons(&self, key: &str) -> Vec<AppSummary> {
+        // (More than any app has: Steam, with the most seen, has six.)
+        let limit = 40;
+        if !valid_key(SourceKind::Flathub, key) {
+            return Vec::new();
+        }
+        let Ok(body) = self.http.get(&format!("{}/addon/{key}", self.api)) else { return Vec::new() };
+        let mut ids: Vec<String> = serde_json::from_str(&body).unwrap_or_default();
+        ids.retain(|id| valid_key(SourceKind::Flathub, id) && id != key);
+        ids.sort();
+        ids.dedup();
+        ids.truncate(limit);
+        let mut found: Vec<AppSummary> = ids
+            .iter()
+            .filter_map(|id| {
+                // (Under the id that was asked for and checked, whatever the answer
+                // calls itself.)
+                let a = self.appstream(id).ok()?;
+                let mut app = self.summary_from(id.clone(), a.name, a.summary, a.developer_name);
+                app.icon_url = own_media(a.icon);
+                Some(app)
+            })
+            .collect();
+        found.sort_by_key(|app| app.name.to_lowercase());
+        found
+    }
+
+    /// An add-on says which app it extends.
+    fn add_on_to(&self, key: &str) -> Option<AppSummary> {
+        let extends = self.appstream(key).ok()?.extends.filter(|id| id != key)?;
+        let a = self.appstream(&extends).ok()?;
+        let mut app = self.summary_from(extends, a.name, a.summary, a.developer_name);
+        app.icon_url = own_media(a.icon);
+        Some(app)
     }
 
     /// What Flathub files under the same kind as this app, most installed first:
@@ -905,6 +957,70 @@ mod tests {
         assert_eq!(strip_html("plain"), "plain");
         assert_eq!(strip_html("broken <p"), "broken");
         assert_eq!(strip_html(""), "");
+    }
+
+    /// An app's add-ons are listed once each, by name, and an add-on's own details
+    /// are read though Flathub sends nothing where an app has lists.
+    #[test]
+    fn an_apps_add_ons_are_listed_and_can_be_read() {
+        struct Flathubs;
+        impl Http for Flathubs {
+            fn get(&self, url: &str) -> crate::error::Result<String> {
+                // As Flathub answered for Steam: every id twice.
+                let answer = match url.rsplit_once("/api/v2/").map_or("", |(_, path)| path) {
+                    "addon/com.example.Game" => {
+                        r#"["com.example.Game.Tool.Zed","com.example.Game.Tool.Ay","../x","com.example.Game.Tool.Zed","com.example.Game.Tool.Ay","com.example.Game.Gone"]"#
+                    }
+                    "appstream/com.example.Game.Tool.Zed" => {
+                        r#"{"id":"com.example.Game.Tool.Zed","name":"Zed tool","summary":"Does zed","type":"addon","extends":"com.example.Game","categories":null,"icon":null,"icons":null,"releases":[],"screenshots":null,"description":null,"developer_name":null}"#
+                    }
+                    "appstream/com.example.Game.Tool.Ay" => {
+                        r#"{"id":"com.example.Game.Tool.Ay","name":"Ay tool","summary":"Does ay","type":"addon","extends":"com.example.Base","categories":null,"releases":null}"#
+                    }
+                    "appstream/com.example.Base" => {
+                        r#"{"id":"com.example.Base","name":"Ay tool's game","summary":"A game"}"#
+                    }
+                    "addon/com.example.Plain" => "[]",
+                    _ => return Err(crate::error::Error::NotFound(url.to_string())),
+                };
+                Ok(answer.to_string())
+            }
+            fn download(
+                &self,
+                url: &str,
+                _: &std::path::Path,
+                _: &mut dyn FnMut(u64, Option<u64>) -> bool,
+            ) -> crate::error::Result<String> {
+                Err(crate::error::Error::NotFound(url.to_string()))
+            }
+        }
+        let root = std::env::temp_dir().join(format!("bilby-flathub-addons-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(root.join("runtime").join("com.example.Game.Tool.Zed")).unwrap();
+        let flathub = Flathub::new(Arc::new(Flathubs), vec![root.clone()]);
+        let found = flathub.add_ons("com.example.Game");
+        let names: Vec<&str> = found.iter().map(|app| app.name.as_str()).collect();
+        assert_eq!(names, ["Ay tool", "Zed tool"]);
+        assert_eq!(found[1].id, AppId::new(SourceKind::Flathub, "com.example.Game.Tool.Zed"));
+        // An add-on is kept among the runtimes: the one that is there is known to be.
+        assert!(is_installed(std::slice::from_ref(&root), "com.example.Game.Tool.Zed"));
+        assert!(!is_installed(std::slice::from_ref(&root), "com.example.Game.Tool.Ay"));
+        // There to be used by its app: nothing of its own to start.
+        assert!(!can_be_started(std::slice::from_ref(&root), "com.example.Game.Tool.Zed"));
+        // Its own page can be made of what Flathub has for it.
+        assert_eq!(flathub.summary("com.example.Game.Tool.Zed").unwrap().name, "Zed tool");
+        assert_eq!(flathub.releases("com.example.Game.Tool.Zed").unwrap().len(), 1);
+        assert!(flathub.add_ons("com.example.Plain").is_empty());
+        assert!(flathub.add_ons("com.example.Unknown").is_empty());
+        assert!(flathub.add_ons("../x").is_empty());
+        // An add-on names the app it is for; one that names none, or one Flathub
+        // does not have, has none.
+        assert_eq!(
+            flathub.add_on_to("com.example.Game.Tool.Ay").map(|app| app.name).as_deref(),
+            Some("Ay tool's game")
+        );
+        assert!(flathub.add_on_to("com.example.Game.Tool.Zed").is_none());
+        let _ = std::fs::remove_dir_all(&root);
     }
 
     #[test]
