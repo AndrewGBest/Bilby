@@ -124,24 +124,8 @@ jobs:
       - name: macOS app
         if: runner.os == 'macOS'
         run: |
-          app="dmg/Bilby.app"
-          mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-          cp "target/${{ matrix.target }}/release/bilby" "$app/Contents/MacOS/bilby"
-          sed "s/__VERSION__/${VERSION#v}/g" packaging/macos/Info.plist > "$app/Contents/Info.plist"
-          # The icon in the sizes macOS asks for. An app without one still runs.
-          mkdir bilby.iconset
-          for size in 16 32 128 256; do
-            sips -z $size $size packaging/bilby.png --out "bilby.iconset/icon_${size}x${size}.png"
-            sips -z $((size * 2)) $((size * 2)) packaging/bilby.png --out "bilby.iconset/icon_${size}x${size}@2x.png"
-          done
-          cp packaging/bilby.png bilby.iconset/icon_512x512.png
-          iconutil -c icns bilby.iconset -o "$app/Contents/Resources/bilby.icns" || echo "no icon"
-          # Not signed by a registered developer; this marks it as whole, which Apple
-          # silicon requires before it will start anything.
-          codesign --force --deep -s - "$app"
-          cp LICENSE THIRD-PARTY-NOTICES.md dmg/
-          ln -s /Applications dmg/Applications
-          hdiutil create -volname Bilby -srcfolder dmg -ov -format UDZO "bilby-${VERSION}-aarch64-macos.dmg"
+          sh packaging/macos/build-dmg.sh "target/${{ matrix.target }}/release/bilby" "$VERSION" \
+            THIRD-PARTY-NOTICES.md "bilby-${VERSION}-aarch64-macos.dmg"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.target }}
