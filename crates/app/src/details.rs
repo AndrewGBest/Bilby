@@ -377,7 +377,8 @@ impl App {
                 if !app.state().settings.hide_ratings {
                     catalog.load_ratings(&app.dirs.cache);
                 }
-                let reviews = catalog.reviews(&id);
+                // In the person's own language first, where the service can be asked.
+                let reviews = catalog.reviews_in(&id, crate::i18n::language());
                 let places = app.review_places_for(&catalog, &id);
                 (plain_about(&readme), pictures, videos, logo, reviews, places)
             },
@@ -415,13 +416,29 @@ impl App {
                             if !r.version.is_empty() {
                                 meta.push(format!("version {}", r.version));
                             }
+                            // One in another language than the person's says which,
+                            // by the language's own name: it is not in theirs for a
+                            // reason they can see before they start reading.
+                            if !r.language.is_empty() && r.language != crate::i18n::language() {
+                                let name = crate::i18n::languages().into_iter().find(|(code, _)| *code == r.language);
+                                if let Some((_, name)) = name {
+                                    meta.push(name.to_string());
+                                }
+                            }
                             ReviewRow {
                                 // (A store without stars gives none: its verdict is the title.)
                                 stars: match r.stars {
                                     0 => SharedString::new(),
                                     n => format!("{}{}", "★".repeat(n as usize), "☆".repeat(5 - n as usize)).into(),
                                 },
-                                title: l(r.title.as_str()),
+                                // What a person wrote is shown as they wrote it. Only a
+                                // store's own verdict in place of a title ("Recommended",
+                                // which comes without stars) is Bilby's to translate: a
+                                // title that began with "New" came out half translated.
+                                title: match r.stars {
+                                    0 => l(r.title.as_str()),
+                                    _ => r.title.as_str().into(),
+                                },
                                 text: r.text.as_str().into(),
                                 meta: meta.join("  ·  ").into(),
                                 link: r.link.as_str().into(),

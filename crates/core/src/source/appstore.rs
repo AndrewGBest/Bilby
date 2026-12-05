@@ -236,6 +236,7 @@ impl Source for MacAppStore {
                     // Apple gives a review no page of its own: where they all are.
                     link: format!("https://apps.apple.com/app/id{key}?see-all=reviews"),
                     cut: false,
+                    language: String::new(),
                 })
             })
             .take(20)

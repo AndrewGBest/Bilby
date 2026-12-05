@@ -46,6 +46,9 @@ pub struct Review {
     pub link: String,
     /// Only its opening is given here: the rest is at `link`.
     pub cut: bool,
+    /// The language it is written in, as one of Bilby's codes ("de") or the first
+    /// part of whatever the service calls it. Empty where the service does not say.
+    pub language: String,
 }
 
 #[derive(Deserialize)]
@@ -57,6 +60,29 @@ struct RawReview {
     user_display: Option<String>,
     date_created: Option<serde_json::Value>,
     version: Option<String>,
+    /// Where its writer's system was set to: "de_DE.UTF-8".
+    locale: Option<String>,
+}
+
+/// Fewer reviews than this in the person's own language, and English ones are added
+/// after them: a page with two reviews says little.
+const FEW: usize = 5;
+
+/// Reviews for someone who reads `language`: in that language first, then, where
+/// those are few, in English (which is what most are written in). `spoken` fetches
+/// the reviews in one language.
+pub fn own_language_first(language: &str, spoken: impl Fn(&str) -> Vec<Review>) -> Vec<Review> {
+    // (Anything that is not a language's code is English too: asked for as it
+    // is, and then again as English, every review would be there twice.)
+    let coded = (2..=3).contains(&language.len()) && language.chars().all(|c| c.is_ascii_lowercase());
+    if language == "en" || !coded {
+        return spoken("en");
+    }
+    let mut found = spoken(language);
+    if found.len() < FEW {
+        found.extend(spoken("en"));
+    }
+    found
 }
 
 fn as_number(value: &Option<serde_json::Value>) -> Option<f64> {
@@ -102,6 +128,18 @@ pub fn parse_reviews(json: &str) -> Result<Vec<Review>> {
                 version: tidy(r.version, 30).trim_start_matches("unknown").to_string(),
                 link: String::new(),
                 cut: false,
+                // "de_DE.UTF-8" is "de".
+                language: r
+                    .locale
+                    .unwrap_or_default()
+                    .split(['_', '-', '.', '@'])
+                    .next()
+                    .unwrap_or_default()
+                    .to_ascii_lowercase()
+                    .chars()
+                    .filter(char::is_ascii_lowercase)
+                    .take(3)
+                    .collect(),
             })
         })
         .take(REVIEWS_SHOWN)
@@ -110,12 +148,19 @@ pub fn parse_reviews(json: &str) -> Result<Vec<Review>> {
 
 /// Ask the service for an app's reviews. One request, naming the app and nothing else.
 pub fn fetch_reviews(http: &dyn Http, appstream_id: &str) -> Result<Vec<Review>> {
+    fetch_reviews_in(http, appstream_id, "en")
+}
+
+/// The same, asking for the reviews written in one language: the service keeps to
+/// it. [Asked for real on 2026-12-05: "de" brought forty reviews, all German.]
+pub fn fetch_reviews_in(http: &dyn Http, appstream_id: &str, language: &str) -> Result<Vec<Review>> {
+    let language: String = language.chars().filter(char::is_ascii_lowercase).take(3).collect();
     let id = appstream_id.trim();
     let body = serde_json::json!({
         "app_id": id,
         // Some apps are filed under the older spelling of their id.
         "compat_ids": [format!("{}.desktop", id.trim_end_matches(".desktop"))],
-        "locale": "en",
+        "locale": if language.is_empty() { "en" } else { language.as_str() },
         "distro": "unknown",
         "version": "unknown",
         "limit": REVIEWS_SHOWN,
@@ -258,6 +303,57 @@ mod tests {
     }
 
     #[test]
+    fn reviews_come_in_the_persons_language_first_and_say_which_they_are_in() {
+        let one = |language: &str| Review {
+            stars: 5,
+            title: format!("in {language}"),
+            text: String::new(),
+            author: String::new(),
+            date: String::new(),
+            version: String::new(),
+            link: String::new(),
+            cut: false,
+            language: language.to_string(),
+        };
+        let asked = std::cell::RefCell::new(Vec::new());
+        let have = |german: usize| {
+            asked.borrow_mut().clear();
+            own_language_first("de", |code| {
+                asked.borrow_mut().push(code.to_string());
+                vec![one(code); if code == "de" { german } else { 3 }]
+            })
+        };
+        // Plenty in German: English is not asked for at all.
+        assert_eq!(have(5).len(), 5);
+        assert_eq!(*asked.borrow(), ["de"]);
+        // Few: the German ones, then English ones after them.
+        let mixed: Vec<String> = have(2).into_iter().map(|r| r.language).collect();
+        assert_eq!(mixed, ["de", "de", "en", "en", "en"]);
+        assert_eq!(*asked.borrow(), ["de", "en"]);
+        // Someone who reads English is asked for once.
+        asked.borrow_mut().clear();
+        own_language_first("en", |code| {
+            asked.borrow_mut().push(code.to_string());
+            Vec::new()
+        });
+        assert_eq!(*asked.borrow(), ["en"]);
+        // So is whoever's language is no code at all.
+        for odd in ["", "DE", "pt_BR"] {
+            asked.borrow_mut().clear();
+            own_language_first(odd, |code| {
+                asked.borrow_mut().push(code.to_string());
+                Vec::new()
+            });
+            assert_eq!(*asked.borrow(), ["en"], "{odd}");
+        }
+        // The service says where each writer's system was set to: its language.
+        let json = r#"[{"rating":80,"summary":"Gut","locale":"de_DE.UTF-8"},{"rating":80,"summary":"Bien","locale":"fr"},
+            {"rating":80,"summary":"Odd","locale":"../x"},{"rating":80,"summary":"None"}]"#;
+        let said: Vec<String> = parse_reviews(json).unwrap().into_iter().map(|r| r.language).collect();
+        assert_eq!(said, ["de", "fr", "", ""]);
+    }
+
+    #[test]
     fn reviews_are_read_cleaned_and_placeholders_dropped() {
         let json = r#"[
           {"app_id":"org.example.Good","rating":100,"summary":"Does the job","description":"Simple and quick.\nNo account needed.",
@@ -279,6 +375,7 @@ mod tests {
                 version: "4.2.0".into(),
                 link: String::new(),
                 cut: false,
+                language: String::new(),
             }
         );
         assert_eq!((reviews[1].stars, reviews[1].title.as_str(), reviews[1].author.as_str()), (2, "Crashed  once", ""));
