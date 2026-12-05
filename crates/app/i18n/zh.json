@@ -2294,5 +2294,9 @@
  "A language pack is being fetched. Remove them when it is here.": "正在获取语言包。等它到了再移除。",
  "Some language packs could not be removed. Close Bilby and try again.": "有些语言包无法移除。请关闭 Bilby 后再试。",
  "Show the original": "显示原文",
- "Review {} was translated on this device. Show it as it was written": "第 {} 条评价已在此设备上翻译。显示原文"
+ "Review {} was translated on this device. Show it as it was written": "第 {} 条评价已在此设备上翻译。显示原文",
+ "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "这台电视上的 Longboard 版本较旧，还不能帮你登录 GOG。更新 Longboard 后即可用遥控器登录；现在改为打开登录窗口。",
+ "Longboard did not answer. Try signing in to GOG again.": "Longboard 没有应答。请再次尝试登录 GOG。",
+ "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "无法使用 Longboard 登录（{}）。现在改为打开登录窗口。",
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "这台电视上没有可用遥控器操作的 Longboard，安装它需要本设备的 PIN。现在改为打开登录窗口。"
 }

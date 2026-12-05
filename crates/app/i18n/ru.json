@@ -2350,5 +2350,9 @@
  "A language pack is being fetched. Remove them when it is here.": "Языковой пакет загружается. Удалите их, когда он будет получен.",
  "Some language packs could not be removed. Close Bilby and try again.": "Некоторые языковые пакеты не удалось удалить. Закройте Bilby и повторите.",
  "Show the original": "Показать оригинал",
- "Review {} was translated on this device. Show it as it was written": "Отзыв {} переведён на этом устройстве. Показать как написано"
+ "Review {} was translated on this device. Show it as it was written": "Отзыв {} переведён на этом устройстве. Показать как написано",
+ "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "Longboard на этом телевизоре старше версии, умеющей входить в GOG. Обновите Longboard, чтобы входить с пульта; вместо него открывается окно входа.",
+ "Longboard did not answer. Try signing in to GOG again.": "Longboard не ответил. Попробуйте войти в GOG ещё раз.",
+ "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Не удалось использовать Longboard для входа ({}). Вместо него открывается окно входа.",
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, которым можно управлять с пульта, не установлен на этом телевизоре, а для его установки нужен PIN-код устройства. Вместо него открывается окно входа."
 }

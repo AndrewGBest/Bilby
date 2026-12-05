@@ -182,9 +182,16 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
         notifier: Some(Arc::new(move |_title: &str, body: &str| said.lock().unwrap().push(body.to_string()))),
         runner: Some(Arc::new(move |program: &std::path::Path, args: &[String]| {
             web_record.lock().unwrap().push((program.to_path_buf(), args.join(" ")));
-            // A Longboard asked to hand back a Steam library: the person agrees.
+            // A Longboard asked to hand something back: it says at once that it knows
+            // what was asked for, and the person agrees. A Steam library, or a
+            // sign-in to GOG (GOG's one-time code).
             if let Some(to) = args.iter().find_map(|a| a.strip_prefix("--hand-back-to=")) {
-                std::fs::write(to, r#"{"steamid":"76561198000000001","owned":[570,440]}"#).unwrap();
+                std::fs::write(format!("{to}.asked"), b"").unwrap();
+                let answer = match args.iter().any(|a| a == "--hand-back=gog-sign-in") {
+                    true => r#"{"code":"one-time-code-1"}"#,
+                    false => r#"{"steamid":"76561198000000001","owned":[570,440]}"#,
+                };
+                std::fs::write(to, answer).unwrap();
             }
             Ok(())
         })),

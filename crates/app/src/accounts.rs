@@ -70,6 +70,22 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_cor
     }
 }
 
+/// The file Longboard's answer to a GOG sign-in comes back in, in the folder kept
+/// for such answers.
+const GOG_HAND_BACK: &str = "gog.json"; // (not shown)
+
+/// How asking Longboard to sign the person in to GOG went.
+enum ViaLongboard {
+    /// Not a TV: it was not asked.
+    NotTried,
+    /// It answered: a code, a no, or (never saying it was asked) that it is too old.
+    Answered(bilby_core::gog_account::HandedBack),
+    /// It is not here, and installing it needs the PIN nobody was asked for.
+    NeedsPin,
+    /// It could not be fetched or started, and why.
+    Failed(String),
+}
+
 impl App {
     /// Sign in to GitHub with a code: show it, then wait for the person to enter it at
     /// GitHub. The token that comes back is kept exactly like a pasted one.
@@ -221,16 +237,46 @@ impl App {
     /// settings, the key where sign-ins are kept.
     pub fn gog_signin(self: &Arc<Self>, ui: &AppWindow) {
         let generation = self.gog_generation.fetch_add(1, Ordering::SeqCst) + 1;
+        let via_longboard = ui.global::<Store>().get_shell() == Shell::Tv;
         ui.global::<Store>().set_gog_state(1);
+        // Nothing of an earlier try is left to be taken for this one's answer.
+        self.forget_gog_hand_back();
+        let me = self.clone();
         self.job(
             move |app| -> bilby_core::Result<Option<(bilby_core::gog_account::Account, String)>> {
                 use bilby_core::gog_account;
-                let Some(line) = (app.signin)("gog", &app.dirs.config.join("gog-session"))? else { return Ok(None) };
-                let code = gog_account::code_of(&line)
-                    .ok_or_else(|| Error::Parse("GOG's answer could not be read.".into()))?;
+                // On a TV, GOG's sign-in page is shown by Longboard, which a remote can
+                // drive; where the Longboard here is from before it knew how, or
+                // anywhere else, in the store's own small window.
+                let asked = match via_longboard {
+                    true => app.gog_ask_longboard(generation),
+                    false => ViaLongboard::NotTried,
+                };
+                let code = match asked {
+                    ViaLongboard::Answered(gog_account::HandedBack::Code(code)) => code,
+                    ViaLongboard::Answered(gog_account::HandedBack::Declined) => return Ok(None),
+                    // Longboard could not do it, for whatever reason: said, and the
+                    // store's own window opened, which is what a TV had before.
+                    other => {
+                        let why = match other {
+                            ViaLongboard::Answered(_) => Some("The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.".to_string()),
+                            ViaLongboard::NeedsPin => Some("Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.".to_string()),
+                            ViaLongboard::Failed(e) => Some(format!("Longboard could not be used to sign in ({e}). The sign-in window is opening instead.")),
+                            ViaLongboard::NotTried => None,
+                        };
+                        if let Some(why) = why {
+                            let me = me.clone();
+                            let _ = app.ui.upgrade_in_event_loop(move |ui| me.toast(&ui, &why, false));
+                        }
+                        let Some(line) = (app.signin)("gog", &app.dirs.config.join("gog-session"))? else { return Ok(None) };
+                        gog_account::code_of(&line).ok_or_else(|| Error::Parse("GOG's answer could not be read.".into()))?
+                    }
+                };
                 gog_account::library(app.catalog().http().as_ref(), &code).map(Some)
             },
             move |app, ui, result| {
+                // A Longboard fetched for this is the person's now, in their library.
+                app.record_fetched(ui);
                 if app.gog_generation.load(Ordering::SeqCst) != generation {
                     return;
                 }
@@ -292,9 +338,58 @@ impl App {
         Ok(())
     }
 
+    /// Ask Longboard to sign the person in to GOG and hand back the one-time code
+    /// GOG's page ends with. Longboard asks the person first, in its own words. That
+    /// Longboard cannot be had or used (no such thing on this system, nothing to
+    /// fetch it with, an error starting it) is an answer too, not a failed sign-in.
+    fn gog_ask_longboard(&self, generation: u64) -> ViaLongboard {
+        use bilby_core::gog_account;
+        let going = || self.gog_generation.load(Ordering::SeqCst) == generation;
+        // Installing is behind the PIN where one is set, and nobody was asked for it here.
+        if install::find_longboard(&self.dirs).is_none() && self.needs_pin_to_install("") {
+            return ViaLongboard::NeedsPin;
+        }
+        let asked = (|| -> bilby_core::Result<gog_account::HandedBack> {
+            let longboard = self.ensure_longboard(&mut |_, _| going())?;
+            // The answer comes back as a file only this user can read, removed once read.
+            let dir = self.dirs.cache.join("hand-back");
+            std::fs::create_dir_all(&dir)?;
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                let _ = std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700));
+            }
+            let file = dir.join(GOG_HAND_BACK);
+            self.forget_gog_hand_back();
+            (self.runner)(&longboard.program, &longboard.args_writing(&gog_account::longboard_args(&file), &dir))?;
+            // A Longboard that knows the request says so as soon as it has started.
+            // (Under test nothing is started, and nothing is waited for.)
+            let understood_within = std::time::Duration::from_millis(if self.inline { 150 } else { 25_000 });
+            gog_account::await_hand_back(&file, understood_within, std::time::Duration::from_secs(600), &going)
+        })();
+        self.forget_gog_hand_back();
+        match asked {
+            Ok(answer) => ViaLongboard::Answered(answer),
+            // Stopped by the person while Longboard was being fetched: a no.
+            Err(Error::Cancelled) => ViaLongboard::Answered(gog_account::HandedBack::Declined),
+            Err(e) => ViaLongboard::Failed(e.to_string()),
+        }
+    }
+
+    /// Remove what a hand-back from Longboard may have left: its answer (GOG's
+    /// one-time code) and the mark that said it was asked. Done before asking, after
+    /// the answer is read, when the person stops waiting, and on signing out: a
+    /// Longboard that answers late, to nobody, must not leave a code lying there.
+    fn forget_gog_hand_back(&self) {
+        let dir = self.dirs.cache.join("hand-back");
+        let _ = std::fs::remove_file(dir.join(GOG_HAND_BACK));
+        let _ = std::fs::remove_file(dir.join(format!("{GOG_HAND_BACK}.asked")));
+    }
+
     /// Stop waiting for a GOG sign-in, closing the sign-in window if it is open.
     pub fn gog_cancel(&self, ui: &AppWindow) {
         self.gog_generation.fetch_add(1, Ordering::SeqCst);
+        self.forget_gog_hand_back();
         close_signin_window();
         ui.global::<Store>().set_gog_state(0);
     }
@@ -302,6 +397,7 @@ impl App {
     /// Forget the GOG account: what it owns, and the sign-in window's own data.
     pub fn gog_signout(&self, ui: &AppWindow) {
         self.gog_generation.fetch_add(1, Ordering::SeqCst);
+        self.forget_gog_hand_back();
         *self.gog.write().unwrap() = None;
         // Before the save, which writes down a key the keyring could not be told to
         // forget, to be forgotten at the next start.

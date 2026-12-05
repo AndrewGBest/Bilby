@@ -566,6 +566,97 @@ fn on_a_tv_steam_sign_in_happens_in_longboard_which_hands_the_list_back() {
 }
 
 #[test]
+fn on_a_tv_gog_sign_in_happens_in_longboard_which_hands_the_code_back() {
+    let s = start("linux-tv", Shell::Tv);
+    s.store().invoke_gog_signin();
+    let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Longboard was started");
+    assert_eq!(program, s.dirs.applications.join("Longboard-x86_64.AppImage"));
+    assert!(args.starts_with("--hand-back=gog-sign-in --hand-back-to="), "{args}");
+    assert!(!args.contains("--url="), "Longboard knows GOG's page itself: {args}");
+    assert!(s.store().get_gog_signed_in(), "{}", s.store().get_toast());
+    // The store's own sign-in window was not opened for it.
+    assert!(!s.dirs.config.join("gog-session").join("cookies").exists());
+    // The answer and the mark that said "asked" are both gone once read.
+    let left = s.dirs.cache.join("hand-back");
+    assert!(!left.join("gog.json").exists() && !left.join("gog.json.asked").exists());
+}
+
+/// A Longboard from before it could sign anyone in to GOG never says it was asked:
+/// the store does not wait on it, says why, and opens its own sign-in window.
+#[test]
+fn a_longboard_too_old_to_sign_in_to_gog_is_not_waited_for() {
+    init_backend();
+    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    let dirs = dirs_in(&temp_root());
+    let started: Arc<Mutex<Vec<String>>> = Arc::default();
+    let noted = started.clone();
+    let options = Options {
+        demo: true,
+        inline: true,
+        platform: Some(Platform::preset("linux-tv").unwrap()),
+        shell: Some(Shell::Tv),
+        dirs: Some(dirs.clone()),
+        // It starts, shows a page, and writes nothing.
+        runner: Some(Arc::new(move |_program: &std::path::Path, args: &[String]| {
+            noted.lock().unwrap().push(args.join(" "));
+            Ok(())
+        })),
+        signin: Some(Arc::new(|site: &str, session: &std::path::Path| {
+            assert_eq!(site, "gog");
+            std::fs::create_dir_all(session)?;
+            std::fs::write(session.join("cookies"), b"stand-in")?;
+            Ok(Some(r#"{"code":"one-time-code-1"}"#.to_string()))
+        })),
+        ..Default::default()
+    };
+    let (ui, _app) = build(&options).unwrap();
+    let store = ui.global::<Store>();
+    store.invoke_gog_signin();
+    assert!(
+        started.lock().unwrap().iter().any(|args| args.starts_with("--hand-back=gog-sign-in ")),
+        "Longboard was asked first"
+    );
+    assert!(dirs.config.join("gog-session").join("cookies").exists(), "then the store's own window");
+    assert!(store.get_gog_signed_in(), "{}", store.get_toast());
+    assert!(!dirs.cache.join("hand-back").join("gog.json.asked").exists());
+}
+
+/// Where Longboard cannot be started at all, signing in to GOG is not broken by it:
+/// the store's own window, as before there was another way.
+#[test]
+fn a_longboard_that_cannot_be_started_does_not_stop_a_gog_sign_in() {
+    init_backend();
+    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    let dirs = dirs_in(&temp_root());
+    let options = Options {
+        demo: true,
+        inline: true,
+        platform: Some(Platform::preset("linux-tv").unwrap()),
+        shell: Some(Shell::Tv),
+        dirs: Some(dirs.clone()),
+        runner: Some(Arc::new(|_program: &std::path::Path, _args: &[String]| {
+            Err(bilby_core::Error::Unsupported("it will not start here".to_string()))
+        })),
+        signin: Some(Arc::new(|_site: &str, session: &std::path::Path| {
+            std::fs::create_dir_all(session)?;
+            std::fs::write(session.join("cookies"), b"stand-in")?;
+            Ok(Some(r#"{"code":"one-time-code-1"}"#.to_string()))
+        })),
+        ..Default::default()
+    };
+    let (ui, _app) = build(&options).unwrap();
+    let store = ui.global::<Store>();
+    store.invoke_gog_signin();
+    assert!(dirs.config.join("gog-session").join("cookies").exists(), "the store's own window was used");
+    assert!(store.get_gog_signed_in(), "{}", store.get_toast());
+    // The Longboard that was fetched for it is in the library all the same.
+    assert!(State::load(&dirs.config.join("demo-state.json"))
+        .library
+        .iter()
+        .any(|app| app.id == "github:AndrewGBest/Longboard"));
+}
+
+#[test]
 fn a_tv_app_page_is_sections_to_move_down_through_and_open() {
     // Without motion, so the page is where it is going at once: the test's clock stands still.
     let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
