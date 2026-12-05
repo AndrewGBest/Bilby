@@ -2287,5 +2287,9 @@
  "When you close this window": "जब आप यह विंडो बंद करें",
  "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby सिस्टम ट्रे में रह सकता है, जहाँ वह अपडेट खोजता रहता है, या पूरी तरह बंद हो सकता है। आप इसे सेटिंग्स में बदल सकते हैं।",
  "Close Bilby": "Bilby बंद करें",
- "Keep it in the tray": "ट्रे में रखें"
+ "Keep it in the tray": "ट्रे में रखें",
+ "That is too long to translate here.": "यह यहाँ अनुवाद करने के लिए बहुत लंबा है।",
+ "The language pack from {} to {} could not be read: {}": "{} से {} का भाषा पैक पढ़ा नहीं जा सका: {}",
+ "The language pack from {} to {} is not on this device.": "{} से {} का भाषा पैक इस डिवाइस पर नहीं है।",
+ "There is nothing to translate between.": "अनुवाद करने के लिए कुछ नहीं है।"
 }

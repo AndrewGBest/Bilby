@@ -2259,5 +2259,9 @@
  "When you close this window": "이 창을 닫을 때",
  "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby는 시스템 트레이에 남아 업데이트를 계속 확인하거나 완전히 종료할 수 있습니다. 설정에서 바꿀 수 있습니다.",
  "Close Bilby": "Bilby 닫기",
- "Keep it in the tray": "트레이에 유지"
+ "Keep it in the tray": "트레이에 유지",
+ "That is too long to translate here.": "너무 길어서 여기서 번역할 수 없습니다.",
+ "The language pack from {} to {} could not be read: {}": "{}에서 {}(으)로의 언어 팩을 읽을 수 없습니다: {}",
+ "The language pack from {} to {} is not on this device.": "{}에서 {}(으)로의 언어 팩이 이 기기에 없습니다.",
+ "There is nothing to translate between.": "번역할 언어가 없습니다."
 }

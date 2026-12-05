@@ -2259,5 +2259,9 @@
  "When you close this window": "このウィンドウを閉じるとき",
  "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.": "Bilby はシステムトレイに残ってアップデートの確認を続けることも、完全に終了することもできます。設定で変更できます。",
  "Close Bilby": "Bilby を終了",
- "Keep it in the tray": "トレイに残す"
+ "Keep it in the tray": "トレイに残す",
+ "That is too long to translate here.": "長すぎるため、ここでは翻訳できません。",
+ "The language pack from {} to {} could not be read: {}": "{} から {} への言語パックを読み込めませんでした: {}",
+ "The language pack from {} to {} is not on this device.": "{} から {} への言語パックはこのデバイスにありません。",
+ "There is nothing to translate between.": "翻訳する言語がありません。"
 }

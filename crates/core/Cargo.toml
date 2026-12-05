@@ -45,6 +45,10 @@ sha1 = "0.11"
 # of it without the script being run. Reading only, and only the one way of packing
 # those installers use, through the `flate2` already here.
 zip = { version = "9.9", default-features = false, features = ["deflate-flate2"] }
+# Translating on the device, with the models Firefox's translator uses. Its scalar
+# kernel only ("portable"): pure Rust, the same on every system, and no instruction a
+# processor might lack. Pinned: it reads one generation of model files.
+fxtranslate = { version = "=0.5.0", default-features = false, features = ["portable", "icu-segmenter"] }
 # GOG says what each of its downloads should add up to as an MD5, and nothing stronger.
 # The same family as the two above.
 md-5 = "0.11"
