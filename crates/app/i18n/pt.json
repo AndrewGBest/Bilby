@@ -2278,5 +2278,9 @@
  "To add to {}. Each is installed from its own page, and needs the app itself.": "Para adicionar a {}. Cada um instala-se a partir da sua própria página e precisa da própria aplicação.",
  "An add-on for {}. It is of no use without it.": "Um suplemento para {}. Não serve para nada sem ela.",
  "See the app": "Ver a aplicação",
- "Installed from Flathub. The app it adds to will find it the next time it starts.": "Instalado a partir do Flathub. A aplicação a que se junta irá encontrá-lo da próxima vez que iniciar."
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Instalado a partir do Flathub. A aplicação a que se junta irá encontrá-lo da próxima vez que iniciar.",
+ "See review {} where it was written": "Ver a avaliação {} onde foi escrita",
+ "See it where it was written": "Ver onde foi escrita",
+ "OK: read the full review": "OK: ler a avaliação completa",
+ "OK: see it where it was written": "OK: ver onde foi escrita"
 }

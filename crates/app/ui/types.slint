@@ -219,8 +219,10 @@ export struct ReviewRow {
     text: string,
     // "Ana  ·  2026-10-02  ·  version 4.1"
     meta: string,
-    // Where the whole of it can be read, when only its opening is shown.
+    // Where it was written, to be read there. Empty where reviews have no page.
     link: string,
+    // Only its opening is shown: the rest is at the link.
+    cut: bool,
 }
 
 // Somewhere a review of the open app can be left.

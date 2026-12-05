@@ -1982,6 +1982,14 @@ msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
 msgstr "OK pausa · Esquerda e Direita movem · Cima e Baixo para o som · Voltar fecha"
 
+msgctxt "TvShell"
+msgid "OK: read the full review"
+msgstr "OK: ler a avaliação completa"
+
+msgctxt "TvShell"
+msgid "OK: see it where it was written"
+msgstr "OK: ver onde foi escrita"
+
 msgctxt "SettingsCards"
 msgid "Off"
 msgstr "Desativado"
@@ -2877,6 +2885,14 @@ msgstr "Ver em {}"
 msgctxt "SourceRow"
 msgid "See it there"
 msgstr "Ver lá"
+
+msgctxt "DetailsBody"
+msgid "See it where it was written"
+msgstr "Ver onde foi escrita"
+
+msgctxt "DetailsBody"
+msgid "See review {} where it was written"
+msgstr "Ver a avaliação {} onde foi escrita"
 
 msgctxt "DetailsBody"
 msgid "See the app"

@@ -2306,5 +2306,9 @@
  "To add to {}. Each is installed from its own page, and needs the app itself.": "Дополнения для {}. Каждое устанавливается со своей страницы и требует самого приложения.",
  "An add-on for {}. It is of no use without it.": "Дополнение для {}. Без него оно бесполезно.",
  "See the app": "Открыть приложение",
- "Installed from Flathub. The app it adds to will find it the next time it starts.": "Установлено из Flathub. Приложение, которое оно дополняет, найдёт его при следующем запуске."
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Установлено из Flathub. Приложение, которое оно дополняет, найдёт его при следующем запуске.",
+ "See review {} where it was written": "Открыть отзыв {} там, где он написан",
+ "See it where it was written": "Открыть там, где он написан",
+ "OK: read the full review": "OK: прочитать отзыв целиком",
+ "OK: see it where it was written": "OK: открыть там, где он написан"
 }

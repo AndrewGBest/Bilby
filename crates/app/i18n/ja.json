@@ -2250,5 +2250,9 @@
  "To add to {}. Each is installed from its own page, and needs the app itself.": "{} に追加するもの。それぞれ専用のページからインストールし、アプリ本体が必要です。",
  "An add-on for {}. It is of no use without it.": "{} 用のアドオンです。本体がなければ役に立ちません。",
  "See the app": "アプリを見る",
- "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub からインストールしました。追加先のアプリは次回の起動時にこれを見つけます。"
+ "Installed from Flathub. The app it adds to will find it the next time it starts.": "Flathub からインストールしました。追加先のアプリは次回の起動時にこれを見つけます。",
+ "See review {} where it was written": "レビュー {} を書かれた場所で見る",
+ "See it where it was written": "書かれた場所で見る",
+ "OK: read the full review": "OK：レビュー全文を読む",
+ "OK: see it where it was written": "OK：書かれた場所で見る"
 }

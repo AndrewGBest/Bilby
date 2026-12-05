@@ -1860,7 +1860,10 @@ export component TvShell inherits Rectangle {
                         root.w-ok();
                     }
                 } else if (root.reading) {
-                    if (event.text == Key.DownArrow || event.text == Key.RightArrow) {
+                    // OK on a review opens it where it was written.
+                    if ((event.text == Key.Return || event.text == " ") && Store.reviews[root.rev].link != "") {
+                        Store.open-url(Store.reviews[root.rev].link);
+                    } else if (event.text == Key.DownArrow || event.text == Key.RightArrow) {
                         root.rev = min(Store.reviews.length - 1, root.rev + 1);
                     } else if (event.text == Key.UpArrow || event.text == Key.LeftArrow) {
                         if (root.rev == 0) {
@@ -4403,10 +4406,16 @@ export component TvShell inherits Rectangle {
                             }
                         }
                         Text { text: Store.reviews[root.rev].meta; color: Theme.text-dim; font-size: 12 * u; overflow: elide; }
+                        if Store.reviews[root.rev].link != "" : Text {
+                            text: (Store.reviews[root.rev].cut ? @tr("OK: read the full review") : @tr("OK: see it where it was written")) + "  ↗";
+                            color: Theme.accent;
+                            font-size: 12 * u;
+                            font-weight: 600;
+                        }
                     }
                 }
                 Text {
-                    text: @tr("Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use.");
+                    text: Store.is-steam ? @tr("Reviews are written by people who own the game, on Steam.") : @tr("Reviews are written by other people and come from the ratings service the GNOME and KDE app stores use.");
                     color: Theme.text-dim;
                     font-size: 12 * u;
                     wrap: word-wrap;

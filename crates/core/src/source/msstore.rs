@@ -382,6 +382,7 @@ impl Source for MicrosoftStore {
                     date: review.submitted_date_time_utc.unwrap_or_default().chars().take(10).collect(),
                     version: String::new(),
                     link: String::new(),
+                    cut: false,
                 })
             })
             .take(20)

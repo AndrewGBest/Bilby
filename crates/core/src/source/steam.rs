@@ -1372,10 +1372,12 @@ impl Source for Steam {
                     },
                     date: crate::model::date_from_unix(written.timestamp_created),
                     version: String::new(),
-                    link: match long && numbered {
+                    // Each review has a page of its own on Steam, long or short.
+                    link: match numbered {
                         true => format!("https://steamcommunity.com/profiles/{account}/recommended/{key}/"),
                         false => String::new(),
                     },
+                    cut: long && numbered,
                 }
             })
             .collect()
@@ -1493,6 +1495,39 @@ mod tests {
         assert_eq!(found[1].4.iter().position(|t| *t == 9), Some(3), "Strategy, but far down");
         assert_eq!(tag_of_kind("strategy"), Some(9));
         assert_eq!(tag_of_kind("launchers"), None, "not a kind Steam tags");
+    }
+
+    /// Each review leads to its own page on Steam, long or short; only a long one
+    /// is cut, and says so.
+    #[test]
+    fn a_review_leads_to_its_own_page_on_steam() {
+        struct Reviews;
+        impl Http for Reviews {
+            fn get(&self, url: &str) -> Result<String> {
+                if !url.contains("/ajaxappreviews/620?") {
+                    return Err(Error::NotFound(url.to_string()));
+                }
+                let long = "A long one. ".repeat(100);
+                Ok(format!(
+                    r#"{{"reviews":[
+                        {{"review":"Short and good","voted_up":true,"timestamp_created":1700000000,"author":{{"steamid":"76561198000000001","playtime_forever":600}}}},
+                        {{"review":"{long}","voted_up":false,"timestamp_created":1700000000,"author":{{"steamid":"76561198000000002","playtime_forever":60}}}},
+                        {{"review":"By nobody known","voted_up":true,"timestamp_created":1700000000,"author":{{"steamid":"../x"}}}}]}}"#
+                ))
+            }
+            fn download(&self, url: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+                Err(Error::NotFound(url.to_string()))
+            }
+        }
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        let reviews = Steam::new(Arc::new(Reviews), &linux).reviews("620");
+        assert_eq!(reviews.len(), 3);
+        assert_eq!(reviews[0].link, "https://steamcommunity.com/profiles/76561198000000001/recommended/620/");
+        assert!(!reviews[0].cut && reviews[0].text == "Short and good");
+        assert_eq!(reviews[1].link, "https://steamcommunity.com/profiles/76561198000000002/recommended/620/");
+        assert!(reviews[1].cut && reviews[1].text.chars().count() < 1200);
+        // An account that is not a number makes no address.
+        assert!(reviews[2].link.is_empty() && !reviews[2].cut);
     }
 
     #[test]

@@ -1023,6 +1023,8 @@ fn mac_app_store_apps_are_found_and_handed_to_the_app_store() {
     assert_eq!((reviews[0].stars, reviews[0].title.as_str()), (5, "The whole enchilada"));
     assert!(reviews.iter().all(|r| !r.text.is_empty() && !r.author.is_empty() && r.date.len() == 10));
     assert_eq!(reviews[0].version, "4.2");
+    // Apple gives a review no page of its own: each leads to where they all are.
+    assert!(reviews.iter().all(|r| r.link == "https://apps.apple.com/app/id6746662575?see-all=reviews" && !r.cut));
     assert!(source.reviews("1").is_empty() && source.reviews("../x").is_empty());
 }
 
@@ -1173,6 +1175,8 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
     assert_eq!(reviews.len(), 3);
     assert!(reviews.iter().all(|r| (1..=5).contains(&r.stars) && !r.text.is_empty() && r.date.len() == 10));
     assert!(!reviews[0].author.is_empty() && !reviews[0].title.is_empty());
+    // GOG's are read on the game's page: each leads there.
+    assert!(reviews.iter().all(|r| r.link == "https://www.gog.com/en/game/stardew_valley" && !r.cut));
 
     // It runs on all three systems; each is offered its own, and all lead to GOG's page.
     let release = &source.releases("1453375253").unwrap()[0];
