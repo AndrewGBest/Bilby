@@ -6,6 +6,38 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.3.1 (2026-12-04)
+
+### Fixed
+
+- Signing in to GOG works again. GOG changed the "are you a human" check on its sign-in
+  page, which Bilby's sign-in window was stopping, so "Log in now" did nothing.
+- Trailers no longer hitch every few seconds. The next piece of a video was fetched only
+  when the one before had been played, so the picture stood still at each join until it
+  arrived; pieces are now fetched ahead.
+- Text is drawn more evenly, most of all small text in the dark theme, whose thin
+  strokes came out fainter than the rest. Bilby now draws with Skia. If a window does
+  not appear on some machine, starting Bilby with `SLINT_BACKEND=winit-femtovg` draws
+  as before.
+- Every download of Bilby carries the licences of Skia and of the libraries built into
+  it. The Android package, which has drawn with Skia all along, was missing them.
+
+### New
+
+- Sign-ins (to GitHub, a torrent client's password, a Prowlarr or Jackett key) are kept
+  in your system's keyring where there is one, encrypted and out of Bilby's own files;
+  those you already have move there by themselves. Where no keyring is found, they
+  stay in a private file as before, and Settings › Accounts says so and shows the
+  keyrings your system can install.
+- Signing in to GOG now keeps GOG's key to your account, where your other sign-ins are
+  kept. Nothing uses it yet: it is there so that a later version can install the games
+  you own without asking you to sign in each time. Signing out removes it.
+- The link beside an app's main button says what really lies behind it. "Other
+  versions and files" only where there are some. Where the app comes one way, in one
+  version, it is "What will happen?", and one press shows what installing it does.
+  Where nothing fits the device, it names the files left out, with how many, and one
+  press lists them. On a TV, "Versions and files" is there only where there is a choice.
+
 ## 0.3.0 (2026-12-04)
 
 ### New
