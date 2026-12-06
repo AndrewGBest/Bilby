@@ -2314,5 +2314,6 @@
  "Fetched from GOG, checked, and added to the game it is for.": "GOG から取得して確認し、対象のゲームに追加しました。",
  "The game has a folder where this content has a file: {}": "このコンテンツがファイルを置く場所に、ゲームのフォルダーがあります: {}",
  "This is extra content for a game that is not installed here. Install the game first.": "これは、ここにインストールされていないゲームの追加コンテンツです。先にゲームをインストールしてください。",
- "It is put into the game it is for, which has to be installed here already": "対象のゲームの中に置かれます。そのゲームがここにインストール済みである必要があります"
+ "It is put into the game it is for, which has to be installed here already": "対象のゲームの中に置かれます。そのゲームがここにインストール済みである必要があります",
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} をライブラリから削除しました。そのファイルは、ゲームを削除するまでゲーム内に残ります。"
 }

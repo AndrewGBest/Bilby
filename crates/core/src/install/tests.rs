@@ -1248,6 +1248,17 @@ mod gog_games {
         assert_eq!(gog::parts_of("gog-game://9/linux/for/7"), Some((9, "linux")));
         assert_eq!(gog::game_of("gog-game://9/linux/for/7"), Some(7));
         assert_eq!(gog::game_of("gog-game://9/linux"), None);
+        // Put into its game, the library's entry names the game; only saved or
+        // opened (a file is handed back), or a game itself, it names none.
+        let outcome = |file: Option<&str>| crate::install::Outcome {
+            message: String::new(),
+            file: file.map(std::path::PathBuf::from),
+            store_managed: false,
+            flatpak_app: None,
+        };
+        assert_eq!(gog::put_into("gog-game://9/linux/for/7", &outcome(None)), Some("gog:7".to_string()));
+        assert_eq!(gog::put_into("gog-game://9/mac/for/7", &outcome(Some("setup.pkg"))), None);
+        assert_eq!(gog::put_into("gog-game://9/linux", &outcome(None)), None);
         for not in [
             "gog-game://9/linux/for/",
             "gog-game://9/linux/for/x",

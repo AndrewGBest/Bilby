@@ -2342,5 +2342,6 @@
  "Fetched from GOG, checked, and added to the game it is for.": "Obtido da GOG, verificado e adicionado ao jogo a que se destina.",
  "The game has a folder where this content has a file: {}": "O jogo tem uma pasta onde este conteúdo tem um ficheiro: {}",
  "This is extra content for a game that is not installed here. Install the game first.": "Isto é conteúdo adicional para um jogo que não está instalado aqui. Instale primeiro o jogo.",
- "It is put into the game it is for, which has to be installed here already": "É colocado no jogo a que se destina, que já tem de estar instalado aqui"
+ "It is put into the game it is for, which has to be installed here already": "É colocado no jogo a que se destina, que já tem de estar instalado aqui",
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} foi removido da sua biblioteca. Os ficheiros ficam no jogo até o jogo ser removido."
 }

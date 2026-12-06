@@ -81,6 +81,15 @@ pub fn folder_of(dirs: &Dirs, program: &Path) -> Option<PathBuf> {
     (inside.components().count() > 1).then(|| games.join(first))
 }
 
+/// The game a finished install put extra content into, as the library names it
+/// (`gog:1854689188`): for the library's entry, so that the content leaves with its
+/// game. Nothing where the installer was only saved or opened: nothing was put
+/// anywhere by the store then.
+pub fn put_into(asset_url: &str, outcome: &Outcome) -> Option<String> {
+    let game = game_of(asset_url).filter(|_| outcome.file.is_none())?;
+    Some(crate::model::AppId::new(crate::model::SourceKind::Gog, game.to_string()).to_string())
+}
+
 /// Fetch the installer and set the game up. See the module's own words.
 pub fn carry_out(
     http: &dyn Http,

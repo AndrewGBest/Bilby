@@ -493,11 +493,29 @@ impl App {
             return;
         }
         let mut removed = None;
-        self.update_state(ui, |state| removed = state.remove(id));
+        // What was put into it (extra content for a game) leaves the library with it.
+        let mut with_it: Vec<String> = Vec::new();
+        self.update_state(ui, |state| {
+            let inside = |app: &&InstalledApp| !app.inside.is_empty() && app.inside.eq_ignore_ascii_case(id);
+            with_it = state.library.iter().filter(inside).map(|app| app.id.clone()).collect();
+            removed = state.remove(id);
+        });
         // Not the store's own: something else put it on the device.
         let Some(entry) = removed else { return self.uninstall_outside(ui, id) };
+        // What is known of updates for it goes, and for anything that left with it.
         self.updates.lock().unwrap().remove(id);
+        for id in &with_it {
+            self.updates.lock().unwrap().remove(id);
+        }
         let mut message = format!("{} removed from your library", entry.name);
+        // Extra content that was put into a game: its files are among the game's
+        // own now, and which were the game's before is not known. Said, not hidden.
+        if !entry.inside.is_empty() {
+            message = format!(
+                "{} removed from your library. Its files stay in the game until the game is removed.",
+                entry.name
+            );
+        }
         // Only files the store itself placed, and only inside its own Applications folder.
         if let (true, Some(path)) = (entry.store_managed, entry.path.as_deref()) {
             let path = PathBuf::from(path);
