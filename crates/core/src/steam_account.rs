@@ -36,6 +36,21 @@ pub struct Account {
 pub const MOST_PLAYED: usize = 50_000;
 
 impl Account {
+    /// This answer, with what the account was known to own before kept as well. Steam's
+    /// interface (asked with a Web API key) names the account's games only; the
+    /// store's own list (from a sign-in) also names its add-ons, soundtracks and other
+    /// things bought, which would otherwise stop showing as owned. Only for the same
+    /// account. \[Seen with the maintainer's account: 2,991 on the store's list, 798
+    /// games from the interface.\]
+    pub fn keeping_what_was_owned(mut self, before: Option<&Account>) -> Account {
+        if let Some(before) = before.filter(|before| before.steamid == self.steamid) {
+            self.owned.extend_from_slice(&before.owned);
+            self.owned.sort_unstable();
+            self.owned.dedup();
+        }
+        self
+    }
+
     pub fn owns(&self, app: u32) -> bool {
         self.owned.binary_search(&app).is_ok()
     }
@@ -119,6 +134,20 @@ pub fn await_hand_back(file: &Path, limit: Duration, going: &dyn Fn() -> bool) -
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn an_answer_of_games_only_keeps_the_add_ons_known_before() {
+        let before = Account { steamid: "76561198000000001".into(), owned: vec![440, 441, 570], played: Vec::new() };
+        let games = Account { steamid: "76561198000000001".into(), owned: vec![440, 620], played: Vec::new() };
+        assert_eq!(games.clone().keeping_what_was_owned(Some(&before)).owned, [440, 441, 570, 620]);
+        assert_eq!(games.clone().keeping_what_was_owned(None).owned, [440, 620]);
+        let someone_else = Account { steamid: "76561198000000002".into(), ..before };
+        assert_eq!(
+            games.keeping_what_was_owned(Some(&someone_else)).owned,
+            [440, 620],
+            "another account's are not kept"
+        );
+    }
 
     #[test]
     fn a_handed_back_line_is_read_strictly() {

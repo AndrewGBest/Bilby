@@ -733,7 +733,10 @@ impl App {
                         if let Some(key) = app.keeper.take(bilby_core::secrets::STEAM_KEY) {
                             let http = app.catalog().http();
                             match bilby_core::steam_qr::owned_with_key(http.as_ref(), &key, &steamid) {
-                                Ok(account) => return Ok(Some(serde_line(&account))),
+                                Ok(account) => {
+                                    let before = app.steam.read().unwrap().clone();
+                                    return Ok(Some(serde_line(&account.keeping_what_was_owned(before.as_ref()))));
+                                }
                                 // Steam no longer takes the key (taken away on its page, say):
                                 // the window's way, where there is one, and said in Settings.
                                 Err(Error::Status { code: 401 | 403, .. }) => {
