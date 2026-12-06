@@ -2362,6 +2362,10 @@ msgctxt "VideoControls"
 msgid "Play"
 msgstr "चलाएँ"
 
+msgctxt "TvShell"
+msgid "Play time"
+msgstr "खेलने का समय"
+
 msgctxt "SettingsCards"
 msgid "Play trailers in Bilby"
 msgstr "ट्रेलर Bilby में चलाएँ"

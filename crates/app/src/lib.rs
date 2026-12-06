@@ -268,6 +268,9 @@ pub struct App {
     picture_failures: Mutex<HashMap<String, u8>>,
     opener: Opener,
     launcher: Opener,
+    /// Programs are started by the store's own launcher, which also says how long
+    /// they run (not so where a test starts them its own way).
+    times_play: bool,
     runner: Runner,
     signin: SignIn,
     /// Under test: who plays the person's phone, when a code is shown for it.

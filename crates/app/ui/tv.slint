@@ -3723,6 +3723,7 @@ export component TvShell inherits Rectangle {
                 if Store.app.downloads != "" : TvFact { u: root.u; name: @tr("Downloads"); value: Store.app.downloads + " " + Store.app.downloads-note; }
                 if Store.app.popularity != "" : TvFact { u: root.u; name: @tr("Popularity"); value: @tr("{0} on {1}", Store.app.popularity, Store.app.source); }
                 if Store.app.version != "" : TvFact { u: root.u; name: @tr("Version"); value: Store.app.version; }
+                if Store.played != "" : TvFact { u: root.u; name: @tr("Play time"); value: Store.played; }
                 if Store.release-date != "" : TvFact { u: root.u; name: @tr("Released"); value: Store.release-date; }
                 if Store.license != "" : TvFact { u: root.u; name: @tr("Licence"); value: Store.license-kind != "" ? Store.license-kind : Store.license; }
                 if Store.source-notes != "" : Text { text: Store.source-notes; color: Theme.text-dim; font-size: 12 * u; wrap: word-wrap; }

@@ -2359,6 +2359,10 @@ msgctxt "VideoControls"
 msgid "Play"
 msgstr "播放"
 
+msgctxt "TvShell"
+msgid "Play time"
+msgstr "游玩时间"
+
 msgctxt "SettingsCards"
 msgid "Play trailers in Bilby"
 msgstr "在 Bilby 中播放预告片"

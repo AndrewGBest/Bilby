@@ -373,6 +373,48 @@ pub fn launch(path: &Path) -> Result<()> {
 /// error did not start, and saying "Opening…" would be untrue: what it printed is
 /// turned into the reason, in words a person can act on where the cause is known.
 pub fn launch_watched(path: &Path, args: &[String], watch: std::time::Duration) -> Result<()> {
+    start_watched(path, args, watch).map(|_| ())
+}
+
+/// Start a program as [`launch`] does, and say how long it runs: `played` is told
+/// every five minutes how much longer it has run, and what is left when it ends.
+/// Told as it goes, not only at the end, so that little of the time is lost when
+/// the store itself is closed before the program is. (Not more often: each telling
+/// is written down, and a file rewritten every minute for hours is wear for nothing.)
+///
+/// A program that hands over to another and ends at once (a launcher of its own)
+/// is timed only as long as it runs itself.
+pub fn launch_timed(path: &Path, mut played: Box<dyn FnMut(u64) + Send>) -> Result<()> {
+    let Some((mut child, started)) = start_watched(path, &[], std::time::Duration::from_millis(2500))? else {
+        return Ok(());
+    };
+    std::thread::spawn(move || {
+        let mut told = 0u64;
+        loop {
+            let ended = !matches!(child.try_wait(), Ok(None));
+            let run = started.elapsed().as_secs();
+            if ended || run >= told + 300 {
+                if run > told {
+                    played(run - told);
+                }
+                told = run;
+            }
+            if ended {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(500));
+        }
+    });
+    Ok(())
+}
+
+/// Start a program and watch its first moments (see [`launch_watched`]). Hands back
+/// the program where it is still running when the watching is over.
+fn start_watched(
+    path: &Path,
+    args: &[String],
+    watch: std::time::Duration,
+) -> Result<Option<(std::process::Child, std::time::Instant)>> {
     use std::io::Read;
     use std::process::{Command, Stdio};
     let mut child = not_while_busy(|| {
@@ -401,10 +443,14 @@ pub fn launch_watched(path: &Path, args: &[String], watch: std::time::Duration) 
         });
     }
     let started = std::time::Instant::now();
+    let mut running = false;
     let failed = loop {
         match child.try_wait() {
             Ok(Some(status)) => break !status.success(),
-            Ok(None) if started.elapsed() >= watch => break false,
+            Ok(None) if started.elapsed() >= watch => {
+                running = true;
+                break false;
+            }
             Ok(None) => std::thread::sleep(std::time::Duration::from_millis(100)),
             Err(_) => break false,
         }
@@ -418,7 +464,7 @@ pub fn launch_watched(path: &Path, args: &[String], watch: std::time::Duration) 
     if failed {
         return Err(Error::Unsupported(why_it_closed(&said)));
     }
-    Ok(())
+    Ok(running.then_some((child, started)))
 }
 
 /// The reason a program gave for not starting, for a person. Known causes get advice;

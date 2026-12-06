@@ -2375,5 +2375,9 @@
  "Yours on GOG": "Ваши на GOG",
  "Games you own there and have not installed. Open one to install it.": "Игры, которые у вас там есть и ещё не установлены. Откройте игру, чтобы установить её.",
  "Show all of your GOG games": "Показать все ваши игры GOG",
- "Show fewer of your GOG games": "Показать меньше ваших игр GOG"
+ "Show fewer of your GOG games": "Показать меньше ваших игр GOG",
+ "Last played {}": "Последний запуск {}",
+ "Play time": "Время в игре",
+ "{} h {} min played": "Сыграно {} ч {} мин",
+ "{} min played": "Сыграно {} мин"
 }

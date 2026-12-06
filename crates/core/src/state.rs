@@ -215,6 +215,17 @@ pub struct InstalledApp {
     /// files are among the game's, and go when the game goes.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub inside: String,
+    /// How long it has run, in seconds, when started from the store; and when it
+    /// was last started from here (seconds since the Unix epoch). Nothing is known
+    /// of time it ran when started any other way.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub played: u64,
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub last_played: u64,
+}
+
+fn is_zero(n: &u64) -> bool {
+    *n == 0
 }
 
 /// An app marked to come back to. Enough is kept to show it without the network.
@@ -406,9 +417,25 @@ impl State {
         }
     }
 
-    pub fn record_install(&mut self, app: InstalledApp) {
+    pub fn record_install(&mut self, mut app: InstalledApp) {
+        // A newer version of something that was here is the same thing to whoever
+        // plays it: how long, and when last, stay.
+        if let Some(before) = self.installed(&app.id) {
+            app.played = app.played.max(before.played);
+            app.last_played = app.last_played.max(before.last_played);
+        }
         self.library.retain(|a| !a.id.eq_ignore_ascii_case(&app.id));
         self.library.insert(0, app);
+    }
+
+    /// Something in the library was started from the store, or has run `seconds`
+    /// more since: when it was last started and how long it has run are kept.
+    /// Says whether it is in the library.
+    pub fn note_played(&mut self, id: &str, seconds: u64, now: u64) -> bool {
+        let Some(entry) = self.library.iter_mut().find(|a| a.id.eq_ignore_ascii_case(id)) else { return false };
+        entry.played = entry.played.saturating_add(seconds);
+        entry.last_played = entry.last_played.max(now);
+        true
     }
 
     /// Forget an app. Returns the entry so the caller can delete a store-managed file.
@@ -562,6 +589,10 @@ impl InstalledApp {
         // that is said on this device, by its person. (What was kept at its version
         // stays kept: that only ever holds an update back.)
         self.auto_update = None;
+        // How long something was played here, and when, is this device's own: a
+        // list for another device says what is installed, not what was done.
+        self.played = 0;
+        self.last_played = 0;
     }
 
     pub fn new(summary: &AppSummary, version: &str, label: &str, file: &str, now: u64) -> InstalledApp {
@@ -583,6 +614,8 @@ impl InstalledApp {
             seen: None,
             auto_update: None,
             inside: String::new(),
+            played: 0,
+            last_played: 0,
         }
     }
 }
@@ -648,7 +681,32 @@ mod tests {
             seen: None,
             auto_update: None,
             inside: String::new(),
+            played: 0,
+            last_played: 0,
         }
+    }
+
+    #[test]
+    fn how_long_something_was_played_is_kept_through_an_update() {
+        let mut state = State::default();
+        state.record_install(app("gog:7", "1.0"));
+        assert!(!serde_json::to_string(&state.library[0]).unwrap().contains("played"), "nothing to say yet");
+        assert!(state.note_played("GOG:7", 0, 1_000));
+        assert!(state.note_played("gog:7", 60, 1_060) && state.note_played("gog:7", 45, 1_105));
+        assert!(!state.note_played("gog:8", 60, 1_200), "not in the library");
+        assert_eq!((state.library[0].played, state.library[0].last_played), (105, 1_105));
+        // Written and read back, and still there after a newer version is installed.
+        let read: InstalledApp = serde_json::from_str(&serde_json::to_string(&state.library[0]).unwrap()).unwrap();
+        assert_eq!((read.played, read.last_played), (105, 1_105));
+        state.record_install(app("gog:7", "2.0"));
+        assert_eq!(
+            (state.library[0].version.as_str(), state.library[0].played, state.library[0].last_played),
+            ("2.0", 105, 1_105)
+        );
+        // Removed and installed afresh, it starts from nothing.
+        state.remove("gog:7");
+        state.record_install(app("gog:7", "2.0"));
+        assert_eq!(state.library[0].played, 0);
     }
 
     #[test]

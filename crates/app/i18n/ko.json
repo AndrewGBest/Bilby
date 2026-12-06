@@ -2319,5 +2319,9 @@
  "Yours on GOG": "GOG의 내 게임",
  "Games you own there and have not installed. Open one to install it.": "그곳에서 보유하고 있지만 아직 설치하지 않은 게임입니다. 하나를 열어 설치하세요.",
  "Show all of your GOG games": "내 GOG 게임 모두 보기",
- "Show fewer of your GOG games": "내 GOG 게임 적게 보기"
+ "Show fewer of your GOG games": "내 GOG 게임 적게 보기",
+ "Last played {}": "마지막 플레이: {}",
+ "Play time": "플레이 시간",
+ "{} h {} min played": "{}시간 {}분 플레이",
+ "{} min played": "{}분 플레이"
 }

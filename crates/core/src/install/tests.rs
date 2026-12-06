@@ -670,6 +670,15 @@ mod launch_tests {
         // One that stays up, and one that finishes cleanly, both count as started.
         assert!(launch_watched(&script("stays", "sleep 3"), &[], std::time::Duration::from_millis(300)).is_ok());
         assert!(launch_watched(&script("done", "exit 0"), &[], watch).is_ok());
+        // Timed: one that is still running after its first moments says, when it
+        // ends, how long it ran; one that ended at once says nothing.
+        let (tell, told) = std::sync::mpsc::channel::<u64>();
+        let quick = tell.clone();
+        launch_timed(&script("quick", "exit 0"), Box::new(move |seconds| quick.send(seconds + 1000).unwrap())).unwrap();
+        launch_timed(&script("plays", "sleep 4"), Box::new(move |seconds| tell.send(seconds).unwrap())).unwrap();
+        let seconds = told.recv_timeout(std::time::Duration::from_secs(20)).unwrap();
+        assert!((3..=15).contains(&seconds), "{seconds}");
+        assert!(told.recv_timeout(std::time::Duration::from_millis(1200)).is_err(), "told twice, or by the quick one");
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

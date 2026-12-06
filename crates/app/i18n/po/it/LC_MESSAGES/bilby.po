@@ -2362,6 +2362,10 @@ msgctxt "VideoControls"
 msgid "Play"
 msgstr "Riproduci"
 
+msgctxt "TvShell"
+msgid "Play time"
+msgstr "Tempo di gioco"
+
 msgctxt "SettingsCards"
 msgid "Play trailers in Bilby"
 msgstr "Riproduci i trailer in Bilby"

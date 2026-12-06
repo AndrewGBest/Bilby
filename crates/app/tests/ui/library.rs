@@ -20,6 +20,49 @@ fn packages_are_recorded_but_never_deleted_by_the_store() {
 }
 
 #[test]
+fn how_long_something_was_played_is_said_in_the_library_and_on_its_page() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.click("Lumen");
+    s.click("Install Debian package · x86_64");
+    let id = "github:lumen-labs/lumen";
+    // Never started from here: nothing is said.
+    assert_eq!(s.store().get_played(), "");
+    // Started, and it has run for a while since: told as it goes, a minute at a time.
+    s.app.note_played(&s.ui, id, 0);
+    assert_eq!(s.store().get_played(), "Last played today");
+    for _ in 0..80 {
+        s.app.note_played(&s.ui, id, 60);
+    }
+    s.app.note_played(&s.ui, id, 15);
+    assert_eq!(s.store().get_played(), "1 h 20 min played  ·  Last played today");
+    assert!(s.has("1 h 20 min played  ·  Last played today"));
+    let saved = s.saved();
+    assert_eq!(saved.library[0].played, 80 * 60 + 15);
+    assert!(saved.library[0].last_played > 0);
+    // In the Library its row says so too.
+    s.store().set_details_open(false);
+    s.store().set_page(2);
+    s.app.note_played(&s.ui, id, 0);
+    let row = s.store().get_library().row_data(0).unwrap();
+    assert!(row.detail.ends_with("  ·  1 h 20 min played  ·  Last played today"), "{}", row.detail);
+    // Something that is not in the library is not kept track of, and another page
+    // does not show this one's time.
+    s.app.note_played(&s.ui, "github:nobody/nothing", 600);
+    assert_eq!(s.saved().library.len(), 1);
+    s.app.open(&s.ui, "github:kestrel-sh/kestrel");
+    assert_eq!(s.store().get_played(), "");
+}
+
+#[test]
+fn the_tv_says_how_long_something_was_played() {
+    let s = start("linux-x64-debian", Shell::Tv);
+    s.app.open(&s.ui, "github:lumen-labs/lumen");
+    s.store().invoke_install(0);
+    s.app.note_played(&s.ui, "github:lumen-labs/lumen", 25 * 60);
+    assert_eq!(s.store().get_played(), "25 min played  ·  Last played today");
+}
+
+#[test]
 fn favourites_are_kept_in_the_library_without_installing() {
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true}}"#));
     s.app.open(&s.ui, "github:lumen-labs/lumen");

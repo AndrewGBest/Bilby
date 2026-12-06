@@ -220,6 +220,7 @@ impl App {
         store.set_installed_version(
             self.state.lock().unwrap().installed(id).map(|a| a.version.clone()).unwrap_or_default().into(),
         );
+        store.set_played(self.played_text(id));
         store.set_versions(ModelRc::default());
         store.set_selected_version(0);
         *self.current.lock().unwrap() = Current { id: id.to_string(), details: None, selected: None };
