@@ -2216,6 +2216,10 @@ msgid "Or paste a personal access token (one with no scopes is enough):"
 msgstr "または個人用アクセストークンを貼り付けてください（スコープなしのもので十分です）："
 
 msgctxt "TvShell"
+msgid "Or sign in to GOG with your phone"
+msgstr "またはスマートフォンで GOG にサインイン"
+
+msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Longboard)"
 msgstr "またはブラウザー（Longboard）で Steam にサインイン"
 
@@ -2466,6 +2470,10 @@ msgstr "Steam アプリで読み取る QR コード"
 msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "Steam アプリで読み取る QR コード"
+
+msgctxt "TvShell"
+msgid "QR code to scan with your phone's camera"
+msgstr "スマートフォンのカメラで読み取る QR コード"
 
 msgctxt "TvShell"
 msgid "Queued"
@@ -2822,6 +2830,10 @@ msgstr "同じネットワークのスマートフォンで読み取ってくだ
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
 msgstr "スマートフォンの Steam アプリでコードを読み取ってください"
+
+msgctxt "TvShell"
+msgid "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."
+msgstr "スマートフォンのカメラでこのコードを読み取ってください。開いたページから GOG のサインインに進み、その結果がこのテレビに渡されます。"
 
 msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
@@ -3228,6 +3240,10 @@ msgstr "GOG にサインイン"
 msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "GOG にサインイン"
+
+msgctxt "TvShell"
+msgid "Sign in to GOG with your phone"
+msgstr "スマートフォンで GOG にサインイン"
 
 msgctxt "TvShell"
 msgid "Sign in to GitHub for more searches an hour"
@@ -4021,6 +4037,10 @@ msgctxt "SettingsCards"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "コードの入力を待っています。このページは自動で更新されます。"
 
+msgctxt "TvShell"
+msgid "Waiting for your phone…"
+msgstr "スマートフォンを待っています…"
+
 msgctxt "SystemBody"
 msgid "Waiting to be installed"
 msgstr "インストール待ち"
@@ -4120,6 +4140,10 @@ msgstr "どうなりますか？"
 msgctxt "TvShell"
 msgid "What you have typed"
 msgstr "入力した内容"
+
+msgctxt "TvShell"
+msgid "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network."
+msgstr "スマートフォンが送る内容は、このコードの中にだけある鍵で封をされます。パスワードを入力してもよい場所で読み取ってください。スマートフォンとこのテレビは同じ家庭内ネットワークにある必要があります。"
 
 msgctxt "WhatsNew"
 msgid "What's new"

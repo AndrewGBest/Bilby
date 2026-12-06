@@ -2326,5 +2326,17 @@
  "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "O Longboard nesta TV é anterior a poder iniciar a sua sessão no GOG. Atualize o Longboard para iniciar sessão com o comando; em vez disso, abre-se a janela de início de sessão.",
  "Longboard did not answer. Try signing in to GOG again.": "O Longboard não respondeu. Tente iniciar sessão no GOG novamente.",
  "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Não foi possível usar o Longboard para iniciar sessão ({}). Em vez disso, abre-se a janela de início de sessão.",
- "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "O Longboard, que se controla com o comando, não está nesta TV, e instalá-lo requer o PIN deste dispositivo. Em vez disso, abre-se a janela de início de sessão."
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "O Longboard, que se controla com o comando, não está nesta TV, e instalá-lo requer o PIN deste dispositivo. Em vez disso, abre-se a janela de início de sessão.",
+ "Or sign in to GOG with your phone": "Ou inicie sessão no GOG com o seu telemóvel",
+ "QR code to scan with your phone's camera": "Código QR para ler com a câmara do seu telemóvel",
+ "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV.": "Leia este código com a câmara do seu telemóvel. A página que se abre leva-o ao início de sessão do GOG e depois entrega o resultado a esta TV.",
+ "Sign in to GOG with your phone": "Inicie sessão no GOG com o seu telemóvel",
+ "Waiting for your phone…": "A aguardar o seu telemóvel…",
+ "Couldn't start the sign-in for your phone: {}. Is this TV on your home network?": "Não foi possível iniciar o início de sessão para o seu telemóvel: {}. Esta TV está na sua rede doméstica?",
+ "No randomness to be had: {}": "Sem aleatoriedade disponível: {}",
+ "Nothing came from your phone. Try again.": "Não chegou nada do seu telemóvel. Tente novamente.",
+ "Scan the code on your TV to sign in.": "Leia o código na sua TV para iniciar sessão.",
+ "Sent. Look at your TV.": "Enviado. Olhe para a sua TV.",
+ "What came from your phone was not sealed for this TV. Scan the code again.": "O que chegou do seu telemóvel não estava selado para esta TV. Leia o código novamente.",
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "O que o seu telemóvel envia vai selado com uma chave que só está neste código: leia-o onde escreveria uma palavra-passe. O telemóvel e esta TV têm de estar na mesma rede doméstica."
 }

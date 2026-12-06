@@ -581,6 +581,55 @@ fn on_a_tv_gog_sign_in_happens_in_longboard_which_hands_the_code_back() {
     assert!(!left.join("gog.json").exists() && !left.join("gog.json.asked").exists());
 }
 
+/// Signing in to GOG with a phone: the TV shows a code, the phone signs in at GOG and
+/// hands the result back sealed, and the TV opens it. The phone here is a stand-in
+/// that does what the page does, over a real connection to the TV's own address.
+#[test]
+fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
+    init_backend();
+    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    let dirs = dirs_in(&temp_root());
+    let shown: Arc<Mutex<Vec<String>>> = Arc::default();
+    let seen = shown.clone();
+    let options = Options {
+        demo: true,
+        inline: true,
+        platform: Some(Platform::preset("linux-tv").unwrap()),
+        shell: Some(Shell::Tv),
+        dirs: Some(dirs.clone()),
+        scanned: Some(Arc::new(move |address: &str| {
+            seen.lock().unwrap().push(address.to_string());
+            // The phone: GOG's sign-in ended with this code; sealed with the key in
+            // the address, and the browser sent on to the TV with it.
+            let onward = bilby_core::sealed::as_the_page_would(address, "one-time-code-1").unwrap();
+            std::thread::spawn(move || {
+                use std::io::{Read, Write};
+                std::thread::sleep(std::time::Duration::from_millis(200));
+                let rest = onward.strip_prefix("http://").unwrap();
+                let (host, path) = rest.split_once('/').unwrap();
+                let mut stream = std::net::TcpStream::connect(host).unwrap();
+                write!(stream, "GET /{path} HTTP/1.1\r\nHost: {host}\r\n\r\n").unwrap();
+                let mut answer = String::new();
+                let _ = stream.read_to_string(&mut answer);
+            });
+        })),
+        signin: Some(Arc::new(|_site: &str, _session: &std::path::Path| panic!("the store's own window is not used"))),
+        runner: Some(Arc::new(|_program: &std::path::Path, _args: &[String]| panic!("nor is Longboard"))),
+        ..Default::default()
+    };
+    let (ui, _app) = build(&options).unwrap();
+    let store = ui.global::<Store>();
+    store.invoke_gog_signin_phone();
+    let address = shown.lock().unwrap().first().cloned().expect("a code was shown");
+    // The page on the web, and after its # what no server is sent: where on the home
+    // network to hand the result, the key, which sign-in, the person's language.
+    let (page, kept) = address.split_once('#').unwrap();
+    assert_eq!(page, "https://andrewgbest.github.io/Bilby/signin/");
+    assert!(kept.starts_with("to=") && kept.contains("&k=") && kept.ends_with("&s=gog&l=en"), "{kept}");
+    assert!(store.get_gog_signed_in(), "{}", store.get_toast());
+    assert_eq!(store.get_gog_state(), 0, "and the code is gone from the screen");
+}
+
 /// A Longboard from before it could sign anyone in to GOG never says it was asked:
 /// the store does not wait on it, says why, and opens its own sign-in window.
 #[test]

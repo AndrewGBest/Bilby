@@ -2298,5 +2298,17 @@
  "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "这台电视上的 Longboard 版本较旧，还不能帮你登录 GOG。更新 Longboard 后即可用遥控器登录；现在改为打开登录窗口。",
  "Longboard did not answer. Try signing in to GOG again.": "Longboard 没有应答。请再次尝试登录 GOG。",
  "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "无法使用 Longboard 登录（{}）。现在改为打开登录窗口。",
- "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "这台电视上没有可用遥控器操作的 Longboard，安装它需要本设备的 PIN。现在改为打开登录窗口。"
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "这台电视上没有可用遥控器操作的 Longboard，安装它需要本设备的 PIN。现在改为打开登录窗口。",
+ "Or sign in to GOG with your phone": "或用手机登录 GOG",
+ "QR code to scan with your phone's camera": "用手机相机扫描的二维码",
+ "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV.": "用手机相机扫描此二维码。打开的页面会带你前往 GOG 自己的登录页面，然后把结果交给这台电视。",
+ "Sign in to GOG with your phone": "用手机登录 GOG",
+ "Waiting for your phone…": "正在等待你的手机…",
+ "Couldn't start the sign-in for your phone: {}. Is this TV on your home network?": "无法为你的手机启动登录：{}。这台电视在你的家庭网络中吗？",
+ "No randomness to be had: {}": "无法获得随机数：{}",
+ "Nothing came from your phone. Try again.": "没有收到手机发来的内容。请重试。",
+ "Scan the code on your TV to sign in.": "扫描电视上的二维码以登录。",
+ "Sent. Look at your TV.": "已发送。请看电视。",
+ "What came from your phone was not sealed for this TV. Scan the code again.": "手机发来的内容不是为这台电视加密的。请重新扫描二维码。",
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "手机发送的内容用仅存在于此二维码中的密钥加密：请在你会输入密码的场合扫描它。手机和这台电视必须在同一个家庭网络中。"
 }

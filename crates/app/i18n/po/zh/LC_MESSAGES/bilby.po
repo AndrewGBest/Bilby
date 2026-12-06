@@ -2216,6 +2216,10 @@ msgid "Or paste a personal access token (one with no scopes is enough):"
 msgstr "或粘贴个人访问令牌（无需任何权限范围）："
 
 msgctxt "TvShell"
+msgid "Or sign in to GOG with your phone"
+msgstr "或用手机登录 GOG"
+
+msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Longboard)"
 msgstr "或在浏览器（Longboard）中登录 Steam"
 
@@ -2466,6 +2470,10 @@ msgstr "供 Steam 应用扫描的二维码"
 msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "供 Steam 应用扫描的二维码"
+
+msgctxt "TvShell"
+msgid "QR code to scan with your phone's camera"
+msgstr "用手机相机扫描的二维码"
 
 msgctxt "TvShell"
 msgid "Queued"
@@ -2822,6 +2830,10 @@ msgstr "用同一网络中的手机扫描。"
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
 msgstr "用手机上的 Steam 应用扫描二维码"
+
+msgctxt "TvShell"
+msgid "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."
+msgstr "用手机相机扫描此二维码。打开的页面会带你前往 GOG 自己的登录页面，然后把结果交给这台电视。"
 
 msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
@@ -3228,6 +3240,10 @@ msgstr "登录 GOG"
 msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "登录 GOG"
+
+msgctxt "TvShell"
+msgid "Sign in to GOG with your phone"
+msgstr "用手机登录 GOG"
 
 msgctxt "TvShell"
 msgid "Sign in to GitHub for more searches an hour"
@@ -4021,6 +4037,10 @@ msgctxt "SettingsCards"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "正在等待你输入。此页面会自动更新。"
 
+msgctxt "TvShell"
+msgid "Waiting for your phone…"
+msgstr "正在等待你的手机…"
+
 msgctxt "SystemBody"
 msgid "Waiting to be installed"
 msgstr "等待安装"
@@ -4120,6 +4140,10 @@ msgstr "会发生什么？"
 msgctxt "TvShell"
 msgid "What you have typed"
 msgstr "你已输入的内容"
+
+msgctxt "TvShell"
+msgid "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network."
+msgstr "手机发送的内容用仅存在于此二维码中的密钥加密：请在你会输入密码的场合扫描它。手机和这台电视必须在同一个家庭网络中。"
 
 msgctxt "WhatsNew"
 msgid "What's new"

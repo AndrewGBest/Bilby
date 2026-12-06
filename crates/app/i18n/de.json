@@ -2326,5 +2326,17 @@
  "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "Das Longboard auf diesem Fernseher stammt aus der Zeit, bevor es dich bei GOG anmelden konnte. Aktualisiere Longboard, um dich mit der Fernbedienung anzumelden; stattdessen öffnet sich das Anmeldefenster.",
  "Longboard did not answer. Try signing in to GOG again.": "Longboard hat nicht geantwortet. Versuch noch einmal, dich bei GOG anzumelden.",
  "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Longboard ließ sich nicht zum Anmelden verwenden ({}). Stattdessen öffnet sich das Anmeldefenster.",
- "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, das sich mit der Fernbedienung steuern lässt, ist nicht auf diesem Fernseher, und für die Installation wird die PIN dieses Geräts gebraucht. Stattdessen öffnet sich das Anmeldefenster."
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, das sich mit der Fernbedienung steuern lässt, ist nicht auf diesem Fernseher, und für die Installation wird die PIN dieses Geräts gebraucht. Stattdessen öffnet sich das Anmeldefenster.",
+ "Or sign in to GOG with your phone": "Oder mit deinem Handy bei GOG anmelden",
+ "QR code to scan with your phone's camera": "QR-Code zum Scannen mit der Kamera deines Handys",
+ "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV.": "Scanne diesen Code mit der Kamera deines Handys. Die Seite, die sich öffnet, führt dich zur Anmeldung von GOG und übergibt das Ergebnis dann an diesen Fernseher.",
+ "Sign in to GOG with your phone": "Mit deinem Handy bei GOG anmelden",
+ "Waiting for your phone…": "Warte auf dein Handy …",
+ "Couldn't start the sign-in for your phone: {}. Is this TV on your home network?": "Die Anmeldung für dein Handy ließ sich nicht starten: {}. Ist dieser Fernseher in deinem Heimnetz?",
+ "No randomness to be had: {}": "Kein Zufall verfügbar: {}",
+ "Nothing came from your phone. Try again.": "Von deinem Handy kam nichts. Versuch es noch einmal.",
+ "Scan the code on your TV to sign in.": "Scanne den Code auf deinem Fernseher, um dich anzumelden.",
+ "Sent. Look at your TV.": "Gesendet. Schau auf deinen Fernseher.",
+ "What came from your phone was not sealed for this TV. Scan the code again.": "Was von deinem Handy kam, war nicht für diesen Fernseher versiegelt. Scanne den Code noch einmal.",
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "Was dein Handy sendet, wird mit einem Schlüssel versiegelt, der nur in diesem Code steckt: Scanne ihn dort, wo du auch ein Passwort eingeben würdest. Dein Handy und dieser Fernseher müssen im selben Heimnetz sein."
 }

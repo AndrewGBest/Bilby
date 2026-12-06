@@ -2326,5 +2326,17 @@
  "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "Le Longboard de ce téléviseur date d'avant qu'il puisse vous connecter à GOG. Mettez Longboard à jour pour vous connecter avec la télécommande ; la fenêtre de connexion s'ouvre à la place.",
  "Longboard did not answer. Try signing in to GOG again.": "Longboard n'a pas répondu. Réessayez de vous connecter à GOG.",
  "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Longboard n'a pas pu être utilisé pour la connexion ({}). La fenêtre de connexion s'ouvre à la place.",
- "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, qui se pilote à la télécommande, n'est pas sur ce téléviseur, et l'installer demande le code PIN de cet appareil. La fenêtre de connexion s'ouvre à la place."
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, qui se pilote à la télécommande, n'est pas sur ce téléviseur, et l'installer demande le code PIN de cet appareil. La fenêtre de connexion s'ouvre à la place.",
+ "Or sign in to GOG with your phone": "Ou connectez-vous à GOG avec votre téléphone",
+ "QR code to scan with your phone's camera": "Code QR à scanner avec l'appareil photo de votre téléphone",
+ "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV.": "Scannez ce code avec l'appareil photo de votre téléphone. La page qui s'ouvre vous mène à la connexion de GOG, puis remet le résultat à ce téléviseur.",
+ "Sign in to GOG with your phone": "Connectez-vous à GOG avec votre téléphone",
+ "Waiting for your phone…": "En attente de votre téléphone…",
+ "Couldn't start the sign-in for your phone: {}. Is this TV on your home network?": "Impossible de démarrer la connexion pour votre téléphone : {}. Ce téléviseur est-il sur votre réseau domestique ?",
+ "No randomness to be had: {}": "Aucun aléa disponible : {}",
+ "Nothing came from your phone. Try again.": "Rien n'est arrivé de votre téléphone. Réessayez.",
+ "Scan the code on your TV to sign in.": "Scannez le code affiché sur votre téléviseur pour vous connecter.",
+ "Sent. Look at your TV.": "Envoyé. Regardez votre téléviseur.",
+ "What came from your phone was not sealed for this TV. Scan the code again.": "Ce qui est arrivé de votre téléphone n'était pas scellé pour ce téléviseur. Scannez à nouveau le code.",
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "Ce que votre téléphone envoie est scellé avec une clé qui ne se trouve que dans ce code : scannez-le là où vous saisiriez un mot de passe. Votre téléphone et ce téléviseur doivent être sur le même réseau domestique."
 }
