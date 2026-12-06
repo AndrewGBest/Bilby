@@ -260,6 +260,14 @@ impl App {
         store.set_gog_signed_in(gog.is_some());
         store.set_gog_summary(l(gog.map(|a| format!("{} games", a.owned.len())).unwrap_or_default()));
         store.set_steam_signed_in(steam.is_some());
+        // Steam, asked again unseen, no longer knew the sign-in: said here, and nowhere
+        // louder, since nothing is lost but how fresh the hours are.
+        let stale = steam.is_some() && self.steam_refreshed().is_some_and(|(_, outcome)| outcome == "nobody");
+        store.set_steam_note(if stale {
+            l("Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.")
+        } else {
+            SharedString::new()
+        });
         store.set_steam_summary(l(steam.map(|a| format!("{} games and tools", a.owned.len())).unwrap_or_default()));
         store.set_downloads_dir(self.downloads_folder().display().to_string().into());
         store.set_downloads_custom(!settings.downloads_dir.trim().is_empty());

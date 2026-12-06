@@ -2380,5 +2380,7 @@
  "Play time": "Время в игре",
  "{} h {} min played": "Сыграно {} ч {} мин",
  "{} min played": "Сыграно {} мин",
- "That is not a GOG account's number.": "Это не номер учётной записи GOG."
+ "That is not a GOG account's number.": "Это не номер учётной записи GOG.",
+ "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam больше не узнаёт вход с этого устройства, поэтому часы указаны на момент последнего входа. Войдите снова, чтобы обновить их.",
+ "Signed in to Steam  ·  sign in again to update your hours": "Вход в Steam выполнен  ·  войдите снова, чтобы обновить часы"
 }

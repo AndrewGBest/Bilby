@@ -3,6 +3,61 @@
 use super::*;
 
 #[test]
+fn a_steam_sign_in_in_the_browser_is_asked_again_about_once_a_day_unseen() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.click("Sign in to Steam in a browser");
+    assert_eq!(s.saved().steam.unwrap().owned, [10, 440, 620]);
+    let toast = s.store().get_toast();
+    // Just signed in: not asked again yet.
+    s.app.refresh_steam_quietly(&s.ui);
+    assert_eq!(s.saved().steam.unwrap().owned, [10, 440, 620]);
+    // A day later: what was bought since, and the hours, without a word on screen.
+    let noted = s.dirs.config.join("steam-refreshed");
+    std::fs::write(&noted, "1 ok").unwrap();
+    s.app.refresh_steam_quietly(&s.ui);
+    assert_eq!(s.saved().steam.unwrap().owned, [10, 440, 620, 730]);
+    assert_eq!(s.store().get_steam_summary(), "4 games and tools");
+    assert_eq!(s.store().get_toast(), toast, "nothing is said");
+    s.app.open(&s.ui, "steam:730");
+    assert!(s.store().get_played().starts_with("1 h 30 min played"), "{}", s.store().get_played());
+    s.store().set_details_open(false);
+    s.store().set_page(3);
+    assert_eq!(s.store().get_steam_note(), "");
+    // Asked again and given no times: the hours there were stay.
+    std::fs::write(&noted, "1 ok").unwrap();
+    std::fs::write(s.dirs.config.join("steam-session").join("no-times"), "").unwrap();
+    s.app.refresh_steam_quietly(&s.ui);
+    std::fs::remove_file(s.dirs.config.join("steam-session").join("no-times")).unwrap();
+    s.app.open(&s.ui, "steam:730");
+    assert!(s.store().get_played().starts_with("1 h 30 min played"), "the hours were lost");
+    s.store().set_details_open(false);
+    s.store().set_page(3);
+    // No answer at all (no network, Steam away): nothing is said, and it is not
+    // taken for "signed out".
+    std::fs::write(&noted, "1 ok").unwrap();
+    std::fs::write(s.dirs.config.join("steam-session").join("no-answer"), "").unwrap();
+    s.app.refresh_steam_quietly(&s.ui);
+    std::fs::remove_file(s.dirs.config.join("steam-session").join("no-answer")).unwrap();
+    assert_eq!(s.store().get_steam_note(), "");
+    assert!(std::fs::read_to_string(&noted).unwrap().ends_with("asked"));
+    // Steam no longer knows the sign-in: Settings says so, and nothing is lost.
+    std::fs::write(&noted, "1 ok").unwrap();
+    std::fs::write(s.dirs.config.join("steam-session").join("signed-out"), "").unwrap();
+    s.app.refresh_steam_quietly(&s.ui);
+    assert!(s.store().get_steam_signed_in() && s.saved().steam.unwrap().owned.len() == 4);
+    assert!(s.store().get_steam_note().contains("Sign in again"), "{}", s.store().get_steam_note());
+    assert!(s.has(s.store().get_steam_note().as_str()));
+    // Signing in again is offered there, and takes the note away.
+    std::fs::remove_file(s.dirs.config.join("steam-session").join("signed-out")).unwrap();
+    s.click("Sign in to Steam in a browser");
+    assert_eq!(s.store().get_steam_note(), "");
+    s.click("Sign out of Steam");
+    s.click("Confirm signing out of Steam");
+    assert!(!noted.exists(), "what was noted goes with the sign-in");
+}
+
+#[test]
 fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_are_kept() {
     let s = start("linux-x64-debian", Shell::Desktop);
     s.store().set_page(3);

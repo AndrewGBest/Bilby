@@ -781,6 +781,8 @@ export global Store {
     callback connect-steam();
     // "312 games and tools", when signed in.
     in property <string> steam-summary;
+    // Said when Steam, asked again unseen, no longer knew the sign-in; "" otherwise.
+    in property <string> steam-note;
     // GOG: 0 idle, 1 waiting for the sign-in window (or Longboard), 3 showing a
     // code for the person's phone to scan.
     in property <int> gog-state;

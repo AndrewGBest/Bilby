@@ -2464,5 +2464,7 @@
  "Play time": "وقت اللعب",
  "{} h {} min played": "لُعب {} س {} د",
  "{} min played": "لُعب {} د",
- "That is not a GOG account's number.": "هذا ليس رقم حساب GOG."
+ "That is not a GOG account's number.": "هذا ليس رقم حساب GOG.",
+ "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "لم يعد Steam يتعرف على تسجيل الدخول من هذا الجهاز، لذا ساعاتك هي كما كانت عند آخر تسجيل. سجّل الدخول مجددًا لتحديثها.",
+ "Signed in to Steam  ·  sign in again to update your hours": "تم تسجيل الدخول إلى Steam  ·  سجّل الدخول مجددًا لتحديث ساعاتك"
 }

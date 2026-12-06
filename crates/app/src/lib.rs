@@ -677,6 +677,16 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     if !state.settings.skip_update_check_on_start || state.any_updates_itself() {
         app.check_everything(&ui);
     }
+    // What a Steam sign-in in the browser window knows, asked again about once a day,
+    // unseen: a minute after start, and then with the quarter-hourly look below.
+    {
+        let (app, weak) = (app.clone(), ui.as_weak());
+        slint::Timer::single_shot(std::time::Duration::from_secs(60), move || {
+            if let Some(ui) = weak.upgrade() {
+                app.refresh_steam_quietly(&ui);
+            }
+        });
+    }
     // Left open (as on a TV) or in the tray: look again as often as the person chose
     // (see `State::check_every_hours`), asked every quarter of an hour.
     let again = slint::Timer::default();
@@ -685,6 +695,7 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
         let last = std::cell::Cell::new(std::time::Instant::now());
         again.start(slint::TimerMode::Repeated, std::time::Duration::from_secs(15 * 60), move || {
             let Some(ui) = weak.upgrade() else { return };
+            app.refresh_steam_quietly(&ui);
             let hours = app.state().check_every_hours();
             if hours > 0 && last.get().elapsed() >= std::time::Duration::from_secs(u64::from(hours) * 60 * 60) {
                 last.set(std::time::Instant::now());

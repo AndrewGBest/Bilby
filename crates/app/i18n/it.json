@@ -2352,5 +2352,7 @@
  "Play time": "Tempo di gioco",
  "{} h {} min played": "{} h {} min di gioco",
  "{} min played": "{} min di gioco",
- "That is not a GOG account's number.": "Questo non è il numero di un account GOG."
+ "That is not a GOG account's number.": "Questo non è il numero di un account GOG.",
+ "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam non riconosce più l'accesso di questo dispositivo, quindi le tue ore sono quelle dell'ultimo. Accedi di nuovo per aggiornarle.",
+ "Signed in to Steam  ·  sign in again to update your hours": "Accesso a Steam eseguito  ·  accedi di nuovo per aggiornare le ore"
 }

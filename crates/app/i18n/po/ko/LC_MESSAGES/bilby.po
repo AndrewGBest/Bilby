@@ -3334,6 +3334,10 @@ msgid "Signed in to GitHub"
 msgstr "GitHub에 로그인됨"
 
 msgctxt "TvShell"
+msgid "Signed in to Steam  ·  sign in again to update your hours"
+msgstr "Steam에 로그인됨  ·  플레이 시간을 업데이트하려면 다시 로그인"
+
+msgctxt "TvShell"
 msgid "Signed in to Steam  ·  {}"
 msgstr "Steam에 로그인됨  ·  {}"
 

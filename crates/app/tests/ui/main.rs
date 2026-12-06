@@ -215,6 +215,23 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
                     Some("posted".to_string())
                 });
             }
+            // Asked again unseen: still signed in, with something bought since and an
+            // hour and a half played; or, once the stand-in is told so, signed out.
+            if site == "steam-refresh" {
+                if session.join("signed-out").exists() {
+                    return Ok(None);
+                }
+                if session.join("no-answer").exists() {
+                    return Err(bilby_core::Error::Network("Steam did not answer.".into()));
+                }
+                if session.join("no-times").exists() {
+                    return Ok(Some(r#"{"steamid":"76561198000000001","owned":[620,440,10,730]}"#.to_string()));
+                }
+                return Ok(Some(
+                    r#"{"steamid":"76561198000000001","owned":[620,440,10,730],"played":[[730,90,1700000000]]}"#
+                        .to_string(),
+                ));
+            }
             std::fs::write(session.join("cookies"), b"stand-in")?;
             Ok(Some(match site {
                 // GOG hands back a one-time code, which the store then asks GOG about.

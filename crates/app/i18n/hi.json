@@ -2352,5 +2352,7 @@
  "Play time": "खेलने का समय",
  "{} h {} min played": "{} घं {} मि खेला गया",
  "{} min played": "{} मि खेला गया",
- "That is not a GOG account's number.": "यह किसी GOG खाते की संख्या नहीं है।"
+ "That is not a GOG account's number.": "यह किसी GOG खाते की संख्या नहीं है।",
+ "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam अब इस डिवाइस के साइन-इन को नहीं पहचानता, इसलिए आपके घंटे पिछले साइन-इन के समय के हैं। उन्हें अपडेट करने के लिए फिर से साइन इन करें।",
+ "Signed in to Steam  ·  sign in again to update your hours": "Steam में साइन इन है  ·  घंटे अपडेट करने के लिए फिर से साइन इन करें"
 }

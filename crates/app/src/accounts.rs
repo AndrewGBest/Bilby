@@ -49,23 +49,54 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_cor
         };
         Error::Unsupported(format!("The sign-in window could not be opened.{needs}"))
     };
+    // Asking Steam again, unseen (see `refresh_steam_quietly`): never in place of a
+    // window the person is using. That one is left alone, and this waits for another time.
+    let unseen = site == "steam-refresh"; // (not shown)
     let mut command = signin_command().ok_or_else(cannot)?;
     private_folder(data_dir)?;
-    // One sign-in window at a time: starting another closes the first.
-    close_signin_window();
     command.arg(site).arg("--data-dir").arg(data_dir).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null());
-    let mut window = command.spawn().map_err(|_| cannot())?;
-    let mut said = window.stdout.take();
-    *SIGNIN_WINDOW.lock().unwrap() = Some(window);
+    // Looked at, started and noted under one hold of the lock: no other window can
+    // come between, and each knows its own by its number.
+    let (mut said, own) = {
+        let mut open = SIGNIN_WINDOW.lock().unwrap();
+        if unseen && open.is_some() {
+            return Err(Error::Cancelled);
+        }
+        // One sign-in window at a time: starting another closes the first.
+        if let Some(mut first) = open.take() {
+            let _ = first.kill();
+            let _ = first.wait();
+        }
+        let mut window = command.spawn().map_err(|_| cannot())?;
+        let said = window.stdout.take();
+        let own = window.id();
+        *open = Some(window);
+        (said, own)
+    };
     let mut line = String::new();
     if let Some(out) = said.as_mut() {
         let _ = out.read_to_string(&mut line);
     }
-    // Gone already means it was closed from the store: the same as the person closing it.
-    let Some(mut window) = SIGNIN_WINDOW.lock().unwrap().take() else { return Ok(None) };
+    // Its own, if it is still the one noted. Gone, or another in its place, means it
+    // was closed from the store: the same as the person closing it. (For one nobody
+    // sees, that is a sign-in being started: not "nobody signed in".)
+    let mine = {
+        let mut open = SIGNIN_WINDOW.lock().unwrap();
+        if open.as_ref().is_some_and(|window| window.id() == own) {
+            open.take()
+        } else {
+            None
+        }
+    };
+    let Some(mut window) = mine else {
+        return if unseen { Err(Error::Cancelled) } else { Ok(None) };
+    };
     match window.wait()?.code() {
         Some(0) if !line.trim().is_empty() => Ok(Some(line)),
-        Some(3) => Ok(None),
+        // Closed by the person; or, unseen, Steam said nobody is signed in any more.
+        Some(3) | Some(4) => Ok(None),
+        // Unseen, and no answer in time (no network, Steam away): nothing is known.
+        Some(5) if unseen => Err(Error::Network("Steam did not answer.".into())), // (not shown)
         _ => Err(cannot()),
     }
 }
@@ -602,12 +633,29 @@ impl App {
     /// What a finished Steam sign-in leaves behind, whichever way it was done.
     pub(crate) fn steam_signed_in(self: &Arc<Self>, ui: &AppWindow, account: bilby_core::steam_account::Account) {
         let count = account.owned.len();
+        // Signed in just now: the next quiet look is a day away, and nothing is owed.
+        self.note_steam_refreshed(bilby_core::state::now_unix(), "ok");
+        self.take_steam_account(ui, account, false);
+        self.toast(ui, &format!("Signed in to Steam. {count} games and tools are in your library."), false);
+    }
+
+    /// What Steam said of the account (at a sign-in, or when asked again unseen): what
+    /// it owns, kept with the settings, and how long each game was played, kept apart.
+    fn take_steam_account(
+        self: &Arc<Self>,
+        ui: &AppWindow,
+        account: bilby_core::steam_account::Account,
+        asked_again: bool,
+    ) {
         // How long each game was played, where the sign-in learnt it: kept in a file
-        // of its own on this device (the store has no key to ask Steam again), and
-        // put together with what Steam's own files here say.
+        // of its own on this device, and put together with what Steam's own files
+        // here say. Asked again and given no times (Steam was slow to answer that
+        // part), the times there were stay: only a new sign-in starts afresh.
         let file = self.steam_played_file();
         if account.played.is_empty() {
-            let _ = std::fs::remove_file(&file);
+            if !asked_again {
+                let _ = std::fs::remove_file(&file);
+            }
         } else {
             let _ = bilby_core::steam_played::keep(&file, &account.played);
         }
@@ -617,7 +665,77 @@ impl App {
         self.update_state(ui, |state| state.steam = Some(account));
         self.refresh_settings(ui);
         self.refresh(ui);
-        self.toast(ui, &format!("Signed in to Steam. {count} games and tools are in your library."), false);
+    }
+
+    /// Where it is noted when Steam was last asked again unseen, and what came of it:
+    /// "ok", "nobody" (Steam no longer knew the sign-in), or "asked" (no answer).
+    fn steam_refreshed_file(&self) -> std::path::PathBuf {
+        self.dirs.config.join("steam-refreshed")
+    }
+
+    fn note_steam_refreshed(&self, at: u64, outcome: &str) {
+        let _ = std::fs::write(self.steam_refreshed_file(), format!("{at} {outcome}"));
+    }
+
+    pub(crate) fn steam_refreshed(&self) -> Option<(u64, String)> {
+        let text = std::fs::read_to_string(self.steam_refreshed_file()).ok()?;
+        let (at, outcome) = text.trim().split_once(' ')?;
+        Some((at.parse().ok()?, outcome.to_string()))
+    }
+
+    /// Ask Steam again, with nothing on screen, for what the account owns and how
+    /// long each game was played: as the browser sign-in did, in the same window, now
+    /// unseen and still signed in. About once a day, and only where the person signed
+    /// in that way on this device (the window keeps Steam's session in its own
+    /// folder). No key reaches Bilby: the window asks, and hands on numbers.
+    ///
+    /// Where Steam no longer knows the sign-in, Settings says so, and nothing else is
+    /// shown: the hours stay as they were.
+    pub fn refresh_steam_quietly(self: &Arc<Self>, ui: &AppWindow) {
+        const EVERY: u64 = 20 * 60 * 60;
+        let session = self.dirs.config.join("steam-session");
+        let Some(steamid) = self.steam.read().unwrap().as_ref().map(|account| account.steamid.clone()) else { return };
+        if !session.is_dir() || ui.global::<Store>().get_steam_state() != 0 {
+            return;
+        }
+        let now = bilby_core::state::now_unix();
+        if self.steam_refreshed().is_some_and(|(at, _)| now.saturating_sub(at) < EVERY) {
+            return;
+        }
+        // Noted before asking: a window that cannot be made is not tried again
+        // every quarter of an hour.
+        self.note_steam_refreshed(now, "asked");
+        let generation = self.steam_generation.load(Ordering::SeqCst);
+        self.job(
+            move |app| (app.signin)("steam-refresh", &session),
+            move |app, ui, answer: bilby_core::Result<Option<String>>| {
+                // Signed out, or in again, meanwhile: this answer is not theirs.
+                if app.steam_generation.load(Ordering::SeqCst) != generation {
+                    return;
+                }
+                match answer {
+                    Ok(Some(line)) => {
+                        // Only the same account's word: the window's session could be
+                        // someone else's after a sign-in another way.
+                        let Some(account) = bilby_core::steam_account::parse(&line).filter(|a| a.steamid == steamid)
+                        else {
+                            return;
+                        };
+                        app.note_steam_refreshed(now, "ok");
+                        app.take_steam_account(ui, account, true);
+                    }
+                    Ok(None) => {
+                        app.note_steam_refreshed(now, "nobody");
+                        app.refresh_settings(ui);
+                    }
+                    // Started a sign-in meanwhile, or no window could be made: another time.
+                    Err(Error::Cancelled) => {
+                        let _ = std::fs::remove_file(app.steam_refreshed_file());
+                    }
+                    Err(_) => {}
+                }
+            },
+        );
     }
 
     /// Sign in to Steam with a code: draw it, and wait for the person to scan it with
@@ -759,7 +877,12 @@ impl App {
         self.steam_generation.fetch_add(1, Ordering::SeqCst);
         *self.steam.write().unwrap() = None;
         self.update_state(ui, |state| state.steam = None);
+        // A window asking Steam again, unseen, holds that folder: it is closed first,
+        // or the session would stay on disk (on Windows the folder cannot go while
+        // it is in use).
+        close_signin_window();
         let _ = std::fs::remove_dir_all(self.dirs.config.join("steam-session"));
+        let _ = std::fs::remove_file(self.steam_refreshed_file());
         // What the sign-in learnt of the account's playing goes with it. What the
         // Steam app's own files on this device say is no sign-in's: read again.
         let _ = std::fs::remove_file(self.steam_played_file());

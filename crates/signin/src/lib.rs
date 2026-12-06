@@ -29,6 +29,10 @@ pub mod post;
 /// front page, which is where the list is asked for.
 pub const STEAM_START: &str = "https://store.steampowered.com/login/?redir=&redir_ssl=1";
 
+/// The store's front page: where a window nobody sees starts, to ask again as
+/// whoever signed in before.
+pub const STEAM_FRONT: &str = "https://store.steampowered.com/";
+
 /// The one page whose word is taken for who is signed in.
 pub const STEAM_STORE_HOST: &str = "store.steampowered.com";
 
@@ -44,6 +48,12 @@ pub const STEAM_SCRIPT: &str = r#"
     if (!config) return;
     var user;
     try { user = JSON.parse(config.getAttribute('data-userinfo') || '{}'); } catch (e) { return; }
+    // Steam says nobody is signed in: said once, for a window nobody sees, which
+    // then has nothing to wait for. (A window that is seen goes on waiting.)
+    if (user && user.logged_in === false && !window.__bilbySaidNobody) {
+      window.__bilbySaidNobody = true;
+      window.ipc.postMessage('{"nobody":true}');
+    }
     if (!user || !user.logged_in || !user.steamid) return;
     sent = true;
     fetch('/dynamicstore/userdata/?t=' + Date.now(), { credentials: 'include', cache: 'no-store' })
@@ -148,6 +158,13 @@ pub fn steam_result(page: &str, message: &str) -> Option<String> {
     Some(serde_json::json!({ "steamid": id, "owned": owned, "played": played }).to_string())
 }
 
+/// Did Steam's own store page say that nobody is signed in?
+pub fn nobody_signed_in(page: &str, message: &str) -> bool {
+    https_host(page).as_deref() == Some(STEAM_STORE_HOST)
+        && serde_json::from_str::<serde_json::Value>(message)
+            .is_ok_and(|said| said.get("nobody").and_then(|nobody| nobody.as_bool()) == Some(true))
+}
+
 /// GOG's sign-in page, as its own launcher opens it. Once the person has signed in,
 /// GOG sends the window to [`GOG_DONE`] with a one-time code in the address.
 pub const GOG_START: &str = "https://auth.gog.com/auth?client_id=46899977096215655&redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient&response_type=code&layout=client2";
@@ -220,29 +237,42 @@ impl Site {
 enum Happened {
     Done(String),
     At(String),
+    /// Steam's page says nobody is signed in (heeded only by a window nobody sees).
+    Nobody,
 }
 
 /// Show Steam's sign-in page and wait. Prints the result and ends the program: with 0
 /// when the list was handed over, 3 when the person closed the window, 2 when the
 /// window could not be made.
 pub fn run_steam(data_dir: &Path) -> ! {
-    run(Site::Steam, data_dir)
+    run(Site::Steam, data_dir, false)
 }
 
 /// Show a store's sign-in page and wait. Prints what the store handed over and ends
 /// the program: with 0 when it did, 3 when the person closed the window, 2 when the
-/// window could not be made.
-pub fn run(site: Site, data_dir: &Path) -> ! {
+/// window could not be made. `unseen` (Steam only): no window is shown, it starts on
+/// the store's front page as whoever signed in before, and ends with 4 when Steam
+/// says nobody is signed in, 5 when nothing came in time.
+pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
     use tao::dpi::LogicalSize;
     use tao::event::{Event, WindowEvent};
     use tao::event_loop::{ControlFlow, EventLoopBuilder};
     use tao::window::WindowBuilder;
     use wry::{NewWindowResponse, PageLoadEvent, WebContext, WebViewBuilder};
 
-    let event_loop = EventLoopBuilder::<Happened>::with_user_event().build();
+    #[allow(unused_mut)]
+    let mut event_loop = EventLoopBuilder::<Happened>::with_user_event().build();
+    // Unseen on a Mac: no icon in the Dock, and it never comes to the front.
+    // [Not run on a Mac: there is none here.]
+    #[cfg(target_os = "macos")]
+    if unseen {
+        use tao::platform::macos::{ActivationPolicy, EventLoopExtMacOS};
+        event_loop.set_activation_policy(ActivationPolicy::Accessory);
+    }
     let window = match WindowBuilder::new()
         .with_title(format!("Sign in to {}", site.name()))
         .with_inner_size(LogicalSize::new(520.0, 760.0))
+        .with_visible(!unseen)
         .build(&event_loop)
     {
         Ok(window) => window,
@@ -257,7 +287,9 @@ pub fn run(site: Site, data_dir: &Path) -> ! {
     let arrived = event_loop.create_proxy();
     let moved = event_loop.create_proxy();
     let builder = WebViewBuilder::new_with_web_context(&mut context)
-        .with_url(site.start())
+        // Unseen, it goes straight to the store's front page: whoever was signed in
+        // before still is, and is never shown a sign-in page nobody can see.
+        .with_url(if unseen { STEAM_FRONT } else { site.start() })
         // Only Steam's pages are asked anything; GOG's answer is the address it sends
         // the window to.
         .with_initialization_script(if site == Site::Steam { STEAM_SCRIPT } else { "" })
@@ -288,6 +320,8 @@ pub fn run(site: Site, data_dir: &Path) -> ! {
             }
             if let Some(result) = steam_result(&request.uri().to_string(), request.body()) {
                 let _ = done.send_event(Happened::Done(result));
+            } else if unseen && nobody_signed_in(&request.uri().to_string(), request.body()) {
+                let _ = done.send_event(Happened::Nobody);
             }
         });
 
@@ -313,13 +347,18 @@ pub fn run(site: Site, data_dir: &Path) -> ! {
         }
     };
 
+    // Unseen, it does not wait for ever: with no answer in time (no network, Steam
+    // away for its weekly upkeep) it ends saying so (5), which is not "nobody".
+    let patience = std::time::Instant::now() + std::time::Duration::from_secs(45);
     event_loop.run(move |event, _, flow| {
-        *flow = ControlFlow::Wait;
+        *flow = if unseen { ControlFlow::WaitUntil(patience) } else { ControlFlow::Wait };
         match event {
+            Event::NewEvents(tao::event::StartCause::ResumeTimeReached { .. }) if unseen => std::process::exit(5),
             Event::UserEvent(Happened::Done(result)) => {
                 println!("{result}");
                 std::process::exit(0);
             }
+            Event::UserEvent(Happened::Nobody) => std::process::exit(4),
             // There is no address bar, so the title says whose page this is.
             Event::UserEvent(Happened::At(url)) => {
                 let host = https_host(&url).unwrap_or_default();
@@ -456,12 +495,15 @@ enum Posting {
 pub fn main_with(args: &[String]) -> ! {
     let dir = args.iter().position(|a| a == "--data-dir").and_then(|at| args.get(at + 1));
     match (args.first().map(String::as_str), dir) {
-        (Some("steam"), Some(dir)) => run(Site::Steam, Path::new(dir)),
-        (Some("gog"), Some(dir)) => run(Site::Gog, Path::new(dir)),
+        (Some("steam"), Some(dir)) => run(Site::Steam, Path::new(dir), false),
+        // Ask Steam again, unseen, as whoever signed in before: the same line, or
+        // nothing (4) where nobody is signed in any more.
+        (Some("steam-refresh"), Some(dir)) => run(Site::Steam, Path::new(dir), true),
+        (Some("gog"), Some(dir)) => run(Site::Gog, Path::new(dir), false),
         (Some("post-steam"), Some(dir)) => run_post(post::Store::Steam, Path::new(dir)),
         (Some("post-gog"), Some(dir)) => run_post(post::Store::Gog, Path::new(dir)),
         _ => {
-            eprintln!("usage: steam|gog|post-steam|post-gog --data-dir <dir>");
+            eprintln!("usage: steam|steam-refresh|gog|post-steam|post-gog --data-dir <dir>");
             std::process::exit(2);
         }
     }
@@ -557,6 +599,10 @@ mod tests {
             steam_result(page, timed).unwrap(),
             r#"{"owned":[440],"played":[[440,125,1700000000]],"steamid":"76561198000000001"}"#
         );
+        // "Nobody is signed in" is taken from the store's own page only, and is no list.
+        assert!(nobody_signed_in(page, r#"{"nobody":true}"#) && steam_result(page, r#"{"nobody":true}"#).is_none());
+        assert!(!nobody_signed_in("https://steamcommunity.com/", r#"{"nobody":true}"#));
+        assert!(!nobody_signed_in(page, r#"{"nobody":"yes"}"#) && !nobody_signed_in(page, said));
         assert!(steam_result("https://steamcommunity.com/", said).is_none(), "another site's word is not taken");
         assert!(steam_result("https://store.steampowered.com.example.org/", said).is_none());
         assert!(steam_result(page, r#"{"steamid":"abc","owned":[]}"#).is_none());
