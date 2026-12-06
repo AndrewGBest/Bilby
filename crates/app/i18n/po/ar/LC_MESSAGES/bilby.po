@@ -2231,6 +2231,10 @@ msgid "Or paste a personal access token (one with no scopes is enough):"
 msgstr "أو الصق رمز وصول شخصيًا (يكفي رمز بلا صلاحيات):"
 
 msgctxt "TvShell"
+msgid "Or sign in to GOG with your phone"
+msgstr "أو سجّل الدخول إلى GOG بهاتفك"
+
+msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Longboard)"
 msgstr "أو سجّل الدخول إلى Steam في متصفح (Longboard)"
 
@@ -2481,6 +2485,10 @@ msgstr "رمز QR لمسحه بتطبيق Steam"
 msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "رمز QR لمسحه بتطبيق Steam"
+
+msgctxt "TvShell"
+msgid "QR code to scan with your phone's camera"
+msgstr "رمز QR لمسحه بكاميرا هاتفك"
 
 msgctxt "TvShell"
 msgid "Queued"
@@ -2837,6 +2845,10 @@ msgstr "امسحه بهاتف متصل بالشبكة نفسها."
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
 msgstr "امسح الرمز بتطبيق Steam على هاتفك"
+
+msgctxt "TvShell"
+msgid "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."
+msgstr "امسح هذا الرمز بكاميرا هاتفك. الصفحة التي تُفتح تأخذك إلى تسجيل الدخول الخاص بـ GOG ثم تسلّم النتيجة إلى هذا التلفاز."
 
 msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
@@ -3253,6 +3265,10 @@ msgstr "تسجيل الدخول إلى GOG"
 msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "تسجيل الدخول إلى GOG"
+
+msgctxt "TvShell"
+msgid "Sign in to GOG with your phone"
+msgstr "سجّل الدخول إلى GOG بهاتفك"
 
 msgctxt "TvShell"
 msgid "Sign in to GitHub for more searches an hour"
@@ -4046,6 +4062,10 @@ msgctxt "SettingsCards"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "في انتظار إدخالك للرمز. تتحدث هذه الصفحة تلقائيًا."
 
+msgctxt "TvShell"
+msgid "Waiting for your phone…"
+msgstr "بانتظار هاتفك…"
+
 msgctxt "SystemBody"
 msgid "Waiting to be installed"
 msgstr "في انتظار التثبيت"
@@ -4145,6 +4165,10 @@ msgstr "ماذا سيحدث؟"
 msgctxt "TvShell"
 msgid "What you have typed"
 msgstr "ما كتبته"
+
+msgctxt "TvShell"
+msgid "What your phone sends is sealed so that only this TV can read it. Your phone and this TV must be on the same home network."
+msgstr "ما يرسله هاتفك مختوم بحيث لا يقرؤه إلا هذا التلفاز. يجب أن يكون هاتفك وهذا التلفاز على الشبكة المنزلية نفسها."
 
 msgctxt "WhatsNew"
 msgid "What's new"
