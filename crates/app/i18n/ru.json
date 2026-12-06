@@ -2370,5 +2370,6 @@
  "Fetched from GOG, checked, and added to the game it is for.": "Получено с GOG, проверено и добавлено к игре, для которой оно предназначено.",
  "The game has a folder where this content has a file: {}": "В игре находится папка там, где у этого дополнения файл: {}",
  "This is extra content for a game that is not installed here. Install the game first.": "Это дополнение к игре, которая здесь не установлена. Сначала установите игру.",
- "It is put into the game it is for, which has to be installed here already": "Оно помещается в игру, для которой предназначено; игра уже должна быть установлена здесь"
+ "It is put into the game it is for, which has to be installed here already": "Оно помещается в игру, для которой предназначено; игра уже должна быть установлена здесь",
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} удалено из вашей библиотеки. Его файлы останутся в игре, пока игра не будет удалена."
 }

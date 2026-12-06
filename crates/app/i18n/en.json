@@ -2357,6 +2357,7 @@
   "{} removed from this TV's app list",
   "{} removed from your library",
   "{} removed from your library. Flatpak could not be started to uninstall it.",
+  "{} removed from your library. Its files stay in the game until the game is removed.",
   "{} search failed: {}",
   "{} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first.",
   "{} sends this over plain http, without encryption. Anyone between you and {}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful.",

@@ -2314,5 +2314,6 @@
  "Fetched from GOG, checked, and added to the game it is for.": "已从 GOG 获取并校验，并添加到它所属的游戏中。",
  "The game has a folder where this content has a file: {}": "游戏在此内容放置文件的位置有一个文件夹：{}",
  "This is extra content for a game that is not installed here. Install the game first.": "这是某个游戏的附加内容，而该游戏尚未安装在这里。请先安装游戏。",
- "It is put into the game it is for, which has to be installed here already": "它会被放入所属的游戏中，该游戏必须已安装在这里"
+ "It is put into the game it is for, which has to be installed here already": "它会被放入所属的游戏中，该游戏必须已安装在这里",
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} 已从你的库中移除。它的文件会留在游戏中，直到游戏被移除。"
 }

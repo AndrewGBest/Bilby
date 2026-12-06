@@ -211,6 +211,10 @@ pub struct InstalledApp {
     /// change of hands is noticed before the next install (see `guard`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub seen: Option<crate::guard::Seen>,
+    /// For extra content that was put into a game (GOG's DLC): that game's id. Its
+    /// files are among the game's, and go when the game goes.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub inside: String,
 }
 
 /// An app marked to come back to. Enough is kept to show it without the network.
@@ -410,7 +414,10 @@ impl State {
     /// Forget an app. Returns the entry so the caller can delete a store-managed file.
     pub fn remove(&mut self, id: &str) -> Option<InstalledApp> {
         let index = self.library.iter().position(|a| a.id.eq_ignore_ascii_case(id))?;
-        Some(self.library.remove(index))
+        let removed = self.library.remove(index);
+        // What was put into it went with it: no longer in the library either.
+        self.library.retain(|a| a.inside.is_empty() || !a.inside.eq_ignore_ascii_case(id));
+        Some(removed)
     }
 
     /// One entry per app. A library written by an earlier version could hold the same
@@ -575,6 +582,7 @@ impl InstalledApp {
             held: false,
             seen: None,
             auto_update: None,
+            inside: String::new(),
         }
     }
 }
@@ -639,7 +647,32 @@ mod tests {
             held: false,
             seen: None,
             auto_update: None,
+            inside: String::new(),
         }
+    }
+
+    #[test]
+    fn what_was_put_into_a_game_leaves_the_library_with_it() {
+        let mut state = State::default();
+        let mut skin = app("gog:9", "1.0");
+        skin.inside = "gog:7".to_string();
+        let mut other = app("gog:10", "1.0");
+        other.inside = "gog:8".to_string();
+        for entry in [app("gog:7", "1.0"), app("gog:8", "1.0"), skin.clone(), other] {
+            state.record_install(entry);
+        }
+        // An entry that is in no game is written as it always was.
+        assert!(!serde_json::to_string(&app("gog:7", "1.0")).unwrap().contains("inside"));
+        let read: InstalledApp = serde_json::from_str(&serde_json::to_string(&skin).unwrap()).unwrap();
+        assert_eq!(read.inside, "gog:7");
+        // The content alone: the game and everything else stay.
+        assert!(state.remove("gog:9").is_some());
+        assert_eq!(state.library.len(), 3);
+        state.record_install(skin);
+        // The game: what was put into it goes too, and another game's content stays.
+        assert!(state.remove("GOG:7").is_some());
+        let left: Vec<&str> = state.library.iter().map(|a| a.id.as_str()).collect();
+        assert_eq!(left, ["gog:10", "gog:8"]);
     }
 
     #[test]

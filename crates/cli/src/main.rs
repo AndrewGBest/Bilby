@@ -398,7 +398,7 @@ fn record(
     let mut state = state_to_change(state_path).map_err(|e| format!("installed, but {e}"))?;
     let id = details.summary.id.to_string();
     let before = state.installed(&id).cloned();
-    let finished = finish::finish(finish::Done {
+    let mut finished = finish::finish(finish::Done {
         summary: &details.summary,
         name: &details.summary.name,
         version,
@@ -425,6 +425,8 @@ fn record(
             Step::BecomeBilby(_) => {}
         }
     }
+    // Extra content for a GOG game went into that game: it leaves the library with it.
+    finished.entry.inside = install::gog::put_into(&option.asset.url, outcome).unwrap_or_default();
     state.record_install(finished.entry);
     state.save(state_path).map_err(|e| format!("installed, but the library could not be saved: {e}"))
 }

@@ -663,7 +663,7 @@ impl App {
                         let kept_at = if is_bilby { None } else { app.written_over_found(&id, &outcome) };
                         // What the core makes of it (see `install::finish`); carried out here.
                         let offered = details.release.as_ref();
-                        let finished = finish::finish(finish::Done {
+                        let mut finished = finish::finish(finish::Done {
                             summary: &details.summary,
                             name: &name,
                             version: &version,
@@ -680,6 +680,9 @@ impl App {
                             }),
                             now: now_unix(),
                         });
+                        // Extra content for a GOG game went into that game: kept, so
+                        // that it leaves the library when the game does.
+                        finished.entry.inside = install::gog::put_into(&option.asset.url, &outcome).unwrap_or_default();
                         let mut message = finished.message.clone();
                         for step in &finished.steps {
                             match step {
