@@ -63,6 +63,32 @@ fn the_tv_says_how_long_something_was_played() {
 }
 
 #[test]
+fn a_favourite_on_sale_shows_its_cut_and_the_person_is_told() {
+    use bilby_core::model::Discount;
+    use bilby_core::price_watch::Price;
+    let seed = r#"{"settings":{"welcomed":true},"favourites":[
+        {"id":"steam:620","name":"Portal 2"},{"id":"gog:7","name":"Messiah"}]}"#;
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
+    let price = |id: &str, name: &str, percent: u8| Price {
+        id: id.into(),
+        name: name.into(),
+        price: "$4.99".into(),
+        discount: (percent > 0).then(|| Discount { percent, was: "$9.99".into() }),
+    };
+    let new = vec![price("steam:620", "Portal 2", 50)];
+    s.app.show_prices(&s.ui, vec![new[0].clone(), price("gog:7", "Messiah", 0)], new);
+    assert_eq!(s.store().get_toast(), "Portal 2 is on sale: −50%, now $4.99.");
+    let cards: Vec<_> = s.store().get_favourites().iter().collect();
+    let portal = cards.iter().find(|card| card.id == "steam:620").unwrap();
+    assert_eq!((portal.discount.as_str(), portal.was.as_str(), portal.price.as_str()), ("−50%", "$9.99", "$4.99"));
+    let messiah = cards.iter().find(|card| card.id == "gog:7").unwrap();
+    assert_eq!((messiah.discount.as_str(), messiah.price.as_str()), ("", "$4.99"));
+    // Several at once: one notice for them all.
+    s.app.show_prices(&s.ui, Vec::new(), vec![price("steam:620", "Portal 2", 50), price("gog:7", "Messiah", 20)]);
+    assert_eq!(s.store().get_toast(), "2 of your favourites are on sale.");
+}
+
+#[test]
 fn favourites_are_kept_in_the_library_without_installing() {
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true}}"#));
     s.app.open(&s.ui, "github:lumen-labs/lumen");

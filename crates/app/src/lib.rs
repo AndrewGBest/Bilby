@@ -329,6 +329,8 @@ pub struct App {
     gog_access: Mutex<Option<(String, std::time::Instant)>>,
     /// Held while GOG's lasting key is swapped for a new pair: one swap at a time.
     gog_renewing: Mutex<()>,
+    /// What each favourite sold on Steam or GOG cost at the last look, by its id.
+    fav_prices: Mutex<HashMap<String, bilby_core::price_watch::Price>>,
     /// One sync of a game's saves at a time, by GOG's number for the game.
     saves_locks: Mutex<HashMap<u64, Arc<Mutex<()>>>>,
     /// What the store started and is running now, by app id (as far as the store can

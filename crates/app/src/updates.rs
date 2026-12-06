@@ -185,6 +185,7 @@ impl App {
     /// Look for everything there is to update, as "update apps automatically" does when
     /// the store opens and every few hours after: apps, Bilby itself and the system.
     pub fn check_everything(self: &Arc<Self>, ui: &AppWindow) {
+        self.check_prices();
         self.check_updates(ui, false);
         self.check_store_update(ui);
         self.check_system(ui, false);

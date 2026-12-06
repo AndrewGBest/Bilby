@@ -872,6 +872,10 @@
    "{n} more matched but do not work on this device."
   ],
   [
+   "{n} of your favourites is on sale.",
+   "{n} of your favourites are on sale."
+  ],
+  [
    "{n} protection",
    "{n} protections"
   ],
@@ -2407,6 +2411,7 @@
   "{} is no longer queued",
   "{} is not available on {}",
   "{} is not there",
+  "{} is on sale: −{}%, now {}.",
   "{} is queued. It starts when {} has finished.",
   "{} is taking it from here. Come back when it has finished.",
   "{} is updated together with everything else {} looks after, so that all of it keeps working together.",

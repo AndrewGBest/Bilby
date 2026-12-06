@@ -2375,5 +2375,9 @@
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Bilby 创建的 Steam Web API 密钥可能仍在你的 Steam 账户中。你可以在 Steam 的相应页面上将其移除。",
  "No system keyring answered here, so the key is in a file only you can read.": "此处没有系统钥匙串响应，因此密钥保存在只有你能读取的文件中。",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "Bilby 为之前登录的账户创建的 Steam Web API 密钥已在此处遗忘。你可以在该账户的 Steam 相应页面上将其移除。",
- "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "暂时无法在 Steam 上撤销 Bilby 创建的密钥。Bilby 下次启动时会再次请求，你也可以在 Steam 的相应页面上自行移除。"
+ "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "暂时无法在 Steam 上撤销 Bilby 创建的密钥。Bilby 下次启动时会再次请求，你也可以在 Steam 的相应页面上自行移除。",
+ "{} is on sale: −{}%, now {}.": "{} 正在促销：−{}%，现价 {}。",
+ "{n} of your favourites is on sale.": [
+  "你的收藏中有 {n} 个正在促销。"
+ ]
 }

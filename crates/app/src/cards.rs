@@ -327,6 +327,14 @@ impl App {
     }
 
     pub(crate) fn favourite_card(&self, favourite: &Favourite) -> AppCard {
+        // What its store asked for it at the last look (see `check_prices`), and the
+        // cut, where it is on sale.
+        let priced = self.fav_prices.lock().unwrap().get(&favourite.id).cloned();
+        let price = priced.as_ref().map(|priced| priced.price.clone()).unwrap_or_default();
+        let sale = priced.as_ref().and_then(|priced| priced.discount.clone()).filter(|cut| cut.percent > 0);
+        let discount = sale.as_ref().map(|cut| format!("−{}%", cut.percent)).unwrap_or_default();
+        let was = sale.as_ref().map(|cut| cut.was.clone()).unwrap_or_default();
+        let stat = if discount.is_empty() { price.clone() } else { format!("{discount}  {price}") };
         let state = self.state.lock().unwrap();
         let installed = state.installed(&favourite.id);
         AppCard {
@@ -348,16 +356,16 @@ impl App {
             rating_spread: ModelRc::default(),
             downloads: SharedString::new(),
             downloads_note: SharedString::new(),
-            price: SharedString::new(),
-            discount: SharedString::new(),
-            was: SharedString::new(),
+            price: l(price),
+            discount: discount.into(),
+            was: was.into(),
             controls: SharedString::new(),
             headline: SharedString::new(),
             verified: false,
             alert: SharedString::new(),
             installed_size: SharedString::new(),
             adult: false,
-            stat: SharedString::new(),
+            stat: l(stat),
             more_sources: 0,
             has_update: false,
         }

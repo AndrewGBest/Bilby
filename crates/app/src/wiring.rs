@@ -286,6 +286,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         gog_generation: AtomicU64::new(0),
         gog_access: Mutex::new(None),
         gog_renewing: Mutex::new(()),
+        fav_prices: Mutex::new(HashMap::new()),
         saves_locks: Mutex::new(HashMap::new()),
         playing: Mutex::new(Default::default()),
         key_refused: AtomicBool::new(false),

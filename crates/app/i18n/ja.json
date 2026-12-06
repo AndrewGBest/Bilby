@@ -2375,5 +2375,9 @@
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Bilby が作成した Steam Web API キーが Steam アカウントに残っている可能性があります。Steam のキー用ページで削除できます。",
  "No system keyring answered here, so the key is in a file only you can read.": "ここではシステムのキーリングが応答しなかったため、キーはあなただけが読めるファイルに保存されています。",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "以前サインインしていたアカウント用に Bilby が作成した Steam Web API キーは、ここでは破棄しました。そのアカウントの Steam のキー用ページで削除できます。",
- "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "Bilby が作成したキーを今は Steam で取り消せませんでした。Bilby は次回起動時にもう一度依頼します。Steam のキー用ページで自分で削除することもできます。"
+ "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "Bilby が作成したキーを今は Steam で取り消せませんでした。Bilby は次回起動時にもう一度依頼します。Steam のキー用ページで自分で削除することもできます。",
+ "{} is on sale: −{}%, now {}.": "{} がセール中です: −{}%、現在 {}。",
+ "{n} of your favourites is on sale.": [
+  "お気に入りのうち {n} 件がセール中です。"
+ ]
 }

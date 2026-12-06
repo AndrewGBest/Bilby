@@ -2375,5 +2375,9 @@
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Bilby가 만든 Steam Web API 키가 Steam 계정에 아직 남아 있을 수 있습니다. Steam의 해당 페이지에서 제거할 수 있습니다.",
  "No system keyring answered here, so the key is in a file only you can read.": "여기서는 시스템 키링이 응답하지 않아 키가 본인만 읽을 수 있는 파일에 있습니다.",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "이전에 로그인한 계정용으로 Bilby가 만든 Steam Web API 키는 여기서 잊었습니다. 그 계정의 Steam 해당 페이지에서 제거할 수 있습니다.",
- "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "지금은 Steam에서 Bilby가 만든 키를 제거할 수 없었습니다. Bilby가 다음 시작 때 다시 요청하며, Steam의 해당 페이지에서 직접 제거할 수도 있습니다."
+ "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "지금은 Steam에서 Bilby가 만든 키를 제거할 수 없었습니다. Bilby가 다음 시작 때 다시 요청하며, Steam의 해당 페이지에서 직접 제거할 수도 있습니다.",
+ "{} is on sale: −{}%, now {}.": "{} 할인 중: −{}%, 지금 {}.",
+ "{n} of your favourites is on sale.": [
+  "즐겨찾기 중 {n}개가 할인 중입니다."
+ ]
 }

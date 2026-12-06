@@ -2437,5 +2437,11 @@
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Ключ Steam Web API, созданный Bilby, может всё ещё быть в вашей учётной записи Steam. Его можно удалить на странице Steam для ключа.",
  "No system keyring answered here, so the key is in a file only you can read.": "Связка ключей системы здесь не ответила, поэтому ключ хранится в файле, который можете прочитать только вы.",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "Ключ Steam Web API, созданный Bilby для прежней учётной записи, здесь забыт. Его можно удалить на странице Steam той учётной записи.",
- "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "Сейчас не удалось отозвать в Steam ключ, созданный Bilby. Bilby попросит снова при следующем запуске, или вы можете удалить его на странице Steam для ключа."
+ "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "Сейчас не удалось отозвать в Steam ключ, созданный Bilby. Bilby попросит снова при следующем запуске, или вы можете удалить его на странице Steam для ключа.",
+ "{} is on sale: −{}%, now {}.": "{} со скидкой: −{}%, теперь {}.",
+ "{n} of your favourites is on sale.": [
+  "{n} из избранного со скидкой.",
+  "{n} из избранного со скидкой.",
+  "{n} из избранного со скидкой."
+ ]
 }

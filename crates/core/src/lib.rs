@@ -52,6 +52,7 @@ pub mod openh264;
 pub mod os;
 pub mod parental;
 pub mod platform;
+pub mod price_watch;
 #[cfg(all(feature = "net", target_os = "linux"))]
 pub mod provenance;
 pub mod qbittorrent;
