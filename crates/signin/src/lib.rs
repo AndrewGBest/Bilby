@@ -7,16 +7,19 @@
 //! passes through this program; what comes back is the account's number and the ids
 //! of what it owns, printed as one line for the store to read.
 //!
-//! It also asks Steam how long each game was played, with the key Steam's own page
-//! carries for asking Steam as the signed-in account. That key stays in the window:
-//! the line printed holds numbers only.
+//! Then, unseen, it opens the account's own Games page on Steam's community site,
+//! which carries how long each game was played in the page itself, and hands those
+//! numbers on with the list. No key is asked for or read.
 //!
-//! \[Seen on 2026-12-06 without an account: Steam's front page has
-//! `#application_config` with `data-userinfo` and `data-store_user_config`, and
-//! Steam's interface answers a page of `store.steampowered.com` (it names that
-//! origin as allowed). Not seen, by anyone here: `webapi_token` in a signed-in
-//! page, or the answer with `playtime_forever` and `rtime_last_played`, which are as
-//! Playnite's Steam plugin reads them.\]
+//! \[Seen signed in on 2026-12-06, with the maintainer's account: the store's pages
+//! no longer carry a key for Steam's interface (`data-store_user_config` holds no
+//! `webapi_token`), so asking with one is not done. The Games page is built by
+//! Steam's own scripts; `window.SSR.renderContext.queryData` held 904 games with
+//! `appid`, `playtime_forever` and `rtime_last_played`. The first visit to the
+//! community site after signing in passes through its sign-in page, which sends the
+//! window back signed in by itself in a second or two: Steam's sign-in on the store
+//! cannot set the community site's cookie in WebKit, which keeps a site from setting
+//! another's.\]
 //!
 //! The window is deliberately not a browser: it goes to Steam's addresses and
 //! nowhere else, opens no other windows, and shows which site it is on in its title.
@@ -60,33 +63,7 @@ pub const STEAM_SCRIPT: &str = r#"
     fetch('/dynamicstore/userdata/?t=' + Date.now(), { credentials: 'include', cache: 'no-store' })
       .then(function (answer) { return answer.json(); })
       .then(function (data) {
-        var line = { steamid: String(user.steamid), owned: data.rgOwnedApps || [] };
-        var handed = false;
-        function hand() {
-          if (handed) return;
-          handed = true;
-          window.ipc.postMessage(JSON.stringify(line));
-        }
-        // How long each game was played: Steam's own page carries a key for asking
-        // Steam as this account, and this window asks with it. The key stays in the
-        // window: only the numbers are handed on. Without the key, or with no
-        // answer in a few seconds, the list goes on its own.
-        var key = '';
-        try { key = JSON.parse(config.getAttribute('data-store_user_config') || '{}').webapi_token || ''; } catch (e) {}
-        if (!key) { hand(); return; }
-        setTimeout(hand, 8000);
-        fetch('https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?access_token=' + encodeURIComponent(key) +
-              '&steamid=' + encodeURIComponent(user.steamid) + '&include_played_free_games=1&skip_unvetted_apps=0',
-              { cache: 'no-store', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' })
-          .then(function (answer) { return answer.json(); })
-          .then(function (said) {
-            var games = (said && said.response && said.response.games) || [];
-            line.played = games
-              .filter(function (game) { return game.playtime_forever > 0 || game.rtime_last_played > 0; })
-              .map(function (game) { return [game.appid, game.playtime_forever || 0, game.rtime_last_played || 0]; });
-            hand();
-          })
-          .catch(hand);
+        window.ipc.postMessage(JSON.stringify({ steamid: String(user.steamid), owned: data.rgOwnedApps || [] }));
       })
       .catch(function () { sent = false; });
   }
@@ -95,6 +72,50 @@ pub const STEAM_SCRIPT: &str = r#"
   window.addEventListener('load', look);
 })();
 "#;
+
+/// Run in the account's Games page on Steam's community site (where the window goes
+/// once the store has handed over the list): how long each game was played, from
+/// the data Steam's own scripts build the page from.
+pub const STEAM_PLAYED_SCRIPT: &str = r#"
+(function () {
+  if (window.top !== window || location.protocol !== 'https:' || location.hostname !== 'steamcommunity.com') return;
+  if (!/^\/(profiles|id)\/[^\/]+\/games\/?$/.test(location.pathname)) return;
+  var sent = false;
+  function look() {
+    if (sent) return;
+    var context = window.SSR && window.SSR.renderContext;
+    if (!context) return;
+    try {
+      if (typeof context === 'string') context = JSON.parse(context);
+      var data = context.queryData;
+      if (typeof data === 'string') data = JSON.parse(data);
+      var played = [];
+      (function walk(value, depth) {
+        if (!value || depth > 12 || played.length > 50000) return;
+        if (Array.isArray(value)) { value.forEach(function (one) { walk(one, depth + 1); }); return; }
+        if (typeof value !== 'object') return;
+        if ('appid' in value && 'playtime_forever' in value) {
+          if (value.playtime_forever > 0 || value.rtime_last_played > 0) {
+            played.push([value.appid, value.playtime_forever || 0, value.rtime_last_played || 0]);
+          }
+          return;
+        }
+        Object.keys(value).forEach(function (key) { walk(value[key], depth + 1); });
+      })(data, 0);
+      sent = true;
+      window.ipc.postMessage(JSON.stringify({ played: played }));
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', look);
+  else look();
+  window.addEventListener('load', look);
+})();
+"#;
+
+/// The account's Games page, where how long each game was played is read.
+pub fn steam_games_page(steamid: &str) -> String {
+    format!("https://steamcommunity.com/profiles/{steamid}/games/?tab=all&l=english")
+}
 
 /// The host of an https address, lower-cased. Anything else has none.
 pub fn https_host(url: &str) -> Option<String> {
@@ -137,9 +158,17 @@ pub fn steam_result(page: &str, message: &str) -> Option<String> {
     }
     let owned: Vec<u64> =
         value.get("owned")?.as_array()?.iter().filter_map(|v| v.as_u64()).filter(|id| *id <= u32::MAX as u64).collect();
-    // How long each was played, where the page said: a game's id, minutes, and when
-    // last, each a plain number. Anything else in a row drops the row.
-    let played: Vec<[u64; 3]> = value
+    let played = rows_of(&value);
+    if played.is_empty() {
+        return Some(serde_json::json!({ "steamid": id, "owned": owned }).to_string());
+    }
+    Some(serde_json::json!({ "steamid": id, "owned": owned, "played": played }).to_string())
+}
+
+/// How long each was played, where a page said: a game's id, minutes, and when last,
+/// each a plain number. Anything else in a row drops the row.
+fn rows_of(value: &serde_json::Value) -> Vec<[u64; 3]> {
+    value
         .get("played")
         .and_then(|played| played.as_array())
         .map(|rows| {
@@ -152,11 +181,33 @@ pub fn steam_result(page: &str, message: &str) -> Option<String> {
                 .take(50_000)
                 .collect()
         })
-        .unwrap_or_default();
-    if played.is_empty() {
-        return Some(serde_json::json!({ "steamid": id, "owned": owned }).to_string());
+        .unwrap_or_default()
+}
+
+/// What the Games page handed over, checked: only from the community site's Games
+/// page, and only rows of plain numbers. `None` for any other page or word.
+pub fn steam_played(page: &str, message: &str) -> Option<Vec<[u64; 3]>> {
+    let path = page.strip_prefix("https://steamcommunity.com/")?;
+    if https_host(page).as_deref() != Some("steamcommunity.com") {
+        return None;
     }
-    Some(serde_json::json!({ "steamid": id, "owned": owned, "played": played }).to_string())
+    let path = path.split(['?', '#']).next().unwrap_or("");
+    let parts: Vec<&str> = path.trim_end_matches('/').split('/').collect();
+    if parts.len() != 3 || !matches!(parts[0], "profiles" | "id") || parts[2] != "games" {
+        return None;
+    }
+    let value: serde_json::Value = serde_json::from_str(message).ok()?;
+    value.get("played")?.as_array()?;
+    Some(rows_of(&value))
+}
+
+/// The store's line with how long each game was played put in.
+pub fn with_played(line: &str, played: &[[u64; 3]]) -> String {
+    let Ok(mut value) = serde_json::from_str::<serde_json::Value>(line) else { return line.to_string() };
+    if !played.is_empty() {
+        value["played"] = serde_json::json!(played);
+    }
+    value.to_string()
 }
 
 /// Did Steam's own store page say that nobody is signed in?
@@ -237,6 +288,8 @@ impl Site {
 
 enum Happened {
     Done(String),
+    /// How long each game was played, from the Games page.
+    Played(Vec<[u64; 3]>),
     At(String),
     /// Steam's page says nobody is signed in (heeded only by a window nobody sees).
     Nobody,
@@ -294,6 +347,7 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
         // Only Steam's pages are asked anything; GOG's answer is the address it sends
         // the window to.
         .with_initialization_script(if site == Site::Steam { STEAM_SCRIPT } else { "" })
+        .with_initialization_script(if site == Site::Steam { STEAM_PLAYED_SCRIPT } else { "" })
         .with_devtools(false)
         .with_navigation_handler(move |url| {
             if site == Site::Gog {
@@ -321,6 +375,8 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
             }
             if let Some(result) = steam_result(&request.uri().to_string(), request.body()) {
                 let _ = done.send_event(Happened::Done(result));
+            } else if let Some(played) = steam_played(&request.uri().to_string(), request.body()) {
+                let _ = done.send_event(Happened::Played(played));
             } else if unseen && nobody_signed_in(&request.uri().to_string(), request.body()) {
                 let _ = done.send_event(Happened::Nobody);
             }
@@ -340,7 +396,7 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
             }
         }
     };
-    let _view = match built {
+    let view = match built {
         Ok(view) => view,
         Err(why) => {
             eprintln!("could not show a web page: {why}");
@@ -350,15 +406,43 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
 
     // Unseen, it does not wait for ever: with no answer in time (no network, Steam
     // away for its weekly upkeep) it ends saying so (5), which is not "nobody".
-    let patience = std::time::Instant::now() + std::time::Duration::from_secs(45);
+    let mut patience = std::time::Instant::now() + std::time::Duration::from_secs(45);
+    // The list, once the store has handed it over, while the Games page is asked how
+    // long each was played. It is handed on without the hours when the page has not
+    // said in a while: the list matters more.
+    let mut listed: Option<String> = None;
     event_loop.run(move |event, _, flow| {
-        *flow = if unseen { ControlFlow::WaitUntil(patience) } else { ControlFlow::Wait };
+        *flow = if unseen || listed.is_some() { ControlFlow::WaitUntil(patience) } else { ControlFlow::Wait };
         match event {
+            Event::NewEvents(tao::event::StartCause::ResumeTimeReached { .. }) if listed.is_some() => {
+                println!("{}", listed.take().unwrap_or_default());
+                std::process::exit(0);
+            }
             Event::NewEvents(tao::event::StartCause::ResumeTimeReached { .. }) if unseen => std::process::exit(5),
-            Event::UserEvent(Happened::Done(result)) => {
+            Event::UserEvent(Happened::Done(result)) if site == Site::Gog => {
                 println!("{result}");
                 std::process::exit(0);
             }
+            Event::UserEvent(Happened::Done(result)) if listed.is_none() => {
+                let steamid = serde_json::from_str::<serde_json::Value>(&result)
+                    .ok()
+                    .and_then(|said| said.get("steamid").and_then(|id| id.as_str()).map(str::to_string))
+                    .unwrap_or_default();
+                // Nothing left for the person to do: the window goes, and the rest
+                // happens unseen.
+                window.set_visible(false);
+                listed = Some(result);
+                patience = std::time::Instant::now() + std::time::Duration::from_secs(30);
+                if view.load_url(&steam_games_page(&steamid)).is_err() {
+                    println!("{}", listed.take().unwrap_or_default());
+                    std::process::exit(0);
+                }
+            }
+            Event::UserEvent(Happened::Played(played)) if listed.is_some() => {
+                println!("{}", with_played(&listed.take().unwrap_or_default(), &played));
+                std::process::exit(0);
+            }
+            Event::UserEvent(Happened::Done(_) | Happened::Played(_)) => {}
             Event::UserEvent(Happened::Nobody) => std::process::exit(4),
             // There is no address bar, so the title says whose page this is.
             Event::UserEvent(Happened::At(url)) => {
@@ -529,7 +613,8 @@ pub fn run_key(task: apikey::Task, data_dir: &Path) -> ! {
         .with_navigation_handler(|url| steam_may_visit(&url))
         .with_new_window_req_handler(|_, _| NewWindowResponse::Deny)
         .with_on_page_load_handler(move |event, url| {
-            // Sent to Steam's sign-in page: nobody is signed in any more.
+            // Sent to Steam's sign-in page: nobody is signed in on the community site,
+            // or nobody yet (see `at_sign_in` below).
             let path = url.strip_prefix("https://").and_then(|rest| rest.find('/').map(|at| rest[at..].to_string()));
             if matches!(event, PageLoadEvent::Finished) && path.is_some_and(|path| path.starts_with("/login")) {
                 let _ = moved.send_event(apikey::Said::Word("signed-out"));
@@ -567,10 +652,32 @@ pub fn run_key(task: apikey::Task, data_dir: &Path) -> ! {
     // Asked for in this run (Steam waited on the phone, or the person was shown the
     // page to do it there): a key that then appears is one Bilby made.
     let mut asked_for = false;
+    // On Steam's sign-in page. The first visit to the community site after signing
+    // in on the store comes here, and Steam's page sends the window on, signed in,
+    // within a second or two; so "nobody is signed in" is said only when it stays.
+    let mut at_sign_in = false;
     event_loop.run(move |event, _, flow| {
         *flow = ControlFlow::WaitUntil(patience);
         match event {
-            Event::UserEvent(apikey::Said::Approve) => asked_for = true,
+            Event::UserEvent(apikey::Said::Word("signed-out")) if !at_sign_in => {
+                at_sign_in = true;
+                patience = patience.min(Instant::now() + std::time::Duration::from_secs(15));
+            }
+            Event::UserEvent(apikey::Said::Word("signed-out")) => {}
+            Event::NewEvents(StartCause::ResumeTimeReached { .. }) if at_sign_in => {
+                if let Some(line) = apikey::line(&apikey::Said::Word("signed-out")) {
+                    println!("{line}");
+                }
+                std::process::exit(0);
+            }
+            Event::UserEvent(apikey::Said::Approve) => {
+                asked_for = true;
+                // Back from the sign-in page, and now waiting on the phone: the full wait.
+                if at_sign_in {
+                    at_sign_in = false;
+                    patience = Instant::now() + task.patience();
+                }
+            }
             Event::UserEvent(apikey::Said::Key { key, made: false }) if asked_for => {
                 if let Some(line) = apikey::line(&apikey::Said::Key { key, made: true }) {
                     println!("{line}");
@@ -582,6 +689,7 @@ pub fn run_key(task: apikey::Task, data_dir: &Path) -> ! {
             Event::UserEvent(apikey::Said::Word("unknown")) if task == apikey::Task::Make && !window.is_visible() => {
                 window.set_visible(true);
                 asked_for = true;
+                at_sign_in = false;
                 patience = Instant::now() + std::time::Duration::from_secs(600);
             }
             Event::UserEvent(said) => {
@@ -724,5 +832,43 @@ mod tests {
         assert!(steam_result(page, r#"{"steamid":"abc","owned":[]}"#).is_none());
         assert!(steam_result(page, r#"{"steamid":"76561198000000001"}"#).is_none());
         assert!(steam_result(page, "not json").is_none());
+    }
+
+    #[test]
+    fn hours_are_taken_from_the_accounts_games_page_only() {
+        let rows = r#"{"played":[[440,125,1700000000],[570,"x",1],[1,2]],"cookie":"secret"}"#;
+        for page in [
+            "https://steamcommunity.com/profiles/76561198000000001/games/?tab=all&l=english",
+            "https://steamcommunity.com/id/someone/games/",
+            "https://steamcommunity.com/id/someone/games",
+        ] {
+            assert_eq!(steam_played(page, rows), Some(vec![[440, 125, 1_700_000_000]]), "{page}");
+        }
+        for page in [
+            "https://steamcommunity.com/id/someone/",
+            "https://steamcommunity.com/id/someone/games/extra",
+            "https://steamcommunity.com/games/",
+            "https://store.steampowered.com/id/someone/games/",
+            "https://steamcommunity.com.example.org/id/someone/games/",
+            "http://steamcommunity.com/id/someone/games/",
+        ] {
+            assert_eq!(steam_played(page, rows), None, "{page}");
+        }
+        let games = "https://steamcommunity.com/id/someone/games/";
+        assert_eq!(steam_played(games, r#"{"owned":[440]}"#), None, "no hours, no word");
+        assert_eq!(steam_played(games, r#"{"played":[]}"#), Some(Vec::new()), "none played is an answer");
+        // Put into the store's line, which is otherwise as it was.
+        let line = r#"{"owned":[440],"steamid":"76561198000000001"}"#;
+        assert_eq!(
+            with_played(line, &[[440, 125, 1_700_000_000]]),
+            r#"{"owned":[440],"played":[[440,125,1700000000]],"steamid":"76561198000000001"}"#
+        );
+        assert_eq!(with_played(line, &[]), line);
+        assert!(steam_games_page("76561198000000001")
+            .starts_with("https://steamcommunity.com/profiles/76561198000000001/games/"));
+        assert!(
+            STEAM_PLAYED_SCRIPT.contains("playtime_forever") && !STEAM_PLAYED_SCRIPT.contains("://"),
+            "it sends nothing anywhere"
+        );
     }
 }
