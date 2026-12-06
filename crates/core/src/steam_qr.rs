@@ -170,6 +170,44 @@ fn unbase64url(text: &str) -> Option<Vec<u8>> {
 /// Ask Steam what the account owns, with the key it just gave. An error from here
 /// never repeats the address, because the key is in it.
 fn owned(http: &dyn Http, key: &str) -> Result<Account> {
+    let unreadable = || Error::Parse("Steam's answer could not be read.".into());
+    let steamid = account_of(key).ok_or_else(unreadable)?;
+    let url = format!(
+        "{OWNED_URL}?access_token={}&steamid={steamid}&include_played_free_games=1&skip_unvetted_apps=0",
+        url_encode(key)
+    );
+    let text = http.get_private(&url).map_err(|e| match e {
+        Error::Status { code, .. } => {
+            Error::Unsupported(format!("Steam would not give your library after you approved (it answered {code})."))
+        }
+        Error::Network(_) => Error::Network("Steam could not be reached to read your library.".into()),
+        _ => Error::Unsupported("Steam would not give your library after you approved.".into()),
+    })?;
+    read_owned(&text, steamid)
+}
+
+/// What the account owns and how long each was played, asked with the person's own
+/// Steam Web API key (kept in the keyring, see `bilby_signin::apikey`). An error from
+/// here never repeats the address, because the key is in it: a refusal is said as
+/// `Error::Status` with Steam's own address and the code.
+pub fn owned_with_key(http: &dyn Http, key: &str, steamid: &str) -> Result<Account> {
+    let plain = |word: &str, most: usize| {
+        !word.is_empty() && word.len() <= most && word.chars().all(|c| c.is_ascii_alphanumeric())
+    };
+    if !plain(key, 64) || !plain(steamid, 20) {
+        return Err(Error::Unsupported("That is not a Steam Web API key.".into()));
+    }
+    let url = format!("{OWNED_URL}?key={key}&steamid={steamid}&include_played_free_games=1&skip_unvetted_apps=0");
+    let text = http.get_private(&url).map_err(|e| match e {
+        Error::Status { code, .. } => Error::Status { code, url: OWNED_URL.to_string() },
+        Error::Network(_) => Error::Network("Steam could not be reached to read your library.".into()),
+        _ => Error::Parse("Steam's answer could not be read.".into()),
+    })?;
+    read_owned(&text, steamid.to_string())
+}
+
+/// What an answer of Steam's `GetOwnedGames` says.
+fn read_owned(text: &str, steamid: String) -> Result<Account> {
     #[derive(Deserialize, Default)]
     #[serde(default)]
     struct Games {
@@ -186,19 +224,7 @@ fn owned(http: &dyn Http, key: &str) -> Result<Account> {
         rtime_last_played: u64,
     }
     let unreadable = || Error::Parse("Steam's answer could not be read.".into());
-    let steamid = account_of(key).ok_or_else(unreadable)?;
-    let url = format!(
-        "{OWNED_URL}?access_token={}&steamid={steamid}&include_played_free_games=1&skip_unvetted_apps=0",
-        url_encode(key)
-    );
-    let text = http.get_private(&url).map_err(|e| match e {
-        Error::Status { code, .. } => {
-            Error::Unsupported(format!("Steam would not give your library after you approved (it answered {code})."))
-        }
-        Error::Network(_) => Error::Network("Steam could not be reached to read your library.".into()),
-        _ => Error::Unsupported("Steam would not give your library after you approved.".into()),
-    })?;
-    let games: Wrapped<Games> = serde_json::from_str(&text).map_err(|_| unreadable())?;
+    let games: Wrapped<Games> = serde_json::from_str(text).map_err(|_| unreadable())?;
     let played = games
         .response
         .games

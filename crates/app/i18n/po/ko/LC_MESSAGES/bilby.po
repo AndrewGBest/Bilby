@@ -137,6 +137,10 @@ msgid "About this website"
 msgstr "이 웹사이트 정보"
 
 msgctxt "SettingsCards"
+msgid "Accept and ask Steam"
+msgstr "동의하고 Steam에 요청"
+
+msgctxt "SettingsCards"
 msgid "Accepted for installs, each with where to read it."
 msgstr "설치를 위해 동의한 것들, 각각 읽을 수 있는 곳과 함께."
 
@@ -349,6 +353,10 @@ msgid "Appearance"
 msgstr "모양"
 
 msgctxt "SettingsCards"
+msgid "Approve the request in the Steam app on your phone. Bilby waits a few minutes."
+msgstr "휴대폰의 Steam 앱에서 요청을 승인하세요. Bilby가 몇 분간 기다립니다."
+
+msgctxt "SettingsCards"
 msgid "Apps can also come from a list on your own server or storage: a small file saying what the apps are and where their files live. Add its address and its apps are searched, shown on the home page and installed like any others. Nobody but its owner vouches for what is on such a list, so add only ones you trust."
 msgstr "내 서버나 저장소에 있는 목록에서도 앱을 가져올 수 있습니다. 목록은 어떤 앱이 있고 파일이 어디에 있는지 알려 주는 작은 파일입니다. 주소를 추가하면 그 앱들도 다른 앱처럼 검색되고, 홈 화면에 표시되고, 설치됩니다. 이런 목록의 내용은 목록 주인 외에는 아무도 보증하지 않으므로, 믿을 수 있는 목록만 추가하세요."
 
@@ -499,6 +507,10 @@ msgstr "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증�
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증하거나 제휴한 것이 아닙니다. 그 이름, 로고, 앱은 각 소유자의 것입니다."
+
+msgctxt "SettingsCards"
+msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date."
+msgstr "Bilby는 계정의 Steam Web API 키를 보관해 플레이 시간과 라이브러리를 최신으로 유지합니다."
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1658,6 +1670,10 @@ msgctxt "TvShell"
 msgid "Keep the cloud's saves"
 msgstr "클라우드 저장 파일 유지"
 
+msgctxt "SettingsCards"
+msgid "Keep them up to date"
+msgstr "최신으로 유지"
+
 msgctxt "DetailsBody"
 msgid "Keep this device's saves"
 msgstr "이 기기의 저장 파일 유지"
@@ -1677,6 +1693,10 @@ msgstr "이 버전 유지"
 msgctxt "TvShell"
 msgid "Keep this version"
 msgstr "이 버전 유지"
+
+msgctxt "SettingsCards"
+msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "Steam 플레이 시간과 라이브러리를 최신으로 유지할까요? Bilby는 Steam 페이지에서 만든 계정의 Steam Web API 키를 보관할 수 있습니다. 보유 항목과 플레이 시간을 읽습니다. 구매나 판매, 계정 변경은 할 수 없지만 키를 가진 사람은 거래 제안을 보고 거절할 수도 있으므로 로그인 정보가 있는 곳에만 보관합니다."
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1983,6 +2003,10 @@ msgctxt "ReviewForm"
 msgid "Not now"
 msgstr "나중에"
 
+msgctxt "SettingsCards"
+msgid "Not now"
+msgstr "나중에"
+
 msgctxt "TvShell"
 msgid "Not now"
 msgstr "나중에"
@@ -2018,6 +2042,10 @@ msgstr "없음: 꺼져 있습니다"
 msgctxt "SettingsCards"
 msgid "Nothing: trailers open in another player"
 msgstr "없음: 예고편은 다른 플레이어에서 열립니다"
+
+msgctxt "SettingsCards"
+msgid "OK"
+msgstr "확인"
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -2539,6 +2567,10 @@ msgctxt "TvShell"
 msgid "Read"
 msgstr "읽기"
 
+msgctxt "SettingsCards"
+msgid "Read Steam's terms"
+msgstr "Steam 약관 읽기"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "더 보기"
@@ -2678,6 +2710,10 @@ msgstr "PIN 제거"
 msgctxt "SettingsCards"
 msgid "Remove the installers of apps that are installed"
 msgstr "이미 설치된 앱의 설치 파일 삭제"
+
+msgctxt "SettingsCards"
+msgid "Remove the key"
+msgstr "키 제거"
 
 msgctxt "SettingsCards"
 msgid "Remove the language packs"
@@ -3464,6 +3500,10 @@ msgstr "별점"
 msgctxt "SettingsCards"
 msgid "Steam"
 msgstr "Steam"
+
+msgctxt "SettingsCards"
+msgid "Steam asks you to accept its Web API terms before it makes a key. Bilby then asks Steam for one, and you approve it in the Steam app on your phone."
+msgstr "Steam은 키를 만들기 전에 Web API 약관에 동의하도록 요청합니다. 그다음 Bilby가 Steam에 요청하고, 휴대폰의 Steam 앱에서 승인합니다."
 
 msgctxt "TvShell"
 msgid "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away."

@@ -217,6 +217,19 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
             }
             // Asked again unseen: still signed in, with something bought since and an
             // hour and a half played; or, once the stand-in is told so, signed out.
+            // The key's page: one the account has (once the stand-in is told so), or
+            // none; made, once the person has approved on their phone; taken away.
+            if let Some(task) = site.strip_prefix("steam-key-") {
+                std::fs::write(session.join(format!("asked-{task}")), "")?;
+                let key = r#"{"apikey":"0123456789ABCDEF0123456789ABCDEF","made":false}"#;
+                return Ok(Some(match task {
+                    "read" if session.join("has-a-key").exists() => key.to_string(),
+                    "read" => r#"{"state":"none"}"#.to_string(),
+                    "make" => key.replace("false", "true"),
+                    _ if session.join("refuse-revoke").exists() => r#"{"state":"signed-out"}"#.to_string(),
+                    _ => r#"{"state":"revoked"}"#.to_string(),
+                }));
+            }
             if site == "steam-refresh" {
                 if session.join("signed-out").exists() {
                     return Ok(None);

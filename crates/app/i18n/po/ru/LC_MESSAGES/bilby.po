@@ -137,6 +137,10 @@ msgid "About this website"
 msgstr "Об этом сайте"
 
 msgctxt "SettingsCards"
+msgid "Accept and ask Steam"
+msgstr "Принять и запросить у Steam"
+
+msgctxt "SettingsCards"
 msgid "Accepted for installs, each with where to read it."
 msgstr "Приняты при установках, у каждой указано, где её прочитать."
 
@@ -349,6 +353,10 @@ msgid "Appearance"
 msgstr "Оформление"
 
 msgctxt "SettingsCards"
+msgid "Approve the request in the Steam app on your phone. Bilby waits a few minutes."
+msgstr "Подтвердите запрос в приложении Steam на телефоне. Bilby подождёт несколько минут."
+
+msgctxt "SettingsCards"
 msgid "Apps can also come from a list on your own server or storage: a small file saying what the apps are and where their files live. Add its address and its apps are searched, shown on the home page and installed like any others. Nobody but its owner vouches for what is on such a list, so add only ones you trust."
 msgstr "Приложения можно брать и из списка на вашем собственном сервере или хранилище: это небольшой файл, где сказано, какие есть приложения и где лежат их файлы. Добавьте его адрес — и приложения из него будут находиться в поиске, показываться на главной и устанавливаться, как любые другие. За содержимое такого списка отвечает только его владелец, поэтому добавляйте только те, которым доверяете."
 
@@ -499,6 +507,10 @@ msgstr "Bilby не создан, не одобрен и не связан ни �
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby не создан, не одобрен и не связан ни с одним из магазинов и проектов, которые он показывает. Их названия, логотипы и приложения принадлежат их владельцам."
+
+msgctxt "SettingsCards"
+msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date."
+msgstr "Bilby хранит ключ Steam Web API вашей учётной записи, чтобы обновлять часы и библиотеку."
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1662,6 +1674,10 @@ msgctxt "TvShell"
 msgid "Keep the cloud's saves"
 msgstr "Оставить сохранения из облака"
 
+msgctxt "SettingsCards"
+msgid "Keep them up to date"
+msgstr "Обновлять"
+
 msgctxt "DetailsBody"
 msgid "Keep this device's saves"
 msgstr "Оставить сохранения с этого устройства"
@@ -1681,6 +1697,10 @@ msgstr "Оставить эту версию"
 msgctxt "TvShell"
 msgid "Keep this version"
 msgstr "Оставить эту версию"
+
+msgctxt "SettingsCards"
+msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "Обновлять часы и библиотеку Steam? Bilby может хранить ключ Steam Web API вашей учётной записи, созданный на странице самого Steam. Он читает, что у вас есть и сколько вы играли. Он не может ничего покупать или продавать и менять учётную запись, но владелец ключа также видит и может отклонять ваши предложения обмена, поэтому он хранится там же, где ваши входы, и больше нигде."
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1989,6 +2009,10 @@ msgctxt "ReviewForm"
 msgid "Not now"
 msgstr "Не сейчас"
 
+msgctxt "SettingsCards"
+msgid "Not now"
+msgstr "Не сейчас"
+
 msgctxt "TvShell"
 msgid "Not now"
 msgstr "Не сейчас"
@@ -2024,6 +2048,10 @@ msgstr "Ничего: они отключены"
 msgctxt "SettingsCards"
 msgid "Nothing: trailers open in another player"
 msgstr "Ничего: трейлеры открываются в другом проигрывателе"
+
+msgctxt "SettingsCards"
+msgid "OK"
+msgstr "ОК"
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -2545,6 +2573,10 @@ msgctxt "TvShell"
 msgid "Read"
 msgstr "Прочитать"
 
+msgctxt "SettingsCards"
+msgid "Read Steam's terms"
+msgstr "Прочитать условия Steam"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "Читать далее"
@@ -2684,6 +2716,10 @@ msgstr "Удалить PIN"
 msgctxt "SettingsCards"
 msgid "Remove the installers of apps that are installed"
 msgstr "Удалить установщики уже установленных приложений"
+
+msgctxt "SettingsCards"
+msgid "Remove the key"
+msgstr "Удалить ключ"
 
 msgctxt "SettingsCards"
 msgid "Remove the language packs"
@@ -3474,6 +3510,10 @@ msgstr "Звёзды"
 msgctxt "SettingsCards"
 msgid "Steam"
 msgstr "Steam"
+
+msgctxt "SettingsCards"
+msgid "Steam asks you to accept its Web API terms before it makes a key. Bilby then asks Steam for one, and you approve it in the Steam app on your phone."
+msgstr "Перед созданием ключа Steam просит принять условия Web API. Затем Bilby запросит ключ у Steam, а вы подтвердите это в приложении Steam на телефоне."
 
 msgctxt "TvShell"
 msgid "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away."

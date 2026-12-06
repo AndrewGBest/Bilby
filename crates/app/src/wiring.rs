@@ -288,6 +288,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         gog_renewing: Mutex::new(()),
         saves_locks: Mutex::new(HashMap::new()),
         playing: Mutex::new(Default::default()),
+        key_refused: AtomicBool::new(false),
         store_played: Mutex::new(HashMap::new()),
         gog_titles: Mutex::new(Vec::new()),
         review_places: Mutex::new(Vec::new()),
@@ -337,6 +338,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     app.share_gog_library();
     app.name_gog_games();
     app.read_steam_playtime();
+    app.settle_owed_revoke(&ui);
     app.apply_menu_entry(&ui);
     app.show_system(&ui, 0, "");
 
@@ -598,6 +600,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         };
         app.cloud_saves(ui, &id, Some(keep))
     });
+    on!(on_steam_key_answer, |app, ui, answer| { app.steam_key_answer(ui, answer) });
     on!(on_gog_cancel, |app, ui| { app.gog_cancel(ui) });
     on!(on_gog_signout, |app, ui| { app.gog_signout(ui) });
     on!(on_toggle_review_place, |app, ui, id| { app.toggle_review_place(ui, &id) });

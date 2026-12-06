@@ -1370,6 +1370,18 @@ impl Http for DemoHttp {
         {
             return Ok(json!({ "access_token": "demo-gog-key", "refresh_token": "demo-gog-lasting-key" }).to_string());
         }
+        // What the fictional Steam account owns, asked with its own Web API key: one
+        // game more, and how long it was played.
+        if url.starts_with(crate::steam_qr::OWNED_URL)
+            && url.contains("key=0123456789ABCDEF0123456789ABCDEF&")
+            && url.contains("steamid=76561198000000001")
+        {
+            return Ok(json!({ "response": { "game_count": 4, "games": [
+                { "appid": 620 }, { "appid": 440 }, { "appid": 10 },
+                { "appid": 732, "playtime_forever": 45, "rtime_last_played": 1_700_000_000u64 },
+            ] } })
+            .to_string());
+        }
         if url.starts_with(crate::steam_qr::OWNED_URL) && url.contains("steamid=76561198000000001") {
             return Ok(json!({ "response": { "game_count": 2, "games": [
                     { "appid": 620, "playtime_forever": 754, "rtime_last_played": 1_700_000_000u64 },

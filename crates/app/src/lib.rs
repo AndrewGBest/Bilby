@@ -61,6 +61,7 @@ mod reviews;
 mod safety;
 mod same;
 mod settings;
+mod steam_key;
 mod torrents;
 mod updates;
 #[cfg(not(target_os = "android"))]
@@ -333,6 +334,8 @@ pub struct App {
     /// What the store started and is running now, by app id (as far as the store can
     /// tell: what it started and has not seen end).
     playing: Mutex<std::collections::HashSet<String>>,
+    /// Steam no longer took the key kept, at the last quiet look: said once.
+    key_refused: AtomicBool,
     /// How long games were played as their stores have it, by app id: Steam's from
     /// its own files on this device, GOG's asked for a game when its page is opened.
     /// An entry with nothing in it says "asked, and nothing known".
