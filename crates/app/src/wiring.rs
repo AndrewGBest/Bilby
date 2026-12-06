@@ -283,6 +283,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         steam_generation: AtomicU64::new(0),
         gog: std::sync::RwLock::new(None),
         gog_generation: AtomicU64::new(0),
+        gog_titles: Mutex::new(Vec::new()),
         review_places: Mutex::new(Vec::new()),
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),
@@ -328,6 +329,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     *app.steam.write().unwrap() = app.state().steam;
     *app.gog.write().unwrap() = app.state().gog;
     app.share_gog_library();
+    app.name_gog_games();
     app.apply_menu_entry(&ui);
     app.show_system(&ui, 0, "");
 

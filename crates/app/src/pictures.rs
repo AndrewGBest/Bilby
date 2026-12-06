@@ -214,6 +214,7 @@ impl App {
         for section in store.get_tv_library_rows().iter() {
             shown.extend(section.apps.iter().map(|c| c.id.to_string()));
         }
+        shown.extend(store.get_owned().iter().map(|c| c.id.to_string()));
         shown.push(store.get_app().id.to_string());
         shown.extend(store.get_similar().iter().map(|c| c.id.to_string()));
         // The home page, the library and the open app: few enough that a project's
@@ -231,7 +232,7 @@ impl App {
 
         // For each app: its own logo (an address the source gave, or one found earlier
         // and kept on disk), and its owner's picture to fall back on.
-        let wanted: Vec<(String, AppId, Option<String>)> = {
+        let mut wanted: Vec<(String, AppId, Option<String>)> = {
             let mut requested = self.pictures_requested.lock().unwrap();
             let urls = self.icon_urls.lock().unwrap();
             let mut wanted = Vec::new();
@@ -286,6 +287,16 @@ impl App {
         };
         if wanted.is_empty() {
             return;
+        }
+        // No more than this many are fetched at once: a long list (everything an
+        // account owns in a store) would otherwise start a hundred fetches together.
+        // The rest are not forgotten: this runs again as each group arrives.
+        const AT_ONCE: usize = 48;
+        if wanted.len() > AT_ONCE {
+            let mut requested = self.pictures_requested.lock().unwrap();
+            for (key, _, _) in wanted.split_off(AT_ONCE) {
+                requested.remove(&key);
+            }
         }
         // A few at a time, each group on its own: a slow site holds up only its group,
         // and pictures appear as they arrive instead of all at the end.
@@ -384,6 +395,7 @@ impl App {
         }
         repaint(store.get_results());
         repaint(store.get_similar());
+        repaint(store.get_owned());
         for library in [store.get_library(), store.get_everything()] {
             for row in 0..library.row_count() {
                 let Some(mut entry) = library.row_data(row) else { continue };

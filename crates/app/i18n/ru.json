@@ -2371,5 +2371,9 @@
  "The game has a folder where this content has a file: {}": "В игре находится папка там, где у этого дополнения файл: {}",
  "This is extra content for a game that is not installed here. Install the game first.": "Это дополнение к игре, которая здесь не установлена. Сначала установите игру.",
  "It is put into the game it is for, which has to be installed here already": "Оно помещается в игру, для которой предназначено; игра уже должна быть установлена здесь",
- "{} removed from your library. Its files stay in the game until the game is removed.": "{} удалено из вашей библиотеки. Его файлы останутся в игре, пока игра не будет удалена."
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} удалено из вашей библиотеки. Его файлы останутся в игре, пока игра не будет удалена.",
+ "Yours on GOG": "Ваши на GOG",
+ "Games you own there and have not installed. Open one to install it.": "Игры, которые у вас там есть и ещё не установлены. Откройте игру, чтобы установить её.",
+ "Show all of your GOG games": "Показать все ваши игры GOG",
+ "Show fewer of your GOG games": "Показать меньше ваших игр GOG"
 }

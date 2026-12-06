@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "为较大儿童评级的游戏和应用也会被排除，依据你所在国家的评级（PEGI、ESRB、USK）或应用自身的评级。许多应用没有评级，这些应用会显示。"
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "你在那里拥有但尚未安装的游戏。打开其中一个即可安装。"
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "通用"
@@ -3079,6 +3083,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "显示所有已安装的应用"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "显示你的全部 GOG 游戏"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "显示 {} 的全部内容"
@@ -3126,6 +3134,10 @@ msgstr "显示更少"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "显示较少已安装的应用"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "显示较少的 GOG 游戏"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4320,6 +4332,10 @@ msgstr "系统的密钥环已锁定或没有响应。在密钥环解锁的情况
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "系统的密钥环已锁定或没有响应。在密钥环解锁的情况下重新启动 Bilby 之前，保存在其中的登录信息不会被使用；在此期间进行的登录会保存在只有您能读取的私有文件中。"
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "你在 GOG 上的游戏"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

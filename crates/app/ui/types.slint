@@ -700,6 +700,9 @@ export global Store {
     in property <string> updating-id;
     // Apps marked to come back to; kept on this device like everything else.
     in property <[AppCard]> favourites;
+    // Games the person owns in a store they are signed in to (GOG) and has not
+    // installed: each opens its page, to install from there.
+    in property <[AppCard]> owned;
 
     // --- this device ------------------------------------------------------------
     // "Ubuntu 24.04.1 LTS" and "Linux 6.8.0 · x86_64".

@@ -2315,5 +2315,9 @@
  "The game has a folder where this content has a file: {}": "このコンテンツがファイルを置く場所に、ゲームのフォルダーがあります: {}",
  "This is extra content for a game that is not installed here. Install the game first.": "これは、ここにインストールされていないゲームの追加コンテンツです。先にゲームをインストールしてください。",
  "It is put into the game it is for, which has to be installed here already": "対象のゲームの中に置かれます。そのゲームがここにインストール済みである必要があります",
- "{} removed from your library. Its files stay in the game until the game is removed.": "{} をライブラリから削除しました。そのファイルは、ゲームを削除するまでゲーム内に残ります。"
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} をライブラリから削除しました。そのファイルは、ゲームを削除するまでゲーム内に残ります。",
+ "Yours on GOG": "GOG にあるあなたのゲーム",
+ "Games you own there and have not installed. Open one to install it.": "そこで所有していて、まだインストールしていないゲームです。開くとインストールできます。",
+ "Show all of your GOG games": "GOG のゲームをすべて表示",
+ "Show fewer of your GOG games": "GOG のゲームの表示を減らす"
 }

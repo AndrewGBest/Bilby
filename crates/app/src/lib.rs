@@ -318,6 +318,9 @@ pub struct App {
     /// The GOG account signed in to, and what it owns.
     gog: std::sync::RwLock<Option<bilby_core::gog_account::Account>>,
     gog_generation: AtomicU64,
+    /// What the GOG account owns, by name (see `bilby_core::gog_titles`): for the
+    /// Library's list of games that are the person's and not installed yet.
+    gog_titles: Mutex<Vec<bilby_core::gog_titles::Title>>,
     /// Where a review of the open app can be left.
     review_places: Mutex<Vec<bilby_core::reviewing::Place>>,
     /// Where the quiet sounds of moving about go. Tests record them; a run that draws

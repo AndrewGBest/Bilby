@@ -933,6 +933,16 @@ pub const OWN_SOURCE: &str = "https://workshop.example/apps/index.json";
 
 impl Http for DemoHttp {
     fn get(&self, url: &str) -> Result<String> {
+        // The names of what the fictional GOG account owns, as GOG's public listing
+        // gives them for several products at once.
+        if url == crate::gog_titles::url(&[1207658924, 1495134320]) {
+            return Ok(json!([
+                { "id": 1207658924u64, "title": "Starfall Tactics", "game_type": "game",
+                  "images": { "logo2x": "//images-1.gog-statics.com/demo-starfall.jpg" } },
+                { "id": 1495134320u64, "title": "Lanternlight", "game_type": "game", "images": {} },
+            ])
+            .to_string());
+        }
         // The fictional list of run recipes: two that fit Winspect's installer, one
         // that people on Arch say works and one hardly anybody has spoken of.
         if url == crate::runrecipe::SHARED {

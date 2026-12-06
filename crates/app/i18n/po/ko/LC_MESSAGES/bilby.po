@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "더 나이 많은 아이용으로 등급이 매겨진 게임과 앱도 사용자 국가의 등급(PEGI, ESRB, USK) 또는 앱 자체 등급에 따라 제외됩니다. 등급이 없는 앱이 많으며, 그런 앱은 표시됩니다."
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "그곳에서 보유하고 있지만 아직 설치하지 않은 게임입니다. 하나를 열어 설치하세요."
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "일반"
@@ -3079,6 +3083,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "설치된 앱 모두 보기"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "내 GOG 게임 모두 보기"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "{} 모두 보기"
@@ -3126,6 +3134,10 @@ msgstr "간략히 보기"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "설치된 앱 적게 보기"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "내 GOG 게임 적게 보기"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4320,6 +4332,10 @@ msgstr "시스템 키링이 잠겨 있거나 응답하지 않았습니다. 키�
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "시스템 키링이 잠겨 있거나 응답하지 않았습니다. 키링을 잠금 해제한 상태로 Bilby를 다시 시작할 때까지 그곳에 보관된 로그인 정보는 사용되지 않으며, 그동안 한 로그인은 본인만 읽을 수 있는 비공개 파일에 보관됩니다."
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "GOG의 내 게임"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

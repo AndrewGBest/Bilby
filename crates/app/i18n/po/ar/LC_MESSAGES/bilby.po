@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "تُستبعد أيضًا الألعاب والتطبيقات المصنفة لأطفال أكبر سنًا، حسب التصنيف في بلدك (PEGI أو ESRB أو USK) أو تصنيف التطبيق نفسه. كثير من التطبيقات بلا تصنيف، وتلك تُعرض."
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "ألعاب تملكها هناك ولم تثبتها. افتح واحدة لتثبيتها."
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "عام"
@@ -3094,6 +3098,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "عرض كل التطبيقات المثبّتة"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "عرض كل ألعابك على GOG"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "عرض {} كاملًا"
@@ -3141,6 +3149,10 @@ msgstr "عرض أقل"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "عرض تطبيقات مثبّتة أقل"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "عرض عدد أقل من ألعابك على GOG"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4345,6 +4357,10 @@ msgstr "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيا
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيانات تسجيل الدخول المحفوظة فيها لا تُستخدم حتى يُشغَّل Bilby من جديد وهي غير مقفلة، وأي تسجيل دخول يتم في هذه الأثناء يُحفظ في ملف خاص لا يقرؤه أحد سواك."
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "ألعابك على GOG"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

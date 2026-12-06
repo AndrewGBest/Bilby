@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "También se dejan fuera los juegos y apps clasificados para niños mayores, según la clasificación de tu país (PEGI, ESRB, USK) o la de la propia app. Muchas apps no tienen clasificación, y esas se muestran."
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "Juegos que tienes allí y no has instalado. Abre uno para instalarlo."
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "General"
@@ -3082,6 +3086,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "Mostrar todas las apps instaladas"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "Mostrar todos tus juegos de GOG"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "Mostrar todo: {}"
@@ -3129,6 +3137,10 @@ msgstr "Mostrar menos"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Mostrar menos apps instaladas"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "Mostrar menos de tus juegos de GOG"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4325,6 +4337,10 @@ msgstr "El llavero de tu sistema está bloqueado o no respondió. Los inicios de
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "El llavero de tu sistema está bloqueado o no respondió. Los inicios de sesión guardados allí no se usan hasta que Bilby se inicie de nuevo con el llavero desbloqueado, y uno hecho mientras tanto se guarda en un archivo privado que solo tú puedes leer."
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "Tuyos en GOG"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

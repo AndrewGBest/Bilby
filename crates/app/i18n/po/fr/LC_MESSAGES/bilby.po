@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "Les jeux et apps classés pour des enfants plus âgés sont aussi écartés, selon la classification de ton pays (PEGI, ESRB, USK) ou celle de l’app elle-même. Beaucoup d’apps n’ont pas de classification, et celles-là sont affichées."
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "Des jeux que vous y possédez et n'avez pas installés. Ouvrez-en un pour l'installer."
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "Général"
@@ -3082,6 +3086,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "Afficher toutes les applications installées"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "Afficher tous vos jeux GOG"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "Afficher en entier : {}"
@@ -3129,6 +3137,10 @@ msgstr "Afficher moins"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Afficher moins d'applications installées"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "Afficher moins de vos jeux GOG"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4325,6 +4337,10 @@ msgstr "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les 
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les connexions qui y sont conservées ne sont pas utilisées tant que Bilby n'est pas redémarré avec le trousseau déverrouillé, et une connexion faite entre-temps est conservée dans un fichier privé que vous seul pouvez lire."
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "À vous sur GOG"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"
