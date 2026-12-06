@@ -4,11 +4,11 @@
 use crate::activation::wayland_activation;
 use crate::gate::Guarded;
 use crate::text::{plain, plural};
-use crate::{App, AppWindow, Elsewhere, Store};
+use crate::{App, AppCard, AppWindow, Elsewhere, Section, Store};
 use bilby_core::model::{AppId, SourceKind};
 use bilby_core::state::{InstalledApp, State};
 use bilby_core::{install, Error};
-use slint::{ComponentHandle, SharedString};
+use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
@@ -748,6 +748,54 @@ impl App {
         } else {
             self.toast(ui, &said, false);
         }
+    }
+
+    /// "Continue playing": the person's games, by when they were last played, newest
+    /// first: those in the library (Bilby's own count, and what their store says) and
+    /// those the Steam app installed (what Steam says). Each says how long it was
+    /// played and when, and opens its page, where Open starts it. Nothing when no game
+    /// has been played that anyone knows of.
+    pub(crate) fn continue_row(&self) -> Option<Section> {
+        const MOST: usize = 10;
+        let state = self.state();
+        // As the home page's other rows: nothing for adults in family mode, nor unless
+        // the person asked for such things on the home page. A game the Steam app
+        // installed says nothing of that here: in family mode, such games are left out.
+        let settings = &state.settings;
+        let adult_ok = !settings.family_mode && settings.adult_on_home;
+        let of_store = self.store_played.lock().unwrap().clone();
+        let elsewhere = self.elsewhere.read().unwrap().apps.clone();
+        let last_by_store = |id: &str| of_store.get(&id.to_lowercase()).map_or(0, |played| played.last);
+        let is_game = |id: &AppId| matches!(id.source, SourceKind::Steam | SourceKind::Gog);
+        let mut found: Vec<(u64, AppCard)> = Vec::new();
+        for app in &state.library {
+            if !AppId::parse(&app.id).is_some_and(|id| is_game(&id)) || (app.adult && !adult_ok) {
+                continue;
+            }
+            let last = app.last_played.max(last_by_store(&app.id));
+            if last > 0 {
+                let mut card = self.library_card(app);
+                card.summary = self.played_text(&app.id);
+                found.push((last, card));
+            }
+        }
+        for (id, name) in elsewhere.iter().filter(|_| !settings.family_mode) {
+            let Some(app_id) = AppId::parse(id).filter(|app_id| app_id.source == SourceKind::Steam) else { continue };
+            let last = last_by_store(id);
+            if last == 0 || found.iter().any(|(_, card)| card.id.as_str().eq_ignore_ascii_case(id)) {
+                continue;
+            }
+            let mut card = self.card(&bilby_core::model::AppSummary::new(app_id, name.clone()));
+            card.summary = self.played_text(id);
+            found.push((last, card));
+        }
+        found.sort_by_key(|(last, _)| std::cmp::Reverse(*last));
+        found.truncate(MOST);
+        // (Cards were made for every played game before this; a library's played games
+        // are few enough for that.)
+        let cards: Vec<AppCard> = found.into_iter().map(|(_, card)| card).collect();
+        (!cards.is_empty())
+            .then(|| Section { title: crate::l("Continue playing"), apps: ModelRc::new(VecModel::from(cards)) })
     }
 
     pub fn remove_from_library(self: &Arc<Self>, ui: &AppWindow, id: &str) {

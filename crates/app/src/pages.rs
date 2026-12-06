@@ -72,7 +72,14 @@ impl App {
             list.iter().map(|s| Section { title: l(&s.title), apps: self.cards(&s.apps) }).collect()
         };
         // Built once and shared with the TV's rows below: the same tiles, not a second set.
-        let home = to_sections(&featured);
+        let mut home = to_sections(&featured);
+        // The games played last, first of all: what the person is most likely to want.
+        // (Not in a category being browsed: that page is the category's.)
+        if browsing.is_none() {
+            if let Some(row) = self.continue_row() {
+                home.insert(0, row);
+            }
+        }
         store.set_sections(ModelRc::new(VecModel::from(home.clone())));
         // Set only when they differ: the chips are made again when this is, and the
         // one just pressed would lose the keyboard's focus.
@@ -80,7 +87,10 @@ impl App {
         if store.get_categories().iter().ne(categories.iter().cloned()) {
             store.set_categories(ModelRc::new(VecModel::from(categories)));
         }
-        if !featured.iter().any(|s| i18n::tr(&s.title) == store.get_category().as_str()) {
+        // A row of Home's own ("Continue playing") shown in full is no category, and
+        // stays chosen.
+        let own_row = home.iter().any(|row| row.title == store.get_category());
+        if !own_row && !featured.iter().any(|s| i18n::tr(&s.title) == store.get_category().as_str()) {
             store.set_category(SharedString::new());
         }
         // The pick of the day: one of the first few of each of Bilby's own rows (the
@@ -591,7 +601,8 @@ impl App {
         } else if found.is_empty() {
             tv.extend(home);
             // The pick of the day, on its own as the banner is elsewhere: under the
-            // first row, since what was made for a TV stays on top of a TV's home.
+            // first row (the games played last, where there are any; else what was
+            // made for a TV), which stays on top of a TV's home.
             if !spotlight.id.is_empty() {
                 let pick = Section { title: l("Pick of the day"), apps: ModelRc::new(VecModel::from(vec![spotlight])) };
                 tv.insert(1.min(tv.len()), pick);

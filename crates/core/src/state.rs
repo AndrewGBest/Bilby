@@ -222,6 +222,10 @@ pub struct InstalledApp {
     pub played: u64,
     #[serde(default, skip_serializing_if = "is_zero")]
     pub last_played: u64,
+    /// Its source said it is for adults, when it was installed: it is then kept off
+    /// the home page as anything for adults is (see `parental`).
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub adult: bool,
 }
 
 fn is_zero(n: &u64) -> bool {
@@ -616,6 +620,7 @@ impl InstalledApp {
             inside: String::new(),
             played: 0,
             last_played: 0,
+            adult: summary.adult,
         }
     }
 }
@@ -683,6 +688,7 @@ mod tests {
             inside: String::new(),
             played: 0,
             last_played: 0,
+            adult: false,
         }
     }
 
