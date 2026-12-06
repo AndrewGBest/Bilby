@@ -138,6 +138,14 @@ fn signing_in_to_steam_with_a_code_shows_it_and_keeps_only_the_list() {
     assert!(!on_disk.contains("demo.") && !on_disk.contains("refresh"), "no key from Steam is kept: {on_disk}");
     assert_eq!(s.store().get_steam_qr().size().width, 0, "the code is taken down afterwards");
     assert!(!s.dirs.config.join("steam-session").exists(), "and no browser was involved");
+    // The same answer said how long each game was played: on its page, whether or
+    // not the game is here. Kept in a file of its own, not with the settings.
+    s.app.open(&s.ui, "steam:620");
+    assert!(s.store().get_played().starts_with("12 h 34 min played  ·  Last played "), "{}", s.store().get_played());
+    s.app.open(&s.ui, "steam:440");
+    assert_eq!(s.store().get_played(), "", "never played");
+    assert!(s.dirs.config.join("steam-played.json").is_file() && !on_disk.contains("754"));
+    s.store().set_details_open(false);
 
     // A TV offers the same two ways, the code first.
     let tv = start("linux-tv", Shell::Tv);

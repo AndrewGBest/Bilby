@@ -1299,9 +1299,11 @@ impl Http for DemoHttp {
             return Ok(json!({ "access_token": "demo-gog-key", "refresh_token": "demo-gog-lasting-key" }).to_string());
         }
         if url.starts_with(crate::steam_qr::OWNED_URL) && url.contains("steamid=76561198000000001") {
-            return Ok(
-                json!({ "response": { "game_count": 2, "games": [{ "appid": 620 }, { "appid": 440 }] } }).to_string()
-            );
+            return Ok(json!({ "response": { "game_count": 2, "games": [
+                    { "appid": 620, "playtime_forever": 754, "rtime_last_played": 1_700_000_000u64 },
+                    { "appid": 440 },
+                ] } })
+            .to_string());
         }
         Err(Error::NotFound("that address".to_string()))
     }

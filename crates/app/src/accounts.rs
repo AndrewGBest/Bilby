@@ -600,8 +600,19 @@ impl App {
     }
 
     /// What a finished Steam sign-in leaves behind, whichever way it was done.
-    pub(crate) fn steam_signed_in(&self, ui: &AppWindow, account: bilby_core::steam_account::Account) {
+    pub(crate) fn steam_signed_in(self: &Arc<Self>, ui: &AppWindow, account: bilby_core::steam_account::Account) {
         let count = account.owned.len();
+        // How long each game was played, where the sign-in learnt it: kept in a file
+        // of its own on this device (the store has no key to ask Steam again), and
+        // put together with what Steam's own files here say.
+        let file = self.steam_played_file();
+        if account.played.is_empty() {
+            let _ = std::fs::remove_file(&file);
+        } else {
+            let _ = bilby_core::steam_played::keep(&file, &account.played);
+        }
+        self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("steam:"));
+        self.read_steam_playtime();
         *self.steam.write().unwrap() = Some(account.clone());
         self.update_state(ui, |state| state.steam = Some(account));
         self.refresh_settings(ui);
@@ -744,11 +755,17 @@ impl App {
     }
 
     /// Forget the Steam account: what it owns, and the sign-in window's own data.
-    pub fn steam_signout(&self, ui: &AppWindow) {
+    pub fn steam_signout(self: &Arc<Self>, ui: &AppWindow) {
         self.steam_generation.fetch_add(1, Ordering::SeqCst);
         *self.steam.write().unwrap() = None;
         self.update_state(ui, |state| state.steam = None);
         let _ = std::fs::remove_dir_all(self.dirs.config.join("steam-session"));
+        // What the sign-in learnt of the account's playing goes with it. What the
+        // Steam app's own files on this device say is no sign-in's: read again.
+        let _ = std::fs::remove_file(self.steam_played_file());
+        self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("steam:"));
+        ui.global::<Store>().set_played(self.played_text(ui.global::<Store>().get_app().id.as_str()));
+        self.read_steam_playtime();
         self.refresh_settings(ui);
         self.refresh(ui);
         self.toast(ui, "Signed out of Steam on this device", false);

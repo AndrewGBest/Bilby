@@ -178,6 +178,12 @@ fn owned(http: &dyn Http, key: &str) -> Result<Account> {
     #[derive(Deserialize)]
     struct Game {
         appid: u32,
+        /// Minutes, and seconds since the Unix epoch: the same answer says how long
+        /// each was played and when last.
+        #[serde(default)]
+        playtime_forever: u64,
+        #[serde(default)]
+        rtime_last_played: u64,
     }
     let unreadable = || Error::Parse("Steam's answer could not be read.".into());
     let steamid = account_of(key).ok_or_else(unreadable)?;
@@ -193,10 +199,18 @@ fn owned(http: &dyn Http, key: &str) -> Result<Account> {
         _ => Error::Unsupported("Steam would not give your library after you approved.".into()),
     })?;
     let games: Wrapped<Games> = serde_json::from_str(&text).map_err(|_| unreadable())?;
+    let played = games
+        .response
+        .games
+        .iter()
+        .filter(|game| game.playtime_forever > 0 || game.rtime_last_played > 0)
+        .map(|game| (game.appid, game.playtime_forever, game.rtime_last_played))
+        .take(crate::steam_account::MOST_PLAYED)
+        .collect();
     let mut owned: Vec<u32> = games.response.games.into_iter().map(|g| g.appid).collect();
     owned.sort_unstable();
     owned.dedup();
-    Ok(Account { steamid, owned })
+    Ok(Account { steamid, owned, played })
 }
 
 /// A code to scan, as squares: `size` to a side, row by row, true where dark.
@@ -323,12 +337,19 @@ mod tests {
         let http = Says(
             vec![
                 (POLL_URL, Ok(approved)),
-                (OWNED_URL, Ok(r#"{"response":{"games":[{"appid":570},{"appid":10},{"appid":570}]}}"#)),
+                (
+                    OWNED_URL,
+                    Ok(
+                        r#"{"response":{"games":[{"appid":570,"playtime_forever":125,"rtime_last_played":1700000000},{"appid":10},{"appid":570}]}}"#,
+                    ),
+                ),
             ],
             Default::default(),
         );
         let Poll::Done(account) = poll(&http, &mut session()).unwrap() else { panic!() };
         assert_eq!(account.owned, [10, 570]);
+        // The same answer says how long each was played: kept for those that were.
+        assert_eq!(account.played, [(570, 125, 1_700_000_000)]);
         let asked = http.1.lock().unwrap().clone();
         assert_eq!(asked.len(), 2);
         assert!(asked[1].contains("steamid=76561198000000001") && !asked.iter().any(|a| a.contains("long.lived.key")));
