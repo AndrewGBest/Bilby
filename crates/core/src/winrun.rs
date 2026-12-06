@@ -784,6 +784,94 @@ pub fn install(
     write_launcher_with(&folder, &runner, &program, &arguments)
 }
 
+/// What is written beside a program for its launcher to read at each start (see
+/// [`set_game`] and [`write_recipe`]), read back as names and values: the game's
+/// number first, its recipe after, so that the recipe has the last word there too.
+fn kept_beside(folder: &Path) -> Vec<(String, String)> {
+    [game_file(folder), recipe_file(folder)]
+        .iter()
+        .filter_map(|file| std::fs::read_to_string(file).ok())
+        .flat_map(|text| {
+            text.lines()
+                .filter_map(|line| {
+                    // "unset STORE": what was said of it before no longer holds.
+                    if let Some(name) = line.strip_prefix("unset ") {
+                        return Some((name.trim().to_string(), None));
+                    }
+                    let (name, value) = line.strip_prefix("export ")?.split_once("='")?;
+                    Some((name.to_string(), Some(value.strip_suffix('\'')?.replace("'\\''", "'"))))
+                })
+                .collect::<Vec<_>>()
+        })
+        .fold(Vec::new(), |mut said: Vec<(String, String)>, (name, value)| {
+            said.retain(|(earlier, _)| *earlier != name);
+            said.extend(value.map(|value| (name, value)));
+            said
+        })
+}
+
+/// Has a Windows program been set up in this folder: its own Windows, and what starts it?
+pub fn is_set_up(folder: &Path) -> bool {
+    folder.join("prefix").is_dir() && folder.join(RUN).is_file()
+}
+
+/// Run one more installer in the Windows of a program that is already set up: extra
+/// content for a game, which its installer puts beside the game it finds there. The
+/// game's launcher and choices are left as they are, and nothing new is started by it.
+///
+/// It is over when the installer ends. One that leaves a window of Windows' own
+/// behind it would be waited for forever: it is also over once `seen` says its work
+/// is there to be seen and nothing more has been written for a while. (Not sooner:
+/// an installer writes into Windows' own folders long before it gets to the game.)
+///
+/// \[Run for real on Arch on 2026-12-05 with a real GOG account: a 6 MB add-on for a
+/// game set up through Proton. Its installer found the game by itself and wrote
+/// its files into the game's folder (three `goggame-<number>` files and an
+/// uninstaller of its own); it ended by itself, with nothing left running. One
+/// that asks a question, or does not find its game, has not been met.\]
+pub fn add_to(
+    dirs: &Dirs,
+    folder: &Path,
+    installer: &Path,
+    seen: &dyn Fn(&Path) -> bool,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<()> {
+    let not_here = || {
+        Error::Unsupported(
+            "This is extra content for a game that is not installed here. Install the game first.".to_string(),
+        )
+    };
+    if !is_set_up(folder) {
+        return Err(not_here());
+    }
+    let runner = find_runner(dirs).ok_or_else(not_here)?;
+    let prefix = folder.join("prefix");
+    let mut last_look = std::time::Instant::now();
+    let mut still: Option<(u64, std::time::Instant)> = None;
+    let mut finished = || {
+        if last_look.elapsed() < SETTLE_LOOK {
+            return false;
+        }
+        last_look = std::time::Instant::now();
+        if !seen(&prefix) {
+            still = None;
+            return false;
+        }
+        let size = written(&prefix.join("drive_c"), 0);
+        match still {
+            Some((same, since)) if same == size => since.elapsed() >= SETTLED_AFTER,
+            _ => {
+                still = Some((size, std::time::Instant::now()));
+                false
+            }
+        }
+    };
+    // Told what the game itself is told each time it starts: which game it is, and
+    // what its run recipe sets.
+    let recipe_says = kept_beside(folder);
+    run_with(&runner, &prefix, installer, installer_kind(installer).quiet(), &recipe_says, progress, &mut finished)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -813,6 +901,29 @@ mod tests {
             config: root.join("config"),
             desktop: None,
         }
+    }
+
+    #[test]
+    fn what_is_kept_beside_a_program_is_read_back_as_its_launcher_reads_it() {
+        let dirs = dirs("kept");
+        let folder = root(&dirs).join("a-game");
+        std::fs::create_dir_all(&folder).unwrap();
+        assert!(kept_beside(&folder).is_empty());
+        set_game(&folder, Some(("umu-123", "gog"))).unwrap();
+        let said = |name: &str, value: &str| (name.to_string(), value.to_string());
+        assert_eq!(kept_beside(&folder), [said("GAMEID", "umu-123"), said("STORE", "gog")]);
+        // Its recipe has the last word, and one that names a game and no store takes
+        // the store away: another game's number must not go with this one's store.
+        std::fs::write(
+            recipe_file(&folder),
+            "# a note\nunset STORE\nexport GAMEID='umu-9'\nexport SAID='it'\\''s here'\nnot a line of ours\n",
+        )
+        .unwrap();
+        assert_eq!(kept_beside(&folder), [said("GAMEID", "umu-9"), said("SAID", "it's here")]);
+        // With no game set up there, nothing is run and nothing is fetched.
+        assert!(!is_set_up(&folder));
+        let refused = add_to(&dirs, &folder, Path::new("setup.exe"), &|_| true, &mut |_, _| true).unwrap_err();
+        assert!(refused.to_string().contains("Install the game first"), "{refused}");
     }
 
     #[test]

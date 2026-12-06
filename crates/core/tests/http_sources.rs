@@ -1106,6 +1106,16 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
         .replace("\"osx\": true", "\"osx\": false")
         .replace("\"linux\": true", "\"linux\": false");
     assert!(unsold.contains("\"id\": 7") && !unsold.contains("\"linux\": true"), "the stand-in was not made");
+    // Extra content for the game: the same record with another number, said to be "dlc".
+    // And one GOG names no game for.
+    let extra =
+        |id: u64| {
+            let made = fixture("gog_product.json")
+                .replacen("\"id\": 1453375253", &format!("\"id\": {id}"), 1)
+                .replacen("\"game_type\": \"game\"", "\"game_type\": \"dlc\"", 1);
+            assert!(made.contains("\"dlc\"") && made.contains(&format!("\"id\": {id}")), "the stand-in was not made");
+            made
+        };
     let search = "/cat/catalog?limit=10&query=like:stardew&order=desc:score&productType=in:game,pack&countryCode=US&locale=en-US&currencyCode=USD";
     let server = Server::start(vec![
         (search, Reply::json(&fixture("gog_search.json"))),
@@ -1114,6 +1124,18 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
             Reply::json(&fixture("gog_product.json")),
         ),
         ("/api/products/7?expand=description,screenshots,downloads", Reply::json(&unsold)),
+        ("/api/products/9?expand=description,screenshots,downloads", Reply::json(&extra(9))),
+        ("/api/products/10?expand=description,screenshots,downloads", Reply::json(&extra(10))),
+        (
+            "/api/v2/games/9",
+            Reply::json(
+                r#"{"_links":{"requiresGames":[{"href":"https://api.gog.com/v2/games/555?locale=en-US"},{"href":"https://api.gog.com/v2/games/1453375253?locale=en-US"}]}}"#,
+            ),
+        ),
+        (
+            "/api/v2/games/10",
+            Reply::json(r#"{"_links":{"requiresGames":[{"href":"https://elsewhere.example/v2/games/../7"}]}}"#),
+        ),
         (
             "/api/products/1453375253/prices?countryCode=US",
             Reply::json(
@@ -1217,6 +1239,18 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
     let unsold = &mine.releases("7").unwrap()[0];
     assert_eq!(unsold.assets.iter().filter(|a| a.name == "GOG installer").count(), 3);
     assert!(unsold.assets.iter().any(|a| a.url == "gog-game://7/linux"));
+    // Extra content the account owns is named with the game it goes into, which its
+    // page also leads to. Not owned, or with no game GOG names for it properly, only
+    // its page at GOG is offered.
+    owned.write().unwrap().extend([9, 10]);
+    owned.write().unwrap().sort_unstable();
+    let extra = &mine.releases("9").unwrap()[0];
+    assert!(extra.assets.iter().any(|a| a.url == "gog-game://9/linux/for/1453375253"), "{:?}", extra.assets);
+    assert!(!extra.assets.iter().any(|a| a.url == "gog-game://9/linux"));
+    assert_eq!(mine.add_on_to("9").map(|game| game.id.key), Some("1453375253".to_string()));
+    assert!(mine.releases("10").unwrap()[0].assets.iter().all(|a| a.name != "GOG installer"));
+    assert_eq!(mine.add_on_to("10"), None);
+    assert!(source.releases("9").unwrap()[0].assets.iter().all(|a| a.name != "GOG installer"));
     // Signed out again (the list is the catalog's, and shared): GOG's page alone.
     owned.write().unwrap().clear();
     assert_eq!(mine.releases("1453375253").unwrap()[0].assets.len(), 3);

@@ -2338,5 +2338,9 @@
  "Scan the code on your TV to sign in.": "Scannez le code affiché sur votre téléviseur pour vous connecter.",
  "Sent. Look at your TV.": "Envoyé. Regardez votre téléviseur.",
  "What came from your phone was not sealed for this TV. Scan the code again.": "Ce qui est arrivé de votre téléphone n'était pas scellé pour ce téléviseur. Scannez à nouveau le code.",
- "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "Ce que votre téléphone envoie est scellé avec une clé qui ne se trouve que dans ce code : scannez-le là où vous saisiriez un mot de passe. Votre téléphone et ce téléviseur doivent être sur le même réseau domestique."
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "Ce que votre téléphone envoie est scellé avec une clé qui ne se trouve que dans ce code : scannez-le là où vous saisiriez un mot de passe. Votre téléphone et ce téléviseur doivent être sur le même réseau domestique.",
+ "Fetched from GOG, checked, and added to the game it is for.": "Récupéré sur GOG, vérifié et ajouté au jeu auquel il est destiné.",
+ "The game has a folder where this content has a file: {}": "Le jeu a un dossier là où ce contenu a un fichier : {}",
+ "This is extra content for a game that is not installed here. Install the game first.": "Ceci est un contenu supplémentaire pour un jeu qui n'est pas installé ici. Installez d'abord le jeu.",
+ "It is put into the game it is for, which has to be installed here already": "Il est placé dans le jeu auquel il est destiné, qui doit déjà être installé ici"
 }

@@ -2338,5 +2338,9 @@
  "Scan the code on your TV to sign in.": "साइन इन करने के लिए अपने टीवी पर दिख रहा कोड स्कैन करें।",
  "Sent. Look at your TV.": "भेज दिया। अपना टीवी देखें।",
  "What came from your phone was not sealed for this TV. Scan the code again.": "आपके फ़ोन से जो आया वह इस टीवी के लिए सील नहीं था। कोड फिर से स्कैन करें।",
- "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "आपका फ़ोन जो भेजता है वह उस कुंजी से सील होता है जो केवल इस कोड में है: इसे वहीं स्कैन करें जहाँ आप पासवर्ड टाइप करते। आपका फ़ोन और यह टीवी एक ही घरेलू नेटवर्क पर होने चाहिए।"
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "आपका फ़ोन जो भेजता है वह उस कुंजी से सील होता है जो केवल इस कोड में है: इसे वहीं स्कैन करें जहाँ आप पासवर्ड टाइप करते। आपका फ़ोन और यह टीवी एक ही घरेलू नेटवर्क पर होने चाहिए।",
+ "Fetched from GOG, checked, and added to the game it is for.": "GOG से लाया गया, जाँचा गया और उस गेम में जोड़ा गया जिसके लिए यह है।",
+ "The game has a folder where this content has a file: {}": "जहाँ इस सामग्री की फ़ाइल है, वहाँ गेम का एक फ़ोल्डर है: {}",
+ "This is extra content for a game that is not installed here. Install the game first.": "यह उस गेम की अतिरिक्त सामग्री है जो यहाँ इंस्टॉल नहीं है। पहले गेम इंस्टॉल करें।",
+ "It is put into the game it is for, which has to be installed here already": "इसे उस गेम में रखा जाता है जिसके लिए यह है, और वह गेम यहाँ पहले से इंस्टॉल होना चाहिए"
 }

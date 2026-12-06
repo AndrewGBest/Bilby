@@ -2450,5 +2450,9 @@
  "Scan the code on your TV to sign in.": "امسح الرمز على تلفازك لتسجيل الدخول.",
  "Sent. Look at your TV.": "أُرسل. انظر إلى تلفازك.",
  "What came from your phone was not sealed for this TV. Scan the code again.": "ما وصل من هاتفك لم يكن مختومًا لهذا التلفاز. امسح الرمز من جديد.",
- "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "ما يرسله هاتفك مختوم بمفتاح لا يوجد إلا في هذا الرمز: امسحه حيث كنت ستكتب كلمة مرور. يجب أن يكون هاتفك وهذا التلفاز على الشبكة المنزلية نفسها."
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "ما يرسله هاتفك مختوم بمفتاح لا يوجد إلا في هذا الرمز: امسحه حيث كنت ستكتب كلمة مرور. يجب أن يكون هاتفك وهذا التلفاز على الشبكة المنزلية نفسها.",
+ "Fetched from GOG, checked, and added to the game it is for.": "تم جلبه من GOG والتحقق منه وإضافته إلى اللعبة التي يخصها.",
+ "The game has a folder where this content has a file: {}": "لدى اللعبة مجلد حيث يوجد ملف لهذا المحتوى: {}",
+ "This is extra content for a game that is not installed here. Install the game first.": "هذا محتوى إضافي للعبة غير مثبتة هنا. ثبّت اللعبة أولاً.",
+ "It is put into the game it is for, which has to be installed here already": "يوضع في اللعبة التي يخصها، ويجب أن تكون مثبتة هنا مسبقاً"
 }

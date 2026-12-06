@@ -2366,5 +2366,9 @@
  "Scan the code on your TV to sign in.": "Отсканируйте код на телевизоре, чтобы войти.",
  "Sent. Look at your TV.": "Отправлено. Посмотрите на телевизор.",
  "What came from your phone was not sealed for this TV. Scan the code again.": "То, что пришло с телефона, запечатано не для этого телевизора. Отсканируйте код ещё раз.",
- "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "То, что отправляет телефон, запечатано ключом, который есть только в этом коде: сканируйте его там, где вводили бы пароль. Телефон и телевизор должны быть в одной домашней сети."
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "То, что отправляет телефон, запечатано ключом, который есть только в этом коде: сканируйте его там, где вводили бы пароль. Телефон и телевизор должны быть в одной домашней сети.",
+ "Fetched from GOG, checked, and added to the game it is for.": "Получено с GOG, проверено и добавлено к игре, для которой оно предназначено.",
+ "The game has a folder where this content has a file: {}": "В игре находится папка там, где у этого дополнения файл: {}",
+ "This is extra content for a game that is not installed here. Install the game first.": "Это дополнение к игре, которая здесь не установлена. Сначала установите игру.",
+ "It is put into the game it is for, which has to be installed here already": "Оно помещается в игру, для которой предназначено; игра уже должна быть установлена здесь"
 }
