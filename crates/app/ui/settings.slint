@@ -747,7 +747,13 @@ export component SettingsCards inherits Rectangle {
                     font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
-                if !Store.steam-signed-in && Store.steam-state == 0 : VerticalLayout {
+                if Store.steam-signed-in && Store.steam-note != "" : Text {
+                    text: Store.steam-note;
+                    color: Theme.warn;
+                    font-size: Theme.text-body;
+                    wrap: word-wrap;
+                }
+                if (!Store.steam-signed-in || Store.steam-note != "") && Store.steam-state == 0 : VerticalLayout {
                     spacing: 10px;
                     HorizontalLayout {
                         spacing: 12px;

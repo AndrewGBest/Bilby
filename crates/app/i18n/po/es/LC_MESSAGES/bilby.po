@@ -3339,6 +3339,10 @@ msgid "Signed in to GitHub"
 msgstr "Sesión iniciada en GitHub"
 
 msgctxt "TvShell"
+msgid "Signed in to Steam  ·  sign in again to update your hours"
+msgstr "Sesión iniciada en Steam  ·  vuelve a iniciar sesión para actualizar tus horas"
+
+msgctxt "TvShell"
 msgid "Signed in to Steam  ·  {}"
 msgstr "Sesión iniciada en Steam  ·  {}"
 

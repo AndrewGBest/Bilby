@@ -1687,6 +1687,9 @@ export component TvShell inherits Rectangle {
                     } else if (root.sys-row == root.r-steam && root.steam-rows > 0) {
                         if (Store.steam-state != 0) {
                             Store.steam-cancel();
+                        } else if (Store.steam-signed-in && Store.steam-note != "") {
+                            // Steam no longer knows the sign-in: OK signs in again.
+                            Store.steam-signin-qr();
                         } else if (Store.steam-signed-in) {
                             if (root.confirmed(root.r-steam)) {
                                 Store.steam-signout();
@@ -2714,8 +2717,8 @@ export component TvShell inherits Rectangle {
                     }
                     if root.steam-rows > 0 : TvSetting {
                         u: root.u;
-                        label: Store.steam-signed-in ? @tr("Signed in to Steam  ·  {}", Store.steam-summary) : Store.steam-state == 3 ? @tr("Scan the code with the Steam app on your phone") : Store.steam-state != 0 ? @tr("Sign in on Steam's page in Longboard, then share your library") : @tr("Sign in to Steam with a QR code, to see what you own");
-                        value: Store.steam-state != 0 ? @tr("Cancel") : Store.steam-signed-in ? (root.armed == root.r-steam ? @tr("Press OK again") : @tr("Sign out")) : @tr("Show code");
+                        label: Store.steam-signed-in ? (Store.steam-note != "" ? @tr("Signed in to Steam  ·  sign in again to update your hours") : @tr("Signed in to Steam  ·  {}", Store.steam-summary)) : Store.steam-state == 3 ? @tr("Scan the code with the Steam app on your phone") : Store.steam-state != 0 ? @tr("Sign in on Steam's page in Longboard, then share your library") : @tr("Sign in to Steam with a QR code, to see what you own");
+                        value: Store.steam-state != 0 ? @tr("Cancel") : Store.steam-signed-in && Store.steam-note != "" ? @tr("Show code") : Store.steam-signed-in ? (root.armed == root.r-steam ? @tr("Press OK again") : @tr("Sign out")) : @tr("Show code");
                         on: Store.steam-signed-in;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-steam;
                     }

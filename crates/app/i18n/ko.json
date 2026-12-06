@@ -2324,5 +2324,7 @@
  "Play time": "플레이 시간",
  "{} h {} min played": "{}시간 {}분 플레이",
  "{} min played": "{}분 플레이",
- "That is not a GOG account's number.": "GOG 계정 번호가 아닙니다."
+ "That is not a GOG account's number.": "GOG 계정 번호가 아닙니다.",
+ "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam이 더 이상 이 기기의 로그인을 인식하지 않아 플레이 시간이 마지막 로그인 시점 기준입니다. 업데이트하려면 다시 로그인하세요.",
+ "Signed in to Steam  ·  sign in again to update your hours": "Steam에 로그인됨  ·  플레이 시간을 업데이트하려면 다시 로그인"
 }
