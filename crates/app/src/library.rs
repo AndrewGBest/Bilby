@@ -523,27 +523,52 @@ impl App {
     /// What Steam on this device says of how long its games were played: read from
     /// Steam's own files as the store starts, with nothing asked of anyone.
     pub(crate) fn read_steam_playtime(self: &Arc<Self>) {
-        // Only on the person's own device: a demonstration or a test has no Steam.
-        if !self.real_device {
-            return;
-        }
         let os = self.platform.read().unwrap().os;
         let steamid = self.steam.read().unwrap().as_ref().map(|account| account.steamid.clone());
+        // Steam's own files only on the person's own device: a demonstration or a
+        // test has no Steam. What a sign-in learnt is the store's own file.
+        let real = self.real_device;
+        let kept = self.steam_played_file();
         self.job(
-            move |_| bilby_core::steam_played::of(&bilby_core::source::steam::roots(os), steamid.as_deref()),
-            |app, ui, found| {
-                if found.is_empty() {
-                    return;
+            move |_| {
+                let learnt = bilby_core::steam_played::kept(&kept);
+                if !real {
+                    return learnt;
                 }
-                let mut known = app.store_played.lock().unwrap();
-                for (game, played) in found {
-                    known.insert(AppId::new(SourceKind::Steam, game.to_string()).to_string(), played);
-                }
-                drop(known);
-                let store = ui.global::<Store>();
-                store.set_played(app.played_text(store.get_app().id.as_str()));
+                let here = bilby_core::steam_played::of(&bilby_core::source::steam::roots(os), steamid.as_deref());
+                bilby_core::steam_played::longer(learnt, here)
             },
+            |app, ui, found| app.take_steam_playtime(ui, found),
         );
+    }
+
+    /// Where what a Steam sign-in learnt of the account's playing is kept: with the
+    /// store's own files on this device, apart from the settings and their backups.
+    pub(crate) fn steam_played_file(&self) -> PathBuf {
+        self.dirs.config.join("steam-played.json")
+    }
+
+    /// Steam's word on how long games were played, from wherever it came: put with
+    /// what is known already (the longer time, the later day), and said on the page
+    /// that is open.
+    pub(crate) fn take_steam_playtime(
+        &self,
+        ui: &AppWindow,
+        found: std::collections::HashMap<u32, bilby_core::steam_played::Played>,
+    ) {
+        if found.is_empty() {
+            return;
+        }
+        {
+            let mut known = self.store_played.lock().unwrap();
+            for (game, played) in found {
+                let entry = known.entry(AppId::new(SourceKind::Steam, game.to_string()).to_string()).or_default();
+                entry.seconds = entry.seconds.max(played.seconds);
+                entry.last = entry.last.max(played.last);
+            }
+        }
+        let store = ui.global::<Store>();
+        store.set_played(self.played_text(store.get_app().id.as_str()));
     }
 
     /// A GOG game's page was opened: where the person owns it, GOG is asked, with

@@ -7,6 +7,17 @@
 //! passes through this program; what comes back is the account's number and the ids
 //! of what it owns, printed as one line for the store to read.
 //!
+//! It also asks Steam how long each game was played, with the key Steam's own page
+//! carries for asking Steam as the signed-in account. That key stays in the window:
+//! the line printed holds numbers only.
+//!
+//! \[Seen on 2026-12-06 without an account: Steam's front page has
+//! `#application_config` with `data-userinfo` and `data-store_user_config`, and
+//! Steam's interface answers a page of `store.steampowered.com` (it names that
+//! origin as allowed). Not seen, by anyone here: `webapi_token` in a signed-in
+//! page, or the answer with `playtime_forever` and `rtime_last_played`, which are as
+//! Playnite's Steam plugin reads them.\]
+//!
 //! The window is deliberately not a browser: it goes to Steam's addresses and
 //! nowhere else, opens no other windows, and shows which site it is on in its title.
 
@@ -38,7 +49,33 @@ pub const STEAM_SCRIPT: &str = r#"
     fetch('/dynamicstore/userdata/?t=' + Date.now(), { credentials: 'include', cache: 'no-store' })
       .then(function (answer) { return answer.json(); })
       .then(function (data) {
-        window.ipc.postMessage(JSON.stringify({ steamid: String(user.steamid), owned: data.rgOwnedApps || [] }));
+        var line = { steamid: String(user.steamid), owned: data.rgOwnedApps || [] };
+        var handed = false;
+        function hand() {
+          if (handed) return;
+          handed = true;
+          window.ipc.postMessage(JSON.stringify(line));
+        }
+        // How long each game was played: Steam's own page carries a key for asking
+        // Steam as this account, and this window asks with it. The key stays in the
+        // window: only the numbers are handed on. Without the key, or with no
+        // answer in a few seconds, the list goes on its own.
+        var key = '';
+        try { key = JSON.parse(config.getAttribute('data-store_user_config') || '{}').webapi_token || ''; } catch (e) {}
+        if (!key) { hand(); return; }
+        setTimeout(hand, 8000);
+        fetch('https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/?access_token=' + encodeURIComponent(key) +
+              '&steamid=' + encodeURIComponent(user.steamid) + '&include_played_free_games=1&skip_unvetted_apps=0',
+              { cache: 'no-store', credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer' })
+          .then(function (answer) { return answer.json(); })
+          .then(function (said) {
+            var games = (said && said.response && said.response.games) || [];
+            line.played = games
+              .filter(function (game) { return game.playtime_forever > 0 || game.rtime_last_played > 0; })
+              .map(function (game) { return [game.appid, game.playtime_forever || 0, game.rtime_last_played || 0]; });
+            hand();
+          })
+          .catch(hand);
       })
       .catch(function () { sent = false; });
   }
@@ -89,7 +126,26 @@ pub fn steam_result(page: &str, message: &str) -> Option<String> {
     }
     let owned: Vec<u64> =
         value.get("owned")?.as_array()?.iter().filter_map(|v| v.as_u64()).filter(|id| *id <= u32::MAX as u64).collect();
-    Some(serde_json::json!({ "steamid": id, "owned": owned }).to_string())
+    // How long each was played, where the page said: a game's id, minutes, and when
+    // last, each a plain number. Anything else in a row drops the row.
+    let played: Vec<[u64; 3]> = value
+        .get("played")
+        .and_then(|played| played.as_array())
+        .map(|rows| {
+            rows.iter()
+                .filter_map(|row| {
+                    let row = row.as_array().filter(|row| row.len() == 3)?;
+                    let numbers = [row[0].as_u64()?, row[1].as_u64()?, row[2].as_u64()?];
+                    (numbers[0] <= u32::MAX as u64).then_some(numbers)
+                })
+                .take(50_000)
+                .collect()
+        })
+        .unwrap_or_default();
+    if played.is_empty() {
+        return Some(serde_json::json!({ "steamid": id, "owned": owned }).to_string());
+    }
+    Some(serde_json::json!({ "steamid": id, "owned": owned, "played": played }).to_string())
 }
 
 /// GOG's sign-in page, as its own launcher opens it. Once the person has signed in,
@@ -495,6 +551,12 @@ mod tests {
         let page = "https://store.steampowered.com/";
         let said = r#"{"steamid":"76561198000000001","owned":[440,570,"x",-1,99999999999],"cookie":"secret"}"#;
         assert_eq!(steam_result(page, said).unwrap(), r#"{"owned":[440,570],"steamid":"76561198000000001"}"#);
+        // With how long each was played: rows of three plain numbers, and no others.
+        let timed = r#"{"steamid":"76561198000000001","owned":[440],"played":[[440,125,1700000000],[570,"x",1],[1,2],[99999999999,1,1],"no"],"extra":1}"#;
+        assert_eq!(
+            steam_result(page, timed).unwrap(),
+            r#"{"owned":[440],"played":[[440,125,1700000000]],"steamid":"76561198000000001"}"#
+        );
         assert!(steam_result("https://steamcommunity.com/", said).is_none(), "another site's word is not taken");
         assert!(steam_result("https://store.steampowered.com.example.org/", said).is_none());
         assert!(steam_result(page, r#"{"steamid":"abc","owned":[]}"#).is_none());

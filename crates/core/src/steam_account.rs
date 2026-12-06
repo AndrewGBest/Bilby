@@ -25,7 +25,15 @@ pub struct Account {
     pub steamid: String,
     /// Ids of what the account owns, sorted.
     pub owned: Vec<u32>,
+    /// How long each was played and when last, where the sign-in learnt it: the
+    /// game's id, minutes, and seconds since the Unix epoch. As of the sign-in, and
+    /// kept apart from the account (see `steam_played`), not in the settings.
+    #[serde(skip)]
+    pub played: Vec<(u32, u64, u64)>,
 }
+
+/// The most games' times taken from one sign-in: far more than any account has.
+pub const MOST_PLAYED: usize = 50_000;
 
 impl Account {
     pub fn owns(&self, app: u32) -> bool {
@@ -51,6 +59,8 @@ pub fn parse(line: &str) -> Option<Account> {
     struct Line {
         steamid: String,
         owned: Vec<u32>,
+        #[serde(default)]
+        played: Vec<serde_json::Value>,
     }
     let line: Line = serde_json::from_str(line.trim()).ok()?;
     if !(5..=20).contains(&line.steamid.len()) || !line.steamid.chars().all(|c| c.is_ascii_digit()) {
@@ -59,7 +69,11 @@ pub fn parse(line: &str) -> Option<Account> {
     let mut owned = line.owned;
     owned.sort_unstable();
     owned.dedup();
-    Some(Account { steamid: line.steamid, owned })
+    // A row that is not three plain numbers is passed over: a sign-in is not
+    // refused over one odd line about how long something was played.
+    let played: Vec<(u32, u64, u64)> =
+        line.played.into_iter().filter_map(|row| serde_json::from_value(row).ok()).take(MOST_PLAYED).collect();
+    Some(Account { steamid: line.steamid, owned, played })
 }
 
 /// What to pass Longboard so it shows Steam's sign-in page and, with the person's
@@ -110,6 +124,14 @@ mod tests {
     fn a_handed_back_line_is_read_strictly() {
         let account = parse(r#"{"steamid":"76561198000000001","owned":[570,440,440]}"#).unwrap();
         assert_eq!(account.owned, [440, 570]);
+        assert!(account.played.is_empty());
+        // With how long each was played, where the browser learnt it. It is not
+        // written with the account (the settings hold what is owned, no more).
+        let timed = parse(r#"{"steamid":"76561198000000001","owned":[440],"played":[[440,125,1700000000]]}"#).unwrap();
+        assert_eq!(timed.played, [(440, 125, 1_700_000_000)]);
+        assert!(!serde_json::to_string(&timed).unwrap().contains("played"));
+        let odd = parse(r#"{"steamid":"76561198000000001","owned":[440],"played":[[440,"x",1],[1,2],"no",[570,3,4]]}"#);
+        assert_eq!(odd.unwrap().played, [(570, 3, 4)], "an odd row is passed over, not the sign-in");
         assert!(account.owns(440) && account.owns_key("570") && !account.owns(10) && !account.owns_key("x"));
         for bad in [
             "",

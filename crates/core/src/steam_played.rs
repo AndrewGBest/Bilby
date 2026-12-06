@@ -126,6 +126,38 @@ impl Words<'_> {
     }
 }
 
+/// What a sign-in to Steam learnt of how long each game was played (see
+/// `steam_account::Account::played`), kept in a file of the store's own on this
+/// device: the store keeps no key to ask Steam again, so this is as of the sign-in.
+pub fn keep(file: &Path, played: &[(u32, u64, u64)]) -> crate::error::Result<()> {
+    // For the person alone to read, as the settings are: what someone plays and
+    // when is theirs.
+    crate::state::write_private(file, serde_json::to_string(played).unwrap_or_default().as_bytes())
+}
+
+/// What [`keep`] wrote, by game. Nothing where there is no such file, or it is not ours.
+pub fn kept(file: &Path) -> HashMap<u32, Played> {
+    let played: Vec<(u32, u64, u64)> =
+        std::fs::read_to_string(file).ok().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or_default();
+    played
+        .into_iter()
+        .take(crate::steam_account::MOST_PLAYED)
+        // More than a lifetime of minutes is not a time.
+        .map(|(game, minutes, last)| (game, Played { seconds: minutes.min(60_000_000).saturating_mul(60), last }))
+        .filter(|(_, played)| played.seconds > 0 || played.last > 0)
+        .collect()
+}
+
+/// The longer time and the later day of two sayings about the same games.
+pub fn longer(mut one: HashMap<u32, Played>, other: HashMap<u32, Played>) -> HashMap<u32, Played> {
+    for (game, played) in other {
+        let entry = one.entry(game).or_default();
+        entry.seconds = entry.seconds.max(played.seconds);
+        entry.last = entry.last.max(played.last);
+    }
+    one
+}
+
 /// The folder Steam keeps an account's own files in, from the account's long
 /// number (the one in its profile's address): the folder is named by its lower half.
 pub fn folder_of(steamid: &str) -> Option<String> {
@@ -238,6 +270,29 @@ mod tests {
         // Blocks named in capitals, as some copies of Steam write them.
         let capitals = FILE.replace("\"Software\"\n", "\"software\"\n").replace("\"apps\"\n", "\"Apps\"\n");
         assert_eq!(read(&capitals).get(&440).map(|played| played.seconds), Some(125 * 60));
+    }
+
+    #[test]
+    fn what_a_sign_in_learnt_is_kept_and_read_back() {
+        let folder = std::env::temp_dir().join(format!("bilby-steam-kept-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&folder);
+        let file = folder.join("config").join("steam-played.json");
+        assert!(kept(&file).is_empty());
+        keep(&file, &[(440, 125, 1_700_000_000), (620, 0, 1_600_000_000), (730, 0, 0), (10, u64::MAX, 5)]).unwrap();
+        let read = kept(&file);
+        assert_eq!(read.get(&440), Some(&Played { seconds: 125 * 60, last: 1_700_000_000 }));
+        assert_eq!(read.get(&620), Some(&Played { seconds: 0, last: 1_600_000_000 }));
+        assert_eq!(read.get(&730), None, "never played");
+        assert_eq!(read.get(&10).map(|played| played.seconds), Some(60_000_000 * 60), "not more than a lifetime");
+        // Put together with what Steam's own files say: the longer, and the later.
+        let here =
+            HashMap::from([(440, Played { seconds: 60, last: 1_800_000_000 }), (4, Played { seconds: 9, last: 0 })]);
+        let both = longer(read, here);
+        assert_eq!(both.get(&440), Some(&Played { seconds: 125 * 60, last: 1_800_000_000 }));
+        assert_eq!(both.get(&4).map(|played| played.seconds), Some(9));
+        std::fs::write(&file, "not ours").unwrap();
+        assert!(kept(&file).is_empty());
+        let _ = std::fs::remove_dir_all(&folder);
     }
 
     #[test]
