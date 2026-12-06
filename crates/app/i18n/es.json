@@ -2347,5 +2347,9 @@
  "Yours on GOG": "Tuyos en GOG",
  "Games you own there and have not installed. Open one to install it.": "Juegos que tienes allí y no has instalado. Abre uno para instalarlo.",
  "Show all of your GOG games": "Mostrar todos tus juegos de GOG",
- "Show fewer of your GOG games": "Mostrar menos de tus juegos de GOG"
+ "Show fewer of your GOG games": "Mostrar menos de tus juegos de GOG",
+ "Last played {}": "Jugado por última vez {}",
+ "Play time": "Tiempo de juego",
+ "{} h {} min played": "{} h {} min jugados",
+ "{} min played": "{} min jugados"
 }

@@ -2359,6 +2359,10 @@ msgctxt "VideoControls"
 msgid "Play"
 msgstr "再生"
 
+msgctxt "TvShell"
+msgid "Play time"
+msgstr "プレイ時間"
+
 msgctxt "SettingsCards"
 msgid "Play trailers in Bilby"
 msgstr "予告編を Bilby で再生"

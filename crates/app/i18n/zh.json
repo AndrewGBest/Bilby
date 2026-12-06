@@ -2319,5 +2319,9 @@
  "Yours on GOG": "你在 GOG 上的游戏",
  "Games you own there and have not installed. Open one to install it.": "你在那里拥有但尚未安装的游戏。打开其中一个即可安装。",
  "Show all of your GOG games": "显示你的全部 GOG 游戏",
- "Show fewer of your GOG games": "显示较少的 GOG 游戏"
+ "Show fewer of your GOG games": "显示较少的 GOG 游戏",
+ "Last played {}": "上次游玩：{}",
+ "Play time": "游玩时间",
+ "{} h {} min played": "已游玩 {} 小时 {} 分钟",
+ "{} min played": "已游玩 {} 分钟"
 }

@@ -349,6 +349,7 @@ impl App {
             self.toast(ui, &said, false);
             let launcher = self.launcher.clone();
             let app_id = id.clone();
+            let (me, timed_id) = (self.clone(), id.clone());
             let app_name = store.get_app().name.to_string();
             self.job(
                 move |app| {
@@ -367,7 +368,21 @@ impl App {
                     if unpack {
                         program = install::unpack_appimage(&path)?;
                     }
-                    launcher(&program)?;
+                    if app.times_play {
+                        // Timed, minute by minute: how long it was played is the
+                        // person's to see in their library.
+                        let played = move |seconds: u64| {
+                            let (app, id) = (me.clone(), timed_id.clone());
+                            let _ = slint::invoke_from_event_loop(move || {
+                                if let Some(ui) = app.ui.upgrade() {
+                                    app.note_played(&ui, &id, seconds);
+                                }
+                            });
+                        };
+                        install::launch_timed(&program, Box::new(played))?;
+                    } else {
+                        launcher(&program)?;
+                    }
                     Ok((program != path).then_some(program))
                 },
                 move |app, ui, started: bilby_core::Result<Option<PathBuf>>| match started {
@@ -385,15 +400,21 @@ impl App {
                         });
                         let _ = install::add_menu_entry(&app.dirs, &app_id, &app_name, &program);
                         app.show_app_sources(ui);
+                        app.note_played(ui, &app_id, 0);
                     }
-                    Ok(None) => {}
+                    Ok(None) => app.note_played(ui, &app_id, 0),
                     Err(e) => app.toast(ui, &format!("Couldn't open it. {e}"), true),
                 },
             );
             return;
         };
         match started {
-            Ok(()) => self.toast(ui, &format!("Opening {}…", store.get_app().name), false),
+            Ok(()) => {
+                self.toast(ui, &format!("Opening {}…", store.get_app().name), false);
+                // Handed to something else to start (Flatpak, Steam, a browser): how
+                // long it runs is not known here, but when it was last started is.
+                self.note_played(ui, &id, 0);
+            }
             Err(e) => self.toast(ui, &format!("Couldn't open it: {e}"), true),
         }
     }
@@ -480,6 +501,48 @@ impl App {
                 app.refresh(ui);
             },
         );
+    }
+
+    /// Something from the library was started from here just now (`seconds` is 0),
+    /// or has run that many seconds more. Kept in the library, and said on its page
+    /// where that is the one open.
+    pub fn note_played(&self, ui: &AppWindow, id: &str, seconds: u64) {
+        let mut known = false;
+        self.update_state(ui, |state| known = state.note_played(id, seconds, bilby_core::state::now_unix()));
+        let store = ui.global::<Store>();
+        if known && store.get_app().id.as_str().eq_ignore_ascii_case(id) {
+            store.set_played(self.played_text(id));
+        }
+        // The Library's rows say it too: brought up to date when something is
+        // started. (Not as it runs: the lists would be built anew under the person.)
+        if known && seconds == 0 {
+            self.refresh(ui);
+        }
+    }
+
+    /// "3 h 20 min played  ·  Last played yesterday" for something in the library that
+    /// was started from here; nothing for anything else.
+    pub(crate) fn played_text(&self, id: &str) -> SharedString {
+        let state = self.state.lock().unwrap();
+        let Some(entry) = state.installed(id).filter(|entry| entry.last_played > 0) else {
+            return SharedString::new();
+        };
+        let (hours, minutes) = (entry.played / 3600, entry.played % 3600 / 60);
+        let long = match (hours, minutes) {
+            (0, 0) => SharedString::new(),
+            (0, minutes) => crate::l(format!("{minutes} min played")),
+            (hours, minutes) => crate::l(format!("{hours} h {minutes} min played")),
+        };
+        let now = bilby_core::state::now_unix();
+        let when = bilby_core::model::age_label(&bilby_core::model::date_from_unix(entry.last_played as i64), now);
+        // "today" and "3 days ago" are put into the person's language first: filled
+        // in as one word, they would be taken for a name and left as they are.
+        let last = crate::l(format!("Last played {}", crate::l(when)));
+        if long.is_empty() {
+            last
+        } else {
+            format!("{long}  ·  {last}").into()
+        }
     }
 
     pub fn remove_from_library(self: &Arc<Self>, ui: &AppWindow, id: &str) {

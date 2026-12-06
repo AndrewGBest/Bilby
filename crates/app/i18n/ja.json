@@ -2319,5 +2319,9 @@
  "Yours on GOG": "GOG にあるあなたのゲーム",
  "Games you own there and have not installed. Open one to install it.": "そこで所有していて、まだインストールしていないゲームです。開くとインストールできます。",
  "Show all of your GOG games": "GOG のゲームをすべて表示",
- "Show fewer of your GOG games": "GOG のゲームの表示を減らす"
+ "Show fewer of your GOG games": "GOG のゲームの表示を減らす",
+ "Last played {}": "最後にプレイ: {}",
+ "Play time": "プレイ時間",
+ "{} h {} min played": "{} 時間 {} 分プレイ",
+ "{} min played": "{} 分プレイ"
 }

@@ -1954,6 +1954,14 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
+            // How long it was played and when last, where it was started from here.
+            if Store.played != "" && Store.installed-version != "" : Text {
+                text: Store.played;
+                color: Theme.text-dim;
+                font-size: Theme.text-small;
+                wrap: word-wrap;
+            }
+
             // Stay at this version: for whoever went back to one that worked, or
             // does not want what the next one brings.
             if Store.in-library && Store.installed-version != "" && !Store.is-website : HorizontalLayout {

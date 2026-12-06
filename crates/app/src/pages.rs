@@ -130,9 +130,15 @@ impl App {
                     Some(UpdateStatus::Available { version, .. }) => (3, format!("Update available: {version}")),
                     Some(UpdateStatus::Unknown(why)) => (4, format!("Couldn't check: {why}")),
                 };
+                // How long it was played and when last, where it was started from here.
+                let mut detail = l(detail).to_string();
+                let played = self.played_text(&app.id);
+                if !played.is_empty() {
+                    detail = format!("{detail}  ·  {played}");
+                }
                 LibraryRow {
                     card: self.library_card(app),
-                    detail: l(detail),
+                    detail: detail.into(),
                     status,
                     status_text: l(status_text),
                     store_managed: app.store_managed,

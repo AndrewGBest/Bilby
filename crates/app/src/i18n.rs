@@ -351,6 +351,17 @@ mod tests {
     }
 
     #[test]
+    fn how_long_something_was_played_is_said_in_the_persons_language() {
+        let de = load("de");
+        assert_eq!(translate(&de, "25 min played", 3).as_deref(), Some("25 Min. gespielt"));
+        assert_eq!(translate(&de, "1 h 20 min played", 3).as_deref(), Some("1 Std. 20 Min. gespielt"));
+        // When it was last played is filled in already in the language.
+        assert_eq!(translate(&de, "Last played heute", 3).as_deref(), Some("Zuletzt gespielt heute"));
+        assert_eq!(translate(&de, "today", 3).as_deref(), Some("heute"));
+        assert_eq!(translate(&de, "3 days ago", 3).as_deref(), Some("vor 3 Tagen"));
+    }
+
+    #[test]
     fn locales_lead_to_a_language_of_ours_or_english() {
         assert_eq!(for_locale("pt_BR.UTF-8"), "pt");
         assert_eq!(for_locale("zh-Hans-CN"), "zh");

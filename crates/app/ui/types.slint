@@ -616,6 +616,8 @@ export global Store {
     in property <[HiddenRow]> hidden;
     // Version in the library or installed by the system's package manager, "" when neither.
     in property <string> installed-version;
+    // "3 h 20 min played  ·  Last played yesterday", for what was started from the store; "" otherwise.
+    in property <string> played;
     // The app is a package (AUR or a system repository) rather than a project's release.
     in property <bool> is-package;
     // The app is a website that opens in Longboard (Linux TVs).

@@ -224,6 +224,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         pictures_requested: Mutex::new(HashSet::new()),
         picture_failures: Mutex::new(HashMap::new()),
         opener: options.opener.clone().unwrap_or_else(|| Arc::new(install::open_with_system)),
+        times_play: options.launcher.is_none(),
         launcher: options.launcher.clone().unwrap_or_else(|| Arc::new(install::launch)),
         runner: options.runner.clone().unwrap_or_else(|| Arc::new(install::launch_with)),
         icon_urls: Mutex::new(HashMap::new()),
