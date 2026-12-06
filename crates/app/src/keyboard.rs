@@ -129,6 +129,7 @@ impl App {
             what: l("Type it here, and it goes to the TV.").to_string(),
             send: l("Send to the TV").to_string(),
             done: l("Sent. You can put your phone away.").to_string(),
+            sealed: false,
         };
         // No network (or only this device): the remote is the only way, as before.
         let Ok(handoff) = bilby_core::handoff::start(page) else { return };

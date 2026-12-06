@@ -627,12 +627,15 @@ export component TvShell inherits Rectangle {
     property <int> r-steam: root.r-github + 1;
     property <int> c-gog: Store.gog-available ? 1 : 0;
     property <int> r-gog: root.r-steam + root.steam-rows;
+    // GOG's: two while there is a choice of how to sign in (with the remote, or with
+    // a phone), one once signed in or while a sign-in is under way.
+    property <int> gog-rows: !Store.gog-available ? 0 : Store.gog-signed-in || Store.gog-state != 0 ? 1 : 2;
     // Windows programs, where they can run: whether to offer them, and while they are
     // offered which Proton runs them, two general choices, then four rows for each.
     // Where sign-ins are kept, when that is a file: a row that shows the keyrings to
     // install. (With a keyring it is only said, and is no row.)
     property <int> c-keys: Store.keys-in-file && Store.keyring-apps ? 1 : 0;
-    property <int> r-keys: root.r-gog + root.c-gog;
+    property <int> r-keys: root.r-gog + root.gog-rows;
     property <int> win-row: Store.windows-possible ? root.r-keys + root.c-keys : -1;
     property <int> proton-row: Store.windows-possible && Store.windows-apps ? root.win-row + 1 : -1;
     property <int> c-win: Store.windows-possible && Store.windows-apps ? 1 : 0;
@@ -846,6 +849,8 @@ export component TvShell inherits Rectangle {
             } else {
                 Store.gog-signin();
             }
+        } else if (root.sys-row == root.r-gog + 1 && root.gog-rows > 1) {
+            Store.gog-signin-phone();
         } else if (root.sys-row == root.r-keys && root.c-keys > 0) {
             Store.find-keyring();
         } else if (root.sys-row >= root.r-dls && root.sys-row <= root.set-last) {
@@ -1546,7 +1551,13 @@ export component TvShell inherits Rectangle {
                 return accept;
             }
             if (root.on-settings) {
-                if (Store.steam-state == 3) {
+                if (Store.gog-state == 3) {
+                    // The code for the person's phone fills the screen: Back takes it
+                    // down. (Not OK: it is easily pressed by a hand reaching for a phone.)
+                    if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace) {
+                        Store.gog-cancel();
+                    }
+                } else if (Store.steam-state == 3) {
                     // The code fills the screen: Back or OK takes it down.
                     if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace || event.text == Key.Return || event.text == " ") {
                         Store.steam-cancel();
@@ -2722,6 +2733,14 @@ export component TvShell inherits Rectangle {
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gog;
                         clicked => { root.sys-row = root.r-gog; root.extra-ok(); }
                     }
+                    if root.gog-rows > 1 : TvSetting {
+                        u: root.u;
+                        label: @tr("Or sign in to GOG with your phone");
+                        value: @tr("Show code");
+                        on: false;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gog + 1;
+                        clicked => { root.sys-row = root.r-gog + 1; root.extra-ok(); }
+                    }
                     // Where sign-ins are kept. A file, because no keyring answered:
                     // said, with the keyrings to install a press away.
                     if Store.keys-in-file : Text {
@@ -3069,6 +3088,47 @@ export component TvShell inherits Rectangle {
                         }
                     }
                     Rectangle { height: 8 * u; }
+                }
+            }
+            // Signing in to GOG with a phone: the whole screen, so a phone across the
+            // room can read the code. Back stops.
+            if Store.gog-state == 3 : Rectangle {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                height: parent.height;
+                background: Theme.bg;
+                TouchArea { }
+                HorizontalLayout {
+                    alignment: center;
+                    spacing: 40 * u;
+                    VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: 280 * u;
+                            height: 280 * u;
+                            border-radius: 14 * u;
+                            background: Theme.tv-qr-paper;
+                            accessible-role: AccessibleRole.image;
+                            accessible-label: @tr("QR code to scan with your phone's camera");
+                            Image {
+                                width: 256 * u;
+                                height: 256 * u;
+                                source: Store.gog-qr;
+                                image-rendering: pixelated;
+                            }
+                        }
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 10 * u;
+                        width: 380 * u;
+                        Text { text: @tr("Sign in to GOG with your phone"); color: Theme.text; font-size: 30 * u; font-weight: 800; wrap: word-wrap; }
+                        Text { text: @tr("Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."); color: Theme.text; font-size: 15 * u; wrap: word-wrap; }
+                        Text { text: @tr("Waiting for your phone…"); color: Theme.accent; font-size: 14 * u; font-weight: 700; wrap: word-wrap; }
+                        Text { text: @tr("What your phone sends is sealed so that only this TV can read it. Your phone and this TV must be on the same home network."); color: Theme.text-dim; font-size: 12 * u; wrap: word-wrap; }
+                        Text { text: @tr("Press Back to stop."); color: Theme.text-dim; font-size: 12 * u; }
+                    }
                 }
             }
             // Signing in to Steam with a code: the whole screen, so a phone across the

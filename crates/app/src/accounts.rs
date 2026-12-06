@@ -280,29 +280,116 @@ impl App {
                 if app.gog_generation.load(Ordering::SeqCst) != generation {
                     return;
                 }
-                ui.global::<Store>().set_gog_state(0);
-                match result {
-                    Ok(Some((account, lasting))) => {
-                        // GOG's key to the account goes where sign-ins are kept, and
-                        // nowhere else. Kept only now, when the sign-in is known not
-                        // to have been called off meanwhile: put away earlier, a key
-                        // would be left there with nobody signed in. And not kept,
-                        // the person is not signed in: half would be worse.
-                        if let Err(e) = app.keeper.put(bilby_core::secrets::GOG, &lasting) {
-                            return app.toast(ui, &format!("Could not sign in to GOG: {e}"), true);
-                        }
-                        let count = account.owned.len();
-                        *app.gog.write().unwrap() = Some(account.clone());
-                        app.share_gog_library();
-                        app.update_state(ui, |state| state.gog = Some(account));
-                        app.refresh_settings(ui);
-                        app.refresh(ui);
-                        app.toast(ui, &format!("Signed in to GOG. {count} games are in your library."), false);
-                    }
-                    // Closed or cancelled: nothing changes.
-                    Ok(None) => {}
-                    Err(e) => app.toast(ui, &format!("Could not read your GOG library: {e}"), true),
+                app.gog_signed_in(ui, result);
+            },
+        );
+    }
+
+    /// A sign-in to GOG has ended, however it was done (the store's own window,
+    /// Longboard, the person's phone): with the account and GOG's key, with nothing
+    /// (closed or called off), or with an error.
+    fn gog_signed_in(
+        &self,
+        ui: &AppWindow,
+        result: bilby_core::Result<Option<(bilby_core::gog_account::Account, String)>>,
+    ) {
+        let store = ui.global::<Store>();
+        store.set_gog_state(0);
+        store.set_gog_qr(slint::Image::default());
+        match result {
+            Ok(Some((account, lasting))) => {
+                // GOG's key to the account goes where sign-ins are kept, and nowhere
+                // else. Kept only now, when the sign-in is known not to have been
+                // called off meanwhile: put away earlier, a key would be left there
+                // with nobody signed in. And not kept, the person is not signed in:
+                // half would be worse.
+                if let Err(e) = self.keeper.put(bilby_core::secrets::GOG, &lasting) {
+                    return self.toast(ui, &format!("Could not sign in to GOG: {e}"), true);
                 }
+                let count = account.owned.len();
+                *self.gog.write().unwrap() = Some(account.clone());
+                self.share_gog_library();
+                self.update_state(ui, |state| state.gog = Some(account));
+                self.refresh_settings(ui);
+                self.refresh(ui);
+                self.toast(ui, &format!("Signed in to GOG. {count} games are in your library."), false);
+            }
+            // Closed or cancelled: nothing changes.
+            Ok(None) => {}
+            Err(e) => self.toast(ui, &format!("Could not read your GOG library: {e}"), true),
+        }
+    }
+
+    /// Sign in to GOG on a TV with the person's phone: the TV shows a code to scan,
+    /// the phone signs in on GOG's own page in its own browser, and what GOG's
+    /// sign-in ends with comes back sealed so that only this TV can read it (see
+    /// `bilby_core::sealed`). For a TV with a remote and no keyboard, and for whoever
+    /// would rather not type a password with one.
+    pub fn gog_signin_phone(self: &Arc<Self>, ui: &AppWindow) {
+        use bilby_core::{handoff, sealed};
+        let generation = self.gog_generation.fetch_add(1, Ordering::SeqCst) + 1;
+        let store = ui.global::<Store>();
+        // The page the TV answers with itself says only where to look and that it worked.
+        let page = handoff::Page {
+            what: crate::i18n::tr("Scan the code on your TV to sign in."),
+            send: String::new(),
+            done: crate::i18n::tr("Sent. Look at your TV."),
+            sealed: true,
+        };
+        let made = sealed::Seal::new().and_then(|seal| Ok((seal, handoff::start(page)?)));
+        let (seal, waiting) = match made {
+            Ok(made) => made,
+            Err(e) => {
+                return self.toast(
+                    ui,
+                    &format!("Couldn't start the sign-in for your phone: {e}. Is this TV on your home network?"),
+                    true,
+                )
+            }
+        };
+        let to = waiting.url().trim_start_matches("http://").to_string(); // (not shown)
+        let address = seal.address(&to, "gog", crate::i18n::language()); // (not shown)
+        store.set_gog_qr(code_image(&address));
+        store.set_gog_state(3);
+        if let Some(scanned) = &self.scanned {
+            scanned(&address);
+        }
+        self.job(
+            move |app| -> bilby_core::Result<Option<(bilby_core::gog_account::Account, String)>> {
+                use bilby_core::gog_account;
+                let started = std::time::Instant::now();
+                // The page answers for ten minutes; so long is waited, unless the
+                // person stops it first.
+                let sent = loop {
+                    if app.gog_generation.load(Ordering::SeqCst) != generation {
+                        return Ok(None);
+                    }
+                    if let Some(sent) = waiting.take() {
+                        break sent;
+                    }
+                    // (Under test a stand-in plays the phone, and is given a moment.)
+                    let patience = std::time::Duration::from_secs(if app.inline { 5 } else { 600 });
+                    if started.elapsed() > patience {
+                        return Err(Error::Unsupported("Nothing came from your phone. Try again.".into()));
+                    }
+                    std::thread::sleep(std::time::Duration::from_millis(300));
+                };
+                // Only what this TV's own key sealed is taken for a code.
+                let code = seal
+                    .open(&sent)
+                    .and_then(|code| gog_account::code_of(&serde_json::json!({ "code": code }).to_string()))
+                    .ok_or_else(|| {
+                        Error::Unsupported(
+                            "What came from your phone was not sealed for this TV. Scan the code again.".into(),
+                        )
+                    })?;
+                gog_account::library(app.catalog().http().as_ref(), &code).map(Some)
+            },
+            move |app, ui, result| {
+                if app.gog_generation.load(Ordering::SeqCst) != generation {
+                    return;
+                }
+                app.gog_signed_in(ui, result);
             },
         );
     }
@@ -392,6 +479,7 @@ impl App {
         self.forget_gog_hand_back();
         close_signin_window();
         ui.global::<Store>().set_gog_state(0);
+        ui.global::<Store>().set_gog_qr(slint::Image::default());
     }
 
     /// Forget the GOG account: what it owns, and the sign-in window's own data.

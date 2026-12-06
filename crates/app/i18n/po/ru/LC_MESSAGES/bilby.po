@@ -2222,6 +2222,10 @@ msgid "Or paste a personal access token (one with no scopes is enough):"
 msgstr "Или вставьте личный токен доступа (достаточно токена без разрешений):"
 
 msgctxt "TvShell"
+msgid "Or sign in to GOG with your phone"
+msgstr "Или войдите в GOG с телефона"
+
+msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Longboard)"
 msgstr "Или войдите в Steam через браузер (Longboard)"
 
@@ -2472,6 +2476,10 @@ msgstr "QR-код для сканирования в приложении Steam"
 msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "QR-код для сканирования в приложении Steam"
+
+msgctxt "TvShell"
+msgid "QR code to scan with your phone's camera"
+msgstr "QR-код для сканирования камерой телефона"
 
 msgctxt "TvShell"
 msgid "Queued"
@@ -2828,6 +2836,10 @@ msgstr "Отсканируй его телефоном в той же сети."
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
 msgstr "Отсканируйте код приложением Steam на телефоне"
+
+msgctxt "TvShell"
+msgid "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."
+msgstr "Отсканируйте этот код камерой телефона. Открывшаяся страница приведёт вас на страницу входа GOG, а затем передаст результат этому телевизору."
 
 msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
@@ -3238,6 +3250,10 @@ msgstr "Войти в GOG"
 msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "Войти в GOG"
+
+msgctxt "TvShell"
+msgid "Sign in to GOG with your phone"
+msgstr "Вход в GOG с телефона"
 
 msgctxt "TvShell"
 msgid "Sign in to GitHub for more searches an hour"
@@ -4031,6 +4047,10 @@ msgctxt "SettingsCards"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "Ждём, пока вы введёте код. Эта страница обновится сама."
 
+msgctxt "TvShell"
+msgid "Waiting for your phone…"
+msgstr "Ожидание телефона…"
+
 msgctxt "SystemBody"
 msgid "Waiting to be installed"
 msgstr "Ожидает установки"
@@ -4130,6 +4150,10 @@ msgstr "Что произойдёт?"
 msgctxt "TvShell"
 msgid "What you have typed"
 msgstr "Что вы набрали"
+
+msgctxt "TvShell"
+msgid "What your phone sends is sealed so that only this TV can read it. Your phone and this TV must be on the same home network."
+msgstr "То, что отправляет телефон, запечатано так, что прочитать это может только этот телевизор. Телефон и телевизор должны быть в одной домашней сети."
 
 msgctxt "WhatsNew"
 msgid "What's new"

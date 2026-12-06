@@ -245,6 +245,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         alternate_versions: Mutex::new(HashMap::new()),
         lead_why: Mutex::new(HashMap::new()),
         signin: options.signin.clone().unwrap_or_else(|| Arc::new(signin_window)),
+        scanned: options.scanned.clone(),
         signin_ready: options.signin.is_some()
             || (cfg!(not(target_os = "android")) && crate::accounts::signin_command().is_some()),
         // The demo is a made-up device with everything in place, unless told otherwise.
@@ -573,6 +574,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_steam_cancel, |app, ui| { app.steam_cancel(ui) });
     on!(on_steam_signout, |app, ui| { app.steam_signout(ui) });
     on!(on_gog_signin, |app, ui| { app.gog_signin(ui) });
+    on!(on_gog_signin_phone, |app, ui| { app.gog_signin_phone(ui) });
     on!(on_gog_cancel, |app, ui| { app.gog_cancel(ui) });
     on!(on_gog_signout, |app, ui| { app.gog_signout(ui) });
     on!(on_toggle_review_place, |app, ui, id| { app.toggle_review_place(ui, &id) });

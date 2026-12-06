@@ -2298,5 +2298,17 @@
  "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "이 TV의 Longboard는 GOG 로그인을 지원하기 전 버전입니다. 리모컨으로 로그인하려면 Longboard를 업데이트하세요. 대신 로그인 창을 엽니다.",
  "Longboard did not answer. Try signing in to GOG again.": "Longboard가 응답하지 않았습니다. GOG에 다시 로그인해 보세요.",
  "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Longboard로 로그인할 수 없습니다({}). 대신 로그인 창을 엽니다.",
- "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "리모컨으로 조작할 수 있는 Longboard가 이 TV에 없으며, 설치하려면 이 기기의 PIN이 필요합니다. 대신 로그인 창을 엽니다."
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "리모컨으로 조작할 수 있는 Longboard가 이 TV에 없으며, 설치하려면 이 기기의 PIN이 필요합니다. 대신 로그인 창을 엽니다.",
+ "Or sign in to GOG with your phone": "또는 휴대폰으로 GOG에 로그인",
+ "QR code to scan with your phone's camera": "휴대폰 카메라로 스캔할 QR 코드",
+ "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV.": "휴대폰 카메라로 이 코드를 스캔하세요. 열리는 페이지에서 GOG 로그인으로 이동한 뒤 결과를 이 TV에 전달합니다.",
+ "Sign in to GOG with your phone": "휴대폰으로 GOG에 로그인",
+ "Waiting for your phone…": "휴대폰을 기다리는 중…",
+ "What your phone sends is sealed so that only this TV can read it. Your phone and this TV must be on the same home network.": "휴대폰이 보내는 내용은 이 TV만 읽을 수 있도록 봉인됩니다. 휴대폰과 이 TV가 같은 가정 내 네트워크에 있어야 합니다.",
+ "Couldn't start the sign-in for your phone: {}. Is this TV on your home network?": "휴대폰용 로그인을 시작할 수 없습니다: {}. 이 TV가 가정 내 네트워크에 연결되어 있나요?",
+ "No randomness to be had: {}": "난수를 얻을 수 없습니다: {}",
+ "Nothing came from your phone. Try again.": "휴대폰에서 아무것도 오지 않았습니다. 다시 시도하세요.",
+ "Scan the code on your TV to sign in.": "로그인하려면 TV의 코드를 스캔하세요.",
+ "Sent. Look at your TV.": "보냈습니다. TV를 확인하세요.",
+ "What came from your phone was not sealed for this TV. Scan the code again.": "휴대폰에서 온 내용은 이 TV용으로 봉인되지 않았습니다. 코드를 다시 스캔하세요."
 }

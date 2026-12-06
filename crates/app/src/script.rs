@@ -79,6 +79,9 @@ pub(crate) fn screenshot_after_script(
                     } else if let Some(index) = other.strip_prefix("translate:") {
                         // The same callback a review's "Translate" calls.
                         ui.global::<Store>().invoke_translate_review(index.parse().unwrap_or(0));
+                    } else if other == "gog-phone" {
+                        // The TV's "sign in to GOG with your phone", as its row does.
+                        ui.global::<Store>().invoke_gog_signin_phone();
                     } else if other == "yes" || other == "no" {
                         // The answer to the question on screen, as its buttons give it.
                         ui.global::<Store>().invoke_gate_answer(other == "yes");

@@ -2298,5 +2298,17 @@
  "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "このテレビの Longboard は、GOG へのサインインに対応する前のものです。リモコンでサインインするには Longboard を更新してください。代わりにサインインウィンドウを開きます。",
  "Longboard did not answer. Try signing in to GOG again.": "Longboard が応答しませんでした。もう一度 GOG にサインインしてみてください。",
  "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Longboard をサインインに使えませんでした（{}）。代わりにサインインウィンドウを開きます。",
- "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "リモコンで操作できる Longboard はこのテレビに入っておらず、インストールにはこのデバイスの PIN が必要です。代わりにサインインウィンドウを開きます。"
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "リモコンで操作できる Longboard はこのテレビに入っておらず、インストールにはこのデバイスの PIN が必要です。代わりにサインインウィンドウを開きます。",
+ "Or sign in to GOG with your phone": "またはスマートフォンで GOG にサインイン",
+ "QR code to scan with your phone's camera": "スマートフォンのカメラで読み取る QR コード",
+ "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV.": "スマートフォンのカメラでこのコードを読み取ってください。開いたページから GOG のサインインに進み、その結果がこのテレビに渡されます。",
+ "Sign in to GOG with your phone": "スマートフォンで GOG にサインイン",
+ "Waiting for your phone…": "スマートフォンを待っています…",
+ "What your phone sends is sealed so that only this TV can read it. Your phone and this TV must be on the same home network.": "スマートフォンが送る内容は、このテレビだけが読めるように封がされています。スマートフォンとこのテレビは同じ家庭内ネットワークにある必要があります。",
+ "Couldn't start the sign-in for your phone: {}. Is this TV on your home network?": "スマートフォン用のサインインを開始できませんでした: {}。このテレビは家庭内ネットワークにつながっていますか？",
+ "No randomness to be had: {}": "乱数を取得できません: {}",
+ "Nothing came from your phone. Try again.": "スマートフォンから何も届きませんでした。もう一度お試しください。",
+ "Scan the code on your TV to sign in.": "サインインするにはテレビのコードを読み取ってください。",
+ "Sent. Look at your TV.": "送信しました。テレビを見てください。",
+ "What came from your phone was not sealed for this TV. Scan the code again.": "スマートフォンから届いたものは、このテレビ用に封がされていませんでした。もう一度コードを読み取ってください。"
 }

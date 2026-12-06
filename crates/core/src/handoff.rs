@@ -124,6 +124,11 @@ pub struct Page {
     pub send: String,
     /// Said once it is sent: "Sent. You can put your phone away."
     pub done: String,
+    /// The page is not for typing at all: what arrives is words another page sealed
+    /// for this device (`sealed`), handed over in the address the phone's browser is
+    /// sent to (`/<secret>?d=<sealed words>`). No box is shown and nothing typed is
+    /// taken; `what` is what a browser that comes without sealed words is told.
+    pub sealed: bool,
 }
 
 fn serve(listener: TcpListener, secret: &str, page: &Page, stop: &AtomicBool, tell: &mpsc::Sender<String>) {
@@ -193,6 +198,32 @@ fn answer(stream: TcpStream, secret: &str, page: &Page) -> Answered {
         }
     }
     let stream = &mut stream_out;
+    // Sealed words come in the address itself, after the secret. They are sealed:
+    // that they pass over the home network as they are is the point of sealing them.
+    if page.sealed {
+        let (place, handed) = path.split_once("?d=").unwrap_or((path, ""));
+        let plain = !handed.is_empty()
+            && handed.len() <= MOST
+            && handed.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_');
+        return match (method, place.trim_start_matches('/') == secret) {
+            ("GET", true) if plain => {
+                let _ = reply(stream, "200 OK", &thanks(page));
+                Answered::Sent(handed.to_string())
+            }
+            ("GET", true) => {
+                let _ = reply(stream, "200 OK", &said(&page.what));
+                Answered::Page
+            }
+            ("GET", false) if path == "/favicon.ico" => {
+                let _ = reply(stream, "404 Not Found", ""); // (not shown)
+                Answered::Page
+            }
+            _ => {
+                let _ = reply(stream, "404 Not Found", ""); // (not shown)
+                Answered::Wrong
+            }
+        };
+    }
     let ours = path.trim_start_matches('/') == secret;
     match (method, ours) {
         ("GET", true) => {
@@ -243,6 +274,11 @@ fn form(page: &Page) -> String {
         escape(&page.what),
         escape(&page.send)
     )
+}
+
+/// A page that only says something.
+fn said(words: &str) -> String {
+    thanks(&Page { what: String::new(), send: String::new(), done: words.to_string(), sealed: false })
 }
 
 fn thanks(page: &Page) -> String {
