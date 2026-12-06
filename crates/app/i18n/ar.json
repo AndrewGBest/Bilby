@@ -2463,5 +2463,6 @@
  "Last played {}": "آخر لعب {}",
  "Play time": "وقت اللعب",
  "{} h {} min played": "لُعب {} س {} د",
- "{} min played": "لُعب {} د"
+ "{} min played": "لُعب {} د",
+ "That is not a GOG account's number.": "هذا ليس رقم حساب GOG."
 }

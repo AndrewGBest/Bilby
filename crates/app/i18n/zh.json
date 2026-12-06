@@ -2323,5 +2323,6 @@
  "Last played {}": "上次游玩：{}",
  "Play time": "游玩时间",
  "{} h {} min played": "已游玩 {} 小时 {} 分钟",
- "{} min played": "已游玩 {} 分钟"
+ "{} min played": "已游玩 {} 分钟",
+ "That is not a GOG account's number.": "这不是 GOG 账户的编号。"
 }

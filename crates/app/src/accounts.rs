@@ -331,6 +331,9 @@ impl App {
                     return self.toast(ui, &format!("Could not sign in to GOG: {e}"), true);
                 }
                 let count = account.owned.len();
+                // A working key had for an earlier sign-in is not this one's.
+                *self.gog_access.lock().unwrap() = None;
+                self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("gog:"));
                 *self.gog.write().unwrap() = Some(account.clone());
                 self.share_gog_library();
                 self.update_state(ui, |state| state.gog = Some(account));
@@ -440,21 +443,54 @@ impl App {
     /// one is lent to the install. Whoever calls takes it back when the install is
     /// over (`gog_account::take_back`).
     pub(crate) fn lend_gog_key(&self) -> bilby_core::Result<()> {
+        // An install may go on for most of the hour a key is good for: it gets one
+        // that is new, or nearly.
+        let access = self.gog_working_key(std::time::Duration::from_secs(5 * 60), true)?;
+        bilby_core::gog_account::lend(&access);
+        Ok(())
+    }
+
+    /// GOG's working key for the account, good for an hour: the one had no longer
+    /// ago than `no_older_than`, or else the lasting key is swapped for a new pair,
+    /// and the new lasting one kept in place of the old.
+    ///
+    /// One at a time: GOG gives a new lasting key with every swap and retires the
+    /// old, so two swaps at once with the same key would leave the person signed
+    /// out. And nothing is kept where the person has signed out meanwhile.
+    pub(crate) fn gog_working_key(
+        &self,
+        no_older_than: std::time::Duration,
+        for_an_install: bool,
+    ) -> bilby_core::Result<String> {
         use bilby_core::{gog_account, secrets};
+        let _one_at_a_time = self.gog_renewing.lock().unwrap_or_else(|e| e.into_inner());
+        let generation = self.gog_generation.load(Ordering::SeqCst);
+        if let Some((access, had)) = self.gog_access.lock().unwrap().as_ref() {
+            if had.elapsed() < no_older_than {
+                return Ok(access.clone());
+            }
+        }
         let signed_out = || Error::Unsupported("Sign in to GOG in Settings to install the games you own there.".into());
         let lasting = self.keeper.take(secrets::GOG).ok_or_else(signed_out)?;
         let keys = gog_account::renew(self.catalog().http().as_ref(), &lasting)?;
+        // Signed out, or in as someone else, while GOG was being asked: these keys
+        // are that earlier sign-in's, and are neither kept nor used.
+        if self.gog_generation.load(Ordering::SeqCst) != generation {
+            return Err(signed_out());
+        }
         // Kept before anything else is done with it. Where it cannot be kept (the
         // keyring is locked, or does not answer), the old one no longer works and the
         // person is in truth signed out: the install they asked for goes ahead with
         // the working key in hand, and they are told, not left to find out.
         if let Err(e) = self.keeper.put(secrets::GOG, &keys.lasting) {
-            bilby_core::install::journal::note(format!(
-                "Your GOG sign-in could not be kept ({e}). This install goes on; sign in to GOG again in Settings before the next."
-            ));
+            if for_an_install {
+                bilby_core::install::journal::note(format!(
+                    "Your GOG sign-in could not be kept ({e}). This install goes on; sign in to GOG again in Settings before the next."
+                ));
+            }
         }
-        gog_account::lend(&keys.access);
-        Ok(())
+        *self.gog_access.lock().unwrap() = Some((keys.access.clone(), std::time::Instant::now()));
+        Ok(keys.access)
     }
 
     /// Ask Longboard to sign the person in to GOG and hand back the one-time code
@@ -519,6 +555,9 @@ impl App {
         self.gog_generation.fetch_add(1, Ordering::SeqCst);
         self.forget_gog_hand_back();
         *self.gog.write().unwrap() = None;
+        // Its working key is let go of, and what GOG said of its playing.
+        *self.gog_access.lock().unwrap() = None;
+        self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("gog:"));
         // What it owned is no longer shown, nor kept.
         self.gog_titles.lock().unwrap().clear();
         let _ = std::fs::remove_file(self.dirs.cache.join("gog-owned.json"));

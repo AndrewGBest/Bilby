@@ -2351,5 +2351,6 @@
  "Last played {}": "पिछली बार खेला गया {}",
  "Play time": "खेलने का समय",
  "{} h {} min played": "{} घं {} मि खेला गया",
- "{} min played": "{} मि खेला गया"
+ "{} min played": "{} मि खेला गया",
+ "That is not a GOG account's number.": "यह किसी GOG खाते की संख्या नहीं है।"
 }

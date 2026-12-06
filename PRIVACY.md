@@ -60,9 +60,11 @@ was asked of it, and its own privacy policy applies. The
 - the umu database (Open Wine Components), when a Windows game from your GOG library
   is installed or updated on Linux: asked, with GOG's number for the game, whether
   it knows that game;
-- nobody, for two things that stay with you: a TV's page for typing on a phone is
+- nobody, for three things that stay with you: a TV's page for typing on a phone is
   answered only on your own network, and never for a password; a list of your apps
   kept in a synced folder is a file there, readable by whoever can read that folder;
+  and how long you have played your Steam games is read from the Steam app's own
+  files on this device, with nothing asked of Steam;
 - for a torrent, everyone else sharing it: they see your network address and which
   torrent you are fetching, in public;
 - Steam, GOG and GitHub, only if you sign in to them, and only for what the README

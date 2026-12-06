@@ -152,6 +152,7 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
         format!("first_option={first_option}"),
         format!("hidden={}", store.get_hidden().row_count()),
         format!("installed_version={}", store.get_installed_version()),
+        format!("played={}", store.get_played()),
         format!("install_state={}", store.get_install_state()),
         format!("install_message={}", store.get_install_message()),
         format!("release_date={}", store.get_release_date()),

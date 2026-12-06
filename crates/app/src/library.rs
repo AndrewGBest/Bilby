@@ -520,23 +520,123 @@ impl App {
         }
     }
 
-    /// "3 h 20 min played  ·  Last played yesterday" for something in the library that
-    /// was started from here; nothing for anything else.
-    pub(crate) fn played_text(&self, id: &str) -> SharedString {
-        let state = self.state.lock().unwrap();
-        let Some(entry) = state.installed(id).filter(|entry| entry.last_played > 0) else {
-            return SharedString::new();
+    /// What Steam on this device says of how long its games were played: read from
+    /// Steam's own files as the store starts, with nothing asked of anyone.
+    pub(crate) fn read_steam_playtime(self: &Arc<Self>) {
+        // Only on the person's own device: a demonstration or a test has no Steam.
+        if !self.real_device {
+            return;
+        }
+        let os = self.platform.read().unwrap().os;
+        let steamid = self.steam.read().unwrap().as_ref().map(|account| account.steamid.clone());
+        self.job(
+            move |_| bilby_core::steam_played::of(&bilby_core::source::steam::roots(os), steamid.as_deref()),
+            |app, ui, found| {
+                if found.is_empty() {
+                    return;
+                }
+                let mut known = app.store_played.lock().unwrap();
+                for (game, played) in found {
+                    known.insert(AppId::new(SourceKind::Steam, game.to_string()).to_string(), played);
+                }
+                drop(known);
+                let store = ui.global::<Store>();
+                store.set_played(app.played_text(store.get_app().id.as_str()));
+            },
+        );
+    }
+
+    /// A GOG game's page was opened: where the person owns it, GOG is asked, with
+    /// their sign-in, how long they have played it. Once for each game while the
+    /// store is open.
+    pub(crate) fn ask_gog_playtime(self: &Arc<Self>, id: &str) {
+        let Some(app_id) = AppId::parse(id).filter(|app| app.source == SourceKind::Gog && self.owns(app)) else {
+            return;
         };
-        let (hours, minutes) = (entry.played / 3600, entry.played % 3600 / 60);
+        let (Ok(game), Some(user)) =
+            (app_id.key.parse::<u64>(), self.gog.read().unwrap().as_ref().map(|account| account.user.clone()))
+        else {
+            return;
+        };
+        let key = app_id.to_string();
+        // Asked already (an entry with nothing in it says "and nothing known"), or
+        // being asked: what is there stays as it is.
+        {
+            let mut known = self.store_played.lock().unwrap();
+            if known.contains_key(&key) {
+                return;
+            }
+            known.insert(key.clone(), Default::default());
+        }
+        let generation = self.gog_generation.load(Ordering::SeqCst);
+        self.job(
+            move |app| {
+                let access = app.gog_working_key(std::time::Duration::from_secs(45 * 60), false)?;
+                bilby_core::gog_played::of(app.catalog().http().as_ref(), &access, &user, game)
+            },
+            move |app, ui, seconds: bilby_core::Result<Option<u64>>| {
+                // Signed out, or in as someone else, meanwhile: not theirs to show,
+                // and not "asked" for whoever is signed in now.
+                if app.gog_generation.load(Ordering::SeqCst) != generation {
+                    app.store_played.lock().unwrap().remove(&key);
+                    return;
+                }
+                match seconds {
+                    Ok(Some(seconds)) => {
+                        let played = bilby_core::steam_played::Played { seconds, last: 0 };
+                        app.store_played.lock().unwrap().insert(key.clone(), played);
+                        let store = ui.global::<Store>();
+                        if store.get_app().id.as_str().eq_ignore_ascii_case(&key) {
+                            store.set_played(app.played_text(&key));
+                        }
+                    }
+                    Ok(None) => {}
+                    // GOG did not answer: asked again the next time its page is opened.
+                    // Said where problems are written down, without the address
+                    // asked, which holds the account's number.
+                    Err(e) => {
+                        let why = match e {
+                            Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
+                            Error::Network(_) => "the network".to_string(),              // (not shown)
+                            Error::Parse(_) => "an answer that could not be read".to_string(), // (not shown)
+                            _ => "something else".to_string(),                           // (not shown)
+                        };
+                        eprintln!("bilby: GOG did not say how long a game was played: {why}");
+                        app.store_played.lock().unwrap().remove(&key);
+                    }
+                }
+            },
+        );
+    }
+
+    /// "3 h 20 min played  ·  Last played yesterday": how long something was played
+    /// and when last. The longer of what its store says (Steam's own files, GOG's
+    /// answer) and what was counted here when it was started from Bilby; nothing
+    /// where neither knows of any.
+    pub(crate) fn played_text(&self, id: &str) -> SharedString {
+        let of_store = self.store_played.lock().unwrap().get(&id.to_lowercase()).copied().unwrap_or_default();
+        let counted = {
+            let state = self.state.lock().unwrap();
+            state.installed(id).map(|entry| (entry.played, entry.last_played)).unwrap_or_default()
+        };
+        let (played, last_played) = (of_store.seconds.max(counted.0), of_store.last.max(counted.1));
+        if played < 60 && last_played == 0 {
+            return SharedString::new();
+        }
+        let (hours, minutes) = (played / 3600, played % 3600 / 60);
         let long = match (hours, minutes) {
             (0, 0) => SharedString::new(),
             (0, minutes) => crate::l(format!("{minutes} min played")),
             (hours, minutes) => crate::l(format!("{hours} h {minutes} min played")),
         };
         let now = bilby_core::state::now_unix();
-        let when = bilby_core::model::age_label(&bilby_core::model::date_from_unix(entry.last_played as i64), now);
+        let when = bilby_core::model::age_label(&bilby_core::model::date_from_unix(last_played as i64), now);
         // "today" and "3 days ago" are put into the person's language first: filled
         // in as one word, they would be taken for a name and left as they are.
+        // GOG says how long, and not when.
+        if last_played == 0 {
+            return long;
+        }
         let last = crate::l(format!("Last played {}", crate::l(when)));
         if long.is_empty() {
             last

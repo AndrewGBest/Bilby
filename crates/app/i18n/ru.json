@@ -2379,5 +2379,6 @@
  "Last played {}": "Последний запуск {}",
  "Play time": "Время в игре",
  "{} h {} min played": "Сыграно {} ч {} мин",
- "{} min played": "Сыграно {} мин"
+ "{} min played": "Сыграно {} мин",
+ "That is not a GOG account's number.": "Это не номер учётной записи GOG."
 }
