@@ -62,6 +62,10 @@ was asked of it, and its own privacy policy applies. The
   brought from there before it starts, as GOG's own app does. Nothing is deleted
   there or on your device, and before a save is replaced on either side a copy of
   it is kept on your device;
+- Steam, with your own Steam Web API key, if you chose to keep one (Settings,
+  Steam): about once a day, what your account owns and how long you have played
+  each game. The key is kept where your sign-ins are kept: your system's keyring,
+  or, where there is none, a file only you can read;
 - the umu database (Open Wine Components), when a Windows game from your GOG library
   is installed or updated on Linux: asked, with GOG's number for the game, whether
   it knows that game;

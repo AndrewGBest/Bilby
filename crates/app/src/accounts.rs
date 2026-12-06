@@ -52,6 +52,8 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_cor
     // Asking Steam again, unseen (see `refresh_steam_quietly`): never in place of a
     // window the person is using. That one is left alone, and this waits for another time.
     let unseen = site == "steam-refresh"; // (not shown)
+                                          // The key's window (see `steam_key`): ends with 5 when Steam did not answer in time.
+    let quiet = unseen || site.starts_with("steam-key-");
     let mut command = signin_command().ok_or_else(cannot)?;
     private_folder(data_dir)?;
     command.arg(site).arg("--data-dir").arg(data_dir).stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::null());
@@ -96,9 +98,15 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_cor
         // Closed by the person; or, unseen, Steam said nobody is signed in any more.
         Some(3) | Some(4) => Ok(None),
         // Unseen, and no answer in time (no network, Steam away): nothing is known.
-        Some(5) if unseen => Err(Error::Network("Steam did not answer.".into())), // (not shown)
+        Some(5) if quiet => Err(Error::Network("Steam did not answer.".into())), // (not shown)
         _ => Err(cannot()),
     }
+}
+
+/// What the account owns and how long each was played, as one line of the kind a
+/// sign-in's window hands back: so that both ways are taken the same way.
+fn serde_line(account: &bilby_core::steam_account::Account) -> String {
+    serde_json::json!({ "steamid": account.steamid, "owned": account.owned, "played": account.played }).to_string()
 }
 
 /// The file Longboard's answer to a GOG sign-in comes back in, in the folder kept
@@ -621,7 +629,14 @@ impl App {
                 }
                 ui.global::<Store>().set_steam_state(0);
                 match result {
-                    Ok(Some(account)) => app.steam_signed_in(ui, account),
+                    Ok(Some(account)) => {
+                        app.steam_signed_in(ui, account);
+                        // In Bilby's own window: a key to keep the hours up to date
+                        // can be had from Steam's page there, on the person's word.
+                        if !via_longboard {
+                            app.offer_steam_key(ui);
+                        }
+                    }
                     // Closed, declined or cancelled: nothing changes.
                     Ok(None) => {}
                     Err(e) => app.toast(ui, &e.to_string(), true),
@@ -631,8 +646,9 @@ impl App {
     }
 
     /// What a finished Steam sign-in leaves behind, whichever way it was done.
-    pub(crate) fn steam_signed_in(self: &Arc<Self>, ui: &AppWindow, account: bilby_core::steam_account::Account) {
+    pub fn steam_signed_in(self: &Arc<Self>, ui: &AppWindow, account: bilby_core::steam_account::Account) {
         let count = account.owned.len();
+        self.key_for_another_account(ui, &account.steamid);
         // Signed in just now: the next quiet look is a day away, and nothing is owed.
         self.note_steam_refreshed(bilby_core::state::now_unix(), "ok");
         self.take_steam_account(ui, account, false);
@@ -695,7 +711,10 @@ impl App {
         const EVERY: u64 = 20 * 60 * 60;
         let session = self.dirs.config.join("steam-session");
         let Some(steamid) = self.steam.read().unwrap().as_ref().map(|account| account.steamid.clone()) else { return };
-        if !session.is_dir() || ui.global::<Store>().get_steam_state() != 0 {
+        // With a key kept, Steam is asked with it (see `steam_key`); else, the window's
+        // own session, where the person signed in that way.
+        let keyed = self.steam_key_kept().is_some() && self.steam_key_account().as_deref() == Some(steamid.as_str());
+        if !(keyed || session.is_dir()) || ui.global::<Store>().get_steam_state() != 0 {
             return;
         }
         let now = bilby_core::state::now_unix();
@@ -707,11 +726,38 @@ impl App {
         self.note_steam_refreshed(now, "asked");
         let generation = self.steam_generation.load(Ordering::SeqCst);
         self.job(
-            move |app| (app.signin)("steam-refresh", &session),
+            {
+                let steamid = steamid.clone();
+                move |app| {
+                    if keyed {
+                        if let Some(key) = app.keeper.take(bilby_core::secrets::STEAM_KEY) {
+                            let http = app.catalog().http();
+                            match bilby_core::steam_qr::owned_with_key(http.as_ref(), &key, &steamid) {
+                                Ok(account) => return Ok(Some(serde_line(&account))),
+                                // Steam no longer takes the key (taken away on its page, say):
+                                // the window's way, where there is one, and said in Settings.
+                                Err(Error::Status { code: 401 | 403, .. }) => {
+                                    app.key_refused.store(true, Ordering::SeqCst);
+                                }
+                                Err(e) => return Err(e),
+                            }
+                        }
+                    }
+                    if !session.is_dir() {
+                        return Err(Error::Cancelled);
+                    }
+                    (app.signin)("steam-refresh", &session)
+                }
+            },
             move |app, ui, answer: bilby_core::Result<Option<String>>| {
                 // Signed out, or in again, meanwhile: this answer is not theirs.
                 if app.steam_generation.load(Ordering::SeqCst) != generation {
                     return;
+                }
+                // Steam no longer took the key: forgotten and said, however the window's
+                // way went (or whether there was one).
+                if app.key_refused.swap(false, Ordering::SeqCst) {
+                    app.say_key_refused(ui);
                 }
                 match answer {
                     Ok(Some(line)) => {
@@ -736,6 +782,15 @@ impl App {
                 }
             },
         );
+    }
+
+    /// Steam no longer took the key kept: said in Settings, and the key forgotten.
+    fn say_key_refused(self: &Arc<Self>, ui: &AppWindow) {
+        self.keeper.forget(bilby_core::secrets::STEAM_KEY);
+        let _ = std::fs::remove_file(self.steam_key_marker());
+        let store = ui.global::<Store>();
+        store.set_steam_key_state(5);
+        store.set_steam_key_note(crate::text::l("Steam no longer takes the key Bilby kept, so it is forgotten. Your hours are still brought up to date each day while Steam keeps you signed in here."));
     }
 
     /// Sign in to Steam with a code: draw it, and wait for the person to scan it with
@@ -881,7 +936,14 @@ impl App {
         // or the session would stay on disk (on Windows the folder cannot go while
         // it is in use).
         close_signin_window();
-        let _ = std::fs::remove_dir_all(self.dirs.config.join("steam-session"));
+        // The key kept to keep the hours up to date goes too (taken away on Steam where
+        // Bilby made it, in the window, before its session goes).
+        let _ = std::fs::remove_file(self.dirs.config.join("steam-key-declined"));
+        if self.steam_key_kept().is_some() {
+            self.remove_steam_key(ui, true);
+        } else {
+            let _ = std::fs::remove_dir_all(self.dirs.config.join("steam-session"));
+        }
         let _ = std::fs::remove_file(self.steam_refreshed_file());
         // What the sign-in learnt of the account's playing goes with it. What the
         // Steam app's own files on this device say is no sign-in's: read again.

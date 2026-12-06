@@ -61,7 +61,11 @@ const KEPT: [(&str, &str, Field); 3] = [
 /// Sign-ins that have no place in the settings, each a store's key to the person's
 /// account there: the name it is kept under and what the keyring's list calls it.
 pub const GOG: &str = "gog"; // (not shown)
-const STORES: [(&str, &str); 1] = [(GOG, "GOG sign-in")]; // (not shown)
+/// The person's own Steam Web API key, which reads what the account owns and how
+/// long each game was played (it cannot buy or sell, nor change the account's
+/// settings; it can also see and decline the account's trade offers).
+pub const STEAM_KEY: &str = "steam-web-api-key"; // (not shown)
+const STORES: [(&str, &str); 2] = [(GOG, "GOG sign-in"), (STEAM_KEY, "Steam Web API key")]; // (not shown)
 
 /// What the person sees an entry called in their keyring's own list.
 #[cfg(any(test, all(feature = "keyring", not(any(target_os = "android", target_os = "ios")))))]

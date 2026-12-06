@@ -23,6 +23,7 @@
 
 use std::path::Path;
 
+pub mod apikey;
 pub mod post;
 
 /// Where the window starts. Signed in already, Steam sends it on to the store's
@@ -484,6 +485,118 @@ pub fn run_post(store: post::Store, data_dir: &Path) -> ! {
     })
 }
 
+/// Read, make or take away the account's Steam Web API key (see `apikey`), on
+/// Steam's own page in the window, unseen while it is signed in from before. Prints
+/// one line and ends the program: with 0 once the page has answered, 5 when nothing
+/// came in time, 2 when no window could be made. Where the page is not as expected
+/// while a key is being made, the window shows itself, on Steam's own page, for the
+/// person to do it there.
+pub fn run_key(task: apikey::Task, data_dir: &Path) -> ! {
+    use std::time::Instant;
+    use tao::dpi::LogicalSize;
+    use tao::event::{Event, StartCause, WindowEvent};
+    use tao::event_loop::{ControlFlow, EventLoopBuilder};
+    use tao::window::WindowBuilder;
+    use wry::{NewWindowResponse, PageLoadEvent, WebContext, WebViewBuilder};
+
+    #[allow(unused_mut)]
+    let mut event_loop = EventLoopBuilder::<apikey::Said>::with_user_event().build();
+    // Unseen on a Mac: no icon in the Dock. [Not run on a Mac: there is none here.]
+    #[cfg(target_os = "macos")]
+    {
+        use tao::platform::macos::{ActivationPolicy, EventLoopExtMacOS};
+        event_loop.set_activation_policy(ActivationPolicy::Accessory);
+    }
+    let window = match WindowBuilder::new()
+        .with_title("Your Steam Web API key")
+        .with_inner_size(LogicalSize::new(720.0, 760.0))
+        .with_visible(false)
+        .build(&event_loop)
+    {
+        Ok(window) => window,
+        Err(why) => {
+            eprintln!("could not open a window: {why}");
+            std::process::exit(2);
+        }
+    };
+    let mut context = WebContext::new(Some(data_dir.to_path_buf()));
+    let heard = event_loop.create_proxy();
+    let moved = event_loop.create_proxy();
+    let builder = WebViewBuilder::new_with_web_context(&mut context)
+        .with_url(apikey::PAGE)
+        .with_initialization_script(apikey::script(task))
+        .with_devtools(false)
+        .with_navigation_handler(|url| steam_may_visit(&url))
+        .with_new_window_req_handler(|_, _| NewWindowResponse::Deny)
+        .with_on_page_load_handler(move |event, url| {
+            // Sent to Steam's sign-in page: nobody is signed in any more.
+            let path = url.strip_prefix("https://").and_then(|rest| rest.find('/').map(|at| rest[at..].to_string()));
+            if matches!(event, PageLoadEvent::Finished) && path.is_some_and(|path| path.starts_with("/login")) {
+                let _ = moved.send_event(apikey::Said::Word("signed-out"));
+            }
+        })
+        .with_ipc_handler(move |request| {
+            if let Some(said) = apikey::said(&request.uri().to_string(), request.body()) {
+                let _ = heard.send_event(said);
+            }
+        });
+
+    #[cfg(any(target_os = "windows", target_os = "macos", target_os = "ios", target_os = "android"))]
+    let built = builder.build(&window);
+    #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "ios", target_os = "android")))]
+    let built = {
+        use tao::platform::unix::WindowExtUnix;
+        use wry::WebViewBuilderExtUnix;
+        match window.default_vbox() {
+            Some(area) => builder.build_gtk(area),
+            None => {
+                eprintln!("could not open a window: nowhere to put the page");
+                std::process::exit(2);
+            }
+        }
+    };
+    let _view = match built {
+        Ok(view) => view,
+        Err(why) => {
+            eprintln!("could not show a web page: {why}");
+            std::process::exit(2);
+        }
+    };
+
+    let mut patience = Instant::now() + task.patience();
+    // Asked for in this run (Steam waited on the phone, or the person was shown the
+    // page to do it there): a key that then appears is one Bilby made.
+    let mut asked_for = false;
+    event_loop.run(move |event, _, flow| {
+        *flow = ControlFlow::WaitUntil(patience);
+        match event {
+            Event::UserEvent(apikey::Said::Approve) => asked_for = true,
+            Event::UserEvent(apikey::Said::Key { key, made: false }) if asked_for => {
+                if let Some(line) = apikey::line(&apikey::Said::Key { key, made: true }) {
+                    println!("{line}");
+                }
+                std::process::exit(0);
+            }
+            // The page is not as expected while a key is being made: shown, on
+            // Steam's own page, for the person to do it there; read once they have.
+            Event::UserEvent(apikey::Said::Word("unknown")) if task == apikey::Task::Make && !window.is_visible() => {
+                window.set_visible(true);
+                asked_for = true;
+                patience = Instant::now() + std::time::Duration::from_secs(600);
+            }
+            Event::UserEvent(said) => {
+                if let Some(line) = apikey::line(&said) {
+                    println!("{line}");
+                }
+                std::process::exit(0);
+            }
+            Event::NewEvents(StartCause::ResumeTimeReached { .. }) => std::process::exit(5),
+            Event::WindowEvent { event: WindowEvent::CloseRequested, .. } => std::process::exit(3),
+            _ => {}
+        }
+    })
+}
+
 enum Posting {
     Said(post::Said),
     At(String),
@@ -501,9 +614,12 @@ pub fn main_with(args: &[String]) -> ! {
         (Some("steam-refresh"), Some(dir)) => run(Site::Steam, Path::new(dir), true),
         (Some("gog"), Some(dir)) => run(Site::Gog, Path::new(dir), false),
         (Some("post-steam"), Some(dir)) => run_post(post::Store::Steam, Path::new(dir)),
+        (Some("steam-key-read"), Some(dir)) => run_key(apikey::Task::Read, Path::new(dir)),
+        (Some("steam-key-make"), Some(dir)) => run_key(apikey::Task::Make, Path::new(dir)),
+        (Some("steam-key-revoke"), Some(dir)) => run_key(apikey::Task::Revoke, Path::new(dir)),
         (Some("post-gog"), Some(dir)) => run_post(post::Store::Gog, Path::new(dir)),
         _ => {
-            eprintln!("usage: steam|steam-refresh|gog|post-steam|post-gog --data-dir <dir>");
+            eprintln!("usage: steam|steam-refresh|steam-key-read|steam-key-make|steam-key-revoke|gog|post-steam|post-gog --data-dir <dir>");
             std::process::exit(2);
         }
     }

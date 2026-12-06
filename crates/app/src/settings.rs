@@ -269,6 +269,10 @@ impl App {
             SharedString::new()
         });
         store.set_steam_summary(l(steam.map(|a| format!("{} games and tools", a.owned.len())).unwrap_or_default()));
+        // A key kept to keep the hours up to date: said, with a way to remove it.
+        if store.get_steam_key_state() == 0 && self.steam_key_kept().is_some() && store.get_steam_signed_in() {
+            store.set_steam_key_state(4);
+        }
         store.set_downloads_dir(self.downloads_folder().display().to_string().into());
         store.set_downloads_custom(!settings.downloads_dir.trim().is_empty());
         store.set_ask_where(settings.ask_where);

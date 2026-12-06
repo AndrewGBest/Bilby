@@ -60,4 +60,7 @@ quick-install = OK on a tile opens its page, whose first button installs
 settings-section = the list of sections on the left of Settings (`set-at`)
 system-from = the system's page is a tab of its own, "This TV"
 
+steam-key-state = a Steam Web API key is had in Bilby's own sign-in window, which a TV does not use (it signs in by code or Longboard)
+steam-key-note = the same
+steam-key-answer = the same
 # ---- owed ----

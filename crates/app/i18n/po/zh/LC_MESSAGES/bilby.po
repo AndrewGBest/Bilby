@@ -137,6 +137,10 @@ msgid "About this website"
 msgstr "关于此网站"
 
 msgctxt "SettingsCards"
+msgid "Accept and ask Steam"
+msgstr "接受并向 Steam 申请"
+
+msgctxt "SettingsCards"
 msgid "Accepted for installs, each with where to read it."
 msgstr "为安装而接受，每项都附有阅读位置。"
 
@@ -349,6 +353,10 @@ msgid "Appearance"
 msgstr "外观"
 
 msgctxt "SettingsCards"
+msgid "Approve the request in the Steam app on your phone. Bilby waits a few minutes."
+msgstr "请在手机上的 Steam 应用中批准该请求。Bilby 会等待几分钟。"
+
+msgctxt "SettingsCards"
 msgid "Apps can also come from a list on your own server or storage: a small file saying what the apps are and where their files live. Add its address and its apps are searched, shown on the home page and installed like any others. Nobody but its owner vouches for what is on such a list, so add only ones you trust."
 msgstr "应用也可以来自你自己服务器或存储上的列表：一个说明有哪些应用、文件放在哪里的小文件。添加它的地址后，其中的应用就能被搜索、显示在首页，并像其他应用一样安装。这类列表上的内容只有其所有者为之担保，所以请只添加你信任的列表。"
 
@@ -499,6 +507,10 @@ msgstr "Bilby 并非由其显示的任何商店或项目制作、认可，也与
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby 并非由其显示的任何商店或项目制作、认可，也与它们无关。它们的名称、标志和应用归其所有者所有。"
+
+msgctxt "SettingsCards"
+msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date."
+msgstr "Bilby 保存了你账户的 Steam Web API 密钥，用于保持游戏时长和库的更新。"
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1658,6 +1670,10 @@ msgctxt "TvShell"
 msgid "Keep the cloud's saves"
 msgstr "保留云端存档"
 
+msgctxt "SettingsCards"
+msgid "Keep them up to date"
+msgstr "保持更新"
+
 msgctxt "DetailsBody"
 msgid "Keep this device's saves"
 msgstr "保留此设备的存档"
@@ -1677,6 +1693,10 @@ msgstr "保留此版本"
 msgctxt "TvShell"
 msgid "Keep this version"
 msgstr "保留此版本"
+
+msgctxt "SettingsCards"
+msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "要保持 Steam 游戏时长和库的更新吗？Bilby 可以保存你账户的 Steam Web API 密钥（在 Steam 自己的页面上创建）。它读取你拥有的内容和游戏时长。它不能购买或出售任何东西，也不能更改你的账户，但持有者还能查看并拒绝你的交易报价，因此它只保存在你的登录信息所在之处。"
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1983,6 +2003,10 @@ msgctxt "ReviewForm"
 msgid "Not now"
 msgstr "以后再说"
 
+msgctxt "SettingsCards"
+msgid "Not now"
+msgstr "以后再说"
+
 msgctxt "TvShell"
 msgid "Not now"
 msgstr "以后再说"
@@ -2018,6 +2042,10 @@ msgstr "无：已关闭"
 msgctxt "SettingsCards"
 msgid "Nothing: trailers open in another player"
 msgstr "无：预告片在其他播放器中打开"
+
+msgctxt "SettingsCards"
+msgid "OK"
+msgstr "确定"
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -2539,6 +2567,10 @@ msgctxt "TvShell"
 msgid "Read"
 msgstr "阅读"
 
+msgctxt "SettingsCards"
+msgid "Read Steam's terms"
+msgstr "阅读 Steam 的条款"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "查看更多"
@@ -2678,6 +2710,10 @@ msgstr "移除 PIN"
 msgctxt "SettingsCards"
 msgid "Remove the installers of apps that are installed"
 msgstr "删除已安装应用的安装包"
+
+msgctxt "SettingsCards"
+msgid "Remove the key"
+msgstr "移除密钥"
 
 msgctxt "SettingsCards"
 msgid "Remove the language packs"
@@ -3464,6 +3500,10 @@ msgstr "星级"
 msgctxt "SettingsCards"
 msgid "Steam"
 msgstr "Steam"
+
+msgctxt "SettingsCards"
+msgid "Steam asks you to accept its Web API terms before it makes a key. Bilby then asks Steam for one, and you approve it in the Steam app on your phone."
+msgstr "Steam 要求你先接受其 Web API 条款才能创建密钥。然后 Bilby 向 Steam 申请，你在手机上的 Steam 应用中批准。"
 
 msgctxt "TvShell"
 msgid "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away."

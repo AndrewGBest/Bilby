@@ -102,6 +102,94 @@ fn a_gog_games_saves_are_kept_in_step_with_gogs_cloud_and_never_overwritten_unas
 }
 
 #[test]
+fn a_steam_web_api_key_is_had_on_the_persons_word_and_kept_only_in_the_keyring() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.click("Sign in to Steam in a browser");
+    // Offered once, after a sign-in in Bilby's own window.
+    assert_eq!(s.store().get_steam_key_state(), 1);
+    // Yes: the account has no key yet, so Steam's terms are shown to accept first.
+    s.click("Keep them up to date");
+    assert_eq!(s.store().get_steam_key_state(), 2);
+    let session = s.dirs.config.join("steam-session");
+    assert!(session.join("asked-read").exists() && !session.join("asked-make").exists(), "nothing made unasked");
+    assert!(s.has("Read Steam's terms") && s.has("Accept and ask Steam"));
+    // Accepted: Steam is asked, the person approves on their phone, and the key is kept.
+    s.click("Accept and ask Steam");
+    assert_eq!(s.store().get_steam_key_state(), 4, "{}", s.store().get_steam_key_note());
+    let vault = std::fs::read_to_string(s.dirs.config.join("secrets.json")).unwrap();
+    assert!(vault.contains("0123456789ABCDEF0123456789ABCDEF"), "kept where sign-ins are kept");
+    let on_disk = std::fs::read_to_string(&s.state_file).unwrap();
+    assert!(!on_disk.contains("0123456789ABCDEF"), "never in the settings");
+    // And used at once: what was bought since, and its hours.
+    assert_eq!(s.saved().steam.unwrap().owned, [10, 440, 620, 732]);
+    s.app.open(&s.ui, "steam:732");
+    assert!(s.store().get_played().starts_with("45 min played"), "{}", s.store().get_played());
+    s.store().set_details_open(false);
+    s.store().set_page(3);
+    // The daily look uses the key, not the window.
+    std::fs::write(s.dirs.config.join("steam-refreshed"), "1 ok").unwrap();
+    let _ = std::fs::remove_file(session.join("asked-refresh"));
+    s.app.refresh_steam_quietly(&s.ui);
+    assert!(s.store().get_steam_note().is_empty());
+    // Signing out takes it away on Steam (Bilby made it), and forgets it here.
+    s.click("Sign out of Steam");
+    s.click("Confirm signing out of Steam");
+    assert!(!std::fs::read_to_string(s.dirs.config.join("secrets.json"))
+        .unwrap_or_default()
+        .contains("0123456789ABCDEF"));
+    assert!(!s.dirs.config.join("steam-key").exists());
+    // Signed in again, with a key of the person's own already on Steam: read, and
+    // never taken away on Steam when removed (Bilby did not make it).
+    s.click("Sign in to Steam in a browser");
+    std::fs::write(s.dirs.config.join("steam-session").join("has-a-key"), "").unwrap();
+    s.click("Keep them up to date");
+    assert_eq!(s.store().get_steam_key_state(), 4);
+    s.click("Remove the key");
+    assert_eq!(s.store().get_steam_key_state(), 0);
+    assert!(
+        !s.dirs.config.join("steam-session").join("asked-revoke").exists(),
+        "the person's own key is left on Steam"
+    );
+    // Removed: not offered again unasked.
+    s.app.offer_steam_key(&s.ui);
+    assert_eq!(s.store().get_steam_key_state(), 0);
+    // Where the key is in a file (no keyring here, as in these tests), Settings says so.
+    let _ = std::fs::remove_file(s.dirs.config.join("steam-key-declined"));
+    let _ = std::fs::remove_file(s.dirs.config.join("steam-session").join("has-a-key"));
+    s.store().invoke_steam_key_answer(1);
+    s.click("Accept and ask Steam");
+    assert!(s.store().get_steam_key_note().contains("file only you can read"), "{}", s.store().get_steam_key_note());
+    // Steam does not confirm the key is gone: not taken for done. Said, and asked
+    // again at the next start.
+    std::fs::write(s.dirs.config.join("steam-session").join("refuse-revoke"), "").unwrap();
+    s.click("Remove the key");
+    assert_eq!(s.store().get_steam_key_state(), 5);
+    assert!(s.store().get_steam_key_note().contains("could not be taken away"), "{}", s.store().get_steam_key_note());
+    assert!(s.dirs.config.join("steam-key-revoke-owed").exists());
+    std::fs::remove_file(s.dirs.config.join("steam-session").join("refuse-revoke")).unwrap();
+    s.app.settle_owed_revoke(&s.ui);
+    assert!(!s.dirs.config.join("steam-key-revoke-owed").exists(), "asked again, and done");
+}
+
+#[test]
+fn a_steam_key_is_never_used_for_another_account() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.click("Sign in to Steam in a browser");
+    s.click("Keep them up to date");
+    s.click("Accept and ask Steam");
+    assert_eq!(s.store().get_steam_key_state(), 4);
+    // Signed in as someone else (by the code, say): the key is the other account's,
+    // and is forgotten here; the person is told it may still be on that account.
+    let mut other = s.saved().steam.unwrap();
+    other.steamid = "76561198000000002".into();
+    s.app.steam_signed_in(&s.ui, other);
+    assert!(!s.dirs.config.join("steam-key").exists());
+    assert!(s.store().get_steam_key_note().contains("forgotten here"), "{}", s.store().get_steam_key_note());
+}
+
+#[test]
 fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_are_kept() {
     let s = start("linux-x64-debian", Shell::Desktop);
     s.store().set_page(3);

@@ -787,6 +787,12 @@ export global Store {
     in property <string> steam-summary;
     // Said when Steam, asked again unseen, no longer knew the sign-in; "" otherwise.
     in property <string> steam-note;
+    // A Steam Web API key, to keep the hours up to date: 0 nothing to say, 1 offered,
+    // 2 Steam's terms to accept, 3 waiting for the phone's approval, 4 kept, 5 a note.
+    in-out property <int> steam-key-state;
+    in property <string> steam-key-note;
+    // 1 yes, 0 not now, 2 accept the terms, 3 stop or close, 4 remove, 5 read the terms.
+    callback steam-key-answer(int);
     // GOG: 0 idle, 1 waiting for the sign-in window (or Longboard), 3 showing a
     // code for the person's phone to scan.
     in property <int> gog-state;

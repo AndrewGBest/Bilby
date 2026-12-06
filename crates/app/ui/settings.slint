@@ -747,6 +747,30 @@ export component SettingsCards inherits Rectangle {
                     font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
+                if Store.steam-signed-in && Store.steam-key-state != 0 : VerticalLayout {
+                    spacing: 10px;
+                    Text {
+                        text: Store.steam-key-state == 1 ? @tr("Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.")
+                            : Store.steam-key-state == 2 ? @tr("Steam asks you to accept its Web API terms before it makes a key. Bilby then asks Steam for one, and you approve it in the Steam app on your phone.")
+                            : Store.steam-key-state == 3 ? @tr("Approve the request in the Steam app on your phone. Bilby waits a few minutes.")
+                            : Store.steam-key-state == 4 ? @tr("Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date.") + (Store.steam-key-note != "" ? " " + Store.steam-key-note : "")
+                            : Store.steam-key-note;
+                        color: Store.steam-key-state == 5 ? Theme.warn : Theme.text-dim;
+                        font-size: Theme.text-body;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        spacing: 10px;
+                        if Store.steam-key-state == 1 : Button { text: @tr("Keep them up to date"); primary: true; clicked => { Store.steam-key-answer(1); } }
+                        if Store.steam-key-state == 1 : Button { text: @tr("Not now"); primary: false; clicked => { Store.steam-key-answer(0); } }
+                        if Store.steam-key-state == 2 : Button { text: @tr("Read Steam's terms"); primary: false; clicked => { Store.steam-key-answer(5); } }
+                        if Store.steam-key-state == 2 : Button { text: @tr("Accept and ask Steam"); primary: true; clicked => { Store.steam-key-answer(2); } }
+                        if Store.steam-key-state == 2 || Store.steam-key-state == 3 : Button { text: @tr("Cancel"); primary: false; clicked => { Store.steam-key-answer(3); } }
+                        if Store.steam-key-state == 4 : Button { text: @tr("Remove the key"); primary: false; clicked => { Store.steam-key-answer(4); } }
+                        if Store.steam-key-state == 5 && Store.steam-key-note != "" : Button { text: @tr("OK"); primary: false; clicked => { Store.steam-key-answer(3); } }
+                    }
+                }
                 if Store.steam-signed-in && Store.steam-note != "" : Text {
                     text: Store.steam-note;
                     color: Theme.warn;
