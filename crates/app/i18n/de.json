@@ -2354,5 +2354,34 @@
  "{} min played": "{} Min. gespielt",
  "That is not a GOG account's number.": "Das ist nicht die Nummer eines GOG-Kontos.",
  "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam kennt die Anmeldung dieses Geräts nicht mehr, deine Stunden sind daher die von der letzten. Melde dich erneut an, um sie zu aktualisieren.",
- "Signed in to Steam  ·  sign in again to update your hours": "Bei Steam angemeldet  ·  melde dich erneut an, um deine Stunden zu aktualisieren"
+ "Signed in to Steam  ·  sign in again to update your hours": "Bei Steam angemeldet  ·  melde dich erneut an, um deine Stunden zu aktualisieren",
+ "Keep the cloud's saves": "Spielstände aus der Cloud behalten",
+ "Keep this device's saves": "Spielstände dieses Geräts behalten",
+ "Saves in GOG's cloud": "Spielstände in der GOG-Cloud",
+ "In step with GOG's cloud: {n} saved file.": [
+  "Im Einklang mit der GOG-Cloud: {n} Spielstand-Datei.",
+  "Im Einklang mit der GOG-Cloud: {n} Spielstand-Dateien."
+ ],
+ "{n} saved file brought from GOG's cloud.": [
+  "{n} Spielstand-Datei aus der GOG-Cloud geholt.",
+  "{n} Spielstand-Dateien aus der GOG-Cloud geholt."
+ ],
+ "{n} saved file sent to GOG's cloud.": [
+  "{n} Spielstand-Datei an die GOG-Cloud gesendet.",
+  "{n} Spielstand-Dateien an die GOG-Cloud gesendet."
+ ],
+ "Bringing your saves into step with GOG's cloud…": "Deine Spielstände werden mit der GOG-Cloud abgeglichen…",
+ "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.": "GOG speichert Spielstände in seiner Cloud für die Windows- und Mac-Versionen von Spielen, nicht für die Linux-Version dieses Spiels.",
+ "In step with GOG's cloud.": "Im Einklang mit der GOG-Cloud.",
+ "Looking at your saves in GOG's cloud…": "Deine Spielstände in der GOG-Cloud werden angesehen…",
+ "Newer saves in GOG's cloud: brought here before the game next starts.": "Neuere Spielstände in der GOG-Cloud: werden vor dem nächsten Spielstart geholt.",
+ "Saved here since: sent to GOG's cloud after the game's next start.": "Seitdem hier gespeichert: wird nach dem nächsten Spielstart an die GOG-Cloud gesendet.",
+ "Sign in to GOG in Settings to keep your saves in GOG's cloud.": "Melde dich in den Einstellungen bei GOG an, um deine Spielstände in der GOG-Cloud zu behalten.",
+ "There are too many files where this game keeps its saves.": "Dort, wo dieses Spiel seine Spielstände speichert, liegen zu viele Dateien.",
+ "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.": "Deine Spielstände haben sich hier und in der GOG-Cloud geändert, seit sie zuletzt im Einklang waren. Wähle, welche du behalten willst.",
+ "Your saves in GOG's cloud could not be looked at: {}": "Deine Spielstände in der GOG-Cloud konnten nicht angesehen werden: {}",
+ "A save would have been written outside the game's save folder.": "Ein Spielstand wäre außerhalb des Spielstand-Ordners des Spiels geschrieben worden.",
+ "Close the game first, then choose which saves to keep.": "Schließe zuerst das Spiel und wähle dann, welche Spielstände du behalten willst.",
+ "Saved here and in GOG's cloud since: each goes to the other before the game next starts.": "Seitdem hier und in der GOG-Cloud gespeichert: beides geht vor dem nächsten Spielstart zur jeweils anderen Seite.",
+ "What was replaced is kept on this device.": "Was ersetzt wurde, bleibt auf diesem Gerät erhalten."
 }

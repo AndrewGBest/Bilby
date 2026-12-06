@@ -2326,5 +2326,31 @@
  "{} min played": "{}분 플레이",
  "That is not a GOG account's number.": "GOG 계정 번호가 아닙니다.",
  "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam이 더 이상 이 기기의 로그인을 인식하지 않아 플레이 시간이 마지막 로그인 시점 기준입니다. 업데이트하려면 다시 로그인하세요.",
- "Signed in to Steam  ·  sign in again to update your hours": "Steam에 로그인됨  ·  플레이 시간을 업데이트하려면 다시 로그인"
+ "Signed in to Steam  ·  sign in again to update your hours": "Steam에 로그인됨  ·  플레이 시간을 업데이트하려면 다시 로그인",
+ "Keep the cloud's saves": "클라우드 저장 파일 유지",
+ "Keep this device's saves": "이 기기의 저장 파일 유지",
+ "Saves in GOG's cloud": "GOG 클라우드 저장 파일",
+ "In step with GOG's cloud: {n} saved file.": [
+  "GOG 클라우드와 일치: 저장 파일 {n}개."
+ ],
+ "{n} saved file brought from GOG's cloud.": [
+  "GOG 클라우드에서 저장 파일 {n}개를 가져왔습니다."
+ ],
+ "{n} saved file sent to GOG's cloud.": [
+  "저장 파일 {n}개를 GOG 클라우드로 보냈습니다."
+ ],
+ "Bringing your saves into step with GOG's cloud…": "저장 파일을 GOG 클라우드와 맞추는 중…",
+ "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.": "GOG는 게임의 Windows 및 Mac 버전에만 클라우드 저장을 제공하며, 이 게임의 Linux 버전은 제외됩니다.",
+ "In step with GOG's cloud.": "GOG 클라우드와 일치합니다.",
+ "Looking at your saves in GOG's cloud…": "GOG 클라우드의 저장 파일을 확인하는 중…",
+ "Newer saves in GOG's cloud: brought here before the game next starts.": "GOG 클라우드에 더 최신 저장 파일이 있습니다: 다음에 게임을 시작하기 전에 가져옵니다.",
+ "Saved here since: sent to GOG's cloud after the game's next start.": "그 이후 이 기기에 저장됨: 다음에 게임을 시작한 뒤 GOG 클라우드로 보냅니다.",
+ "Sign in to GOG in Settings to keep your saves in GOG's cloud.": "설정에서 GOG에 로그인하면 저장 파일을 GOG 클라우드에 보관할 수 있습니다.",
+ "There are too many files where this game keeps its saves.": "이 게임이 저장 파일을 보관하는 곳에 파일이 너무 많습니다.",
+ "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.": "마지막으로 맞춘 뒤 이 기기와 GOG 클라우드의 저장 파일이 모두 바뀌었습니다. 어느 쪽을 유지할지 선택하세요.",
+ "Your saves in GOG's cloud could not be looked at: {}": "GOG 클라우드의 저장 파일을 확인할 수 없습니다: {}",
+ "A save would have been written outside the game's save folder.": "저장 파일이 게임의 저장 폴더 밖에 기록될 뻔했습니다.",
+ "Close the game first, then choose which saves to keep.": "먼저 게임을 닫은 뒤 어느 저장 파일을 유지할지 선택하세요.",
+ "Saved here and in GOG's cloud since: each goes to the other before the game next starts.": "그 이후 이 기기와 GOG 클라우드 모두에 저장됨: 다음에 게임을 시작하기 전에 서로 보냅니다.",
+ "What was replaced is kept on this device.": "대체된 내용은 이 기기에 보관됩니다."
 }

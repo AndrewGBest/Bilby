@@ -618,6 +618,10 @@ export global Store {
     in property <string> installed-version;
     // "3 h 20 min played  ·  Last played yesterday": as its store has it, or as counted here; "" when neither knows.
     in property <string> played;
+    // How a GOG game's saves stand in GOG's cloud; "" where it has none here.
+    in property <string> cloud-saves;
+    // Both sides changed since they were last in step: the person chooses which to keep.
+    in property <bool> cloud-saves-differ;
     // The app is a package (AUR or a system repository) rather than a project's release.
     in property <bool> is-package;
     // The app is a website that opens in Longboard (Linux TVs).
@@ -998,6 +1002,10 @@ export global Store {
     callback gog-signin();
     // Sign in to GOG with the person's phone: a code on screen to scan.
     callback gog-signin-phone();
+    // The open GOG game's saves in GOG's cloud: look how they stand, or bring them into
+    // step (0 where both changed asks; 1 keeps this device's, 2 the cloud's).
+    callback cloud-saves-look();
+    callback cloud-saves-sync(int);
     callback gog-cancel();
     callback gog-signout();
     callback toggle-review-place(string);

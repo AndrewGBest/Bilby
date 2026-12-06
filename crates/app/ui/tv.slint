@@ -940,6 +940,9 @@ export component TvShell inherits Rectangle {
     // Keep this version, and (unless it is kept) whether it updates by itself.
     property <int> c-hold: Store.in-library && Store.installed-version != "" && !Store.is-website ? (Store.held ? 1 : 2) : 0;
     property <int> c-same: Store.app.source != "" && !Store.is-website && !Store.details-loading ? 1 : 0;
+    // A GOG game's saves in GOG's cloud: how they stand; where both sides changed,
+    // which to keep.
+    property <int> c-cloud: Store.cloud-saves != "" ? (Store.cloud-saves-differ ? 3 : 1) : 0;
     property <int> c-tech: Store.technical.length > 0 ? 1 : 0;
     property <int> c-home: Store.homepage != "" ? 1 : 0;
     property <int> c-rem: Store.removal-link != "" ? 1 : 0;
@@ -958,7 +961,8 @@ export component TvShell inherits Rectangle {
     property <int> c-pause: root.busy || Store.install-state == 4 ? 1 : 0;
     property <int> o-pause: root.o-vote + root.c-vote;
     property <int> o-hold: root.o-pause + root.c-pause;
-    property <int> o-skip: root.o-hold + root.c-hold;
+    property <int> o-cloud: root.o-hold + root.c-hold;
+    property <int> o-skip: root.o-cloud + root.c-cloud;
     property <int> o-steam: root.o-skip + root.c-skip;
     property <int> o-tor: root.o-steam + root.c-steam;
     // Related: what is sold to add to it, its news, apps like it.
@@ -1038,6 +1042,12 @@ export component TvShell inherits Rectangle {
             Store.toggle-hold();
         } else if (root.m == root.o-hold + 1 && root.c-hold > 1) {
             Store.set-app-auto-update(Math.mod(Store.app-auto-update + 1, 3));
+        } else if (root.m == root.o-cloud && root.c-cloud > 0) {
+            Store.cloud-saves-look();
+        } else if (root.m == root.o-cloud + 1 && root.c-cloud > 1) {
+            Store.cloud-saves-sync(1);
+        } else if (root.m == root.o-cloud + 2 && root.c-cloud > 2) {
+            Store.cloud-saves-sync(2);
         } else if (root.m == root.o-skip && root.c-skip > 0) {
             Store.skip-update(Store.app.id);
         } else if (root.m == root.o-steam && root.c-steam > 0) {
@@ -4020,6 +4030,31 @@ export component TvShell inherits Rectangle {
                             name: @tr("Updates by itself");
                             note: Store.app-auto-update == 1 ? @tr("Always") : Store.app-auto-update == 2 ? @tr("Never") : Store.auto-update ? @tr("As in Settings (on)") : @tr("As in Settings (off)");
                             clicked => { root.m = root.o-hold + 1; root.more-ok(); }
+                        }
+                        if root.c-cloud > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.more-y(root.o-cloud);
+                            width: parent.width;
+                            focused: root.m == root.o-cloud;
+                            name: @tr("Saves in GOG's cloud");
+                            note: Store.cloud-saves;
+                            clicked => { root.m = root.o-cloud; root.more-ok(); }
+                        }
+                        if root.c-cloud > 1 : TvMoreRow {
+                            u: root.u;
+                            y: root.more-y(root.o-cloud + 1);
+                            width: parent.width;
+                            focused: root.m == root.o-cloud + 1;
+                            name: @tr("Keep this device's saves");
+                            clicked => { root.m = root.o-cloud + 1; root.more-ok(); }
+                        }
+                        if root.c-cloud > 2 : TvMoreRow {
+                            u: root.u;
+                            y: root.more-y(root.o-cloud + 2);
+                            width: parent.width;
+                            focused: root.m == root.o-cloud + 2;
+                            name: @tr("Keep the cloud's saves");
+                            clicked => { root.m = root.o-cloud + 2; root.more-ok(); }
                         }
                         for card[i] in Store.add-ons : TvMoreRow {
                             u: root.u;

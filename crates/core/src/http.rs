@@ -28,6 +28,9 @@ impl Quota {
     }
 }
 
+/// A file fetched with a person's key: its bytes, and the answer's headers asked for.
+pub type Fetched = (Vec<u8>, Vec<(String, String)>);
+
 pub trait Http: Send + Sync {
     /// GET a text (JSON) resource.
     fn get(&self, url: &str) -> Result<String>;
@@ -79,6 +82,24 @@ pub trait Http: Send + Sync {
     fn get_private(&self, url: &str) -> Result<String> {
         let _ = url;
         Err(Error::Unsupported("cannot send that request".into()))
+    }
+
+    /// GET one person's file, showing a key for their account: its bytes (at most
+    /// `most` of them) and the answer's headers named in `wanted`, by lower-case name.
+    /// Never cached, and neither the key nor the file is written anywhere.
+    fn get_signed_bytes(
+        &self,
+        url: &str,
+        _authorization: &str,
+        _wanted: &[&str],
+        _most: u64,
+    ) -> Result<crate::http::Fetched> {
+        Err(Error::Unsupported(format!("cannot send a request to {url}")))
+    }
+
+    /// PUT one person's file, showing a key for their account, with these headers.
+    fn put_signed(&self, url: &str, _authorization: &str, _headers: &[(&str, &str)], _body: &[u8]) -> Result<()> {
+        Err(Error::Unsupported(format!("cannot send a request to {url}")))
     }
 
     /// Send something under one person's account at their word (a report they
@@ -597,6 +618,46 @@ impl Http for NetHttp {
         })
     }
 
+    fn get_signed_bytes(
+        &self,
+        url: &str,
+        authorization: &str,
+        wanted: &[&str],
+        most: u64,
+    ) -> Result<crate::http::Fetched> {
+        let sent = self.agent_for(url).get(url).header("Authorization", authorization).call();
+        match sent {
+            Ok(mut resp) if resp.status().as_u16() < 400 => {
+                let headers = wanted
+                    .iter()
+                    .filter_map(|name| header(&resp, name).map(|value| (name.to_string(), value.to_string())))
+                    .collect();
+                // Unpacked by the library where it came packed (gzip), as it does.
+                let bytes = resp
+                    .body_mut()
+                    .with_config()
+                    .limit(most)
+                    .read_to_vec()
+                    .map_err(|e| Error::Network(e.to_string()))?;
+                Ok((bytes, headers))
+            }
+            Ok(resp) => Err(Error::Status { code: resp.status().as_u16(), url: url.to_string() }),
+            Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
+        }
+    }
+
+    fn put_signed(&self, url: &str, authorization: &str, headers: &[(&str, &str)], body: &[u8]) -> Result<()> {
+        let mut request = self.agent_for(url).put(url).header("Authorization", authorization);
+        for (name, value) in headers {
+            request = request.header(*name, *value);
+        }
+        match request.send(body) {
+            Ok(resp) if resp.status().as_u16() < 400 => Ok(()),
+            Ok(resp) => Err(Error::Status { code: resp.status().as_u16(), url: url.to_string() }),
+            Err(e) => Err(Error::Network(describe_transport_error(url, &e))),
+        }
+    }
+
     fn post_signed(&self, url: &str, authorization: &str, body: &str) -> Result<String> {
         let request = self
             .agent_for(url)
@@ -1017,6 +1078,20 @@ impl<H: Http> Http for CachedHttp<H> {
         self.inner.get_signed(url, authorization)
     }
 
+    fn get_signed_bytes(
+        &self,
+        url: &str,
+        authorization: &str,
+        wanted: &[&str],
+        most: u64,
+    ) -> Result<crate::http::Fetched> {
+        self.inner.get_signed_bytes(url, authorization, wanted, most)
+    }
+
+    fn put_signed(&self, url: &str, authorization: &str, headers: &[(&str, &str)], body: &[u8]) -> Result<()> {
+        self.inner.put_signed(url, authorization, headers, body)
+    }
+
     fn post_signed(&self, url: &str, authorization: &str, body: &str) -> Result<String> {
         self.inner.post_signed(url, authorization, body)
     }
@@ -1070,6 +1145,20 @@ impl<H: Http + ?Sized> Http for std::sync::Arc<H> {
 
     fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
         (**self).get_signed(url, authorization)
+    }
+
+    fn get_signed_bytes(
+        &self,
+        url: &str,
+        authorization: &str,
+        wanted: &[&str],
+        most: u64,
+    ) -> Result<crate::http::Fetched> {
+        (**self).get_signed_bytes(url, authorization, wanted, most)
+    }
+
+    fn put_signed(&self, url: &str, authorization: &str, headers: &[(&str, &str)], body: &[u8]) -> Result<()> {
+        (**self).put_signed(url, authorization, headers, body)
     }
 
     fn submit_json(&self, url: &str, body: &str) -> Result<String> {

@@ -286,6 +286,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         gog_generation: AtomicU64::new(0),
         gog_access: Mutex::new(None),
         gog_renewing: Mutex::new(()),
+        saves_locks: Mutex::new(HashMap::new()),
+        playing: Mutex::new(Default::default()),
         store_played: Mutex::new(HashMap::new()),
         gog_titles: Mutex::new(Vec::new()),
         review_places: Mutex::new(Vec::new()),
@@ -582,6 +584,20 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_steam_signout, |app, ui| { app.steam_signout(ui) });
     on!(on_gog_signin, |app, ui| { app.gog_signin(ui) });
     on!(on_gog_signin_phone, |app, ui| { app.gog_signin_phone(ui) });
+    on!(on_cloud_saves_look, |app, ui| {
+        let id = ui.global::<Store>().get_app().id.to_string();
+        app.cloud_saves(ui, &id, None)
+    });
+    on!(on_cloud_saves_sync, |app, ui, keep| {
+        use bilby_core::gog_saves::Keep;
+        let id = ui.global::<Store>().get_app().id.to_string();
+        let keep = match keep {
+            1 => Keep::ThisDevice,
+            2 => Keep::TheCloud,
+            _ => Keep::Ask,
+        };
+        app.cloud_saves(ui, &id, Some(keep))
+    });
     on!(on_gog_cancel, |app, ui| { app.gog_cancel(ui) });
     on!(on_gog_signout, |app, ui| { app.gog_signout(ui) });
     on!(on_toggle_review_place, |app, ui, id| { app.toggle_review_place(ui, &id) });

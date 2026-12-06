@@ -2354,5 +2354,34 @@
  "{} min played": "{} min jugados",
  "That is not a GOG account's number.": "Ese no es el número de una cuenta de GOG.",
  "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam ya no reconoce el inicio de sesión de este dispositivo, así que tus horas son las del último. Vuelve a iniciar sesión para actualizarlas.",
- "Signed in to Steam  ·  sign in again to update your hours": "Sesión iniciada en Steam  ·  vuelve a iniciar sesión para actualizar tus horas"
+ "Signed in to Steam  ·  sign in again to update your hours": "Sesión iniciada en Steam  ·  vuelve a iniciar sesión para actualizar tus horas",
+ "Keep the cloud's saves": "Conservar las partidas de la nube",
+ "Keep this device's saves": "Conservar las partidas de este dispositivo",
+ "Saves in GOG's cloud": "Partidas en la nube de GOG",
+ "In step with GOG's cloud: {n} saved file.": [
+  "Al día con la nube de GOG: {n} archivo guardado.",
+  "Al día con la nube de GOG: {n} archivos guardados."
+ ],
+ "{n} saved file brought from GOG's cloud.": [
+  "{n} archivo guardado traído de la nube de GOG.",
+  "{n} archivos guardados traídos de la nube de GOG."
+ ],
+ "{n} saved file sent to GOG's cloud.": [
+  "{n} archivo guardado enviado a la nube de GOG.",
+  "{n} archivos guardados enviados a la nube de GOG."
+ ],
+ "Bringing your saves into step with GOG's cloud…": "Sincronizando tus partidas con la nube de GOG…",
+ "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.": "GOG guarda partidas en su nube para las versiones de Windows y Mac de los juegos, no para la versión de Linux de este.",
+ "In step with GOG's cloud.": "Al día con la nube de GOG.",
+ "Looking at your saves in GOG's cloud…": "Revisando tus partidas en la nube de GOG…",
+ "Newer saves in GOG's cloud: brought here before the game next starts.": "Partidas más nuevas en la nube de GOG: se traerán antes de que el juego vuelva a empezar.",
+ "Saved here since: sent to GOG's cloud after the game's next start.": "Guardado aquí desde entonces: se enviará a la nube de GOG tras el próximo inicio del juego.",
+ "Sign in to GOG in Settings to keep your saves in GOG's cloud.": "Inicia sesión en GOG en Ajustes para guardar tus partidas en la nube de GOG.",
+ "There are too many files where this game keeps its saves.": "Hay demasiados archivos donde este juego guarda sus partidas.",
+ "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.": "Tus partidas cambiaron aquí y en la nube de GOG desde la última sincronización. Elige cuáles conservar.",
+ "Your saves in GOG's cloud could not be looked at: {}": "No se pudieron revisar tus partidas en la nube de GOG: {}",
+ "A save would have been written outside the game's save folder.": "Una partida se habría escrito fuera de la carpeta de partidas del juego.",
+ "Close the game first, then choose which saves to keep.": "Cierra primero el juego y luego elige qué partidas conservar.",
+ "Saved here and in GOG's cloud since: each goes to the other before the game next starts.": "Guardado aquí y en la nube de GOG desde entonces: cada lado irá al otro antes de que el juego vuelva a empezar.",
+ "What was replaced is kept on this device.": "Lo que se reemplazó se conserva en este dispositivo."
 }

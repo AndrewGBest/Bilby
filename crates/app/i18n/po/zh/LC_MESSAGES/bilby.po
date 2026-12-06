@@ -1650,6 +1650,22 @@ msgctxt "TvShell"
 msgid "Keep sharing after a download"
 msgstr "下载后继续分享"
 
+msgctxt "DetailsBody"
+msgid "Keep the cloud's saves"
+msgstr "保留云端存档"
+
+msgctxt "TvShell"
+msgid "Keep the cloud's saves"
+msgstr "保留云端存档"
+
+msgctxt "DetailsBody"
+msgid "Keep this device's saves"
+msgstr "保留此设备的存档"
+
+msgctxt "TvShell"
+msgid "Keep this device's saves"
+msgstr "保留此设备的存档"
+
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "保留此布局"
@@ -2826,6 +2842,10 @@ msgstr "保存令牌"
 msgctxt "SettingsCards"
 msgid "Saved"
 msgstr "已保存"
+
+msgctxt "TvShell"
+msgid "Saves in GOG's cloud"
+msgstr "GOG 云存档"
 
 msgctxt "SettingsCards"
 msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."

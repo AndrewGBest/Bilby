@@ -79,6 +79,12 @@ pub(crate) fn screenshot_after_script(
                     } else if let Some(index) = other.strip_prefix("translate:") {
                         // The same callback a review's "Translate" calls.
                         ui.global::<Store>().invoke_translate_review(index.parse().unwrap_or(0));
+                    } else if let Some(how) = other.strip_prefix("cloud-saves:") {
+                        // The open GOG game's saves: "look", or "sync" (asking where both changed).
+                        match how {
+                            "look" => ui.global::<Store>().invoke_cloud_saves_look(),
+                            _ => ui.global::<Store>().invoke_cloud_saves_sync(0),
+                        }
                     } else if other == "launch" {
                         // Start the app on the page, as its "Open" button does.
                         ui.global::<Store>().invoke_launch();
@@ -153,6 +159,7 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
         format!("hidden={}", store.get_hidden().row_count()),
         format!("installed_version={}", store.get_installed_version()),
         format!("played={}", store.get_played()),
+        format!("cloud_saves={}", store.get_cloud_saves()),
         format!("install_state={}", store.get_install_state()),
         format!("install_message={}", store.get_install_message()),
         format!("release_date={}", store.get_release_date()),

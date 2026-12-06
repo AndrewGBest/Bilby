@@ -2354,5 +2354,34 @@
  "{} min played": "{} मि खेला गया",
  "That is not a GOG account's number.": "यह किसी GOG खाते की संख्या नहीं है।",
  "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam अब इस डिवाइस के साइन-इन को नहीं पहचानता, इसलिए आपके घंटे पिछले साइन-इन के समय के हैं। उन्हें अपडेट करने के लिए फिर से साइन इन करें।",
- "Signed in to Steam  ·  sign in again to update your hours": "Steam में साइन इन है  ·  घंटे अपडेट करने के लिए फिर से साइन इन करें"
+ "Signed in to Steam  ·  sign in again to update your hours": "Steam में साइन इन है  ·  घंटे अपडेट करने के लिए फिर से साइन इन करें",
+ "Keep the cloud's saves": "क्लाउड की सेव रखें",
+ "Keep this device's saves": "इस डिवाइस की सेव रखें",
+ "Saves in GOG's cloud": "GOG क्लाउड में सेव",
+ "In step with GOG's cloud: {n} saved file.": [
+  "GOG क्लाउड के साथ मेल: {n} सेव फ़ाइल।",
+  "GOG क्लाउड के साथ मेल: {n} सेव फ़ाइलें।"
+ ],
+ "{n} saved file brought from GOG's cloud.": [
+  "GOG क्लाउड से {n} सेव फ़ाइल लाई गई।",
+  "GOG क्लाउड से {n} सेव फ़ाइलें लाई गईं।"
+ ],
+ "{n} saved file sent to GOG's cloud.": [
+  "{n} सेव फ़ाइल GOG क्लाउड में भेजी गई।",
+  "{n} सेव फ़ाइलें GOG क्लाउड में भेजी गईं।"
+ ],
+ "Bringing your saves into step with GOG's cloud…": "आपकी सेव GOG क्लाउड के साथ मिलाई जा रही हैं…",
+ "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.": "GOG अपने क्लाउड में गेम के Windows और Mac संस्करणों की सेव रखता है, इस गेम के Linux संस्करण की नहीं।",
+ "In step with GOG's cloud.": "GOG क्लाउड के साथ मेल है।",
+ "Looking at your saves in GOG's cloud…": "GOG क्लाउड में आपकी सेव देखी जा रही हैं…",
+ "Newer saves in GOG's cloud: brought here before the game next starts.": "GOG क्लाउड में नई सेव हैं: गेम अगली बार शुरू होने से पहले यहाँ लाई जाएँगी।",
+ "Saved here since: sent to GOG's cloud after the game's next start.": "तब से यहाँ सेव किया गया: गेम के अगली बार शुरू होने के बाद GOG क्लाउड में भेजा जाएगा।",
+ "Sign in to GOG in Settings to keep your saves in GOG's cloud.": "अपनी सेव GOG क्लाउड में रखने के लिए सेटिंग्स में GOG में साइन इन करें।",
+ "There are too many files where this game keeps its saves.": "जहाँ यह गेम अपनी सेव रखता है वहाँ बहुत अधिक फ़ाइलें हैं।",
+ "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.": "पिछली बार मिलान के बाद से आपकी सेव यहाँ और GOG क्लाउड दोनों में बदल गई हैं। चुनें कि कौन-सी रखनी है।",
+ "Your saves in GOG's cloud could not be looked at: {}": "GOG क्लाउड में आपकी सेव देखी नहीं जा सकीं: {}",
+ "A save would have been written outside the game's save folder.": "एक सेव गेम के सेव फ़ोल्डर के बाहर लिखी जाती।",
+ "Close the game first, then choose which saves to keep.": "पहले गेम बंद करें, फिर चुनें कि कौन-सी सेव रखनी है।",
+ "Saved here and in GOG's cloud since: each goes to the other before the game next starts.": "तब से यहाँ और GOG क्लाउड दोनों में सेव किया गया: गेम के अगली बार शुरू होने से पहले हर एक दूसरे में जाएगी।",
+ "What was replaced is kept on this device.": "जो बदला गया वह इस डिवाइस पर रखा गया है।"
 }
