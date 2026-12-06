@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "年上の子ども向けに区分されたゲームやアプリも、あなたの国の区分（PEGI、ESRB、USK）またはアプリ自身の区分に従って除外します。区分のないアプリも多く、それらは表示されます。"
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "そこで所有していて、まだインストールしていないゲームです。開くとインストールできます。"
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "一般"
@@ -3079,6 +3083,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "インストール済みのアプリをすべて表示"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "GOG のゲームをすべて表示"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "{} をすべて表示"
@@ -3126,6 +3134,10 @@ msgstr "表示を減らす"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "インストール済みのアプリの表示を減らす"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "GOG のゲームの表示を減らす"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4320,6 +4332,10 @@ msgstr "システムのキーリングがロックされているか、応答し
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "システムのキーリングがロックされているか、応答しませんでした。キーリングのロックを解除して Bilby を起動し直すまで、そこに保存されたサインイン情報は使われません。その間に行ったサインインは、あなただけが読める非公開ファイルに保存されます。"
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "GOG にあるあなたのゲーム"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

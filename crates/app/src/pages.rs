@@ -491,6 +491,28 @@ impl App {
             cards.extend(state.favourites.iter().map(|f| self.favourite_card(f)));
             tv_library.push(section("Favourites", cards));
         }
+        // What the person owns on GOG and has not installed: each opens its page,
+        // where its installer is fetched with their sign-in.
+        let yours: Vec<AppCard> = self
+            .gog_titles
+            .lock()
+            .unwrap()
+            .iter()
+            .filter(|title| title.is_a_game())
+            .map(|title| {
+                let id = AppId::new(SourceKind::Gog, title.id.to_string());
+                let mut app = bilby_core::model::AppSummary::new(id, title.title.clone());
+                app.categories = vec!["games"];
+                app.icon_url = Some(title.picture.clone()).filter(|picture| !picture.is_empty());
+                app
+            })
+            .filter(|app| state.installed(&app.id.to_string()).is_none())
+            .map(|app| self.card(&app))
+            .collect();
+        if !yours.is_empty() {
+            tv_library.push(section("Yours on GOG", yours.clone()));
+        }
+        store.set_owned(ModelRc::new(VecModel::from(yours)));
         store.set_tv_library_rows(ModelRc::new(VecModel::from(tv_library)));
         // On the Games page and each kind's: the kinds of game, each a way to narrow it.
         let narrowing = browsing.as_ref().map(|(title, _)| game_kinds(title)).unwrap_or_default();

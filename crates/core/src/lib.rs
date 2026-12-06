@@ -35,6 +35,7 @@ pub mod essentials;
 pub mod found;
 pub mod github_login;
 pub mod gog_account;
+pub mod gog_titles;
 pub mod guard;
 pub mod handoff;
 pub mod http;

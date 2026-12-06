@@ -2343,5 +2343,9 @@
  "The game has a folder where this content has a file: {}": "जहाँ इस सामग्री की फ़ाइल है, वहाँ गेम का एक फ़ोल्डर है: {}",
  "This is extra content for a game that is not installed here. Install the game first.": "यह उस गेम की अतिरिक्त सामग्री है जो यहाँ इंस्टॉल नहीं है। पहले गेम इंस्टॉल करें।",
  "It is put into the game it is for, which has to be installed here already": "इसे उस गेम में रखा जाता है जिसके लिए यह है, और वह गेम यहाँ पहले से इंस्टॉल होना चाहिए",
- "{} removed from your library. Its files stay in the game until the game is removed.": "{} आपकी लाइब्रेरी से हटा दिया गया। इसकी फ़ाइलें गेम हटाए जाने तक गेम में रहेंगी।"
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} आपकी लाइब्रेरी से हटा दिया गया। इसकी फ़ाइलें गेम हटाए जाने तक गेम में रहेंगी।",
+ "Yours on GOG": "GOG पर आपके गेम",
+ "Games you own there and have not installed. Open one to install it.": "वे गेम जो वहाँ आपके हैं और आपने इंस्टॉल नहीं किए हैं। इंस्टॉल करने के लिए कोई एक खोलें।",
+ "Show all of your GOG games": "अपने सभी GOG गेम दिखाएँ",
+ "Show fewer of your GOG games": "अपने कम GOG गेम दिखाएँ"
 }

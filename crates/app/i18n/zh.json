@@ -2315,5 +2315,9 @@
  "The game has a folder where this content has a file: {}": "游戏在此内容放置文件的位置有一个文件夹：{}",
  "This is extra content for a game that is not installed here. Install the game first.": "这是某个游戏的附加内容，而该游戏尚未安装在这里。请先安装游戏。",
  "It is put into the game it is for, which has to be installed here already": "它会被放入所属的游戏中，该游戏必须已安装在这里",
- "{} removed from your library. Its files stay in the game until the game is removed.": "{} 已从你的库中移除。它的文件会留在游戏中，直到游戏被移除。"
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} 已从你的库中移除。它的文件会留在游戏中，直到游戏被移除。",
+ "Yours on GOG": "你在 GOG 上的游戏",
+ "Games you own there and have not installed. Open one to install it.": "你在那里拥有但尚未安装的游戏。打开其中一个即可安装。",
+ "Show all of your GOG games": "显示你的全部 GOG 游戏",
+ "Show fewer of your GOG games": "显示较少的 GOG 游戏"
 }

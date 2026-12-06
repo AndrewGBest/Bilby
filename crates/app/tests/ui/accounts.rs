@@ -21,6 +21,20 @@ fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_
     assert!(std::fs::read_to_string(&vault).unwrap().contains("demo-gog-lasting-key"));
     assert!(s.app.owns(&AppId::parse("gog:1207658924").unwrap()));
     assert!(!s.app.owns(&AppId::parse("gog:7").unwrap()));
+    // What the account owns and is not installed is in the Library by name, in the
+    // order of the names, each leading to its page. Asked without the person's key.
+    let yours: Vec<(String, String)> =
+        s.store().get_owned().iter().map(|card| (card.id.to_string(), card.name.to_string())).collect();
+    let named = |id: &str, name: &str| (id.to_string(), name.to_string());
+    assert_eq!(yours, [named("gog:1495134320", "Lanternlight"), named("gog:1207658924", "Starfall Tactics")]);
+    s.store().set_page(2);
+    assert!(s.has("Yours on GOG"), "the Library has no list of them");
+    // On a TV they are a shelf of their own.
+    let shelves = s.store().get_tv_library_rows();
+    let shelf = shelves.iter().find(|shelf| shelf.title == "Yours on GOG").expect("no shelf on the TV");
+    assert_eq!(shelf.apps.row_count(), 2);
+    assert!(s.dirs.cache.join("gog-owned.json").is_file());
+    s.store().set_page(3);
 
     s.click("Sign out of GOG");
     assert!(s.store().get_gog_signed_in(), "one press only asks");
@@ -28,6 +42,8 @@ fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_
     assert!(!s.store().get_gog_signed_in() && s.saved().gog.is_none());
     assert!(!s.dirs.config.join("gog-session").exists(), "the sign-in window's own data goes too");
     assert!(!vault.exists(), "and so does GOG's key");
+    assert_eq!(s.store().get_owned().row_count(), 0, "what it owned is no longer listed");
+    assert!(!s.dirs.cache.join("gog-owned.json").exists());
     assert!(!s.app.owns(&AppId::parse("gog:1207658924").unwrap()));
 }
 

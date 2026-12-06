@@ -2343,5 +2343,9 @@
  "The game has a folder where this content has a file: {}": "El juego tiene una carpeta donde este contenido tiene un archivo: {}",
  "This is extra content for a game that is not installed here. Install the game first.": "Este es contenido adicional para un juego que no está instalado aquí. Instala primero el juego.",
  "It is put into the game it is for, which has to be installed here already": "Se coloca en el juego al que pertenece, que ya debe estar instalado aquí",
- "{} removed from your library. Its files stay in the game until the game is removed.": "{} se ha quitado de tu biblioteca. Sus archivos permanecen en el juego hasta que se quite el juego."
+ "{} removed from your library. Its files stay in the game until the game is removed.": "{} se ha quitado de tu biblioteca. Sus archivos permanecen en el juego hasta que se quite el juego.",
+ "Yours on GOG": "Tuyos en GOG",
+ "Games you own there and have not installed. Open one to install it.": "Juegos que tienes allí y no has instalado. Abre uno para instalarlo.",
+ "Show all of your GOG games": "Mostrar todos tus juegos de GOG",
+ "Show fewer of your GOG games": "Mostrar menos de tus juegos de GOG"
 }

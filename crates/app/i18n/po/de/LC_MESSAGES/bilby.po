@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "Spiele und Apps, die für ältere Kinder eingestuft sind, werden auch ausgelassen, nach der Einstufung in deinem Land (PEGI, ESRB, USK) oder der eigenen der App. Viele Apps haben keine Einstufung; diese werden angezeigt."
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "Spiele, die dir dort gehören und die du nicht installiert hast. Öffne eines, um es zu installieren."
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "Allgemein"
@@ -3082,6 +3086,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "Alle installierten Apps anzeigen"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "Alle deine GOG-Spiele anzeigen"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "Alles anzeigen: {}"
@@ -3129,6 +3137,10 @@ msgstr "Weniger anzeigen"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Weniger installierte Apps anzeigen"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "Weniger deiner GOG-Spiele anzeigen"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4325,6 +4337,10 @@ msgstr "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantworte
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantwortet. Dort aufbewahrte Anmeldungen werden erst wieder verwendet, wenn Bilby mit entsperrtem Schlüsselbund neu gestartet wird, und eine inzwischen vorgenommene Anmeldung wird in einer privaten Datei aufbewahrt, die nur du lesen kannst."
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "Deine auf GOG"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

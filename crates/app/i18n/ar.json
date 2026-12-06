@@ -2455,5 +2455,9 @@
  "The game has a folder where this content has a file: {}": "لدى اللعبة مجلد حيث يوجد ملف لهذا المحتوى: {}",
  "This is extra content for a game that is not installed here. Install the game first.": "هذا محتوى إضافي للعبة غير مثبتة هنا. ثبّت اللعبة أولاً.",
  "It is put into the game it is for, which has to be installed here already": "يوضع في اللعبة التي يخصها، ويجب أن تكون مثبتة هنا مسبقاً",
- "{} removed from your library. Its files stay in the game until the game is removed.": "تمت إزالة {} من مكتبتك. تبقى ملفاته في اللعبة حتى تُزال اللعبة."
+ "{} removed from your library. Its files stay in the game until the game is removed.": "تمت إزالة {} من مكتبتك. تبقى ملفاته في اللعبة حتى تُزال اللعبة.",
+ "Yours on GOG": "ألعابك على GOG",
+ "Games you own there and have not installed. Open one to install it.": "ألعاب تملكها هناك ولم تثبتها. افتح واحدة لتثبيتها.",
+ "Show all of your GOG games": "عرض كل ألعابك على GOG",
+ "Show fewer of your GOG games": "عرض عدد أقل من ألعابك على GOG"
 }

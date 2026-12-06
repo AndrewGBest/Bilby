@@ -285,11 +285,35 @@ impl App {
         );
     }
 
+    /// Learn the names of what the GOG account owns, for the Library's list of the
+    /// person's games that are not installed yet. Asked of GOG's public listing,
+    /// without the person's sign-in, and kept in the cache: asked once per game.
+    pub(crate) fn name_gog_games(self: &Arc<Self>) {
+        let Some(owned) = self.gog.read().unwrap().as_ref().map(|account| account.owned.clone()) else { return };
+        let generation = self.gog_generation.load(Ordering::SeqCst);
+        self.job(
+            move |app| {
+                let kept = app.dirs.cache.join("gog-owned.json");
+                let still = || app.gog_generation.load(Ordering::SeqCst) == generation;
+                bilby_core::gog_titles::of(app.catalog().http().as_ref(), &kept, &owned, &still)
+            },
+            move |app, ui, titles| {
+                // Signed out, or in as someone else, meanwhile: not theirs to show.
+                if app.gog_generation.load(Ordering::SeqCst) != generation || app.gog.read().unwrap().is_none() {
+                    return;
+                }
+                *app.gog_titles.lock().unwrap() = titles;
+                app.refresh(ui);
+                app.load_pictures(ui);
+            },
+        );
+    }
+
     /// A sign-in to GOG has ended, however it was done (the store's own window,
     /// Longboard, the person's phone): with the account and GOG's key, with nothing
     /// (closed or called off), or with an error.
     fn gog_signed_in(
-        &self,
+        self: &Arc<Self>,
         ui: &AppWindow,
         result: bilby_core::Result<Option<(bilby_core::gog_account::Account, String)>>,
     ) {
@@ -312,6 +336,7 @@ impl App {
                 self.update_state(ui, |state| state.gog = Some(account));
                 self.refresh_settings(ui);
                 self.refresh(ui);
+                self.name_gog_games();
                 self.toast(ui, &format!("Signed in to GOG. {count} games are in your library."), false);
             }
             // Closed or cancelled: nothing changes.
@@ -494,6 +519,9 @@ impl App {
         self.gog_generation.fetch_add(1, Ordering::SeqCst);
         self.forget_gog_hand_back();
         *self.gog.write().unwrap() = None;
+        // What it owned is no longer shown, nor kept.
+        self.gog_titles.lock().unwrap().clear();
+        let _ = std::fs::remove_file(self.dirs.cache.join("gog-owned.json"));
         // Before the save, which writes down a key the keyring could not be told to
         // forget, to be forgotten at the next start.
         self.keeper.forget(bilby_core::secrets::GOG);

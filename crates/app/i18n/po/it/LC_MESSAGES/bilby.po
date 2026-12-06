@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "Anche giochi e app classificati per bambini più grandi vengono esclusi, secondo la classificazione del tuo paese (PEGI, ESRB, USK) o quella dell’app stessa. Molte app non hanno una classificazione, e quelle vengono mostrate."
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "Giochi che possiedi lì e non hai installato. Aprine uno per installarlo."
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "Generali"
@@ -3082,6 +3086,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "Mostra tutte le app installate"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "Mostra tutti i tuoi giochi GOG"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "Mostra tutto: {}"
@@ -3129,6 +3137,10 @@ msgstr "Mostra meno"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Mostra meno app installate"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "Mostra meno dei tuoi giochi GOG"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4325,6 +4337,10 @@ msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi co
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Bilby non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "Tuoi su GOG"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

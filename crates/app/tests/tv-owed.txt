@@ -20,6 +20,7 @@ dismiss-welcome = the welcome is not shown on a TV
 everything = tv-library-rows
 facts = the Information rows
 favourites = tv-library-rows
+owned = tv-library-rows (the shelf "Yours on GOG")
 favourites-to-install = the same tile, there only while some are not installed
 game-kinds = a row of tiles above the Games page's rows
 gamepad = on a TV the controller is the way in: no switch there to lock oneself out with

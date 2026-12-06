@@ -1328,6 +1328,10 @@ msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "Игры и приложения, рассчитанные на детей постарше, тоже скрываются — по рейтингу в твоей стране (PEGI, ESRB, USK) или по собственному рейтингу приложения. У многих приложений рейтинга нет, и они показываются."
 
+msgctxt "LibraryBody"
+msgid "Games you own there and have not installed. Open one to install it."
+msgstr "Игры, которые у вас там есть и ещё не установлены. Откройте игру, чтобы установить её."
+
 msgctxt "SettingsSections"
 msgid "General"
 msgstr "Основные"
@@ -3085,6 +3089,10 @@ msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "Показать все установленные приложения"
 
+msgctxt "LibraryBody"
+msgid "Show all of your GOG games"
+msgstr "Показать все ваши игры GOG"
+
 msgctxt "Clamped"
 msgid "Show all of {}"
 msgstr "Показать полностью: {}"
@@ -3132,6 +3140,10 @@ msgstr "Показать меньше"
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
 msgstr "Показать меньше установленных приложений"
+
+msgctxt "LibraryBody"
+msgid "Show fewer of your GOG games"
+msgstr "Показать меньше ваших игр GOG"
 
 msgctxt "ActivityBox"
 msgid "Show in folder"
@@ -4330,6 +4342,10 @@ msgstr "Связка ключей вашей системы заблокиров
 msgctxt "TvShell"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "Связка ключей вашей системы заблокирована или не ответила. Хранящиеся в ней данные входа не используются, пока Bilby не будет запущен снова с разблокированной связкой, а вход, выполненный за это время, хранится в личном файле, который можете прочитать только вы."
+
+msgctxt "LibraryBody"
+msgid "Yours on GOG"
+msgstr "Ваши на GOG"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"
