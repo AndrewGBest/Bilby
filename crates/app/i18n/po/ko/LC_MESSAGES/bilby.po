@@ -3514,8 +3514,8 @@ msgid "Steam takes reviews from people who own the game. Connect your Steam acco
 msgstr "Steam은 게임을 보유한 사람의 리뷰만 받습니다. Steam 계정을 연결하면 Bilby가 어떤 게임이 사용자의 것인지 알 수 있습니다."
 
 msgctxt "SettingsCards"
-msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it."
-msgstr "Steam의 자체 로그인 페이지가 작은 창에서 열립니다. 창이 직접 Steam에 보유 게임과 플레이 시간을 묻고, 로그인 상태를 유지해 하루에 한 번쯤 보이지 않게 업데이트합니다. 계정에 대한 Steam 키는 그 창 안에 머물며 Bilby는 절대 받지 않습니다."
+msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it."
+msgstr "Steam의 자체 로그인 페이지가 작은 창에서 열립니다. 창이 직접 Steam에 보유 게임과 플레이 시간을 묻고, 로그인 상태를 유지해 하루에 한 번쯤 보이지 않게 업데이트합니다. Steam 로그인은 그 창 안에 머물며 Bilby는 절대 받지 않습니다."
 
 msgctxt "ActivityBox"
 msgid "Stop"

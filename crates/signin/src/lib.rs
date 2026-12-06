@@ -19,7 +19,10 @@
 //! community site after signing in passes through its sign-in page, which sends the
 //! window back signed in by itself in a second or two: Steam's sign-in on the store
 //! cannot set the community site's cookie in WebKit, which keeps a site from setting
-//! another's.\]
+//! another's. The Games page is shown only to someone signed in: asked without, Steam
+//! sends the browser to its sign-in page. Not tried: the first visit straight after a
+//! fresh sign-in (the window seen had visited the community site already), and
+//! macOS and Windows.\]
 //!
 //! The window is deliberately not a browser: it goes to Steam's addresses and
 //! nowhere else, opens no other windows, and shows which site it is on in its title.
@@ -73,42 +76,50 @@ pub const STEAM_SCRIPT: &str = r#"
 })();
 "#;
 
-/// Run in the account's Games page on Steam's community site (where the window goes
-/// once the store has handed over the list): how long each game was played, from
-/// the data Steam's own scripts build the page from.
-pub const STEAM_PLAYED_SCRIPT: &str = r#"
+/// Run in the account's Games page on Steam's community site, once it has loaded
+/// (the window runs it there; see `run`): how long each game was played, from the
+/// data Steam's own scripts build the page from, and only from what that data holds
+/// for this account (Steam keys each part of it by whose it is). `None` for anything
+/// that is not an account number.
+pub fn played_script(steamid: &str) -> Option<String> {
+    let number: u64 = steamid.parse().ok().filter(|_| steamid.len() == 17)?;
+    // Steam's pages name an account by its full number or by its short one.
+    let short = number.checked_sub(76_561_197_960_265_728)?;
+    Some(PLAYED_SCRIPT.replace("__LONG__", steamid).replace("__SHORT__", &short.to_string()))
+}
+
+const PLAYED_SCRIPT: &str = r#"
 (function () {
   if (window.top !== window || location.protocol !== 'https:' || location.hostname !== 'steamcommunity.com') return;
   if (!/^\/(profiles|id)\/[^\/]+\/games\/?$/.test(location.pathname)) return;
-  var sent = false;
-  function look() {
-    if (sent) return;
+  var whose = /(^|[^0-9])(__LONG__|__SHORT__)([^0-9]|$)/;
+  try {
     var context = window.SSR && window.SSR.renderContext;
-    if (!context) return;
-    try {
-      if (typeof context === 'string') context = JSON.parse(context);
-      var data = context.queryData;
-      if (typeof data === 'string') data = JSON.parse(data);
-      var played = [];
-      (function walk(value, depth) {
-        if (!value || depth > 12 || played.length > 50000) return;
-        if (Array.isArray(value)) { value.forEach(function (one) { walk(one, depth + 1); }); return; }
-        if (typeof value !== 'object') return;
-        if ('appid' in value && 'playtime_forever' in value) {
-          if (value.playtime_forever > 0 || value.rtime_last_played > 0) {
-            played.push([value.appid, value.playtime_forever || 0, value.rtime_last_played || 0]);
-          }
-          return;
+    if (typeof context === 'string') context = JSON.parse(context);
+    var data = context && context.queryData;
+    if (typeof data === 'string') data = JSON.parse(data);
+    var played = [];
+    function walk(value, depth) {
+      if (!value || depth > 12 || played.length > 50000) return;
+      if (Array.isArray(value)) { value.forEach(function (one) { walk(one, depth + 1); }); return; }
+      if (typeof value !== 'object') return;
+      if ('appid' in value && 'playtime_forever' in value) {
+        if (value.playtime_forever > 0 || value.rtime_last_played > 0) {
+          played.push([value.appid, value.playtime_forever || 0, value.rtime_last_played || 0]);
         }
-        Object.keys(value).forEach(function (key) { walk(value[key], depth + 1); });
-      })(data, 0);
-      sent = true;
-      window.ipc.postMessage(JSON.stringify({ played: played }));
-    } catch (e) {}
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', look);
-  else look();
-  window.addEventListener('load', look);
+        return;
+      }
+      Object.keys(value).forEach(function (key) { walk(value[key], depth + 1); });
+    }
+    var found = false;
+    ((data && data.queries) || []).forEach(function (query) {
+      if (!whose.test(JSON.stringify(query.queryKey || ''))) return;
+      found = true;
+      walk(query.state && query.state.data, 0);
+    });
+    // Nothing kept for this account on the page: no word, and the list goes on alone.
+    if (found) window.ipc.postMessage(JSON.stringify({ played: played }));
+  } catch (e) {}
 })();
 "#;
 
@@ -187,18 +198,23 @@ fn rows_of(value: &serde_json::Value) -> Vec<[u64; 3]> {
 /// What the Games page handed over, checked: only from the community site's Games
 /// page, and only rows of plain numbers. `None` for any other page or word.
 pub fn steam_played(page: &str, message: &str) -> Option<Vec<[u64; 3]>> {
-    let path = page.strip_prefix("https://steamcommunity.com/")?;
-    if https_host(page).as_deref() != Some("steamcommunity.com") {
-        return None;
-    }
-    let path = path.split(['?', '#']).next().unwrap_or("");
-    let parts: Vec<&str> = path.trim_end_matches('/').split('/').collect();
-    if parts.len() != 3 || !matches!(parts[0], "profiles" | "id") || parts[2] != "games" {
+    if !is_games_page(page) {
         return None;
     }
     let value: serde_json::Value = serde_json::from_str(message).ok()?;
     value.get("played")?.as_array()?;
     Some(rows_of(&value))
+}
+
+/// An account's Games page on Steam's community site, by either of its addresses.
+fn is_games_page(page: &str) -> bool {
+    let Some(path) = page.strip_prefix("https://steamcommunity.com/") else { return false };
+    if https_host(page).as_deref() != Some("steamcommunity.com") {
+        return false;
+    }
+    let path = path.split(['?', '#']).next().unwrap_or("");
+    let parts: Vec<&str> = path.trim_end_matches('/').split('/').collect();
+    parts.len() == 3 && matches!(parts[0], "profiles" | "id") && parts[2] == "games"
 }
 
 /// The store's line with how long each game was played put in.
@@ -347,7 +363,6 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
         // Only Steam's pages are asked anything; GOG's answer is the address it sends
         // the window to.
         .with_initialization_script(if site == Site::Steam { STEAM_SCRIPT } else { "" })
-        .with_initialization_script(if site == Site::Steam { STEAM_PLAYED_SCRIPT } else { "" })
         .with_devtools(false)
         .with_navigation_handler(move |url| {
             if site == Site::Gog {
@@ -411,6 +426,7 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
     // long each was played. It is handed on without the hours when the page has not
     // said in a while: the list matters more.
     let mut listed: Option<String> = None;
+    let mut listed_for = String::new();
     event_loop.run(move |event, _, flow| {
         *flow = if unseen || listed.is_some() { ControlFlow::WaitUntil(patience) } else { ControlFlow::Wait };
         match event {
@@ -432,6 +448,7 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
                 // happens unseen.
                 window.set_visible(false);
                 listed = Some(result);
+                listed_for = steamid.clone();
                 patience = std::time::Instant::now() + std::time::Duration::from_secs(30);
                 if view.load_url(&steam_games_page(&steamid)).is_err() {
                     println!("{}", listed.take().unwrap_or_default());
@@ -443,9 +460,16 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
                 std::process::exit(0);
             }
             Event::UserEvent(Happened::Done(_) | Happened::Played(_)) => {}
-            Event::UserEvent(Happened::Nobody) => std::process::exit(4),
+            // (Once the list is here, it is handed on whatever a page says.)
+            Event::UserEvent(Happened::Nobody) if listed.is_none() => std::process::exit(4),
+            Event::UserEvent(Happened::Nobody) => {}
             // There is no address bar, so the title says whose page this is.
             Event::UserEvent(Happened::At(url)) => {
+                if listed.is_some() && is_games_page(&url) {
+                    if let Some(script) = played_script(&listed_for) {
+                        let _ = view.evaluate_script(&script);
+                    }
+                }
                 let host = https_host(&url).unwrap_or_default();
                 window.set_title(&if host.is_empty() {
                     format!("Sign in to {}", site.name())
@@ -616,8 +640,16 @@ pub fn run_key(task: apikey::Task, data_dir: &Path) -> ! {
             // Sent to Steam's sign-in page: nobody is signed in on the community site,
             // or nobody yet (see `at_sign_in` below).
             let path = url.strip_prefix("https://").and_then(|rest| rest.find('/').map(|at| rest[at..].to_string()));
-            if matches!(event, PageLoadEvent::Finished) && path.is_some_and(|path| path.starts_with("/login")) {
+            if matches!(event, PageLoadEvent::Finished)
+                && path.as_deref().is_some_and(|path| path.starts_with("/login"))
+            {
                 let _ = moved.send_event(apikey::Said::Word("signed-out"));
+            }
+            // On the key's page: back from the sign-in page, if it went there.
+            if matches!(event, PageLoadEvent::Finished)
+                && path.as_deref().is_some_and(|path| path.starts_with("/dev/apikey"))
+            {
+                let _ = moved.send_event(apikey::Said::Word("arrived")); // (not shown)
             }
         })
         .with_ipc_handler(move |request| {
@@ -655,10 +687,22 @@ pub fn run_key(task: apikey::Task, data_dir: &Path) -> ! {
     // On Steam's sign-in page. The first visit to the community site after signing
     // in on the store comes here, and Steam's page sends the window on, signed in,
     // within a second or two; so "nobody is signed in" is said only when it stays.
+    // \[Seen with a window that went to the community site's profile page; not
+    // with this one straight after a fresh sign-in.\]
     let mut at_sign_in = false;
     event_loop.run(move |event, _, flow| {
         *flow = ControlFlow::WaitUntil(patience);
         match event {
+            // Shown, for the person to make the key on Steam's page: signing in there is
+            // theirs to do, in the time they have.
+            Event::UserEvent(apikey::Said::Word("signed-out")) if window.is_visible() => {}
+            Event::UserEvent(apikey::Said::Word("arrived")) => {
+                // (not shown)
+                if at_sign_in {
+                    at_sign_in = false;
+                    patience = Instant::now() + task.patience();
+                }
+            }
             Event::UserEvent(apikey::Said::Word("signed-out")) if !at_sign_in => {
                 at_sign_in = true;
                 patience = patience.min(Instant::now() + std::time::Duration::from_secs(15));
@@ -866,9 +910,13 @@ mod tests {
         assert_eq!(with_played(line, &[]), line);
         assert!(steam_games_page("76561198000000001")
             .starts_with("https://steamcommunity.com/profiles/76561198000000001/games/"));
+        let script = played_script("76561198000000001").unwrap();
         assert!(
-            STEAM_PLAYED_SCRIPT.contains("playtime_forever") && !STEAM_PLAYED_SCRIPT.contains("://"),
-            "it sends nothing anywhere"
+            script.contains("(76561198000000001|39734273)") && !script.contains("://"),
+            "this account's, sent nowhere"
         );
+        for odd in ["7656119800000000", "abc", "76561198000000001'", "00000000000000001"] {
+            assert!(played_script(odd).is_none(), "{odd}");
+        }
     }
 }

@@ -793,7 +793,7 @@ export component SettingsCards inherits Rectangle {
                             alignment: center;
                             Button { text: @tr("Sign in in a browser"); primary: false; min-width: 200px; accessible-label: @tr("Sign in to Steam in a browser"); clicked => { Store.steam-signin(); } }
                         }
-                        Text { horizontal-stretch: 1; text: @tr("Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
+                        Text { horizontal-stretch: 1; text: @tr("Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
                     }
                 }
                 if Store.steam-state == 3 : HorizontalLayout {

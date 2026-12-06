@@ -618,7 +618,7 @@
   "Steam asks you to accept its Web API terms before it makes a key. Bilby then asks Steam for one, and you approve it in the Steam app on your phone.",
   "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away.",
   "Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours.",
-  "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it.",
+  "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it.",
   "Stop",
   "Stop downloading {}",
   "Stop keeping your list in that folder",

@@ -3519,8 +3519,8 @@ msgid "Steam takes reviews from people who own the game. Connect your Steam acco
 msgstr "Steam nimmt Rezensionen von Menschen an, denen das Spiel gehört. Verbinde dein Steam-Konto, damit Bilby weiß, welche Spiele dir gehören."
 
 msgctxt "SettingsCards"
-msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it."
-msgstr "Steams eigene Anmeldeseite öffnet sich in einem kleinen Fenster. Das Fenster fragt Steam selbst nach dem, was du besitzt, und deinen Stunden, und bleibt angemeldet, um sie etwa einmal am Tag unsichtbar zu aktualisieren. Steams Schlüssel zu deinem Konto bleibt in diesem Fenster: Bilby bekommt ihn nie."
+msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it."
+msgstr "Steams eigene Anmeldeseite öffnet sich in einem kleinen Fenster. Das Fenster fragt Steam selbst nach dem, was du besitzt, und deinen Stunden, und bleibt angemeldet, um sie etwa einmal am Tag unsichtbar zu aktualisieren. Deine Steam-Anmeldung bleibt in diesem Fenster: Bilby bekommt sie nie."
 
 msgctxt "ActivityBox"
 msgid "Stop"
