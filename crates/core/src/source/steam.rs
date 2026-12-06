@@ -1155,6 +1155,35 @@ impl Source for Steam {
         self.summary_from(key, d)
     }
 
+    /// Fifty at a time: Steam answers for many games at once when asked only for
+    /// prices. A free game is answered with no price, and one Steam does not know
+    /// with `success: false`; an answer of `null` (as when it asks for a pause) is no
+    /// answer for any. [Run against store.steampowered.com on 2026-12-06 with five
+    /// numbers, one free and one unknown.]
+    fn prices(&self, keys: &[String]) -> Vec<(String, Option<String>, Option<Discount>)> {
+        #[derive(Deserialize)]
+        struct Priced {
+            success: bool,
+            #[serde(default)]
+            data: serde_json::Value,
+        }
+        let keys: Vec<&String> = keys.iter().filter(|key| crate::model::valid_key(SourceKind::Steam, key)).collect();
+        let mut found = Vec::new();
+        for some in keys.chunks(50) {
+            let numbers = some.iter().map(|key| key.as_str()).collect::<Vec<_>>().join(",");
+            let asked = format!("{}/appdetails?appids={numbers}&filters=price_overview&cc={}", self.api, self.country);
+            let Ok(text) = self.http.get(&asked) else { continue };
+            let Ok(answer) = serde_json::from_str::<std::collections::HashMap<String, Priced>>(&text) else { continue };
+            for key in some {
+                let Some(priced) = answer.get(key.as_str()).filter(|priced| priced.success) else { continue };
+                let price: Option<Price> =
+                    priced.data.get("price_overview").and_then(|price| serde_json::from_value(price.clone()).ok());
+                found.push(((*key).clone(), price_text(price.as_ref(), false), discount_of(price.as_ref())));
+            }
+        }
+        found
+    }
+
     fn lists_kind(&self, key: &str) -> bool {
         key == "games"
     }

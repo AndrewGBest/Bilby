@@ -984,6 +984,19 @@ impl Catalog {
 
     /// The app as its own source describes it, without its releases: a quick way to
     /// ask whether a source has something by that name.
+    /// What each of these costs now, from a store the person has not switched off
+    /// (see [`Source::prices`]).
+    pub fn prices(
+        &self,
+        kind: SourceKind,
+        keys: &[String],
+    ) -> Vec<(String, Option<String>, Option<crate::model::Discount>)> {
+        if !self.active_sources().contains(&kind) {
+            return Vec::new();
+        }
+        self.source(kind).map(|source| source.prices(keys)).unwrap_or_default()
+    }
+
     pub fn source_summary(&self, id: &AppId) -> Result<AppSummary> {
         self.source(id.source)?.summary(&id.key)
     }
