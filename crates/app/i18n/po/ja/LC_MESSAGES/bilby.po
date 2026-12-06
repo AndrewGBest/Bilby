@@ -2884,8 +2884,8 @@ msgid "Saves in GOG's cloud"
 msgstr "GOG クラウドのセーブデータ"
 
 msgctxt "SettingsCards"
-msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."
-msgstr "スマートフォンの Steam アプリでコードを読み取ります。入力は不要です。Steam は Bilby にアカウントのキーを渡し、Bilby はそれを一度だけ使って一覧を読み取り、その後破棄します。"
+msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."
+msgstr "スマートフォンの Steam アプリでコードをスキャンします。入力は不要です。Steam はアカウントの鍵を Bilby に渡し、Bilby は所有ゲームとプレイ時間を一度読むのに使ってから破棄します。時間を更新するには、もう一度サインインしてください。"
 
 msgctxt "TvShell"
 msgid "Scan it with a phone on the same network."
@@ -3342,8 +3342,8 @@ msgid "Sign in to see which GOG games you already own. GOG's own sign-in page op
 msgstr "サインインすると、すでに持っている GOG のゲームがわかります。GOG のサインインページが小さなウィンドウで開きます。Bilby は GOG から受け取ったキーを、ほかのサインイン情報と同じ場所に保存し、あなたのゲームを取得できるようにします。サインアウトすると削除されます。"
 
 msgctxt "SettingsCards"
-msgid "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:"
-msgstr "サインインすると、すでに持っている Steam ゲームがわかります。Bilby が保存するのは持っているものの一覧だけで、このデバイス上に保存されます。方法を選んでください："
+msgid "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:"
+msgstr "サインインすると、所有している Steam ゲームとそれぞれのプレイ時間がわかります。Bilby はその一覧をこのデバイスに保存します。方法を選んでください:"
 
 msgctxt "SettingsCards"
 msgid "Sign in with GitHub"
@@ -3406,8 +3406,8 @@ msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
 msgstr "サインインしました。Bilby は GOG ライブラリの {} を認識し、「所有済み」と表示します。"
 
 msgctxt "SettingsCards"
-msgid "Signed in. Bilby knows {} in your Steam library and marks them Owned."
-msgstr "サインインしました。Bilby は Steam ライブラリの {} を認識し、「所有済み」と表示します。"
+msgid "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them."
+msgstr "サインインしました。Bilby は Steam ライブラリの {} を把握し、所有済みとして示し、プレイ時間を表示します。"
 
 msgctxt "SettingsCards"
 msgid "Signing in"
@@ -3514,8 +3514,8 @@ msgid "Steam takes reviews from people who own the game. Connect your Steam acco
 msgstr "Steam はゲームを所有している人のレビューを受け付けます。Steam アカウントを接続すると、Bilby がどのゲームをお持ちか把握できます。"
 
 msgctxt "SettingsCards"
-msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
-msgstr "Steam のサインインページが小さなウィンドウで開きます。一覧はブラウザーが Steam に問い合わせるので、キーが Bilby に渡ることはありません。"
+msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it."
+msgstr "Steam 自身のサインインページが小さなウィンドウで開きます。ウィンドウ自身が所有ゲームとプレイ時間を Steam に尋ね、サインインしたままになって、1 日に 1 回ほど見えないところで更新します。アカウントへの Steam の鍵はそのウィンドウの中にとどまり、Bilby が受け取ることはありません。"
 
 msgctxt "ActivityBox"
 msgid "Stop"

@@ -2887,8 +2887,8 @@ msgid "Saves in GOG's cloud"
 msgstr "Spielstände in der GOG-Cloud"
 
 msgctxt "SettingsCards"
-msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."
-msgstr "Scanne einen Code mit der Steam-App auf deinem Handy. Nichts zu tippen. Steam gibt Bilby einen Schlüssel zu deinem Konto, den Bilby einmal nutzt, um die Liste zu lesen, und dann verwirft."
+msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."
+msgstr "Scanne einen Code mit der Steam-App auf deinem Handy. Nichts zu tippen. Steam gibt Bilby einen Schlüssel zu deinem Konto, den Bilby einmal nutzt, um zu lesen, was du besitzt und wie lange du gespielt hast, und dann wegwirft. Um deine Stunden zu aktualisieren, melde dich erneut an."
 
 msgctxt "TvShell"
 msgid "Scan it with a phone on the same network."
@@ -3347,8 +3347,8 @@ msgid "Sign in to see which GOG games you already own. GOG's own sign-in page op
 msgstr "Melde dich an, um zu sehen, welche GOG-Spiele du schon besitzt. GOGs eigene Anmeldeseite öffnet sich in einem kleinen Fenster. Bilby bewahrt den Schlüssel, den GOG ihm gibt, am selben Ort wie deine anderen Anmeldungen auf, um deine Spiele abrufen zu können; beim Abmelden wird er entfernt."
 
 msgctxt "SettingsCards"
-msgid "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:"
-msgstr "Melde dich an, um zu sehen, welche Steam-Spiele du schon besitzt. Bilby speichert nur die Liste deiner Spiele, auf diesem Gerät. Wähle, wie:"
+msgid "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:"
+msgstr "Melde dich an, um zu sehen, welche Steam-Spiele du schon besitzt und wie lange du sie gespielt hast. Bilby behält diese Liste auf diesem Gerät. Wähle, wie:"
 
 msgctxt "SettingsCards"
 msgid "Sign in with GitHub"
@@ -3411,8 +3411,8 @@ msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
 msgstr "Angemeldet. Bilby kennt {} in deiner GOG-Bibliothek und markiert sie als „In Besitz“."
 
 msgctxt "SettingsCards"
-msgid "Signed in. Bilby knows {} in your Steam library and marks them Owned."
-msgstr "Angemeldet. Bilby kennt {} in deiner Steam-Bibliothek und markiert sie als „In Besitz“."
+msgid "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them."
+msgstr "Angemeldet. Bilby kennt {} in deiner Steam-Bibliothek, markiert sie als in deinem Besitz und zeigt, wie lange du sie gespielt hast."
 
 msgctxt "SettingsCards"
 msgid "Signing in"
@@ -3519,8 +3519,8 @@ msgid "Steam takes reviews from people who own the game. Connect your Steam acco
 msgstr "Steam nimmt Rezensionen von Menschen an, denen das Spiel gehört. Verbinde dein Steam-Konto, damit Bilby weiß, welche Spiele dir gehören."
 
 msgctxt "SettingsCards"
-msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
-msgstr "Die Anmeldeseite von Steam öffnet sich in einem kleinen Fenster. Der Browser fragt Steam nach der Liste, sodass Bilby nie einen Schlüssel erhält."
+msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it."
+msgstr "Steams eigene Anmeldeseite öffnet sich in einem kleinen Fenster. Das Fenster fragt Steam selbst nach dem, was du besitzt, und deinen Stunden, und bleibt angemeldet, um sie etwa einmal am Tag unsichtbar zu aktualisieren. Steams Schlüssel zu deinem Konto bleibt in diesem Fenster: Bilby bekommt ihn nie."
 
 msgctxt "ActivityBox"
 msgid "Stop"

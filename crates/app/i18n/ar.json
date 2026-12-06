@@ -723,7 +723,6 @@
  "Save token": "حفظ الرمز",
  "Saved": "تم الحفظ",
  "Say what name to show next to your review.": "اذكر الاسم الذي يظهر بجانب مراجعتك.",
- "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away.": "امسح رمزًا بتطبيق Steam على هاتفك. لا حاجة لكتابة شيء. يعطي Steam لـ Bilby مفتاحًا لحسابك، يستخدمه Bilby مرة واحدة لقراءة القائمة ثم يتخلص منه.",
  "Scan the code with the Steam app on your phone": "امسح الرمز بتطبيق Steam على هاتفك",
  "Scan this with the Steam app on your phone and approve the sign-in there.": "امسح هذا بتطبيق Steam على هاتفك ووافق على تسجيل الدخول هناك.",
  "Scanned. Approve it in the Steam app.": "تم المسح. وافق عليه في تطبيق Steam.",
@@ -800,7 +799,6 @@
  "Sign in to Steam in a browser": "تسجيل الدخول إلى Steam في متصفح",
  "Sign in to Steam with a QR code": "تسجيل الدخول إلى Steam برمز QR",
  "Sign in to Steam with a QR code, to see what you own": "تسجيل الدخول إلى Steam برمز QR، لمعرفة ما تملكه",
- "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "سجّل الدخول لمعرفة ألعاب Steam التي تملكها. يحتفظ Bilby فقط بقائمة ما تملكه، على هذا الجهاز. اختر الطريقة:",
  "Sign in with GitHub": "تسجيل الدخول عبر GitHub",
  "Sign in with a QR code": "تسجيل الدخول برمز QR",
  "Sign out": "تسجيل الخروج",
@@ -813,7 +811,6 @@
  "Signed in to Steam  ·  {}": "تم تسجيل الدخول إلى Steam  ·  {}",
  "Signed in to Steam. {} games and tools are in your library.": "تم تسجيل الدخول إلى Steam. في مكتبتك {} من الألعاب والأدوات.",
  "Signed in. Bilby knows {} in your GOG library and marks them Owned.": "تم تسجيل الدخول. يعرف Bilby {} في مكتبتك على GOG ويضع عليها علامة «مملوكة».",
- "Signed in. Bilby knows {} in your Steam library and marks them Owned.": "تم تسجيل الدخول. يعرف Bilby {} في مكتبتك على Steam ويضع عليها علامة «مملوكة».",
  "Signed out of GOG on this device": "تم تسجيل الخروج من GOG على هذا الجهاز",
  "Signed out of GitHub": "تم تسجيل الخروج من GitHub",
  "Signed out of Steam on this device": "تم تسجيل الخروج من Steam على هذا الجهاز",
@@ -856,7 +853,6 @@
  "Steam would not give your library after you approved.": "رفض Steam إعطاء مكتبتك بعد موافقتك.",
  "Steam's answer could not be read.": "تعذّرت قراءة ردّ Steam.",
  "Steam's big-screen mode": "وضع الشاشة الكبيرة في Steam",
- "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby.": "تُفتح صفحة تسجيل الدخول الخاصة بـ Steam في نافذة صغيرة. المتصفح هو من يطلب القائمة من Steam، فلا يصل أي مفتاح إلى Bilby.",
  "Stop waiting": "إيقاف الانتظار",
  "Stop waiting for GOG": "إيقاف انتظار GOG",
  "Stop waiting for Steam": "إيقاف انتظار Steam",
@@ -2539,5 +2535,9 @@
   "{n} من مفضلاتك بخصم.",
   "{n} من مفضلاتك بخصم.",
   "{n} من مفضلاتك بخصم."
- ]
+ ],
+ "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "تم تسجيل الدخول. يعرف Bilby {} في مكتبتك على Steam، ويضع عليها علامة «مملوكة»، ويعرض المدة التي لعبتها بكل منها.",
+ "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "سجّل الدخول لترى ألعاب Steam التي تملكها بالفعل والمدة التي لعبتها بكل منها. يحتفظ Bilby بهذه القائمة على هذا الجهاز. اختر الطريقة:",
+ "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "امسح رمزًا بتطبيق Steam على هاتفك. لا شيء لتكتبه. يعطي Steam تطبيق Bilby مفتاحًا لحسابك، يستخدمه Bilby مرة واحدة ليقرأ ما تملكه والمدة التي لعبتها، ثم يتخلّص منه. لتحديث ساعاتك، سجّل الدخول مرة أخرى.",
+ "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it.": "تُفتح صفحة تسجيل الدخول الخاصة بـ Steam في نافذة صغيرة. تسأل النافذة Steam بنفسها عمّا تملكه وعن ساعاتك، وتبقى مسجّلة الدخول لتحدّثها مرة في اليوم تقريبًا دون أن تظهر. يبقى مفتاح Steam لحسابك في تلك النافذة: لا يحصل عليه Bilby أبدًا."
 }

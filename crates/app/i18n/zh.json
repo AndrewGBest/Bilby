@@ -713,7 +713,6 @@
  "Save token": "保存令牌",
  "Saved": "已保存",
  "Say what name to show next to your review.": "请填写显示在你评价旁边的名字。",
- "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away.": "用手机上的 Steam 应用扫码，无需输入。Steam 会给 Bilby 一把访问你账户的密钥，Bilby 只用它读取一次列表，随后丢弃。",
  "Scan the code with the Steam app on your phone": "用手机上的 Steam 应用扫描二维码",
  "Scan this with the Steam app on your phone and approve the sign-in there.": "用手机上的 Steam 应用扫描此码，并在应用中批准登录。",
  "Scanned. Approve it in the Steam app.": "已扫描。请在 Steam 应用中批准。",
@@ -785,7 +784,6 @@
  "Sign in to Steam in a browser": "在浏览器中登录 Steam",
  "Sign in to Steam with a QR code": "用二维码登录 Steam",
  "Sign in to Steam with a QR code, to see what you own": "用二维码登录 Steam，查看你拥有的内容",
- "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "登录后可查看你已拥有哪些 Steam 游戏。Bilby 只在此设备上保存你拥有的游戏列表。请选择方式：",
  "Sign in with GitHub": "使用 GitHub 登录",
  "Sign in with a QR code": "用二维码登录",
  "Sign out": "退出登录",
@@ -798,7 +796,6 @@
  "Signed in to Steam  ·  {}": "已登录 Steam  ·  {}",
  "Signed in to Steam. {} games and tools are in your library.": "已登录 Steam。你的库中有 {} 个游戏和工具。",
  "Signed in. Bilby knows {} in your GOG library and marks them Owned.": "已登录。Bilby 已知你的 GOG 库中有 {}，并将它们标记为“已拥有”。",
- "Signed in. Bilby knows {} in your Steam library and marks them Owned.": "已登录。Bilby 已知你的 Steam 库中有 {}，并将它们标记为“已拥有”。",
  "Signed out of GOG on this device": "已在此设备上退出 GOG",
  "Signed out of GitHub": "已退出 GitHub",
  "Signed out of Steam on this device": "已在此设备上退出 Steam",
@@ -841,7 +838,6 @@
  "Steam would not give your library after you approved.": "你批准后 Steam 仍未提供你的库。",
  "Steam's answer could not be read.": "无法读取 Steam 的回应。",
  "Steam's big-screen mode": "Steam 的大屏幕模式",
- "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby.": "Steam 自己的登录页面会在一个小窗口中打开。由浏览器向 Steam 请求列表，因此密钥不会到达 Bilby。",
  "Stop waiting": "停止等待",
  "Stop waiting for GOG": "停止等待 GOG",
  "Stop waiting for Steam": "停止等待 Steam",
@@ -2379,5 +2375,9 @@
  "{} is on sale: −{}%, now {}.": "{} 正在促销：−{}%，现价 {}。",
  "{n} of your favourites is on sale.": [
   "你的收藏中有 {n} 个正在促销。"
- ]
+ ],
+ "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "已登录。Bilby 知道你 Steam 库中的 {}，将它们标为已拥有，并显示你玩了多久。",
+ "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "登录以查看你已拥有哪些 Steam 游戏以及各玩了多久。Bilby 将该列表保存在此设备上。选择方式：",
+ "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "用手机上的 Steam 应用扫描代码，无需输入。Steam 会给 Bilby 一个你账户的密钥，Bilby 只用它读取一次你拥有的游戏和游玩时长，然后丢弃。要更新时长，请重新登录。",
+ "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it.": "Steam 自己的登录页面会在一个小窗口中打开。该窗口自己向 Steam 询问你拥有的游戏和时长，并保持登录，以便大约每天在后台更新一次。Steam 给你账户的密钥留在那个窗口里：Bilby 从不会拿到它。"
 }

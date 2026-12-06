@@ -713,7 +713,6 @@
  "Save token": "토큰 저장",
  "Saved": "저장됨",
  "Say what name to show next to your review.": "리뷰 옆에 표시할 이름을 입력하세요.",
- "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away.": "휴대폰의 Steam 앱으로 코드를 스캔하세요. 입력할 것이 없습니다. Steam이 Bilby에 계정 키를 주며, Bilby는 목록을 읽는 데 한 번만 쓰고 버립니다.",
  "Scan the code with the Steam app on your phone": "휴대폰의 Steam 앱으로 코드를 스캔하세요",
  "Scan this with the Steam app on your phone and approve the sign-in there.": "휴대폰의 Steam 앱으로 이 코드를 스캔하고 앱에서 로그인을 승인하세요.",
  "Scanned. Approve it in the Steam app.": "스캔했습니다. Steam 앱에서 승인하세요.",
@@ -785,7 +784,6 @@
  "Sign in to Steam in a browser": "브라우저에서 Steam에 로그인",
  "Sign in to Steam with a QR code": "QR 코드로 Steam에 로그인",
  "Sign in to Steam with a QR code, to see what you own": "QR 코드로 Steam에 로그인해 보유한 게임 보기",
- "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "로그인하면 이미 보유한 Steam 게임을 확인할 수 있습니다. Bilby는 보유 목록만 이 기기에 보관합니다. 방법을 선택하세요:",
  "Sign in with GitHub": "GitHub로 로그인",
  "Sign in with a QR code": "QR 코드로 로그인",
  "Sign out": "로그아웃",
@@ -798,7 +796,6 @@
  "Signed in to Steam  ·  {}": "Steam에 로그인됨  ·  {}",
  "Signed in to Steam. {} games and tools are in your library.": "Steam에 로그인했습니다. 라이브러리에 게임과 도구 {}개가 있습니다.",
  "Signed in. Bilby knows {} in your GOG library and marks them Owned.": "로그인했습니다. Bilby가 GOG 라이브러리의 {}을(를) 확인하고 ‘보유 중’으로 표시합니다.",
- "Signed in. Bilby knows {} in your Steam library and marks them Owned.": "로그인했습니다. Bilby가 Steam 라이브러리의 {}을(를) 확인하고 ‘보유 중’으로 표시합니다.",
  "Signed out of GOG on this device": "이 기기의 GOG에서 로그아웃됨",
  "Signed out of GitHub": "GitHub에서 로그아웃됨",
  "Signed out of Steam on this device": "이 기기의 Steam에서 로그아웃됨",
@@ -841,7 +838,6 @@
  "Steam would not give your library after you approved.": "승인 후에도 Steam이 라이브러리를 제공하지 않았습니다.",
  "Steam's answer could not be read.": "Steam의 응답을 읽을 수 없습니다.",
  "Steam's big-screen mode": "Steam의 큰 화면 모드",
- "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby.": "Steam의 로그인 페이지가 작은 창에서 열립니다. 브라우저가 Steam에 목록을 요청하므로 키가 Bilby에 전달되지 않습니다.",
  "Stop waiting": "기다리지 않기",
  "Stop waiting for GOG": "GOG 기다리지 않기",
  "Stop waiting for Steam": "Steam 기다리지 않기",
@@ -2379,5 +2375,9 @@
  "{} is on sale: −{}%, now {}.": "{} 할인 중: −{}%, 지금 {}.",
  "{n} of your favourites is on sale.": [
   "즐겨찾기 중 {n}개가 할인 중입니다."
- ]
+ ],
+ "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "로그인했습니다. Bilby는 Steam 라이브러리의 {}을(를) 알고 있으며, 보유 중으로 표시하고 플레이한 시간을 보여 줍니다.",
+ "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "로그인하면 이미 보유한 Steam 게임과 각각 플레이한 시간을 볼 수 있습니다. Bilby는 그 목록을 이 기기에 보관합니다. 방법을 선택하세요:",
+ "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "휴대폰의 Steam 앱으로 코드를 스캔하세요. 입력할 것은 없습니다. Steam이 Bilby에 계정 키를 주며, Bilby는 보유 게임과 플레이 시간을 한 번 읽는 데 쓰고 버립니다. 시간을 업데이트하려면 다시 로그인하세요.",
+ "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it.": "Steam의 자체 로그인 페이지가 작은 창에서 열립니다. 창이 직접 Steam에 보유 게임과 플레이 시간을 묻고, 로그인 상태를 유지해 하루에 한 번쯤 보이지 않게 업데이트합니다. 계정에 대한 Steam 키는 그 창 안에 머물며 Bilby는 절대 받지 않습니다."
 }

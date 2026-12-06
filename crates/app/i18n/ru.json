@@ -717,7 +717,6 @@
  "Save token": "Сохранить токен",
  "Saved": "Сохранено",
  "Say what name to show next to your review.": "Укажите, какое имя показывать рядом с вашим отзывом.",
- "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away.": "Отсканируйте код приложением Steam на телефоне. Ничего вводить не нужно. Steam выдаёт Bilby ключ к вашему аккаунту; Bilby использует его один раз, чтобы прочитать список, и сразу удаляет.",
  "Scan the code with the Steam app on your phone": "Отсканируйте код приложением Steam на телефоне",
  "Scan this with the Steam app on your phone and approve the sign-in there.": "Отсканируйте это приложением Steam на телефоне и подтвердите вход.",
  "Scanned. Approve it in the Steam app.": "Отсканировано. Подтвердите вход в приложении Steam.",
@@ -791,7 +790,6 @@
  "Sign in to Steam in a browser": "Войти в Steam через браузер",
  "Sign in to Steam with a QR code": "Войти в Steam по QR-коду",
  "Sign in to Steam with a QR code, to see what you own": "Войти в Steam по QR-коду, чтобы видеть свои игры",
- "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "Войдите, чтобы видеть, какие игры Steam у вас уже есть. Bilby хранит только список ваших игр — на этом устройстве. Выберите способ:",
  "Sign in with GitHub": "Войти через GitHub",
  "Sign in with a QR code": "Войти по QR-коду",
  "Sign out": "Выйти",
@@ -804,7 +802,6 @@
  "Signed in to Steam  ·  {}": "Вы вошли в Steam  ·  {}",
  "Signed in to Steam. {} games and tools are in your library.": "Вы вошли в Steam. Игр и инструментов в вашей библиотеке: {}.",
  "Signed in. Bilby knows {} in your GOG library and marks them Owned.": "Вход выполнен. В вашей библиотеке GOG — {}; Bilby помечает их «Уже есть».",
- "Signed in. Bilby knows {} in your Steam library and marks them Owned.": "Вход выполнен. В вашей библиотеке Steam — {}; Bilby помечает их «Уже есть».",
  "Signed out of GOG on this device": "Вы вышли из GOG на этом устройстве",
  "Signed out of GitHub": "Вы вышли из GitHub",
  "Signed out of Steam on this device": "Вы вышли из Steam на этом устройстве",
@@ -847,7 +844,6 @@
  "Steam would not give your library after you approved.": "Steam не выдал вашу библиотеку после подтверждения.",
  "Steam's answer could not be read.": "Не удалось прочитать ответ Steam.",
  "Steam's big-screen mode": "Режим Steam для большого экрана",
- "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby.": "Страница входа Steam открывается в небольшом окне. Список у Steam запрашивает браузер, поэтому никакой ключ в Bilby не попадает.",
  "Stop waiting": "Не ждать",
  "Stop waiting for GOG": "Не ждать GOG",
  "Stop waiting for Steam": "Не ждать Steam",
@@ -2443,5 +2439,9 @@
   "{n} из избранного со скидкой.",
   "{n} из избранного со скидкой.",
   "{n} из избранного со скидкой."
- ]
+ ],
+ "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "Вход выполнен. Bilby знает {} из вашей библиотеки Steam, отмечает их как ваши и показывает, сколько вы в них играли.",
+ "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "Войдите, чтобы увидеть, какие игры Steam у вас уже есть и сколько вы в них играли. Bilby хранит этот список на этом устройстве. Выберите способ:",
+ "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "Отсканируйте код приложением Steam на телефоне. Ничего вводить не нужно. Steam даёт Bilby ключ к вашему аккаунту, которым Bilby один раз читает, что у вас есть и сколько вы играли, а затем выбрасывает. Чтобы обновить часы, войдите снова.",
+ "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Steam's key to your account stays in that window: Bilby never gets it.": "Страница входа Steam открывается в небольшом окне. Окно само запрашивает у Steam, что у вас есть и сколько вы играли, и остаётся в аккаунте, чтобы примерно раз в день незаметно обновлять эти данные. Ключ Steam к вашему аккаунту остаётся в этом окне: Bilby его никогда не получает."
 }
