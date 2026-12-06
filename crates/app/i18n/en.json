@@ -1928,6 +1928,7 @@
   "That file lists no apps Bilby can use. Each needs an id, a name and at least one release with a file.",
   "That folder cannot be used: it must be a full path that this account can write to.",
   "That is Bilby itself, which you are using. To remove it, delete its file.",
+  "That is not a GOG account's number.",
   "That is not a game from a GOG library.",
   "That is not a game's number in the umu database.",
   "That is not a search plugin.",

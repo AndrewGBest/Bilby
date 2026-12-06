@@ -2351,5 +2351,6 @@
  "Last played {}": "Ultima partita {}",
  "Play time": "Tempo di gioco",
  "{} h {} min played": "{} h {} min di gioco",
- "{} min played": "{} min di gioco"
+ "{} min played": "{} min di gioco",
+ "That is not a GOG account's number.": "Questo non è il numero di un account GOG."
 }

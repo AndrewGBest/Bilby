@@ -2323,5 +2323,6 @@
  "Last played {}": "마지막 플레이: {}",
  "Play time": "플레이 시간",
  "{} h {} min played": "{}시간 {}분 플레이",
- "{} min played": "{}분 플레이"
+ "{} min played": "{}분 플레이",
+ "That is not a GOG account's number.": "GOG 계정 번호가 아닙니다."
 }

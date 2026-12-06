@@ -1222,6 +1222,13 @@ impl Http for DemoHttp {
         if url == crate::gog_account::OWNED_URL && authorization == "Bearer demo-gog-key" {
             return Ok(json!({ "owned": [1207658924u64, 1495134320u64] }).to_string());
         }
+        // How long the fictional account has played one of its games, as GOG has it.
+        if url.starts_with("https://gameplay.gog.com/games/1207658924/users/")
+            && url.ends_with("/sessions")
+            && authorization == "Bearer demo-gog-key"
+        {
+            return Ok(json!({ "time_sum": 125 }).to_string());
+        }
         Err(Error::NotFound("that address".to_string()))
     }
 
@@ -1283,6 +1290,13 @@ impl Http for DemoHttp {
                 "user_id": "48628349957132247",
             })
             .to_string());
+        }
+        // And its lasting key for a working one, later on.
+        if url.starts_with(crate::gog_account::TOKEN_URL)
+            && url.contains("grant_type=refresh_token")
+            && url.contains("refresh_token=demo-gog-lasting-key")
+        {
+            return Ok(json!({ "access_token": "demo-gog-key", "refresh_token": "demo-gog-lasting-key" }).to_string());
         }
         if url.starts_with(crate::steam_qr::OWNED_URL) && url.contains("steamid=76561198000000001") {
             return Ok(

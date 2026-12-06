@@ -321,6 +321,16 @@ pub struct App {
     /// The GOG account signed in to, and what it owns.
     gog: std::sync::RwLock<Option<bilby_core::gog_account::Account>>,
     gog_generation: AtomicU64,
+    /// GOG's working key for the account, with when it was had: good for an hour,
+    /// kept here (and nowhere else) for most of one, so that looking at a few games'
+    /// pages does not swap keys with GOG each time.
+    gog_access: Mutex<Option<(String, std::time::Instant)>>,
+    /// Held while GOG's lasting key is swapped for a new pair: one swap at a time.
+    gog_renewing: Mutex<()>,
+    /// How long games were played as their stores have it, by app id: Steam's from
+    /// its own files on this device, GOG's asked for a game when its page is opened.
+    /// An entry with nothing in it says "asked, and nothing known".
+    store_played: Mutex<HashMap<String, bilby_core::steam_played::Played>>,
     /// What the GOG account owns, by name (see `bilby_core::gog_titles`): for the
     /// Library's list of games that are the person's and not installed yet.
     gog_titles: Mutex<Vec<bilby_core::gog_titles::Title>>,

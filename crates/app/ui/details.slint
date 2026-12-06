@@ -1954,8 +1954,9 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
-            // How long it was played and when last, where it was started from here.
-            if Store.played != "" && Store.installed-version != "" : Text {
+            // How long it was played and when last: as its store has it, or as counted
+            // here when it was started from Bilby.
+            if Store.played != "" : Text {
                 text: Store.played;
                 color: Theme.text-dim;
                 font-size: Theme.text-small;

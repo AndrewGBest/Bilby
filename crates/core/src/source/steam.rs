@@ -42,8 +42,9 @@ pub struct Steam {
     present: bool,
 }
 
-/// Where Steam keeps its library, for the person running the store.
-pub fn default_libraries(os: Os) -> Vec<PathBuf> {
+/// The folders the Steam app itself may live in, for the person running the store:
+/// those of them that are Steam's.
+pub fn roots(os: Os) -> Vec<PathBuf> {
     let home = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).map(PathBuf::from);
     let mut roots: Vec<PathBuf> = match (os, home) {
         (Os::Linux, Some(home)) => vec![
@@ -61,8 +62,13 @@ pub fn default_libraries(os: Os) -> Vec<PathBuf> {
     // Only where Steam keeps games. The folder alone is not Steam: Proton, fetched to
     // run a Windows program, puts its files in a folder of the same name.
     roots.retain(|root| root.join("steamapps").is_dir()); // (not shown)
+    roots
+}
+
+/// Where Steam keeps its library, for the person running the store.
+pub fn default_libraries(os: Os) -> Vec<PathBuf> {
     let mut libraries: Vec<PathBuf> = Vec::new();
-    for root in &roots {
+    for root in &roots(os) {
         libraries.push(root.join("steamapps"));
         // Games on other drives: each is a "path" line in this file.
         let listed = std::fs::read_to_string(root.join("steamapps").join("libraryfolders.vdf")).unwrap_or_default();

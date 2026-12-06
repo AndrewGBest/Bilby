@@ -36,6 +36,20 @@ fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_
     assert!(s.dirs.cache.join("gog-owned.json").is_file());
     s.store().set_page(3);
 
+    // On a game's page: how long the account has played it, as GOG has it. GOG
+    // says how long and not when. Of a game it has no time for, nothing is said.
+    s.app.open(&s.ui, "gog:1207658924");
+    assert_eq!(s.store().get_played(), "2 h 5 min played");
+    s.app.open(&s.ui, "gog:1495134320");
+    assert_eq!(s.store().get_played(), "");
+    // Opened again, and again: still said. (Asked once; what was learnt is kept.)
+    for _ in 0..3 {
+        s.app.open(&s.ui, "gog:1207658924");
+        assert_eq!(s.store().get_played(), "2 h 5 min played");
+    }
+    s.store().set_details_open(false);
+    s.store().set_page(3);
+
     s.click("Sign out of GOG");
     assert!(s.store().get_gog_signed_in(), "one press only asks");
     s.click("Confirm signing out of GOG");
@@ -43,6 +57,8 @@ fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_
     assert!(!s.dirs.config.join("gog-session").exists(), "the sign-in window's own data goes too");
     assert!(!vault.exists(), "and so does GOG's key");
     assert_eq!(s.store().get_owned().row_count(), 0, "what it owned is no longer listed");
+    s.app.open(&s.ui, "gog:1207658924");
+    assert_eq!(s.store().get_played(), "", "nor what GOG said of its playing");
     assert!(!s.dirs.cache.join("gog-owned.json").exists());
     assert!(!s.app.owns(&AppId::parse("gog:1207658924").unwrap()));
 }
