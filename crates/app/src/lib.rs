@@ -51,6 +51,7 @@ mod text;
 // What the person can do.
 mod accounts;
 mod agreements;
+mod cloud_saves;
 mod gate;
 mod installing;
 mod keyboard;
@@ -327,6 +328,11 @@ pub struct App {
     gog_access: Mutex<Option<(String, std::time::Instant)>>,
     /// Held while GOG's lasting key is swapped for a new pair: one swap at a time.
     gog_renewing: Mutex<()>,
+    /// One sync of a game's saves at a time, by GOG's number for the game.
+    saves_locks: Mutex<HashMap<u64, Arc<Mutex<()>>>>,
+    /// What the store started and is running now, by app id (as far as the store can
+    /// tell: what it started and has not seen end).
+    playing: Mutex<std::collections::HashSet<String>>,
     /// How long games were played as their stores have it, by app id: Steam's from
     /// its own files on this device, GOG's asked for a game when its page is opened.
     /// An entry with nothing in it says "asked, and nothing known".

@@ -57,6 +57,11 @@ was asked of it, and its own privacy policy applies. The
 - GitHub Pages, when you sign in to a store on a TV with your phone: your phone
   opens a small page kept there for Bilby. The page is sent nothing of yours; what
   it hands your TV is sealed with a key shown only in the code on your TV's screen;
+- GOG's cloud, for a GOG game Bilby runs through Proton that has cloud saves, when
+  you have signed in to GOG: the game's saves are sent there after it ends and
+  brought from there before it starts, as GOG's own app does. Nothing is deleted
+  there or on your device, and before a save is replaced on either side a copy of
+  it is kept on your device;
 - the umu database (Open Wine Components), when a Windows game from your GOG library
   is installed or updated on Linux: asked, with GOG's number for the game, whether
   it knows that game;

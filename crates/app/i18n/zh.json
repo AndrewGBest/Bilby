@@ -2326,5 +2326,31 @@
  "{} min played": "已游玩 {} 分钟",
  "That is not a GOG account's number.": "这不是 GOG 账户的编号。",
  "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam 已不再识别此设备的登录，因此你的游戏时长停留在上次登录时。重新登录即可更新。",
- "Signed in to Steam  ·  sign in again to update your hours": "已登录 Steam  ·  重新登录以更新游戏时长"
+ "Signed in to Steam  ·  sign in again to update your hours": "已登录 Steam  ·  重新登录以更新游戏时长",
+ "Keep the cloud's saves": "保留云端存档",
+ "Keep this device's saves": "保留此设备的存档",
+ "Saves in GOG's cloud": "GOG 云存档",
+ "In step with GOG's cloud: {n} saved file.": [
+  "与 GOG 云端一致：{n} 个存档文件。"
+ ],
+ "{n} saved file brought from GOG's cloud.": [
+  "已从 GOG 云端取回 {n} 个存档文件。"
+ ],
+ "{n} saved file sent to GOG's cloud.": [
+  "已将 {n} 个存档文件发送到 GOG 云端。"
+ ],
+ "Bringing your saves into step with GOG's cloud…": "正在与 GOG 云端同步存档…",
+ "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.": "GOG 只为游戏的 Windows 和 Mac 版本提供云存档，不包括此游戏的 Linux 版本。",
+ "In step with GOG's cloud.": "与 GOG 云端一致。",
+ "Looking at your saves in GOG's cloud…": "正在查看 GOG 云端中的存档…",
+ "Newer saves in GOG's cloud: brought here before the game next starts.": "GOG 云端有更新的存档：将在游戏下次启动前取回。",
+ "Saved here since: sent to GOG's cloud after the game's next start.": "此后在此设备上有新存档：将在游戏下次启动后发送到 GOG 云端。",
+ "Sign in to GOG in Settings to keep your saves in GOG's cloud.": "在设置中登录 GOG，即可将存档保存在 GOG 云端。",
+ "There are too many files where this game keeps its saves.": "此游戏保存存档的位置文件过多。",
+ "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.": "自上次同步以来，此设备和 GOG 云端的存档都有变化。请选择保留哪一方。",
+ "Your saves in GOG's cloud could not be looked at: {}": "无法查看 GOG 云端中的存档：{}",
+ "A save would have been written outside the game's save folder.": "存档本会被写到游戏存档文件夹之外。",
+ "Close the game first, then choose which saves to keep.": "请先关闭游戏，再选择保留哪一方的存档。",
+ "Saved here and in GOG's cloud since: each goes to the other before the game next starts.": "此后此设备和 GOG 云端都有新存档：将在游戏下次启动前互相同步。",
+ "What was replaced is kept on this device.": "被替换的内容保留在此设备上。"
 }

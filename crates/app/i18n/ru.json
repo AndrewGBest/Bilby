@@ -2382,5 +2382,37 @@
  "{} min played": "Сыграно {} мин",
  "That is not a GOG account's number.": "Это не номер учётной записи GOG.",
  "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam больше не узнаёт вход с этого устройства, поэтому часы указаны на момент последнего входа. Войдите снова, чтобы обновить их.",
- "Signed in to Steam  ·  sign in again to update your hours": "Вход в Steam выполнен  ·  войдите снова, чтобы обновить часы"
+ "Signed in to Steam  ·  sign in again to update your hours": "Вход в Steam выполнен  ·  войдите снова, чтобы обновить часы",
+ "Keep the cloud's saves": "Оставить сохранения из облака",
+ "Keep this device's saves": "Оставить сохранения с этого устройства",
+ "Saves in GOG's cloud": "Сохранения в облаке GOG",
+ "In step with GOG's cloud: {n} saved file.": [
+  "Совпадает с облаком GOG: {n} файл сохранения.",
+  "Совпадает с облаком GOG: {n} файла сохранения.",
+  "Совпадает с облаком GOG: {n} файлов сохранения."
+ ],
+ "{n} saved file brought from GOG's cloud.": [
+  "{n} файл сохранения получен из облака GOG.",
+  "{n} файла сохранения получены из облака GOG.",
+  "{n} файлов сохранения получено из облака GOG."
+ ],
+ "{n} saved file sent to GOG's cloud.": [
+  "{n} файл сохранения отправлен в облако GOG.",
+  "{n} файла сохранения отправлены в облако GOG.",
+  "{n} файлов сохранения отправлено в облако GOG."
+ ],
+ "Bringing your saves into step with GOG's cloud…": "Сохранения синхронизируются с облаком GOG…",
+ "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.": "GOG хранит сохранения в облаке для версий игр под Windows и Mac, но не для Linux-версии этой игры.",
+ "In step with GOG's cloud.": "Совпадает с облаком GOG.",
+ "Looking at your saves in GOG's cloud…": "Проверяем сохранения в облаке GOG…",
+ "Newer saves in GOG's cloud: brought here before the game next starts.": "В облаке GOG есть более новые сохранения: они будут получены перед следующим запуском игры.",
+ "Saved here since: sent to GOG's cloud after the game's next start.": "С тех пор сохранено здесь: будет отправлено в облако GOG после следующего запуска игры.",
+ "Sign in to GOG in Settings to keep your saves in GOG's cloud.": "Войдите в GOG в настройках, чтобы хранить сохранения в облаке GOG.",
+ "There are too many files where this game keeps its saves.": "Там, где эта игра хранит сохранения, слишком много файлов.",
+ "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.": "Сохранения изменились и здесь, и в облаке GOG с последней синхронизации. Выберите, какие оставить.",
+ "Your saves in GOG's cloud could not be looked at: {}": "Не удалось проверить сохранения в облаке GOG: {}",
+ "A save would have been written outside the game's save folder.": "Сохранение было бы записано вне папки сохранений игры.",
+ "Close the game first, then choose which saves to keep.": "Сначала закройте игру, затем выберите, какие сохранения оставить.",
+ "Saved here and in GOG's cloud since: each goes to the other before the game next starts.": "С тех пор сохранено и здесь, и в облаке GOG: каждая сторона передаст своё другой перед следующим запуском игры.",
+ "What was replaced is kept on this device.": "Заменённое сохранено на этом устройстве."
 }

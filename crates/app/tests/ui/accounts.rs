@@ -58,6 +58,50 @@ fn a_steam_sign_in_in_the_browser_is_asked_again_about_once_a_day_unseen() {
 }
 
 #[test]
+fn a_gog_games_saves_are_kept_in_step_with_gogs_cloud_and_never_overwritten_unasked() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.click("Sign in to GOG");
+    // Starfall Tactics, set up here through Proton, with a save of its own.
+    let folder = bilby_core::winrun::folder_for(&s.dirs, &bilby_core::install::gog::name_of(1207658924, "windows"));
+    let game = folder.join("prefix").join("drive_c").join("GOG Games").join("Starfall Tactics");
+    std::fs::create_dir_all(game.join("Saves")).unwrap();
+    std::fs::write(game.join("goggame-1207658924.info"), "{}").unwrap();
+    std::fs::write(game.join("Saves").join("slot1.sav"), "played here").unwrap();
+    // Its page says how they stand, without moving anything.
+    s.app.open(&s.ui, "gog:1207658924");
+    assert!(s.store().get_cloud_saves().contains("sent to GOG's cloud after"), "{}", s.store().get_cloud_saves());
+    assert_eq!(bilby_core::demo::demo_cloud_get("saves/slot1.sav"), None, "looking sends nothing");
+    // Brought into step: sent.
+    s.store().invoke_cloud_saves_sync(0);
+    assert_eq!(s.store().get_cloud_saves(), "1 saved file sent to GOG's cloud.");
+    assert_eq!(bilby_core::demo::demo_cloud_get("saves/slot1.sav").as_deref(), Some(&b"played here"[..]));
+    s.store().invoke_cloud_saves_look();
+    assert_eq!(s.store().get_cloud_saves(), "In step with GOG's cloud: 1 saved file.");
+    // Played on another device, and here too: nothing moves, and the person chooses.
+    bilby_core::demo::demo_cloud_put("saves/slot1.sav", b"played elsewhere");
+    std::fs::write(game.join("Saves").join("slot1.sav"), "played here again").unwrap();
+    s.store().invoke_cloud_saves_sync(0);
+    assert!(s.store().get_cloud_saves_differ(), "{}", s.store().get_cloud_saves());
+    assert!(s.has("Keep this device's saves") && s.has("Keep the cloud's saves"));
+    assert_eq!(std::fs::read_to_string(game.join("Saves").join("slot1.sav")).unwrap(), "played here again");
+    // The cloud's kept: brought here, and this device's put aside first.
+    s.click("Keep the cloud's saves");
+    assert!(!s.store().get_cloud_saves_differ());
+    assert!(s.store().get_cloud_saves().contains("kept on this device"), "{}", s.store().get_cloud_saves());
+    assert_eq!(std::fs::read_to_string(game.join("Saves").join("slot1.sav")).unwrap(), "played elsewhere");
+    let aside = s.dirs.config.join("cloud-saves").join("1207658924").join("aside");
+    let copy = std::fs::read_dir(&aside).unwrap().next().unwrap().unwrap().path();
+    assert_eq!(
+        std::fs::read_to_string(copy.join("here").join("saves").join("slot1.sav")).unwrap(),
+        "played here again"
+    );
+    // A game that is not set up through Proton says nothing of saves.
+    s.app.open(&s.ui, "gog:1495134320");
+    assert_eq!(s.store().get_cloud_saves(), "");
+}
+
+#[test]
 fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_are_kept() {
     let s = start("linux-x64-debian", Shell::Desktop);
     s.store().set_page(3);

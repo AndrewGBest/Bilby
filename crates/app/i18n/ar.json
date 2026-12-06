@@ -2466,5 +2466,46 @@
  "{} min played": "لُعب {} د",
  "That is not a GOG account's number.": "هذا ليس رقم حساب GOG.",
  "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "لم يعد Steam يتعرف على تسجيل الدخول من هذا الجهاز، لذا ساعاتك هي كما كانت عند آخر تسجيل. سجّل الدخول مجددًا لتحديثها.",
- "Signed in to Steam  ·  sign in again to update your hours": "تم تسجيل الدخول إلى Steam  ·  سجّل الدخول مجددًا لتحديث ساعاتك"
+ "Signed in to Steam  ·  sign in again to update your hours": "تم تسجيل الدخول إلى Steam  ·  سجّل الدخول مجددًا لتحديث ساعاتك",
+ "Keep the cloud's saves": "الاحتفاظ بحفظ السحابة",
+ "Keep this device's saves": "الاحتفاظ بحفظ هذا الجهاز",
+ "Saves in GOG's cloud": "الحفظ في سحابة GOG",
+ "In step with GOG's cloud: {n} saved file.": [
+  "متوافق مع سحابة GOG: {n} ملف حفظ.",
+  "متوافق مع سحابة GOG: {n} ملف حفظ.",
+  "متوافق مع سحابة GOG: {n} ملفا حفظ.",
+  "متوافق مع سحابة GOG: {n} ملفات حفظ.",
+  "متوافق مع سحابة GOG: {n} ملفًا للحفظ.",
+  "متوافق مع سحابة GOG: {n} ملف حفظ."
+ ],
+ "{n} saved file brought from GOG's cloud.": [
+  "جُلب {n} ملف حفظ من سحابة GOG.",
+  "جُلب {n} ملف حفظ من سحابة GOG.",
+  "جُلب {n} ملفا حفظ من سحابة GOG.",
+  "جُلبت {n} ملفات حفظ من سحابة GOG.",
+  "جُلب {n} ملفًا للحفظ من سحابة GOG.",
+  "جُلب {n} ملف حفظ من سحابة GOG."
+ ],
+ "{n} saved file sent to GOG's cloud.": [
+  "أُرسل {n} ملف حفظ إلى سحابة GOG.",
+  "أُرسل {n} ملف حفظ إلى سحابة GOG.",
+  "أُرسل {n} ملفا حفظ إلى سحابة GOG.",
+  "أُرسلت {n} ملفات حفظ إلى سحابة GOG.",
+  "أُرسل {n} ملفًا للحفظ إلى سحابة GOG.",
+  "أُرسل {n} ملف حفظ إلى سحابة GOG."
+ ],
+ "Bringing your saves into step with GOG's cloud…": "جارٍ مزامنة حفظك مع سحابة GOG…",
+ "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.": "يحفظ GOG ملفات الحفظ في سحابته لنسخ الألعاب على Windows وMac، لا لنسخة Linux من هذه اللعبة.",
+ "In step with GOG's cloud.": "متوافق مع سحابة GOG.",
+ "Looking at your saves in GOG's cloud…": "جارٍ النظر في حفظك على سحابة GOG…",
+ "Newer saves in GOG's cloud: brought here before the game next starts.": "حفظ أحدث في سحابة GOG: سيُجلب قبل بدء اللعبة في المرة القادمة.",
+ "Saved here since: sent to GOG's cloud after the game's next start.": "حُفظ هنا منذ ذلك الحين: سيُرسل إلى سحابة GOG بعد تشغيل اللعبة في المرة القادمة.",
+ "Sign in to GOG in Settings to keep your saves in GOG's cloud.": "سجّل الدخول إلى GOG من الإعدادات للاحتفاظ بحفظك في سحابة GOG.",
+ "There are too many files where this game keeps its saves.": "توجد ملفات كثيرة جدًا حيث تحفظ هذه اللعبة ملفاتها.",
+ "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.": "تغيّر حفظك هنا وفي سحابة GOG منذ آخر توافق بينهما. اختر أيهما تحتفظ به.",
+ "Your saves in GOG's cloud could not be looked at: {}": "تعذّر النظر في حفظك على سحابة GOG: {}",
+ "A save would have been written outside the game's save folder.": "كان سيُكتب ملف حفظ خارج مجلد حفظ اللعبة.",
+ "Close the game first, then choose which saves to keep.": "أغلق اللعبة أولاً، ثم اختر أي حفظ تحتفظ به.",
+ "Saved here and in GOG's cloud since: each goes to the other before the game next starts.": "حُفظ هنا وفي سحابة GOG منذ ذلك الحين: سيذهب كلٌّ منهما إلى الآخر قبل تشغيل اللعبة في المرة القادمة.",
+ "What was replaced is kept on this device.": "ما استُبدل محفوظ على هذا الجهاز."
 }

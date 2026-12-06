@@ -284,6 +284,8 @@
   "Keep my list in a synced folder",
   "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is.",
   "Keep sharing after a download",
+  "Keep the cloud's saves",
+  "Keep this device's saves",
   "Keep this layout",
   "Keep this version",
   "Keep {} at this version",
@@ -493,6 +495,7 @@
   "Save my list of apps to a file",
   "Save token",
   "Saved",
+  "Saves in GOG's cloud",
   "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away.",
   "Scan it with a phone on the same network.",
   "Scan the code with the Steam app on your phone",
@@ -796,6 +799,10 @@
    "Hide {n} files for other devices"
   ],
   [
+   "In step with GOG's cloud: {n} saved file.",
+   "In step with GOG's cloud: {n} saved files."
+  ],
+  [
    "Library  ·  {n} update",
    "Library  ·  {n} updates"
   ],
@@ -870,6 +877,14 @@
   [
    "{n} risk",
    "{n} risks"
+  ],
+  [
+   "{n} saved file brought from GOG's cloud.",
+   "{n} saved files brought from GOG's cloud."
+  ],
+  [
+   "{n} saved file sent to GOG's cloud.",
+   "{n} saved files sent to GOG's cloud."
   ],
   [
    "{n} seeder",
@@ -976,6 +991,7 @@
   "A program for Windows. It runs with everything you can reach: open it only if you trust where it came from.",
   "A program for macOS. Open it only if you trust where it came from.",
   "A review cannot contain angle brackets.",
+  "A save would have been written outside the game's save folder.",
   "A simple video editor.",
   "A simple viewer for PDFs and other documents.",
   "A simple, fast and user-friendly alternative to find.",
@@ -1111,6 +1127,7 @@
   "Blogs of pictures, writing and fandom.",
   "Board and card",
   "Bottles",
+  "Bringing your saves into step with GOG's cloud…",
   "Browse one source",
   "Browse through the Tor network, so sites cannot tell who you are.",
   "Browsers built on Chromium",
@@ -1162,6 +1179,7 @@
   "Claude app",
   "Claude website",
   "Close Bilby",
+  "Close the game first, then choose which saves to keep.",
   "Cloud gaming and game streaming",
   "Cloud storage",
   "Code editors",
@@ -1330,6 +1348,7 @@
   "GOG has no page for number {}.",
   "GOG has nothing under number {}.",
   "GOG installer",
+  "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.",
   "GOG named a file in a way Bilby will not save it under.",
   "GOG no longer knows this sign-in. Sign in to GOG again in Settings.",
   "GOG picks and tests every game it sells.",
@@ -1382,6 +1401,7 @@
   "Homebrew's maintainers review every change.",
   "Ideas collected as pictures.",
   "Image editors and drawing",
+  "In step with GOG's cloud.",
   "In your browser",
   "Included with {}",
   "Independent games, many playable in the browser.",
@@ -1517,6 +1537,7 @@
   "Longboard's answer could not be read.",
   "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.",
   "Looking at that address…",
+  "Looking at your saves in GOG's cloud…",
   "Looking for a newer Bilby…",
   "Looking for others who have it…",
   "Looking up {}…",
@@ -1581,6 +1602,7 @@
   "New on F-Droid",
   "New on Steam",
   "NewPipe",
+  "Newer saves in GOG's cloud: brought here before the game next starts.",
   "News and comment.",
   "News and reading",
   "News from the Associated Press.",
@@ -1811,6 +1833,8 @@
   "Sandboxed. It can only access what you allow.",
   "Sandboxed. It can reach only what it has permission for.",
   "Sandboxed. This snap is confined to the access it declares.",
+  "Saved here and in GOG's cloud since: each goes to the other before the game next starts.",
+  "Saved here since: sent to GOG's cloud after the game's next start.",
   "Say what name to show next to your review.",
   "Scan the code on your TV to sign in.",
   "Screenshot tools",
@@ -1845,6 +1869,7 @@
   "Show it in your downloads folder; unpack and run it from there",
   "Shows what is inside this computer.",
   "Sign in to GOG in Settings to install the games you own there.",
+  "Sign in to GOG in Settings to keep your saves in GOG's cloud.",
   "Sign in to GitHub in Settings to raise the limit, or try again later.",
   "Signed by {} and checked before it is installed.",
   "Signed in to GOG. {} games are in your library.",
@@ -2030,6 +2055,7 @@
   "The umu database knows it as {}: Proton's fixes for it apply.",
   "The web browser from Mozilla.",
   "The website {}, opened like an app.",
+  "There are too many files where this game keeps its saves.",
   "There is no language pack from {} to {} yet.",
   "There is no list to bring in. Put the saved file at {}",
   "There is no recipe for “{}” any more.",
@@ -2169,6 +2195,7 @@
   "What runs Windows programs is not on this device.",
   "What this app needs ({}) could not be installed: {}",
   "What this program needs comes with licences you have not accepted yet: {}. Install it from its page, where they are shown to read first.",
+  "What was replaced is kept on this device.",
   "What {} needs could not be installed.",
   "What {} puts forward",
   "What {} puts forward: {}. Search, and only what it has is shown.",
@@ -2234,6 +2261,8 @@
   "Your own recipe",
   "Your own sources",
   "Your photos kept by Google.",
+  "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.",
+  "Your saves in GOG's cloud could not be looked at: {}",
   "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.",
   "Your software installer opens the package and asks for your password",
   "Your system asks for your password",

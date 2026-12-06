@@ -368,14 +368,30 @@ impl App {
                     if unpack {
                         program = install::unpack_appimage(&path)?;
                     }
+                    // A GOG game's saves come from GOG's cloud first, where they changed
+                    // there. Where they changed on both sides, it is not started: the
+                    // person chooses on its page which to keep.
+                    me.saves_before_play(&timed_id)?;
+                    if app.times_play {
+                        app.playing.lock().unwrap().insert(timed_id.clone());
+                    }
                     if app.times_play {
                         // Timed, minute by minute: how long it was played is the
-                        // person's to see in their library.
-                        let played = move |seconds: u64| {
+                        // person's to see in their library. When it ends, its saves
+                        // go to GOG's cloud.
+                        let played = move |seconds: u64, ended: bool| {
                             let (app, id) = (me.clone(), timed_id.clone());
                             let _ = slint::invoke_from_event_loop(move || {
                                 if let Some(ui) = app.ui.upgrade() {
-                                    app.note_played(&ui, &id, seconds);
+                                    if seconds > 0 {
+                                        app.note_played(&ui, &id, seconds);
+                                    }
+                                    if ended {
+                                        app.playing.lock().unwrap().remove(&id);
+                                        // Only sent: nothing here is replaced, in case
+                                        // the game is in truth still writing.
+                                        app.cloud_saves(&ui, &id, Some(bilby_core::gog_saves::Keep::SendOnly));
+                                    }
                                 }
                             });
                         };

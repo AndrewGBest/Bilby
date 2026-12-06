@@ -1652,6 +1652,22 @@ msgctxt "TvShell"
 msgid "Keep sharing after a download"
 msgstr "Continuar compartilhando após um download"
 
+msgctxt "DetailsBody"
+msgid "Keep the cloud's saves"
+msgstr "Manter os jogos guardados na nuvem"
+
+msgctxt "TvShell"
+msgid "Keep the cloud's saves"
+msgstr "Manter os jogos guardados na nuvem"
+
+msgctxt "DetailsBody"
+msgid "Keep this device's saves"
+msgstr "Manter os jogos guardados deste dispositivo"
+
+msgctxt "TvShell"
+msgid "Keep this device's saves"
+msgstr "Manter os jogos guardados deste dispositivo"
+
 msgctxt "TvQuestion"
 msgid "Keep this layout"
 msgstr "Manter este layout"
@@ -2829,6 +2845,10 @@ msgstr "Salvar token"
 msgctxt "SettingsCards"
 msgid "Saved"
 msgstr "Salvo"
+
+msgctxt "TvShell"
+msgid "Saves in GOG's cloud"
+msgstr "Jogos guardados na nuvem da GOG"
 
 msgctxt "SettingsCards"
 msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."

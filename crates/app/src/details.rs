@@ -239,8 +239,10 @@ impl App {
         // Library cards carry "old → new" as their version; the page shows the release's.
         card.version = SharedString::new();
         store.set_app(at_the_top(card));
-        // Once the page is this app's: what its store says of how long it was played.
+        // Once the page is this app's: what its store says of how long it was played,
+        // and how its saves stand in GOG's cloud.
         self.ask_gog_playtime(id);
+        self.saves_on_open(ui, id);
         // What its last install did, folded away until asked for.
         store.set_log_open(false);
         self.show_install_log(ui);

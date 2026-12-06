@@ -1954,6 +1954,32 @@ export component DetailsBody inherits Rectangle {
                 }
             }
 
+            // A GOG game's saves in GOG's cloud: how they stand, and bringing them into
+            // step; where both sides changed, which to keep.
+            if Store.cloud-saves != "" : VerticalLayout {
+                spacing: 8px;
+                Text {
+                    text: Store.cloud-saves;
+                    color: Store.cloud-saves-differ ? Theme.warn : Theme.text-dim;
+                    font-size: Theme.text-small;
+                    wrap: word-wrap;
+                }
+                if Store.cloud-saves-differ : HorizontalLayout {
+                    alignment: start;
+                    spacing: 10px;
+                    Button {
+                        text: @tr("Keep this device's saves");
+                        primary: false;
+                        clicked => { Store.cloud-saves-sync(1); }
+                    }
+                    Button {
+                        text: @tr("Keep the cloud's saves");
+                        primary: false;
+                        clicked => { Store.cloud-saves-sync(2); }
+                    }
+                }
+            }
+
             // How long it was played and when last: as its store has it, or as counted
             // here when it was started from Bilby.
             if Store.played != "" : Text {

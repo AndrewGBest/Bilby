@@ -2326,5 +2326,31 @@
  "{} min played": "{} 分プレイ",
  "That is not a GOG account's number.": "それは GOG アカウントの番号ではありません。",
  "Steam no longer knows this device's sign-in, so your hours are as of the last one. Sign in again to bring them up to date.": "Steam はこのデバイスのサインインを認識しなくなったため、プレイ時間は前回のサインイン時点のものです。更新するにはもう一度サインインしてください。",
- "Signed in to Steam  ·  sign in again to update your hours": "Steam にサインイン済み  ·  プレイ時間を更新するにはもう一度サインイン"
+ "Signed in to Steam  ·  sign in again to update your hours": "Steam にサインイン済み  ·  プレイ時間を更新するにはもう一度サインイン",
+ "Keep the cloud's saves": "クラウドのセーブデータを残す",
+ "Keep this device's saves": "このデバイスのセーブデータを残す",
+ "Saves in GOG's cloud": "GOG クラウドのセーブデータ",
+ "In step with GOG's cloud: {n} saved file.": [
+  "GOG クラウドと同期済み: セーブファイル {n} 件。"
+ ],
+ "{n} saved file brought from GOG's cloud.": [
+  "GOG クラウドからセーブファイルを {n} 件取得しました。"
+ ],
+ "{n} saved file sent to GOG's cloud.": [
+  "セーブファイルを {n} 件 GOG クラウドに送信しました。"
+ ],
+ "Bringing your saves into step with GOG's cloud…": "セーブデータを GOG クラウドと同期しています…",
+ "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.": "GOG がクラウドにセーブデータを保存するのはゲームの Windows 版と Mac 版のみで、このゲームの Linux 版は対象外です。",
+ "In step with GOG's cloud.": "GOG クラウドと同期済み。",
+ "Looking at your saves in GOG's cloud…": "GOG クラウドのセーブデータを確認しています…",
+ "Newer saves in GOG's cloud: brought here before the game next starts.": "GOG クラウドに新しいセーブデータがあります: 次回ゲームを起動する前に取得します。",
+ "Saved here since: sent to GOG's cloud after the game's next start.": "その後この端末で保存されています: 次回ゲームを起動した後に GOG クラウドへ送信します。",
+ "Sign in to GOG in Settings to keep your saves in GOG's cloud.": "設定で GOG にサインインすると、セーブデータを GOG クラウドに保存できます。",
+ "There are too many files where this game keeps its saves.": "このゲームがセーブデータを保存する場所のファイルが多すぎます。",
+ "Your saves changed here and in GOG's cloud since they were last in step. Choose which to keep.": "前回同期してから、この端末と GOG クラウドの両方でセーブデータが変わりました。どちらを残すか選んでください。",
+ "Your saves in GOG's cloud could not be looked at: {}": "GOG クラウドのセーブデータを確認できませんでした: {}",
+ "A save would have been written outside the game's save folder.": "セーブデータがゲームのセーブフォルダーの外に書き込まれるところでした。",
+ "Close the game first, then choose which saves to keep.": "先にゲームを閉じてから、どちらのセーブデータを残すか選んでください。",
+ "Saved here and in GOG's cloud since: each goes to the other before the game next starts.": "その後この端末と GOG クラウドの両方で保存されています: 次回ゲームを起動する前に互いに送ります。",
+ "What was replaced is kept on this device.": "置き換えられたものはこのデバイスに保管してあります。"
 }

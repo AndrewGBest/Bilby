@@ -825,6 +825,25 @@ impl crate::source::Source for NewOnFDroid {
 
 pub struct DemoHttp;
 
+/// The fictional GOG account's saves in GOG's cloud, by name: each as it is, and the
+/// checksum it is kept under. One cloud for the whole run of a program.
+static DEMO_CLOUD: std::sync::Mutex<std::collections::BTreeMap<String, (Vec<u8>, String)>> =
+    std::sync::Mutex::new(std::collections::BTreeMap::new());
+
+/// Where the fictional account's saves of Starfall Tactics are kept in GOG's cloud.
+pub const DEMO_SAVES: &str = "https://cloudstorage.gog.com/v1/48628349957132247/51234567890123456";
+
+/// Put a save into the fictional GOG cloud, as another device of the person's would.
+pub fn demo_cloud_put(name: &str, bytes: &[u8]) {
+    let (_, sum) = crate::gog_saves::pack(bytes);
+    DEMO_CLOUD.lock().unwrap().insert(name.to_string(), (bytes.to_vec(), sum));
+}
+
+/// What the fictional GOG cloud holds of a save.
+pub fn demo_cloud_get(name: &str) -> Option<Vec<u8>> {
+    DEMO_CLOUD.lock().unwrap().get(name).map(|(bytes, _)| bytes.clone())
+}
+
 /// A torrent client that fetches nothing, for trying the store's own offline: what
 /// it is given is half here the first time it is asked, and all here the next.
 #[derive(Default)]
@@ -933,6 +952,17 @@ pub const OWN_SOURCE: &str = "https://workshop.example/apps/index.json";
 
 impl Http for DemoHttp {
     fn get(&self, url: &str) -> Result<String> {
+        // Starfall Tactics' newest build for Windows, and its settings: it keeps
+        // saves in GOG's cloud, in a folder of its own.
+        if url == "https://content-system.gog.com/products/1207658924/os/windows/builds?generation=2" {
+            return Ok(json!({ "items": [{ "link": "https://cdn.gog.com/content-system/v2/meta/demo/starfall" }] })
+                .to_string());
+        }
+        if url.starts_with("https://remote-config.gog.com/components/galaxy_client/clients/51234567890123456?") {
+            return Ok(json!({ "content": { "Windows": { "cloudStorage": {
+                "enabled": true, "locations": [{ "name": "saves", "location": "<?INSTALL?>/Saves" }] } } } })
+            .to_string());
+        }
         // The names of what the fictional GOG account owns, as GOG's public listing
         // gives them for several products at once.
         if url == crate::gog_titles::url(&[1207658924, 1495134320]) {
@@ -1222,6 +1252,16 @@ impl Http for DemoHttp {
         if url == crate::gog_account::OWNED_URL && authorization == "Bearer demo-gog-key" {
             return Ok(json!({ "owned": [1207658924u64, 1495134320u64] }).to_string());
         }
+        // Its saves of Starfall Tactics in GOG's cloud, to the key for that game.
+        if url == DEMO_SAVES && authorization == "Bearer demo-saves-key" {
+            let cloud = DEMO_CLOUD.lock().unwrap();
+            if cloud.is_empty() {
+                return Err(Error::Status { code: 404, url: url.to_string() });
+            }
+            let entries: Vec<Value> =
+                cloud.iter().map(|(name, (_, hash))| json!({ "name": name, "hash": hash })).collect();
+            return Ok(Value::Array(entries).to_string());
+        }
         // How long the fictional account has played one of its games, as GOG has it.
         if url.starts_with("https://gameplay.gog.com/games/1207658924/users/")
             && url.ends_with("/sessions")
@@ -1230,6 +1270,30 @@ impl Http for DemoHttp {
             return Ok(json!({ "time_sum": 125 }).to_string());
         }
         Err(Error::NotFound("that address".to_string()))
+    }
+
+    fn get_signed_bytes(
+        &self,
+        url: &str,
+        authorization: &str,
+        _wanted: &[&str],
+        _most: u64,
+    ) -> Result<crate::http::Fetched> {
+        let name = url.strip_prefix(&format!("{DEMO_SAVES}/")).filter(|_| authorization == "Bearer demo-saves-key");
+        match name.and_then(|name| DEMO_CLOUD.lock().unwrap().get(&name.replace("%20", " ")).cloned()) {
+            Some((bytes, _)) => Ok((bytes, Vec::new())),
+            None => Err(Error::Status { code: 404, url: url.to_string() }),
+        }
+    }
+
+    fn put_signed(&self, url: &str, authorization: &str, _headers: &[(&str, &str)], body: &[u8]) -> Result<()> {
+        use std::io::Read;
+        let name = url.strip_prefix(&format!("{DEMO_SAVES}/")).filter(|_| authorization == "Bearer demo-saves-key");
+        let Some(name) = name else { return Err(Error::Status { code: 403, url: url.to_string() }) };
+        let mut bytes = Vec::new();
+        flate2::read::GzDecoder::new(body).read_to_end(&mut bytes)?;
+        demo_cloud_put(&name.replace("%20", " "), &bytes);
+        Ok(())
     }
 
     fn submit_json(&self, url: &str, body: &str) -> Result<String> {
@@ -1249,6 +1313,14 @@ impl Http for DemoHttp {
     }
 
     fn get_private(&self, url: &str) -> Result<String> {
+        // The key for Starfall Tactics' saves, asked for with the fictional account's
+        // lasting key, as GOG gives it.
+        if url.starts_with("https://auth.gog.com/token?client_id=51234567890123456&client_secret=demosecret")
+            && url.contains("refresh_token=demo-gog-lasting-key")
+            && url.contains("without_new_session=1")
+        {
+            return Ok(json!({ "access_token": "demo-saves-key", "user_id": "48628349957132247" }).to_string());
+        }
         // A made-up Prowlarr and a made-up Jackett, for trying those offline: each
         // takes any key but "wrong", and finds one torrent for any search.
         if url.starts_with(PROWLARR) || url.starts_with(JACKETT) {
@@ -1349,6 +1421,14 @@ impl Http for DemoHttp {
     }
 
     fn download(&self, url: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+        // Starfall Tactics' build's description, packed as GOG packs it.
+        if url == "https://cdn.gog.com/content-system/v2/meta/demo/starfall" {
+            use std::io::Write;
+            let mut packer = flate2::write::ZlibEncoder::new(Vec::new(), flate2::Compression::default());
+            packer.write_all(br#"{"clientId":"51234567890123456","clientSecret":"demosecret"}"#)?;
+            std::fs::write(dest, packer.finish()?)?;
+            return Ok(String::new());
+        }
         // Star ratings, in the shape the ratings service publishes them.
         if url == crate::ratings::ODRS_RATINGS {
             let all: serde_json::Map<String, Value> = FLATPAKS

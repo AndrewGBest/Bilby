@@ -377,14 +377,15 @@ pub fn launch_watched(path: &Path, args: &[String], watch: std::time::Duration) 
 }
 
 /// Start a program as [`launch`] does, and say how long it runs: `played` is told
-/// every five minutes how much longer it has run, and what is left when it ends.
+/// every five minutes how much longer it has run, and what is left when it ends,
+/// with `true` that last time (whatever is left, nothing included).
 /// Told as it goes, not only at the end, so that little of the time is lost when
 /// the store itself is closed before the program is. (Not more often: each telling
 /// is written down, and a file rewritten every minute for hours is wear for nothing.)
 ///
 /// A program that hands over to another and ends at once (a launcher of its own)
 /// is timed only as long as it runs itself.
-pub fn launch_timed(path: &Path, mut played: Box<dyn FnMut(u64) + Send>) -> Result<()> {
+pub fn launch_timed(path: &Path, mut played: Box<dyn FnMut(u64, bool) + Send>) -> Result<()> {
     let Some((mut child, started)) = start_watched(path, &[], std::time::Duration::from_millis(2500))? else {
         return Ok(());
     };
@@ -394,8 +395,8 @@ pub fn launch_timed(path: &Path, mut played: Box<dyn FnMut(u64) + Send>) -> Resu
             let ended = !matches!(child.try_wait(), Ok(None));
             let run = started.elapsed().as_secs();
             if ended || run >= told + 300 {
-                if run > told {
-                    played(run - told);
+                if run > told || ended {
+                    played(run.saturating_sub(told), ended);
                 }
                 told = run;
             }
