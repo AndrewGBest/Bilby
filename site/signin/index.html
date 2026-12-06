@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<!-- Only this page's own two scripts run, and nothing is fetched. (Where the browser
+     is sent on to is decided by seal.js, which sends only to a home network's
+     address: this policy cannot limit that.) -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Bilby</title>
+<style>
+body{font:18px system-ui,sans-serif;margin:0;padding:20px;background:#12131a;color:#f2f3f7;max-width:34em;margin-inline:auto}
+h1{font-size:22px}h2{font-size:18px;margin-top:28px}
+p{line-height:1.45}
+a.button,button{display:block;width:100%;box-sizing:border-box;font:inherit;font-weight:600;text-align:center;text-decoration:none;padding:14px;border:0;border-radius:10px;background:#3b55e6;color:#fff}
+textarea{width:100%;box-sizing:border-box;font:16px ui-monospace,monospace;padding:12px;border-radius:10px;border:1px solid #3a3d4d;background:#1b1d27;color:inherit;min-height:5.5em;margin-bottom:12px}
+#wrong{color:#ffb4a8;min-height:1.5em}
+#note{color:#a9adbd;font-size:15px;margin-top:28px}
+</style>
+</head>
+<body>
+<h1 id="title"></h1>
+<div id="steps" hidden>
+<p id="intro"></p>
+<h2 id="one"></h2>
+<p><a class="button" id="open" target="_blank" rel="noopener noreferrer" href="https://auth.gog.com/auth?client_id=46899977096215655&amp;redirect_uri=https%3A%2F%2Fembed.gog.com%2Fon_login_success%3Forigin%3Dclient&amp;response_type=code&amp;layout=client2"></a></p>
+<p id="after"></p>
+<h2 id="two"></h2>
+<textarea id="pasted" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<button id="send" type="button"></button>
+</div>
+<p id="wrong" role="alert"></p>
+<p id="note"></p>
+<script src="seal.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

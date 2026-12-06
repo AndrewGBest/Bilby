@@ -2326,5 +2326,17 @@
  "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "Il Longboard su questa TV è precedente a quando ha imparato ad accedere a GOG per te. Aggiorna Longboard per accedere con il telecomando; al suo posto si apre la finestra di accesso.",
  "Longboard did not answer. Try signing in to GOG again.": "Longboard non ha risposto. Riprova ad accedere a GOG.",
  "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Non è stato possibile usare Longboard per accedere ({}). Al suo posto si apre la finestra di accesso.",
- "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, che si usa con il telecomando, non è su questa TV e per installarlo serve il PIN di questo dispositivo. Al suo posto si apre la finestra di accesso."
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, che si usa con il telecomando, non è su questa TV e per installarlo serve il PIN di questo dispositivo. Al suo posto si apre la finestra di accesso.",
+ "Or sign in to GOG with your phone": "Oppure accedi a GOG con il telefono",
+ "QR code to scan with your phone's camera": "Codice QR da scansionare con la fotocamera del telefono",
+ "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV.": "Scansiona questo codice con la fotocamera del telefono. La pagina che si apre ti porta all'accesso di GOG e poi consegna il risultato a questa TV.",
+ "Sign in to GOG with your phone": "Accedi a GOG con il telefono",
+ "Waiting for your phone…": "In attesa del telefono…",
+ "Couldn't start the sign-in for your phone: {}. Is this TV on your home network?": "Impossibile avviare l'accesso per il telefono: {}. Questa TV è sulla rete di casa?",
+ "No randomness to be had: {}": "Nessuna casualità disponibile: {}",
+ "Nothing came from your phone. Try again.": "Dal telefono non è arrivato nulla. Riprova.",
+ "Scan the code on your TV to sign in.": "Scansiona il codice sulla TV per accedere.",
+ "Sent. Look at your TV.": "Inviato. Guarda la TV.",
+ "What came from your phone was not sealed for this TV. Scan the code again.": "Ciò che è arrivato dal telefono non era sigillato per questa TV. Scansiona di nuovo il codice.",
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "Ciò che il telefono invia è sigillato con una chiave che si trova solo in questo codice: scansionalo dove digiteresti una password. Il telefono e questa TV devono essere sulla stessa rete di casa."
 }

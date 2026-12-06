@@ -2219,6 +2219,10 @@ msgid "Or paste a personal access token (one with no scopes is enough):"
 msgstr "Ou cole um token de acesso pessoal (um sem escopos já basta):"
 
 msgctxt "TvShell"
+msgid "Or sign in to GOG with your phone"
+msgstr "Ou inicie sessão no GOG com o seu telemóvel"
+
+msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Longboard)"
 msgstr "Ou entre no Steam por um navegador (Longboard)"
 
@@ -2469,6 +2473,10 @@ msgstr "Código QR para escanear com o app Steam"
 msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "Código QR para escanear com o app Steam"
+
+msgctxt "TvShell"
+msgid "QR code to scan with your phone's camera"
+msgstr "Código QR para ler com a câmara do seu telemóvel"
 
 msgctxt "TvShell"
 msgid "Queued"
@@ -2825,6 +2833,10 @@ msgstr "Escaneie com um telefone na mesma rede."
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
 msgstr "Escaneie o código com o app Steam no celular"
+
+msgctxt "TvShell"
+msgid "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."
+msgstr "Leia este código com a câmara do seu telemóvel. A página que se abre leva-o ao início de sessão do GOG e depois entrega o resultado a esta TV."
 
 msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
@@ -3233,6 +3245,10 @@ msgstr "Entrar na GOG"
 msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "Entrar na GOG"
+
+msgctxt "TvShell"
+msgid "Sign in to GOG with your phone"
+msgstr "Inicie sessão no GOG com o seu telemóvel"
 
 msgctxt "TvShell"
 msgid "Sign in to GitHub for more searches an hour"
@@ -4026,6 +4042,10 @@ msgctxt "SettingsCards"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "Aguardando você digitar o código. Esta página se atualiza sozinha."
 
+msgctxt "TvShell"
+msgid "Waiting for your phone…"
+msgstr "A aguardar o seu telemóvel…"
+
 msgctxt "SystemBody"
 msgid "Waiting to be installed"
 msgstr "Aguardando instalação"
@@ -4125,6 +4145,10 @@ msgstr "O que vai acontecer?"
 msgctxt "TvShell"
 msgid "What you have typed"
 msgstr "O que escreveu"
+
+msgctxt "TvShell"
+msgid "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network."
+msgstr "O que o seu telemóvel envia vai selado com uma chave que só está neste código: leia-o onde escreveria uma palavra-passe. O telemóvel e esta TV têm de estar na mesma rede doméstica."
 
 msgctxt "WhatsNew"
 msgid "What's new"

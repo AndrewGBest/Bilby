@@ -76,6 +76,9 @@ pub struct Options {
     /// browser's data, returns the line the browser handed back, or nothing when the
     /// window was closed. Defaults to the store's sign-in window; tests pass a stand-in.
     pub signin: Option<SignIn>,
+    /// Told the address a code on screen stands for, when one is shown for the
+    /// person's phone to scan. For tests, which play the phone.
+    pub scanned: Option<Scanned>,
     /// Where the sounds of moving about go, instead of the speakers. For tests.
     pub heard: Option<Heard>,
     /// How an address is opened in the person's browser. For tests.
@@ -115,6 +118,10 @@ pub struct Options {
 pub type Opener = Arc<dyn Fn(&std::path::Path) -> bilby_core::Result<()> + Send + Sync>;
 
 pub type SignIn = Arc<dyn Fn(&str, &std::path::Path) -> bilby_core::Result<Option<String>> + Send + Sync>;
+
+/// What a test's stand-in for the person's phone is given: the address the code on
+/// screen stands for.
+pub type Scanned = Arc<dyn Fn(&str) + Send + Sync>;
 
 /// The answer to "which folder?".
 #[derive(Debug, Clone, PartialEq, Eq)]

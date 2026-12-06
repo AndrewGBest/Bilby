@@ -2354,5 +2354,17 @@
  "The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.": "Longboard на этом телевизоре старше версии, умеющей входить в GOG. Обновите Longboard, чтобы входить с пульта; вместо него открывается окно входа.",
  "Longboard did not answer. Try signing in to GOG again.": "Longboard не ответил. Попробуйте войти в GOG ещё раз.",
  "Longboard could not be used to sign in ({}). The sign-in window is opening instead.": "Не удалось использовать Longboard для входа ({}). Вместо него открывается окно входа.",
- "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, которым можно управлять с пульта, не установлен на этом телевизоре, а для его установки нужен PIN-код устройства. Вместо него открывается окно входа."
+ "Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.": "Longboard, которым можно управлять с пульта, не установлен на этом телевизоре, а для его установки нужен PIN-код устройства. Вместо него открывается окно входа.",
+ "Or sign in to GOG with your phone": "Или войдите в GOG с телефона",
+ "QR code to scan with your phone's camera": "QR-код для сканирования камерой телефона",
+ "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV.": "Отсканируйте этот код камерой телефона. Открывшаяся страница приведёт вас на страницу входа GOG, а затем передаст результат этому телевизору.",
+ "Sign in to GOG with your phone": "Вход в GOG с телефона",
+ "Waiting for your phone…": "Ожидание телефона…",
+ "Couldn't start the sign-in for your phone: {}. Is this TV on your home network?": "Не удалось начать вход для телефона: {}. Подключён ли телевизор к домашней сети?",
+ "No randomness to be had: {}": "Не удалось получить случайные данные: {}",
+ "Nothing came from your phone. Try again.": "С телефона ничего не пришло. Попробуйте ещё раз.",
+ "Scan the code on your TV to sign in.": "Отсканируйте код на телевизоре, чтобы войти.",
+ "Sent. Look at your TV.": "Отправлено. Посмотрите на телевизор.",
+ "What came from your phone was not sealed for this TV. Scan the code again.": "То, что пришло с телефона, запечатано не для этого телевизора. Отсканируйте код ещё раз.",
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "То, что отправляет телефон, запечатано ключом, который есть только в этом коде: сканируйте его там, где вводили бы пароль. Телефон и телевизор должны быть в одной домашней сети."
 }

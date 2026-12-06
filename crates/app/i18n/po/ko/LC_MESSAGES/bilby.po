@@ -2216,6 +2216,10 @@ msgid "Or paste a personal access token (one with no scopes is enough):"
 msgstr "또는 개인 액세스 토큰을 붙여 넣으세요(범위가 없는 토큰이면 충분합니다):"
 
 msgctxt "TvShell"
+msgid "Or sign in to GOG with your phone"
+msgstr "또는 휴대폰으로 GOG에 로그인"
+
+msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Longboard)"
 msgstr "또는 브라우저(Longboard)에서 Steam에 로그인"
 
@@ -2466,6 +2470,10 @@ msgstr "Steam 앱으로 스캔할 QR 코드"
 msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "Steam 앱으로 스캔할 QR 코드"
+
+msgctxt "TvShell"
+msgid "QR code to scan with your phone's camera"
+msgstr "휴대폰 카메라로 스캔할 QR 코드"
 
 msgctxt "TvShell"
 msgid "Queued"
@@ -2822,6 +2830,10 @@ msgstr "같은 네트워크의 휴대폰으로 스캔하세요."
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
 msgstr "휴대폰의 Steam 앱으로 코드를 스캔하세요"
+
+msgctxt "TvShell"
+msgid "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."
+msgstr "휴대폰 카메라로 이 코드를 스캔하세요. 열리는 페이지에서 GOG 로그인으로 이동한 뒤 결과를 이 TV에 전달합니다."
 
 msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
@@ -3228,6 +3240,10 @@ msgstr "GOG에 로그인"
 msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "GOG에 로그인"
+
+msgctxt "TvShell"
+msgid "Sign in to GOG with your phone"
+msgstr "휴대폰으로 GOG에 로그인"
 
 msgctxt "TvShell"
 msgid "Sign in to GitHub for more searches an hour"
@@ -4021,6 +4037,10 @@ msgctxt "SettingsCards"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "코드 입력을 기다리는 중입니다. 이 페이지는 자동으로 업데이트됩니다."
 
+msgctxt "TvShell"
+msgid "Waiting for your phone…"
+msgstr "휴대폰을 기다리는 중…"
+
 msgctxt "SystemBody"
 msgid "Waiting to be installed"
 msgstr "설치 대기 중"
@@ -4120,6 +4140,10 @@ msgstr "어떻게 되나요?"
 msgctxt "TvShell"
 msgid "What you have typed"
 msgstr "입력한 내용"
+
+msgctxt "TvShell"
+msgid "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network."
+msgstr "휴대폰이 보내는 내용은 이 코드에만 들어 있는 키로 봉인됩니다. 비밀번호를 입력해도 되는 곳에서 스캔하세요. 휴대폰과 이 TV가 같은 가정 내 네트워크에 있어야 합니다."
 
 msgctxt "WhatsNew"
 msgid "What's new"

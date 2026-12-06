@@ -776,8 +776,11 @@ export global Store {
     callback connect-steam();
     // "312 games and tools", when signed in.
     in property <string> steam-summary;
-    // GOG: 0 idle, 1 waiting for the sign-in window.
+    // GOG: 0 idle, 1 waiting for the sign-in window (or Longboard), 3 showing a
+    // code for the person's phone to scan.
     in property <int> gog-state;
+    // That code, while it is shown.
+    in property <image> gog-qr;
     in property <bool> gog-available;
     in property <bool> gog-signed-in;
     in property <string> gog-summary;
@@ -986,6 +989,8 @@ export global Store {
     callback steam-cancel();
     callback steam-signout();
     callback gog-signin();
+    // Sign in to GOG with the person's phone: a code on screen to scan.
+    callback gog-signin-phone();
     callback gog-cancel();
     callback gog-signout();
     callback toggle-review-place(string);

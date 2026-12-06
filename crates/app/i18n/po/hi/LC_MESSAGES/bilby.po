@@ -2219,6 +2219,10 @@ msgid "Or paste a personal access token (one with no scopes is enough):"
 msgstr "या पर्सनल एक्सेस टोकन पेस्ट करें (बिना किसी स्कोप वाला काफ़ी है):"
 
 msgctxt "TvShell"
+msgid "Or sign in to GOG with your phone"
+msgstr "या अपने फ़ोन से GOG में साइन इन करें"
+
+msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Longboard)"
 msgstr "या ब्राउज़र (Longboard) में Steam में साइन इन करें"
 
@@ -2469,6 +2473,10 @@ msgstr "Steam ऐप से स्कैन करने के लिए QR क
 msgctxt "TvShell"
 msgid "QR code to scan with the Steam app"
 msgstr "Steam ऐप से स्कैन करने के लिए QR कोड"
+
+msgctxt "TvShell"
+msgid "QR code to scan with your phone's camera"
+msgstr "फ़ोन के कैमरे से स्कैन करने के लिए QR कोड"
 
 msgctxt "TvShell"
 msgid "Queued"
@@ -2825,6 +2833,10 @@ msgstr "उसी नेटवर्क पर किसी फ़ोन से 
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
 msgstr "अपने फ़ोन के Steam ऐप से कोड स्कैन करें"
+
+msgctxt "TvShell"
+msgid "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."
+msgstr "इस कोड को अपने फ़ोन के कैमरे से स्कैन करें। जो पेज खुलता है वह आपको GOG के अपने साइन-इन पर ले जाता है, फिर नतीजा इस टीवी को देता है।"
 
 msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
@@ -3233,6 +3245,10 @@ msgstr "GOG में साइन इन करें"
 msgctxt "TvShell"
 msgid "Sign in to GOG"
 msgstr "GOG में साइन इन करें"
+
+msgctxt "TvShell"
+msgid "Sign in to GOG with your phone"
+msgstr "अपने फ़ोन से GOG में साइन इन करें"
 
 msgctxt "TvShell"
 msgid "Sign in to GitHub for more searches an hour"
@@ -4026,6 +4042,10 @@ msgctxt "SettingsCards"
 msgid "Waiting for you to enter it. This page updates by itself."
 msgstr "आपके कोड डालने का इंतज़ार है। यह पेज अपने-आप अपडेट होता है।"
 
+msgctxt "TvShell"
+msgid "Waiting for your phone…"
+msgstr "आपके फ़ोन का इंतज़ार है…"
+
 msgctxt "SystemBody"
 msgid "Waiting to be installed"
 msgstr "इंस्टॉल होने का इंतज़ार है"
@@ -4125,6 +4145,10 @@ msgstr "क्या होगा?"
 msgctxt "TvShell"
 msgid "What you have typed"
 msgstr "आपने जो लिखा है"
+
+msgctxt "TvShell"
+msgid "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network."
+msgstr "आपका फ़ोन जो भेजता है वह उस कुंजी से सील होता है जो केवल इस कोड में है: इसे वहीं स्कैन करें जहाँ आप पासवर्ड टाइप करते। आपका फ़ोन और यह टीवी एक ही घरेलू नेटवर्क पर होने चाहिए।"
 
 msgctxt "WhatsNew"
 msgid "What's new"

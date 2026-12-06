@@ -2,7 +2,7 @@ use super::*;
 use std::io::{Read, Write};
 
 fn page() -> Page {
-    Page { what: "Address <of> Prowlarr".into(), send: "Send to the TV".into(), done: "Sent.".into() }
+    Page { what: "Address <of> Prowlarr".into(), send: "Send to the TV".into(), done: "Sent.".into(), sealed: false }
 }
 
 /// Ask the server one raw request; its whole answer.
@@ -21,6 +21,41 @@ fn ask(url: &str, request: &str) -> String {
 
 fn path_of(url: &str) -> String {
     format!("/{}", url.strip_prefix("http://").unwrap().split_once('/').unwrap().1)
+}
+
+/// A page for sealed words takes them from the address the phone's browser is sent
+/// to, shows no box, and takes nothing that is typed.
+#[test]
+fn sealed_words_arrive_in_the_address_and_nothing_else_is_taken() {
+    let sealed =
+        Page { what: "Scan the code on your TV".into(), send: String::new(), done: "Sent.".into(), sealed: true };
+    let handoff = start_on("127.0.0.1".parse().unwrap(), sealed).unwrap();
+    let url = handoff.url().to_string();
+    let secret = path_of(&url);
+    // Come without sealed words: told what to do, shown no box.
+    let got = ask(&url, &format!("GET {secret} HTTP/1.1\r\nHost: x\r\n\r\n"));
+    assert!(got.starts_with("HTTP/1.1 200") && got.contains("Scan the code on your TV"), "{got}");
+    assert!(!got.contains("<form") && !got.contains("<textarea"), "{got}");
+    // Typed words are not taken, nor words in an address that are not letters sealed words are made of.
+    let typed = ask(&url, &format!("POST {secret} HTTP/1.1\r\nContent-Length: 8\r\n\r\ntext=abc"));
+    assert!(typed.starts_with("HTTP/1.1 404"), "{typed}");
+    let odd = ask(&url, &format!("GET {secret}?d=a%20b<script> HTTP/1.1\r\n\r\n"));
+    assert!(odd.starts_with("HTTP/1.1 200") && odd.contains("Scan the code"), "{odd}");
+    assert_eq!(handoff.take(), None);
+    // Another address with sealed words: nothing.
+    let wrong = ask(&url, "GET /0123456789abcdef0123456789abcdef?d=AAAA HTTP/1.1\r\n\r\n");
+    assert!(wrong.starts_with("HTTP/1.1 404"));
+    // The real thing: taken as it came, and the phone is thanked.
+    let got = ask(&url, &format!("GET {secret}?d=BwcHBwcH-_abc HTTP/1.1\r\nHost: x\r\n\r\n"));
+    assert!(got.starts_with("HTTP/1.1 200") && got.contains("Sent."), "{got}");
+    std::thread::sleep(Duration::from_millis(300));
+    assert_eq!(handoff.take().as_deref(), Some("BwcHBwcH-_abc"));
+    // And it goes on answering: whoever holds the key may find those words made up,
+    // and the real ones still to come.
+    let again = ask(&url, &format!("GET {secret}?d=second_words HTTP/1.1\r\nHost: x\r\n\r\n"));
+    assert!(again.starts_with("HTTP/1.1 200"), "{again}");
+    std::thread::sleep(Duration::from_millis(300));
+    assert_eq!(handoff.take().as_deref(), Some("second_words"));
 }
 
 #[test]
