@@ -1151,6 +1151,116 @@ mod gog_games {
         }
     }
 
+    /// A piece of extra content as GOG packs one for Linux: files for the game's
+    /// folder, with a `start.sh` and `gameinfo` of its own that are not the game's.
+    fn extra_content() -> Vec<u8> {
+        let mut bytes = b"#!/bin/sh\n# This script was generated using Makeself\nexit 0\n".to_vec();
+        let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        let plain = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Stored);
+        for (name, mode, text) in [
+            ("data/noarch/start.sh", 0o755, &b"#!/bin/sh\nexit 1\n"[..]),
+            ("data/noarch/gameinfo", 0o644, b"Extra\n1.0\n"),
+            ("data/noarch/game/data.bin", 0o644, b"its data, changed"),
+            ("data/noarch/game/extra/skin.bin", 0o644, b"a new skin"),
+        ] {
+            zip.start_file(name, plain.unix_permissions(mode)).unwrap();
+            zip.write_all(text).unwrap();
+        }
+        zip.add_symlink("data/noarch/game/extra/latest", "skin.bin", plain).unwrap();
+        zip.add_symlink("data/noarch/game/extra/out", "../../../elsewhere", plain).unwrap();
+        bytes.extend(zip.finish().unwrap().into_inner());
+        bytes
+    }
+
+    #[test]
+    fn extra_content_is_laid_over_the_game_it_is_for() {
+        let dirs = temp_dirs("gog-extra");
+        std::fs::create_dir_all(&dirs.downloads).unwrap();
+        let (game_file, extra_file) = (dirs.downloads.join("a_game.sh"), dirs.downloads.join("extra.sh"));
+        std::fs::write(&game_file, installer(true)).unwrap();
+        std::fs::write(&extra_file, extra_content()).unwrap();
+        let game = dirs.applications.join("GOG").join("7");
+        // With no game there, nothing is written anywhere.
+        assert!(gog::unpack_over(&extra_file, &game, &mut |_, _| true).is_err());
+        assert!(!game.exists() && !game.with_extension("adding").exists());
+        gog::unpack(&game_file, &game, &mut |_, _| true).unwrap();
+        std::fs::write(game.join("game").join("save.dat"), b"the person's own").unwrap();
+        gog::unpack_over(&extra_file, &game, &mut |_, _| true).unwrap();
+        let read = |inside: &str| std::fs::read(game.join(inside)).unwrap();
+        // Its files are in, in place of the game's by the same name; the rest stays.
+        assert_eq!(read("game/extra/skin.bin"), b"a new skin");
+        assert_eq!(read("game/data.bin"), b"its data, changed");
+        assert_eq!(read("game/run"), b"the game");
+        assert_eq!(read("game/save.dat"), b"the person's own");
+        // What starts the game and what it says of itself are still the game's.
+        assert_eq!(read("start.sh"), b"#!/bin/sh\nexec ./game/run\n");
+        assert_eq!(read("gameinfo"), b"A Game\n1.0\n");
+        #[cfg(unix)]
+        {
+            assert_eq!(std::fs::read_link(game.join("game/extra/latest")).unwrap(), Path::new("skin.bin"));
+            assert!(std::fs::symlink_metadata(game.join("game/extra/out")).is_err(), "a link leading out was made");
+        }
+        assert!(!game.with_extension("adding").exists(), "the folder it was taken out into is left behind");
+        // Stopped, or not an installer: the game is as it was, and nothing is left beside it.
+        assert!(matches!(gog::unpack_over(&extra_file, &game, &mut |_, _| false), Err(Error::Cancelled)));
+        std::fs::write(&extra_file, b"not a zip at all").unwrap();
+        assert!(gog::unpack_over(&extra_file, &game, &mut |_, _| true).is_err());
+        assert!(!game.with_extension("adding").exists());
+        assert_eq!(read("game/extra/skin.bin"), b"a new skin");
+        // A link in the game where the content has a folder: followed where it leads
+        // inside the game, and nothing is written through one that leads out of it.
+        #[cfg(unix)]
+        {
+            let outside = dirs.downloads.join("outside");
+            std::fs::create_dir_all(&outside).unwrap();
+            std::fs::write(&extra_file, extra_content()).unwrap();
+            std::fs::rename(game.join("game/extra"), game.join("game/extra_v2")).unwrap();
+            std::os::unix::fs::symlink("extra_v2", game.join("game/extra")).unwrap();
+            std::fs::remove_file(game.join("game/extra_v2/skin.bin")).unwrap();
+            gog::unpack_over(&extra_file, &game, &mut |_, _| true).unwrap();
+            assert_eq!(read("game/extra_v2/skin.bin"), b"a new skin");
+            assert!(std::fs::symlink_metadata(game.join("game/extra")).unwrap().file_type().is_symlink());
+            std::fs::remove_file(game.join("game/extra")).unwrap();
+            std::os::unix::fs::symlink(&outside, game.join("game/extra")).unwrap();
+            assert!(gog::unpack_over(&extra_file, &game, &mut |_, _| true).is_err());
+            assert_eq!(std::fs::read_dir(&outside).unwrap().count(), 0, "written outside the game");
+            std::fs::remove_file(game.join("game/extra")).unwrap();
+            std::fs::rename(game.join("game/extra_v2"), game.join("game/extra")).unwrap();
+        }
+        // The game has a folder where the content has a file: said, and left alone.
+        std::fs::remove_file(game.join("game/data.bin")).unwrap();
+        std::fs::create_dir_all(game.join("game/data.bin")).unwrap();
+        std::fs::write(&extra_file, extra_content()).unwrap();
+        let said = gog::unpack_over(&extra_file, &game, &mut |_, _| true).unwrap_err().to_string();
+        assert!(said.contains("has a folder where this content has a file"), "{said}");
+        assert!(game.join("game/data.bin").is_dir());
+        std::fs::remove_dir(game.join("game/data.bin")).unwrap();
+        // Installing the game again keeps what was added that the game has no file for.
+        gog::unpack(&game_file, &game, &mut |_, _| true).unwrap();
+        assert_eq!(read("game/extra/skin.bin"), b"a new skin");
+        assert_eq!(read("game/data.bin"), b"its data");
+        let _ = std::fs::remove_dir_all(dirs.downloads.parent().unwrap());
+    }
+
+    #[test]
+    fn extra_content_is_named_with_its_game_and_refused_without_it() {
+        assert_eq!(gog::name_of_add_on(9, "linux", 7), "gog-game://9/linux/for/7");
+        assert_eq!(gog::parts_of("gog-game://9/linux/for/7"), Some((9, "linux")));
+        assert_eq!(gog::game_of("gog-game://9/linux/for/7"), Some(7));
+        assert_eq!(gog::game_of("gog-game://9/linux"), None);
+        for not in [
+            "gog-game://9/linux/for/",
+            "gog-game://9/linux/for/x",
+            "gog-game://9/linux/for/7/8",
+            "gog-game://9/linux/with/7",
+            "gog-game://9/linux/for/../7",
+            "gog-game://9/plan9/for/7",
+            "https://example.org/for/7",
+        ] {
+            assert_eq!((gog::parts_of(not), gog::game_of(not)), (None, None), "{not}");
+        }
+    }
+
     #[test]
     fn a_game_from_the_persons_gog_library_is_planned_and_named() {
         assert_eq!(gog::name_of(7, "linux"), "gog-game://7/linux");
@@ -1188,6 +1298,15 @@ mod gog_games {
         assert!(gog.asked.lock().unwrap().is_empty());
 
         crate::gog_account::lend("LENT");
+        // Extra content for a game that is not here: said before GOG is asked anything.
+        for os in ["linux", "windows"] {
+            let mut extra = game(os);
+            extra.url = gog::name_of_add_on(9, os, 8);
+            let refused =
+                gog::carry_out(&gog, &dirs, &extra, &opened, &[], false, &mut |_, _| true).unwrap_err().to_string();
+            assert!(refused.contains("Install the game first"), "{os}: {refused}");
+        }
+        assert!(gog.asked.lock().unwrap().is_empty());
         let outcome = gog::carry_out(&gog, &dirs, &asset, &opened, &[], false, &mut |_, _| true);
         crate::gog_account::take_back();
         let outcome = outcome.unwrap();

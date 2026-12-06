@@ -140,6 +140,9 @@ struct Product {
     screenshots: Option<Vec<Screenshot>>,
     #[serde(default)]
     downloads: Option<Downloads>,
+    /// `game`, `pack` or `dlc`, as GOG writes them.
+    #[serde(default)]
+    game_type: Option<String>,
 }
 
 #[derive(Deserialize, Default)]
@@ -591,6 +594,25 @@ impl Source for Gog {
         Some("GOG")
     }
 
+    /// The game a piece of extra content is for, to be opened from the content's page.
+    fn add_on_to(&self, key: &str) -> Option<AppSummary> {
+        if !crate::model::valid_key(SourceKind::Gog, key) {
+            return None;
+        }
+        let game = self.game_needed(key)?.to_string();
+        let product = self.lookup(&game).ok()?;
+        let title = product.title.as_deref().map(str::trim).filter(|title| !title.is_empty())?;
+        let mut app = AppSummary::new(AppId::new(SourceKind::Gog, game), title.to_string());
+        app.categories = vec!["games"];
+        app.homepage = product
+            .slug
+            .as_deref()
+            .filter(|slug| slug_ok(slug))
+            .map(store_page)
+            .unwrap_or_else(|| "https://www.gog.com/".to_string());
+        Some(app)
+    }
+
     /// [Run against api.gog.com for Cyberpunk 2077 (1423049311), which lists
     /// Phantom Liberty among its add-ons.]
     fn add_ons(&self, key: &str) -> Vec<AppSummary> {
@@ -722,6 +744,10 @@ impl Source for Gog {
         if through_proton {
             systems.push(Os::Linux);
         }
+        // Extra content the person owns goes into the game it is for: which game
+        // that is, GOG says in the content's other record.
+        let add_on = product.game_type.as_deref() == Some("dlc");
+        let game = (add_on && mine).then(|| self.game_needed(key)).flatten();
         // A game the person's account owns: its installer itself, fetched with their
         // sign-in, comes before GOG's page. (Where GOG lists an installer for that
         // system; a few games have none to download.)
@@ -750,8 +776,16 @@ impl Source for Gog {
                         debug: false,
                     }),
                 };
-                let installer = (mine && of_os().next().is_some())
-                    .then(|| asset("GOG installer", crate::install::gog::name_of(product.id, named), Format::GogGame));
+                // Extra content is named with the game it is for; with no game known
+                // for it there is nothing to put it into, and only its page is offered.
+                let name = match (add_on, game) {
+                    (false, _) => Some(crate::install::gog::name_of(product.id, named)),
+                    (true, Some(game)) => Some(crate::install::gog::name_of_add_on(product.id, named, game)),
+                    (true, None) => None,
+                };
+                let installer = name
+                    .filter(|_| mine && of_os().next().is_some())
+                    .map(|name| asset("GOG installer", name, Format::GogGame));
                 installer.into_iter().chain([asset("Get it on GOG", store_page(&slug), Format::StoreApp)])
             })
             .collect();
@@ -771,6 +805,32 @@ impl Source for Gog {
 }
 
 impl Gog {
+    /// The game a piece of extra content needs, by its number: of those GOG names
+    /// (a game sold in several editions has several), the first the person owns,
+    /// else the first.
+    /// [Seen for a real one, 2026-12-05: `_links.requiresGames` holds one address,
+    /// `https://api.gog.com/v2/games/1854689188?locale=en-US`.]
+    fn game_needed(&self, key: &str) -> Option<u64> {
+        let text = self.http.get(&format!("{}/v2/games/{key}", self.api)).ok()?;
+        let record: Value = serde_json::from_str(&text).ok()?;
+        let named: Vec<u64> = record
+            .get("_links")?
+            .get("requiresGames")?
+            .as_array()?
+            .iter()
+            .take(50)
+            .filter_map(|game| {
+                let address = game.get("href")?.as_str()?;
+                let number = address.strip_prefix("https://api.gog.com/v2/games/")?.split(['?', '#']).next()?;
+                (number.len() <= 20 && number.bytes().all(|b| b.is_ascii_digit()))
+                    .then(|| number.parse().ok())
+                    .flatten()
+            })
+            .collect();
+        let owned = self.owned.read().unwrap();
+        named.iter().find(|game| owned.binary_search(game).is_ok()).or(named.first()).copied()
+    }
+
     /// The game's reviews written in one language (one of Bilby's, by its code).
     fn reviews_spoken(&self, key: &str, code: &str) -> Vec<Review> {
         #[derive(Deserialize)]

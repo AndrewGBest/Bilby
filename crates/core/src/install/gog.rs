@@ -12,6 +12,12 @@
 //!   up to run through Proton (`winrun`).
 //! - **Anywhere else** the installer is opened, as it would be from GOG's website.
 //!
+//! **Extra content** the person owns (GOG's DLC) is an installer of the same kind,
+//! holding only its own files. It goes into the game it is for, which has to be
+//! here already: laid over the game's folder on Linux, run in the game's own
+//! Windows where the game runs through Proton. The game stays what is started and
+//! what is removed; removing the game removes what was added to it.
+//!
 //! The installer's files stay in the downloads folder, under `GOG/<game's number>/`:
 //! keeping them is what GOG sells, and a second install needs no second download.
 //!
@@ -19,8 +25,9 @@
 //! (a DOS game in GOG's own DOSBox) was fetched, checked, unpacked and started. Two
 //! things only the real installer showed: the listing's sizes are rounded, and the
 //! zip holds links. Then a game for Windows, also a DOS game: set up through Proton
-//! and started as the file it brings about itself says. A game in several files, and
-//! a large one, have not been tried.]
+//! and started as the file it brings about itself says. On 2026-12-05 a game for
+//! Windows in three files, 5 GB: fetched, each file checked, and set up. Whether it
+//! then plays was not looked at.]
 
 use super::{Dirs, Outcome};
 use crate::error::{Error, Result};
@@ -35,11 +42,34 @@ pub fn name_of(id: u64, os: &str) -> String {
     format!("gog-game://{id}/{os}")
 }
 
-/// The game's number at GOG and the system the installer is for, from that name.
+/// The same for a piece of extra content, which is of no use without the game it
+/// is for: that game's number comes last (`gog-game://1191925155/linux/for/1854689188`).
+pub fn name_of_add_on(id: u64, os: &str, game: u64) -> String {
+    format!("gog-game://{id}/{os}/for/{game}")
+}
+
+fn number(text: &str) -> Option<u64> {
+    text.parse().ok().filter(|_| text.len() <= 20 && text.bytes().all(|b| b.is_ascii_digit()))
+}
+
+/// The number at GOG of what is to be fetched (a game, or extra content for one) and
+/// the system the installer is for, from that name.
 pub fn parts_of(name: &str) -> Option<(u64, &str)> {
-    let (id, os) = name.strip_prefix("gog-game://")?.split_once('/')?;
-    let id: u64 = id.parse().ok().filter(|_| id.len() <= 20 && id.bytes().all(|b| b.is_ascii_digit()))?;
-    matches!(os, "windows" | "linux" | "mac").then_some((id, os))
+    let mut parts = name.strip_prefix("gog-game://")?.split('/');
+    let (id, os) = (number(parts.next()?)?, parts.next()?);
+    let rest: Vec<&str> = parts.collect();
+    let whole = match rest.as_slice() {
+        [] => true,
+        ["for", game] => number(game).is_some(),
+        _ => false,
+    };
+    (whole && matches!(os, "windows" | "linux" | "mac")).then_some((id, os))
+}
+
+/// The game a piece of extra content is for, where the name is of one.
+pub fn game_of(name: &str) -> Option<u64> {
+    parts_of(name)?;
+    number(name.rsplit_once("/for/")?.1)
 }
 
 /// The folder a game unpacked from a Linux installer lives in, if `program` is inside
@@ -66,6 +96,23 @@ pub fn carry_out(
     let access = gog_account::lent().ok_or_else(|| {
         Error::Unsupported("Sign in to GOG in Settings to install the games you own there.".to_string())
     })?;
+    // Extra content goes into the game it is for, which has to be here already:
+    // said before anything is fetched, not after.
+    let game = game_of(&asset.url);
+    let linux_game = |game: u64| dirs.applications.join("GOG").join(game.to_string());
+    let windows_game = |game: u64| crate::winrun::folder_for(dirs, &name_of(game, "windows"));
+    if let (Some(game), false, true) = (game, only_saved, cfg!(target_os = "linux")) {
+        let here = match os {
+            "linux" => linux_game(game).join("start.sh").is_file(),
+            "windows" => crate::winrun::is_set_up(&windows_game(game)),
+            _ => true,
+        };
+        if !here {
+            return Err(Error::Unsupported(
+                "This is extra content for a game that is not installed here. Install the game first.".to_string(),
+            ));
+        }
+    }
     let all = gog_account::installers(id, &http.get(&gog_account::product_url(id))?)?;
     let of_os = || all.iter().filter(|installer| installer.os == os);
     let installer = of_os()
@@ -84,6 +131,24 @@ pub fn carry_out(
         return Ok(Outcome {
             message: format!("Checked against what GOG says it should be. Saved to {}", kept.display()),
             file: Some(first.clone()),
+            store_managed: false,
+            flatpak_app: None,
+        });
+    }
+    // Extra content: put where its own installer would put it, into the game. The
+    // game stays what is started and what is removed: nothing new is in the menu.
+    if let (Some(game), true) = (game, cfg!(target_os = "linux") && matches!(os, "linux" | "windows")) {
+        match os {
+            "linux" => unpack_over(first, &linux_game(game), progress)?,
+            // Its work is there to be seen once it has written what it says of
+            // itself beside the game's own such file, as each of them does.
+            _ => {
+                crate::winrun::add_to(dirs, &windows_game(game), first, &|prefix| says_of_itself(prefix, id), progress)?
+            }
+        }
+        return Ok(Outcome {
+            message: "Fetched from GOG, checked, and added to the game it is for.".to_string(),
+            file: None,
             store_managed: false,
             flatpak_app: None,
         });
@@ -141,6 +206,15 @@ pub fn carry_out(
         store_managed: false,
         flatpak_app: None,
     })
+}
+
+/// Has something GOG installed (a game, or extra content for one) left the file in
+/// which it says what it is, in one of the folders GOG's installers put games in?
+fn says_of_itself(prefix: &Path, id: u64) -> bool {
+    let games = prefix.join("drive_c").join("GOG Games"); // (not shown)
+    std::fs::read_dir(games)
+        .map(|folders| folders.flatten().any(|folder| folder.path().join(format!("goggame-{id}.info")).is_file()))
+        .unwrap_or(false)
 }
 
 /// How a game set up by GOG's Windows installer is started.
@@ -287,20 +361,20 @@ fn stays_inside(at: &Path, to: &Path) -> bool {
 const MOST_BYTES: u64 = 400 * 1024 * 1024 * 1024;
 const MOST_FILES: usize = 2_000_000;
 
-/// Take the game out of a Linux installer into `into`, and say what starts it. What
-/// was there from an earlier install is replaced, once the new one is whole.
-pub fn unpack(installer: &Path, into: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<PathBuf> {
+fn not_one() -> Error {
+    Error::Unsupported("This is not one of GOG's installers for Linux.".to_string())
+}
+
+/// Take what a Linux installer holds for the game's folder out into `fresh`, a folder
+/// made anew for it. Nothing is left there if it could not all be taken out.
+fn take_out(installer: &Path, fresh: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<()> {
     use std::io::{Read, Write};
-    let not_one = || Error::Unsupported("This is not one of GOG's installers for Linux.".to_string());
     let mut zip = zip::ZipArchive::new(std::fs::File::open(installer)?).map_err(|_| not_one())?;
     if zip.len() > MOST_FILES {
         return Err(not_one());
     }
-    // Unpacked beside where it will live, and moved there whole: stopped half way,
-    // the game that was there before is still there.
-    let fresh = into.with_extension("unpacking");
-    let _ = std::fs::remove_dir_all(&fresh);
-    std::fs::create_dir_all(&fresh)?;
+    let _ = std::fs::remove_dir_all(fresh);
+    std::fs::create_dir_all(fresh)?;
     // Links are made last, when every file is in its place: see below.
     let mut links: Vec<(PathBuf, String)> = Vec::new();
     let mut done = (|| -> Result<()> {
@@ -361,8 +435,92 @@ pub fn unpack(installer: &Path, into: &Path, progress: &mut dyn FnMut(u64, Optio
         Ok(())
     })();
     if done.is_ok() {
-        done = make_links(&fresh, links);
+        done = make_links(fresh, links);
     }
+    if done.is_err() {
+        let _ = std::fs::remove_dir_all(fresh);
+    }
+    done
+}
+
+/// Take a piece of extra content out of its Linux installer and lay it over the game
+/// it is for, as GOG's own installer of it does: each of its files goes where it
+/// says, in place of one the game had by that name. What starts the game, and what
+/// the game says of itself, stay the game's own.
+///
+/// [Run for real on Arch on 2026-12-05 with a real account: a skin for a game for
+/// Linux, 11 MB. Its installer held six files, all under `docs/` and `game/`, and no
+/// `start.sh` or `gameinfo` of its own: the game had exactly those six more
+/// afterwards and nothing else was changed. Whether the game shows the skin was not
+/// looked at.]
+///
+/// Stopped half way, the game has some of the content's files and not others:
+/// adding it again makes it whole. Installing the game again keeps what was added
+/// (see `carry_over`), unless the game itself has a file by the same name.
+pub fn unpack_over(installer: &Path, game: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<()> {
+    if !game.join("start.sh").is_file() {
+        return Err(Error::Unsupported(
+            "This is extra content for a game that is not installed here. Install the game first.".to_string(),
+        ));
+    }
+    let fresh = game.with_extension("adding");
+    take_out(installer, &fresh, progress)?;
+    for the_games_own in ["start.sh", "gameinfo"] {
+        let _ = std::fs::remove_file(fresh.join(the_games_own));
+    }
+    let laid = lay_over(&fresh, game, game, 0);
+    let _ = std::fs::remove_dir_all(&fresh);
+    laid
+}
+
+/// Move everything in `from` into `onto`, folder by folder, in place of any file
+/// there by the same name. Links are moved as links and never followed. A folder is
+/// never removed to make room for a file: that would be the game's, or the person's.
+///
+/// Where the content has a folder and the game has a link by that name, the content
+/// goes where the link leads, as it would with GOG's own installer, if that is a
+/// folder inside the game. Anywhere else, nothing is written through it.
+fn lay_over(from: &Path, onto: &Path, game: &Path, depth: usize) -> Result<()> {
+    if depth > 64 {
+        return Err(not_one());
+    }
+    for entry in std::fs::read_dir(from)? {
+        let entry = entry?;
+        let (source, dest) = (entry.path(), onto.join(entry.file_name()));
+        let there = std::fs::symlink_metadata(&dest).ok();
+        match (entry.file_type()?.is_dir(), there) {
+            (true, Some(there)) if there.is_dir() => {
+                lay_over(&source, &dest, game, depth + 1)?;
+                continue;
+            }
+            (true, Some(there)) if there.file_type().is_symlink() => {
+                let leads = std::fs::canonicalize(&dest).ok().filter(|to| to.is_dir());
+                let inside = std::fs::canonicalize(game).ok().zip(leads).filter(|(game, to)| to.starts_with(game));
+                let Some((_, to)) = inside else { return Err(not_one()) };
+                lay_over(&source, &to, game, depth + 1)?;
+                continue;
+            }
+            (false, Some(there)) if there.is_dir() => {
+                return Err(Error::Unsupported(format!(
+                    "The game has a folder where this content has a file: {}",
+                    dest.display()
+                )));
+            }
+            (_, Some(_)) => std::fs::remove_file(&dest)?,
+            (_, None) => {}
+        }
+        std::fs::rename(&source, &dest)?;
+    }
+    Ok(())
+}
+
+/// Take the game out of a Linux installer into `into`, and say what starts it. What
+/// was there from an earlier install is replaced, once the new one is whole.
+pub fn unpack(installer: &Path, into: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<PathBuf> {
+    // Unpacked beside where it will live, and moved there whole: stopped half way,
+    // the game that was there before is still there.
+    let fresh = into.with_extension("unpacking");
+    let done = take_out(installer, &fresh, progress);
     // What starts it is a file of the game's own, not a link to one.
     let start = fresh.join("start.sh");
     let whole = done.and_then(|()| match std::fs::symlink_metadata(&start).is_ok_and(|start| start.is_file()) {

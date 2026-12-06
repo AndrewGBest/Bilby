@@ -2310,5 +2310,9 @@
  "Scan the code on your TV to sign in.": "サインインするにはテレビのコードを読み取ってください。",
  "Sent. Look at your TV.": "送信しました。テレビを見てください。",
  "What came from your phone was not sealed for this TV. Scan the code again.": "スマートフォンから届いたものは、このテレビ用に封がされていませんでした。もう一度コードを読み取ってください。",
- "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "スマートフォンが送る内容は、このコードの中にだけある鍵で封をされます。パスワードを入力してもよい場所で読み取ってください。スマートフォンとこのテレビは同じ家庭内ネットワークにある必要があります。"
+ "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network.": "スマートフォンが送る内容は、このコードの中にだけある鍵で封をされます。パスワードを入力してもよい場所で読み取ってください。スマートフォンとこのテレビは同じ家庭内ネットワークにある必要があります。",
+ "Fetched from GOG, checked, and added to the game it is for.": "GOG から取得して確認し、対象のゲームに追加しました。",
+ "The game has a folder where this content has a file: {}": "このコンテンツがファイルを置く場所に、ゲームのフォルダーがあります: {}",
+ "This is extra content for a game that is not installed here. Install the game first.": "これは、ここにインストールされていないゲームの追加コンテンツです。先にゲームをインストールしてください。",
+ "It is put into the game it is for, which has to be installed here already": "対象のゲームの中に置かれます。そのゲームがここにインストール済みである必要があります"
 }

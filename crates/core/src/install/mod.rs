@@ -211,7 +211,11 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
         }
         Format::GogGame => {
             let made_for = gog::parts_of(&asset.url).map(|(_, os)| os);
+            let extra = gog::game_of(&asset.url).is_some();
             let last = match (made_for, p.os) {
+                (Some("windows" | "linux"), crate::platform::Os::Linux) if extra => {
+                    "It is put into the game it is for, which has to be installed here already"
+                }
                 (Some("windows"), crate::platform::Os::Linux) => {
                     "It is set up to run on Linux through Proton, in a folder of its own"
                 }
