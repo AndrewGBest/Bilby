@@ -1353,8 +1353,8 @@ msgid "Games you own there and have not installed. Open one to install it."
 msgstr "你在那里拥有但尚未安装的游戏。打开其中一个即可安装。"
 
 msgctxt "SettingsCards"
-msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again."
-msgstr "你加入 Steam 或 GOG 愿望单的游戏会加入你的收藏，Bilby 会在那里显示价格，并在有游戏促销时告诉你。Bilby 每天至少查看一次。你从收藏中移除的游戏不会再被加入。"
+msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again."
+msgstr "你加入 Steam 或 GOG 愿望单的游戏会加入你的收藏，Bilby 会在那里显示价格，并在有游戏促销时告诉你。Bilby 会在你登录时查看，之后不时再看：GOG 的每天几次，Steam 的则在你的 Steam 库更新时。你从收藏中移除的游戏不会再被加入。"
 
 msgctxt "SettingsSections"
 msgid "General"

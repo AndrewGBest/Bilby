@@ -2416,10 +2416,10 @@
  "Wishlists": "Listas de deseos",
  "Add wishlist games to Favourites": "Añadir a Favoritos los juegos de tu lista de deseos",
  "Add games on your Steam and GOG wishlists to Favourites": "Añadir a Favoritos los juegos de tus listas de deseos de Steam y GOG",
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.": "Los juegos que pones en tu lista de deseos de Steam o GOG se añaden a tus Favoritos, donde Bilby muestra su precio y te avisa cuando alguno está en oferta. Bilby lo mira al menos una vez al día. Un juego que quitas de tus Favoritos no se vuelve a añadir.",
  "{} from your wishlist is now in your Favourites.": "{} de tu lista de deseos ya está en tus Favoritos.",
  "{n} game from your wishlist is now in your Favourites.": [
   "{n} juego de tu lista de deseos ya está en tus Favoritos.",
   "{n} juegos de tu lista de deseos ya están en tus Favoritos."
- ]
+ ],
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Los juegos que pones en tu lista de deseos de Steam o GOG se añaden a tus Favoritos, donde Bilby muestra su precio y te avisa cuando alguno está en oferta. Bilby mira cuando inicias sesión y luego de vez en cuando: la de GOG varias veces al día, y la de Steam cada vez que se actualiza tu biblioteca de Steam. Un juego que quitas de tus Favoritos no se vuelve a añadir."
 }

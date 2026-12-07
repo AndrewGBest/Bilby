@@ -2544,7 +2544,6 @@
  "Wishlists": "قوائم الرغبات",
  "Add wishlist games to Favourites": "إضافة ألعاب قائمة الرغبات إلى المفضلة",
  "Add games on your Steam and GOG wishlists to Favourites": "إضافة ألعاب قوائم رغباتك في Steam وGOG إلى المفضلة",
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.": "الألعاب التي تضعها في قائمة رغباتك على Steam أو GOG تُضاف إلى مفضلتك، حيث يعرض Bilby سعرها ويخبرك عندما تُخفَّض إحداها. يتحقق Bilby مرة واحدة يوميًا على الأقل. اللعبة التي تزيلها من مفضلتك لا تُضاف مرة أخرى.",
  "{} from your wishlist is now in your Favourites.": "أصبحت {} من قائمة رغباتك الآن في مفضلتك.",
  "{n} game from your wishlist is now in your Favourites.": [
   "{n} لعبة من قائمة رغباتك أصبحت في مفضلتك.",
@@ -2553,5 +2552,6 @@
   "{n} ألعاب من قائمة رغباتك أصبحت في مفضلتك.",
   "{n} لعبة من قائمة رغباتك أصبحت في مفضلتك.",
   "{n} لعبة من قائمة رغباتك أصبحت في مفضلتك."
- ]
+ ],
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "الألعاب التي تضعها في قائمة رغباتك على Steam أو GOG تُضاف إلى مفضلتك، حيث يعرض Bilby سعرها ويخبرك عندما تُخفَّض إحداها. يتحقق Bilby عند تسجيل دخولك، ثم من حين لآخر: قائمة GOG بضع مرات يوميًا، وقائمة Steam كلما حُدّثت مكتبتك على Steam. اللعبة التي تزيلها من مفضلتك لا تُضاف مرة أخرى."
 }

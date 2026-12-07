@@ -66,7 +66,10 @@ pub const STEAM_SCRIPT: &str = r#"
     fetch('/dynamicstore/userdata/?t=' + Date.now(), { credentials: 'include', cache: 'no-store' })
       .then(function (answer) { return answer.json(); })
       .then(function (data) {
-        window.ipc.postMessage(JSON.stringify({ steamid: String(user.steamid), owned: data.rgOwnedApps || [], wishlist: data.rgWishlist || [] }));
+        var said = { steamid: String(user.steamid), owned: data.rgOwnedApps || [] };
+        // The wishlist only where Steam gave one: its silence is not an empty list.
+        if (Array.isArray(data.rgWishlist)) said.wishlist = data.rgWishlist;
+        window.ipc.postMessage(JSON.stringify(said));
       })
       .catch(function () { sent = false; });
   }

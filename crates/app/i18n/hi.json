@@ -2416,10 +2416,10 @@
  "Wishlists": "विशलिस्ट",
  "Add wishlist games to Favourites": "विशलिस्ट के गेम पसंदीदा में जोड़ें",
  "Add games on your Steam and GOG wishlists to Favourites": "अपनी Steam और GOG विशलिस्ट के गेम पसंदीदा में जोड़ें",
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.": "आप अपनी Steam या GOG विशलिस्ट में जो गेम डालते हैं, वे आपके पसंदीदा में जुड़ जाते हैं, जहाँ Bilby उनकी कीमत दिखाता है और किसी के सेल पर आने पर आपको बताता है। Bilby दिन में कम से कम एक बार देखता है। जो गेम आप पसंदीदा से हटा देते हैं, वह फिर से नहीं जोड़ा जाता।",
  "{} from your wishlist is now in your Favourites.": "आपकी विशलिस्ट का {} अब आपके पसंदीदा में है।",
  "{n} game from your wishlist is now in your Favourites.": [
   "आपकी विशलिस्ट का {n} गेम अब आपके पसंदीदा में है।",
   "आपकी विशलिस्ट के {n} गेम अब आपके पसंदीदा में हैं।"
- ]
+ ],
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "आप अपनी Steam या GOG विशलिस्ट में जो गेम डालते हैं, वे आपके पसंदीदा में जुड़ जाते हैं, जहाँ Bilby उनकी कीमत दिखाता है और किसी के सेल पर आने पर आपको बताता है। Bilby आपके साइन इन करने पर देखता है, फिर समय-समय पर: GOG की दिन में कुछ बार, और Steam की हर बार जब आपकी Steam लाइब्रेरी अपडेट होती है। जो गेम आप पसंदीदा से हटा देते हैं, वह फिर से नहीं जोड़ा जाता।"
 }

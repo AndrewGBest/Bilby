@@ -494,7 +494,8 @@ fn a_download_is_paused_resumed_or_let_go_from_its_page_and_the_library() {
 #[test]
 fn games_on_a_wishlist_join_the_favourites_once() {
     use bilby_core::model::SourceKind;
-    let seed = r#"{"settings":{"welcomed":true},"favourites":[{"id":"gog:7","name":"Messiah"}]}"#;
+    let seed = r#"{"settings":{"welcomed":true},"favourites":[{"id":"gog:7","name":"Messiah"}],
+        "gog":{"user":"48628349957132247","owned":[]}}"#;
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
     let ids = || s.app.state().favourites.iter().map(|favourite| favourite.id.clone()).collect::<Vec<_>>();
     // GOG's wishlist, named by GOG's public listing: what is new joins the

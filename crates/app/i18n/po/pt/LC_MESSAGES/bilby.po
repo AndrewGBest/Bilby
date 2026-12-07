@@ -1353,8 +1353,8 @@ msgid "Games you own there and have not installed. Open one to install it."
 msgstr "Jogos que tem lá e ainda não instalou. Abra um para o instalar."
 
 msgctxt "SettingsCards"
-msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again."
-msgstr "Os jogos que você coloca na sua lista de desejos da Steam ou da GOG são adicionados aos seus Favoritos, onde o Bilby mostra o preço deles e avisa quando algum entra em promoção. O Bilby verifica pelo menos uma vez por dia. Um jogo que você tira dos Favoritos não é adicionado de novo."
+msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again."
+msgstr "Os jogos que você coloca na sua lista de desejos da Steam ou da GOG são adicionados aos seus Favoritos, onde o Bilby mostra o preço deles e avisa quando algum entra em promoção. O Bilby verifica quando você entra e depois de tempos em tempos: a da GOG algumas vezes por dia, e a da Steam sempre que sua biblioteca da Steam é atualizada. Um jogo que você tira dos Favoritos não é adicionado de novo."
 
 msgctxt "SettingsSections"
 msgid "General"

@@ -807,30 +807,60 @@ impl App {
         if state.settings.leave_wishlists || state.settings.family_mode {
             return;
         }
+        // Whose wishlist it is: what was seen on it is kept apart from anyone else's.
+        // And signed out, or in as someone else, by the time it is named: not theirs.
+        let (whose, generation) = match kind {
+            SourceKind::Steam => {
+                (self.steam.read().unwrap().as_ref().map(|account| account.steamid.clone()), &self.steam_generation)
+            }
+            SourceKind::Gog => {
+                (self.gog.read().unwrap().as_ref().map(|account| account.user.clone()), &self.gog_generation)
+            }
+            _ => return,
+        };
+        let Some(whose) = whose else { return };
+        let list = format!("{}:{whose}", kind.prefix());
+        let generation = (kind, generation.load(Ordering::SeqCst));
         let favourites = state.favourites.clone();
         let installed: Vec<String> = state.library.iter().map(|app| app.id.to_lowercase()).collect();
         let seen = self.dirs.config.join("wishlists-seen.json");
         self.job(
-            move |app| {
-                // Not the person's own game: installed, or owned in its store.
-                let theirs = |id: &str| {
-                    installed.contains(&id.to_lowercase()) || AppId::parse(id).is_some_and(|id| app.owns(&id))
-                };
-                // GOG's are named by its public listing, as the games the person owns
-                // there are, whether or not GOG is searched; Steam's by its source.
-                let names = |keys: &[String]| match kind {
-                    SourceKind::Gog => {
-                        let ids: Vec<u64> = keys.iter().filter_map(|key| key.parse().ok()).collect();
-                        bilby_core::gog_titles::names(app.catalog().http().as_ref(), &ids)
-                            .into_iter()
-                            .map(|title| (title.id.to_string(), title.title))
-                            .collect()
-                    }
-                    _ => app.catalog().names(kind, keys),
-                };
-                bilby_core::wishlist::bring(kind, &wished, &favourites, &seen, theirs, names)
+            {
+                let (list, seen) = (list.clone(), seen.clone());
+                move |app| {
+                    // Not the person's own game: installed, or owned in its store.
+                    let theirs = |id: &str| {
+                        installed.contains(&id.to_lowercase()) || AppId::parse(id).is_some_and(|id| app.owns(&id))
+                    };
+                    // GOG's are named by its public listing, as the games the person
+                    // owns there are, whether or not GOG is searched; Steam's by its
+                    // source.
+                    let names = |keys: &[String]| match kind {
+                        SourceKind::Gog => {
+                            let ids: Vec<u64> = keys.iter().filter_map(|key| key.parse().ok()).collect();
+                            bilby_core::gog_titles::names(app.catalog().http().as_ref(), &ids)
+                                .into_iter()
+                                .map(|title| (title.id.to_string(), title.title))
+                                .collect()
+                        }
+                        _ => app.catalog().names(kind, keys),
+                    };
+                    bilby_core::wishlist::bring(kind, &list, &wished, &favourites, &seen, theirs, names)
+                }
             },
-            |app, ui, brought| app.show_brought(ui, brought),
+            move |app, ui, found: bilby_core::wishlist::Found| {
+                let now = match generation.0 {
+                    SourceKind::Steam => app.steam_generation.load(Ordering::SeqCst),
+                    _ => app.gog_generation.load(Ordering::SeqCst),
+                };
+                if now != generation.1 {
+                    return;
+                }
+                app.show_brought(ui, found.favourites);
+                // Noted only once they are among the favourites: a game noted and then
+                // not kept (Bilby closed meanwhile) would never be brought.
+                bilby_core::wishlist::note(&list, &found.seen, &seen);
+            },
         );
     }
 

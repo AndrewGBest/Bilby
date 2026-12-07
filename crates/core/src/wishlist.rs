@@ -1,42 +1,63 @@
 //! Games on the person's store wishlists, brought into their favourites, where
 //! Bilby shows what they cost and says when one goes on sale (see `price_watch`).
 //!
-//! Each game is brought once: what each store's wishlist held when it was last
-//! looked at is kept on this device, and only a game new to it since then is
-//! brought. So a game the person took out of their favourites stays out, though it
-//! is still on their wishlist; and the first look brings the whole wishlist.
+//! Each game is brought once: what each wishlist has held is kept on this device,
+//! by store and account, and only a game not seen on it before is brought. So a game
+//! the person took out of their favourites stays out, though it is still on their
+//! wishlist; and the first look brings the whole wishlist. What was seen is only
+//! ever added to: an answer that says nothing (a store's bad moment) forgets nothing.
+//!
+//! [Run against Steam with a Web API key on 2026-12-06: `GetWishlist` answered and
+//! `GetItems` named every game on a long wishlist. Steam's
+//! `access_token=` way (a phone sign-in) not tried. GOG's `wishlist.json` with a
+//! sign-in's key answered, with an empty list, for an account whose wishlist was
+//! not seen otherwise.]
 
 use crate::model::SourceKind;
 use crate::state::Favourite;
 use std::collections::BTreeMap;
 use std::path::Path;
+use std::sync::Mutex;
 
-/// The most games brought from one look at one wishlist: the rest come at the next.
+/// The most games named from one look at one wishlist: the rest come at the next.
 pub const MOST: usize = 300;
 
-/// What each store's wishlist held when it was last looked at, by store.
+/// One change to the file of what was seen at a time: two stores may be looked at
+/// together, and neither's must be lost.
+static NOTING: Mutex<()> = Mutex::new(());
+
+/// What each wishlist has held, by store and account (`steam:<account>`).
 fn seen(file: &Path) -> BTreeMap<String, Vec<String>> {
     std::fs::read_to_string(file).ok().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or_default()
 }
 
-/// The games on a store's wishlist to bring into the favourites now, given what the
-/// wishlist holds (`wished`, the store's own keys, in its order). A game is brought
-/// when it is new to the wishlist since the last look, is not a favourite already,
-/// is not the person's own (`theirs`, by id), and `names` knows what it is called
-/// (`names` is asked for at most `MOST` of them at once, and answers with the key and
-/// the name of each it knows). One it did not name is brought at a later look.
+/// What a look at a wishlist found: the games to bring, and what to note as seen
+/// once they are among the favourites (see `note`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Found {
+    pub favourites: Vec<Favourite>,
+    pub seen: Vec<String>,
+}
+
+/// The games on a wishlist to bring into the favourites now, given what it holds
+/// (`wished`, the store's own keys, in its order) and whose it is (`list`, as
+/// `steam:<account>`). A game is brought when it was not seen on that wishlist
+/// before, is not a favourite already, is not the person's own (`theirs`, by id),
+/// and `names` knows what it is called (`names` is asked for at most `MOST` at once,
+/// and answers with the key and the name of each it knows). Where `names` answered
+/// at all, one it did not name (no longer sold, say) is given up; where it did not
+/// (no network), all are asked for again at a later look, as is what is past `MOST`.
 pub fn bring(
     kind: SourceKind,
+    list: &str,
     wished: &[String],
     favourites: &[Favourite],
     seen_file: &Path,
     theirs: impl Fn(&str) -> bool,
     names: impl FnOnce(&[String]) -> Vec<(String, String)>,
-) -> Vec<Favourite> {
-    let store = kind.prefix();
-    let id_of = |key: &str| format!("{store}:{key}");
-    let mut all = seen(seen_file);
-    let before = all.get(store).cloned().unwrap_or_default();
+) -> Found {
+    let id_of = |key: &str| format!("{}:{key}", kind.prefix());
+    let before = seen(seen_file).remove(list).unwrap_or_default();
     let mut fresh: Vec<&String> = Vec::new();
     for key in wished {
         let id = id_of(key);
@@ -47,13 +68,13 @@ pub fn bring(
     }
     let asked: Vec<String> = fresh.iter().take(MOST).map(|key| (*key).clone()).collect();
     let named = if asked.is_empty() { Vec::new() } else { names(&asked) };
-    let brought: Vec<Favourite> = asked
+    let favourites: Vec<Favourite> = asked
         .iter()
         .filter_map(|key| {
             let (_, name) = named.iter().find(|(named, name)| named == key && !name.trim().is_empty())?;
             Some(Favourite {
                 id: id_of(key),
-                name: name.trim().to_string(),
+                name: name.trim().chars().take(200).collect(),
                 author: String::new(),
                 summary: String::new(),
                 // The person put it on their own wishlist: not a list someone else wrote.
@@ -61,14 +82,29 @@ pub fn bring(
             })
         })
         .collect();
-    // Noted as seen: the wishlist as it is now, but for what was to be brought and was
-    // not (not named, or past the most at once), which is brought at a later look.
-    let later = |key: &String| fresh.contains(&key) && !brought.iter().any(|favourite| favourite.id == id_of(key));
-    all.insert(store.to_string(), wished.iter().filter(|key| !later(key)).cloned().collect());
+    let later = |key: &String| {
+        fresh.contains(&key)
+            && !favourites.iter().any(|favourite| favourite.id == id_of(key))
+            && (named.is_empty() || !asked.contains(key))
+    };
+    let seen = wished.iter().filter(|key| !later(key)).cloned().collect();
+    Found { favourites, seen }
+}
+
+/// Note these as seen on a wishlist (`list`, as for `bring`), with what was seen there
+/// before.
+pub fn note(list: &str, seen_now: &[String], seen_file: &Path) {
+    let _one_at_a_time = NOTING.lock().unwrap_or_else(|e| e.into_inner());
+    let mut all = seen(seen_file);
+    let kept = all.entry(list.to_string()).or_default();
+    for key in seen_now {
+        if !kept.contains(key) {
+            kept.push(key.clone());
+        }
+    }
     if let Ok(text) = serde_json::to_string(&all) {
         let _ = crate::state::write_private(seen_file, text.as_bytes());
     }
-    brought
 }
 
 /// A wishlist as Steam's Web API words it (`IWishlistService/GetWishlist`): the ids,

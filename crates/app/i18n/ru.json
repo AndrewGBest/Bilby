@@ -2448,11 +2448,11 @@
  "Wishlists": "Списки желаемого",
  "Add wishlist games to Favourites": "Добавлять игры из списка желаемого в избранное",
  "Add games on your Steam and GOG wishlists to Favourites": "Добавлять игры из списков желаемого Steam и GOG в избранное",
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.": "Игры, которые вы добавляете в список желаемого Steam или GOG, попадают в избранное, где Bilby показывает их цену и сообщает, когда на какую-то из них скидка. Bilby проверяет не реже раза в день. Игра, которую вы убрали из избранного, снова не добавляется.",
  "{} from your wishlist is now in your Favourites.": "{} из списка желаемого теперь в избранном.",
  "{n} game from your wishlist is now in your Favourites.": [
   "{n} игра из списка желаемого теперь в избранном.",
   "{n} игры из списка желаемого теперь в избранном.",
   "{n} игр из списка желаемого теперь в избранном."
- ]
+ ],
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Игры, которые вы добавляете в список желаемого Steam или GOG, попадают в избранное, где Bilby показывает их цену и сообщает, когда на какую-то из них скидка. Bilby проверяет при входе, а затем время от времени: список GOG несколько раз в день, а Steam — каждый раз, когда обновляется ваша библиотека Steam. Игра, которую вы убрали из избранного, снова не добавляется."
 }
