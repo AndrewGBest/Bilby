@@ -920,6 +920,9 @@ export component TvShell inherits Rectangle {
     // be a list with nothing in it for the remote to rest on.)
     property <bool> has-files: (!Store.is-website && (Store.options.length > 1 || Store.versions.length > 1 || (Store.options.length > 0 && Store.hidden.length > 0))) || root.choices > 0;
     property <bool> has-reviews: Store.reviews.length > 0;
+    // A game's achievements, as the person has them: a row of them after the reviews.
+    property <bool> has-ach: Store.achievements-summary != "";
+    property <int> ach: 0;
     // Something the app needs first, which the store can install (FUSE, Steam).
     property <bool> has-helper: Store.helper-id != "";
     property <int> helper-idx: !has-helper ? -1 : has-files ? 3 : 2;
@@ -1281,17 +1284,20 @@ export component TvShell inherits Rectangle {
     // In the opened description: 0 is the text, 1 and up its links.
     property <int> link: 0;
     function sec-exists(n: int) -> bool {
-        return n == 0 || (n == 1 && root.has-pics) || (n == 2 && root.has-about) || (n == 3 && (root.has-reviews || root.can-review)) || n == 4 || (n == 5 && Store.safety.length > 0);
+        return n == 0 || (n == 1 && root.has-pics) || (n == 2 && root.has-about) || (n == 3 && (root.has-reviews || root.can-review)) || n == 4 || (n == 5 && Store.safety.length > 0) || (n == 6 && root.has-ach);
     }
+    // The sections in the order they are shown: 0 to 3, then 6 (achievements), 4, 5.
     function sec-down() {
         if (root.sec < 1 && root.sec-exists(1)) { root.sec = 1; }
         else if (root.sec < 2 && root.sec-exists(2)) { root.sec = 2; }
         else if (root.sec < 3 && root.sec-exists(3)) { root.sec = 3; }
-        else if (root.sec < 4) { root.sec = 4; }
+        else if (root.sec < 4 && root.sec-exists(6)) { root.sec = 6; }
+        else if (root.sec < 4 || root.sec == 6) { root.sec = 4; }
         else if (root.sec < 5 && root.sec-exists(5)) { root.sec = 5; }
     }
     function sec-up() {
-        if (root.sec > 4) { root.sec = 4; }
+        if (root.sec == 5) { root.sec = 4; }
+        else if (root.sec == 4 && root.sec-exists(6)) { root.sec = 6; }
         else if (root.sec > 3 && root.sec-exists(3)) { root.sec = 3; }
         else if (root.sec > 2 && root.sec-exists(2)) { root.sec = 2; }
         else if (root.sec > 1 && root.sec-exists(1)) { root.sec = 1; }
@@ -1329,6 +1335,7 @@ export component TvShell inherits Rectangle {
         root.reading = false;
         root.writing = false;
         root.rev = 0;
+        root.ach = 0;
         root.act = 0;
         root.files = false;
         root.ver-open = false;
@@ -1974,6 +1981,13 @@ export component TvShell inherits Rectangle {
                     // Where the app comes from: OK opens its page there, in Longboard.
                     if ((event.text == Key.Return || event.text == " ") && Store.source-page != "") {
                         Store.open-url(Store.source-page);
+                    }
+                } else if (root.sec == 6) {
+                    // The row of achievements: sideways along it; each says all there is.
+                    if (event.text == Key.RightArrow) {
+                        root.ach = min(Store.achievements.length - 1, root.ach + 1);
+                    } else if (event.text == Key.LeftArrow) {
+                        root.ach = max(0, root.ach - 1);
                     }
                 } else if (root.sec == 4) {
                     // The details: nothing to press.
@@ -3391,7 +3405,8 @@ export component TvShell inherits Rectangle {
             property <length> pics-h: root.has-pics ? 156 * u : 0;
             property <length> about-h: root.has-about ? 158 * u : 0;
             property <length> revs-h: root.has-reviews ? 176 * u : root.can-review ? 50 * u : 0;
-            property <length> wanted: root.sec == 0 || root.files ? 0 : (root.sec == 1 ? self.head-h : root.sec == 2 ? self.head-h + self.pics-h : root.sec == 3 ? self.head-h + self.pics-h + self.about-h : root.sec == 4 ? self.head-h + self.pics-h + self.about-h + self.revs-h : column.preferred-height) - 56 * u;
+            property <length> ach-h: root.has-ach ? 168 * u : 0;
+            property <length> wanted: root.sec == 0 || root.files ? 0 : (root.sec == 1 ? self.head-h : root.sec == 2 ? self.head-h + self.pics-h : root.sec == 3 ? self.head-h + self.pics-h + self.about-h : root.sec == 6 ? self.head-h + self.pics-h + self.about-h + self.revs-h : root.sec == 4 ? self.head-h + self.pics-h + self.about-h + self.revs-h + self.ach-h : column.preferred-height) - 56 * u;
             property <length> shift: max(0, min(self.wanted, column.preferred-height - self.height + 20 * u));
            column := VerticalLayout {
             x: margin;
@@ -3734,6 +3749,59 @@ export component TvShell inherits Rectangle {
                                     Text { y: 0; width: parent.width; height: 44 * u; text: review.text; color: Theme.text; font-size: 12 * u; wrap: word-wrap; overflow: elide; vertical-alignment: TextVerticalAlignment.top; }
                                 }
                                 Text { text: review.meta; color: Theme.text-dim; font-size: 12 * u; overflow: elide; }
+                            }
+                        }
+                    }
+                }
+            }
+            // ---- achievements: a row of them, earned first ----
+            if root.has-ach && !root.files : VerticalLayout {
+                spacing: 8 * u;
+                Text {
+                    text: @tr("Achievements") + "   " + Store.achievements-summary + (Store.achievements-hidden != "" ? "  ·  " + Store.achievements-hidden : "");
+                    color: root.sec == 6 ? Theme.text : Theme.text-dim;
+                    font-size: 13 * u;
+                    font-weight: 700;
+                    overflow: elide;
+                }
+                Rectangle {
+                    height: 118 * u;
+                    clip: true;
+                    Rectangle {
+                        x: -max(0, root.ach - 2) * 292 * u;
+                        width: Store.achievements.length * 292 * u;
+                        animate x { duration: Theme.smooth; easing: ease-out; }
+                        for one[i] in Store.achievements : Rectangle {
+                            property <bool> focused: root.sec == 6 && root.ach == i;
+                            x: i * 292 * u + 3 * u;
+                            y: 3 * u;
+                            width: 280 * u;
+                            height: 112 * u;
+                            border-radius: 10 * u;
+                            background: self.focused ? Theme.surface-2 : Theme.surface;
+                            border-width: self.focused ? 2 * u : 0.5 * u;
+                            border-color: self.focused ? Theme.focus : one.earned ? Theme.ok.with-alpha(0.5) : Theme.stroke;
+                            clip: true;
+                            accessible-role: text;
+                            accessible-label: one.name + ". " + one.about + ". " + (one.earned ? one.when : @tr("Not earned yet") + (one.rarity != "" ? ". " + one.rarity : ""));
+                            accessible-item-selected: self.focused;
+                            TouchArea {
+                                clicked => {
+                                    root.sec = 6;
+                                    root.ach = i;
+                                }
+                            }
+                            VerticalLayout {
+                                padding: 12 * u;
+                                spacing: 4 * u;
+                                alignment: start;
+                                Text { text: (one.earned ? "✓  " : "") + one.name; color: one.earned ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; overflow: elide; }
+                                Rectangle {
+                                    height: 36 * u;
+                                    clip: true;
+                                    Text { y: 0; width: parent.width; height: 32 * u; text: one.about; color: Theme.text; font-size: 12 * u; wrap: word-wrap; overflow: elide; vertical-alignment: TextVerticalAlignment.top; }
+                                }
+                                Text { text: one.earned ? one.when + (one.rarity != "" ? "  ·  " + one.rarity : "") : one.rarity; color: one.earned ? Theme.ok : Theme.text-dim; font-size: 12 * u; overflow: elide; }
                             }
                         }
                     }

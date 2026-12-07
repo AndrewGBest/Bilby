@@ -2397,8 +2397,6 @@
  "Steam's page was not as Bilby expected. Nothing was changed.": "Steam का पेज Bilby की अपेक्षा के अनुसार नहीं था। कुछ भी नहीं बदला गया।",
  "That is not a Steam Web API key.": "यह Steam Web API कुंजी नहीं है।",
  "The key could not be kept: {}": "कुंजी नहीं रखी जा सकी: {}",
- "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date.": "Bilby आपके खाते की Steam Web API कुंजी रखता है, ताकि आपके घंटे और लाइब्रेरी अपडेट रहें।",
- "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "अपने Steam घंटे और लाइब्रेरी अपडेट रखें? Bilby आपके खाते की Steam Web API कुंजी रख सकता है, जो Steam के अपने पेज पर बनती है। यह पढ़ती है कि आपके पास क्या है और आपने कितना खेला। यह कुछ भी खरीद या बेच नहीं सकती और आपका खाता नहीं बदल सकती, लेकिन इसे रखने वाला आपके ट्रेड ऑफ़र देख और ठुकरा भी सकता है, इसलिए यह वहीं रखी जाती है जहाँ आपके साइन-इन रखे जाते हैं, और कहीं नहीं।",
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Bilby की बनाई Steam Web API कुंजी शायद अब भी आपके Steam खाते में है। आप उसे Steam के उसी पेज पर हटा सकते हैं।",
  "No system keyring answered here, so the key is in a file only you can read.": "यहाँ किसी सिस्टम कीरिंग ने जवाब नहीं दिया, इसलिए कुंजी ऐसी फ़ाइल में है जिसे केवल आप पढ़ सकते हैं।",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "पहले साइन इन किए खाते के लिए Bilby की बनाई Steam Web API कुंजी यहाँ भुला दी गई है। आप उसे उस खाते के Steam पेज पर हटा सकते हैं।",
@@ -2421,5 +2419,19 @@
   "आपकी विशलिस्ट का {n} गेम अब आपके पसंदीदा में है।",
   "आपकी विशलिस्ट के {n} गेम अब आपके पसंदीदा में हैं।"
  ],
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "आप अपनी Steam या GOG विशलिस्ट में जो गेम डालते हैं, वे आपके पसंदीदा में जुड़ जाते हैं, जहाँ Bilby उनकी कीमत दिखाता है और किसी के सेल पर आने पर आपको बताता है। Bilby आपके साइन इन करने पर देखता है, फिर समय-समय पर: GOG की दिन में कुछ बार, और Steam की हर बार जब आपकी Steam लाइब्रेरी अपडेट होती है। जो गेम आप पसंदीदा से हटा देते हैं, वह फिर से नहीं जोड़ा जाता।"
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "आप अपनी Steam या GOG विशलिस्ट में जो गेम डालते हैं, वे आपके पसंदीदा में जुड़ जाते हैं, जहाँ Bilby उनकी कीमत दिखाता है और किसी के सेल पर आने पर आपको बताता है। Bilby आपके साइन इन करने पर देखता है, फिर समय-समय पर: GOG की दिन में कुछ बार, और Steam की हर बार जब आपकी Steam लाइब्रेरी अपडेट होती है। जो गेम आप पसंदीदा से हटा देते हैं, वह फिर से नहीं जोड़ा जाता।",
+ "Achievements": "उपलब्धियाँ",
+ "Not earned yet": "अभी तक नहीं मिली",
+ "Show all {} achievements": "सभी {} उपलब्धियाँ दिखाएँ",
+ "Earned": "मिल गई",
+ "Earned {}": "{} मिली",
+ "Steam could not be reached.": "Steam से संपर्क नहीं हो सका।",
+ "{} of players have it": "{} खिलाड़ियों के पास है",
+ "{} of {} achievements earned": "{} में से {} उपलब्धियाँ मिलीं",
+ "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "Bilby आपके खाते के लिए एक Steam Web API कुंजी रखता है, ताकि आपके घंटे और लाइब्रेरी अपडेट रहें और आपकी उपलब्धियाँ दिख सकें।",
+ "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "अपने Steam घंटे और लाइब्रेरी अपडेट रखें? Bilby आपके खाते के लिए Steam की अपनी पेज पर बनी एक Steam Web API कुंजी रख सकता है। यह पढ़ती है कि आपके पास क्या है, आपने कितना खेला है और आपकी कौन-सी उपलब्धियाँ हैं। यह कुछ खरीद या बेच नहीं सकती और आपका खाता नहीं बदल सकती, लेकिन जिसके पास यह हो वह आपके ट्रेड ऑफ़र देख और ठुकरा भी सकता है, इसलिए इसे वहीं रखा जाता है जहाँ आपके साइन-इन रखे जाते हैं, और कहीं नहीं।",
+ "{n} hidden achievement is left to find.": [
+  "{n} छिपी उपलब्धि अभी खोजनी बाकी है।",
+  "{n} छिपी उपलब्धियाँ अभी खोजनी बाकी हैं।"
+ ]
 }

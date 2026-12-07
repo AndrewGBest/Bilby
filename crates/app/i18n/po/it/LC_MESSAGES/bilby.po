@@ -156,6 +156,14 @@ msgctxt "TvShell"
 msgid "Accounts"
 msgstr "Account"
 
+msgctxt "AchievementsPanel"
+msgid "Achievements"
+msgstr "Obiettivi"
+
+msgctxt "TvShell"
+msgid "Achievements"
+msgstr "Obiettivi"
+
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "Attività"
@@ -517,8 +525,8 @@ msgid "Bilby is not made by, endorsed by or affiliated with any of the stores an
 msgstr "Bilby non è realizzato, approvato né affiliato ad alcuno degli store e dei progetti che mostra. I loro nomi, loghi e app appartengono ai rispettivi proprietari."
 
 msgctxt "SettingsCards"
-msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date."
-msgstr "Bilby conserva una chiave API Web di Steam del tuo account, per tenere aggiornate ore e libreria."
+msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
+msgstr "Bilby conserva una chiave API Web di Steam per il tuo account, per tenere aggiornate le tue ore e la tua libreria e mostrare i tuoi obiettivi."
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1709,8 +1717,8 @@ msgid "Keep this version"
 msgstr "Mantieni questa versione"
 
 msgctxt "SettingsCards"
-msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "Tenere aggiornate ore e libreria di Steam? Bilby può conservare una chiave API Web di Steam del tuo account, creata sulla pagina di Steam. Legge ciò che possiedi e quanto hai giocato. Non può comprare né vendere nulla né cambiare il tuo account, ma chi la possiede può anche vedere e rifiutare le tue offerte di scambio, quindi è conservata dove sono i tuoi accessi e da nessun'altra parte."
+msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "Tenere aggiornate le tue ore e la tua libreria Steam? Bilby può conservare una chiave API Web di Steam per il tuo account, creata sulla pagina stessa di Steam. Legge cosa possiedi, quanto hai giocato e quali obiettivi hai. Non può comprare né vendere nulla né modificare il tuo account, ma chi la possiede può anche vedere e rifiutare le tue offerte di scambio, quindi viene conservata dove sono conservati i tuoi accessi e da nessun'altra parte."
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1997,6 +2005,14 @@ msgstr "No, non ancora"
 msgctxt "SettingsCards"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
 msgstr "Nessuna per ora. Quando un'installazione accetta una licenza per te (winget, o un programma Windows preparato con Proton), Bilby te la mostra prima e chiede, poi la elenca qui da rileggere."
+
+msgctxt "AchievementsPanel"
+msgid "Not earned yet"
+msgstr "Non ancora ottenuto"
+
+msgctxt "TvShell"
+msgid "Not earned yet"
+msgstr "Non ancora ottenuto"
 
 msgctxt "AppRow"
 msgid "Not for this device"
@@ -3190,6 +3206,10 @@ msgctxt "SystemBody"
 msgid "Show all {}"
 msgstr "Mostra tutte ({})"
 
+msgctxt "AchievementsPanel"
+msgid "Show all {} achievements"
+msgstr "Mostra tutti i {} obiettivi"
+
 msgctxt "SourceRow"
 msgid "Show apps from {}"
 msgstr "Mostra le app da {}"
@@ -3197,6 +3217,10 @@ msgstr "Mostra le app da {}"
 msgctxt "TvShell"
 msgid "Show code"
 msgstr "Mostra codice"
+
+msgctxt "AchievementsPanel"
+msgid "Show fewer"
+msgstr "Mostra meno"
 
 msgctxt "LibraryBody"
 msgid "Show fewer"

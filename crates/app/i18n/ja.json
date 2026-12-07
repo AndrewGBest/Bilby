@@ -2366,8 +2366,6 @@
  "Steam's page was not as Bilby expected. Nothing was changed.": "Steam のページが Bilby の想定と異なりました。何も変更していません。",
  "That is not a Steam Web API key.": "それは Steam Web API キーではありません。",
  "The key could not be kept: {}": "キーを保管できませんでした: {}",
- "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date.": "Bilby はアカウントの Steam Web API キーを保管し、プレイ時間とライブラリを最新に保ちます。",
- "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Steam のプレイ時間とライブラリを最新に保ちますか? Bilby は Steam のページで作成したアカウントの Steam Web API キーを保管できます。所有物とプレイ時間を読み取ります。購入・販売やアカウントの変更はできませんが、キーを持つ人はトレードオファーを見たり拒否したりできるため、サインイン情報と同じ場所にのみ保管します。",
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Bilby が作成した Steam Web API キーが Steam アカウントに残っている可能性があります。Steam のキー用ページで削除できます。",
  "No system keyring answered here, so the key is in a file only you can read.": "ここではシステムのキーリングが応答しなかったため、キーはあなただけが読めるファイルに保存されています。",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "以前サインインしていたアカウント用に Bilby が作成した Steam Web API キーは、ここでは破棄しました。そのアカウントの Steam のキー用ページで削除できます。",
@@ -2388,5 +2386,18 @@
  "{n} game from your wishlist is now in your Favourites.": [
   "ウィッシュリストの {n} 本のゲームをお気に入りに追加しました。"
  ],
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Steam や GOG のウィッシュリストに入れたゲームはお気に入りに追加され、Bilby がそこで価格を表示し、セールになったら知らせます。Bilby はサインイン時に確認し、その後も時々確認します。GOG は 1 日に数回、Steam は Steam ライブラリが更新されるたびです。お気に入りから外したゲームは再び追加されません。"
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Steam や GOG のウィッシュリストに入れたゲームはお気に入りに追加され、Bilby がそこで価格を表示し、セールになったら知らせます。Bilby はサインイン時に確認し、その後も時々確認します。GOG は 1 日に数回、Steam は Steam ライブラリが更新されるたびです。お気に入りから外したゲームは再び追加されません。",
+ "Achievements": "実績",
+ "Not earned yet": "未解除",
+ "Show all {} achievements": "{} 個の実績をすべて表示",
+ "Earned": "解除済み",
+ "Earned {}": "{}に解除",
+ "Steam could not be reached.": "Steam に接続できませんでした。",
+ "{} of players have it": "{} のプレイヤーが解除",
+ "{} of {} achievements earned": "実績 {} / {} 個を解除",
+ "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "Bilby はあなたのアカウントの Steam Web API キーを保管し、プレイ時間とライブラリを最新に保ち、実績を表示します。",
+ "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Steam のプレイ時間とライブラリを最新に保ちますか？Bilby は Steam 自身のページで作成した、あなたのアカウントの Steam Web API キーを保管できます。キーでは、所有しているもの、プレイ時間、解除した実績を読み取ります。何かを売買したりアカウントを変更したりはできませんが、キーを持つ人はトレードオファーを見たり断ったりもできるため、サインイン情報を保管している場所にだけ保管します。",
+ "{n} hidden achievement is left to find.": [
+  "見つけていない隠し実績が {n} 個あります。"
+ ]
 }

@@ -728,6 +728,80 @@ component WeighCell inherits Rectangle {
 
 // What is sold to add to a game, as its store lists it: each with its price, and
 // a page of its own one press away.
+// A game's achievements as the person has them: how many are earned, then each,
+// earned first; a few at first, all a press away.
+component AchievementsPanel inherits VerticalLayout {
+    property <int> few: 6;
+    property <bool> all: false;
+    spacing: 8px;
+    Text { text: @tr("Achievements"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
+    Text { text: Store.achievements-summary; color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+    // The rows in a list of their own, each with its own gap below it: one folded
+    // away takes no room at all.
+    VerticalLayout {
+        spacing: 0;
+        for one[i] in Store.achievements : Rectangle {
+            // Past the first few, only once all are asked for.
+            property <bool> shown: root.all || i < root.few;
+            height: self.shown ? max(52px, row.preferred-height) + 8px : 0px;
+            visible: self.shown;
+            Rectangle {
+                y: 0;
+                height: parent.height - 8px;
+                border-radius: Theme.corner-large;
+                background: Theme.surface;
+                border-width: 1px;
+                border-color: one.earned ? Theme.ok.with-alpha(0.45) : Theme.stroke;
+                accessible-role: text;
+                accessible-label: one.name + ". " + one.about + ". " + (one.earned ? one.when : @tr("Not earned yet") + (one.rarity != "" ? ". " + one.rarity : ""));
+                row := HorizontalLayout {
+                    padding: 10px;
+                    padding-left: 12px;
+                    padding-right: 14px;
+                    spacing: 12px;
+                    VerticalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: 28px;
+                            height: 28px;
+                            border-radius: 14px;
+                            background: one.earned ? Theme.ok : Theme.surface-2;
+                            Text { text: one.earned ? "✓" : ""; color: Theme.bg; font-size: Theme.text-body; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
+                        }
+                    }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        alignment: center;
+                        spacing: 2px;
+                        Text { text: one.name; color: one.earned ? Theme.text : Theme.text-dim; font-size: Theme.text-body; font-weight: 600; wrap: word-wrap; }
+                        if one.about != "" : Text { text: one.about; color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+                        if one.earned || one.rarity != "" : Text {
+                            text: one.earned ? one.when + (one.rarity != "" ? "  ·  " + one.rarity : "") : one.rarity;
+                            color: one.earned ? Theme.ok : Theme.text-dim;
+                            font-size: Theme.text-small;
+                            wrap: word-wrap;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    if Store.achievements-hidden != "" && (root.all || Store.achievements.length <= root.few) : Text {
+        text: Store.achievements-hidden;
+        color: Theme.text-dim;
+        font-size: Theme.text-small;
+        wrap: word-wrap;
+    }
+    if Store.achievements.length > root.few : HorizontalLayout {
+        alignment: start;
+        Button {
+            primary: false;
+            text: root.all ? @tr("Show fewer") : @tr("Show all {} achievements", Store.achievements.length);
+            clicked => { root.all = !root.all; }
+        }
+    }
+}
+
 component AddOnsPanel inherits VerticalLayout {
     spacing: 10px;
     Text { text: @tr("Add-ons"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
@@ -2124,6 +2198,9 @@ export component DetailsBody inherits Rectangle {
 
             // What is sold to add to the game.
             if Store.add-ons.length > 0 : AddOnsPanel { }
+
+            // Which of its achievements the person has.
+            if Store.achievements-summary != "" : AchievementsPanel { }
 
             // What its makers have written lately for the people who use it: their
             // announcements, in their own words, each with the way to the rest.

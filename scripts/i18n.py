@@ -59,6 +59,8 @@ PUT_TOGETHER = [
     "C library", "Interface", "of recent versions", "Show it in your downloads folder; unpack and run it from there",
     # The on-screen keyboard's wide keys.
     "space", "delete", "search", "shift", "enter", "done",
+    # An achievement earned before its store noted when.
+    "Earned",
 ]
 # Counts the code makes without naming both forms where it does (`plural(n, "app")`,
 # and how long ago a date was, in the core). The rest are found by `counted(` and

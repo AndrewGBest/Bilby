@@ -2366,8 +2366,6 @@
  "Steam's page was not as Bilby expected. Nothing was changed.": "Steam 페이지가 Bilby의 예상과 달랐습니다. 아무것도 바꾸지 않았습니다.",
  "That is not a Steam Web API key.": "Steam Web API 키가 아닙니다.",
  "The key could not be kept: {}": "키를 보관할 수 없습니다: {}",
- "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date.": "Bilby는 계정의 Steam Web API 키를 보관해 플레이 시간과 라이브러리를 최신으로 유지합니다.",
- "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Steam 플레이 시간과 라이브러리를 최신으로 유지할까요? Bilby는 Steam 페이지에서 만든 계정의 Steam Web API 키를 보관할 수 있습니다. 보유 항목과 플레이 시간을 읽습니다. 구매나 판매, 계정 변경은 할 수 없지만 키를 가진 사람은 거래 제안을 보고 거절할 수도 있으므로 로그인 정보가 있는 곳에만 보관합니다.",
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Bilby가 만든 Steam Web API 키가 Steam 계정에 아직 남아 있을 수 있습니다. Steam의 해당 페이지에서 제거할 수 있습니다.",
  "No system keyring answered here, so the key is in a file only you can read.": "여기서는 시스템 키링이 응답하지 않아 키가 본인만 읽을 수 있는 파일에 있습니다.",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "이전에 로그인한 계정용으로 Bilby가 만든 Steam Web API 키는 여기서 잊었습니다. 그 계정의 Steam 해당 페이지에서 제거할 수 있습니다.",
@@ -2388,5 +2386,18 @@
  "{n} game from your wishlist is now in your Favourites.": [
   "찜 목록의 게임 {n}개가 이제 즐겨찾기에 있습니다."
  ],
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Steam 또는 GOG 찜 목록에 넣은 게임은 즐겨찾기에 추가되며, Bilby가 그곳에서 가격을 보여 주고 할인하면 알려 줍니다. Bilby는 로그인할 때 확인하고 이후에도 때때로 확인합니다. GOG는 하루에 몇 번, Steam은 Steam 라이브러리가 업데이트될 때마다 확인합니다. 즐겨찾기에서 뺀 게임은 다시 추가되지 않습니다."
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Steam 또는 GOG 찜 목록에 넣은 게임은 즐겨찾기에 추가되며, Bilby가 그곳에서 가격을 보여 주고 할인하면 알려 줍니다. Bilby는 로그인할 때 확인하고 이후에도 때때로 확인합니다. GOG는 하루에 몇 번, Steam은 Steam 라이브러리가 업데이트될 때마다 확인합니다. 즐겨찾기에서 뺀 게임은 다시 추가되지 않습니다.",
+ "Achievements": "도전 과제",
+ "Not earned yet": "아직 달성하지 않음",
+ "Show all {} achievements": "도전 과제 {}개 모두 보기",
+ "Earned": "달성함",
+ "Earned {}": "{} 달성",
+ "Steam could not be reached.": "Steam에 연결할 수 없습니다.",
+ "{} of players have it": "플레이어의 {}가 달성",
+ "{} of {} achievements earned": "도전 과제 {}/{}개 달성",
+ "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "Bilby는 계정의 Steam 웹 API 키를 보관해 플레이 시간과 라이브러리를 최신으로 유지하고 도전 과제를 보여 줍니다.",
+ "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Steam 플레이 시간과 라이브러리를 최신으로 유지할까요? Bilby는 Steam 자체 페이지에서 만든 계정의 Steam 웹 API 키를 보관할 수 있습니다. 이 키로 보유한 항목, 플레이 시간, 달성한 도전 과제를 읽습니다. 무엇을 사거나 팔거나 계정을 바꿀 수는 없지만, 키를 가진 사람은 거래 제안을 보고 거절할 수도 있으므로 로그인 정보를 보관하는 곳에만 보관합니다.",
+ "{n} hidden achievement is left to find.": [
+  "찾지 못한 숨겨진 도전 과제가 {n}개 있습니다."
+ ]
 }
