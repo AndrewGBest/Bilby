@@ -89,6 +89,51 @@ fn a_favourite_on_sale_shows_its_cut_and_the_person_is_told() {
 }
 
 #[test]
+fn the_games_played_last_are_first_on_home() {
+    // Two games played, one game never played, and an app (not a game) used today.
+    let seed = r#"{"settings":{"welcomed":true},"library":[
+        {"id":"gog:1207658924","name":"Starfall Tactics","version":"1.0","played":5400,"last_played":1700000000},
+        {"id":"gog:1495134320","name":"Lanternlight","version":"1.0","played":600,"last_played":1700500000},
+        {"id":"gog:7","name":"Never Played","version":"1.0"},
+        {"id":"github:lumen-labs/lumen","name":"Lumen","version":"1.0","played":60,"last_played":1700900000}]}"#;
+    for shell in [Shell::Desktop, Shell::Tv] {
+        let s = start_with("linux-x64-debian", shell, Some(seed));
+        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        let first = rows.row_data(0).expect("no rows");
+        assert_eq!(first.title, "Continue playing", "{shell:?}");
+        let games: Vec<String> = first.apps.iter().map(|card| card.id.to_string()).collect();
+        assert_eq!(games, ["gog:1495134320", "gog:1207658924"], "newest first, games only, played only");
+        assert!(first.apps.row_data(1).unwrap().summary.starts_with("1 h 30 min played"));
+        // Played again: first.
+        s.app.note_played(&s.ui, "gog:1207658924", 0);
+        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        assert_eq!(rows.row_data(0).unwrap().apps.row_data(0).unwrap().id, "gog:1207658924");
+    }
+    // A game for adults is kept off it, as off the rest of the home page; with ten
+    // and more games, "Show all" shows them all.
+    let mut many = String::from(r#"{"settings":{"welcomed":true},"library":["#);
+    many.push_str(r#"{"id":"gog:3","name":"For Adults","version":"1","adult":true,"last_played":1800000000}"#);
+    for n in 0..12 {
+        many.push_str(&format!(
+            r#",{{"id":"gog:{}","name":"Game {n}","version":"1","last_played":{}}}"#,
+            100 + n,
+            1_700_000_000 + n
+        ));
+    }
+    many.push_str("]}");
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(&many));
+    let row = s.store().get_sections().row_data(0).unwrap();
+    assert!(row.apps.iter().all(|card| card.id != "gog:3"), "adult game on Home");
+    assert_eq!(row.apps.row_count(), 10);
+    s.store().set_category("Continue playing".into());
+    s.store().invoke_browse_category("Continue playing".into());
+    assert_eq!(s.store().get_category(), "Continue playing", "Show all leads somewhere");
+    // Nothing played: no such row.
+    let s = start("linux-x64-debian", Shell::Desktop);
+    assert!(s.store().get_sections().iter().all(|row| row.title != "Continue playing"));
+}
+
+#[test]
 fn favourites_are_kept_in_the_library_without_installing() {
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true}}"#));
     s.app.open(&s.ui, "github:lumen-labs/lumen");
