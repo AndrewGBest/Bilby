@@ -1366,3 +1366,49 @@ fn a_secret_is_never_typed_on_a_phone() {
     s.app.typed_on_phone(&s.ui, "hunter2");
     assert_eq!(s.store().get_tv_typed(), "");
 }
+
+#[test]
+fn a_tv_games_page_has_a_row_of_achievements_to_move_along() {
+    use bilby_core::achievements::Achievement;
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    s.app.open(&s.ui, "steam:620");
+    let one = |name: &str, earned: Option<u64>, hidden: bool| Achievement {
+        name: name.into(),
+        about: format!("About {name}"),
+        earned,
+        percent: Some(50.0),
+        hidden,
+    };
+    s.app.show_achievements(
+        &s.ui,
+        &[one("First", Some(0), false), one("Second", None, false), one("Third", None, false)],
+    );
+    let (first, second, third) = (
+        "First. About First. Earned. 50% of players have it",
+        "Second. About Second. Not earned yet. 50% of players have it",
+        "Third. About Third. Not earned yet. 50% of players have it",
+    );
+    // Down through the page reaches the row; Right moves along it and stops at its end.
+    s.tv_down_to(first);
+    s.press(Key::RightArrow);
+    assert!(s.tv_on(second));
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    assert!(s.tv_on(third), "the last stays highlighted");
+    // Down goes on past it to the details, and Up comes back to it.
+    s.press(Key::DownArrow);
+    assert!(!s.tv_on(third));
+    s.press(Key::UpArrow);
+    assert!(s.tv_on(third));
+    // Only hidden ones not yet earned: said, with no row for the remote to rest on.
+    s.app.show_achievements(&s.ui, &[one("Secret", None, true)]);
+    assert!(
+        s.store().get_achievements_hidden() != ""
+            && !s.has("Secret. About Secret. Not earned yet. 50% of players have it")
+    );
+    s.press(Key::RightArrow);
+    s.press(Key::UpArrow);
+    s.press(Key::DownArrow);
+    assert!(s.store().get_details_open());
+}

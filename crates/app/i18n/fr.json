@@ -2422,16 +2422,17 @@
  "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Les jeux que tu mets dans ta liste de souhaits Steam ou GOG sont ajoutés à tes favoris, où Bilby affiche leur prix et te prévient quand l'un d'eux est en promotion. Bilby regarde quand tu te connectes, puis de temps en temps : celle de GOG plusieurs fois par jour, et celle de Steam chaque fois que ta bibliothèque Steam est mise à jour. Un jeu que tu retires de tes favoris n'est pas ajouté à nouveau.",
  "Achievements": "Succès",
  "Not earned yet": "Pas encore obtenu",
- "Show all {} achievements": "Afficher les {} succès",
  "Earned": "Obtenu",
  "Earned {}": "Obtenu {}",
  "Steam could not be reached.": "Impossible de joindre Steam.",
  "{} of players have it": "{} des joueurs l'ont",
- "{} of {} achievements earned": "{} succès obtenus sur {}",
  "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "Bilby garde une clé d'API Web Steam pour ton compte, pour tenir à jour tes heures et ta bibliothèque et afficher tes succès.",
  "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Tenir à jour tes heures et ta bibliothèque Steam ? Bilby peut garder une clé d'API Web Steam pour ton compte, créée sur la page de Steam elle-même. Elle lit ce que tu possèdes, combien de temps tu as joué et quels succès tu as. Elle ne peut rien acheter ni vendre ni modifier ton compte, mais qui la détient peut aussi voir et refuser tes offres d'échange : elle est donc gardée là où tes connexions sont gardées, et nulle part ailleurs.",
  "{n} hidden achievement is left to find.": [
   "Il reste {n} succès caché à découvrir.",
   "Il reste {n} succès cachés à découvrir."
- ]
+ ],
+ "Achievements earned: {} of {}": "Succès obtenus : {} sur {}",
+ "Show all ({})": "Tout afficher ({})",
+ "That is not a Steam account's number.": "Ce n'est pas un numéro de compte Steam."
 }

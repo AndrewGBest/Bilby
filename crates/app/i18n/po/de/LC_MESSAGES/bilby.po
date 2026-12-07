@@ -3170,6 +3170,10 @@ msgctxt "TvShell"
 msgid "Show adult content uncovered, with no question"
 msgstr "Inhalte für Erwachsene unverdeckt und ohne Nachfrage zeigen"
 
+msgctxt "AchievementsPanel"
+msgid "Show all ({})"
+msgstr "Alle zeigen ({})"
+
 msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "Alle installierten Apps anzeigen"
@@ -3205,10 +3209,6 @@ msgstr "Alle {} anzeigen"
 msgctxt "SystemBody"
 msgid "Show all {}"
 msgstr "Alle {} anzeigen"
-
-msgctxt "AchievementsPanel"
-msgid "Show all {} achievements"
-msgstr "Alle {} Errungenschaften zeigen"
 
 msgctxt "SourceRow"
 msgid "Show apps from {}"

@@ -61,8 +61,11 @@ pub fn steam(http: &dyn Http, key: &str, steamid: &str, game: u32, language: &st
     let plain = |word: &str, most: usize| {
         !word.is_empty() && word.len() <= most && word.chars().all(|c| c.is_ascii_alphanumeric())
     };
-    if !plain(key, 64) || !plain(steamid, 20) || !plain(language, 20) {
+    if !plain(key, 64) {
         return Err(Error::Unsupported("That is not a Steam Web API key.".into()));
+    }
+    if !plain(steamid, 20) || !plain(language, 20) {
+        return Err(Error::Unsupported("That is not a Steam account's number.".into()));
     }
     let asked = format!("key={key}&steamid={steamid}&appid={game}&l={language}");
     let player = match http.get_private(&format!("{STEAM_PLAYER_URL}?{asked}")) {
@@ -109,16 +112,19 @@ fn read_steam(player: &str, schema: Option<&str>, global: Option<&str>) -> Optio
     if !stats.success || stats.achievements.is_empty() {
         return Some(None);
     }
-    // Which are hidden, by their names inside the game.
-    let hidden: Vec<String> = schema
+    // Which are hidden, by their names inside the game. Where the game's list did not
+    // come (Steam busy), any not yet earned might be: none of those is shown, rather
+    // than one spoilt.
+    let hidden: Option<Vec<String>> = schema
         .and_then(|text| serde_json::from_str::<serde_json::Value>(text).ok())
         .and_then(|value| value.pointer("/game/availableGameStats/achievements").cloned())
         .and_then(|list| list.as_array().cloned())
-        .unwrap_or_default()
-        .iter()
-        .filter(|one| one.get("hidden").and_then(|hidden| hidden.as_u64()) == Some(1))
-        .filter_map(|one| one.get("name").and_then(|name| name.as_str()).map(str::to_string))
-        .collect();
+        .map(|list| {
+            list.iter()
+                .filter(|one| one.get("hidden").and_then(|hidden| hidden.as_u64()) == Some(1))
+                .filter_map(|one| one.get("name").and_then(|name| name.as_str()).map(str::to_string))
+                .collect()
+        });
     // How rare: Steam writes the share as a number, or as a number in a string.
     let shares: Vec<(String, f32)> = global
         .and_then(|text| serde_json::from_str::<serde_json::Value>(text).ok())
@@ -149,7 +155,10 @@ fn read_steam(player: &str, schema: Option<&str>, global: Option<&str>) -> Optio
                 about: short(&got.description, 500),
                 earned: (got.achieved == 1).then_some(got.unlocktime),
                 percent: shares.iter().find(|(name, _)| *name == got.apiname).map(|(_, percent)| *percent),
-                hidden: hidden.contains(&got.apiname),
+                hidden: match &hidden {
+                    Some(hidden) => hidden.contains(&got.apiname),
+                    None => got.achieved != 1,
+                },
             }
         })
         .collect();

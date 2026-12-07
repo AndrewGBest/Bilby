@@ -14,10 +14,7 @@ impl App {
     /// achievements they have. Asked each time the page is opened, so that one
     /// earned meanwhile is there.
     pub(crate) fn ask_achievements(self: &Arc<Self>, ui: &AppWindow, id: &str) {
-        let store = ui.global::<Store>();
-        store.set_achievements(ModelRc::default());
-        store.set_achievements_summary(SharedString::new());
-        store.set_achievements_hidden(SharedString::new());
+        clear_achievements(ui);
         let Some(app_id) = AppId::parse(id).filter(|app| app.source == SourceKind::Steam && self.owns(app)) else {
             return;
         };
@@ -99,7 +96,7 @@ impl App {
             .collect();
         let hidden = list.iter().filter(|one| one.earned.is_none() && one.hidden).count();
         store.set_achievements(ModelRc::new(VecModel::from(rows)));
-        store.set_achievements_summary(crate::l(format!("{earned} of {total} achievements earned")));
+        store.set_achievements_summary(crate::l(format!("Achievements earned: {earned} of {total}")));
         store.set_achievements_hidden(if hidden == 0 {
             SharedString::new()
         } else {
@@ -111,6 +108,15 @@ impl App {
             .into()
         });
     }
+}
+
+/// No achievements on the page: another game's opened, or signed out of Steam, or
+/// the key taken away.
+pub(crate) fn clear_achievements(ui: &AppWindow) {
+    let store = ui.global::<Store>();
+    store.set_achievements(ModelRc::default());
+    store.set_achievements_summary(SharedString::new());
+    store.set_achievements_hidden(SharedString::new());
 }
 
 /// A share of players as it is said: "12%", "2.5%", "0.3%".

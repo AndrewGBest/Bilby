@@ -2554,12 +2554,10 @@
  "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "الألعاب التي تضعها في قائمة رغباتك على Steam أو GOG تُضاف إلى مفضلتك، حيث يعرض Bilby سعرها ويخبرك عندما تُخفَّض إحداها. يتحقق Bilby عند تسجيل دخولك، ثم من حين لآخر: قائمة GOG بضع مرات يوميًا، وقائمة Steam كلما حُدّثت مكتبتك على Steam. اللعبة التي تزيلها من مفضلتك لا تُضاف مرة أخرى.",
  "Achievements": "الإنجازات",
  "Not earned yet": "لم يُحقَّق بعد",
- "Show all {} achievements": "عرض الإنجازات كلها ({})",
  "Earned": "تحقَّق",
  "Earned {}": "تحقَّق {}",
  "Steam could not be reached.": "تعذّر الوصول إلى Steam.",
  "{} of players have it": "يملكه {} من اللاعبين",
- "{} of {} achievements earned": "تحقَّق {} من {} إنجازًا",
  "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "يحتفظ Bilby بمفتاح Steam Web API لحسابك، ليبقي ساعات لعبك ومكتبتك محدَّثة ويعرض إنجازاتك.",
  "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "هل تريد إبقاء ساعات لعبك ومكتبتك على Steam محدَّثة؟ يمكن لـ Bilby الاحتفاظ بمفتاح Steam Web API لحسابك، يُنشأ على صفحة Steam نفسها. يقرأ ما تملكه وكم لعبت وما الإنجازات التي حققتها. لا يمكنه شراء أي شيء أو بيعه أو تغيير حسابك، لكن من يملكه يمكنه أيضًا رؤية عروض التبادل الخاصة بك ورفضها، لذلك يُحفظ حيث تُحفظ عمليات تسجيل دخولك ولا مكان آخر.",
  "{n} hidden achievement is left to find.": [
@@ -2569,5 +2567,8 @@
   "{n} إنجازات مخفية ما زالت تنتظرك.",
   "{n} إنجازًا مخفيًا ما زال ينتظرك.",
   "{n} إنجاز مخفي ما زال ينتظرك."
- ]
+ ],
+ "Achievements earned: {} of {}": "الإنجازات المحقَّقة: {} من {}",
+ "Show all ({})": "عرض الكل ({})",
+ "That is not a Steam account's number.": "هذا ليس رقم حساب على Steam."
 }

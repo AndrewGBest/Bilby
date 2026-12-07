@@ -2389,15 +2389,16 @@
  "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "你加入 Steam 或 GOG 愿望单的游戏会加入你的收藏，Bilby 会在那里显示价格，并在有游戏促销时告诉你。Bilby 会在你登录时查看，之后不时再看：GOG 的每天几次，Steam 的则在你的 Steam 库更新时。你从收藏中移除的游戏不会再被加入。",
  "Achievements": "成就",
  "Not earned yet": "尚未获得",
- "Show all {} achievements": "显示全部 {} 项成就",
  "Earned": "已获得",
  "Earned {}": "{}获得",
  "Steam could not be reached.": "无法连接 Steam。",
  "{} of players have it": "{} 的玩家拥有",
- "{} of {} achievements earned": "已获得 {} / {} 项成就",
  "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "Bilby 为你的账户保存了一个 Steam Web API 密钥，用来保持你的游戏时长和游戏库为最新，并显示你的成就。",
  "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "要保持你的 Steam 游戏时长和游戏库为最新吗？Bilby 可以为你的账户保存一个在 Steam 自己的页面上创建的 Steam Web API 密钥。它会读取你拥有的游戏、你玩了多久以及你获得了哪些成就。它不能购买或出售任何东西，也不能更改你的账户，但持有它的人还可以查看并拒绝你的交易报价，因此它只保存在保存你登录信息的地方，别处都没有。",
  "{n} hidden achievement is left to find.": [
   "还有 {n} 项隐藏成就待发现。"
- ]
+ ],
+ "Achievements earned: {} of {}": "已获得成就：{} / {}",
+ "Show all ({})": "全部显示（{}）",
+ "That is not a Steam account's number.": "这不是 Steam 账户的编号。"
 }

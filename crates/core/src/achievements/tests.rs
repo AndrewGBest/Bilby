@@ -33,10 +33,12 @@ fn steams_three_answers_are_read_together() {
     assert!(list[4].hidden && !list[2].hidden);
     assert_eq!(list[1].about, "Survive the manual override");
 
-    // Without the other two answers: still the list, unranked and nothing hidden.
+    // Without the other two answers: still the list, unranked; and with no word of
+    // which are hidden, none not yet earned is taken to be shown.
     let bare = read_steam(PLAYER, None, None).unwrap().unwrap();
     assert_eq!(bare.len(), 5);
-    assert!(bare.iter().all(|one| one.percent.is_none() && !one.hidden));
+    assert!(bare.iter().all(|one| one.percent.is_none() && one.hidden == one.earned.is_none()));
+    assert!(read_steam(PLAYER, Some("<html>"), None).unwrap().unwrap()[2].hidden);
 
     // A game with none, and an answer that is not Steam's.
     assert_eq!(read_steam(r#"{"playerstats":{"success":true}}"#, None, None), Some(None));

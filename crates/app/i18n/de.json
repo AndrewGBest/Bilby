@@ -2422,16 +2422,17 @@
  "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Spiele, die du auf deine Steam- oder GOG-Wunschliste setzt, kommen zu deinen Favoriten. Dort zeigt Bilby ihren Preis und sagt dir, wenn eines im Angebot ist. Bilby schaut nach, wenn du dich anmeldest, und danach immer wieder: bei GOG mehrmals am Tag, bei Steam jedes Mal, wenn deine Steam-Bibliothek aktualisiert wird. Ein Spiel, das du aus deinen Favoriten nimmst, wird nicht wieder hinzugefügt.",
  "Achievements": "Errungenschaften",
  "Not earned yet": "Noch nicht freigeschaltet",
- "Show all {} achievements": "Alle {} Errungenschaften zeigen",
  "Earned": "Freigeschaltet",
  "Earned {}": "Freigeschaltet {}",
  "Steam could not be reached.": "Steam war nicht erreichbar.",
  "{} of players have it": "{} der Spieler haben sie",
- "{} of {} achievements earned": "{} von {} Errungenschaften freigeschaltet",
  "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "Bilby behält einen Steam-Web-API-Schlüssel für dein Konto, um deine Spielzeit und Bibliothek aktuell zu halten und deine Errungenschaften zu zeigen.",
  "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Deine Steam-Spielzeit und Bibliothek aktuell halten? Bilby kann einen Steam-Web-API-Schlüssel für dein Konto behalten, erstellt auf Steams eigener Seite. Er liest, was du besitzt, wie lange du gespielt hast und welche Errungenschaften du hast. Er kann nichts kaufen oder verkaufen und dein Konto nicht ändern, aber wer ihn hat, kann auch deine Tauschangebote sehen und ablehnen. Deshalb wird er dort aufbewahrt, wo deine Anmeldungen aufbewahrt werden, und nirgends sonst.",
  "{n} hidden achievement is left to find.": [
   "{n} versteckte Errungenschaft ist noch zu finden.",
   "{n} versteckte Errungenschaften sind noch zu finden."
- ]
+ ],
+ "Achievements earned: {} of {}": "Freigeschaltete Errungenschaften: {} von {}",
+ "Show all ({})": "Alle zeigen ({})",
+ "That is not a Steam account's number.": "Das ist keine Steam-Kontonummer."
 }

@@ -2455,17 +2455,18 @@
  "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Игры, которые вы добавляете в список желаемого Steam или GOG, попадают в избранное, где Bilby показывает их цену и сообщает, когда на какую-то из них скидка. Bilby проверяет при входе, а затем время от времени: список GOG несколько раз в день, а Steam — каждый раз, когда обновляется ваша библиотека Steam. Игра, которую вы убрали из избранного, снова не добавляется.",
  "Achievements": "Достижения",
  "Not earned yet": "Ещё не получено",
- "Show all {} achievements": "Показать все достижения ({})",
  "Earned": "Получено",
  "Earned {}": "Получено {}",
  "Steam could not be reached.": "Не удалось связаться со Steam.",
  "{} of players have it": "Есть у {} игроков",
- "{} of {} achievements earned": "Получено достижений: {} из {}",
  "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "Bilby хранит ключ Steam Web API для вашего аккаунта, чтобы обновлять ваши часы и библиотеку и показывать ваши достижения.",
  "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Обновлять ваши часы и библиотеку Steam? Bilby может хранить ключ Steam Web API для вашего аккаунта, созданный на странице самого Steam. С ним читается, что у вас есть, сколько вы играли и какие у вас достижения. Он не может ничего покупать или продавать и менять ваш аккаунт, но тот, у кого он есть, также может видеть и отклонять ваши предложения обмена, поэтому он хранится там, где хранятся ваши входы, и больше нигде.",
  "{n} hidden achievement is left to find.": [
   "Осталось найти {n} скрытое достижение.",
   "Осталось найти {n} скрытых достижения.",
   "Осталось найти {n} скрытых достижений."
- ]
+ ],
+ "Achievements earned: {} of {}": "Получено достижений: {} из {}",
+ "Show all ({})": "Показать все ({})",
+ "That is not a Steam account's number.": "Это не номер аккаунта Steam."
 }

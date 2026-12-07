@@ -923,6 +923,13 @@ export component TvShell inherits Rectangle {
     // A game's achievements, as the person has them: a row of them after the reviews.
     property <bool> has-ach: Store.achievements-summary != "";
     property <int> ach: 0;
+    // A new list (another game's, or none): the highlight goes back to its start, and
+    // off a row that is no longer there.
+    property <int> ach-count: Store.achievements.length;
+    changed ach-count => {
+        root.ach = 0;
+        if (root.sec == 6 && !root.sec-exists(6)) { root.sec = 4; }
+    }
     // Something the app needs first, which the store can install (FUSE, Steam).
     property <bool> has-helper: Store.helper-id != "";
     property <int> helper-idx: !has-helper ? -1 : has-files ? 3 : 2;
@@ -1284,7 +1291,7 @@ export component TvShell inherits Rectangle {
     // In the opened description: 0 is the text, 1 and up its links.
     property <int> link: 0;
     function sec-exists(n: int) -> bool {
-        return n == 0 || (n == 1 && root.has-pics) || (n == 2 && root.has-about) || (n == 3 && (root.has-reviews || root.can-review)) || n == 4 || (n == 5 && Store.safety.length > 0) || (n == 6 && root.has-ach);
+        return n == 0 || (n == 1 && root.has-pics) || (n == 2 && root.has-about) || (n == 3 && (root.has-reviews || root.can-review)) || n == 4 || (n == 5 && Store.safety.length > 0) || (n == 6 && root.has-ach && Store.achievements.length > 0);
     }
     // The sections in the order they are shown: 0 to 3, then 6 (achievements), 4, 5.
     function sec-down() {
@@ -1985,7 +1992,7 @@ export component TvShell inherits Rectangle {
                 } else if (root.sec == 6) {
                     // The row of achievements: sideways along it; each says all there is.
                     if (event.text == Key.RightArrow) {
-                        root.ach = min(Store.achievements.length - 1, root.ach + 1);
+                        root.ach = max(0, min(Store.achievements.length - 1, root.ach + 1));
                     } else if (event.text == Key.LeftArrow) {
                         root.ach = max(0, root.ach - 1);
                     }
@@ -3405,7 +3412,7 @@ export component TvShell inherits Rectangle {
             property <length> pics-h: root.has-pics ? 156 * u : 0;
             property <length> about-h: root.has-about ? 158 * u : 0;
             property <length> revs-h: root.has-reviews ? 176 * u : root.can-review ? 50 * u : 0;
-            property <length> ach-h: root.has-ach ? 168 * u : 0;
+            property <length> ach-h: !root.has-ach ? 0 : Store.achievements.length > 0 ? 158 * u : 32 * u;
             property <length> wanted: root.sec == 0 || root.files ? 0 : (root.sec == 1 ? self.head-h : root.sec == 2 ? self.head-h + self.pics-h : root.sec == 3 ? self.head-h + self.pics-h + self.about-h : root.sec == 6 ? self.head-h + self.pics-h + self.about-h + self.revs-h : root.sec == 4 ? self.head-h + self.pics-h + self.about-h + self.revs-h + self.ach-h : column.preferred-height) - 56 * u;
             property <length> shift: max(0, min(self.wanted, column.preferred-height - self.height + 20 * u));
            column := VerticalLayout {
@@ -3764,7 +3771,8 @@ export component TvShell inherits Rectangle {
                     font-weight: 700;
                     overflow: elide;
                 }
-                Rectangle {
+                // (Only hidden ones not yet earned: said above, and no row to move along.)
+                if Store.achievements.length > 0 : Rectangle {
                     height: 118 * u;
                     clip: true;
                     Rectangle {
@@ -3783,7 +3791,7 @@ export component TvShell inherits Rectangle {
                             border-color: self.focused ? Theme.focus : one.earned ? Theme.ok.with-alpha(0.5) : Theme.stroke;
                             clip: true;
                             accessible-role: text;
-                            accessible-label: one.name + ". " + one.about + ". " + (one.earned ? one.when : @tr("Not earned yet") + (one.rarity != "" ? ". " + one.rarity : ""));
+                            accessible-label: one.name + (one.about != "" ? ". " + one.about : "") + ". " + (one.earned ? one.when : @tr("Not earned yet")) + (one.rarity != "" ? ". " + one.rarity : "");
                             accessible-item-selected: self.focused;
                             TouchArea {
                                 clicked => {

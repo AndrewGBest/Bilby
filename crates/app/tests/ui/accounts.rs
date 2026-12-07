@@ -547,7 +547,7 @@ fn a_steam_games_page_shows_which_achievements_the_person_has() {
     assert_eq!(s.store().get_steam_key_state(), 4);
 
     s.app.open(&s.ui, "steam:620");
-    assert_eq!(s.store().get_achievements_summary(), "1 of 3 achievements earned");
+    assert_eq!(s.store().get_achievements_summary(), "Achievements earned: 1 of 3");
     let rows: Vec<_> = s.store().get_achievements().iter().collect();
     // Earned first; the hidden one not earned is counted, not shown.
     assert_eq!(rows.len(), 2);
@@ -555,13 +555,18 @@ fn a_steam_games_page_shows_which_achievements_the_person_has() {
     assert_eq!(rows[0].rarity, "92% of players have it");
     assert!(!rows[1].earned && rows[1].rarity == "4.3% of players have it", "{}", rows[1].rarity);
     assert_eq!(s.store().get_achievements_hidden(), "1 hidden achievement is left to find.");
-    assert!(
-        s.has("Achievements")
-            && s.has("Better Together. Finish a chamber with a friend. Not earned yet. 4.3% of players have it")
-    );
+    // Each row is read out whole: what earns it, and how rare it is.
+    assert!(s.has("Better Together. Finish a chamber with a friend. Not earned yet. 4.3% of players have it"));
 
-    // A game the account does not own, or another store's: nothing asked, nothing left over.
+    // A game the account does not own: nothing asked, nothing left over.
     s.app.open(&s.ui, "steam:999");
+    assert_eq!(s.store().get_achievements_summary(), "");
+    assert_eq!(s.store().get_achievements().row_count(), 0);
+
+    // Signed out with the page open: what was shown goes with the sign-in.
+    s.app.open(&s.ui, "steam:620");
+    assert_eq!(s.store().get_achievements().row_count(), 2);
+    s.app.steam_signout(&s.ui);
     assert_eq!(s.store().get_achievements_summary(), "");
     assert_eq!(s.store().get_achievements().row_count(), 0);
 }

@@ -3167,6 +3167,10 @@ msgctxt "TvShell"
 msgid "Show adult content uncovered, with no question"
 msgstr "성인 콘텐츠를 묻지 않고 가리지 않은 채 표시"
 
+msgctxt "AchievementsPanel"
+msgid "Show all ({})"
+msgstr "모두 보기 ({})"
+
 msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "설치된 앱 모두 보기"
@@ -3202,10 +3206,6 @@ msgstr "{}개 모두 보기"
 msgctxt "SystemBody"
 msgid "Show all {}"
 msgstr "{}개 모두 보기"
-
-msgctxt "AchievementsPanel"
-msgid "Show all {} achievements"
-msgstr "도전 과제 {}개 모두 보기"
 
 msgctxt "SourceRow"
 msgid "Show apps from {}"

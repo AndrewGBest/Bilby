@@ -726,8 +726,6 @@ component WeighCell inherits Rectangle {
     }
 }
 
-// What is sold to add to a game, as its store lists it: each with its price, and
-// a page of its own one press away.
 // A game's achievements as the person has them: how many are earned, then each,
 // earned first; a few at first, all a press away.
 component AchievementsPanel inherits VerticalLayout {
@@ -753,7 +751,7 @@ component AchievementsPanel inherits VerticalLayout {
                 border-width: 1px;
                 border-color: one.earned ? Theme.ok.with-alpha(0.45) : Theme.stroke;
                 accessible-role: text;
-                accessible-label: one.name + ". " + one.about + ". " + (one.earned ? one.when : @tr("Not earned yet") + (one.rarity != "" ? ". " + one.rarity : ""));
+                accessible-label: one.name + (one.about != "" ? ". " + one.about : "") + ". " + (one.earned ? one.when : @tr("Not earned yet")) + (one.rarity != "" ? ". " + one.rarity : "");
                 row := HorizontalLayout {
                     padding: 10px;
                     padding-left: 12px;
@@ -796,12 +794,14 @@ component AchievementsPanel inherits VerticalLayout {
         alignment: start;
         Button {
             primary: false;
-            text: root.all ? @tr("Show fewer") : @tr("Show all {} achievements", Store.achievements.length);
+            text: root.all ? @tr("Show fewer") : @tr("Show all ({})", Store.achievements.length);
             clicked => { root.all = !root.all; }
         }
     }
 }
 
+// What is sold to add to a game, as its store lists it: each with its price, and
+// a page of its own one press away.
 component AddOnsPanel inherits VerticalLayout {
     spacing: 10px;
     Text { text: @tr("Add-ons"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
