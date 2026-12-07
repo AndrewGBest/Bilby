@@ -713,7 +713,6 @@
  "Save token": "トークンを保存",
  "Saved": "保存しました",
  "Say what name to show next to your review.": "レビューの横に表示する名前を入力してください。",
- "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away.": "スマートフォンの Steam アプリでコードを読み取ります。入力は不要です。Steam は Bilby にアカウントのキーを渡し、Bilby はそれを一度だけ使って一覧を読み取り、その後破棄します。",
  "Scan the code with the Steam app on your phone": "スマートフォンの Steam アプリでコードを読み取ってください",
  "Scan this with the Steam app on your phone and approve the sign-in there.": "スマートフォンの Steam アプリでこれを読み取り、サインインを承認してください。",
  "Scanned. Approve it in the Steam app.": "読み取りました。Steam アプリで承認してください。",
@@ -785,7 +784,6 @@
  "Sign in to Steam in a browser": "ブラウザーで Steam にサインイン",
  "Sign in to Steam with a QR code": "QR コードで Steam にサインイン",
  "Sign in to Steam with a QR code, to see what you own": "QR コードで Steam にサインインして、持っているゲームを確認",
- "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "サインインすると、すでに持っている Steam ゲームがわかります。Bilby が保存するのは持っているものの一覧だけで、このデバイス上に保存されます。方法を選んでください：",
  "Sign in with GitHub": "GitHub でサインイン",
  "Sign in with a QR code": "QR コードでサインイン",
  "Sign out": "サインアウト",
@@ -798,7 +796,6 @@
  "Signed in to Steam  ·  {}": "Steam にサインイン済み  ·  {}",
  "Signed in to Steam. {} games and tools are in your library.": "Steam にサインインしました。ライブラリには {} 個のゲームとツールがあります。",
  "Signed in. Bilby knows {} in your GOG library and marks them Owned.": "サインインしました。Bilby は GOG ライブラリの {} を認識し、「所有済み」と表示します。",
- "Signed in. Bilby knows {} in your Steam library and marks them Owned.": "サインインしました。Bilby は Steam ライブラリの {} を認識し、「所有済み」と表示します。",
  "Signed out of GOG on this device": "このデバイスで GOG からサインアウトしました",
  "Signed out of GitHub": "GitHub からサインアウトしました",
  "Signed out of Steam on this device": "このデバイスで Steam からサインアウトしました",
@@ -841,7 +838,6 @@
  "Steam would not give your library after you approved.": "承認後、Steam がライブラリを渡しませんでした。",
  "Steam's answer could not be read.": "Steam の応答を読み取れませんでした。",
  "Steam's big-screen mode": "Steam の大画面モード",
- "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby.": "Steam のサインインページが小さなウィンドウで開きます。一覧はブラウザーが Steam に問い合わせるので、キーが Bilby に渡ることはありません。",
  "Stop waiting": "待つのをやめる",
  "Stop waiting for GOG": "GOG を待つのをやめる",
  "Stop waiting for Steam": "Steam を待つのをやめる",
@@ -2379,5 +2375,9 @@
  "{} is on sale: −{}%, now {}.": "{} がセール中です: −{}%、現在 {}。",
  "{n} of your favourites is on sale.": [
   "お気に入りのうち {n} 件がセール中です。"
- ]
+ ],
+ "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "サインインしました。Bilby は Steam ライブラリの {} を把握し、所有済みとして示し、プレイ時間を表示します。",
+ "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "サインインすると、所有している Steam ゲームとそれぞれのプレイ時間がわかります。Bilby はその一覧をこのデバイスに保存します。方法を選んでください:",
+ "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "スマートフォンの Steam アプリでコードをスキャンします。入力は不要です。Steam はアカウントの鍵を Bilby に渡し、Bilby は所有ゲームとプレイ時間を一度読むのに使ってから破棄します。時間を更新するには、もう一度サインインしてください。",
+ "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it.": "Steam 自身のサインインページが小さなウィンドウで開きます。ウィンドウ自身が所有ゲームとプレイ時間を Steam に尋ね、サインインしたままになって、1 日に 1 回ほど見えないところで更新します。Steam のサインインはそのウィンドウの中にとどまり、Bilby が受け取ることはありません。"
 }

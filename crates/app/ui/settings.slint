@@ -742,7 +742,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && (Store.steam-available) : SettingsCard {
                 title: @tr("Steam");
                 Text {
-                    text: Store.steam-signed-in ? @tr("Signed in. Bilby knows {} in your Steam library and marks them Owned.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Longboard, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : @tr("Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:");
+                    text: Store.steam-signed-in ? @tr("Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Longboard, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : @tr("Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -785,7 +785,7 @@ export component SettingsCards inherits Rectangle {
                             alignment: center;
                             Button { primary: true; text: @tr("Sign in with a QR code"); min-width: 200px; accessible-label: @tr("Sign in to Steam with a QR code"); clicked => { Store.steam-signin-qr(); } }
                         }
-                        Text { horizontal-stretch: 1; text: @tr("Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
+                        Text { horizontal-stretch: 1; text: @tr("Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
                     }
                     HorizontalLayout {
                         spacing: 12px;
@@ -793,7 +793,7 @@ export component SettingsCards inherits Rectangle {
                             alignment: center;
                             Button { text: @tr("Sign in in a browser"); primary: false; min-width: 200px; accessible-label: @tr("Sign in to Steam in a browser"); clicked => { Store.steam-signin(); } }
                         }
-                        Text { horizontal-stretch: 1; text: @tr("Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
+                        Text { horizontal-stretch: 1; text: @tr("Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
                     }
                 }
                 if Store.steam-state == 3 : HorizontalLayout {

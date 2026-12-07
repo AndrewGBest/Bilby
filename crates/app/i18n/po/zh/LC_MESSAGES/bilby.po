@@ -2884,8 +2884,8 @@ msgid "Saves in GOG's cloud"
 msgstr "GOG 云存档"
 
 msgctxt "SettingsCards"
-msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away."
-msgstr "用手机上的 Steam 应用扫码，无需输入。Steam 会给 Bilby 一把访问你账户的密钥，Bilby 只用它读取一次列表，随后丢弃。"
+msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."
+msgstr "用手机上的 Steam 应用扫描代码，无需输入。Steam 会给 Bilby 一个你账户的密钥，Bilby 只用它读取一次你拥有的游戏和游玩时长，然后丢弃。要更新时长，请重新登录。"
 
 msgctxt "TvShell"
 msgid "Scan it with a phone on the same network."
@@ -3342,8 +3342,8 @@ msgid "Sign in to see which GOG games you already own. GOG's own sign-in page op
 msgstr "登录以查看您已拥有哪些 GOG 游戏。GOG 自己的登录页面会在一个小窗口中打开。Bilby 会把 GOG 给它的密钥与您的其他登录信息保存在同一处，以便获取您的游戏；退出登录会将其删除。"
 
 msgctxt "SettingsCards"
-msgid "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:"
-msgstr "登录后可查看你已拥有哪些 Steam 游戏。Bilby 只在此设备上保存你拥有的游戏列表。请选择方式："
+msgid "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:"
+msgstr "登录以查看你已拥有哪些 Steam 游戏以及各玩了多久。Bilby 将该列表保存在此设备上。选择方式："
 
 msgctxt "SettingsCards"
 msgid "Sign in with GitHub"
@@ -3406,8 +3406,8 @@ msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
 msgstr "已登录。Bilby 已知你的 GOG 库中有 {}，并将它们标记为“已拥有”。"
 
 msgctxt "SettingsCards"
-msgid "Signed in. Bilby knows {} in your Steam library and marks them Owned."
-msgstr "已登录。Bilby 已知你的 Steam 库中有 {}，并将它们标记为“已拥有”。"
+msgid "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them."
+msgstr "已登录。Bilby 知道你 Steam 库中的 {}，将它们标为已拥有，并显示你玩了多久。"
 
 msgctxt "SettingsCards"
 msgid "Signing in"
@@ -3514,8 +3514,8 @@ msgid "Steam takes reviews from people who own the game. Connect your Steam acco
 msgstr "Steam 只接受拥有该游戏的人的评测。连接你的 Steam 账户，让 Bilby 知道哪些游戏是你的。"
 
 msgctxt "SettingsCards"
-msgid "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby."
-msgstr "Steam 自己的登录页面会在一个小窗口中打开。由浏览器向 Steam 请求列表，因此密钥不会到达 Bilby。"
+msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it."
+msgstr "Steam 自己的登录页面会在一个小窗口中打开。该窗口自己向 Steam 询问你拥有的游戏和时长，并保持登录，以便大约每天在后台更新一次。你的 Steam 登录留在那个窗口里：Bilby 从不会拿到它。"
 
 msgctxt "ActivityBox"
 msgid "Stop"

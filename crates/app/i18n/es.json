@@ -715,7 +715,6 @@
  "Save token": "Guardar token",
  "Saved": "Guardado",
  "Say what name to show next to your review.": "Indica qué nombre mostrar junto a tu reseña.",
- "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read the list and then throws away.": "Escanea un código con la app de Steam en tu teléfono. No hay que escribir nada. Steam le da a Bilby una llave de tu cuenta, que Bilby usa una vez para leer la lista y luego desecha.",
  "Scan the code with the Steam app on your phone": "Escanea el código con la app de Steam en tu teléfono",
  "Scan this with the Steam app on your phone and approve the sign-in there.": "Escanea esto con la app de Steam en tu teléfono y aprueba allí el inicio de sesión.",
  "Scanned. Approve it in the Steam app.": "Escaneado. Apruébalo en la app de Steam.",
@@ -788,7 +787,6 @@
  "Sign in to Steam in a browser": "Iniciar sesión en Steam en un navegador",
  "Sign in to Steam with a QR code": "Iniciar sesión en Steam con un código QR",
  "Sign in to Steam with a QR code, to see what you own": "Iniciar sesión en Steam con un código QR, para ver lo que tienes",
- "Sign in to see which Steam games you already own. Bilby keeps only the list of what you own, on this device. Choose how:": "Inicia sesión para ver qué juegos de Steam ya tienes. Bilby solo guarda la lista de lo que tienes, en este dispositivo. Elige cómo:",
  "Sign in with GitHub": "Iniciar sesión con GitHub",
  "Sign in with a QR code": "Iniciar sesión con un código QR",
  "Sign out": "Cerrar sesión",
@@ -801,7 +799,6 @@
  "Signed in to Steam  ·  {}": "Sesión iniciada en Steam  ·  {}",
  "Signed in to Steam. {} games and tools are in your library.": "Sesión iniciada en Steam. Hay {} juegos y herramientas en tu biblioteca.",
  "Signed in. Bilby knows {} in your GOG library and marks them Owned.": "Sesión iniciada. Bilby conoce {} de tu biblioteca de GOG y los marca como Adquirido.",
- "Signed in. Bilby knows {} in your Steam library and marks them Owned.": "Sesión iniciada. Bilby conoce {} de tu biblioteca de Steam y los marca como Adquirido.",
  "Signed out of GOG on this device": "Sesión de GOG cerrada en este dispositivo",
  "Signed out of GitHub": "Sesión cerrada en GitHub",
  "Signed out of Steam on this device": "Sesión de Steam cerrada en este dispositivo",
@@ -844,7 +841,6 @@
  "Steam would not give your library after you approved.": "Steam no quiso entregar tu biblioteca después de que aprobaste.",
  "Steam's answer could not be read.": "No se pudo leer la respuesta de Steam.",
  "Steam's big-screen mode": "El modo de pantalla grande de Steam",
- "Steam's own sign-in page opens in a small window. The browser asks Steam for the list, so no key ever reaches Bilby.": "La página de inicio de sesión de Steam se abre en una ventana pequeña. El navegador le pide la lista a Steam, así que ninguna llave llega a Bilby.",
  "Stop waiting": "Dejar de esperar",
  "Stop waiting for GOG": "Dejar de esperar a GOG",
  "Stop waiting for Steam": "Dejar de esperar a Steam",
@@ -2411,5 +2407,9 @@
  "{n} of your favourites is on sale.": [
   "{n} de tus favoritos está de oferta.",
   "{n} de tus favoritos están de oferta."
- ]
+ ],
+ "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "Sesión iniciada. Bilby conoce {} de tu biblioteca de Steam, los marca como tuyos y muestra cuánto has jugado a cada uno.",
+ "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "Inicia sesión para ver qué juegos de Steam ya tienes y cuánto has jugado a cada uno. Bilby guarda esa lista en este dispositivo. Elige cómo:",
+ "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "Escanea un código con la app de Steam en tu teléfono. No hay que escribir nada. Steam da a Bilby una clave de tu cuenta, que Bilby usa una vez para leer qué tienes y cuánto has jugado, y luego descarta. Para actualizar tus horas, vuelve a iniciar sesión.",
+ "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it.": "La página de inicio de sesión de Steam se abre en una ventana pequeña. La propia ventana pide a Steam lo que tienes y tus horas, y sigue con la sesión iniciada para actualizarlos más o menos una vez al día, sin mostrarse. Tu inicio de sesión de Steam se queda en esa ventana: Bilby nunca lo recibe."
 }
