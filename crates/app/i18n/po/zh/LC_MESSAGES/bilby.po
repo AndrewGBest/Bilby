@@ -156,6 +156,10 @@ msgctxt "TvShell"
 msgid "Accounts"
 msgstr "账户"
 
+msgctxt "AchievementsPanel"
+msgid "Achievements"
+msgstr "成就"
+
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "活动"
@@ -517,8 +521,8 @@ msgid "Bilby is not made by, endorsed by or affiliated with any of the stores an
 msgstr "Bilby 并非由其显示的任何商店或项目制作、认可，也与它们无关。它们的名称、标志和应用归其所有者所有。"
 
 msgctxt "SettingsCards"
-msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date."
-msgstr "Bilby 保存了你账户的 Steam Web API 密钥，用于保持游戏时长和库的更新。"
+msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
+msgstr "Bilby 为你的账户保存了一个 Steam Web API 密钥，用来保持你的游戏时长和游戏库为最新，并显示你的成就。"
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1707,8 +1711,8 @@ msgid "Keep this version"
 msgstr "保留此版本"
 
 msgctxt "SettingsCards"
-msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "要保持 Steam 游戏时长和库的更新吗？Bilby 可以保存你账户的 Steam Web API 密钥（在 Steam 自己的页面上创建）。它读取你拥有的内容和游戏时长。它不能购买或出售任何东西，也不能更改你的账户，但持有者还能查看并拒绝你的交易报价，因此它只保存在你的登录信息所在之处。"
+msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "要保持你的 Steam 游戏时长和游戏库为最新吗？Bilby 可以为你的账户保存一个在 Steam 自己的页面上创建的 Steam Web API 密钥。它会读取你拥有的游戏、你玩了多久以及你获得了哪些成就。它不能购买或出售任何东西，也不能更改你的账户，但持有它的人还可以查看并拒绝你的交易报价，因此它只保存在保存你登录信息的地方，别处都没有。"
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1994,6 +1998,14 @@ msgstr "不，我不是"
 msgctxt "SettingsCards"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
 msgstr "暂无。当某次安装会替你接受许可（winget，或通过 Proton 设置的 Windows 程序）时，Bilby 会先展示并询问，然后列在这里供你再次阅读。"
+
+msgctxt "AchievementsPanel"
+msgid "Not earned yet"
+msgstr "尚未获得"
+
+msgctxt "TvShell"
+msgid "Not earned yet"
+msgstr "尚未获得"
 
 msgctxt "AppRow"
 msgid "Not for this device"
@@ -3151,6 +3163,10 @@ msgctxt "TvShell"
 msgid "Show adult content uncovered, with no question"
 msgstr "不遮盖成人内容，也不询问"
 
+msgctxt "AchievementsPanel"
+msgid "Show all ({})"
+msgstr "全部显示（{}）"
+
 msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "显示所有已安装的应用"
@@ -3194,6 +3210,10 @@ msgstr "显示来自 {} 的应用"
 msgctxt "TvShell"
 msgid "Show code"
 msgstr "显示代码"
+
+msgctxt "AchievementsPanel"
+msgid "Show fewer"
+msgstr "显示更少"
 
 msgctxt "LibraryBody"
 msgid "Show fewer"

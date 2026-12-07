@@ -965,6 +965,7 @@ impl App {
         let _ = std::fs::remove_file(self.steam_played_file());
         self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("steam:"));
         ui.global::<Store>().set_played(self.played_text(ui.global::<Store>().get_app().id.as_str()));
+        crate::achievements::clear_achievements(ui);
         self.read_steam_playtime();
         self.refresh_settings(ui);
         self.refresh(ui);

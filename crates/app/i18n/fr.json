@@ -2397,8 +2397,6 @@
  "Steam's page was not as Bilby expected. Nothing was changed.": "La page de Steam n'était pas comme Bilby s'y attendait. Rien n'a été modifié.",
  "That is not a Steam Web API key.": "Ce n'est pas une clé d'API Web Steam.",
  "The key could not be kept: {}": "La clé n'a pas pu être conservée : {}",
- "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date.": "Bilby conserve une clé d'API Web Steam de votre compte, pour tenir à jour vos heures et votre bibliothèque.",
- "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Tenir à jour vos heures et votre bibliothèque Steam ? Bilby peut conserver une clé d'API Web Steam de votre compte, créée sur la page de Steam. Elle lit ce que vous possédez et votre temps de jeu. Elle ne peut rien acheter ni vendre ni modifier votre compte, mais qui la détient peut aussi voir et refuser vos offres d'échange : elle est donc conservée là où sont vos connexions, et nulle part ailleurs.",
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Une clé d'API Web Steam créée par Bilby est peut-être encore sur votre compte Steam. Vous pouvez la supprimer sur la page de Steam prévue pour cela.",
  "No system keyring answered here, so the key is in a file only you can read.": "Aucun trousseau du système n'a répondu ici : la clé est donc dans un fichier que vous seul pouvez lire.",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "La clé d'API Web Steam créée par Bilby pour le compte précédent est oubliée ici. Vous pouvez la supprimer sur la page Steam de ce compte.",
@@ -2421,5 +2419,20 @@
   "{n} jeu de ta liste de souhaits est maintenant dans tes favoris.",
   "{n} jeux de ta liste de souhaits sont maintenant dans tes favoris."
  ],
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Les jeux que tu mets dans ta liste de souhaits Steam ou GOG sont ajoutés à tes favoris, où Bilby affiche leur prix et te prévient quand l'un d'eux est en promotion. Bilby regarde quand tu te connectes, puis de temps en temps : celle de GOG plusieurs fois par jour, et celle de Steam chaque fois que ta bibliothèque Steam est mise à jour. Un jeu que tu retires de tes favoris n'est pas ajouté à nouveau."
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Les jeux que tu mets dans ta liste de souhaits Steam ou GOG sont ajoutés à tes favoris, où Bilby affiche leur prix et te prévient quand l'un d'eux est en promotion. Bilby regarde quand tu te connectes, puis de temps en temps : celle de GOG plusieurs fois par jour, et celle de Steam chaque fois que ta bibliothèque Steam est mise à jour. Un jeu que tu retires de tes favoris n'est pas ajouté à nouveau.",
+ "Achievements": "Succès",
+ "Not earned yet": "Pas encore obtenu",
+ "Earned": "Obtenu",
+ "Earned {}": "Obtenu {}",
+ "Steam could not be reached.": "Impossible de joindre Steam.",
+ "{} of players have it": "{} des joueurs l'ont",
+ "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "Bilby garde une clé d'API Web Steam pour ton compte, pour tenir à jour tes heures et ta bibliothèque et afficher tes succès.",
+ "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "Tenir à jour tes heures et ta bibliothèque Steam ? Bilby peut garder une clé d'API Web Steam pour ton compte, créée sur la page de Steam elle-même. Elle lit ce que tu possèdes, combien de temps tu as joué et quels succès tu as. Elle ne peut rien acheter ni vendre ni modifier ton compte, mais qui la détient peut aussi voir et refuser tes offres d'échange : elle est donc gardée là où tes connexions sont gardées, et nulle part ailleurs.",
+ "{n} hidden achievement is left to find.": [
+  "Il reste {n} succès caché à découvrir.",
+  "Il reste {n} succès cachés à découvrir."
+ ],
+ "Achievements earned: {} of {}": "Succès obtenus : {} sur {}",
+ "Show all ({})": "Tout afficher ({})",
+ "That is not a Steam account's number.": "Ce n'est pas un numéro de compte Steam."
 }

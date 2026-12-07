@@ -531,3 +531,42 @@ fn a_gog_key_that_cannot_be_kept_is_not_a_sign_in() {
     assert!(store.get_toast().starts_with("Could not sign in to GOG:"), "{}", store.get_toast());
     assert!(State::load(&dirs.config.join("demo-state.json")).gog.is_none());
 }
+
+#[test]
+fn a_steam_games_page_shows_which_achievements_the_person_has() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    // Without a key kept: nothing is asked.
+    s.click("Sign in to Steam in a browser");
+    s.app.open(&s.ui, "steam:620");
+    assert_eq!(s.store().get_achievements_summary(), "");
+    s.store().set_details_open(false);
+    s.store().set_page(3);
+    s.click("Keep them up to date");
+    s.click("Accept and ask Steam");
+    assert_eq!(s.store().get_steam_key_state(), 4);
+
+    s.app.open(&s.ui, "steam:620");
+    assert_eq!(s.store().get_achievements_summary(), "Achievements earned: 1 of 3");
+    let rows: Vec<_> = s.store().get_achievements().iter().collect();
+    // Earned first; the hidden one not earned is counted, not shown.
+    assert_eq!(rows.len(), 2);
+    assert!(rows[0].earned && rows[0].name == "First Steps" && rows[0].when.starts_with("Earned"));
+    assert_eq!(rows[0].rarity, "92% of players have it");
+    assert!(!rows[1].earned && rows[1].rarity == "4.3% of players have it", "{}", rows[1].rarity);
+    assert_eq!(s.store().get_achievements_hidden(), "1 hidden achievement is left to find.");
+    // Each row is read out whole: what earns it, and how rare it is.
+    assert!(s.has("Better Together. Finish a chamber with a friend. Not earned yet. 4.3% of players have it"));
+
+    // A game the account does not own: nothing asked, nothing left over.
+    s.app.open(&s.ui, "steam:999");
+    assert_eq!(s.store().get_achievements_summary(), "");
+    assert_eq!(s.store().get_achievements().row_count(), 0);
+
+    // Signed out with the page open: what was shown goes with the sign-in.
+    s.app.open(&s.ui, "steam:620");
+    assert_eq!(s.store().get_achievements().row_count(), 2);
+    s.app.steam_signout(&s.ui);
+    assert_eq!(s.store().get_achievements_summary(), "");
+    assert_eq!(s.store().get_achievements().row_count(), 0);
+}

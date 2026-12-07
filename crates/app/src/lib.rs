@@ -39,6 +39,7 @@ mod tray;
 mod wiring;
 
 // What the pages show.
+mod achievements;
 mod cards;
 mod details;
 mod device;

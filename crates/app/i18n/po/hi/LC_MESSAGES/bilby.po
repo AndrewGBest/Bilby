@@ -156,6 +156,10 @@ msgctxt "TvShell"
 msgid "Accounts"
 msgstr "खाते"
 
+msgctxt "AchievementsPanel"
+msgid "Achievements"
+msgstr "उपलब्धियाँ"
+
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "गतिविधि"
@@ -517,8 +521,8 @@ msgid "Bilby is not made by, endorsed by or affiliated with any of the stores an
 msgstr "Bilby जिन स्टोर और प्रोजेक्ट को दिखाता है, उनमें से किसी ने इसे नहीं बनाया, न इसका समर्थन किया है, और न ही यह उनसे जुड़ा है। उनके नाम, लोगो और ऐप उनके मालिकों के हैं।"
 
 msgctxt "SettingsCards"
-msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date."
-msgstr "Bilby आपके खाते की Steam Web API कुंजी रखता है, ताकि आपके घंटे और लाइब्रेरी अपडेट रहें।"
+msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
+msgstr "Bilby आपके खाते के लिए एक Steam Web API कुंजी रखता है, ताकि आपके घंटे और लाइब्रेरी अपडेट रहें और आपकी उपलब्धियाँ दिख सकें।"
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1709,8 +1713,8 @@ msgid "Keep this version"
 msgstr "यही संस्करण रखें"
 
 msgctxt "SettingsCards"
-msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "अपने Steam घंटे और लाइब्रेरी अपडेट रखें? Bilby आपके खाते की Steam Web API कुंजी रख सकता है, जो Steam के अपने पेज पर बनती है। यह पढ़ती है कि आपके पास क्या है और आपने कितना खेला। यह कुछ भी खरीद या बेच नहीं सकती और आपका खाता नहीं बदल सकती, लेकिन इसे रखने वाला आपके ट्रेड ऑफ़र देख और ठुकरा भी सकता है, इसलिए यह वहीं रखी जाती है जहाँ आपके साइन-इन रखे जाते हैं, और कहीं नहीं।"
+msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "अपने Steam घंटे और लाइब्रेरी अपडेट रखें? Bilby आपके खाते के लिए Steam की अपनी पेज पर बनी एक Steam Web API कुंजी रख सकता है। यह पढ़ती है कि आपके पास क्या है, आपने कितना खेला है और आपकी कौन-सी उपलब्धियाँ हैं। यह कुछ खरीद या बेच नहीं सकती और आपका खाता नहीं बदल सकती, लेकिन जिसके पास यह हो वह आपके ट्रेड ऑफ़र देख और ठुकरा भी सकता है, इसलिए इसे वहीं रखा जाता है जहाँ आपके साइन-इन रखे जाते हैं, और कहीं नहीं।"
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1997,6 +2001,14 @@ msgstr "नहीं"
 msgctxt "SettingsCards"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
 msgstr "अभी कोई नहीं। जब कोई इंस्टॉल आपकी ओर से लाइसेंस स्वीकार करता है (winget, या Proton के ज़रिए सेट किया गया Windows प्रोग्राम), तो Bilby पहले उसे दिखाकर पूछता है, फिर दोबारा पढ़ने के लिए उसे यहाँ सूचीबद्ध करता है।"
+
+msgctxt "AchievementsPanel"
+msgid "Not earned yet"
+msgstr "अभी तक नहीं मिली"
+
+msgctxt "TvShell"
+msgid "Not earned yet"
+msgstr "अभी तक नहीं मिली"
 
 msgctxt "AppRow"
 msgid "Not for this device"
@@ -3154,6 +3166,10 @@ msgctxt "TvShell"
 msgid "Show adult content uncovered, with no question"
 msgstr "वयस्क सामग्री बिना ढके, बिना पूछे दिखाएँ"
 
+msgctxt "AchievementsPanel"
+msgid "Show all ({})"
+msgstr "सभी दिखाएँ ({})"
+
 msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "सभी इंस्टॉल किए गए ऐप दिखाएँ"
@@ -3197,6 +3213,10 @@ msgstr "{} के ऐप दिखाएँ"
 msgctxt "TvShell"
 msgid "Show code"
 msgstr "कोड दिखाएँ"
+
+msgctxt "AchievementsPanel"
+msgid "Show fewer"
+msgstr "कम दिखाएँ"
 
 msgctxt "LibraryBody"
 msgid "Show fewer"

@@ -156,6 +156,10 @@ msgctxt "TvShell"
 msgid "Accounts"
 msgstr "계정"
 
+msgctxt "AchievementsPanel"
+msgid "Achievements"
+msgstr "도전 과제"
+
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "활동"
@@ -517,8 +521,8 @@ msgid "Bilby is not made by, endorsed by or affiliated with any of the stores an
 msgstr "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증하거나 제휴한 것이 아닙니다. 그 이름, 로고, 앱은 각 소유자의 것입니다."
 
 msgctxt "SettingsCards"
-msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date."
-msgstr "Bilby는 계정의 Steam Web API 키를 보관해 플레이 시간과 라이브러리를 최신으로 유지합니다."
+msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
+msgstr "Bilby는 계정의 Steam 웹 API 키를 보관해 플레이 시간과 라이브러리를 최신으로 유지하고 도전 과제를 보여 줍니다."
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1707,8 +1711,8 @@ msgid "Keep this version"
 msgstr "이 버전 유지"
 
 msgctxt "SettingsCards"
-msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "Steam 플레이 시간과 라이브러리를 최신으로 유지할까요? Bilby는 Steam 페이지에서 만든 계정의 Steam Web API 키를 보관할 수 있습니다. 보유 항목과 플레이 시간을 읽습니다. 구매나 판매, 계정 변경은 할 수 없지만 키를 가진 사람은 거래 제안을 보고 거절할 수도 있으므로 로그인 정보가 있는 곳에만 보관합니다."
+msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "Steam 플레이 시간과 라이브러리를 최신으로 유지할까요? Bilby는 Steam 자체 페이지에서 만든 계정의 Steam 웹 API 키를 보관할 수 있습니다. 이 키로 보유한 항목, 플레이 시간, 달성한 도전 과제를 읽습니다. 무엇을 사거나 팔거나 계정을 바꿀 수는 없지만, 키를 가진 사람은 거래 제안을 보고 거절할 수도 있으므로 로그인 정보를 보관하는 곳에만 보관합니다."
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1994,6 +1998,14 @@ msgstr "아니요, 아닙니다"
 msgctxt "SettingsCards"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
 msgstr "아직 없습니다. 설치가 대신 라이선스에 동의하는 경우(winget, 또는 Proton으로 설정하는 Windows 프로그램) Bilby가 먼저 보여 주고 묻습니다. 그다음 다시 읽을 수 있도록 여기에 나열합니다."
+
+msgctxt "AchievementsPanel"
+msgid "Not earned yet"
+msgstr "아직 달성하지 않음"
+
+msgctxt "TvShell"
+msgid "Not earned yet"
+msgstr "아직 달성하지 않음"
 
 msgctxt "AppRow"
 msgid "Not for this device"
@@ -3151,6 +3163,10 @@ msgctxt "TvShell"
 msgid "Show adult content uncovered, with no question"
 msgstr "성인 콘텐츠를 묻지 않고 가리지 않은 채 표시"
 
+msgctxt "AchievementsPanel"
+msgid "Show all ({})"
+msgstr "모두 보기 ({})"
+
 msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "설치된 앱 모두 보기"
@@ -3194,6 +3210,10 @@ msgstr "{}의 앱 표시"
 msgctxt "TvShell"
 msgid "Show code"
 msgstr "코드 표시"
+
+msgctxt "AchievementsPanel"
+msgid "Show fewer"
+msgstr "간략히 보기"
 
 msgctxt "LibraryBody"
 msgid "Show fewer"

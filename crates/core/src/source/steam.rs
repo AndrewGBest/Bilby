@@ -21,6 +21,25 @@ use std::sync::Arc;
 
 pub const STEAM_API: &str = "https://store.steampowered.com/api";
 
+/// A language of Bilby's (`de`) as Steam names it (`german`): `None` for one Steam
+/// has nothing in. \[Each asked of the real service on 2026-12-05; it has none in
+/// Arabic or Hindi.\]
+pub fn language_name(code: &str) -> Option<&'static str> {
+    Some(match code {
+        "en" => "english",   // (not shown)
+        "es" => "spanish",   // (not shown)
+        "fr" => "french",    // (not shown)
+        "de" => "german",    // (not shown)
+        "pt" => "brazilian", // (not shown)
+        "it" => "italian",   // (not shown)
+        "ru" => "russian",   // (not shown)
+        "zh" => "schinese",  // (not shown)
+        "ja" => "japanese",  // (not shown)
+        "ko" => "koreana",   // (not shown)
+        _ => return None,
+    })
+}
+
 pub struct Steam {
     http: Arc<dyn Http>,
     api: String,
@@ -1524,21 +1543,7 @@ impl Steam {
         // Beside the store's other answers, not under "/api".
         let store = self.api.trim_end_matches("/api"); // (not shown)
 
-        // As Steam names languages. [Each asked of the real service on 2026-12-05;
-        // it has none in Arabic or Hindi.]
-        let said = match code {
-            "en" => "english",   // (not shown)
-            "es" => "spanish",   // (not shown)
-            "fr" => "french",    // (not shown)
-            "de" => "german",    // (not shown)
-            "pt" => "brazilian", // (not shown)
-            "it" => "italian",   // (not shown)
-            "ru" => "russian",   // (not shown)
-            "zh" => "schinese",  // (not shown)
-            "ja" => "japanese",  // (not shown)
-            "ko" => "koreana",   // (not shown)
-            _ => return Vec::new(),
-        };
+        let Some(said) = language_name(code) else { return Vec::new() };
         let url = format!("{store}/ajaxappreviews/{key}?json=1&language={said}&num_per_page=20&filter=all");
         let answer: Option<Answer> = self.http.get(&url).ok().and_then(|body| serde_json::from_str(&body).ok());
         answer

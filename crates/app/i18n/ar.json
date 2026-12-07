@@ -2521,8 +2521,6 @@
  "Steam's page was not as Bilby expected. Nothing was changed.": "لم تكن صفحة Steam كما توقّع Bilby. لم يُغيَّر شيء.",
  "That is not a Steam Web API key.": "هذا ليس مفتاح Steam Web API.",
  "The key could not be kept: {}": "تعذّر الاحتفاظ بالمفتاح: {}",
- "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date.": "يحتفظ Bilby بمفتاح Steam Web API لحسابك، لإبقاء ساعاتك ومكتبتك محدّثة.",
- "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "هل تريد إبقاء ساعاتك ومكتبتك على Steam محدّثة؟ يستطيع Bilby الاحتفاظ بمفتاح Steam Web API لحسابك، يُنشأ على صفحة Steam نفسها. يقرأ ما تملكه ومدة لعبك. لا يستطيع شراء أو بيع أي شيء أو تغيير حسابك، لكن من يملكه يستطيع أيضًا رؤية عروض التبادل لديك ورفضها، لذا يُحفظ حيث تُحفظ تسجيلات دخولك ولا مكان آخر.",
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "قد يكون مفتاح Steam Web API الذي أنشأه Bilby لا يزال في حسابك على Steam. يمكنك إزالته من صفحة Steam الخاصة به.",
  "No system keyring answered here, so the key is in a file only you can read.": "لم تستجب أي سلسلة مفاتيح للنظام هنا، لذا المفتاح في ملف لا يقرؤه سواك.",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "نُسي هنا مفتاح Steam Web API الذي أنشأه Bilby للحساب المسجّل سابقًا. يمكنك إزالته من صفحة Steam لذلك الحساب.",
@@ -2553,5 +2551,24 @@
   "{n} لعبة من قائمة رغباتك أصبحت في مفضلتك.",
   "{n} لعبة من قائمة رغباتك أصبحت في مفضلتك."
  ],
- "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "الألعاب التي تضعها في قائمة رغباتك على Steam أو GOG تُضاف إلى مفضلتك، حيث يعرض Bilby سعرها ويخبرك عندما تُخفَّض إحداها. يتحقق Bilby عند تسجيل دخولك، ثم من حين لآخر: قائمة GOG بضع مرات يوميًا، وقائمة Steam كلما حُدّثت مكتبتك على Steam. اللعبة التي تزيلها من مفضلتك لا تُضاف مرة أخرى."
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "الألعاب التي تضعها في قائمة رغباتك على Steam أو GOG تُضاف إلى مفضلتك، حيث يعرض Bilby سعرها ويخبرك عندما تُخفَّض إحداها. يتحقق Bilby عند تسجيل دخولك، ثم من حين لآخر: قائمة GOG بضع مرات يوميًا، وقائمة Steam كلما حُدّثت مكتبتك على Steam. اللعبة التي تزيلها من مفضلتك لا تُضاف مرة أخرى.",
+ "Achievements": "الإنجازات",
+ "Not earned yet": "لم يُحقَّق بعد",
+ "Earned": "تحقَّق",
+ "Earned {}": "تحقَّق {}",
+ "Steam could not be reached.": "تعذّر الوصول إلى Steam.",
+ "{} of players have it": "يملكه {} من اللاعبين",
+ "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.": "يحتفظ Bilby بمفتاح Steam Web API لحسابك، ليبقي ساعات لعبك ومكتبتك محدَّثة ويعرض إنجازاتك.",
+ "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.": "هل تريد إبقاء ساعات لعبك ومكتبتك على Steam محدَّثة؟ يمكن لـ Bilby الاحتفاظ بمفتاح Steam Web API لحسابك، يُنشأ على صفحة Steam نفسها. يقرأ ما تملكه وكم لعبت وما الإنجازات التي حققتها. لا يمكنه شراء أي شيء أو بيعه أو تغيير حسابك، لكن من يملكه يمكنه أيضًا رؤية عروض التبادل الخاصة بك ورفضها، لذلك يُحفظ حيث تُحفظ عمليات تسجيل دخولك ولا مكان آخر.",
+ "{n} hidden achievement is left to find.": [
+  "{n} إنجاز مخفي ما زال ينتظرك.",
+  "{n} إنجاز مخفي ما زال ينتظرك.",
+  "{n} إنجاز مخفي ما زال ينتظرك.",
+  "{n} إنجازات مخفية ما زالت تنتظرك.",
+  "{n} إنجازًا مخفيًا ما زال ينتظرك.",
+  "{n} إنجاز مخفي ما زال ينتظرك."
+ ],
+ "Achievements earned: {} of {}": "الإنجازات المحقَّقة: {} من {}",
+ "Show all ({})": "عرض الكل ({})",
+ "That is not a Steam account's number.": "هذا ليس رقم حساب على Steam."
 }

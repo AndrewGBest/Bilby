@@ -952,6 +952,12 @@ pub const OWN_SOURCE: &str = "https://workshop.example/apps/index.json";
 
 impl Http for DemoHttp {
     fn get(&self, url: &str) -> Result<String> {
+        // How many of everyone who plays the game has each of its achievements.
+        if url == format!("{}?gameid=620", crate::achievements::STEAM_GLOBAL_URL) {
+            return Ok(json!({ "achievementpercentages": { "achievements": [
+                { "name": "FIRST", "percent": "92.4" }, { "name": "TOGETHER", "percent": 4.3 } ] } })
+            .to_string());
+        }
         // Starfall Tactics' newest build for Windows, and its settings: it keeps
         // saves in GOG's cloud, in a folder of its own.
         if url == "https://content-system.gog.com/products/1207658924/os/windows/builds?generation=2" {
@@ -1313,6 +1319,25 @@ impl Http for DemoHttp {
     }
 
     fn get_private(&self, url: &str) -> Result<String> {
+        // Which of a game's achievements the fictional Steam account has, asked with its
+        // own key, and which of them are hidden until earned.
+        if url.starts_with(crate::achievements::STEAM_PLAYER_URL)
+            && url.contains("key=0123456789ABCDEF0123456789ABCDEF&steamid=76561198000000001&appid=620&")
+        {
+            return Ok(json!({ "playerstats": { "success": true, "achievements": [
+                { "apiname": "FIRST", "achieved": 1, "unlocktime": 1_700_000_000u64,
+                  "name": "First Steps", "description": "Finish the first chamber" },
+                { "apiname": "TOGETHER", "achieved": 0, "unlocktime": 0,
+                  "name": "Better Together", "description": "Finish a chamber with a friend" },
+                { "apiname": "ENDING", "achieved": 0, "unlocktime": 0, "name": "The End", "description": "" },
+            ] } })
+            .to_string());
+        }
+        if url.starts_with(crate::achievements::STEAM_SCHEMA_URL) && url.contains("appid=620&") {
+            return Ok(json!({ "game": { "availableGameStats": { "achievements": [
+                { "name": "ENDING", "hidden": 1 } ] } } })
+            .to_string());
+        }
         // The key for Starfall Tactics' saves, asked for with the fictional account's
         // lasting key, as GOG gives it.
         if url.starts_with("https://auth.gog.com/token?client_id=51234567890123456&client_secret=demosecret")

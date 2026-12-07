@@ -177,6 +177,8 @@ impl App {
             let _ = std::fs::write(self.steam_key_declined(), "");
         }
         self.say_steam_key(ui, 0, "");
+        // What was shown with it goes with it.
+        crate::achievements::clear_achievements(ui);
         let session = self.dirs.config.join("steam-session");
         if !made {
             if signing_out {

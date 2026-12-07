@@ -156,6 +156,10 @@ msgctxt "TvShell"
 msgid "Accounts"
 msgstr "アカウント"
 
+msgctxt "AchievementsPanel"
+msgid "Achievements"
+msgstr "実績"
+
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "アクティビティ"
@@ -517,8 +521,8 @@ msgid "Bilby is not made by, endorsed by or affiliated with any of the stores an
 msgstr "Bilby は、表示しているストアやプロジェクトが作ったものではなく、それらの承認も提携もありません。名前、ロゴ、アプリはそれぞれの所有者のものです。"
 
 msgctxt "SettingsCards"
-msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date."
-msgstr "Bilby はアカウントの Steam Web API キーを保管し、プレイ時間とライブラリを最新に保ちます。"
+msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
+msgstr "Bilby はあなたのアカウントの Steam Web API キーを保管し、プレイ時間とライブラリを最新に保ち、実績を表示します。"
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1707,8 +1711,8 @@ msgid "Keep this version"
 msgstr "このバージョンのままにする"
 
 msgctxt "SettingsCards"
-msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own and how long you have played. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "Steam のプレイ時間とライブラリを最新に保ちますか? Bilby は Steam のページで作成したアカウントの Steam Web API キーを保管できます。所有物とプレイ時間を読み取ります。購入・販売やアカウントの変更はできませんが、キーを持つ人はトレードオファーを見たり拒否したりできるため、サインイン情報と同じ場所にのみ保管します。"
+msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "Steam のプレイ時間とライブラリを最新に保ちますか？Bilby は Steam 自身のページで作成した、あなたのアカウントの Steam Web API キーを保管できます。キーでは、所有しているもの、プレイ時間、解除した実績を読み取ります。何かを売買したりアカウントを変更したりはできませんが、キーを持つ人はトレードオファーを見たり断ったりもできるため、サインイン情報を保管している場所にだけ保管します。"
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1994,6 +1998,14 @@ msgstr "いいえ、違います"
 msgctxt "SettingsCards"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
 msgstr "まだありません。インストールがあなたに代わってライセンスを承諾する場合（winget、または Proton で設定する Windows プログラム）、Bilby はまずそれを見せて確認し、ここに一覧して読み返せるようにします。"
+
+msgctxt "AchievementsPanel"
+msgid "Not earned yet"
+msgstr "未解除"
+
+msgctxt "TvShell"
+msgid "Not earned yet"
+msgstr "未解除"
 
 msgctxt "AppRow"
 msgid "Not for this device"
@@ -3151,6 +3163,10 @@ msgctxt "TvShell"
 msgid "Show adult content uncovered, with no question"
 msgstr "成人向けコンテンツを隠さず、確認なしで表示"
 
+msgctxt "AchievementsPanel"
+msgid "Show all ({})"
+msgstr "すべて表示（{}）"
+
 msgctxt "LibraryBody"
 msgid "Show all installed apps"
 msgstr "インストール済みのアプリをすべて表示"
@@ -3194,6 +3210,10 @@ msgstr "{} のアプリを表示"
 msgctxt "TvShell"
 msgid "Show code"
 msgstr "コードを表示"
+
+msgctxt "AchievementsPanel"
+msgid "Show fewer"
+msgstr "表示を減らす"
 
 msgctxt "LibraryBody"
 msgid "Show fewer"

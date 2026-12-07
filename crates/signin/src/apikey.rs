@@ -1,12 +1,13 @@
 //! A Steam Web API key for the person's own account, read or made on Steam's page.
 //!
-//! The key lets Bilby ask Steam what the account owns and how long each game was
-//! played, without the person signing in again. It cannot buy or sell anything, nor
-//! change the account's settings; but whoever holds one can also see the account's
-//! trade offers and decline them, which is why it is kept where sign-ins are kept and
-//! nowhere else. Steam shows an account's key on one page of its community
-//! site, to whoever is signed in there; and makes one there, once the person has
-//! accepted Steam's Web API terms and approved it in the Steam app on their phone.
+//! The key lets Bilby ask Steam what the account owns, how long each game was
+//! played and which achievements it has, without the person signing in again. It
+//! cannot buy or sell anything, nor change the account's settings; but whoever holds
+//! one can also see the account's trade offers and decline them, which is why it is
+//! kept where sign-ins are kept and nowhere else. Steam shows an account's key on one
+//! page of its community site, to whoever is signed in there; and makes one there,
+//! once the person has accepted Steam's Web API terms and approved it in the Steam
+//! app on their phone.
 //!
 //! This window goes to that page signed in from before (unseen), and a few lines run
 //! in the page do what its own form does. What the store that started it hears back

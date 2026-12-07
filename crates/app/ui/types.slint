@@ -229,6 +229,18 @@ export struct ReviewRow {
     translated: bool,
 }
 
+// One of a game's achievements, as the person has it.
+export struct AchievementRow {
+    name: string,
+    // What earns it.
+    about: string,
+    earned: bool,
+    // "Earned 3 days ago"; "" while it is not.
+    when: string,
+    // "12% of players have it"; "" where not known.
+    rarity: string,
+}
+
 // Somewhere a review of the open app can be left.
 export struct ReviewPlace {
     // "odrs", or a store's short name ("steam").
@@ -618,6 +630,12 @@ export global Store {
     in property <string> installed-version;
     // "3 h 20 min played  ·  Last played yesterday": as its store has it, or as counted here; "" when neither knows.
     in property <string> played;
+    // The game's achievements, earned first: those that may be shown ("" and none
+    // where its store did not say); "12 of 40 achievements earned"; and how many
+    // hidden ones are still to be found.
+    in property <[AchievementRow]> achievements;
+    in property <string> achievements-summary;
+    in property <string> achievements-hidden;
     // How a GOG game's saves stand in GOG's cloud; "" where it has none here.
     in property <string> cloud-saves;
     // Both sides changed since they were last in step: the person chooses which to keep.
