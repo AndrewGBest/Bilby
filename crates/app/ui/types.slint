@@ -250,6 +250,8 @@ export struct ExtraRow {
     // "Downloading…", "Saved to …", or why not; "" before it is asked for.
     state: string,
     busy: bool,
+    // Which one it is, to be found again as its download moves on. (Not shown.)
+    key: string,
 }
 
 // Somewhere a review of the open app can be left.

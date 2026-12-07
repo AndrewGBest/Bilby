@@ -684,6 +684,10 @@ mod tests {
                 if md5 == "none kept" {
                     return Err(Error::Status { code: 404, url: url.to_string() });
                 }
+                // The same, as Bilby's own connection words a 404.
+                if md5 == "nothing there" {
+                    return Err(Error::NotFound(url.to_string()));
+                }
                 return Ok(format!(
                     r#"<file name="setup" available="1" md5="{md5}" chunks="1" total_size="11"></file>"#
                 ));
@@ -916,10 +920,23 @@ mod tests {
         *gog.sends.lock().unwrap() = b"hello world".to_vec();
         *gog.md5.lock().unwrap() = "none kept".to_string();
         let _ = std::fs::remove_file(&files[0]);
-        assert!(fetch(&gog, 7, &installer, "WORKING", &folder, &mut |_, _| true).is_err(), "an installer unchecked");
-        let taken = fetch_extra(&gog, 7, &installer, "WORKING", &folder, &mut |_, _| true).unwrap();
-        assert_eq!(std::fs::read(&taken[0]).unwrap(), b"hello world");
-        std::fs::remove_file(&taken[0]).unwrap();
+        let unchecked = fetch(&gog, 7, &installer, "WORKING", &folder, &mut |_, _| true).expect_err("refused");
+        assert!(
+            matches!(unchecked, Error::Status { code: 404, .. }),
+            "an installer is not taken unchecked: {unchecked}"
+        );
+        assert!(!files[0].exists());
+        for answer in ["none kept", "nothing there"] {
+            *gog.md5.lock().unwrap() = answer.to_string();
+            let taken = fetch_extra(&gog, 7, &installer, "WORKING", &folder, &mut |_, _| true).unwrap();
+            assert_eq!(std::fs::read(&taken[0]).unwrap(), b"hello world");
+            std::fs::remove_file(&taken[0]).unwrap();
+        }
+        // A sum that is there and does not add up: refused for extras too.
+        *gog.md5.lock().unwrap() = "0123456789abcdef0123456789abcdef".to_string();
+        let mismatch = fetch_extra(&gog, 7, &installer, "WORKING", &folder, &mut |_, _| true).expect_err("refused");
+        assert!(mismatch.to_string().contains("did not arrive as GOG says"), "{mismatch}");
+        assert!(!files[0].exists());
 
         // A checksum GOG pointed to and that cannot be read: the file is not taken
         // unchecked, and nothing is left under its name.

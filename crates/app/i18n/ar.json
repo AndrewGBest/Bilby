@@ -2577,7 +2577,6 @@
  "Downloading…": "جارٍ التنزيل…",
  "GOG no longer lists that for this game.": "لم تعد GOG تقدّم ذلك لهذه اللعبة.",
  "Saved to {}": "حُفظ في {}",
- "Sign in to GOG in Settings to download what comes with your games.": "سجّل الدخول إلى GOG من الإعدادات لتنزيل ما يأتي مع ألعابك.",
  "{n} file": [
   "{n} ملف",
   "{n} ملف",
@@ -2585,5 +2584,10 @@
   "{n} ملفات",
   "{n} ملفًا",
   "{n} ملف"
- ]
+ ],
+ "Artwork": "أعمال فنية",
+ "Avatars": "صور رمزية",
+ "Guide": "دليل",
+ "Manual": "كتيّب",
+ "Wallpapers": "خلفيات"
 }

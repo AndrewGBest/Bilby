@@ -2407,8 +2407,12 @@
  "Downloading…": "正在下载…",
  "GOG no longer lists that for this game.": "GOG 已不再为这款游戏提供该内容。",
  "Saved to {}": "已保存到 {}",
- "Sign in to GOG in Settings to download what comes with your games.": "在设置中登录 GOG，即可下载游戏随附的内容。",
  "{n} file": [
   "{n} 个文件"
- ]
+ ],
+ "Artwork": "美术作品",
+ "Avatars": "头像",
+ "Guide": "指南",
+ "Manual": "说明书",
+ "Wallpapers": "壁纸"
 }

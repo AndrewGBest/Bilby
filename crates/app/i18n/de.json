@@ -2441,9 +2441,13 @@
  "Downloading…": "Wird heruntergeladen…",
  "GOG no longer lists that for this game.": "GOG bietet das für dieses Spiel nicht mehr an.",
  "Saved to {}": "Gespeichert in {}",
- "Sign in to GOG in Settings to download what comes with your games.": "Melde dich in den Einstellungen bei GOG an, um herunterzuladen, was zu deinen Spielen dazugehört.",
  "{n} file": [
   "{n} Datei",
   "{n} Dateien"
- ]
+ ],
+ "Artwork": "Artwork",
+ "Avatars": "Avatare",
+ "Guide": "Handbuch",
+ "Manual": "Anleitung",
+ "Wallpapers": "Hintergrundbilder"
 }

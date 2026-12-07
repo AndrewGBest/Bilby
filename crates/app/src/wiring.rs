@@ -293,6 +293,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         gog_clients: Mutex::new(HashMap::new()),
         gog_game_keys: Mutex::new(HashMap::new()),
         extras_shown: Mutex::new(Vec::new()),
+        extras_fetching: Mutex::new(Default::default()),
         saves_locks: Mutex::new(HashMap::new()),
         playing: Mutex::new(Default::default()),
         key_refused: AtomicBool::new(false),

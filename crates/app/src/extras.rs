@@ -6,8 +6,42 @@ use crate::{App, AppWindow, ExtraRow, Store};
 use bilby_core::gog_account::Extra;
 use bilby_core::model::{AppId, SourceKind};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
-use std::sync::atomic::Ordering;
 use std::sync::Arc;
+
+/// How a row names the one it shows, to be found again when its download moves on:
+/// the game's number and the extra's.
+fn key_of(game: u64, extra: u64) -> SharedString {
+    format!("{game}/{extra}").into() // (not shown)
+}
+
+/// Say on the page how one is coming along, where the page still lists it.
+fn say(ui: &AppWindow, key: &str, state: SharedString, busy: bool) {
+    let rows = ui.global::<Store>().get_extras();
+    for index in 0..rows.row_count() {
+        if let Some(mut row) = rows.row_data(index).filter(|row| row.key == key) {
+            row.state = state.clone();
+            row.busy = busy;
+            rows.set_row_data(index, row);
+        }
+    }
+}
+
+/// GOG's word for a kind of extra, in the person's language where it is one of the
+/// usual ones; else as GOG writes it.
+fn kind_word(kind: &str) -> String {
+    let said = match kind.trim().to_lowercase().as_str() {
+        "audio" | "soundtrack" => "Music",       // (not shown)
+        "manuals" | "manual" => "Manual",        // (not shown)
+        "wallpapers" => "Wallpapers",            // (not shown)
+        "artworks" | "artbook" => "Artwork",     // (not shown)
+        "guides & reference" => "Guide",         // (not shown)
+        "video" | "videos" => "Video",           // (not shown)
+        "avatars" => "Avatars",                  // (not shown)
+        "game add-ons" | "add-ons" => "Add-ons", // (not shown)
+        _ => return kind.trim().to_string(),
+    };
+    crate::l(said).to_string()
+}
 
 impl App {
     /// A game's page was opened: where it is a GOG game the person owns, while signed
@@ -40,8 +74,10 @@ impl App {
         );
     }
 
-    /// What comes with the game, on its page: each with what kind it is and how big.
+    /// What comes with the game, on its page: each with what kind it is and how big,
+    /// and those already on their way said to be.
     pub fn show_extras(&self, ui: &AppWindow, game: u64, list: &[Extra]) {
+        let fetching = self.extras_fetching.lock().unwrap().clone();
         let rows: Vec<ExtraRow> = list
             .iter()
             .map(|extra| {
@@ -50,17 +86,19 @@ impl App {
                 if let Some(first) = name.first_mut() {
                     *first = first.to_uppercase().next().unwrap_or(*first);
                 }
-                let mut about = vec![extra.kind.clone()];
+                let mut about = vec![kind_word(&extra.kind)];
                 if extra.count > 1 {
                     about.push(crate::i18n::trn("{n} file", "{n} files", extra.count as usize));
                 }
                 about.push(bilby_core::model::human_size(extra.total_size));
                 about.retain(|part| !part.trim().is_empty());
+                let busy = fetching.contains(&(game, extra.id));
                 ExtraRow {
                     name: name.into_iter().collect::<String>().into(),
                     about: about.join("  ·  ").into(),
-                    state: SharedString::new(),
-                    busy: false,
+                    state: if busy { crate::l("Downloading…") } else { SharedString::new() },
+                    busy,
+                    key: key_of(game, extra.id),
                 }
             })
             .collect();
@@ -69,58 +107,67 @@ impl App {
     }
 
     /// Download one of what comes with the game into the person's downloads folder,
-    /// beside the game's installers, and show it there.
+    /// beside the game's installers, and show it there. One already on its way is
+    /// not asked for again.
     pub fn download_extra(self: &Arc<Self>, ui: &AppWindow, index: i32) {
-        let Some((game, extra)) = self.extras_shown.lock().unwrap().get(index as usize).copied() else { return };
-        let say = move |ui: &AppWindow, state: SharedString, busy: bool| {
-            let rows = ui.global::<Store>().get_extras();
-            if let Some(mut row) = rows.row_data(index as usize) {
-                row.state = state;
-                row.busy = busy;
-                rows.set_row_data(index as usize, row);
-            }
+        let Some((game, extra)) =
+            usize::try_from(index).ok().and_then(|index| self.extras_shown.lock().unwrap().get(index).copied())
+        else {
+            return;
         };
-        if ui.global::<Store>().get_extras().row_data(index as usize).is_some_and(|row| row.busy) {
+        if !self.extras_fetching.lock().unwrap().insert((game, extra)) {
             return;
         }
-        say(ui, crate::l("Downloading…"), true);
-        self.hidden_downloads.fetch_add(1, Ordering::SeqCst);
-        let page = ui.global::<Store>().get_app().id.to_string();
+        let key = key_of(game, extra);
+        say(ui, &key, crate::l("Downloading…"), true);
+        let weak = ui.as_weak();
         self.job(
-            move |app| {
-                app.lend_gog_key()?;
-                let saved = bilby_core::install::gog::save_extra(
-                    app.catalog().http().as_ref(),
-                    &app.dirs_with(None),
-                    game,
-                    extra,
-                    app.opener.as_ref(),
-                    &mut |_, _| true,
-                );
-                bilby_core::gog_account::take_back();
-                saved
+            {
+                let key = key.clone();
+                move |app| {
+                    let access = app.gog_working_key(std::time::Duration::from_secs(45 * 60), false)?;
+                    // How far it has come, on the page, as it comes: a soundtrack can be
+                    // gigabytes.
+                    let mut shown = 0u64;
+                    let mut progress = |done: u64, of: Option<u64>| {
+                        let percent = of.filter(|of| *of > 0).map_or(0, |of| done.saturating_mul(100) / of);
+                        if percent != shown {
+                            shown = percent;
+                            let (weak, key) = (weak.clone(), key.clone());
+                            let _ = slint::invoke_from_event_loop(move || {
+                                if let Some(ui) = weak.upgrade() {
+                                    say(&ui, &key, crate::l(format!("Downloading…  {percent}%")), true);
+                                }
+                            });
+                        }
+                        true
+                    };
+                    bilby_core::install::gog::save_extra(
+                        app.catalog().http().as_ref(),
+                        &app.dirs_with(None),
+                        game,
+                        extra,
+                        &access,
+                        app.opener.as_ref(),
+                        &mut progress,
+                    )
+                }
             },
             move |app, ui, saved: bilby_core::Result<std::path::PathBuf>| {
-                app.hidden_downloads.fetch_sub(1, Ordering::SeqCst);
-                // Said on the page only where it still shows the same game's list.
-                let here = ui.global::<Store>().get_app().id.as_str().eq_ignore_ascii_case(&page)
-                    && app.extras_shown.lock().unwrap().get(index as usize) == Some(&(game, extra));
+                app.extras_fetching.lock().unwrap().remove(&(game, extra));
                 match saved {
                     Ok(folder) => {
                         let said = format!("Saved to {}", folder.display());
-                        if here {
-                            say(ui, crate::l(&said), false);
-                        }
+                        say(ui, &key, crate::l(&said), false);
                         app.toast(ui, &said, false);
                     }
                     Err(e) => {
                         let said = format!("Could not download it: {e}");
-                        if here {
-                            say(ui, crate::l(&said), false);
-                        }
+                        say(ui, &key, crate::l(&said), false);
                         app.toast(ui, &said, true);
                     }
                 }
+                app.when_idle(ui);
             },
         );
     }

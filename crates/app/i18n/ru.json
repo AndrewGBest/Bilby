@@ -2475,10 +2475,14 @@
  "Downloading…": "Скачивается…",
  "GOG no longer lists that for this game.": "GOG больше не предлагает это для этой игры.",
  "Saved to {}": "Сохранено в {}",
- "Sign in to GOG in Settings to download what comes with your games.": "Войдите в GOG в настройках, чтобы скачать то, что идёт с вашими играми.",
  "{n} file": [
   "{n} файл",
   "{n} файла",
   "{n} файлов"
- ]
+ ],
+ "Artwork": "Арт",
+ "Avatars": "Аватары",
+ "Guide": "Руководство",
+ "Manual": "Руководство пользователя",
+ "Wallpapers": "Обои"
 }

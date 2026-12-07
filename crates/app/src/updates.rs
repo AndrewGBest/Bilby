@@ -568,6 +568,7 @@ impl App {
             || !self.aur_queue.lock().unwrap().is_empty()
             || self.install_when_loaded.lock().unwrap().is_some()
             || self.hidden_downloads.load(Ordering::SeqCst) > 0
+            || !self.extras_fetching.lock().unwrap().is_empty()
     }
 
     /// Everything that was being installed has finished: what waited for that has

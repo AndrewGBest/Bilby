@@ -2441,9 +2441,13 @@
  "Downloading…": "डाउनलोड हो रहा है…",
  "GOG no longer lists that for this game.": "GOG अब इस गेम के लिए यह नहीं देता।",
  "Saved to {}": "{} में सहेजा गया",
- "Sign in to GOG in Settings to download what comes with your games.": "अपने गेम के साथ मिलने वाली चीज़ें डाउनलोड करने के लिए सेटिंग में GOG में साइन इन करें।",
  "{n} file": [
   "{n} फ़ाइल",
   "{n} फ़ाइलें"
- ]
+ ],
+ "Artwork": "कलाकृति",
+ "Avatars": "अवतार",
+ "Guide": "गाइड",
+ "Manual": "मैनुअल",
+ "Wallpapers": "वॉलपेपर"
 }
