@@ -340,6 +340,9 @@ pub struct App {
     /// GOG games' own clients, as learnt this session (`None` for a game GOG lists no
     /// build of), by GOG's number for the game: for their achievements.
     gog_clients: Mutex<HashMap<u64, Option<bilby_core::gog_saves::Client>>>,
+    /// Keys for GOG games (for their achievements), by the game's client: the key,
+    /// the account's number, when it was had, and for which sign-in.
+    gog_game_keys: Mutex<HashMap<String, (String, String, std::time::Instant, u64)>>,
     /// One sync of a game's saves at a time, by GOG's number for the game.
     saves_locks: Mutex<HashMap<u64, Arc<Mutex<()>>>>,
     /// What the store started and is running now, by app id (as far as the store can

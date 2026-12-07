@@ -113,10 +113,14 @@ fn gogs_answer_is_read_as_galaxy_reads_it() {
          "rarity_level_description":"Common","rarity_level_slug":"common"},
         {"achievement_key":"secret","visible":false,"name":"Secret","description":"Spoiler","date_unlocked":null,"rarity":1.5},
         {"achievement_key":"open","visible":true,"name":"","description":"Reach the end","date_unlocked":null,"rarity":130},
+        {"achievement_key":"odd","visible":null,"name":"Odd","description":null,"date_unlocked":null,"rarity":null},
         {"achievement_key":7}],"achievements_mode":"all_visible"}"#;
     let list = read_gog(answer).unwrap().unwrap();
     let names: Vec<&str> = list.iter().map(|one| one.name.as_str()).collect();
-    assert_eq!(names, ["First Blood", "Secret", "open"]);
+    // Earned first; then the most commonly earned; a field GOG leaves empty (`null`)
+    // loses nothing else; a row GOG words oddly is passed over.
+    assert_eq!(names, ["First Blood", "Secret", "open", "Odd"]);
+    assert!(!list[3].hidden && list[3].about.is_empty());
     assert_eq!(list[0].earned, Some(1_709_337_600), "to the day");
     assert_eq!(list[0].percent, Some(45.5));
     assert!(list[1].hidden && list[1].earned.is_none() && !list[0].hidden);

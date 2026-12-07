@@ -15,7 +15,10 @@
 //!
 //! \[Steam's addresses and answers are as Steam documents its Web API
 //! (`ISteamUserStats`); run against Steam with a Web API key on 2026-12-07. GOG's
-//! are as the Galaxy-compatible launchers read them (comet, Heroic's gogdl).\]
+//! are as the Galaxy-compatible launchers read them (comet, Heroic's gogdl); run
+//! against GOG with a real account on 2026-12-07, in English (`en-US`): one game
+//! answered with its 87 achievements, two with none. GOG's other locales, and
+//! more than one page of answers (GOG gives up to a thousand at once), not tried.\]
 
 use crate::error::{Error, Result};
 use crate::http::Http;
@@ -102,8 +105,11 @@ pub fn gog(http: &dyn Http, access: &str, client: &str, user: &str, locale: &str
     let plain = |word: &str, most: usize| {
         !word.is_empty() && word.len() <= most && word.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
     };
-    if !plain(client, 128) || !plain(user, 30) || !plain(locale, 10) {
+    if !plain(user, 30) {
         return Err(Error::Unsupported("That is not a GOG account's number.".into()));
+    }
+    if !plain(client, 128) || !plain(locale, 10) {
+        return Err(Error::Unsupported("GOG's answer could not be read.".into()));
     }
     let answer = match http
         .get_signed(&format!("{}?locale={locale}", gog_url(client, user)), &format!("Bearer {access}"))
@@ -122,24 +128,22 @@ fn read_gog(text: &str) -> Option<Option<Vec<Achievement>>> {
     struct Answer {
         items: Vec<serde_json::Value>,
     }
+    // Each field as it may come, `null` too: one odd field must not lose the rest.
     #[derive(Deserialize)]
     struct Item {
         #[serde(default)]
-        achievement_key: String,
+        achievement_key: Option<String>,
         #[serde(default)]
-        name: String,
+        name: Option<String>,
         #[serde(default)]
-        description: String,
+        description: Option<String>,
         /// Shown before it is earned.
-        #[serde(default = "shown")]
-        visible: bool,
+        #[serde(default)]
+        visible: Option<bool>,
         #[serde(default)]
         date_unlocked: Option<String>,
         #[serde(default)]
         rarity: Option<f64>,
-    }
-    fn shown() -> bool {
-        true
     }
     let answer: Answer = serde_json::from_str(text).ok()?;
     let short = |text: &str, most: usize| text.trim().chars().take(most).collect::<String>();
@@ -149,7 +153,7 @@ fn read_gog(text: &str) -> Option<Option<Vec<Achievement>>> {
         .filter_map(|one| serde_json::from_value::<Item>(one).ok())
         .take(MOST)
         .map(|item| {
-            let name = if item.name.trim().is_empty() { item.achievement_key.clone() } else { item.name.clone() };
+            let name = item.name.filter(|name| !name.trim().is_empty()).or(item.achievement_key).unwrap_or_default();
             let earned = item
                 .date_unlocked
                 .as_deref()
@@ -157,10 +161,10 @@ fn read_gog(text: &str) -> Option<Option<Vec<Achievement>>> {
                 .map(|date| crate::indexers::unix_of_date(date).and_then(|at| u64::try_from(at).ok()).unwrap_or(0));
             Achievement {
                 name: short(&name, 200),
-                about: short(&item.description, 500),
+                about: short(item.description.as_deref().unwrap_or_default(), 500),
                 earned,
                 percent: item.rarity.filter(|r| r.is_finite() && (0.0..=100.0).contains(r)).map(|r| r as f32),
-                hidden: !item.visible,
+                hidden: item.visible == Some(false),
             }
         })
         .collect();

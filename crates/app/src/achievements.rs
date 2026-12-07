@@ -77,22 +77,17 @@ impl App {
         let id = id.to_string();
         self.job(
             move |app| -> bilby_core::Result<Option<Vec<Achievement>>> {
-                // The game's client, once a session: it is the same in every copy.
-                let known = app.gog_clients.lock().unwrap().get(&game).cloned();
-                let client = match known {
-                    Some(client) => client,
-                    None => {
-                        let http = app.catalog().http();
-                        let scratch = app.dirs.cache.join("gog-saves");
-                        let client = bilby_core::gog_saves::client_of(http.as_ref(), &scratch, game)?;
-                        app.gog_clients.lock().unwrap().insert(game, client.clone());
-                        client
-                    }
-                };
-                let Some(client) = client else { return Ok(None) };
-                let cloud = app.gog_saves_key(&client)?;
+                let Some(client) = app.gog_client_of(game)? else { return Ok(None) };
+                let (access, user) = app.gog_game_access(&client, generation)?;
                 let http = app.catalog().http();
-                bilby_core::achievements::gog(http.as_ref(), &cloud.access, &client.id, &cloud.user, locale)
+                match bilby_core::achievements::gog(http.as_ref(), &access, &client.id, &user, locale) {
+                    // A language GOG does not take: in English, then.
+                    Err(bilby_core::Error::Status { code: 400, .. }) if locale != "en-US" => {
+                        bilby_core::achievements::gog(http.as_ref(), &access, &client.id, &user, "en-US")
+                        // (not shown)
+                    }
+                    other => other,
+                }
             },
             move |app, ui, found| {
                 let store = ui.global::<Store>();
@@ -115,6 +110,50 @@ impl App {
                 }
             },
         );
+    }
+
+    /// A GOG game's own client (`None` for a game GOG lists no build for Windows of,
+    /// which is where GOG names it): learnt once a session, from what its cloud saves
+    /// noted where they did, else from GOG. One look at a time at a game, with its
+    /// saves': both unpack the same file.
+    fn gog_client_of(&self, game: u64) -> bilby_core::Result<Option<bilby_core::gog_saves::Client>> {
+        if let Some(known) = self.gog_clients.lock().unwrap().get(&game).cloned() {
+            return Ok(known);
+        }
+        let lock = self.saves_locks.lock().unwrap().entry(game).or_default().clone();
+        let _one_at_a_time = lock.lock().unwrap_or_else(|e| e.into_inner());
+        let folder = self.dirs.cache.join("gog-saves");
+        let noted: Option<bilby_core::gog_saves::Setup> = std::fs::read_to_string(folder.join(format!("{game}.json")))
+            .ok()
+            .and_then(|text| serde_json::from_str(&text).ok());
+        let client = match noted {
+            Some(setup) => setup.client,
+            None => bilby_core::gog_saves::client_of(self.catalog().http().as_ref(), &folder, game)?,
+        };
+        self.gog_clients.lock().unwrap().insert(game, client.clone());
+        Ok(client)
+    }
+
+    /// A key for one GOG game, and the account's number: kept for most of the hour
+    /// GOG's keys last, for the sign-in it was had with, so that opening game after
+    /// game does not ask GOG each time.
+    fn gog_game_access(
+        &self,
+        client: &bilby_core::gog_saves::Client,
+        generation: u64,
+    ) -> bilby_core::Result<(String, String)> {
+        const FOR: std::time::Duration = std::time::Duration::from_secs(45 * 60);
+        if let Some((access, user, had, of)) = self.gog_game_keys.lock().unwrap().get(&client.id) {
+            if *of == generation && had.elapsed() < FOR {
+                return Ok((access.clone(), user.clone()));
+            }
+        }
+        let cloud = self.gog_saves_key(client)?;
+        self.gog_game_keys.lock().unwrap().insert(
+            client.id.clone(),
+            (cloud.access.clone(), cloud.user.clone(), std::time::Instant::now(), generation),
+        );
+        Ok((cloud.access, cloud.user))
     }
 
     /// The achievements on the page: how many are earned, each that can be shown, and
@@ -167,8 +206,15 @@ impl App {
     }
 }
 
-/// No achievements on the page: another game's opened, or signed out of Steam, or
-/// the key taken away.
+/// No achievements on the page where it is one of this store's games (`steam:`,
+/// `gog:`): signed out of it, or its key taken away.
+pub(crate) fn clear_achievements_of(ui: &AppWindow, store: &str) {
+    if ui.global::<Store>().get_app().id.to_lowercase().starts_with(store) {
+        clear_achievements(ui);
+    }
+}
+
+/// No achievements on the page: another game's opened.
 pub(crate) fn clear_achievements(ui: &AppWindow) {
     let store = ui.global::<Store>();
     store.set_achievements(ModelRc::default());

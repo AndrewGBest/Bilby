@@ -563,8 +563,11 @@ fn a_steam_games_page_shows_which_achievements_the_person_has() {
     assert_eq!(s.store().get_achievements_summary(), "");
     assert_eq!(s.store().get_achievements().row_count(), 0);
 
-    // Signed out with the page open: what was shown goes with the sign-in.
+    // Signed out with the page open: what was shown goes with the sign-in; signing
+    // out of another store leaves it.
     s.app.open(&s.ui, "steam:620");
+    assert_eq!(s.store().get_achievements().row_count(), 2);
+    s.app.gog_signout(&s.ui);
     assert_eq!(s.store().get_achievements().row_count(), 2);
     s.app.steam_signout(&s.ui);
     assert_eq!(s.store().get_achievements_summary(), "");
@@ -575,7 +578,7 @@ fn a_steam_games_page_shows_which_achievements_the_person_has() {
 fn a_gog_games_page_shows_the_achievements_gog_keeps() {
     let s = start("linux-x64-debian", Shell::Desktop);
     s.app.open(&s.ui, "gog:1207658924");
-    assert_eq!(s.store().get_achievements_summary(), "", "not signed in: nothing asked");
+    assert_eq!(s.store().get_achievements_summary(), "", "not signed in, so owning nothing: nothing asked");
     s.store().set_details_open(false);
     s.store().set_page(3);
     s.click("Sign in to GOG");

@@ -606,9 +606,10 @@ impl App {
         // What it owned is no longer shown, nor kept.
         self.gog_titles.lock().unwrap().clear();
         let _ = std::fs::remove_file(self.dirs.cache.join("gog-owned.json"));
-        crate::achievements::clear_achievements(ui);
-        // Before the save, which writes down a key the keyring could not be told to
-        // forget, to be forgotten at the next start.
+        self.gog_game_keys.lock().unwrap().clear();
+        crate::achievements::clear_achievements_of(ui, "gog:"); // (not shown)
+                                                                // Before the save, which writes down a key the keyring could not be told to
+                                                                // forget, to be forgotten at the next start.
         self.keeper.forget(bilby_core::secrets::GOG);
         self.share_gog_library();
         self.update_state(ui, |state| state.gog = None);
@@ -966,7 +967,7 @@ impl App {
         let _ = std::fs::remove_file(self.steam_played_file());
         self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("steam:"));
         ui.global::<Store>().set_played(self.played_text(ui.global::<Store>().get_app().id.as_str()));
-        crate::achievements::clear_achievements(ui);
+        crate::achievements::clear_achievements_of(ui, "steam:"); // (not shown)
         self.read_steam_playtime();
         self.refresh_settings(ui);
         self.refresh(ui);
