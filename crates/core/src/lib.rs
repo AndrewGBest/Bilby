@@ -87,6 +87,7 @@ pub mod umu;
 pub mod version;
 pub mod video;
 pub mod winrun;
+pub mod wishlist;
 
 pub use catalog::Catalog;
 pub use error::{Error, Result};

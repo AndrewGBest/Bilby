@@ -798,6 +798,154 @@ impl App {
             .then(|| Section { title: crate::l("Continue playing"), apps: ModelRc::new(VecModel::from(cards)) })
     }
 
+    /// Bring the games new to one of the person's store wishlists into their
+    /// favourites (see `bilby_core::wishlist`), named by the store, and say so. Not
+    /// where the person switched it off; nor in family mode, where what is shown is
+    /// not left to a list kept elsewhere.
+    pub fn bring_in_wishlist(self: &Arc<Self>, kind: SourceKind, wished: Vec<String>) {
+        let state = self.state();
+        if state.settings.leave_wishlists || state.settings.family_mode {
+            return;
+        }
+        // Whose wishlist it is: what was seen on it is kept apart from anyone else's.
+        // And signed out, or in as someone else, by the time it is named: not theirs.
+        let (whose, generation) = match kind {
+            SourceKind::Steam => {
+                (self.steam.read().unwrap().as_ref().map(|account| account.steamid.clone()), &self.steam_generation)
+            }
+            SourceKind::Gog => {
+                (self.gog.read().unwrap().as_ref().map(|account| account.user.clone()), &self.gog_generation)
+            }
+            _ => return,
+        };
+        let Some(whose) = whose else { return };
+        let list = format!("{}:{whose}", kind.prefix());
+        let generation = (kind, generation.load(Ordering::SeqCst));
+        let favourites = state.favourites.clone();
+        let installed: Vec<String> = state.library.iter().map(|app| app.id.to_lowercase()).collect();
+        let seen = self.dirs.config.join("wishlists-seen.json");
+        self.job(
+            {
+                let (list, seen) = (list.clone(), seen.clone());
+                move |app| {
+                    // Not the person's own game: installed, or owned in its store.
+                    let theirs = |id: &str| {
+                        installed.contains(&id.to_lowercase()) || AppId::parse(id).is_some_and(|id| app.owns(&id))
+                    };
+                    // GOG's are named by its public listing, as the games the person
+                    // owns there are, whether or not GOG is searched; Steam's by its
+                    // source.
+                    let names = |keys: &[String]| match kind {
+                        SourceKind::Gog => {
+                            let ids: Vec<u64> = keys.iter().filter_map(|key| key.parse().ok()).collect();
+                            bilby_core::gog_titles::names(app.catalog().http().as_ref(), &ids)
+                                .into_iter()
+                                .map(|title| (title.id.to_string(), title.title))
+                                .collect()
+                        }
+                        _ => app.catalog().names(kind, keys),
+                    };
+                    bilby_core::wishlist::bring(kind, &list, &wished, &favourites, &seen, theirs, names)
+                }
+            },
+            move |app, ui, found: bilby_core::wishlist::Found| {
+                let now = match generation.0 {
+                    SourceKind::Steam => app.steam_generation.load(Ordering::SeqCst),
+                    _ => app.gog_generation.load(Ordering::SeqCst),
+                };
+                if now != generation.1 {
+                    return;
+                }
+                app.show_brought(ui, found.favourites);
+                // Noted only once they are among the favourites: a game noted and then
+                // not kept (Bilby closed meanwhile) would never be brought.
+                bilby_core::wishlist::note(&list, &found.seen, &seen);
+            },
+        );
+    }
+
+    /// Games from a wishlist, put with the favourites (last, in the wishlist's own
+    /// order), priced at once, and the person told.
+    pub fn show_brought(self: &Arc<Self>, ui: &AppWindow, brought: Vec<bilby_core::state::Favourite>) {
+        let mut added: Vec<String> = Vec::new();
+        self.update_state(ui, |state| {
+            for favourite in brought {
+                if !state.is_favourite(&favourite.id) {
+                    added.push(favourite.name.clone());
+                    state.favourites.push(favourite);
+                }
+            }
+        });
+        let said = match added.as_slice() {
+            [] => return,
+            [one] => format!("{one} from your wishlist is now in your Favourites."),
+            many => crate::i18n::trn(
+                "{n} game from your wishlist is now in your Favourites.",
+                "{n} games from your wishlist are now in your Favourites.",
+                many.len(),
+            ),
+        };
+        self.refresh(ui);
+        *self.prices_asked.lock().unwrap() = None;
+        self.check_prices();
+        if self.in_tray.load(Ordering::SeqCst) {
+            (self.notifier)("Bilby", &crate::i18n::tr(&said));
+        } else {
+            self.toast(ui, &said, false);
+        }
+    }
+
+    /// Look at the GOG wishlist now, not at the next look.
+    pub(crate) fn look_at_wishlists_now(self: &Arc<Self>) {
+        *self.gog_wishlist_asked.lock().unwrap() = None;
+        self.check_gog_wishlist();
+    }
+
+    /// Ask GOG what is on the person's wishlist there, and bring what is new into the
+    /// favourites: a minute after start, then every six hours, and when they sign in.
+    /// (Steam's comes with what the account owns: see `take_steam_account`.)
+    pub(crate) fn check_gog_wishlist(self: &Arc<Self>) {
+        const EVERY: std::time::Duration = std::time::Duration::from_secs(6 * 60 * 60);
+        let settings = self.state().settings;
+        if self.gog.read().unwrap().is_none() || settings.leave_wishlists || settings.family_mode {
+            return;
+        }
+        {
+            let mut asked = self.gog_wishlist_asked.lock().unwrap();
+            if asked.is_some_and(|asked| asked.elapsed() < EVERY) {
+                return;
+            }
+            *asked = Some(std::time::Instant::now());
+        }
+        let generation = self.gog_generation.load(Ordering::SeqCst);
+        self.job(
+            |app| {
+                let access = app.gog_working_key(std::time::Duration::from_secs(45 * 60), false)?;
+                bilby_core::gog_account::wishlist(app.catalog().http().as_ref(), &access)
+            },
+            move |app, _ui, wished: bilby_core::Result<Vec<u64>>| {
+                // Signed out, or in as someone else, meanwhile: not theirs.
+                if app.gog_generation.load(Ordering::SeqCst) != generation {
+                    return;
+                }
+                match wished {
+                    Ok(ids) => app.bring_in_wishlist(SourceKind::Gog, ids.iter().map(u64::to_string).collect()),
+                    // Asked again at the next look. Said where problems are written
+                    // down, without what was asked.
+                    Err(e) => {
+                        let why = match e {
+                            Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
+                            Error::Network(_) => "the network".to_string(),              // (not shown)
+                            Error::Parse(_) => "an answer that could not be read".to_string(), // (not shown)
+                            _ => "something else".to_string(),                           // (not shown)
+                        };
+                        eprintln!("bilby: GOG did not say what is on the wishlist: {why}");
+                    }
+                }
+            },
+        );
+    }
+
     pub fn remove_from_library(self: &Arc<Self>, ui: &AppWindow, id: &str) {
         if self.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(id)) {
             self.toast(ui, "That is Bilby itself, which you are using. To remove it, delete its file.", true);

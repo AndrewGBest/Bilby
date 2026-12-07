@@ -106,7 +106,11 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_cor
 /// What the account owns and how long each was played, as one line of the kind a
 /// sign-in's window hands back: so that both ways are taken the same way.
 fn serde_line(account: &bilby_core::steam_account::Account) -> String {
-    serde_json::json!({ "steamid": account.steamid, "owned": account.owned, "played": account.played }).to_string()
+    let mut line = serde_json::json!({ "steamid": account.steamid, "owned": account.owned, "played": account.played });
+    if let Some(wishlist) = &account.wishlist {
+        line["wishlist"] = serde_json::json!(wishlist);
+    }
+    line.to_string()
 }
 
 /// The file Longboard's answer to a GOG sign-in comes back in, in the folder kept
@@ -380,6 +384,8 @@ impl App {
                 self.refresh(ui);
                 self.name_gog_games();
                 self.toast(ui, &format!("Signed in to GOG. {count} games are in your library."), false);
+                // What is on the wishlist there, now rather than at the next look.
+                self.look_at_wishlists_now();
             }
             // Closed or cancelled: nothing changes.
             Ok(None) => {}
@@ -677,10 +683,16 @@ impl App {
         }
         self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("steam:"));
         self.read_steam_playtime();
+        let wishlist = account.wishlist.clone();
         *self.steam.write().unwrap() = Some(account.clone());
         self.update_state(ui, |state| state.steam = Some(account));
         self.refresh_settings(ui);
         self.refresh(ui);
+        // What is new on the wishlist, where Steam said (after what is owned is known,
+        // so that a game bought is not brought).
+        if let Some(wishlist) = wishlist {
+            self.bring_in_wishlist(SourceKind::Steam, wishlist.iter().map(u32::to_string).collect());
+        }
     }
 
     /// Where it is noted when Steam was last asked again unseen, and what came of it:

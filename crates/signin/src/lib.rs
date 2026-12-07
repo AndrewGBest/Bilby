@@ -66,7 +66,10 @@ pub const STEAM_SCRIPT: &str = r#"
     fetch('/dynamicstore/userdata/?t=' + Date.now(), { credentials: 'include', cache: 'no-store' })
       .then(function (answer) { return answer.json(); })
       .then(function (data) {
-        window.ipc.postMessage(JSON.stringify({ steamid: String(user.steamid), owned: data.rgOwnedApps || [] }));
+        var said = { steamid: String(user.steamid), owned: data.rgOwnedApps || [] };
+        // The wishlist only where Steam gave one: its silence is not an empty list.
+        if (Array.isArray(data.rgWishlist)) said.wishlist = data.rgWishlist;
+        window.ipc.postMessage(JSON.stringify(said));
       })
       .catch(function () { sent = false; });
   }
@@ -156,8 +159,8 @@ pub fn steam_may_visit(url: &str) -> bool {
         || (host == "www.google.com" && path.starts_with("/recaptcha/"))
 }
 
-/// What the page handed over, checked: an account number and the ids it owns, as one
-/// line of JSON. Nothing else a page says is passed on.
+/// What the page handed over, checked: an account number, the ids it owns, and the
+/// ids on its wishlist, as one line of JSON. Nothing else a page says is passed on.
 pub fn steam_result(page: &str, message: &str) -> Option<String> {
     if https_host(page).as_deref() != Some(STEAM_STORE_HOST) {
         return None;
@@ -167,13 +170,22 @@ pub fn steam_result(page: &str, message: &str) -> Option<String> {
     if id.len() < 5 || id.len() > 20 || !id.chars().all(|c| c.is_ascii_digit()) {
         return None;
     }
-    let owned: Vec<u64> =
-        value.get("owned")?.as_array()?.iter().filter_map(|v| v.as_u64()).filter(|id| *id <= u32::MAX as u64).collect();
+    let ids = |list: &serde_json::Value| -> Vec<u64> {
+        list.as_array()
+            .map(|list| list.iter().filter_map(|v| v.as_u64()).filter(|id| *id <= u32::MAX as u64).collect())
+            .unwrap_or_default()
+    };
+    value.get("owned")?.as_array()?;
+    let mut line = serde_json::json!({ "steamid": id, "owned": ids(&value["owned"]) });
     let played = rows_of(&value);
-    if played.is_empty() {
-        return Some(serde_json::json!({ "steamid": id, "owned": owned }).to_string());
+    if !played.is_empty() {
+        line["played"] = serde_json::json!(played);
     }
-    Some(serde_json::json!({ "steamid": id, "owned": owned, "played": played }).to_string())
+    // Said only where the page said it: an older page's silence is not an empty list.
+    if value.get("wishlist").is_some_and(|list| list.is_array()) {
+        line["wishlist"] = serde_json::json!(ids(&value["wishlist"]).into_iter().take(50_000).collect::<Vec<_>>());
+    }
+    Some(line.to_string())
 }
 
 /// How long each was played, where a page said: a game's id, minutes, and when last,
@@ -867,6 +879,13 @@ mod tests {
             steam_result(page, timed).unwrap(),
             r#"{"owned":[440],"played":[[440,125,1700000000]],"steamid":"76561198000000001"}"#
         );
+        // With the wishlist: plain ids only, and only where the page said one.
+        let wished = r#"{"steamid":"76561198000000001","owned":[],"wishlist":[620,"x",-2,10]}"#;
+        assert_eq!(
+            steam_result(page, wished).unwrap(),
+            r#"{"owned":[],"steamid":"76561198000000001","wishlist":[620,10]}"#
+        );
+        assert!(!steam_result(page, said).unwrap().contains("wishlist"));
         // "Nobody is signed in" is taken from the store's own page only, and is no list.
         assert!(nobody_signed_in(page, r#"{"nobody":true}"#) && steam_result(page, r#"{"nobody":true}"#).is_none());
         assert!(!nobody_signed_in("https://steamcommunity.com/", r#"{"nobody":true}"#));

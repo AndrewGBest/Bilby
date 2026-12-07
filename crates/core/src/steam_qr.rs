@@ -25,6 +25,8 @@ use serde::Deserialize;
 pub const BEGIN_URL: &str = "https://api.steampowered.com/IAuthenticationService/BeginAuthSessionViaQR/v1/";
 pub const POLL_URL: &str = "https://api.steampowered.com/IAuthenticationService/PollAuthSessionStatus/v1/";
 pub const OWNED_URL: &str = "https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/";
+/// Where Steam says what is on an account's wishlist.
+pub const WISHLIST_URL: &str = "https://api.steampowered.com/IWishlistService/GetWishlist/v1/";
 
 /// A sign-in that has been started and not yet approved.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -183,7 +185,17 @@ fn owned(http: &dyn Http, key: &str) -> Result<Account> {
         Error::Network(_) => Error::Network("Steam could not be reached to read your library.".into()),
         _ => Error::Unsupported("Steam would not give your library after you approved.".into()),
     })?;
-    read_owned(&text, steamid)
+    let mut account = read_owned(&text, steamid)?;
+    account.wishlist = wishlist(http, &format!("access_token={}", url_encode(key)), &account.steamid);
+    Ok(account)
+}
+
+/// What is on the account's wishlist, asked as the owned games were (`asked_with` is
+/// the key, as the address carries it). `None` where Steam did not say: the
+/// wishlist is not why the person signed in, so it never stops a sign-in.
+fn wishlist(http: &dyn Http, asked_with: &str, steamid: &str) -> Option<Vec<u32>> {
+    let text = http.get_private(&format!("{WISHLIST_URL}?{asked_with}&steamid={steamid}")).ok()?;
+    crate::wishlist::steam_ids(&text)
 }
 
 /// What the account owns and how long each was played, asked with the person's own
@@ -203,7 +215,9 @@ pub fn owned_with_key(http: &dyn Http, key: &str, steamid: &str) -> Result<Accou
         Error::Network(_) => Error::Network("Steam could not be reached to read your library.".into()),
         _ => Error::Parse("Steam's answer could not be read.".into()),
     })?;
-    read_owned(&text, steamid.to_string())
+    let mut account = read_owned(&text, steamid.to_string())?;
+    account.wishlist = wishlist(http, &format!("key={key}"), steamid);
+    Ok(account)
 }
 
 /// What an answer of Steam's `GetOwnedGames` says.
@@ -236,7 +250,7 @@ fn read_owned(text: &str, steamid: String) -> Result<Account> {
     let mut owned: Vec<u32> = games.response.games.into_iter().map(|g| g.appid).collect();
     owned.sort_unstable();
     owned.dedup();
-    Ok(Account { steamid, owned, played })
+    Ok(Account { steamid, owned, played, wishlist: None })
 }
 
 /// A code to scan, as squares: `size` to a side, row by row, true where dark.
@@ -369,6 +383,7 @@ mod tests {
                         r#"{"response":{"games":[{"appid":570,"playtime_forever":125,"rtime_last_played":1700000000},{"appid":10},{"appid":570}]}}"#,
                     ),
                 ),
+                (WISHLIST_URL, Ok(r#"{"response":{"items":[{"appid":620,"priority":1}]}}"#)),
             ],
             Default::default(),
         );
@@ -376,9 +391,12 @@ mod tests {
         assert_eq!(account.owned, [10, 570]);
         // The same answer says how long each was played: kept for those that were.
         assert_eq!(account.played, [(570, 125, 1_700_000_000)]);
+        // And the wishlist, asked with the same key.
+        assert_eq!(account.wishlist, Some(vec![620]));
         let asked = http.1.lock().unwrap().clone();
-        assert_eq!(asked.len(), 2);
+        assert_eq!(asked.len(), 3);
         assert!(asked[1].contains("steamid=76561198000000001") && !asked.iter().any(|a| a.contains("long.lived.key")));
+        assert!(asked[2].starts_with(WISHLIST_URL) && asked[2].contains("steamid=76561198000000001"));
 
         // Steam refusing: the message says so without the address, which has the key in it.
         let refused = Says(

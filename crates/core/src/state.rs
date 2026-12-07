@@ -114,6 +114,9 @@ pub struct Settings {
     /// Also show apps that do not run on this device: marked as such, last in a
     /// search, and not installable here.
     pub show_everything: bool,
+    /// Games the person puts on their Steam or GOG wishlist are brought into their
+    /// favourites (see `wishlist`), unless this is set.
+    pub leave_wishlists: bool,
     /// Install updates to the library's apps as they are found, without being asked.
     /// Off unless the person switched it on. (An app may say otherwise for itself.)
     pub auto_update: bool,

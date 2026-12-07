@@ -30,6 +30,10 @@ pub struct Account {
     /// kept apart from the account (see `steam_played`), not in the settings.
     #[serde(skip)]
     pub played: Vec<(u32, u64, u64)>,
+    /// The ids on the account's wishlist, where the answer said (see `wishlist`);
+    /// `None` where it did not. Taken into the favourites, never kept with the account.
+    #[serde(skip)]
+    pub wishlist: Option<Vec<u32>>,
 }
 
 /// The most games' times taken from one sign-in: far more than any account has.
@@ -76,6 +80,8 @@ pub fn parse(line: &str) -> Option<Account> {
         owned: Vec<u32>,
         #[serde(default)]
         played: Vec<serde_json::Value>,
+        #[serde(default)]
+        wishlist: Option<Vec<serde_json::Value>>,
     }
     let line: Line = serde_json::from_str(line.trim()).ok()?;
     if !(5..=20).contains(&line.steamid.len()) || !line.steamid.chars().all(|c| c.is_ascii_digit()) {
@@ -88,7 +94,14 @@ pub fn parse(line: &str) -> Option<Account> {
     // refused over one odd line about how long something was played.
     let played: Vec<(u32, u64, u64)> =
         line.played.into_iter().filter_map(|row| serde_json::from_value(row).ok()).take(MOST_PLAYED).collect();
-    Some(Account { steamid: line.steamid, owned, played })
+    // As the times: an id that is not a plain number is passed over.
+    let wishlist = line.wishlist.map(|ids| {
+        ids.iter()
+            .filter_map(|id| id.as_u64().filter(|id| *id <= u32::MAX as u64).map(|id| id as u32))
+            .take(MOST_PLAYED)
+            .collect()
+    });
+    Some(Account { steamid: line.steamid, owned, played, wishlist })
 }
 
 /// What to pass Longboard so it shows Steam's sign-in page and, with the person's
@@ -137,8 +150,8 @@ mod tests {
 
     #[test]
     fn an_answer_of_games_only_keeps_the_add_ons_known_before() {
-        let before = Account { steamid: "76561198000000001".into(), owned: vec![440, 441, 570], played: Vec::new() };
-        let games = Account { steamid: "76561198000000001".into(), owned: vec![440, 620], played: Vec::new() };
+        let before = Account { steamid: "76561198000000001".into(), owned: vec![440, 441, 570], ..Default::default() };
+        let games = Account { steamid: "76561198000000001".into(), owned: vec![440, 620], ..Default::default() };
         assert_eq!(games.clone().keeping_what_was_owned(Some(&before)).owned, [440, 441, 570, 620]);
         assert_eq!(games.clone().keeping_what_was_owned(None).owned, [440, 620]);
         let someone_else = Account { steamid: "76561198000000002".into(), ..before };
@@ -162,6 +175,11 @@ mod tests {
         let odd = parse(r#"{"steamid":"76561198000000001","owned":[440],"played":[[440,"x",1],[1,2],"no",[570,3,4]]}"#);
         assert_eq!(odd.unwrap().played, [(570, 3, 4)], "an odd row is passed over, not the sign-in");
         assert!(account.owns(440) && account.owns_key("570") && !account.owns(10) && !account.owns_key("x"));
+        // The wishlist, where it was said; and an odd id in it passed over.
+        assert_eq!(account.wishlist, None);
+        let wished = parse(r#"{"steamid":"76561198000000001","owned":[],"wishlist":[620,"x",-1,10]}"#).unwrap();
+        assert_eq!(wished.wishlist, Some(vec![620, 10]));
+        assert!(!serde_json::to_string(&wished).unwrap().contains("wishlist"), "not kept with the account");
         for bad in [
             "",
             "{}",

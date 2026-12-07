@@ -29,9 +29,11 @@
   "Activity",
   "Activity: {}",
   "Add",
+  "Add games on your Steam and GOG wishlists to Favourites",
   "Add this plugin",
   "Add this source",
   "Add to favourites",
+  "Add wishlist games to Favourites",
   "Add {}",
   "Add-ons",
   "Address of Prowlarr or Jackett",
@@ -235,6 +237,7 @@
   "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses.",
   "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.",
   "Games you own there and have not installed. Open one to install it.",
+  "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.",
   "General",
   "Get updates again",
   "Get updates for {} again",
@@ -746,6 +749,7 @@
   "Windows apps",
   "Windows apps you install show up here, each with its own choices.",
   "Windows settings",
+  "Wishlists",
   "Working",
   "Works on",
   "Worth knowing",
@@ -850,6 +854,10 @@
   [
    "{n} file for other devices is not listed.",
    "{n} files for other devices are not listed."
+  ],
+  [
+   "{n} game from your wishlist is now in your Favourites.",
+   "{n} games from your wishlist are now in your Favourites."
   ],
   [
    "{n} install a month",
@@ -2391,6 +2399,7 @@
   "{} free of {}",
   "{} from your list are now in your favourites. Install them all from there.",
   "{} from your other devices are in your favourites. Install them all from there.",
+  "{} from your wishlist is now in your Favourites.",
   "{} games",
   "{} games and tools",
   "{} h {} min played",

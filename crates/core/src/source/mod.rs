@@ -157,6 +157,13 @@ pub trait Source: Send + Sync {
             .collect()
     }
 
+    /// What these are called, for those the store knows: each key with its name. A
+    /// key left out was not answered. Stores that can say many at once do; this asks
+    /// for each one's summary.
+    fn names(&self, keys: &[String]) -> Vec<(String, String)> {
+        keys.iter().filter_map(|key| Some((key.clone(), self.summary(key).ok()?.name))).collect()
+    }
+
     /// Newest first.
     fn releases(&self, key: &str) -> Result<Vec<Release>>;
 

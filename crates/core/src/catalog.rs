@@ -997,6 +997,15 @@ impl Catalog {
         self.source(kind).map(|source| source.prices(keys)).unwrap_or_default()
     }
 
+    /// What these apps of one source are called (see `Source::names`): nothing from a
+    /// source that is switched off.
+    pub fn names(&self, kind: SourceKind, keys: &[String]) -> Vec<(String, String)> {
+        if !self.active_sources().contains(&kind) {
+            return Vec::new();
+        }
+        self.source(kind).map(|source| source.names(keys)).unwrap_or_default()
+    }
+
     pub fn source_summary(&self, id: &AppId) -> Result<AppSummary> {
         self.source(id.source)?.summary(&id.key)
     }

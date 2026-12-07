@@ -289,6 +289,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         fav_prices: Mutex::new(HashMap::new()),
         prices_asked: Mutex::new(None),
         asking_prices: std::sync::atomic::AtomicBool::new(false),
+        gog_wishlist_asked: Mutex::new(None),
         saves_locks: Mutex::new(HashMap::new()),
         playing: Mutex::new(Default::default()),
         key_refused: AtomicBool::new(false),
@@ -661,6 +662,14 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_play, |app, _ui, kind| {
         if let Some(sound) = sound::Sound::from_number(kind) {
             app.play(sound);
+        }
+    });
+    on!(on_set_wishlists, |app, ui, on| {
+        app.update_state(ui, |state| state.settings.leave_wishlists = !on);
+        app.refresh_settings(ui);
+        // Switched on: GOG's wishlist is looked at now (Steam's comes at its next look).
+        if on {
+            app.look_at_wishlists_now();
         }
     });
     on!(on_set_gamepad, |app, ui, on| {

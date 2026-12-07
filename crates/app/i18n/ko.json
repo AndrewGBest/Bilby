@@ -2380,5 +2380,13 @@
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "로그인하면 이미 보유한 Steam 게임과 각각 플레이한 시간을 볼 수 있습니다. Bilby는 그 목록을 이 기기에 보관합니다. 방법을 선택하세요:",
  "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "휴대폰의 Steam 앱으로 코드를 스캔하세요. 입력할 것은 없습니다. Steam이 Bilby에 계정 키를 주며, Bilby는 보유 게임과 플레이 시간을 한 번 읽는 데 쓰고 버립니다. 시간을 업데이트하려면 다시 로그인하세요.",
  "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it.": "Steam의 자체 로그인 페이지가 작은 창에서 열립니다. 창이 직접 Steam에 보유 게임과 플레이 시간을 묻고, 로그인 상태를 유지해 하루에 한 번쯤 보이지 않게 업데이트합니다. Steam 로그인은 그 창 안에 머물며 Bilby는 절대 받지 않습니다.",
- "Continue playing": "이어서 플레이"
+ "Continue playing": "이어서 플레이",
+ "Wishlists": "찜 목록",
+ "Add wishlist games to Favourites": "찜 목록의 게임을 즐겨찾기에 추가",
+ "Add games on your Steam and GOG wishlists to Favourites": "Steam 및 GOG 찜 목록의 게임을 즐겨찾기에 추가",
+ "{} from your wishlist is now in your Favourites.": "찜 목록의 {}이(가) 이제 즐겨찾기에 있습니다.",
+ "{n} game from your wishlist is now in your Favourites.": [
+  "찜 목록의 게임 {n}개가 이제 즐겨찾기에 있습니다."
+ ],
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.": "Steam 또는 GOG 찜 목록에 넣은 게임은 즐겨찾기에 추가되며, Bilby가 그곳에서 가격을 보여 주고 할인하면 알려 줍니다. Bilby는 로그인할 때 확인하고 이후에도 때때로 확인합니다. GOG는 하루에 몇 번, Steam은 Steam 라이브러리가 업데이트될 때마다 확인합니다. 즐겨찾기에서 뺀 게임은 다시 추가되지 않습니다."
 }

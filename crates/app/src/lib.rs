@@ -334,6 +334,8 @@ pub struct App {
     /// When the favourites' prices were last asked for, and whether they are being now.
     prices_asked: Mutex<Option<std::time::Instant>>,
     asking_prices: std::sync::atomic::AtomicBool,
+    /// When GOG was last asked what is on the person's wishlist.
+    gog_wishlist_asked: Mutex<Option<std::time::Instant>>,
     /// One sync of a game's saves at a time, by GOG's number for the game.
     saves_locks: Mutex<HashMap<u64, Arc<Mutex<()>>>>,
     /// What the store started and is running now, by app id (as far as the store can
@@ -699,8 +701,10 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             if let Some(ui) = weak.upgrade() {
                 app.refresh_steam_quietly(&ui);
             }
-            // The favourites' prices too, whether or not updates are looked for.
+            // The favourites' prices too, whether or not updates are looked for; and
+            // what is new on the person's GOG wishlist.
             app.check_prices();
+            app.check_gog_wishlist();
         });
     }
     // Left open (as on a TV) or in the tray: look again as often as the person chose
@@ -713,6 +717,7 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             let Some(ui) = weak.upgrade() else { return };
             app.refresh_steam_quietly(&ui);
             app.check_prices();
+            app.check_gog_wishlist();
             let hours = app.state().check_every_hours();
             if hours > 0 && last.get().elapsed() >= std::time::Duration::from_secs(u64::from(hours) * 60 * 60) {
                 last.set(std::time::Instant::now());

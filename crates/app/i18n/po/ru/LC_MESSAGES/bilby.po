@@ -180,6 +180,10 @@ msgctxt "SettingsCards"
 msgid "Add"
 msgstr "Добавить"
 
+msgctxt "TvShell"
+msgid "Add games on your Steam and GOG wishlists to Favourites"
+msgstr "Добавлять игры из списков желаемого Steam и GOG в избранное"
+
 msgctxt "SettingsCards"
 msgid "Add this plugin"
 msgstr "Добавить этот плагин"
@@ -199,6 +203,10 @@ msgstr "Добавить этот источник"
 msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "Добавить в избранное"
+
+msgctxt "SettingsCards"
+msgid "Add wishlist games to Favourites"
+msgstr "Добавлять игры из списка желаемого в избранное"
 
 msgctxt "AppRow"
 msgid "Add {}"
@@ -1343,6 +1351,10 @@ msgstr "Игры и приложения, рассчитанные на дете
 msgctxt "LibraryBody"
 msgid "Games you own there and have not installed. Open one to install it."
 msgstr "Игры, которые у вас там есть и ещё не установлены. Откройте игру, чтобы установить её."
+
+msgctxt "SettingsCards"
+msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again."
+msgstr "Игры, которые вы добавляете в список желаемого Steam или GOG, попадают в избранное, где Bilby показывает их цену и сообщает, когда на какую-то из них скидка. Bilby проверяет при входе, а затем время от времени: список GOG несколько раз в день, а Steam — каждый раз, когда обновляется ваша библиотека Steam. Игра, которую вы убрали из избранного, снова не добавляется."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -4294,6 +4306,10 @@ msgstr "Настройки Windows"
 msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Настройки Windows"
+
+msgctxt "SettingsCards"
+msgid "Wishlists"
+msgstr "Списки желаемого"
 
 msgctxt "Busy"
 msgid "Working"
