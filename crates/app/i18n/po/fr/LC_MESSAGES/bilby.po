@@ -160,10 +160,6 @@ msgctxt "AchievementsPanel"
 msgid "Achievements"
 msgstr "Succès"
 
-msgctxt "TvShell"
-msgid "Achievements"
-msgstr "Succès"
-
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "Activité"
