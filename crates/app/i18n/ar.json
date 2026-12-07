@@ -2570,5 +2570,20 @@
  ],
  "Achievements earned: {} of {}": "الإنجازات المحقَّقة: {} من {}",
  "Show all ({})": "عرض الكل ({})",
- "That is not a Steam account's number.": "هذا ليس رقم حساب على Steam."
+ "That is not a Steam account's number.": "هذا ليس رقم حساب على Steam.",
+ "Comes with it": "مرفق معها",
+ "Yours with the game on GOG. Each is saved to your downloads folder.": "لك مع اللعبة على GOG. يُحفظ كل منها في مجلد التنزيلات.",
+ "Could not download it: {}": "تعذّر تنزيله: {}",
+ "Downloading…": "جارٍ التنزيل…",
+ "GOG no longer lists that for this game.": "لم تعد GOG تقدّم ذلك لهذه اللعبة.",
+ "Saved to {}": "حُفظ في {}",
+ "Sign in to GOG in Settings to download what comes with your games.": "سجّل الدخول إلى GOG من الإعدادات لتنزيل ما يأتي مع ألعابك.",
+ "{n} file": [
+  "{n} ملف",
+  "{n} ملف",
+  "{n} ملف",
+  "{n} ملفات",
+  "{n} ملفًا",
+  "{n} ملف"
+ ]
 }

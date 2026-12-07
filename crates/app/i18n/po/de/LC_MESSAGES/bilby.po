@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "Stammt von {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "Dabei"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "Dabei"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Befehl"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "Herunterladen"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "Herunterladen"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "Trotzdem herunterladen"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "{} herunterladen"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "{} herunterladen"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "{} herunterladen"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "{} herunterladen"
 
@@ -4445,6 +4465,10 @@ msgstr "Der Schlüsselbund deines Systems ist gesperrt oder hat nicht geantworte
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "Deine auf GOG"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "Gehört dir mit dem Spiel auf GOG. Jedes wird in deinem Download-Ordner gespeichert."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

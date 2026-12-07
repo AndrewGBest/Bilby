@@ -292,6 +292,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         gog_wishlist_asked: Mutex::new(None),
         gog_clients: Mutex::new(HashMap::new()),
         gog_game_keys: Mutex::new(HashMap::new()),
+        extras_shown: Mutex::new(Vec::new()),
         saves_locks: Mutex::new(HashMap::new()),
         playing: Mutex::new(Default::default()),
         key_refused: AtomicBool::new(false),
@@ -674,6 +675,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             app.look_at_wishlists_now();
         }
     });
+    on!(on_download_extra, |app, ui, index| { app.download_extra(ui, index) });
     on!(on_set_gamepad, |app, ui, on| {
         app.update_state(ui, |state| state.settings.ignore_gamepad = !on);
         app.refresh_settings(ui);

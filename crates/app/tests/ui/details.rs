@@ -755,3 +755,40 @@ fn a_page_with_only_files_for_other_devices_names_them_and_opens_onto_them() {
         assert!(!s.has(&hidden[0]), "{shell:?}: and put away again");
     }
 }
+
+#[test]
+fn what_comes_with_a_gog_game_is_listed_to_download() {
+    use bilby_core::gog_account::Extra;
+    let extra = |id: u64, name: &str, kind: &str, count: u32, size: u64| Extra {
+        id,
+        name: name.into(),
+        kind: kind.into(),
+        count,
+        total_size: size,
+        files: Vec::new(),
+    };
+    let list = [
+        extra(11, "soundtrack (MP3)", "audio", 1, 314_572_800),
+        extra(12, "wallpapers", "wallpapers", 18, 100_663_296),
+    ];
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.app.open(&s.ui, "gog:1207658924");
+    assert_eq!(s.store().get_extras().row_count(), 0, "not signed in, so owning nothing: nothing listed");
+    s.app.show_extras(&s.ui, 1207658924, &list);
+    let rows: Vec<_> = s.store().get_extras().iter().collect();
+    assert_eq!((rows[0].name.as_str(), rows[0].about.as_str()), ("Soundtrack (MP3)", "audio  ·  300 MB"));
+    assert_eq!(rows[1].about, "wallpapers  ·  18 files  ·  96.0 MB");
+    assert!(s.has("Comes with it"));
+    // Asked for without GOG's word: said on the row, which can be pressed again.
+    s.click("Download Soundtrack (MP3)");
+    let row = s.store().get_extras().row_data(0).unwrap();
+    assert!(row.state.starts_with("Could not download it") && !row.busy, "{}", row.state);
+    assert!(s.saved().library.is_empty(), "nothing is installed");
+
+    // On a TV, the same, last in More.
+    let tv = start("linux-tv", Shell::Tv);
+    tv.app.open(&tv.ui, "gog:1207658924");
+    tv.app.show_extras(&tv.ui, 1207658924, &list);
+    tv.activate(&format!("More about {}", tv.store().get_app().name));
+    assert!(tv.has("Download Wallpapers") && tv.has("Comes with it"));
+}

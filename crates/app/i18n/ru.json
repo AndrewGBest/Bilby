@@ -2468,5 +2468,17 @@
  ],
  "Achievements earned: {} of {}": "Получено достижений: {} из {}",
  "Show all ({})": "Показать все ({})",
- "That is not a Steam account's number.": "Это не номер аккаунта Steam."
+ "That is not a Steam account's number.": "Это не номер аккаунта Steam.",
+ "Comes with it": "В комплекте",
+ "Yours with the game on GOG. Each is saved to your downloads folder.": "Ваше вместе с игрой на GOG. Каждый файл сохраняется в папку загрузок.",
+ "Could not download it: {}": "Не удалось скачать: {}",
+ "Downloading…": "Скачивается…",
+ "GOG no longer lists that for this game.": "GOG больше не предлагает это для этой игры.",
+ "Saved to {}": "Сохранено в {}",
+ "Sign in to GOG in Settings to download what comes with your games.": "Войдите в GOG в настройках, чтобы скачать то, что идёт с вашими играми.",
+ "{n} file": [
+  "{n} файл",
+  "{n} файла",
+  "{n} файлов"
+ ]
 }

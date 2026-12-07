@@ -245,6 +245,8 @@ impl App {
         self.saves_on_open(ui, id);
         // And, for a Steam game, which of its achievements the person has.
         self.ask_achievements(ui, id);
+        // And what comes with it, for a GOG game.
+        self.ask_extras(ui, id);
         // What its last install did, folded away until asked for.
         store.set_log_open(false);
         self.show_install_log(ui);

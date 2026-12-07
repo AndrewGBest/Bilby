@@ -2400,5 +2400,15 @@
  ],
  "Achievements earned: {} of {}": "달성한 도전 과제: {}/{}",
  "Show all ({})": "모두 보기 ({})",
- "That is not a Steam account's number.": "Steam 계정 번호가 아닙니다."
+ "That is not a Steam account's number.": "Steam 계정 번호가 아닙니다.",
+ "Comes with it": "함께 제공",
+ "Yours with the game on GOG. Each is saved to your downloads folder.": "GOG에서 게임과 함께 받은 것입니다. 각각 다운로드 폴더에 저장됩니다.",
+ "Could not download it: {}": "다운로드할 수 없습니다: {}",
+ "Downloading…": "다운로드 중…",
+ "GOG no longer lists that for this game.": "GOG에서 이 게임에 더 이상 제공하지 않습니다.",
+ "Saved to {}": "{}에 저장됨",
+ "Sign in to GOG in Settings to download what comes with your games.": "게임과 함께 제공되는 것을 다운로드하려면 설정에서 GOG에 로그인하세요.",
+ "{n} file": [
+  "파일 {n}개"
+ ]
 }

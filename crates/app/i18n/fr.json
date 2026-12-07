@@ -2434,5 +2434,16 @@
  ],
  "Achievements earned: {} of {}": "Succès obtenus : {} sur {}",
  "Show all ({})": "Tout afficher ({})",
- "That is not a Steam account's number.": "Ce n'est pas un numéro de compte Steam."
+ "That is not a Steam account's number.": "Ce n'est pas un numéro de compte Steam.",
+ "Comes with it": "Inclus",
+ "Yours with the game on GOG. Each is saved to your downloads folder.": "À toi avec le jeu sur GOG. Chacun est enregistré dans ton dossier de téléchargements.",
+ "Could not download it: {}": "Impossible de le télécharger : {}",
+ "Downloading…": "Téléchargement…",
+ "GOG no longer lists that for this game.": "GOG ne propose plus cela pour ce jeu.",
+ "Saved to {}": "Enregistré dans {}",
+ "Sign in to GOG in Settings to download what comes with your games.": "Connecte-toi à GOG dans les Réglages pour télécharger ce qui accompagne tes jeux.",
+ "{n} file": [
+  "{n} fichier",
+  "{n} fichiers"
+ ]
 }

@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "المصدر: {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "مرفق معها"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "مرفق معها"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "الأمر"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "تنزيل"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "تنزيل"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "تنزيل على أي حال"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "تنزيل {}"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "تنزيل {}"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "تنزيل {}"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "تنزيل {}"
 
@@ -4465,6 +4485,10 @@ msgstr "حلقة مفاتيح نظامك مقفلة أو لم تستجب. بيا
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "ألعابك على GOG"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "لك مع اللعبة على GOG. يُحفظ كل منها في مجلد التنزيلات."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

@@ -144,6 +144,7 @@
   "Close",
   "Code to scan with a phone on the same network",
   "Comes from {}",
+  "Comes with it",
   "Command",
   "Compare side by side",
   "Compare these apps side by side",
@@ -775,6 +776,7 @@
   "Your system asks for less motion, so it stays on.",
   "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.",
   "Yours on GOG",
+  "Yours with the game on GOG. Each is saved to your downloads folder.",
   "Yours? Ask the Internet Archive to remove it",
   "an older one",
   "and {} more",
@@ -853,6 +855,10 @@
   [
    "{n} download",
    "{n} downloads"
+  ],
+  [
+   "{n} file",
+   "{n} files"
   ],
   [
    "{n} file for other devices is not listed.",
@@ -1223,6 +1229,7 @@
   "Copy and open",
   "Could not add Bilby to the app menu: {}",
   "Could not check for updates",
+  "Could not download it: {}",
   "Could not look for a newer Bilby: {}",
   "Could not open the page for {}: {}",
   "Could not open {}: {}",
@@ -1283,6 +1290,7 @@
   "Downloaded",
   "Downloaded by qBittorrent to {}",
   "Downloaded to {}",
+  "Downloading…",
   "Downloads",
   "Downloads and plays your GOG games, made for Linux",
   "Downloads are checked only when the build script includes checksums.",
@@ -1384,6 +1392,7 @@
   "GOG keeps saves in its cloud for the Windows and Mac versions of games, not for this one's Linux version.",
   "GOG named a file in a way Bilby will not save it under.",
   "GOG no longer knows this sign-in. Sign in to GOG again in Settings.",
+  "GOG no longer lists that for this game.",
   "GOG picks and tests every game it sells.",
   "GOG says this account does not own that game, or is signed out.",
   "GOG's answer could not be read.",
@@ -1871,6 +1880,7 @@
   "Sandboxed. This snap is confined to the access it declares.",
   "Saved here and in GOG's cloud since: each goes to the other before the game next starts.",
   "Saved here since: sent to GOG's cloud after the game's next start.",
+  "Saved to {}",
   "Say what name to show next to your review.",
   "Scan the code on your TV to sign in.",
   "Screenshot tools",
@@ -1904,6 +1914,7 @@
   "Show it in your downloads folder",
   "Show it in your downloads folder; unpack and run it from there",
   "Shows what is inside this computer.",
+  "Sign in to GOG in Settings to download what comes with your games.",
   "Sign in to GOG in Settings to install the games you own there.",
   "Sign in to GOG in Settings to keep your saves in GOG's cloud.",
   "Sign in to GitHub in Settings to raise the limit, or try again later.",

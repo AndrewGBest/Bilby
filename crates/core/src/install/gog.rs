@@ -90,6 +90,39 @@ pub fn put_into(asset_url: &str, outcome: &Outcome) -> Option<String> {
     Some(crate::model::AppId::new(crate::model::SourceKind::Gog, game.to_string()).to_string())
 }
 
+/// Fetch one of what comes with a game the person owns (see `gog_account::Extra`)
+/// into their downloads, beside its installers, each file checked where GOG keeps a
+/// sum for it (see `gog_account::fetch_extra`), and show where it is. Nothing is installed. Asked for with the account's working
+/// key, lent as for an install.
+pub fn save_extra(
+    http: &dyn Http,
+    dirs: &Dirs,
+    game: u64,
+    extra: u64,
+    open: &dyn Fn(&Path) -> Result<()>,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<PathBuf> {
+    let access = gog_account::lent().ok_or_else(|| {
+        Error::Unsupported("Sign in to GOG in Settings to download what comes with your games.".into())
+    })?;
+    let all = gog_account::extras(game, &http.get(&gog_account::product_url(game))?)?;
+    let extra = all
+        .into_iter()
+        .find(|one| one.id == extra)
+        .ok_or_else(|| Error::NotFound("GOG no longer lists that for this game.".into()))?;
+    let files = gog_account::Installer {
+        os: String::new(),
+        language: String::new(),
+        version: None,
+        total_size: extra.total_size,
+        files: extra.files,
+    };
+    let kept = dirs.downloads.join("GOG").join(game.to_string()).join("Extras"); // (not shown)
+    gog_account::fetch_extra(http, game, &files, &access, &kept, progress)?;
+    let _ = open(&kept);
+    Ok(kept)
+}
+
 /// Fetch the installer and set the game up. See the module's own words.
 pub fn carry_out(
     http: &dyn Http,

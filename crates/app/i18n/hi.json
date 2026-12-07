@@ -2434,5 +2434,16 @@
  ],
  "Achievements earned: {} of {}": "मिली उपलब्धियाँ: {} में से {}",
  "Show all ({})": "सभी दिखाएँ ({})",
- "That is not a Steam account's number.": "यह Steam खाते का नंबर नहीं है।"
+ "That is not a Steam account's number.": "यह Steam खाते का नंबर नहीं है।",
+ "Comes with it": "साथ में मिलता है",
+ "Yours with the game on GOG. Each is saved to your downloads folder.": "GOG पर गेम के साथ आपका। हर एक आपके डाउनलोड फ़ोल्डर में सहेजा जाता है।",
+ "Could not download it: {}": "डाउनलोड नहीं हो सका: {}",
+ "Downloading…": "डाउनलोड हो रहा है…",
+ "GOG no longer lists that for this game.": "GOG अब इस गेम के लिए यह नहीं देता।",
+ "Saved to {}": "{} में सहेजा गया",
+ "Sign in to GOG in Settings to download what comes with your games.": "अपने गेम के साथ मिलने वाली चीज़ें डाउनलोड करने के लिए सेटिंग में GOG में साइन इन करें।",
+ "{n} file": [
+  "{n} फ़ाइल",
+  "{n} फ़ाइलें"
+ ]
 }

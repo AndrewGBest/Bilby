@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "来自 {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "随附内容"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "随附内容"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "命令"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "下载"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "下载"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "仍然下载"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "下载 {}"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "下载 {}"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "下载 {}"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "下载 {}"
 
@@ -4440,6 +4460,10 @@ msgstr "系统的密钥环已锁定或没有响应。在密钥环解锁的情况
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "你在 GOG 上的游戏"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "与 GOG 上的游戏一起归你所有。每一项都会保存到你的下载文件夹。"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"
