@@ -104,3 +104,60 @@ fn steam_is_asked_with_the_key_and_never_repeats_it() {
 fn steam_achievements(http: &dyn Http, key: &str) -> Result<Vec<Achievement>> {
     Ok(steam(http, key, "76561198000000001", 620, "german")?.unwrap_or_default())
 }
+
+#[test]
+fn gogs_answer_is_read_as_galaxy_reads_it() {
+    let answer = r#"{"total_count":4,"limit":1000,"page_token":"","items":[
+        {"achievement_id":"1","achievement_key":"first","visible":true,"name":"First Blood","description":"Win a fight",
+         "image_url_unlocked":"https://images.gog.com/a.png","date_unlocked":"2024-03-02T10:00:00+0000","rarity":45.5,
+         "rarity_level_description":"Common","rarity_level_slug":"common"},
+        {"achievement_key":"secret","visible":false,"name":"Secret","description":"Spoiler","date_unlocked":null,"rarity":1.5},
+        {"achievement_key":"open","visible":true,"name":"","description":"Reach the end","date_unlocked":null,"rarity":130},
+        {"achievement_key":7}],"achievements_mode":"all_visible"}"#;
+    let list = read_gog(answer).unwrap().unwrap();
+    let names: Vec<&str> = list.iter().map(|one| one.name.as_str()).collect();
+    assert_eq!(names, ["First Blood", "Secret", "open"]);
+    assert_eq!(list[0].earned, Some(1_709_337_600), "to the day");
+    assert_eq!(list[0].percent, Some(45.5));
+    assert!(list[1].hidden && list[1].earned.is_none() && !list[0].hidden);
+    assert_eq!(list[2].percent, None, "no share over a hundred");
+    assert_eq!(read_gog(r#"{"items":[]}"#), Some(None));
+    assert_eq!(read_gog("<html>"), None);
+}
+
+#[test]
+fn gog_is_asked_with_the_games_key_and_plain_words_only() {
+    #[derive(Default)]
+    struct Gog {
+        asked: Mutex<Vec<(String, String)>>,
+    }
+    impl Http for Gog {
+        fn get(&self, url: &str) -> Result<String> {
+            Err(Error::NotFound(url.to_string()))
+        }
+        fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
+            self.asked.lock().unwrap().push((url.to_string(), authorization.to_string()));
+            if url.contains("/users/9/") {
+                return Err(Error::Status { code: 404, url: url.to_string() });
+            }
+            Ok(r#"{"items":[{"achievement_key":"a","name":"A","visible":true,"date_unlocked":null}]}"#.to_string())
+        }
+        fn download(&self, url: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+            Err(Error::NotFound(url.to_string()))
+        }
+    }
+    let store = Gog::default();
+    assert_eq!(gog(&store, "GAMEKEY", "51234567890123456", "48628349957132247", "en-US").unwrap().unwrap().len(), 1);
+    let asked = store.asked.lock().unwrap()[0].clone();
+    assert_eq!(
+        asked,
+        (
+            "https://gameplay.gog.com/clients/51234567890123456/users/48628349957132247/achievements?locale=en-US"
+                .into(),
+            "Bearer GAMEKEY".into()
+        )
+    );
+    assert_eq!(gog(&store, "GAMEKEY", "51234567890123456", "9", "en-US").unwrap(), None);
+    assert!(gog(&store, "GAMEKEY", "5123/../x", "48628349957132247", "en-US").is_err());
+    assert!(gog(&store, "GAMEKEY", "51234567890123456", "4862?x=1", "en-US").is_err());
+}

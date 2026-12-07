@@ -570,3 +570,26 @@ fn a_steam_games_page_shows_which_achievements_the_person_has() {
     assert_eq!(s.store().get_achievements_summary(), "");
     assert_eq!(s.store().get_achievements().row_count(), 0);
 }
+
+#[test]
+fn a_gog_games_page_shows_the_achievements_gog_keeps() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.app.open(&s.ui, "gog:1207658924");
+    assert_eq!(s.store().get_achievements_summary(), "", "not signed in: nothing asked");
+    s.store().set_details_open(false);
+    s.store().set_page(3);
+    s.click("Sign in to GOG");
+    s.app.open(&s.ui, "gog:1207658924");
+    assert_eq!(s.store().get_achievements_summary(), "Achievements earned: 1 of 2");
+    let rows: Vec<_> = s.store().get_achievements().iter().collect();
+    assert!(rows[0].earned && rows[0].name == "First Victory" && rows[0].rarity == "61% of players have it");
+    assert!(!rows[1].earned && rows[1].rarity == "8.5% of players have it");
+    // A game GOG lists no build of: nothing, and nothing left over.
+    s.app.open(&s.ui, "gog:1495134320");
+    assert_eq!(s.store().get_achievements_summary(), "");
+    // Signed out with the page open: what was shown goes.
+    s.app.open(&s.ui, "gog:1207658924");
+    assert_eq!(s.store().get_achievements().row_count(), 2);
+    s.app.gog_signout(&s.ui);
+    assert_eq!(s.store().get_achievements().row_count(), 0);
+}

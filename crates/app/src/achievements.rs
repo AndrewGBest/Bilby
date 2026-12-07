@@ -15,6 +15,9 @@ impl App {
     /// earned meanwhile is there.
     pub(crate) fn ask_achievements(self: &Arc<Self>, ui: &AppWindow, id: &str) {
         clear_achievements(ui);
+        if AppId::parse(id).is_some_and(|app| app.source == SourceKind::Gog) {
+            return self.ask_gog_achievements(id);
+        }
         let Some(app_id) = AppId::parse(id).filter(|app| app.source == SourceKind::Steam && self.owns(app)) else {
             return;
         };
@@ -54,6 +57,60 @@ impl App {
                             _ => "an answer that could not be read".to_string(),                     // (not shown)
                         };
                         eprintln!("bilby: Steam did not say which achievements were earned: {why}");
+                    }
+                }
+            },
+        );
+    }
+
+    /// The same for a GOG game the person owns, while signed in to GOG: asked with a
+    /// key for that game, as its cloud saves are. GOG keeps achievements only for
+    /// games played through its own program or a launcher that tells it.
+    fn ask_gog_achievements(self: &Arc<Self>, id: &str) {
+        let Some(app_id) = AppId::parse(id).filter(|app| self.owns(app)) else { return };
+        let Ok(game) = app_id.key.parse::<u64>() else { return };
+        if self.gog.read().unwrap().is_none() {
+            return;
+        }
+        let generation = self.gog_generation.load(Ordering::SeqCst);
+        let locale = gog_locale(crate::i18n::language());
+        let id = id.to_string();
+        self.job(
+            move |app| -> bilby_core::Result<Option<Vec<Achievement>>> {
+                // The game's client, once a session: it is the same in every copy.
+                let known = app.gog_clients.lock().unwrap().get(&game).cloned();
+                let client = match known {
+                    Some(client) => client,
+                    None => {
+                        let http = app.catalog().http();
+                        let scratch = app.dirs.cache.join("gog-saves");
+                        let client = bilby_core::gog_saves::client_of(http.as_ref(), &scratch, game)?;
+                        app.gog_clients.lock().unwrap().insert(game, client.clone());
+                        client
+                    }
+                };
+                let Some(client) = client else { return Ok(None) };
+                let cloud = app.gog_saves_key(&client)?;
+                let http = app.catalog().http();
+                bilby_core::achievements::gog(http.as_ref(), &cloud.access, &client.id, &cloud.user, locale)
+            },
+            move |app, ui, found| {
+                let store = ui.global::<Store>();
+                if app.gog_generation.load(Ordering::SeqCst) != generation
+                    || !store.get_app().id.as_str().eq_ignore_ascii_case(&id)
+                {
+                    return;
+                }
+                match found {
+                    Ok(Some(list)) => app.show_achievements(ui, &list),
+                    Ok(None) => {}
+                    Err(e) => {
+                        let why = match e {
+                            bilby_core::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
+                            bilby_core::Error::Network(_) => "the network".to_string(),              // (not shown)
+                            _ => "an answer that could not be read".to_string(),                     // (not shown)
+                        };
+                        eprintln!("bilby: GOG did not say which achievements were earned: {why}");
                     }
                 }
             },
@@ -117,6 +174,23 @@ pub(crate) fn clear_achievements(ui: &AppWindow) {
     store.set_achievements(ModelRc::default());
     store.set_achievements_summary(SharedString::new());
     store.set_achievements_hidden(SharedString::new());
+}
+
+/// A language of Bilby's as GOG names it for its words (`de-DE`): English where GOG
+/// has none of its own.
+fn gog_locale(code: &str) -> &'static str {
+    match code {
+        "de" => "de-DE",   // (not shown)
+        "fr" => "fr-FR",   // (not shown)
+        "es" => "es-ES",   // (not shown)
+        "pt" => "pt-BR",   // (not shown)
+        "it" => "it-IT",   // (not shown)
+        "ru" => "ru-RU",   // (not shown)
+        "zh" => "zh-Hans", // (not shown)
+        "ja" => "ja-JP",   // (not shown)
+        "ko" => "ko-KR",   // (not shown)
+        _ => "en-US",      // (not shown)
+    }
 }
 
 /// A share of players as it is said: "12%", "2.5%", "0.3%".

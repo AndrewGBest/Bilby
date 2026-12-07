@@ -337,6 +337,9 @@ pub struct App {
     asking_prices: std::sync::atomic::AtomicBool,
     /// When GOG was last asked what is on the person's wishlist.
     gog_wishlist_asked: Mutex<Option<std::time::Instant>>,
+    /// GOG games' own clients, as learnt this session (`None` for a game GOG lists no
+    /// build of), by GOG's number for the game: for their achievements.
+    gog_clients: Mutex<HashMap<u64, Option<bilby_core::gog_saves::Client>>>,
     /// One sync of a game's saves at a time, by GOG's number for the game.
     saves_locks: Mutex<HashMap<u64, Arc<Mutex<()>>>>,
     /// What the store started and is running now, by app id (as far as the store can

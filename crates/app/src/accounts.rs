@@ -606,6 +606,7 @@ impl App {
         // What it owned is no longer shown, nor kept.
         self.gog_titles.lock().unwrap().clear();
         let _ = std::fs::remove_file(self.dirs.cache.join("gog-owned.json"));
+        crate::achievements::clear_achievements(ui);
         // Before the save, which writes down a key the keyring could not be told to
         // forget, to be forgotten at the next start.
         self.keeper.forget(bilby_core::secrets::GOG);

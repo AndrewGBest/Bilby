@@ -7,8 +7,15 @@
 //! says which are hidden until earned; and, to anyone, the share of its players
 //! who have each. Nothing is written anywhere: it is asked again when the page is.
 //!
-//! \[The addresses and answers are as Steam documents its Web API
-//! (`ISteamUserStats`); run against Steam with a Web API key on 2026-12-07.\]
+//! GOG keeps them for an account and a game where the game was played through
+//! GOG's own program (Galaxy) or a launcher that tells GOG: asked with a key for
+//! that game (as its cloud saves are; see `gog_saves::game_key`), each with its
+//! name, what earns it, whether it is shown before it is earned, when it was earned
+//! and how rare it is, all in one answer.
+//!
+//! \[Steam's addresses and answers are as Steam documents its Web API
+//! (`ISteamUserStats`); run against Steam with a Web API key on 2026-12-07. GOG's
+//! are as the Galaxy-compatible launchers read them (comet, Heroic's gogdl).\]
 
 use crate::error::{Error, Result};
 use crate::http::Http;
@@ -21,6 +28,11 @@ pub const STEAM_SCHEMA_URL: &str = "https://api.steampowered.com/ISteamUserStats
 /// Where Steam says what share of a game's players have each.
 pub const STEAM_GLOBAL_URL: &str =
     "https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/";
+
+/// GOG's address for one account's achievements in one game, by the game's client.
+pub fn gog_url(client: &str, user: &str) -> String {
+    format!("https://gameplay.gog.com/clients/{client}/users/{user}/achievements")
+}
 
 /// The most achievements taken from one game: far more than any game has.
 const MOST: usize = 5_000;
@@ -81,6 +93,78 @@ pub fn steam(http: &dyn Http, key: &str, steamid: &str, game: u32, language: &st
     let global = http.get(&format!("{STEAM_GLOBAL_URL}?gameid={game}")).ok();
     read_steam(&player, schema.as_deref(), global.as_deref())
         .ok_or_else(|| Error::Parse("Steam's answer could not be read.".into()))
+}
+
+/// The account's achievements in one GOG game, asked with a key for that game (its
+/// client's) and named in `locale` (as GOG names them: `en-US`). `None` where the
+/// game has none, or GOG keeps none for the account.
+pub fn gog(http: &dyn Http, access: &str, client: &str, user: &str, locale: &str) -> Result<Option<Vec<Achievement>>> {
+    let plain = |word: &str, most: usize| {
+        !word.is_empty() && word.len() <= most && word.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+    };
+    if !plain(client, 128) || !plain(user, 30) || !plain(locale, 10) {
+        return Err(Error::Unsupported("That is not a GOG account's number.".into()));
+    }
+    let answer = match http
+        .get_signed(&format!("{}?locale={locale}", gog_url(client, user)), &format!("Bearer {access}"))
+    {
+        Ok(answer) => answer,
+        Err(Error::NotFound(_)) | Err(Error::Status { code: 404, .. }) => return Ok(None),
+        Err(Error::Status { code, .. }) => return Err(Error::Status { code, url: "https://gameplay.gog.com/".into() }),
+        Err(e) => return Err(e),
+    };
+    read_gog(&answer).ok_or_else(|| Error::Parse("GOG's answer could not be read.".into()))
+}
+
+/// What GOG's answer says. `None` where it is not GOG's answer at all.
+fn read_gog(text: &str) -> Option<Option<Vec<Achievement>>> {
+    #[derive(Deserialize)]
+    struct Answer {
+        items: Vec<serde_json::Value>,
+    }
+    #[derive(Deserialize)]
+    struct Item {
+        #[serde(default)]
+        achievement_key: String,
+        #[serde(default)]
+        name: String,
+        #[serde(default)]
+        description: String,
+        /// Shown before it is earned.
+        #[serde(default = "shown")]
+        visible: bool,
+        #[serde(default)]
+        date_unlocked: Option<String>,
+        #[serde(default)]
+        rarity: Option<f64>,
+    }
+    fn shown() -> bool {
+        true
+    }
+    let answer: Answer = serde_json::from_str(text).ok()?;
+    let short = |text: &str, most: usize| text.trim().chars().take(most).collect::<String>();
+    let list: Vec<Achievement> = answer
+        .items
+        .into_iter()
+        .filter_map(|one| serde_json::from_value::<Item>(one).ok())
+        .take(MOST)
+        .map(|item| {
+            let name = if item.name.trim().is_empty() { item.achievement_key.clone() } else { item.name.clone() };
+            let earned = item
+                .date_unlocked
+                .as_deref()
+                .filter(|date| !date.trim().is_empty())
+                .map(|date| crate::indexers::unix_of_date(date).and_then(|at| u64::try_from(at).ok()).unwrap_or(0));
+            Achievement {
+                name: short(&name, 200),
+                about: short(&item.description, 500),
+                earned,
+                percent: item.rarity.filter(|r| r.is_finite() && (0.0..=100.0).contains(r)).map(|r| r as f32),
+                hidden: !item.visible,
+            }
+        })
+        .collect();
+    Some((!list.is_empty()).then(|| in_order(list)))
 }
 
 /// What Steam's three answers say together. `None` where the first is not Steam's
