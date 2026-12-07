@@ -144,6 +144,19 @@ pub trait Source: Send + Sync {
 
     fn summary(&self, key: &str) -> Result<AppSummary>;
 
+    /// What each of these costs now, for a watch on prices: the key, the price as the
+    /// store words it, and the cut, for each the store answered for. A key left out
+    /// was not answered (which is not "not on sale"). Stores that sell things ask only
+    /// for prices, many at once; this asks for each one's summary.
+    fn prices(&self, keys: &[String]) -> Vec<(String, Option<String>, Option<crate::model::Discount>)> {
+        keys.iter()
+            .filter_map(|key| {
+                let app = self.summary(key).ok()?;
+                Some((key.clone(), app.price, app.discount))
+            })
+            .collect()
+    }
+
     /// Newest first.
     fn releases(&self, key: &str) -> Result<Vec<Release>>;
 

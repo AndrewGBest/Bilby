@@ -215,6 +215,20 @@ fn price_text(price: &str) -> Option<String> {
 
 /// "1499 USD", as the prices service writes it, is $14.99. The country's own money
 /// comes first in its answer, so that is the one read.
+/// The price as shown, and the cut where it is on sale, from what GOG says it costs
+/// and usually costs ("999 USD" and "149 USD" are cents and the money they are in).
+fn price_and_cut(now: &str, usual: &str) -> (Option<String>, Option<crate::model::Discount>) {
+    let cents = |text: &str| text.split(' ').next().and_then(|amount| amount.parse::<u64>().ok());
+    let cut = (|| {
+        let (now, usual, was) = (cents(now)?, cents(usual)?, cents_text(usual)?);
+        (usual > now && usual > 0).then(|| {
+            let percent = (((usual - now) * 100 + usual / 2) / usual).min(100) as u8;
+            crate::model::Discount { percent, was }
+        })
+    })();
+    (cents_text(now), cut)
+}
+
 fn cents_text(price: &str) -> Option<String> {
     let (amount, currency) = price.trim().split_once(' ')?;
     let cents: u64 = amount.parse().ok()?;
@@ -498,6 +512,37 @@ impl Source for Gog {
         self.bestselling(&genres, Some(key), limit)
     }
 
+    /// Fifty at a time: GOG lists the prices of many games in one answer, each with
+    /// its number, and leaves out a number it sells nothing under. [Run against
+    /// api.gog.com on 2026-12-06 with three numbers, one unknown.]
+    fn prices(&self, keys: &[String]) -> Vec<(String, Option<String>, Option<crate::model::Discount>)> {
+        let keys: Vec<&String> =
+            keys.iter().filter(|key| !key.is_empty() && key.chars().all(|c| c.is_ascii_digit())).collect();
+        let mut found = Vec::new();
+        for some in keys.chunks(50) {
+            let numbers = some.iter().map(|key| key.as_str()).collect::<Vec<_>>().join(",");
+            let asked = format!("{}/products/prices?ids={numbers}&countryCode={}", self.api, self.country);
+            let Ok(answer) = self.http.get(&asked).map(|text| serde_json::from_str::<Value>(&text)) else { continue };
+            let Some(items) = answer.ok().and_then(|answer| answer.pointer("/_embedded/items").cloned()) else {
+                continue;
+            };
+            for item in items.as_array().into_iter().flatten() {
+                let Some(id) = item.pointer("/_embedded/product/id").and_then(Value::as_u64).map(|id| id.to_string())
+                else {
+                    continue;
+                };
+                if !some.iter().any(|key| **key == id) {
+                    continue;
+                }
+                let price = item.pointer("/_embedded/prices/0");
+                let said = |name: &str| price.and_then(|price| price.get(name)).and_then(Value::as_str).unwrap_or("");
+                let (shown, cut) = price_and_cut(said("finalPrice"), said("basePrice"));
+                found.push((id, shown, cut));
+            }
+        }
+        found
+    }
+
     fn summary(&self, key: &str) -> Result<AppSummary> {
         let product = self.lookup(key)?;
         let mut app = AppSummary::new(
@@ -568,17 +613,8 @@ impl Source for Gog {
             .ok()
             .and_then(|text| serde_json::from_str::<Prices>(&text).ok())
             .and_then(|prices| prices.embedded.prices.into_iter().next());
-        app.price = price.as_ref().and_then(|price| cents_text(&price.final_price));
-        // On sale: the page says so as the search did, with what it usually costs.
-        // ("999 USD" and "149 USD" are cents and the money they are in.)
-        let cents = |text: &str| text.split(' ').next().and_then(|amount| amount.parse::<u64>().ok());
-        if let Some((now, usual, was)) = price.as_ref().and_then(|price| {
-            Some((cents(&price.final_price)?, cents(&price.base_price)?, cents_text(&price.base_price)?))
-        }) {
-            if usual > now && usual > 0 {
-                let percent = (((usual - now) * 100 + usual / 2) / usual).min(100) as u8;
-                app.discount = Some(crate::model::Discount { percent, was });
-            }
+        if let Some(price) = price {
+            (app.price, app.discount) = price_and_cut(&price.final_price, &price.base_price);
         }
         let average = self.http.get(&format!("{}/products/{key}/averageRating", self.reviews));
         if let Some(average) = average.ok().and_then(|text| serde_json::from_str::<Average>(&text).ok()) {

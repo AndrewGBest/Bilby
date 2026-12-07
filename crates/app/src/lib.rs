@@ -329,6 +329,11 @@ pub struct App {
     gog_access: Mutex<Option<(String, std::time::Instant)>>,
     /// Held while GOG's lasting key is swapped for a new pair: one swap at a time.
     gog_renewing: Mutex<()>,
+    /// What each favourite sold on Steam or GOG cost at the last look, by its id.
+    fav_prices: Mutex<HashMap<String, bilby_core::price_watch::Price>>,
+    /// When the favourites' prices were last asked for, and whether they are being now.
+    prices_asked: Mutex<Option<std::time::Instant>>,
+    asking_prices: std::sync::atomic::AtomicBool,
     /// One sync of a game's saves at a time, by GOG's number for the game.
     saves_locks: Mutex<HashMap<u64, Arc<Mutex<()>>>>,
     /// What the store started and is running now, by app id (as far as the store can
@@ -694,6 +699,8 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             if let Some(ui) = weak.upgrade() {
                 app.refresh_steam_quietly(&ui);
             }
+            // The favourites' prices too, whether or not updates are looked for.
+            app.check_prices();
         });
     }
     // Left open (as on a TV) or in the tray: look again as often as the person chose
@@ -705,6 +712,7 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
         again.start(slint::TimerMode::Repeated, std::time::Duration::from_secs(15 * 60), move || {
             let Some(ui) = weak.upgrade() else { return };
             app.refresh_steam_quietly(&ui);
+            app.check_prices();
             let hours = app.state().check_every_hours();
             if hours > 0 && last.get().elapsed() >= std::time::Duration::from_secs(u64::from(hours) * 60 * 60) {
                 last.set(std::time::Instant::now());

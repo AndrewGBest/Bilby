@@ -686,6 +686,70 @@ impl App {
         }
     }
 
+    /// Ask the stores what the person's favourites cost now (those sold on Steam or
+    /// GOG, and not already theirs): shown on the favourites, and the person told when
+    /// one goes on sale. A minute after start and then every six hours, whether or not
+    /// updates are looked for; never two looks at once.
+    pub(crate) fn check_prices(self: &Arc<Self>) {
+        const EVERY: std::time::Duration = std::time::Duration::from_secs(6 * 60 * 60);
+        if self.prices_asked.lock().unwrap().is_some_and(|asked| asked.elapsed() < EVERY) {
+            return;
+        }
+        let state = self.state();
+        let all: Vec<String> = state.favourites.iter().map(|favourite| favourite.id.clone()).collect();
+        // A game the person has, installed or owned in its store, is not watched.
+        let wanted: Vec<bilby_core::state::Favourite> = state
+            .favourites
+            .iter()
+            .filter(|favourite| favourite.id.starts_with("steam:") || favourite.id.starts_with("gog:"))
+            .filter(|favourite| state.installed(&favourite.id).is_none())
+            .filter(|favourite| AppId::parse(&favourite.id).is_none_or(|id| !self.owns(&id)))
+            .cloned()
+            .collect();
+        if wanted.is_empty() || self.asking_prices.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        *self.prices_asked.lock().unwrap() = Some(std::time::Instant::now());
+        let told = self.dirs.config.join("sales-told.json");
+        self.job(
+            move |app| {
+                let wanted: Vec<&bilby_core::state::Favourite> = wanted.iter().collect();
+                let prices = bilby_core::price_watch::prices(&app.catalog(), &wanted);
+                let new = bilby_core::price_watch::newly_on_sale(&prices, &all, &told);
+                app.asking_prices.store(false, Ordering::SeqCst);
+                (prices, new)
+            },
+            |app, ui, (prices, new)| app.show_prices(ui, prices, new),
+        );
+    }
+
+    /// What the favourites cost now, on their tiles; and the person told of those
+    /// newly on sale: as a notice from the system while Bilby is in the tray, else
+    /// on screen.
+    pub fn show_prices(
+        &self,
+        ui: &AppWindow,
+        prices: Vec<bilby_core::price_watch::Price>,
+        new: Vec<bilby_core::price_watch::Price>,
+    ) {
+        *self.fav_prices.lock().unwrap() = prices.into_iter().map(|price| (price.id.clone(), price)).collect();
+        self.refresh(ui);
+        let said = match new.as_slice() {
+            [] => return,
+            [one] => format!("{} is on sale: −{}%, now {}.", one.name, one.cut(), one.price),
+            many => crate::i18n::trn(
+                "{n} of your favourites is on sale.",
+                "{n} of your favourites are on sale.",
+                many.len(),
+            ),
+        };
+        if self.in_tray.load(Ordering::SeqCst) {
+            (self.notifier)("Bilby", &crate::i18n::tr(&said));
+        } else {
+            self.toast(ui, &said, false);
+        }
+    }
+
     pub fn remove_from_library(self: &Arc<Self>, ui: &AppWindow, id: &str) {
         if self.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(id)) {
             self.toast(ui, "That is Bilby itself, which you are using. To remove it, delete its file.", true);

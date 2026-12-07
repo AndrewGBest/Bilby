@@ -2406,5 +2406,10 @@
  "A Steam Web API key Bilby made may still be on your Steam account. You can remove it on Steam's own page for it.": "Uma chave da API Web do Steam criada pelo Bilby pode ainda estar na sua conta Steam. Pode removê-la na página do Steam para isso.",
  "No system keyring answered here, so the key is in a file only you can read.": "Nenhum porta-chaves do sistema respondeu aqui, por isso a chave está num ficheiro que só você pode ler.",
  "The Steam Web API key Bilby made for the account signed in before is forgotten here. You can remove it on that account's Steam page for it.": "A chave da API Web do Steam que o Bilby criou para a conta anterior foi esquecida aqui. Pode removê-la na página do Steam dessa conta.",
- "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "Não foi possível retirar agora no Steam a chave que o Bilby criou. O Bilby volta a pedir no próximo arranque, ou pode removê-la na página do Steam para isso."
+ "The key Bilby made could not be taken away on Steam just now. Bilby asks again next time it starts, or you can remove it on Steam's own page for it.": "Não foi possível retirar agora no Steam a chave que o Bilby criou. O Bilby volta a pedir no próximo arranque, ou pode removê-la na página do Steam para isso.",
+ "{} is on sale: −{}%, now {}.": "{} está em promoção: −{}%, agora {}.",
+ "{n} of your favourites is on sale.": [
+  "{n} dos seus favoritos está em promoção.",
+  "{n} dos seus favoritos estão em promoção."
+ ]
 }
