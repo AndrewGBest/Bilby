@@ -1184,6 +1184,45 @@ impl Source for Steam {
         found
     }
 
+    /// Many at once, from the same place Steam's ratings come from.
+    fn names(&self, keys: &[String]) -> Vec<(String, String)> {
+        #[derive(Deserialize, Default)]
+        #[serde(default)]
+        struct Items {
+            #[serde(deserialize_with = "super::each")]
+            store_items: Vec<Item>,
+        }
+        #[derive(Deserialize, Default)]
+        #[serde(default)]
+        struct Item {
+            appid: u64,
+            name: String,
+        }
+        #[derive(Deserialize)]
+        struct Answer {
+            response: Items,
+        }
+        let keys: Vec<&String> = keys.iter().filter(|key| crate::model::valid_key(SourceKind::Steam, key)).collect();
+        let mut found = Vec::new();
+        for some in keys.chunks(50) {
+            let wanted: Vec<String> = some.iter().map(|key| format!("{{\"appid\":{key}}}")).collect();
+            let input = format!(
+                "{{\"ids\":[{}],\"context\":{{\"language\":\"english\",\"country_code\":\"{}\"}},\"data_request\":{{\"include_basic_info\":true}}}}",
+                wanted.join(","),
+                self.country.to_ascii_uppercase()
+            );
+            let url = format!("{}/IStoreBrowseService/GetItems/v1?input_json={}", self.browse, url_encode(&input));
+            let Ok(answer) = self.http.get(&url).map(|text| serde_json::from_str::<Answer>(&text)) else { continue };
+            for item in answer.map(|answer| answer.response.store_items).unwrap_or_default() {
+                let key = item.appid.to_string();
+                if some.iter().any(|asked| **asked == key) && !item.name.trim().is_empty() {
+                    found.push((key, item.name));
+                }
+            }
+        }
+        found
+    }
+
     fn lists_kind(&self, key: &str) -> bool {
         key == "games"
     }
@@ -1698,6 +1737,33 @@ mod tests {
         assert_eq!(steam.rated_among(&[1174180, 413150, 1145360, 99])[&1145360].age, Some(12), "Germany's USK 12");
         steam.country = "xx".to_string();
         assert_eq!(steam.rated_among(&[5])[&5].age, Some(18), "no answer: taken to be for adults");
+    }
+
+    #[test]
+    fn many_names_are_asked_for_at_once() {
+        struct Names;
+        impl Http for Names {
+            fn get(&self, url: &str) -> Result<String> {
+                if !url.contains("GetItems") || !url.contains("include_basic_info") {
+                    return Err(Error::NotFound(url.to_string()));
+                }
+                // As Steam answered for Portal 2 and Team Fortress 2, shortened; and
+                // with one it did not ask about, and one with no name.
+                Ok(r#"{"response":{"store_items":[{"appid":620,"name":"Portal 2"},{"appid":440,"name":"Team Fortress 2"},
+                    {"appid":1,"name":"Not asked"},{"appid":10,"success":2}]}}"#
+                    .to_string())
+            }
+            fn download(&self, url: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+                Err(Error::NotFound(url.to_string()))
+            }
+        }
+        let linux = Platform::preset("linux-x64-arch").unwrap();
+        let steam = Steam::with_api(Arc::new(Names), STEAM_API, &linux, Vec::new(), false);
+        let asked: Vec<String> = ["620", "440", "10", "not a number"].map(String::from).to_vec();
+        assert_eq!(
+            steam.names(&asked),
+            [("620".to_string(), "Portal 2".to_string()), ("440".to_string(), "Team Fortress 2".to_string())]
+        );
     }
 
     #[test]

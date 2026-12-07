@@ -2380,5 +2380,13 @@
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "登录以查看你已拥有哪些 Steam 游戏以及各玩了多久。Bilby 将该列表保存在此设备上。选择方式：",
  "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "用手机上的 Steam 应用扫描代码，无需输入。Steam 会给 Bilby 一个你账户的密钥，Bilby 只用它读取一次你拥有的游戏和游玩时长，然后丢弃。要更新时长，请重新登录。",
  "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it.": "Steam 自己的登录页面会在一个小窗口中打开。该窗口自己向 Steam 询问你拥有的游戏和时长，并保持登录，以便大约每天在后台更新一次。你的 Steam 登录留在那个窗口里：Bilby 从不会拿到它。",
- "Continue playing": "继续游玩"
+ "Continue playing": "继续游玩",
+ "Wishlists": "愿望单",
+ "Add wishlist games to Favourites": "将愿望单中的游戏加入收藏",
+ "Add games on your Steam and GOG wishlists to Favourites": "将 Steam 和 GOG 愿望单中的游戏加入收藏",
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.": "你加入 Steam 或 GOG 愿望单的游戏会加入你的收藏，Bilby 会在那里显示价格，并在有游戏促销时告诉你。Bilby 每天至少查看一次。你从收藏中移除的游戏不会再被加入。",
+ "{} from your wishlist is now in your Favourites.": "愿望单中的 {} 已加入你的收藏。",
+ "{n} game from your wishlist is now in your Favourites.": [
+  "愿望单中的 {n} 个游戏已加入你的收藏。"
+ ]
 }

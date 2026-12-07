@@ -190,6 +190,7 @@ impl App {
         store.set_sounds(!settings.mute_sounds);
         store.set_language_packs(self.language_packs_line().into());
         store.set_gamepad(!settings.ignore_gamepad);
+        store.set_wishlists(!settings.leave_wishlists);
         store.set_show_essentials(!settings.hide_essentials);
         store.set_show_everything(settings.show_everything);
         // Offered only on the real device, where what it needs was looked for.

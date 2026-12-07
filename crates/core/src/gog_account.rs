@@ -25,6 +25,8 @@ const REDIRECT: &str = "https://embed.gog.com/on_login_success?origin=client";
 
 pub const TOKEN_URL: &str = "https://auth.gog.com/token";
 pub const OWNED_URL: &str = "https://embed.gog.com/user/data/games";
+/// Where GOG says what is on the account's wishlist.
+pub const WISHLIST_URL: &str = "https://embed.gog.com/user/wishlist.json";
 
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -166,6 +168,12 @@ pub fn library(http: &dyn Http, code: &str) -> Result<(Account, String)> {
         return Err(unreadable());
     }
     Ok((Account { user, owned }, lasting))
+}
+
+/// The ids of the games on the account's wishlist, asked with a working key.
+pub fn wishlist(http: &dyn Http, access: &str) -> Result<Vec<u64>> {
+    let answer = http.get_signed(WISHLIST_URL, &format!("Bearer {access}"))?;
+    crate::wishlist::gog_ids(&answer).ok_or_else(|| Error::Parse("GOG's answer could not be read.".into()))
 }
 
 /// GOG's two keys to an account: the one that works for an hour, and the one that

@@ -2412,5 +2412,14 @@
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "साइन इन करें और देखें कि आपके पास कौन-से Steam गेम पहले से हैं और आपने उन्हें कितनी देर खेला। Bilby वह सूची इसी डिवाइस पर रखता है। तरीका चुनें:",
  "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "अपने फ़ोन पर Steam ऐप से एक कोड स्कैन करें। कुछ टाइप नहीं करना। Steam, Bilby को आपके खाते की एक कुंजी देता है, जिसे Bilby एक बार यह पढ़ने के लिए इस्तेमाल करता है कि आपके पास क्या है और आपने कितनी देर खेला, फिर फेंक देता है। अपने घंटे अपडेट करने के लिए फिर से साइन इन करें।",
  "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it.": "Steam का अपना साइन-इन पेज एक छोटी विंडो में खुलता है। विंडो खुद Steam से पूछती है कि आपके पास क्या है और आपके घंटे कितने हैं, और साइन इन रहती है ताकि उन्हें लगभग दिन में एक बार, बिना दिखे, अपडेट कर सके। आपका Steam साइन-इन उसी विंडो में रहता है: Bilby को वह कभी नहीं मिलता।",
- "Continue playing": "खेलना जारी रखें"
+ "Continue playing": "खेलना जारी रखें",
+ "Wishlists": "विशलिस्ट",
+ "Add wishlist games to Favourites": "विशलिस्ट के गेम पसंदीदा में जोड़ें",
+ "Add games on your Steam and GOG wishlists to Favourites": "अपनी Steam और GOG विशलिस्ट के गेम पसंदीदा में जोड़ें",
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.": "आप अपनी Steam या GOG विशलिस्ट में जो गेम डालते हैं, वे आपके पसंदीदा में जुड़ जाते हैं, जहाँ Bilby उनकी कीमत दिखाता है और किसी के सेल पर आने पर आपको बताता है। Bilby दिन में कम से कम एक बार देखता है। जो गेम आप पसंदीदा से हटा देते हैं, वह फिर से नहीं जोड़ा जाता।",
+ "{} from your wishlist is now in your Favourites.": "आपकी विशलिस्ट का {} अब आपके पसंदीदा में है।",
+ "{n} game from your wishlist is now in your Favourites.": [
+  "आपकी विशलिस्ट का {n} गेम अब आपके पसंदीदा में है।",
+  "आपकी विशलिस्ट के {n} गेम अब आपके पसंदीदा में हैं।"
+ ]
 }

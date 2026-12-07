@@ -180,6 +180,10 @@ msgctxt "SettingsCards"
 msgid "Add"
 msgstr "Ajouter"
 
+msgctxt "TvShell"
+msgid "Add games on your Steam and GOG wishlists to Favourites"
+msgstr "Ajouter aux favoris les jeux de tes listes de souhaits Steam et GOG"
+
 msgctxt "SettingsCards"
 msgid "Add this plugin"
 msgstr "Ajouter ce plugin"
@@ -199,6 +203,10 @@ msgstr "Ajouter cette source"
 msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "Ajouter aux favoris"
+
+msgctxt "SettingsCards"
+msgid "Add wishlist games to Favourites"
+msgstr "Ajouter aux favoris les jeux de ta liste de souhaits"
 
 msgctxt "AppRow"
 msgid "Add {}"
@@ -1343,6 +1351,10 @@ msgstr "Les jeux et apps classés pour des enfants plus âgés sont aussi écart
 msgctxt "LibraryBody"
 msgid "Games you own there and have not installed. Open one to install it."
 msgstr "Des jeux que vous y possédez et n'avez pas installés. Ouvrez-en un pour l'installer."
+
+msgctxt "SettingsCards"
+msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again."
+msgstr "Les jeux que tu mets dans ta liste de souhaits Steam ou GOG sont ajoutés à tes favoris, où Bilby affiche leur prix et te prévient quand l'un d'eux est en promotion. Bilby regarde au moins une fois par jour. Un jeu que tu retires de tes favoris n'est pas ajouté à nouveau."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -4289,6 +4301,10 @@ msgstr "Paramètres Windows"
 msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Paramètres Windows"
+
+msgctxt "SettingsCards"
+msgid "Wishlists"
+msgstr "Listes de souhaits"
 
 msgctxt "Busy"
 msgid "Working"

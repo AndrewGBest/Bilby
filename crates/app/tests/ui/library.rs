@@ -490,3 +490,56 @@ fn a_download_is_paused_resumed_or_let_go_from_its_page_and_the_library() {
     s.app.hold_download(&s.ui, None);
     assert_eq!(s.saved().library.len(), 1, "installed when its turn came");
 }
+
+#[test]
+fn games_on_a_wishlist_join_the_favourites_once() {
+    use bilby_core::model::SourceKind;
+    let seed = r#"{"settings":{"welcomed":true},"favourites":[{"id":"gog:7","name":"Messiah"}]}"#;
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
+    let ids = || s.app.state().favourites.iter().map(|favourite| favourite.id.clone()).collect::<Vec<_>>();
+    // GOG's wishlist, named by GOG's public listing: what is new joins the
+    // favourites, last and in the wishlist's order; one already there stays as it is.
+    let wished: Vec<String> = ["1207658924", "1495134320", "7"].map(String::from).to_vec();
+    s.app.bring_in_wishlist(SourceKind::Gog, wished.clone());
+    assert_eq!(ids(), ["gog:7", "gog:1207658924", "gog:1495134320"]);
+    assert_eq!(s.store().get_toast(), "2 games from your wishlist are now in your Favourites.");
+    let names: Vec<String> = s.store().get_favourites().iter().map(|card| card.name.to_string()).collect();
+    assert!(names.contains(&"Lanternlight".to_string()), "{names:?}");
+    // Looked at again: nothing new, nothing said.
+    s.store().set_toast("".into());
+    s.app.bring_in_wishlist(SourceKind::Gog, wished.clone());
+    assert_eq!(s.store().get_toast(), "");
+    assert_eq!(ids().len(), 3);
+    // One at a time is said by its name.
+    let one = bilby_core::state::Favourite {
+        id: "steam:620".into(),
+        name: "Portal 2".into(),
+        author: String::new(),
+        summary: String::new(),
+        brought: false,
+    };
+    s.app.show_brought(&s.ui, vec![one]);
+    assert_eq!(s.store().get_toast(), "Portal 2 from your wishlist is now in your Favourites.");
+
+    // Switched off in Settings: kept so, and nothing is brought.
+    assert!(s.store().get_wishlists());
+    s.store().invoke_set_wishlists(false);
+    assert!(!s.store().get_wishlists() && s.saved().settings.leave_wishlists);
+    let s = start_with(
+        "linux-x64-debian",
+        Shell::Desktop,
+        Some(r#"{"settings":{"welcomed":true,"leave_wishlists":true}}"#),
+    );
+    s.app.bring_in_wishlist(SourceKind::Gog, wished);
+    assert!(s.app.state().favourites.is_empty());
+}
+
+#[test]
+fn the_wishlist_switch_is_in_settings_once_signed_in() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.store().set_settings_section(4);
+    assert!(!s.has("Add wishlist games to Favourites"), "nothing to bring from, signed out");
+    s.click("Sign in to Steam in a browser");
+    assert!(s.has("Add wishlist games to Favourites"));
+}

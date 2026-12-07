@@ -2412,5 +2412,14 @@
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "Connectez-vous pour voir quels jeux Steam vous possédez déjà et combien de temps vous y avez joué. Bilby garde cette liste sur cet appareil. Choisissez comment :",
  "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "Scannez un code avec l'application Steam sur votre téléphone. Rien à saisir. Steam donne à Bilby une clé de votre compte, que Bilby utilise une fois pour lire ce que vous possédez et votre temps de jeu, puis jette. Pour mettre vos heures à jour, reconnectez-vous.",
  "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it.": "La page de connexion de Steam s'ouvre dans une petite fenêtre. La fenêtre demande elle-même à Steam ce que vous possédez et vos heures, et reste connectée pour les mettre à jour environ une fois par jour, sans s'afficher. Votre connexion Steam reste dans cette fenêtre : Bilby ne la reçoit jamais.",
- "Continue playing": "Continuer à jouer"
+ "Continue playing": "Continuer à jouer",
+ "Wishlists": "Listes de souhaits",
+ "Add wishlist games to Favourites": "Ajouter aux favoris les jeux de ta liste de souhaits",
+ "Add games on your Steam and GOG wishlists to Favourites": "Ajouter aux favoris les jeux de tes listes de souhaits Steam et GOG",
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.": "Les jeux que tu mets dans ta liste de souhaits Steam ou GOG sont ajoutés à tes favoris, où Bilby affiche leur prix et te prévient quand l'un d'eux est en promotion. Bilby regarde au moins une fois par jour. Un jeu que tu retires de tes favoris n'est pas ajouté à nouveau.",
+ "{} from your wishlist is now in your Favourites.": "{} de ta liste de souhaits est maintenant dans tes favoris.",
+ "{n} game from your wishlist is now in your Favourites.": [
+  "{n} jeu de ta liste de souhaits est maintenant dans tes favoris.",
+  "{n} jeux de ta liste de souhaits sont maintenant dans tes favoris."
+ ]
 }

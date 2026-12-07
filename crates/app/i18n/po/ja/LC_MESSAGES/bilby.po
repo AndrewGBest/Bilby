@@ -180,6 +180,10 @@ msgctxt "SettingsCards"
 msgid "Add"
 msgstr "追加"
 
+msgctxt "TvShell"
+msgid "Add games on your Steam and GOG wishlists to Favourites"
+msgstr "Steam と GOG のウィッシュリストのゲームをお気に入りに追加"
+
 msgctxt "SettingsCards"
 msgid "Add this plugin"
 msgstr "このプラグインを追加"
@@ -199,6 +203,10 @@ msgstr "この提供元を追加"
 msgctxt "DetailsBody"
 msgid "Add to favourites"
 msgstr "お気に入りに追加"
+
+msgctxt "SettingsCards"
+msgid "Add wishlist games to Favourites"
+msgstr "ウィッシュリストのゲームをお気に入りに追加"
 
 msgctxt "AppRow"
 msgid "Add {}"
@@ -1343,6 +1351,10 @@ msgstr "年上の子ども向けに区分されたゲームやアプリも、あ
 msgctxt "LibraryBody"
 msgid "Games you own there and have not installed. Open one to install it."
 msgstr "そこで所有していて、まだインストールしていないゲームです。開くとインストールできます。"
+
+msgctxt "SettingsCards"
+msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again."
+msgstr "Steam や GOG のウィッシュリストに入れたゲームはお気に入りに追加され、Bilby がそこで価格を表示し、セールになったら知らせます。Bilby は少なくとも 1 日 1 回確認します。お気に入りから外したゲームは再び追加されません。"
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -4284,6 +4296,10 @@ msgstr "Windows の設定"
 msgctxt "TvShell"
 msgid "Windows settings"
 msgstr "Windows の設定"
+
+msgctxt "SettingsCards"
+msgid "Wishlists"
+msgstr "ウィッシュリスト"
 
 msgctxt "Busy"
 msgid "Working"

@@ -2380,5 +2380,13 @@
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "サインインすると、所有している Steam ゲームとそれぞれのプレイ時間がわかります。Bilby はその一覧をこのデバイスに保存します。方法を選んでください:",
  "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again.": "スマートフォンの Steam アプリでコードをスキャンします。入力は不要です。Steam はアカウントの鍵を Bilby に渡し、Bilby は所有ゲームとプレイ時間を一度読むのに使ってから破棄します。時間を更新するには、もう一度サインインしてください。",
  "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it.": "Steam 自身のサインインページが小さなウィンドウで開きます。ウィンドウ自身が所有ゲームとプレイ時間を Steam に尋ね、サインインしたままになって、1 日に 1 回ほど見えないところで更新します。Steam のサインインはそのウィンドウの中にとどまり、Bilby が受け取ることはありません。",
- "Continue playing": "続きをプレイ"
+ "Continue playing": "続きをプレイ",
+ "Wishlists": "ウィッシュリスト",
+ "Add wishlist games to Favourites": "ウィッシュリストのゲームをお気に入りに追加",
+ "Add games on your Steam and GOG wishlists to Favourites": "Steam と GOG のウィッシュリストのゲームをお気に入りに追加",
+ "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.": "Steam や GOG のウィッシュリストに入れたゲームはお気に入りに追加され、Bilby がそこで価格を表示し、セールになったら知らせます。Bilby は少なくとも 1 日 1 回確認します。お気に入りから外したゲームは再び追加されません。",
+ "{} from your wishlist is now in your Favourites.": "ウィッシュリストの {} をお気に入りに追加しました。",
+ "{n} game from your wishlist is now in your Favourites.": [
+  "ウィッシュリストの {n} 本のゲームをお気に入りに追加しました。"
+ ]
 }

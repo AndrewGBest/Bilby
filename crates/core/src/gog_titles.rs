@@ -111,6 +111,16 @@ fn read(answer: &str, asked: &[u64]) -> Option<Vec<Title>> {
     Some(found)
 }
 
+/// What GOG calls these products, asked fifty at a time: each one it named. Nothing
+/// is kept (they are not the account's own).
+pub fn names(http: &dyn Http, ids: &[u64]) -> Vec<Title> {
+    ids.chunks(AT_A_TIME)
+        .filter_map(|some| read(&http.get(&url(some)).ok()?, some))
+        .flatten()
+        .filter(|title| !title.title.is_empty())
+        .collect()
+}
+
 /// What is known of each product the account owns, in the order of their names:
 /// read from `kept` (a file in the cache folder), and GOG asked about the rest,
 /// fifty at a time, for as long as `going` says to. What GOG answered is kept,

@@ -635,7 +635,11 @@ export component TvShell inherits Rectangle {
     // Where sign-ins are kept, when that is a file: a row that shows the keyrings to
     // install. (With a keyring it is only said, and is no row.)
     property <int> c-keys: Store.keys-in-file && Store.keyring-apps ? 1 : 0;
-    property <int> r-keys: root.r-gog + root.gog-rows;
+    // Whether games on a Steam or GOG wishlist come into the favourites: while signed
+    // in to either.
+    property <int> c-wish: Store.steam-signed-in || Store.gog-signed-in ? 1 : 0;
+    property <int> r-wish: root.r-gog + root.gog-rows;
+    property <int> r-keys: root.r-wish + root.c-wish;
     property <int> win-row: Store.windows-possible ? root.r-keys + root.c-keys : -1;
     property <int> proton-row: Store.windows-possible && Store.windows-apps ? root.win-row + 1 : -1;
     property <int> c-win: Store.windows-possible && Store.windows-apps ? 1 : 0;
@@ -1712,6 +1716,8 @@ export component TvShell inherits Rectangle {
                         // stays: Steam's own, just above.
                         root.sys-row = root.r-steam;
                         Store.steam-signin();
+                    } else if (root.sys-row == root.r-wish && root.c-wish > 0) {
+                        Store.set-wishlists(!Store.wishlists);
                     } else if (root.sys-row == root.r-lang) {
                         Store.next-language();
                     } else if (root.sys-row == root.all-row) {
@@ -2753,6 +2759,13 @@ export component TvShell inherits Rectangle {
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gog + 1;
                         clicked => { root.sys-row = root.r-gog + 1; root.extra-ok(); }
+                    }
+                    if root.c-wish > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Add games on your Steam and GOG wishlists to Favourites");
+                        on: Store.wishlists;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wish;
+                        clicked => { root.sys-row = root.r-wish; Store.set-wishlists(!Store.wishlists); }
                     }
                     // Where sign-ins are kept. A file, because no keyring answered:
                     // said, with the keyrings to install a press away.

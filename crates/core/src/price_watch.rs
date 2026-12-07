@@ -12,8 +12,9 @@ use crate::state::Favourite;
 use std::collections::BTreeMap;
 use std::path::Path;
 
-/// The most favourites asked about each time: far more than anyone marks.
-const MOST: usize = 200;
+/// The most favourites of each store asked about each time: more than a long
+/// wishlist brought in (see `wishlist`), asked fifty at a time.
+const MOST: usize = 1000;
 
 /// What a favourite costs now, by its store's word.
 #[derive(Debug, Clone, PartialEq)]

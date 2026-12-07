@@ -832,6 +832,8 @@ export global Store {
     in property <string> language-packs;
     // A game controller moves about in the store.
     in property <bool> gamepad;
+    // Games put on a Steam or GOG wishlist are brought into the favourites.
+    in property <bool> wishlists;
     in property <bool> show-essentials;
     // Also show what does not run on this device (marked, and not installable).
     in property <bool> show-everything;
@@ -1044,6 +1046,7 @@ export global Store {
     // Take the language packs off the device.
     callback remove-language-packs();
     callback set-gamepad(bool);
+    callback set-wishlists(bool);
     callback set-essentials(bool);
     callback set-show-everything(bool);
     callback set-auto-update(bool);

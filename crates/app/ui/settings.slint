@@ -846,6 +846,16 @@ export component SettingsCards inherits Rectangle {
                 }
             }
 
+            if Store.settings-section == 4 && (Store.steam-signed-in || Store.gog-signed-in) : SettingsCard {
+                title: @tr("Wishlists");
+                ToggleRow {
+                    about: @tr("Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks at least once a day. A game you take out of your Favourites is not added again.");
+                    title: @tr("Add wishlist games to Favourites");
+                    checked: Store.wishlists;
+                    toggled(on) => { Store.set-wishlists(on); }
+                }
+            }
+
             if Store.settings-section == 4 : SettingsCard {
                 title: @tr("GitHub access");
                 Text {
