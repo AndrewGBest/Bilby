@@ -511,14 +511,17 @@ fn listed_in(html: &str) -> Vec<ListedGame> {
             mac: entry.contains("platform_img mac"),     // (not shown)
             linux: entry.contains("platform_img linux"), // (not shown)
         };
-        // The page names another of Steam's hosts for it; the same picture is on the
-        // one Bilby takes Steam's pictures from (tried on 2026-12-02).
-        let picture = entry
-            .split("<img src=\"")
-            .nth(1)
-            .and_then(|rest| rest.split('"').next())
-            .and_then(|url| url.strip_prefix("https://shared.fastly.steamstatic.com/"))
-            .map(|path| format!("https://shared.akamai.steamstatic.com/{path}"));
+        // The page names one of Steam's picture hosts, as it pleases; the same picture
+        // is on the one Bilby takes most of Steam's pictures from (tried on
+        // 2026-12-02). Any other of its own hosts is taken as it is (see
+        // `own_picture`): on 2026-12-07 a list came back with a picture Bilby passed
+        // over.
+        let picture = entry.split("<img src=\"").nth(1).and_then(|rest| rest.split('"').next()).map(|url| {
+            match url.strip_prefix("https://shared.fastly.steamstatic.com/") {
+                Some(path) => format!("https://shared.akamai.steamstatic.com/{path}"),
+                None => url.to_string(),
+            }
+        });
         let tags: Vec<u32> = entry
             .split("data-ds-tagids=\"[")
             .nth(1)
@@ -893,7 +896,13 @@ fn opening(whole: &str) -> String {
 
 fn own_picture(url: Option<String>) -> Option<String> {
     url.filter(|u| {
-        u.starts_with("https://shared.akamai.steamstatic.com/") || u.starts_with("https://cdn.akamai.steamstatic.com/")
+        let Some(rest) = u.strip_prefix("https://") else { return false };
+        let host = rest.split(['/', '?', '#']).next().unwrap_or("");
+        // One of Steam's own picture hosts, named plainly: nothing before an "@" or
+        // after a ":" that could make the address lead somewhere else.
+        rest.contains('/')
+            && host.ends_with(".steamstatic.com")
+            && host.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-')
     })
 }
 
@@ -1557,6 +1566,18 @@ mod tests {
         );
         assert_eq!(tags, &[9, 1676, 1685]);
         assert_eq!(found[1].4.iter().position(|t| *t == 9), Some(3), "Strategy, but far down");
+        // Steam's other picture hosts are its own too; another site's is not.
+        for (url, kept) in [
+            ("https://cdn.cloudflare.steamstatic.com/steam/apps/1/capsule.jpg", true),
+            ("https://shared.akamai.steamstatic.com/a.jpg", true),
+            ("https://steamstatic.com.example.org/a.jpg", false),
+            ("https://evil.example/x.steamstatic.com/a.jpg", false),
+            ("https://user@x.steamstatic.com/a.jpg", false),
+            ("http://cdn.akamai.steamstatic.com/a.jpg", false),
+            ("https://cdn.akamai.steamstatic.com", false),
+        ] {
+            assert_eq!(own_picture(Some(url.into())).is_some(), kept, "{url}");
+        }
         assert_eq!(tag_of_kind("strategy"), Some(9));
         assert_eq!(tag_of_kind("launchers"), None, "not a kind Steam tags");
     }
