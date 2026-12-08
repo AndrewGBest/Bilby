@@ -391,8 +391,8 @@ fn watch(child: &mut std::process::Child, asked: std::sync::mpsc::Receiver<Ask>)
 
 /// Does something answer on Galaxy's port already: Galaxy itself, or a Comet that
 /// another launcher started (perhaps for another GOG account)? \[Comet takes any
-/// connection for a game's: one that another launcher started to end with its game
-/// may then end 15 seconds after this, if its game has not yet spoken to it.\]
+/// connection for a game's, and counts this one among its games for as long as it
+/// runs (read from Comet 0.4.1's source).\]
 pub fn port_taken() -> bool {
     let galaxy = std::net::SocketAddr::from(([127, 0, 0, 1], 9977));
     std::net::TcpStream::connect_timeout(&galaxy, std::time::Duration::from_millis(300)).is_ok()
@@ -404,9 +404,9 @@ pub fn port_taken() -> bool {
 ///
 /// It is started from a thread of its own, which stays for as long as Comet runs, and
 /// is told to end with that thread: so with the store, even where the store is killed
-/// or crashes. It also ends by itself once every game that spoke to it has gone
-/// (`--quit`). The name it is given shows in the list of running programs, as any
-/// program's arguments do; the keys never do.
+/// or crashes; and is asked to end once its last game has gone (see
+/// [`Running::finish`]). The name it is given shows in the list of running programs,
+/// as any program's arguments do; the keys never do.
 #[cfg(target_os = "linux")]
 pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> Result<Running> {
     use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
