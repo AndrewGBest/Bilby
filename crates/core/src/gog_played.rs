@@ -89,6 +89,9 @@ pub enum Told {
 /// Tell GOG that the account played the game for this long, with the account's
 /// working key. An error is a time to try again later: GOG could not be reached, or
 /// did not say.
+///
+/// \[Whether GOG takes the same time twice, where the store was closed after GOG
+/// took it and before it was let go of, has not been tried.\]
 pub fn tell(http: &dyn Http, access: &str, session: &Session) -> Result<Told> {
     if !is_account_number(&session.user) {
         return Err(not_an_account());
@@ -100,9 +103,13 @@ pub fn tell(http: &dyn Http, access: &str, session: &Session) -> Result<Told> {
     let said = serde_json::json!({ "session_date": session.started, "time": minutes }).to_string();
     match http.post_signed(&url(session.game, &session.user), &format!("Bearer {access}"), &said) {
         Ok(_) => Ok(Told::Taken),
-        // Not taken as it is, and asking again would not change that: a game GOG
-        // does not know, or a time it will not have.
-        Err(Error::Status { code: 400 | 404 | 409 | 410 | 422, .. }) | Err(Error::NotFound(_)) => Ok(Told::Dropped),
+        // A key GOG no longer takes, or being asked to wait: true of every time
+        // waiting, which waits for next time.
+        Err(e @ Error::Status { code: 401 | 408 | 429, .. }) => Err(e),
+        // Refused for what it is, and asking again would not change that: a game
+        // GOG does not know, one the account may not tell of, a time it will not
+        // have. Let go of, so that it does not hold up those after it.
+        Err(Error::Status { code: 400..=499, .. }) | Err(Error::NotFound(_)) => Ok(Told::Dropped),
         Err(e) => Err(e),
     }
 }
@@ -159,6 +166,9 @@ mod tests {
                 Some("7") => Ok(String::new()),
                 Some("9") => Err(Error::Status { code: 404, url: url.to_string() }),
                 Some("10") => Err(Error::Status { code: 400, url: url.to_string() }),
+                Some("13") => Err(Error::Status { code: 403, url: url.to_string() }),
+                Some("14") => Err(Error::Status { code: 401, url: url.to_string() }),
+                Some("15") => Err(Error::Status { code: 429, url: url.to_string() }),
                 Some("11") => Err(Error::Network("no network".to_string())),
                 _ => Err(Error::Status { code: 503, url: url.to_string() }),
             }
@@ -234,7 +244,11 @@ mod tests {
         // A game GOG does not know, or a time it will not have.
         assert_eq!(tell(&gog, "WORKING", &session(9, 600)).unwrap(), Told::Dropped);
         assert_eq!(tell(&gog, "WORKING", &session(10, 600)).unwrap(), Told::Dropped);
-        // No network, or GOG not answering as it should: later.
+        assert_eq!(tell(&gog, "WORKING", &session(13, 600)).unwrap(), Told::Dropped, "not the account's to tell");
+        // A key GOG no longer takes, or being asked to wait, no network, or GOG not
+        // answering as it should: later.
+        assert!(tell(&gog, "WORKING", &session(14, 600)).is_err());
+        assert!(tell(&gog, "WORKING", &session(15, 600)).is_err());
         assert!(tell(&gog, "WORKING", &session(11, 600)).is_err());
         assert!(tell(&gog, "WORKING", &session(12, 600)).is_err());
         // An account's number that is not one is never put into an address.

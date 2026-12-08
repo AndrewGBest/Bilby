@@ -589,10 +589,19 @@ fn the_switch_for_telling_gog_playtime_is_in_settings_once_signed_in_on_every_la
     s.store().set_settings_section(4);
     assert!(s.has("Tell GOG how long you play"));
     assert!(s.store().get_gog_playtime(), "on unless switched off");
+    // What was waiting to be told goes, unsent, when it is switched off.
+    let waiting = s.dirs.config.join("gog-sessions.json");
+    let session = r#"[{"user":"48628349957132247","game":1,"started":1765000000,"seconds":600}]"#;
+    std::fs::write(&waiting, session).unwrap();
     s.store().invoke_set_gog_playtime(false);
     assert!(!s.store().get_gog_playtime() && s.saved().settings.leave_gog_playtime);
+    assert!(!waiting.exists());
     s.store().invoke_set_gog_playtime(true);
     assert!(s.store().get_gog_playtime() && !s.saved().settings.leave_gog_playtime);
+    // And when the person signs out of GOG.
+    std::fs::write(&waiting, session).unwrap();
+    s.app.gog_signout(&s.ui);
+    assert!(!waiting.exists());
     // On a TV, a row of the settings, reached and switched with the remote.
     let s = start_with("linux-tv", Shell::Tv, Some(signed_in));
     s.press(Key::UpArrow);

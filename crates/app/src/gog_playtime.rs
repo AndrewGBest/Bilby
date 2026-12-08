@@ -47,10 +47,16 @@ impl App {
         self.gog.read().unwrap().as_ref().map(|account| account.user.clone())
     }
 
-    /// A game is starting: where it is a GOG game, and GOG is told, the time it is
-    /// played from now on.
+    /// A game is starting: where it is a GOG game the account owns, and GOG is
+    /// told, the time it is played from now on. (Only on Linux, the one system where
+    /// the store starts GOG games, and where the switch for it is shown.) A game the
+    /// account does not own, installed under another, is not told: GOG would refuse it.
     pub(crate) fn gog_session_for(&self, id: &str) -> Option<Session> {
-        let game = AppId::parse(id).filter(|app| app.source == SourceKind::Gog)?.key.parse().ok()?;
+        if !cfg!(target_os = "linux") {
+            return None;
+        }
+        let app = AppId::parse(id).filter(|app| app.source == SourceKind::Gog && self.owns(app))?;
+        let game = app.key.parse().ok()?;
         let user = self.telling_gog_for()?;
         let session = Session { user, game, started: bilby_core::state::now_unix(), seconds: 0 };
         self.playtime().running.insert(key(&session));
@@ -70,12 +76,14 @@ impl App {
     /// written down.
     pub(crate) fn gog_played_more(self: &Arc<Self>, session: &mut Session, seconds: u64, ended: bool) {
         session.seconds = session.seconds.saturating_add(seconds);
-        let still = self.telling_gog_for().as_deref() == Some(session.user.as_str());
         {
             let mut playtime = self.playtime();
             if ended {
                 playtime.running.remove(&key(session));
             }
+            // Asked while holding it: switching off and signing out let go of the
+            // file holding it too, so that this is never written down after.
+            let still = self.telling_gog_for().as_deref() == Some(session.user.as_str());
             if still {
                 let file = self.gog_sessions_file();
                 let mut waiting = gog_played::waiting(&file);
@@ -144,6 +152,8 @@ impl App {
                     };
                     eprintln!("bilby: GOG was not told how long a game was played, and is told next time: {why}");
                 } else if again {
+                    // (After a failure, a game that ended meanwhile waits with the
+                    // rest for next time: asking again now would most likely fail too.)
                     app.tell_gog_playtime();
                 }
             },
@@ -164,6 +174,10 @@ impl App {
         };
         let http = self.catalog().http();
         for session in waiting {
+            // Signed out, or switched off, meanwhile: nothing more is told.
+            if self.telling_gog_for().as_deref() != Some(session.user.as_str()) {
+                return (done, None);
+            }
             match gog_played::tell(http.as_ref(), &access, session) {
                 Ok(Told::Taken) | Ok(Told::Dropped) => {
                     done.insert(key(session));
