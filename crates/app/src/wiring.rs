@@ -293,6 +293,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         gog_clients: Mutex::new(HashMap::new()),
         gog_game_keys: Mutex::new(HashMap::new()),
         galaxy: Mutex::new(Default::default()),
+        gog_playtime: Mutex::new(Default::default()),
         extras_shown: Mutex::new(Vec::new()),
         extras_fetching: Mutex::new(Default::default()),
         saves_locks: Mutex::new(HashMap::new()),
@@ -346,6 +347,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     *app.gog.write().unwrap() = app.state().gog;
     app.share_gog_library();
     app.name_gog_games();
+    // What was played while GOG could not be told, or as the store was last closed.
+    app.tell_gog_playtime();
     app.read_steam_playtime();
     app.settle_owed_revoke(&ui);
     app.apply_menu_entry(&ui);
@@ -676,6 +679,14 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         if on {
             app.look_at_wishlists_now();
         }
+    });
+    on!(on_set_gog_playtime, |app, ui, on| {
+        app.update_state(ui, |state| state.settings.leave_gog_playtime = !on);
+        // Switched off: nothing more is told, not even what was waiting.
+        if !on {
+            app.forget_gog_playtime();
+        }
+        app.refresh_settings(ui);
     });
     on!(on_set_gog_galaxy, |app, ui, on| {
         app.update_state(ui, |state| state.settings.leave_galaxy = !on);

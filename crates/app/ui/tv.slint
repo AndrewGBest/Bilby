@@ -643,7 +643,10 @@ export component TvShell inherits Rectangle {
     // made for the system.
     property <int> c-gal: Store.gog-signed-in && Store.gog-galaxy-possible ? 1 : 0;
     property <int> r-gal: root.r-wish + root.c-wish;
-    property <int> r-keys: root.r-gal + root.c-gal;
+    // Whether GOG is told how long its games were played: while signed in to GOG.
+    property <int> c-time: Store.gog-signed-in && Store.gog-playtime-possible ? 1 : 0;
+    property <int> r-time: root.r-gal + root.c-gal;
+    property <int> r-keys: root.r-time + root.c-time;
     property <int> win-row: Store.windows-possible ? root.r-keys + root.c-keys : -1;
     property <int> proton-row: Store.windows-possible && Store.windows-apps ? root.win-row + 1 : -1;
     property <int> c-win: Store.windows-possible && Store.windows-apps ? 1 : 0;
@@ -1743,6 +1746,8 @@ export component TvShell inherits Rectangle {
                         Store.set-wishlists(!Store.wishlists);
                     } else if (root.sys-row == root.r-gal && root.c-gal > 0) {
                         Store.set-gog-galaxy(!Store.gog-galaxy);
+                    } else if (root.sys-row == root.r-time && root.c-time > 0) {
+                        Store.set-gog-playtime(!Store.gog-playtime);
                     } else if (root.sys-row == root.r-lang) {
                         Store.next-language();
                     } else if (root.sys-row == root.all-row) {
@@ -2805,6 +2810,13 @@ export component TvShell inherits Rectangle {
                         on: Store.gog-galaxy;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gal;
                         clicked => { root.sys-row = root.r-gal; Store.set-gog-galaxy(!Store.gog-galaxy); }
+                    }
+                    if root.c-time > 0 : TvSetting {
+                        u: root.u;
+                        label: @tr("Tell GOG how long you play");
+                        on: Store.gog-playtime;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-time;
+                        clicked => { root.sys-row = root.r-time; Store.set-gog-playtime(!Store.gog-playtime); }
                     }
                     // Where sign-ins are kept. A file, because no keyring answered:
                     // said, with the keyrings to install a press away.

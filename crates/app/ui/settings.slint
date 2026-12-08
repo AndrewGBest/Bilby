@@ -850,6 +850,12 @@ export component SettingsCards inherits Rectangle {
                     checked: Store.gog-galaxy;
                     toggled(on) => { Store.set-gog-galaxy(on); }
                 }
+                if Store.gog-signed-in && Store.gog-playtime-possible : ToggleRow {
+                    title: @tr("Tell GOG how long you play");
+                    about: @tr("When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.");
+                    checked: Store.gog-playtime;
+                    toggled(on) => { Store.set-gog-playtime(on); }
+                }
             }
 
             if Store.settings-section == 4 && (Store.steam-signed-in || Store.gog-signed-in) : SettingsCard {

@@ -383,6 +383,7 @@ impl App {
                 self.refresh_settings(ui);
                 self.refresh(ui);
                 self.name_gog_games();
+                self.tell_gog_playtime();
                 self.toast(ui, &format!("Signed in to GOG. {count} games are in your library."), false);
                 // What is on the wishlist there, now rather than at the next look.
                 self.look_at_wishlists_now();
@@ -608,6 +609,7 @@ impl App {
         let _ = std::fs::remove_file(self.dirs.cache.join("gog-owned.json"));
         self.gog_game_keys.lock().unwrap().clear();
         self.galaxy_signed_out();
+        self.forget_gog_playtime();
         let gog = "gog:"; // (not shown)
         crate::achievements::clear_achievements_of(ui, gog);
         // Before the save, which writes down a key the keyring could not be told to

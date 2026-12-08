@@ -872,6 +872,9 @@ export global Store {
     // record reaches the GOG account; and whether Comet is made for this system.
     in property <bool> gog-galaxy;
     in property <bool> gog-galaxy-possible;
+    // GOG is told how long its games started here were played (where they can be).
+    in property <bool> gog-playtime;
+    in property <bool> gog-playtime-possible;
     in property <bool> show-essentials;
     // Also show what does not run on this device (marked, and not installable).
     in property <bool> show-everything;
@@ -1086,6 +1089,7 @@ export global Store {
     callback set-gamepad(bool);
     callback set-wishlists(bool);
     callback set-gog-galaxy(bool);
+    callback set-gog-playtime(bool);
     callback set-essentials(bool);
     callback set-show-everything(bool);
     callback set-auto-update(bool);
