@@ -2424,5 +2424,9 @@
  "That folder cannot be used.": "그 폴더는 사용할 수 없습니다.",
  "That is not a GOG account.": "GOG 계정이 아닙니다.",
  "Another program already stands in for GOG Galaxy on this computer, such as Heroic's Comet: what games record goes to the GOG account it was given.": "이 컴퓨터에서는 Heroic의 Comet 같은 다른 프로그램이 이미 GOG Galaxy를 대신하고 있습니다. 게임이 기록하는 내용은 그 프로그램에 주어진 GOG 계정으로 갑니다.",
- "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "이 게임은 GOG가 로그인을 갱신한 뒤 다른 GOG 게임이 실행되는 중에 시작되었습니다. 기록하는 내용이 GOG 계정에 반영되지 않을 수 있습니다. 다른 게임이 끝난 뒤 다시 시작하세요."
+ "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "이 게임은 GOG가 로그인을 갱신한 뒤 다른 GOG 게임이 실행되는 중에 시작되었습니다. 기록하는 내용이 GOG 계정에 반영되지 않을 수 있습니다. 다른 게임이 끝난 뒤 다시 시작하세요.",
+ "GOG Galaxy's service could not be set up in this game's Windows, so if the game looks for it, what it records may not reach your GOG account: {}": "이 게임의 Windows에 GOG Galaxy 서비스를 설치할 수 없어, 게임이 이를 찾는 경우 기록하는 내용이 GOG 계정에 반영되지 않을 수 있습니다: {}",
+ "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.": "이 게임의 Windows에 GOG Galaxy 서비스를 설치했습니다. Comet보다 먼저 이를 찾는 게임을 위한 것입니다.",
+ "The file that was fetched could not be read.": "받아온 파일을 읽을 수 없습니다.",
+ "What runs Windows programs is not here.": "Windows 프로그램을 실행하는 도구가 여기에 없습니다."
 }

@@ -376,7 +376,7 @@ impl App {
                         app.playing.lock().unwrap().insert(timed_id.clone());
                         // What a GOG game records goes to GOG through Comet, started
                         // first so that the game finds it at once.
-                        me.galaxy_for(&timed_id);
+                        me.galaxy_for(&timed_id, &program);
                     }
                     if app.times_play {
                         // Timed, minute by minute: how long it was played is the
