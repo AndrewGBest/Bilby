@@ -126,6 +126,12 @@ pub struct Account {
     pub name: String,
 }
 
+/// What tells two keys apart without keeping either.
+pub fn fingerprint(key: &str) -> Vec<u8> {
+    use sha2::Digest;
+    sha2::Sha256::digest(key.as_bytes()).to_vec()
+}
+
 /// The account's keys as Heroic keeps them, which is how Comet reads them.
 fn as_heroic_keeps(account: &Account) -> String {
     serde_json::json!({
@@ -163,59 +169,72 @@ pub fn name_ok(name: &str) -> bool {
         && name.chars().all(|c| c.is_alphanumeric() || matches!(c, '_' | '-' | '.'))
 }
 
-/// Comet, running for the games the store started.
+/// Comet, running for the games the store started. It is stopped when this is
+/// dropped, and by the system when the store itself ends, however it ends: it never
+/// outlives the store with the person's keys.
 pub struct Running {
-    child: std::process::Child,
+    stop: std::sync::mpsc::Sender<()>,
+    alive: std::sync::Arc<std::sync::atomic::AtomicBool>,
 }
 
 impl Running {
-    /// Still there? Comet ends by itself where another program already answers on
-    /// Galaxy's port (a Comet that Heroic started, say), which is as good.
-    pub fn alive(&mut self) -> bool {
-        matches!(self.child.try_wait(), Ok(None))
+    /// Still there?
+    pub fn alive(&self) -> bool {
+        self.alive.load(std::sync::atomic::Ordering::SeqCst)
     }
 
-    /// Stop it: the last game it was there for has ended.
-    pub fn stop(mut self) {
-        let _ = self.child.kill();
-        let _ = self.child.wait();
+    /// Stop it: the last game it was there for has ended. Not waited for: the thread
+    /// that watches it puts it away.
+    pub fn stop(self) {
+        let _ = self.stop.send(());
     }
+}
+
+/// Does something answer on Galaxy's port already: Galaxy itself, or a Comet that
+/// another launcher started (perhaps for another GOG account)?
+pub fn port_taken() -> bool {
+    let galaxy = std::net::SocketAddr::from(([127, 0, 0, 1], 9977));
+    std::net::TcpStream::connect_timeout(&galaxy, std::time::Duration::from_millis(300)).is_ok()
 }
 
 /// Start Comet, `program`, and hand it the account's keys through a pipe only this
 /// user can open, in a folder of its own under `private` (the user's runtime folder,
 /// which lives in memory). `data` is where Comet keeps what it keeps.
 ///
-/// It is told to end once every game that spoke to it has gone (`--quit`), so it
-/// does not outlive a game that the store stops watching; the store also stops it
-/// when the last game it started ends.
+/// It is started from a thread of its own, which stays for as long as Comet runs, and
+/// is told to end with that thread: so with the store, even where the store is killed
+/// or crashes. It also ends by itself once every game that spoke to it has gone
+/// (`--quit`). The name it is given shows in the list of running programs, as any
+/// program's arguments do; the keys never do.
 #[cfg(target_os = "linux")]
 pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> Result<Running> {
     use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
+    use std::os::unix::process::CommandExt;
     use std::process::{Command, Stdio};
+    use std::sync::atomic::{AtomicBool, Ordering};
     if !name_ok(&account.name) || account.user.is_empty() || !account.user.bytes().all(|b| b.is_ascii_digit()) {
         return Err(Error::Unsupported("That is not a GOG account.".into()));
     }
     std::fs::create_dir_all(data)?;
-    // A folder only this user can enter, named so that two never meet.
+    // A folder only this user can enter, named so that two never meet, and removed
+    // whatever happens next.
     let mut unique = [0u8; 8];
     getrandom::fill(&mut unique).map_err(|e| Error::Unsupported(format!("No randomness to be had: {e}")))?;
     let unique: String = unique.iter().map(|b| format!("{b:02x}")).collect();
-    let folder = private.join(format!("bilby-comet-{unique}")); // (not shown)
-    let keys_in = folder.join("heroic").join("gog_store"); // (not shown)
+    struct Gone(PathBuf);
+    impl Drop for Gone {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+    let folder = Gone(private.join(format!("bilby-comet-{unique}"))); // (not shown)
+    let keys_in = folder.0.join("heroic").join("gog_store"); // (not shown)
     std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&keys_in)?;
     let pipe = keys_in.join("auth.json"); // (not shown)
-    let gone = || {
-        let _ = std::fs::remove_dir_all(&folder);
-    };
-    let made = {
-        let c_path = std::ffi::CString::new(pipe.as_os_str().as_encoded_bytes())
-            .map_err(|_| Error::Unsupported("That folder cannot be used.".into()))?;
-        // SAFETY: a plain call with a path that ends in a nul, as `mkfifo` wants.
-        unsafe { libc::mkfifo(c_path.as_ptr(), 0o600) }
-    };
-    if made != 0 {
-        gone();
+    let c_path = std::ffi::CString::new(pipe.as_os_str().as_encoded_bytes())
+        .map_err(|_| Error::Unsupported("That folder cannot be used.".into()))?;
+    // SAFETY: a plain call with a path that ends in a nul, as `mkfifo` wants.
+    if unsafe { libc::mkfifo(c_path.as_ptr(), 0o600) } != 0 {
         return Err(std::io::Error::last_os_error().into());
     }
     let mut command = Command::new(program);
@@ -228,7 +247,7 @@ pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> 
         .args(["--from-heroic", "--username", &account.name, "--quit"]) // (not shown)
         // Comet looks for Heroic's file in this folder (the name is its own); and keeps
         // everything else in the store's folder, not the person's own.
-        .env("XDG_CONFIG_PATH", &folder) // (not shown)
+        .env("XDG_CONFIG_PATH", &folder.0) // (not shown)
         .env("XDG_DATA_HOME", data) // (not shown)
         .env("XDG_CONFIG_HOME", data.join("config")) // (not shown)
         .env("XDG_CACHE_HOME", data.join("cache")) // (not shown)
@@ -236,23 +255,65 @@ pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> 
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::null());
-    let mut child = match command.spawn() {
-        Ok(child) => child,
-        Err(e) => {
-            gone();
-            return Err(e.into());
+    let store = std::process::id() as libc::pid_t;
+    // SAFETY: only calls that are safe between fork and exec.
+    unsafe {
+        command.pre_exec(move || {
+            // Ended by the system when the thread that started it ends.
+            if libc::prctl(libc::PR_SET_PDEATHSIG, libc::SIGTERM) != 0 {
+                return Err(std::io::Error::last_os_error());
+            }
+            // The store ended already, before that was asked.
+            if libc::getppid() != store {
+                return Err(std::io::Error::other("gone"));
+            }
+            Ok(())
+        });
+    }
+    // The thread starts Comet, watches it and stops it when told, or when the
+    // `Running` that would tell it is dropped.
+    let alive = std::sync::Arc::new(AtomicBool::new(true));
+    let (stop, told) = std::sync::mpsc::channel::<()>();
+    let (started, spawned) = std::sync::mpsc::channel::<std::io::Result<()>>();
+    let watching = alive.clone();
+    std::thread::spawn(move || {
+        let mut child = match command.spawn() {
+            Ok(child) => child,
+            Err(e) => {
+                watching.store(false, Ordering::SeqCst);
+                let _ = started.send(Err(e));
+                return;
+            }
+        };
+        let _ = started.send(Ok(()));
+        loop {
+            match told.recv_timeout(std::time::Duration::from_millis(200)) {
+                Ok(()) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => {
+                    let _ = child.kill();
+                    break;
+                }
+                Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
+                    if !matches!(child.try_wait(), Ok(None)) {
+                        break;
+                    }
+                }
+            }
         }
-    };
+        let _ = child.wait();
+        watching.store(false, Ordering::SeqCst);
+    });
+    spawned.recv().map_err(|_| Error::Unsupported("Comet did not start.".into()))??;
+    let running = Running { stop, alive };
     // The pipe can be written once Comet has opened it to read: until then, an
     // attempt is refused at once. Ten seconds, or until Comet has ended.
-    let started = std::time::Instant::now();
+    let began = std::time::Instant::now();
     let opened = loop {
         match std::fs::OpenOptions::new().write(true).custom_flags(libc::O_NONBLOCK).open(&pipe) {
             Ok(file) => break Some(file),
             Err(e) if e.raw_os_error() == Some(libc::ENXIO) => {}
             Err(_) => break None,
         }
-        if !matches!(child.try_wait(), Ok(None)) || started.elapsed() > std::time::Duration::from_secs(10) {
+        if !running.alive() || began.elapsed() > std::time::Duration::from_secs(10) {
             break None;
         }
         std::thread::sleep(std::time::Duration::from_millis(50));
@@ -266,13 +327,19 @@ pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> 
         let mut file = file;
         file.write_all(as_heroic_keeps(account).as_bytes()).is_ok()
     });
-    gone();
     if !handed {
-        let _ = child.kill();
-        let _ = child.wait();
+        // Stopped before the folder goes, so that Comet, not finding the file, does
+        // not go looking for one Heroic keeps for the person.
+        let still = running.alive.clone();
+        running.stop();
+        let began = std::time::Instant::now();
+        while began.elapsed() < std::time::Duration::from_secs(2) && still.load(Ordering::SeqCst) {
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
         return Err(Error::Unsupported("Comet did not start.".into()));
     }
-    Ok(Running { child })
+    drop(folder);
+    Ok(running)
 }
 
 #[cfg(test)]

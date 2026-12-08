@@ -683,6 +683,11 @@ impl App {
                         // Extra content for a GOG game went into that game: kept, so
                         // that it leaves the library when the game does.
                         finished.entry.inside = install::gog::put_into(&option.asset.url, &outcome).unwrap_or_default();
+                        // Comet, for what the game will record, is fetched now rather
+                        // than when the game first starts.
+                        if id.starts_with("gog:") {
+                            app.galaxy_ahead();
+                        }
                         let mut message = finished.message.clone();
                         for step in &finished.steps {
                             match step {

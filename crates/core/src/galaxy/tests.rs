@@ -125,16 +125,32 @@ fn comet_is_handed_the_keys_through_a_pipe_and_nothing_is_left_behind() {
         Account { access: "WORK".into(), lasting: "LAST".into(), user: "48".into(), name: "Tyrian_Pilot".into() };
     let running = start(&program, &account, &data, &private).unwrap();
     let told = dirs.cache.join("bin").join("told");
-    let keys: serde_json::Value =
-        serde_json::from_str(&std::fs::read_to_string(told.with_extension("keys")).unwrap()).unwrap();
+    // What the stand-in wrote, once it has: it may still be writing as `start` returns.
+    let read = |what: &str| {
+        let began = std::time::Instant::now();
+        loop {
+            let text = std::fs::read_to_string(told.with_extension(what)).unwrap_or_default();
+            if text.ends_with('\n') || text.ends_with('}') || began.elapsed() > std::time::Duration::from_secs(10) {
+                return text;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+    };
+    let keys: serde_json::Value = serde_json::from_str(&read("keys")).unwrap();
     assert_eq!(keys["46899977096215655"]["refresh_token"].as_str(), Some("LAST"));
-    let args = std::fs::read_to_string(told.with_extension("args")).unwrap();
+    let args = read("args");
     assert_eq!(args, format!("--from-heroic --username Tyrian_Pilot --quit\n{}\noff\n", data.display()));
     assert!(!args.contains("WORK") && !args.contains("LAST"), "never on its command line");
     assert_eq!(std::fs::read_dir(&private).unwrap().count(), 0, "the pipe and its folder are gone once read");
-    let mut running = running;
     assert!(running.alive());
-    running.stop();
+    // Dropped (as when the store's game ends, or the store itself does): it ends.
+    let still = running.alive.clone();
+    drop(running);
+    let began = std::time::Instant::now();
+    while still.load(std::sync::atomic::Ordering::SeqCst) && began.elapsed() < std::time::Duration::from_secs(5) {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    assert!(!still.load(std::sync::atomic::Ordering::SeqCst), "Comet stopped");
 }
 
 #[cfg(target_os = "linux")]

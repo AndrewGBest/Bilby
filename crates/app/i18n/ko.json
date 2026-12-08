@@ -2422,5 +2422,7 @@
  "Comet is not made for this system.": "Comet은 이 시스템용이 아닙니다.",
  "Sign in to GOG in Settings.": "설정에서 GOG에 로그인하세요.",
  "That folder cannot be used.": "그 폴더는 사용할 수 없습니다.",
- "That is not a GOG account.": "GOG 계정이 아닙니다."
+ "That is not a GOG account.": "GOG 계정이 아닙니다.",
+ "Another program already stands in for GOG Galaxy on this computer, such as Heroic's Comet: what games record goes to the GOG account it was given.": "이 컴퓨터에서는 Heroic의 Comet 같은 다른 프로그램이 이미 GOG Galaxy를 대신하고 있습니다. 게임이 기록하는 내용은 그 프로그램에 주어진 GOG 계정으로 갑니다.",
+ "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "이 게임은 GOG가 로그인을 갱신한 뒤 다른 GOG 게임이 실행되는 중에 시작되었습니다. 기록하는 내용이 GOG 계정에 반영되지 않을 수 있습니다. 다른 게임이 끝난 뒤 다시 시작하세요."
 }
