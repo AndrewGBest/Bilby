@@ -1,6 +1,7 @@
 use super::*;
 use crate::error::Error;
 use sha2::{Digest, Sha256};
+use std::path::Path;
 
 fn dirs(tag: &str) -> Dirs {
     let root = std::env::temp_dir().join(format!("bilby-galaxy-{tag}-{}", std::process::id()));

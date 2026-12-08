@@ -48,6 +48,7 @@ pub const COMET_VERSION: &str = "0.4.1";
 
 /// GOG's own number for Galaxy, under which Heroic keeps the account's keys, and so
 /// where Comet looks for them.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 const GALAXY_CLIENT: &str = "46899977096215655"; // (not shown)
 
 /// Comet's program for this computer, from its makers' release, and the SHA-256 it
@@ -140,6 +141,7 @@ pub fn fingerprint(key: &str) -> Vec<u8> {
 }
 
 /// The account's keys as Heroic keeps them, which is how Comet reads them.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 fn as_heroic_keeps(account: &Account) -> String {
     serde_json::json!({
         GALAXY_CLIENT: {

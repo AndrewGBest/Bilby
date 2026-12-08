@@ -17,6 +17,7 @@ use std::sync::{Arc, MutexGuard};
 pub(crate) struct Galaxy {
     running: Option<galaxy::Running>,
     games: HashMap<String, usize>,
+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
     starting: bool,
     /// The name it passes on as the person's, asked of GOG once for each sign-in.
     #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
