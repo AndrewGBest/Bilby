@@ -2427,5 +2427,7 @@
  "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "このゲームは、GOG がサインインを更新した後、別の GOG のゲームの実行中に起動されました。記録が GOG アカウントに届かない可能性があります。もう一方が終わってから起動し直してください。",
  "GOG Galaxy's service could not be set up in this game's Windows, so if the game looks for it, what it records may not reach your GOG account: {}": "このゲームの Windows に GOG Galaxy のサービスを設定できませんでした。ゲームがそれを探す場合、記録が GOG アカウントに届かない可能性があります: {}",
  "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.": "このゲームの Windows に GOG Galaxy のサービスを設定しました。Comet より先にそれを探すゲームのためです。",
- "The file that was fetched could not be read.": "取得したファイルを読み取れませんでした。"
+ "The file that was fetched could not be read.": "取得したファイルを読み取れませんでした。",
+ "Tell GOG how long you play": "プレイ時間を GOG に伝える",
+ "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "Bilby から起動した GOG のゲームが終わると、Bilby は GOG Galaxy と同じように、いつ何分プレイしたかを GOG に伝え、その時間が GOG アカウントに表示されるようにします。GOG に接続できない場合は、次に接続できたときに伝えます。ゲームについてそれ以外の情報は送信されません。"
 }

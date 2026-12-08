@@ -192,6 +192,9 @@ impl App {
         store.set_gamepad(!settings.ignore_gamepad);
         store.set_wishlists(!settings.leave_wishlists);
         store.set_gog_galaxy(!settings.leave_galaxy);
+        store.set_gog_playtime(!settings.leave_gog_playtime);
+        // GOG games are started (and timed) by the store on Linux only.
+        store.set_gog_playtime_possible(cfg!(target_os = "linux"));
         store.set_gog_galaxy_possible(bilby_core::galaxy::release().is_some());
         store.set_show_essentials(!settings.hide_essentials);
         store.set_show_everything(settings.show_everything);

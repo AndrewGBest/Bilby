@@ -103,7 +103,8 @@ pub trait Http: Send + Sync {
     }
 
     /// Send something under one person's account at their word (a report they
-    /// asked to have filed), showing a key for it. Never cached, and neither the key
+    /// asked to have filed, the time they played a game where they let the store
+    /// tell it), showing a key for it. Never cached, and neither the key
     /// nor the answer is written anywhere.
     fn post_signed(&self, url: &str, _authorization: &str, _body: &str) -> Result<String> {
         Err(Error::Unsupported(format!("cannot send a request to {url}")))
@@ -663,7 +664,11 @@ impl Http for NetHttp {
             .agent_for(url)
             .post(url)
             .header("Authorization", authorization)
-            .header("Accept", "application/vnd.github+json")
+            // GitHub's own kind of answer from GitHub; plain JSON from anyone else.
+            .header(
+                "Accept",
+                if host_of(url) == "api.github.com" { "application/vnd.github+json" } else { "application/json" },
+            )
             .header("Content-Type", "application/json");
         text_of(url, request.send(body)).map_err(|e| match e {
             Error::NotFound(_) => Error::Status { code: 404, url: url.to_string() },

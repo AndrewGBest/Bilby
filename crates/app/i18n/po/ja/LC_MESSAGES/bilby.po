@@ -3701,6 +3701,14 @@ msgctxt "TvShell"
 msgid "Technical details"
 msgstr "技術的な詳細"
 
+msgctxt "SettingsCards"
+msgid "Tell GOG how long you play"
+msgstr "プレイ時間を GOG に伝える"
+
+msgctxt "TvShell"
+msgid "Tell GOG how long you play"
+msgstr "プレイ時間を GOG に伝える"
+
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "パスワードが違いました。もう一度お試しください。"
@@ -4296,6 +4304,10 @@ msgstr "新着情報"
 msgctxt "TvShell"
 msgid "What's new in {}"
 msgstr "{} の新着情報"
+
+msgctxt "SettingsCards"
+msgid "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent."
+msgstr "Bilby から起動した GOG のゲームが終わると、Bilby は GOG Galaxy と同じように、いつ何分プレイしたかを GOG に伝え、その時間が GOG アカウントに表示されるようにします。GOG に接続できない場合は、次に接続できたときに伝えます。ゲームについてそれ以外の情報は送信されません。"
 
 msgctxt "SamePanel"
 msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."

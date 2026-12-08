@@ -574,3 +574,44 @@ fn the_switch_for_gog_achievements_is_in_settings_once_signed_in_on_every_layout
     s.press(Key::Return);
     assert!(!s.store().get_gog_galaxy() && s.saved().settings.leave_galaxy);
 }
+
+/// GOG is told how long its games were played only where the store starts them.
+#[cfg(target_os = "linux")]
+#[test]
+fn the_switch_for_telling_gog_playtime_is_in_settings_once_signed_in_on_every_layout() {
+    let signed_in = r#"{"settings":{"welcomed":true},"gog":{"user":"48628349957132247","owned":[]}}"#;
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.store().set_settings_section(4);
+    assert!(!s.has("Tell GOG how long you play"), "signed out of GOG, there is no one to tell");
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(signed_in));
+    s.store().set_page(3);
+    s.store().set_settings_section(4);
+    assert!(s.has("Tell GOG how long you play"));
+    assert!(s.store().get_gog_playtime(), "on unless switched off");
+    // What was waiting to be told goes, unsent, when it is switched off.
+    let waiting = s.dirs.config.join("gog-sessions.json");
+    let session = r#"[{"user":"48628349957132247","game":1,"started":1765000000,"seconds":600}]"#;
+    std::fs::write(&waiting, session).unwrap();
+    s.store().invoke_set_gog_playtime(false);
+    assert!(!s.store().get_gog_playtime() && s.saved().settings.leave_gog_playtime);
+    assert!(!waiting.exists());
+    s.store().invoke_set_gog_playtime(true);
+    assert!(s.store().get_gog_playtime() && !s.saved().settings.leave_gog_playtime);
+    // And when the person signs out of GOG.
+    std::fs::write(&waiting, session).unwrap();
+    s.app.gog_signout(&s.ui);
+    assert!(!waiting.exists());
+    // On a TV, a row of the settings, reached and switched with the remote.
+    let s = start_with("linux-tv", Shell::Tv, Some(signed_in));
+    s.press(Key::UpArrow);
+    s.press(Key::UpArrow);
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert_eq!(s.store().get_page(), 3);
+    s.tv_down_to("Tell GOG how long you play");
+    s.press(Key::Return);
+    assert!(!s.store().get_gog_playtime() && s.saved().settings.leave_gog_playtime);
+}

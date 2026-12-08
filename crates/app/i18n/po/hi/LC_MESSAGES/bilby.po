@@ -3706,6 +3706,14 @@ msgctxt "TvShell"
 msgid "Technical details"
 msgstr "तकनीकी विवरण"
 
+msgctxt "SettingsCards"
+msgid "Tell GOG how long you play"
+msgstr "GOG को बताएँ कि आप कितनी देर खेलते हैं"
+
+msgctxt "TvShell"
+msgid "Tell GOG how long you play"
+msgstr "GOG को बताएँ कि आप कितनी देर खेलते हैं"
+
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "वह पासवर्ड सही नहीं था। फिर कोशिश करें।"
@@ -4301,6 +4309,10 @@ msgstr "नया क्या है"
 msgctxt "TvShell"
 msgid "What's new in {}"
 msgstr "{} में नया क्या है"
+
+msgctxt "SettingsCards"
+msgid "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent."
+msgstr "जब Bilby से शुरू किया गया कोई GOG गेम खत्म होता है, तो Bilby GOG Galaxy की तरह GOG को बताता है कि आपने उसे कब और कितने मिनट खेला, ताकि वह समय आपके GOG खाते में दिखे। अगर GOG से संपर्क नहीं हो पाता, तो Bilby अगली बार संपर्क होने पर बताता है। गेम के बारे में और कुछ नहीं भेजा जाता।"
 
 msgctxt "SamePanel"
 msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."

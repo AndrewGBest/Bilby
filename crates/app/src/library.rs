@@ -385,7 +385,15 @@ impl App {
                         // (Over within moments, nothing is left to watch, nor Comet
                         // to keep for it.)
                         let gone_at_once = timed_id.clone();
+                        // A GOG game's time is told to GOG, as Galaxy does: written
+                        // down as it goes, here rather than on the interface's
+                        // thread, and told when it ends.
+                        let mut session = me.gog_session_for(&timed_id);
+                        let never_ran = session.clone();
                         let played = move |seconds: u64, ended: bool| {
+                            if let Some(session) = session.as_mut() {
+                                me.gog_played_more(session, seconds, ended);
+                            }
                             let (app, id) = (me.clone(), timed_id.clone());
                             let _ = slint::invoke_from_event_loop(move || {
                                 if let Some(ui) = app.ui.upgrade() {
@@ -404,9 +412,13 @@ impl App {
                         };
                         match install::launch_timed(&program, Box::new(played)) {
                             Ok(true) => {}
-                            Ok(false) => app.galaxy_done(&gone_at_once),
+                            Ok(false) => {
+                                app.galaxy_done(&gone_at_once);
+                                app.gog_session_over(never_ran.as_ref());
+                            }
                             Err(e) => {
                                 app.galaxy_done(&gone_at_once);
+                                app.gog_session_over(never_ran.as_ref());
                                 return Err(e);
                             }
                         }

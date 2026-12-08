@@ -56,6 +56,7 @@ mod agreements;
 mod cloud_saves;
 mod galaxy;
 mod gate;
+mod gog_playtime;
 mod installing;
 mod keyboard;
 mod library;
@@ -347,6 +348,8 @@ pub struct App {
     gog_game_keys: Mutex<HashMap<String, (String, String, std::time::Instant, u64)>>,
     /// Comet, standing in for GOG Galaxy while GOG games the store started run.
     galaxy: Mutex<galaxy::Galaxy>,
+    /// How long GOG games the store started were played, still to be told to GOG.
+    gog_playtime: Mutex<gog_playtime::Playtime>,
     /// What comes with the GOG game on the page, as listed there: the game's number and
     /// each one's, in the list's order.
     extras_shown: Mutex<Vec<(u64, u64)>>,
