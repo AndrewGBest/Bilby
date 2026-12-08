@@ -11,7 +11,8 @@
 //! \[The address and the answer's `time_sum`, in minutes, are as Heroic reads them
 //! (`getGOGPlaytime`), and what is sent is what Heroic sends (`postPlaytimeSession`):
 //! when the time began, in seconds since 1970, and how long, in whole minutes. GOG
-//! says nothing there of when a game was last played.\]
+//! says nothing there of when a game was last played.\] Telling was tried with a
+//! real account: the times of a game sent this way were then in its `time_sum`.
 
 use crate::error::{Error, Result};
 use crate::http::Http;
