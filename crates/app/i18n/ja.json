@@ -2424,5 +2424,8 @@
  "That folder cannot be used.": "そのフォルダーは使用できません。",
  "That is not a GOG account.": "それは GOG アカウントではありません。",
  "Another program already stands in for GOG Galaxy on this computer, such as Heroic's Comet: what games record goes to the GOG account it was given.": "このコンピューターでは、Heroic の Comet など別のプログラムがすでに GOG Galaxy の代わりをしています。ゲームの記録は、そのプログラムに渡された GOG アカウントに送られます。",
- "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "このゲームは、GOG がサインインを更新した後、別の GOG のゲームの実行中に起動されました。記録が GOG アカウントに届かない可能性があります。もう一方が終わってから起動し直してください。"
+ "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "このゲームは、GOG がサインインを更新した後、別の GOG のゲームの実行中に起動されました。記録が GOG アカウントに届かない可能性があります。もう一方が終わってから起動し直してください。",
+ "GOG Galaxy's service could not be set up in this game's Windows, so if the game looks for it, what it records may not reach your GOG account: {}": "このゲームの Windows に GOG Galaxy のサービスを設定できませんでした。ゲームがそれを探す場合、記録が GOG アカウントに届かない可能性があります: {}",
+ "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.": "このゲームの Windows に GOG Galaxy のサービスを設定しました。Comet より先にそれを探すゲームのためです。",
+ "The file that was fetched could not be read.": "取得したファイルを読み取れませんでした。"
 }

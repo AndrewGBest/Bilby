@@ -38,7 +38,7 @@ impl App {
     /// already for another game. Never in the game's way: where Comet cannot be had,
     /// the game starts all the same, and the install log says why what it records
     /// may not reach GOG.
-    pub(crate) fn galaxy_for(self: &Arc<Self>, id: &str) {
+    pub(crate) fn galaxy_for(self: &Arc<Self>, id: &str, program: &std::path::Path) {
         if !id.starts_with("gog:") || galaxy::release().is_none() || self.gog.read().unwrap().is_none() {
             return;
         }
@@ -50,12 +50,16 @@ impl App {
             galaxy.running.as_ref().is_some_and(|running| running.alive())
         };
         if running {
+            if !self.state.lock().unwrap().settings.leave_galaxy {
+                self.galaxy_service_for(program);
+            }
             self.galaxy_still_given();
             return;
         }
         if self.state.lock().unwrap().settings.leave_galaxy {
             return;
         }
+        self.galaxy_service_for(program);
         if let Err(e) = self.start_galaxy() {
             bilby_core::install::journal::note(format!(
                 "Comet could not be started, so what this game records may not reach your GOG account: {e}"
@@ -94,17 +98,65 @@ impl App {
     /// A GOG game was installed: Comet is fetched now, quietly, so that the game's
     /// first start does not wait on it.
     pub(crate) fn galaxy_ahead(self: &Arc<Self>) {
-        if self.inline
-            || galaxy::release().is_none()
-            || galaxy::find(&self.dirs).is_some()
-            || self.state.lock().unwrap().settings.leave_galaxy
-        {
+        if self.inline || galaxy::release().is_none() || self.state.lock().unwrap().settings.leave_galaxy {
+            return;
+        }
+        if galaxy::find(&self.dirs).is_some() && galaxy::find_service(&self.dirs).is_some() {
             return;
         }
         let app = self.clone();
         std::thread::spawn(move || {
-            let _ = galaxy::fetch(app.catalog().http().as_ref(), &app.dirs, &mut |_, _| true);
+            let http = app.catalog().http();
+            if galaxy::find(&app.dirs).is_none() {
+                let _ = galaxy::fetch(http.as_ref(), &app.dirs, &mut |_, _| true);
+            }
+            if galaxy::find_service(&app.dirs).is_none() {
+                let _ = galaxy::fetch_service(http.as_ref(), &app.dirs, &mut |_, _| true);
+            }
         });
+    }
+
+    /// A Windows game set up through Proton gets Galaxy's service in its own Windows,
+    /// once, before it first starts with Comet: some games look for it before they
+    /// look for Comet. Never in the game's way: where it cannot be put in, the game
+    /// starts all the same, the install log says why, and it is not tried again for
+    /// a day, so that a start is not held up each time.
+    fn galaxy_service_for(&self, program: &std::path::Path) {
+        use bilby_core::winrun;
+        let Some(folder) = winrun::folder_of(&self.dirs, program) else { return };
+        let prefix = folder.join("prefix"); // (not shown)
+        let failed = folder.join(".galaxy-service-failed"); // (not shown)
+        let lately = std::fs::metadata(&failed)
+            .and_then(|kept| kept.modified())
+            .is_ok_and(|when| when.elapsed().is_ok_and(|ago| ago < std::time::Duration::from_secs(24 * 3600)));
+        if galaxy::has_service(&prefix) || lately {
+            return;
+        }
+        let put = (|| -> bilby_core::Result<bool> {
+            let runner = winrun::find_runner(&self.dirs).ok_or_else(|| {
+                bilby_core::error::Error::Unsupported("What runs Windows programs is not on this device.".into())
+            })?;
+            let service = match galaxy::find_service(&self.dirs) {
+                Some(service) => service,
+                None => galaxy::fetch_service(self.catalog().http().as_ref(), &self.dirs, &mut |_, _| true)?,
+            };
+            galaxy::put_service(&runner, &prefix, &service)
+        })();
+        match put {
+            Ok(true) => {
+                let _ = std::fs::remove_file(&failed);
+                bilby_core::install::journal::note(
+                    "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.",
+                );
+            }
+            Ok(false) => {}
+            Err(e) => {
+                let _ = std::fs::write(&failed, e.to_string());
+                bilby_core::install::journal::note(format!(
+                    "GOG Galaxy's service could not be set up in this game's Windows, so if the game looks for it, what it records may not reach your GOG account: {e}"
+                ));
+            }
+        }
     }
 
     /// A second game, while Comet runs for a first: where GOG has since given the

@@ -26,9 +26,18 @@
 //! the person out of the store. Nothing Comet prints is kept: an error it reports
 //! can carry the address it asked, keys and all.
 //!
+//! **Galaxy's service, for Windows games.** Some games for Windows (Cuphead, DOOM 3,
+//! Kingdom Come, by Comet's list) first ask Windows to start Galaxy's service,
+//! `GalaxyCommunication`, and give up when there is none. Galaxy installs it; under
+//! Proton nothing has. So, once for each Windows game's own Windows, the store puts
+//! in the stand-in Comet's makers publish for it (an empty service that does nothing
+//! but be there) and registers it with Windows' own `sc`, as their script does.
+//! The game then goes on to speak to Comet. The script's third program, which lets
+//! people who are not administrators start the service, is not needed: under Proton
+//! everyone is.
+//!
 //! **What it does not do.** It does not tell GOG how long a game was played (Galaxy
-//! does that, not the service), and a few games want Galaxy's service to be installed
-//! in their Windows as well before they look for it.
+//! does that, not the service).
 //!
 //! [Comet 0.4.1's own source was read for all of the above on 2026-12-07: how it
 //! reads Heroic's file, every place it asks GOG for a key, and what it logs. That a
@@ -39,9 +48,7 @@ use crate::error::Error;
 use crate::error::Result;
 use crate::http::Http;
 use crate::install::Dirs;
-#[cfg(target_os = "linux")]
-use std::path::Path;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// The version of Comet the store fetches.
 pub const COMET_VERSION: &str = "0.4.1";
@@ -67,6 +74,14 @@ pub fn release() -> Option<(String, &'static str)> {
     // (not shown)
 }
 
+/// The stand-in for Galaxy's service, from the same release: a zip, of which only
+/// the service is taken.
+pub const SERVICE_URL: &str = "https://github.com/imLinguin/comet/releases/download/v0.4.1/dummy-service.zip"; // (not shown)
+pub const SERVICE_SHA256: &str = "e89e837fb33d11e4757fe4ff46255ea35d95e1ed32750ef804a28bee8ef7de53"; // (not shown)
+const SERVICE: &str = "GalaxyCommunication.exe"; // (not shown)
+/// Where Galaxy keeps its service, and so where games' Windows has it.
+const SERVICE_AT: &str = r"C:\ProgramData\GOG.com\Galaxy\redists\GalaxyCommunication.exe"; // (not shown)
+
 /// Where Comet and what it keeps live: beside the GOG games the store set up.
 pub fn home(dirs: &Dirs) -> PathBuf {
     dirs.applications.join("GOG").join(".comet")
@@ -77,6 +92,10 @@ pub fn find(dirs: &Dirs) -> Option<PathBuf> {
     Some(home(dirs).join(format!("comet-{COMET_VERSION}"))).filter(|path| path.is_file())
     // (not shown)
 }
+
+/// One fetch at a time (one after a GOG install and one as its game starts, say): the
+/// second finds the first's.
+static FETCHING: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 /// Fetch Comet, check it is the file that was pinned, and put it in place. Older
 /// versions are removed.
@@ -93,9 +112,6 @@ pub fn fetch_from(
     sha256: &str,
     progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
 ) -> Result<PathBuf> {
-    // One fetch at a time (one after a GOG install and one as its game starts, say):
-    // the second finds the first's.
-    static FETCHING: std::sync::Mutex<()> = std::sync::Mutex::new(());
     let _one_at_a_time = FETCHING.lock().unwrap_or_else(|e| e.into_inner());
     let home = home(dirs);
     std::fs::create_dir_all(&home)?;
@@ -122,6 +138,98 @@ pub fn fetch_from(
         }
     }
     Ok(target)
+}
+
+/// The stand-in for Galaxy's service, where it has been fetched already.
+pub fn find_service(dirs: &Dirs) -> Option<PathBuf> {
+    Some(home(dirs).join(format!("service-{COMET_VERSION}.exe"))).filter(|path| path.is_file())
+    // (not shown)
+}
+
+/// Fetch the stand-in for Galaxy's service, check the zip it comes in is the one that
+/// was pinned, and keep the service out of it, nothing else.
+pub fn fetch_service(
+    http: &dyn Http,
+    dirs: &Dirs,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<PathBuf> {
+    fetch_service_from(http, dirs, SERVICE_URL, SERVICE_SHA256, progress)
+}
+
+pub fn fetch_service_from(
+    http: &dyn Http,
+    dirs: &Dirs,
+    url: &str,
+    sha256: &str,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<PathBuf> {
+    let _one_at_a_time = FETCHING.lock().unwrap_or_else(|e| e.into_inner());
+    let home = home(dirs);
+    std::fs::create_dir_all(&home)?;
+    let target = home.join(format!("service-{COMET_VERSION}.exe")); // (not shown)
+    if target.is_file() {
+        return Ok(target);
+    }
+    let parcel = home.join(format!(".service-{}.zip", std::process::id())); // (not shown)
+    let actual = http.download(url, &parcel, progress)?;
+    let taken = (|| -> Result<()> {
+        if !actual.eq_ignore_ascii_case(sha256) {
+            return Err(crate::error::Error::DigestMismatch { expected: sha256.to_string(), actual: actual.clone() });
+        }
+        let unreadable = || crate::error::Error::Parse("The file that was fetched could not be read.".into());
+        let mut zip = zip::ZipArchive::new(std::fs::File::open(&parcel)?).map_err(|_| unreadable())?;
+        let mut service = zip.by_name(SERVICE).map_err(|_| unreadable())?;
+        let part = home.join(format!(".service-{}.exe", std::process::id())); // (not shown)
+        std::io::copy(&mut service, &mut std::fs::File::create(&part)?)?;
+        std::fs::rename(&part, &target)?;
+        Ok(())
+    })();
+    let _ = std::fs::remove_file(&parcel);
+    taken.map(|()| target)
+}
+
+/// Has this Windows (a Proton prefix) Galaxy's service registered already? Read from
+/// the registry Wine keeps as a file.
+pub fn has_service(prefix: &Path) -> bool {
+    std::fs::read_to_string(prefix.join("system.reg"))
+        .is_ok_and(|registry| registry.contains("\\\\Services\\\\GalaxyCommunication]"))
+}
+
+/// Put the stand-in for Galaxy's service where Galaxy keeps it in this Windows (a
+/// Proton prefix), and register it with Windows' own `sc`, run by `runner` as the
+/// game's own launcher runs it: with the game's number, its run recipe and the Proton
+/// chosen for it, so that no other Proton goes through its Windows. Once: a Windows
+/// that has it registered is left as it is (its file put back if it went). Says
+/// whether it was registered now.
+///
+/// Never in a game's way for long: what does not finish in a minute and a half is
+/// stopped. Two at once in one Windows are fine: the second finds the first's.
+///
+/// \[Run for real on 2026-12-08 with umu-launcher 1.4.4 in a new prefix: registered
+/// in about 40 seconds, most of it the prefix being made; `sc start` then left it
+/// starting (it never says it is running, which is all a game waits for), and both
+/// `sc` and Wine itself ended. That a game which needs it then finds Comet has not been
+/// seen.\]
+pub fn put_service(runner: &Path, prefix: &Path, service: &Path) -> Result<bool> {
+    let redists = prefix.join("drive_c").join("ProgramData").join("GOG.com").join("Galaxy").join("redists"); // (not shown)
+    std::fs::create_dir_all(&redists)?;
+    if !redists.join(SERVICE).is_file() {
+        std::fs::copy(service, redists.join(SERVICE))?;
+    }
+    if has_service(prefix) {
+        return Ok(false);
+    }
+    let binpath = format!("binpath={SERVICE_AT}"); // (not shown)
+    let args = ["create", "GalaxyCommunication", binpath.as_str()]; // (not shown)
+    let said = prefix.parent().map(crate::winrun::kept_beside).unwrap_or_default();
+    let began = std::time::Instant::now();
+    let mut in_time = |_: u64, _: Option<u64>| began.elapsed() < std::time::Duration::from_secs(90);
+    match crate::winrun::run_with(runner, prefix, Path::new("sc"), &args, &said, &mut in_time, &mut || false) {
+        Ok(()) => Ok(true),
+        // Another start of the same game registered it meanwhile.
+        Err(_) if has_service(prefix) => Ok(false),
+        Err(e) => Err(e),
+    }
 }
 
 /// What Comet is given to stand in for Galaxy: the account's two keys and its

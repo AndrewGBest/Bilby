@@ -1,7 +1,6 @@
 use super::*;
 use crate::error::Error;
 use sha2::{Digest, Sha256};
-use std::path::Path;
 
 fn dirs(tag: &str) -> Dirs {
     let root = std::env::temp_dir().join(format!("bilby-galaxy-{tag}-{}", std::process::id()));
@@ -169,4 +168,70 @@ fn a_comet_that_ends_at_once_is_said_to_have_not_started_and_leaves_nothing() {
     // Nor is anything passed for an account that is not one.
     let odd = Account { access: "W".into(), lasting: "L".into(), user: "1/2".into(), name: "n".into() };
     assert!(start(&program, &odd, &home(&dirs).join("data"), &private).is_err());
+}
+
+/// The release's zip as far as a test needs it: the service, and something else.
+fn service_zip() -> Vec<u8> {
+    use std::io::Write;
+    let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+    let plain = zip::write::SimpleFileOptions::default();
+    zip.start_file("GalaxyCommunication.exe", plain).unwrap();
+    zip.write_all(b"MZ service").unwrap();
+    zip.start_file("install-dummy-service.bat", plain).unwrap();
+    zip.write_all(b"sc create ...").unwrap();
+    zip.finish().unwrap().into_inner()
+}
+
+#[test]
+fn only_the_service_is_kept_from_the_zip_it_comes_in() {
+    let dirs = dirs("service");
+    let parcel = service_zip();
+    let sum = crate::http::hex(&Sha256::digest(&parcel));
+    let http = Serves::new(&parcel);
+    let wrong = fetch_service_from(&http, &dirs, "https://example.invalid/s.zip", &"0".repeat(64), &mut |_, _| true);
+    assert!(matches!(wrong, Err(Error::DigestMismatch { .. })));
+    assert!(find_service(&dirs).is_none());
+    let service = fetch_service_from(&http, &dirs, "https://example.invalid/s.zip", &sum, &mut |_, _| true).unwrap();
+    assert_eq!(find_service(&dirs), Some(service.clone()));
+    assert_eq!(std::fs::read(&service).unwrap(), b"MZ service");
+    let left: Vec<_> = std::fs::read_dir(home(&dirs)).unwrap().flatten().map(|e| e.file_name()).collect();
+    assert_eq!(left, [format!("service-{COMET_VERSION}.exe").as_str()], "nothing else from the zip, nor the zip");
+}
+
+#[cfg(unix)]
+#[test]
+fn galaxy_s_service_is_put_where_galaxy_keeps_it_and_registered_once() {
+    use std::os::unix::fs::PermissionsExt;
+    let dirs = dirs("register");
+    let prefix = dirs.applications.join("Windows").join("game").join("prefix");
+    std::fs::create_dir_all(&prefix).unwrap();
+    // A stand-in for the launcher: it writes down what it was asked, and registers
+    // the service as Windows would, in the registry Wine keeps as a file.
+    let runner = dirs.cache.join("umu-run");
+    std::fs::create_dir_all(&dirs.cache).unwrap();
+    std::fs::write(
+        &runner,
+        "#!/bin/sh\nprintf '%s\\n' \"GAMEID=$GAMEID $*\" >> \"$WINEPREFIX/../asked\"\nprintf '[System\\\\\\\\ControlSet001\\\\\\\\Services\\\\\\\\GalaxyCommunication] 1\\n' >> \"$WINEPREFIX/system.reg\"\n",
+    )
+    .unwrap();
+    std::fs::set_permissions(&runner, std::fs::Permissions::from_mode(0o755)).unwrap();
+    let service = dirs.cache.join("service.exe");
+    std::fs::write(&service, b"MZ service").unwrap();
+    // As the game's own launcher is run: with what is kept beside it.
+    std::fs::write(prefix.join("../game"), "export GAMEID='umu-1135892318'\nexport STORE='gog'\n").unwrap();
+    assert!(!has_service(&prefix));
+    assert!(put_service(&runner, &prefix, &service).unwrap(), "registered now");
+    assert!(has_service(&prefix));
+    let put = prefix.join("drive_c/ProgramData/GOG.com/Galaxy/redists/GalaxyCommunication.exe");
+    assert_eq!(std::fs::read(&put).unwrap(), b"MZ service");
+    let asked = std::fs::read_to_string(prefix.join("../asked")).unwrap();
+    assert_eq!(
+        asked,
+        "GAMEID=umu-1135892318 sc create GalaxyCommunication binpath=C:\\ProgramData\\GOG.com\\Galaxy\\redists\\GalaxyCommunication.exe\n"
+    );
+    // Once: a Windows that has it is left as it is, its file put back if it went.
+    std::fs::remove_file(&put).unwrap();
+    assert!(!put_service(&runner, &prefix, &service).unwrap());
+    assert_eq!(std::fs::read_to_string(prefix.join("../asked")).unwrap(), asked);
+    assert!(put.is_file());
 }
