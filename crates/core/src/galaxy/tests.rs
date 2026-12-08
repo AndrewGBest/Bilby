@@ -143,7 +143,7 @@ fn comet_is_handed_the_keys_through_a_pipe_and_nothing_is_left_behind() {
     assert!(!args.contains("WORK") && !args.contains("LAST"), "never on its command line");
     assert_eq!(std::fs::read_dir(&private).unwrap().count(), 0, "the pipe and its folder are gone once read");
     assert!(running.alive());
-    // Dropped (as when the store's game ends, or the store itself does): it ends.
+    // Dropped (as when the store itself ends): it ends.
     let still = running.alive.clone();
     drop(running);
     let began = std::time::Instant::now();
@@ -151,6 +151,90 @@ fn comet_is_handed_the_keys_through_a_pipe_and_nothing_is_left_behind() {
         std::thread::sleep(std::time::Duration::from_millis(20));
     }
     assert!(!still.load(std::sync::atomic::Ordering::SeqCst), "Comet stopped");
+}
+
+/// A stand-in for Comet that, asked to end as Ctrl+C asks, does `on_interrupt` (a
+/// line of shell), and otherwise waits. It says it is ready, in a file beside it,
+/// once it has read its keys with that in place.
+#[cfg(target_os = "linux")]
+fn comet_that(dir: &Path, on_interrupt: &str) -> PathBuf {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::create_dir_all(dir).unwrap();
+    let program = dir.join("comet");
+    let body = format!(
+        "#!/bin/sh\ncd '{dir}'\ntrap '{on_interrupt}' INT\ncat \"$XDG_CONFIG_PATH/heroic/gog_store/auth.json\" > /dev/null\ntouch ready\nwhile :; do sleep 0.1; done\n",
+        dir = dir.display()
+    );
+    std::fs::write(&program, body).unwrap();
+    std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+    program
+}
+
+/// Comet started with a stand-in that does `on_interrupt`, once it is ready; and
+/// where it writes what it says.
+#[cfg(target_os = "linux")]
+fn comet_doing(tag: &str, on_interrupt: &str) -> (Running, PathBuf) {
+    let dirs = dirs(tag);
+    let bin = dirs.cache.join("bin");
+    let program = comet_that(&bin, on_interrupt);
+    let private = dirs.cache.join("runtime");
+    std::fs::create_dir_all(&private).unwrap();
+    let account = Account { access: "W".into(), lasting: "L".into(), user: "48".into(), name: "n".into() };
+    let running = start(&program, &account, &home(&dirs).join("data"), &private).unwrap();
+    let began = std::time::Instant::now();
+    while !bin.join("ready").exists() && began.elapsed() < std::time::Duration::from_secs(10) {
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    assert!(bin.join("ready").exists(), "the stand-in started");
+    (running, bin.join("said"))
+}
+
+/// How long until `alive` says it has ended, looked at for up to ten seconds.
+#[cfg(target_os = "linux")]
+fn ended(alive: &std::sync::atomic::AtomicBool) -> Option<std::time::Duration> {
+    let began = std::time::Instant::now();
+    while began.elapsed() < std::time::Duration::from_secs(10) {
+        if !alive.load(std::sync::atomic::Ordering::SeqCst) {
+            return Some(began.elapsed());
+        }
+        std::thread::sleep(std::time::Duration::from_millis(20));
+    }
+    None
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn comet_whose_last_game_has_gone_is_asked_to_end_and_given_time_to_send_first() {
+    // As Comet does when asked to end: it sends what the games recorded (here, a
+    // second and a half), then ends.
+    let (running, said) = comet_doing("finish", "sleep 1.5; echo sent > said; exit 0");
+    running.finish(std::time::Duration::from_secs(20));
+    let took = ended(&running.alive).expect("it ended");
+    assert_eq!(std::fs::read_to_string(&said).unwrap_or_default(), "sent\n", "and was not cut off");
+    assert!(took >= std::time::Duration::from_secs(1), "{took:?}");
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn a_comet_that_does_not_end_when_its_last_game_has_gone_is_ended_in_the_end() {
+    let (running, _) = comet_doing("stays", "");
+    running.finish(std::time::Duration::from_millis(500));
+    let took = ended(&running.alive).expect("ended");
+    assert!(took >= std::time::Duration::from_millis(400), "only once its time was up: {took:?}");
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn comet_stopped_now_is_asked_to_end_and_made_to_if_it_does_not() {
+    let (running, said) = comet_doing("now", "echo sent > said; exit 0");
+    running.stop_and_wait();
+    assert_eq!(std::fs::read_to_string(&said).unwrap_or_default(), "sent\n", "asked first");
+    // One that does not end when asked is ended all the same, three seconds on.
+    let (running, _) = comet_doing("deaf", "");
+    let alive = running.alive.clone();
+    running.stop();
+    let took = ended(&alive).expect("ended");
+    assert!(took >= ENDING - std::time::Duration::from_millis(300), "only once it had its chance: {took:?}");
 }
 
 #[cfg(target_os = "linux")]

@@ -290,9 +290,18 @@ pub fn name_ok(name: &str) -> bool {
 /// dropped, and by the system when the store itself ends, however it ends: it never
 /// outlives the store with the person's keys.
 pub struct Running {
-    stop: std::sync::mpsc::Sender<()>,
+    ask: std::sync::mpsc::Sender<Ask>,
     alive: std::sync::Arc<std::sync::atomic::AtomicBool>,
 }
+
+/// What the thread that watches Comet is asked to do: ask it to end, which it does
+/// once it has sent what it holds, and end it outright if it is still there after
+/// this long.
+#[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+struct Ask(std::time::Duration);
+
+/// How long Comet is given to end once asked to stop now.
+const ENDING: std::time::Duration = std::time::Duration::from_secs(3);
 
 impl Running {
     /// Still there?
@@ -300,10 +309,83 @@ impl Running {
         self.alive.load(std::sync::atomic::Ordering::SeqCst)
     }
 
-    /// Stop it: the last game it was there for has ended. Not waited for: the thread
-    /// that watches it puts it away.
+    /// The last game it was there for has ended: it is asked to end, and given up to
+    /// `within` to send GOG what the games recorded first. Comet sends that only when
+    /// it is asked to end (or after quiet moments while a game is still there, which
+    /// a busy game may never leave it): ended outright, it sent a game's last
+    /// achievements only when the game was next started. It does not end by itself
+    /// when its games have gone, `--quit` notwithstanding: it waits on Galaxy's
+    /// overlay, which nothing here starts. \[Read from Comet 0.4.1's source. Asked to end
+    /// as a real game left, it ended within a second; sending an achievement then
+    /// has not been watched.\]
+    pub fn finish(&self, within: std::time::Duration) {
+        let _ = self.ask.send(Ask(within));
+    }
+
+    /// Stop it now: it is asked to end, which it does once it has sent what it holds,
+    /// and is ended outright if it has not within three seconds. Not waited for: the
+    /// thread that watches it puts it away.
     pub fn stop(self) {
-        let _ = self.stop.send(());
+        let _ = self.ask.send(Ask(ENDING));
+    }
+
+    /// Stop it now, as [`Running::stop`] does, and wait until it has gone.
+    pub fn stop_and_wait(self) {
+        let alive = self.alive.clone();
+        self.stop();
+        let began = std::time::Instant::now();
+        while alive.load(std::sync::atomic::Ordering::SeqCst) && began.elapsed() < ENDING * 2 {
+            std::thread::sleep(std::time::Duration::from_millis(20));
+        }
+    }
+}
+
+/// Watch Comet until it has ended: by itself, or as asked through `asked` (the
+/// `Running` that asks, dropped, asks for it to end now). Asked to end, it is
+/// interrupted as Ctrl+C would, upon which it sends what it holds and ends; and it
+/// is ended outright if it is still there when the time it was given is up.
+#[cfg(target_os = "linux")]
+fn watch(child: &mut std::process::Child, asked: std::sync::mpsc::Receiver<Ask>) {
+    use std::sync::mpsc::RecvTimeoutError;
+    use std::time::{Duration, Instant};
+    let interrupt = |child: &std::process::Child| {
+        if let Ok(pid) = libc::pid_t::try_from(child.id()) {
+            // SAFETY: a signal to the program this thread started, which it has not
+            // yet waited for, so the number is still its.
+            unsafe { libc::kill(pid, libc::SIGINT) };
+        }
+    };
+    let mut until: Option<Instant> = None;
+    let mut asking = true;
+    loop {
+        let within = if asking {
+            match asked.recv_timeout(Duration::from_millis(200)) {
+                Ok(Ask(within)) => Some(within),
+                Err(RecvTimeoutError::Disconnected) => {
+                    asking = false;
+                    Some(ENDING)
+                }
+                Err(RecvTimeoutError::Timeout) => None,
+            }
+        } else {
+            std::thread::sleep(Duration::from_millis(200));
+            None
+        };
+        if !matches!(child.try_wait(), Ok(None)) {
+            return;
+        }
+        if let Some(within) = within {
+            if until.is_none() {
+                interrupt(child);
+            }
+            // Asked again, sooner: the sooner time holds.
+            let by = Instant::now() + within;
+            until = Some(until.map_or(by, |until| until.min(by)));
+        }
+        if until.is_some_and(|until| Instant::now() >= until) {
+            let _ = child.kill();
+            return;
+        }
     }
 }
 
@@ -393,7 +475,7 @@ pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> 
     // The thread starts Comet, watches it and stops it when told, or when the
     // `Running` that would tell it is dropped.
     let alive = std::sync::Arc::new(AtomicBool::new(true));
-    let (stop, told) = std::sync::mpsc::channel::<()>();
+    let (ask, asked) = std::sync::mpsc::channel::<Ask>();
     let (started, spawned) = std::sync::mpsc::channel::<std::io::Result<()>>();
     let watching = alive.clone();
     std::thread::spawn(move || {
@@ -406,24 +488,12 @@ pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> 
             }
         };
         let _ = started.send(Ok(()));
-        loop {
-            match told.recv_timeout(std::time::Duration::from_millis(200)) {
-                Ok(()) | Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => {
-                    let _ = child.kill();
-                    break;
-                }
-                Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
-                    if !matches!(child.try_wait(), Ok(None)) {
-                        break;
-                    }
-                }
-            }
-        }
+        watch(&mut child, asked);
         let _ = child.wait();
         watching.store(false, Ordering::SeqCst);
     });
     spawned.recv().map_err(|_| Error::Unsupported("Comet did not start.".into()))??;
-    let running = Running { stop, alive };
+    let running = Running { ask, alive };
     // The pipe can be written once Comet has opened it to read: until then, an
     // attempt is refused at once. Ten seconds, or until Comet has ended.
     let began = std::time::Instant::now();
@@ -450,12 +520,7 @@ pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> 
     if !handed {
         // Stopped before the folder goes, so that Comet, not finding the file, does
         // not go looking for one Heroic keeps for the person.
-        let still = running.alive.clone();
-        running.stop();
-        let began = std::time::Instant::now();
-        while began.elapsed() < std::time::Duration::from_secs(2) && still.load(Ordering::SeqCst) {
-            std::thread::sleep(std::time::Duration::from_millis(20));
-        }
+        running.stop_and_wait();
         return Err(Error::Unsupported("Comet did not start.".into()));
     }
     drop(folder);

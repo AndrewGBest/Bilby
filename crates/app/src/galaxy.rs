@@ -16,6 +16,9 @@ use std::sync::{Arc, MutexGuard};
 #[derive(Default)]
 pub(crate) struct Galaxy {
     running: Option<galaxy::Running>,
+    /// One whose last game has ended, sending what the game recorded before it ends
+    /// (see `galaxy_done`).
+    finishing: Option<galaxy::Running>,
     games: HashMap<String, usize>,
     #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
     starting: bool,
@@ -27,6 +30,11 @@ pub(crate) struct Galaxy {
     #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
     given: Option<Vec<u8>>,
 }
+
+/// How long Comet is given, once its last game has ended, to send GOG what the game
+/// recorded and end: time to renew its key for the game too, for one played over an
+/// hour.
+const FINISHING: std::time::Duration = std::time::Duration::from_secs(20);
 
 impl App {
     fn galaxy(&self) -> MutexGuard<'_, Galaxy> {
@@ -67,7 +75,9 @@ impl App {
         }
     }
 
-    /// The game ended: Comet stops with the last game it was there for.
+    /// The game ended: Comet ends after the last game it was there for, once it has
+    /// sent GOG what the game recorded last (see `galaxy::Running::finish`); it is
+    /// ended outright if it is still there 20 seconds on.
     pub(crate) fn galaxy_done(&self, id: &str) {
         let mut galaxy = self.galaxy();
         let Some(runs) = galaxy.games.get_mut(id) else { return };
@@ -77,7 +87,9 @@ impl App {
         }
         if galaxy.games.is_empty() {
             if let Some(running) = galaxy.running.take() {
-                running.stop();
+                running.finish(FINISHING);
+                // (One still finishing from before is stopped as this takes its place.)
+                galaxy.finishing = Some(running);
             }
         }
     }
@@ -92,6 +104,9 @@ impl App {
         galaxy.given = None;
         if let Some(running) = galaxy.running.take() {
             running.stop();
+        }
+        if let Some(finishing) = galaxy.finishing.take() {
+            finishing.stop();
         }
     }
 
@@ -181,12 +196,19 @@ impl App {
         use bilby_core::error::Error;
         use std::sync::atomic::Ordering;
         // One start at a time; a game that comes while one is under way is served by it.
-        {
+        let finishing = {
             let mut galaxy = self.galaxy();
             if galaxy.starting {
                 return Ok(());
             }
             galaxy.starting = true;
+            galaxy.finishing.take()
+        };
+        // One still finishing for an earlier game is ended first (it sends what it
+        // holds as it does), so that a new one can listen where games look: a Comet
+        // on its way out would leave this game without one.
+        if let Some(finishing) = finishing {
+            finishing.stop_and_wait();
         }
         let generation = self.gog_generation.load(Ordering::SeqCst);
         let started = self.prepare_galaxy(generation);
