@@ -2414,5 +2414,13 @@
  "Avatars": "头像",
  "Guide": "指南",
  "Manual": "说明书",
- "Wallpapers": "壁纸"
+ "Wallpapers": "壁纸",
+ "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.": "GOG 游戏通过 GOG Galaxy 保存成就、统计数据和排行榜，而 Bilby 不使用 GOG Galaxy。当你从 Bilby 启动的 GOG 游戏运行时，Bilby 会运行 Comet 来代替它，这是一个专为此打造的开源程序，让你获得的成就同步到你的 GOG 账户。Comet 会在第一次使用时从其作者处下载。它在运行期间获得你的 GOG 登录信息，并且不会保留任何内容。少数游戏暂时还找不到它。",
+ "Record achievements in GOG games": "记录 GOG 游戏中的成就",
+ "Comet could not be started, so what this game records may not reach your GOG account: {}": "无法启动 Comet，因此此游戏记录的内容可能不会同步到你的 GOG 账户：{}",
+ "Comet did not start.": "Comet 未能启动。",
+ "Comet is not made for this system.": "Comet 不适用于此系统。",
+ "Sign in to GOG in Settings.": "请在设置中登录 GOG。",
+ "That folder cannot be used.": "无法使用该文件夹。",
+ "That is not a GOG account.": "这不是 GOG 账户。"
 }

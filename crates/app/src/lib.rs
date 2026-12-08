@@ -54,6 +54,7 @@ mod text;
 mod accounts;
 mod agreements;
 mod cloud_saves;
+mod galaxy;
 mod gate;
 mod installing;
 mod keyboard;
@@ -344,6 +345,8 @@ pub struct App {
     /// Keys for GOG games (for their achievements), by the game's client: the key,
     /// the account's number, when it was had, and for which sign-in.
     gog_game_keys: Mutex<HashMap<String, (String, String, std::time::Instant, u64)>>,
+    /// Comet, standing in for GOG Galaxy while GOG games the store started run.
+    galaxy: Mutex<galaxy::Galaxy>,
     /// What comes with the GOG game on the page, as listed there: the game's number and
     /// each one's, in the list's order.
     extras_shown: Mutex<Vec<(u64, u64)>>,

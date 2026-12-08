@@ -292,6 +292,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         gog_wishlist_asked: Mutex::new(None),
         gog_clients: Mutex::new(HashMap::new()),
         gog_game_keys: Mutex::new(HashMap::new()),
+        galaxy: Mutex::new(Default::default()),
         extras_shown: Mutex::new(Vec::new()),
         extras_fetching: Mutex::new(Default::default()),
         saves_locks: Mutex::new(HashMap::new()),
@@ -675,6 +676,11 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         if on {
             app.look_at_wishlists_now();
         }
+    });
+    on!(on_set_gog_galaxy, |app, ui, on| {
+        app.update_state(ui, |state| state.settings.leave_galaxy = !on);
+        // Switched off: a Comet already running is left to end with its game.
+        app.refresh_settings(ui);
     });
     on!(on_download_extra, |app, ui, index| { app.download_extra(ui, index) });
     on!(on_set_gamepad, |app, ui, on| {

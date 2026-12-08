@@ -374,11 +374,17 @@ impl App {
                     me.saves_before_play(&timed_id)?;
                     if app.times_play {
                         app.playing.lock().unwrap().insert(timed_id.clone());
+                        // What a GOG game records goes to GOG through Comet, started
+                        // first so that the game finds it at once.
+                        me.galaxy_for(&timed_id);
                     }
                     if app.times_play {
                         // Timed, minute by minute: how long it was played is the
                         // person's to see in their library. When it ends, its saves
                         // go to GOG's cloud.
+                        // (Over within moments, nothing is left to watch, nor Comet
+                        // to keep for it.)
+                        let gone_at_once = timed_id.clone();
                         let played = move |seconds: u64, ended: bool| {
                             let (app, id) = (me.clone(), timed_id.clone());
                             let _ = slint::invoke_from_event_loop(move || {
@@ -388,6 +394,7 @@ impl App {
                                     }
                                     if ended {
                                         app.playing.lock().unwrap().remove(&id);
+                                        app.galaxy_done(&id);
                                         // Only sent: nothing here is replaced, in case
                                         // the game is in truth still writing.
                                         app.cloud_saves(&ui, &id, Some(bilby_core::gog_saves::Keep::SendOnly));
@@ -395,7 +402,14 @@ impl App {
                                 }
                             });
                         };
-                        install::launch_timed(&program, Box::new(played))?;
+                        match install::launch_timed(&program, Box::new(played)) {
+                            Ok(true) => {}
+                            Ok(false) => app.galaxy_done(&gone_at_once),
+                            Err(e) => {
+                                app.galaxy_done(&gone_at_once);
+                                return Err(e);
+                            }
+                        }
                     } else {
                         launcher(&program)?;
                     }

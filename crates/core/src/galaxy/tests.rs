@@ -1,0 +1,155 @@
+use super::*;
+use crate::error::Error;
+use sha2::{Digest, Sha256};
+
+fn dirs(tag: &str) -> Dirs {
+    let root = std::env::temp_dir().join(format!("bilby-galaxy-{tag}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    Dirs {
+        downloads: root.join("dl"),
+        applications: root.join("apps"),
+        menu: root.join("menu"),
+        flatpak: root.join("flatpak-program"),
+        elevate: root.join("elevate-program"),
+        terminal: None,
+        flatpak_roots: vec![],
+        programs: Vec::new(),
+        cache: root.join("cache"),
+        config: root.join("config"),
+        desktop: None,
+    }
+}
+
+/// A server with one file, and what was asked of it.
+struct Serves {
+    file: Vec<u8>,
+    asked: std::sync::Mutex<Vec<(String, String)>>,
+}
+impl Serves {
+    fn new(file: &[u8]) -> Serves {
+        Serves { file: file.to_vec(), asked: Default::default() }
+    }
+}
+impl Http for Serves {
+    fn get(&self, _: &str) -> Result<String> {
+        unreachable!()
+    }
+    fn get_signed(&self, url: &str, authorization: &str) -> Result<String> {
+        self.asked.lock().unwrap().push((url.to_string(), authorization.to_string()));
+        Ok(String::from_utf8(self.file.clone()).unwrap())
+    }
+    fn download(&self, _: &str, dest: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+        std::fs::write(dest, &self.file)?;
+        Ok(crate::http::hex(&Sha256::digest(&self.file)))
+    }
+}
+
+#[test]
+fn comet_is_fetched_from_its_makers_and_kept_only_when_it_is_the_pinned_file() {
+    if cfg!(all(target_os = "linux", target_arch = "x86_64")) {
+        let (url, sha256) = release().unwrap();
+        assert_eq!(url, "https://github.com/imLinguin/comet/releases/download/v0.4.1/comet-x86_64-unknown-linux-gnu");
+        assert_eq!(sha256.len(), 64);
+    }
+    if !cfg!(target_os = "linux") {
+        assert!(release().is_none(), "only where the store starts GOG games itself");
+    }
+    let dirs = dirs("fetch");
+    let http = Serves::new(b"#!/bin/sh\n");
+    let sum = crate::http::hex(&Sha256::digest(b"#!/bin/sh\n"));
+    let wrong = fetch_from(&http, &dirs, "https://example.invalid/comet", &"0".repeat(64), &mut |_, _| true);
+    assert!(matches!(wrong, Err(Error::DigestMismatch { .. })));
+    assert!(find(&dirs).is_none(), "a file that is not the pinned one is not kept");
+    // An older version is removed when the new one is in place.
+    std::fs::write(home(&dirs).join("comet-0.0.1"), b"old").unwrap();
+    let comet = fetch_from(&http, &dirs, "https://example.invalid/comet", &sum, &mut |_, _| true).unwrap();
+    assert_eq!(find(&dirs), Some(comet.clone()));
+    let left: Vec<_> = std::fs::read_dir(home(&dirs)).unwrap().flatten().map(|e| e.file_name()).collect();
+    assert_eq!(left, [format!("comet-{COMET_VERSION}").as_str()]);
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        assert_eq!(std::fs::metadata(&comet).unwrap().permissions().mode() & 0o777, 0o755);
+    }
+}
+
+#[test]
+fn the_name_a_game_shows_is_the_one_gog_has_for_the_account() {
+    let http = Serves::new(br#"{"username":"Tyrian_Pilot","galaxyUserId":"5"}"#);
+    assert_eq!(name(&http, "WORKING").unwrap(), "Tyrian_Pilot");
+    assert_eq!(http.asked.lock().unwrap()[0], (USER_DATA.to_string(), "Bearer WORKING".to_string()));
+    for odd in [r#"{"username":"two words"}"#, r#"{"username":"--quit"}"#, r#"{"username":""}"#, "{}", "<html>"] {
+        assert!(name(&Serves::new(odd.as_bytes()), "WORKING").is_err(), "{odd}");
+    }
+}
+
+#[test]
+fn the_keys_are_kept_as_heroic_keeps_them() {
+    let account = Account { access: "A".into(), lasting: "L".into(), user: "42".into(), name: "n".into() };
+    let said: serde_json::Value = serde_json::from_str(&as_heroic_keeps(&account)).unwrap();
+    let galaxy = &said["46899977096215655"];
+    assert_eq!((galaxy["access_token"].as_str(), galaxy["refresh_token"].as_str()), (Some("A"), Some("L")));
+    assert_eq!(galaxy["user_id"].as_str(), Some("42"), "Comet takes the number as a text");
+}
+
+/// A stand-in for Comet: it reads Heroic's file where Comet would, writes what it
+/// read and what it was told beside it, and waits to be stopped.
+#[cfg(target_os = "linux")]
+fn pretend_comet(dir: &Path, reads: bool) -> PathBuf {
+    use std::os::unix::fs::PermissionsExt;
+    std::fs::create_dir_all(dir).unwrap();
+    let program = dir.join("comet");
+    let out = dir.join("told");
+    let body = if reads {
+        format!(
+            "#!/bin/sh\nprintf '%s\\n' \"$*\" \"$XDG_DATA_HOME\" \"$COMET_LOG\" > '{out}.args'\ncat \"$XDG_CONFIG_PATH/heroic/gog_store/auth.json\" > '{out}.keys'\nexec sleep 30\n",
+            out = out.display()
+        )
+    } else {
+        "#!/bin/sh\nexit 3\n".to_string()
+    };
+    std::fs::write(&program, body).unwrap();
+    std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o755)).unwrap();
+    program
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn comet_is_handed_the_keys_through_a_pipe_and_nothing_is_left_behind() {
+    let dirs = dirs("start");
+    let program = pretend_comet(&dirs.cache.join("bin"), true);
+    let private = dirs.cache.join("runtime");
+    std::fs::create_dir_all(&private).unwrap();
+    let data = home(&dirs).join("data");
+    let account =
+        Account { access: "WORK".into(), lasting: "LAST".into(), user: "48".into(), name: "Tyrian_Pilot".into() };
+    let running = start(&program, &account, &data, &private).unwrap();
+    let told = dirs.cache.join("bin").join("told");
+    let keys: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(told.with_extension("keys")).unwrap()).unwrap();
+    assert_eq!(keys["46899977096215655"]["refresh_token"].as_str(), Some("LAST"));
+    let args = std::fs::read_to_string(told.with_extension("args")).unwrap();
+    assert_eq!(args, format!("--from-heroic --username Tyrian_Pilot --quit\n{}\noff\n", data.display()));
+    assert!(!args.contains("WORK") && !args.contains("LAST"), "never on its command line");
+    assert_eq!(std::fs::read_dir(&private).unwrap().count(), 0, "the pipe and its folder are gone once read");
+    let mut running = running;
+    assert!(running.alive());
+    running.stop();
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn a_comet_that_ends_at_once_is_said_to_have_not_started_and_leaves_nothing() {
+    let dirs = dirs("ends");
+    let program = pretend_comet(&dirs.cache.join("bin"), false);
+    let private = dirs.cache.join("runtime");
+    std::fs::create_dir_all(&private).unwrap();
+    let account = Account { access: "W".into(), lasting: "L".into(), user: "48".into(), name: "n".into() };
+    let began = std::time::Instant::now();
+    assert!(start(&program, &account, &home(&dirs).join("data"), &private).is_err());
+    assert!(began.elapsed() < std::time::Duration::from_secs(5), "not the whole ten seconds");
+    assert_eq!(std::fs::read_dir(&private).unwrap().count(), 0);
+    // Nor is anything passed for an account that is not one.
+    let odd = Account { access: "W".into(), lasting: "L".into(), user: "1/2".into(), name: "n".into() };
+    assert!(start(&program, &odd, &home(&dirs).join("data"), &private).is_err());
+}

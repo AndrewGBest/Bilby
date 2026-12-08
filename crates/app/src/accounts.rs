@@ -607,9 +607,11 @@ impl App {
         self.gog_titles.lock().unwrap().clear();
         let _ = std::fs::remove_file(self.dirs.cache.join("gog-owned.json"));
         self.gog_game_keys.lock().unwrap().clear();
-        crate::achievements::clear_achievements_of(ui, "gog:"); // (not shown)
-                                                                // Before the save, which writes down a key the keyring could not be told to
-                                                                // forget, to be forgotten at the next start.
+        self.galaxy_signed_out();
+        let gog = "gog:"; // (not shown)
+        crate::achievements::clear_achievements_of(ui, gog);
+        // Before the save, which writes down a key the keyring could not be told to
+        // forget, to be forgotten at the next start.
         self.keeper.forget(bilby_core::secrets::GOG);
         self.share_gog_library();
         self.update_state(ui, |state| state.gog = None);

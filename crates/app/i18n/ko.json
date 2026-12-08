@@ -2414,5 +2414,13 @@
  "Avatars": "아바타",
  "Guide": "가이드",
  "Manual": "설명서",
- "Wallpapers": "배경화면"
+ "Wallpapers": "배경화면",
+ "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.": "GOG 게임은 업적, 통계, 순위표를 GOG Galaxy를 통해 기록하지만 Bilby는 GOG Galaxy를 사용하지 않습니다. Bilby에서 시작한 GOG 게임이 실행되는 동안 Bilby는 그 대신 Comet을 실행합니다. 이를 위해 만든 공개 프로그램으로, 획득한 것이 GOG 계정에 반영되게 합니다. Comet은 처음에 제작자에게서 받아옵니다. 실행되는 동안 GOG 로그인 정보를 받으며 아무것도 보관하지 않습니다. 아직 Comet을 찾지 못하는 게임도 일부 있습니다.",
+ "Record achievements in GOG games": "GOG 게임의 업적 기록",
+ "Comet could not be started, so what this game records may not reach your GOG account: {}": "Comet을 시작할 수 없어 이 게임이 기록하는 내용이 GOG 계정에 반영되지 않을 수 있습니다: {}",
+ "Comet did not start.": "Comet이 시작되지 않았습니다.",
+ "Comet is not made for this system.": "Comet은 이 시스템용이 아닙니다.",
+ "Sign in to GOG in Settings.": "설정에서 GOG에 로그인하세요.",
+ "That folder cannot be used.": "그 폴더는 사용할 수 없습니다.",
+ "That is not a GOG account.": "GOG 계정이 아닙니다."
 }

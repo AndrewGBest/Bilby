@@ -117,6 +117,9 @@ pub struct Settings {
     /// Games the person puts on their Steam or GOG wishlist are brought into their
     /// favourites (see `wishlist`), unless this is set.
     pub leave_wishlists: bool,
+    /// GOG games the store starts get no stand-in for GOG Galaxy (Comet, see `galaxy`),
+    /// so what they record does not reach the person's GOG account, if this is set.
+    pub leave_galaxy: bool,
     /// Install updates to the library's apps as they are found, without being asked.
     /// Off unless the person switched it on. (An app may say otherwise for itself.)
     pub auto_update: bool,
