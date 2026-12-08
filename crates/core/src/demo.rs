@@ -1258,6 +1258,18 @@ impl Http for DemoHttp {
         if url == crate::gog_account::OWNED_URL && authorization == "Bearer demo-gog-key" {
             return Ok(json!({ "owned": [1207658924u64, 1495134320u64] }).to_string());
         }
+        // Its achievements in Starfall Tactics, to the key for that game.
+        if url == format!("{}?locale=en-US", crate::achievements::gog_url("51234567890123456", "48628349957132247"))
+            && authorization == "Bearer demo-saves-key"
+        {
+            return Ok(json!({ "total_count": 2, "items": [
+                { "achievement_key": "win", "visible": true, "name": "First Victory", "description": "Win a battle",
+                  "date_unlocked": "2026-11-30T18:00:00+0000", "rarity": 61.0 },
+                { "achievement_key": "fleet", "visible": true, "name": "Admiral", "description": "Command a fleet of ten",
+                  "date_unlocked": null, "rarity": 8.5 },
+            ] })
+            .to_string());
+        }
         // Its saves of Starfall Tactics in GOG's cloud, to the key for that game.
         if url == DEMO_SAVES && authorization == "Bearer demo-saves-key" {
             let cloud = DEMO_CLOUD.lock().unwrap();

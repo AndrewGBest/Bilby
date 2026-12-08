@@ -80,7 +80,7 @@ impl App {
 
     /// The key for one game's saves, asked for with the person's lasting GOG key: one
     /// at a time with GOG's other keys, as they are swapped (see `gog_working_key`).
-    fn gog_saves_key(&self, client: &Client) -> bilby_core::Result<Cloud> {
+    pub(crate) fn gog_saves_key(&self, client: &Client) -> bilby_core::Result<Cloud> {
         let _one_at_a_time = self.gog_renewing.lock().unwrap_or_else(|e| e.into_inner());
         let signed_out = || Error::Unsupported("Sign in to GOG in Settings to keep your saves in GOG's cloud.".into());
         let lasting = self.keeper.take(bilby_core::secrets::GOG).ok_or_else(signed_out)?;

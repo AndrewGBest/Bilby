@@ -290,6 +290,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         prices_asked: Mutex::new(None),
         asking_prices: std::sync::atomic::AtomicBool::new(false),
         gog_wishlist_asked: Mutex::new(None),
+        gog_clients: Mutex::new(HashMap::new()),
+        gog_game_keys: Mutex::new(HashMap::new()),
         saves_locks: Mutex::new(HashMap::new()),
         playing: Mutex::new(Default::default()),
         key_refused: AtomicBool::new(false),

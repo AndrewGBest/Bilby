@@ -178,7 +178,7 @@ impl App {
         }
         self.say_steam_key(ui, 0, "");
         // What was shown with it goes with it.
-        crate::achievements::clear_achievements(ui);
+        crate::achievements::clear_achievements_of(ui, "steam:"); // (not shown)
         let session = self.dirs.config.join("steam-session");
         if !made {
             if signing_out {
