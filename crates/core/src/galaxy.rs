@@ -30,8 +30,8 @@
 //! Kingdom Come, by Comet's list) first ask Windows to start Galaxy's service,
 //! `GalaxyCommunication`, and give up when there is none. Galaxy installs it; under
 //! Proton nothing has. So, once for each Windows game's own Windows, the store puts
-//! in the stand-in Comet's makers publish for it (an empty service that only waits
-//! to be stopped) and registers it with Windows' own `sc`, as their script does.
+//! in the stand-in Comet's makers publish for it (an empty service that does nothing
+//! but be there) and registers it with Windows' own `sc`, as their script does.
 //! The game then goes on to speak to Comet. The script's third program, which lets
 //! people who are not administrators start the service, is not needed: under Proton
 //! everyone is.
@@ -196,21 +196,40 @@ pub fn has_service(prefix: &Path) -> bool {
 }
 
 /// Put the stand-in for Galaxy's service where Galaxy keeps it in this Windows (a
-/// Proton prefix), and register it with Windows' own `sc`, run by `runner` with the
-/// Proton the game runs on. Once: a Windows that has it already is left as it is.
+/// Proton prefix), and register it with Windows' own `sc`, run by `runner` as the
+/// game's own launcher runs it: with the game's number, its run recipe and the Proton
+/// chosen for it, so that no other Proton goes through its Windows. Once: a Windows
+/// that has it registered is left as it is (its file put back if it went). Says
+/// whether it was registered now.
+///
+/// Never in a game's way for long: what does not finish in a minute and a half is
+/// stopped. Two at once in one Windows are fine: the second finds the first's.
+///
 /// \[Run for real on 2026-12-08 with umu-launcher 1.4.4 in a new prefix: registered
-/// in about 40 seconds, most of it the prefix being made; `sc start` then started it.
-/// That a game which needs it then finds Comet has not been seen.\]
-pub fn put_service(runner: &Path, prefix: &Path, service: &Path) -> Result<()> {
-    if has_service(prefix) {
-        return Ok(());
-    }
+/// in about 40 seconds, most of it the prefix being made; `sc start` then left it
+/// starting (it never says it is running, which is all a game waits for), and both
+/// `sc` and Wine itself ended. That a game which needs it then finds Comet has not been
+/// seen.\]
+pub fn put_service(runner: &Path, prefix: &Path, service: &Path) -> Result<bool> {
     let redists = prefix.join("drive_c").join("ProgramData").join("GOG.com").join("Galaxy").join("redists"); // (not shown)
     std::fs::create_dir_all(&redists)?;
-    std::fs::copy(service, redists.join(SERVICE))?;
+    if !redists.join(SERVICE).is_file() {
+        std::fs::copy(service, redists.join(SERVICE))?;
+    }
+    if has_service(prefix) {
+        return Ok(false);
+    }
     let binpath = format!("binpath={SERVICE_AT}"); // (not shown)
     let args = ["create", "GalaxyCommunication", binpath.as_str()]; // (not shown)
-    crate::winrun::run(runner, prefix, Path::new("sc"), &args, &mut |_, _| true)
+    let said = prefix.parent().map(crate::winrun::kept_beside).unwrap_or_default();
+    let began = std::time::Instant::now();
+    let mut in_time = |_: u64, _: Option<u64>| began.elapsed() < std::time::Duration::from_secs(90);
+    match crate::winrun::run_with(runner, prefix, Path::new("sc"), &args, &said, &mut in_time, &mut || false) {
+        Ok(()) => Ok(true),
+        // Another start of the same game registered it meanwhile.
+        Err(_) if has_service(prefix) => Ok(false),
+        Err(e) => Err(e),
+    }
 }
 
 /// What Comet is given to stand in for Galaxy: the account's two keys and its

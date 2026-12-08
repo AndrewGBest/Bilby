@@ -787,7 +787,7 @@ pub fn install(
 /// What is written beside a program for its launcher to read at each start (see
 /// [`set_game`] and [`write_recipe`]), read back as names and values: the game's
 /// number first, its recipe after, so that the recipe has the last word there too.
-fn kept_beside(folder: &Path) -> Vec<(String, String)> {
+pub(crate) fn kept_beside(folder: &Path) -> Vec<(String, String)> {
     [game_file(folder), recipe_file(folder)]
         .iter()
         .filter_map(|file| std::fs::read_to_string(file).ok())

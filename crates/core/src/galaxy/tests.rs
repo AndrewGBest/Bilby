@@ -211,23 +211,27 @@ fn galaxy_s_service_is_put_where_galaxy_keeps_it_and_registered_once() {
     std::fs::create_dir_all(&dirs.cache).unwrap();
     std::fs::write(
         &runner,
-        "#!/bin/sh\necho \"$@\" >> \"$WINEPREFIX/../asked\"\nprintf '[System\\\\\\\\ControlSet001\\\\\\\\Services\\\\\\\\GalaxyCommunication] 1\\n' >> \"$WINEPREFIX/system.reg\"\n",
+        "#!/bin/sh\nprintf '%s\\n' \"GAMEID=$GAMEID $*\" >> \"$WINEPREFIX/../asked\"\nprintf '[System\\\\\\\\ControlSet001\\\\\\\\Services\\\\\\\\GalaxyCommunication] 1\\n' >> \"$WINEPREFIX/system.reg\"\n",
     )
     .unwrap();
     std::fs::set_permissions(&runner, std::fs::Permissions::from_mode(0o755)).unwrap();
     let service = dirs.cache.join("service.exe");
     std::fs::write(&service, b"MZ service").unwrap();
+    // As the game's own launcher is run: with what is kept beside it.
+    std::fs::write(prefix.join("../game"), "export GAMEID='umu-1135892318'\nexport STORE='gog'\n").unwrap();
     assert!(!has_service(&prefix));
-    put_service(&runner, &prefix, &service).unwrap();
+    assert!(put_service(&runner, &prefix, &service).unwrap(), "registered now");
     assert!(has_service(&prefix));
     let put = prefix.join("drive_c/ProgramData/GOG.com/Galaxy/redists/GalaxyCommunication.exe");
-    assert_eq!(std::fs::read(put).unwrap(), b"MZ service");
+    assert_eq!(std::fs::read(&put).unwrap(), b"MZ service");
     let asked = std::fs::read_to_string(prefix.join("../asked")).unwrap();
     assert_eq!(
         asked,
-        "sc create GalaxyCommunication binpath=C:\\ProgramData\\GOG.com\\Galaxy\\redists\\GalaxyCommunication.exe\n"
+        "GAMEID=umu-1135892318 sc create GalaxyCommunication binpath=C:\\ProgramData\\GOG.com\\Galaxy\\redists\\GalaxyCommunication.exe\n"
     );
-    // Once: a Windows that has it is left as it is.
-    put_service(&runner, &prefix, &service).unwrap();
+    // Once: a Windows that has it is left as it is, its file put back if it went.
+    std::fs::remove_file(&put).unwrap();
+    assert!(!put_service(&runner, &prefix, &service).unwrap());
     assert_eq!(std::fs::read_to_string(prefix.join("../asked")).unwrap(), asked);
+    assert!(put.is_file());
 }
