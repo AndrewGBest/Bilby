@@ -92,10 +92,17 @@ pub fn fetch_from(
     sha256: &str,
     progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
 ) -> Result<PathBuf> {
+    // One fetch at a time (one after a GOG install and one as its game starts, say):
+    // the second finds the first's.
+    static FETCHING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _one_at_a_time = FETCHING.lock().unwrap_or_else(|e| e.into_inner());
     let home = home(dirs);
     std::fs::create_dir_all(&home)?;
     let target = home.join(format!("comet-{COMET_VERSION}")); // (not shown)
-    let part = home.join(".fetching"); // (not shown)
+    if target.is_file() {
+        return Ok(target);
+    }
+    let part = home.join(format!(".fetching-{}", std::process::id())); // (not shown)
     let actual = http.download(url, &part, progress)?;
     if !actual.eq_ignore_ascii_case(sha256) {
         let _ = std::fs::remove_file(&part);
@@ -191,7 +198,9 @@ impl Running {
 }
 
 /// Does something answer on Galaxy's port already: Galaxy itself, or a Comet that
-/// another launcher started (perhaps for another GOG account)?
+/// another launcher started (perhaps for another GOG account)? \[Comet takes any
+/// connection for a game's: one that another launcher started to end with its game
+/// may then end 15 seconds after this, if its game has not yet spoken to it.\]
 pub fn port_taken() -> bool {
     let galaxy = std::net::SocketAddr::from(([127, 0, 0, 1], 9977));
     std::net::TcpStream::connect_timeout(&galaxy, std::time::Duration::from_millis(300)).is_ok()
@@ -264,8 +273,9 @@ pub fn start(program: &Path, account: &Account, data: &Path, private: &Path) -> 
                 return Err(std::io::Error::last_os_error());
             }
             // The store ended already, before that was asked.
+            // (An error made without allocating: nothing else is safe here.)
             if libc::getppid() != store {
-                return Err(std::io::Error::other("gone"));
+                return Err(std::io::Error::from_raw_os_error(libc::ESRCH));
             }
             Ok(())
         });
