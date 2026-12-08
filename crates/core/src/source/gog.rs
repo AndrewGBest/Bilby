@@ -35,9 +35,9 @@ pub struct Gog {
     owned: Arc<std::sync::RwLock<Vec<u64>>>,
 }
 
-/// What is said of a GOG game that is made for Windows only, on Linux. GOG has no
-/// program of its own for Linux, so this names the ones people use.
-pub const ON_LINUX: &str = "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.";
+/// What is said of a GOG game that is made for Windows only, on Linux: the store
+/// installs and starts it there itself, through Proton.
+pub const ON_LINUX: &str = "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.";
 
 /// A game's page on gog.com, from the name GOG gives it in addresses.
 pub fn store_page(slug: &str) -> String {

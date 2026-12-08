@@ -1805,7 +1805,6 @@
  "Works for {} of {} people on systems like yours": "在与你类似的系统上,{} / {} 人表示有效",
  "Works for {} of {} people, none of them on a system like yours": "{} / {} 人表示有效,但其中没有人使用与你类似的系统",
  "Your own recipe": "你自己的配方",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "为 Windows 制作:GOG 没有它的 Linux 版本。购买后可通过 Proton 在 Linux 上运行,大多数游戏都能运行,但并非全部。Heroic Games Launcher 和 Lutris 就是这样安装并运行 GOG 游戏的。",
  "Add-ons": "附加内容",
  "Sold separately, to add to {}. Each needs the game itself.": "单独出售,用于添加到 {}。每一项都需要游戏本体。",
  "An add-on for {}. It needs that game to be of any use.": "{} 的附加内容。需要先有该游戏才能使用。",
@@ -2429,5 +2428,6 @@
  "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.": "已在此游戏的 Windows 中设置 GOG Galaxy 服务，供那些先查找它再查找 Comet 的游戏使用。",
  "The file that was fetched could not be read.": "无法读取已下载的文件。",
  "Tell GOG how long you play": "告诉 GOG 你玩了多久",
- "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "当你从 Bilby 启动的 GOG 游戏结束时，Bilby 会像 GOG Galaxy 一样告诉 GOG 你何时玩了它以及玩了多少分钟，让这段时间显示在你的 GOG 账户中。如果无法连接 GOG，Bilby 会在下次可以时告诉它。不会发送关于该游戏的其他任何信息。"
+ "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "当你从 Bilby 启动的 GOG 游戏结束时，Bilby 会像 GOG Galaxy 一样告诉 GOG 你何时玩了它以及玩了多少分钟，让这段时间显示在你的 GOG 账户中。如果无法连接 GOG，Bilby 会在下次可以时告诉它。不会发送关于该游戏的其他任何信息。",
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "为 Windows 制作:GOG 没有它的 Linux 版本。购买后可通过 Proton 在 Linux 上运行,大多数游戏都能运行,但并非全部。"
 }

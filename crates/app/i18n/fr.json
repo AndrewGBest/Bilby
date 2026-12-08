@@ -1819,7 +1819,6 @@
  "Works for {} of {} people on systems like yours": "Fonctionne pour {} personnes sur {} avec un système comme le vôtre",
  "Works for {} of {} people, none of them on a system like yours": "Fonctionne pour {} personnes sur {}, aucune avec un système comme le vôtre",
  "Your own recipe": "Votre propre recette",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all. Heroic Games Launcher and Lutris install and run GOG games that way.": "Conçu pour Windows : GOG n'en propose pas de version Linux. Une fois acheté, il fonctionne sous Linux grâce à Proton, qui marche pour la plupart des jeux mais pas tous. Heroic Games Launcher et Lutris installent et lancent les jeux GOG de cette façon.",
  "Add-ons": "Extensions",
  "Sold separately, to add to {}. Each needs the game itself.": "Vendues séparément, à ajouter à {}. Chacune nécessite le jeu lui-même.",
  "An add-on for {}. It needs that game to be of any use.": "Une extension pour {}. Elle nécessite ce jeu pour servir à quelque chose.",
@@ -2464,5 +2463,6 @@
  "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.": "Le service de GOG Galaxy a été installé dans le Windows de ce jeu, pour les jeux qui le cherchent avant de chercher Comet.",
  "The file that was fetched could not be read.": "Le fichier téléchargé n'a pas pu être lu.",
  "Tell GOG how long you play": "Indiquer à GOG combien de temps tu joues",
- "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "Quand un jeu GOG que tu as lancé depuis Bilby se termine, Bilby indique à GOG quand tu y as joué et pendant combien de minutes, comme le fait GOG Galaxy, pour que ce temps apparaisse dans ton compte GOG. Si GOG est injoignable, Bilby le lui indique dès que possible. Rien d'autre sur le jeu n'est envoyé."
+ "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "Quand un jeu GOG que tu as lancé depuis Bilby se termine, Bilby indique à GOG quand tu y as joué et pendant combien de minutes, comme le fait GOG Galaxy, pour que ce temps apparaisse dans ton compte GOG. Si GOG est injoignable, Bilby le lui indique dès que possible. Rien d'autre sur le jeu n'est envoyé.",
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Conçu pour Windows : GOG n'en propose pas de version Linux. Une fois acheté, il fonctionne sous Linux grâce à Proton, qui marche pour la plupart des jeux mais pas tous."
 }
