@@ -43,6 +43,7 @@ mod achievements;
 mod cards;
 mod details;
 mod device;
+mod extras;
 mod pages;
 mod pictures;
 mod recipes;
@@ -343,6 +344,12 @@ pub struct App {
     /// Keys for GOG games (for their achievements), by the game's client: the key,
     /// the account's number, when it was had, and for which sign-in.
     gog_game_keys: Mutex<HashMap<String, (String, String, std::time::Instant, u64)>>,
+    /// What comes with the GOG game on the page, as listed there: the game's number and
+    /// each one's, in the list's order.
+    extras_shown: Mutex<Vec<(u64, u64)>>,
+    /// What comes with GOG games that is being downloaded now: each game's number and
+    /// the extra's. One at a time of each.
+    extras_fetching: Mutex<std::collections::HashSet<(u64, u64)>>,
     /// One sync of a game's saves at a time, by GOG's number for the game.
     saves_locks: Mutex<HashMap<u64, Arc<Mutex<()>>>>,
     /// What the store started and is running now, by app id (as far as the store can

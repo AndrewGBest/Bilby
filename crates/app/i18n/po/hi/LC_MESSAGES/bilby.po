@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "स्रोत: {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "साथ में मिलता है"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "साथ में मिलता है"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "कमांड"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "डाउनलोड करें"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "डाउनलोड करें"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "फिर भी डाउनलोड करें"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "{} डाउनलोड करें"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "{} डाउनलोड करें"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "{} डाउनलोड करें"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "{} डाउनलोड करें"
 
@@ -4445,6 +4465,10 @@ msgstr "आपके सिस्टम की कीरिंग लॉक ह�
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "GOG पर आपके गेम"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "GOG पर गेम के साथ आपका। हर एक आपके डाउनलोड फ़ोल्डर में सहेजा जाता है।"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

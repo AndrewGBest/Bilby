@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "Proviene da {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "Incluso"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "Incluso"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Comando"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "Scarica"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "Scarica"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "Scarica comunque"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "Scarica {}"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "Scarica {}"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "Scarica {}"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "Scarica {}"
 
@@ -4445,6 +4465,10 @@ msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi co
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "Tuoi su GOG"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "Tuo insieme al gioco su GOG. Ognuno viene salvato nella tua cartella dei download."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

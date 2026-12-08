@@ -225,10 +225,20 @@ pub fn renew(http: &dyn Http, lasting: &str) -> Result<Keys> {
 /// much is to come, not for telling whether a file is whole.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct Part {
+    /// A text for an installer's files, a number for what comes with a game.
+    #[serde(deserialize_with = "text_or_number")]
     pub id: String,
     #[serde(default)]
     pub size: u64,
     pub downlink: String,
+}
+
+fn text_or_number<'de, D: serde::Deserializer<'de>>(said: D) -> std::result::Result<String, D::Error> {
+    match serde_json::Value::deserialize(said)? {
+        serde_json::Value::String(text) => Ok(text),
+        serde_json::Value::Number(number) => Ok(number.to_string()),
+        _ => Err(serde::de::Error::custom("neither a text nor a number")),
+    }
 }
 
 /// An installer of a game: for one system, in one language, in one or more files.
@@ -275,6 +285,57 @@ pub fn installers(id: u64, answer: &str) -> Result<Vec<Installer>> {
         installer.files.retain(|part| is_downlink(id, &part.downlink));
     }
     found.retain(|installer| !installer.files.is_empty());
+    Ok(found)
+}
+
+/// Something that comes with a game the account owns, to keep beside it: its
+/// soundtrack, a manual, an artbook, wallpapers. Nothing to install.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
+pub struct Extra {
+    pub id: u64,
+    /// GOG's own words for it: "soundtrack (MP3)", "manual".
+    #[serde(default)]
+    pub name: String,
+    /// What kind it is, as GOG groups them: "audio", "manuals", "wallpapers".
+    #[serde(default, rename = "type")]
+    pub kind: String,
+    /// How many files it is, as GOG counts them (wallpapers come many to a file).
+    #[serde(default)]
+    pub count: u32,
+    #[serde(default)]
+    pub total_size: u64,
+    #[serde(default)]
+    pub files: Vec<Part>,
+}
+
+/// What comes with a game, from what [`product_url`] answered: as for its
+/// installers, only files at GOG's own address for that very game are kept.
+pub fn extras(id: u64, answer: &str) -> Result<Vec<Extra>> {
+    #[derive(Deserialize)]
+    struct Product {
+        #[serde(default)]
+        downloads: Option<Downloads>,
+    }
+    #[derive(Deserialize)]
+    struct Downloads {
+        #[serde(default)]
+        bonus_content: Vec<serde_json::Value>,
+    }
+    let product: Product =
+        serde_json::from_str(answer).map_err(|_| Error::Parse("GOG's answer could not be read.".into()))?;
+    // One that GOG words oddly is passed over, not the rest.
+    let mut found: Vec<Extra> = product
+        .downloads
+        .map(|d| d.bonus_content)
+        .unwrap_or_default()
+        .into_iter()
+        .filter_map(|one| serde_json::from_value::<Extra>(one).ok())
+        .collect();
+    for extra in &mut found {
+        extra.files.retain(|part| is_downlink(id, &part.downlink));
+        extra.name = extra.name.trim().chars().take(100).collect();
+    }
+    found.retain(|extra| !extra.files.is_empty() && !extra.name.is_empty());
     Ok(found)
 }
 
@@ -436,6 +497,34 @@ pub fn fetch(
     folder: &std::path::Path,
     progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
 ) -> Result<Vec<std::path::PathBuf>> {
+    fetch_parts(http, id, installer, access, folder, progress, false)
+}
+
+/// The same for what comes with a game (see [`Extra`]): GOG names a sum for each of
+/// its files, as for an installer's, but keeps none at that address for most of
+/// them. [Seen 2026-12-07 for every one of a game's four extras.] A sum GOG has no
+/// file for is taken as none: such a file is not a program, and comes over https
+/// from GOG's own servers. One that is there and does not add up is still refused.
+pub fn fetch_extra(
+    http: &dyn Http,
+    id: u64,
+    extra: &Installer,
+    access: &str,
+    folder: &std::path::Path,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<Vec<std::path::PathBuf>> {
+    fetch_parts(http, id, extra, access, folder, progress, true)
+}
+
+fn fetch_parts(
+    http: &dyn Http,
+    id: u64,
+    installer: &Installer,
+    access: &str,
+    folder: &std::path::Path,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+    no_sum_is_none: bool,
+) -> Result<Vec<std::path::PathBuf>> {
     std::fs::create_dir_all(folder)?;
     let listed = installer.files.iter().fold(0u64, |sum, part| sum.saturating_add(part.size));
     let whole = listed.max(installer.total_size).max(1);
@@ -466,11 +555,14 @@ pub fn fetch(
         // length to the byte, which the listing does not give.
         let wanted = match place.checksum.is_empty() {
             true => None,
-            false => {
-                let said = http.get(&place.checksum).map_err(quietly)?;
-                let md5 = md5_in(&said).ok_or_else(|| Error::Parse("GOG's answer could not be read.".into()))?;
-                Some((md5, size_in(&said)))
-            }
+            false => match http.get(&place.checksum) {
+                Err(Error::NotFound(_) | Error::Status { code: 404, .. }) if no_sum_is_none => None,
+                said => {
+                    let said = said.map_err(quietly)?;
+                    let md5 = md5_in(&said).ok_or_else(|| Error::Parse("GOG's answer could not be read.".into()))?;
+                    Some((md5, size_in(&said)))
+                }
+            },
         };
         let mut tell = |here: u64| progress(before.saturating_add(here).min(whole), Some(whole));
         // As long as GOG says it is, to the byte, and adding up: where GOG gives a sum.
@@ -512,6 +604,29 @@ pub fn fetch(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn what_comes_with_a_game_is_read_from_gogs_own_addresses_only() {
+        let answer = r#"{"id":7,"downloads":{"installers":[],"bonus_content":[
+            {"id":11,"name":" soundtrack (MP3) ","type":"audio","count":1,"total_size":314572800,
+             "files":[{"id":11,"size":314572800,"downlink":"https://api.gog.com/products/7/downlink/product_bonus/11"}]},
+            {"id":12,"name":"wallpapers","type":"wallpapers","count":18,"total_size":100663296,
+             "files":[{"id":12,"size":100663296,"downlink":"https://example.org/products/7/downlink/product_bonus/12"}]},
+            {"id":13,"name":"manual","type":"manuals","files":[
+             {"id":13,"size":5,"downlink":"https://api.gog.com/products/8/downlink/product_bonus/13"}]},
+            {"id":"odd"}]}}"#;
+        let found = extras(7, answer).unwrap();
+        // Another site's address, or another game's, is dropped with what it was for;
+        // one GOG words oddly is passed over.
+        assert_eq!(found.len(), 1);
+        assert_eq!(
+            (found[0].id, found[0].name.as_str(), found[0].kind.as_str(), found[0].count),
+            (11, "soundtrack (MP3)", "audio", 1)
+        );
+        assert_eq!(found[0].total_size, 314_572_800);
+        assert!(extras(7, r#"{"downloads":null}"#).unwrap().is_empty());
+        assert!(extras(7, "<html>").is_err());
+    }
 
     #[test]
     fn longboards_answer_is_a_code_a_no_or_silence_from_one_too_old() {
@@ -565,6 +680,14 @@ mod tests {
             if url.ends_with(".xml?token=abc") {
                 self.asked.lock().unwrap().push(url.to_string());
                 let md5 = self.md5.lock().unwrap().clone();
+                // As GOG answers for most extras: it names a sum it keeps no file of.
+                if md5 == "none kept" {
+                    return Err(Error::Status { code: 404, url: url.to_string() });
+                }
+                // The same, as Bilby's own connection words a 404.
+                if md5 == "nothing there" {
+                    return Err(Error::NotFound(url.to_string()));
+                }
                 return Ok(format!(
                     r#"<file name="setup" available="1" md5="{md5}" chunks="1" total_size="11"></file>"#
                 ));
@@ -791,6 +914,29 @@ mod tests {
 
         // An account that does not own the game gets nothing.
         assert!(fetch(&gog, 7, &installer, "ANOTHER", &folder, &mut |_, _| true).is_err());
+
+        // A sum GOG keeps no file of: an installer is refused, what comes with a game
+        // is taken as it comes.
+        *gog.sends.lock().unwrap() = b"hello world".to_vec();
+        *gog.md5.lock().unwrap() = "none kept".to_string();
+        let _ = std::fs::remove_file(&files[0]);
+        let unchecked = fetch(&gog, 7, &installer, "WORKING", &folder, &mut |_, _| true).expect_err("refused");
+        assert!(
+            matches!(unchecked, Error::Status { code: 404, .. }),
+            "an installer is not taken unchecked: {unchecked}"
+        );
+        assert!(!files[0].exists());
+        for answer in ["none kept", "nothing there"] {
+            *gog.md5.lock().unwrap() = answer.to_string();
+            let taken = fetch_extra(&gog, 7, &installer, "WORKING", &folder, &mut |_, _| true).unwrap();
+            assert_eq!(std::fs::read(&taken[0]).unwrap(), b"hello world");
+            std::fs::remove_file(&taken[0]).unwrap();
+        }
+        // A sum that is there and does not add up: refused for extras too.
+        *gog.md5.lock().unwrap() = "0123456789abcdef0123456789abcdef".to_string();
+        let mismatch = fetch_extra(&gog, 7, &installer, "WORKING", &folder, &mut |_, _| true).expect_err("refused");
+        assert!(mismatch.to_string().contains("did not arrive as GOG says"), "{mismatch}");
+        assert!(!files[0].exists());
 
         // A checksum GOG pointed to and that cannot be read: the file is not taken
         // unchecked, and nothing is left under its name.

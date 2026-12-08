@@ -2400,5 +2400,19 @@
  ],
  "Achievements earned: {} of {}": "解除した実績：{} / {}",
  "Show all ({})": "すべて表示（{}）",
- "That is not a Steam account's number.": "これは Steam アカウントの番号ではありません。"
+ "That is not a Steam account's number.": "これは Steam アカウントの番号ではありません。",
+ "Comes with it": "付属品",
+ "Yours with the game on GOG. Each is saved to your downloads folder.": "GOG のゲームに付いてくるものです。それぞれダウンロードフォルダーに保存されます。",
+ "Could not download it: {}": "ダウンロードできませんでした：{}",
+ "Downloading…": "ダウンロード中…",
+ "GOG no longer lists that for this game.": "GOG はこのゲームでそれをもう提供していません。",
+ "Saved to {}": "{} に保存しました",
+ "{n} file": [
+  "{n} 個のファイル"
+ ],
+ "Artwork": "アートワーク",
+ "Avatars": "アバター",
+ "Guide": "ガイド",
+ "Manual": "マニュアル",
+ "Wallpapers": "壁紙"
 }

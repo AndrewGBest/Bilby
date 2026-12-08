@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "출처: {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "함께 제공"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "함께 제공"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "명령어"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "다운로드"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "다운로드"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "그래도 다운로드"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "{} 다운로드"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "{} 다운로드"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "{} 다운로드"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "{} 다운로드"
 
@@ -4440,6 +4460,10 @@ msgstr "시스템 키링이 잠겨 있거나 응답하지 않았습니다. 키�
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "GOG의 내 게임"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "GOG에서 게임과 함께 받은 것입니다. 각각 다운로드 폴더에 저장됩니다."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

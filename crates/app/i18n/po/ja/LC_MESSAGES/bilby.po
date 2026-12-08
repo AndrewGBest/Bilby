@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "提供元：{}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "付属品"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "付属品"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "コマンド"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "ダウンロード"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "ダウンロード"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "それでもダウンロード"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "{} をダウンロード"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "{} をダウンロード"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "{} をダウンロード"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "{} をダウンロード"
 
@@ -4440,6 +4460,10 @@ msgstr "システムのキーリングがロックされているか、応答し
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "GOG にあるあなたのゲーム"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "GOG のゲームに付いてくるものです。それぞれダウンロードフォルダーに保存されます。"
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

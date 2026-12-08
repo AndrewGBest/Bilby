@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "Vem de {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "Incluído"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "Incluído"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Comando"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "Transferir"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "Transferir"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "Baixar mesmo assim"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "Baixar {}"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "Baixar {}"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "Baixar {}"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "Baixar {}"
 
@@ -4445,6 +4465,10 @@ msgstr "O chaveiro do seu sistema está bloqueado ou não respondeu. Os logins g
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "Seus na GOG"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "Seu junto com o jogo na GOG. Cada um é salvo na sua pasta de downloads."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

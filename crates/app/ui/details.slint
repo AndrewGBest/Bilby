@@ -800,6 +800,44 @@ component AchievementsPanel inherits VerticalLayout {
     }
 }
 
+// What comes with a GOG game the person owns, each a press from their downloads
+// folder: nothing to install.
+component ExtrasPanel inherits VerticalLayout {
+    spacing: 8px;
+    Text { text: @tr("Comes with it"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
+    Text { text: @tr("Yours with the game on GOG. Each is saved to your downloads folder."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+    for extra[i] in Store.extras : Rectangle {
+        height: max(52px, row.preferred-height);
+        border-radius: Theme.corner-large;
+        background: Theme.surface;
+        border-width: 1px;
+        border-color: Theme.stroke;
+        row := HorizontalLayout {
+            padding: 10px;
+            padding-left: 14px;
+            padding-right: 10px;
+            spacing: 12px;
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: center;
+                spacing: 2px;
+                Text { text: extra.name; color: Theme.text; font-size: Theme.text-body; font-weight: 600; wrap: word-wrap; }
+                Text { text: extra.state != "" ? extra.state : extra.about; color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+            }
+            VerticalLayout {
+                alignment: center;
+                if extra.busy : Busy { }
+                if !extra.busy : Button {
+                    text: @tr("Download");
+                    primary: false;
+                    accessible-label: @tr("Download {}", extra.name);
+                    clicked => { Store.download-extra(i); }
+                }
+            }
+        }
+    }
+}
+
 // What is sold to add to a game, as its store lists it: each with its price, and
 // a page of its own one press away.
 component AddOnsPanel inherits VerticalLayout {
@@ -2201,6 +2239,9 @@ export component DetailsBody inherits Rectangle {
 
             // Which of its achievements the person has.
             if Store.achievements-summary != "" : AchievementsPanel { }
+
+            // What comes with it, to download.
+            if Store.extras.length > 0 : ExtrasPanel { }
 
             // What its makers have written lately for the people who use it: their
             // announcements, in their own words, each with the way to the rest.

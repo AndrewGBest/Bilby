@@ -61,6 +61,8 @@ PUT_TOGETHER = [
     "space", "delete", "search", "shift", "enter", "done",
     # An achievement earned before its store noted when.
     "Earned",
+    # Kinds of what comes with a GOG game.
+    "Music", "Manual", "Wallpapers", "Artwork", "Guide", "Video", "Avatars", "Add-ons",
 ]
 # Counts the code makes without naming both forms where it does (`plural(n, "app")`,
 # and how long ago a date was, in the core). The rest are found by `counted(` and

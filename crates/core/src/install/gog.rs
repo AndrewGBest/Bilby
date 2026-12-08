@@ -90,6 +90,39 @@ pub fn put_into(asset_url: &str, outcome: &Outcome) -> Option<String> {
     Some(crate::model::AppId::new(crate::model::SourceKind::Gog, game.to_string()).to_string())
 }
 
+/// Fetch one of what comes with a game the person owns (see `gog_account::Extra`)
+/// into their downloads, beside its installers, each file checked where GOG keeps a
+/// sum for it (see `gog_account::fetch_extra`), and show where it is. Nothing is
+/// installed. Asked for with the account's working key (`access`). Each in a folder
+/// of its own, by GOG's number for it: two never take each other's files.
+#[allow(clippy::too_many_arguments)]
+pub fn save_extra(
+    http: &dyn Http,
+    dirs: &Dirs,
+    game: u64,
+    extra: u64,
+    access: &str,
+    open: &dyn Fn(&Path) -> Result<()>,
+    progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
+) -> Result<PathBuf> {
+    let all = gog_account::extras(game, &http.get(&gog_account::product_url(game))?)?;
+    let extra = all
+        .into_iter()
+        .find(|one| one.id == extra)
+        .ok_or_else(|| Error::NotFound("GOG no longer lists that for this game.".into()))?;
+    let kept = dirs.downloads.join("GOG").join(game.to_string()).join("Extras").join(extra.id.to_string()); // (not shown)
+    let files = gog_account::Installer {
+        os: String::new(),
+        language: String::new(),
+        version: None,
+        total_size: extra.total_size,
+        files: extra.files,
+    };
+    gog_account::fetch_extra(http, game, &files, access, &kept, progress)?;
+    let _ = open(&kept);
+    Ok(kept)
+}
+
 /// Fetch the installer and set the game up. See the module's own words.
 pub fn carry_out(
     http: &dyn Http,

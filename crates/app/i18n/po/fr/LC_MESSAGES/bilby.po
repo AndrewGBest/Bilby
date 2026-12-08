@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "Provient de {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "Inclus"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "Inclus"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Commande"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "Télécharger"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "Télécharger"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "Télécharger quand même"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "Télécharger {}"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "Télécharger {}"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "Télécharger {}"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "Télécharger {}"
 
@@ -4445,6 +4465,10 @@ msgstr "Le trousseau de votre système est verrouillé ou n'a pas répondu. Les 
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "À vous sur GOG"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "À toi avec le jeu sur GOG. Chacun est enregistré dans ton dossier de téléchargements."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

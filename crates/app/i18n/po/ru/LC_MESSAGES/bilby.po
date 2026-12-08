@@ -856,6 +856,14 @@ msgctxt "SourceRow"
 msgid "Comes from {}"
 msgstr "Источник: {}"
 
+msgctxt "ExtrasPanel"
+msgid "Comes with it"
+msgstr "В комплекте"
+
+msgctxt "TvShell"
+msgid "Comes with it"
+msgstr "В комплекте"
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Команда"
@@ -1084,6 +1092,10 @@ msgctxt "DetailsBody"
 msgid "Download"
 msgstr "Загрузить"
 
+msgctxt "ExtrasPanel"
+msgid "Download"
+msgstr "Загрузить"
+
 msgctxt "DetailsBody"
 msgid "Download anyway"
 msgstr "Всё равно скачать"
@@ -1113,6 +1125,14 @@ msgid "Download {}"
 msgstr "Скачать {}"
 
 msgctxt "AppTile"
+msgid "Download {}"
+msgstr "Скачать {}"
+
+msgctxt "ExtrasPanel"
+msgid "Download {}"
+msgstr "Скачать {}"
+
+msgctxt "TvShell"
 msgid "Download {}"
 msgstr "Скачать {}"
 
@@ -4450,6 +4470,10 @@ msgstr "Связка ключей вашей системы заблокиров
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
 msgstr "Ваши на GOG"
+
+msgctxt "ExtrasPanel"
+msgid "Yours with the game on GOG. Each is saved to your downloads folder."
+msgstr "Ваше вместе с игрой на GOG. Каждый файл сохраняется в папку загрузок."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

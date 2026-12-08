@@ -2434,5 +2434,20 @@
  ],
  "Achievements earned: {} of {}": "Freigeschaltete Errungenschaften: {} von {}",
  "Show all ({})": "Alle zeigen ({})",
- "That is not a Steam account's number.": "Das ist keine Steam-Kontonummer."
+ "That is not a Steam account's number.": "Das ist keine Steam-Kontonummer.",
+ "Comes with it": "Dabei",
+ "Yours with the game on GOG. Each is saved to your downloads folder.": "Gehört dir mit dem Spiel auf GOG. Jedes wird in deinem Download-Ordner gespeichert.",
+ "Could not download it: {}": "Konnte nicht heruntergeladen werden: {}",
+ "Downloading…": "Wird heruntergeladen…",
+ "GOG no longer lists that for this game.": "GOG bietet das für dieses Spiel nicht mehr an.",
+ "Saved to {}": "Gespeichert in {}",
+ "{n} file": [
+  "{n} Datei",
+  "{n} Dateien"
+ ],
+ "Artwork": "Artwork",
+ "Avatars": "Avatare",
+ "Guide": "Handbuch",
+ "Manual": "Anleitung",
+ "Wallpapers": "Hintergrundbilder"
 }

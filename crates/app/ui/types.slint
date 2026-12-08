@@ -241,6 +241,19 @@ export struct AchievementRow {
     rarity: string,
 }
 
+// Something that comes with a GOG game the person owns: its soundtrack, a manual.
+export struct ExtraRow {
+    // "Soundtrack (MP3)"
+    name: string,
+    // "audio  ·  300 MB"
+    about: string,
+    // "Downloading…", "Saved to …", or why not; "" before it is asked for.
+    state: string,
+    busy: bool,
+    // Which one it is, to be found again as its download moves on. (Not shown.)
+    key: string,
+}
+
 // Somewhere a review of the open app can be left.
 export struct ReviewPlace {
     // "odrs", or a store's short name ("steam").
@@ -636,6 +649,9 @@ export global Store {
     in property <[AchievementRow]> achievements;
     in property <string> achievements-summary;
     in property <string> achievements-hidden;
+    // What comes with a GOG game the person owns, each to download.
+    in property <[ExtraRow]> extras;
+    callback download-extra(int);
     // How a GOG game's saves stand in GOG's cloud; "" where it has none here.
     in property <string> cloud-saves;
     // Both sides changed since they were last in step: the person chooses which to keep.
