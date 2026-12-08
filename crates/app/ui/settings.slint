@@ -844,6 +844,12 @@ export component SettingsCards inherits Rectangle {
                     if Store.gog-state != 0 : Button { text: @tr("Stop waiting"); primary: false; accessible-label: @tr("Stop waiting for GOG"); clicked => { Store.gog-cancel(); } }
                     if Store.gog-signed-in && Store.gog-state == 0 : ConfirmButton { label: @tr("Sign out"); ask: @tr("Really sign out?"); name: @tr("Sign out of GOG"); ask-name: @tr("Confirm signing out of GOG"); confirmed => { Store.gog-signout(); } }
                 }
+                if Store.gog-signed-in && Store.gog-galaxy-possible : ToggleRow {
+                    title: @tr("Record achievements in GOG games");
+                    about: @tr("GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.");
+                    checked: Store.gog-galaxy;
+                    toggled(on) => { Store.set-gog-galaxy(on); }
+                }
             }
 
             if Store.settings-section == 4 && (Store.steam-signed-in || Store.gog-signed-in) : SettingsCard {

@@ -1361,6 +1361,10 @@ msgid "GOG"
 msgstr "GOG"
 
 msgctxt "SettingsCards"
+msgid "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet."
+msgstr "GOG 게임은 업적, 통계, 순위표를 GOG Galaxy를 통해 기록하지만 Bilby는 GOG Galaxy를 사용하지 않습니다. Bilby에서 시작한 GOG 게임이 실행되는 동안 Bilby는 그 대신 Comet을 실행합니다. 이를 위해 만든 공개 프로그램으로, 획득한 것이 GOG 계정에 반영되게 합니다. Comet은 처음에 제작자에게서 받아옵니다. 실행되는 동안 GOG 로그인 정보를 받으며 아무것도 보관하지 않습니다. 아직 Comet을 찾지 못하는 게임도 일부 있습니다."
+
+msgctxt "SettingsCards"
 msgid "Game controller"
 msgstr "게임 컨트롤러"
 
@@ -2690,6 +2694,14 @@ msgstr "홈과 검색에서 누구나 아는 앱 추천"
 msgctxt "SettingsCards"
 msgid "Recommendations"
 msgstr "추천"
+
+msgctxt "SettingsCards"
+msgid "Record achievements in GOG games"
+msgstr "GOG 게임의 업적 기록"
+
+msgctxt "TvShell"
+msgid "Record achievements in GOG games"
+msgstr "GOG 게임의 업적 기록"
 
 msgctxt "SettingsCards"
 msgid "Reduce motion"

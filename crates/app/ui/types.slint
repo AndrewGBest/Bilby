@@ -868,6 +868,10 @@ export global Store {
     in property <bool> gamepad;
     // Games put on a Steam or GOG wishlist are brought into the favourites.
     in property <bool> wishlists;
+    // GOG games started here get Comet in place of GOG Galaxy, so that what they
+    // record reaches the GOG account; and whether Comet is made for this system.
+    in property <bool> gog-galaxy;
+    in property <bool> gog-galaxy-possible;
     in property <bool> show-essentials;
     // Also show what does not run on this device (marked, and not installable).
     in property <bool> show-everything;
@@ -1081,6 +1085,7 @@ export global Store {
     callback remove-language-packs();
     callback set-gamepad(bool);
     callback set-wishlists(bool);
+    callback set-gog-galaxy(bool);
     callback set-essentials(bool);
     callback set-show-everything(bool);
     callback set-auto-update(bool);

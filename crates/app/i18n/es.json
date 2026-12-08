@@ -2449,5 +2449,15 @@
  "Avatars": "Avatares",
  "Guide": "Guía",
  "Manual": "Manual",
- "Wallpapers": "Fondos de pantalla"
+ "Wallpapers": "Fondos de pantalla",
+ "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.": "Los juegos de GOG guardan logros, estadísticas y clasificaciones a través de GOG Galaxy, que Bilby no usa. Mientras se ejecuta un juego de GOG que iniciaste desde Bilby, Bilby ejecuta Comet en su lugar, un programa abierto hecho para esto, para que lo que consigas llegue a tu cuenta de GOG. Comet se descarga de sus creadores la primera vez. Recibe tu inicio de sesión de GOG mientras se ejecuta y no guarda nada de él. Algunos juegos aún no lo encuentran.",
+ "Record achievements in GOG games": "Registrar logros en juegos de GOG",
+ "Comet could not be started, so what this game records may not reach your GOG account: {}": "No se pudo iniciar Comet, así que lo que registre este juego puede no llegar a tu cuenta de GOG: {}",
+ "Comet did not start.": "Comet no se inició.",
+ "Comet is not made for this system.": "Comet no está hecho para este sistema.",
+ "Sign in to GOG in Settings.": "Inicia sesión en GOG en Ajustes.",
+ "That folder cannot be used.": "No se puede usar esa carpeta.",
+ "That is not a GOG account.": "Esa no es una cuenta de GOG.",
+ "Another program already stands in for GOG Galaxy on this computer, such as Heroic's Comet: what games record goes to the GOG account it was given.": "Otro programa ya sustituye a GOG Galaxy en este ordenador, como el Comet de Heroic: lo que registren los juegos va a la cuenta de GOG que se le dio.",
+ "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "Este juego se inició mientras se ejecutaba otro juego de GOG, después de que GOG renovara tu inicio de sesión: lo que registre puede no llegar a tu cuenta de GOG. Vuelve a iniciarlo cuando el otro haya terminado."
 }

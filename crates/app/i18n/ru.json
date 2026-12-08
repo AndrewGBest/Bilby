@@ -2484,5 +2484,15 @@
  "Avatars": "Аватары",
  "Guide": "Руководство",
  "Manual": "Руководство пользователя",
- "Wallpapers": "Обои"
+ "Wallpapers": "Обои",
+ "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.": "Игры GOG сохраняют достижения, статистику и таблицы лидеров через GOG Galaxy, которым Bilby не пользуется. Пока идёт игра GOG, запущенная из Bilby, Bilby запускает вместо него Comet — открытую программу, созданную для этого, чтобы ваши достижения попадали в ваш аккаунт GOG. Comet загружается у его авторов при первом запуске. Пока он работает, он получает ваш вход в GOG и ничего из него не сохраняет. Некоторые игры его пока не находят.",
+ "Record achievements in GOG games": "Записывать достижения в играх GOG",
+ "Comet could not be started, so what this game records may not reach your GOG account: {}": "Не удалось запустить Comet, поэтому то, что записывает эта игра, может не попасть в ваш аккаунт GOG: {}",
+ "Comet did not start.": "Comet не запустился.",
+ "Comet is not made for this system.": "Comet не создан для этой системы.",
+ "Sign in to GOG in Settings.": "Войдите в GOG в настройках.",
+ "That folder cannot be used.": "Эту папку нельзя использовать.",
+ "That is not a GOG account.": "Это не аккаунт GOG.",
+ "Another program already stands in for GOG Galaxy on this computer, such as Heroic's Comet: what games record goes to the GOG account it was given.": "На этом компьютере GOG Galaxy уже заменяет другая программа, например Comet из Heroic: то, что записывают игры, уходит в тот аккаунт GOG, который ей дали.",
+ "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "Эта игра запущена, пока шла другая игра GOG, после того как GOG обновил ваш вход: то, что она записывает, может не попасть в ваш аккаунт GOG. Запустите её снова, когда другая закончится."
 }

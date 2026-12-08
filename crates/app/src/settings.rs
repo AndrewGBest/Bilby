@@ -191,6 +191,8 @@ impl App {
         store.set_language_packs(self.language_packs_line().into());
         store.set_gamepad(!settings.ignore_gamepad);
         store.set_wishlists(!settings.leave_wishlists);
+        store.set_gog_galaxy(!settings.leave_galaxy);
+        store.set_gog_galaxy_possible(bilby_core::galaxy::release().is_some());
         store.set_show_essentials(!settings.hide_essentials);
         store.set_show_everything(settings.show_everything);
         // Offered only on the real device, where what it needs was looked for.

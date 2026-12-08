@@ -2449,5 +2449,15 @@
  "Avatars": "अवतार",
  "Guide": "गाइड",
  "Manual": "मैनुअल",
- "Wallpapers": "वॉलपेपर"
+ "Wallpapers": "वॉलपेपर",
+ "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.": "GOG गेम उपलब्धियाँ, आँकड़े और लीडरबोर्ड GOG Galaxy के ज़रिए रखते हैं, जिसका Bilby उपयोग नहीं करता। जब Bilby से शुरू किया गया कोई GOG गेम चल रहा होता है, तब Bilby उसकी जगह Comet चलाता है, जो इसी के लिए बना एक खुला प्रोग्राम है, ताकि आप जो हासिल करें वह आपके GOG खाते तक पहुँचे। Comet पहली बार उसके निर्माताओं से लाया जाता है। चलते समय उसे आपका GOG साइन-इन मिलता है, और वह उसमें से कुछ भी नहीं रखता। कुछ गेम अभी उसे नहीं ढूँढ पाते।",
+ "Record achievements in GOG games": "GOG गेम में उपलब्धियाँ दर्ज करें",
+ "Comet could not be started, so what this game records may not reach your GOG account: {}": "Comet शुरू नहीं हो सका, इसलिए यह गेम जो दर्ज करता है वह शायद आपके GOG खाते तक न पहुँचे: {}",
+ "Comet did not start.": "Comet शुरू नहीं हुआ।",
+ "Comet is not made for this system.": "Comet इस सिस्टम के लिए नहीं बना है।",
+ "Sign in to GOG in Settings.": "सेटिंग्स में GOG में साइन इन करें।",
+ "That folder cannot be used.": "वह फ़ोल्डर उपयोग नहीं किया जा सकता।",
+ "That is not a GOG account.": "यह GOG खाता नहीं है।",
+ "Another program already stands in for GOG Galaxy on this computer, such as Heroic's Comet: what games record goes to the GOG account it was given.": "इस कंप्यूटर पर कोई दूसरा प्रोग्राम पहले से GOG Galaxy की जगह काम कर रहा है, जैसे Heroic का Comet: गेम जो दर्ज करते हैं वह उसे दिए गए GOG खाते में जाता है।",
+ "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.": "यह गेम तब शुरू हुआ जब कोई दूसरा GOG गेम चल रहा था, और GOG आपका साइन-इन नवीनीकृत कर चुका था: यह जो दर्ज करता है वह शायद आपके GOG खाते तक न पहुँचे। दूसरा गेम खत्म होने के बाद इसे फिर से शुरू करें।"
 }

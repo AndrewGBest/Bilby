@@ -544,3 +544,33 @@ fn the_wishlist_switch_is_in_settings_once_signed_in() {
     s.click("Sign in to Steam in a browser");
     assert!(s.has("Add wishlist games to Favourites"));
 }
+
+/// Comet stands in for GOG Galaxy only where the store starts GOG games itself.
+#[cfg(target_os = "linux")]
+#[test]
+fn the_switch_for_gog_achievements_is_in_settings_once_signed_in_on_every_layout() {
+    let signed_in = r#"{"settings":{"welcomed":true},"gog":{"user":"48628349957132247","owned":[]}}"#;
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.store().set_settings_section(4);
+    assert!(!s.has("Record achievements in GOG games"), "signed out of GOG, there is nothing to record to");
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(signed_in));
+    s.store().set_page(3);
+    s.store().set_settings_section(4);
+    assert!(s.has("Record achievements in GOG games"));
+    assert!(s.store().get_gog_galaxy(), "on unless switched off");
+    s.store().invoke_set_gog_galaxy(false);
+    assert!(!s.store().get_gog_galaxy() && s.saved().settings.leave_galaxy);
+    // On a TV, a row of the settings, reached and switched with the remote.
+    let s = start_with("linux-tv", Shell::Tv, Some(signed_in));
+    s.press(Key::UpArrow);
+    s.press(Key::UpArrow);
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert_eq!(s.store().get_page(), 3);
+    s.tv_down_to("Record achievements in GOG games");
+    s.press(Key::Return);
+    assert!(!s.store().get_gog_galaxy() && s.saved().settings.leave_galaxy);
+}

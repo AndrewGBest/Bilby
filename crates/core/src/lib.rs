@@ -34,6 +34,7 @@ pub mod demo;
 pub mod error;
 pub mod essentials;
 pub mod found;
+pub mod galaxy;
 pub mod github_login;
 pub mod gog_account;
 pub mod gog_played;

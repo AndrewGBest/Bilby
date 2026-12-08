@@ -1361,6 +1361,10 @@ msgid "GOG"
 msgstr "GOG"
 
 msgctxt "SettingsCards"
+msgid "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet."
+msgstr "Los juegos de GOG guardan logros, estadísticas y clasificaciones a través de GOG Galaxy, que Bilby no usa. Mientras se ejecuta un juego de GOG que iniciaste desde Bilby, Bilby ejecuta Comet en su lugar, un programa abierto hecho para esto, para que lo que consigas llegue a tu cuenta de GOG. Comet se descarga de sus creadores la primera vez. Recibe tu inicio de sesión de GOG mientras se ejecuta y no guarda nada de él. Algunos juegos aún no lo encuentran."
+
+msgctxt "SettingsCards"
 msgid "Game controller"
 msgstr "Mando de juego"
 
@@ -2693,6 +2697,14 @@ msgstr "Recomendar las apps que todos conocen, en Inicio y en las búsquedas"
 msgctxt "SettingsCards"
 msgid "Recommendations"
 msgstr "Recomendaciones"
+
+msgctxt "SettingsCards"
+msgid "Record achievements in GOG games"
+msgstr "Registrar logros en juegos de GOG"
+
+msgctxt "TvShell"
+msgid "Record achievements in GOG games"
+msgstr "Registrar logros en juegos de GOG"
 
 msgctxt "SettingsCards"
 msgid "Reduce motion"

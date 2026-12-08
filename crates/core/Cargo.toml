@@ -65,6 +65,8 @@ bzip2-rs = "0.1"
 # Bilby updates itself, as an AppImage. Its cryptography (aws-lc) is built from C.
 [target.'cfg(target_os = "linux")'.dependencies]
 sigstore-verify = { version = "0.17", default-features = false, features = ["aws-lc-rs"], optional = true }
+# A pipe for handing GOG's keys to Comet (see `galaxy`).
+libc = "0.2"
 
 [target.'cfg(target_os = "android")'.dependencies]
 libc = "0.2"

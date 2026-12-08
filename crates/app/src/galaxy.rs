@@ -1,0 +1,208 @@
+//! Comet, standing in for GOG Galaxy while a GOG game the store started is running,
+//! so that what the game records (achievements, statistics, leaderboards) reaches
+//! the person's GOG account (see `bilby_core::galaxy`).
+
+use crate::App;
+use bilby_core::galaxy;
+use std::collections::HashMap;
+use std::sync::{Arc, MutexGuard};
+
+/// Comet as the store runs it: running or not, how many runs of which games it is
+/// there for, whether one is being started, and what it was given.
+///
+/// Held only for a moment at a time: fetching Comet and asking GOG are done without
+/// it, so that the interface, which takes it when a game ends or the person signs
+/// out, never waits on the network.
+#[derive(Default)]
+pub(crate) struct Galaxy {
+    running: Option<galaxy::Running>,
+    games: HashMap<String, usize>,
+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+    starting: bool,
+    /// The name it passes on as the person's, asked of GOG once for each sign-in.
+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+    name: Option<(u64, String)>,
+    /// A fingerprint of the lasting key Comet was given, to tell when the store has
+    /// since been given a new one by GOG.
+    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+    given: Option<Vec<u8>>,
+}
+
+impl App {
+    fn galaxy(&self) -> MutexGuard<'_, Galaxy> {
+        self.galaxy.lock().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// A GOG game is about to start: Comet is started for it first, where the person
+    /// is signed in to GOG and has not switched this off, unless it is running
+    /// already for another game. Never in the game's way: where Comet cannot be had,
+    /// the game starts all the same, and the install log says why what it records
+    /// may not reach GOG.
+    pub(crate) fn galaxy_for(self: &Arc<Self>, id: &str) {
+        if !id.starts_with("gog:") || galaxy::release().is_none() || self.gog.read().unwrap().is_none() {
+            return;
+        }
+        // Counted, so that the first of two games to end does not stop Comet under
+        // the other (switched off since, it is still not stopped under it).
+        let running = {
+            let mut galaxy = self.galaxy();
+            *galaxy.games.entry(id.to_string()).or_default() += 1;
+            galaxy.running.as_ref().is_some_and(|running| running.alive())
+        };
+        if running {
+            self.galaxy_still_given();
+            return;
+        }
+        if self.state.lock().unwrap().settings.leave_galaxy {
+            return;
+        }
+        if let Err(e) = self.start_galaxy() {
+            bilby_core::install::journal::note(format!(
+                "Comet could not be started, so what this game records may not reach your GOG account: {e}"
+            ));
+        }
+    }
+
+    /// The game ended: Comet stops with the last game it was there for.
+    pub(crate) fn galaxy_done(&self, id: &str) {
+        let mut galaxy = self.galaxy();
+        let Some(runs) = galaxy.games.get_mut(id) else { return };
+        *runs -= 1;
+        if *runs == 0 {
+            galaxy.games.remove(id);
+        }
+        if galaxy.games.is_empty() {
+            if let Some(running) = galaxy.running.take() {
+                running.stop();
+            }
+        }
+    }
+
+    /// Signed out of GOG: Comet, which holds the account's keys while it runs, stops
+    /// now, games or not; and what it was given is forgotten. One still starting is
+    /// stopped when it is ready (by the sign-in's generation).
+    pub(crate) fn galaxy_signed_out(&self) {
+        let mut galaxy = self.galaxy();
+        galaxy.games.clear();
+        galaxy.name = None;
+        galaxy.given = None;
+        if let Some(running) = galaxy.running.take() {
+            running.stop();
+        }
+    }
+
+    /// A GOG game was installed: Comet is fetched now, quietly, so that the game's
+    /// first start does not wait on it.
+    pub(crate) fn galaxy_ahead(self: &Arc<Self>) {
+        if self.inline
+            || galaxy::release().is_none()
+            || galaxy::find(&self.dirs).is_some()
+            || self.state.lock().unwrap().settings.leave_galaxy
+        {
+            return;
+        }
+        let app = self.clone();
+        std::thread::spawn(move || {
+            let _ = galaxy::fetch(app.catalog().http().as_ref(), &app.dirs, &mut |_, _| true);
+        });
+    }
+
+    /// A second game, while Comet runs for a first: where GOG has since given the
+    /// store a new lasting key, the one Comet holds no longer works, and the second
+    /// game's achievements will not reach GOG. Comet is not stopped for it (the first
+    /// game would lose it): the person is told, in the install log.
+    #[cfg(target_os = "linux")]
+    fn galaxy_still_given(&self) {
+        let now = self.keeper.take(bilby_core::secrets::GOG).map(|key| galaxy::fingerprint(&key));
+        if now.is_some() && now != self.galaxy().given {
+            bilby_core::install::journal::note(
+                "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.",
+            );
+        }
+    }
+
+    #[cfg(not(target_os = "linux"))]
+    fn galaxy_still_given(&self) {}
+
+    #[cfg(target_os = "linux")]
+    fn start_galaxy(self: &Arc<Self>) -> bilby_core::Result<()> {
+        use bilby_core::error::Error;
+        use std::sync::atomic::Ordering;
+        // One start at a time; a game that comes while one is under way is served by it.
+        {
+            let mut galaxy = self.galaxy();
+            if galaxy.starting {
+                return Ok(());
+            }
+            galaxy.starting = true;
+        }
+        let generation = self.gog_generation.load(Ordering::SeqCst);
+        let started = self.prepare_galaxy(generation);
+        let mut galaxy = self.galaxy();
+        galaxy.starting = false;
+        let (running, given) = started?;
+        // Every game it was for ended, or the person signed out, while it started.
+        if galaxy.games.is_empty() || self.gog_generation.load(Ordering::SeqCst) != generation {
+            running.stop();
+            return Err(Error::Unsupported("Sign in to GOG in Settings.".into()));
+        }
+        galaxy.running = Some(running);
+        galaxy.given = Some(given);
+        Ok(())
+    }
+
+    /// Everything that takes time, without holding `galaxy`: Comet fetched where it
+    /// is not here yet, the keys and name had, and Comet started with them.
+    #[cfg(target_os = "linux")]
+    fn prepare_galaxy(self: &Arc<Self>, generation: u64) -> bilby_core::Result<(galaxy::Running, Vec<u8>)> {
+        use bilby_core::error::Error;
+        // Galaxy itself, or a Comet another launcher started (for which account is not
+        // known): games will speak to that one, and a second cannot listen beside it.
+        if galaxy::port_taken() {
+            return Err(Error::Unsupported(
+                "Another program already stands in for GOG Galaxy on this computer, such as Heroic's Comet: what games record goes to the GOG account it was given.".into(),
+            ));
+        }
+        let http = self.catalog().http();
+        let program = match galaxy::find(&self.dirs) {
+            Some(program) => program,
+            None => galaxy::fetch(http.as_ref(), &self.dirs, &mut |_, _| true)?,
+        };
+        // The working key first: having it may swap the lasting key for a new one,
+        // and Comet must be given the one that works now.
+        let access = self.gog_working_key(std::time::Duration::from_secs(30 * 60), false)?;
+        let signed_out = || Error::Unsupported("Sign in to GOG in Settings.".into());
+        let lasting = self.keeper.take(bilby_core::secrets::GOG).ok_or_else(signed_out)?;
+        let user = self.gog.read().unwrap().as_ref().map(|account| account.user.clone()).ok_or_else(signed_out)?;
+        let known = self.galaxy().name.clone().filter(|(of, _)| *of == generation);
+        let name = match known {
+            Some((_, name)) => name,
+            None => {
+                let name = galaxy::name(http.as_ref(), &access)?;
+                self.galaxy().name = Some((generation, name.clone()));
+                name
+            }
+        };
+        // The pipe goes in the user's runtime folder, which lives in memory and only
+        // they can enter; failing that, a folder of the store's own that only they can.
+        let private = match std::env::var_os("XDG_RUNTIME_DIR").map(std::path::PathBuf::from) {
+            Some(folder) if folder.is_absolute() && folder.is_dir() => folder,
+            _ => {
+                use std::os::unix::fs::{DirBuilderExt, PermissionsExt};
+                let folder = self.dirs.cache.join("comet-keys"); // (not shown)
+                std::fs::DirBuilder::new().recursive(true).mode(0o700).create(&folder)?;
+                std::fs::set_permissions(&folder, std::fs::Permissions::from_mode(0o700))?;
+                folder
+            }
+        };
+        let given = galaxy::fingerprint(&lasting);
+        let account = galaxy::Account { access, lasting, user, name };
+        let running = galaxy::start(&program, &account, &galaxy::home(&self.dirs).join("data"), &private)?;
+        Ok((running, given))
+    }
+
+    #[cfg(not(target_os = "linux"))]
+    fn start_galaxy(self: &Arc<Self>) -> bilby_core::Result<()> {
+        Err(bilby_core::error::Error::Unsupported("Comet is not made for this system.".into()))
+    }
+}

@@ -674,16 +674,19 @@ mod launch_tests {
         // ends, how long it ran; one that ended at once says nothing.
         let (tell, told) = std::sync::mpsc::channel::<u64>();
         let quick = tell.clone();
-        launch_timed(&script("quick", "exit 0"), Box::new(move |seconds, _| quick.send(seconds + 1000).unwrap()))
-            .unwrap();
-        launch_timed(
+        assert!(!launch_timed(
+            &script("quick", "exit 0"),
+            Box::new(move |seconds, _| quick.send(seconds + 1000).unwrap())
+        )
+        .unwrap());
+        assert!(launch_timed(
             &script("plays", "sleep 4"),
             Box::new(move |seconds, ended| {
                 assert!(ended, "told before it ended");
                 tell.send(seconds).unwrap()
             }),
         )
-        .unwrap();
+        .unwrap());
         let seconds = told.recv_timeout(std::time::Duration::from_secs(20)).unwrap();
         assert!((3..=15).contains(&seconds), "{seconds}");
         assert!(told.recv_timeout(std::time::Duration::from_millis(1200)).is_err(), "told twice, or by the quick one");

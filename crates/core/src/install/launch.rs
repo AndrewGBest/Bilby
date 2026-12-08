@@ -384,10 +384,11 @@ pub fn launch_watched(path: &Path, args: &[String], watch: std::time::Duration) 
 /// is written down, and a file rewritten every minute for hours is wear for nothing.)
 ///
 /// A program that hands over to another and ends at once (a launcher of its own)
-/// is timed only as long as it runs itself.
-pub fn launch_timed(path: &Path, mut played: Box<dyn FnMut(u64, bool) + Send>) -> Result<()> {
+/// is timed only as long as it runs itself. Says whether it was still running after
+/// its first moments, and so is being timed: one that ended at once is told nothing.
+pub fn launch_timed(path: &Path, mut played: Box<dyn FnMut(u64, bool) + Send>) -> Result<bool> {
     let Some((mut child, started)) = start_watched(path, &[], std::time::Duration::from_millis(2500))? else {
-        return Ok(());
+        return Ok(false);
     };
     std::thread::spawn(move || {
         let mut told = 0u64;
@@ -406,7 +407,7 @@ pub fn launch_timed(path: &Path, mut played: Box<dyn FnMut(u64, bool) + Send>) -
             std::thread::sleep(std::time::Duration::from_millis(500));
         }
     });
-    Ok(())
+    Ok(true)
 }
 
 /// Start a program and watch its first moments (see [`launch_watched`]). Hands back
