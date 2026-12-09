@@ -970,7 +970,6 @@ mod gog_games {
         put("data/noarch/support/icon.png", 0o644, b"\x89PNG its picture");
         put("meta/config.lua", 0o644, b"the installer's own");
         put("scripts/mojosetup_init.lua", 0o644, b"the installer's own");
-        drop(put);
         // A library under a second name, as these installers have them; and two
         // links that lead out of the game's folder.
         zip.start_file("data/noarch/game/libs/libthing.so.1.2", plain.unix_permissions(0o644)).unwrap();
