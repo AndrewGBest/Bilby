@@ -399,7 +399,6 @@
  "Install the helpers Steam uses to run Windows games.": "वे हेल्पर इंस्टॉल करें जिनसे Steam Windows गेम चलाता है।",
  "Install the snap": "snap इंस्टॉल करें",
  "Install with Steam": "Steam से इंस्टॉल करें",
- "Install {} now": "{} अभी इंस्टॉल करें",
  "Installable formats": "इंस्टॉल होने वाले फ़ॉर्मैट",
  "Installed": "इंस्टॉल है",
  "Installed  ·  {}": "इंस्टॉल है  ·  {}",
@@ -989,7 +988,6 @@
  "Update failed: {}": "अपडेट नहीं हो सका: {}",
  "Update system": "सिस्टम अपडेट करें",
  "Update {}": "{} अपडेट करें",
- "Update {} now": "{} अभी अपडेट करें",
  "Updates": "अपडेट",
  "Updates are waiting for you": "अपडेट आपका इंतज़ार कर रहे हैं",
  "Updates available": "अपडेट उपलब्ध हैं",
@@ -1223,7 +1221,6 @@
  "{} removed from your library": "{} आपकी लाइब्रेरी से हटाया गया",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{} आपकी लाइब्रेरी से हटाया गया। इसे अनइंस्टॉल करने के लिए Flatpak शुरू नहीं हो सका।",
  "{} search failed: {}": "{} में खोज नहीं हो सकी: {}",
- "{} sources": "{} स्रोत",
  "{} stars": "{} स्टार",
  "{} stopped with an error (code {}). The details show what it said.": "{} एरर के साथ रुक गया (कोड {})। ब्योरे में देखें कि इसने क्या कहा।",
  "{} uninstalled": "{} अनइंस्टॉल हो गया",
@@ -2046,7 +2043,6 @@
  "Confirm signing out of Steam": "Steam से साइन आउट करने की पुष्टि करें",
  "Really forget it?": "सच में भूल जाएँ?",
  "Really sign out?": "सच में साइन आउट करें?",
- "Add {}": "{} जोड़ें",
  "Queued · take it out": "कतार में · हटाएँ",
  "Press OK again": "फिर से OK दबाएँ",
  "This app": "यह ऐप",
@@ -2464,5 +2460,6 @@
  "The file that was fetched could not be read.": "लाई गई फ़ाइल पढ़ी नहीं जा सकी।",
  "Tell GOG how long you play": "GOG को बताएँ कि आप कितनी देर खेलते हैं",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "जब Bilby से शुरू किया गया कोई GOG गेम खत्म होता है, तो Bilby GOG Galaxy की तरह GOG को बताता है कि आपने उसे कब और कितने मिनट खेला, ताकि वह समय आपके GOG खाते में दिखे। अगर GOG से संपर्क नहीं हो पाता, तो Bilby अगली बार संपर्क होने पर बताता है। गेम के बारे में और कुछ नहीं भेजा जाता।",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Windows के लिए बना है: GOG पर इसका Linux संस्करण नहीं है। खरीदने के बाद यह Linux पर Proton के ज़रिए चलता है, जो अधिकांश गेम के लिए काम करता है, पर सभी के लिए नहीं।"
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Windows के लिए बना है: GOG पर इसका Linux संस्करण नहीं है। खरीदने के बाद यह Linux पर Proton के ज़रिए चलता है, जो अधिकांश गेम के लिए काम करता है, पर सभी के लिए नहीं।",
+ "Usually {}": "सामान्य कीमत {}"
 }

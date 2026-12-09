@@ -398,7 +398,6 @@
  "Install the helpers Steam uses to run Windows games.": "Steam が Windows ゲームの実行に使う補助ツールをインストールします。",
  "Install the snap": "snap をインストールします",
  "Install with Steam": "Steam でインストール",
- "Install {} now": "{} を今すぐインストール",
  "Installable formats": "インストールできる形式",
  "Installed": "インストール済み",
  "Installed  ·  {}": "インストール済み  ·  {}",
@@ -986,7 +985,6 @@
  "Update failed: {}": "アップデートに失敗しました：{}",
  "Update system": "システムをアップデート",
  "Update {}": "{} をアップデート",
- "Update {} now": "{} を今すぐアップデート",
  "Updates": "アップデート",
  "Updates are waiting for you": "アップデートがあなたを待っています",
  "Updates available": "アップデートがあります",
@@ -1213,7 +1211,6 @@
  "{} removed from your library": "{} をライブラリから削除しました",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{} をライブラリから削除しました。アンインストールのための Flatpak を起動できませんでした。",
  "{} search failed: {}": "{} の検索に失敗しました：{}",
- "{} sources": "{} 件の提供元",
  "{} stars": "スター {} 件",
  "{} stopped with an error (code {}). The details show what it said.": "{} がエラーで停止しました（コード {}）。詳細で出力を確認できます。",
  "{} uninstalled": "{} をアンインストールしました",
@@ -2018,7 +2015,6 @@
  "Confirm signing out of Steam": "Steam からのサインアウトを確認",
  "Really forget it?": "本当に忘れますか？",
  "Really sign out?": "本当にサインアウトしますか？",
- "Add {}": "{} を追加",
  "Queued · take it out": "待機中 · 取り消す",
  "Press OK again": "もう一度 OK を押す",
  "This app": "このアプリ",
@@ -2429,5 +2425,6 @@
  "The file that was fetched could not be read.": "取得したファイルを読み取れませんでした。",
  "Tell GOG how long you play": "プレイ時間を GOG に伝える",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "Bilby から起動した GOG のゲームが終わると、Bilby は GOG Galaxy と同じように、いつ何分プレイしたかを GOG に伝え、その時間が GOG アカウントに表示されるようにします。GOG に接続できない場合は、次に接続できたときに伝えます。ゲームについてそれ以外の情報は送信されません。",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Windows 向けです。GOG に Linux 版はありません。購入後は Proton を通して Linux で動作します。ほとんどのゲームは動きますが、すべてではありません。"
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Windows 向けです。GOG に Linux 版はありません。購入後は Proton を通して Linux で動作します。ほとんどのゲームは動きますが、すべてではありません。",
+ "Usually {}": "通常価格 {}"
 }

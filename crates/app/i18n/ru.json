@@ -400,7 +400,6 @@
  "Install the helpers Steam uses to run Windows games.": "Установить компоненты, с помощью которых Steam запускает игры для Windows.",
  "Install the snap": "Установить snap",
  "Install with Steam": "Установить через Steam",
- "Install {} now": "Установить {} сейчас",
  "Installable formats": "Форматы, которые можно установить",
  "Installed": "Установлено",
  "Installed  ·  {}": "Установлено  ·  {}",
@@ -992,7 +991,6 @@
  "Update failed: {}": "Не удалось обновить: {}",
  "Update system": "Обновить систему",
  "Update {}": "Обновить {}",
- "Update {} now": "Обновить {} сейчас",
  "Updates": "Обновления",
  "Updates are waiting for you": "Обновления ждут вас",
  "Updates available": "Есть обновления",
@@ -1233,7 +1231,6 @@
  "{} removed from your library": "{}: убрано из вашей библиотеки",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{}: убрано из вашей библиотеки. Не удалось запустить Flatpak, чтобы удалить приложение.",
  "{} search failed: {}": "Поиск в {} не удался: {}",
- "{} sources": "Источников: {}",
  "{} stars": "звёзд: {}",
  "{} stopped with an error (code {}). The details show what it said.": "{}: работа прервана ошибкой (код {}). В подробностях — что было сказано.",
  "{} uninstalled": "{}: удалено",
@@ -2074,7 +2071,6 @@
  "Confirm signing out of Steam": "Подтвердить выход из Steam",
  "Really forget it?": "Точно забыть?",
  "Really sign out?": "Точно выйти?",
- "Add {}": "Добавить {}",
  "Queued · take it out": "В очереди · убрать",
  "Press OK again": "Нажмите OK ещё раз",
  "This app": "Это приложение",
@@ -2499,5 +2495,6 @@
  "The file that was fetched could not be read.": "Не удалось прочитать загруженный файл.",
  "Tell GOG how long you play": "Сообщать GOG, сколько вы играете",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "Когда игра из GOG, запущенная из Bilby, завершается, Bilby сообщает GOG, когда вы в неё играли и сколько минут, как это делает GOG Galaxy, чтобы время отображалось в вашем аккаунте GOG. Если GOG недоступен, Bilby сообщит об этом в следующий раз, когда сможет. Больше ничего об игре не отправляется.",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Сделано для Windows: версии для Linux в GOG нет. После покупки игра запускается в Linux через Proton, который подходит для большинства игр, но не для всех."
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Сделано для Windows: версии для Linux в GOG нет. После покупки игра запускается в Linux через Proton, который подходит для большинства игр, но не для всех.",
+ "Usually {}": "Обычная цена: {}"
 }

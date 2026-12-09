@@ -23,6 +23,52 @@ pub(crate) fn covered(card: AppCard) -> AppCard {
     }
 }
 
+/// A source's place in `Theme.source-hues`, the colour its cards are marked with.
+/// The theme lists the colours in this order, after an empty place 0 for "no source".
+pub(crate) fn source_hue(kind: SourceKind) -> i32 {
+    match kind {
+        SourceKind::GitHub => 1,
+        SourceKind::Flathub => 2,
+        SourceKind::Codeberg => 3,
+        SourceKind::Aur => 4,
+        SourceKind::Pacman => 5,
+        SourceKind::Apt => 6,
+        SourceKind::Dnf => 7,
+        SourceKind::Zypper => 8,
+        SourceKind::Web => 9,
+        SourceKind::GitLab => 10,
+        SourceKind::Homebrew => 11,
+        SourceKind::Winget => 12,
+        SourceKind::Snap => 13,
+        SourceKind::FDroid => 14,
+        SourceKind::Steam => 15,
+        SourceKind::MacAppStore => 16,
+        SourceKind::MicrosoftStore => 17,
+        SourceKind::Gog => 18,
+        SourceKind::GooglePlay => 19,
+        SourceKind::Own => 20,
+        SourceKind::Recipe => 21,
+        SourceKind::Torrent => 22,
+    }
+}
+
+/// The colour of the source an app id names, or 0 where it names none.
+pub(crate) fn hue_of(id: &str) -> i32 {
+    AppId::parse(id).map_or(0, |id| source_hue(id.source))
+}
+
+/// The colours of an app's other sources, for the dots beside its source's name: at
+/// most two, each source once, and not the colour of the one it is shown from.
+pub(crate) fn other_hues(lead: SourceKind, others: &[AppSummary]) -> ModelRc<i32> {
+    let mut hues: Vec<i32> = Vec::new();
+    for hue in others.iter().map(|other| source_hue(other.id.source)) {
+        if hue != source_hue(lead) && !hues.contains(&hue) && hues.len() < 2 {
+            hues.push(hue);
+        }
+    }
+    ModelRc::new(VecModel::from(hues))
+}
+
 pub(crate) const TINTS: [u32; 10] =
     [0x5b8def, 0x8e6cf0, 0xe0679a, 0xe8804a, 0xd9a521, 0x4fb477, 0x2fa7a0, 0x3d9bd8, 0x7a86a8, 0xc65fd0];
 
@@ -274,6 +320,9 @@ impl App {
                 .unwrap_or_else(|| alert_of(app.warning.as_deref().unwrap_or("")))),
             installed_size: app.installed_size.map(bilby_core::model::human_size).unwrap_or_default().into(),
             more_sources: 0,
+            source_hue: source_hue(app.id.source),
+            more_hues: ModelRc::default(),
+            recent: false,
             has_update: installed && has_update,
         }
     }
@@ -322,6 +371,9 @@ impl App {
             adult: false,
             stat: SharedString::new(),
             more_sources: 0,
+            source_hue: hue_of(&app.id),
+            more_hues: ModelRc::default(),
+            recent: false,
             has_update,
         }
     }
@@ -367,6 +419,9 @@ impl App {
             adult: false,
             stat: l(stat),
             more_sources: 0,
+            source_hue: hue_of(&favourite.id),
+            more_hues: ModelRc::default(),
+            recent: false,
             has_update: false,
         }
     }

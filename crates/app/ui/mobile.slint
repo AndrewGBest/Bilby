@@ -3,7 +3,7 @@
 import { Theme } from "theme.slint";
 import { Store } from "types.slint";
 import { Busy, ChipRow, ChoiceChip, EmptyState, SearchField, Appear, FadeIn, Press } from "widgets.slint";
-import { AppRow, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Spotlight, UpdatesBanner, Welcome } from "lists.slint";
+import { AppRow, RowPanel, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Spotlight, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody } from "library.slint";
 import { SettingsBody } from "settings-page.slint";
@@ -234,9 +234,16 @@ export component MobileShell inherits Rectangle {
                                             }
                                         }
                                         // The start of each section; the rest is one press away.
-                                        for i in (Store.category == "" && section.apps.length > 8 ? 5 : section.apps.length) : AppRow {
-                                            app: section.apps[i];
-                                            clicked => { Store.open(section.apps[i].id); }
+                                        HorizontalLayout {
+                                            padding-left: 12px;
+                                            padding-right: 12px;
+                                            RowPanel {
+                                                for i in (Store.category == "" && section.apps.length > 8 ? 5 : section.apps.length) : AppRow {
+                                                    app: section.apps[i];
+                                                    first: i == 0;
+                                                    clicked => { Store.open(section.apps[i].id); }
+                                                }
+                                            }
                                         }
                                         if Store.category == "" && section.apps.length > 8 : HorizontalLayout {
                                             padding-left: 16px;
@@ -340,9 +347,16 @@ export component MobileShell inherits Rectangle {
                                     }
                                 }
                             }
-                            for app in Store.results : AppRow {
-                                app: app;
-                                clicked => { Store.open(app.id); }
+                            if Store.results.length > 0 : HorizontalLayout {
+                                padding-left: 12px;
+                                padding-right: 12px;
+                                RowPanel {
+                                    for app[i] in Store.results : AppRow {
+                                        app: app;
+                                        first: i == 0;
+                                        clicked => { Store.open(app.id); }
+                                    }
+                                }
                             }
                             if Store.searched && !Store.searching && Store.results.length == 0 && Store.search-error == "" : EmptyState {
                                 title: @tr("No apps for this device");

@@ -535,7 +535,6 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         on!(on_skip_video, |app, ui, seconds| { app.skip_video(ui, seconds) });
         on!(on_set_video_volume, |app, ui, volume| { app.set_video_volume(ui, volume) });
     }
-    on!(on_quick_install, |app, ui, id| { app.quick_install(ui, &id) });
     on!(on_download_hidden, |app, ui, index| { app.download_hidden(ui, index) });
     on!(on_set_theme, |app, ui, mode| {
         let name = ["system", "light", "dark"].get(mode as usize).copied().unwrap_or("system");

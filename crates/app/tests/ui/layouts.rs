@@ -268,10 +268,11 @@ fn window_width_picks_desktop_or_mobile() {
     assert_eq!(ui.get_effective(), Shell::Desktop);
 }
 
-/// A tile's own button stays inside the tile, however many chips (stars, a price, a
-/// caution) its row has to share with it.
+/// What a tile says along its edges (where it comes from and its corner's word at
+/// the top, what it costs at the bottom) stays inside the tile, however much a tile
+/// has to say. A long name is cut short instead of pushing the rest out.
 #[test]
-fn a_tiles_button_stays_inside_the_tile() {
+fn a_tiles_words_stay_inside_the_tile() {
     use slint::private_unstable_api::re_exports::AccessibleRole;
     let mut checked = 0;
     // Tiles are narrowest just above where the phone layout takes over, and where a
@@ -279,50 +280,66 @@ fn a_tiles_button_stays_inside_the_tile() {
     for width in [720.0, 780.0, 860.0, 1000.0] {
         let s = start("windows-x64", Shell::Desktop);
         s.ui.window().set_size(slint::LogicalSize::new(width, 3000.0));
-        let mut look = |what: &str| {
-            let buttons =
-                s.ui.root_element().query_descendants().match_accessible_role(AccessibleRole::Button).find_all();
-            // A tile is a button with a description: the app's summary.
-            for tile in buttons.iter().filter(|b| !b.accessible_description().unwrap_or_default().is_empty()) {
-                let name = tile.accessible_label().unwrap_or_default();
-                let (at, size) = (tile.absolute_position(), tile.size());
-                let own = [
-                    format!("Install {name} now"),
-                    format!("Download {name}"),
-                    format!("Add {name}"),
-                    format!("Update {name} now"),
-                ];
-                for button in
-                    buttons.iter().filter(|b| own.contains(&b.accessible_label().unwrap_or_default().to_string()))
-                {
-                    let (b_at, b_size) = (button.absolute_position(), button.size());
-                    if b_at.y < at.y || b_at.y > at.y + size.height {
-                        continue;
-                    }
-                    let (right, edge) = (b_at.x + b_size.width, at.x + size.width);
-                    assert!(right <= edge + 0.5, "{what}: {name}'s button ends at {right}, its tile at {edge}");
-                    checked += 1;
-                }
-            }
-        };
-        look(&format!("discover at {width}"));
-        // The fullest row a tile can have: stars, a sale price and a word of caution, as
-        // a game on Steam can.
+        // The fullest a tile can be: stars, a sale price and a word of caution, as a
+        // game on Steam can have, from a source with a long name and two others.
         let mut full = s.store().get_sections().row_data(0).unwrap().apps.row_data(0).unwrap();
         full.name = "Fullrow".into();
         full.summary = "A game with everything to say.".into();
-        (full.rating, full.rating_count) = ("4.8".into(), "120k".into());
+        full.source = "A source with a long name of its own".into();
+        full.more_sources = 2;
+        (full.rating, full.rating_count) = ("4.8".into(), "120k ratings".into());
         (full.price, full.was, full.discount) = ("€59.99".into(), "€79.99".into(), "−25%".into());
         full.alert = "Anti-cheat may not work".into();
         let section =
             bilby::Section { title: "Test".into(), apps: slint::ModelRc::new(slint::VecModel::from(vec![full])) };
         s.store().set_sections(slint::ModelRc::new(slint::VecModel::from(vec![section])));
         i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_secs(2));
-        look(&format!("the fullest tile at {width}"));
-        for query in ["harbor", "game", "player", "editor"] {
-            s.app.search(&s.ui, query);
-            look(&format!("{query} at {width}"));
+        let root = s.ui.root_element();
+        let tile = root
+            .query_descendants()
+            .match_accessible_role(AccessibleRole::Button)
+            .find_all()
+            .into_iter()
+            .find(|b| b.accessible_label().unwrap_or_default() == "Fullrow")
+            .expect("the tile is shown");
+        let (at, size) = (tile.absolute_position(), tile.size());
+        for words in ["€59.99", "Usually €79.99", "Anti-cheat may not work"] {
+            let found = root.query_descendants().match_accessible_label(words).find_all();
+            let word = found.first().unwrap_or_else(|| panic!("{words} is on the tile at {width}"));
+            let (w_at, w_size) = (word.absolute_position(), word.size());
+            assert!(
+                w_at.x >= at.x - 0.5 && w_at.x + w_size.width <= at.x + size.width + 0.5,
+                "at {width}: {words} runs from {} to {}, the tile from {} to {}",
+                w_at.x,
+                w_at.x + w_size.width,
+                at.x,
+                at.x + size.width
+            );
+            checked += 1;
         }
     }
-    assert!(checked > 10, "only {checked} tiles looked at");
+    assert!(checked >= 12, "only {checked} words looked at");
+}
+
+/// A tile is pressed as a whole, to open the app's page: it has no buttons of its
+/// own, on the desktop or the phone. What is installed is chosen on the page.
+#[test]
+fn a_tile_has_no_buttons_of_its_own() {
+    use slint::private_unstable_api::re_exports::AccessibleRole;
+    for (shell, layout) in [(Shell::Desktop, "desktop"), (Shell::Mobile, "phone")] {
+        let s = start("linux-x64-debian", shell);
+        s.app.search(&s.ui, "player");
+        let labels: Vec<String> =
+            s.ui.root_element()
+                .query_descendants()
+                .match_accessible_role(AccessibleRole::Button)
+                .find_all()
+                .iter()
+                .map(|b| b.accessible_label().unwrap_or_default().to_string())
+                .collect();
+        assert!(labels.iter().any(|label| label == "Tidewave"), "{layout}: the tile is there: {labels:?}");
+        for verb in ["Install Tidewave now", "Download Tidewave", "Add Tidewave", "Update Tidewave now"] {
+            assert!(!labels.iter().any(|label| label == verb), "{layout}: {verb}");
+        }
+    }
 }

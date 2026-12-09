@@ -172,14 +172,6 @@ msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "Atividade: {}"
 
-msgctxt "AppRow"
-msgid "Add"
-msgstr "Adicionar"
-
-msgctxt "AppTile"
-msgid "Add"
-msgstr "Adicionar"
-
 msgctxt "SettingsCards"
 msgid "Add"
 msgstr "Adicionar"
@@ -211,14 +203,6 @@ msgstr "Adicionar aos favoritos"
 msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "Adicionar aos Favoritos os jogos da lista de desejos"
-
-msgctxt "AppRow"
-msgid "Add {}"
-msgstr "Adicionar {}"
-
-msgctxt "AppTile"
-msgid "Add {}"
-msgstr "Adicionar {}"
 
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
@@ -1080,14 +1064,6 @@ msgctxt "TvShell"
 msgid "Done"
 msgstr "Concluído"
 
-msgctxt "AppRow"
-msgid "Download"
-msgstr "Transferir"
-
-msgctxt "AppTile"
-msgid "Download"
-msgstr "Transferir"
-
 msgctxt "DetailsBody"
 msgid "Download"
 msgstr "Transferir"
@@ -1119,14 +1095,6 @@ msgstr "Baixar entrega o torrent ao programa com que este dispositivo abre links
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "Tamanho do download"
-
-msgctxt "AppRow"
-msgid "Download {}"
-msgstr "Baixar {}"
-
-msgctxt "AppTile"
-msgid "Download {}"
-msgstr "Baixar {}"
 
 msgctxt "ExtrasPanel"
 msgid "Download {}"
@@ -1528,14 +1496,6 @@ msgctxt "TvShell"
 msgid "Information"
 msgstr "Informações"
 
-msgctxt "AppRow"
-msgid "Install"
-msgstr "Instalar"
-
-msgctxt "AppTile"
-msgid "Install"
-msgstr "Instalar"
-
 msgctxt "DetailsBody"
 msgid "Install"
 msgstr "Instalar"
@@ -1588,23 +1548,11 @@ msgctxt "LibraryBody"
 msgid "Install them all"
 msgstr "Instalar todos"
 
-msgctxt "AppRow"
-msgid "Install {} now"
-msgstr "Instalar {} agora"
-
-msgctxt "AppTile"
-msgid "Install {} now"
-msgstr "Instalar {} agora"
-
 msgctxt "AddOnsPanel"
 msgid "Installed"
 msgstr "Instalado"
 
-msgctxt "AppRow"
-msgid "Installed"
-msgstr "Instalado"
-
-msgctxt "AppTile"
+msgctxt "CornerPill"
 msgid "Installed"
 msgstr "Instalado"
 
@@ -1617,10 +1565,6 @@ msgid "Installed"
 msgstr "Instalado"
 
 msgctxt "TvShell"
-msgid "Installed"
-msgstr "Instalado"
-
-msgctxt "TvTile"
 msgid "Installed"
 msgstr "Instalado"
 
@@ -2033,14 +1977,6 @@ msgstr "Ainda não conquistada"
 msgctxt "TvShell"
 msgid "Not earned yet"
 msgstr "Ainda não conquistada"
-
-msgctxt "AppRow"
-msgid "Not for this device"
-msgstr "Não é para este dispositivo"
-
-msgctxt "AppTile"
-msgid "Not for this device"
-msgstr "Não é para este dispositivo"
 
 msgctxt "TvShell"
 msgid "Not for this device"
@@ -3950,14 +3886,6 @@ msgctxt "TvShell"
 msgid "Up to {}"
 msgstr "Até {}"
 
-msgctxt "AppRow"
-msgid "Update"
-msgstr "Atualizar"
-
-msgctxt "AppTile"
-msgid "Update"
-msgstr "Atualizar"
-
 msgctxt "DetailsBody"
 msgid "Update"
 msgstr "Atualizar"
@@ -3998,7 +3926,7 @@ msgctxt "TvShell"
 msgid "Update apps automatically"
 msgstr "Atualizar os apps automaticamente"
 
-msgctxt "AppRow"
+msgctxt "CornerPill"
 msgid "Update available"
 msgstr "Atualização disponível"
 
@@ -4007,10 +3935,6 @@ msgid "Update available"
 msgstr "Atualização disponível"
 
 msgctxt "TvShell"
-msgid "Update available"
-msgstr "Atualização disponível"
-
-msgctxt "TvTile"
 msgid "Update available"
 msgstr "Atualização disponível"
 
@@ -4057,14 +3981,6 @@ msgstr "Atualizar sistema"
 msgctxt "LibraryItem"
 msgid "Update {}"
 msgstr "Atualizar {}"
-
-msgctxt "AppRow"
-msgid "Update {} now"
-msgstr "Atualizar {} agora"
-
-msgctxt "AppTile"
-msgid "Update {} now"
-msgstr "Atualizar {} agora"
 
 msgctxt "SafetyRows"
 msgid "Updates"
@@ -4129,6 +4045,10 @@ msgstr "Uso"
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "Usa uma solicitação por app da sua biblioteca. Desative se o limite do GitHub estiver apertado; você ainda pode verificar pela página Biblioteca."
+
+msgctxt "Price"
+msgid "Usually {}"
+msgstr "Preço normal: {}"
 
 msgctxt "DetailsBody"
 msgid "Version"
@@ -4205,30 +4125,6 @@ msgstr "Aguardando instalação"
 msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "Aguardando instalação"
-
-msgctxt "AppRow"
-msgid "Web app"
-msgstr "App da web"
-
-msgctxt "AppTile"
-msgid "Web app"
-msgstr "App da web"
-
-msgctxt "TvTile"
-msgid "Web app"
-msgstr "App da web"
-
-msgctxt "AppRow"
-msgid "Web apps"
-msgstr "Apps da web"
-
-msgctxt "AppTile"
-msgid "Web apps"
-msgstr "Apps da web"
-
-msgctxt "TvTile"
-msgid "Web apps"
-msgstr "Apps da web"
 
 msgctxt "Welcome"
 msgid "Welcome to Bilby"
@@ -4689,10 +4585,6 @@ msgstr "Detalhes de segurança de {}"
 msgctxt "TvShell"
 msgid "{} security details"
 msgstr "Detalhes de segurança de {}"
-
-msgctxt "AppTile"
-msgid "{} sources"
-msgstr "{} fontes"
 
 msgctxt "ReviewForm"
 msgid "{} stars"

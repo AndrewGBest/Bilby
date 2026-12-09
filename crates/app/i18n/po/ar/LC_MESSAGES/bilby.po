@@ -172,14 +172,6 @@ msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "النشاط: {}"
 
-msgctxt "AppRow"
-msgid "Add"
-msgstr "إضافة"
-
-msgctxt "AppTile"
-msgid "Add"
-msgstr "إضافة"
-
 msgctxt "SettingsCards"
 msgid "Add"
 msgstr "إضافة"
@@ -211,14 +203,6 @@ msgstr "إضافة إلى المفضلة"
 msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "إضافة ألعاب قائمة الرغبات إلى المفضلة"
-
-msgctxt "AppRow"
-msgid "Add {}"
-msgstr "إضافة {}"
-
-msgctxt "AppTile"
-msgid "Add {}"
-msgstr "إضافة {}"
 
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
@@ -1080,14 +1064,6 @@ msgctxt "TvShell"
 msgid "Done"
 msgstr "تم"
 
-msgctxt "AppRow"
-msgid "Download"
-msgstr "تنزيل"
-
-msgctxt "AppTile"
-msgid "Download"
-msgstr "تنزيل"
-
 msgctxt "DetailsBody"
 msgid "Download"
 msgstr "تنزيل"
@@ -1119,14 +1095,6 @@ msgstr "زر التنزيل يسلّم التورنت إلى البرنامج ا
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "حجم التنزيل"
-
-msgctxt "AppRow"
-msgid "Download {}"
-msgstr "تنزيل {}"
-
-msgctxt "AppTile"
-msgid "Download {}"
-msgstr "تنزيل {}"
 
 msgctxt "ExtrasPanel"
 msgid "Download {}"
@@ -1536,14 +1504,6 @@ msgctxt "TvShell"
 msgid "Information"
 msgstr "معلومات"
 
-msgctxt "AppRow"
-msgid "Install"
-msgstr "تثبيت"
-
-msgctxt "AppTile"
-msgid "Install"
-msgstr "تثبيت"
-
 msgctxt "DetailsBody"
 msgid "Install"
 msgstr "تثبيت"
@@ -1596,23 +1556,11 @@ msgctxt "LibraryBody"
 msgid "Install them all"
 msgstr "تثبيتها كلها"
 
-msgctxt "AppRow"
-msgid "Install {} now"
-msgstr "تثبيت {} الآن"
-
-msgctxt "AppTile"
-msgid "Install {} now"
-msgstr "تثبيت {} الآن"
-
 msgctxt "AddOnsPanel"
 msgid "Installed"
 msgstr "مثبّت"
 
-msgctxt "AppRow"
-msgid "Installed"
-msgstr "مثبّت"
-
-msgctxt "AppTile"
+msgctxt "CornerPill"
 msgid "Installed"
 msgstr "مثبّت"
 
@@ -1625,10 +1573,6 @@ msgid "Installed"
 msgstr "مثبّت"
 
 msgctxt "TvShell"
-msgid "Installed"
-msgstr "مثبّت"
-
-msgctxt "TvTile"
 msgid "Installed"
 msgstr "مثبّت"
 
@@ -2045,14 +1989,6 @@ msgstr "لم يُحقَّق بعد"
 msgctxt "TvShell"
 msgid "Not earned yet"
 msgstr "لم يُحقَّق بعد"
-
-msgctxt "AppRow"
-msgid "Not for this device"
-msgstr "ليس لهذا الجهاز"
-
-msgctxt "AppTile"
-msgid "Not for this device"
-msgstr "ليس لهذا الجهاز"
 
 msgctxt "TvShell"
 msgid "Not for this device"
@@ -3970,14 +3906,6 @@ msgctxt "TvShell"
 msgid "Up to {}"
 msgstr "حتى {}"
 
-msgctxt "AppRow"
-msgid "Update"
-msgstr "تحديث"
-
-msgctxt "AppTile"
-msgid "Update"
-msgstr "تحديث"
-
 msgctxt "DetailsBody"
 msgid "Update"
 msgstr "تحديث"
@@ -4018,7 +3946,7 @@ msgctxt "TvShell"
 msgid "Update apps automatically"
 msgstr "تحديث التطبيقات تلقائيًا"
 
-msgctxt "AppRow"
+msgctxt "CornerPill"
 msgid "Update available"
 msgstr "يتوفر تحديث"
 
@@ -4027,10 +3955,6 @@ msgid "Update available"
 msgstr "يتوفر تحديث"
 
 msgctxt "TvShell"
-msgid "Update available"
-msgstr "يتوفر تحديث"
-
-msgctxt "TvTile"
 msgid "Update available"
 msgstr "يتوفر تحديث"
 
@@ -4077,14 +4001,6 @@ msgstr "تحديث النظام"
 msgctxt "LibraryItem"
 msgid "Update {}"
 msgstr "تحديث {}"
-
-msgctxt "AppRow"
-msgid "Update {} now"
-msgstr "تحديث {} الآن"
-
-msgctxt "AppTile"
-msgid "Update {} now"
-msgstr "تحديث {} الآن"
 
 msgctxt "SafetyRows"
 msgid "Updates"
@@ -4149,6 +4065,10 @@ msgstr "الاستخدام"
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "يستهلك طلبًا واحدًا لكل تطبيق في مكتبتك. أوقفه إذا كان الحد المسموح من GitHub ضيقًا؛ يمكنك دائمًا التحقق من صفحة المكتبة."
+
+msgctxt "Price"
+msgid "Usually {}"
+msgstr "السعر المعتاد {}"
 
 msgctxt "DetailsBody"
 msgid "Version"
@@ -4225,30 +4145,6 @@ msgstr "في انتظار التثبيت"
 msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "في انتظار التثبيت"
-
-msgctxt "AppRow"
-msgid "Web app"
-msgstr "تطبيق ويب"
-
-msgctxt "AppTile"
-msgid "Web app"
-msgstr "تطبيق ويب"
-
-msgctxt "TvTile"
-msgid "Web app"
-msgstr "تطبيق ويب"
-
-msgctxt "AppRow"
-msgid "Web apps"
-msgstr "تطبيقات الويب"
-
-msgctxt "AppTile"
-msgid "Web apps"
-msgstr "تطبيقات الويب"
-
-msgctxt "TvTile"
-msgid "Web apps"
-msgstr "تطبيقات الويب"
 
 msgctxt "Welcome"
 msgid "Welcome to Bilby"
@@ -4749,10 +4645,6 @@ msgstr "تفاصيل الأمان في {}"
 msgctxt "TvShell"
 msgid "{} security details"
 msgstr "تفاصيل الأمان في {}"
-
-msgctxt "AppTile"
-msgid "{} sources"
-msgstr "{} مصادر"
 
 msgctxt "ReviewForm"
 msgid "{} stars"

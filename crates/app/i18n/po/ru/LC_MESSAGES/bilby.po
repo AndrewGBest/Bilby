@@ -172,14 +172,6 @@ msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "Активность: {}"
 
-msgctxt "AppRow"
-msgid "Add"
-msgstr "Добавить"
-
-msgctxt "AppTile"
-msgid "Add"
-msgstr "Добавить"
-
 msgctxt "SettingsCards"
 msgid "Add"
 msgstr "Добавить"
@@ -211,14 +203,6 @@ msgstr "Добавить в избранное"
 msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "Добавлять игры из списка желаемого в избранное"
-
-msgctxt "AppRow"
-msgid "Add {}"
-msgstr "Добавить {}"
-
-msgctxt "AppTile"
-msgid "Add {}"
-msgstr "Добавить {}"
 
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
@@ -1080,14 +1064,6 @@ msgctxt "TvShell"
 msgid "Done"
 msgstr "Готово"
 
-msgctxt "AppRow"
-msgid "Download"
-msgstr "Загрузить"
-
-msgctxt "AppTile"
-msgid "Download"
-msgstr "Загрузить"
-
 msgctxt "DetailsBody"
 msgid "Download"
 msgstr "Загрузить"
@@ -1119,14 +1095,6 @@ msgstr "Кнопка «Скачать» передаёт торрент прог
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "Размер загрузки"
-
-msgctxt "AppRow"
-msgid "Download {}"
-msgstr "Скачать {}"
-
-msgctxt "AppTile"
-msgid "Download {}"
-msgstr "Скачать {}"
 
 msgctxt "ExtrasPanel"
 msgid "Download {}"
@@ -1530,14 +1498,6 @@ msgctxt "TvShell"
 msgid "Information"
 msgstr "Сведения"
 
-msgctxt "AppRow"
-msgid "Install"
-msgstr "Установить"
-
-msgctxt "AppTile"
-msgid "Install"
-msgstr "Установить"
-
 msgctxt "DetailsBody"
 msgid "Install"
 msgstr "Установить"
@@ -1590,23 +1550,11 @@ msgctxt "LibraryBody"
 msgid "Install them all"
 msgstr "Установить все"
 
-msgctxt "AppRow"
-msgid "Install {} now"
-msgstr "Установить {} сейчас"
-
-msgctxt "AppTile"
-msgid "Install {} now"
-msgstr "Установить {} сейчас"
-
 msgctxt "AddOnsPanel"
 msgid "Installed"
 msgstr "Установлено"
 
-msgctxt "AppRow"
-msgid "Installed"
-msgstr "Установлено"
-
-msgctxt "AppTile"
+msgctxt "CornerPill"
 msgid "Installed"
 msgstr "Установлено"
 
@@ -1619,10 +1567,6 @@ msgid "Installed"
 msgstr "Установлено"
 
 msgctxt "TvShell"
-msgid "Installed"
-msgstr "Установлено"
-
-msgctxt "TvTile"
 msgid "Installed"
 msgstr "Установлено"
 
@@ -2036,14 +1980,6 @@ msgstr "Ещё не получено"
 msgctxt "TvShell"
 msgid "Not earned yet"
 msgstr "Ещё не получено"
-
-msgctxt "AppRow"
-msgid "Not for this device"
-msgstr "Не для этого устройства"
-
-msgctxt "AppTile"
-msgid "Not for this device"
-msgstr "Не для этого устройства"
 
 msgctxt "TvShell"
 msgid "Not for this device"
@@ -3955,14 +3891,6 @@ msgctxt "TvShell"
 msgid "Up to {}"
 msgstr "До {}"
 
-msgctxt "AppRow"
-msgid "Update"
-msgstr "Обновить"
-
-msgctxt "AppTile"
-msgid "Update"
-msgstr "Обновить"
-
 msgctxt "DetailsBody"
 msgid "Update"
 msgstr "Обновить"
@@ -4003,7 +3931,7 @@ msgctxt "TvShell"
 msgid "Update apps automatically"
 msgstr "Обновлять приложения автоматически"
 
-msgctxt "AppRow"
+msgctxt "CornerPill"
 msgid "Update available"
 msgstr "Есть обновление"
 
@@ -4012,10 +3940,6 @@ msgid "Update available"
 msgstr "Есть обновление"
 
 msgctxt "TvShell"
-msgid "Update available"
-msgstr "Есть обновление"
-
-msgctxt "TvTile"
 msgid "Update available"
 msgstr "Есть обновление"
 
@@ -4062,14 +3986,6 @@ msgstr "Обновить систему"
 msgctxt "LibraryItem"
 msgid "Update {}"
 msgstr "Обновить {}"
-
-msgctxt "AppRow"
-msgid "Update {} now"
-msgstr "Обновить {} сейчас"
-
-msgctxt "AppTile"
-msgid "Update {} now"
-msgstr "Обновить {} сейчас"
 
 msgctxt "SafetyRows"
 msgid "Updates"
@@ -4134,6 +4050,10 @@ msgstr "Используют"
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "Тратит по одному запросу на каждое приложение в библиотеке. Выключите, если лимит GitHub на исходе; проверить можно и со страницы «Библиотека»."
+
+msgctxt "Price"
+msgid "Usually {}"
+msgstr "Обычная цена: {}"
 
 msgctxt "DetailsBody"
 msgid "Version"
@@ -4210,30 +4130,6 @@ msgstr "Ожидает установки"
 msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "Ожидает установки"
-
-msgctxt "AppRow"
-msgid "Web app"
-msgstr "Веб-приложение"
-
-msgctxt "AppTile"
-msgid "Web app"
-msgstr "Веб-приложение"
-
-msgctxt "TvTile"
-msgid "Web app"
-msgstr "Веб-приложение"
-
-msgctxt "AppRow"
-msgid "Web apps"
-msgstr "Веб-приложения"
-
-msgctxt "AppTile"
-msgid "Web apps"
-msgstr "Веб-приложения"
-
-msgctxt "TvTile"
-msgid "Web apps"
-msgstr "Веб-приложения"
 
 msgctxt "Welcome"
 msgid "Welcome to Bilby"
@@ -4704,10 +4600,6 @@ msgstr "Сведения о безопасности: {}"
 msgctxt "TvShell"
 msgid "{} security details"
 msgstr "Сведения о безопасности: {}"
-
-msgctxt "AppTile"
-msgid "{} sources"
-msgstr "Источников: {}"
 
 msgctxt "ReviewForm"
 msgid "{} stars"

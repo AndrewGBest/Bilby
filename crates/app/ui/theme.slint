@@ -47,6 +47,19 @@ export global Theme {
     out property <color> bad: dark ? #f38181 : #ad2222;
     out property <color> focus: dark ? #ffffff : #151821;
 
+    // One colour for each source, so that a card says at a glance where an app comes
+    // from. In the order `source_hue` in src/cards.rs gives them, after an empty first
+    // place for a card that names no source. Spread round the colour wheel at one
+    // lightness, so that no colour stands out more than another, and spaced so that
+    // the dozen or so sources one device can have stay apart. Deeper in the light
+    // theme: there they are drawn on white.
+    out property <[color]> source-hues: dark
+        // none, GitHub, Flathub, Codeberg, AUR, pacman, apt, dnf, zypper, web apps,
+        // GitLab, Homebrew, winget, Snap Store, F-Droid, Steam, Mac App Store,
+        // Microsoft Store, GOG, Google Play, own sources, makers' websites, torrents
+        ? [#00000000, #d0a9fe, #93c1fe, #18b895, #00d7e0, #04aee0, #fe9ac2, #28aae9, #0fd9d4, #e1b942, #ffa666, #d9bd44, #0ed4f6, #e87a65, #03b2c5, #9192f3, #3da7ed, #89c3fe, #ce7cc8, #fea0a0, #b6becb, #97aa36, #81d584]
+        : [#00000000, #8e62bc, #3c7bcb, #046e58, #0f8b91, #066786, #b8527e, #0a658e, #138c89, #95760a, #b75f0b, #8f790d, #0e899f, #9d3725, #0a6a75, #544fa9, #056397, #2b7ec9, #873a82, #bf5257, #737b87, #586500, #3a8f42];
+
     // The TV's own colours: a TV is always dark, so these have one value each.
     // Its backdrop, from the top of the screen down, and the fade under its top bar.
     out property <color> tv-sky-top: #151a26;

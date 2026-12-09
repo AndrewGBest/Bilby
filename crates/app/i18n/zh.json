@@ -398,7 +398,6 @@
  "Install the helpers Steam uses to run Windows games.": "安装 Steam 运行 Windows 游戏所用的辅助组件。",
  "Install the snap": "安装 snap",
  "Install with Steam": "用 Steam 安装",
- "Install {} now": "立即安装 {}",
  "Installable formats": "可安装的格式",
  "Installed": "已安装",
  "Installed  ·  {}": "已安装  ·  {}",
@@ -986,7 +985,6 @@
  "Update failed: {}": "更新失败：{}",
  "Update system": "更新系统",
  "Update {}": "更新 {}",
- "Update {} now": "立即更新 {}",
  "Updates": "更新",
  "Updates are waiting for you": "有更新在等你处理",
  "Updates available": "有可用更新",
@@ -1213,7 +1211,6 @@
  "{} removed from your library": "{} 已从你的应用库中移除",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{} 已从你的应用库中移除。无法启动 Flatpak 来卸载它。",
  "{} search failed: {}": "{} 搜索失败：{}",
- "{} sources": "{} 个来源",
  "{} stars": "{} 颗星",
  "{} stopped with an error (code {}). The details show what it said.": "{} 因错误停止（代码 {}）。详情中有它的输出。",
  "{} uninstalled": "已卸载 {}",
@@ -2018,7 +2015,6 @@
  "Confirm signing out of Steam": "确认退出 Steam",
  "Really forget it?": "确定忘记吗？",
  "Really sign out?": "确定退出吗？",
- "Add {}": "添加 {}",
  "Queued · take it out": "排队中 · 移出",
  "Press OK again": "再按一次 OK",
  "This app": "此应用",
@@ -2429,5 +2425,6 @@
  "The file that was fetched could not be read.": "无法读取已下载的文件。",
  "Tell GOG how long you play": "告诉 GOG 你玩了多久",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "当你从 Bilby 启动的 GOG 游戏结束时，Bilby 会像 GOG Galaxy 一样告诉 GOG 你何时玩了它以及玩了多少分钟，让这段时间显示在你的 GOG 账户中。如果无法连接 GOG，Bilby 会在下次可以时告诉它。不会发送关于该游戏的其他任何信息。",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "为 Windows 制作:GOG 没有它的 Linux 版本。购买后可通过 Proton 在 Linux 上运行,大多数游戏都能运行,但并非全部。"
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "为 Windows 制作:GOG 没有它的 Linux 版本。购买后可通过 Proton 在 Linux 上运行,大多数游戏都能运行,但并非全部。",
+ "Usually {}": "原价 {}"
 }

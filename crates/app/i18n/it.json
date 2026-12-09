@@ -399,7 +399,6 @@
  "Install the helpers Steam uses to run Windows games.": "Installa gli strumenti che Steam usa per eseguire i giochi Windows.",
  "Install the snap": "Installa lo snap",
  "Install with Steam": "Installa con Steam",
- "Install {} now": "Installa {} ora",
  "Installable formats": "Formati installabili",
  "Installed": "Installata",
  "Installed  ·  {}": "Installata  ·  {}",
@@ -989,7 +988,6 @@
  "Update failed: {}": "Aggiornamento non riuscito: {}",
  "Update system": "Aggiorna il sistema",
  "Update {}": "Aggiorna {}",
- "Update {} now": "Aggiorna {} ora",
  "Updates": "Aggiornamenti",
  "Updates are waiting for you": "Ci sono aggiornamenti che ti aspettano",
  "Updates available": "Aggiornamenti disponibili",
@@ -1223,7 +1221,6 @@
  "{} removed from your library": "{} rimosso dalla tua libreria",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{} rimosso dalla tua libreria. Impossibile avviare Flatpak per disinstallarlo.",
  "{} search failed: {}": "Ricerca su {} non riuscita: {}",
- "{} sources": "{} sorgenti",
  "{} stars": "{} stelle",
  "{} stopped with an error (code {}). The details show what it said.": "{} si è interrotto con un errore (codice {}). I dettagli mostrano cosa ha detto.",
  "{} uninstalled": "{} disinstallata",
@@ -2046,7 +2043,6 @@
  "Confirm signing out of Steam": "Conferma la disconnessione da Steam",
  "Really forget it?": "Dimenticarlo davvero?",
  "Really sign out?": "Disconnettersi davvero?",
- "Add {}": "Aggiungi {}",
  "Queued · take it out": "In coda · togli",
  "Press OK again": "Premi di nuovo OK",
  "This app": "Questa app",
@@ -2464,5 +2460,6 @@
  "The file that was fetched could not be read.": "Impossibile leggere il file scaricato.",
  "Tell GOG how long you play": "Comunicare a GOG quanto tempo giochi",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "Quando un gioco GOG che hai avviato da Bilby termina, Bilby comunica a GOG quando ci hai giocato e per quanti minuti, come fa GOG Galaxy, così il tempo compare nel tuo account GOG. Se GOG non è raggiungibile, Bilby lo comunica la prossima volta che può. Non viene inviato nient'altro sul gioco.",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Fatto per Windows: GOG non ne ha una versione Linux. Una volta acquistato, funziona su Linux tramite Proton, che va bene per la maggior parte dei giochi ma non per tutti."
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Fatto per Windows: GOG non ne ha una versione Linux. Una volta acquistato, funziona su Linux tramite Proton, che va bene per la maggior parte dei giochi ma non per tutti.",
+ "Usually {}": "Prezzo abituale: {}"
 }

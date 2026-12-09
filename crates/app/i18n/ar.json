@@ -403,7 +403,6 @@
  "Install the helpers Steam uses to run Windows games.": "ثبّت الأدوات المساعدة التي يستخدمها Steam لتشغيل ألعاب Windows.",
  "Install the snap": "تثبيت snap",
  "Install with Steam": "التثبيت عبر Steam",
- "Install {} now": "تثبيت {} الآن",
  "Installable formats": "الصيغ القابلة للتثبيت",
  "Installed": "مثبّت",
  "Installed  ·  {}": "مثبّت  ·  {}",
@@ -1001,7 +1000,6 @@
  "Update failed: {}": "فشل التحديث: {}",
  "Update system": "تحديث النظام",
  "Update {}": "تحديث {}",
- "Update {} now": "تحديث {} الآن",
  "Updates": "التحديثات",
  "Updates are waiting for you": "هناك تحديثات في انتظارك",
  "Updates available": "تتوفر تحديثات",
@@ -1263,7 +1261,6 @@
  "{} removed from your library": "أُزيل {} من مكتبتك",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "أُزيل {} من مكتبتك. تعذّر تشغيل Flatpak لإلغاء تثبيته.",
  "{} search failed: {}": "فشل البحث في {}: {}",
- "{} sources": "{} مصادر",
  "{} stars": "{} نجمة",
  "{} stopped with an error (code {}). The details show what it said.": "توقف {} بسبب خطأ (الرمز {}). تعرض التفاصيل ما قاله.",
  "{} uninstalled": "أُزيل تثبيت {}",
@@ -2158,7 +2155,6 @@
  "Confirm signing out of Steam": "تأكيد تسجيل الخروج من Steam",
  "Really forget it?": "نسيانه فعلًا؟",
  "Really sign out?": "تسجيل الخروج فعلًا؟",
- "Add {}": "إضافة {}",
  "Queued · take it out": "في الانتظار · إزالته",
  "Press OK again": "اضغط OK مرة أخرى",
  "This app": "هذا التطبيق",
@@ -2604,5 +2600,6 @@
  "The file that was fetched could not be read.": "تعذّرت قراءة الملف الذي جُلب.",
  "Tell GOG how long you play": "إبلاغ GOG بمدة لعبك",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "عندما تنتهي لعبة من GOG بدأتها من Bilby، يُبلغ Bilby متجر GOG بوقت لعبك وبعدد الدقائق، كما يفعل GOG Galaxy، حتى يظهر هذا الوقت في حسابك على GOG. إذا تعذّر الوصول إلى GOG، يُبلغه Bilby في المرة التالية التي يستطيع فيها. لا يُرسَل أي شيء آخر عن اللعبة.",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "مصمَّم لـ Windows: لا توجد لدى GOG نسخة منه لـ Linux. بعد شرائه يعمل على Linux عبر Proton، الذي ينجح مع معظم الألعاب لا كلها."
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "مصمَّم لـ Windows: لا توجد لدى GOG نسخة منه لـ Linux. بعد شرائه يعمل على Linux عبر Proton، الذي ينجح مع معظم الألعاب لا كلها.",
+ "Usually {}": "السعر المعتاد {}"
 }

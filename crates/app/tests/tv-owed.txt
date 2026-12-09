@@ -56,7 +56,6 @@ results-found = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` 
 set-free-only = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
 source-filter = tiles in the row "Sort and narrow" (`sort:`, `free:`, `source:` in src/cards.rs)
 log-open = the last install's log is read in the opened description
-quick-install = OK on a tile opens its page, whose first button installs
 settings-section = the list of sections on the left of Settings (`set-at`)
 system-from = the system's page is a tab of its own, "This TV"
 

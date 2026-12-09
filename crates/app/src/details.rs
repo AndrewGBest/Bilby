@@ -40,19 +40,6 @@ pub(crate) fn show_links(store: &Store) {
 }
 
 impl App {
-    /// Install from a list. The app's page opens so what is happening can be seen and
-    /// stopped, and the file that suits this device starts downloading as soon as it is
-    /// known. Packages that are installed with a command just get their page.
-    pub fn quick_install(self: &Arc<Self>, ui: &AppWindow, id: &str) {
-        // On the device already, from somewhere else, with an update waiting: that
-        // update is what the button on its row means.
-        if self.outside_update(id).is_some() {
-            return self.update_app(ui, id);
-        }
-        *self.install_when_loaded.lock().unwrap() = Some(id.to_string());
-        self.open(ui, id);
-    }
-
     pub fn open(self: &Arc<Self>, ui: &AppWindow, id: &str) {
         let store = ui.global::<Store>();
         if id == SYSTEM_CARD {
@@ -230,6 +217,7 @@ impl App {
                 id: id.into(),
                 name: name.into(),
                 source: AppId::parse(id).map(|parsed| parsed.source.label()).unwrap_or_default().into(),
+                source_hue: crate::cards::hue_of(id),
                 initials: initials(name).into(),
                 tint: tint_for(id),
                 icon: picture_for(id),

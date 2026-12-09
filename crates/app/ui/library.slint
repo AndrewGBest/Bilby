@@ -657,8 +657,9 @@ export component LibraryBody inherits Rectangle {
                 border-color: Theme.stroke;
                 clip: true;
                 VerticalLayout {
-                    for app in Store.favourites : AppRow {
+                    for app[i] in Store.favourites : AppRow {
                         app: app;
+                        first: i == 0;
                         clicked => { Store.open(app.id); }
                     }
                 }
@@ -687,6 +688,7 @@ export component LibraryBody inherits Rectangle {
                     for app[i] in Store.owned : VerticalLayout {
                         if root.all-owned || i < 12 : AppRow {
                             app: app;
+                            first: i == 0;
                             clicked => { Store.open(app.id); }
                         }
                     }

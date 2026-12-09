@@ -172,14 +172,6 @@ msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "アクティビティ：{}"
 
-msgctxt "AppRow"
-msgid "Add"
-msgstr "追加"
-
-msgctxt "AppTile"
-msgid "Add"
-msgstr "追加"
-
 msgctxt "SettingsCards"
 msgid "Add"
 msgstr "追加"
@@ -211,14 +203,6 @@ msgstr "お気に入りに追加"
 msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "ウィッシュリストのゲームをお気に入りに追加"
-
-msgctxt "AppRow"
-msgid "Add {}"
-msgstr "{} を追加"
-
-msgctxt "AppTile"
-msgid "Add {}"
-msgstr "{} を追加"
 
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
@@ -1080,14 +1064,6 @@ msgctxt "TvShell"
 msgid "Done"
 msgstr "完了"
 
-msgctxt "AppRow"
-msgid "Download"
-msgstr "ダウンロード"
-
-msgctxt "AppTile"
-msgid "Download"
-msgstr "ダウンロード"
-
 msgctxt "DetailsBody"
 msgid "Download"
 msgstr "ダウンロード"
@@ -1119,14 +1095,6 @@ msgstr "「ダウンロード」は、このデバイスがマグネットリン
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "ダウンロードサイズ"
-
-msgctxt "AppRow"
-msgid "Download {}"
-msgstr "{} をダウンロード"
-
-msgctxt "AppTile"
-msgid "Download {}"
-msgstr "{} をダウンロード"
 
 msgctxt "ExtrasPanel"
 msgid "Download {}"
@@ -1526,14 +1494,6 @@ msgctxt "TvShell"
 msgid "Information"
 msgstr "情報"
 
-msgctxt "AppRow"
-msgid "Install"
-msgstr "インストール"
-
-msgctxt "AppTile"
-msgid "Install"
-msgstr "インストール"
-
 msgctxt "DetailsBody"
 msgid "Install"
 msgstr "インストール"
@@ -1586,23 +1546,11 @@ msgctxt "LibraryBody"
 msgid "Install them all"
 msgstr "すべてインストール"
 
-msgctxt "AppRow"
-msgid "Install {} now"
-msgstr "{} を今すぐインストール"
-
-msgctxt "AppTile"
-msgid "Install {} now"
-msgstr "{} を今すぐインストール"
-
 msgctxt "AddOnsPanel"
 msgid "Installed"
 msgstr "インストール済み"
 
-msgctxt "AppRow"
-msgid "Installed"
-msgstr "インストール済み"
-
-msgctxt "AppTile"
+msgctxt "CornerPill"
 msgid "Installed"
 msgstr "インストール済み"
 
@@ -1615,10 +1563,6 @@ msgid "Installed"
 msgstr "インストール済み"
 
 msgctxt "TvShell"
-msgid "Installed"
-msgstr "インストール済み"
-
-msgctxt "TvTile"
 msgid "Installed"
 msgstr "インストール済み"
 
@@ -2030,14 +1974,6 @@ msgstr "未解除"
 msgctxt "TvShell"
 msgid "Not earned yet"
 msgstr "未解除"
-
-msgctxt "AppRow"
-msgid "Not for this device"
-msgstr "このデバイス非対応"
-
-msgctxt "AppTile"
-msgid "Not for this device"
-msgstr "このデバイス非対応"
 
 msgctxt "TvShell"
 msgid "Not for this device"
@@ -3945,14 +3881,6 @@ msgctxt "TvShell"
 msgid "Up to {}"
 msgstr "{} 歳まで"
 
-msgctxt "AppRow"
-msgid "Update"
-msgstr "アップデート"
-
-msgctxt "AppTile"
-msgid "Update"
-msgstr "アップデート"
-
 msgctxt "DetailsBody"
 msgid "Update"
 msgstr "アップデート"
@@ -3993,7 +3921,7 @@ msgctxt "TvShell"
 msgid "Update apps automatically"
 msgstr "アプリを自動でアップデートする"
 
-msgctxt "AppRow"
+msgctxt "CornerPill"
 msgid "Update available"
 msgstr "アップデートがあります"
 
@@ -4002,10 +3930,6 @@ msgid "Update available"
 msgstr "アップデートがあります"
 
 msgctxt "TvShell"
-msgid "Update available"
-msgstr "アップデートがあります"
-
-msgctxt "TvTile"
 msgid "Update available"
 msgstr "アップデートがあります"
 
@@ -4052,14 +3976,6 @@ msgstr "システムをアップデート"
 msgctxt "LibraryItem"
 msgid "Update {}"
 msgstr "{} をアップデート"
-
-msgctxt "AppRow"
-msgid "Update {} now"
-msgstr "{} を今すぐアップデート"
-
-msgctxt "AppTile"
-msgid "Update {} now"
-msgstr "{} を今すぐアップデート"
 
 msgctxt "SafetyRows"
 msgid "Updates"
@@ -4124,6 +4040,10 @@ msgstr "利用状況"
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "ライブラリのアプリ 1 つにつき 1 回のリクエストを使います。GitHub の利用枠が厳しいときはオフにしてください。ライブラリのページからはいつでも確認できます。"
+
+msgctxt "Price"
+msgid "Usually {}"
+msgstr "通常価格 {}"
 
 msgctxt "DetailsBody"
 msgid "Version"
@@ -4200,30 +4120,6 @@ msgstr "インストール待ち"
 msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "インストール待ち"
-
-msgctxt "AppRow"
-msgid "Web app"
-msgstr "ウェブアプリ"
-
-msgctxt "AppTile"
-msgid "Web app"
-msgstr "ウェブアプリ"
-
-msgctxt "TvTile"
-msgid "Web app"
-msgstr "ウェブアプリ"
-
-msgctxt "AppRow"
-msgid "Web apps"
-msgstr "ウェブアプリ"
-
-msgctxt "AppTile"
-msgid "Web apps"
-msgstr "ウェブアプリ"
-
-msgctxt "TvTile"
-msgid "Web apps"
-msgstr "ウェブアプリ"
 
 msgctxt "Welcome"
 msgid "Welcome to Bilby"
@@ -4674,10 +4570,6 @@ msgstr "{} のセキュリティの詳細"
 msgctxt "TvShell"
 msgid "{} security details"
 msgstr "{} のセキュリティの詳細"
-
-msgctxt "AppTile"
-msgid "{} sources"
-msgstr "{} 件の提供元"
 
 msgctxt "ReviewForm"
 msgid "{} stars"

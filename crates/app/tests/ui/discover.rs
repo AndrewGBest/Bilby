@@ -224,27 +224,21 @@ fn the_banner_never_offers_what_is_already_installed() {
     assert!(!now.id.is_empty() && now.id != first.as_str() && !now.installed, "{} after {first}", now.id);
 }
 
-/// A tile's button says what its page's button will: "Download" where the file is only
-/// fetched, "Install" where it is installed.
+/// Every card says where its app comes from, in that source's colour: the name on
+/// its chip and the colour beside it are of the same source.
 #[test]
-fn a_tile_and_its_page_use_the_same_verb() {
+fn every_card_is_marked_with_its_source() {
     for preset in ["linux-x64-debian", "macos-arm64", "windows-x64"] {
         let s = start(preset, Shell::Desktop);
         let cards: Vec<AppCard> =
             s.store().get_sections().iter().flat_map(|section| section.apps.iter().collect::<Vec<_>>()).collect();
-        let mut checked = 0;
-        for card in cards.iter().filter(|c| !c.has_update && !c.installed && c.source != "Web apps") {
-            s.app.open(&s.ui, &card.id);
-            let Some(best) = s.store().get_options().row_data(0) else { continue };
-            let page = best.verb.to_string();
-            if page != "Install" && page != "Download" {
-                continue;
-            }
-            let tile = if card.download_only { "Download" } else { "Install" };
-            assert_eq!(tile, page, "{preset}: {}", card.name);
-            checked += 1;
+        assert!(cards.len() > 3, "{preset}: {} cards", cards.len());
+        for card in &cards {
+            let id = AppId::parse(&card.id).unwrap_or_else(|| panic!("{preset}: {}", card.id));
+            assert!(card.source_hue > 0, "{preset}: {} has no colour", card.name);
+            let same = cards.iter().filter(|other| AppId::parse(&other.id).is_some_and(|o| o.source == id.source));
+            assert!(same.clone().all(|other| other.source_hue == card.source_hue), "{preset}: {}", card.name);
         }
-        assert!(checked > 3, "{preset}: only {checked} pages compared");
     }
 }
 

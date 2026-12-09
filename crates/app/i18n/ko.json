@@ -398,7 +398,6 @@
  "Install the helpers Steam uses to run Windows games.": "Steam이 Windows 게임을 실행하는 데 쓰는 도우미를 설치합니다.",
  "Install the snap": "snap을 설치합니다",
  "Install with Steam": "Steam으로 설치",
- "Install {} now": "지금 {} 설치",
  "Installable formats": "설치 가능한 형식",
  "Installed": "설치됨",
  "Installed  ·  {}": "설치됨  ·  {}",
@@ -986,7 +985,6 @@
  "Update failed: {}": "업데이트 실패: {}",
  "Update system": "시스템 업데이트",
  "Update {}": "{} 업데이트",
- "Update {} now": "지금 {} 업데이트",
  "Updates": "업데이트",
  "Updates are waiting for you": "업데이트가 기다리고 있습니다",
  "Updates available": "업데이트 사용 가능",
@@ -1213,7 +1211,6 @@
  "{} removed from your library": "{}을(를) 라이브러리에서 제거했습니다",
  "{} removed from your library. Flatpak could not be started to uninstall it.": "{}을(를) 라이브러리에서 제거했습니다. 제거하기 위한 Flatpak을 시작할 수 없었습니다.",
  "{} search failed: {}": "{} 검색 실패: {}",
- "{} sources": "소스 {}개",
  "{} stars": "별 {}개",
  "{} stopped with an error (code {}). The details show what it said.": "{}이(가) 오류와 함께 중지되었습니다(코드 {}). 세부 정보에서 출력을 볼 수 있습니다.",
  "{} uninstalled": "{} 제거됨",
@@ -2018,7 +2015,6 @@
  "Confirm signing out of Steam": "Steam 로그아웃 확인",
  "Really forget it?": "정말 잊을까요?",
  "Really sign out?": "정말 로그아웃할까요?",
- "Add {}": "{} 추가",
  "Queued · take it out": "대기 중 · 빼기",
  "Press OK again": "OK를 한 번 더 누르세요",
  "This app": "이 앱",
@@ -2429,5 +2425,6 @@
  "The file that was fetched could not be read.": "받아온 파일을 읽을 수 없습니다.",
  "Tell GOG how long you play": "플레이 시간을 GOG에 알리기",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "Bilby에서 시작한 GOG 게임이 끝나면, Bilby는 GOG Galaxy처럼 언제 몇 분 동안 플레이했는지 GOG에 알려 그 시간이 GOG 계정에 표시되게 합니다. GOG에 연결할 수 없으면 다음에 연결될 때 알립니다. 게임에 대한 다른 정보는 보내지 않습니다.",
- "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Windows용입니다. GOG에는 Linux 버전이 없습니다. 구매 후 Linux에서는 Proton을 통해 실행되며, 대부분의 게임은 작동하지만 전부는 아닙니다."
+ "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Windows용입니다. GOG에는 Linux 버전이 없습니다. 구매 후 Linux에서는 Proton을 통해 실행되며, 대부분의 게임은 작동하지만 전부는 아닙니다.",
+ "Usually {}": "정가 {}"
 }

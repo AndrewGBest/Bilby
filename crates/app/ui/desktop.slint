@@ -74,9 +74,9 @@ component CardGrid inherits Rectangle {
     property <length> gap: 14px;
     property <int> cols: max(1, floor((self.width + gap) / (264px + gap)));
     property <length> tile-w: (self.width - (cols - 1) * gap) / cols;
-    // Room for the name, two lines of what it is, and the row of figures: a third
-    // line was nearly always empty.
-    property <length> tile-h: 164px;
+    // Room for where it comes from, the name, two lines of what it is, and the row
+    // of figures: a third line was nearly always empty.
+    property <length> tile-h: 180px;
     // How many lines of tiles to show at most; 0 for all of them. A page of many
     // sections shows the start of each, and the section's own page the whole of it.
     in property <int> max-rows: 0;

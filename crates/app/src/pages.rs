@@ -311,6 +311,7 @@ impl App {
                 .map(|group| {
                     let mut card = self.card(&group.lead);
                     card.more_sources = group.others.len() as i32;
+                    card.more_hues = crate::cards::other_hues(group.lead.id.source, &group.others);
                     card
                 })
                 .collect(),

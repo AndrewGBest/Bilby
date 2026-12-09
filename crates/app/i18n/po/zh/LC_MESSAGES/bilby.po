@@ -172,14 +172,6 @@ msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "活动：{}"
 
-msgctxt "AppRow"
-msgid "Add"
-msgstr "添加"
-
-msgctxt "AppTile"
-msgid "Add"
-msgstr "添加"
-
 msgctxt "SettingsCards"
 msgid "Add"
 msgstr "添加"
@@ -211,14 +203,6 @@ msgstr "添加到收藏"
 msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "将愿望单中的游戏加入收藏"
-
-msgctxt "AppRow"
-msgid "Add {}"
-msgstr "添加 {}"
-
-msgctxt "AppTile"
-msgid "Add {}"
-msgstr "添加 {}"
 
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
@@ -1080,14 +1064,6 @@ msgctxt "TvShell"
 msgid "Done"
 msgstr "完成"
 
-msgctxt "AppRow"
-msgid "Download"
-msgstr "下载"
-
-msgctxt "AppTile"
-msgid "Download"
-msgstr "下载"
-
 msgctxt "DetailsBody"
 msgid "Download"
 msgstr "下载"
@@ -1119,14 +1095,6 @@ msgstr "“下载”会把种子交给此设备用来打开磁力链接的程序
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "下载大小"
-
-msgctxt "AppRow"
-msgid "Download {}"
-msgstr "下载 {}"
-
-msgctxt "AppTile"
-msgid "Download {}"
-msgstr "下载 {}"
 
 msgctxt "ExtrasPanel"
 msgid "Download {}"
@@ -1526,14 +1494,6 @@ msgctxt "TvShell"
 msgid "Information"
 msgstr "信息"
 
-msgctxt "AppRow"
-msgid "Install"
-msgstr "安装"
-
-msgctxt "AppTile"
-msgid "Install"
-msgstr "安装"
-
 msgctxt "DetailsBody"
 msgid "Install"
 msgstr "安装"
@@ -1586,23 +1546,11 @@ msgctxt "LibraryBody"
 msgid "Install them all"
 msgstr "全部安装"
 
-msgctxt "AppRow"
-msgid "Install {} now"
-msgstr "立即安装 {}"
-
-msgctxt "AppTile"
-msgid "Install {} now"
-msgstr "立即安装 {}"
-
 msgctxt "AddOnsPanel"
 msgid "Installed"
 msgstr "已安装"
 
-msgctxt "AppRow"
-msgid "Installed"
-msgstr "已安装"
-
-msgctxt "AppTile"
+msgctxt "CornerPill"
 msgid "Installed"
 msgstr "已安装"
 
@@ -1615,10 +1563,6 @@ msgid "Installed"
 msgstr "已安装"
 
 msgctxt "TvShell"
-msgid "Installed"
-msgstr "已安装"
-
-msgctxt "TvTile"
 msgid "Installed"
 msgstr "已安装"
 
@@ -2030,14 +1974,6 @@ msgstr "尚未获得"
 msgctxt "TvShell"
 msgid "Not earned yet"
 msgstr "尚未获得"
-
-msgctxt "AppRow"
-msgid "Not for this device"
-msgstr "不适用于此设备"
-
-msgctxt "AppTile"
-msgid "Not for this device"
-msgstr "不适用于此设备"
 
 msgctxt "TvShell"
 msgid "Not for this device"
@@ -3945,14 +3881,6 @@ msgctxt "TvShell"
 msgid "Up to {}"
 msgstr "{} 岁及以下"
 
-msgctxt "AppRow"
-msgid "Update"
-msgstr "更新"
-
-msgctxt "AppTile"
-msgid "Update"
-msgstr "更新"
-
 msgctxt "DetailsBody"
 msgid "Update"
 msgstr "更新"
@@ -3993,7 +3921,7 @@ msgctxt "TvShell"
 msgid "Update apps automatically"
 msgstr "自动更新应用"
 
-msgctxt "AppRow"
+msgctxt "CornerPill"
 msgid "Update available"
 msgstr "有可用更新"
 
@@ -4002,10 +3930,6 @@ msgid "Update available"
 msgstr "有可用更新"
 
 msgctxt "TvShell"
-msgid "Update available"
-msgstr "有可用更新"
-
-msgctxt "TvTile"
 msgid "Update available"
 msgstr "有可用更新"
 
@@ -4052,14 +3976,6 @@ msgstr "更新系统"
 msgctxt "LibraryItem"
 msgid "Update {}"
 msgstr "更新 {}"
-
-msgctxt "AppRow"
-msgid "Update {} now"
-msgstr "立即更新 {}"
-
-msgctxt "AppTile"
-msgid "Update {} now"
-msgstr "立即更新 {}"
 
 msgctxt "SafetyRows"
 msgid "Updates"
@@ -4124,6 +4040,10 @@ msgstr "使用情况"
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "应用库中的每个应用会用掉一次请求。如果 GitHub 的额度紧张，可将其关闭；你仍可在“应用库”页面检查。"
+
+msgctxt "Price"
+msgid "Usually {}"
+msgstr "原价 {}"
 
 msgctxt "DetailsBody"
 msgid "Version"
@@ -4200,30 +4120,6 @@ msgstr "等待安装"
 msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "等待安装"
-
-msgctxt "AppRow"
-msgid "Web app"
-msgstr "网页应用"
-
-msgctxt "AppTile"
-msgid "Web app"
-msgstr "网页应用"
-
-msgctxt "TvTile"
-msgid "Web app"
-msgstr "网页应用"
-
-msgctxt "AppRow"
-msgid "Web apps"
-msgstr "网页应用"
-
-msgctxt "AppTile"
-msgid "Web apps"
-msgstr "网页应用"
-
-msgctxt "TvTile"
-msgid "Web apps"
-msgstr "网页应用"
 
 msgctxt "Welcome"
 msgid "Welcome to Bilby"
@@ -4674,10 +4570,6 @@ msgstr "{} 的安全详情"
 msgctxt "TvShell"
 msgid "{} security details"
 msgstr "{} 的安全详情"
-
-msgctxt "AppTile"
-msgid "{} sources"
-msgstr "{} 个来源"
 
 msgctxt "ReviewForm"
 msgid "{} stars"

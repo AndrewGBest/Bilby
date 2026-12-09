@@ -258,29 +258,27 @@ fn an_app_page_says_what_the_project_is() {
 }
 
 #[test]
-fn an_app_can_be_installed_straight_from_a_list() {
+fn a_tile_opens_its_page_and_the_page_installs() {
     let s = start("linux-x64-fedora", Shell::Desktop);
-    // (Its file here is an archive, only fetched: the tile says so, as the page does.)
-    s.activate("Download Kestrel");
-    assert!(s.store().get_details_open(), "its page opens so the install can be watched");
+    // A card has no button of its own: pressing it only opens the page.
+    s.activate("Kestrel");
+    assert!(s.store().get_details_open());
     assert_eq!(s.store().get_app().id, "github:kestrel-sh/kestrel");
+    assert_eq!(s.store().get_install_state(), 0, "opening a page never installs anything by itself");
+    assert!(s.saved().library.is_empty());
+
+    // (Its file here is an archive, only fetched: the page says so.)
+    s.click("Download");
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     assert_eq!(s.saved().library[0].id, "github:kestrel-sh/kestrel");
-
-    // Once installed, the list offers nothing more to do for it.
-    s.store().set_details_open(false);
-    assert!(!s.has("Download Kestrel"));
-    // Opening a page the ordinary way never installs anything by itself.
-    s.app.open(&s.ui, "github:lumen-labs/lumen");
-    assert_eq!(s.store().get_install_state(), 0);
-    assert_eq!(s.saved().library.len(), 1);
 }
 
 #[test]
 fn a_repository_package_installs_with_one_press() {
     let s = start("linux-x64-arch", Shell::Desktop);
-    s.app.quick_install(&s.ui, "pacman:swiftkernel");
+    s.app.open(&s.ui, "pacman:swiftkernel");
     assert!(s.store().get_details_open());
+    s.click("Install");
     assert!(s.saved().library.is_empty(), "pacman keeps track of it, not the store's library");
     #[cfg(unix)]
     {

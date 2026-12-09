@@ -67,14 +67,235 @@ export component Spotlight inherits Rectangle {
     }
 }
 
-// Card used in the desktop grid.
+// Where an app comes from: its source's colour and name, with a dot for each other
+// source that has it too and how many there are.
+export component SourceChip inherits Rectangle {
+    in property <AppCard> app;
+    in property <length> font-size: Theme.text-small;
+    // What the card is drawn on: the dots are ringed with it, so that they overlap
+    // as separate coins instead of running together.
+    in property <color> ring: Theme.surface;
+    property <length> dot: root.font-size * 0.85;
+    property <length> step: root.dot * 0.7;
+    height: root.font-size * 1.85;
+    border-radius: self.height / 2;
+    background: Theme.source-hues[app.source-hue].with-alpha(0.2);
+    // As long as its words, and it may be cut short; never the card's other
+    // things pushed out.
+    min-width: 0px;
+    horizontal-stretch: 0;
+    HorizontalLayout {
+        padding-left: root.font-size * 0.6;
+        padding-right: root.font-size * 0.8;
+        spacing: root.font-size * 0.5;
+        Rectangle {
+            width: root.dot + app.more-hues.length * root.step;
+            Rectangle {
+                x: 0;
+                y: (parent.height - self.height) / 2;
+                width: root.dot;
+                height: root.dot;
+                border-radius: self.width / 2;
+                background: Theme.source-hues[app.source-hue];
+            }
+            for hue[i] in app.more-hues : Rectangle {
+                x: (i + 1) * root.step - 1.5px;
+                y: (parent.height - self.height) / 2;
+                width: root.dot + 3px;
+                height: root.dot + 3px;
+                border-radius: self.width / 2;
+                background: root.ring;
+                Rectangle {
+                    width: root.dot;
+                    height: root.dot;
+                    border-radius: self.width / 2;
+                    background: Theme.source-hues[hue];
+                }
+            }
+        }
+        Text {
+            // "Flathub +2": the name of the one it is shown from, and how many others.
+            text: app.source + (app.more-sources > 0 ? " +" + app.more-sources : "");
+            color: Theme.text;
+            font-size: root.font-size;
+            font-weight: 600;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+}
+
+// The one thing in the corner of a card that is worth knowing first, when there is
+// one: that an update is waiting, that it is installed, a word of caution, or how
+// much it is off. Only one, so that the corner is read at a glance.
+export component CornerPill inherits Rectangle {
+    in property <AppCard> app;
+    in property <length> font-size: Theme.text-small;
+    // 1 an update, 2 installed, 3 a caution, 4 on sale, 0 nothing to say.
+    out property <int> says: app.has-update ? 1 : app.installed && !app.recent ? 2 : app.alert != "" ? 3 : app.was != "" && app.discount != "" ? 4 : 0;
+    property <color> tone: says == 3 ? Theme.warn : says == 4 ? Theme.ok : Theme.accent;
+    visible: root.says > 0;
+    height: root.font-size * 1.85;
+    width: root.says > 0 ? label.preferred-width + root.font-size * 1.7 : 0px;
+    border-radius: self.height / 2;
+    background: says == 1 ? Theme.accent : says == 2 ? Theme.surface-2 : root.tone.with-alpha(0.14);
+    border-width: says == 2 ? 1px : 0px;
+    border-color: Theme.accent;
+    label := Text {
+        text: says == 1 ? @tr("Update available") : says == 2 ? @tr("Installed") : says == 3 ? app.alert : app.discount;
+        color: says == 1 ? Theme.on-accent : root.tone;
+        font-size: root.font-size;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+}
+
+// What people think of it, or how many use it: never left off a card, because it is
+// what choosing between two apps most often comes down to.
+export component Popularity inherits Text {
+    in property <AppCard> app;
+    text: app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline;
+    color: Theme.text;
+    font-weight: 600;
+    overflow: elide;
+    vertical-alignment: center;
+}
+
+// What it costs. On sale, the usual price beside it in grey and struck through.
+export component Price inherits HorizontalLayout {
+    in property <AppCard> app;
+    in property <length> font-size: Theme.text-body;
+    spacing: root.font-size * 0.45;
+    alignment: end;
+    if app.was != "" : Rectangle {
+        width: was.preferred-width;
+        was := Text {
+            text: app.was;
+            color: Theme.text-dim;
+            font-size: root.font-size * 0.9;
+            vertical-alignment: center;
+            accessible-label: @tr("Usually {}", app.was);
+        }
+        // (Slint draws no struck-through text; a line laid across it does the same.)
+        Rectangle {
+            y: (parent.height - self.height) / 2;
+            height: 1px;
+            background: Theme.text-dim;
+        }
+    }
+    Text {
+        text: app.price;
+        color: app.was != "" ? Theme.ok : Theme.text;
+        font-size: root.font-size;
+        font-weight: 700;
+        vertical-alignment: center;
+    }
+}
+
+// How a card is drawn for what is true of it: what is installed steps back, so that
+// what is not yet here stands out; what has an update waiting comes forward a little.
+// (In the light theme a card is already white, so only its edge and its corner say so.)
+export global CardLook {
+    public pure function quiet(app: AppCard) -> bool {
+        app.installed && !app.has-update && !app.recent
+    }
+    public pure function background(app: AppCard) -> color {
+        CardLook.quiet(app) ? Theme.surface.mix(Theme.bg, 0.45) : app.has-update && Theme.dark ? Theme.surface.mix(white, 0.96) : Theme.surface
+    }
+    public pure function edge(app: AppCard) -> color {
+        app.has-update ? Theme.stroke.mix(Theme.accent, 0.65) : Theme.stroke
+    }
+}
+
+// What a card shows, at sizes the layout gives it: the desktop's grid and the TV's
+// rows use the same card, the TV's larger and with fewer words to a line.
+export component CardFace inherits VerticalLayout {
+    in property <AppCard> app;
+    in property <color> ring: Theme.surface;
+    in property <length> pad: 16px;
+    in property <length> gap: 10px;
+    in property <length> icon: 44px;
+    in property <length> small: Theme.text-small;
+    in property <length> body: Theme.text-body;
+    in property <length> name: 16px;
+    padding: root.pad;
+    spacing: root.gap;
+    HorizontalLayout {
+        spacing: 8px;
+        Rectangle {
+            horizontal-stretch: 1;
+            min-width: 0px;
+            height: chip.height;
+            // The chip as long as its words, but never over the corner's pill.
+            chip := SourceChip {
+                x: 0;
+                width: min(self.preferred-width, parent.width);
+                app: root.app;
+                font-size: root.small;
+                ring: root.ring;
+                visible: root.app.source-hue > 0;
+            }
+        }
+        CornerPill { app: root.app; font-size: root.small; }
+    }
+    HorizontalLayout {
+        spacing: root.gap + 2px;
+        AppIcon {
+            initials: app.initials;
+            tint: app.tint;
+            icon: app.icon;
+            size: root.icon;
+            opacity: CardLook.quiet(app) ? 0.6 : 1;
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            Text { text: app.name; color: CardLook.quiet(app) ? Theme.text-dim : Theme.text; font-size: root.name; font-weight: 600; overflow: elide; }
+            Text { text: app.author; color: Theme.text-dim; font-size: root.small; overflow: elide; }
+        }
+    }
+    // The description takes whatever room is left, in whole lines.
+    Rectangle {
+        vertical-stretch: 1;
+        min-height: 0px;
+        preferred-height: 0px;
+        // One line's height, to show whole lines only.
+        line := Text { text: "X"; font-size: root.body; visible: false; }
+        Rectangle {
+            x: 0;
+            y: 0;
+            width: parent.width;
+            height: max(1, floor(parent.height / line.preferred-height)) * line.preferred-height;
+            clip: true;
+            Text {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                text: app.summary;
+                color: Theme.text-dim;
+                font-size: root.body;
+                wrap: word-wrap;
+                vertical-alignment: top;
+            }
+        }
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        Popularity { app: root.app; font-size: root.small; horizontal-stretch: 1; min-width: 0px; }
+        Price { app: root.app; font-size: root.body; }
+    }
+}
+
+// A card in the desktop's grid. The whole card opens the app's page: installing is
+// done there, where what will be installed can be seen first.
 export component AppTile inherits Rectangle {
     in property <AppCard> app;
     callback clicked;
     border-radius: 14px;
-    background: ta.pressed ? Theme.stroke : ta.has-hover ? Theme.surface-2 : Theme.surface;
+    background: ta.pressed ? Theme.stroke : ta.has-hover ? CardLook.background(app).mix(Theme.surface-2, 0.4) : CardLook.background(app);
     border-width: fs.has-focus ? 2px : 1px;
-    border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : Theme.stroke;
+    border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : CardLook.edge(app);
     accessible-role: button;
     accessible-label: app.name;
     accessible-description: app.summary;
@@ -99,100 +320,18 @@ export component AppTile inherits Rectangle {
             }
         }
     }
-    VerticalLayout {
-        padding: 16px;
-        spacing: 10px;
-        HorizontalLayout {
-            spacing: 12px;
-            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; }
-            VerticalLayout {
-                alignment: center;
-                spacing: 2px;
-                Text { text: app.name; color: Theme.text; font-size: 16px; font-weight: 600; overflow: elide; }
-                Text { text: app.author; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
-            }
-        }
-        // The description takes whatever room is left and is cut to fit it: a long one
-        // must not push the button out of the tile.
-        Rectangle {
-            vertical-stretch: 1;
-            min-height: 0px;
-            preferred-height: 0px;
-            // One line's height, to show whole lines only.
-            line := Text { text: "X"; font-size: Theme.text-body; visible: false; }
-            Rectangle {
-                x: 0;
-                y: 0;
-                width: parent.width;
-                height: max(1, floor(parent.height / line.preferred-height)) * line.preferred-height;
-                clip: true;
-                Text {
-                    x: 0;
-                    y: 0;
-                    width: parent.width;
-                    text: app.summary;
-                    color: Theme.text-dim;
-                    font-size: Theme.text-body;
-                    wrap: word-wrap;
-                    vertical-alignment: top;
-                }
-            }
-        }
-        HorizontalLayout {
-            spacing: 6px;
-            // The chips have the room the button leaves them, and no more: what does
-            // not fit is cut off at the edge, and the button stays inside the tile.
-            Rectangle {
-                horizontal-stretch: 1;
-                min-width: 0px;
-                min-height: chips.preferred-height;
-                clip: true;
-                chips := HorizontalLayout {
-                    x: 0;
-                    y: (parent.height - self.preferred-height) / 2;
-                    width: self.preferred-width;
-                    height: self.preferred-height;
-                    spacing: 6px;
-                    alignment: start;
-                    // Always in this order, so that the eye finds each in its place:
-                    // what people think of it (or how many use it), what it costs,
-                    // a word of caution, then what is already true of it here.
-                    if app.rating != "" : Chip { text: "★ " + app.rating + "  ·  " + app.rating-count; }
-                    if app.rating == "" && app.headline != "" : Chip { text: app.headline; }
-                    // On sale: what is off and what it costs now.
-                    if app.was != "" : Chip { text: (app.discount != "" ? app.discount + "  " : "") + app.price; tone: Theme.ok; }
-                    if app.price != "" && app.was == "" : Chip { text: app.price; }
-                    if app.alert != "" : Chip { text: app.alert; tone: Theme.warn; }
-                    if app.installed && !app.has-update : Chip { text: @tr("Installed"); tone: Theme.accent; }
-                    // A website opened like an app says so: nothing of it is downloaded.
-                    if app.source == @tr("Web apps") : Chip { text: @tr("Web app"); }
-                    // (Left out where the stars and the price already fill the row: with
-                    // all three the button was pushed past the tile's edge.)
-                    if app.more-sources > 0 && !(app.rating != "" && app.price != "") && app.alert == "" : Chip { text: @tr("{} sources", app.more-sources + 1); }
-                }
-            }
-            // As in any store: get it straight from the list.
-            // (Not for a game whose anti-cheat keeps it from being played here: its
-            // warning is what the tile says, and its page says the rest.)
-            if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") && app.alert == "" : Button {
-                font-size: Theme.text-small;
-                min-width: 76px;
-                // A website is added, not installed: nothing is downloaded.
-                text: app.has-update ? @tr("Update") : app.source == @tr("Web apps") ? @tr("Add") : app.download-only ? @tr("Download") : @tr("Install");
-                primary: app.has-update;
-                accessible-label: (app.has-update ? @tr("Update {} now", app.name) : app.source == @tr("Web apps") ? @tr("Add {}", app.name) : app.download-only ? @tr("Download {}", app.name) : @tr("Install {} now", app.name));
-                clicked => { Store.quick-install(app.id); }
-            }
-        }
-    }
+    CardFace { app: root.app; ring: root.background; }
 }
 
-// Row used in the mobile lists.
+// A row in the phone's lists. Rows sit together in one panel, divided by a hairline,
+// so the panel reads as one list and each row as one app.
 export component AppRow inherits Rectangle {
     in property <AppCard> app;
+    // The first row of a panel has no line above it: the panel's edge is there.
+    in property <bool> first;
     callback clicked;
-    height: 76px;
-    background: ta.pressed ? Theme.surface-2 : transparent;
+    height: 84px;
+    background: ta.pressed ? Theme.surface-2 : CardLook.background(app);
     accessible-role: button;
     accessible-label: app.name;
     accessible-description: app.summary;
@@ -200,41 +339,59 @@ export component AppRow inherits Rectangle {
     ta := Press {
         clicked => { root.clicked(); }
     }
+    if !root.first : Rectangle {
+        y: 0;
+        height: 1px;
+        background: Theme.stroke;
+    }
     HorizontalLayout {
-        padding-left: 16px;
-        padding-right: 16px;
+        padding-left: 14px;
+        padding-right: 14px;
         spacing: 14px;
         VerticalLayout {
             alignment: center;
-            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: 48px; }
+            AppIcon {
+                initials: app.initials;
+                tint: app.tint;
+                icon: app.icon;
+                size: 48px;
+                opacity: CardLook.quiet(app) ? 0.6 : 1;
+            }
         }
         VerticalLayout {
             alignment: center;
-            spacing: 3px;
+            spacing: 4px;
             horizontal-stretch: 1;
-            Text { text: app.name; color: Theme.text; font-size: 16px; font-weight: 600; overflow: elide; }
+            min-width: 0px;
+            HorizontalLayout {
+                spacing: 6px;
+                Text { text: app.name; color: CardLook.quiet(app) ? Theme.text-dim : Theme.text; font-size: 16px; font-weight: 600; overflow: elide; horizontal-stretch: 1; min-width: 0px; }
+                CornerPill { app: root.app; font-size: Theme.text-tiny; }
+            }
             Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
-            Text {
-                text: (app.has-update ? @tr("Update available") + " · " : app.installed ? @tr("Installed") + " · " : "") + (app.source == @tr("Web apps") ? @tr("Web app") + " · " : "") + (app.alert != "" ? app.alert + " · " : "") + (app.was != "" ? (app.discount != "" ? app.discount + " " : "") + app.price + " · " : app.price != "" ? app.price + " · " : "") + (app.rating != "" ? "★ " + app.rating + " (" + app.rating-count + ") · " : app.headline != "" ? app.headline + " · " : "") + (app.author != "" ? app.author : app.source);
-                color: app.has-update || app.installed ? Theme.accent : Theme.text-dim;
-                font-size: Theme.text-tiny;
-                font-weight: 600;
-                overflow: elide;
+            HorizontalLayout {
+                spacing: 8px;
+                if app.source-hue > 0 : SourceChip {
+                    app: root.app;
+                    font-size: Theme.text-tiny;
+                    ring: root.background;
+                    // Room for the figures beside it; a long name is cut short first.
+                    max-width: 150px;
+                }
+                Popularity { app: root.app; font-size: Theme.text-tiny; color: Theme.text-dim; horizontal-stretch: 1; min-width: 0px; }
+                Price { app: root.app; font-size: Theme.text-body; }
             }
         }
-        // (As on a tile: none for a game whose anti-cheat keeps it from being played here.)
-        if (!app.installed || app.has-update) && app.headline != @tr("Not for this device") && app.alert == "" : VerticalLayout {
-            alignment: center;
-            Button {
-                font-size: Theme.text-small;
-                width: 72px;
-                // A website is added, not installed: nothing is downloaded.
-                text: app.has-update ? @tr("Update") : app.source == @tr("Web apps") ? @tr("Add") : app.download-only ? @tr("Download") : @tr("Install");
-                primary: app.has-update;
-                accessible-label: (app.has-update ? @tr("Update {} now", app.name) : app.source == @tr("Web apps") ? @tr("Add {}", app.name) : app.download-only ? @tr("Download {}", app.name) : @tr("Install {} now", app.name));
-                clicked => { Store.quick-install(app.id); }
-            }
-        }
+    }
+}
+
+// A panel of rows on the phone: rows of apps read as one list, in one rounded box.
+export component RowPanel inherits Rectangle {
+    border-radius: 14px;
+    background: Theme.surface;
+    clip: true;
+    VerticalLayout {
+        @children
     }
 }
 

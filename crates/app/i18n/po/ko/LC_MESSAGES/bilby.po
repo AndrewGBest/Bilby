@@ -172,14 +172,6 @@ msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "활동: {}"
 
-msgctxt "AppRow"
-msgid "Add"
-msgstr "추가"
-
-msgctxt "AppTile"
-msgid "Add"
-msgstr "추가"
-
 msgctxt "SettingsCards"
 msgid "Add"
 msgstr "추가"
@@ -211,14 +203,6 @@ msgstr "즐겨찾기에 추가"
 msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "찜 목록의 게임을 즐겨찾기에 추가"
-
-msgctxt "AppRow"
-msgid "Add {}"
-msgstr "{} 추가"
-
-msgctxt "AppTile"
-msgid "Add {}"
-msgstr "{} 추가"
 
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
@@ -1080,14 +1064,6 @@ msgctxt "TvShell"
 msgid "Done"
 msgstr "완료"
 
-msgctxt "AppRow"
-msgid "Download"
-msgstr "다운로드"
-
-msgctxt "AppTile"
-msgid "Download"
-msgstr "다운로드"
-
 msgctxt "DetailsBody"
 msgid "Download"
 msgstr "다운로드"
@@ -1119,14 +1095,6 @@ msgstr "다운로드를 누르면 이 기기가 마그넷 링크를 여는 프�
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "다운로드 크기"
-
-msgctxt "AppRow"
-msgid "Download {}"
-msgstr "{} 다운로드"
-
-msgctxt "AppTile"
-msgid "Download {}"
-msgstr "{} 다운로드"
 
 msgctxt "ExtrasPanel"
 msgid "Download {}"
@@ -1526,14 +1494,6 @@ msgctxt "TvShell"
 msgid "Information"
 msgstr "정보"
 
-msgctxt "AppRow"
-msgid "Install"
-msgstr "설치"
-
-msgctxt "AppTile"
-msgid "Install"
-msgstr "설치"
-
 msgctxt "DetailsBody"
 msgid "Install"
 msgstr "설치"
@@ -1586,23 +1546,11 @@ msgctxt "LibraryBody"
 msgid "Install them all"
 msgstr "모두 설치"
 
-msgctxt "AppRow"
-msgid "Install {} now"
-msgstr "지금 {} 설치"
-
-msgctxt "AppTile"
-msgid "Install {} now"
-msgstr "지금 {} 설치"
-
 msgctxt "AddOnsPanel"
 msgid "Installed"
 msgstr "설치됨"
 
-msgctxt "AppRow"
-msgid "Installed"
-msgstr "설치됨"
-
-msgctxt "AppTile"
+msgctxt "CornerPill"
 msgid "Installed"
 msgstr "설치됨"
 
@@ -1615,10 +1563,6 @@ msgid "Installed"
 msgstr "설치됨"
 
 msgctxt "TvShell"
-msgid "Installed"
-msgstr "설치됨"
-
-msgctxt "TvTile"
 msgid "Installed"
 msgstr "설치됨"
 
@@ -2030,14 +1974,6 @@ msgstr "아직 달성하지 않음"
 msgctxt "TvShell"
 msgid "Not earned yet"
 msgstr "아직 달성하지 않음"
-
-msgctxt "AppRow"
-msgid "Not for this device"
-msgstr "이 기기용 아님"
-
-msgctxt "AppTile"
-msgid "Not for this device"
-msgstr "이 기기용 아님"
 
 msgctxt "TvShell"
 msgid "Not for this device"
@@ -3945,14 +3881,6 @@ msgctxt "TvShell"
 msgid "Up to {}"
 msgstr "{}세까지"
 
-msgctxt "AppRow"
-msgid "Update"
-msgstr "업데이트"
-
-msgctxt "AppTile"
-msgid "Update"
-msgstr "업데이트"
-
 msgctxt "DetailsBody"
 msgid "Update"
 msgstr "업데이트"
@@ -3993,7 +3921,7 @@ msgctxt "TvShell"
 msgid "Update apps automatically"
 msgstr "앱 자동 업데이트"
 
-msgctxt "AppRow"
+msgctxt "CornerPill"
 msgid "Update available"
 msgstr "업데이트 가능"
 
@@ -4002,10 +3930,6 @@ msgid "Update available"
 msgstr "업데이트 가능"
 
 msgctxt "TvShell"
-msgid "Update available"
-msgstr "업데이트 가능"
-
-msgctxt "TvTile"
 msgid "Update available"
 msgstr "업데이트 가능"
 
@@ -4052,14 +3976,6 @@ msgstr "시스템 업데이트"
 msgctxt "LibraryItem"
 msgid "Update {}"
 msgstr "{} 업데이트"
-
-msgctxt "AppRow"
-msgid "Update {} now"
-msgstr "지금 {} 업데이트"
-
-msgctxt "AppTile"
-msgid "Update {} now"
-msgstr "지금 {} 업데이트"
 
 msgctxt "SafetyRows"
 msgid "Updates"
@@ -4124,6 +4040,10 @@ msgstr "사용 현황"
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "라이브러리의 앱 하나당 요청을 한 번 사용합니다. GitHub 허용량이 부족하면 끄세요. 라이브러리 페이지에서 직접 확인할 수 있습니다."
+
+msgctxt "Price"
+msgid "Usually {}"
+msgstr "정가 {}"
 
 msgctxt "DetailsBody"
 msgid "Version"
@@ -4200,30 +4120,6 @@ msgstr "설치 대기 중"
 msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "설치 대기 중"
-
-msgctxt "AppRow"
-msgid "Web app"
-msgstr "웹 앱"
-
-msgctxt "AppTile"
-msgid "Web app"
-msgstr "웹 앱"
-
-msgctxt "TvTile"
-msgid "Web app"
-msgstr "웹 앱"
-
-msgctxt "AppRow"
-msgid "Web apps"
-msgstr "웹 앱"
-
-msgctxt "AppTile"
-msgid "Web apps"
-msgstr "웹 앱"
-
-msgctxt "TvTile"
-msgid "Web apps"
-msgstr "웹 앱"
 
 msgctxt "Welcome"
 msgid "Welcome to Bilby"
@@ -4674,10 +4570,6 @@ msgstr "{} 보안 세부 정보"
 msgctxt "TvShell"
 msgid "{} security details"
 msgstr "{} 보안 세부 정보"
-
-msgctxt "AppTile"
-msgid "{} sources"
-msgstr "소스 {}개"
 
 msgctxt "ReviewForm"
 msgid "{} stars"

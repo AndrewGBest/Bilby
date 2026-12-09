@@ -50,6 +50,14 @@ export struct AppCard {
     alert: string,
     // How many other sources have this same app (0 when this is the only one).
     more-sources: int,
+    // Which source it comes from, as a place in `Theme.source-hues` (0 for none),
+    // and the same for up to two of its other sources: their colours are the dots
+    // beside the source's name.
+    source-hue: int,
+    more-hues: [int],
+    // In a row of what the person used lately ("Continue playing"): everything in it
+    // is installed, so it is shown at full strength and without saying so.
+    recent: bool,
     // The one figure a tile always shows: rating, or how many use it, with the price.
     stat: string,
     // For adults: in a listing this card is a cover, with nothing of the app on it.
@@ -1028,8 +1036,6 @@ export global Store {
     callback toggle-hold();
     callback toggle-favourite();
     callback launch();
-    // From a list: open the app's page and start installing what suits this device.
-    callback quick-install(string);
     // Save a file that was hidden because it does not suit this device.
     callback download-hidden(int);
     callback set-theme(int);

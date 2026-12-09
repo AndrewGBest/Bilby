@@ -172,14 +172,6 @@ msgctxt "DesktopShell"
 msgid "Activity: {}"
 msgstr "गतिविधि: {}"
 
-msgctxt "AppRow"
-msgid "Add"
-msgstr "जोड़ें"
-
-msgctxt "AppTile"
-msgid "Add"
-msgstr "जोड़ें"
-
 msgctxt "SettingsCards"
 msgid "Add"
 msgstr "जोड़ें"
@@ -211,14 +203,6 @@ msgstr "पसंदीदा में जोड़ें"
 msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "विशलिस्ट के गेम पसंदीदा में जोड़ें"
-
-msgctxt "AppRow"
-msgid "Add {}"
-msgstr "{} जोड़ें"
-
-msgctxt "AppTile"
-msgid "Add {}"
-msgstr "{} जोड़ें"
 
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
@@ -1080,14 +1064,6 @@ msgctxt "TvShell"
 msgid "Done"
 msgstr "हो गया"
 
-msgctxt "AppRow"
-msgid "Download"
-msgstr "डाउनलोड करें"
-
-msgctxt "AppTile"
-msgid "Download"
-msgstr "डाउनलोड करें"
-
 msgctxt "DetailsBody"
 msgid "Download"
 msgstr "डाउनलोड करें"
@@ -1119,14 +1095,6 @@ msgstr "डाउनलोड दबाने पर टॉरेंट उस �
 msgctxt "TvShell"
 msgid "Download size"
 msgstr "डाउनलोड का आकार"
-
-msgctxt "AppRow"
-msgid "Download {}"
-msgstr "{} डाउनलोड करें"
-
-msgctxt "AppTile"
-msgid "Download {}"
-msgstr "{} डाउनलोड करें"
 
 msgctxt "ExtrasPanel"
 msgid "Download {}"
@@ -1528,14 +1496,6 @@ msgctxt "TvShell"
 msgid "Information"
 msgstr "जानकारी"
 
-msgctxt "AppRow"
-msgid "Install"
-msgstr "इंस्टॉल करें"
-
-msgctxt "AppTile"
-msgid "Install"
-msgstr "इंस्टॉल करें"
-
 msgctxt "DetailsBody"
 msgid "Install"
 msgstr "इंस्टॉल करें"
@@ -1588,23 +1548,11 @@ msgctxt "LibraryBody"
 msgid "Install them all"
 msgstr "सब इंस्टॉल करें"
 
-msgctxt "AppRow"
-msgid "Install {} now"
-msgstr "{} अभी इंस्टॉल करें"
-
-msgctxt "AppTile"
-msgid "Install {} now"
-msgstr "{} अभी इंस्टॉल करें"
-
 msgctxt "AddOnsPanel"
 msgid "Installed"
 msgstr "इंस्टॉल है"
 
-msgctxt "AppRow"
-msgid "Installed"
-msgstr "इंस्टॉल है"
-
-msgctxt "AppTile"
+msgctxt "CornerPill"
 msgid "Installed"
 msgstr "इंस्टॉल है"
 
@@ -1617,10 +1565,6 @@ msgid "Installed"
 msgstr "इंस्टॉल है"
 
 msgctxt "TvShell"
-msgid "Installed"
-msgstr "इंस्टॉल है"
-
-msgctxt "TvTile"
 msgid "Installed"
 msgstr "इंस्टॉल है"
 
@@ -2033,14 +1977,6 @@ msgstr "अभी तक नहीं मिली"
 msgctxt "TvShell"
 msgid "Not earned yet"
 msgstr "अभी तक नहीं मिली"
-
-msgctxt "AppRow"
-msgid "Not for this device"
-msgstr "इस डिवाइस के लिए नहीं"
-
-msgctxt "AppTile"
-msgid "Not for this device"
-msgstr "इस डिवाइस के लिए नहीं"
 
 msgctxt "TvShell"
 msgid "Not for this device"
@@ -3950,14 +3886,6 @@ msgctxt "TvShell"
 msgid "Up to {}"
 msgstr "{} तक"
 
-msgctxt "AppRow"
-msgid "Update"
-msgstr "अपडेट करें"
-
-msgctxt "AppTile"
-msgid "Update"
-msgstr "अपडेट करें"
-
 msgctxt "DetailsBody"
 msgid "Update"
 msgstr "अपडेट करें"
@@ -3998,7 +3926,7 @@ msgctxt "TvShell"
 msgid "Update apps automatically"
 msgstr "ऐप्स को अपने आप अपडेट करें"
 
-msgctxt "AppRow"
+msgctxt "CornerPill"
 msgid "Update available"
 msgstr "अपडेट उपलब्ध"
 
@@ -4007,10 +3935,6 @@ msgid "Update available"
 msgstr "अपडेट उपलब्ध"
 
 msgctxt "TvShell"
-msgid "Update available"
-msgstr "अपडेट उपलब्ध"
-
-msgctxt "TvTile"
 msgid "Update available"
 msgstr "अपडेट उपलब्ध"
 
@@ -4057,14 +3981,6 @@ msgstr "सिस्टम अपडेट करें"
 msgctxt "LibraryItem"
 msgid "Update {}"
 msgstr "{} अपडेट करें"
-
-msgctxt "AppRow"
-msgid "Update {} now"
-msgstr "{} अभी अपडेट करें"
-
-msgctxt "AppTile"
-msgid "Update {} now"
-msgstr "{} अभी अपडेट करें"
 
 msgctxt "SafetyRows"
 msgid "Updates"
@@ -4129,6 +4045,10 @@ msgstr "उपयोग"
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "आपकी लाइब्रेरी के हर ऐप के लिए एक अनुरोध लगता है। GitHub की सीमा कम पड़ रही हो तो इसे बंद कर दें; लाइब्रेरी पेज से आप फिर भी जाँच सकते हैं।"
+
+msgctxt "Price"
+msgid "Usually {}"
+msgstr "सामान्य कीमत {}"
 
 msgctxt "DetailsBody"
 msgid "Version"
@@ -4205,30 +4125,6 @@ msgstr "इंस्टॉल होने का इंतज़ार है"
 msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "इंस्टॉल होने का इंतज़ार है"
-
-msgctxt "AppRow"
-msgid "Web app"
-msgstr "वेब ऐप"
-
-msgctxt "AppTile"
-msgid "Web app"
-msgstr "वेब ऐप"
-
-msgctxt "TvTile"
-msgid "Web app"
-msgstr "वेब ऐप"
-
-msgctxt "AppRow"
-msgid "Web apps"
-msgstr "वेब ऐप"
-
-msgctxt "AppTile"
-msgid "Web apps"
-msgstr "वेब ऐप"
-
-msgctxt "TvTile"
-msgid "Web apps"
-msgstr "वेब ऐप"
 
 msgctxt "Welcome"
 msgid "Welcome to Bilby"
@@ -4689,10 +4585,6 @@ msgstr "{} की सुरक्षा का विवरण"
 msgctxt "TvShell"
 msgid "{} security details"
 msgstr "{} की सुरक्षा का विवरण"
-
-msgctxt "AppTile"
-msgid "{} sources"
-msgstr "{} स्रोत"
 
 msgctxt "ReviewForm"
 msgid "{} stars"
