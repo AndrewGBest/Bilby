@@ -436,6 +436,7 @@ impl App {
     pub fn load_pictures(self: &Arc<Self>, ui: &AppWindow) {
         self.load_pick_looks(ui);
         self.load_update_look(ui);
+        self.load_yours();
         let store = ui.global::<Store>();
         let mut shown: Vec<String> = Vec::new();
         // The home page's rows the person has had in view: a website's own icon is

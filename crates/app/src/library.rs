@@ -877,43 +877,117 @@ impl App {
             .collect()
     }
 
-    /// "Yours, not on this device": what the person bought or saved and has not
-    /// installed here, which is likelier to be installed next than anything a list
-    /// suggests. Games their GOG account owns first, then their favourites, each
-    /// saying which it is; favourites only from sources this device can use. Not in
-    /// family mode:
-    /// favourites carry no word of whether they are for adults, and whoever is using
-    /// the device then did not choose them.
-    pub(crate) fn yours_row(&self) -> Option<Section> {
+    /// What is the person's and could be on this device but is not, the likeliest
+    /// next install of all: games their GOG account owns first, then their
+    /// favourites from sources this device can use. As little as is kept of each: see
+    /// `yours_listed` for the rest. Nothing in family mode: favourites carry no word
+    /// of whether they are for adults, and whoever is using the device then did not
+    /// choose them.
+    fn yours(&self) -> Vec<bilby_core::model::AppSummary> {
         const MOST: usize = 12;
         let state = self.state();
         if state.settings.family_mode {
-            return None;
+            return Vec::new();
         }
-        let here = self.catalog().active_sources();
-        let usable = |id: &str| AppId::parse(id).is_some_and(|id| here.contains(&id.source));
-        let mut cards: Vec<AppCard> = Vec::new();
+        let mut found: Vec<bilby_core::model::AppSummary> = Vec::new();
         // (As the Library's list of them: a GOG sign-in is offered only where its games
         // can be played.)
-        let owned = crate::l("Owned on GOG");
-        for card in self.gog_owned_cards(&state).into_iter().filter(|card| !card.adult) {
-            cards.push(AppCard { summary: owned.clone(), ..card });
-        }
-        let saved = crate::l("Your favourite");
-        for favourite in &state.favourites {
-            let id = favourite.id.as_str();
-            if state.installed(id).is_some() || !usable(id) || cards.iter().any(|c| c.id.eq_ignore_ascii_case(id)) {
+        for title in self.gog_titles.lock().unwrap().iter().filter(|title| title.is_a_game()) {
+            let id = AppId::new(SourceKind::Gog, title.id.to_string());
+            if state.installed(&id.to_string()).is_some() {
                 continue;
             }
-            cards.push(AppCard { summary: saved.clone(), ..self.favourite_card(favourite) });
+            let mut app = bilby_core::model::AppSummary::new(id, title.title.clone());
+            app.categories = vec!["games"];
+            app.icon_url = Some(title.picture.clone()).filter(|picture| !picture.is_empty());
+            found.push(app);
         }
-        cards.truncate(MOST);
+        let here = self.catalog().active_sources();
+        for favourite in &state.favourites {
+            let Some(id) = AppId::parse(&favourite.id).filter(|id| here.contains(&id.source)) else { continue };
+            let known = |app: &bilby_core::model::AppSummary| app.id.to_string().eq_ignore_ascii_case(&favourite.id);
+            if state.installed(&favourite.id).is_some() || found.iter().any(known) {
+                continue;
+            }
+            let mut app = bilby_core::model::AppSummary::new(id, favourite.name.clone());
+            app.author = favourite.author.clone();
+            app.summary = favourite.summary.clone();
+            // What its store asked at the last look, where it watches the price.
+            if let Some(priced) = self.fav_prices.lock().unwrap().get(&favourite.id) {
+                app.price = Some(priced.price.clone()).filter(|price| !price.is_empty());
+                app.discount = priced.discount.clone();
+            }
+            found.push(app);
+        }
+        found.truncate(MOST);
+        found
+    }
+
+    /// "Yours, not on this device" on Home, its cards as full as any other row's:
+    /// once its source has been asked (see `load_yours`), each says what that says.
+    pub(crate) fn yours_row(&self) -> Option<Section> {
+        let listed = self.yours_listed.lock().unwrap().clone();
+        let cards: Vec<AppCard> = self
+            .yours()
+            .into_iter()
+            .map(|mine| {
+                let full = listed.get(&mine.id.to_string()).cloned().flatten();
+                let mut app = full.unwrap_or_else(|| mine.clone());
+                // The name the person knows it by, and its own picture where the
+                // source gave none; the price watched, where the store said one.
+                app.name = mine.name.clone();
+                if app.icon_url.is_none() {
+                    app.icon_url = mine.icon_url.clone();
+                }
+                if mine.price.is_some() {
+                    (app.price, app.discount) = (mine.price.clone(), mine.discount.clone());
+                }
+                if app.summary.is_empty() {
+                    app.summary = mine.summary.clone();
+                }
+                self.card(&app)
+            })
+            .filter(|card| !card.adult)
+            .collect();
         (!cards.is_empty()).then(|| Section {
             title: crate::l("Yours, not on this device"),
             note: crate::l("Bought or saved, and not installed here yet"),
             apps: ModelRc::new(VecModel::from(cards)),
             ..Default::default()
         })
+    }
+
+    /// Ask the sources, in the background and once each, what the apps in "Yours,
+    /// not on this device" are, then show the row again with what they said.
+    pub(crate) fn load_yours(self: &Arc<Self>) {
+        let wanted: Vec<AppId> = {
+            let mut listed = self.yours_listed.lock().unwrap();
+            self.yours()
+                .into_iter()
+                .map(|app| app.id)
+                .filter(|id| match listed.entry(id.to_string()) {
+                    std::collections::hash_map::Entry::Occupied(_) => false,
+                    std::collections::hash_map::Entry::Vacant(asked) => {
+                        asked.insert(None);
+                        true
+                    }
+                })
+                .collect()
+        };
+        if wanted.is_empty() {
+            return;
+        }
+        self.job(
+            move |app| {
+                let catalog = app.catalog();
+                wanted.into_iter().map(|id| (id.to_string(), catalog.source_summary(&id).ok())).collect::<Vec<_>>()
+            },
+            |app, ui, said| {
+                app.yours_listed.lock().unwrap().extend(said);
+                app.refresh(ui);
+                app.load_pictures(ui);
+            },
+        );
     }
 
     /// Bring the games new to one of the person's store wishlists into their

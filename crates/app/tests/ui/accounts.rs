@@ -228,7 +228,7 @@ fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_
         .find(|row| row.title == "Yours, not on this device")
         .unwrap_or_else(|| panic!("not on Home: {:?}", home.iter().map(|r| r.title.to_string()).collect::<Vec<_>>()));
     assert_eq!(row.apps.row_count(), 2);
-    assert_eq!(row.apps.row_data(0).unwrap().summary, "Owned on GOG");
+    assert_eq!(row.apps.row_data(0).unwrap().price, "Owned");
     s.store().set_page(3);
 
     // On a game's page: how long the account has played it, as GOG has it. GOG

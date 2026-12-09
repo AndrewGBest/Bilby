@@ -302,6 +302,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         key_refused: AtomicBool::new(false),
         store_played: Mutex::new(HashMap::new()),
         gog_titles: Mutex::new(Vec::new()),
+        yours_listed: Mutex::new(HashMap::new()),
         review_places: Mutex::new(Vec::new()),
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),

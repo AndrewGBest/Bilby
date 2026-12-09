@@ -149,7 +149,12 @@ fn what_the_person_saved_and_has_not_installed_is_near_the_top_of_home() {
         let row = rows.iter().find(|row| row.title == "Yours, not on this device").expect("no row of them");
         let ids: Vec<String> = row.apps.iter().map(|card| card.id.to_string()).collect();
         assert_eq!(ids, ["github:lumen-labs/lumen"], "{shell:?}");
-        assert_eq!(row.apps.row_data(0).unwrap().summary, "Your favourite");
+        // A card like any other row's: its own words, and what its source says of it
+        // (who makes it, what it costs), though a favourite keeps only its name.
+        let card = row.apps.row_data(0).unwrap();
+        assert!(!card.summary.is_empty(), "{shell:?}: no words on the card");
+        assert!(!card.author.is_empty(), "{shell:?}: the source was not asked");
+        assert!(!card.stat.is_empty(), "{shell:?}: nothing said of what it costs or what people think");
         assert_eq!(row.note, "Bought or saved, and not installed here yet");
     }
     // In family mode, whoever is using the device did not choose them.

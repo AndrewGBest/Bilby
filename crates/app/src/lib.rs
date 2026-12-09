@@ -370,6 +370,11 @@ pub struct App {
     /// What the GOG account owns, by name (see `bilby_core::gog_titles`): for the
     /// Library's list of games that are the person's and not installed yet.
     gog_titles: Mutex<Vec<bilby_core::gog_titles::Title>>,
+    /// What each app in Home's "Yours, not on this device" is, as its source says
+    /// (its maker, what people think of it, what it costs): a favourite keeps only
+    /// its name and a few words. `None` while it is being asked, or when it could
+    /// not be had.
+    yours_listed: Mutex<HashMap<String, Option<bilby_core::model::AppSummary>>>,
     /// Where a review of the open app can be left.
     review_places: Mutex<Vec<bilby_core::reviewing::Place>>,
     /// Where the quiet sounds of moving about go. Tests record them; a run that draws
