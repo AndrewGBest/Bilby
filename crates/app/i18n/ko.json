@@ -2437,5 +2437,11 @@
  "{} {} is out": "{} {} 출시",
  "{n} game you can run, from {}": [
   "여기서 실행되는 게임 {n}개, {}"
- ]
+ ],
+ "Name matches": "이름 일치",
+ "Developer matches": "개발자 일치",
+ "Tagged {}": "태그: {}",
+ "In the description: {}": "설명에: {}",
+ "A way to use {}": "{} 이용 방법",
+ "Found by {}’s search": "{} 검색으로 찾음"
 }

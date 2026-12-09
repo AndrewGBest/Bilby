@@ -317,7 +317,7 @@ component SaleTile inherits Rectangle {
     border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : Theme.stroke;
     accessible-role: button;
     accessible-label: app.name;
-    accessible-description: app.summary;
+    accessible-description: app.matched != "" ? app.matched + ". " + app.summary : app.summary;
     accessible-action-default => { Store.open(app.id); }
     animate background, border-color { duration: Theme.quick; }
     fs := FocusScope {
@@ -522,7 +522,11 @@ export component CardFace inherits VerticalLayout {
             alignment: center;
             spacing: 2px;
             Text { text: app.name; color: CardLook.quiet(app) ? Theme.text-dim : Theme.text; font-size: root.name; font-weight: 600; overflow: elide; }
-            Text { text: app.author; color: Theme.text-dim; font-size: root.small; overflow: elide; }
+            // On a TV's narrower card, why it was found takes the maker's line: both
+            // pushed the description onto the figures.
+            if !root.narrow || app.matched == "" : Text { text: app.author; color: Theme.text-dim; font-size: root.small; overflow: elide; }
+            // In a search, why this app was found, so a surprising result explains itself.
+            if app.matched != "" : Text { text: app.matched; color: Theme.accent; font-size: root.small; overflow: elide; }
         }
     }
     // The description takes whatever room is left, in whole lines.
@@ -568,7 +572,7 @@ export component AppTile inherits Rectangle {
     border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : CardLook.edge(app);
     accessible-role: button;
     accessible-label: app.name;
-    accessible-description: app.summary;
+    accessible-description: app.matched != "" ? app.matched + ". " + app.summary : app.summary;
     accessible-action-default => { root.clicked(); }
     // Under the pointer or a press the tile changes colour and edge, never size:
     // drawn larger or smaller, its words were stretched and came out smeared.
@@ -604,7 +608,7 @@ export component AppRow inherits Rectangle {
     background: ta.pressed ? Theme.surface-2 : CardLook.background(app);
     accessible-role: button;
     accessible-label: app.name;
-    accessible-description: app.summary;
+    accessible-description: app.matched != "" ? app.matched + ". " + app.summary : app.summary;
     accessible-action-default => { root.clicked(); }
     ta := Press {
         clicked => { root.clicked(); }
@@ -638,7 +642,12 @@ export component AppRow inherits Rectangle {
                 Text { text: app.name; color: CardLook.quiet(app) ? Theme.text-dim : Theme.text; font-size: 16px; font-weight: 600; overflow: elide; horizontal-stretch: 1; min-width: 0px; }
                 CornerPill { app: root.app; font-size: Theme.text-tiny; }
             }
-            Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
+            HorizontalLayout {
+                spacing: 6px;
+                // In a search, why this app was found, ahead of what it is.
+                if app.matched != "" : Text { text: app.matched; color: Theme.accent; font-size: Theme.text-body; overflow: elide; max-width: 190px; }
+                Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; horizontal-stretch: 1; min-width: 0px; }
+            }
             HorizontalLayout {
                 spacing: 8px;
                 if app.source-hue > 0 : SourceChip {

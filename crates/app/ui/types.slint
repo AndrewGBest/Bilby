@@ -58,6 +58,9 @@ export struct AppCard {
     // In a row of what the person used lately ("Continue playing"): everything in it
     // is installed, so it is shown at full strength and without saying so.
     recent: bool,
+    // In a search's results: why it was found ("Name matches", "In the description:
+    // notes"), in a few words. Empty everywhere else.
+    matched: string,
     // The one figure a tile always shows: rating, or how many use it, with the price.
     stat: string,
     // For adults: in a listing this card is a cover, with nothing of the app on it.

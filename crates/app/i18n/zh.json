@@ -2437,5 +2437,11 @@
  "{} {} is out": "{} {} 已发布",
  "{n} game you can run, from {}": [
   "{n} 款可在此运行的游戏，来自 {}"
- ]
+ ],
+ "Name matches": "名称匹配",
+ "Developer matches": "开发者匹配",
+ "Tagged {}": "标签：{}",
+ "In the description: {}": "描述中：{}",
+ "A way to use {}": "使用 {} 的一种方式",
+ "Found by {}’s search": "由 {} 的搜索找到"
 }

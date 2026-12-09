@@ -2473,5 +2473,11 @@
  "{n} game you can run, from {}": [
   "{n} juego que funciona aquí, de {}",
   "{n} juegos que funcionan aquí, de {}"
- ]
+ ],
+ "Name matches": "Coincide el nombre",
+ "Developer matches": "Coincide el desarrollador",
+ "Tagged {}": "Etiqueta: {}",
+ "In the description: {}": "En la descripción: {}",
+ "A way to use {}": "Una forma de usar {}",
+ "Found by {}’s search": "Encontrado por la búsqueda de {}"
 }

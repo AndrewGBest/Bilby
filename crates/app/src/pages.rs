@@ -328,13 +328,30 @@ impl App {
                 .flat_map(|group| group.members().map(|m| m.id.to_string()).collect::<Vec<_>>())
                 .collect()
         });
+        // Why each matched, said on its card: its name, its maker, its kind, its
+        // description, the service named, or only its source's search.
+        let named = bilby_core::related::family_named(bilby_core::related::families(), &query);
+        let matched = |app: &AppSummary| -> SharedString {
+            let id = app.id.to_string();
+            let family = named
+                .filter(|family| family.members.iter().any(|m| m.id.eq_ignore_ascii_case(&id)))
+                .map(|family| family.name.as_str());
+            bilby_core::rank::why(&query, app, family)
+                .map(|why| crate::cards::matched_text(&why, app.id.source))
+                .unwrap_or_default()
+        };
         let cards: Vec<AppCard> = match filter {
             // Narrowed to one source, each entry is shown as that source has it.
-            Some(kind) => results.iter().filter(|app| app.id.source == kind).map(|app| self.card(app)).collect(),
+            Some(kind) => results
+                .iter()
+                .filter(|app| app.id.source == kind)
+                .map(|app| AppCard { matched: matched(app), ..self.card(app) })
+                .collect(),
             None => groups
                 .iter()
                 .map(|group| {
                     let mut card = self.card(&group.lead);
+                    card.matched = matched(&group.lead);
                     card.more_sources = group.others.len() as i32;
                     card.more_hues = crate::cards::other_hues(group.lead.id.source, &group.others);
                     card
@@ -359,7 +376,11 @@ impl App {
                     if let Some(id) = AppId::parse(&first.id) {
                         let mut app = AppSummary::new(id, first.label.clone());
                         app.summary = first.note.clone();
-                        cards.insert(0, self.card(&app));
+                        let way = crate::cards::matched_text(
+                            &bilby_core::rank::Matched::Family(family.name.clone()),
+                            app.id.source,
+                        );
+                        cards.insert(0, AppCard { matched: way, ..self.card(&app) });
                     }
                 }
             }

@@ -1038,3 +1038,35 @@ fn flathubs_install_links_open_the_apps_page() {
     s.app.search(&s.ui, other.to_string_lossy().as_ref());
     assert_eq!(s.store().get_toast(), "That file is not one of Flathub's apps.");
 }
+
+#[test]
+fn each_result_says_why_it_was_found_in_every_layout() {
+    for (preset, shell) in
+        [("linux-x64-debian", Shell::Desktop), ("android-arm64", Shell::Mobile), ("linux-tv", Shell::Tv)]
+    {
+        let s = start(preset, shell);
+        s.app.search(&s.ui, "music");
+        let why = |id: &str| {
+            let card = s.store().get_results().iter().find(|c| c.id == id);
+            card.unwrap_or_else(|| panic!("{id} among the results on {preset}")).matched.to_string()
+        };
+        assert_eq!(why("web:music.youtube.com"), "Name matches", "{preset}");
+        assert_eq!(why("web:spotify.com"), "Tagged Music", "{preset}: its kind, though its name says nothing");
+        assert_eq!(why("web:twitch.tv"), "In the description: music", "{preset}");
+        // Seen, not only in the model: the first results are on screen. [A TV's rows
+        // of results are not found by label in a test window; seen there in a trial run.]
+        if shell != Shell::Tv {
+            assert!(s.has("Name matches"), "{preset}");
+        }
+
+        // Nothing is said of the same apps away from a search.
+        let home = s.store().get_sections();
+        assert!(home.iter().all(|row| row.apps.iter().all(|card| card.matched.is_empty())), "{preset}");
+    }
+
+    // An app put first because it is the way to use the service named says so.
+    let s = start("linux-x64-arch", Shell::Desktop);
+    s.app.search(&s.ui, "roblox");
+    let all: Vec<String> = s.store().get_results().iter().map(|c| format!("{}={}", c.id, c.matched)).collect();
+    assert_eq!(all.first().map(String::as_str), Some("flathub:org.vinegarhq.Sober=A way to use Roblox"), "{all:?}");
+}

@@ -232,10 +232,80 @@ fn nudges(app: &AppSummary, featured: bool) -> f32 {
     value.clamp(0.0, 1.0)
 }
 
+/// Why a hit is among the results, in the terms a person would use. Shown on its card,
+/// so that a result that does not look like what was typed says what it was found by.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Matched {
+    /// Its name has a word that was typed.
+    Name,
+    /// The name of whoever makes it has one.
+    Developer,
+    /// It is filed under a kind whose name has one: the kind's name.
+    Tag(&'static str),
+    /// Its description has one: the word, as typed.
+    Description(String),
+    /// It is a way to use the service that was named (VacuumTube, for "youtube"): the
+    /// service's name.
+    Family(String),
+    /// Its source found it by something the listing does not show (a README, a topic).
+    Source,
+}
+
+/// Why this hit matched `query`, checked in the order a person reads a card: its name,
+/// its maker, its kinds, its description. `family` is the service it is a way to use
+/// when that service was what was searched for. `None` for an empty search.
+pub fn why(query: &str, app: &AppSummary, family: Option<&str>) -> Option<Matched> {
+    let wanted = words(query);
+    if wanted.is_empty() {
+        return None;
+    }
+    let has = |text: &str| {
+        let theirs = words(text);
+        wanted.iter().find(|w| theirs.iter().any(|t| t.starts_with(w.as_str()))).cloned()
+    };
+    let joined = words(&app.name).join("");
+    if has(&app.name).is_some() || joined.contains(&wanted.join("")) {
+        return Some(Matched::Name);
+    }
+    if let Some(service) = family {
+        return Some(Matched::Family(service.to_string()));
+    }
+    if has(&app.author).is_some() {
+        return Some(Matched::Developer);
+    }
+    let kinds = app.categories.iter().filter_map(|key| crate::categories::by_key(key));
+    if let Some(kind) = kinds.into_iter().find(|kind| has(kind.title).is_some() || has(kind.key).is_some()) {
+        return Some(Matched::Tag(kind.title));
+    }
+    if let Some(word) = has(&app.summary) {
+        return Some(Matched::Description(word));
+    }
+    Some(Matched::Source)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::model::AppId;
+
+    #[test]
+    fn a_hit_says_why_it_matched() {
+        let mut notes = app("github:a/notewell", "Notewell", "Write things down.", None);
+        assert_eq!(why("note", &notes, None), Some(Matched::Name));
+        assert_eq!(why("note taking", &notes, None), Some(Matched::Name), "one word of it is enough");
+        notes.name = "Leaf".into();
+        notes.summary = "Plain-text notes that sync.".into();
+        assert_eq!(why("notes", &notes, None), Some(Matched::Description("notes".into())));
+        notes.author = "Good Notes Co.".into();
+        assert_eq!(why("notes", &notes, None), Some(Matched::Developer), "its maker before its description");
+        let mut player = app("github:a/b", "Wave", "Listen.", None);
+        player.categories = vec!["music"];
+        let kind = crate::categories::by_key("music").unwrap().title;
+        assert_eq!(why(&kind.to_lowercase(), &player, None), Some(Matched::Tag(kind)));
+        assert_eq!(why("youtube", &player, Some("YouTube")), Some(Matched::Family("YouTube".into())));
+        assert_eq!(why("zzz", &player, None), Some(Matched::Source));
+        assert_eq!(why("  ", &player, None), None);
+    }
 
     fn app(id: &str, name: &str, summary: &str, popularity: Option<u64>) -> AppSummary {
         AppSummary {

@@ -2437,5 +2437,11 @@
  "{} {} is out": "{} {} が公開されました",
  "{n} game you can run, from {}": [
   "ここで動くゲーム {n} 本（{}）"
- ]
+ ],
+ "Name matches": "名前が一致",
+ "Developer matches": "開発元が一致",
+ "Tagged {}": "タグ：{}",
+ "In the description: {}": "説明文に：{}",
+ "A way to use {}": "{} を使う方法",
+ "Found by {}’s search": "{} の検索で見つかりました"
 }

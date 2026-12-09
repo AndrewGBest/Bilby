@@ -162,6 +162,22 @@ pub(crate) fn picks_of_the_day(cards: &[AppCard], day: u64, how_many: usize) -> 
     picks
 }
 
+/// Why a search found an app, in a few words for its card.
+pub(crate) fn matched_text(why: &bilby_core::rank::Matched, source: SourceKind) -> SharedString {
+    use bilby_core::rank::Matched;
+    match why {
+        Matched::Name => l("Name matches"),
+        Matched::Developer => l("Developer matches"),
+        Matched::Tag(kind) => {
+            let kind = i18n::tr(kind);
+            l(format!("Tagged {kind}"))
+        }
+        Matched::Description(word) => l(format!("In the description: {word}")),
+        Matched::Family(service) => l(format!("A way to use {service}")),
+        Matched::Source => l(format!("Found by {}’s search", source.label())),
+    }
+}
+
 pub(crate) fn at_the_top(card: AppCard) -> AppCard {
     let large = large_picture_for(&card.id);
     if large.size().width > 0 {
@@ -346,6 +362,7 @@ impl App {
             source_hue: source_hue(app.id.source),
             more_hues: ModelRc::default(),
             recent: false,
+            matched: SharedString::default(),
             has_update: installed && has_update,
         }
     }
@@ -397,6 +414,7 @@ impl App {
             source_hue: hue_of(&app.id),
             more_hues: ModelRc::default(),
             recent: false,
+            matched: SharedString::default(),
             has_update,
         }
     }
@@ -445,6 +463,7 @@ impl App {
             source_hue: hue_of(&favourite.id),
             more_hues: ModelRc::default(),
             recent: false,
+            matched: SharedString::default(),
             has_update: false,
         }
     }
