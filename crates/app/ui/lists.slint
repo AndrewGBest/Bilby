@@ -241,7 +241,7 @@ export component OnePick inherits Rectangle {
     height: root.pictured ? 210px : inner.preferred-height;
     border-radius: Theme.corner-large;
     clip: true;
-    background: @linear-gradient(100deg, app.tint.darker(55%) 0%, app.tint.darker(20%) 100%);
+    background: @linear-gradient(100deg, CardLook.tint(app).darker(55%) 0%, CardLook.tint(app).darker(20%) 100%);
     border-width: fs.has-focus ? 2px : 0px;
     border-color: Theme.focus;
     accessible-role: button;
@@ -330,7 +330,7 @@ export component Picks inherits Rectangle {
     height: root.picture-height + (compact ? 138px : 0px);
     border-radius: compact ? 16px : 18px;
     clip: true;
-    background: compact ? Theme.surface : @linear-gradient(100deg, app.tint.darker(55%) 0%, app.tint.darker(20%) 100%);
+    background: compact ? Theme.surface : @linear-gradient(100deg, CardLook.tint(app).darker(55%) 0%, CardLook.tint(app).darker(20%) 100%);
     border-width: compact ? 1px : fs.has-focus ? 2px : 0px;
     border-color: fs.has-focus ? Theme.focus : Theme.stroke;
     accessible-role: button;
@@ -388,7 +388,7 @@ export component Picks inherits Rectangle {
         width: parent.width;
         height: root.picture-height;
         clip: true;
-        background: @linear-gradient(140deg, app.tint.darker(50%) 0%, app.tint.darker(15%) 60%, app.tint.darker(60%) 100%);
+        background: @linear-gradient(140deg, CardLook.tint(app).darker(50%) 0%, CardLook.tint(app).darker(15%) 60%, CardLook.tint(app).darker(60%) 100%);
         // A wide picture fills it.
         if look.shape == 1 : Image {
             width: parent.width;
@@ -851,6 +851,11 @@ export global CardLook {
     }
     public pure function edge(app: AppCard) -> color {
         app.has-update ? Theme.stroke.mix(Theme.accent, 0.65) : Theme.stroke
+    }
+    // A banner's colour: its icon's own, or where the icon has none (or is not here
+    // yet), the colour of the source it comes from.
+    public pure function tint(app: AppCard) -> color {
+        app.tinted || app.source-hue == 0 ? app.tint : Theme.source-banners[app.source-hue]
     }
 }
 

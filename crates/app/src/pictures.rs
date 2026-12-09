@@ -49,6 +49,141 @@ thread_local! {
     static LARGE: RefCell<HashMap<(String, u32), slint::Image>> = RefCell::new(HashMap::new());
 }
 
+thread_local! {
+    /// The colour each icon was found to have, by app id and the picture's width (a
+    /// larger copy of the same picture is not measured again). `None`: no colour of
+    /// its own.
+    static ICON_TINTS: RefCell<HashMap<(String, u32), Option<slint::Color>>> = RefCell::new(HashMap::new());
+}
+
+/// The colour an icon is known by, for a banner behind it: the hue most of its
+/// coloured pixels share, averaged over those pixels. Black, white, grey and
+/// see-through pixels do not count; an icon with little else has no colour of its
+/// own. Kept to the brightness the made-up tints have, so a banner darkened from it
+/// stays dark enough for white words and never turns to black.
+pub(crate) fn icon_colour(pixels: &[slint::Rgba8Pixel]) -> Option<slint::Color> {
+    const BINS: usize = 24;
+    let mut weight = [0f32; BINS];
+    let mut sums = [[0f32; 3]; BINS];
+    let mut opaque = 0usize;
+    // (A large picture is sampled: a few thousand pixels say as much as all.)
+    let step = (pixels.len() / 4096).max(1);
+    for pixel in pixels.iter().step_by(step) {
+        if pixel.a < 200 {
+            continue;
+        }
+        opaque += 1;
+        let (r, g, b) = (pixel.r as f32 / 255.0, pixel.g as f32 / 255.0, pixel.b as f32 / 255.0);
+        let (high, low) = (r.max(g).max(b), r.min(g).min(b));
+        let saturation = if high > 0.0 { (high - low) / high } else { 0.0 };
+        if saturation < 0.25 || high < 0.2 {
+            continue;
+        }
+        let hue = hue_of_rgb(r, g, b, high, low);
+        let bin = ((hue / 360.0) * BINS as f32) as usize % BINS;
+        let w = saturation * high;
+        weight[bin] += w;
+        sums[bin][0] += r * w;
+        sums[bin][1] += g * w;
+        sums[bin][2] += b * w;
+    }
+    let total: f32 = weight.iter().sum();
+    // Less than a tenth of the icon in colour: a black-and-white icon with a dot.
+    if opaque == 0 || total < opaque as f32 * 0.1 * 0.5 {
+        return None;
+    }
+    // The heaviest hue, with its neighbours: a gradient across two bins is one colour.
+    let best = (0..BINS).max_by(|a, b| {
+        let around = |i: usize| weight[(i + BINS - 1) % BINS] + weight[i] * 2.0 + weight[(i + 1) % BINS];
+        around(*a).total_cmp(&around(*b))
+    })?;
+    let mut sum = [0f32; 3];
+    let mut w = 0f32;
+    for i in [(best + BINS - 1) % BINS, best, (best + 1) % BINS] {
+        w += weight[i];
+        (0..3).for_each(|c| sum[c] += sums[i][c]);
+    }
+    let (r, g, b) = (sum[0] / w, sum[1] / w, sum[2] / w);
+    // As bright and as strong as the made-up tints, whatever the icon's own shade.
+    let (high, low) = (r.max(g).max(b), r.min(g).min(b));
+    let hue = hue_of_rgb(r, g, b, high, low);
+    let saturation = ((high - low) / high).clamp(0.35, 0.8);
+    let mut value = high.clamp(0.6, 0.85);
+    // Deeper still where white words over the banner (darkened from it, as a banner
+    // is) would be hard to read: a yellow icon's banner is a deep gold.
+    while value > 0.4 && !white_reads_on(rgb_of_hsv(hue, saturation, value / BANNER_SHADE)) {
+        value -= 0.02;
+    }
+    let (r, g, b) = rgb_of_hsv(hue, saturation, value);
+    Some(slint::Color::from_rgb_u8((r * 255.0) as u8, (g * 255.0) as u8, (b * 255.0) as u8))
+}
+
+/// How much a banner darkens its colour where its words are (`darker(55%)`, which
+/// divides the brightness by 1.55).
+const BANNER_SHADE: f32 = 1.55;
+
+/// Whether white words can be read on this colour (WCAG's 4.5 to 1).
+fn white_reads_on((r, g, b): (f32, f32, f32)) -> bool {
+    let linear = |c: f32| if c <= 0.04045 { c / 12.92 } else { ((c + 0.055) / 1.055).powf(2.4) };
+    let luminance = 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+    1.05 / (luminance + 0.05) >= 4.5
+}
+
+fn hue_of_rgb(r: f32, g: f32, b: f32, high: f32, low: f32) -> f32 {
+    let span = high - low;
+    if span <= 0.0 {
+        return 0.0;
+    }
+    let hue = if high == r {
+        60.0 * ((g - b) / span)
+    } else if high == g {
+        60.0 * ((b - r) / span + 2.0)
+    } else {
+        60.0 * ((r - g) / span + 4.0)
+    };
+    (hue + 360.0) % 360.0
+}
+
+fn rgb_of_hsv(hue: f32, saturation: f32, value: f32) -> (f32, f32, f32) {
+    let chroma = value * saturation;
+    let x = chroma * (1.0 - ((hue / 60.0) % 2.0 - 1.0).abs());
+    let (r, g, b) = match (hue / 60.0) as u32 {
+        0 => (chroma, x, 0.0),
+        1 => (x, chroma, 0.0),
+        2 => (0.0, chroma, x),
+        3 => (0.0, x, chroma),
+        4 => (x, 0.0, chroma),
+        _ => (chroma, 0.0, x),
+    };
+    let m = value - chroma;
+    (r + m, g + m, b + m)
+}
+
+/// `card` with its icon's colour as its tint, where the icon is known and has one.
+pub(crate) fn tinted(card: AppCard) -> AppCard {
+    let width = card.icon.size().width;
+    if width == 0 || card.adult {
+        return card;
+    }
+    let key = (card.id.to_string(), width);
+    let found = ICON_TINTS.with(|kept| kept.borrow().get(&key).copied());
+    let colour = match found {
+        Some(colour) => colour,
+        None => {
+            let colour = card.icon.to_rgba8().and_then(|buffer| icon_colour(buffer.as_slice()));
+            ICON_TINTS.with(|kept| kept.borrow_mut().insert(key, colour));
+            colour
+        }
+    };
+    match colour {
+        Some(tint) if card.tint != tint || !card.tinted => AppCard { tint, tinted: true, ..card },
+        Some(_) => card,
+        // An icon of no colour: the banner takes its source's.
+        None if card.tinted => AppCard { tinted: false, ..card },
+        None => card,
+    }
+}
+
 pub(crate) fn picture_sizes(ui: &AppWindow) -> Sizes {
     let window = ui.window();
     let scale = window.scale_factor().max(1.0);
@@ -671,5 +806,80 @@ impl App {
         }
         repaint_large(store.get_picks());
         self.show_pick_looks(ui);
+        tint_banners(ui);
+    }
+}
+
+/// Give the apps shown as banners (the day's picks, a big new version, what is on
+/// sale) their icons' colours, once the icons are here.
+pub(crate) fn tint_banners(ui: &AppWindow) {
+    let store = ui.global::<Store>();
+    let tint = |cards: ModelRc<AppCard>| {
+        for row in 0..cards.row_count() {
+            let Some(card) = cards.row_data(row) else { continue };
+            let after = tinted(card.clone());
+            if after.tint != card.tint || after.tinted != card.tinted {
+                cards.set_row_data(row, after);
+            }
+        }
+    };
+    tint(store.get_picks());
+    for rows in [store.get_sections(), store.get_tv_rows()] {
+        for section in rows.iter().filter(|section| matches!(section.look, 1..=4)) {
+            tint(section.apps);
+        }
+    }
+    let app = store.get_app();
+    let after = tinted(app.clone());
+    if after.tint != app.tint || after.tinted != app.tinted {
+        store.set_app(after);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::icon_colour;
+    use slint::Rgba8Pixel;
+
+    /// A pixel's red, green, blue and how opaque it is.
+    type Rgba = (u8, u8, u8, u8);
+
+    fn icon(parts: &[(Rgba, usize)]) -> Vec<Rgba8Pixel> {
+        parts.iter().flat_map(|&((r, g, b, a), n)| std::iter::repeat_n(Rgba8Pixel { r, g, b, a }, n)).collect()
+    }
+
+    #[test]
+    fn an_icon_is_known_by_the_colour_most_of_it_is() {
+        // Hulu's: a green letter on black.
+        let found = icon_colour(&icon(&[((0, 0, 0, 255), 700), ((28, 231, 131, 255), 300)])).unwrap();
+        assert!(found.green() > found.red() && found.green() > found.blue(), "{found:?}");
+        // Mostly blue with a little orange: blue.
+        let found = icon_colour(&icon(&[((40, 110, 220, 255), 600), ((240, 120, 20, 255), 150)])).unwrap();
+        assert!(found.blue() > found.red(), "{found:?}");
+        // What cannot be seen does not count.
+        let found = icon_colour(&icon(&[((240, 30, 30, 0), 900), ((30, 160, 60, 255), 100)])).unwrap();
+        assert!(found.green() > found.red(), "{found:?}");
+    }
+
+    #[test]
+    fn a_black_and_white_icon_has_no_colour_of_its_own() {
+        assert_eq!(icon_colour(&icon(&[((0, 0, 0, 255), 500), ((255, 255, 255, 255), 500)])), None);
+        assert_eq!(icon_colour(&icon(&[((128, 128, 130, 255), 1000)])), None);
+        assert_eq!(icon_colour(&[]), None);
+    }
+
+    #[test]
+    fn a_banner_colour_is_never_too_bright_or_too_dark() {
+        for pixel in [(255, 255, 0, 255), (10, 20, 90, 255), (255, 0, 200, 255), (30, 230, 130, 255)] {
+            let found = icon_colour(&icon(&[(pixel, 100)])).unwrap();
+            let high = found.red().max(found.green()).max(found.blue());
+            assert!((100..=218).contains(&high), "{pixel:?} became {found:?}");
+            // White words over it, darkened as a banner is, can be read.
+            let shade = |c: u8| c as f32 / 255.0 / super::BANNER_SHADE;
+            assert!(
+                super::white_reads_on((shade(found.red()), shade(found.green()), shade(found.blue()))),
+                "{found:?}"
+            );
+        }
     }
 }

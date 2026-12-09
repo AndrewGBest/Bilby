@@ -333,6 +333,7 @@ impl App {
             adult: app.adult,
             stat: l(stat),
             tint: tint_for(&id),
+            tinted: false,
             icon: picture_for(&id),
             id: id.into(),
             name: app.name.clone().into(),
@@ -405,6 +406,7 @@ impl App {
             popularity: SharedString::new(),
             initials: initials(&app.name).into(),
             tint: tint_for(&app.id),
+            tinted: false,
             icon: if self.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(&app.id)) {
                 own_icon()
             } else {
@@ -459,6 +461,7 @@ impl App {
             popularity: SharedString::new(),
             initials: initials(&favourite.name).into(),
             tint: tint_for(&favourite.id),
+            tinted: false,
             icon: picture_for(&favourite.id),
             installed: installed.is_some(),
             rating: SharedString::new(),

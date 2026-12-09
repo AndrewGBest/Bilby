@@ -206,6 +206,7 @@ impl App {
             }
         }
         store.set_sections(ModelRc::new(VecModel::from(shown)));
+        crate::pictures::tint_banners(ui);
 
         let state = self.state();
         let updates = self.updates.lock().unwrap().clone();
@@ -809,6 +810,7 @@ impl App {
             }
         }
         store.set_tv_rows(ModelRc::new(VecModel::from(tv)));
+        crate::pictures::tint_banners(ui);
         self.show_activity(ui);
     }
 

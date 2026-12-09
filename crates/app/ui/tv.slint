@@ -73,7 +73,7 @@ component TvPicks inherits Rectangle {
         width: parent.width + (focused ? 10 * u : 0);
         height: parent.height + (focused ? 6 * u : 0);
         border-radius: 14 * u;
-        background: @linear-gradient(100deg, app.tint.darker(45%) 0%, app.tint.darker(10%) 100%);
+        background: @linear-gradient(100deg, CardLook.tint(app).darker(45%) 0%, CardLook.tint(app).darker(10%) 100%);
         border-width: focused ? 2 * u : 0;
         border-color: Theme.focus;
         opacity: focused ? 1 : 0.9;
@@ -137,7 +137,7 @@ component TvPicksBanner inherits Rectangle {
     accessible-item-selected: root.focused;
     accessible-action-default => { root.clicked(); }
     clip: true;
-    background: @linear-gradient(140deg, app.tint.darker(55%) 0%, app.tint.darker(25%) 60%, app.tint.darker(65%) 100%);
+    background: @linear-gradient(140deg, CardLook.tint(app).darker(55%) 0%, CardLook.tint(app).darker(25%) 60%, CardLook.tint(app).darker(65%) 100%);
     animate background { duration: Theme.slow; }
     TouchArea {
         clicked => { root.clicked(); }
@@ -333,7 +333,7 @@ component TvSaleBanner inherits Rectangle {
                 height: 70 * u;
                 border-radius: 8 * u;
                 clip: true;
-                background: @linear-gradient(140deg, app.tint.darker(40%) 0%, app.tint.darker(10%) 100%);
+                background: @linear-gradient(140deg, CardLook.tint(app).darker(40%) 0%, CardLook.tint(app).darker(10%) 100%);
                 if app.icon.width > 0 : Image { width: parent.width; height: parent.height; source: app.icon; image-fit: cover; accessible-role: none; }
                 if app.discount != "" : Rectangle {
                     x: 6 * u;

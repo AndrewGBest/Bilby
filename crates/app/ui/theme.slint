@@ -49,16 +49,22 @@ export global Theme {
 
     // One colour for each source, so that a card says at a glance where an app comes
     // from. In the order `source_hue` in src/cards.rs gives them, after an empty first
-    // place for a card that names no source. Spread round the colour wheel at one
-    // lightness, so that no colour stands out more than another, and spaced so that
-    // the dozen or so sources one device can have stay apart. Deeper in the light
-    // theme: there they are drawn on white.
+    // place for a card that names no source. Deeper in the light theme: there they
+    // are drawn on white. Each source's colour, near its makers' own where they have one (as their brand
+    // pages give it), moved only as far as it must be to stand apart from every
+    // source that can be shown beside it on one device, and to be seen and read
+    // (tests/contrast.rs checks both). Where a maker has no colour of its own
+    // (Flathub, Google Play's four, Microsoft Store's) or none could be found
+    // (GOG's is measured from its icon), it is chosen to fit among the rest.
+    // none, GitHub, Flathub, Codeberg, AUR, pacman, apt, dnf, zypper, web apps,
+    // GitLab, Homebrew, winget, Snap Store, F-Droid, Steam, Mac App Store,
+    // Microsoft Store, GOG, Google Play, own sources, makers' websites, torrents
     out property <[color]> source-hues: dark
-        // none, GitHub, Flathub, Codeberg, AUR, pacman, apt, dnf, zypper, web apps,
-        // GitLab, Homebrew, winget, Snap Store, F-Droid, Steam, Mac App Store,
-        // Microsoft Store, GOG, Google Play, own sources, makers' websites, torrents
-        ? [#00000000, #d0a9fe, #93c1fe, #18b895, #00d7e0, #04aee0, #fe9ac2, #28aae9, #0fd9d4, #e1b942, #ffa666, #d9bd44, #0ed4f6, #e87a65, #03b2c5, #9192f3, #3da7ed, #89c3fe, #ce7cc8, #fea0a0, #b6becb, #97aa36, #81d584]
-        : [#00000000, #8e62bc, #3c7bcb, #046e58, #0f8b91, #066786, #b8527e, #0a658e, #138c89, #95760a, #b75f0b, #8f790d, #0e899f, #9d3725, #0a6a75, #544fa9, #056397, #2b7ec9, #873a82, #bf5257, #737b87, #586500, #3a8f42];
+        ? [#00000000, #50bf49, #49e2ff, #ae91db, #93c3fe, #1babfd, #fea2b8, #97c4fe, #a9ba7f, #f2ca43, #fabfa1, #dc9025, #7e95fe, #fa7463, #b2dd46, #53b3b4, #77abff, #92c6fa, #be76fe, #6da9fe, #b4b8be, #b5e065, #47f09a]
+        : [#00000000, #0d740a, #0996ad, #6a4d91, #137ce4, #016397, #c64d71, #3d7bc9, #64733b, #a28305, #d45e00, #815419, #3f4cc3, #a9281e, #719300, #146b6b, #105fd3, #2f7ec4, #7b2eb3, #1763c6, #6e7278, #6f9600, #339d65];
+    // The same, deep enough for white words over a banner darkened from them, in
+    // either theme: a banner whose app's icon has no colour of its own takes these.
+    out property <[color]> source-banners: [#00000000, #0d740a, #0996ad, #6a4d91, #137ce4, #016397, #c64d71, #3d7bc9, #64733b, #a28305, #d45e00, #815419, #3f4cc3, #a9281e, #719300, #146b6b, #105fd3, #2f7ec4, #7b2eb3, #1763c6, #6e7278, #6f9600, #339d65];
 
     // The TV's own colours: a TV is always dark, so these have one value each.
     // Its backdrop, from the top of the screen down, and the fade under its top bar.
