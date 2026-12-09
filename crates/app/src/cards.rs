@@ -141,6 +141,27 @@ pub(crate) fn of_the_day(cards: &[AppCard], day: u64) -> Option<AppCard> {
     Some(from[((day % n) * stride % n) as usize].clone())
 }
 
+/// The day's picks: the app of that day first, then those of the days after it, so
+/// that each comes to the front in its turn and no two are the same. Fewer than `how_many`
+/// when there are not so many to choose from.
+pub(crate) fn picks_of_the_day(cards: &[AppCard], day: u64, how_many: usize) -> Vec<AppCard> {
+    let mut picks: Vec<AppCard> = Vec::new();
+    for next in day..day + cards.len() as u64 {
+        if picks.len() == how_many {
+            break;
+        }
+        match of_the_day(cards, next) {
+            Some(card) if !picks.iter().any(|p| p.id == card.id) => picks.push(card),
+            _ => {}
+        }
+    }
+    // What is installed is a pick only when there is nothing else at all.
+    if picks.iter().any(|p| !p.installed) {
+        picks.retain(|p| !p.installed);
+    }
+    picks
+}
+
 pub(crate) fn at_the_top(card: AppCard) -> AppCard {
     let large = large_picture_for(&card.id);
     if large.size().width > 0 {
@@ -284,7 +305,9 @@ impl App {
             icon: picture_for(&id),
             id: id.into(),
             name: app.name.clone().into(),
-            author: app.author.clone().into(),
+            // A store's list that names no maker gives the store's name in their place,
+            // which the card's chip already says.
+            author: if app.author == app.id.source.label() { SharedString::new() } else { app.author.clone().into() },
             summary: i18n::exact(&app.summary).into(),
             // A repository package says which repository; the rest say which service.
             source: l(app.origin.clone().unwrap_or_else(|| app.id.source.label().to_string())),
@@ -472,6 +495,25 @@ mod tests {
         let all: Vec<AppCard> = (0..3).map(|n| card(&format!("app:{n}"), true)).collect();
         assert!(of_the_day(&all, 5).is_some());
         assert!(of_the_day(&[], 5).is_none());
+    }
+
+    #[test]
+    fn the_days_picks_are_different_apps_led_by_the_app_of_the_day() {
+        let card = |id: &str, installed: bool| AppCard { id: id.into(), installed, ..Default::default() };
+        let cards: Vec<AppCard> = (0..10).map(|n| card(&format!("app:{n}"), n == 3)).collect();
+        for day in 0..12 {
+            let picks = picks_of_the_day(&cards, day, 5);
+            assert_eq!(picks.len(), 5);
+            assert_eq!(picks[0].id, of_the_day(&cards, day).unwrap().id, "the app of the day comes first");
+            let mut ids: Vec<String> = picks.iter().map(|p| p.id.to_string()).collect();
+            ids.sort();
+            ids.dedup();
+            assert_eq!(ids.len(), 5, "day {day}: {ids:?}");
+            assert!(picks.iter().all(|p| !p.installed));
+        }
+        // Fewer to choose from than asked for: each of them once.
+        assert_eq!(picks_of_the_day(&cards[..3], 4, 5).len(), 3);
+        assert!(picks_of_the_day(&[], 4, 5).is_empty());
     }
 
     #[test]

@@ -1934,6 +1934,10 @@ msgctxt "TvShell"
 msgid "Never"
 msgstr "Nunca"
 
+msgctxt "Picks"
+msgid "Next pick"
+msgstr "Próxima escolha"
+
 msgctxt "PictureOverlay"
 msgid "Next picture"
 msgstr "Imagem seguinte"
@@ -2362,10 +2366,6 @@ msgctxt "TvShell"
 msgid "Pick letters, then choose search"
 msgstr "Escolha as letras e depois selecione buscar"
 
-msgctxt "Spotlight"
-msgid "Pick of the day"
-msgstr "Escolha do dia"
-
 msgctxt "DetailsBody"
 msgid "Picture {0} of {1}"
 msgstr "Imagem {0} de {1}"
@@ -2457,6 +2457,10 @@ msgstr "Pressione OK para o próximo idioma"
 msgctxt "TvShell"
 msgid "Press OK to type"
 msgstr "Prima OK para escrever"
+
+msgctxt "Picks"
+msgid "Previous pick"
+msgstr "Escolha anterior"
 
 msgctxt "PictureOverlay"
 msgid "Previous picture"
@@ -3786,6 +3790,14 @@ msgctxt "SettingsCards"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "Para buscar torrents, adicione plugins de busca feitos para o qBittorrent: cada um é um pequeno programa para um site, escrito por outra pessoa. Um plugin roda neste dispositivo quando você busca. Adicione só aqueles em que você confia."
 
+msgctxt "Picks"
+msgid "Today’s picks"
+msgstr "Escolhas de hoje"
+
+msgctxt "TvPicks"
+msgid "Today’s picks"
+msgstr "Escolhas de hoje"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "Cliente de torrents"
@@ -4078,7 +4090,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "Vídeo"
 
-msgctxt "Spotlight"
+msgctxt "Picks"
 msgid "View"
 msgstr "Ver"
 
@@ -4094,7 +4106,7 @@ msgctxt "SettingsCards"
 msgid "View update"
 msgstr "Ver atualização"
 
-msgctxt "Spotlight"
+msgctxt "Picks"
 msgid "View {}"
 msgstr "Ver {}"
 

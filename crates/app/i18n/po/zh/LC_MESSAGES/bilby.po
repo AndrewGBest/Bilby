@@ -1931,6 +1931,10 @@ msgctxt "TvShell"
 msgid "Never"
 msgstr "从不"
 
+msgctxt "Picks"
+msgid "Next pick"
+msgstr "下一个推荐"
+
 msgctxt "PictureOverlay"
 msgid "Next picture"
 msgstr "下一张图片"
@@ -2359,10 +2363,6 @@ msgctxt "TvShell"
 msgid "Pick letters, then choose search"
 msgstr "选择字母，然后选择搜索"
 
-msgctxt "Spotlight"
-msgid "Pick of the day"
-msgstr "今日推荐"
-
 msgctxt "DetailsBody"
 msgid "Picture {0} of {1}"
 msgstr "第 {0} 张图片，共 {1} 张"
@@ -2454,6 +2454,10 @@ msgstr "按 OK 切换到下一种语言"
 msgctxt "TvShell"
 msgid "Press OK to type"
 msgstr "按 OK 键输入"
+
+msgctxt "Picks"
+msgid "Previous pick"
+msgstr "上一个推荐"
 
 msgctxt "PictureOverlay"
 msgid "Previous picture"
@@ -3781,6 +3785,14 @@ msgctxt "SettingsCards"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "要搜索种子，请添加为 qBittorrent 制作的搜索插件：每个插件都是由他人编写、针对某个网站的小程序。搜索时插件会在此设备上运行。只添加你信任的插件。"
 
+msgctxt "Picks"
+msgid "Today’s picks"
+msgstr "今日推荐"
+
+msgctxt "TvPicks"
+msgid "Today’s picks"
+msgstr "今日推荐"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "种子客户端"
@@ -4073,7 +4085,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "视频"
 
-msgctxt "Spotlight"
+msgctxt "Picks"
 msgid "View"
 msgstr "查看"
 
@@ -4089,7 +4101,7 @@ msgctxt "SettingsCards"
 msgid "View update"
 msgstr "查看更新"
 
-msgctxt "Spotlight"
+msgctxt "Picks"
 msgid "View {}"
 msgstr "查看 {}"
 

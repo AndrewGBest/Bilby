@@ -12,7 +12,9 @@ fn moving_to_another_row_after_scrolling_along_one_starts_at_its_beginning() {
             let sizes: Vec<usize> = rows.iter().map(|row| row.apps.row_count()).collect();
             panic!("a long row with another under it: {sizes:?}")
         });
-    for _ in 0..long {
+    // (The remote starts on the first row of cards, under today's picks.)
+    assert!(long >= 1, "the picks are not a row of cards");
+    for _ in 1..long {
         s.press(Key::DownArrow);
     }
     let first_below = rows.row_data(long + 1).unwrap().apps.row_data(0).unwrap().id;
@@ -38,8 +40,10 @@ fn tv_is_driven_entirely_by_the_remote() {
     let s = start("android-tv", Shell::Tv);
     assert_eq!(s.ui.get_effective(), Shell::Tv);
     let rows = s.store().get_tv_rows();
-    assert_eq!(rows.row_data(0).unwrap().title, "Made for TV");
-    let second = rows.row_data(0).unwrap().apps.row_data(1).unwrap();
+    // Today's picks are above the first row, where the remote starts.
+    assert_eq!(rows.row_data(0).unwrap().title, "Today’s picks");
+    assert_eq!(rows.row_data(1).unwrap().title, "Made for TV");
+    let second = rows.row_data(1).unwrap().apps.row_data(1).unwrap();
 
     // Right, OK: open the second app in the first row.
     s.press(Key::RightArrow);
@@ -60,7 +64,7 @@ fn tv_is_driven_entirely_by_the_remote() {
     s.press(Key::LeftArrow);
     s.press(Key::DownArrow);
     s.press(Key::Return);
-    let first_of_next = rows.row_data(1).unwrap().apps.row_data(0).unwrap();
+    let first_of_next = rows.row_data(2).unwrap().apps.row_data(0).unwrap();
     assert_eq!(s.store().get_app().id, first_of_next.id);
 }
 
@@ -128,7 +132,7 @@ fn the_tv_has_a_library_page_and_a_home_that_is_the_store() {
     let s = start_with("android-tv", Shell::Tv, Some(seed));
     // Home is the store: what is installed is not what it leads with.
     let home: Vec<String> = s.store().get_tv_rows().iter().map(|row| row.title.to_string()).collect();
-    assert_eq!(home[0], "Made for TV", "{home:?}");
+    assert_eq!(home[..2], ["Today’s picks", "Made for TV"], "{home:?}");
     assert!(!home.iter().any(|t| t == "Developer tools"), "nobody writes code from the sofa: {home:?}");
 
     s.app.check_updates(&s.ui, false);
@@ -138,6 +142,8 @@ fn the_tv_has_a_library_page_and_a_home_that_is_the_store() {
     assert!(s.has("Library  ·  1 update"), "the top bar says an update is waiting");
 
     // With the remote: Up to search, Up to the tabs, Right to Library, OK.
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::RightArrow);
@@ -339,6 +345,8 @@ fn a_tv_remote_reaches_the_system_page_and_updates_from_it() {
     s.app.check_system(&s.ui, false);
     assert_eq!(s.store().get_system_state(), 3);
     // Up to search, Up to the tabs, Right along them (past Library, Categories and Settings) to the device's, OK.
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::RightArrow);
@@ -366,7 +374,9 @@ fn the_tv_layout_has_a_way_back_that_a_remote_can_reach() {
         ui.window().dispatch_event(WindowEvent::KeyPressed { text: text.clone() });
         ui.window().dispatch_event(WindowEvent::KeyReleased { text });
     };
-    // Up to search, Up to the tabs, Right along them to "This TV", OK; then right to the last button.
+    // Up past today's picks, Up to search, Up to the tabs, Right along them to "This TV",
+    // OK; then right to the last button.
+    press(Key::UpArrow);
     press(Key::UpArrow);
     press(Key::UpArrow);
     press(Key::RightArrow);
@@ -395,6 +405,8 @@ fn a_tv_remote_reaches_settings_and_can_remove_an_app() {
     // Settings have a tab of their own: Up past search to the tabs, Right to it, OK, and
     // the first setting is highlighted.
     assert!(s.has("Settings"));
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::RightArrow);
@@ -763,6 +775,8 @@ fn links_in_a_description_are_found_for_the_remote() {
 #[test]
 fn on_a_tv_only_ok_changes_a_setting_and_leaving_the_tv_layout_is_asked_about() {
     let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     for _ in 0..3 {
@@ -800,6 +814,8 @@ fn on_a_tv_only_ok_changes_a_setting_and_leaving_the_tv_layout_is_asked_about() 
 fn the_tv_has_a_settings_tab_with_every_setting_reachable_by_remote() {
     // Without motion, so the list is where it is going at once: the test's clock stands still.
     let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::RightArrow);
@@ -941,7 +957,8 @@ fn a_tv_remote_enters_the_pin_digit_by_digit() {
 #[test]
 fn on_tv_typing_with_the_search_bar_highlighted_goes_straight_into_it() {
     let s = start("linux-tv", Shell::Tv);
-    // Up to search: highlighted, not yet typing.
+    // Up past today's picks to search: highlighted, not yet typing.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     assert!(!s.store().get_query().contains('x'));
     // A keyboard, or a remote's keys, types without OK.
@@ -1226,6 +1243,8 @@ fn a_tv_has_the_settings_the_other_layouts_have() {
 #[test]
 fn on_a_tv_back_goes_up_one_level_and_left_does_not_leave_a_page() {
     let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     for _ in 0..3 {
@@ -1260,6 +1279,8 @@ fn on_a_tv_back_goes_up_one_level_and_left_does_not_leave_a_page() {
 fn on_a_tv_signing_out_takes_a_second_ok() {
     let seed = r#"{"settings":{"welcomed":true,"reduce_motion":true,"github_token":"a-token"}}"#;
     let s = start_with("linux-tv", Shell::Tv, Some(seed));
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     for _ in 0..3 {
@@ -1346,6 +1367,8 @@ fn a_tv_installs_its_favourites_from_a_tile() {
 fn a_secret_is_never_typed_on_a_phone() {
     let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
     s.store().invoke_set_torrent_client(2);
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     for _ in 0..3 {

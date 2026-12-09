@@ -4,69 +4,6 @@ import { Theme } from "theme.slint";
 import { AppCard, Store } from "types.slint";
 import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press } from "widgets.slint";
 
-// The pick of the day (a different app each day), given room to breathe. Smaller on
-// a phone. The whole banner opens the app, not just the button.
-export component Spotlight inherits Rectangle {
-    in property <AppCard> app;
-    in property <bool> compact;
-    height: compact ? 96px : 148px;
-    border-radius: 18px;
-    background: @linear-gradient(100deg, app.tint.darker(45%) 0%, app.tint.darker(10%) 100%);
-    // The whole banner opens the app, not just the button.
-    TouchArea {
-        mouse-cursor: pointer;
-        clicked => { Store.open(app.id); }
-    }
-    HorizontalLayout {
-        padding: compact ? 12px : 24px;
-        spacing: compact ? 12px : 20px;
-        VerticalLayout {
-            alignment: center;
-            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 52px : 88px; }
-        }
-        VerticalLayout {
-            alignment: center;
-            spacing: 5px;
-            horizontal-stretch: 1;
-            // Every line may be cut short, so a long name on a narrow phone never pushes
-            // the button off the screen.
-            min-width: 0px;
-            Text { text: @tr("Pick of the day"); color: white; font-size: Theme.text-small; font-weight: 700; overflow: elide; }
-            Text { text: app.name; color: white; font-size: compact ? 20px : 28px; font-weight: 800; overflow: elide; }
-            Text { text: app.summary; color: white.with-alpha(0.9); font-size: Theme.text-label; overflow: elide; }
-        }
-        VerticalLayout {
-            alignment: center;
-            Rectangle {
-                width: compact ? 64px : 104px;
-                height: compact ? 36px : 42px;
-                border-radius: self.height / 2;
-                background: view-ta.has-hover ? white : white.with-alpha(0.92);
-                border-width: view-fs.has-focus ? 2px : 0px;
-                border-color: black;
-                accessible-role: button;
-                accessible-label: @tr("View {}", app.name);
-                accessible-action-default => { Store.open(app.id); }
-                view-fs := FocusScope {
-                    focus-on-click: false;
-                    key-pressed(event) => {
-                        if (event.text == Key.Return || event.text == " ") {
-                            Store.open(app.id);
-                            return accept;
-                        }
-                        reject
-                    }
-                    view-ta := TouchArea {
-                        mouse-cursor: pointer;
-                        clicked => { Store.open(app.id); }
-                    }
-                }
-                Text { text: @tr("View"); color: #111318; font-size: Theme.text-label; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-            }
-        }
-    }
-}
-
 // Where an app comes from: its source's colour and name, with a dot for each other
 // source that has it too and how many there are.
 export component SourceChip inherits Rectangle {
@@ -190,6 +127,181 @@ export component Price inherits HorizontalLayout {
         font-size: root.font-size;
         font-weight: 700;
         vertical-alignment: center;
+    }
+}
+
+// Today's picks: a few apps worth knowing, at the top of the home page one at a time,
+// turning on their own every few seconds. The arrows turn them (a swipe on a phone),
+// and once the person has, they stay where the person put them; so they do while the
+// pointer or the keyboard is on them, and with "Reduce motion" on they turn only when
+// asked. The slot keeps one height whatever the pick, so the page under it never jumps.
+export component Picks inherits Rectangle {
+    in property <[AppCard]> picks;
+    in property <bool> compact;
+    in-out property <int> at: 0;
+    // The person has turned them: no longer on their own.
+    property <bool> held: false;
+    property <AppCard> app: picks[Math.min(root.at, picks.length - 1)];
+    property <color> words: white;
+    height: compact ? 112px : 164px;
+    border-radius: 18px;
+    background: @linear-gradient(100deg, app.tint.darker(45%) 0%, app.tint.darker(10%) 100%);
+    animate background { duration: Theme.slow; }
+    changed picks => { root.at = 0; }
+    function turn(by: int) {
+        root.held = true;
+        root.at = Math.mod(root.at + by + root.picks.length, root.picks.length);
+    }
+    Timer {
+        interval: 7s;
+        running: root.picks.length > 1 && !Theme.reduce-motion && !root.held && !over.has-hover && !view-fs.has-focus;
+        triggered => { root.at = Math.mod(root.at + 1, root.picks.length); }
+    }
+    // The whole banner opens the app, not just the button.
+    over := TouchArea {
+        mouse-cursor: pointer;
+        clicked => { Store.open(app.id); }
+    }
+    SwipeGestureHandler {
+        enabled: root.compact && root.picks.length > 1;
+        handle-swipe-left: true;
+        handle-swipe-right: true;
+        swiped => { root.turn(self.current-position.x < self.pressed-position.x ? 1 : -1); }
+    }
+    HorizontalLayout {
+        padding: compact ? 12px : 24px;
+        padding-bottom: compact ? 18px : 24px;
+        spacing: compact ? 12px : 20px;
+        VerticalLayout {
+            alignment: center;
+            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 52px : 88px; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: compact ? 2px : 5px;
+            horizontal-stretch: 1;
+            // Every line may be cut short, so a long name on a narrow phone never pushes
+            // the button off the screen.
+            min-width: 0px;
+            Text { text: @tr("Today’s picks"); color: words.with-alpha(0.85); font-size: Theme.text-small; font-weight: 700; overflow: elide; }
+            Text { text: app.name; color: words; font-size: compact ? 20px : 28px; font-weight: 800; overflow: elide; }
+            Text { text: app.summary; color: words.with-alpha(0.9); font-size: Theme.text-label; overflow: elide; }
+            // Where it comes from, what people think of it and what it costs, as a card says.
+            if !compact : HorizontalLayout {
+                spacing: 10px;
+                Text {
+                    text: app.source + (app.more-sources > 0 ? " +" + app.more-sources : "");
+                    color: words;
+                    font-size: Theme.text-small;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+                if app.rating != "" || app.headline != "" : Text {
+                    text: app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline;
+                    color: words.with-alpha(0.85);
+                    font-size: Theme.text-small;
+                    vertical-alignment: center;
+                    overflow: elide;
+                }
+                if app.price != "" : Text {
+                    text: app.was != "" ? app.price + "  (" + app.discount + ")" : app.price;
+                    color: words;
+                    font-size: Theme.text-small;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 14px;
+            Rectangle {
+                width: compact ? 64px : 104px;
+                height: compact ? 36px : 42px;
+                border-radius: self.height / 2;
+                background: view-ta.has-hover ? white : white.with-alpha(0.92);
+                border-width: view-fs.has-focus ? 2px : 0px;
+                border-color: black;
+                accessible-role: button;
+                accessible-label: @tr("View {}", app.name);
+                accessible-action-default => { Store.open(app.id); }
+                view-fs := FocusScope {
+                    focus-on-click: false;
+                    key-pressed(event) => {
+                        if (event.text == Key.Return || event.text == " ") {
+                            Store.open(app.id);
+                            return accept;
+                        }
+                        // The keyboard turns them too, from the button.
+                        if (event.text == Key.LeftArrow && root.picks.length > 1) {
+                            root.turn(-1);
+                            return accept;
+                        }
+                        if (event.text == Key.RightArrow && root.picks.length > 1) {
+                            root.turn(1);
+                            return accept;
+                        }
+                        reject
+                    }
+                    view-ta := TouchArea {
+                        mouse-cursor: pointer;
+                        clicked => { Store.open(app.id); }
+                    }
+                }
+                Text { text: @tr("View"); color: #111318; font-size: Theme.text-label; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+            }
+            // On a desk, a way back and on; a phone is swiped.
+            if !compact && root.picks.length > 1 : HorizontalLayout {
+                alignment: center;
+                spacing: 8px;
+                for way[i] in [-1, 1] : Rectangle {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: self.width / 2;
+                    background: way-ta.has-hover ? white.with-alpha(0.3) : white.with-alpha(0.16);
+                    border-width: way-fs.has-focus ? 2px : 0px;
+                    border-color: white;
+                    accessible-role: button;
+                    accessible-label: way < 0 ? @tr("Previous pick") : @tr("Next pick");
+                    accessible-action-default => { root.turn(way); }
+                    way-fs := FocusScope {
+                        focus-on-click: false;
+                        // Reached with the keyboard: they stop turning on their own.
+                        changed has-focus => {
+                            if (self.has-focus) {
+                                root.held = true;
+                            }
+                        }
+                        key-pressed(event) => {
+                            if (event.text == Key.Return || event.text == " ") {
+                                root.turn(way);
+                                return accept;
+                            }
+                            reject
+                        }
+                        way-ta := TouchArea {
+                            mouse-cursor: pointer;
+                            clicked => { root.turn(way); }
+                        }
+                    }
+                    Text { text: way < 0 ? "‹" : "›"; color: words; font-size: 20px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; accessible-role: none; }
+                }
+            }
+        }
+    }
+    // Which of them this is: a dot for each, along the bottom.
+    if root.picks.length > 1 : HorizontalLayout {
+        y: parent.height - (compact ? 11px : 14px);
+        height: 6px;
+        alignment: center;
+        spacing: 5px;
+        for pick[i] in root.picks : Rectangle {
+            width: i == root.at ? 16px : 6px;
+            height: 6px;
+            border-radius: 3px;
+            background: i == root.at ? words : words.with-alpha(0.4);
+            animate width { duration: Theme.quick; }
+        }
     }
 }
 

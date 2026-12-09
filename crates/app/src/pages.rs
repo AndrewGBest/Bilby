@@ -16,8 +16,10 @@ use std::collections::{HashMap, HashSet};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
-/// How many apps at the start of each home row the pick of the day is chosen among.
+/// How many apps at the start of each home row the day's picks are chosen among.
 const PICKED_FROM_EACH_ROW: usize = 4;
+/// How many picks the top of the home page turns through in a day.
+const PICKS: usize = 5;
 
 impl App {
     /// Discover, the TV rows and the library all depend on the same data; redraw them
@@ -69,7 +71,9 @@ impl App {
             }
         }
         let to_sections = |list: &[CoreSection]| -> Vec<Section> {
-            list.iter().map(|s| Section { title: l(&s.title), apps: self.cards(&s.apps) }).collect()
+            list.iter()
+                .map(|s| Section { title: l(&s.title), apps: self.cards(&s.apps), ..Default::default() })
+                .collect()
         };
         // Built once and shared with the TV's rows below: the same tiles, not a second set.
         let mut home = to_sections(&featured);
@@ -93,10 +97,10 @@ impl App {
         if !own_row && !featured.iter().any(|s| i18n::tr(&s.title) == store.get_category().as_str()) {
             store.set_category(SharedString::new());
         }
-        // The pick of the day: one of the first few of each of Bilby's own rows (the
-        // names worth knowing, not the end of a long list) that is not on the device
-        // already, a different one each day. Only when all of those are installed is it
-        // one of them.
+        // The day's picks: from the first few of each of Bilby's own rows (the names worth
+        // knowing, not the end of a long list), those not on the device already, a
+        // different one first each day. Only when all of those are installed are they
+        // among them.
         let offered: Vec<AppCard> = {
             let mut seen = HashSet::new();
             own_rows
@@ -109,8 +113,9 @@ impl App {
         // (Under test it is always the first day, so the page is the same whenever the
         // tests run.)
         let day = if self.inline { 0 } else { now_unix() / (24 * 60 * 60) };
-        let spotlight = crate::cards::of_the_day(&offered, day).unwrap_or_default();
-        store.set_spotlight(at_the_top(spotlight.clone()));
+        let picks: Vec<AppCard> =
+            crate::cards::picks_of_the_day(&offered, day, PICKS).into_iter().map(at_the_top).collect();
+        store.set_picks(ModelRc::new(VecModel::from(picks.clone())));
 
         let state = self.state();
         let updates = self.updates.lock().unwrap().clone();
@@ -347,8 +352,11 @@ impl App {
         self.show_app_sources(ui);
 
         // TV: the Library page has updates first, then the rest, then favourites.
-        let section =
-            |title: &str, cards: Vec<AppCard>| Section { title: l(title), apps: ModelRc::new(VecModel::from(cards)) };
+        let section = |title: &str, cards: Vec<AppCard>| Section {
+            title: l(title),
+            apps: ModelRc::new(VecModel::from(cards)),
+            ..Default::default()
+        };
         let (waiting, current): (Vec<AppCard>, Vec<AppCard>) =
             state.library.iter().map(|a| self.library_card(a)).partition(|card| card.has_update);
         let mut tv_library = Vec::new();
@@ -574,7 +582,11 @@ impl App {
                         AppCard { name: l(*label), tint: tint_for(&id), id: id.into(), ..Default::default() }
                     })
                     .collect();
-                tv.push(Section { title: l("Kinds of game"), apps: ModelRc::new(VecModel::from(tiles)) });
+                tv.push(Section {
+                    title: l("Kinds of game"),
+                    apps: ModelRc::new(VecModel::from(tiles)),
+                    ..Default::default()
+                });
             }
             let lists = self.browsing_lists.lock().unwrap().clone();
             if lists.is_empty() {
@@ -585,6 +597,7 @@ impl App {
                     tv.push(Section {
                         title: if n == 0 { l(&title) } else { SharedString::new() },
                         apps: ModelRc::new(VecModel::from(row.to_vec())),
+                        ..Default::default()
                     });
                 }
             }
@@ -597,17 +610,20 @@ impl App {
                     0 => format!("{} · {order}", l(&title)).into(),
                     _ => order,
                 };
-                tv.push(Section { title, apps: self.cards(&list.apps) });
+                tv.push(Section { title, apps: self.cards(&list.apps), ..Default::default() });
             }
         } else if found.is_empty() {
-            tv.extend(home);
-            // The pick of the day, on its own as the banner is elsewhere: under the
-            // first row (the games played last, where there are any; else what was
-            // made for a TV), which stays on top of a TV's home.
-            if !spotlight.id.is_empty() {
-                let pick = Section { title: l("Pick of the day"), apps: ModelRc::new(VecModel::from(vec![spotlight])) };
-                tv.insert(1.min(tv.len()), pick);
+            // The day's picks above everything, turning on their own; the remote starts on
+            // the row under them, and Up reaches them.
+            if !picks.is_empty() {
+                tv.push(Section {
+                    title: l("Today’s picks"),
+                    apps: ModelRc::new(VecModel::from(picks)),
+                    look: 3,
+                    ..Default::default()
+                });
             }
+            tv.extend(home);
             tv.extend(self.tv_browse_row(pinned));
         } else {
             const TOP: usize = 6;
@@ -623,6 +639,7 @@ impl App {
                         _ => l(format!("Top results for “{query}”")),
                     },
                     apps: ModelRc::new(VecModel::from(top)),
+                    ..Default::default()
                 });
             }
             // Under the likeliest: the orders to sort by, only what is free, and only
@@ -673,7 +690,11 @@ impl App {
                     narrow.push(tile(id, title, choice.on, choice.count.to_string()));
                 }
             }
-            tv.push(Section { title: l("Sort and narrow"), apps: ModelRc::new(VecModel::from(narrow)) });
+            tv.push(Section {
+                title: l("Sort and narrow"),
+                apps: ModelRc::new(VecModel::from(narrow)),
+                ..Default::default()
+            });
             tv.extend(self.tv_browse_row(pinned).filter(|_| pinned.is_some()));
             for kind in
                 ["Apps", "Games", "Web apps", "From your own sources", "From developers", "System packages", "Adult"]
@@ -684,7 +705,11 @@ impl App {
                     found.iter().skip(TOP).filter(|card| kind_of(card.id.as_str()) == kind).take(24).cloned().collect()
                 };
                 if !of_kind.is_empty() {
-                    tv.push(Section { title: l(kind), apps: ModelRc::new(VecModel::from(of_kind)) });
+                    tv.push(Section {
+                        title: l(kind),
+                        apps: ModelRc::new(VecModel::from(of_kind)),
+                        ..Default::default()
+                    });
                 }
             }
         }
@@ -714,7 +739,7 @@ impl App {
         tiles.extend(sources.into_iter().map(|kind| {
             tile(format!("{}{}", crate::cards::BROWSE_CARD, kind.prefix()), kind.label(), pinned == Some(kind))
         }));
-        Some(Section { title: l("Browse one source"), apps: ModelRc::new(VecModel::from(tiles)) })
+        Some(Section { title: l("Browse one source"), apps: ModelRc::new(VecModel::from(tiles)), ..Default::default() })
     }
 
     /// Show how much of GitHub's hourly allowance is left, once GitHub has told us.

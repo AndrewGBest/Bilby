@@ -98,8 +98,10 @@ fn the_games_played_last_are_first_on_home() {
         {"id":"github:lumen-labs/lumen","name":"Lumen","version":"1.0","played":60,"last_played":1700900000}]}"#;
     for shell in [Shell::Desktop, Shell::Tv] {
         let s = start_with("linux-x64-debian", shell, Some(seed));
+        // (On a TV, under today's picks: the first row of cards, where the remote starts.)
+        let under = if shell == Shell::Tv { 1 } else { 0 };
         let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
-        let first = rows.row_data(0).expect("no rows");
+        let first = rows.row_data(under).expect("no rows");
         assert_eq!(first.title, "Continue playing", "{shell:?}");
         let games: Vec<String> = first.apps.iter().map(|card| card.id.to_string()).collect();
         assert_eq!(games, ["gog:1495134320", "gog:1207658924"], "newest first, games only, played only");
@@ -107,7 +109,7 @@ fn the_games_played_last_are_first_on_home() {
         // Played again: first.
         s.app.note_played(&s.ui, "gog:1207658924", 0);
         let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
-        assert_eq!(rows.row_data(0).unwrap().apps.row_data(0).unwrap().id, "gog:1207658924");
+        assert_eq!(rows.row_data(under).unwrap().apps.row_data(0).unwrap().id, "gog:1207658924");
     }
     // A game for adults is kept off it, as off the rest of the home page; with ten
     // and more games, "Show all" shows them all.
@@ -563,6 +565,8 @@ fn the_switch_for_gog_achievements_is_in_settings_once_signed_in_on_every_layout
     assert!(!s.store().get_gog_galaxy() && s.saved().settings.leave_galaxy);
     // On a TV, a row of the settings, reached and switched with the remote.
     let s = start_with("linux-tv", Shell::Tv, Some(signed_in));
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     for _ in 0..3 {
@@ -604,6 +608,8 @@ fn the_switch_for_telling_gog_playtime_is_in_settings_once_signed_in_on_every_la
     assert!(!waiting.exists());
     // On a TV, a row of the settings, reached and switched with the remote.
     let s = start_with("linux-tv", Shell::Tv, Some(signed_in));
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     for _ in 0..3 {

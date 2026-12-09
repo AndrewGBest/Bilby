@@ -133,7 +133,10 @@ fn settings_come_in_sections_and_windows_apps_have_choices_of_their_own() {
     // On a TV: the sections are a list on the left. Left goes to it, Down along it,
     // Right into the section pointed at.
     let tv = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
-    for key in [Key::UpArrow, Key::UpArrow, Key::RightArrow, Key::RightArrow, Key::RightArrow, Key::Return] {
+    // (Up past today's picks, to search, to the tabs.)
+    for key in
+        [Key::UpArrow, Key::UpArrow, Key::UpArrow, Key::RightArrow, Key::RightArrow, Key::RightArrow, Key::Return]
+    {
         tv.press(key);
     }
     assert_eq!(tv.store().get_page(), 3);
@@ -292,6 +295,8 @@ fn recommending_the_apps_everyone_knows_can_be_switched_off() {
     assert!(s.store().get_show_essentials() && !s.saved().settings.hide_essentials);
     // On a TV it is a row in Settings.
     let tv = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    // Up past today's picks first.
+    tv.press(Key::UpArrow);
     tv.press(Key::UpArrow);
     tv.press(Key::UpArrow);
     tv.press(Key::RightArrow);

@@ -68,6 +68,12 @@ export struct AppCard {
 export struct Section {
     title: string,
     apps: [AppCard],
+    // How the home page shows it: 0 a row of cards; 1 a banner of what is on sale, its
+    // first few as small tiles; 2 a banner of one app's new version, its first app;
+    // 3 the day's picks, one at a time, turning on their own (a TV's row of them).
+    look: int,
+    // A banner's line under its title.
+    note: string,
 }
 
 // Another page an app's makers name: what the button says and where it leads.
@@ -395,7 +401,9 @@ export global Store {
     in property <[string]> categories;
     // "" shows every category.
     in-out property <string> category;
-    in property <AppCard> spotlight;
+    // Today's picks, at the top of the home page: a few apps worth knowing, shown one at
+    // a time and turning on their own.
+    in property <[AppCard]> picks;
     // Same content arranged for the TV grid: library and search results come first.
     in property <[Section]> tv-rows;
     // The kinds of app there are, for the TV's page of categories: each a tile whose id

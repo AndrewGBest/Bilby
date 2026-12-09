@@ -1934,6 +1934,10 @@ msgctxt "TvShell"
 msgid "Never"
 msgstr "कभी नहीं"
 
+msgctxt "Picks"
+msgid "Next pick"
+msgstr "अगली पसंद"
+
 msgctxt "PictureOverlay"
 msgid "Next picture"
 msgstr "अगला चित्र"
@@ -2362,10 +2366,6 @@ msgctxt "TvShell"
 msgid "Pick letters, then choose search"
 msgstr "अक्षर चुनें, फिर खोजें चुनें"
 
-msgctxt "Spotlight"
-msgid "Pick of the day"
-msgstr "आज की पसंद"
-
 msgctxt "DetailsBody"
 msgid "Picture {0} of {1}"
 msgstr "चित्र {1} में से {0}"
@@ -2457,6 +2457,10 @@ msgstr "अगली भाषा के लिए OK दबाएँ"
 msgctxt "TvShell"
 msgid "Press OK to type"
 msgstr "लिखने के लिए OK दबाएँ"
+
+msgctxt "Picks"
+msgid "Previous pick"
+msgstr "पिछली पसंद"
 
 msgctxt "PictureOverlay"
 msgid "Previous picture"
@@ -3786,6 +3790,14 @@ msgctxt "SettingsCards"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "टॉरेंट खोजने के लिए qBittorrent के लिए बने खोज प्लगइन जोड़ें: हर एक किसी और का लिखा, एक साइट के लिए छोटा प्रोग्राम है। खोजते समय प्लगइन इसी डिवाइस पर चलता है। केवल वही जोड़ें जिन पर आपको भरोसा हो।"
 
+msgctxt "Picks"
+msgid "Today’s picks"
+msgstr "आज की पसंद"
+
+msgctxt "TvPicks"
+msgid "Today’s picks"
+msgstr "आज की पसंद"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "टॉरेंट क्लाइंट"
@@ -4078,7 +4090,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "वीडियो"
 
-msgctxt "Spotlight"
+msgctxt "Picks"
 msgid "View"
 msgstr "देखें"
 
@@ -4094,7 +4106,7 @@ msgctxt "SettingsCards"
 msgid "View update"
 msgstr "अपडेट देखें"
 
-msgctxt "Spotlight"
+msgctxt "Picks"
 msgid "View {}"
 msgstr "{} देखें"
 

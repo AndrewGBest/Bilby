@@ -7,7 +7,7 @@ fn first_run_explains_the_store_once() {
     let s = start_with("linux-x64-debian", Shell::Desktop, None);
     assert!(s.store().get_show_welcome());
     assert!(s.has("Welcome to Bilby"));
-    assert!(!s.has("View Tidewave"), "the welcome takes the spotlight's place");
+    assert!(!s.has("View Tidewave"), "the welcome takes the picks' place");
     s.click("Got it");
     assert!(!s.store().get_show_welcome());
     assert!(!s.has("Welcome to Bilby"));
@@ -52,7 +52,7 @@ fn category_chips_filter_discover() {
     s.click("Developer tools");
     assert_eq!(s.store().get_category(), "Developer tools");
     assert!(s.has("Lumen"));
-    // Tidewave is a Media app; with the spotlight hidden too, it is gone from the page.
+    // Tidewave is a Media app; with the picks hidden too, it is gone from the page.
     assert!(!s.has("Tidewave") && !s.has("View Tidewave"));
     s.click("All");
     assert!(s.has("Tidewave"));
@@ -124,7 +124,8 @@ fn a_category_can_be_chosen_and_browsed_in_full() {
         s.labelled(&first.name).iter().filter(|e| e.accessible_role() == button).count()
     };
     assert_eq!(tiles(&s), 0);
-    for key in [Key::UpArrow, Key::UpArrow, Key::RightArrow, Key::RightArrow, Key::Return] {
+    // Up past the picks to the search bar, up to the tabs, across to Categories.
+    for key in [Key::UpArrow, Key::UpArrow, Key::UpArrow, Key::RightArrow, Key::RightArrow, Key::Return] {
         s.press(key);
     }
     assert_eq!(tiles(&s), 1, "the page of categories is up");
@@ -214,14 +215,14 @@ fn the_home_page_adds_the_lists_a_source_keeps() {
 fn the_banner_never_offers_what_is_already_installed() {
     // To begin with it shows the first featured app.
     let fresh = start("linux-x64-fedora", Shell::Desktop);
-    let first = fresh.store().get_spotlight().id.to_string();
+    let first = fresh.store().get_picks().row_data(0).unwrap().id.to_string();
     assert!(!first.is_empty());
     // With that one installed, the banner moves on to the next.
     let seed =
         format!(r#"{{"settings":{{"welcomed":true}},"library":[{{"id":"{first}","name":"It","version":"v1"}}]}}"#);
     let s = start_with("linux-x64-fedora", Shell::Desktop, Some(&seed));
-    let now = s.store().get_spotlight();
-    assert!(!now.id.is_empty() && now.id != first.as_str() && !now.installed, "{} after {first}", now.id);
+    let now: Vec<AppCard> = s.store().get_picks().iter().collect();
+    assert!(!now.is_empty() && now.iter().all(|p| p.id != first.as_str() && !p.installed), "{first} still picked");
 }
 
 /// Every card says where its app comes from, in that source's colour: the name on
@@ -242,24 +243,70 @@ fn every_card_is_marked_with_its_source() {
     }
 }
 
-/// The pick of the day is the desktop's banner, a smaller one on a phone, and on a TV
-/// a row of its own near the top of the home page.
+/// Today's picks are the desktop's banner, a smaller one on a phone, and on a TV a
+/// banner of their own above the first row of cards: the same few apps everywhere.
 #[test]
-fn the_pick_of_the_day_is_in_every_layout() {
+fn todays_picks_are_in_every_layout() {
     let desktop = start("linux-x64-fedora", Shell::Desktop);
-    let pick = desktop.store().get_spotlight();
-    assert!(!pick.id.is_empty());
-    assert!(desktop.has("Pick of the day"));
+    let picks: Vec<String> = desktop.store().get_picks().iter().map(|p| p.id.to_string()).collect();
+    assert_eq!(picks.len(), 5, "{picks:?}");
+    assert!(desktop.has("Today’s picks"));
+    let first = desktop.store().get_picks().row_data(0).unwrap();
+    assert!(desktop.has(&format!("View {}", first.name)));
     let phone = start("linux-x64-fedora", Shell::Mobile);
-    assert_eq!(phone.store().get_spotlight().id, pick.id);
-    assert!(phone.has("Pick of the day"));
-    assert!(phone.has(&format!("View {}", pick.name)));
+    assert_eq!(phone.store().get_picks().iter().map(|p| p.id.to_string()).collect::<Vec<_>>(), picks);
+    assert!(phone.has(&format!("View {}", first.name)));
+    // A TV's are its own: chosen from its own rows, what was made for a TV first.
     let tv = start("linux-x64-fedora", Shell::Tv);
-    // Second: what was made for a TV stays on top.
-    let first = tv.store().get_tv_rows().row_data(1).unwrap();
-    assert_eq!(first.title, "Pick of the day");
-    assert_eq!(first.apps.row_count(), 1);
-    assert_eq!(first.apps.row_data(0).unwrap().id, pick.id);
+    let top = tv.store().get_tv_rows().row_data(0).unwrap();
+    assert_eq!((top.title.as_str(), top.look), ("Today’s picks", 3));
+    let own: Vec<String> = tv.store().get_picks().iter().map(|p| p.id.to_string()).collect();
+    assert_eq!(top.apps.iter().map(|p| p.id.to_string()).collect::<Vec<_>>(), own);
+    assert_eq!(own.len(), 5);
+}
+
+/// The picks turn: with the arrows on a desktop (and the keyboard, from the banner's
+/// button), round from the last to the first.
+#[test]
+fn the_picks_turn_with_the_arrows() {
+    let s = start("linux-x64-fedora", Shell::Desktop);
+    let names: Vec<String> = s.store().get_picks().iter().map(|p| p.name.to_string()).collect();
+    s.click("Next pick");
+    assert!(s.has(&format!("View {}", names[1])), "{names:?}");
+    s.click("Previous pick");
+    s.click("Previous pick");
+    assert!(s.has(&format!("View {}", names[4])), "round to the last");
+    s.activate(&format!("View {}", names[4]));
+    assert_eq!(s.store().get_app().name, names[4].as_str(), "the one shown is the one opened");
+}
+
+/// On a TV the remote starts on the first row of cards, under the picks; Up reaches
+/// them, and Back from further down goes back to the top.
+#[test]
+fn a_tv_starts_under_the_picks() {
+    let tv = start("linux-x64-fedora", Shell::Tv);
+    let rows = tv.store().get_tv_rows();
+    let card = |row: usize, at: usize| rows.row_data(row).unwrap().apps.row_data(at).unwrap();
+    // (The first card is the first pick too, here: the second of each tells them apart.)
+    let (first_card, second_card) = (card(1, 0), card(1, 1));
+    let first_pick = card(0, 0);
+    assert_ne!(second_card.id, card(0, 1).id);
+    let opened = |keys: &[Key]| {
+        for key in keys {
+            tv.press(*key);
+        }
+        tv.press(Key::Return);
+        let id = tv.store().get_app().id.to_string();
+        tv.press(Key::Escape);
+        id
+    };
+    assert_eq!(opened(&[Key::RightArrow]), second_card.id.as_str(), "the remote starts on the cards, not a pick");
+    tv.press(Key::LeftArrow);
+    assert_eq!(opened(&[Key::UpArrow]), first_pick.id.as_str(), "Up is the picks");
+    let second_pick = card(0, 1);
+    assert_eq!(opened(&[Key::RightArrow]), second_pick.id.as_str(), "Right turns them");
+    // Down from them, further down the page, and Back: the first row of cards again.
+    assert_eq!(opened(&[Key::DownArrow, Key::DownArrow, Key::DownArrow, Key::Escape]), first_card.id.as_str());
 }
 
 /// A list that costs megabytes to fetch (what F-Droid added lately) is not asked for

@@ -329,6 +329,8 @@ fn family_mode_for_an_age_leaves_out_what_is_rated_older() {
 fn a_tv_steps_through_family_modes_ages() {
     let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
     // To Settings, as the TV's own test of its settings goes there.
+    // Up past today's picks first.
+    s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     for _ in 0..3 {

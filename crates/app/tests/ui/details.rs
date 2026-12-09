@@ -699,7 +699,11 @@ fn a_game_blocked_here_leads_with_the_block() {
 
     // Its tile: the warning, and no button to install it from the list.
     card.name = "Blockedgame".into();
-    let section = bilby::Section { title: "Test".into(), apps: slint::ModelRc::new(slint::VecModel::from(vec![card])) };
+    let section = bilby::Section {
+        title: "Test".into(),
+        apps: slint::ModelRc::new(slint::VecModel::from(vec![card])),
+        ..Default::default()
+    };
     s.store().set_details_open(false);
     s.store().set_sections(slint::ModelRc::new(slint::VecModel::from(vec![section])));
     assert!(s.has("Blockedgame") && !s.has("Install Blockedgame now"));

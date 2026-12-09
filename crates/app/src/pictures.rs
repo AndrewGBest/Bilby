@@ -405,14 +405,21 @@ impl App {
                 }
             }
         }
-        for (card, set) in [
-            (store.get_app(), Box::new(|c| store.set_app(c)) as Box<dyn Fn(AppCard)>),
-            (store.get_spotlight(), Box::new(|c| store.set_spotlight(c))),
-        ] {
+        // The cards shown large: the open page's, and the day's picks.
+        let large = |card: &AppCard| {
             let own_card = own.as_ref().is_some_and(|own| own.eq_ignore_ascii_case(card.id.as_str()));
             let icon = large_picture_for(&card.id);
-            if !own_card && icon.size().width > 0 && icon != card.icon {
-                set(AppCard { icon, ..card });
+            (!own_card && icon.size().width > 0 && icon != card.icon).then_some(icon)
+        };
+        let app = store.get_app();
+        if let Some(icon) = large(&app) {
+            store.set_app(AppCard { icon, ..app });
+        }
+        let picks = store.get_picks();
+        for row in 0..picks.row_count() {
+            let Some(card) = picks.row_data(row) else { continue };
+            if let Some(icon) = large(&card) {
+                picks.set_row_data(row, AppCard { icon, ..card });
             }
         }
     }

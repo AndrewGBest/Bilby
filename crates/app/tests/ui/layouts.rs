@@ -290,8 +290,11 @@ fn a_tiles_words_stay_inside_the_tile() {
         (full.rating, full.rating_count) = ("4.8".into(), "120k ratings".into());
         (full.price, full.was, full.discount) = ("€59.99".into(), "€79.99".into(), "−25%".into());
         full.alert = "Anti-cheat may not work".into();
-        let section =
-            bilby::Section { title: "Test".into(), apps: slint::ModelRc::new(slint::VecModel::from(vec![full])) };
+        let section = bilby::Section {
+            title: "Test".into(),
+            apps: slint::ModelRc::new(slint::VecModel::from(vec![full])),
+            ..Default::default()
+        };
         s.store().set_sections(slint::ModelRc::new(slint::VecModel::from(vec![section])));
         i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_secs(2));
         let root = s.ui.root_element();
