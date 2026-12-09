@@ -4,7 +4,7 @@
 import { Theme } from "theme.slint";
 import { AppCard, Section, Store } from "types.slint";
 import { AppIcon, Button, Busy, Chip, ChipRow, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn, Press } from "widgets.slint";
-import { AppTile, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, UpdatesBanner, Welcome } from "lists.slint";
+import { AppTile, ResultRow, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody } from "library.slint";
 import { SettingsBody } from "settings-page.slint";
@@ -450,7 +450,7 @@ export component DesktopShell inherits Rectangle {
                                 spacing: 14px;
                                 alignment: start;
                                 Heading {
-                                    text: Store.searching ? @tr("Searching…") : Store.searched ? @tr("Results") : @tr("Search");
+                                    text: Store.searching ? @tr("Searching…") : Store.searched && Store.query != "" ? @tr("Results for “{}”", Store.query) : Store.searched ? @tr("Results") : @tr("Search");
                                 }
                                 if Store.searching : Busy { }
                                 if Store.search-note != "" && !Store.searching : Text {
@@ -516,7 +516,16 @@ export component DesktopShell inherits Rectangle {
                                         }
                                     }
                                 }
-                                CardGrid { apps: Store.results; }
+                                // A search's results one to a line, each saying why it was
+                                // found; a kind or a source browsed in full stays a grid.
+                                if Store.results.length > 0 && Store.results[0].matched != "" : VerticalLayout {
+                                    spacing: 10px;
+                                    for app in Store.results : ResultRow {
+                                        app: app;
+                                        clicked => { Store.open(app.id); }
+                                    }
+                                }
+                                if Store.results.length == 0 || Store.results[0].matched == "" : CardGrid { apps: Store.results; }
                                 if Store.searched && !Store.searching && Store.results.length == 0 && Store.search-error == "" : EmptyState {
                                     title: @tr("No apps for this device");
                                     body: @tr("Try a different name, or check the spelling. Projects without a file for {} are left out.", Store.platform-title);

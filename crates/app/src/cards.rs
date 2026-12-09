@@ -162,19 +162,17 @@ pub(crate) fn picks_of_the_day(cards: &[AppCard], day: u64, how_many: usize) -> 
     picks
 }
 
-/// Why a search found an app, in a few words for its card.
-pub(crate) fn matched_text(why: &bilby_core::rank::Matched, source: SourceKind) -> SharedString {
+/// Why a search found an app, for its card: what kind of match it was, in a word
+/// ("Tag"), and what matched ("notes").
+pub(crate) fn matched_text(why: &bilby_core::rank::Matched, app: &AppSummary) -> (SharedString, SharedString) {
     use bilby_core::rank::Matched;
     match why {
-        Matched::Name => l("Name matches"),
-        Matched::Developer => l("Developer matches"),
-        Matched::Tag(kind) => {
-            let kind = i18n::tr(kind);
-            l(format!("Tagged {kind}"))
-        }
-        Matched::Description(word) => l(format!("In the description: {word}")),
-        Matched::Family(service) => l(format!("A way to use {service}")),
-        Matched::Source => l(format!("Found by {}’s search", source.label())),
+        Matched::Name => (l("Name"), app.name.clone().into()),
+        Matched::Developer => (l("Developer"), app.author.clone().into()),
+        Matched::Tag(kind) => (l("Tag"), l(*kind)),
+        Matched::Description(word) => (l("Description"), word.clone().into()),
+        Matched::Family(service) => (l("Family"), service.clone().into()),
+        Matched::Source => (l("Source"), l(format!("{}’s own search", app.id.source.label()))),
     }
 }
 
@@ -363,6 +361,7 @@ impl App {
             more_hues: ModelRc::default(),
             recent: false,
             matched: SharedString::default(),
+            matched_what: SharedString::default(),
             has_update: installed && has_update,
         }
     }
@@ -415,6 +414,7 @@ impl App {
             more_hues: ModelRc::default(),
             recent: false,
             matched: SharedString::default(),
+            matched_what: SharedString::default(),
             has_update,
         }
     }
@@ -464,6 +464,7 @@ impl App {
             more_hues: ModelRc::default(),
             recent: false,
             matched: SharedString::default(),
+            matched_what: SharedString::default(),
             has_update: false,
         }
     }

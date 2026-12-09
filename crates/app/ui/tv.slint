@@ -19,7 +19,7 @@ component TvTile inherits Rectangle {
     // What a screen reader on the TV says of it.
     accessible-role: button;
     accessible-label: root.app.name;
-    accessible-description: root.app.matched != "" ? root.app.matched + ". " + root.app.summary : root.app.summary;
+    accessible-description: root.app.matched != "" ? root.app.matched + ": " + root.app.matched-what + ". " + root.app.summary : root.app.summary;
     accessible-action-default => { root.clicked(); }
     Rectangle {
         // The focused tile is drawn slightly larger, about 1.05x.

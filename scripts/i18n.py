@@ -54,6 +54,8 @@ PUT_TOGETHER = [
     # A word on a tile for an app its source calls deprecated.
     "Deprecated",
     "today", "yesterday",
+    # What kind of match found a search's result, in a word on its card.
+    "Name", "Developer", "Tag", "Description", "Family", "Source",
     # Texts the gathering below passes over: a one-letter word, a semicolon, a line
     # that starts like a command, one word in the core.
     "C library", "Interface", "of recent versions", "Show it in your downloads folder; unpack and run it from there",

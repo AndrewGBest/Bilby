@@ -497,7 +497,7 @@ component SaleTile inherits Rectangle {
     border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : Theme.stroke;
     accessible-role: button;
     accessible-label: app.name;
-    accessible-description: app.matched != "" ? app.matched + ". " + app.summary : app.summary;
+    accessible-description: app.matched != "" ? app.matched + ": " + app.matched-what + ". " + app.summary : app.summary;
     accessible-action-default => { Store.open(app.id); }
     animate background, border-color { duration: Theme.quick; }
     fs := FocusScope {
@@ -658,6 +658,34 @@ export global CardLook {
 
 // What a card shows, at sizes the layout gives it: the desktop's grid and the TV's
 // rows use the same card, the TV's larger and with fewer words to a line.
+// Why a search found an app: the kind of match in small capitals, then what matched.
+export component WhyLine inherits HorizontalLayout {
+    in property <AppCard> app;
+    in property <length> font-size: Theme.text-small;
+    spacing: root.font-size * 0.6;
+    alignment: start;
+    Text {
+        text: root.app.matched.to-uppercase();
+        // Read as a word, not spelled out letter by letter.
+        accessible-label: root.app.matched;
+        color: Theme.accent;
+        font-size: root.font-size * 0.85;
+        font-weight: 700;
+        letter-spacing: root.font-size * 0.08;
+        vertical-alignment: center;
+    }
+    Text {
+        text: root.app.matched-what;
+        color: Theme.text;
+        font-size: root.font-size;
+        font-weight: 600;
+        vertical-alignment: center;
+        overflow: elide;
+        horizontal-stretch: 1;
+        min-width: 0px;
+    }
+}
+
 export component CardFace inherits VerticalLayout {
     in property <AppCard> app;
     in property <color> ring: Theme.surface;
@@ -706,7 +734,7 @@ export component CardFace inherits VerticalLayout {
             // pushed the description onto the figures.
             if !root.narrow || app.matched == "" : Text { text: app.author; color: Theme.text-dim; font-size: root.small; overflow: elide; }
             // In a search, why this app was found, so a surprising result explains itself.
-            if app.matched != "" : Text { text: app.matched; color: Theme.accent; font-size: root.small; overflow: elide; }
+            if app.matched != "" : WhyLine { app: root.app; font-size: root.small; }
         }
     }
     // The description takes whatever room is left, in whole lines.
@@ -752,7 +780,7 @@ export component AppTile inherits Rectangle {
     border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : CardLook.edge(app);
     accessible-role: button;
     accessible-label: app.name;
-    accessible-description: app.matched != "" ? app.matched + ". " + app.summary : app.summary;
+    accessible-description: app.matched != "" ? app.matched + ": " + app.matched-what + ". " + app.summary : app.summary;
     accessible-action-default => { root.clicked(); }
     // Under the pointer or a press the tile changes colour and edge, never size:
     // drawn larger or smaller, its words were stretched and came out smeared.
@@ -784,11 +812,12 @@ export component AppRow inherits Rectangle {
     // The first row of a panel has no line above it: the panel's edge is there.
     in property <bool> first;
     callback clicked;
-    height: 84px;
+    // A search's row has a line more: why it was found.
+    height: app.matched != "" ? 104px : 84px;
     background: ta.pressed ? Theme.surface-2 : CardLook.background(app);
     accessible-role: button;
     accessible-label: app.name;
-    accessible-description: app.matched != "" ? app.matched + ". " + app.summary : app.summary;
+    accessible-description: app.matched != "" ? app.matched + ": " + app.matched-what + ". " + app.summary : app.summary;
     accessible-action-default => { root.clicked(); }
     ta := Press {
         clicked => { root.clicked(); }
@@ -822,12 +851,9 @@ export component AppRow inherits Rectangle {
                 Text { text: app.name; color: CardLook.quiet(app) ? Theme.text-dim : Theme.text; font-size: 16px; font-weight: 600; overflow: elide; horizontal-stretch: 1; min-width: 0px; }
                 CornerPill { app: root.app; font-size: Theme.text-tiny; }
             }
-            HorizontalLayout {
-                spacing: 6px;
-                // In a search, why this app was found, ahead of what it is.
-                if app.matched != "" : Text { text: app.matched; color: Theme.accent; font-size: Theme.text-body; overflow: elide; max-width: 190px; }
-                Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; horizontal-stretch: 1; min-width: 0px; }
-            }
+            // In a search, why this app was found, on a line of its own.
+            if app.matched != "" : WhyLine { app: root.app; font-size: Theme.text-small; }
+            Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
             HorizontalLayout {
                 spacing: 8px;
                 if app.source-hue > 0 : SourceChip {
@@ -839,6 +865,103 @@ export component AppRow inherits Rectangle {
                 }
                 Popularity { app: root.app; font-size: Theme.text-tiny; color: Theme.text-dim; horizontal-stretch: 1; min-width: 0px; }
                 Price { app: root.app; font-size: Theme.text-body; }
+            }
+        }
+    }
+}
+
+// A search's result on a desktop, one to a line, as wide as the page: what it is and
+// why it was found on the left; what people think of it, what it costs and where it
+// comes from in columns, so a list of them can be read down.
+export component ResultRow inherits Rectangle {
+    in property <AppCard> app;
+    callback clicked;
+    height: 92px;
+    border-radius: 14px;
+    background: ta.pressed ? Theme.stroke : ta.has-hover ? CardLook.background(app).mix(Theme.surface-2, 0.4) : CardLook.background(app);
+    border-width: fs.has-focus ? 2px : 1px;
+    border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : CardLook.edge(app);
+    accessible-role: button;
+    accessible-label: app.name;
+    accessible-description: app.matched != "" ? app.matched + ": " + app.matched-what + ". " + app.summary : app.summary;
+    accessible-action-default => { root.clicked(); }
+    animate background, border-color { duration: Theme.quick; }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == " ") {
+                root.clicked();
+                return accept;
+            }
+            reject
+        }
+        ta := TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                Store.play(1);
+                root.clicked();
+            }
+        }
+    }
+    HorizontalLayout {
+        padding-left: 16px;
+        padding-right: 16px;
+        spacing: 14px;
+        VerticalLayout {
+            alignment: center;
+            AppIcon {
+                initials: app.initials;
+                tint: app.tint;
+                icon: app.icon;
+                size: 52px;
+                opacity: CardLook.quiet(app) ? 0.6 : 1;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 4px;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            Text { text: app.name; color: CardLook.quiet(app) ? Theme.text-dim : Theme.text; font-size: 16px; font-weight: 600; overflow: elide; }
+            if app.matched != "" : WhyLine { app: root.app; font-size: Theme.text-small; }
+            Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
+        }
+        // What people think of it: the figure, and what it counts.
+        VerticalLayout {
+            alignment: center;
+            width: 110px;
+            Text {
+                text: app.rating != "" ? "★ " + app.rating : app.downloads;
+                color: Theme.text;
+                font-size: Theme.text-body;
+                font-weight: 700;
+                horizontal-alignment: right;
+                overflow: elide;
+            }
+            Text {
+                text: app.rating != "" ? app.rating-count : app.downloads != "" ? app.downloads-note : "";
+                color: Theme.text-dim;
+                font-size: Theme.text-tiny;
+                horizontal-alignment: right;
+                overflow: elide;
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            width: 100px;
+            Price { app: root.app; font-size: Theme.text-body; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 6px;
+            min-width: 110px;
+            HorizontalLayout {
+                alignment: end;
+                CornerPill { app: root.app; font-size: Theme.text-tiny; }
+            }
+            HorizontalLayout {
+                alignment: end;
+                SourceChip { app: root.app; font-size: Theme.text-tiny; ring: root.background; visible: root.app.source-hue > 0; }
             }
         }
     }

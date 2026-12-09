@@ -2779,6 +2779,10 @@ msgctxt "DesktopShell"
 msgid "Results"
 msgstr "結果"
 
+msgctxt "DesktopShell"
+msgid "Results for “{}”"
+msgstr "「{}」の検索結果"
+
 msgctxt "ActivityBox"
 msgid "Resume"
 msgstr "再開"

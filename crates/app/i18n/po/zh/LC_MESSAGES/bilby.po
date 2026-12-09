@@ -2779,6 +2779,10 @@ msgctxt "DesktopShell"
 msgid "Results"
 msgstr "结果"
 
+msgctxt "DesktopShell"
+msgid "Results for “{}”"
+msgstr "“{}”的结果"
+
 msgctxt "ActivityBox"
 msgid "Resume"
 msgstr "继续"

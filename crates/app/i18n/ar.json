@@ -2618,11 +2618,10 @@
   "{n} لعبة تعمل هنا، من {}",
   "{n} لعبة تعمل هنا، من {}"
  ],
- "Name matches": "الاسم مطابق",
- "Developer matches": "المطوّر مطابق",
- "Tagged {}": "الوسم: {}",
- "In the description: {}": "في الوصف: {}",
- "A way to use {}": "طريقة لاستخدام {}",
- "Found by {}’s search": "وجده بحث {}",
- "Trailer": "إعلان تشويقي"
+ "Trailer": "إعلان تشويقي",
+ "Tag": "وسم",
+ "Developer": "المطوّر",
+ "Source": "المصدر",
+ "{}’s own search": "بحث {} نفسه",
+ "Results for “{}”": "نتائج «{}»"
 }

@@ -2794,6 +2794,10 @@ msgctxt "DesktopShell"
 msgid "Results"
 msgstr "النتائج"
 
+msgctxt "DesktopShell"
+msgid "Results for “{}”"
+msgstr "نتائج «{}»"
+
 msgctxt "ActivityBox"
 msgid "Resume"
 msgstr "استئناف"

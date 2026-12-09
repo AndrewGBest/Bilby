@@ -2438,11 +2438,10 @@
  "{n} game you can run, from {}": [
   "ここで動くゲーム {n} 本（{}）"
  ],
- "Name matches": "名前が一致",
- "Developer matches": "開発元が一致",
- "Tagged {}": "タグ：{}",
- "In the description: {}": "説明文に：{}",
- "A way to use {}": "{} を使う方法",
- "Found by {}’s search": "{} の検索で見つかりました",
- "Trailer": "トレーラー"
+ "Trailer": "トレーラー",
+ "Tag": "タグ",
+ "Developer": "開発者",
+ "Source": "ソース",
+ "{}’s own search": "{} 自身の検索",
+ "Results for “{}”": "「{}」の検索結果"
 }

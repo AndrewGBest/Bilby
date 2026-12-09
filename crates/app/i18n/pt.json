@@ -2474,11 +2474,10 @@
   "{n} jogo que roda aqui, de {}",
   "{n} jogos que rodam aqui, de {}"
  ],
- "Name matches": "O nome corresponde",
- "Developer matches": "O desenvolvedor corresponde",
- "Tagged {}": "Etiqueta: {}",
- "In the description: {}": "Na descrição: {}",
- "A way to use {}": "Uma forma de usar {}",
- "Found by {}’s search": "Encontrado pela pesquisa de {}",
- "Trailer": "Trailer"
+ "Trailer": "Trailer",
+ "Tag": "Etiqueta",
+ "Developer": "Desenvolvedor",
+ "Source": "Fonte",
+ "{}’s own search": "A pesquisa de {}",
+ "Results for “{}”": "Resultados para “{}”"
 }

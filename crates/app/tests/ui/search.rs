@@ -1045,18 +1045,26 @@ fn each_result_says_why_it_was_found_in_every_layout() {
         [("linux-x64-debian", Shell::Desktop), ("android-arm64", Shell::Mobile), ("linux-tv", Shell::Tv)]
     {
         let s = start(preset, shell);
+        s.store().set_query("music".into());
         s.app.search(&s.ui, "music");
         let why = |id: &str| {
             let card = s.store().get_results().iter().find(|c| c.id == id);
-            card.unwrap_or_else(|| panic!("{id} among the results on {preset}")).matched.to_string()
+            let card = card.unwrap_or_else(|| panic!("{id} among the results on {preset}"));
+            format!("{}: {}", card.matched, card.matched_what)
         };
-        assert_eq!(why("web:music.youtube.com"), "Name matches", "{preset}");
-        assert_eq!(why("web:spotify.com"), "Tagged Music", "{preset}: its kind, though its name says nothing");
-        assert_eq!(why("web:twitch.tv"), "In the description: music", "{preset}");
-        // Seen, not only in the model: the first results are on screen. [A TV's rows
-        // of results are not found by label in a test window; seen there in a trial run.]
+        assert_eq!(why("web:music.youtube.com"), "Name: YouTube Music", "{preset}");
+        assert_eq!(why("web:spotify.com"), "Tag: Music", "{preset}: its kind, though its name says nothing");
+        assert_eq!(why("web:twitch.tv"), "Description: music", "{preset}");
+        // Seen, not only in the model: the first result is on screen and says why.
+        // [A TV's rows of results are not found by label in a test window; seen there in
+        // a trial run.]
         if shell != Shell::Tv {
-            assert!(s.has("Name matches"), "{preset}");
+            let found = s.labelled("YouTube Music");
+            let said = found.iter().filter_map(|e| e.accessible_description()).collect::<Vec<_>>();
+            assert!(said.iter().any(|d| d.starts_with("Name: YouTube Music.")), "{preset}: {said:?}");
+        }
+        if shell == Shell::Desktop {
+            assert!(s.has("Results for “music”"), "{preset}");
         }
 
         // Nothing is said of the same apps away from a search.
@@ -1067,6 +1075,7 @@ fn each_result_says_why_it_was_found_in_every_layout() {
     // An app put first because it is the way to use the service named says so.
     let s = start("linux-x64-arch", Shell::Desktop);
     s.app.search(&s.ui, "roblox");
-    let all: Vec<String> = s.store().get_results().iter().map(|c| format!("{}={}", c.id, c.matched)).collect();
-    assert_eq!(all.first().map(String::as_str), Some("flathub:org.vinegarhq.Sober=A way to use Roblox"), "{all:?}");
+    let all: Vec<String> =
+        s.store().get_results().iter().map(|c| format!("{}={}: {}", c.id, c.matched, c.matched_what)).collect();
+    assert_eq!(all.first().map(String::as_str), Some("flathub:org.vinegarhq.Sober=Family: Roblox"), "{all:?}");
 }
