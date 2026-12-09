@@ -137,11 +137,13 @@ fn the_games_played_last_are_first_on_home() {
 
 #[test]
 fn what_the_person_saved_and_has_not_installed_is_near_the_top_of_home() {
-    // Saved: one not installed, one installed, and one only a Windows computer has.
+    // Saved: one not installed, one installed, one only a Windows computer has, and
+    // Bilby itself, which is on every device that shows this.
     let seed = r#"{"settings":{"welcomed":true},"favourites":[
         {"id":"github:lumen-labs/lumen","name":"Lumen"},
         {"id":"github:quill-editor/quill","name":"Quill"},
-        {"id":"winget:Notepad++.Notepad++","name":"Notepad++"}],
+        {"id":"winget:Notepad++.Notepad++","name":"Notepad++"},
+        {"id":"github:andrewgbest/bilby","name":"Bilby"}],
         "library":[{"id":"github:quill-editor/quill","name":"Quill","version":"1.0"}]}"#;
     for shell in [Shell::Desktop, Shell::Tv] {
         let s = start_with("linux-x64-debian", shell, Some(seed));
@@ -167,9 +169,9 @@ fn what_the_person_saved_and_has_not_installed_is_near_the_top_of_home() {
 fn home_sets_apps_that_do_the_same_job_beside_one_the_person_has() {
     let seed = r#"{"settings":{"welcomed":true},
         "library":[{"id":"flathub:org.mozilla.firefox","name":"Firefox","version":"1.0"}]}"#;
-    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+    for shell in [Shell::Desktop, Shell::Mobile] {
         let s = start_with("linux-x64-debian", shell, Some(seed));
-        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        let rows = s.store().get_sections();
         let row = rows.iter().find(|row| row.title == "Like Firefox, side by side").expect("no table");
         assert_eq!(row.look, 5);
         assert_eq!(row.note, "Apps that do the same job as one you have");
@@ -180,6 +182,9 @@ fn home_sets_apps_that_do_the_same_job_beside_one_the_person_has() {
         assert!(cards[0].installed, "{shell:?}");
         assert!(cards[1..].iter().all(|card| card.id != cards[0].id), "{shell:?}: listed against itself");
     }
+    // On a TV only something to watch or play is set beside others: not a browser.
+    let s = start_with("linux-x64-debian", Shell::Tv, Some(seed));
+    assert!(s.store().get_tv_rows().iter().all(|row| row.look != 5));
     // In family mode, Home shows none of what is worked out from the person's apps.
     let family = seed.replace(r#""welcomed":true"#, r#""welcomed":true,"family_mode":true"#);
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(&family));

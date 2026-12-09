@@ -20,6 +20,9 @@ use std::sync::Arc;
 const PICKED_FROM_EACH_ROW: usize = 4;
 /// How many picks the top of the home page turns through in a day.
 const PICKS: usize = 5;
+/// The rows a TV's picks come from (Bilby's own, by their titles): what was made
+/// for a TV, and things to watch and play. Its first row already keeps to those.
+const TV_PICKS_FROM: [&str; 4] = ["Made for TV", "Essentials", "Music and video", "Games"]; // (not shown)
 
 /// Apps named in a line: "Quill", "Quill and Handoff", "Quill, Handoff and Tunebox",
 /// and past three, how many more.
@@ -46,6 +49,10 @@ impl App {
         let store = ui.global::<Store>();
         // The bundled starter list first, then the lists the sources keep themselves.
         let mut featured = self.catalog().featured();
+        // Bilby is not recommended in Bilby: whoever sees this page has it.
+        for row in &mut featured {
+            row.apps.retain(|app| !bilby_core::model::is_itself(&app.id));
+        }
         // Bilby's own rows, before the sources' lists join them: what the pick of the
         // day is chosen from, so it is never simply what a store is selling this week.
         let own_rows = featured.clone();
@@ -55,7 +62,7 @@ impl App {
         let on_tv = self.platform.read().unwrap().form_factor == FormFactor::Tv;
         let later = self.later.lock().unwrap().clone();
         for mut section in self.collections.lock().unwrap().iter().cloned().chain(later) {
-            section.apps.retain(|app| seen.insert(app.id.to_string()));
+            section.apps.retain(|app| !bilby_core::model::is_itself(&app.id) && seen.insert(app.id.to_string()));
             if section.apps.is_empty() {
                 continue;
             }
@@ -85,7 +92,7 @@ impl App {
         let browsing = self.browsing.lock().unwrap().clone();
         if let Some((title, apps)) = browsing.as_ref().filter(|(_, apps)| !apps.is_empty()) {
             if let Some(row) = featured.iter_mut().find(|row| row.title == *title) {
-                row.apps = apps.clone();
+                row.apps = apps.iter().filter(|app| !bilby_core::model::is_itself(&app.id)).cloned().collect();
             }
         }
         let to_sections = |list: &[CoreSection]| -> Vec<Section> {
@@ -170,6 +177,9 @@ impl App {
             let mut seen = HashSet::new();
             own_rows
                 .iter()
+                // A TV's picks are things to watch and play: its other rows are there
+                // to be found, not put first on a screen across the room.
+                .filter(|s| !on_tv || TV_PICKS_FROM.contains(&s.title.as_str()))
                 .flat_map(|s| s.apps.iter().take(PICKED_FROM_EACH_ROW))
                 .filter(|a| !a.adult && seen.insert(a.id.to_string()))
                 .map(|a| self.card(a))

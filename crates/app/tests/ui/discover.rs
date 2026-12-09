@@ -262,7 +262,18 @@ fn todays_picks_are_in_every_layout() {
     assert_eq!((top.title.as_str(), top.look), ("Today’s picks", 3));
     let own: Vec<String> = tv.store().get_picks().iter().map(|p| p.id.to_string()).collect();
     assert_eq!(top.apps.iter().map(|p| p.id.to_string()).collect::<Vec<_>>(), own);
-    assert_eq!(own.len(), 5);
+    // (Fewer where the catalog has few such things: this made-up one has three.)
+    assert!((1..=5).contains(&own.len()), "{own:?}");
+    // Each of them from a row of things to watch and play, or made for a TV: not an
+    // office suite on the screen across the room.
+    let tv_ones: Vec<String> = tv
+        .store()
+        .get_tv_rows()
+        .iter()
+        .filter(|row| ["Made for TV", "Essentials", "Music and video", "Games"].contains(&row.title.as_str()))
+        .flat_map(|row| row.apps.iter().map(|app| app.id.to_string()).collect::<Vec<_>>())
+        .collect();
+    assert!(own.iter().all(|id| tv_ones.contains(id)), "{own:?}");
     // At the top of the page the picks are a picture across the top, with no app named
     // large above the rows; Up goes to them.
     let first = tv.store().get_picks().row_data(0).unwrap().name;
@@ -293,26 +304,26 @@ fn a_tv_starts_under_the_picks() {
     let tv = start("linux-x64-fedora", Shell::Tv);
     let rows = tv.store().get_tv_rows();
     let card = |row: usize, at: usize| rows.row_data(row).unwrap().apps.row_data(at).unwrap();
-    // (The first card is the first pick too, here: the second of each tells them apart.)
-    let (first_card, second_card) = (card(1, 0), card(1, 1));
-    let first_pick = card(0, 0);
-    assert_ne!(second_card.id, card(0, 1).id);
-    let opened = |keys: &[Key]| {
-        for key in keys {
-            tv.press(*key);
-        }
-        tv.press(Key::Return);
-        let id = tv.store().get_app().id.to_string();
-        tv.press(Key::Escape);
-        id
-    };
-    assert_eq!(opened(&[Key::RightArrow]), second_card.id.as_str(), "the remote starts on the cards, not a pick");
-    tv.press(Key::LeftArrow);
-    assert_eq!(opened(&[Key::UpArrow]), first_pick.id.as_str(), "Up is the picks");
-    let second_pick = card(0, 1);
-    assert_eq!(opened(&[Key::RightArrow]), second_pick.id.as_str(), "Right turns them");
+    // (The picks may be the first row's own apps, where a catalog has few things to
+    // watch: which one the remote is on says where it is.)
+    let (first_card, first_pick, second_pick) = (card(1, 0), card(0, 0), card(0, 1));
+    let on_pick = |name: &str| tv.tv_on(&format!("Today’s picks: {name}"));
+    assert!(!on_pick(&first_pick.name), "the remote starts on the cards, not a pick");
+    tv.press(Key::Return);
+    assert_eq!(tv.store().get_app().id, first_card.id);
+    tv.press(Key::Escape);
+    tv.press(Key::UpArrow);
+    assert!(on_pick(&first_pick.name), "Up is the picks");
+    tv.press(Key::RightArrow);
+    assert!(on_pick(&second_pick.name), "Right turns them");
+    tv.press(Key::Return);
+    assert_eq!(tv.store().get_app().id, second_pick.id);
+    tv.press(Key::Escape);
     // Down from them, further down the page, and Back: the first row of cards again.
-    assert_eq!(opened(&[Key::DownArrow, Key::DownArrow, Key::DownArrow, Key::Escape]), first_card.id.as_str());
+    for key in [Key::DownArrow, Key::DownArrow, Key::DownArrow, Key::Escape, Key::Return] {
+        tv.press(key);
+    }
+    assert_eq!(tv.store().get_app().id, first_card.id);
 }
 
 /// A list that costs megabytes to fetch (what F-Droid added lately) is not asked for

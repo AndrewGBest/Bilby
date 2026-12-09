@@ -904,7 +904,12 @@ impl App {
         }
         let here = self.catalog().active_sources();
         for favourite in &state.favourites {
-            let Some(id) = AppId::parse(&favourite.id).filter(|id| here.contains(&id.source)) else { continue };
+            // Bilby itself is on this device: it is what is showing this.
+            let Some(id) =
+                AppId::parse(&favourite.id).filter(|id| here.contains(&id.source) && !bilby_core::model::is_itself(id))
+            else {
+                continue;
+            };
             let known = |app: &bilby_core::model::AppSummary| app.id.to_string().eq_ignore_ascii_case(&favourite.id);
             if state.installed(&favourite.id).is_some() || found.iter().any(known) {
                 continue;
@@ -996,7 +1001,6 @@ impl App {
     /// as apps anyone chose. Within each, a different one first each day, so the
     /// table is not always about the same app. Bilby itself is not one.
     fn side_by_side_seeds(&self) -> Vec<(AppId, String)> {
-        const ITSELF: &str = "github:andrewgbest/bilby"; // (not shown)
         let state = self.state();
         let elsewhere = self.elsewhere.read().unwrap().apps.clone();
         let day = std::time::SystemTime::now()
@@ -1011,8 +1015,8 @@ impl App {
         for (apps, packages) in [(&by_bilby, false), (&elsewhere, false), (&elsewhere, true)] {
             let mut these: Vec<(AppId, String)> = apps
                 .iter()
-                .filter(|(id, _)| !id.eq_ignore_ascii_case(ITSELF))
                 .filter_map(|(id, name)| Some((AppId::parse(id)?, name.clone())))
+                .filter(|(id, _)| !bilby_core::model::is_itself(id))
                 // A torrent or a website says nothing of what it is like.
                 .filter(|(id, _)| !matches!(id.source, SourceKind::Torrent | SourceKind::Web) && system(id) == packages)
                 .filter(|(id, _)| !seeds.iter().any(|(seen, _)| seen == id))
@@ -1063,6 +1067,7 @@ impl App {
             return;
         }
         self.side_by_side_busy.store(true, Ordering::SeqCst);
+        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
         self.job(
             move |app| {
                 let catalog = app.catalog();
@@ -1073,6 +1078,12 @@ impl App {
                     // An app its source no longer lists is still the one the person has.
                     let seed =
                         catalog.source_summary(&id).unwrap_or_else(|_| bilby_core::model::AppSummary::new(id, name));
+                    // On a TV, only something to watch or play: a file manager set
+                    // beside others is no use from the sofa.
+                    let for_tv = ["video", "music", "games"]; // (not shown)
+                    if on_tv && !seed.categories.iter().any(|kind| for_tv.contains(kind)) {
+                        return None;
+                    }
                     let found = catalog.similar(&seed, &[], BESIDE);
                     (!found.guessed && found.apps.len() >= 2).then_some((seed, found))
                 })

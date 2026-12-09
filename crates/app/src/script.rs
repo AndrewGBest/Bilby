@@ -194,6 +194,13 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
         format!("language_packs={}", store.get_language_packs()),
         format!("similar={}", store.get_similar().iter().map(|c| c.name.to_string()).collect::<Vec<_>>().join(" | ")),
         format!("similar_kind={}", store.get_similar_kind()),
+        // The day's picks and Home's rows, for seeing what a layout offers.
+        format!("picks={}", store.get_picks().iter().map(|c| c.name.to_string()).collect::<Vec<_>>().join(" | ")),
+        format!(
+            "sections={}",
+            store.get_sections().iter().map(|s| s.title.to_string()).collect::<Vec<_>>().join(" | ")
+        ),
+        format!("tv_rows={}", store.get_tv_rows().iter().map(|s| s.title.to_string()).collect::<Vec<_>>().join(" | ")),
         format!("results={}", store.get_results().row_count()),
         format!("searching={}", store.get_searching()),
         format!("library={}", store.get_library().row_count()),

@@ -301,6 +301,16 @@ pub fn source_page(id: &AppId, distro: &str) -> Option<String> {
 }
 
 /// Keys end up in URLs, so they are checked against what the source allows in names.
+/// Bilby itself, where it is published. Someone using Bilby already has it: it is
+/// not recommended to them, though a search can still find it.
+/// [Only its GitHub releases: no other source was known to carry it on 2026-12-09.]
+pub const ITSELF: &str = "github:AndrewGBest/Bilby"; // (not shown)
+
+/// Whether `id` is Bilby itself (see [`ITSELF`]), however it is capitalised.
+pub fn is_itself(id: &AppId) -> bool {
+    id.to_string().eq_ignore_ascii_case(ITSELF)
+}
+
 pub fn valid_key(source: SourceKind, key: &str) -> bool {
     let ok = |part: &str, extra: &[char]| {
         !part.is_empty()
@@ -698,6 +708,13 @@ pub fn human_count(n: u64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn bilby_knows_itself_however_it_is_spelled() {
+        assert!(is_itself(&AppId::parse("github:andrewgbest/bilby").unwrap()));
+        assert!(is_itself(&AppId::parse(ITSELF).unwrap()));
+        assert!(!is_itself(&AppId::parse("github:someone/bilby").unwrap()));
+    }
 
     #[test]
     fn dates_from_seconds() {
