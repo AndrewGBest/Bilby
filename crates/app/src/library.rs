@@ -857,6 +857,65 @@ impl App {
         })
     }
 
+    /// Games the person's GOG account owns that are not on this device: each opens
+    /// its page, where its installer is fetched with their sign-in.
+    pub(crate) fn gog_owned_cards(&self, state: &bilby_core::state::State) -> Vec<AppCard> {
+        self.gog_titles
+            .lock()
+            .unwrap()
+            .iter()
+            .filter(|title| title.is_a_game())
+            .map(|title| {
+                let id = AppId::new(SourceKind::Gog, title.id.to_string());
+                let mut app = bilby_core::model::AppSummary::new(id, title.title.clone());
+                app.categories = vec!["games"];
+                app.icon_url = Some(title.picture.clone()).filter(|picture| !picture.is_empty());
+                app
+            })
+            .filter(|app| state.installed(&app.id.to_string()).is_none())
+            .map(|app| self.card(&app))
+            .collect()
+    }
+
+    /// "Yours, not on this device": what the person bought or saved and has not
+    /// installed here, which is likelier to be installed next than anything a list
+    /// suggests. Games their GOG account owns first, then their favourites, each
+    /// saying which it is; favourites only from sources this device can use. Not in
+    /// family mode:
+    /// favourites carry no word of whether they are for adults, and whoever is using
+    /// the device then did not choose them.
+    pub(crate) fn yours_row(&self) -> Option<Section> {
+        const MOST: usize = 12;
+        let state = self.state();
+        if state.settings.family_mode {
+            return None;
+        }
+        let here = self.catalog().active_sources();
+        let usable = |id: &str| AppId::parse(id).is_some_and(|id| here.contains(&id.source));
+        let mut cards: Vec<AppCard> = Vec::new();
+        // (As the Library's list of them: a GOG sign-in is offered only where its games
+        // can be played.)
+        let owned = crate::l("Owned on GOG");
+        for card in self.gog_owned_cards(&state).into_iter().filter(|card| !card.adult) {
+            cards.push(AppCard { summary: owned.clone(), ..card });
+        }
+        let saved = crate::l("Your favourite");
+        for favourite in &state.favourites {
+            let id = favourite.id.as_str();
+            if state.installed(id).is_some() || !usable(id) || cards.iter().any(|c| c.id.eq_ignore_ascii_case(id)) {
+                continue;
+            }
+            cards.push(AppCard { summary: saved.clone(), ..self.favourite_card(favourite) });
+        }
+        cards.truncate(MOST);
+        (!cards.is_empty()).then(|| Section {
+            title: crate::l("Yours, not on this device"),
+            note: crate::l("Bought or saved, and not installed here yet"),
+            apps: ModelRc::new(VecModel::from(cards)),
+            ..Default::default()
+        })
+    }
+
     /// Bring the games new to one of the person's store wishlists into their
     /// favourites (see `bilby_core::wishlist`), named by the store, and say so. Not
     /// where the person switched it off; nor in family mode, where what is shown is

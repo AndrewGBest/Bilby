@@ -136,6 +136,29 @@ fn the_games_played_last_are_first_on_home() {
 }
 
 #[test]
+fn what_the_person_saved_and_has_not_installed_is_near_the_top_of_home() {
+    // Saved: one not installed, one installed, and one only a Windows computer has.
+    let seed = r#"{"settings":{"welcomed":true},"favourites":[
+        {"id":"github:lumen-labs/lumen","name":"Lumen"},
+        {"id":"github:quill-editor/quill","name":"Quill"},
+        {"id":"winget:Notepad++.Notepad++","name":"Notepad++"}],
+        "library":[{"id":"github:quill-editor/quill","name":"Quill","version":"1.0"}]}"#;
+    for shell in [Shell::Desktop, Shell::Tv] {
+        let s = start_with("linux-x64-debian", shell, Some(seed));
+        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        let row = rows.iter().find(|row| row.title == "Yours, not on this device").expect("no row of them");
+        let ids: Vec<String> = row.apps.iter().map(|card| card.id.to_string()).collect();
+        assert_eq!(ids, ["github:lumen-labs/lumen"], "{shell:?}");
+        assert_eq!(row.apps.row_data(0).unwrap().summary, "Your favourite");
+        assert_eq!(row.note, "Bought or saved, and not installed here yet");
+    }
+    // In family mode, whoever is using the device did not choose them.
+    let family = seed.replace(r#""welcomed":true"#, r#""welcomed":true,"family_mode":true"#);
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(&family));
+    assert!(s.store().get_sections().iter().all(|row| row.title != "Yours, not on this device"));
+}
+
+#[test]
 fn favourites_are_kept_in_the_library_without_installing() {
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true}}"#));
     s.app.open(&s.ui, "github:lumen-labs/lumen");

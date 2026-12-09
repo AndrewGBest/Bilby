@@ -197,7 +197,9 @@ fn the_tv_app_page_has_one_main_button_and_the_rest_a_step_away() {
     assert!(!s.store().get_details_open());
 
     // Opening another app starts on its main button again: OK goes straight to installing.
-    s.press(Key::LeftArrow);
+    // (The app just starred is now in a row of the person's own, where the remote
+    // comes back to it; the row under it has others.)
+    s.press(Key::DownArrow);
     s.press(Key::Return);
     assert_ne!(s.store().get_app().id, id);
     s.press(Key::Return);

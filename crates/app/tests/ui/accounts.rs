@@ -221,6 +221,14 @@ fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_
     let shelf = shelves.iter().find(|shelf| shelf.title == "Yours on GOG").expect("no shelf on the TV");
     assert_eq!(shelf.apps.row_count(), 2);
     assert!(s.dirs.cache.join("gog-owned.json").is_file());
+    // And they lead Home's row of what is the person's and not on this device.
+    let home = s.store().get_sections();
+    let row = home
+        .iter()
+        .find(|row| row.title == "Yours, not on this device")
+        .unwrap_or_else(|| panic!("not on Home: {:?}", home.iter().map(|r| r.title.to_string()).collect::<Vec<_>>()));
+    assert_eq!(row.apps.row_count(), 2);
+    assert_eq!(row.apps.row_data(0).unwrap().summary, "Owned on GOG");
     s.store().set_page(3);
 
     // On a game's page: how long the account has played it, as GOG has it. GOG

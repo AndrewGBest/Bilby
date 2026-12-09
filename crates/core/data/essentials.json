@@ -106,7 +106,7 @@
     {"name": "Adobe Acrobat Reader", "summary": "Read and sign PDFs.", "kind": "work", "ids": ["winget:Adobe.Acrobat.Reader.64-bit", "brew:adobe-acrobat-reader"], "for": ["desktop", "mobile"]},
     {"name": "Okular", "summary": "Read PDFs and other documents.", "kind": "work", "ids": ["flathub:org.kde.okular"], "for": ["desktop", "mobile"]},
     {"name": "Bitwarden", "summary": "Keeps your passwords.", "kind": "tools", "ids": ["play:com.x8bit.bitwarden", "flathub:com.bitwarden.desktop", "winget:Bitwarden.Bitwarden", "brew:bitwarden"], "for": ["desktop", "mobile"]},
-    {"name": "1Password", "summary": "Keeps your passwords.", "kind": "tools", "ids": ["play:com.onepassword.android", "winget:AgileBits.1Password", "brew:1password"], "for": ["desktop", "mobile"]},
+    {"name": "1Password", "summary": "Keeps your passwords.", "kind": "tools", "ids": ["play:com.onepassword.android", "flathub:com.onepassword.OnePassword", "winget:AgileBits.1Password", "brew:1password"], "for": ["desktop", "mobile"]},
     {"name": "KeePassXC", "summary": "Keeps your passwords in a file of your own.", "kind": "tools", "ids": ["flathub:org.keepassxc.KeePassXC", "winget:KeePassXCTeam.KeePassXC", "brew:keepassxc"], "for": ["desktop", "mobile"]},
     {"name": "Proton VPN", "summary": "A VPN from the makers of Proton Mail.", "kind": "tools", "ids": ["play:ch.protonvpn.android", "flathub:com.protonvpn.www", "winget:Proton.ProtonVPN", "brew:protonvpn"], "for": ["desktop", "mobile"]},
     {"name": "NordVPN", "summary": "A VPN.", "kind": "tools", "ids": ["play:com.nordvpn.android", "winget:NordSecurity.NordVPN", "brew:nordvpn"], "for": ["desktop", "mobile"]},

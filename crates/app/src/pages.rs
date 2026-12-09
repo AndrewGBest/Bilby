@@ -137,9 +137,9 @@ impl App {
         // The games played last, first of all: what the person is most likely to want.
         // (Not in a category being browsed: that page is the category's.)
         if browsing.is_none() {
-            if let Some(row) = self.continue_row() {
-                home.insert(0, row);
-            }
+            // Then what the person bought or saved and has not installed.
+            let mine: Vec<Section> = [self.continue_row(), self.yours_row()].into_iter().flatten().collect();
+            home.splice(0..0, mine);
             // A big new version of something the person has, under the first rows.
             if let Some(row) = self.big_update_row() {
                 home.insert(2.min(home.len()), row);
@@ -613,22 +613,7 @@ impl App {
         }
         // What the person owns on GOG and has not installed: each opens its page,
         // where its installer is fetched with their sign-in.
-        let yours: Vec<AppCard> = self
-            .gog_titles
-            .lock()
-            .unwrap()
-            .iter()
-            .filter(|title| title.is_a_game())
-            .map(|title| {
-                let id = AppId::new(SourceKind::Gog, title.id.to_string());
-                let mut app = bilby_core::model::AppSummary::new(id, title.title.clone());
-                app.categories = vec!["games"];
-                app.icon_url = Some(title.picture.clone()).filter(|picture| !picture.is_empty());
-                app
-            })
-            .filter(|app| state.installed(&app.id.to_string()).is_none())
-            .map(|app| self.card(&app))
-            .collect();
+        let yours = self.gog_owned_cards(&state);
         if !yours.is_empty() {
             tv_library.push(section("Yours on GOG", yours.clone()));
         }
