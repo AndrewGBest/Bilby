@@ -164,8 +164,11 @@ fn a_finger_need_not_land_exactly_on_a_small_chip() {
 fn mobile_has_bottom_navigation_and_back() {
     let s = start("android-arm64", Shell::Mobile);
     assert_eq!(s.ui.get_effective(), Shell::Mobile);
-    assert!(s.has("Fern Launcher"), "Android-only apps are listed on a phone");
-    assert!(!s.has("Lumen"), "desktop-only apps are not");
+    // (Asked of the lists, not the screen: a phone draws only the rows near what is in
+    // view, and today's picks above them take a good part of it.)
+    let listed: Vec<String> = s.section_names().into_iter().flat_map(|(_, apps)| apps).collect();
+    assert!(listed.contains(&"Fern Launcher".to_string()), "Android-only apps are listed on a phone");
+    assert!(!listed.contains(&"Lumen".to_string()), "desktop-only apps are not");
     s.click("Tidewave");
     assert!(s.store().get_details_open());
     assert_eq!(s.option_labels()[0], "APK · arm64");

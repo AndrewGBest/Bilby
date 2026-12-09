@@ -2115,6 +2115,10 @@ msgctxt "SaleBanner"
 msgid "On sale now"
 msgstr "正在促销"
 
+msgctxt "TvSaleBanner"
+msgid "On sale now"
+msgstr "正在促销"
+
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "在此设备或其他任何设备上打开 github.com/login/device 并输入此代码："
@@ -3809,6 +3813,10 @@ msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "今日推荐"
 
+msgctxt "TvPicksBanner"
+msgid "Today’s picks"
+msgstr "今日推荐"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "种子客户端"
@@ -3824,6 +3832,14 @@ msgstr "种子"
 msgctxt "TvShell"
 msgid "Torrents"
 msgstr "种子"
+
+msgctxt "TrailerMark"
+msgid "Trailer"
+msgstr "预告片"
+
+msgctxt "TvPicksBanner"
+msgid "Trailer"
+msgstr "预告片"
 
 msgctxt "SettingsCards"
 msgid "Trailers"
@@ -4069,6 +4085,10 @@ msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "应用库中的每个应用会用掉一次请求。如果 GitHub 的额度紧张，可将其关闭；你仍可在“应用库”页面检查。"
 
+msgctxt "PickPrice"
+msgid "Usually {}"
+msgstr "原价 {}"
+
 msgctxt "Price"
 msgid "Usually {}"
 msgstr "原价 {}"
@@ -4101,7 +4121,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "视频"
 
-msgctxt "Picks"
+msgctxt "TvPicksBanner"
 msgid "View"
 msgstr "查看"
 

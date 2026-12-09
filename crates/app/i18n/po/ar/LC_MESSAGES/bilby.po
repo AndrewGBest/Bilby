@@ -2130,6 +2130,10 @@ msgctxt "SaleBanner"
 msgid "On sale now"
 msgstr "معروض بتخفيض الآن"
 
+msgctxt "TvSaleBanner"
+msgid "On sale now"
+msgstr "معروض بتخفيض الآن"
+
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "على هذا الجهاز أو أي جهاز آخر، افتح github.com/login/device وأدخل هذا الرمز:"
@@ -3834,6 +3838,10 @@ msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "اختيارات اليوم"
 
+msgctxt "TvPicksBanner"
+msgid "Today’s picks"
+msgstr "اختيارات اليوم"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "عميل التورنت"
@@ -3849,6 +3857,14 @@ msgstr "تورنت"
 msgctxt "TvShell"
 msgid "Torrents"
 msgstr "تورنت"
+
+msgctxt "TrailerMark"
+msgid "Trailer"
+msgstr "إعلان تشويقي"
+
+msgctxt "TvPicksBanner"
+msgid "Trailer"
+msgstr "إعلان تشويقي"
 
 msgctxt "SettingsCards"
 msgid "Trailers"
@@ -4094,6 +4110,10 @@ msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "يستهلك طلبًا واحدًا لكل تطبيق في مكتبتك. أوقفه إذا كان الحد المسموح من GitHub ضيقًا؛ يمكنك دائمًا التحقق من صفحة المكتبة."
 
+msgctxt "PickPrice"
+msgid "Usually {}"
+msgstr "السعر المعتاد {}"
+
 msgctxt "Price"
 msgid "Usually {}"
 msgstr "السعر المعتاد {}"
@@ -4126,7 +4146,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "فيديو"
 
-msgctxt "Picks"
+msgctxt "TvPicksBanner"
 msgid "View"
 msgstr "عرض"
 

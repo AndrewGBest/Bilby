@@ -2118,6 +2118,10 @@ msgctxt "SaleBanner"
 msgid "On sale now"
 msgstr "अभी सेल में"
 
+msgctxt "TvSaleBanner"
+msgid "On sale now"
+msgstr "अभी सेल में"
+
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "इस या किसी भी दूसरे डिवाइस पर github.com/login/device खोलें और यह कोड डालें:"
@@ -3814,6 +3818,10 @@ msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "आज की पसंद"
 
+msgctxt "TvPicksBanner"
+msgid "Today’s picks"
+msgstr "आज की पसंद"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "टॉरेंट क्लाइंट"
@@ -3829,6 +3837,14 @@ msgstr "टॉरेंट"
 msgctxt "TvShell"
 msgid "Torrents"
 msgstr "टॉरेंट"
+
+msgctxt "TrailerMark"
+msgid "Trailer"
+msgstr "ट्रेलर"
+
+msgctxt "TvPicksBanner"
+msgid "Trailer"
+msgstr "ट्रेलर"
 
 msgctxt "SettingsCards"
 msgid "Trailers"
@@ -4074,6 +4090,10 @@ msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "आपकी लाइब्रेरी के हर ऐप के लिए एक अनुरोध लगता है। GitHub की सीमा कम पड़ रही हो तो इसे बंद कर दें; लाइब्रेरी पेज से आप फिर भी जाँच सकते हैं।"
 
+msgctxt "PickPrice"
+msgid "Usually {}"
+msgstr "सामान्य कीमत {}"
+
 msgctxt "Price"
 msgid "Usually {}"
 msgstr "सामान्य कीमत {}"
@@ -4106,7 +4126,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "वीडियो"
 
-msgctxt "Picks"
+msgctxt "TvPicksBanner"
 msgid "View"
 msgstr "देखें"
 

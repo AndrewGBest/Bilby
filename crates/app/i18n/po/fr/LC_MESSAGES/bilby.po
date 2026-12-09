@@ -2118,6 +2118,10 @@ msgctxt "SaleBanner"
 msgid "On sale now"
 msgstr "En promotion"
 
+msgctxt "TvSaleBanner"
+msgid "On sale now"
+msgstr "En promotion"
+
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "Sur cet appareil ou un autre, ouvrez github.com/login/device et saisissez ce code :"
@@ -3814,6 +3818,10 @@ msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "La sélection du jour"
 
+msgctxt "TvPicksBanner"
+msgid "Today’s picks"
+msgstr "La sélection du jour"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "Client torrent"
@@ -3829,6 +3837,14 @@ msgstr "Torrents"
 msgctxt "TvShell"
 msgid "Torrents"
 msgstr "Torrents"
+
+msgctxt "TrailerMark"
+msgid "Trailer"
+msgstr "Bande-annonce"
+
+msgctxt "TvPicksBanner"
+msgid "Trailer"
+msgstr "Bande-annonce"
 
 msgctxt "SettingsCards"
 msgid "Trailers"
@@ -4074,6 +4090,10 @@ msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "Utilise une requête par application de votre bibliothèque. Désactivez-le si le quota de GitHub est serré ; vous pourrez toujours vérifier depuis la page Bibliothèque."
 
+msgctxt "PickPrice"
+msgid "Usually {}"
+msgstr "Prix habituel : {}"
+
 msgctxt "Price"
 msgid "Usually {}"
 msgstr "Prix habituel : {}"
@@ -4106,7 +4126,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "Vidéo"
 
-msgctxt "Picks"
+msgctxt "TvPicksBanner"
 msgid "View"
 msgstr "Voir"
 

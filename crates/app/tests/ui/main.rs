@@ -8,7 +8,7 @@
 //! The tests are in the modules below, one per part of the store. What they share (a
 //! `Session` holding the window, and ways to press and find things in it) is here.
 
-use bilby::{build, App, AppCard, AppWindow, Options, Shell, SourceChoice, Store, Theme, VersionChoice};
+use bilby::{build, App, AppCard, AppWindow, Options, PickLook, Shell, SourceChoice, Store, Theme, VersionChoice};
 use bilby_core::install::Dirs;
 use bilby_core::model::{AppId, AppSummary};
 use bilby_core::state::State;

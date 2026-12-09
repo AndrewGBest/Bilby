@@ -10,6 +10,9 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 thread_local! {
+    /// How each of the day's picks is shown, by app id, once its pictures are fetched.
+    /// `None` while they are being fetched.
+    static PICK_LOOKS: RefCell<HashMap<String, Option<crate::PickLook>>> = RefCell::new(HashMap::new());
     /// Decoded app pictures by owner. Images belong to the UI thread, so they live here
     /// rather than in `App`, which worker threads share.
     pub(crate) static PICTURES: RefCell<HashMap<String, Picture>> = RefCell::new(HashMap::new());
@@ -193,11 +196,128 @@ pub(crate) const SITE_ICON: &str = "site:";
 /// Stands for "ask the project itself for its logo" (a GitHub project's README).
 pub(crate) const PROJECT_LOGO: &str = "project:";
 
+/// What a pick is shown with: a game store's wide picture, else up to two of the
+/// source's screenshots (or a GitHub README's), else nothing, which leaves its icon.
+/// Runs off the interface's thread.
+fn pick_pictures(app: &App, id: &AppId) -> (i32, Vec<slint::SharedPixelBuffer<slint::Rgba8Pixel>>, bool) {
+    let catalog = app.catalog();
+    let http = catalog.http();
+    let wide = matches!(id.source, SourceKind::Steam | SourceKind::Gog);
+    let mut urls = catalog.pictures(id);
+    if urls.is_empty() && id.source == SourceKind::GitHub {
+        let readme = catalog.about(id).ok().flatten().unwrap_or_default();
+        urls = bilby_core::screenshots::from_readme(&readme, id);
+    }
+    let dir = app.dirs.cache.join("screenshots");
+    let shots: Vec<_> = urls
+        .iter()
+        .filter_map(|url| bilby_core::screenshots::fetch(http.as_ref(), &dir, url).ok().flatten())
+        .filter_map(|path| decode_screenshot(&path))
+        .take(if wide { 1 } else { 2 })
+        .collect();
+    let trailer = wide && !shots.is_empty() && !catalog.videos(id).is_empty();
+    let shape = match (shots.is_empty(), wide) {
+        (true, _) => 0,
+        (false, true) => 1,
+        (false, false) => 2,
+    };
+    (shape, shots, trailer)
+}
+
 impl App {
+    /// Fetch the pictures of the day's picks not yet asked for, and show each pick with
+    /// what it has. Until they arrive, and where there are none, a pick shows its icon.
+    pub(crate) fn load_pick_looks(self: &Arc<Self>, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let picks: Vec<AppCard> = store.get_picks().iter().collect();
+        let wanted: Vec<(AppId, bool)> = PICK_LOOKS.with(|looks| {
+            let mut looks = looks.borrow_mut();
+            picks
+                .iter()
+                .filter_map(|card| {
+                    let id = card.id.to_string();
+                    if looks.contains_key(&id) {
+                        return None;
+                    }
+                    looks.insert(id.clone(), None);
+                    // A pick from Bilby's own list knows only its name and words; its
+                    // source is asked for the rest (what it costs, what people think).
+                    let bare = card.price.is_empty() && card.rating.is_empty() && card.headline.is_empty();
+                    AppId::parse(&id).map(|id| (id, bare))
+                })
+                .collect()
+        });
+        self.show_pick_looks(ui);
+        for (id, bare) in wanted {
+            self.job(
+                move |app| {
+                    let found = pick_pictures(app, &id);
+                    let listed = if bare { app.catalog().source_summary(&id).ok() } else { None };
+                    (id, found, listed)
+                },
+                |app, ui, (id, (shape, shots, trailer), listed)| {
+                    if let Some(listed) = listed {
+                        let picks = ui.global::<Store>().get_picks();
+                        for row in 0..picks.row_count() {
+                            let Some(old) = picks.row_data(row) else { continue };
+                            if old.id.as_str().eq_ignore_ascii_case(&id.to_string()) {
+                                let fresh = crate::cards::at_the_top(app.card(&listed));
+                                picks.set_row_data(
+                                    row,
+                                    AppCard {
+                                        price: fresh.price,
+                                        was: fresh.was,
+                                        discount: fresh.discount,
+                                        rating: fresh.rating,
+                                        rating_count: fresh.rating_count,
+                                        headline: fresh.headline,
+                                        ..old
+                                    },
+                                );
+                            }
+                        }
+                    }
+                    let mut shots = shots.into_iter().map(slint::Image::from_rgba8);
+                    let look = crate::PickLook {
+                        shape,
+                        first: shots.next().unwrap_or_default(),
+                        second: shots.next().unwrap_or_default(),
+                        trailer,
+                    };
+                    PICK_LOOKS.with(|looks| looks.borrow_mut().insert(id.to_string(), Some(look)));
+                    app.show_pick_looks(ui);
+                },
+            );
+        }
+    }
+
+    /// Put each pick's look beside it, in the picks' order.
+    fn show_pick_looks(&self, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let looks: Vec<crate::PickLook> = PICK_LOOKS.with(|looks| {
+            let looks = looks.borrow();
+            store
+                .get_picks()
+                .iter()
+                .map(|card| looks.get(card.id.as_str()).cloned().flatten().unwrap_or_default())
+                .collect()
+        });
+        let shown = store.get_pick_looks();
+        let same = shown.row_count() == looks.len()
+            && shown
+                .iter()
+                .zip(&looks)
+                .all(|(a, b)| a.shape == b.shape && a.first == b.first && a.trailer == b.trailer);
+        if !same {
+            store.set_pick_looks(ModelRc::new(slint::VecModel::from(looks)));
+        }
+    }
+
     /// Fetch pictures for every app on screen that does not have one yet. Runs after
     /// each job, so whatever a job put on screen gets its pictures; owners already asked
     /// for are skipped, which is also what ends the chain.
     pub fn load_pictures(self: &Arc<Self>, ui: &AppWindow) {
+        self.load_pick_looks(ui);
         let store = ui.global::<Store>();
         let mut shown: Vec<String> = Vec::new();
         // The home page's rows the person has had in view: a website's own icon is

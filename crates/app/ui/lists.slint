@@ -1,7 +1,7 @@
 // An app as lists show it (a tile, a row), and the banners that sit above lists.
 
 import { Theme } from "theme.slint";
-import { AppCard, Section, Store } from "types.slint";
+import { AppCard, PickLook, Section, Store } from "types.slint";
 import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press } from "widgets.slint";
 
 // Where an app comes from: its source's colour and name, with a dot for each other
@@ -12,11 +12,13 @@ export component SourceChip inherits Rectangle {
     // What the card is drawn on: the dots are ringed with it, so that they overlap
     // as separate coins instead of running together.
     in property <color> ring: Theme.surface;
+    // On a picture: a dark ground and light words, whatever the theme.
+    in property <bool> on-picture;
     property <length> dot: root.font-size * 0.85;
     property <length> step: root.dot * 0.7;
     height: root.font-size * 1.85;
     border-radius: self.height / 2;
-    background: Theme.source-hues[app.source-hue].with-alpha(0.2);
+    background: root.on-picture ? #0b0d12b8 : Theme.source-hues[app.source-hue].with-alpha(0.2);
     // As long as its words, and it may be cut short; never the card's other
     // things pushed out.
     min-width: 0px;
@@ -53,7 +55,7 @@ export component SourceChip inherits Rectangle {
         Text {
             // "Flathub +2": the name of the one it is shown from, and how many others.
             text: app.source + (app.more-sources > 0 ? " +" + app.more-sources : "");
-            color: Theme.text;
+            color: root.on-picture ? white : Theme.text;
             font-size: root.font-size;
             font-weight: 600;
             vertical-alignment: center;
@@ -132,23 +134,126 @@ export component Price inherits HorizontalLayout {
     }
 }
 
+// A price on a pick: the usual one struck through beside it when on sale.
+component PickPrice inherits HorizontalLayout {
+    in property <AppCard> app;
+    in property <length> font-size;
+    // On a picture or a colour, rather than the page's own ground.
+    in property <bool> light;
+    spacing: root.font-size * 0.45;
+    if app.was != "" : Rectangle {
+        width: was.preferred-width;
+        was := Text {
+            text: app.was;
+            color: root.light ? #ffffffa8 : Theme.text-dim;
+            font-size: root.font-size * 0.92;
+            vertical-alignment: center;
+            accessible-label: @tr("Usually {}", app.was);
+        }
+        Rectangle {
+            y: (parent.height - self.height) / 2;
+            height: 1px;
+            background: root.light ? #ffffffa8 : Theme.text-dim;
+        }
+    }
+    Text {
+        text: app.price;
+        color: app.was != "" ? (root.light ? #7be3b0 : Theme.ok) : (root.light ? white : Theme.text);
+        font-size: root.font-size;
+        font-weight: 700;
+        vertical-alignment: center;
+    }
+}
+
+// What a pick says of itself on its banner: where it comes from, how much is off,
+// what people think of it and what it costs. Light words, for a dark or coloured ground.
+component PickFacts inherits VerticalLayout {
+    in property <AppCard> app;
+    in property <length> font-size: Theme.text-small;
+    spacing: 8px;
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: start;
+        SourceChip { app: root.app; font-size: root.font-size; on-picture: true; ring: #10131a; visible: root.app.source-hue > 0; }
+        if root.app.was != "" && root.app.discount != "" : Rectangle {
+            height: root.font-size * 1.85;
+            width: off.preferred-width + root.font-size * 1.6;
+            border-radius: self.height / 2;
+            background: #0d3b26;
+            off := Text { text: root.app.discount; color: #7be3b0; font-size: root.font-size; font-weight: 700; vertical-alignment: center; }
+        }
+    }
+    HorizontalLayout {
+        spacing: 14px;
+        alignment: start;
+        if root.app.rating != "" || root.app.headline != "" : Text {
+            text: root.app.rating != "" ? "★ " + root.app.rating + " · " + root.app.rating-count : root.app.headline;
+            color: white;
+            font-size: root.font-size + 1px;
+            font-weight: 600;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        if root.app.price != "" : PickPrice { app: root.app; font-size: root.font-size + 1px; light: true; }
+    }
+}
+
+// The mark on a picture that says the source has a trailer for it.
+component TrailerMark inherits Rectangle {
+    in property <length> font-size: Theme.text-small;
+    height: root.font-size * 2.5;
+    width: words.preferred-width + root.font-size * 3;
+    border-radius: self.height / 2;
+    background: #0b0d12b8;
+    Path {
+        x: root.font-size * 0.85;
+        y: (parent.height - self.height) / 2;
+        width: root.font-size * 0.75;
+        height: root.font-size;
+        commands: "M 0 0 L 9 6 L 0 12 Z";
+        fill: white;
+        stroke-width: 0px;
+    }
+    words := Text {
+        x: root.font-size * 2.1;
+        text: @tr("Trailer");
+        color: white;
+        font-size: root.font-size;
+        font-weight: 600;
+        vertical-alignment: center;
+    }
+}
+
 // Today's picks: a few apps worth knowing, at the top of the home page one at a time,
 // turning on their own every few seconds. The arrows turn them (a swipe on a phone),
 // and once the person has, they stay where the person put them; so they do while the
 // pointer or the keyboard is on them, and with "Reduce motion" on they turn only when
 // asked. The slot keeps one height whatever the pick, so the page under it never jumps.
+// What fills it follows what the source has: a game's wide picture, screenshots on the
+// app's colour, or only a large icon. Nothing pretends to be a picture.
 export component Picks inherits Rectangle {
     in property <[AppCard]> picks;
+    in property <[PickLook]> looks;
     in property <bool> compact;
     in-out property <int> at: 0;
     // The person has turned them: no longer on their own.
     property <bool> held: false;
     property <AppCard> app: picks[Math.min(root.at, picks.length - 1)];
-    property <color> words: white;
-    height: compact ? 112px : 164px;
-    border-radius: 18px;
-    background: @linear-gradient(100deg, app.tint.darker(45%) 0%, app.tint.darker(10%) 100%);
-    animate background { duration: Theme.slow; }
+    property <PickLook> look: root.at < looks.length ? looks[root.at] : { shape: 0 };
+    // The picture's part: the whole banner on a desk, the top of the card on a phone.
+    property <length> picture-height: compact ? root.width * 9 / 16 : 300px;
+    // Two screenshots beside the words on a desk, as wide as there is room for.
+    property <length> shot-width: min(300px, (root.width - 372px - 28px - 68px - 14px) / 2);
+    height: root.picture-height + (compact ? 138px : 0px);
+    border-radius: compact ? 16px : 18px;
+    clip: true;
+    background: compact ? Theme.surface : @linear-gradient(100deg, app.tint.darker(55%) 0%, app.tint.darker(20%) 100%);
+    border-width: compact ? 1px : fs.has-focus ? 2px : 0px;
+    border-color: fs.has-focus ? Theme.focus : Theme.stroke;
+    accessible-role: button;
+    accessible-label: @tr("View {}", app.name);
+    accessible-description: app.summary;
+    accessible-action-default => { Store.open(app.id); }
     changed picks => { root.at = 0; }
     function turn(by: int) {
         root.held = true;
@@ -156,13 +261,35 @@ export component Picks inherits Rectangle {
     }
     Timer {
         interval: 7s;
-        running: root.picks.length > 1 && !Theme.reduce-motion && !root.held && !over.has-hover && !view-fs.has-focus;
+        running: root.picks.length > 1 && !Theme.reduce-motion && !root.held && !over.has-hover && !fs.has-focus;
         triggered => { root.at = Math.mod(root.at + 1, root.picks.length); }
     }
-    // The whole banner opens the app, not just the button.
-    over := TouchArea {
-        mouse-cursor: pointer;
-        clicked => { Store.open(app.id); }
+    // The whole banner opens the app; with the keyboard on it, Enter does, and the
+    // arrow keys turn it.
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == " ") {
+                Store.open(app.id);
+                return accept;
+            }
+            if (event.text == Key.LeftArrow && root.picks.length > 1) {
+                root.turn(-1);
+                return accept;
+            }
+            if (event.text == Key.RightArrow && root.picks.length > 1) {
+                root.turn(1);
+                return accept;
+            }
+            reject
+        }
+        over := TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                Store.play(1);
+                Store.open(app.id);
+            }
+        }
     }
     SwipeGestureHandler {
         enabled: root.compact && root.picks.length > 1;
@@ -170,138 +297,191 @@ export component Picks inherits Rectangle {
         handle-swipe-right: true;
         swiped => { root.turn(self.current-position.x < self.pressed-position.x ? 1 : -1); }
     }
-    HorizontalLayout {
-        padding: compact ? 12px : 24px;
-        padding-bottom: compact ? 18px : 24px;
-        spacing: compact ? 12px : 20px;
-        VerticalLayout {
-            alignment: center;
-            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 52px : 88px; }
+
+    // The picture's part.
+    Rectangle {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: root.picture-height;
+        clip: true;
+        background: @linear-gradient(140deg, app.tint.darker(50%) 0%, app.tint.darker(15%) 60%, app.tint.darker(60%) 100%);
+        // A wide picture fills it.
+        if look.shape == 1 : Image {
+            width: parent.width;
+            height: parent.height;
+            source: look.first;
+            image-fit: cover;
+            accessible-role: none;
         }
-        VerticalLayout {
-            alignment: center;
-            spacing: compact ? 2px : 5px;
-            horizontal-stretch: 1;
-            // Every line may be cut short, so a long name on a narrow phone never pushes
-            // the button off the screen.
-            min-width: 0px;
-            Text { text: @tr("Today’s picks"); color: words.with-alpha(0.85); font-size: Theme.text-small; font-weight: 700; overflow: elide; }
-            Text { text: app.name; color: words; font-size: compact ? 20px : 28px; font-weight: 800; overflow: elide; }
-            Text { text: app.summary; color: words.with-alpha(0.9); font-size: Theme.text-label; overflow: elide; }
-            // Where it comes from, what people think of it and what it costs, as a card says.
-            if !compact : HorizontalLayout {
-                spacing: 10px;
-                Text {
-                    text: app.source + (app.more-sources > 0 ? " +" + app.more-sources : "");
-                    color: words;
-                    font-size: Theme.text-small;
-                    font-weight: 700;
-                    vertical-alignment: center;
-                }
-                if app.rating != "" || app.headline != "" : Text {
-                    text: app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline;
-                    color: words.with-alpha(0.85);
-                    font-size: Theme.text-small;
-                    vertical-alignment: center;
-                    overflow: elide;
-                }
-                if app.price != "" : Text {
-                    text: app.was != "" ? app.price + "  (" + app.discount + ")" : app.price;
-                    color: words;
-                    font-size: Theme.text-small;
-                    font-weight: 700;
-                    vertical-alignment: center;
-                }
-            }
+        // Words over a picture on a desk: the picture darkened under them.
+        if look.shape == 1 && !compact : Rectangle {
+            background: @linear-gradient(90deg, #07090dee 0%, #07090dc4 38%, #07090d00 68%);
         }
-        VerticalLayout {
-            alignment: center;
+        // Only an icon: a large shape behind it, so the colour is not flat.
+        if look.shape == 0 : Rectangle {
+            x: parent.width - 360px;
+            y: -60px;
+            width: 420px;
+            height: 420px;
+            border-radius: 96px;
+            background: #ffffff12;
+        }
+        // Screenshots: on a desk, two beside the words; on a phone, one in the middle.
+        if look.shape == 2 && !compact : HorizontalLayout {
+            x: 372px + 28px;
+            width: parent.width - self.x - 68px;
+            alignment: start;
             spacing: 14px;
-            Rectangle {
-                width: compact ? 64px : 104px;
-                height: compact ? 36px : 42px;
-                border-radius: self.height / 2;
-                background: view-ta.has-hover ? white : white.with-alpha(0.92);
-                border-width: view-fs.has-focus ? 2px : 0px;
-                border-color: black;
-                accessible-role: button;
-                accessible-label: @tr("View {}", app.name);
-                accessible-action-default => { Store.open(app.id); }
-                view-fs := FocusScope {
-                    focus-on-click: false;
-                    key-pressed(event) => {
-                        if (event.text == Key.Return || event.text == " ") {
-                            Store.open(app.id);
-                            return accept;
-                        }
-                        // The keyboard turns them too, from the button.
-                        if (event.text == Key.LeftArrow && root.picks.length > 1) {
-                            root.turn(-1);
-                            return accept;
-                        }
-                        if (event.text == Key.RightArrow && root.picks.length > 1) {
-                            root.turn(1);
-                            return accept;
-                        }
-                        reject
-                    }
-                    view-ta := TouchArea {
-                        mouse-cursor: pointer;
-                        clicked => { Store.open(app.id); }
-                    }
-                }
-                Text { text: @tr("View"); color: #111318; font-size: Theme.text-label; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
-            }
-            // On a desk, a way back and on; a phone is swiped.
-            if !compact && root.picks.length > 1 : HorizontalLayout {
+            for shot in [look.first, look.second] : VerticalLayout {
                 alignment: center;
-                spacing: 8px;
-                for way[i] in [-1, 1] : Rectangle {
-                    width: 30px;
-                    height: 30px;
-                    border-radius: self.width / 2;
-                    background: way-ta.has-hover ? white.with-alpha(0.3) : white.with-alpha(0.16);
-                    border-width: way-fs.has-focus ? 2px : 0px;
-                    border-color: white;
-                    accessible-role: button;
-                    accessible-label: way < 0 ? @tr("Previous pick") : @tr("Next pick");
-                    accessible-action-default => { root.turn(way); }
-                    way-fs := FocusScope {
-                        focus-on-click: false;
-                        // Reached with the keyboard: they stop turning on their own.
-                        changed has-focus => {
-                            if (self.has-focus) {
-                                root.held = true;
-                            }
-                        }
-                        key-pressed(event) => {
-                            if (event.text == Key.Return || event.text == " ") {
-                                root.turn(way);
-                                return accept;
-                            }
-                            reject
-                        }
-                        way-ta := TouchArea {
-                            mouse-cursor: pointer;
-                            clicked => { root.turn(way); }
-                        }
-                    }
-                    Text { text: way < 0 ? "‹" : "›"; color: words; font-size: 20px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; accessible-role: none; }
+                if shot.width > 0 : Rectangle {
+                    width: root.shot-width;
+                    height: self.width * 188 / 300;
+                    border-radius: Theme.corner-large;
+                    border-width: 1px;
+                    border-color: #ffffff1f;
+                    clip: true;
+                    Image { width: parent.width; height: parent.height; source: shot; image-fit: cover; accessible-role: none; }
                 }
             }
+        }
+        if look.shape == 2 && compact : Rectangle {
+            width: parent.width - 48px;
+            height: parent.height - 36px;
+            border-radius: Theme.corner;
+            border-width: 1px;
+            border-color: #ffffff1f;
+            clip: true;
+            Image { width: parent.width; height: parent.height; source: look.first; image-fit: cover; accessible-role: none; }
+        }
+        if look.shape == 0 && compact : AppIcon {
+            initials: app.initials;
+            tint: app.tint;
+            icon: app.icon;
+            size: 96px;
+        }
+        // On a phone the sale and the trailer are marked on the picture's corners.
+        if compact && app.was != "" && app.discount != "" : Rectangle {
+            x: 10px;
+            y: 10px;
+            height: 22px;
+            width: off.preferred-width + 20px;
+            border-radius: 11px;
+            background: #0d3b26;
+            off := Text { text: app.discount; color: #7be3b0; font-size: Theme.text-small; font-weight: 700; vertical-alignment: center; }
+        }
+        if look.trailer : TrailerMark {
+            x: parent.width - self.width - (compact ? 10px : 16px);
+            y: parent.height - self.height - (compact ? 10px : 16px);
         }
     }
+
+    // The words, on a desk: over the picture's darkened left, beside the screenshots,
+    // or beside the large icon.
+    if !compact : HorizontalLayout {
+        x: 68px;
+        width: look.shape == 2 ? 372px - 68px : parent.width - 136px;
+        height: parent.height;
+        spacing: 36px;
+        if look.shape == 0 : VerticalLayout {
+            alignment: center;
+            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: 132px; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 10px;
+            max-width: look.shape == 1 ? 378px : 10000px;
+            min-width: 0px;
+            horizontal-stretch: 1;
+            Text { text: @tr("Today’s picks"); color: #ffffffc8; font-size: Theme.text-small; font-weight: 700; overflow: elide; }
+            // With screenshots beside it, the icon goes by the name.
+            HorizontalLayout {
+                spacing: 12px;
+                if look.shape == 2 : AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: 56px; }
+                VerticalLayout {
+                    alignment: center;
+                    min-width: 0px;
+                    Text { text: app.name; color: white; font-size: look.shape == 2 ? 26px : 30px; font-weight: 800; overflow: elide; }
+                    if look.shape == 2 && app.author != "" : Text { text: app.author; color: #ffffffc8; font-size: Theme.text-small; overflow: elide; }
+                }
+            }
+            Text { text: app.summary; color: #ffffffd0; font-size: Theme.text-label; wrap: word-wrap; max-height: self.font-size * 2.8; overflow: elide; }
+            PickFacts { app: root.app; }
+        }
+    }
+
+    // The words, on a phone: under the picture, on the card's own ground.
+    if compact : VerticalLayout {
+        y: root.picture-height;
+        height: parent.height - root.picture-height;
+        padding: 14px;
+        padding-top: 12px;
+        padding-bottom: 20px;
+        spacing: 5px;
+        Text { text: @tr("Today’s picks"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; overflow: elide; }
+        HorizontalLayout {
+            spacing: 8px;
+            Text { text: app.name; color: Theme.text; font-size: 18px; font-weight: 700; overflow: elide; horizontal-stretch: 1; min-width: 0px; vertical-alignment: center; }
+            if app.source-hue > 0 : SourceChip { app: root.app; font-size: Theme.text-small; }
+        }
+        Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-label; overflow: elide; }
+        HorizontalLayout {
+            spacing: 8px;
+            Popularity { app: root.app; font-size: Theme.text-small; horizontal-stretch: 1; min-width: 0px; }
+            if app.price != "" : PickPrice { app: root.app; font-size: Theme.text-label; }
+        }
+    }
+
+    // On a desk, a way back and on, at the banner's edges; a phone is swiped.
+    if !compact && root.picks.length > 1 : Rectangle {
+        for way[i] in [-1, 1] : Rectangle {
+            x: way < 0 ? 12px : parent.width - self.width - 12px;
+            y: (parent.height - self.height) / 2;
+            width: 36px;
+            height: 36px;
+            border-radius: self.width / 2;
+            background: way-ta.has-hover ? #0b0d12e0 : #0b0d12a0;
+            border-width: way-fs.has-focus ? 2px : 0px;
+            border-color: white;
+            accessible-role: button;
+            accessible-label: way < 0 ? @tr("Previous pick") : @tr("Next pick");
+            accessible-action-default => { root.turn(way); }
+            way-fs := FocusScope {
+                focus-on-click: false;
+                // Reached with the keyboard: they stop turning on their own.
+                changed has-focus => {
+                    if (self.has-focus) {
+                        root.held = true;
+                    }
+                }
+                key-pressed(event) => {
+                    if (event.text == Key.Return || event.text == " ") {
+                        root.turn(way);
+                        return accept;
+                    }
+                    reject
+                }
+                way-ta := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { root.turn(way); }
+                }
+            }
+            Text { text: way < 0 ? "‹" : "›"; color: white; font-size: 22px; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; accessible-role: none; }
+        }
+    }
+
     // Which of them this is: a dot for each, along the bottom.
     if root.picks.length > 1 : HorizontalLayout {
-        y: parent.height - (compact ? 11px : 14px);
+        y: parent.height - (compact ? 14px : 18px);
         height: 6px;
         alignment: center;
-        spacing: 5px;
+        spacing: 6px;
         for pick[i] in root.picks : Rectangle {
-            width: i == root.at ? 16px : 6px;
+            width: i == root.at ? 18px : 6px;
             height: 6px;
             border-radius: 3px;
-            background: i == root.at ? words : words.with-alpha(0.4);
+            background: compact ? Theme.text.with-alpha(i == root.at ? 1 : 0.4) : white.with-alpha(i == root.at ? 1 : 0.4);
             animate width { duration: Theme.quick; }
         }
     }

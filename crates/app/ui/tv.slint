@@ -3,7 +3,7 @@
 // Every size is a multiple of `u` so the layout looks the same on a 540dp Android TV
 // surface and a 1080p or 4K desktop window.
 import { Theme } from "theme.slint";
-import { AppCard, Section, Store } from "types.slint";
+import { AppCard, PickLook, Section, Store } from "types.slint";
 import { AppIcon, Busy, FadeIn, ProgressBar, SafetyRows } from "widgets.slint";
 import { CardFace, CardLook } from "lists.slint";
 import { VideoControls } from "overlays.slint";
@@ -110,6 +110,239 @@ component TvPicks inherits Rectangle {
                         background: i == root.shown ? white : white.with-alpha(0.4);
                         animate width { duration: Theme.quick; }
                     }
+                }
+            }
+        }
+    }
+}
+
+// Today's picks across the top of a TV's home page, behind the bar and the search:
+// a game's wide picture, else screenshots on the app's colour, else its icon large.
+// The first row of cards sits under it, and the remote starts there; Up reaches the
+// picks, and OK opens the one shown.
+component TvPicksBanner inherits Rectangle {
+    in property <[AppCard]> picks;
+    in property <[PickLook]> looks;
+    in property <int> shown;
+    in property <bool> focused;
+    in property <length> u;
+    in property <length> margin;
+    callback clicked;
+    property <int> at: Math.max(0, Math.min(root.shown, picks.length - 1));
+    property <AppCard> app: picks[root.at];
+    property <PickLook> look: root.at < looks.length ? looks[root.at] : { shape: 0 };
+    accessible-role: button;
+    accessible-label: @tr("Today’s picks") + ": " + root.app.name;
+    accessible-description: root.app.summary;
+    accessible-item-selected: root.focused;
+    accessible-action-default => { root.clicked(); }
+    clip: true;
+    background: @linear-gradient(140deg, app.tint.darker(55%) 0%, app.tint.darker(25%) 60%, app.tint.darker(65%) 100%);
+    animate background { duration: Theme.slow; }
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+    if look.shape == 1 : Image {
+        width: parent.width;
+        height: parent.height;
+        source: look.first;
+        image-fit: cover;
+        accessible-role: none;
+    }
+    // Screenshots stand on the right; the icon, large, where there are none.
+    if look.shape == 2 : HorizontalLayout {
+        x: parent.width - self.width - root.margin;
+        y: 116 * u;
+        width: 2 * 224 * u + 16 * u;
+        height: 140 * u;
+        spacing: 16 * u;
+        for shot in [look.first, look.second] : Rectangle {
+            border-radius: 10 * u;
+            border-width: 1 * u;
+            border-color: #ffffff1f;
+            clip: true;
+            visible: shot.width > 0;
+            Image { width: parent.width; height: parent.height; source: shot; image-fit: cover; accessible-role: none; }
+        }
+    }
+    if look.shape == 0 : AppIcon {
+        x: parent.width - self.width - root.margin - 40 * u;
+        y: 112 * u;
+        initials: app.initials;
+        tint: app.tint;
+        icon: app.icon;
+        size: 150 * u;
+    }
+    // The words are on the picture's darkened left; the bottom fades into the page.
+    Rectangle { background: @linear-gradient(90deg, #07090dee 0%, #07090dc4 38%, #07090d00 70%); }
+    Rectangle {
+        y: parent.height - self.height;
+        height: 130 * u;
+        background: @linear-gradient(180deg, Theme.bg.with-alpha(0) 0%, Theme.bg 100%);
+    }
+    // The bar and the search are drawn over its top: darkened there, so they read.
+    Rectangle {
+        y: 0;
+        height: 110 * u;
+        background: @linear-gradient(180deg, #07090dcc 0%, #07090d00 100%);
+    }
+    VerticalLayout {
+        x: root.margin;
+        y: 112 * u;
+        width: 430 * u;
+        height: 200 * u;
+        spacing: 6 * u;
+        alignment: start;
+        Text { text: @tr("Today’s picks"); color: #ffffffc8; font-size: 12 * u; font-weight: 700; overflow: elide; }
+        Text { text: app.name; color: white; font-size: 33 * u; font-weight: 800; overflow: elide; }
+        Text { text: app.summary; color: #ffffffd0; font-size: 15 * u; wrap: word-wrap; max-height: 40 * u; overflow: elide; }
+        HorizontalLayout {
+            spacing: 8 * u;
+            alignment: start;
+            Rectangle {
+                height: 22 * u;
+                width: src.preferred-width + 30 * u;
+                border-radius: self.height / 2;
+                background: #0b0d12b8;
+                visible: app.source-hue > 0;
+                Rectangle {
+                    x: 9 * u;
+                    width: 10 * u;
+                    height: 10 * u;
+                    border-radius: self.width / 2;
+                    background: Theme.source-hues[app.source-hue];
+                }
+                src := Text {
+                    x: 24 * u;
+                    text: app.source + (app.more-sources > 0 ? " +" + app.more-sources : "");
+                    color: white;
+                    font-size: 12 * u;
+                    font-weight: 600;
+                    vertical-alignment: center;
+                }
+            }
+            if app.was != "" && app.discount != "" : Rectangle {
+                height: 22 * u;
+                width: off.preferred-width + 20 * u;
+                border-radius: self.height / 2;
+                background: #0d3b26;
+                off := Text { text: app.discount; color: #7be3b0; font-size: 12 * u; font-weight: 700; vertical-alignment: center; }
+            }
+            if app.rating != "" || app.headline != "" : Text {
+                text: app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline;
+                color: white;
+                font-size: 13 * u;
+                font-weight: 600;
+                vertical-alignment: center;
+            }
+            if app.price != "" : Text {
+                text: app.was != "" ? app.was + "  →  " + app.price : app.price;
+                color: app.was != "" ? #7be3b0 : white;
+                font-size: 13 * u;
+                font-weight: 700;
+                vertical-alignment: center;
+            }
+        }
+        // With the remote on it: what OK does.
+        HorizontalLayout {
+            alignment: start;
+            padding-top: 4 * u;
+            Rectangle {
+                height: 30 * u;
+                width: view.preferred-width + 28 * u;
+                border-radius: self.height / 2;
+                background: root.focused ? white : #ffffff00;
+                border-width: root.focused ? 0 : 1 * u;
+                border-color: #ffffff60;
+                view := Text { text: @tr("View"); color: root.focused ? #111318 : white; font-size: 13 * u; font-weight: 700; vertical-alignment: center; }
+            }
+        }
+    }
+    if look.trailer : Rectangle {
+        x: parent.width - self.width - root.margin;
+        y: 278 * u;
+        height: 28 * u;
+        width: trailer.preferred-width + 36 * u;
+        border-radius: self.height / 2;
+        background: #0b0d12b8;
+        Path {
+            x: 11 * u;
+            width: 9 * u;
+            height: 12 * u;
+            commands: "M 0 0 L 9 6 L 0 12 Z";
+            fill: white;
+            stroke-width: 0px;
+        }
+        trailer := Text { x: 26 * u; text: @tr("Trailer"); color: white; font-size: 12 * u; font-weight: 600; vertical-alignment: center; }
+    }
+    // Which of them this is.
+    if picks.length > 1 : HorizontalLayout {
+        x: root.margin;
+        y: 296 * u;
+        height: 6 * u;
+        spacing: 6 * u;
+        alignment: start;
+        for pick[i] in root.picks : Rectangle {
+            width: i == root.at ? 18 * u : 6 * u;
+            height: 6 * u;
+            border-radius: 3 * u;
+            background: i == root.at ? white : white.with-alpha(0.4);
+            animate width { duration: Theme.quick; }
+        }
+    }
+}
+
+// What a games store has on sale, as one stop for the remote between the rows: how
+// many and from where, and the first few with how much is off. OK shows them all.
+component TvSaleBanner inherits Rectangle {
+    in property <Section> section;
+    in property <bool> focused;
+    in property <length> u;
+    callback clicked;
+    accessible-role: button;
+    accessible-label: @tr("On sale now");
+    accessible-description: root.section.note;
+    accessible-item-selected: root.focused;
+    accessible-action-default => { root.clicked(); }
+    border-radius: 14 * u;
+    background: root.focused ? Theme.surface-2.mix(Theme.ok, 0.85) : Theme.surface.mix(Theme.ok, 0.9);
+    border-width: root.focused ? 2 * u : 0;
+    border-color: Theme.focus;
+    animate background, border-width { duration: Theme.quick; }
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 20 * u;
+        padding-right: 16 * u;
+        spacing: 16 * u;
+        VerticalLayout {
+            alignment: center;
+            spacing: 4 * u;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            Text { text: @tr("On sale now"); color: Theme.text; font-size: 19 * u; font-weight: 800; overflow: elide; }
+            Text { text: root.section.note; color: Theme.text-dim; font-size: 13 * u; wrap: word-wrap; max-height: 36 * u; overflow: elide; }
+        }
+        for app[i] in root.section.apps : VerticalLayout {
+            alignment: center;
+            visible: i < 3;
+            width: i < 3 ? 150 * u : 0;
+            Rectangle {
+                width: 150 * u;
+                height: 70 * u;
+                border-radius: 8 * u;
+                clip: true;
+                background: @linear-gradient(140deg, app.tint.darker(40%) 0%, app.tint.darker(10%) 100%);
+                if app.icon.width > 0 : Image { width: parent.width; height: parent.height; source: app.icon; image-fit: cover; accessible-role: none; }
+                if app.discount != "" : Rectangle {
+                    x: 6 * u;
+                    y: 6 * u;
+                    height: 18 * u;
+                    width: pct.preferred-width + 14 * u;
+                    border-radius: self.height / 2;
+                    background: #0d3b26;
+                    pct := Text { text: app.discount; color: #7be3b0; font-size: 12 * u; font-weight: 700; vertical-alignment: center; }
                 }
             }
         }
@@ -500,6 +733,11 @@ export component TvShell inherits Rectangle {
     property <int> view-row: root.picks-on-top && root.cur-row == 1 ? 0 : root.cur-row;
     // The pick shown while the remote is elsewhere, turning on its own.
     property <int> pick-at: 0;
+    // At the top of the home page the picks are a picture across the top, in place of
+    // the large name of the app pointed at.
+    property <bool> picks-big: Store.page == 0 && root.picks-on-top && root.view-row == 0 && !Store.details-open && !root.on-cats;
+    // On a banner about many apps (what is on sale), no one app is named large above it.
+    property <bool> on-banner: rows.length > root.cur-row && rows[root.cur-row].look == 1;
     // Where a row starts, counted from the top of the rows.
     pure function row-y(r: int) -> length {
         r * row-h - (r > 0 ? root.picks-lead : 0)
@@ -2155,6 +2393,10 @@ export component TvShell inherits Rectangle {
                 }
                 return accept;
             }
+            // A banner of what is on sale is one stop: across it there is nowhere to go.
+            if ((event.text == Key.RightArrow || event.text == Key.LeftArrow) && rows[cur-row].look == 1) {
+                return accept;
+            }
             if (event.text == Key.RightArrow) {
                 root.cur-col = max(0, min(rows[cur-row].apps.length - 1, root.cur-col + 1));
             } else if (event.text == Key.LeftArrow) {
@@ -2179,7 +2421,10 @@ export component TvShell inherits Rectangle {
                     root.enter-bar();
                 }
             } else if (event.text == Key.Return || event.text == " ") {
-                if (current.id != "") {
+                if (rows[cur-row].look == 1) {
+                    // OK on the banner of what is on sale shows all of it.
+                    Store.open("category:" + rows[cur-row].title);
+                } else if (current.id != "") {
                     Store.open(current.id);
                 }
             } else if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace) {
@@ -2198,6 +2443,28 @@ export component TvShell inherits Rectangle {
                 return reject;
             }
             accept
+        }
+
+        // ---- today's picks, across the top of the home page, behind the bar ----
+        if root.picks-big : TvPicksBanner {
+            x: 0;
+            y: 0;
+            width: parent.width;
+            height: 340 * u;
+            u: root.u;
+            margin: margin;
+            picks: rows[0].apps;
+            looks: Store.pick-looks;
+            focused: root.zone == 0 && root.cur-row == 0 && !search.has-focus;
+            shown: root.zone == 0 && root.cur-row == 0 ? root.cur-col : root.pick-at;
+            clicked => {
+                root.up-to-picks = true;
+                root.cur-row = 0;
+                root.cur-col = self.shown;
+                root.zone = 0;
+                scope.focus();
+                Store.open(root.current.id);
+            }
         }
 
         // ---- top bar ----
@@ -3385,7 +3652,7 @@ export component TvShell inherits Rectangle {
             // The highlighted app, large, beside what is said of it: the top of the page
             // shows the one thing pointed at, not a blank beside a line of text.
             property <length> picture: current.id == "" ? 0 : (root.has-search ? 96 : 128) * u;
-            if current.id != "" : AppIcon {
+            if current.id != "" && !root.picks-big && !root.on-banner : AppIcon {
                 x: margin;
                 y: (root.has-search ? 112 : 78) * u;
                 initials: current.initials;
@@ -3394,6 +3661,7 @@ export component TvShell inherits Rectangle {
                 size: parent.picture;
             }
             VerticalLayout {
+                visible: !root.picks-big && !root.on-banner;
                 x: margin + (parent.picture > 0 ? parent.picture + 24 * u : 0);
                 y: (root.has-search ? 110 : 74) * u;
                 // The library's buttons share the line: the name ends before them,
@@ -3484,7 +3752,8 @@ export component TvShell inherits Rectangle {
                         height: section.look == 3 ? root.picks-h : row-h;
                         opacity: r < root.view-row ? 0 : 1;
                         animate opacity { duration: Theme.quick; }
-                        if section.look == 3 : TvPicks {
+                        // Drawn across the top of the page instead while it is at its top.
+                        if section.look == 3 && !root.picks-big : TvPicks {
                             x: margin;
                             y: 4 * u;
                             width: parent.width - 2 * margin;
@@ -3502,7 +3771,23 @@ export component TvShell inherits Rectangle {
                                 Store.open(root.current.id);
                             }
                         }
-                        if section.look != 3 : Text {
+                        if section.look == 1 : TvSaleBanner {
+                            x: margin;
+                            y: 4 * u;
+                            width: parent.width - 2 * margin;
+                            height: row-h - 24 * u;
+                            u: root.u;
+                            section: section;
+                            focused: root.zone == 0 && r == root.cur-row && !search.has-focus;
+                            clicked => {
+                                root.cur-row = r;
+                                root.cur-col = 0;
+                                root.zone = 0;
+                                scope.focus();
+                                Store.open("category:" + section.title);
+                            }
+                        }
+                        if section.look != 3 && section.look != 1 : Text {
                             x: margin;
                             y: 0;
                             width: parent.width - 2 * margin;
@@ -3515,7 +3800,7 @@ export component TvShell inherits Rectangle {
                             font-weight: 700;
                             vertical-alignment: center;
                         }
-                        if section.look != 3 : Rectangle {
+                        if section.look != 3 && section.look != 1 : Rectangle {
                             x: margin - shift * (tile-w + tile-gap);
                             y: 28 * u;
                             height: tile-h;

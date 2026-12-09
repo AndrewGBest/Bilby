@@ -374,7 +374,7 @@ export component DesktopShell inherits Rectangle {
                                 if Store.show-welcome : Welcome { compact: false; }
                                 if Store.ask-tv && !Store.show-welcome : TvQuestion { compact: false; }
                                 if Store.updates-count > 0 : UpdatesBanner { }
-                                if Store.picks.length > 0 && Store.category == "" && !Store.show-welcome : Picks { picks: Store.picks; }
+                                if Store.picks.length > 0 && Store.category == "" && !Store.show-welcome : Picks { picks: Store.picks; looks: Store.pick-looks; }
                                 if Store.categories.length > 1 : ChipRow {
                                     height: 32px;
                                     ChoiceChip { text: @tr("All"); selected: Store.category == ""; clicked => { Store.category = ""; Store.browse-category(""); } }

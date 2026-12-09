@@ -893,7 +893,13 @@ fn steam_details(game: &(u64, &str, &str, &str, u64, u64, bool)) -> Value {
         "release_date": { "coming_soon": false, "date": "3 Oct, 2026" },
         "header_image": steam_picture(id),
         "recommendations": { "total": id % 9_000 + 400 },
-        "screenshots": [ { "path_full": format!("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{id}/docs/screenshot-2.png") } ],
+        // Steam's screenshots are JPEGs by name; the demo's are drawn as PNGs, which
+        // the picture fetcher tells by their first bytes.
+        "screenshots": [ { "path_full": format!("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{id}/docs/screenshot-1.jpg") },
+                         { "path_full": format!("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{id}/docs/screenshot-2.jpg") } ],
+        // Every other game has a trailer, as many on Steam do.
+        "movies": if (id / 10) % 2 == 1 { json!([ { "name": "Trailer", "thumbnail": format!("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{id}/docs/screenshot-3.jpg"),
+                     "mp4": { "max": format!("https://video.akamai.steamstatic.com/store_trailers/{id}/movie_max.mp4") } } ]) } else { json!([]) },
     } } })
 }
 

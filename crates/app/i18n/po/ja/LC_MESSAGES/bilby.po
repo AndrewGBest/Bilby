@@ -2115,6 +2115,10 @@ msgctxt "SaleBanner"
 msgid "On sale now"
 msgstr "セール中"
 
+msgctxt "TvSaleBanner"
+msgid "On sale now"
+msgstr "セール中"
+
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "このデバイスまたは別のデバイスで github.com/login/device を開き、次のコードを入力してください："
@@ -3809,6 +3813,10 @@ msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "今日のおすすめ"
 
+msgctxt "TvPicksBanner"
+msgid "Today’s picks"
+msgstr "今日のおすすめ"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "トレントクライアント"
@@ -3824,6 +3832,14 @@ msgstr "トレント"
 msgctxt "TvShell"
 msgid "Torrents"
 msgstr "トレント"
+
+msgctxt "TrailerMark"
+msgid "Trailer"
+msgstr "トレーラー"
+
+msgctxt "TvPicksBanner"
+msgid "Trailer"
+msgstr "トレーラー"
 
 msgctxt "SettingsCards"
 msgid "Trailers"
@@ -4069,6 +4085,10 @@ msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "ライブラリのアプリ 1 つにつき 1 回のリクエストを使います。GitHub の利用枠が厳しいときはオフにしてください。ライブラリのページからはいつでも確認できます。"
 
+msgctxt "PickPrice"
+msgid "Usually {}"
+msgstr "通常価格 {}"
+
 msgctxt "Price"
 msgid "Usually {}"
 msgstr "通常価格 {}"
@@ -4101,7 +4121,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "動画"
 
-msgctxt "Picks"
+msgctxt "TvPicksBanner"
 msgid "View"
 msgstr "表示"
 

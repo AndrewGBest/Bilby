@@ -2115,6 +2115,10 @@ msgctxt "SaleBanner"
 msgid "On sale now"
 msgstr "지금 할인 중"
 
+msgctxt "TvSaleBanner"
+msgid "On sale now"
+msgstr "지금 할인 중"
+
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "이 기기나 다른 기기에서 github.com/login/device를 열고 이 코드를 입력하세요:"
@@ -3809,6 +3813,10 @@ msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "오늘의 추천"
 
+msgctxt "TvPicksBanner"
+msgid "Today’s picks"
+msgstr "오늘의 추천"
+
 msgctxt "SettingsCards"
 msgid "Torrent client"
 msgstr "토렌트 클라이언트"
@@ -3824,6 +3832,14 @@ msgstr "토렌트"
 msgctxt "TvShell"
 msgid "Torrents"
 msgstr "토렌트"
+
+msgctxt "TrailerMark"
+msgid "Trailer"
+msgstr "트레일러"
+
+msgctxt "TvPicksBanner"
+msgid "Trailer"
+msgstr "트레일러"
 
 msgctxt "SettingsCards"
 msgid "Trailers"
@@ -4069,6 +4085,10 @@ msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "라이브러리의 앱 하나당 요청을 한 번 사용합니다. GitHub 허용량이 부족하면 끄세요. 라이브러리 페이지에서 직접 확인할 수 있습니다."
 
+msgctxt "PickPrice"
+msgid "Usually {}"
+msgstr "정가 {}"
+
 msgctxt "Price"
 msgid "Usually {}"
 msgstr "정가 {}"
@@ -4101,7 +4121,7 @@ msgctxt "VideoOverlay"
 msgid "Video"
 msgstr "동영상"
 
-msgctxt "Picks"
+msgctxt "TvPicksBanner"
 msgid "View"
 msgstr "보기"
 

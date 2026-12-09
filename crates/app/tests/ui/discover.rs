@@ -263,6 +263,12 @@ fn todays_picks_are_in_every_layout() {
     let own: Vec<String> = tv.store().get_picks().iter().map(|p| p.id.to_string()).collect();
     assert_eq!(top.apps.iter().map(|p| p.id.to_string()).collect::<Vec<_>>(), own);
     assert_eq!(own.len(), 5);
+    // At the top of the page the picks are a picture across the top, with no app named
+    // large above the rows; Up goes to them.
+    let first = tv.store().get_picks().row_data(0).unwrap().name;
+    assert!(tv.has(&format!("Today’s picks: {first}")));
+    tv.press(Key::UpArrow);
+    assert!(tv.tv_on(&format!("Today’s picks: {first}")));
 }
 
 /// The picks turn: with the arrows on a desktop (and the keyboard, from the banner's
@@ -361,6 +367,20 @@ fn what_is_on_sale_is_a_banner_of_its_own() {
     let tv = start("linux-x64-fedora", Shell::Tv);
     let row = tv.store().get_tv_rows().iter().find(|row| row.title == "On sale").expect("on a TV too");
     assert_eq!((row.apps.row_count(), row.note.as_str()), (4, "4 games you can run, from Steam"));
+    // On a TV it is one stop for the remote: across it there is nowhere to go, and OK
+    // shows everything on sale.
+    tv.tv_down_to("On sale now");
+    tv.press(Key::RightArrow);
+    assert!(tv.tv_on("On sale now"), "still on the banner");
+    tv.press(Key::Return);
+    assert_eq!(tv.store().get_page(), 1);
+    let shown: Vec<String> = tv
+        .store()
+        .get_tv_rows()
+        .iter()
+        .flat_map(|row| row.apps.iter().map(|c| c.name.to_string()).collect::<Vec<_>>())
+        .collect();
+    assert!(shown.contains(&"Small Orchard".to_string()), "{:?} {shown:?}", tv.store().get_category());
 }
 
 /// A new major version of an app the person has is a banner of its own, under the
@@ -382,6 +402,29 @@ fn a_big_new_version_has_a_banner_and_a_small_one_does_not() {
         if shell == Shell::Desktop {
             s.activate("Tidewave 3.4.0 is out");
             assert_eq!(s.store().get_app().id, "github:tidewave/tidewave", "{shell:?}: it opens the page");
+        }
+    }
+}
+
+/// Each pick is shown with what its source has: screenshots for a project whose README
+/// shows some, only its icon for a website. The slot keeps one height either way.
+#[test]
+fn each_pick_is_shown_with_its_own_pictures() {
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("linux-x64-fedora", shell);
+        let picks: Vec<AppCard> = s.store().get_picks().iter().collect();
+        let looks: Vec<PickLook> = s.store().get_pick_looks().iter().collect();
+        assert_eq!(looks.len(), picks.len());
+        for (pick, look) in picks.iter().zip(&looks) {
+            match pick.id.split(':').next() {
+                Some("github") => {
+                    assert_eq!(look.shape, 2, "{}", pick.id);
+                    assert!(look.first.size().width > 0 && look.second.size().width > 0, "{}", pick.id);
+                }
+                Some("web") => assert_eq!(look.shape, 0, "{}: nothing pretends to be a picture", pick.id),
+                _ => {}
+            }
+            assert!(!look.trailer, "only a game's store has trailers");
         }
     }
 }

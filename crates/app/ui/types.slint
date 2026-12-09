@@ -68,6 +68,18 @@ export struct AppCard {
     has-update: bool,
 }
 
+// What a pick at the top of the home page is shown with. A game's store has a wide
+// picture of it; most other sources have screenshots; the rest only an icon. The slot
+// keeps one height whichever it is.
+export struct PickLook {
+    // 0 only its icon, 1 a wide picture, 2 screenshots on the app's colour.
+    shape: int,
+    first: image,
+    second: image,
+    // The source has a trailer for it (a mark on the picture says so).
+    trailer: bool,
+}
+
 export struct Section {
     title: string,
     apps: [AppCard],
@@ -407,6 +419,8 @@ export global Store {
     // Today's picks, at the top of the home page: a few apps worth knowing, shown one at
     // a time and turning on their own.
     in property <[AppCard]> picks;
+    // What each pick is shown with, in the same order: its pictures once fetched.
+    in property <[PickLook]> pick-looks;
     // Same content arranged for the TV grid: library and search results come first.
     in property <[Section]> tv-rows;
     // The kinds of app there are, for the TV's page of categories: each a tile whose id
