@@ -4,7 +4,7 @@
 import { Theme } from "theme.slint";
 import { AppCard, Section, Store } from "types.slint";
 import { AppIcon, Button, Busy, Chip, ChipRow, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn, Press } from "widgets.slint";
-import { AppTile, ResultRow, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, UpdatesBanner, Welcome } from "lists.slint";
+import { ActivityStrip, OnePick, AppTile, ResultRow, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody } from "library.slint";
 import { SettingsBody } from "settings-page.slint";
@@ -354,6 +354,22 @@ export component DesktopShell inherits Rectangle {
                     Rectangle { horizontal-stretch: 1; }
                 }
 
+                // The kinds stay under the search field however far down the page goes,
+                // so the person can change kind from anywhere on it.
+                if Store.page == 0 && !Store.details-open && Store.categories.length > 1 : HorizontalLayout {
+                    padding-left: 32px;
+                    padding-right: 32px;
+                    padding-bottom: 8px;
+                    ChipRow {
+                        height: 32px;
+                        ChoiceChip { text: @tr("All"); selected: Store.category == ""; clicked => { Store.category = ""; Store.browse-category(""); } }
+                        for name in Store.categories : ChoiceChip {
+                            text: name;
+                            selected: Store.category == name;
+                            clicked => { Store.category = name; Store.browse-category(name); }
+                        }
+                    }
+                }
                 Rectangle {
                     vertical-stretch: 1;
                     clip: true;
@@ -373,17 +389,9 @@ export component DesktopShell inherits Rectangle {
                                 alignment: start;
                                 if Store.show-welcome : Welcome { compact: false; }
                                 if Store.ask-tv && !Store.show-welcome : TvQuestion { compact: false; }
+                                if Store.activity-running > 0 : ActivityStrip { }
                                 if Store.updates-count > 0 : UpdatesBanner { }
                                 if Store.picks.length > 0 && Store.category == "" && !Store.show-welcome : Picks { picks: Store.picks; looks: Store.pick-looks; }
-                                if Store.categories.length > 1 : ChipRow {
-                                    height: 32px;
-                                    ChoiceChip { text: @tr("All"); selected: Store.category == ""; clicked => { Store.category = ""; Store.browse-category(""); } }
-                                    for name in Store.categories : ChoiceChip {
-                                        text: name;
-                                        selected: Store.category == name;
-                                        clicked => { Store.category = name; Store.browse-category(name); }
-                                    }
-                                }
                                 // In a layout of their own without spacing: a section that is
                                 // filtered out must take no room at all, and the page's spacing
                                 // around each of a dozen hidden ones adds up to a hole.
@@ -406,12 +414,37 @@ export component DesktopShell inherits Rectangle {
                                         padding-bottom: 28px;
                                         NewVersionBanner { section: section; }
                                     }
-                                    if (Store.category == "" && section.look != 1 && section.look != 2) || Store.category == section.title : VerticalLayout {
+                                    // One of the day's picks again, between rows.
+                                    if Store.category == "" && section.look == 4 : VerticalLayout {
+                                        padding-bottom: 28px;
+                                        OnePick { app: section.apps[0]; look: Store.pick-looks[section.pick]; }
+                                    }
+                                    if section.look != 4 && ((Store.category == "" && section.look != 1 && section.look != 2) || Store.category == section.title) : VerticalLayout {
                                         spacing: 14px;
                                         padding-bottom: 28px;
                                         HorizontalLayout {
                                             spacing: 12px;
-                                            Heading { text: section.title; vertical-alignment: center; }
+                                            if section.marked : VerticalLayout {
+                                                alignment: start;
+                                                padding-top: 8px;
+                                                Rectangle {
+                                                    width: 10px;
+                                                    height: 10px;
+                                                    border-radius: 5px;
+                                                    background: Theme.source-hues[section.apps[0].source-hue];
+                                                }
+                                            }
+                                            VerticalLayout {
+                                                alignment: center;
+                                                spacing: 2px;
+                                                Heading { text: section.title; }
+                                                if section.note != "" : Text {
+                                                    text: section.note;
+                                                    color: Theme.text-dim;
+                                                    font-size: Theme.text-body;
+                                                    overflow: elide;
+                                                }
+                                            }
                                             Rectangle { horizontal-stretch: 1; }
                                             // The start of each section; the rest is one press away.
                                             // (Hidden rather than left out: whether it is needed depends on

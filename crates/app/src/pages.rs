@@ -21,6 +21,24 @@ const PICKED_FROM_EACH_ROW: usize = 4;
 /// How many picks the top of the home page turns through in a day.
 const PICKS: usize = 5;
 
+/// Apps named in a line: "Quill", "Quill and Handoff", "Quill, Handoff and Tunebox",
+/// and past three, how many more.
+fn names_in_a_line(apps: &[AppCard]) -> SharedString {
+    let name = |n: usize| apps[n].name.to_string();
+    let said = match apps.len() {
+        0 => String::new(),
+        1 => name(0),
+        2 => l(format!("{} and {}", name(0), name(1))).to_string(),
+        3 => l(format!("{}, {} and {}", name(0), name(1), name(2))).to_string(),
+        n => i18n::trn("{}, {} and {n} more", "{}, {} and {n} more", n - 2).replacen("{}", &name(0), 1).replacen(
+            "{}",
+            &name(1),
+            1,
+        ),
+    };
+    said.into()
+}
+
 impl App {
     /// Discover, the TV rows and the library all depend on the same data; redraw them
     /// together so "Installed" and "Update" markers never disagree between pages.
@@ -93,6 +111,29 @@ impl App {
                 row.note = said.replace("{}", &from.join(", ")).into();
             }
         }
+        // Every other row says how it was made, under its title: Bilby's own choice,
+        // and whose lists joined it; or a source's own list, marked in its colour.
+        let own: HashMap<&str, HashSet<String>> = own_rows
+            .iter()
+            .map(|row| (row.title.as_str(), row.apps.iter().map(|app| app.id.to_string()).collect()))
+            .collect();
+        for (row, list) in home.iter_mut().zip(&featured).filter(|(row, _)| row.note.is_empty()) {
+            let mine = own.get(list.title.as_str());
+            let mut joined: Vec<&str> = Vec::new();
+            for app in &list.apps {
+                let label = app.id.source.label();
+                if !mine.is_some_and(|ids| ids.contains(&app.id.to_string())) && !joined.contains(&label) {
+                    joined.push(label);
+                }
+            }
+            let from = joined.iter().map(|label| i18n::tr(label)).collect::<Vec<_>>().join(", ");
+            (row.note, row.marked) = match (mine.is_some(), joined.len()) {
+                (true, 0) => (l("Chosen by Bilby, kept to what runs here"), false),
+                (true, _) => (l(format!("Chosen by Bilby, then from {from}")), false),
+                (false, 1) => (l(format!("{from}’s own list, kept to what runs here")), true),
+                (false, _) => (l(format!("From {from}, kept to what runs here")), false),
+            };
+        }
         // The games played last, first of all: what the person is most likely to want.
         // (Not in a category being browsed: that page is the category's.)
         if browsing.is_none() {
@@ -104,7 +145,6 @@ impl App {
                 home.insert(2.min(home.len()), row);
             }
         }
-        store.set_sections(ModelRc::new(VecModel::from(home.clone())));
         // Set only when they differ: the chips are made again when this is, and the
         // one just pressed would lose the keyboard's focus.
         let categories: Vec<SharedString> = featured.iter().map(|s| l(&s.title)).collect();
@@ -136,6 +176,21 @@ impl App {
         let picks: Vec<AppCard> =
             crate::cards::picks_of_the_day(&offered, day, PICKS).into_iter().map(at_the_top).collect();
         store.set_picks(ModelRc::new(VecModel::from(picks.clone())));
+        // Further down a page that goes on and on, the day's other picks come back one
+        // at a time between the rows, every few rows. (Not on a TV, where the picks
+        // are a row of their own.)
+        let mut shown = home.clone();
+        if browsing.is_none() {
+            for (n, at) in [4, 9, 14].into_iter().enumerate() {
+                let Some(pick) = picks.get(n + 1).filter(|_| at < shown.len()) else { break };
+                let one = ModelRc::new(VecModel::from(vec![pick.clone()]));
+                shown.insert(
+                    at,
+                    Section { title: pick.name.clone(), apps: one, look: 4, pick: n as i32 + 1, ..Default::default() },
+                );
+            }
+        }
+        store.set_sections(ModelRc::new(VecModel::from(shown)));
 
         let state = self.state();
         let updates = self.updates.lock().unwrap().clone();
@@ -185,6 +240,9 @@ impl App {
         rows.sort_by_key(|r| r.status != 3);
         let update_count = rows.iter().filter(|r| r.status == 3).count();
         store.set_updates_count(update_count as i32);
+        let waiting: Vec<AppCard> = rows.iter().filter(|r| r.status == 3).map(|r| r.card.clone()).collect();
+        store.set_updates_names(names_in_a_line(&waiting));
+        store.set_updates_ready(ModelRc::new(VecModel::from(waiting.into_iter().take(3).collect::<Vec<_>>())));
         // Everything waiting, whoever looks after it: the library's own, what the
         // system's tools have (firmware too), and what came from the AUR. With more
         // than one, there is an "Update all".

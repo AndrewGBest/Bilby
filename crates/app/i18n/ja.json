@@ -1151,9 +1151,6 @@
  "{n} app": [
   "{n} 個のアプリ"
  ],
- "{n} app in your library has an update": [
-  "ライブラリのアプリ {n} 個にアップデートがあります"
- ],
  "{n} character typed": [
   "{n} 文字入力済み"
  ],
@@ -2443,5 +2440,18 @@
  "Developer": "開発者",
  "Source": "ソース",
  "{}’s own search": "{} 自身の検索",
- "Results for “{}”": "「{}」の検索結果"
+ "Results for “{}”": "「{}」の検索結果",
+ "Chosen by Bilby, kept to what runs here": "Bilby が選んだもの。ここで動くものだけ",
+ "Chosen by Bilby, then from {}": "Bilby が選んだもの、続いて {} から",
+ "From {}, kept to what runs here": "{} から。ここで動くものだけ",
+ "{}’s own list, kept to what runs here": "{} 自身のリスト。ここで動くものだけ",
+ "{} and {}": "{} と {}",
+ "{}, {} and {}": "{}、{}、{}",
+ "{n} update ready": [
+  "{n} 件のアップデートの準備ができました"
+ ],
+ "{}, {} and {n} more": [
+  "{}、{} ほか {n} 件"
+ ],
+ "See them": "見る"
 }

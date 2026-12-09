@@ -3,7 +3,7 @@
 
 use crate::{App, AppCard, AppWindow, Shell, Store, ICON_PNG};
 use bilby_core::model::{AppId, SourceKind};
-use slint::{ComponentHandle, Model, ModelRc};
+use slint::{ComponentHandle, Model, ModelRc, SharedString};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
@@ -13,6 +13,9 @@ thread_local! {
     /// How each of the day's picks is shown, by app id, once its pictures are fetched.
     /// `None` while they are being fetched.
     static PICK_LOOKS: RefCell<HashMap<String, Option<crate::PickLook>>> = RefCell::new(HashMap::new());
+    /// What a big new version brings and a picture of it, by app id, once fetched.
+    /// `None` while being fetched.
+    static UPDATE_LOOKS: RefCell<HashMap<String, Option<(String, slint::Image)>>> = RefCell::new(HashMap::new());
     /// Decoded app pictures by owner. Images belong to the UI thread, so they live here
     /// rather than in `App`, which worker threads share.
     pub(crate) static PICTURES: RefCell<HashMap<String, Picture>> = RefCell::new(HashMap::new());
@@ -242,7 +245,8 @@ impl App {
                     looks.insert(id.clone(), None);
                     // A pick from Bilby's own list knows only its name and words; its
                     // source is asked for the rest (what it costs, what people think).
-                    let bare = card.price.is_empty() && card.rating.is_empty() && card.headline.is_empty();
+                    // ("Free" is said of such a pick before its source is asked.)
+                    let bare = card.rating.is_empty() && card.headline.is_empty();
                     AppId::parse(&id).map(|id| (id, bare))
                 })
                 .collect()
@@ -291,6 +295,57 @@ impl App {
         }
     }
 
+    /// The big new version's banner: what the new version brings, from its release
+    /// notes (the GitHub release's text, the Mac App Store's "what's new"), and a
+    /// picture, as a pick has. Asked for once for each app; nothing is said where the
+    /// source has neither. [Flathub's release notes are not read: its listing gives
+    /// none to Bilby today.]
+    fn load_update_look(self: &Arc<Self>, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let big = store.get_sections().iter().find(|row| row.look == 2).and_then(|row| row.apps.row_data(0));
+        let Some(card) = big else {
+            store.set_update_brief(SharedString::new());
+            store.set_update_shot(slint::Image::default());
+            return;
+        };
+        let id = card.id.to_string();
+        let known = UPDATE_LOOKS.with(|looks| {
+            let mut looks = looks.borrow_mut();
+            let known = looks.get(&id).cloned();
+            if known.is_none() {
+                looks.insert(id.clone(), None);
+            }
+            known
+        });
+        match known {
+            Some(found) => {
+                let (brief, shot) = found.unwrap_or_default();
+                if store.get_update_brief() != brief.as_str() {
+                    store.set_update_brief(brief.into());
+                }
+                if store.get_update_shot() != shot {
+                    store.set_update_shot(shot);
+                }
+            }
+            None => {
+                let Some(app_id) = AppId::parse(&id) else { return };
+                self.job(
+                    move |app| {
+                        let details = app.catalog().details(&app_id).ok();
+                        let notes = details.and_then(|d| d.release).map(|r| r.notes).unwrap_or_default();
+                        let (_, shots, _) = pick_pictures(app, &app_id);
+                        (id, crate::text::brief_notes(&notes), shots.into_iter().next())
+                    },
+                    |app, ui, (id, brief, shot)| {
+                        let shot = shot.map(slint::Image::from_rgba8).unwrap_or_default();
+                        UPDATE_LOOKS.with(|looks| looks.borrow_mut().insert(id, Some((brief, shot))));
+                        app.load_update_look(ui);
+                    },
+                );
+            }
+        }
+    }
+
     /// Put each pick's look beside it, in the picks' order.
     fn show_pick_looks(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
@@ -318,6 +373,7 @@ impl App {
     /// for are skipped, which is also what ends the chain.
     pub fn load_pictures(self: &Arc<Self>, ui: &AppWindow) {
         self.load_pick_looks(ui);
+        self.load_update_look(ui);
         let store = ui.global::<Store>();
         let mut shown: Vec<String> = Vec::new();
         // The home page's rows the person has had in view: a website's own icon is

@@ -140,9 +140,10 @@ fn on_a_computer_a_web_app_opens_in_the_persons_own_browser() {
     // One row is only websites; the rest sit among the apps of their kind.
     let titles: Vec<String> = store.get_sections().iter().map(|row| row.title.to_string()).collect();
     assert_eq!(titles.iter().filter(|title| title.contains("Web apps")).count(), 1, "{titles:?}");
-    // Nothing is shown twice in the rows the store composes itself.
+    // Nothing is shown twice in the rows the store composes itself. (A pick shown again
+    // between rows is a banner, there to be seen twice.)
     let mut seen = std::collections::HashSet::new();
-    for row in store.get_sections().iter().filter(|row| row.title != "Web apps") {
+    for row in store.get_sections().iter().filter(|row| row.title != "Web apps" && row.look != 4) {
         for app in row.apps.iter() {
             assert!(seen.insert(app.id.to_string()), "{} is in two rows (again in {})", app.name, row.title);
         }

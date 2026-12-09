@@ -802,6 +802,7 @@ impl App {
             note: crate::l(format!("You have {}.", bare(&app.version))),
             apps: ModelRc::new(VecModel::from(vec![card])),
             look: 2,
+            ..Default::default()
         })
     }
 

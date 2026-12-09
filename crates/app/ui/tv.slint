@@ -349,6 +349,56 @@ component TvSaleBanner inherits Rectangle {
     }
 }
 
+// A new major version of an app the person has, as one stop of its own: what it
+// brings and a picture of it. OK opens its page, where it is updated.
+component TvUpdateBanner inherits Rectangle {
+    in property <Section> section;
+    in property <bool> focused;
+    in property <length> u;
+    callback clicked;
+    property <AppCard> app: root.section.apps[0];
+    property <string> line: (Store.update-brief != "" ? Store.update-brief : root.app.summary) + "  " + root.section.note;
+    accessible-role: button;
+    accessible-label: root.section.title;
+    accessible-description: root.line;
+    accessible-item-selected: root.focused;
+    accessible-action-default => { root.clicked(); }
+    border-radius: 14 * u;
+    clip: true;
+    background: root.focused ? Theme.surface-2.mix(Theme.accent, 0.85) : Theme.surface.mix(Theme.accent, 0.9);
+    border-width: root.focused ? 2 * u : 0;
+    border-color: Theme.focus;
+    animate background, border-width { duration: Theme.quick; }
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+    HorizontalLayout {
+        padding-left: 20 * u;
+        padding-right: 14 * u;
+        padding-top: 12 * u;
+        padding-bottom: 12 * u;
+        spacing: 16 * u;
+        VerticalLayout {
+            alignment: center;
+            AppIcon { initials: root.app.initials; tint: root.app.tint; icon: root.app.icon; size: 56 * u; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 4 * u;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            Text { text: root.section.title; color: Theme.text; font-size: 19 * u; font-weight: 800; overflow: elide; }
+            Text { text: root.line; color: Theme.text-dim; font-size: 13 * u; wrap: word-wrap; max-height: 36 * u; overflow: elide; }
+        }
+        if Store.update-shot.width > 0 : Rectangle {
+            width: 150 * u;
+            border-radius: 8 * u;
+            clip: true;
+            Image { width: parent.width; height: parent.height; source: Store.update-shot; image-fit: cover; accessible-role: none; }
+        }
+    }
+}
+
 // A category on the page of categories: its name, and a stripe of its own colour.
 component TvKind inherits Rectangle {
     in property <AppCard> kind;
@@ -737,7 +787,7 @@ export component TvShell inherits Rectangle {
     // the large name of the app pointed at.
     property <bool> picks-big: Store.page == 0 && root.picks-on-top && root.view-row == 0 && !Store.details-open && !root.on-cats;
     // On a banner about many apps (what is on sale), no one app is named large above it.
-    property <bool> on-banner: rows.length > root.cur-row && rows[root.cur-row].look == 1;
+    property <bool> on-banner: rows.length > root.cur-row && (rows[root.cur-row].look == 1 || rows[root.cur-row].look == 2);
     // Where a row starts, counted from the top of the rows.
     pure function row-y(r: int) -> length {
         r * row-h - (r > 0 ? root.picks-lead : 0)
@@ -3787,20 +3837,55 @@ export component TvShell inherits Rectangle {
                                 Store.open("category:" + section.title);
                             }
                         }
-                        if section.look != 3 && section.look != 1 : Text {
+                        if section.look == 2 : TvUpdateBanner {
+                            x: margin;
+                            y: 4 * u;
+                            width: parent.width - 2 * margin;
+                            height: row-h - 24 * u;
+                            u: root.u;
+                            section: section;
+                            focused: root.zone == 0 && r == root.cur-row && !search.has-focus;
+                            clicked => {
+                                root.cur-row = r;
+                                root.cur-col = 0;
+                                root.zone = 0;
+                                scope.focus();
+                                Store.open(section.apps[0].id);
+                            }
+                        }
+                        // The row's title, and beside it, quieter, how the row was made.
+                        if section.look != 3 && section.look != 1 && section.look != 2 : HorizontalLayout {
                             x: margin;
                             y: 0;
                             width: parent.width - 2 * margin;
                             height: 20 * u;
-                            // A banner's line beside its title (how many are on sale, from where).
-                            text: section.note != "" ? section.title + "  ·  " + section.note : section.title;
-                            overflow: elide;
-                            color: r == root.cur-row ? Theme.text : Theme.text-dim;
-                            font-size: 13 * u;
-                            font-weight: 700;
-                            vertical-alignment: center;
+                            spacing: 10 * u;
+                            if section.marked : VerticalLayout {
+                                alignment: center;
+                                Rectangle {
+                                    width: 8 * u;
+                                    height: 8 * u;
+                                    border-radius: 4 * u;
+                                    background: Theme.source-hues[section.apps[0].source-hue];
+                                }
+                            }
+                            Text {
+                                text: section.title;
+                                color: r == root.cur-row ? Theme.text : Theme.text-dim;
+                                font-size: 13 * u;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            Text {
+                                text: section.note;
+                                horizontal-stretch: 1;
+                                overflow: elide;
+                                color: Theme.text-dim;
+                                font-size: 12 * u;
+                                vertical-alignment: center;
+                            }
                         }
-                        if section.look != 3 && section.look != 1 : Rectangle {
+                        if section.look != 3 && section.look != 1 && section.look != 2 : Rectangle {
                             x: margin - shift * (tile-w + tile-gap);
                             y: 28 * u;
                             height: tile-h;

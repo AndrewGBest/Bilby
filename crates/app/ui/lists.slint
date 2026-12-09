@@ -1,8 +1,8 @@
 // An app as lists show it (a tile, a row), and the banners that sit above lists.
 
 import { Theme } from "theme.slint";
-import { AppCard, PickLook, Section, Store } from "types.slint";
-import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press } from "widgets.slint";
+import { ActivityRow, AppCard, PickLook, Section, Store } from "types.slint";
+import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press, ProgressBar } from "widgets.slint";
 
 // Where an app comes from: its source's colour and name, with a dot for each other
 // source that has it too and how many there are.
@@ -231,6 +231,89 @@ component TrailerMark inherits Rectangle {
 // asked. The slot keeps one height whatever the pick, so the page under it never jumps.
 // What fills it follows what the source has: a game's wide picture, screenshots on the
 // app's colour, or only a large icon. Nothing pretends to be a picture.
+// One of the day's picks again, further down the page, between rows: with its
+// screenshots or wide picture where it has them, else at the size of its icon.
+export component OnePick inherits Rectangle {
+    in property <AppCard> app;
+    in property <PickLook> look;
+    in property <bool> compact;
+    property <bool> pictured: !compact && root.look.shape != 0 && root.look.first.width > 0;
+    height: root.pictured ? 210px : inner.preferred-height;
+    border-radius: Theme.corner-large;
+    clip: true;
+    background: @linear-gradient(100deg, app.tint.darker(55%) 0%, app.tint.darker(20%) 100%);
+    border-width: fs.has-focus ? 2px : 0px;
+    border-color: Theme.focus;
+    accessible-role: button;
+    accessible-label: @tr("View {}", app.name);
+    accessible-description: app.summary;
+    accessible-action-default => { Store.open(app.id); }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == " ") {
+                Store.open(app.id);
+                return accept;
+            }
+            reject
+        }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                Store.play(1);
+                Store.open(app.id);
+            }
+        }
+    }
+    inner := HorizontalLayout {
+        padding: compact ? 14px : 22px;
+        spacing: compact ? 12px : 18px;
+        if !root.pictured : VerticalLayout {
+            alignment: center;
+            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 52px : 72px; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 6px;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            Text { text: @tr("Today’s picks"); color: #ffffffc8; font-size: Theme.text-small; font-weight: 700; overflow: elide; }
+            HorizontalLayout {
+                spacing: 12px;
+                if root.pictured : AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: 44px; }
+                VerticalLayout {
+                    alignment: center;
+                    Text { text: app.name; color: white; font-size: compact ? 18px : 21px; font-weight: 800; overflow: elide; }
+                    if root.pictured && app.author != "" : Text { text: app.author; color: #ffffffc8; font-size: Theme.text-small; overflow: elide; }
+                }
+            }
+            Text { text: app.summary; color: #ffffffd0; font-size: Theme.text-body; wrap: word-wrap; max-height: self.font-size * 2.8; overflow: elide; }
+            if root.pictured || root.compact : PickFacts { app: root.app; }
+        }
+        // At the size of its icon on a desk: where it comes from, and what people think, on the right.
+        if !root.pictured && !root.compact : VerticalLayout {
+            alignment: center;
+            PickFacts { app: root.app; }
+        }
+        if root.pictured : Rectangle {
+            min-width: 0px;
+            max-width: 280px;
+            horizontal-stretch: 1;
+            border-radius: Theme.corner;
+            clip: true;
+            Image { width: parent.width; height: parent.height; source: root.look.first; image-fit: cover; accessible-role: none; }
+        }
+        if root.pictured && root.look.shape == 2 : Rectangle {
+            min-width: 0px;
+            max-width: 280px;
+            horizontal-stretch: 1;
+            border-radius: Theme.corner;
+            clip: true;
+            Image { width: parent.width; height: parent.height; source: root.look.second; image-fit: cover; accessible-role: none; }
+        }
+    }
+}
+
 export component Picks inherits Rectangle {
     in property <[AppCard]> picks;
     in property <[PickLook]> looks;
@@ -591,14 +674,18 @@ export component NewVersionBanner inherits Rectangle {
     in property <Section> section;
     in property <bool> compact;
     property <AppCard> app: section.apps[0];
+    // What the new version brings where its notes say, else what the app is.
+    property <string> line: (Store.update-brief != "" ? Store.update-brief : app.summary) + "  " + section.note;
+    property <bool> pictured: Store.update-shot.width > 0;
     height: inner.preferred-height;
     border-radius: 18px;
+    clip: true;
     background: ta.has-hover ? CardLook.background(app).mix(Theme.surface-2, 0.4) : CardLook.background(app);
     border-width: fs.has-focus ? 2px : 1px;
     border-color: fs.has-focus ? Theme.focus : Theme.accent.with-alpha(0.45);
     accessible-role: button;
     accessible-label: section.title;
-    accessible-description: section.note;
+    accessible-description: root.line;
     accessible-action-default => { Store.open(app.id); }
     animate background, border-color { duration: Theme.quick; }
     fs := FocusScope {
@@ -618,25 +705,42 @@ export component NewVersionBanner inherits Rectangle {
             }
         }
     }
-    inner := HorizontalLayout {
-        padding: compact ? 14px : 20px;
-        spacing: compact ? 12px : 18px;
-        VerticalLayout {
-            alignment: center;
-            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 48px : 64px; }
-        }
-        VerticalLayout {
-            alignment: center;
-            spacing: 4px;
-            horizontal-stretch: 1;
-            min-width: 0px;
-            Text { text: section.title; color: Theme.text; font-size: compact ? 17px : 20px; font-weight: 800; wrap: word-wrap; }
-            Text { text: app.summary != "" ? app.summary + "  " + section.note : section.note; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
-        }
-        // (On a phone the title says it alone: beside a pill it was cut short.)
-        if !compact : VerticalLayout {
-            alignment: center;
-            CornerPill { app: root.app; }
+    inner := VerticalLayout {
+        HorizontalLayout {
+            padding: compact ? 14px : 20px;
+            spacing: compact ? 12px : 18px;
+            VerticalLayout {
+                alignment: center;
+                AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 48px : 64px; }
+            }
+            VerticalLayout {
+                alignment: center;
+                spacing: 6px;
+                horizontal-stretch: 1;
+                min-width: 0px;
+                HorizontalLayout {
+                    spacing: 10px;
+                    Text { text: section.title; color: Theme.text; font-size: compact ? 17px : 20px; font-weight: 800; wrap: word-wrap; horizontal-stretch: compact ? 1 : 0; }
+                    if !compact : VerticalLayout {
+                        alignment: center;
+                        CornerPill { app: root.app; }
+                    }
+                    if !compact : Rectangle { horizontal-stretch: 1; }
+                }
+                Text { text: root.line; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
+                // (On a phone, under the words: there is no room beside the title.)
+                if compact : HorizontalLayout {
+                    alignment: start;
+                    CornerPill { app: root.app; }
+                }
+            }
+            if !compact && root.pictured : Rectangle {
+                width: 200px;
+                height: 112px;
+                border-radius: Theme.corner;
+                clip: true;
+                Image { width: parent.width; height: parent.height; source: Store.update-shot; image-fit: cover; accessible-role: none; }
+            }
         }
     }
 }
@@ -979,13 +1083,16 @@ export component RowPanel inherits Rectangle {
 
 // A one-line nudge on Discover when the library has updates waiting.
 export component UpdatesBanner inherits Rectangle {
-    height: 44px;
+    in property <bool> compact;
+    property <length> icon-size: compact ? 32px : 38px;
+    height: inner.preferred-height;
     border-radius: Theme.corner-large;
-    background: ta.has-hover ? Theme.accent.with-alpha(0.2) : Theme.accent.with-alpha(0.13);
-    border-width: fs.has-focus ? 2px : 0px;
-    border-color: Theme.focus;
+    background: ta.has-hover ? Theme.surface.mix(Theme.accent, 0.82) : Theme.surface.mix(Theme.accent, 0.9);
+    border-width: fs.has-focus ? 2px : 1px;
+    border-color: fs.has-focus ? Theme.focus : Theme.accent.with-alpha(0.35);
     accessible-role: button;
     accessible-label: @tr("Show updates");
+    accessible-description: Store.updates-names;
     accessible-action-default => { Store.page = 2; }
     fs := FocusScope {
         focus-on-click: false;
@@ -1001,20 +1108,96 @@ export component UpdatesBanner inherits Rectangle {
             clicked => { Store.page = 2; }
         }
     }
-    HorizontalLayout {
-        padding-left: 14px;
-        padding-right: 14px;
-        spacing: 8px;
-        Text {
-            horizontal-stretch: 1;
-            text: @tr("{n} app in your library has an update" | "{n} apps in your library have updates" % Store.updates-count);
-            color: Theme.accent;
-            font-size: Theme.text-body;
-            font-weight: 600;
-            vertical-alignment: center;
-            overflow: elide;
+    // Which apps, and one button for them all; the library has each on its own.
+    inner := HorizontalLayout {
+        padding: compact ? 10px : 12px;
+        padding-left: compact ? 12px : 14px;
+        spacing: compact ? 10px : 14px;
+        // Their icons, overlapping a little, as a stack.
+        Rectangle {
+            width: root.icon-size + (Store.updates-ready.length - 1) * root.icon-size * 0.62;
+            height: root.icon-size;
+            y: (parent.height - self.height) / 2;
+            for app[i] in Store.updates-ready : Rectangle {
+                x: i * root.icon-size * 0.62;
+                width: root.icon-size;
+                height: root.icon-size;
+                border-radius: root.icon-size * 0.3;
+                background: Theme.surface;
+                AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: root.icon-size - 4px; }
+            }
         }
-        Text { text: @tr("View"); color: Theme.accent; font-size: Theme.text-body; font-weight: 700; vertical-alignment: center; }
+        VerticalLayout {
+            alignment: center;
+            spacing: 2px;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            Text {
+                text: @tr("{n} update ready" | "{n} updates ready" % Store.updates-count);
+                color: Theme.text;
+                font-size: compact ? Theme.text-label : 15px;
+                font-weight: 700;
+                overflow: elide;
+            }
+            Text { text: Store.updates-names; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
+        }
+        if !compact : VerticalLayout {
+            alignment: center;
+            Button { text: @tr("See them"); clicked => { Store.page = 2; } }
+        }
+        VerticalLayout {
+            alignment: center;
+            Button { primary: true; text: Store.updates-count > 1 ? @tr("Update all") : @tr("Update"); clicked => { Store.update-all(); } }
+        }
+    }
+}
+
+// What is being installed or fetched now, on every page of Home, until it is done.
+// The library has the whole list; this goes there.
+export component ActivityStrip inherits Rectangle {
+    in property <bool> compact;
+    property <ActivityRow> now: Store.activity[0];
+    height: inner.preferred-height;
+    border-radius: Theme.corner-large;
+    background: ta.has-hover ? Theme.surface-2 : Theme.surface;
+    border-width: fs.has-focus ? 2px : 1px;
+    border-color: fs.has-focus ? Theme.focus : Theme.stroke;
+    accessible-role: button;
+    accessible-label: @tr("Activity: {}", root.now.name);
+    accessible-description: root.now.status;
+    accessible-action-default => { Store.page = 2; }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == " ") {
+                Store.page = 2;
+                return accept;
+            }
+            reject
+        }
+        ta := TouchArea {
+            mouse-cursor: pointer;
+            clicked => { Store.page = 2; }
+        }
+    }
+    inner := VerticalLayout {
+        padding: compact ? 12px : 14px;
+        padding-left: compact ? 14px : 18px;
+        padding-right: compact ? 14px : 18px;
+        spacing: 8px;
+        HorizontalLayout {
+            spacing: 12px;
+            Text {
+                text: root.now.name + (Store.activity-running > 1 ? "  " + @tr("+{} more", Store.activity-running - 1) : "");
+                color: Theme.text;
+                font-size: Theme.text-label;
+                font-weight: 600;
+                overflow: elide;
+                horizontal-stretch: 1;
+            }
+            Text { text: root.now.status; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; vertical-alignment: center; }
+        }
+        ProgressBar { value: root.now.progress; height: 4px; }
     }
 }
 

@@ -398,12 +398,105 @@ fn a_big_new_version_has_a_banner_and_a_small_one_does_not() {
         assert_eq!(big.len(), 1, "{shell:?}: Kestrel's 1.21 is a small step");
         assert_eq!((big[0].title.as_str(), big[0].note.as_str()), ("Tidewave 3.4.0 is out", "You have 2.8.0."));
         assert_eq!(big[0].apps.row_data(0).unwrap().id, "github:tidewave/tidewave");
+        // What the new version brings, from its release notes, and a picture of it.
+        assert_eq!(
+            s.store().get_update_brief(),
+            "Faster startup  ·  Fixes for reported crashes  ·  Updated translations.",
+            "{shell:?}"
+        );
+        assert!(s.store().get_update_shot().size().width > 0, "{shell:?}");
+        // The strip at the top names everything waiting, the big and the small.
+        if shell != Shell::Tv {
+            assert_eq!(s.store().get_updates_names(), "Tidewave and Kestrel", "{shell:?}");
+            assert_eq!(s.store().get_updates_ready().row_count(), 2, "{shell:?}");
+            assert!(s.has("Show updates"), "{shell:?}");
+        }
         // (A phone draws only the rows near the screen: pressed on a desktop.)
         if shell == Shell::Desktop {
             s.activate("Tidewave 3.4.0 is out");
             assert_eq!(s.store().get_app().id, "github:tidewave/tidewave", "{shell:?}: it opens the page");
         }
     }
+}
+
+/// Each row of the home page says under its title how it was made, and a source's own
+/// list is marked in its colour. Further down, the day's other picks come back one at a
+/// time between the rows, on a desktop and a phone; a TV has them in a row of their own.
+#[test]
+fn rows_say_how_they_were_made_and_picks_come_back_between_them() {
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let s = start("linux-x64-fedora", shell);
+        let rows: Vec<bilby::Section> =
+            if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() }.iter().collect();
+        // (A TV's own row of the sources to browse is no list of apps.)
+        let listed =
+            |row: &&bilby::Section| row.look == 0 && row.apps.row_count() > 0 && row.title != "Browse one source";
+        for row in rows.iter().filter(listed) {
+            assert!(!row.note.is_empty(), "{shell:?}: {} says nothing of itself", row.title);
+            if row.marked {
+                assert!(row.note.ends_with("’s own list, kept to what runs here"), "{shell:?}: {}", row.note);
+            }
+        }
+        let own = rows.iter().find(|row| row.title == "Utilities").expect("Bilby's own row");
+        // Bilby's own choice, with whichever source's list of the same kind joined it.
+        assert!(own.note.starts_with("Chosen by Bilby, "), "{shell:?}: {}", own.note);
+        assert!(!own.marked);
+
+        let again: Vec<&bilby::Section> = rows.iter().filter(|row| row.look == 4).collect();
+        if shell == Shell::Tv {
+            assert!(again.is_empty(), "a TV's picks are a row of their own");
+            continue;
+        }
+        assert!(!again.is_empty(), "{shell:?}");
+        let picks: Vec<AppCard> = s.store().get_picks().iter().collect();
+        for row in &again {
+            let pick = &picks[row.pick as usize];
+            assert!(row.pick > 0, "not the one at the top");
+            assert_eq!(row.apps.row_data(0).unwrap().id, pick.id, "{shell:?}");
+        }
+        // Never first, and never two together.
+        let at: Vec<usize> = rows.iter().enumerate().filter(|(_, row)| row.look == 4).map(|(n, _)| n).collect();
+        assert!(at[0] > 0 && at.windows(2).all(|pair| pair[1] - pair[0] > 1), "{shell:?}: {at:?}");
+    }
+}
+
+/// What is being installed shows on Home, on a desktop and a phone, until it is done.
+#[test]
+fn what_is_being_installed_shows_on_home() {
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("linux-x64-fedora", shell);
+        assert!(!s.has("Activity: Kestrel"));
+        let row = bilby::ActivityRow {
+            id: "github:kestrel-sh/kestrel".into(),
+            name: "Kestrel".into(),
+            status: "Downloading…  40%".into(),
+            progress: 0.4,
+            ..Default::default()
+        };
+        s.store().set_activity(slint::ModelRc::new(slint::VecModel::from(vec![row])));
+        s.store().set_activity_running(1);
+        // (A desktop also has it at the foot of its side bar, on every page.)
+        let shown = if shell == Shell::Desktop { 2 } else { 1 };
+        assert_eq!(s.labelled("Activity: Kestrel").len(), shown, "{shell:?}: the strip on Home");
+        s.store().set_activity_running(0);
+        assert!(!s.has("Activity: Kestrel"), "{shell:?}: gone once done");
+    }
+}
+
+/// A card says "Free" where its source sells nothing, but not of a web app (the site
+/// may charge) nor of a store's game whose price it did not give.
+#[test]
+fn free_is_said_only_where_nothing_is_sold() {
+    let s = start("linux-x64-fedora", Shell::Desktop);
+    let cards: Vec<AppCard> =
+        s.store().get_sections().iter().flat_map(|row| row.apps.iter().collect::<Vec<_>>()).collect();
+    let price = |prefix: &str| -> Vec<String> {
+        cards.iter().filter(|c| c.id.starts_with(prefix)).map(|c| c.price.to_string()).collect()
+    };
+    let github = price("github:");
+    assert!(!github.is_empty() && github.iter().all(|p| p == "Free"), "{github:?}");
+    let web = price("web:");
+    assert!(!web.is_empty() && web.iter().all(String::is_empty), "{web:?}");
 }
 
 /// Each pick is shown with what its source has: screenshots for a project whose README

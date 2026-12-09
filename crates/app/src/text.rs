@@ -78,6 +78,35 @@ pub(crate) fn plain_about(markdown: &str) -> String {
     format!("{}\n…", cut[..end].trim_end())
 }
 
+/// What a release brings, in one line for a banner: the first few changes its notes
+/// list, else their first sentence. Empty where the notes say nothing that fits.
+pub(crate) fn brief_notes(markdown: &str) -> String {
+    const MOST: usize = 160;
+    let lines = || markdown.lines().map(str::trim).filter(|line| !line.is_empty());
+    let items: Vec<String> = lines()
+        .filter_map(|line| {
+            line.strip_prefix("- ").or_else(|| line.strip_prefix("* ")).or_else(|| line.strip_prefix("+ "))
+        })
+        .map(|item| strip_inline_markup(item).trim().trim_end_matches('.').to_string())
+        .filter(|item| !item.is_empty())
+        .take(3)
+        .collect();
+    let line = if items.is_empty() {
+        lines()
+            .find(|line| !line.starts_with('#') && !line.starts_with('<') && !line.starts_with('|'))
+            .map(|line| strip_inline_markup(line).trim().to_string())
+            .unwrap_or_default()
+    } else {
+        items.join("  ·  ")
+    };
+    // Ended as a sentence, so that what follows it on the banner reads apart.
+    match line.char_indices().nth(MOST) {
+        Some((at, _)) => format!("{}…", line[..at].trim_end()),
+        None if line.is_empty() || line.ends_with(['.', '!', '?', '…', '。']) => line,
+        None => format!("{line}."),
+    }
+}
+
 pub(crate) fn plain_notes(markdown: &str) -> String {
     let mut out = String::new();
     let mut blank_run = 0;
@@ -238,6 +267,19 @@ mod tests {
         assert_eq!(without_summary("Music player for local libraries.", summary), "");
         assert_eq!(without_summary("A player.\n\nFeatures", summary), "A player.\n\nFeatures");
         assert_eq!(without_summary("Anything", ""), "Anything");
+    }
+
+    #[test]
+    fn release_notes_in_brief() {
+        let listed = "## What's new\n\n- **Split** panes\n- A faster [file finder](https://x.example)\n* Language servers start on their own.\n- Fourth";
+        assert_eq!(
+            brief_notes(listed),
+            "Split panes  ·  A faster file finder  ·  Language servers start on their own."
+        );
+        assert_eq!(brief_notes("# 3.0\n\nA rewrite of the editor"), "A rewrite of the editor.");
+        assert_eq!(brief_notes("Done!"), "Done!");
+        assert_eq!(brief_notes("## Only a heading"), "");
+        assert!(brief_notes(&"word ".repeat(80)).ends_with('…'));
     }
 
     #[test]

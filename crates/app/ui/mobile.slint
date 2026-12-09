@@ -3,7 +3,7 @@
 import { Theme } from "theme.slint";
 import { Store } from "types.slint";
 import { Busy, ChipRow, ChoiceChip, EmptyState, SearchField, Appear, FadeIn, Press } from "widgets.slint";
-import { AppRow, RowPanel, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, UpdatesBanner, Welcome } from "lists.slint";
+import { ActivityStrip, OnePick, AppRow, RowPanel, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody } from "library.slint";
 import { SettingsBody } from "settings-page.slint";
@@ -196,11 +196,17 @@ export component MobileShell inherits Rectangle {
                             VerticalLayout {
                                 alignment: start;
                                 padding-bottom: 16px;
+                                if Store.activity-running > 0 : HorizontalLayout {
+                                    padding-left: 16px;
+                                    padding-right: 16px;
+                                    padding-bottom: 8px;
+                                    ActivityStrip { compact: true; }
+                                }
                                 if Store.updates-count > 0 : HorizontalLayout {
                                     padding-left: 16px;
                                     padding-right: 16px;
                                     padding-bottom: 8px;
-                                    UpdatesBanner { }
+                                    UpdatesBanner { compact: true; }
                                 }
                                 if Store.show-welcome : HorizontalLayout {
                                     padding-left: 16px;
@@ -231,16 +237,41 @@ export component MobileShell inherits Rectangle {
                                         padding: 12px;
                                         NewVersionBanner { section: section; compact: true; }
                                     }
-                                    if (Store.category == "" && section.look != 1 && section.look != 2) || Store.category == section.title : VerticalLayout {
+                                    if Store.category == "" && section.look == 4 : HorizontalLayout {
+                                        padding: 12px;
+                                        OnePick { app: section.apps[0]; look: Store.pick-looks[section.pick]; compact: true; }
+                                    }
+                                    if section.look != 4 && ((Store.category == "" && section.look != 1 && section.look != 2) || Store.category == section.title) : VerticalLayout {
                                         HorizontalLayout {
-                                            height: 40px;
                                             padding-left: 16px;
-                                            Text {
-                                                text: section.title;
-                                                color: Theme.text-dim;
-                                                font-size: Theme.text-body;
-                                                font-weight: 700;
-                                                vertical-alignment: center;
+                                            padding-right: 16px;
+                                            padding-top: 10px;
+                                            padding-bottom: 8px;
+                                            spacing: 8px;
+                                            if section.marked : VerticalLayout {
+                                                alignment: start;
+                                                padding-top: 4px;
+                                                Rectangle {
+                                                    width: 8px;
+                                                    height: 8px;
+                                                    border-radius: 4px;
+                                                    background: Theme.source-hues[section.apps[0].source-hue];
+                                                }
+                                            }
+                                            VerticalLayout {
+                                                spacing: 1px;
+                                                Text {
+                                                    text: section.title;
+                                                    color: Theme.text-dim;
+                                                    font-size: Theme.text-body;
+                                                    font-weight: 700;
+                                                }
+                                                if section.note != "" : Text {
+                                                    text: section.note;
+                                                    color: Theme.text-dim;
+                                                    font-size: Theme.text-small;
+                                                    overflow: elide;
+                                                }
                                             }
                                         }
                                         // The start of each section; the rest is one press away.

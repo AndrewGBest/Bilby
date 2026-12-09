@@ -541,6 +541,7 @@
   "See review {} where it was written",
   "See the app",
   "See the game",
+  "See them",
   "See what takes room",
   "See what this download brought that can be installed",
   "Send",
@@ -848,10 +849,6 @@
    "{n} apps"
   ],
   [
-   "{n} app in your library has an update",
-   "{n} apps in your library have updates"
-  ],
-  [
    "{n} character typed",
    "{n} characters typed"
   ],
@@ -956,12 +953,20 @@
    "{n} updates available"
   ],
   [
+   "{n} update ready",
+   "{n} updates ready"
+  ],
+  [
    "{n} vote",
    "{n} votes"
   ],
   [
    "{n} year ago",
    "{n} years ago"
+  ],
+  [
+   "{}, {} and {n} more",
+   "{}, {} and {n} more"
   ]
  ],
  "messages": [
@@ -1221,6 +1226,8 @@
   "Choose how many stars first.",
   "Choose where to leave your review.",
   "Chosen",
+  "Chosen by Bilby, kept to what runs here",
+  "Chosen by Bilby, then from {}",
   "Chosen. Install it again to put in what this recipe needs.",
   "Chromium with Google's services taken out.",
   "Cider",
@@ -1404,6 +1411,7 @@
   "From then on {} keeps it up to date with the rest of the system",
   "From your own sources",
   "From {}",
+  "From {}, kept to what runs here",
   "GOG Galaxy app",
   "GOG Galaxy's service could not be set up in this game's Windows, so if the game looks for it, what it records may not reach your GOG account: {}",
   "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.",
@@ -2422,6 +2430,7 @@
   "{} Unpacked, so it runs here without FUSE.",
   "{} added to your library from this computer.",
   "{} added. Torrents it finds now show when you search.",
+  "{} and {}",
   "{} and {} available",
   "{} answered with an error",
   "{} answered with an error ({}).",
@@ -2521,6 +2530,7 @@
   "{}, accepted {}",
   "{}, from {}",
   "{}, from {}, over plain http",
+  "{}, {} and {}",
   "{}-try{}",
   "{}. It is in your app menu.",
   "{}: no such command here",
@@ -2536,6 +2546,7 @@
   "{}Saved to {}. Open it to finish installing.",
   "{}Set up to run through Proton.",
   "{}This bundle would also add {} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it.",
+  "{}’s own list, kept to what runs here",
   "{}’s own search",
   "“{}” could not be read: {}",
   "“{}” is not a package name.",

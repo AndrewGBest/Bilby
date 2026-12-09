@@ -1155,10 +1155,6 @@
   "{n} app",
   "{n} app"
  ],
- "{n} app in your library has an update": [
-  "{n} app della tua libreria ha un aggiornamento",
-  "{n} app della tua libreria hanno aggiornamenti"
- ],
  "{n} character typed": [
   "{n} carattere digitato",
   "{n} caratteri digitati"
@@ -2479,5 +2475,20 @@
  "Developer": "Sviluppatore",
  "Source": "Fonte",
  "{}’s own search": "La ricerca di {}",
- "Results for “{}”": "Risultati per «{}»"
+ "Results for “{}”": "Risultati per «{}»",
+ "Chosen by Bilby, kept to what runs here": "Scelte da Bilby, solo ciò che funziona qui",
+ "Chosen by Bilby, then from {}": "Scelte da Bilby, poi da {}",
+ "From {}, kept to what runs here": "Da {}, solo ciò che funziona qui",
+ "{}’s own list, kept to what runs here": "L’elenco di {}, solo ciò che funziona qui",
+ "{} and {}": "{} e {}",
+ "{}, {} and {}": "{}, {} e {}",
+ "{n} update ready": [
+  "{n} aggiornamento pronto",
+  "{n} aggiornamenti pronti"
+ ],
+ "{}, {} and {n} more": [
+  "{}, {} e altre {n}",
+  "{}, {} e altre {n}"
+ ],
+ "See them": "Vedi"
 }

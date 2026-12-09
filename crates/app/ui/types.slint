@@ -88,8 +88,12 @@ export struct Section {
     // first few as small tiles; 2 a banner of one app's new version, its first app;
     // 3 the day's picks, one at a time, turning on their own (a TV's row of them).
     look: int,
-    // A banner's line under its title.
+    // A banner's line under its title; a row's, how it was made.
     note: string,
+    // A row that is one source's own list: its heading has a dot of that source's colour.
+    marked: bool,
+    // 4 (look): one of the day's picks again, further down the page: which of them.
+    pick: int,
 }
 
 // Another page an app's makers name: what the button says and where it leads.
@@ -422,6 +426,11 @@ export global Store {
     in property <[AppCard]> picks;
     // What each pick is shown with, in the same order: its pictures once fetched.
     in property <[PickLook]> pick-looks;
+    // The big new version on the home page (there is one at most): what it brings, in a
+    // line from its release notes, and a picture of it. Empty until fetched, and where
+    // its source says nothing.
+    in property <string> update-brief;
+    in property <image> update-shot;
     // Same content arranged for the TV grid: library and search results come first.
     in property <[Section]> tv-rows;
     // The kinds of app there are, for the TV's page of categories: each a tile whose id
@@ -765,6 +774,9 @@ export global Store {
     // those with an update waiting first.
     in property <[LibraryRow]> everything;
     in property <int> updates-count;
+    // The first few apps with an update waiting, and all of their names in a line.
+    in property <[AppCard]> updates-ready;
+    in property <string> updates-names;
     // Every app with an update waiting, whoever installed it: the library's own and
     // those the system's tools look after. A TV shows them in one row.
     in property <int> updates-waiting;

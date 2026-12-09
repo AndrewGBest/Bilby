@@ -274,8 +274,19 @@ impl App {
         let rating = app.rating.or_else(|| self.catalog().rating_for(&app.id));
         // The one figure a tile always shows: what people think of it, else how many
         // use it, and what it costs where it costs anything.
-        let price =
-            if self.owns(&app.id) { i18n::tr("Owned") } else { i18n::tr(&app.price.clone().unwrap_or_default()) };
+        // Nothing named but nothing to pay either (Flathub, GitHub, F-Droid and the
+        // other sources that sell nothing) says so, as a store's own free game does.
+        // Not a web app: opening one costs nothing, but the service may well not.
+        let free = app.price.as_deref().is_none_or(|p| p.trim().is_empty())
+            && app.id.source != SourceKind::Web
+            && bilby_core::refine::cost(app) == Some(0);
+        let price = if self.owns(&app.id) {
+            i18n::tr("Owned")
+        } else if free {
+            i18n::tr("Free")
+        } else {
+            i18n::tr(&app.price.clone().unwrap_or_default())
+        };
         let mut stat = match rating {
             Some(r) => format!("★ {}  ·  {}", bilby_core::ratings::stars_text(r), i18n::tr(&ratings_text(r.count))),
             None => headline.clone(),

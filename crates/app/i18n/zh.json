@@ -1151,9 +1151,6 @@
  "{n} app": [
   "{n} 个应用"
  ],
- "{n} app in your library has an update": [
-  "应用库中有 {n} 个应用可更新"
- ],
  "{n} character typed": [
   "已输入 {n} 个字符"
  ],
@@ -2443,5 +2440,18 @@
  "Developer": "开发者",
  "Source": "来源",
  "{}’s own search": "{} 自己的搜索",
- "Results for “{}”": "“{}”的结果"
+ "Results for “{}”": "“{}”的结果",
+ "Chosen by Bilby, kept to what runs here": "由 Bilby 挑选，只保留能在此运行的",
+ "Chosen by Bilby, then from {}": "由 Bilby 挑选，其后来自 {}",
+ "From {}, kept to what runs here": "来自 {}，只保留能在此运行的",
+ "{}’s own list, kept to what runs here": "{} 自己的列表，只保留能在此运行的",
+ "{} and {}": "{} 和 {}",
+ "{}, {} and {}": "{}、{} 和 {}",
+ "{n} update ready": [
+  "{n} 个更新已准备好"
+ ],
+ "{}, {} and {n} more": [
+  "{}、{} 等另外 {n} 个"
+ ],
+ "See them": "查看"
 }

@@ -1151,9 +1151,6 @@
  "{n} app": [
   "앱 {n}개"
  ],
- "{n} app in your library has an update": [
-  "라이브러리의 앱 {n}개에 업데이트가 있습니다"
- ],
  "{n} character typed": [
   "{n}자 입력됨"
  ],
@@ -2443,5 +2440,18 @@
  "Developer": "개발자",
  "Source": "출처",
  "{}’s own search": "{} 자체 검색",
- "Results for “{}”": "“{}” 검색 결과"
+ "Results for “{}”": "“{}” 검색 결과",
+ "Chosen by Bilby, kept to what runs here": "Bilby가 고른 것, 여기서 실행되는 것만",
+ "Chosen by Bilby, then from {}": "Bilby가 고른 것, 이어서 {}에서",
+ "From {}, kept to what runs here": "{}에서, 여기서 실행되는 것만",
+ "{}’s own list, kept to what runs here": "{} 자체 목록, 여기서 실행되는 것만",
+ "{} and {}": "{} 및 {}",
+ "{}, {} and {}": "{}, {} 및 {}",
+ "{n} update ready": [
+  "업데이트 {n}개 준비됨"
+ ],
+ "{}, {} and {n} more": [
+  "{}, {} 외 {n}개"
+ ],
+ "See them": "보기"
 }

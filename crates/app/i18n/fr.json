@@ -1155,10 +1155,6 @@
   "{n} application",
   "{n} applications"
  ],
- "{n} app in your library has an update": [
-  "{n} application de votre bibliothèque a une mise à jour",
-  "{n} applications de votre bibliothèque ont une mise à jour"
- ],
  "{n} character typed": [
   "{n} caractère saisi",
   "{n} caractères saisis"
@@ -2479,5 +2475,20 @@
  "Developer": "Développeur",
  "Source": "Source",
  "{}’s own search": "La recherche de {}",
- "Results for “{}”": "Résultats pour « {} »"
+ "Results for “{}”": "Résultats pour « {} »",
+ "Chosen by Bilby, kept to what runs here": "Choisies par Bilby, seulement ce qui fonctionne ici",
+ "Chosen by Bilby, then from {}": "Choisies par Bilby, puis de {}",
+ "From {}, kept to what runs here": "De {}, seulement ce qui fonctionne ici",
+ "{}’s own list, kept to what runs here": "La liste de {}, seulement ce qui fonctionne ici",
+ "{} and {}": "{} et {}",
+ "{}, {} and {}": "{}, {} et {}",
+ "{n} update ready": [
+  "{n} mise à jour prête",
+  "{n} mises à jour prêtes"
+ ],
+ "{}, {} and {n} more": [
+  "{}, {} et {n} autre",
+  "{}, {} et {n} autres"
+ ],
+ "See them": "Les voir"
 }
