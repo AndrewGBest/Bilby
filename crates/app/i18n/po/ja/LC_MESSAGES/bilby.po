@@ -1931,6 +1931,10 @@ msgctxt "TvShell"
 msgid "Never"
 msgstr "しない"
 
+msgctxt "CornerPill"
+msgid "New version"
+msgstr "新バージョン"
+
 msgctxt "Picks"
 msgid "Next pick"
 msgstr "次のおすすめ"
@@ -2106,6 +2110,10 @@ msgstr "オン"
 msgctxt "TvShell"
 msgid "On"
 msgstr "オン"
+
+msgctxt "SaleBanner"
+msgid "On sale now"
+msgstr "セール中"
 
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
@@ -2990,6 +2998,14 @@ msgstr "セキュリティ"
 msgctxt "VerdictLine"
 msgid "Security details"
 msgstr "セキュリティの詳細"
+
+msgctxt "SaleBanner"
+msgid "See all"
+msgstr "すべて表示"
+
+msgctxt "SaleBanner"
+msgid "See all {0} in {1}"
+msgstr "{1} の {0} 件をすべて表示"
 
 msgctxt "SafetyPanel"
 msgid "See it on {}"

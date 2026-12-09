@@ -340,3 +340,48 @@ fn a_heavy_list_is_fetched_only_at_the_end_of_the_home_page() {
         assert_eq!(row.apps.row_data(0).unwrap().name, "Pebble Notes", "newest first");
     }
 }
+
+/// What a games store has on sale is a banner of its own on a desktop and a phone: how
+/// many there are and from where, the first few with their prices, and the rest a
+/// press away. A TV keeps the row, with the same line beside its title.
+#[test]
+fn what_is_on_sale_is_a_banner_of_its_own() {
+    // (A phone and a desktop share the rows and the banner; a phone draws only the rows
+    // near the screen, so the banner, far down, is pressed here on a desktop.)
+    let phone = start("linux-x64-fedora", Shell::Mobile);
+    let sale = phone.store().get_sections().iter().find(|row| row.title == "On sale").expect("the demo's Steam");
+    assert_eq!((sale.look, sale.note.as_str()), (1, "4 games you can run, from Steam"));
+    let s = start("linux-x64-fedora", Shell::Desktop);
+    assert!(s.has("On sale now") && s.has("4 games you can run, from Steam"));
+    assert!(s.has("Hollow Peaks") && s.has("Usually $19.99"));
+    s.click("See all 4 in On sale");
+    assert_eq!(s.store().get_category(), "On sale");
+    assert!(!s.has("On sale now"), "in full, it is a list like any other");
+    assert!(s.has("Small Orchard"));
+    let tv = start("linux-x64-fedora", Shell::Tv);
+    let row = tv.store().get_tv_rows().iter().find(|row| row.title == "On sale").expect("on a TV too");
+    assert_eq!((row.apps.row_count(), row.note.as_str()), (4, "4 games you can run, from Steam"));
+}
+
+/// A new major version of an app the person has is a banner of its own, under the
+/// first rows, that opens the app's page; a smaller update is only marked on its card.
+#[test]
+fn a_big_new_version_has_a_banner_and_a_small_one_does_not() {
+    let seed = r#"{"settings":{"welcomed":true},"library":[
+        {"id":"github:tidewave/tidewave","name":"Tidewave","version":"v2.8.0","installed_at":1790000000},
+        {"id":"github:kestrel-sh/kestrel","name":"Kestrel","version":"v1.20.0","installed_at":1790000500}]}"#;
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let s = start_with("linux-x64-fedora", shell, Some(seed));
+        s.app.check_updates(&s.ui, false);
+        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        let big: Vec<bilby::Section> = rows.iter().filter(|row| row.look == 2).collect();
+        assert_eq!(big.len(), 1, "{shell:?}: Kestrel's 1.21 is a small step");
+        assert_eq!((big[0].title.as_str(), big[0].note.as_str()), ("Tidewave 3.4.0 is out", "You have 2.8.0."));
+        assert_eq!(big[0].apps.row_data(0).unwrap().id, "github:tidewave/tidewave");
+        // (A phone draws only the rows near the screen: pressed on a desktop.)
+        if shell == Shell::Desktop {
+            s.activate("Tidewave 3.4.0 is out");
+            assert_eq!(s.store().get_app().id, "github:tidewave/tidewave", "{shell:?}: it opens the page");
+        }
+    }
+}

@@ -77,11 +77,31 @@ impl App {
         };
         // Built once and shared with the TV's rows below: the same tiles, not a second set.
         let mut home = to_sections(&featured);
+        // What a games store has on sale is a banner of its own on a desktop and a phone,
+        // saying how many there are and from where; a TV shows the row with the same line.
+        for (row, list) in home.iter_mut().zip(&featured) {
+            if list.title == "On sale" {
+                let mut from: Vec<&str> = Vec::new();
+                for app in &list.apps {
+                    if !from.contains(&app.id.source.label()) {
+                        from.push(app.id.source.label());
+                    }
+                }
+                let said =
+                    i18n::trn("{n} game you can run, from {}", "{n} games you can run, from {}", list.apps.len());
+                row.look = 1;
+                row.note = said.replace("{}", &from.join(", ")).into();
+            }
+        }
         // The games played last, first of all: what the person is most likely to want.
         // (Not in a category being browsed: that page is the category's.)
         if browsing.is_none() {
             if let Some(row) = self.continue_row() {
                 home.insert(0, row);
+            }
+            // A big new version of something the person has, under the first rows.
+            if let Some(row) = self.big_update_row() {
+                home.insert(2.min(home.len()), row);
             }
         }
         store.set_sections(ModelRc::new(VecModel::from(home.clone())));

@@ -1934,6 +1934,10 @@ msgctxt "TvShell"
 msgid "Never"
 msgstr "Jamais"
 
+msgctxt "CornerPill"
+msgid "New version"
+msgstr "Nouvelle version"
+
 msgctxt "Picks"
 msgid "Next pick"
 msgstr "Sélection suivante"
@@ -2109,6 +2113,10 @@ msgstr "Activé"
 msgctxt "TvShell"
 msgid "On"
 msgstr "Activé"
+
+msgctxt "SaleBanner"
+msgid "On sale now"
+msgstr "En promotion"
 
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
@@ -2993,6 +3001,14 @@ msgstr "Sécurité"
 msgctxt "VerdictLine"
 msgid "Security details"
 msgstr "Détails de sécurité"
+
+msgctxt "SaleBanner"
+msgid "See all"
+msgstr "Tout voir"
+
+msgctxt "SaleBanner"
+msgid "See all {0} in {1}"
+msgstr "Tout voir ({0}) dans {1}"
 
 msgctxt "SafetyPanel"
 msgid "See it on {}"

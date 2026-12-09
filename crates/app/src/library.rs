@@ -776,6 +776,35 @@ impl App {
         }
     }
 
+    /// A new major version of an app the person has (2.8 to 3.0), worth more than the
+    /// mark on its card: a banner of its own on the home page, which opens its page.
+    /// The newest such of them, if any; a smaller update is only marked on its card.
+    pub(crate) fn big_update_row(&self) -> Option<Section> {
+        let state = self.state();
+        let updates = self.updates.lock().unwrap();
+        let (app, version) = state
+            .library
+            .iter()
+            .filter_map(|app| match updates.get(&app.id) {
+                Some(bilby_core::catalog::UpdateStatus::Available { version, .. })
+                    if bilby_core::version::is_major_step(&app.version, version) =>
+                {
+                    Some((app, version.clone()))
+                }
+                _ => None,
+            })
+            .max_by_key(|(app, _)| app.installed_at)?;
+        drop(updates);
+        let card = self.library_card(app);
+        let bare = |v: &str| v.trim_start_matches(['v', 'V']).to_string();
+        Some(Section {
+            title: crate::l(format!("{} {} is out", app.name, bare(&version))),
+            note: crate::l(format!("You have {}.", bare(&app.version))),
+            apps: ModelRc::new(VecModel::from(vec![card])),
+            look: 2,
+        })
+    }
+
     /// "Continue playing": the person's games, by when they were last played, newest
     /// first: those in the library (Bilby's own count, and what their store says) and
     /// those the Steam app installed (what Steam says). Each says how long it was

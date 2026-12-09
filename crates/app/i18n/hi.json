@@ -2463,5 +2463,15 @@
  "Tell GOG how long you play": "GOG को बताएँ कि आप कितनी देर खेलते हैं",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "जब Bilby से शुरू किया गया कोई GOG गेम खत्म होता है, तो Bilby GOG Galaxy की तरह GOG को बताता है कि आपने उसे कब और कितने मिनट खेला, ताकि वह समय आपके GOG खाते में दिखे। अगर GOG से संपर्क नहीं हो पाता, तो Bilby अगली बार संपर्क होने पर बताता है। गेम के बारे में और कुछ नहीं भेजा जाता।",
  "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Windows के लिए बना है: GOG पर इसका Linux संस्करण नहीं है। खरीदने के बाद यह Linux पर Proton के ज़रिए चलता है, जो अधिकांश गेम के लिए काम करता है, पर सभी के लिए नहीं।",
- "Usually {}": "सामान्य कीमत {}"
+ "Usually {}": "सामान्य कीमत {}",
+ "New version": "नया संस्करण",
+ "On sale now": "अभी सेल में",
+ "See all": "सभी देखें",
+ "See all {0} in {1}": "{1} में सभी {0} देखें",
+ "You have {}.": "आपके पास संस्करण {} है।",
+ "{} {} is out": "{} {} आ गया है",
+ "{n} game you can run, from {}": [
+  "{n} गेम जो यहाँ चलता है, {} से",
+  "{n} गेम जो यहाँ चलते हैं, {} से"
+ ]
 }

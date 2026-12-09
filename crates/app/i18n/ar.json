@@ -2603,5 +2603,19 @@
  "Tell GOG how long you play": "إبلاغ GOG بمدة لعبك",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "عندما تنتهي لعبة من GOG بدأتها من Bilby، يُبلغ Bilby متجر GOG بوقت لعبك وبعدد الدقائق، كما يفعل GOG Galaxy، حتى يظهر هذا الوقت في حسابك على GOG. إذا تعذّر الوصول إلى GOG، يُبلغه Bilby في المرة التالية التي يستطيع فيها. لا يُرسَل أي شيء آخر عن اللعبة.",
  "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "مصمَّم لـ Windows: لا توجد لدى GOG نسخة منه لـ Linux. بعد شرائه يعمل على Linux عبر Proton، الذي ينجح مع معظم الألعاب لا كلها.",
- "Usually {}": "السعر المعتاد {}"
+ "Usually {}": "السعر المعتاد {}",
+ "New version": "إصدار جديد",
+ "On sale now": "معروض بتخفيض الآن",
+ "See all": "عرض الكل",
+ "See all {0} in {1}": "عرض كل {0} في {1}",
+ "You have {}.": "لديك الإصدار {}.",
+ "{} {} is out": "صدر {} {}",
+ "{n} game you can run, from {}": [
+  "{n} لعبة تعمل هنا، من {}",
+  "{n} لعبة تعمل هنا، من {}",
+  "{n} لعبتان تعملان هنا، من {}",
+  "{n} ألعاب تعمل هنا، من {}",
+  "{n} لعبة تعمل هنا، من {}",
+  "{n} لعبة تعمل هنا، من {}"
+ ]
 }

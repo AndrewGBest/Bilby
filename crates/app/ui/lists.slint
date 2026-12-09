@@ -1,7 +1,7 @@
 // An app as lists show it (a tile, a row), and the banners that sit above lists.
 
 import { Theme } from "theme.slint";
-import { AppCard, Store } from "types.slint";
+import { AppCard, Section, Store } from "types.slint";
 import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press } from "widgets.slint";
 
 // Where an app comes from: its source's colour and name, with a dot for each other
@@ -68,6 +68,8 @@ export component SourceChip inherits Rectangle {
 export component CornerPill inherits Rectangle {
     in property <AppCard> app;
     in property <length> font-size: Theme.text-small;
+    // On a narrow card (a TV's), shorter words, so that the source beside it keeps its name.
+    in property <bool> narrow;
     // 1 an update, 2 installed, 3 a caution, 4 on sale, 0 nothing to say.
     out property <int> says: app.has-update ? 1 : app.installed && !app.recent ? 2 : app.alert != "" ? 3 : app.was != "" && app.discount != "" ? 4 : 0;
     property <color> tone: says == 3 ? Theme.warn : says == 4 ? Theme.ok : Theme.accent;
@@ -79,7 +81,7 @@ export component CornerPill inherits Rectangle {
     border-width: says == 2 ? 1px : 0px;
     border-color: Theme.accent;
     label := Text {
-        text: says == 1 ? @tr("Update available") : says == 2 ? @tr("Installed") : says == 3 ? app.alert : app.discount;
+        text: says == 1 ? (root.narrow ? @tr("New version") : @tr("Update available")) : says == 2 ? @tr("Installed") : says == 3 ? app.alert : app.discount;
         color: says == 1 ? Theme.on-accent : root.tone;
         font-size: root.font-size;
         font-weight: 700;
@@ -305,6 +307,160 @@ export component Picks inherits Rectangle {
     }
 }
 
+// One game on sale, small, in the banner of what is on sale: its picture, how much is
+// off, its name and its prices.
+component SaleTile inherits Rectangle {
+    in property <AppCard> app;
+    border-radius: 14px;
+    background: ta.pressed ? Theme.stroke : ta.has-hover ? Theme.surface.mix(Theme.surface-2, 0.6) : Theme.surface;
+    border-width: fs.has-focus ? 2px : 1px;
+    border-color: fs.has-focus ? Theme.focus : ta.has-hover ? Theme.accent.with-alpha(0.5) : Theme.stroke;
+    accessible-role: button;
+    accessible-label: app.name;
+    accessible-description: app.summary;
+    accessible-action-default => { Store.open(app.id); }
+    animate background, border-color { duration: Theme.quick; }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == " ") {
+                Store.open(app.id);
+                return accept;
+            }
+            reject
+        }
+        ta := TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                Store.play(1);
+                Store.open(app.id);
+            }
+        }
+    }
+    VerticalLayout {
+        padding: 12px;
+        spacing: 8px;
+        HorizontalLayout {
+            spacing: 8px;
+            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: 40px; }
+            Rectangle { horizontal-stretch: 1; }
+            VerticalLayout {
+                alignment: start;
+                CornerPill { app: root.app; }
+            }
+        }
+        Text { text: app.name; color: Theme.text; font-size: Theme.text-label; font-weight: 700; overflow: elide; }
+        Price { app: root.app; alignment: start; }
+    }
+}
+
+// What is on sale, as a banner among the rows: how many there are and from where, the
+// first few as small tiles with their prices, and the rest one press away.
+export component SaleBanner inherits Rectangle {
+    in property <Section> section;
+    in property <bool> compact;
+    property <int> columns: compact ? 2 : 4;
+    property <int> shown: Math.min(compact ? 4 : 4, section.apps.length);
+    property <length> gap: 12px;
+    property <length> pad: compact ? 14px : 20px;
+    property <length> tile-w: (self.width - 2 * pad - (columns - 1) * gap) / columns;
+    property <length> tile-h: 124px;
+    property <int> lines: Math.ceil(shown / columns);
+    border-radius: 18px;
+    background: Theme.surface.mix(Theme.ok, 0.92);
+    border-width: 1px;
+    border-color: Theme.ok.with-alpha(0.3);
+    height: head.preferred-height + pad * 2 + 14px + lines * tile-h + (lines - 1) * gap;
+    head := HorizontalLayout {
+        x: pad;
+        y: pad;
+        width: parent.width - 2 * pad;
+        height: self.preferred-height;
+        spacing: 12px;
+        VerticalLayout {
+            spacing: 2px;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            Text { text: @tr("On sale now"); color: Theme.text; font-size: 20px; font-weight: 800; overflow: elide; }
+            Text { text: section.note; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
+        }
+        VerticalLayout {
+            alignment: center;
+            horizontal-stretch: 0;
+            ChoiceChip {
+                text: @tr("See all");
+                selected: false;
+                accessible-label: @tr("See all {0} in {1}", section.apps.length, section.title);
+                clicked => { Store.category = section.title; Store.browse-category(section.title); }
+            }
+        }
+    }
+    for i in root.shown : SaleTile {
+        x: pad + Math.mod(i, columns) * (tile-w + gap);
+        y: head.y + head.preferred-height + 14px + floor(i / columns) * (tile-h + gap);
+        width: tile-w;
+        height: tile-h;
+        app: section.apps[i];
+    }
+}
+
+// A new major version of an app the person has, as a banner among the rows: what it
+// is, that it is out, and which version they have. The whole banner opens its page,
+// where the update is.
+export component NewVersionBanner inherits Rectangle {
+    in property <Section> section;
+    in property <bool> compact;
+    property <AppCard> app: section.apps[0];
+    height: inner.preferred-height;
+    border-radius: 18px;
+    background: ta.has-hover ? CardLook.background(app).mix(Theme.surface-2, 0.4) : CardLook.background(app);
+    border-width: fs.has-focus ? 2px : 1px;
+    border-color: fs.has-focus ? Theme.focus : Theme.accent.with-alpha(0.45);
+    accessible-role: button;
+    accessible-label: section.title;
+    accessible-description: section.note;
+    accessible-action-default => { Store.open(app.id); }
+    animate background, border-color { duration: Theme.quick; }
+    fs := FocusScope {
+        focus-on-click: false;
+        key-pressed(event) => {
+            if (event.text == Key.Return || event.text == " ") {
+                Store.open(app.id);
+                return accept;
+            }
+            reject
+        }
+        ta := TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                Store.play(1);
+                Store.open(app.id);
+            }
+        }
+    }
+    inner := HorizontalLayout {
+        padding: compact ? 14px : 20px;
+        spacing: compact ? 12px : 18px;
+        VerticalLayout {
+            alignment: center;
+            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 48px : 64px; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 4px;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            Text { text: section.title; color: Theme.text; font-size: compact ? 17px : 20px; font-weight: 800; wrap: word-wrap; }
+            Text { text: app.summary != "" ? app.summary + "  " + section.note : section.note; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
+        }
+        // (On a phone the title says it alone: beside a pill it was cut short.)
+        if !compact : VerticalLayout {
+            alignment: center;
+            CornerPill { app: root.app; }
+        }
+    }
+}
+
 // How a card is drawn for what is true of it: what is installed steps back, so that
 // what is not yet here stands out; what has an update waiting comes forward a little.
 // (In the light theme a card is already white, so only its edge and its corner say so.)
@@ -331,6 +487,8 @@ export component CardFace inherits VerticalLayout {
     in property <length> small: Theme.text-small;
     in property <length> body: Theme.text-body;
     in property <length> name: 16px;
+    // A TV's card, narrower for its words than a desktop's.
+    in property <bool> narrow;
     padding: root.pad;
     spacing: root.gap;
     HorizontalLayout {
@@ -349,7 +507,7 @@ export component CardFace inherits VerticalLayout {
                 visible: root.app.source-hue > 0;
             }
         }
-        CornerPill { app: root.app; font-size: root.small; }
+        CornerPill { app: root.app; font-size: root.small; narrow: root.narrow; }
     }
     HorizontalLayout {
         spacing: root.gap + 2px;

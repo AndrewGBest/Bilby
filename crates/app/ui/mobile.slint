@@ -3,7 +3,7 @@
 import { Theme } from "theme.slint";
 import { Store } from "types.slint";
 import { Busy, ChipRow, ChoiceChip, EmptyState, SearchField, Appear, FadeIn, Press } from "widgets.slint";
-import { AppRow, RowPanel, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, UpdatesBanner, Welcome } from "lists.slint";
+import { AppRow, RowPanel, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody } from "library.slint";
 import { SettingsBody } from "settings-page.slint";
@@ -221,7 +221,17 @@ export component MobileShell inherits Rectangle {
                                     // A row that comes into view says so: a website's icon is fetched
                                     // from the site itself, so only for rows the person has seen.
                                     changed in-view => { if (self.in-view) { Store.row-seen(section.title); } }
-                                    if Store.category == "" || Store.category == section.title : VerticalLayout {
+                                    // What is on sale, as a banner of its own while every row is shown.
+                                    if Store.category == "" && section.look == 1 : HorizontalLayout {
+                                        padding: 12px;
+                                        SaleBanner { section: section; compact: true; }
+                                    }
+                                    // A big new version of something the person has.
+                                    if Store.category == "" && section.look == 2 : HorizontalLayout {
+                                        padding: 12px;
+                                        NewVersionBanner { section: section; compact: true; }
+                                    }
+                                    if (Store.category == "" && section.look != 1 && section.look != 2) || Store.category == section.title : VerticalLayout {
                                         HorizontalLayout {
                                             height: 40px;
                                             padding-left: 16px;

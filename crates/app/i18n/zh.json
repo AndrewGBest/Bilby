@@ -2428,5 +2428,14 @@
  "Tell GOG how long you play": "告诉 GOG 你玩了多久",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "当你从 Bilby 启动的 GOG 游戏结束时，Bilby 会像 GOG Galaxy 一样告诉 GOG 你何时玩了它以及玩了多少分钟，让这段时间显示在你的 GOG 账户中。如果无法连接 GOG，Bilby 会在下次可以时告诉它。不会发送关于该游戏的其他任何信息。",
  "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "为 Windows 制作:GOG 没有它的 Linux 版本。购买后可通过 Proton 在 Linux 上运行,大多数游戏都能运行,但并非全部。",
- "Usually {}": "原价 {}"
+ "Usually {}": "原价 {}",
+ "New version": "新版本",
+ "On sale now": "正在促销",
+ "See all": "查看全部",
+ "See all {0} in {1}": "查看 {1} 中的全部 {0} 项",
+ "You have {}.": "你的版本是 {}。",
+ "{} {} is out": "{} {} 已发布",
+ "{n} game you can run, from {}": [
+  "{n} 款可在此运行的游戏，来自 {}"
+ ]
 }

@@ -1931,6 +1931,10 @@ msgctxt "TvShell"
 msgid "Never"
 msgstr "안 함"
 
+msgctxt "CornerPill"
+msgid "New version"
+msgstr "새 버전"
+
 msgctxt "Picks"
 msgid "Next pick"
 msgstr "다음 추천"
@@ -2106,6 +2110,10 @@ msgstr "켬"
 msgctxt "TvShell"
 msgid "On"
 msgstr "켬"
+
+msgctxt "SaleBanner"
+msgid "On sale now"
+msgstr "지금 할인 중"
 
 msgctxt "GitHubLeave"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
@@ -2990,6 +2998,14 @@ msgstr "보안"
 msgctxt "VerdictLine"
 msgid "Security details"
 msgstr "보안 세부 정보"
+
+msgctxt "SaleBanner"
+msgid "See all"
+msgstr "모두 보기"
+
+msgctxt "SaleBanner"
+msgid "See all {0} in {1}"
+msgstr "{1}의 {0}개 모두 보기"
 
 msgctxt "SafetyPanel"
 msgid "See it on {}"

@@ -2498,5 +2498,16 @@
  "Tell GOG how long you play": "Сообщать GOG, сколько вы играете",
  "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.": "Когда игра из GOG, запущенная из Bilby, завершается, Bilby сообщает GOG, когда вы в неё играли и сколько минут, как это делает GOG Galaxy, чтобы время отображалось в вашем аккаунте GOG. Если GOG недоступен, Bilby сообщит об этом в следующий раз, когда сможет. Больше ничего об игре не отправляется.",
  "Made for Windows: GOG has no Linux version of it. Once bought, it runs on Linux through Proton, which works for most games but not all.": "Сделано для Windows: версии для Linux в GOG нет. После покупки игра запускается в Linux через Proton, который подходит для большинства игр, но не для всех.",
- "Usually {}": "Обычная цена: {}"
+ "Usually {}": "Обычная цена: {}",
+ "New version": "Новая версия",
+ "On sale now": "Сейчас со скидкой",
+ "See all": "Показать все",
+ "See all {0} in {1}": "Показать все ({0}) в разделе «{1}»",
+ "You have {}.": "У вас версия {}.",
+ "{} {} is out": "Вышла версия {} {}",
+ "{n} game you can run, from {}": [
+  "{n} игра, которая здесь запустится, из {}",
+  "{n} игры, которые здесь запустятся, из {}",
+  "{n} игр, которые здесь запустятся, из {}"
+ ]
 }

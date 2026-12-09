@@ -47,6 +47,7 @@ component TvTile inherits Rectangle {
             small: 12 * u;
             body: 12 * u;
             name: 15 * u;
+            narrow: true;
         }
     }
 }
@@ -3504,8 +3505,11 @@ export component TvShell inherits Rectangle {
                         if section.look != 3 : Text {
                             x: margin;
                             y: 0;
+                            width: parent.width - 2 * margin;
                             height: 20 * u;
-                            text: section.title;
+                            // A banner's line beside its title (how many are on sale, from where).
+                            text: section.note != "" ? section.title + "  ·  " + section.note : section.title;
+                            overflow: elide;
                             color: r == root.cur-row ? Theme.text : Theme.text-dim;
                             font-size: 13 * u;
                             font-weight: 700;

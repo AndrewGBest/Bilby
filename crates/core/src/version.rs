@@ -135,6 +135,16 @@ pub fn is_newer(candidate: &str, installed: &str) -> bool {
     }
 }
 
+/// Is going from `installed` to `offered` a new major version: its first number larger
+/// (2.8 to 3.0), as a project marks a release with much in it? Not for a version that
+/// is a date (2025.12 to 2026.1), whose first number grows every year whatever is new;
+/// nor for a test build, which is not offered as the update.
+pub fn is_major_step(installed: &str, offered: &str) -> bool {
+    let (Some(from), Some(to)) = (parse(installed), parse(offered)) else { return false };
+    let (Some(&a), Some(&b)) = (from.numbers.first(), to.numbers.first()) else { return false };
+    from.epoch == to.epoch && to.pre.is_none() && b > a && b < 1000
+}
+
 /// Is `offered` newer than `installed` for an app from this source? A system's own
 /// packages are ordered by its package manager's rules (dpkg's, rpm's); the rest as
 /// release tags are. Decided here, once, so that the update check and the app's page
@@ -320,6 +330,17 @@ fn rpmvercmp(a: &str, b: &str) -> Ordering {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_major_step_is_a_larger_first_number_and_not_a_date() {
+        assert!(is_major_step("v2.8.1", "v3.0.0"));
+        assert!(is_major_step("1.20", "2"));
+        assert!(!is_major_step("v1.20.0", "v1.21.0"), "a smaller step");
+        assert!(!is_major_step("3.0", "2.9"), "a step back");
+        assert!(!is_major_step("2025.12", "2026.1"), "a date");
+        assert!(!is_major_step("2.9", "3.0-beta.1"), "a test build");
+        assert!(!is_major_step("", "3.0"));
+    }
 
     #[test]
     fn ordering() {
