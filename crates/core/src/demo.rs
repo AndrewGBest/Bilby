@@ -823,6 +823,80 @@ impl crate::source::Source for NewOnFDroid {
     }
 }
 
+/// Made-up games on a made-up Steam: four on sale, one new at its full price, so a
+/// sale shows the way a real one does. (id, name, maker, summary, usual and present
+/// price in cents, whether there is a Linux build.)
+const STEAM_GAMES: &[(u64, &str, &str, &str, u64, u64, bool)] = &[
+    (
+        4_100_010,
+        "Hollow Peaks",
+        "Tarn Studio",
+        "A quiet climbing game about finding the way back down. (Fictional game.)",
+        1999,
+        599,
+        true,
+    ),
+    (
+        4_100_020,
+        "Copper Road",
+        "Wren & Ash",
+        "Drive a mail van across a country that keeps changing its maps. (Fictional game.)",
+        2499,
+        1249,
+        false,
+    ),
+    (
+        4_100_030,
+        "Tidewright",
+        "Low Tide Games",
+        "Build harbours that the sea is allowed to take back. (Fictional game.)",
+        1499,
+        974,
+        true,
+    ),
+    (4_100_040, "Small Orchard", "Quince", "Tend twelve trees through forty years. (Fictional game.)", 999, 199, true),
+    (
+        4_100_050,
+        "Kiln and Kettle",
+        "Tarn Studio",
+        "Run a pottery in a village that wants everything glazed blue. (Fictional game.)",
+        2999,
+        2999,
+        true,
+    ),
+];
+
+/// A made-up game as Steam's front page lists it.
+fn steam_special(game: &(u64, &str, &str, &str, u64, u64, bool)) -> Value {
+    let (id, name, _, _, usual, now, linux) = *game;
+    json!({ "id": id, "type": 0, "name": name, "discounted": now < usual,
+        "discount_percent": ((usual - now) * 100 + usual / 2) / usual, "original_price": usual, "final_price": now,
+        "currency": "USD", "windows_available": true, "mac_available": true, "linux_available": linux,
+        "header_image": steam_picture(id) })
+}
+
+/// The wide picture of a made-up game: drawn like the fictional READMEs' screenshots.
+fn steam_picture(id: u64) -> String {
+    format!("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{id}/docs/screenshot-1.png")
+}
+
+/// A made-up game's page, as Steam's `appdetails` gives it.
+fn steam_details(game: &(u64, &str, &str, &str, u64, u64, bool)) -> Value {
+    let (id, name, maker, summary, usual, now, linux) = *game;
+    let money = |cents: u64| format!("${}.{:02}", cents / 100, cents % 100);
+    json!({ id.to_string(): { "success": true, "data": {
+        "name": name, "steam_appid": id, "is_free": false, "short_description": summary,
+        "about_the_game": summary, "developers": [maker],
+        "platforms": { "windows": true, "mac": true, "linux": linux },
+        "price_overview": { "currency": "USD", "final": now, "final_formatted": money(now),
+            "initial": usual, "initial_formatted": money(usual), "discount_percent": ((usual - now) * 100 + usual / 2) / usual },
+        "release_date": { "coming_soon": false, "date": "3 Oct, 2026" },
+        "header_image": steam_picture(id),
+        "recommendations": { "total": id % 9_000 + 400 },
+        "screenshots": [ { "path_full": format!("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/{id}/docs/screenshot-2.png") } ],
+    } } })
+}
+
 pub struct DemoHttp;
 
 /// The fictional GOG account's saves in GOG's cloud, by name: each as it is, and the
@@ -1156,6 +1230,36 @@ impl Http for DemoHttp {
             let results: Vec<Value> = AUR.iter().filter(|p| p.name == name).map(aur_json).collect();
             return Ok(json!({ "resultcount": results.len(), "results": results, "type": "multiinfo", "version": 5 })
                 .to_string());
+        }
+        // A made-up Steam's front page, and its games' pages.
+        if url.starts_with("https://store.steampowered.com/api/featuredcategories?") {
+            let (sale, new): (Vec<_>, Vec<_>) = STEAM_GAMES.iter().partition(|game| game.5 < game.4);
+            let list = |games: Vec<&(u64, &str, &str, &str, u64, u64, bool)>| -> Vec<Value> {
+                games.into_iter().map(steam_special).collect()
+            };
+            return Ok(
+                json!({ "specials": { "items": list(sale) }, "new_releases": { "items": list(new) } }).to_string()
+            );
+        }
+        if let Some(rest) = url.strip_prefix("https://store.steampowered.com/api/storesearch/?term=") {
+            let q = url_decode(rest.split('&').next().unwrap_or(""));
+            let items: Vec<Value> = STEAM_GAMES
+                .iter()
+                .filter(|game| matches(&q, &[game.1, game.3]))
+                .map(|&(id, name, _, _, usual, now, linux)| {
+                    json!({ "type": "app", "name": name, "id": id,
+                        "price": { "currency": "USD", "initial": usual, "final": now },
+                        "platforms": { "windows": true, "mac": true, "linux": linux },
+                        "tiny_image": steam_picture(id) })
+                })
+                .collect();
+            return Ok(json!({ "total": items.len(), "items": items }).to_string());
+        }
+        if let Some(rest) = url.strip_prefix("https://store.steampowered.com/api/appdetails?appids=") {
+            let key = rest.split('&').next().unwrap_or("");
+            if let Some(game) = STEAM_GAMES.iter().find(|game| game.0.to_string() == key) {
+                return Ok(steam_details(game).to_string());
+            }
         }
         Err(not_found())
     }

@@ -334,7 +334,9 @@ impl Catalog {
         }
         // F-Droid, for its list of what is new and nothing else (see `demo::NewOnFDroid`).
         let shared = catalog.http.clone();
-        catalog.sources.push(Arc::new(crate::demo::NewOnFDroid(crate::source::fdroid::FDroid::new(shared))));
+        catalog.sources.push(Arc::new(crate::demo::NewOnFDroid(crate::source::fdroid::FDroid::new(shared.clone()))));
+        // A made-up Steam, so that a sale and a game's price are seen as they would be.
+        catalog.sources.push(Arc::new(crate::source::steam::Steam::new(shared, &platform)));
         // The list of what everyone expects names real apps; this catalog is made up.
         catalog.essentials = false;
         catalog
