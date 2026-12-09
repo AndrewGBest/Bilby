@@ -1172,8 +1172,17 @@ impl Catalog {
         let letters =
             |text: &str| text.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect::<String>();
         let typed = letters(query);
-        let named_so = outcome.apps.iter().any(|app| letters(&app.name).contains(&typed));
-        if outcome.errors.is_empty() && !named_so && !typed.is_empty() {
+        // Only what can be installed here counts: an app shown for another device (a
+        // GitHub project with no file for this one) is not what was looked for.
+        let named_so = outcome
+            .apps
+            .iter()
+            .any(|app| app.install_label.as_deref() != Some(NOT_HERE) && letters(&app.name).contains(&typed));
+        // One store out of reach (GitHub's hourly limit, often) says nothing about the
+        // spelling, so the others' answers are still set right. Only when nothing
+        // answered at all is the search not made again: it would fail the same way.
+        let answered = outcome.errors.is_empty() || !outcome.apps.is_empty();
+        if answered && !named_so && !typed.is_empty() {
             // The names known without asking anyone: what the store lists itself,
             // the apps it keeps together by kind, and its categories.
             let featured = self.featured();
@@ -1606,6 +1615,109 @@ mod tests {
         assert_eq!(catalog.search("kestrel").meant, None);
         let nothing = catalog.search("qzxjvwpk");
         assert!(nothing.apps.is_empty() && nothing.meant.is_none());
+    }
+
+    /// A store that forgives misspelt words the way Flathub does: whatever is typed,
+    /// it answers with the same apps, the one meant among them but not first.
+    struct Forgiving;
+    impl Source for Forgiving {
+        fn kind(&self) -> SourceKind {
+            SourceKind::Web
+        }
+        fn available_on(&self, _: &Platform) -> bool {
+            true
+        }
+        fn search(&self, _: &str, _: usize) -> Result<Vec<AppSummary>> {
+            let app = |key: &str, name: &str| AppSummary::new(AppId::new(SourceKind::Web, key.to_string()), name);
+            Ok(vec![app("parabolic.example", "Parabolic"), app("stremio.example", "Stremio")])
+        }
+        fn search_hits_are_final(&self) -> Option<&'static str> {
+            Some("Web app")
+        }
+        fn summary(&self, key: &str) -> Result<AppSummary> {
+            Err(Error::NotFound(key.to_string()))
+        }
+        fn releases(&self, key: &str) -> Result<Vec<Release>> {
+            Err(Error::NotFound(key.to_string()))
+        }
+    }
+
+    /// A store that cannot be reached.
+    struct Down;
+    impl Source for Down {
+        fn kind(&self) -> SourceKind {
+            SourceKind::GitHub
+        }
+        fn available_on(&self, _: &Platform) -> bool {
+            true
+        }
+        fn search(&self, _: &str, _: usize) -> Result<Vec<AppSummary>> {
+            Err(Error::Network("the connection was interrupted".into()))
+        }
+        fn summary(&self, key: &str) -> Result<AppSummary> {
+            Err(Error::NotFound(key.to_string()))
+        }
+        fn releases(&self, key: &str) -> Result<Vec<Release>> {
+            Err(Error::NotFound(key.to_string()))
+        }
+    }
+
+    /// "streamio" on a TV whose GitHub limit was used up came back without Stremio
+    /// in the first row: one store failing kept the misspelling from being set right
+    /// for the stores that did answer.
+    #[test]
+    fn a_misspelt_name_is_set_right_when_another_store_cannot_be_reached() {
+        let platform = Platform::preset("linux-x64-debian").unwrap();
+        let sources: Vec<Arc<dyn Source>> = vec![Arc::new(Forgiving), Arc::new(Down)];
+        let mut catalog = Catalog::with_sources(platform, Arc::new(crate::demo::DemoHttp), sources, Index::default());
+        catalog.essentials = false;
+        let outcome = catalog.search("streamio");
+        assert!(!outcome.errors.is_empty(), "the store that is down is still reported");
+        assert_eq!(outcome.meant.as_deref(), Some("Stremio"));
+        assert_eq!(outcome.apps.first().map(|app| app.name.as_str()), Some("Stremio"));
+        // With no store answering, nothing is guessed at: there is nothing to set right.
+        let platform = Platform::preset("linux-x64-debian").unwrap();
+        let catalog =
+            Catalog::with_sources(platform, Arc::new(crate::demo::DemoHttp), vec![Arc::new(Down)], Index::default());
+        let outcome = catalog.search("streamio");
+        assert!(outcome.apps.is_empty() && outcome.meant.is_none());
+    }
+
+    /// GitHub, with a project actually named "streamio" that has no file for this
+    /// device (there are several: a Ruby library, a server run in Docker).
+    struct Elsewhere;
+    impl Source for Elsewhere {
+        fn kind(&self) -> SourceKind {
+            SourceKind::GitHub
+        }
+        fn available_on(&self, _: &Platform) -> bool {
+            true
+        }
+        fn search(&self, _: &str, _: usize) -> Result<Vec<AppSummary>> {
+            Ok(vec![AppSummary::new(AppId::new(SourceKind::GitHub, "someone/streamio".to_string()), "streamio")])
+        }
+        fn summary(&self, key: &str) -> Result<AppSummary> {
+            Err(Error::NotFound(key.to_string()))
+        }
+        fn releases(&self, _: &str) -> Result<Vec<Release>> {
+            Ok(Vec::new())
+        }
+    }
+
+    /// With apps for other devices shown, one of them carrying the misspelt name
+    /// kept Stremio out of the first row: what cannot be installed here does not
+    /// make the words typed a name the person could have meant to get.
+    #[test]
+    fn a_name_only_another_device_can_use_does_not_stop_a_misspelling_being_set_right() {
+        let platform = Platform::preset("linux-x64-debian").unwrap();
+        let sources: Vec<Arc<dyn Source>> = vec![Arc::new(Forgiving), Arc::new(Elsewhere)];
+        let mut catalog = Catalog::with_sources(platform, Arc::new(crate::demo::DemoHttp), sources, Index::default());
+        catalog.essentials = false;
+        catalog.show_everything = true;
+        let outcome = catalog.search("streamio");
+        assert_eq!(outcome.meant.as_deref(), Some("Stremio"));
+        assert_eq!(outcome.apps.first().map(|app| app.name.as_str()), Some("Stremio"));
+        assert!(outcome.apps.iter().any(|app| app.name == "streamio"), "still listed, last");
     }
 
     #[test]
