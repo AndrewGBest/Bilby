@@ -6,6 +6,143 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.4.0 (2026-12-08)
+
+### GOG
+
+- Games you own on GOG can be installed from Bilby. Sign in to GOG in Settings, and
+  a game of yours has "GOG installer" on its page: Bilby fetches it from GOG, checks
+  every file against what GOG says it should be, and sets it up. On Linux a game made
+  for Linux is unpacked into your Applications folder, and one made for Windows is set
+  up to run through Proton; both get an entry in the app menu. On Windows and macOS
+  the checked installer is opened for you to follow. The installer is kept in your
+  downloads folder, so installing again needs no second download.
+- A Windows game set up from your GOG library on Linux is looked up in the umu
+  database, which Lutris and Heroic use too: where it is known there, Proton applies
+  the fixes people have already worked out for that game. Bilby asks the database
+  with GOG's number for the game and nothing else.
+- The note on a GOG game made only for Windows no longer points to other launchers:
+  on Linux, Bilby installs and starts those games itself.
+- The Library lists the games you own on GOG and have not installed yet, by name
+  and picture, once you are signed in to GOG. Open one to install it. On a TV
+  they are a shelf of their own.
+- Extra content you own on GOG (DLC) installs into its game. Open it from the
+  game's page, under its add-ons, and press Install: Bilby fetches it with your
+  sign-in, checks it, and puts it into the game it is for. The game has to be
+  installed by Bilby first; the content's page says which game that is. Extra
+  content leaves your library when its game is removed, and removing the content
+  alone says that its files stay in the game.
+- A GOG game you own lists what comes with it (its soundtrack, manual, artbook,
+  wallpapers), each saved to your downloads folder with a press, on the TV too.
+- Saves of GOG games kept in GOG's cloud. For a GOG game Bilby runs through
+  Proton, newer saves come from GOG's cloud before it starts, and yours go there
+  after it ends. Nothing is ever deleted on either side, a copy of any save that is
+  replaced, on either side, is kept on your device, and when the saves changed in
+  both places Bilby asks which to keep. GOG has cloud saves only for the Windows and
+  Mac versions of games.
+- On Linux, achievements, statistics and leaderboard scores you earn in a GOG game
+  started from Bilby reach your GOG account: Bilby runs Comet in place of GOG Galaxy
+  while the game runs. Windows games that look for GOG Galaxy's service before
+  anything else (Cuphead and DOOM 3, among others) find a stand-in for it, set up
+  once in the game's own Windows. It can be switched off in Settings, under Accounts.
+- On Linux, when a GOG game you started from Bilby ends, Bilby tells GOG how long
+  you played, as GOG Galaxy does, so the time shows in your GOG account. Times GOG
+  could not be told yet are sent later. It can be switched off in Settings, under
+  Accounts.
+- A GOG game's page shows its achievements too, where GOG keeps them for you.
+- On a TV, signing in to GOG can be done with the remote: GOG's own sign-in page is
+  shown by Longboard, which asks before it signs Bilby in and then gets out of the
+  way. This needs a Longboard new enough to know how (newer than 0.3.39); with an
+  older one Bilby says so and opens its own sign-in window, as before.
+- On a TV you can also sign in to GOG with your phone: Settings shows a code to scan,
+  your phone signs in on GOG's own page in its own browser, and the result reaches
+  the TV sealed with a key that was shown only in the code on the TV's screen. Your
+  phone and the TV must be on the same home network.
+
+### Steam
+
+- Signing in to Steam also brings how long you have played each game and when
+  last, for games on this device or not. After a sign-in in Bilby's window, your
+  library and hours are brought up to date about once a day, with nothing on screen
+  and nothing to do; when Steam no longer knows that sign-in, Settings asks you to
+  sign in again. After a QR sign-in, sign in again to bring them up to date. Steam's
+  key still never reaches Bilby in the browser sign-in, and is still thrown away
+  after the QR sign-in. Settings says all of this where you sign in.
+- After signing in to Steam in Bilby's window, Bilby can keep a Steam Web API key
+  for your account, so that your hours and library stay up to date even when Steam
+  signs that window out. Only if you say yes: you accept Steam's terms, approve it in
+  the Steam app on your phone, and Bilby keeps it where your sign-ins are kept.
+  Removing it, or signing out, takes away a key Bilby made on Steam too. Bringing
+  your library up to date with the key keeps the add-ons, soundtracks and other
+  things you own, which the key's answer leaves out.
+- A Steam game's page shows its achievements: which you have earned and when, and
+  how rare each of the others is. It needs the Steam Web API key Bilby can keep for
+  your account; hidden ones are counted, not spoiled.
+- Steam's lists of games keep their pictures when Steam serves them from another of
+  its own picture addresses.
+
+### Playing, favourites and the Library
+
+- Home starts with "Continue playing": the games you played last, newest first,
+  each saying how long you have played it. On a TV it is the first row.
+- The Library and an app's page say how long you have played what you started
+  from Bilby, and when last. Time is counted from now on, only for what Bilby
+  starts itself, and stays on this device: it is left out of backups and of the
+  list other devices see. Where the store knows longer, its time is shown: for Steam
+  games from the Steam app's own files on this device and your sign-in, for a GOG
+  game you own from GOG, asked with your sign-in when you open its page.
+- Games on your Steam and GOG wishlists join your Favourites. A game you take out of
+  your Favourites stays out; a switch in Settings turns it off.
+- Your favourites from Steam and GOG show what they cost and how much is off when
+  they are on sale, and Bilby tells you when one goes on sale: once for each sale,
+  again only when it gets cheaper or comes back. Prices are looked at every six
+  hours while Bilby is open, and not for games you already have.
+
+### Reviews
+
+- A review opens where it was written. Press a review from Steam to see it on its
+  own page there; one from GOG or the Mac App Store opens the page that holds the
+  app's reviews. On a TV, OK on the review being read does the same. Reviews that
+  have no page anywhere (those from the service GNOME's and KDE's stores share) stay
+  as they are.
+- Reviews come in your language first. With Bilby in German, a game's German reviews
+  from Steam or GOG, and an app's German reviews from the service Flathub's come from,
+  are shown before any others; where there are fewer than five, English ones follow.
+  A review that is not in your language says which language it is in.
+- A review in another language than yours can be translated where it stands: press
+  "Translate" under it (on a TV, OK in the review reader). The translating is done on
+  your device, by the open models Firefox's translator uses, and no part of a review
+  is sent anywhere. The first translation from a language asks before it fetches that
+  language's pack (15 to 37 MB, once); Settings, under Storage, shows the packs and
+  removes them.
+- Under a game's reviews from GOG, or an app's from the Mac App Store or the Microsoft
+  Store, the page says they were written there. It said of every review that it came
+  from the service GNOME's and KDE's app stores share.
+- A review's title is shown as its writer wrote it: one that began with a word Bilby
+  knows ("New") was partly translated.
+
+### Using it
+
+- Bilby can be driven with a game controller: the D-pad or the left stick moves as the
+  arrows do, the lower button (A, or the cross) is OK and the right one (B, or the
+  circle) is Back. Only while Bilby's window is in front, so a game you are playing
+  does not move Bilby about behind it. It can be switched off in Settings. Not on
+  Android yet.
+- The first time you close Bilby's window on a desktop with a system tray, it asks
+  what closing should mean: keep Bilby in the tray, where it goes on looking for
+  updates, or close it completely. The answer is kept, and can be changed in Settings
+  as before.
+- An app from Flathub shows its add-ons on its page (for Steam: other builds of
+  Proton, and tools). Each opens a page of its own, where it is installed and removed
+  like an app, and which says what it is an add-on for. An add-on's page used to fail
+  to load.
+- In the demo, an app from Flathub opens in every language, not only in English.
+
+### Safety
+
+- The library Bilby reads JSON with is updated past two security problems found
+  in it (RUSTSEC-2026-0649 and RUSTSEC-2026-0650).
+
 ## 0.3.1 (2026-12-04)
 
 ### Fixed
