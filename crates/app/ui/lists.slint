@@ -401,14 +401,18 @@ export component Picks inherits Rectangle {
         if look.shape == 1 && !compact : Rectangle {
             background: @linear-gradient(90deg, #07090dee 0%, #07090dc4 38%, #07090d00 68%);
         }
-        // Only an icon: a large shape behind it, so the colour is not flat.
-        if look.shape == 0 : Rectangle {
-            x: parent.width - 360px;
-            y: -60px;
-            width: 420px;
-            height: 420px;
-            border-radius: 96px;
-            background: #ffffff12;
+        // Only an icon: the icon again, large and faint, cut off by the banner's edge,
+        // so the colour (taken from the icon) is not flat. Nothing where there is no
+        // icon: a shape of no app would look like a mistake.
+        if look.shape == 0 && app.icon.width > 0 : Image {
+            x: parent.width - (root.compact ? 220px : 380px);
+            y: root.compact ? -40px : -70px;
+            width: root.compact ? 280px : 440px;
+            height: self.width;
+            source: look.icon.width > 0 ? look.icon : app.icon;
+            image-fit: contain;
+            opacity: 0.14;
+            accessible-role: none;
         }
         // Screenshots: on a desk, two beside the words; on a phone, one in the middle.
         if look.shape == 2 && !compact : HorizontalLayout {
