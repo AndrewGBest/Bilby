@@ -990,6 +990,125 @@ impl App {
         );
     }
 
+    /// Apps the person has that Home's "Side by side" could start from, the likeliest
+    /// first: what Bilby installed, then what came from another store (Flathub, a
+    /// Snap), then the system's own packages, which are as often parts of the desktop
+    /// as apps anyone chose. Within each, a different one first each day, so the
+    /// table is not always about the same app. Bilby itself is not one.
+    fn side_by_side_seeds(&self) -> Vec<(AppId, String)> {
+        const ITSELF: &str = "github:andrewgbest/bilby"; // (not shown)
+        let state = self.state();
+        let elsewhere = self.elsewhere.read().unwrap().apps.clone();
+        let day = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |since| since.as_secs() / 86_400);
+        let system = |id: &AppId| {
+            matches!(id.source, SourceKind::Pacman | SourceKind::Apt | SourceKind::Dnf | SourceKind::Zypper)
+        };
+        let by_bilby: Vec<(String, String)> =
+            state.library.iter().filter(|app| !app.adult).map(|app| (app.id.clone(), app.name.clone())).collect();
+        let mut seeds: Vec<(AppId, String)> = Vec::new();
+        for (apps, packages) in [(&by_bilby, false), (&elsewhere, false), (&elsewhere, true)] {
+            let mut these: Vec<(AppId, String)> = apps
+                .iter()
+                .filter(|(id, _)| !id.eq_ignore_ascii_case(ITSELF))
+                .filter_map(|(id, name)| Some((AppId::parse(id)?, name.clone())))
+                // A torrent or a website says nothing of what it is like.
+                .filter(|(id, _)| !matches!(id.source, SourceKind::Torrent | SourceKind::Web) && system(id) == packages)
+                .filter(|(id, _)| !seeds.iter().any(|(seen, _)| seen == id))
+                .collect();
+            these.sort_by_key(|(id, _)| id.to_string());
+            these.dedup_by(|a, b| a.0 == b.0);
+            if !these.is_empty() {
+                let first = day as usize % these.len();
+                these.rotate_left(first);
+            }
+            seeds.extend(these);
+        }
+        seeds
+    }
+
+    /// Look for Home's "Side by side": the first of a few apps the person has whose
+    /// sources file at least two others with it. Only what the sources say counts
+    /// (Flathub's categories and keywords, Steam's "more like this"), never a guess
+    /// from words. Each app is asked about once a run; the next few are asked when
+    /// more of what is installed is known (the system's list comes later) and
+    /// nothing was found yet.
+    pub(crate) fn load_side_by_side(self: &Arc<Self>) {
+        const AT_ONCE: usize = 3;
+        // Each is a few requests to its sources: past this many, there is no table.
+        const AT_MOST: usize = 9;
+        const BESIDE: usize = 3;
+        // One look at a time: the next few are asked only if these had nothing.
+        // (Asked from the event loop only, so the flag is not raced for.)
+        if self.state().settings.family_mode
+            || self.side_by_side.lock().unwrap().is_some()
+            || self.side_by_side_busy.load(Ordering::SeqCst)
+        {
+            return;
+        }
+        let seeds: Vec<(AppId, String)> = {
+            let mut tried = self.side_by_side_tried.lock().unwrap();
+            let room = AT_ONCE.min(AT_MOST.saturating_sub(tried.len()));
+            let seeds: Vec<(AppId, String)> = self
+                .side_by_side_seeds()
+                .into_iter()
+                .filter(|(id, _)| !tried.contains(&id.to_string()))
+                .take(room)
+                .collect();
+            tried.extend(seeds.iter().map(|(id, _)| id.to_string()));
+            seeds
+        };
+        if seeds.is_empty() {
+            return;
+        }
+        self.side_by_side_busy.store(true, Ordering::SeqCst);
+        self.job(
+            move |app| {
+                let catalog = app.catalog();
+                if !app.state().settings.hide_ratings {
+                    catalog.load_ratings(&app.dirs.cache);
+                }
+                seeds.into_iter().find_map(|(id, name)| {
+                    // An app its source no longer lists is still the one the person has.
+                    let seed =
+                        catalog.source_summary(&id).unwrap_or_else(|_| bilby_core::model::AppSummary::new(id, name));
+                    let found = catalog.similar(&seed, &[], BESIDE);
+                    (!found.guessed && found.apps.len() >= 2).then_some((seed, found))
+                })
+            },
+            // (After this, the pictures are asked for, which asks about the next few
+            // apps when these had nothing alike.)
+            |app, ui, found| {
+                app.side_by_side_busy.store(false, Ordering::SeqCst);
+                let mut kept = app.side_by_side.lock().unwrap();
+                if found.is_some() && kept.is_none() {
+                    *kept = found;
+                    drop(kept);
+                    app.refresh(ui);
+                }
+            },
+        );
+    }
+
+    /// "Like Krita, side by side" on Home: the app the person has first, then the
+    /// others, each with what people choose by. Three at least, or nothing.
+    pub(crate) fn side_by_side_row(&self) -> Option<Section> {
+        let (seed, found) = self.side_by_side.lock().unwrap().clone()?;
+        let cards: Vec<AppCard> = std::iter::once(&seed)
+            .chain(found.apps.iter())
+            .map(|app| self.card(app))
+            .filter(|card| !card.adult)
+            .collect();
+        (cards.len() >= 3).then(|| Section {
+            title: crate::l(format!("Like {}, side by side", seed.name)),
+            note: crate::l("Apps that do the same job as one you have"),
+            apps: ModelRc::new(VecModel::from(cards)),
+            look: 5,
+            ..Default::default()
+        })
+    }
+
     /// Bring the games new to one of the person's store wishlists into their
     /// favourites (see `bilby_core::wishlist`), named by the store, and say so. Not
     /// where the person switched it off; nor in family mode, where what is shown is

@@ -340,6 +340,10 @@ msgctxt "TvShell"
 msgid "Any age"
 msgstr "कोई भी उम्र"
 
+msgctxt "SideBySide"
+msgid "App"
+msgstr "ऐप"
+
 msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "ऐप मेन्यू"
@@ -1303,6 +1307,10 @@ msgstr "फ़्रेम प्रति सेकंड और तापम�
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "केवल मुफ़्त"
+
+msgctxt "SideBySide"
+msgid "From"
+msgstr "स्रोत"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -2486,6 +2494,10 @@ msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "पिछला चित्र"
 
+msgctxt "SideBySide"
+msgid "Price"
+msgstr "कीमत"
+
 msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "कीमत"
@@ -2549,6 +2561,10 @@ msgstr "कतार में · हटाएँ"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "Bilby बंद करें"
+
+msgctxt "SideBySide"
+msgid "Rating"
+msgstr "रेटिंग"
 
 msgctxt "SimilarPanel"
 msgid "Rating"

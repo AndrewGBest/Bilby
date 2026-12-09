@@ -340,6 +340,10 @@ msgctxt "TvShell"
 msgid "Any age"
 msgstr "Любой возраст"
 
+msgctxt "SideBySide"
+msgid "App"
+msgstr "Приложение"
+
 msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "Меню приложений"
@@ -1303,6 +1307,10 @@ msgstr "Кадры в секунду и температуры, которые M
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "Только бесплатное"
+
+msgctxt "SideBySide"
+msgid "From"
+msgstr "Источник"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -2489,6 +2497,10 @@ msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "Предыдущее изображение"
 
+msgctxt "SideBySide"
+msgid "Price"
+msgstr "Цена"
+
 msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "Цена"
@@ -2552,6 +2564,10 @@ msgstr "В очереди · убрать"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "Выйти из Bilby"
+
+msgctxt "SideBySide"
+msgid "Rating"
+msgstr "Оценка"
 
 msgctxt "SimilarPanel"
 msgid "Rating"

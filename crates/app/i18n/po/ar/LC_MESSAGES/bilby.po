@@ -340,6 +340,10 @@ msgctxt "TvShell"
 msgid "Any age"
 msgstr "أي عمر"
 
+msgctxt "SideBySide"
+msgid "App"
+msgstr "التطبيق"
+
 msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "قائمة التطبيقات"
@@ -1303,6 +1307,10 @@ msgstr "الإطارات في الثانية ودرجات الحرارة، ير�
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "المجاني فقط"
+
+msgctxt "SideBySide"
+msgid "From"
+msgstr "من"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -2498,6 +2506,10 @@ msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "الصورة السابقة"
 
+msgctxt "SideBySide"
+msgid "Price"
+msgstr "السعر"
+
 msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "السعر"
@@ -2561,6 +2573,10 @@ msgstr "في الانتظار · إزالته"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "إنهاء Bilby"
+
+msgctxt "SideBySide"
+msgid "Rating"
+msgstr "التقييم"
 
 msgctxt "SimilarPanel"
 msgid "Rating"

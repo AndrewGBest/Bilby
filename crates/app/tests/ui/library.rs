@@ -164,6 +164,29 @@ fn what_the_person_saved_and_has_not_installed_is_near_the_top_of_home() {
 }
 
 #[test]
+fn home_sets_apps_that_do_the_same_job_beside_one_the_person_has() {
+    let seed = r#"{"settings":{"welcomed":true},
+        "library":[{"id":"flathub:org.mozilla.firefox","name":"Firefox","version":"1.0"}]}"#;
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let s = start_with("linux-x64-debian", shell, Some(seed));
+        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        let row = rows.iter().find(|row| row.title == "Like Firefox, side by side").expect("no table");
+        assert_eq!(row.look, 5);
+        assert_eq!(row.note, "Apps that do the same job as one you have");
+        // The one the person has first, then at least two to weigh against it.
+        let cards: Vec<bilby::AppCard> = row.apps.iter().collect();
+        assert!(cards.len() >= 3, "{shell:?}: {}", cards.len());
+        assert_eq!(cards[0].name, "Firefox");
+        assert!(cards[0].installed, "{shell:?}");
+        assert!(cards[1..].iter().all(|card| card.id != cards[0].id), "{shell:?}: listed against itself");
+    }
+    // In family mode, Home shows none of what is worked out from the person's apps.
+    let family = seed.replace(r#""welcomed":true"#, r#""welcomed":true,"family_mode":true"#);
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(&family));
+    assert!(s.store().get_sections().iter().all(|row| row.look != 5));
+}
+
+#[test]
 fn favourites_are_kept_in_the_library_without_installing() {
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true}}"#));
     s.app.open(&s.ui, "github:lumen-labs/lumen");

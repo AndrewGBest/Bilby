@@ -340,6 +340,10 @@ msgctxt "TvShell"
 msgid "Any age"
 msgstr "任何年龄"
 
+msgctxt "SideBySide"
+msgid "App"
+msgstr "应用"
+
 msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "应用菜单"
@@ -1303,6 +1307,10 @@ msgstr "由 MangoHud 在应用上显示每秒帧数和温度。"
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "仅免费"
+
+msgctxt "SideBySide"
+msgid "From"
+msgstr "来自"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -2483,6 +2491,10 @@ msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "上一张图片"
 
+msgctxt "SideBySide"
+msgid "Price"
+msgstr "价格"
+
 msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "价格"
@@ -2546,6 +2558,10 @@ msgstr "排队中 · 移出"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "退出 Bilby"
+
+msgctxt "SideBySide"
+msgid "Rating"
+msgstr "评分"
 
 msgctxt "SimilarPanel"
 msgid "Rating"

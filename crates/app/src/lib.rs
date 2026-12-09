@@ -375,6 +375,13 @@ pub struct App {
     /// its name and a few words. `None` while it is being asked, or when it could
     /// not be had.
     yours_listed: Mutex<HashMap<String, Option<bilby_core::model::AppSummary>>>,
+    /// Home's "Side by side": an app the person has, and the apps its sources file
+    /// with it, once they are found. Looked for once there is something installed
+    /// to start from.
+    side_by_side: Mutex<Option<(bilby_core::model::AppSummary, bilby_core::similar::Similar)>>,
+    /// The apps already asked about for it, by id.
+    side_by_side_tried: Mutex<HashSet<String>>,
+    side_by_side_busy: AtomicBool,
     /// Where a review of the open app can be left.
     review_places: Mutex<Vec<bilby_core::reviewing::Place>>,
     /// Where the quiet sounds of moving about go. Tests record them; a run that draws

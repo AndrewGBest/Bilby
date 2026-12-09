@@ -340,6 +340,10 @@ msgctxt "TvShell"
 msgid "Any age"
 msgstr "年齢を問わない"
 
+msgctxt "SideBySide"
+msgid "App"
+msgstr "アプリ"
+
 msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "アプリメニュー"
@@ -1303,6 +1307,10 @@ msgstr "MangoHud がアプリの上にフレームレートと温度を表示し
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "無料のみ"
+
+msgctxt "SideBySide"
+msgid "From"
+msgstr "提供元"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -2483,6 +2491,10 @@ msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "前の画像"
 
+msgctxt "SideBySide"
+msgid "Price"
+msgstr "価格"
+
 msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "価格"
@@ -2546,6 +2558,10 @@ msgstr "待機中 · 取り消す"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "Bilby を終了"
+
+msgctxt "SideBySide"
+msgid "Rating"
+msgstr "評価"
 
 msgctxt "SimilarPanel"
 msgid "Rating"

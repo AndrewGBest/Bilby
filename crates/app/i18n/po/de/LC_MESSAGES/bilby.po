@@ -340,6 +340,10 @@ msgctxt "TvShell"
 msgid "Any age"
 msgstr "Jedes Alter"
 
+msgctxt "SideBySide"
+msgid "App"
+msgstr "App"
+
 msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "App-Menü"
@@ -1303,6 +1307,10 @@ msgstr "Bilder pro Sekunde und Temperaturen, von MangoHud über die App gezeichn
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "Nur Kostenloses"
+
+msgctxt "SideBySide"
+msgid "From"
+msgstr "Quelle"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -2486,6 +2494,10 @@ msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "Vorheriges Bild"
 
+msgctxt "SideBySide"
+msgid "Price"
+msgstr "Preis"
+
 msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "Preis"
@@ -2549,6 +2561,10 @@ msgstr "In der Warteschlange · herausnehmen"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "Bilby beenden"
+
+msgctxt "SideBySide"
+msgid "Rating"
+msgstr "Bewertung"
 
 msgctxt "SimilarPanel"
 msgid "Rating"

@@ -340,6 +340,10 @@ msgctxt "TvShell"
 msgid "Any age"
 msgstr "Tout âge"
 
+msgctxt "SideBySide"
+msgid "App"
+msgstr "Appli"
+
 msgctxt "SettingsCards"
 msgid "App menu"
 msgstr "Menu des applications"
@@ -1303,6 +1307,10 @@ msgstr "Images par seconde et températures, affichées sur l’application par 
 msgctxt "ResultOrder"
 msgid "Free only"
 msgstr "Gratuit uniquement"
+
+msgctxt "SideBySide"
+msgid "From"
+msgstr "Source"
 
 msgctxt "SimilarPanel"
 msgid "From"
@@ -2486,6 +2494,10 @@ msgctxt "PictureOverlay"
 msgid "Previous picture"
 msgstr "Image précédente"
 
+msgctxt "SideBySide"
+msgid "Price"
+msgstr "Prix"
+
 msgctxt "SimilarPanel"
 msgid "Price"
 msgstr "Prix"
@@ -2549,6 +2561,10 @@ msgstr "En attente · la retirer"
 msgctxt "BilbyTray"
 msgid "Quit Bilby"
 msgstr "Quitter Bilby"
+
+msgctxt "SideBySide"
+msgid "Rating"
+msgstr "Note"
 
 msgctxt "SimilarPanel"
 msgid "Rating"

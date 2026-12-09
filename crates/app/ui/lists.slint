@@ -667,6 +667,100 @@ export component SaleBanner inherits Rectangle {
     }
 }
 
+// One app in Home's "Side by side": what it is, then what people choose by, in
+// columns that line up with the ones above and below it.
+component SideRow inherits Rectangle {
+    in property <AppCard> app;
+    in property <bool> compact;
+    // The app the person has, that the others are set against.
+    in property <bool> mine;
+    height: compact ? 64px : 58px;
+    border-radius: Theme.corner;
+    background: ta.pressed ? Theme.surface-2 : root.mine ? Theme.accent.with-alpha(0.08) : transparent;
+    accessible-role: button;
+    accessible-label: app.name;
+    accessible-description: (app.rating != "" ? "★ " + app.rating + ", " + app.rating-count + ". " : "") + app.source + ". " + app.price;
+    accessible-action-default => { Store.open(app.id); }
+    ta := Press {
+        mouse-cursor: pointer;
+        clicked => { Store.open(app.id); }
+    }
+    HorizontalLayout {
+        padding-left: 8px;
+        padding-right: 10px;
+        spacing: 12px;
+        VerticalLayout {
+            alignment: center;
+            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: compact ? 40px : 38px; }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 3px;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            HorizontalLayout {
+                spacing: 6px;
+                Text { text: app.name; color: Theme.text; font-size: Theme.text-body; font-weight: 700; overflow: elide; min-width: 0px; }
+                CornerPill { app: root.app; font-size: Theme.text-tiny; }
+                Rectangle { horizontal-stretch: 1; }
+            }
+            // On a phone the columns are one line under the name.
+            if compact : HorizontalLayout {
+                spacing: 8px;
+                Popularity { app: root.app; font-size: Theme.text-small; color: Theme.text-dim; min-width: 0px; }
+                Text { text: app.source; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; horizontal-stretch: 1; min-width: 0px; vertical-alignment: center; }
+            }
+            if !compact : Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
+        }
+        if !compact : Popularity { app: root.app; font-size: Theme.text-body; width: 190px; }
+        if !compact : HorizontalLayout {
+            width: 150px;
+            VerticalLayout {
+                alignment: center;
+                if app.source-hue > 0 : SourceChip { app: root.app; font-size: Theme.text-tiny; max-width: 150px; }
+            }
+            Rectangle { horizontal-stretch: 1; }
+        }
+        Price { app: root.app; width: compact ? 64px : 80px; }
+    }
+}
+
+// Apps that do the same job as one the person has, as a small table: which of them
+// to choose, without opening a page for each. Their sources say they are alike; no
+// list kept by hand decides it.
+export component SideBySide inherits Rectangle {
+    in property <Section> section;
+    in property <bool> compact;
+    property <length> pad: compact ? 12px : 18px;
+    border-radius: 18px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: Theme.stroke;
+    height: inner.preferred-height;
+    inner := VerticalLayout {
+        padding: root.pad;
+        spacing: 4px;
+        VerticalLayout {
+            spacing: 2px;
+            padding-left: 8px;
+            padding-bottom: 8px;
+            Text { text: section.title; color: Theme.text; font-size: compact ? 17px : 20px; font-weight: 800; overflow: elide; }
+            Text { text: section.note; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
+        }
+        // What each column is, above the first row.
+        if !compact : HorizontalLayout {
+            padding-left: 8px;
+            padding-right: 10px;
+            spacing: 12px;
+            Text { text: @tr("App"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; horizontal-stretch: 1; }
+            Text { text: @tr("Rating"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; width: 190px; }
+            Text { text: @tr("From"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; width: 150px; }
+            Text { text: @tr("Price"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; width: 80px; horizontal-alignment: right; }
+        }
+        for app[i] in section.apps : SideRow { app: app; compact: root.compact; mine: i == 0; }
+    }
+}
+
 // A new major version of an app the person has, as a banner among the rows: what it
 // is, that it is out, and which version they have. The whole banner opens its page,
 // where the update is.
