@@ -170,7 +170,7 @@ component TvPicksBanner inherits Rectangle {
         y: 112 * u;
         initials: app.initials;
         tint: app.tint;
-        icon: app.icon;
+        icon: look.icon.width > 0 ? look.icon : app.icon;
         size: 150 * u;
     }
     // The words are on the picture's darkened left; the bottom fades into the page.

@@ -146,6 +146,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     // real system: it gets a made-up one.
     let pretend = options.demo || options.platform.is_some();
     bilby_core::icons::forget_moved(&dirs.cache.join("icons"));
+    bilby_core::icons::forget_small(&dirs.cache.join("icons"));
     let host: Arc<dyn bilby_core::os::Host> = match &options.host {
         Some(host) => host.clone(),
         None if pretend => Arc::new(bilby_core::os::demo_host(&platform)),

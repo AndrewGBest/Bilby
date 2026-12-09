@@ -79,6 +79,8 @@ export struct PickLook {
     second: image,
     // The source has a trailer for it (a mark on the picture says so).
     trailer: bool,
+    // With shape 0, its icon at the size a pick draws it, else nothing.
+    icon: image,
 }
 
 export struct Section {

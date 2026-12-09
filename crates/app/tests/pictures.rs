@@ -33,7 +33,7 @@ impl Http for WithPictures {
         if bare.iter().any(|owner| url.starts_with(&format!("https://raw.githubusercontent.com/{owner}/"))) {
             return Err(Error::NotFound(url.to_string()));
         }
-        let Some(owner) = url.strip_prefix("https://github.com/").and_then(|rest| rest.strip_suffix(".png?size=128"))
+        let Some(owner) = url.strip_prefix("https://github.com/").and_then(|rest| rest.strip_suffix(".png?size=460"))
         else {
             return DemoHttp.download(url, dest, progress);
         };
@@ -126,6 +126,11 @@ fn pictures_appear_are_cached_and_their_absence_is_harmless() {
     // No logo and no picture, or not an image: the initials stay, nothing breaks.
     assert_eq!(icon_width(&s, "Lumen"), 0);
     assert_eq!(icon_width(&s, "Kestrel"), 0);
+    // A pick with no picture of its own is drawn as its icon, at 132: where it has a
+    // picture, it has it at that size, not a tile's drawn three times larger. (The
+    // demo's picks have none here; this is seen in the real app.)
+    let looks = s.ui.global::<Store>().get_pick_looks();
+    assert!(looks.iter().all(|look| [0, 132].contains(&look.icon.size().width)));
     let first_round = s.downloads.load(Ordering::SeqCst);
     assert_eq!(first_round, 9, "one request per owner on screen");
 

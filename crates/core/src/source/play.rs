@@ -124,11 +124,12 @@ fn number(value: &Value) -> Option<f64> {
     }
 }
 
-/// Only pictures Google Play itself serves.
+/// Only pictures Google Play itself serves, asked for at 512 across: the largest it
+/// gives (asked for more, it sends 512). [Measured December 2026.]
 fn own_picture(url: &str) -> Option<String> {
     let host = url.strip_prefix("https://")?.split('/').next()?;
     let own = host == "play-lh.googleusercontent.com";
-    (own && !url.chars().any(|c| c.is_whitespace() || c.is_control() || c == '?')).then(|| format!("{url}=s256"))
+    (own && !url.chars().any(|c| c.is_whitespace() || c.is_control() || c == '?')).then(|| format!("{url}=s512"))
 }
 
 impl GooglePlay {
@@ -336,7 +337,7 @@ mod tests {
         let apps = listed_on(html);
         assert_eq!(apps.len(), 2, "each app once");
         assert_eq!((apps[0].id.key.as_str(), apps[0].name.as_str()), ("com.lemon.lvoverseas", "CapCut - Video Editor"));
-        assert_eq!(apps[0].icon_url.as_deref(), Some("https://play-lh.googleusercontent.com/M78H=s256"));
+        assert_eq!(apps[0].icon_url.as_deref(), Some("https://play-lh.googleusercontent.com/M78H=s512"));
         assert_eq!(apps[1].icon_url, None, "only Google Play's own pictures");
         assert_eq!(apps[0].rating, None, "stars without how many gave them wait for the app's page");
     }
@@ -362,7 +363,7 @@ mod tests {
         assert!(described(r#"<script type="application/ld+json">not json</script>"#).is_none());
         assert_eq!(
             own_picture("https://play-lh.googleusercontent.com/abc").as_deref(),
-            Some("https://play-lh.googleusercontent.com/abc=s256")
+            Some("https://play-lh.googleusercontent.com/abc=s512")
         );
         assert!(own_picture("https://play-lh.googleusercontent.com.example.org/abc").is_none());
         assert!(own_picture("https://example.org/play-lh.googleusercontent.com/abc").is_none());

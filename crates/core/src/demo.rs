@@ -1627,7 +1627,7 @@ impl Http for DemoHttp {
             return Ok(hex(&Sha256::digest(&bytes)));
         }
         // The fictional owners have no pictures.
-        if url.ends_with(".png?size=128") {
+        if url.ends_with(".png?size=460") {
             return Err(Error::NotFound(url.to_string()));
         }
         // Their READMEs do show the app: a drawn stand-in for a screenshot.

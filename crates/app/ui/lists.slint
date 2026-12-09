@@ -441,7 +441,7 @@ export component Picks inherits Rectangle {
         if look.shape == 0 && compact : AppIcon {
             initials: app.initials;
             tint: app.tint;
-            icon: app.icon;
+            icon: look.icon.width > 0 ? look.icon : app.icon;
             size: 96px;
         }
         // On a phone the sale and the trailer are marked on the picture's corners.
@@ -469,7 +469,7 @@ export component Picks inherits Rectangle {
         spacing: 36px;
         if look.shape == 0 : VerticalLayout {
             alignment: center;
-            AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: 132px; }
+            AppIcon { initials: app.initials; tint: app.tint; icon: look.icon.width > 0 ? look.icon : app.icon; size: 132px; }
         }
         VerticalLayout {
             alignment: center;

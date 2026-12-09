@@ -21,58 +21,84 @@ thread_local! {
     pub(crate) static PICTURES: RefCell<HashMap<String, Picture>> = RefCell::new(HashMap::new());
 }
 
-/// A picture at the two sizes it is drawn at: in a tile, and at the top of a page.
+/// A picture as it is drawn in a tile, and where to find it again to draw it larger.
+/// The larger ones are decoded only for what is shown large (the open app, the picks,
+/// a banner): there are few of those, and hundreds of tiles.
 #[derive(Clone)]
 pub(crate) struct Picture {
     small: slint::Image,
-    large: slint::Image,
+    path: PathBuf,
+    sizes: Sizes,
 }
 
-/// How many pixels across a tile's picture and a page's picture are, on this screen
-/// and in this layout.
-pub(crate) fn picture_sizes(ui: &AppWindow) -> (u32, u32) {
+/// How many pixels across a picture is drawn, on this screen and in this layout: in a
+/// tile; at the top of a page (and in a banner, a little smaller); and as a pick that
+/// has no picture of its own, the largest anything draws. Each is decoded at its own
+/// size because Slint draws a picture larger or smaller by blending the nearest few
+/// pixels (Skia and FemtoVG alike, without mipmaps): a picture drawn at much less than
+/// its size comes out grainy, and one drawn larger comes out soft.
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub(crate) struct Sizes {
+    pub small: u32,
+    pub top: u32,
+    pub pick: u32,
+}
+
+thread_local! {
+    /// Pictures decoded larger than a tile's, by the same key as `PICTURES` and size.
+    static LARGE: RefCell<HashMap<(String, u32), slint::Image>> = RefCell::new(HashMap::new());
+}
+
+pub(crate) fn picture_sizes(ui: &AppWindow) -> Sizes {
     let window = ui.window();
     let scale = window.scale_factor().max(1.0);
-    let (small, large) = match ui.global::<Store>().get_shell() {
+    let (small, top, pick) = match ui.global::<Store>().get_shell() {
         // The TV layout is drawn in 540ths of the screen's height.
         Shell::Tv => {
             let unit = window.size().height as f32 / 540.0;
-            (32.0 * unit, 60.0 * unit)
+            (32.0 * unit, 60.0 * unit, 150.0 * unit)
         }
-        Shell::Mobile => (48.0 * scale, 64.0 * scale),
-        _ => (44.0 * scale, 88.0 * scale),
+        Shell::Mobile => (48.0 * scale, 64.0 * scale, 96.0 * scale),
+        _ => (44.0 * scale, 88.0 * scale, 132.0 * scale),
     };
-    ((small.round() as u32).clamp(24, 256), (large.round() as u32).clamp(48, 512))
+    let edge = |size: f32, most: u32| (size.round() as u32).clamp(24, most);
+    Sizes { small: edge(small, 256), top: edge(top, 512), pick: edge(pick, 1024) }
 }
 
-/// Decode a cached PNG or JPEG into something Slint can draw, at exactly the sizes it
-/// is shown at. The drawing code scales a picture by picking pixels, which leaves a
-/// 128-pixel icon shown at 44 jagged; scaled here, with care, it is drawn as it is.
-/// Implausible sizes are refused: a huge image would only cost memory.
-pub(crate) fn decode_picture(path: &std::path::Path, (small, large): (u32, u32)) -> Option<Picture> {
-    let decoded = image::open(path).ok()?;
-    let (width, height) = (decoded.width(), decoded.height());
-    if width == 0 || height == 0 || width > 1024 || height > 1024 {
+/// The largest picture decoded at all, across. A larger one is shrunk first: sources
+/// now give pictures up to 616 across, and a project's own logo can be any size.
+const LARGEST: u32 = 4096;
+
+/// Decode a cached PNG or JPEG at `edge` pixels across, as it is drawn. The drawing code
+/// scales a picture by picking pixels, which leaves a 128-pixel icon shown at 44 jagged;
+/// scaled here, with care, it is drawn as it is. Absurd sizes are refused before they
+/// are decoded: they would only cost memory.
+fn decode_at(path: &std::path::Path, edge: u32) -> Option<slint::Image> {
+    let (width, height) = image::image_dimensions(path).ok()?;
+    if width == 0 || height == 0 || width > LARGEST || height > LARGEST {
         return None;
     }
-    let at = |edge: u32| {
-        // The shorter side fills the square it is shown in; the rest is cropped there.
-        let shorter = width.min(height) as f32;
-        let (w, h) = (
-            ((width as f32 * edge as f32 / shorter).round() as u32).max(1),
-            ((height as f32 * edge as f32 / shorter).round() as u32).max(1),
-        );
-        let sized = if (w, h) == (width, height) {
-            decoded.to_rgba8()
-        } else {
-            let filter =
-                if w < width { image::imageops::FilterType::Lanczos3 } else { image::imageops::FilterType::CatmullRom };
-            image::imageops::resize(&decoded.to_rgba8(), w, h, filter)
-        };
-        let buffer = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(sized.as_raw(), w, h);
-        slint::Image::from_rgba8(buffer)
+    let decoded = image::open(path).ok()?.to_rgba8();
+    // The shorter side fills the square it is shown in; the rest is cropped there.
+    let shorter = width.min(height) as f32;
+    let (w, h) = (
+        ((width as f32 * edge as f32 / shorter).round() as u32).max(1),
+        ((height as f32 * edge as f32 / shorter).round() as u32).max(1),
+    );
+    let sized = if (w, h) == (width, height) {
+        decoded
+    } else {
+        let filter =
+            if w < width { image::imageops::FilterType::Lanczos3 } else { image::imageops::FilterType::CatmullRom };
+        image::imageops::resize(&decoded, w, h, filter)
     };
-    Some(Picture { small: at(small), large: at(large) })
+    let buffer = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(sized.as_raw(), w, h);
+    Some(slint::Image::from_rgba8(buffer))
+}
+
+/// Decode a cached picture at a tile's size, remembering where it is for the larger ones.
+pub(crate) fn decode_picture(path: &std::path::Path, sizes: Sizes) -> Option<Picture> {
+    Some(Picture { small: decode_at(path, sizes.small)?, path: path.to_path_buf(), sizes })
 }
 
 /// Decode a cached screenshot, scaled down to what a page can use. Tiny images are
@@ -95,17 +121,25 @@ pub(crate) fn decode_screenshot(path: &std::path::Path) -> Option<slint::SharedP
     Some(slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(decoded.as_raw(), width, height))
 }
 
+/// Which of a picture's sizes is wanted (see `Sizes`).
+#[derive(Clone, Copy, PartialEq)]
+pub(crate) enum Drawn {
+    Tile,
+    Top,
+    Pick,
+}
+
 /// The app's own logo when one is known, else its owner's picture, at the size of a tile.
 pub(crate) fn picture_for(id: &str) -> slint::Image {
-    picture_at(id, false)
+    picture_at(id, Drawn::Tile)
 }
 
 /// The same, at the size it has at the top of a page.
 pub(crate) fn large_picture_for(id: &str) -> slint::Image {
-    picture_at(id, true)
+    picture_at(id, Drawn::Top)
 }
 
-pub(crate) fn picture_at(id: &str, large: bool) -> slint::Image {
+pub(crate) fn picture_at(id: &str, drawn: Drawn) -> slint::Image {
     let Some(id) = AppId::parse(id) else { return slint::Image::default() };
     let own = bilby_core::icons::app_key(&id);
     // The store's own picture is the one it carries, wherever it is shown: not its
@@ -115,14 +149,32 @@ pub(crate) fn picture_at(id: &str, large: bool) -> slint::Image {
     {
         return picture;
     }
-    PICTURES.with(|p| {
+    let found = PICTURES.with(|p| {
         let pictures = p.borrow();
         pictures
-            .get(&own)
-            .or_else(|| bilby_core::icons::icon_key(&id).and_then(|owner| pictures.get(&owner)))
-            .map(|picture| if large { picture.large.clone() } else { picture.small.clone() })
-            .unwrap_or_default()
-    })
+            .get_key_value(&own)
+            .or_else(|| bilby_core::icons::icon_key(&id).and_then(|owner| pictures.get_key_value(&owner)))
+            .map(|(key, picture)| (key.clone(), picture.clone()))
+    });
+    let Some((key, picture)) = found else { return slint::Image::default() };
+    let edge = match drawn {
+        Drawn::Tile => return picture.small,
+        Drawn::Top => picture.sizes.top,
+        Drawn::Pick => picture.sizes.pick,
+    };
+    let at = (key, edge);
+    if let Some(image) = LARGE.with(|kept| kept.borrow().get(&at).cloned()) {
+        return image;
+    }
+    // A file gone from the cache since leaves the tile's picture, drawn larger.
+    let image = decode_at(&picture.path, edge).unwrap_or(picture.small);
+    LARGE.with(|kept| kept.borrow_mut().insert(at, image.clone()));
+    image
+}
+
+/// Forget the larger pictures decoded earlier, when their key gets a new picture.
+pub(crate) fn forget_large(key: &str) {
+    LARGE.with(|kept| kept.borrow_mut().retain(|(kept, _), _| kept != key));
 }
 
 /// A website's picture. Its own, as the site offers it; but many sites offer only a
@@ -287,6 +339,7 @@ impl App {
                         first: shots.next().unwrap_or_default(),
                         second: shots.next().unwrap_or_default(),
                         trailer,
+                        icon: slint::Image::default(),
                     };
                     PICK_LOOKS.with(|looks| looks.borrow_mut().insert(id.to_string(), Some(look)));
                     app.show_pick_looks(ui);
@@ -354,7 +407,16 @@ impl App {
             store
                 .get_picks()
                 .iter()
-                .map(|card| looks.get(card.id.as_str()).cloned().flatten().unwrap_or_default())
+                .map(|card| {
+                    let look = looks.get(card.id.as_str()).cloned().flatten().unwrap_or_default();
+                    // A pick with no picture of its own is drawn as its icon, large.
+                    let icon = if look.shape == 0 && !card.adult {
+                        picture_at(&card.id, Drawn::Pick)
+                    } else {
+                        slint::Image::default()
+                    };
+                    crate::PickLook { icon, ..look }
+                })
                 .collect()
         });
         let shown = store.get_pick_looks();
@@ -362,7 +424,7 @@ impl App {
             && shown
                 .iter()
                 .zip(&looks)
-                .all(|(a, b)| a.shape == b.shape && a.first == b.first && a.trailer == b.trailer);
+                .all(|(a, b)| a.shape == b.shape && a.first == b.first && a.trailer == b.trailer && a.icon == b.icon);
         if !same {
             store.set_pick_looks(ModelRc::new(slint::VecModel::from(looks)));
         }
@@ -526,6 +588,7 @@ impl App {
                         for (key, path) in found {
                             // A file that will not decode is simply not shown.
                             if let Some(image) = decode_picture(&path, sizes) {
+                                forget_large(&key);
                                 pictures.borrow_mut().insert(key, image);
                             }
                         }
@@ -564,9 +627,28 @@ impl App {
                 }
             }
         };
+        // The cards shown large: the open page's, the day's picks, and a row of one
+        // app drawn as a banner (a big new version, a pick between the rows).
+        let large = |card: &AppCard| {
+            let own_card = own.as_ref().is_some_and(|own| own.eq_ignore_ascii_case(card.id.as_str()));
+            let icon = large_picture_for(&card.id);
+            (!own_card && icon.size().width > 0 && icon != card.icon).then_some(icon)
+        };
+        let repaint_large = |cards: ModelRc<AppCard>| {
+            for row in 0..cards.row_count() {
+                let Some(card) = cards.row_data(row) else { continue };
+                if let Some(icon) = large(&card) {
+                    cards.set_row_data(row, AppCard { icon, ..card });
+                }
+            }
+        };
         for rows in [store.get_sections(), store.get_tv_rows(), store.get_tv_library_rows()] {
             for section in rows.iter() {
-                repaint(section.apps);
+                if crate::cards::drawn_large(&section) {
+                    repaint_large(section.apps);
+                } else {
+                    repaint(section.apps);
+                }
             }
         }
         repaint(store.get_results());
@@ -581,22 +663,11 @@ impl App {
                 }
             }
         }
-        // The cards shown large: the open page's, and the day's picks.
-        let large = |card: &AppCard| {
-            let own_card = own.as_ref().is_some_and(|own| own.eq_ignore_ascii_case(card.id.as_str()));
-            let icon = large_picture_for(&card.id);
-            (!own_card && icon.size().width > 0 && icon != card.icon).then_some(icon)
-        };
         let app = store.get_app();
         if let Some(icon) = large(&app) {
             store.set_app(AppCard { icon, ..app });
         }
-        let picks = store.get_picks();
-        for row in 0..picks.row_count() {
-            let Some(card) = picks.row_data(row) else { continue };
-            if let Some(icon) = large(&card) {
-                picks.set_row_data(row, AppCard { icon, ..card });
-            }
-        }
+        repaint_large(store.get_picks());
+        self.show_pick_looks(ui);
     }
 }

@@ -382,6 +382,7 @@ impl App {
             },
             move |app, ui, (about, pictures, videos, logo, reviews, places): PageExtras| {
                 if let Some(image) = logo.as_deref().and_then(|path| decode_picture(path, picture_sizes(ui))) {
+                    crate::pictures::forget_large(&key);
                     PICTURES.with(|p| p.borrow_mut().insert(key.clone(), image));
                     app.repaint_pictures(ui);
                 }

@@ -176,6 +176,12 @@ pub(crate) fn matched_text(why: &bilby_core::rank::Matched, app: &AppSummary) ->
     }
 }
 
+/// Whether a row's one app is drawn as a banner, with its picture larger than a
+/// tile's: a big new version (look 2) and a pick between the rows (look 4).
+pub(crate) fn drawn_large(section: &crate::Section) -> bool {
+    matches!(section.look, 2 | 4)
+}
+
 pub(crate) fn at_the_top(card: AppCard) -> AppCard {
     let large = large_picture_for(&card.id);
     if large.size().width > 0 {

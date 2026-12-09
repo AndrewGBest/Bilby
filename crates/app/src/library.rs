@@ -800,7 +800,7 @@ impl App {
         Some(Section {
             title: crate::l(format!("{} {} is out", app.name, bare(&version))),
             note: crate::l(format!("You have {}.", bare(&app.version))),
-            apps: ModelRc::new(VecModel::from(vec![card])),
+            apps: ModelRc::new(VecModel::from(vec![crate::cards::at_the_top(card)])),
             look: 2,
             ..Default::default()
         })

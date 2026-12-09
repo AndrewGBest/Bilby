@@ -14,8 +14,14 @@ use crate::http::Http;
 use crate::model::{AppId, SourceKind};
 use std::path::{Path, PathBuf};
 
-/// Edge length requested, in pixels. Enough for the largest tile at 2x.
-const SIZE: u32 = 128;
+/// Edge length asked of GitHub, in pixels: the most it gives. It never gives more than
+/// the owner uploaded (an avatar uploaded at 200 comes back at 200), and Codeberg
+/// ignores the size asked and sends what was uploaded. [Measured December 2026.]
+const AVATAR_SIZE: u32 = 460;
+
+/// Flathub's icons at an address made from the id alone come at 128 only; a larger one
+/// is found through the address the source gives (see `larger`).
+const FLATHUB_SIZE: u32 = 128;
 
 /// What identifies an app's picture: the lower-cased owner. Apps of one owner share it.
 pub fn icon_key(id: &AppId) -> Option<String> {
@@ -61,8 +67,8 @@ pub fn icon_url(id: &AppId) -> Option<String> {
         return None;
     }
     match id.source {
-        SourceKind::GitHub => Some(format!("https://github.com/{owner}.png?size={SIZE}")),
-        SourceKind::Codeberg => Some(format!("https://codeberg.org/{owner}.png?size={SIZE}")),
+        SourceKind::GitHub => Some(format!("https://github.com/{owner}.png?size={AVATAR_SIZE}")),
+        SourceKind::Codeberg => Some(format!("https://codeberg.org/{owner}.png?size={AVATAR_SIZE}")),
         _ => None,
     }
 }
@@ -72,9 +78,10 @@ pub fn icon_url(id: &AppId) -> Option<String> {
 /// opened. Flathub publishes every app's icon at an address made from its id.
 pub fn own_logo_url(id: &AppId) -> Option<String> {
     match id.source {
-        SourceKind::Flathub if crate::model::valid_key(SourceKind::Flathub, &id.key) => {
-            Some(format!("https://dl.flathub.org/repo/appstream/x86_64/icons/{SIZE}x{SIZE}/{}.png", id.key))
-        }
+        SourceKind::Flathub if crate::model::valid_key(SourceKind::Flathub, &id.key) => Some(format!(
+            "https://dl.flathub.org/repo/appstream/x86_64/icons/{FLATHUB_SIZE}x{FLATHUB_SIZE}/{}.png",
+            id.key
+        )),
         _ => None,
     }
 }
@@ -142,20 +149,57 @@ pub fn fetch(http: &dyn Http, dir: &Path, id: &AppId) -> Result<Option<PathBuf>>
     fetch_picture(http, dir, &key, &url, 2 * 1024 * 1024)
 }
 
-/// Fetch any PNG or JPEG into `dir` under `key`, giving up past `max_bytes`.
+/// A larger picture of the same thing, where a source's address can be changed to ask
+/// for one. Tried first; where it is not there, the address given is used.
+///
+/// * Flathub lists most apps' icons at 128 and, beside them, at twice that
+///   (`128x128@2`, 256 across) for screens that draw at twice the size.
+/// * Steam's pictures of a game are 460×215 (the header) or 231×87 (what a search
+///   gives). Its 616×353 capsule is at an address made from the game's number alone.
+///
+/// [Both measured against the live sources, December 2026.]
+pub fn larger(url: &str) -> Option<String> {
+    if let Some(rest) = url.strip_prefix("https://dl.flathub.org/media/") {
+        return rest.contains("/icons/128x128/").then(|| {
+            format!("https://dl.flathub.org/media/{}", rest.replacen("/icons/128x128/", "/icons/128x128@2/", 1))
+        });
+    }
+    let rest = url.strip_prefix("https://")?;
+    let (host, path) = rest.split_once('/')?;
+    if !host.ends_with(".steamstatic.com") {
+        return None;
+    }
+    let game = path.strip_prefix("store_item_assets/steam/apps/")?.split('/').next()?;
+    let capsule = format!("https://{host}/store_item_assets/steam/apps/{game}/capsule_616x353.jpg");
+    (!game.is_empty() && game.chars().all(|c| c.is_ascii_digit()) && capsule != url.split('?').next()?)
+        .then_some(capsule)
+}
+
+/// Fetch any PNG or JPEG into `dir` under `key`, giving up past `max_bytes`. A larger
+/// picture of it is asked for first, where there is one (see `larger`).
 pub fn fetch_picture(http: &dyn Http, dir: &Path, key: &str, url: &str, max_bytes: u64) -> Result<Option<PathBuf>> {
     if let Some(known) = cached(dir, key) {
         return Ok(known);
     }
     std::fs::create_dir_all(dir)?;
-    let remember_missing = || std::fs::write(dir.join(format!("{key}.none")), b"").map_err(Error::from);
+    for url in larger(url).into_iter().chain([url.to_string()]) {
+        if let Some(path) = download_picture(http, dir, key, &url, max_bytes)? {
+            return Ok(Some(path));
+        }
+    }
+    // No such picture, or something far too large to be one: remembered.
+    std::fs::write(dir.join(format!("{key}.none")), b"")?;
+    Ok(None)
+}
+
+/// One address's picture, kept under `key`: `Ok(None)` where it is missing, too large or
+/// not a picture. Network trouble is an `Err`.
+fn download_picture(http: &dyn Http, dir: &Path, key: &str, url: &str, max_bytes: u64) -> Result<Option<PathBuf>> {
     let download = dir.join(format!("{key}.download"));
     match http.download(url, &download, &mut |done, _| done < max_bytes) {
         Ok(_) => {}
-        // No such picture, or something far too large to be one.
         Err(Error::NotFound(_)) | Err(Error::Cancelled) | Err(Error::Status { .. }) => {
             let _ = std::fs::remove_file(&download);
-            remember_missing()?;
             return Ok(None);
         }
         Err(e) => return Err(e),
@@ -171,10 +215,36 @@ pub fn fetch_picture(http: &dyn Http, dir: &Path, key: &str, url: &str, max_byte
         None => {
             // An error page or an unsupported format: not a picture we can show.
             let _ = std::fs::remove_file(&download);
-            remember_missing()?;
             Ok(None)
         }
     }
+}
+
+/// Pictures kept from before Bilby asked for larger ones (GitHub's avatars at 128,
+/// Flathub's icons at 128, Steam's at 231×87 or 460×215, Google Play's at 256, a
+/// website's where its manifest was not looked for) are
+/// dropped, once, so the larger ones are fetched in their place. A note in the folder
+/// says it was done. "Has none" is kept: a larger address does not make one appear.
+pub fn forget_small(dir: &Path) {
+    let note = dir.join("larger-pictures");
+    if note.is_file() {
+        return;
+    }
+    // Where there is nothing yet, everything fetched from now on is the larger kind: the
+    // note is left all the same, so none of it is dropped at the next start.
+    for entry in std::fs::read_dir(dir).into_iter().flatten().flatten() {
+        let name = entry.file_name().to_string_lossy().to_string();
+        let Some(stem) = name.strip_suffix(".png").or_else(|| name.strip_suffix(".jpg")) else { continue };
+        // A GitHub owner's picture is kept under the owner's name alone.
+        let avatar = !stem.starts_with("app-") && !stem.starts_with("codeberg-");
+        // A website's, from before its manifest was looked for where its page names none.
+        let enlarged =
+            ["app-flathub-", "app-steam-", "app-play-", "app-web-"].iter().any(|from| stem.starts_with(from));
+        if avatar || enlarged {
+            let _ = std::fs::remove_file(entry.path());
+        }
+    }
+    let _ = std::fs::create_dir_all(dir).and_then(|_| std::fs::write(&note, b""));
 }
 
 /// Pictures kept from before a site was given another address to ask for its picture
@@ -239,8 +309,18 @@ pub fn fetch_site(http: &dyn Http, dir: &Path, key: &str, host: &str) -> Result<
             let mut icons = ranked_site_icons(&html, &base);
             // And what its manifest lists, for a site that can be installed: large
             // and square, so ahead of a page's small icons, after its home-screen ones.
-            if let Some(manifest) = site_manifest(&html, &base) {
-                let listed = http.get(&manifest).map(|json| manifest_icons(&json, &base)).unwrap_or_default();
+            // Many sites have one without naming it on the page (Paramount+, whose
+            // page names only a small favicon, lists a 512-pixel icon in its own
+            // /manifest.json): where the page names none, the usual addresses.
+            let manifests = match site_manifest(&html, &base) {
+                Some(named) => vec![named],
+                None => USUAL_MANIFESTS.iter().map(|name| format!("{base}{name}")).collect(),
+            };
+            let listed = manifests
+                .iter()
+                .map(|manifest| http.get(manifest).map(|json| manifest_icons(&json, &base)).unwrap_or_default())
+                .find(|icons| !icons.is_empty());
+            if let Some(listed) = listed {
                 for (n, icon) in listed.into_iter().take(2).enumerate() {
                     if !icons.iter().any(|(_, seen)| *seen == icon) {
                         icons.push((5_000 - n as u32, icon));
@@ -317,6 +397,9 @@ pub fn fetch_site(http: &dyn Http, dir: &Path, key: &str, host: &str) -> Result<
         }
     }
 }
+
+/// Where a site's manifest usually is, when its page does not say.
+const USUAL_MANIFESTS: [&str; 3] = ["manifest.json", "site.webmanifest", "manifest.webmanifest"];
 
 /// What "this site has no picture" is written as. Earlier versions wrote nothing.
 const SITE_NONE: &[u8] = b"3";
@@ -755,6 +838,22 @@ mod site_tests {
         assert_eq!(std::fs::read(path).unwrap(), PNG);
     }
 
+    #[test]
+    fn a_manifest_the_page_does_not_name_is_looked_for_where_they_usually_are() {
+        // Paramount+'s page names only its favicon; its manifest lists a large icon.
+        let dir = folder("unnamed-manifest");
+        let mut pages = HashMap::new();
+        pages.insert("https://example.org/", br#"<head><link rel="icon" href="/favicon.ico"/></head>"#.to_vec());
+        pages.insert(
+            "https://example.org/site.webmanifest",
+            br#"{"icons":[{"src":"/512.png","sizes":"512x512","type":"image/png"}]}"#.to_vec(),
+        );
+        pages.insert("https://example.org/512.png", PNG.to_vec());
+        let web = Web(pages, Mutex::new(Vec::new()));
+        let path = fetch_site(&web, &dir, "site", "example.org").unwrap().expect("the manifest's icon is used");
+        assert_eq!(std::fs::read(path).unwrap(), PNG);
+    }
+
     /// Over the network, by hand: which of the listed sites still get no picture.
     /// `BILBY_SITES_DIR=/some/empty/folder cargo test -p bilby-core listed_sites -- --ignored --nocapture`
     #[test]
@@ -917,7 +1016,7 @@ mod tests {
             progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
         ) -> Result<String> {
             self.calls.fetch_add(1, Ordering::SeqCst);
-            assert_eq!(url, "https://github.com/Octo-Org.png?size=128");
+            assert_eq!(url, "https://github.com/Octo-Org.png?size=460");
             match &self.status {
                 Some(Error::NotFound(u)) => return Err(Error::NotFound(u.clone())),
                 Some(_) => return Err(Error::Network("offline".into())),
@@ -944,7 +1043,7 @@ mod tests {
     #[test]
     fn keys_and_urls() {
         assert_eq!(icon_key(&id()).as_deref(), Some("octo-org"));
-        assert_eq!(icon_url(&id()).as_deref(), Some("https://github.com/Octo-Org.png?size=128"));
+        assert_eq!(icon_url(&id()).as_deref(), Some("https://github.com/Octo-Org.png?size=460"));
         let aur = AppId::new(SourceKind::Aur, "paru");
         assert_eq!((icon_key(&aur), icon_url(&aur)), (None, None));
     }
@@ -1002,5 +1101,107 @@ mod tests {
         let http = Serves::new(b"");
         assert_eq!(fetch(&http, &dir("aur"), &AppId::new(SourceKind::Aur, "paru")).unwrap(), None);
         assert_eq!(http.calls.load(Ordering::SeqCst), 0);
+    }
+
+    #[test]
+    fn a_larger_picture_is_asked_for_where_a_source_has_one() {
+        let flathub = "https://dl.flathub.org/media/org/gimp/GIMP/8009/icons/128x128/org.gimp.GIMP.png";
+        assert_eq!(
+            larger(flathub).as_deref(),
+            Some("https://dl.flathub.org/media/org/gimp/GIMP/8009/icons/128x128@2/org.gimp.GIMP.png")
+        );
+        let searched =
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/10c9/capsule_231x87.jpg?t=17";
+        let header = "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg?t=17";
+        assert_eq!(
+            larger(searched).as_deref(),
+            Some("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/capsule_616x353.jpg")
+        );
+        assert_eq!(
+            larger(header).as_deref(),
+            Some("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/capsule_616x353.jpg")
+        );
+        // Already the largest, someone else's address, or not a game's.
+        assert_eq!(
+            larger("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/capsule_616x353.jpg"),
+            None
+        );
+        assert_eq!(larger("https://evil.example/store_item_assets/steam/apps/570/header.jpg"), None);
+        assert_eq!(larger("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/x/../header.jpg"), None);
+        assert_eq!(larger("https://dl.flathub.org/media/org/gimp/GIMP/8009/icons/64x64/org.gimp.GIMP.png"), None);
+        assert_eq!(larger("https://github.com/octo.png?size=460"), None);
+    }
+
+    /// Serves only the addresses listed, and says which were asked for.
+    struct Only {
+        has: Vec<&'static str>,
+        asked: std::sync::Mutex<Vec<String>>,
+    }
+    impl Http for Only {
+        fn get(&self, _: &str) -> Result<String> {
+            unreachable!()
+        }
+        fn download(&self, url: &str, dest: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
+            self.asked.lock().unwrap().push(url.to_string());
+            if !self.has.contains(&url) {
+                return Err(Error::NotFound(url.to_string()));
+            }
+            std::fs::write(dest, [0x89, b'P', b'N', b'G', 0, 0])?;
+            Ok(String::new())
+        }
+    }
+
+    #[test]
+    fn the_larger_picture_is_kept_and_the_given_one_is_the_fallback() {
+        let small = "https://dl.flathub.org/media/a/b/1/icons/128x128/a.b.png";
+        let large = "https://dl.flathub.org/media/a/b/1/icons/128x128@2/a.b.png";
+        let d = dir("larger");
+        let both = Only { has: vec![small, large], asked: Default::default() };
+        assert!(fetch_picture(&both, &d, "app-flathub-a-b", small, 1024).unwrap().is_some());
+        assert_eq!(*both.asked.lock().unwrap(), vec![large.to_string()]);
+
+        // An app with only the one size still gets it, and one with neither is remembered.
+        let d = dir("fallback");
+        let one = Only { has: vec![small], asked: Default::default() };
+        assert!(fetch_picture(&one, &d, "app-flathub-a-b", small, 1024).unwrap().is_some());
+        assert_eq!(*one.asked.lock().unwrap(), vec![large.to_string(), small.to_string()]);
+        let none = Only { has: vec![], asked: Default::default() };
+        assert_eq!(fetch_picture(&none, &d, "app-flathub-c-d", small, 1024).unwrap(), None);
+        assert_eq!(cached(&d, "app-flathub-c-d"), Some(None));
+    }
+
+    #[test]
+    fn pictures_kept_from_when_smaller_ones_were_asked_for_are_fetched_again_once() {
+        let d = dir("small");
+        std::fs::create_dir_all(&d).unwrap();
+        let kept = [
+            "octo-org.png",
+            "app-flathub-org-gimp-gimp.png",
+            "app-steam-570.jpg",
+            "app-play-org-x.png",
+            "app-web-example-com.png",
+        ];
+        let staying = ["codeberg-forgejo.png", "app-fdroid-org-x.png", "lumen.none", "app-web-x-com.none"];
+        for name in kept.iter().chain(&staying) {
+            std::fs::write(d.join(name), b"x").unwrap();
+        }
+        forget_small(&d);
+        for name in kept {
+            assert!(!d.join(name).exists(), "{name} is fetched again");
+        }
+        for name in staying {
+            assert!(d.join(name).exists(), "{name} stays");
+        }
+        // Only once: what is fetched after that stays.
+        std::fs::write(d.join("octo-org.png"), b"x").unwrap();
+        forget_small(&d);
+        assert!(d.join("octo-org.png").exists());
+
+        // A first start, with nothing kept yet, drops nothing fetched after it.
+        let d = dir("fresh");
+        forget_small(&d);
+        std::fs::write(d.join("octo-org.png"), b"x").unwrap();
+        forget_small(&d);
+        assert!(d.join("octo-org.png").exists());
     }
 }
