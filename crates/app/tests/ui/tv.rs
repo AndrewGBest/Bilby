@@ -1454,9 +1454,9 @@ fn a_tv_recommends_what_belongs_on_a_tv_and_finds_the_rest() {
     }
     s.store().invoke_search("lumen".into());
     let lumen = s.store().get_results().iter().find(|card| card.id == "github:lumen-labs/lumen").expect("found");
-    assert_eq!(lumen.alert, "For computers");
-    // Not on a computer, where all of them are for computers.
+    assert_eq!(lumen.alert, "For desktop");
+    // Not on a desktop, where all of them are for one.
     let desk = start("linux-x64-debian", Shell::Desktop);
     desk.store().invoke_search("lumen".into());
-    assert!(desk.store().get_results().iter().all(|card| card.alert != "For computers"));
+    assert!(desk.store().get_results().iter().all(|card| card.alert != "For desktop"));
 }

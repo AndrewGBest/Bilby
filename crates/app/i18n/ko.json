@@ -1778,7 +1778,7 @@
  "{} from {}": "{} ({} 제공)",
  "Bilby already knows these two are the same app.": "Bilby는 이 둘이 같은 앱임을 이미 알고 있습니다.",
  "Following the run recipe for {}.": "{}의 실행 레시피를 따르는 중입니다.",
- "For computers": "컴퓨터용",
+ "For desktop": "데스크톱용",
  "For phones": "휴대폰용",
  "GitHub's answer was not in the expected form": "GitHub의 응답이 예상한 형식이 아닙니다",
  "It could not be sent: {}": "보낼 수 없습니다: {}",

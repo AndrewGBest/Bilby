@@ -394,7 +394,7 @@ impl AppSummary {
     }
 
     /// The kind of device it was made for, where that is not a TV: "For phones" for
-    /// what Android's stores carry, "For computers" for the rest. `None` where it
+    /// what Android's stores carry, "For desktop" for the rest. `None` where it
     /// suits a TV, or is a website, which a TV's browser opens as well as any.
     pub fn made_for_other_than_tv(&self) -> Option<&'static str> {
         if self.suits_tv() || self.id.source == SourceKind::Web {
@@ -402,7 +402,7 @@ impl AppSummary {
         }
         Some(match self.id.source {
             SourceKind::GooglePlay | SourceKind::FDroid => "For phones",
-            _ => "For computers",
+            _ => "For desktop",
         })
     }
 
@@ -738,7 +738,7 @@ mod tests {
         let app = |id: &str| AppSummary::new(AppId::parse(id).unwrap(), "App");
         let mut tool = app("flathub:org.example.Tool");
         assert!(!tool.suits_tv());
-        assert_eq!(tool.made_for_other_than_tv(), Some("For computers"));
+        assert_eq!(tool.made_for_other_than_tv(), Some("For desktop"));
         tool.controls.remote = true;
         assert!(tool.suits_tv());
         let mut player = app("flathub:org.example.Player");

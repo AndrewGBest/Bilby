@@ -1843,7 +1843,7 @@
  "{} from {}": "{} من {}",
  "Bilby already knows these two are the same app.": "يعرف Bilby مسبقًا أن هذين هما التطبيق نفسه.",
  "Following the run recipe for {}.": "يُتَّبع الآن وصف التشغيل الخاص بـ {}.",
- "For computers": "للحواسيب",
+ "For desktop": "لسطح المكتب",
  "For phones": "للهواتف",
  "GitHub's answer was not in the expected form": "لم يكن رد GitHub بالصيغة المتوقعة",
  "It could not be sent: {}": "تعذّر الإرسال: {}",

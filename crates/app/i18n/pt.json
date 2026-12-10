@@ -1791,7 +1791,7 @@
  "{} from {}": "{} de {}",
  "Bilby already knows these two are the same app.": "O Bilby já sabe que estas duas são a mesma aplicação.",
  "Following the run recipe for {}.": "A seguir a receita de execução de {}.",
- "For computers": "Para computadores",
+ "For desktop": "Para desktop",
  "For phones": "Para celulares",
  "GitHub's answer was not in the expected form": "A resposta do GitHub não tinha a forma esperada",
  "It could not be sent: {}": "Não foi possível enviar: {}",

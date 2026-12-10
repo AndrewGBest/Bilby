@@ -1778,7 +1778,7 @@
  "{} from {}": "{}({} より)",
  "Bilby already knows these two are the same app.": "Bilby はこの 2 つが同じアプリだとすでに把握しています。",
  "Following the run recipe for {}.": "{} の実行レシピに従っています。",
- "For computers": "パソコン向け",
+ "For desktop": "デスクトップ向け",
  "For phones": "スマホ向け",
  "GitHub's answer was not in the expected form": "GitHub の応答が想定した形式ではありませんでした",
  "It could not be sent: {}": "送信できませんでした: {}",

@@ -1791,7 +1791,7 @@
  "{} from {}": "{}, {} से",
  "Bilby already knows these two are the same app.": "Bilby पहले से जानता है कि ये दोनों एक ही ऐप हैं।",
  "Following the run recipe for {}.": "{} की रन रेसिपी का पालन किया जा रहा है।",
- "For computers": "कंप्यूटर के लिए",
+ "For desktop": "डेस्कटॉप के लिए",
  "For phones": "फ़ोन के लिए",
  "GitHub's answer was not in the expected form": "GitHub का उत्तर अपेक्षित रूप में नहीं था",
  "It could not be sent: {}": "इसे भेजा नहीं जा सका: {}",
