@@ -34,7 +34,7 @@ new version. So stop and say so at the first step that fails; never retry by del
    macOS and Android, and publishes.
 8. **Look at what was published:** `gh release view vX.Y.Z`. There should be eight
    files: the AppImage, the Windows `.exe`, the macOS `.dmg`, the Android `.apk`, three
-   archives with the command-line tool, and `SHA256SUMS`. The notes should be the
-   changelog section. Say so plainly if the `.apk` is missing (the signing key was not
+   archives of the program, and `SHA256SUMS` (the command-line tool comes with Crumpet
+   Fetch's own releases). The notes should be the changelog section. Say so plainly if the `.apk` is missing (the signing key was not
    available) or anything else differs.
 9. **Report** the link, what passed, and anything that needed fixing on the way.

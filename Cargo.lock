@@ -1602,7 +1602,7 @@ dependencies = [
 
 [[package]]
 name = "crumpet-store"
-version = "0.5.2"
+version = "0.6.0"
 dependencies = [
  "crumpet-fetch",
  "crumpet-fetch-signin",
@@ -1628,7 +1628,7 @@ dependencies = [
 
 [[package]]
 name = "crumpet-store-signin"
-version = "0.5.2"
+version = "0.6.0"
 dependencies = [
  "crumpet-fetch-signin",
 ]
