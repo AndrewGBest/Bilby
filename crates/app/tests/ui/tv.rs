@@ -6,33 +6,37 @@ use super::*;
 fn moving_to_another_row_after_scrolling_along_one_starts_at_its_beginning() {
     let s = start("linux-tv", Shell::Tv);
     let rows = s.store().get_tv_rows();
-    let long = (0..rows.row_count() - 1)
-        .find(|r| rows.row_data(*r).unwrap().apps.row_count() > 5 && rows.row_data(r + 1).unwrap().apps.row_count() > 1)
+    // A long row with a row of cards above it (not today's picks, which are a banner).
+    let long = (2..rows.row_count())
+        .find(|r| {
+            let above = rows.row_data(r - 1).unwrap();
+            rows.row_data(*r).unwrap().apps.row_count() > 5 && above.apps.row_count() > 1 && above.look == 0
+        })
         .unwrap_or_else(|| {
-            let sizes: Vec<usize> = rows.iter().map(|row| row.apps.row_count()).collect();
-            panic!("a long row with another under it: {sizes:?}")
+            let sizes: Vec<(String, usize)> =
+                rows.iter().map(|row| (row.title.to_string(), row.apps.row_count())).collect();
+            panic!("a long row with another above it: {sizes:?}")
         });
     // (The remote starts on the first row of cards, under today's picks.)
-    assert!(long >= 1, "the picks are not a row of cards");
     for _ in 1..long {
         s.press(Key::DownArrow);
     }
-    let first_below = rows.row_data(long + 1).unwrap().apps.row_data(0).unwrap().id;
-    let second_below = rows.row_data(long + 1).unwrap().apps.row_data(1).unwrap().id;
-    // One step along, nothing has scrolled: down is the app straight below.
+    let first_above = rows.row_data(long - 1).unwrap().apps.row_data(0).unwrap().id;
+    let second_above = rows.row_data(long - 1).unwrap().apps.row_data(1).unwrap().id;
+    // One step along, nothing has scrolled: up is the app straight above.
     s.press(Key::RightArrow);
-    s.press(Key::DownArrow);
-    s.press(Key::Return);
-    assert_eq!(s.store().get_app().id, second_below);
-    s.press(Key::Escape);
     s.press(Key::UpArrow);
-    // Far along the row, it has scrolled: the next row is entered at its first app.
+    s.press(Key::Return);
+    assert_eq!(s.store().get_app().id, second_above);
+    s.press(Key::Escape);
+    s.press(Key::DownArrow);
+    // Far along the row, it has scrolled: the row above is entered at its first app.
     for _ in 0..4 {
         s.press(Key::RightArrow);
     }
-    s.press(Key::DownArrow);
+    s.press(Key::UpArrow);
     s.press(Key::Return);
-    assert_eq!(s.store().get_app().id, first_below);
+    assert_eq!(s.store().get_app().id, first_above);
 }
 
 #[test]
@@ -1436,4 +1440,23 @@ fn a_tv_games_page_has_a_row_of_achievements_to_move_along() {
     s.press(Key::UpArrow);
     s.press(Key::DownArrow);
     assert!(s.store().get_details_open());
+}
+
+/// A TV recommends only what belongs on a TV; a search there still finds the rest,
+/// each saying what kind of device it was made for.
+#[test]
+fn a_tv_recommends_what_belongs_on_a_tv_and_finds_the_rest() {
+    let s = start("linux-tv", Shell::Tv);
+    for row in s.store().get_tv_rows().iter() {
+        for card in row.apps.iter() {
+            assert!(!card.alert.starts_with("For "), "{}: {} ({})", row.title, card.name, card.alert);
+        }
+    }
+    s.store().invoke_search("lumen".into());
+    let lumen = s.store().get_results().iter().find(|card| card.id == "github:lumen-labs/lumen").expect("found");
+    assert_eq!(lumen.alert, "For computers");
+    // Not on a computer, where all of them are for computers.
+    let desk = start("linux-x64-debian", Shell::Desktop);
+    desk.store().invoke_search("lumen".into());
+    assert!(desk.store().get_results().iter().all(|card| card.alert != "For computers"));
 }

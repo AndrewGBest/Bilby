@@ -382,6 +382,30 @@ impl std::fmt::Display for AppId {
 }
 
 impl AppSummary {
+    /// Whether it belongs on a TV: it can be used with a remote or a game controller,
+    /// by its source's word or because it was made for a TV, or it is something to
+    /// watch, listen to or play. What a TV recommends keeps to these; a search there
+    /// still finds the rest, marked as made for another kind of device.
+    pub fn suits_tv(&self) -> bool {
+        self.controls.remote
+            || self.controls.gamepad
+            || self.categories.iter().any(|kind| matches!(*kind, "video" | "music" | "games"))
+            || matches!(self.id.source, SourceKind::Steam | SourceKind::Gog)
+    }
+
+    /// The kind of device it was made for, where that is not a TV: "For phones" for
+    /// what Android's stores carry, "For computers" for the rest. `None` where it
+    /// suits a TV, or is a website, which a TV's browser opens as well as any.
+    pub fn made_for_other_than_tv(&self) -> Option<&'static str> {
+        if self.suits_tv() || self.id.source == SourceKind::Web {
+            return None;
+        }
+        Some(match self.id.source {
+            SourceKind::GooglePlay | SourceKind::FDroid => "For phones",
+            _ => "For computers",
+        })
+    }
+
     /// An app known only by id and name; the source fills in what else it has.
     pub fn new(id: AppId, name: impl Into<String>) -> AppSummary {
         AppSummary {
@@ -708,6 +732,23 @@ pub fn human_count(n: u64) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_tv_app_is_one_for_a_remote_or_to_watch_listen_or_play() {
+        let app = |id: &str| AppSummary::new(AppId::parse(id).unwrap(), "App");
+        let mut tool = app("flathub:org.example.Tool");
+        assert!(!tool.suits_tv());
+        assert_eq!(tool.made_for_other_than_tv(), Some("For computers"));
+        tool.controls.remote = true;
+        assert!(tool.suits_tv());
+        let mut player = app("flathub:org.example.Player");
+        player.categories = vec!["video"];
+        assert!(player.suits_tv());
+        assert!(app("steam:620").suits_tv());
+        assert_eq!(app("play:com.example.notes").made_for_other_than_tv(), Some("For phones"));
+        // A website opens in a TV's browser as well as anywhere.
+        assert_eq!(app("web:example.com").made_for_other_than_tv(), None);
+    }
 
     #[test]
     fn bilby_knows_itself_however_it_is_spelled() {

@@ -95,6 +95,16 @@ impl App {
                 row.apps = apps.iter().filter(|app| !bilby_core::model::is_itself(&app.id)).cloned().collect();
             }
         }
+        // A TV recommends what belongs on a TV (see `AppSummary::suits_tv`); a search
+        // there finds the rest.
+        if on_tv {
+            for row in &mut featured {
+                row.apps.retain(|app| app.suits_tv());
+            }
+            // A row left with a single app is no row: across a room it looks like
+            // something failed to load. (The starter list's rows keep to the same.)
+            featured.retain(|row| row.apps.len() > 1);
+        }
         let to_sections = |list: &[CoreSection]| -> Vec<Section> {
             list.iter()
                 .map(|s| Section { title: l(&s.title), apps: self.cards(&s.apps), ..Default::default() })
@@ -176,6 +186,12 @@ impl App {
         let offered: Vec<AppCard> = {
             let mut seen = HashSet::new();
             own_rows
+                .iter()
+                .map(|s| CoreSection {
+                    title: s.title.clone(),
+                    apps: s.apps.iter().filter(|app| !on_tv || app.suits_tv()).cloned().collect(),
+                })
+                .collect::<Vec<_>>()
                 .iter()
                 // A TV's picks are things to watch and play: its other rows are there
                 // to be found, not put first on a screen across the room.

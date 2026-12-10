@@ -1777,6 +1777,8 @@
  "{} from {}": "{},来自 {}",
  "Bilby already knows these two are the same app.": "Bilby 已经知道这两个是同一个应用。",
  "Following the run recipe for {}.": "正在按照 {} 的运行配方操作。",
+ "For computers": "适用于电脑",
+ "For phones": "适用于手机",
  "GitHub's answer was not in the expected form": "GitHub 的回复不是预期的格式",
  "It could not be sent: {}": "无法发送:{}",
  "Putting in what it needs first: {}.": "正在先装入它需要的组件:{}。",

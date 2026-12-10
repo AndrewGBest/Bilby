@@ -329,6 +329,17 @@ impl App {
             || self.installed_elsewhere(&app.id, &app.name);
         let has_update = matches!(self.updates.lock().unwrap().get(&id), Some(UpdateStatus::Available { .. }));
         let rating_stars: SharedString = rating.map(bilby_core::ratings::stars_text).unwrap_or_default().into();
+        // A game whose anti-cheat keeps it from being played here says so first. On a
+        // TV, what was made for a computer or a phone says so: it may want a mouse and
+        // a keyboard, or a touch screen.
+        let platform = self.platform.read().unwrap().clone();
+        let alert = bilby_core::anticheat::of(&app.id, &app.name, &platform)
+            .map(|blocked| blocked.alert())
+            .unwrap_or_else(|| alert_of(app.warning.as_deref().unwrap_or("")));
+        let alert = match app.made_for_other_than_tv() {
+            Some(other) if alert.is_empty() && platform.form_factor == bilby_core::platform::FormFactor::Tv => other,
+            _ => alert,
+        };
         AppCard {
             adult: app.adult,
             stat: l(stat),
@@ -369,10 +380,7 @@ impl App {
             headline: if not_here { l(bilby_core::catalog::NOT_HERE) } else { l(headline) },
             rating: if not_here { SharedString::new() } else { rating_stars },
             verified: app.verified,
-            // A game whose anti-cheat keeps it from being played here says so first.
-            alert: l(bilby_core::anticheat::of(&app.id, &app.name, &self.platform.read().unwrap())
-                .map(|blocked| blocked.alert())
-                .unwrap_or_else(|| alert_of(app.warning.as_deref().unwrap_or("")))),
+            alert: l(alert),
             installed_size: app.installed_size.map(bilby_core::model::human_size).unwrap_or_default().into(),
             more_sources: 0,
             source_hue: source_hue(app.id.source),

@@ -1803,6 +1803,8 @@
  "{} from {}": "{} из {}",
  "Bilby already knows these two are the same app.": "Bilby уже знает, что это одно и то же приложение.",
  "Following the run recipe for {}.": "Выполняется рецепт запуска для {}.",
+ "For computers": "Для компьютеров",
+ "For phones": "Для телефонов",
  "GitHub's answer was not in the expected form": "Ответ GitHub пришёл не в ожидаемом виде",
  "It could not be sent: {}": "Не удалось отправить: {}",
  "Putting in what it needs first: {}.": "Сначала устанавливается необходимое: {}.",

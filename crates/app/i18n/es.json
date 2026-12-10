@@ -1790,6 +1790,8 @@
  "{} from {}": "{} de {}",
  "Bilby already knows these two are the same app.": "Bilby ya sabe que estas dos son la misma aplicación.",
  "Following the run recipe for {}.": "Siguiendo la receta de ejecución de {}.",
+ "For computers": "Para ordenadores",
+ "For phones": "Para móviles",
  "GitHub's answer was not in the expected form": "La respuesta de GitHub no tenía la forma esperada",
  "It could not be sent: {}": "No se pudo enviar: {}",
  "Putting in what it needs first: {}.": "Instalando primero lo que necesita: {}.",

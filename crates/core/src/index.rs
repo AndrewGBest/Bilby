@@ -137,7 +137,8 @@ impl Index {
                         momentum: None,
                         price: None,
                         discount: None,
-                        controls: Default::default(),
+                        // What was made for a TV is used with its remote.
+                        controls: crate::model::Controls { remote: e.tv, gamepad: false },
                         adult: false,
                         min_age: None,
                         restricted: false,

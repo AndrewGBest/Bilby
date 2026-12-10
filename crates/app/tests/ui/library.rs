@@ -145,9 +145,14 @@ fn what_the_person_saved_and_has_not_installed_is_near_the_top_of_home() {
         {"id":"winget:Notepad++.Notepad++","name":"Notepad++"},
         {"id":"github:andrewgbest/bilby","name":"Bilby"}],
         "library":[{"id":"github:quill-editor/quill","name":"Quill","version":"1.0"}]}"#;
-    for shell in [Shell::Desktop, Shell::Tv] {
+    // A TV recommends only what belongs on a TV, even of the person's own: Lumen is a
+    // tool for a computer.
+    let tv = start_with("linux-x64-debian", Shell::Tv, Some(seed));
+    assert!(tv.store().get_tv_rows().iter().all(|row| row.title != "Yours, not on this device"));
+    {
+        let shell = Shell::Desktop;
         let s = start_with("linux-x64-debian", shell, Some(seed));
-        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        let rows = s.store().get_sections();
         let row = rows.iter().find(|row| row.title == "Yours, not on this device").expect("no row of them");
         let ids: Vec<String> = row.apps.iter().map(|card| card.id.to_string()).collect();
         assert_eq!(ids, ["github:lumen-labs/lumen"], "{shell:?}");

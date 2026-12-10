@@ -129,6 +129,7 @@ impl Essential {
             .filter(|first| !first.foreign_on(platform) && !first.is_website());
         if let Some(native) = native {
             let mut app = AppSummary::new(AppId::parse(&native.id)?, native.label.clone());
+            self.describe(&mut app, false);
             // What the list itself says of that app, where it has it; else the few
             // words the service's own list has for it.
             app.summary = all()
@@ -138,9 +139,21 @@ impl Essential {
                 .unwrap_or_else(|| native.note.clone());
             return Some(app);
         }
+        let made_for_tv = for_tv.is_some();
         let mut app = AppSummary::new(for_tv.unwrap_or(listed), self.name.clone());
         app.summary = self.summary.clone();
+        self.describe(&mut app, made_for_tv);
         Some(app)
+    }
+
+    /// What the list knows of it that its source may not say: the kind of app it is,
+    /// and that it is used with a remote, where it is the service's TV app or the list
+    /// names TVs among the devices it suits.
+    fn describe(&self, app: &mut AppSummary, made_for_tv: bool) {
+        if let Some(kind) = crate::categories::by_key(self.shelf()) {
+            app.categories = vec![kind.key];
+        }
+        app.controls.remote = made_for_tv || self.suits.iter().any(|kind| kind == "tv");
     }
 }
 

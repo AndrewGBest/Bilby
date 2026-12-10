@@ -345,8 +345,14 @@ fn a_heavy_list_is_fetched_only_at_the_end_of_the_home_page() {
     assert!(s.app.later_lists_asked());
     assert_eq!(titles(&s), rows, "nothing of the kind on this device: the page is as it was");
 
-    // On an Android phone and TV the list is then shown after the last row, newest first.
-    for shell in [Shell::Mobile, Shell::Tv] {
+    // On an Android phone the list is then shown after the last row, newest first.
+    // (Not on a TV: what F-Droid added is a notes app, which a TV does not recommend.)
+    let tv = start("android-arm64", Shell::Tv);
+    let before = titles(&tv);
+    tv.store().invoke_row_seen(before.last().unwrap().as_str().into());
+    assert!(!titles(&tv).iter().any(|t| t == "New on F-Droid"), "{:?}", titles(&tv));
+    {
+        let shell = Shell::Mobile;
         let s = start("android-arm64", shell);
         let rows = titles(&s);
         s.store().invoke_row_seen(rows.last().unwrap().as_str().into());
@@ -448,7 +454,9 @@ fn rows_say_how_they_were_made_and_picks_come_back_between_them() {
                 assert!(row.note.ends_with("’s own list, kept to what runs here"), "{shell:?}: {}", row.note);
             }
         }
-        let own = rows.iter().find(|row| row.title == "Utilities").expect("Bilby's own row");
+        // (A TV recommends no tools: its own row there is what was made for a TV.)
+        let own_row = if shell == Shell::Tv { "Made for TV" } else { "Utilities" };
+        let own = rows.iter().find(|row| row.title == own_row).expect("Bilby's own row");
         // Bilby's own choice, with whichever source's list of the same kind joined it.
         assert!(own.note.starts_with("Chosen by Bilby, "), "{shell:?}: {}", own.note);
         assert!(!own.marked);

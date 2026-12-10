@@ -932,6 +932,7 @@ impl App {
     /// once its source has been asked (see `load_yours`), each says what that says.
     pub(crate) fn yours_row(&self) -> Option<Section> {
         let listed = self.yours_listed.lock().unwrap().clone();
+        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
         let cards: Vec<AppCard> = self
             .yours()
             .into_iter()
@@ -950,8 +951,12 @@ impl App {
                 if app.summary.is_empty() {
                     app.summary = mine.summary.clone();
                 }
-                self.card(&app)
+                app
             })
+            // A TV recommends only what belongs on a TV, even of the person's own: by
+            // what its source says of it, so a favourite waits for that.
+            .filter(|app| !on_tv || app.suits_tv())
+            .map(|app| self.card(&app))
             .filter(|card| !card.adult)
             .collect();
         (!cards.is_empty()).then(|| Section {
