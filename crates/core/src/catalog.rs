@@ -846,6 +846,13 @@ impl Catalog {
         if self.ratings.read().unwrap().is_some() {
             return true;
         }
+        // One at a time: several parts of Home ask at start-up, and reading the
+        // system's catalogs of apps is long work; the rest wait for it and use it.
+        static LOADING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _one = LOADING.lock().unwrap_or_else(|e| e.into_inner());
+        if self.ratings.read().unwrap().is_some() {
+            return true;
+        }
         let Ok(ratings) = crate::ratings::Ratings::load(self.http.as_ref(), cache_dir) else { return false };
         let components = crate::appstream::Components::load(&self.appstream_dirs);
         *self.ratings.write().unwrap() = Some(Rated { ratings, components });
