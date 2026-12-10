@@ -966,6 +966,31 @@ impl Catalog {
         self.source(id.source).map(|s| s.news(&id.key)).unwrap_or_default()
     }
 
+    /// The newest release of a project on a code host (GitHub, Codeberg, GitLab) as a
+    /// piece of news from its makers: its version, its day and its notes as written
+    /// (Markdown, for the interface to make plain). `None` where the newest finished
+    /// release says nothing. Asked of the same address the update check asks, which
+    /// the cache usually has already.
+    pub fn release_news(&self, id: &AppId) -> Option<(String, crate::model::News)> {
+        if !id.source.is_forge() {
+            return None;
+        }
+        let releases = self.source(id.source).ok()?.releases(&id.key).ok()?;
+        let newest = releases.into_iter().find(|release| !release.prerelease)?;
+        (!newest.notes.trim().is_empty()).then(|| {
+            (
+                newest.version.clone(),
+                crate::model::News {
+                    title: String::new(),
+                    date: newest.published.chars().take(10).collect(),
+                    by: String::new(),
+                    text: newest.notes,
+                    link: String::new(),
+                },
+            )
+        })
+    }
+
     /// What one source puts forward itself (its most popular, its newest: the lists
     /// it gives for the home page), as one list, for browsing that source alone.
     /// Empty for a source that has no such lists: it can only be searched.

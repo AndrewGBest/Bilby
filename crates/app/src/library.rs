@@ -1137,11 +1137,10 @@ impl App {
     }
 
     /// Look for Home's "News from apps you have": what the makers of a few of the
-    /// person's apps posted lately. Only Steam's games say anything today (their
-    /// announcements); [no other source gives news to Bilby yet]. Once a run, once an
-    /// installed Steam game is known.
+    /// person's apps posted lately: a Steam game's announcements, and the release notes
+    /// of what was installed from a code host. Once a run, once one of those is known.
     pub(crate) fn load_home_news(self: &Arc<Self>) {
-        const ASKED: usize = 8;
+        const ASKED: usize = 5;
         const SHOWN: usize = 3;
         // What is older than this is not news.
         const LATELY_DAYS: i64 = 90;
@@ -1165,6 +1164,20 @@ impl App {
         games
             .sort_by_key(|(id, _)| std::cmp::Reverse(played.get(&id.to_string().to_lowercase()).map_or(0, |p| p.last)));
         games.truncate(ASKED);
+        // And what the person installed from a code host, newest installed first: its
+        // makers' release notes are their news. Not Bilby itself, whose own news is
+        // its update.
+        let mut projects: Vec<&bilby_core::state::InstalledApp> = state
+            .library
+            .iter()
+            .filter(|app| {
+                AppId::parse(&app.id).is_some_and(|id| id.source.is_forge() && !bilby_core::model::is_itself(&id))
+            })
+            .collect();
+        projects.sort_by_key(|app| std::cmp::Reverse(app.installed_at));
+        games.extend(
+            projects.into_iter().take(ASKED).filter_map(|app| Some((AppId::parse(&app.id)?, app.name.clone()))),
+        );
         if games.is_empty() || self.home_news_asked.swap(true, Ordering::SeqCst) {
             return;
         }
@@ -1178,7 +1191,24 @@ impl App {
                             .map(|(id, name)| {
                                 let catalog = &catalog;
                                 scope.spawn(move || {
-                                    let newest = catalog.news(&id).into_iter().next()?;
+                                    let newest = if id.source.is_forge() {
+                                        // A release: titled by its version, its notes made plain
+                                        // and brief, as a banner says what a version brings.
+                                        let (version, mut news) = catalog.release_news(&id)?;
+                                        // ("v3.4.0" is a tag's name; the version is 3.4.0.)
+                                        let version = version
+                                            .strip_prefix(['v', 'V'])
+                                            .filter(|rest| rest.starts_with(|c: char| c.is_ascii_digit()))
+                                            .unwrap_or(&version);
+                                        news.title = crate::l(format!("Version {version}")).to_string();
+                                        news.text = crate::text::brief_notes(&news.text);
+                                        if news.text.is_empty() {
+                                            return None;
+                                        }
+                                        news
+                                    } else {
+                                        catalog.news(&id).into_iter().next()?
+                                    };
                                     let summary = catalog
                                         .source_summary(&id)
                                         .unwrap_or_else(|_| bilby_core::model::AppSummary::new(id, name));

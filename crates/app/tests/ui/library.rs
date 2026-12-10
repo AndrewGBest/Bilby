@@ -781,3 +781,16 @@ fn home_says_what_is_taking_room() {
     }
     std::fs::remove_dir_all(&folder).unwrap();
 }
+
+/// What the person installed from a code host has news too: its newest release, by
+/// its version, with the first of what its notes say.
+#[test]
+fn a_projects_newest_release_is_news_from_its_makers() {
+    let seed = r#"{"settings":{"welcomed":true},
+        "library":[{"id":"github:tidewave/tidewave","name":"Tidewave","version":"3.0.0"}]}"#;
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
+    let posts: Vec<bilby::HomeNews> = s.store().get_home_news().iter().collect();
+    let post = posts.iter().find(|post| post.app.id == "github:tidewave/tidewave").expect("no news of Tidewave");
+    assert_eq!(post.title, "Version 3.4.0", "the tag's v is not the version's");
+    assert!(!post.text.is_empty() && !post.text.contains("##"), "{}", post.text);
+}
