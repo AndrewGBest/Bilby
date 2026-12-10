@@ -17,7 +17,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 @functools.cache
 def _packages():
     out = subprocess.run(
-        ["cargo", "metadata", "--format-version", "1"], cwd=ROOT, check=True, capture_output=True, text=True
+        ["cargo", "metadata", "--format-version", "1"], cwd=ROOT, check=True, capture_output=True,
+        # Said, not left to the system: Windows would read it in its own old encoding and
+        # stop at the first author's name with a letter that has none there.
+        encoding="utf-8",
     ).stdout
     return {package["name"]: os.path.dirname(package["manifest_path"]) for package in json.loads(out)["packages"]}
 

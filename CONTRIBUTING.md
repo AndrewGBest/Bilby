@@ -23,12 +23,12 @@ You do not need to write Rust to be useful.
   [README](README.md#how-ready-is-it) lists what has been tried. A report that says
   "installing from winget worked on Windows 11" is as valuable as a bug.
 - **Report a wrong or missing app.** Crumpet Store works out which file fits a device from the
-  file's name. When it gets one wrong, [tell us](https://github.com/OnCrumpet/store/issues/new/choose);
+  file's name. When it gets one wrong, [tell us](https://github.com/OnCrumpet/Crumpet-Store/issues/new/choose);
   the fix is usually one line and one test.
 - **Check a translation.** The eleven translations have not been read by native
   speakers. See [Text in the interface](#text-in-the-interface).
 - **Fix something.** Issues labelled
-  [good first issue](https://github.com/OnCrumpet/store/labels/good%20first%20issue)
+  [good first issue](https://github.com/OnCrumpet/Crumpet-Store/labels/good%20first%20issue)
   are small and self-contained.
 
 ## Before you start
@@ -36,7 +36,7 @@ You do not need to write Rust to be useful.
 - **For a bug fix, a wrong file choice or a translation:** go ahead and open a pull
   request.
 - **For a new feature, a new source or a change to how something looks:** open an
-  issue or a [discussion](https://github.com/OnCrumpet/store/discussions) first.
+  issue or a [discussion](https://github.com/OnCrumpet/Crumpet-Store/discussions) first.
   Crumpet Store leaves some things out on purpose (no account that is needed, no tracking, no
   list of approved apps), and it is serverless: the store works on the device alone. A
   feature that would use a server of Crumpet Store's own must be optional, must be able to be
@@ -84,7 +84,7 @@ rules a change is reviewed against.
 **Where things go**
 
 - Crumpet Fetch decides; `crates/app` shows. Fetch, the engine, is its own repository
-  ([OnCrumpet/fetch](https://github.com/OnCrumpet/fetch)), taken here at a tag: it has no interface code and must keep
+  ([OnCrumpet/Crumpet-Fetch](https://github.com/OnCrumpet/Crumpet-Fetch)), taken here at a tag: it has no interface code and must keep
   compiling for Android and iOS, and anything the interface shows, its `crumpet-fetch`
   command should be able to print. A change to it is made there and reaches the store
   with a new tag (the root `Cargo.toml` says how to work on both at once).

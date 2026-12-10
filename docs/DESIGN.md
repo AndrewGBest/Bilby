@@ -86,7 +86,7 @@ that idea and takes it further in four directions:
             └───────────────────────────────┬──────────────────────────────────┘
    crumpet-fetch (command) ─────────────────┤        crumpet-fetch-signin (sign-in window)
                                             ▼
-┌──────────── Crumpet Fetch (github.com/OnCrumpet/fetch, at a tag) ────────────┐
+┌──────────── Crumpet Fetch (github.com/OnCrumpet/Crumpet-Fetch, at a tag) ────────────┐
 │  catalog   browse / search / details, filtered to this device                │
 │     │                                                                        │
 │     ├── index, essentials   what the home page shows (no requests)           │

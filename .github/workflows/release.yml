@@ -10,7 +10,7 @@ name: Release
 #   macOS    a .dmg holding Crumpet Store.app and a .tar.gz of the program
 #
 # The command-line tool, crumpet-fetch, is released by Crumpet Fetch itself
-# (github.com/OnCrumpet/fetch); Crumpet Store's releases carried it up to 0.6.0.
+# (github.com/OnCrumpet/Crumpet-Fetch); Crumpet Store's releases carried it up to 0.6.0.
 #
 # It can also be started by hand from the Actions page with the version to release;
 # the release then creates the tag, on the commit the workflow ran from.

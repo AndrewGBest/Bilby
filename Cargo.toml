@@ -8,7 +8,7 @@ edition = "2021"
 # The oldest Rust that builds it: what Slint, the interface toolkit, asks for.
 rust-version = "1.95"
 license = "GPL-3.0-only"
-repository = "https://github.com/OnCrumpet/store"
+repository = "https://github.com/OnCrumpet/Crumpet-Store"
 # Released as programs from this repository, not as libraries on crates.io.
 publish = false
 
@@ -16,12 +16,12 @@ publish = false
 # repository at a tag. To work on both at once, keep a copy of Fetch beside this one and
 # point Cargo at it in .cargo/config.toml, which is not committed:
 #
-#     [patch."https://github.com/OnCrumpet/fetch"]
+#     [patch."https://github.com/OnCrumpet/Crumpet-Fetch"]
 #     crumpet-fetch = { path = "../fetch/crates/fetch" }
 #     crumpet-fetch-signin = { path = "../fetch/crates/signin" }
 [workspace.dependencies]
-crumpet-fetch = { git = "https://github.com/OnCrumpet/fetch", rev = "8a0a74ffac929b9a7418d57eb70c95402565d821" }
-crumpet-fetch-signin = { git = "https://github.com/OnCrumpet/fetch", rev = "8a0a74ffac929b9a7418d57eb70c95402565d821" }
+crumpet-fetch = { git = "https://github.com/OnCrumpet/Crumpet-Fetch", rev = "8a0a74ffac929b9a7418d57eb70c95402565d821" }
+crumpet-fetch-signin = { git = "https://github.com/OnCrumpet/Crumpet-Fetch", rev = "8a0a74ffac929b9a7418d57eb70c95402565d821" }
 
 # The same few extra checks for every crate. `cargo clippy -- -D warnings` in CI makes
 # them errors.

@@ -59,4 +59,4 @@ allow-wildcard-paths = true
 # repository at a tag.
 unknown-registry = "deny"
 unknown-git = "deny"
-allow-git = ["https://github.com/OnCrumpet/fetch"]
+allow-git = ["https://github.com/OnCrumpet/Crumpet-Fetch"]

@@ -646,7 +646,7 @@ fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
     // The page on the web, and after its # what no server is sent: where on the home
     // network to hand the result, the key, which sign-in, the person's language.
     let (page, kept) = address.split_once('#').unwrap();
-    assert_eq!(page, "https://oncrumpet.github.io/store/signin/");
+    assert_eq!(page, "https://oncrumpet.github.io/Crumpet-Store/signin/");
     assert!(kept.starts_with("to=") && kept.contains("&k=") && kept.ends_with("&s=gog&l=en"), "{kept}");
     assert!(store.get_gog_signed_in(), "{}", store.get_toast());
     assert_eq!(store.get_gog_state(), 0, "and the code is gone from the screen");

@@ -50,7 +50,7 @@ crumpet-fetch classify ripgrep-14.1.0-x86_64-unknown-linux-musl.tar.gz
 crumpet-fetch doctor                 # check that the sources answer as expected
 ```
 
-`crumpet-fetch` is Crumpet Fetch's command, built in [its repository](https://github.com/OnCrumpet/fetch)
+`crumpet-fetch` is Crumpet Fetch's command, built in [its repository](https://github.com/OnCrumpet/Crumpet-Fetch)
 (`cargo run -p crumpet-fetch-cli -- ...` there).
 
 Add `--demo` to any of them to use the demo catalog instead of the network.
@@ -137,7 +137,7 @@ wrong is followed by a new one.
 ## Where the code is
 
 ```
-Crumpet Fetch     crumpet-fetch, from github.com/OnCrumpet/fetch at a tag: everything
+Crumpet Fetch     crumpet-fetch, from github.com/OnCrumpet/Crumpet-Fetch at a tag: everything
                   Crumpet Store knows and decides, with no interface
   src/platform.rs               what this device is
   src/asset.rs, compat.rs       what a file is, and whether it runs here
@@ -192,9 +192,9 @@ More to read:
 | [COMPARISON.md](COMPARISON.md) | Crumpet Store next to other stores, feature by feature |
 | [ANDROID.md](ANDROID.md) | Building and running the Android package |
 | [LONGBOARD.md](LONGBOARD.md) | What Crumpet Store asks of the Longboard browser on a TV |
-| [OWN-SOURCES.md](https://github.com/OnCrumpet/fetch/blob/main/docs/OWN-SOURCES.md) | The format of a list of apps on your own server (in Fetch) |
-| [RECIPES.md](https://github.com/OnCrumpet/fetch/blob/main/docs/RECIPES.md) | Recipes: how an app is fetched from its maker's website, and how they are shared (in Fetch) |
-| [RUN-RECIPES.md](https://github.com/OnCrumpet/fetch/blob/main/docs/RUN-RECIPES.md) | Run recipes: what a Windows program needs in order to run on Linux (in Fetch) |
+| [OWN-SOURCES.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/OWN-SOURCES.md) | The format of a list of apps on your own server (in Fetch) |
+| [RECIPES.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/RECIPES.md) | Recipes: how an app is fetched from its maker's website, and how they are shared (in Fetch) |
+| [RUN-RECIPES.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/RUN-RECIPES.md) | Run recipes: what a Windows program needs in order to run on Linux (in Fetch) |
 
 ## Where Crumpet Store keeps things
 

@@ -2,7 +2,7 @@
 
 Crumpet Store needs no server of its own to work. This folder is the one thing it keeps on
 the web: plain files, published as they are by `.github/workflows/pages.yml` to
-<https://oncrumpet.github.io/store/>.
+<https://oncrumpet.github.io/Crumpet-Store/>.
 
 - `signin/`: the page a phone opens, from a code on a TV's screen, to sign in to a
   store for that TV. It is static, receives nothing, and stores nothing: what the TV
