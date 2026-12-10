@@ -76,8 +76,8 @@ for i in range(desk.get_child_count()):
     seen = list(names(app))
     buttons = [name for role, name in seen if role == "button" and name]
     print(f"Bilby shows a screen reader {len(seen)} things, {len(buttons)} of them buttons.")
-    # A demo app's own button, read out by what it does.
-    sys.exit(0 if "Install Tidewave now" in buttons else 1)
+    # A demo app's card, which opens its page, read out by the app's name.
+    sys.exit(0 if "Tidewave" in buttons else 1)
 sys.exit(1)
 PY
     then
