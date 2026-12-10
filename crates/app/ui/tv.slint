@@ -1020,7 +1020,24 @@ export component TvShell inherits Rectangle {
     property <int> every-row: root.auto-row + 1;
     property <int> r-find: root.every-row + 1;
     property <int> r-store: root.r-find + 1;
-    property <int> r-lic: root.r-store + 1;
+    // On Android only: copying what is the person's for Crumpet Store.
+    property <int> c-move: Store.move-to-crumpet ? 1 : 0;
+    property <int> r-move: root.r-store + 1;
+    property <int> r-lic: root.r-move + root.c-move;
+    property <bool> move-copied;
+    // The PIN is never copied: while family mode is on, nothing is.
+    function copy-for-crumpet() {
+        if (Store.family-mode) {
+            return;
+        }
+        Store.prepare-move();
+        tv-copier.select-all();
+        tv-copier.copy();
+        tv-copier.clear-selection();
+        root.move-copied = true;
+    }
+    // What is copied, out of sight: the clipboard is reached through a text field.
+    tv-copier := TextInput { text: Store.move-text; read-only: true; width: 0px; height: 0px; opacity: 0; accessible-role: none; }
     property <int> c-log: Store.system-log != "" ? 2 : 0;
     property <int> r-log: root.r-lic + 1;
     property <int> c-hand: Store.system-handoff != "" ? 1 : 0;
@@ -2088,6 +2105,8 @@ export component TvShell inherits Rectangle {
                         }
                     } else if (root.sys-row >= root.r-acc && root.sys-row < root.r-github) {
                         Store.open-url(Store.accepted-agreements[root.sys-row - root.r-acc].url);
+                    } else if (root.c-move > 0 && root.sys-row == root.r-move) {
+                        root.copy-for-crumpet();
                     } else if (root.sys-row == root.r-lic) {
                         Store.open-licences();
                     } else if (root.sys-row == root.r-h264 && root.c-h264 > 0) {
@@ -3420,11 +3439,21 @@ export component TvShell inherits Rectangle {
                     }
                     TvSetting {
                         u: root.u;
-                        label: Store.store-update != "" ? @tr("Bilby {0} is available. You have {1}", Store.store-update, Store.app-version) : "Bilby " + Store.app-version;
+                        label: Store.store-update-renamed ? @tr("Bilby is now Crumpet Store. Version {0} is available, and you have {1}", Store.store-update, Store.app-version) : Store.store-update != "" ? @tr("Bilby {0} is available. You have {1}", Store.store-update, Store.app-version) : "Bilby " + Store.app-version;
                         value: Store.store-update != "" ? @tr("Update") : @tr("Check for updates");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-store;
                         clicked => { Store.check-store-update(); }
+                    }
+                    if root.c-move > 0 : TvSetting {
+                        u: root.u;
+                        label: Store.family-mode
+                            ? @tr("Bilby is becoming Crumpet Store. Turn off family mode to copy your library and settings across")
+                            : @tr("Bilby is becoming Crumpet Store. Copy your library and settings, then paste them into it when it first starts");
+                        value: root.move-copied ? @tr("Copied") : @tr("Copy");
+                        on: false;
+                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-move;
+                        clicked => { root.sys-row = root.r-move; root.copy-for-crumpet(); }
                     }
                     Text {
                         text: @tr("Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.");

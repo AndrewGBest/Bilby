@@ -508,6 +508,22 @@ msgctxt "SettingsCards"
 msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
 msgstr "Bilby आपके ऐप्स के अपडेट मिलते ही इंस्टॉल करता है। जिन अपडेट के लिए आपका पासवर्ड चाहिए या जो इंस्टॉलर खोलते हैं, वे लाइब्रेरी में आपका इंतज़ार करते हैं। हर ऐप के पेज पर उस ऐप के लिए अलग से तय किया जा सकता है।"
 
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. Copy your library, favourites and settings here, then paste them into Crumpet Store when it first starts. Sign-ins are not copied: you sign in again there."
+msgstr "Bilby अब Crumpet Store नाम का नया ऐप बन रहा है। यहाँ अपनी लाइब्रेरी, पसंदीदा और सेटिंग्स कॉपी करें, फिर Crumpet Store के पहली बार खुलने पर उन्हें पेस्ट करें। साइन-इन कॉपी नहीं होते: वहाँ फिर से साइन इन करें।"
+
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. To bring your library, favourites and settings across, first turn off family mode: its PIN is not copied, and Crumpet Store asks for a new one."
+msgstr "Bilby अब Crumpet Store नाम का नया ऐप बन रहा है। अपनी लाइब्रेरी, पसंदीदा और सेटिंग्स साथ ले जाने के लिए पहले फ़ैमिली मोड बंद करें: इसका PIN कॉपी नहीं होता, और Crumpet Store नया PIN माँगेगा।"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Copy your library and settings, then paste them into it when it first starts"
+msgstr "Bilby अब Crumpet Store बन रहा है। अपनी लाइब्रेरी और सेटिंग्स कॉपी करें, फिर पहली बार खुलने पर वहाँ पेस्ट करें"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Turn off family mode to copy your library and settings across"
+msgstr "Bilby अब Crumpet Store बन रहा है। लाइब्रेरी और सेटिंग्स साथ ले जाने के लिए फ़ैमिली मोड बंद करें"
+
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby जिन स्टोर और प्रोजेक्ट को दिखाता है, उनमें से किसी ने इसे नहीं बनाया, न इसका समर्थन किया है, और न ही यह उनसे जुड़ा है। उनके नाम, लोगो और ऐप उनके मालिकों के हैं।"
@@ -515,6 +531,14 @@ msgstr "Bilby जिन स्टोर और प्रोजेक्ट क�
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby जिन स्टोर और प्रोजेक्ट को दिखाता है, उनमें से किसी ने इसे नहीं बनाया, न इसका समर्थन किया है, और न ही यह उनसे जुड़ा है। उनके नाम, लोगो और ऐप उनके मालिकों के हैं।"
+
+msgctxt "TvShell"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}"
+msgstr "Bilby अब Crumpet Store है। वर्ज़न {0} उपलब्ध है, और आपके पास {1} है"
+
+msgctxt "SettingsCards"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}."
+msgstr "Bilby अब Crumpet Store है। वर्ज़न {0} उपलब्ध है, और आपके पास {1} है।"
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
@@ -960,11 +984,23 @@ msgctxt "DetailRow"
 msgid "Copied"
 msgstr "कॉपी हुआ"
 
+msgctxt "MoveToCrumpet"
+msgid "Copied"
+msgstr "कॉपी हुआ"
+
+msgctxt "TvShell"
+msgid "Copied"
+msgstr "कॉपी हुआ"
+
 msgctxt "CommandBox"
 msgid "Copy"
 msgstr "कॉपी करें"
 
 msgctxt "DetailRow"
+msgid "Copy"
+msgstr "कॉपी करें"
+
+msgctxt "TvShell"
 msgid "Copy"
 msgstr "कॉपी करें"
 
@@ -975,6 +1011,10 @@ msgstr "कॉपी करें और खोलें"
 msgctxt "CommandBox"
 msgid "Copy command"
 msgstr "कमांड कॉपी करें"
+
+msgctxt "MoveToCrumpet"
+msgid "Copy for Crumpet Store"
+msgstr "Crumpet Store के लिए कॉपी करें"
 
 msgctxt "DetailsBody"
 msgid "Copy the log"

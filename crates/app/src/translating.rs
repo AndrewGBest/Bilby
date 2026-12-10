@@ -85,7 +85,7 @@ impl App {
             move |app| -> bilby_core::Result<()> {
                 let http = app.catalog().http();
                 let missing = translate::missing(app.translator.packs(), &from, &to).unwrap_or_default();
-                let offered = translate::offered(&http.get(translate::PACKS_LIST)?)?;
+                let offered = translate::offered(&bilby_core::moved::get(http.as_ref(), translate::PACKS_LIST)?)?;
                 let wanted: Vec<&translate::Offered> = missing
                     .iter()
                     .map(|(from, to)| {

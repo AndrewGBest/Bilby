@@ -169,6 +169,8 @@ pub const PACKS_LIST: &str = "https://raw.githubusercontent.com/AndrewGBest/bilb
 
 /// The only place a pack's files are fetched from: that repository's releases.
 const PACKS_FROM: &str = "https://github.com/AndrewGBest/bilby-language-packs/releases/download/"; // (not shown)
+/// The same, where the repository went when Bilby became Crumpet Store (see `moved`).
+const PACKS_FROM_MOVED: &str = "https://github.com/OnCrumpet/store-language-packs/releases/download/"; // (not shown)
 
 /// A language as the packs name it, for one of Bilby's own codes: the same, but
 /// that Chinese is named by its writing there, and Bilby's is the simplified one.
@@ -237,6 +239,7 @@ fn described_properly(pack: &Offered) -> bool {
             && file
                 .url
                 .strip_prefix(PACKS_FROM)
+                .or_else(|| file.url.strip_prefix(PACKS_FROM_MOVED))
                 .is_some_and(|rest| rest.split_once('/').is_some_and(|(release, name)| plain(release) && plain(name)))
             && (1..=kinds[kind].2).contains(&file.unpacked_size)
             && (1..=kinds[kind].2).contains(&file.size)

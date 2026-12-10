@@ -1070,7 +1070,12 @@ mod tests {
         impl Http for NoNet {
             // Only the list of run recipes is asked for, and there is none to be had.
             fn get(&self, url: &str) -> Result<String> {
-                assert_eq!(url, crate::runrecipe::SHARED);
+                // (At its new home first, then where it was: see `moved`.)
+                assert!(
+                    url == crate::runrecipe::SHARED
+                        || crate::moved::new_home(crate::runrecipe::SHARED).as_deref() == Some(url),
+                    "{url}"
+                );
                 Err(Error::NotFound(url.to_string()))
             }
             fn download(&self, _: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {
@@ -1230,7 +1235,12 @@ mod tests {
         impl Http for NoNet {
             // The shared list is asked for (others may fit too) and is not to be had.
             fn get(&self, url: &str) -> Result<String> {
-                assert_eq!(url, crate::runrecipe::SHARED);
+                // (At its new home first, then where it was: see `moved`.)
+                assert!(
+                    url == crate::runrecipe::SHARED
+                        || crate::moved::new_home(crate::runrecipe::SHARED).as_deref() == Some(url),
+                    "{url}"
+                );
                 Err(Error::NotFound(url.to_string()))
             }
             fn download(&self, _: &str, _: &Path, _: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {

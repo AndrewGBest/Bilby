@@ -18,15 +18,20 @@ use sigstore_verify::types::{Artifact, Bundle, Sha256Hash};
 use sigstore_verify::{verify, VerificationPolicy};
 
 /// Who may have built it: this workflow, in Bilby's own repository, run from `main`
-/// or from a version's tag (`refs/heads/main`, `refs/tags/v0.3.0`).
-const WORKFLOW: &str = "https://github.com/AndrewGBest/Bilby/.github/workflows/release.yml@refs/"; // (not shown)
+/// or from a version's tag (`refs/heads/main`, `refs/tags/v0.3.0`): where the
+/// repository was, and where it went when Bilby became Crumpet Store, so that Bilby
+/// takes Crumpet Store as its next version (see `moved`).
+const WORKFLOWS: [&str; 2] = [
+    "https://github.com/AndrewGBest/Bilby/.github/workflows/release.yml@refs/",
+    "https://github.com/OnCrumpet/store/.github/workflows/release.yml@refs/",
+]; // (not shown)
 
 /// The service that vouches for which workflow ran: GitHub Actions' own.
 const ISSUER: &str = "https://token.actions.githubusercontent.com"; // (not shown)
 
 /// Is `identity` (the signing certificate's) Bilby's release workflow?
 fn ours(identity: &str) -> bool {
-    identity.strip_prefix(WORKFLOW).is_some_and(|reference| {
+    WORKFLOWS.iter().filter_map(|workflow| identity.strip_prefix(workflow)).any(|reference| {
         reference == "heads/main" || reference.strip_prefix("tags/v").is_some_and(|version| !version.is_empty())
     })
 }

@@ -508,6 +508,22 @@ msgctxt "SettingsCards"
 msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
 msgstr "Bilby устанавливает обновления приложений, как только находит их. Обновления, которым нужен пароль или установщик, ждут тебя в Библиотеке. На странице каждого приложения это можно изменить для него."
 
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. Copy your library, favourites and settings here, then paste them into Crumpet Store when it first starts. Sign-ins are not copied: you sign in again there."
+msgstr "Bilby становится Crumpet Store — новым приложением. Скопируйте здесь библиотеку, избранное и настройки, а затем вставьте их в Crumpet Store при первом запуске. Входы в аккаунты не копируются: там нужно будет войти заново."
+
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. To bring your library, favourites and settings across, first turn off family mode: its PIN is not copied, and Crumpet Store asks for a new one."
+msgstr "Bilby становится Crumpet Store — новым приложением. Чтобы перенести библиотеку, избранное и настройки, сначала выключите семейный режим: его PIN-код не копируется, и Crumpet Store попросит новый."
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Copy your library and settings, then paste them into it when it first starts"
+msgstr "Bilby становится Crumpet Store. Скопируйте библиотеку и настройки и вставьте их туда при первом запуске"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Turn off family mode to copy your library and settings across"
+msgstr "Bilby становится Crumpet Store. Выключите семейный режим, чтобы перенести библиотеку и настройки"
+
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby не создан, не одобрен и не связан ни с одним из магазинов и проектов, которые он показывает. Их названия, логотипы и приложения принадлежат их владельцам."
@@ -515,6 +531,14 @@ msgstr "Bilby не создан, не одобрен и не связан ни �
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby не создан, не одобрен и не связан ни с одним из магазинов и проектов, которые он показывает. Их названия, логотипы и приложения принадлежат их владельцам."
+
+msgctxt "TvShell"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}"
+msgstr "Bilby теперь называется Crumpet Store. Доступна версия {0}, у вас {1}"
+
+msgctxt "SettingsCards"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}."
+msgstr "Bilby теперь называется Crumpet Store. Доступна версия {0}, у вас {1}."
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
@@ -960,11 +984,23 @@ msgctxt "DetailRow"
 msgid "Copied"
 msgstr "Скопировано"
 
+msgctxt "MoveToCrumpet"
+msgid "Copied"
+msgstr "Скопировано"
+
+msgctxt "TvShell"
+msgid "Copied"
+msgstr "Скопировано"
+
 msgctxt "CommandBox"
 msgid "Copy"
 msgstr "Копировать"
 
 msgctxt "DetailRow"
+msgid "Copy"
+msgstr "Копировать"
+
+msgctxt "TvShell"
 msgid "Copy"
 msgstr "Копировать"
 
@@ -975,6 +1011,10 @@ msgstr "Скопировать и открыть"
 msgctxt "CommandBox"
 msgid "Copy command"
 msgstr "Копировать команду"
+
+msgctxt "MoveToCrumpet"
+msgid "Copy for Crumpet Store"
+msgstr "Скопировать для Crumpet Store"
 
 msgctxt "DetailsBody"
 msgid "Copy the log"

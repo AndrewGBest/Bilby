@@ -472,7 +472,8 @@ pub fn offers(http: &dyn crate::http::Http, own: &Path, file_name: &str, address
         .filter(|recipe| recipe.is_for(file_name, address))
         .map(|recipe| Offer { recipe, own: true, record: None })
         .collect();
-    let published = http.get(SHARED).ok().filter(|text| shelf(text).is_some_and(|list| !list.is_empty()));
+    let published =
+        crate::moved::get(http, SHARED).ok().filter(|text| shelf(text).is_some_and(|list| !list.is_empty()));
     let (shared, mut said) = match &published {
         Some(text) => (with_bundled(shelf(text).unwrap_or_default()), records(text)),
         None => (bundled(), BTreeMap::new()),

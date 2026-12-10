@@ -16,7 +16,12 @@ mod planning_and_installing {
         // Nothing is read but the list of run recipes, which a Windows install
         // asks for, and which is not to be had here.
         fn get(&self, url: &str) -> Result<String> {
-            assert_eq!(url, crate::runrecipe::SHARED);
+            // (At its new home first, then where it was: see `moved`.)
+            assert!(
+                url == crate::runrecipe::SHARED
+                    || crate::moved::new_home(crate::runrecipe::SHARED).as_deref() == Some(url),
+                "{url}"
+            );
             Err(Error::NotFound(url.to_string()))
         }
         fn download(&self, _: &str, dest: &Path, progress: &mut dyn FnMut(u64, Option<u64>) -> bool) -> Result<String> {

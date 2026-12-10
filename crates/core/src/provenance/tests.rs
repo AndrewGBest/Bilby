@@ -39,4 +39,8 @@ fn only_bilbys_own_workflow_counts() {
     assert!(!ours("https://github.com/AndrewGBest/Bilby/.github/workflows/ci.yml@refs/heads/main"));
     assert!(!ours("https://github.com/someone/Bilby/.github/workflows/release.yml@refs/heads/main"));
     assert!(!ours("https://github.com/AndrewGBest/Bilby/.github/workflows/release.yml@refs/tags/v"));
+    // Where the repository went: Crumpet Store's releases are Bilby's next version.
+    assert!(ours("https://github.com/OnCrumpet/store/.github/workflows/release.yml@refs/tags/v0.6.0"));
+    assert!(!ours("https://github.com/OnCrumpet/store/.github/workflows/ci.yml@refs/tags/v0.6.0"));
+    assert!(!ours("https://github.com/OnCrumpet/fetch/.github/workflows/release.yml@refs/tags/v0.6.0"));
 }

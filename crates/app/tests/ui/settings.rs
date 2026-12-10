@@ -846,3 +846,28 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
     let (phone, _app) = build(&options).unwrap();
     assert!(!phone.global::<Store>().get_keys_in_file());
 }
+
+/// On Android, Bilby offers to copy what is the person's for Crumpet Store, which it
+/// is becoming and which cannot read its files there: never the sign-ins, and nothing
+/// while a family PIN guards the device. Elsewhere Crumpet Store moves it itself.
+#[test]
+fn on_android_what_is_yours_can_be_copied_for_crumpet_store() {
+    let seed = r#"{"settings":{"welcomed":true,"github_token":"gho_secret"},
+        "favourites":[{"id":"flathub:org.kde.krita","name":"Krita"}]}"#;
+    for shell in [Shell::Mobile, Shell::Tv] {
+        let s = start_with("android-arm64", shell, Some(seed));
+        assert!(s.store().get_move_to_crumpet(), "{shell:?}");
+        s.store().invoke_prepare_move();
+        let text = s.store().get_move_text().to_string();
+        assert!(text.starts_with("bilby-move:1\n"), "{shell:?}: {text}");
+        assert!(text.contains("org.kde.krita") && !text.contains("gho_secret"), "{shell:?}");
+    }
+    // Not on a computer, where Crumpet Store moves it by itself.
+    let desk = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
+    assert!(!desk.store().get_move_to_crumpet());
+    // Nothing while family mode is on: its PIN would not come along.
+    let family = seed.replace(r#""welcomed":true"#, r#""welcomed":true,"family_mode":true"#);
+    let s = start_with("android-arm64", Shell::Mobile, Some(&family));
+    s.store().invoke_prepare_move();
+    assert_eq!(s.store().get_move_text(), "");
+}

@@ -944,6 +944,14 @@ export global Store {
     in property <bool> ask-where;
     // A newer release of the store itself that has a file for this device, "" when none.
     in property <string> store-update;
+    // That newer release is Crumpet Store, which Bilby became (from 0.6.0).
+    in property <bool> store-update-renamed;
+    // On a phone or a TV box with Android: Bilby is becoming Crumpet Store, another app
+    // that cannot read Bilby's files, so the person carries them over by copying.
+    in property <bool> move-to-crumpet;
+    // What is copied for that (library, favourites, settings; no sign-ins), filled in
+    // when asked for.
+    in property <string> move-text;
     // GitHub's remaining request allowance, in words. Empty until known.
     in property <string> quota-text;
     // First run: explain what this store is before anything is installed.
@@ -1166,6 +1174,8 @@ export global Store {
     callback view-store-update();
     // Look for a newer version of the store itself, and say what was found.
     callback check-store-update();
+    // Fill in `move-text` for copying to Crumpet Store.
+    callback prepare-move();
     callback set-interface(int);
     callback set-source(string, bool);
     // Choose the downloads folder with the system's dialog, or set it by its path

@@ -508,6 +508,22 @@ msgctxt "SettingsCards"
 msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
 msgstr "Bilby 一找到更新就会为你的应用安装。需要密码或会打开安装程序的更新会在“资料库”中等你处理。每个应用的页面都可以为该应用另作设置。"
 
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. Copy your library, favourites and settings here, then paste them into Crumpet Store when it first starts. Sign-ins are not copied: you sign in again there."
+msgstr "Bilby 即将成为 Crumpet Store，一个新的应用。请在这里复制你的资料库、收藏和设置，然后在 Crumpet Store 首次启动时粘贴进去。登录信息不会被复制：你需要在那里重新登录。"
+
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. To bring your library, favourites and settings across, first turn off family mode: its PIN is not copied, and Crumpet Store asks for a new one."
+msgstr "Bilby 即将成为 Crumpet Store，一个新的应用。要保留你的资料库、收藏和设置，请先关闭家庭模式：它的 PIN 不会被复制，Crumpet Store 会要求设置新的 PIN。"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Copy your library and settings, then paste them into it when it first starts"
+msgstr "Bilby 即将成为 Crumpet Store。复制你的资料库和设置，在它首次启动时粘贴进去"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Turn off family mode to copy your library and settings across"
+msgstr "Bilby 即将成为 Crumpet Store。关闭家庭模式后才能保留你的资料库和设置"
+
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby 并非由其显示的任何商店或项目制作、认可，也与它们无关。它们的名称、标志和应用归其所有者所有。"
@@ -515,6 +531,14 @@ msgstr "Bilby 并非由其显示的任何商店或项目制作、认可，也与
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby 并非由其显示的任何商店或项目制作、认可，也与它们无关。它们的名称、标志和应用归其所有者所有。"
+
+msgctxt "TvShell"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}"
+msgstr "Bilby 已改名为 Crumpet Store。版本 {0} 已可用，你的版本是 {1}"
+
+msgctxt "SettingsCards"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}."
+msgstr "Bilby 已改名为 Crumpet Store。版本 {0} 已可用，你的版本是 {1}。"
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
@@ -960,11 +984,23 @@ msgctxt "DetailRow"
 msgid "Copied"
 msgstr "已复制"
 
+msgctxt "MoveToCrumpet"
+msgid "Copied"
+msgstr "已复制"
+
+msgctxt "TvShell"
+msgid "Copied"
+msgstr "已复制"
+
 msgctxt "CommandBox"
 msgid "Copy"
 msgstr "复制"
 
 msgctxt "DetailRow"
+msgid "Copy"
+msgstr "复制"
+
+msgctxt "TvShell"
 msgid "Copy"
 msgstr "复制"
 
@@ -975,6 +1011,10 @@ msgstr "复制并打开"
 msgctxt "CommandBox"
 msgid "Copy command"
 msgstr "复制命令"
+
+msgctxt "MoveToCrumpet"
+msgid "Copy for Crumpet Store"
+msgstr "为 Crumpet Store 复制"
 
 msgctxt "DetailsBody"
 msgid "Copy the log"

@@ -508,6 +508,22 @@ msgctxt "SettingsCards"
 msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
 msgstr "Bilby는 업데이트를 찾는 대로 앱에 설치합니다. 암호가 필요하거나 설치 프로그램이 열리는 업데이트는 보관함에서 기다립니다. 각 앱의 페이지에서 해당 앱만 다르게 정할 수 있습니다."
 
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. Copy your library, favourites and settings here, then paste them into Crumpet Store when it first starts. Sign-ins are not copied: you sign in again there."
+msgstr "Bilby가 새 앱 Crumpet Store로 바뀝니다. 여기서 보관함, 즐겨찾기, 설정을 복사한 다음 Crumpet Store를 처음 실행할 때 붙여 넣으세요. 로그인 정보는 복사되지 않으니 그곳에서 다시 로그인하세요."
+
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. To bring your library, favourites and settings across, first turn off family mode: its PIN is not copied, and Crumpet Store asks for a new one."
+msgstr "Bilby가 새 앱 Crumpet Store로 바뀝니다. 보관함, 즐겨찾기, 설정을 옮기려면 먼저 가족 모드를 끄세요. PIN은 복사되지 않으며 Crumpet Store에서 새 PIN을 요청합니다."
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Copy your library and settings, then paste them into it when it first starts"
+msgstr "Bilby가 Crumpet Store로 바뀝니다. 보관함과 설정을 복사해 처음 실행할 때 붙여 넣으세요"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Turn off family mode to copy your library and settings across"
+msgstr "Bilby가 Crumpet Store로 바뀝니다. 보관함과 설정을 옮기려면 가족 모드를 끄세요"
+
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증하거나 제휴한 것이 아닙니다. 그 이름, 로고, 앱은 각 소유자의 것입니다."
@@ -515,6 +531,14 @@ msgstr "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증�
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby는 보여 주는 스토어나 프로젝트가 만들거나 보증하거나 제휴한 것이 아닙니다. 그 이름, 로고, 앱은 각 소유자의 것입니다."
+
+msgctxt "TvShell"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}"
+msgstr "Bilby가 이제 Crumpet Store입니다. 버전 {0}을(를) 사용할 수 있으며 현재 버전은 {1}입니다"
+
+msgctxt "SettingsCards"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}."
+msgstr "Bilby가 이제 Crumpet Store입니다. 버전 {0}을(를) 사용할 수 있으며 현재 버전은 {1}입니다."
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
@@ -960,11 +984,23 @@ msgctxt "DetailRow"
 msgid "Copied"
 msgstr "복사됨"
 
+msgctxt "MoveToCrumpet"
+msgid "Copied"
+msgstr "복사됨"
+
+msgctxt "TvShell"
+msgid "Copied"
+msgstr "복사됨"
+
 msgctxt "CommandBox"
 msgid "Copy"
 msgstr "복사"
 
 msgctxt "DetailRow"
+msgid "Copy"
+msgstr "복사"
+
+msgctxt "TvShell"
 msgid "Copy"
 msgstr "복사"
 
@@ -975,6 +1011,10 @@ msgstr "복사하고 열기"
 msgctxt "CommandBox"
 msgid "Copy command"
 msgstr "명령어 복사"
+
+msgctxt "MoveToCrumpet"
+msgid "Copy for Crumpet Store"
+msgstr "Crumpet Store용으로 복사"
 
 msgctxt "DetailsBody"
 msgid "Copy the log"

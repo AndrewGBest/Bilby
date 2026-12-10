@@ -45,7 +45,7 @@ impl Recipes {
         let shared = self
             .shared
             .as_deref()
-            .and_then(|address| self.http.get(address).ok())
+            .and_then(|address| crate::moved::get(self.http.as_ref(), address).ok())
             .and_then(|text| recipe::shelf(&text))
             .map(recipe::with_bundled)
             .unwrap_or_else(recipe::bundled);

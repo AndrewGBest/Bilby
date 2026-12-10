@@ -606,6 +606,12 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_vote, |app, ui, works| { app.vote(ui, works) });
     on!(on_steam_signin, |app, ui| { app.steam_signin(ui) });
     on!(on_check_store_update, |app, ui| { app.check_store_update_now(ui) });
+    on!(on_prepare_move, |app, ui| {
+        // Never while a family PIN guards the device: it is not copied (see `for_moving`).
+        let state = app.state();
+        let text = if state.settings.family_mode { String::new() } else { bilby_core::state::for_moving(&state) };
+        ui.global::<Store>().set_move_text(text.into());
+    });
     on!(on_steam_signin_qr, |app, ui| { app.steam_signin_qr(ui) });
     on!(on_steam_cancel, |app, ui| { app.steam_cancel(ui) });
     on!(on_steam_signout, |app, ui| { app.steam_signout(ui) });

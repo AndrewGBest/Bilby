@@ -49,6 +49,7 @@ pub mod indexers;
 pub mod install;
 pub mod merge;
 pub mod model;
+pub mod moved;
 pub mod needs;
 pub mod openh264;
 pub mod os;

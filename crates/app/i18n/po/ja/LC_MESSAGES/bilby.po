@@ -508,6 +508,22 @@ msgctxt "SettingsCards"
 msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
 msgstr "Bilby は見つけた更新をすぐにインストールします。パスワードが必要な更新やインストーラーが開く更新はライブラリで待機します。各アプリのページで、そのアプリだけ別の設定にできます。"
 
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. Copy your library, favourites and settings here, then paste them into Crumpet Store when it first starts. Sign-ins are not copied: you sign in again there."
+msgstr "Bilby は新しいアプリ Crumpet Store に変わります。ここでライブラリ、お気に入り、設定をコピーし、Crumpet Store の初回起動時に貼り付けてください。サインイン情報はコピーされないので、あちらで改めてサインインしてください。"
+
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. To bring your library, favourites and settings across, first turn off family mode: its PIN is not copied, and Crumpet Store asks for a new one."
+msgstr "Bilby は新しいアプリ Crumpet Store に変わります。ライブラリ、お気に入り、設定を引き継ぐには、まずファミリーモードをオフにしてください。PIN はコピーされず、Crumpet Store で新しい PIN を設定します。"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Copy your library and settings, then paste them into it when it first starts"
+msgstr "Bilby は Crumpet Store に変わります。ライブラリと設定をコピーして、初回起動時に貼り付けてください"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Turn off family mode to copy your library and settings across"
+msgstr "Bilby は Crumpet Store に変わります。ライブラリと設定を引き継ぐにはファミリーモードをオフにしてください"
+
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby は、表示しているストアやプロジェクトが作ったものではなく、それらの承認も提携もありません。名前、ロゴ、アプリはそれぞれの所有者のものです。"
@@ -515,6 +531,14 @@ msgstr "Bilby は、表示しているストアやプロジェクトが作った
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "Bilby は、表示しているストアやプロジェクトが作ったものではなく、それらの承認も提携もありません。名前、ロゴ、アプリはそれぞれの所有者のものです。"
+
+msgctxt "TvShell"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}"
+msgstr "Bilby は Crumpet Store になりました。バージョン {0} が利用できます。現在のバージョンは {1} です"
+
+msgctxt "SettingsCards"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}."
+msgstr "Bilby は Crumpet Store になりました。バージョン {0} が利用できます。現在のバージョンは {1} です。"
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
@@ -960,11 +984,23 @@ msgctxt "DetailRow"
 msgid "Copied"
 msgstr "コピーしました"
 
+msgctxt "MoveToCrumpet"
+msgid "Copied"
+msgstr "コピーしました"
+
+msgctxt "TvShell"
+msgid "Copied"
+msgstr "コピーしました"
+
 msgctxt "CommandBox"
 msgid "Copy"
 msgstr "コピー"
 
 msgctxt "DetailRow"
+msgid "Copy"
+msgstr "コピー"
+
+msgctxt "TvShell"
 msgid "Copy"
 msgstr "コピー"
 
@@ -975,6 +1011,10 @@ msgstr "コピーして開く"
 msgctxt "CommandBox"
 msgid "Copy command"
 msgstr "コマンドをコピー"
+
+msgctxt "MoveToCrumpet"
+msgid "Copy for Crumpet Store"
+msgstr "Crumpet Store 用にコピー"
 
 msgctxt "DetailsBody"
 msgid "Copy the log"

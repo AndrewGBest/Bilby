@@ -201,6 +201,9 @@ impl App {
         // Offered only on the real device, where what it needs was looked for.
         let possible = self.real_device && self.platform.read().unwrap().could_run_windows();
         store.set_windows_possible(possible);
+        // Bilby is becoming Crumpet Store: on Android, another app, so what is the
+        // person's is carried across by copying (see `bilby_core::state::for_moving`).
+        store.set_move_to_crumpet(self.platform.read().unwrap().os == bilby_core::platform::Os::Android);
         store.set_windows_apps(possible && !settings.hide_windows_apps);
         // How they run: in general, and what each installed one does differently.
         use bilby_core::winrun::{self, Choices, Proton};

@@ -394,7 +394,7 @@ impl App {
                     // Up to date, nothing for this device, or could not be checked: say nothing.
                     _ => String::new(),
                 };
-                ui.global::<Store>().set_store_update(version.into());
+                show_store_update(ui, version);
             },
         );
     }
@@ -471,6 +471,11 @@ impl App {
             |app, ui, status| {
                 let have = env!("CARGO_PKG_VERSION");
                 let (version, message, bad) = match status {
+                    UpdateStatus::Available { version, .. } if is_crumpet_store(&version) => {
+                        let message =
+                            format!("Bilby is now Crumpet Store. Version {version} is available, and you have {have}.");
+                        (version, message, false)
+                    }
                     UpdateStatus::Available { version, .. } => {
                         let message = format!("Bilby {version} is available. You have {have}.");
                         (version, message, false)
@@ -480,7 +485,7 @@ impl App {
                     }
                     _ => (String::new(), format!("Bilby {have} is the newest version."), false),
                 };
-                ui.global::<Store>().set_store_update(version.into());
+                show_store_update(ui, version);
                 app.refresh(ui);
                 app.toast(ui, &message, bad);
             },
@@ -630,4 +635,17 @@ impl App {
         *self.restart_to_ask.lock().unwrap() = Some(version.to_string());
         self.when_idle(ui);
     }
+}
+
+/// Bilby became Crumpet Store at 0.6.0: an update from then on is to the new name.
+fn is_crumpet_store(version: &str) -> bool {
+    bilby_core::version::is_newer(version, "0.5.999")
+}
+
+/// Say in Settings that a newer store is available (`""`: none), and whether it is
+/// Crumpet Store.
+fn show_store_update(ui: &AppWindow, version: String) {
+    let store = ui.global::<Store>();
+    store.set_store_update_renamed(!version.is_empty() && is_crumpet_store(&version));
+    store.set_store_update(version.into());
 }

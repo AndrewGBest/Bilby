@@ -1358,6 +1358,10 @@ impl Http for DemoHttp {
     }
 
     fn post_signed(&self, url: &str, authorization: &str, _body: &str) -> Result<String> {
+        // (Where the repositories were, as before they moved: see `moved`.)
+        if url.contains("/repos/OnCrumpet/") {
+            return Err(Error::NotFound(url.to_string()));
+        }
         // The fictional GitHub files a report for whoever signed in to it.
         if url == crate::report::ISSUES && authorization == "Bearer demo-token" {
             return Ok(json!({ "number": 7, "html_url": "https://github.com/AndrewGBest/Bilby/issues/7" }).to_string());

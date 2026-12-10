@@ -110,7 +110,7 @@ impl Same {
             return Err(Error::Unsupported(problem.to_string()));
         }
         let body = serde_json::json!({ "title": self.title(), "body": self.body(), "labels": [LABEL] }).to_string();
-        let said = http.post_signed(ISSUES, &format!("Bearer {}", token.trim()), &body)?;
+        let said = crate::moved::post(ISSUES, |to| http.post_signed(to, &format!("Bearer {}", token.trim()), &body))?;
         let answer: Answer = serde_json::from_str(&said)?;
         // Only an address at GitHub is ever shown or opened.
         if answer.number == 0 || !answer.html_url.starts_with("https://github.com/") {
@@ -164,8 +164,9 @@ impl Vote {
         }
         let url = format!("{RECIPE_ISSUES}/{}/comments", self.issue);
         let body = serde_json::json!({ "body": self.body() }).to_string();
-        let answer: Answer =
-            serde_json::from_str(&http.post_signed(&url, &format!("Bearer {}", token.trim()), &body)?)?;
+        let answer: Answer = serde_json::from_str(&crate::moved::post(&url, |to| {
+            http.post_signed(to, &format!("Bearer {}", token.trim()), &body)
+        })?)?;
         match answer.id {
             0 => Err(Error::Parse("GitHub's answer was not in the expected form".to_string())),
             _ => Ok(()),
@@ -223,7 +224,11 @@ mod tests {
         assert_eq!(filed, Filed { number: 41, url: "https://github.com/AndrewGBest/Bilby/issues/41".into() });
         let sent = github.0.lock().unwrap();
         let (url, authorization, body) = &sent[0];
-        assert_eq!((url.as_str(), authorization.as_str()), (ISSUES, "Bearer gho_abc"));
+        // Sent to where the repository went, which answered (see `moved`).
+        assert_eq!(
+            (url.as_str(), authorization.as_str()),
+            (crate::moved::new_home(ISSUES).unwrap().as_str(), "Bearer gho_abc")
+        );
         let body: serde_json::Value = serde_json::from_str(body).unwrap();
         assert_eq!(body["title"], "Same app: Kestrel (Flathub) and kestrel-bin (AUR)");
         let text = body["body"].as_str().unwrap();
@@ -242,7 +247,7 @@ mod tests {
         let vote = Vote { issue: 12, works: false, system: "arch".into(), proton: "ge\nworks: yes".into() };
         vote.file(&github, "gho_abc").unwrap();
         let sent = github.0.lock().unwrap();
-        assert_eq!(sent[0].0, format!("{RECIPE_ISSUES}/12/comments"));
+        assert_eq!(sent[0].0, crate::moved::new_home(&format!("{RECIPE_ISSUES}/12/comments")).unwrap());
         let body: serde_json::Value = serde_json::from_str(&sent[0].2).unwrap();
         // Nothing typed anywhere can add a line: one word each.
         assert!(body["body"]

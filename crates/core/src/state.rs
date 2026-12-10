@@ -638,9 +638,57 @@ pub fn now_unix() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
 }
 
+/// What Bilby hands to Crumpet Store on a phone, where Crumpet Store, being another
+/// app, cannot read Bilby's files: the library, favourites and settings, as text to
+/// copy, starting with [`MOVE_MARK`]. Never a sign-in or anything that stands in for
+/// one: the Steam and GOG accounts, the tokens, keys and passwords in the settings,
+/// the reviewer's name and the family PIN (a short PIN's hash is guessed in moments)
+/// are left out; Crumpet Store asks for those again.
+pub fn for_moving(state: &State) -> String {
+    let mut moving = state.clone();
+    moving.steam = None;
+    moving.gog = None;
+    moving.reviewer = String::new();
+    moving.reviewer_name = String::new();
+    let settings = &mut moving.settings;
+    settings.github_token = String::new();
+    settings.indexers_key = String::new();
+    settings.qbittorrent_password = String::new();
+    settings.keys_id = String::new();
+    settings.pin_hash = String::new();
+    settings.pin_salt = String::new();
+    format!("{MOVE_MARK}{}", serde_json::to_string(&moving).unwrap_or_default())
+}
+
+/// How a text copied for moving begins, so Crumpet Store knows one when it is pasted.
+pub const MOVE_MARK: &str = "bilby-move:1\n"; // (not shown)
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn what_is_moved_to_crumpet_store_carries_no_sign_in() {
+        let mut state: State = serde_json::from_str(
+            r#"{"settings":{"welcomed":true,"github_token":"gho_secret","indexers_key":"idx_secret",
+                "qbittorrent_password":"qbt_secret","pin_hash":"hash_secret","pin_salt":"salt_secret","keys_id":"keys_secret"},
+                "reviewer":"reviewer_secret","reviewer_name":"Rev Iewer",
+                "library":[{"id":"github:tidewave/tidewave","name":"Tidewave","version":"3.4.0"}],
+                "favourites":[{"id":"flathub:org.kde.krita","name":"Krita"}]}"#,
+        )
+        .unwrap();
+        state.steam = Some(crate::steam_account::Account { steamid: "76561198000000001".into(), ..Default::default() });
+        let moved = for_moving(&state);
+        let text = moved.strip_prefix(MOVE_MARK).expect("marked as a move");
+        for secret in ["_secret", "Rev Iewer", "76561198000000001"] {
+            assert!(!text.contains(secret), "{secret} went with it");
+        }
+        // What it is for: the library, favourites and settings, read back whole.
+        let back: State = serde_json::from_str(text).unwrap();
+        assert_eq!(back.library[0].id, "github:tidewave/tidewave");
+        assert_eq!(back.favourites[0].id, "flathub:org.kde.krita");
+        assert!(back.settings.welcomed);
+    }
 
     fn temp(tag: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("bilby-state-{tag}-{}", std::process::id()));

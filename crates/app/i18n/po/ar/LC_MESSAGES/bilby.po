@@ -508,6 +508,22 @@ msgctxt "SettingsCards"
 msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
 msgstr "يثبّت Bilby تحديثات تطبيقاتك فور العثور عليها. التحديثات التي تحتاج إلى كلمة مرورك أو تفتح مثبِّتًا تنتظرك في المكتبة. ويمكن لصفحة كل تطبيق أن تحدد غير ذلك له."
 
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. Copy your library, favourites and settings here, then paste them into Crumpet Store when it first starts. Sign-ins are not copied: you sign in again there."
+msgstr "يتحوّل Bilby إلى Crumpet Store، وهو تطبيق جديد. انسخ هنا مكتبتك ومفضلاتك وإعداداتك، ثم الصقها في Crumpet Store عند تشغيله أول مرة. لا تُنسخ بيانات تسجيل الدخول: ستسجّل الدخول من جديد هناك."
+
+msgctxt "MoveToCrumpet"
+msgid "Bilby is becoming Crumpet Store, a new app. To bring your library, favourites and settings across, first turn off family mode: its PIN is not copied, and Crumpet Store asks for a new one."
+msgstr "يتحوّل Bilby إلى Crumpet Store، وهو تطبيق جديد. لنقل مكتبتك ومفضلاتك وإعداداتك، أوقف وضع العائلة أولًا: لا يُنسخ رمزه السري، وسيطلب Crumpet Store رمزًا جديدًا."
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Copy your library and settings, then paste them into it when it first starts"
+msgstr "يتحوّل Bilby إلى Crumpet Store. انسخ مكتبتك وإعداداتك ثم الصقها فيه عند تشغيله أول مرة"
+
+msgctxt "TvShell"
+msgid "Bilby is becoming Crumpet Store. Turn off family mode to copy your library and settings across"
+msgstr "يتحوّل Bilby إلى Crumpet Store. أوقف وضع العائلة لنقل مكتبتك وإعداداتك"
+
 msgctxt "SettingsCards"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "لم يصنع Bilby أيٌّ من المتاجر والمشاريع التي يعرضها، ولا تؤيده، ولا يرتبط بأيٍّ منها. أسماؤها وشعاراتها وتطبيقاتها ملك لأصحابها."
@@ -515,6 +531,14 @@ msgstr "لم يصنع Bilby أيٌّ من المتاجر والمشاريع ال
 msgctxt "TvShell"
 msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
 msgstr "لم يصنع Bilby أيٌّ من المتاجر والمشاريع التي يعرضها، ولا تؤيده، ولا يرتبط بأيٍّ منها. أسماؤها وشعاراتها وتطبيقاتها ملك لأصحابها."
+
+msgctxt "TvShell"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}"
+msgstr "أصبح Bilby الآن Crumpet Store. الإصدار {0} متاح، ولديك {1}"
+
+msgctxt "SettingsCards"
+msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}."
+msgstr "أصبح Bilby الآن Crumpet Store. الإصدار {0} متاح، ولديك {1}."
 
 msgctxt "SettingsCards"
 msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
@@ -960,11 +984,23 @@ msgctxt "DetailRow"
 msgid "Copied"
 msgstr "تم النسخ"
 
+msgctxt "MoveToCrumpet"
+msgid "Copied"
+msgstr "تم النسخ"
+
+msgctxt "TvShell"
+msgid "Copied"
+msgstr "تم النسخ"
+
 msgctxt "CommandBox"
 msgid "Copy"
 msgstr "نسخ"
 
 msgctxt "DetailRow"
+msgid "Copy"
+msgstr "نسخ"
+
+msgctxt "TvShell"
 msgid "Copy"
 msgstr "نسخ"
 
@@ -975,6 +1011,10 @@ msgstr "نسخ وفتح"
 msgctxt "CommandBox"
 msgid "Copy command"
 msgstr "نسخ الأمر"
+
+msgctxt "MoveToCrumpet"
+msgid "Copy for Crumpet Store"
+msgstr "نسخ إلى Crumpet Store"
 
 msgctxt "DetailsBody"
 msgid "Copy the log"
