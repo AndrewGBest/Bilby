@@ -96,7 +96,10 @@ export component CornerPill inherits Rectangle {
 // what choosing between two apps most often comes down to.
 export component Popularity inherits Text {
     in property <AppCard> app;
-    text: app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline;
+    // How much room it takes, after it: where there is no column of its own for it.
+    in property <bool> with-size: true;
+    property <string> said: app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline;
+    text: root.with-size && app.size != "" ? (root.said != "" ? root.said + " · " + app.size : app.size) : root.said;
     color: Theme.text;
     font-weight: 600;
     overflow: elide;
@@ -193,6 +196,12 @@ component PickFacts inherits VerticalLayout {
             font-weight: 600;
             vertical-alignment: center;
             overflow: elide;
+        }
+        if root.app.size != "" : Text {
+            text: root.app.size;
+            color: #ffffffd0;
+            font-size: root.font-size + 1px;
+            vertical-alignment: center;
         }
         if root.app.price != "" : PickPrice { app: root.app; font-size: root.font-size + 1px; light: true; }
     }
@@ -716,7 +725,8 @@ component SideRow inherits Rectangle {
             }
             if !compact : Text { text: app.summary; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
         }
-        if !compact : Popularity { app: root.app; font-size: Theme.text-body; width: 190px; }
+        if !compact : Popularity { app: root.app; font-size: Theme.text-body; width: 190px; with-size: false; }
+        if !compact : Text { text: app.size; color: Theme.text; font-size: Theme.text-body; width: 80px; vertical-alignment: center; overflow: elide; }
         if !compact : HorizontalLayout {
             width: 150px;
             VerticalLayout {
@@ -758,6 +768,7 @@ export component SideBySide inherits Rectangle {
             spacing: 12px;
             Text { text: @tr("App"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; horizontal-stretch: 1; }
             Text { text: @tr("Rating"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; width: 190px; }
+            Text { text: @tr("Size"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; width: 80px; }
             Text { text: @tr("From"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; width: 150px; }
             Text { text: @tr("Price"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; width: 80px; horizontal-alignment: right; }
         }

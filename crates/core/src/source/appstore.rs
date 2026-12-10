@@ -117,6 +117,13 @@ impl App {
         app.homepage = format!("https://apps.apple.com/app/id{}", self.track_id);
         app.version = self.version.clone();
         app.price = self.formatted_price.clone().filter(|p| !p.is_empty());
+        // (Apple writes the size as a number in quotes.)
+        app.space = match &self.file_size_bytes {
+            Some(serde_json::Value::String(text)) => text.parse().ok(),
+            Some(serde_json::Value::Number(n)) => n.as_u64(),
+            _ => None,
+        }
+        .filter(|bytes| *bytes > 0);
         app.icon_url = own_picture(self.artwork_url512.clone().or_else(|| self.artwork_url100.clone()));
         if let (Some(stars), Some(count)) = (self.average_user_rating, self.user_rating_count) {
             if count >= 5 && stars > 0.0 {

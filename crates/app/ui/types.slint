@@ -50,6 +50,9 @@ export struct AppCard {
     verified: bool,
     // The room it takes once installed ("64.0 MB"), where its source says.
     installed-size: string,
+    // The room it takes ("643 MB"): once installed, as the store says before it is,
+    // or as it is on this device. "" where nobody says.
+    size: string,
     // A few words when something about it should be known before choosing it:
     // "No longer maintained", "Not released yet". "" for nearly everything.
     alert: string,

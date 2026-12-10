@@ -413,6 +413,7 @@ impl Steam {
         app.price = price_text(d.price_overview.as_ref(), d.is_free);
         app.discount = discount_of(d.price_overview.as_ref());
         app.controls = controls_of(d.controller_support.as_deref());
+        app.space = space_asked(&d);
         app.icon_url = own_picture(d.header_image.clone());
         app.adult = adult_only(&d.content_descriptors.ids);
         // Its age in the person's country (the page's own details give every country's).
@@ -726,6 +727,38 @@ struct Details {
     /// Steam Account)".
     #[serde(default)]
     ext_user_account_notice: Option<String>,
+    /// What it needs to run, on Windows and on Linux, as HTML; Steam writes `[]`
+    /// for a system it says nothing of, hence read loosely.
+    #[serde(default)]
+    pc_requirements: serde_json::Value,
+    #[serde(default)]
+    linux_requirements: serde_json::Value,
+}
+
+/// The disk space a game's requirements ask for, in bytes: their "Storage:" (or,
+/// on older pages, "Hard Drive:") line, the minimum's first. The Linux version's
+/// where the page has one, else Windows', which is what Proton runs.
+/// [Run against store.steampowered.com for Portal 2: "8 GB available space".]
+fn space_asked(d: &Details) -> Option<u64> {
+    let said = |of: &serde_json::Value| -> Option<u64> {
+        let html = of.get("minimum").or_else(|| of.get("recommended"))?.as_str()?;
+        let rest = ["Storage:", "Hard Drive:", "Hard Disk Space:"] // (not shown)
+            .iter()
+            .find_map(|label| html.split_once(label).map(|(_, rest)| rest))?;
+        // What follows the label, its tags left out: "8 GB available space".
+        let text: String =
+            rest.split("<br").next()?.split('>').map(|part| part.split('<').next().unwrap_or("")).collect();
+        let mut words = text.split_whitespace();
+        let number: f64 = words.next()?.replace(',', ".").parse().ok()?;
+        let unit = match words.next()?.to_ascii_uppercase().as_str() {
+            "MB" => 1e6,
+            "GB" => 1e9,
+            "TB" => 1e12,
+            _ => return None,
+        };
+        Some((number * unit) as u64).filter(|bytes| *bytes > 0)
+    };
+    said(&d.linux_requirements).or_else(|| said(&d.pc_requirements))
 }
 
 /// The account a notice names, without Steam's remarks in brackets, on one short line.
@@ -1591,6 +1624,27 @@ impl Steam {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_games_size_is_the_space_its_requirements_ask_for() {
+        // As Steam wrote Portal 2's, the Linux version's on a page that has one.
+        let details = |pc: &str, linux: serde_json::Value| -> Details {
+            serde_json::from_value(serde_json::json!({
+                "name": "Game", "steam_appid": 620,
+                "pc_requirements": { "minimum": pc },
+                "linux_requirements": linux,
+            }))
+            .unwrap()
+        };
+        let line = |storage: &str| {
+            format!("<ul><li><strong>DirectX:</strong> Version 9.0c<br></li><li><strong>{storage}</strong> 8 GB available space<br></li></ul>")
+        };
+        assert_eq!(space_asked(&details(&line("Storage:"), serde_json::json!([]))), Some(8_000_000_000));
+        assert_eq!(space_asked(&details(&line("Hard Drive:"), serde_json::json!([]))), Some(8_000_000_000));
+        let linux = serde_json::json!({ "minimum": "<li><strong>Storage:</strong> 500 MB available space<br></li>" });
+        assert_eq!(space_asked(&details(&line("Storage:"), linux)), Some(500_000_000));
+        assert_eq!(space_asked(&details("<li>Nothing about disks</li>", serde_json::json!([]))), None);
+    }
 
     #[test]
     fn a_page_of_steams_search_gives_each_games_number_name_systems_picture_and_tags() {

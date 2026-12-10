@@ -462,6 +462,7 @@ impl App {
                                         rating: fresh.rating,
                                         rating_count: fresh.rating_count,
                                         headline: fresh.headline,
+                                        size: fresh.size,
                                         ..old
                                     },
                                 );

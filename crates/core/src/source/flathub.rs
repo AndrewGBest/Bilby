@@ -350,6 +350,9 @@ struct Urls {
 #[derive(Deserialize)]
 struct Summary {
     download_size: Option<u64>,
+    /// How much room it takes once installed.
+    #[serde(default)]
+    installed_size: Option<u64>,
     #[serde(default)]
     arches: Vec<String>,
     #[serde(default)]
@@ -416,6 +419,7 @@ impl Flathub {
             adult: false,
             min_age: None,
             restricted: false,
+            space: None,
             id: AppId::new(SourceKind::Flathub, id),
         }
     }
@@ -705,6 +709,10 @@ impl Source for Flathub {
             app.popularity = stats.installs_last_month;
             app.downloads = stats.installs_total;
         }
+        // And the room it takes, from another. [Run against flathub.org for Krita:
+        // 642954752, about 643 MB.]
+        let summary = self.http.get(&format!("{}/summary/{key}", self.api)).ok();
+        app.space = summary.and_then(|text| serde_json::from_str::<Summary>(&text).ok()).and_then(|s| s.installed_size);
         app.license = a.project_license;
         app.icon_url = own_media(a.icon);
         if let Some(urls) = a.urls {

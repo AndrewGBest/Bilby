@@ -437,6 +437,7 @@ impl AppSummary {
             adult: false,
             min_age: None,
             restricted: false,
+            space: None,
         }
     }
 }
@@ -558,6 +559,10 @@ pub struct AppSummary {
     /// Gambling or piracy: not for adults only, but not for a family either. Shown
     /// like anything else, never recommended, and gone in Family mode.
     pub restricted: bool,
+    /// The room it takes once installed, as its store says before it is installed:
+    /// Flathub's installed size, the disk space a Steam game's page asks for, the
+    /// Mac App Store's size. `None` where the store says nothing of it.
+    pub space: Option<u64>,
 }
 
 /// An average star rating and how many people gave one.

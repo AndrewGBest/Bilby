@@ -126,6 +126,7 @@ impl Package {
             adult: false,
             min_age: None,
             restricted: false,
+            space: None,
         }
     }
 }

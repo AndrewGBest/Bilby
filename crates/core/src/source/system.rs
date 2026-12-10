@@ -881,6 +881,7 @@ impl SystemRepos {
             adult: false,
             min_age: None,
             restricted: false,
+            space: None,
         };
         // What kind of app it is, as the distribution's catalog files it.
         crate::categories::map::file_freedesktop(&mut app, self.kinds().categories_of_package(&package.name));

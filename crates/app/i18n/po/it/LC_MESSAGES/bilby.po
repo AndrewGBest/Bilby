@@ -3486,6 +3486,10 @@ msgctxt "TvShell"
 msgid "Similar apps"
 msgstr "App simili"
 
+msgctxt "SideBySide"
+msgid "Size"
+msgstr "Dimensione"
+
 msgctxt "DetailsBody"
 msgid "Size once installed"
 msgstr "Dimensione una volta installato"

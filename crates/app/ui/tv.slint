@@ -229,7 +229,7 @@ component TvPicksBanner inherits Rectangle {
                 off := Text { text: app.discount; color: #7be3b0; font-size: 12 * u; font-weight: 700; vertical-alignment: center; }
             }
             if app.rating != "" || app.headline != "" : Text {
-                text: app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline;
+                text: (app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline) + (app.size != "" ? " · " + app.size : "");
                 color: white;
                 font-size: 13 * u;
                 font-weight: 600;
@@ -3723,7 +3723,7 @@ export component TvShell inherits Rectangle {
                 Text { text: current.name; color: Theme.text; font-size: (root.has-search ? 28 : 36) * u; font-weight: 800; overflow: elide; }
                 Text { text: current.summary; color: Theme.text; font-size: 14 * u; wrap: word-wrap; }
                 Text {
-                    text: current.id == "" ? "" : (current.has-update ? @tr("Update available") + "  ·  " : current.installed ? @tr("Installed") + "  ·  " : "") + (current.alert != "" ? current.alert + "  ·  " : "") + (current.rating != "" ? "★ " + current.rating + " (" + current.rating-count + ")  ·  " : current.headline != "" ? current.headline + "  ·  " : "") + current.author;
+                    text: current.id == "" ? "" : (current.has-update ? @tr("Update available") + "  ·  " : current.installed ? @tr("Installed") + "  ·  " : "") + (current.alert != "" ? current.alert + "  ·  " : "") + (current.rating != "" ? "★ " + current.rating + " (" + current.rating-count + ")  ·  " : current.headline != "" ? current.headline + "  ·  " : "") + (current.size != "" ? current.size + "  ·  " : "") + current.author;
                     color: current.has-update || current.installed ? Theme.accent : Theme.text-dim;
                     font-size: 12 * u;
                 }

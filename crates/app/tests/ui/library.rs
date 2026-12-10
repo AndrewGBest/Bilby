@@ -708,3 +708,16 @@ fn home_has_news_from_the_persons_apps() {
         }
     }
 }
+
+/// A card whose store was asked about it says how much room it takes, as the store
+/// says before it is installed.
+#[test]
+fn a_card_says_how_much_room_the_app_takes() {
+    let seed =
+        r#"{"settings":{"welcomed":true},"favourites":[{"id":"flathub:io.quillpad.Quillpad","name":"Quillpad"}]}"#;
+    let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
+    let row = s.store().get_sections().iter().find(|row| row.title == "Yours, not on this device").expect("no row");
+    let card = row.apps.row_data(0).unwrap();
+    assert_eq!(card.id, "flathub:io.quillpad.Quillpad");
+    assert!(card.size.ends_with(" MB") || card.size.ends_with(" KB"), "{:?}", card.size);
+}
