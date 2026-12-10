@@ -110,8 +110,10 @@ fn desktop_open_and_install_with_real_threads() {
             "1280x800",
             "--open",
             "tidewave/tidewave",
+            // (A second for the page's choices to arrive before Install is pressed:
+            // Home asks for more of its own at start-up, and CI's machines are slow.)
             "--script",
-            "wait wait install:1 wait wait wait wait wait",
+            "wait wait wait wait install:1 wait wait wait wait wait",
             "--settle",
             "1200",
         ],
