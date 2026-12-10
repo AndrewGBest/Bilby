@@ -14,6 +14,8 @@ import os
 import subprocess
 import sys
 
+from crates import folder
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "crates/app/ui/fonts")
 
@@ -25,9 +27,9 @@ def characters():
     files = glob.glob(os.path.join(ROOT, "crates/app/i18n/*.json"))
     files += glob.glob(os.path.join(ROOT, "crates/app/ui/*.slint"))
     files += glob.glob(os.path.join(ROOT, "crates/app/src/*.rs"))
-    files += glob.glob(os.path.join(ROOT, "crates/core/src/**/*.rs"), recursive=True)
+    files += glob.glob(os.path.join(folder("crumpet-fetch"), "src/**/*.rs"), recursive=True)
     # The countries, each under its own name ("日本", "대한민국").
-    files += glob.glob(os.path.join(ROOT, "crates/core/data/*.json"))
+    files += glob.glob(os.path.join(folder("crumpet-fetch"), "data/*.json"))
     for path in files:
         found |= {c for c in open(path, encoding="utf-8").read() if ord(c) >= 0x2E80}
     for code in ["zh", "ja", "ko"]:

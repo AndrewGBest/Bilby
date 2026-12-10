@@ -6,9 +6,9 @@
 Most of what Crumpet Store is made of is other people's code (some 700 crates, and the C
 inside a few of them), under licences that ask for their notice to travel with every
 copy: MIT, BSD, Apache-2.0, ISC and the like. And it carries lists other people made
-(see crates/core/data/SOURCES.md), some of which ask for credit. This writes one file
+(see Crumpet Fetch's data/SOURCES.md), some of which ask for credit. This writes one file
 with all of it: each licence text the crates ship, once, with the crates under it,
-then the credits for the lists (crates/core/data/NOTICES.md).
+then the credits for the lists (Crumpet Fetch's data/NOTICES.md).
 
 Only what ships is listed: what Crumpet Store's programs depend on to run, not what builds
 or tests them. A release puts the file beside each program and into the program
@@ -23,6 +23,8 @@ import os
 import re
 import subprocess
 import sys
+
+from crates import folder
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The programs a release carries.
@@ -150,7 +152,7 @@ def main():
         parts += [f"- {named}: {licence}, copyright {authors}" for named, licence, authors in without]
         parts += [""]
     parts += inside_skia()
-    with open(os.path.join(ROOT, "crates/core/data/NOTICES.md"), encoding="utf-8") as f:
+    with open(os.path.join(folder("crumpet-fetch"), "data/NOTICES.md"), encoding="utf-8") as f:
         parts += ["---", "", f.read().strip(), ""]
     # The same file on every system: Windows would end each line its own way.
     with open(sys.argv[1], "w", encoding="utf-8", newline="\n") as f:

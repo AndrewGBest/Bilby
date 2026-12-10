@@ -17,6 +17,8 @@ which builds the translations into the program.
 """
 import glob, json, os, re, sys
 
+from crates import folder
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = os.path.join(ROOT, "crates/app/i18n")
 # Code: (its own name, gettext's rule for which form goes with a number, forms).
@@ -120,7 +122,7 @@ def gap(text):
 def rust_strings():
     """Text the Rust code puts on screen: literals of two words or more outside tests."""
     found = []
-    paths = sorted(glob.glob(os.path.join(ROOT, "crates/core/src/**/*.rs"), recursive=True))
+    paths = sorted(glob.glob(os.path.join(folder("crumpet-fetch"), "src/**/*.rs"), recursive=True))
     app = os.path.join(ROOT, "crates/app/src")
     paths += sorted(os.path.join(app, name) for name in os.listdir(app) if name.endswith(".rs") and name not in NOT_SHOWN)
     for path in paths:
@@ -157,7 +159,10 @@ def rust_strings():
 def rust_counted():
     """(singular, plural) for every count the Rust code names both forms of."""
     found = []
-    paths = glob.glob(os.path.join(ROOT, "crates/*/src/**/*.rs"), recursive=True)
+    # The store's own, and the engine's and its sign-in window's, wherever Cargo has them.
+    paths = glob.glob(os.path.join(ROOT, "crates/app/src/**/*.rs"), recursive=True)
+    for crate in ("crumpet-fetch", "crumpet-fetch-signin"):
+        paths += glob.glob(os.path.join(folder(crate), "src/**/*.rs"), recursive=True)
     for path in sorted(paths):
         if path.endswith(("demo.rs", "i18n.rs", "tests.rs")):
             continue
@@ -184,11 +189,11 @@ def data_strings():
                 walk(value, keys)
 
     for name, keys in (("essentials", {"summary"}), ("web", {"summary"}), ("index", {"summary", "description"}), ("related", {"label", "note", "summary"}), ("alike", {"summary"})):
-        data = json.load(open(os.path.join(ROOT, "crates/core/data", name + ".json"), encoding="utf-8"))
+        data = json.load(open(os.path.join(folder("crumpet-fetch"), "data", name + ".json"), encoding="utf-8"))
         data.pop("_comment", None) if isinstance(data, dict) else None
         walk(data, keys)
     # What each group of apps of a kind is called ("Video players"), not its members' names.
-    alike = json.load(open(os.path.join(ROOT, "crates/core/data", "alike.json"), encoding="utf-8"))
+    alike = json.load(open(os.path.join(folder("crumpet-fetch"), "data", "alike.json"), encoding="utf-8"))
     found += [group["name"] for group in alike.get("groups", [])]
     return found
 
