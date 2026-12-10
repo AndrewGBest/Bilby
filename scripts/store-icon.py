@@ -12,7 +12,8 @@ sheet does: the object is measured, scaled to the room it has, and moved until a
 
 Writes packaging/crumpet-store.svg (the full square, for platforms that shape icons
 themselves), packaging/crumpet-store.png (512 px, corners rounded at 22%, for
-desktops, which do not), Android's launcher icon and its TV banner. Needs
+desktops, which do not), the interface's own logo (crates/app/ui/icons/logo.svg),
+Android's launcher icon and its TV banner. Needs
 rsvg-convert and ImageMagick (`magick`); the banner's words need the Rubik typeface
 installed (Google Fonts, Open Font License).
 """
@@ -166,6 +167,10 @@ def main():
     print(f"object starts {inner:.2f} units inside the portal; hidden {hidden_share(inner):.3f}")
     with open(os.path.join(OUT, "crumpet-store.svg"), "w") as f:
         f.write(icon(inner, False) + "\n")
+    # The store's own logo, drawn by the interface itself (beside its name, and as the
+    # window's icon): rounded, as a desktop shows an icon.
+    with open(os.path.join(ROOT, "crates/app/ui/icons/logo.svg"), "w") as f:
+        f.write(icon(inner, True) + "\n")
     render(icon(inner, True), os.path.join(OUT, "crumpet-store.png"), 512)
     render(icon(inner, True), os.path.join(OUT, "android/res/mipmap-xxxhdpi/ic_launcher.png"), 192)
     render(banner(inner), os.path.join(OUT, "android/res/drawable-xhdpi/banner.png"), 320, 180)
