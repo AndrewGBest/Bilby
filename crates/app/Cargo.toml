@@ -20,7 +20,7 @@ name = "crumpet-store"
 path = "src/main.rs"
 
 [dependencies]
-crumpet-fetch = { path = "../core" }
+crumpet-fetch.workspace = true
 # Drawn with Skia, for its text: small light letters on a dark page come out even, where
 # FemtoVG draws their thin strokes fainter than the round ones. Skia tries the graphics
 # card (Vulkan, Direct3D or Metal), then OpenGL, then draws in software by itself.
@@ -42,7 +42,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 # to the window system's own events so they can be translated.
 [target.'cfg(not(target_os = "android"))'.dependencies]
 # Crumpet Store's own torrent client. [Not built for Android yet.]
-crumpet-fetch = { path = "../core", features = ["torrents", "keyring"] }
+crumpet-fetch = { workspace = true, features = ["torrents", "keyring"] }
 slint = { version = "1.19", default-features = false, features = ["unstable-winit-030", "system-tray"] }
 # The quiet sounds that go with moving about. Playback only: the sounds are made in
 # code, so no decoders are needed.
@@ -69,7 +69,7 @@ wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 # The window for signing in to another store on its own page. On Linux it is a separate
 # program (crumpet-fetch-signin), so the store starts without the web engine being installed.
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
-crumpet-fetch-signin = { path = "../signin" }
+crumpet-fetch-signin.workspace = true
 
 [target.'cfg(target_os = "android")'.dependencies]
 slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility"] }

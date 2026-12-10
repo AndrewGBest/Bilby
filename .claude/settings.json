@@ -9,8 +9,6 @@
       "Bash(cargo doc *)",
       "Bash(cargo tree *)",
       "Bash(cargo metadata *)",
-      "Bash(cargo run -p crumpet-fetch-cli *)",
-      "Bash(cargo run -q -p crumpet-fetch-cli *)",
       "Bash(python3 scripts/i18n.py*)",
       "Bash(scripts/try.sh *)",
       "Bash(git status*)",

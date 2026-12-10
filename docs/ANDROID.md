@@ -54,7 +54,7 @@ for a TV's home screen) are in `crates/app/Cargo.toml` under
   change to `Options` or `Dirs` that compiles on a desktop can still break it; CI
   builds the Android library on every push to catch that.
 - There is no command-line tool, no sign-in window and no system tray.
-- The core is built with its real network client; `crates/core` on its own must also
+- The core is built with its real network client; Crumpet Fetch on its own must also
   keep compiling for Android without it (`--no-default-features`).
 
 ## Releases

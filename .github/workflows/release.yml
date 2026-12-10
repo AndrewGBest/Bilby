@@ -5,9 +5,12 @@ name: Release
 # classifier understands, which is how an installed copy finds its update.
 #
 # What is published, per system:
-#   Linux    an AppImage (one file, runs as it is) and a .tar.gz with the command-line tool
-#   Windows  crumpet-store.exe on its own (runs as it is) and a .zip with the command-line tool
-#   macOS    a .dmg holding Crumpet Store.app and a .tar.gz with the command-line tool
+#   Linux    an AppImage (one file, runs as it is) and a .tar.gz of the program
+#   Windows  crumpet-store.exe on its own (runs as it is) and a .zip of it
+#   macOS    a .dmg holding Crumpet Store.app and a .tar.gz of the program
+#
+# The command-line tool, crumpet-fetch, is released by Crumpet Fetch itself
+# (github.com/OnCrumpet/fetch); Crumpet Store's releases carried it up to 0.6.0.
 #
 # It can also be started by hand from the Actions page with the version to release;
 # the release then creates the tag, on the commit the workflow ran from.
@@ -79,11 +82,11 @@ jobs:
           # The workspace as the system itself writes it: on Windows this shell's own
           # `$PWD` is "/d/a/…", which the build, run outside this shell, cannot open.
           echo "BILBY_NOTICES=$GITHUB_WORKSPACE/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
-      - run: cargo build --locked --release --target ${{ matrix.target }} -p crumpet-store -p crumpet-fetch-cli
+      - run: cargo build --locked --release --target ${{ matrix.target }} -p crumpet-store
       # The sign-in window. On Windows and macOS it is part of crumpet-store itself; on Linux it
       # is its own program, so crumpet-store starts on systems without WebKitGTK.
       - if: runner.os == 'Linux'
-        run: cargo build --locked --release --target ${{ matrix.target }} -p crumpet-fetch-signin
+        run: cargo build --locked --release --target ${{ matrix.target }} -p crumpet-store-signin
       - name: Package
         shell: bash
         run: |
@@ -91,10 +94,10 @@ jobs:
           mkdir "$name"
           cp README.md LICENSE THIRD-PARTY-NOTICES.md "$name/"
           if [ "${{ matrix.archive }}" = "zip" ]; then
-            cp "target/${{ matrix.target }}/release/crumpet-store.exe" "target/${{ matrix.target }}/release/crumpet-fetch.exe" "$name/"
+            cp "target/${{ matrix.target }}/release/crumpet-store.exe" "$name/"
             7z a "$name.zip" "$name"
           else
-            cp "target/${{ matrix.target }}/release/crumpet-store" "target/${{ matrix.target }}/release/crumpet-fetch" "$name/"
+            cp "target/${{ matrix.target }}/release/crumpet-store" "$name/"
             if [ -f "target/${{ matrix.target }}/release/crumpet-fetch-signin" ]; then
               cp "target/${{ matrix.target }}/release/crumpet-fetch-signin" "$name/"
             fi

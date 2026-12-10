@@ -84,9 +84,9 @@ that idea and takes it further in four directions:
             │        └──────────── global Store (types.slint) ─────────┘      │
             │        App (src/*.rs): worker threads <-> Store                 │
             └───────────────────────────────┬──────────────────────────────────┘
-   crates/cli (crumpet-fetch) ──────────────────┤        crates/signin (sign-in window)
+   crumpet-fetch (command) ─────────────────┤        crumpet-fetch-signin (sign-in window)
                                             ▼
-┌──────────────────────────────── crates/core ─────────────────────────────────┐
+┌──────────── Crumpet Fetch (github.com/OnCrumpet/fetch, at a tag) ────────────┐
 │  catalog   browse / search / details, filtered to this device                │
 │     │                                                                        │
 │     ├── index, essentials   what the home page shows (no requests)           │
@@ -168,7 +168,7 @@ the whole path from a source's answer to the install button
 
 The classifier is held to a corpus of 169 file names in the styles of Rust target
 triples, GoReleaser, Electron and Tauri bundlers, Android ABI splits and distribution
-packages (`crates/core/tests/corpus.rs`). On top of it, a property test runs every
+packages (Fetch's `tests/corpus.rs`). On top of it, a property test runs every
 corpus name and 20,000 generated names against every preset and checks two
 guarantees: nothing is ever offered for another system or processor, and every hidden
 file has a reason.
@@ -390,7 +390,7 @@ Steam runs it through Proton. On a device without Steam, a game's page offers
 Only links Crumpet Store built itself from a checked number are ever opened, and they are
 checked again at the moment of opening.
 
-### Signing in to Steam, to know what is owned (`steam_account.rs`, `crates/signin`)
+### Signing in to Steam, to know what is owned (`steam_account.rs`, Fetch's `crates/signin`)
 
 Crumpet Store marks owned games as Owned in place of their price. Steam tells a signed-in
 browser what an account owns, so the person signs in on Steam's own page and that
@@ -888,8 +888,9 @@ plain text.
 licence for desktop, mobile and web applications. Crumpet Store is `GPL-3.0-only`: it is
 unambiguous, it covers the TV as well as the desktop, and it suits a store that
 should stay open. The full text is in `LICENSE`, every crate declares it, and all 681
-dependencies were checked on 2026-11-21 for compatibility with it. `crates/core` has
-no Slint dependency and could be licensed separately if that were ever wanted.
+dependencies were checked on 2026-11-21 for compatibility with it. Crumpet Fetch, the
+engine, has no Slint dependency and is a repository of its own (also GPL-3.0), so
+that anyone can write another client for it.
 
 ## 11. Safety
 

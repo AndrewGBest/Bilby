@@ -35,8 +35,8 @@ If it can be seen or pressed, also look at it in the real app:
   that is not for people gets a `(not shown)` comment on its line.
 - **`scripts/i18n.py` stops reading a Rust file at the first `#[cfg(test)]`.** Keep
   `#[cfg(test)] mod tests;` at the bottom of a file.
-- **A new field in `Dirs` or `Options`** must be added to every literal: the tests'
-  `dirs_in`, `winrun`'s tests, and `android_main`.
+- **A new field in `Dirs` (in Crumpet Fetch) or `Options`** must be added to every literal: the tests'
+  `dirs_in`, Fetch's own tests (`winrun`'s), and `android_main`.
 - **Imports of items that exist on one system only** carry the same `#[cfg]` as the
   item.
 - **`/tmp` here is small and in memory.** Large downloads for a trial go under
@@ -44,7 +44,8 @@ If it can be seen or pressed, also look at it in the real app:
 
 ## How things are done here
 
-- `crates/core` decides, `crates/app` shows; `.slint` files hold no logic. Something
+- Crumpet Fetch (`crumpet-fetch`, its own repository at a tag; see the root
+  `Cargo.toml` to work on both) decides, `crates/app` shows; `.slint` files hold no logic. Something
   new the interface can do: declare it in `ui/types.slint`, connect it in
   `src/wiring.rs`, write the method on `App` in the module it belongs to.
 - **Every layout can do what the others can.** Something new that can be seen or

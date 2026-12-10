@@ -43,12 +43,15 @@ system updates use a made-up machine.
 ### From a terminal
 
 ```sh
-cargo run -p crumpet-fetch-cli -- device                 # what was detected about this machine
-cargo run -p crumpet-fetch-cli -- search ripgrep         # search the real sources
-cargo run -p crumpet-fetch-cli -- show github:sharkdp/fd # the files this machine can install
-cargo run -p crumpet-fetch-cli -- classify ripgrep-14.1.0-x86_64-unknown-linux-musl.tar.gz
-cargo run -p crumpet-fetch-cli -- doctor                 # check that the sources answer as expected
+crumpet-fetch device                 # what was detected about this machine
+crumpet-fetch search ripgrep         # search the real sources
+crumpet-fetch show github:sharkdp/fd # the files this machine can install
+crumpet-fetch classify ripgrep-14.1.0-x86_64-unknown-linux-musl.tar.gz
+crumpet-fetch doctor                 # check that the sources answer as expected
 ```
+
+`crumpet-fetch` is Crumpet Fetch's command, built in [its repository](https://github.com/OnCrumpet/fetch)
+(`cargo run -p crumpet-fetch-cli -- ...` there).
 
 Add `--demo` to any of them to use the demo catalog instead of the network.
 
@@ -134,7 +137,8 @@ wrong is followed by a new one.
 ## Where the code is
 
 ```
-crates/core     crumpet-fetch    everything Crumpet Store knows and decides, with no interface
+Crumpet Fetch     crumpet-fetch, from github.com/OnCrumpet/fetch at a tag: everything
+                  Crumpet Store knows and decides, with no interface
   src/platform.rs               what this device is
   src/asset.rs, compat.rs       what a file is, and whether it runs here
   src/source/                   one file per place apps come from
@@ -167,8 +171,7 @@ crates/app      crumpet-store the window
                                 what `App` does, one file per part of the store
   i18n/                         the translations (see CONTRIBUTING.md)
   tests/                        the interface tests
-crates/cli      crumpet-fetch     the same store from a terminal
-crates/signin   crumpet-fetch-signin  the small browser window for signing in to a store
+crates/signin   crumpet-store-signin  Fetch's sign-in window as a program of its own, for Linux
 packaging/                    icons, the Linux menu entry and AppImage script, the macOS bundle
 scripts/i18n.py               gathers the interface's text for translating
 scripts/try.sh                runs the real app without a display and takes a picture
@@ -176,7 +179,7 @@ scripts/screen-reader.sh      checks that a screen reader (AT-SPI, as Orca uses)
 scripts/cjk-font.py           remakes the cut-down Chinese, Japanese and Korean font Crumpet Store carries
 ```
 
-To add a source, start from a small one such as `crates/core/src/source/snap.rs`. To
+To add a source, start in Fetch from a small one such as `src/source/snap.rs`. To
 add something the interface can do: declare the property or callback in
 `ui/types.slint`, use it in the layouts, connect it in `src/wiring.rs`, and write the
 method in the module it belongs to.
@@ -189,9 +192,9 @@ More to read:
 | [COMPARISON.md](COMPARISON.md) | Crumpet Store next to other stores, feature by feature |
 | [ANDROID.md](ANDROID.md) | Building and running the Android package |
 | [LONGBOARD.md](LONGBOARD.md) | What Crumpet Store asks of the Longboard browser on a TV |
-| [OWN-SOURCES.md](OWN-SOURCES.md) | The format of a list of apps on your own server |
-| [RECIPES.md](RECIPES.md) | Recipes: how an app is fetched from its maker's website, and how they are shared |
-| [RUN-RECIPES.md](RUN-RECIPES.md) | Run recipes: what a Windows program needs in order to run on Linux |
+| [OWN-SOURCES.md](https://github.com/OnCrumpet/fetch/blob/main/docs/OWN-SOURCES.md) | The format of a list of apps on your own server (in Fetch) |
+| [RECIPES.md](https://github.com/OnCrumpet/fetch/blob/main/docs/RECIPES.md) | Recipes: how an app is fetched from its maker's website, and how they are shared (in Fetch) |
+| [RUN-RECIPES.md](https://github.com/OnCrumpet/fetch/blob/main/docs/RUN-RECIPES.md) | Run recipes: what a Windows program needs in order to run on Linux (in Fetch) |
 
 ## Where Crumpet Store keeps things
 

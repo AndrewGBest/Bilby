@@ -1563,7 +1563,7 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 
 [[package]]
 name = "crumpet-fetch"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "aes-gcm",
  "bzip2-rs",
@@ -1590,15 +1590,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "crumpet-fetch-cli"
-version = "0.5.1"
-dependencies = [
- "crumpet-fetch",
-]
-
-[[package]]
 name = "crumpet-fetch-signin"
-version = "0.5.1"
+version = "0.6.0"
 dependencies = [
  "serde_json",
  "tao",
@@ -1629,6 +1622,13 @@ dependencies = [
  "wayland-backend",
  "wayland-client",
  "wayland-protocols",
+]
+
+[[package]]
+name = "crumpet-store-signin"
+version = "0.5.1"
+dependencies = [
+ "crumpet-fetch-signin",
 ]
 
 [[package]]

@@ -19,7 +19,7 @@ its Flatpak, or on the `PATH`) and installs it first when it is missing
 
 Crumpet Store can mark the games a person already owns on Steam. A remote cannot drive an
 ordinary browser window, so on a TV the sign-in happens in Longboard, which hands the
-list back in a file. The rules are in `crates/core/src/steam_account.rs`.
+list back in a file. The rules are in Crumpet Fetch's `src/steam_account.rs`.
 
 Crumpet Store starts Longboard like this:
 

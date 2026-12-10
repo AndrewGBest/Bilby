@@ -55,6 +55,8 @@ wildcards = "deny"
 allow-wildcard-paths = true
 
 [sources]
-# Everything comes from crates.io.
+# Everything comes from crates.io, but Crumpet Fetch, the engine, which comes from its own
+# repository at a tag.
 unknown-registry = "deny"
 unknown-git = "deny"
+allow-git = ["https://github.com/OnCrumpet/fetch"]

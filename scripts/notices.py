@@ -28,7 +28,9 @@ from crates import folder
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The programs a release carries.
-SHIPPED = ["bilby", "crumpet-fetch", "crumpet-fetch-signin"]
+SHIPPED = ["crumpet-store", "crumpet-store-signin"]
+# Crumpet's own crates, whose licence is the one a release carries first.
+OURS = ("crumpet-store", "crumpet-fetch")
 # A crate's own files that hold its licence or what it owes others.
 LICENCE_FILE = re.compile(r"^(licen[cs]e|copying|notice|copyright|unlicense)([-_.].*)?$", re.IGNORECASE)
 
@@ -59,8 +61,9 @@ def shipped(meta):
         for dep in nodes[here]["deps"]:
             if any(kind["kind"] is None for kind in dep["dep_kinds"]):
                 todo.append(dep["pkg"])
-    # Crumpet Store's own crates are under Crumpet Store's licence, which comes first in a release.
-    return [by_id[i] for i in seen if by_id[i]["source"] is not None]
+    # Crumpet Store's own crates, and Crumpet Fetch's (from its repository), are under
+    # Crumpet Store's licence, which comes first in a release.
+    return [by_id[i] for i in seen if by_id[i]["source"] is not None and not by_id[i]["name"].startswith(OURS)]
 
 
 def texts_of(package):

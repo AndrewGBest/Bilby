@@ -10,6 +10,9 @@
 - On Android, Crumpet Store is a new app beside Bilby: in Settings, under About,
   "Paste from Bilby" takes what Bilby 0.5.1 copied (library, favourites and
   settings). Sign in again where you were signed in; then Bilby can be removed.
-- The command-line tool is now `crumpet-fetch`.
+- What finds and installs software is now Crumpet Fetch, a project of its own
+  (github.com/OnCrumpet/fetch) that anyone can build another client on. Its
+  command-line tool, once `bilby-cli`, is `crumpet-fetch` and comes with Fetch's
+  releases rather than Crumpet Store's.
 - Updates are only taken when built by github.com/OnCrumpet/store's own release
   process.

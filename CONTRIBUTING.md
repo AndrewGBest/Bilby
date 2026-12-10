@@ -83,9 +83,11 @@ rules a change is reviewed against.
 
 **Where things go**
 
-- `crates/core` decides; `crates/app` shows. The core has no interface code and must
-  keep compiling for Android and iOS. Anything the interface shows, `crumpet-fetch` should
-  be able to print.
+- Crumpet Fetch decides; `crates/app` shows. Fetch, the engine, is its own repository
+  ([OnCrumpet/fetch](https://github.com/OnCrumpet/fetch)), taken here at a tag: it has no interface code and must keep
+  compiling for Android and iOS, and anything the interface shows, its `crumpet-fetch`
+  command should be able to print. A change to it is made there and reaches the store
+  with a new tag (the root `Cargo.toml` says how to work on both at once).
 - The `.slint` files hold layout and no logic. They read properties of the global
   `Store` (`ui/types.slint`) and call its callbacks; the Rust side fills them in.
 - Anything that can be pressed can also be reached with Tab and pressed with Return.
@@ -100,8 +102,8 @@ rules a change is reviewed against.
   directly outside `platform.rs`, so every device can be tested on one machine.
 - Everything on the network goes through the `Http` trait, so tests and the demo
   never touch the internet.
-- A new source is one file in `crates/core/src/source/` implementing `Source`, plus
-  its answers in `demo.rs` so the demo and the tests cover it.
+- A new source is one file in Fetch's `src/source/` implementing `Source`, plus its
+  answers in `demo.rs` so the demo and the tests cover it.
 
 **Style**
 
@@ -158,11 +160,11 @@ script.
 
 ## Tests
 
-- Every test runs without the internet. Network code is tested against a local
-  server (`crates/core/tests/http_sources.rs`); the interface is tested by pressing
+- Every test runs without the internet. Network code is tested, in Fetch, against a
+  local server (`tests/http_sources.rs`); the interface is tested by pressing
   its real buttons on a headless window (`crates/app/tests/ui/`).
-- A fix for a wrongly chosen file adds the file's name to
-  `crates/core/tests/corpus.rs`.
+- A fix for a wrongly chosen file adds the file's name to Fetch's
+  `tests/corpus.rs`.
 - A change to the interface adds or extends a test in `crates/app/tests/ui/` that
   finds controls by their accessible label, the way a screen reader would.
 - CI runs the tests on Linux, Windows and macOS, and builds the Android app. Mark a
