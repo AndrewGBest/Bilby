@@ -6,6 +6,118 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.5.0 (2026-12-09)
+
+### Home
+
+- The top of Home turns through five of today's picks, one every few seconds.
+  Arrows (a swipe on a phone) turn them by hand, and then they stay put; they also
+  stay while the pointer or the keyboard is on them, and with "Reduce motion" on
+  they turn only when asked. Each shows what its source has to show: a game's wide
+  picture (with a mark when it has a trailer), two screenshots beside the words, or
+  the app's icon large, with that icon again behind it, large and faint. Each says
+  where it comes from, what people think of it and what it costs, and the whole
+  banner opens the app. Further down, the day's other picks come back one at a
+  time between the rows.
+- A banner takes its colour from the app's own icon: Hulu's is green, Visual Studio
+  Code's blue. An icon that is only black and white takes the colour of the store
+  it comes from.
+- "Yours, not on this device": games your GOG and Steam accounts own and your
+  favourites that this device can install, as full cards (who makes each, what it
+  is, what people think of it, what it costs). Steam's are played last first, by
+  the names Steam's store gives them; one its store says will not run here is left
+  out. Not in family mode.
+- "Top this week": a numbered chart of what is popular now, from Flathub's trending
+  list and Steam's and GOG's top sellers, taken in turn, so that each store's first
+  counts the same as another's.
+- "Side by side": one of your apps beside others that do the same job, in a small
+  table of what people think of each, its size, where it comes from and what it
+  costs. Which apps are alike is what their stores file them under. A different
+  app of yours leads it each day. Not in family mode.
+- "News from apps you have": the newest announcement of each of a few Steam games
+  you played last, and the newest release of what you installed from GitHub,
+  Codeberg or GitLab, with the first of what its notes say. From the last three
+  months.
+- "What people say": one review of an app Home puts forward, of four or five stars,
+  among the most helpful, whole as its writer put it and never cut short, beside
+  what everyone who rated the app thinks of it. Not when ratings are hidden.
+- "Where your apps come from": each store in its colour (the colours on every card),
+  with what it does for you ("212 owned", "16 of yours", "Not signed in"), and a way
+  to Settings to manage them.
+- "Room on this device": how much room is left and what your apps take, the largest
+  first; each opens its page, where it can be removed. What an app takes is what is
+  on disk of its own: a Flatpak app's own folder (not the runtimes it shares), what
+  Bilby put in place, and what Steam records for a game.
+- What a games store has on sale is a banner: how many games are on sale that run on
+  this device and from which store, the first four with their usual and sale prices,
+  and the rest under "See all".
+- A new major version of an app you have (3.0 after 2.8, say) gets a banner of its
+  own under the first rows, saying what the new version brings from its release
+  notes, with a picture of the app. A smaller update is marked on its card only, and
+  a version that is a date (2026.1) never counts as major.
+- The updates at the top of Home are one slim strip: their icons, their names, and a
+  button to update them all. What is being installed shows in a strip of its own
+  until it is done.
+- On a computer, the kinds of app stay under the search field however far down Home
+  goes. Each row says under its title how it was made: Bilby's own choice, and whose
+  lists joined it, or a store's own list, marked in that store's colour.
+- Bilby no longer recommends itself: you have it already. A search still finds it.
+
+### Cards and pictures
+
+- Cards look new on the desktop, the phone and the TV, which now share one card. Each
+  says where the app comes from, in that store's own colour, with a dot for each
+  other store that has it; what people think of it or how many use it; how much room
+  it takes, where its store says so before it is installed (Flathub, Steam, the Mac
+  App Store) or as it is here once installed; and what it costs, with the usual
+  price struck through when it is on sale. One word in the corner says what matters
+  first: an update, that it is installed, a caution, or how much is off. What is
+  installed steps back a little, and what has an update comes forward.
+- A card no longer has an Install button: the whole card opens the app's page, where
+  what will be installed can be seen first.
+- A card says "Free" where its store sells nothing (Flathub, GitHub, F-Droid and the
+  like). A web app's card says nothing of price: the site itself may charge. A card
+  from a store's list that names no maker no longer gives the store's name twice.
+- Each store's colour is now close to the store's own (GitLab orange, Homebrew amber,
+  Debian red, F-Droid green and so on), and the stores one device can show together
+  are always told apart: web apps and Homebrew, and the AUR and winget, were all but
+  the same before.
+- App pictures are sharper: Bilby asks each store for its largest picture (GitHub's
+  at 460 pixels rather than 128, Flathub's at 256, Google Play's at 512, Steam's
+  616-pixel art rather than its 231-pixel search thumbnail), and a website's icon is
+  also looked for in its manifest when the page does not name one. A picture shown
+  large is made at the size it is drawn rather than enlarged from a small one.
+  Pictures kept from before are fetched again once, at the new size.
+
+### On a TV
+
+- Home recommends only what belongs on a TV: what was made for one, what works with
+  a remote or a game controller, and things to watch, listen to and play. That goes
+  for today's picks and for your own favourites too, and a row left with a single
+  app is not shown. A search still finds everything, and an app made for something
+  else says so on its card: "For desktop" or "For phones".
+- Today's picks are a picture across the top of Home, behind the bar and the search,
+  with the first row of cards under it. The remote starts on the cards, Up reaches
+  the picks, and Back from further down goes back to the top. The words of a pick
+  with screenshots stop short of them.
+- What is on sale is one banner the remote stops on once; OK shows everything on
+  sale. A big new version is a stop of its own.
+- On narrower cards, an update says "New version", so the store's name beside it is
+  no longer cut short.
+
+### Search
+
+- Each result says, under its name, what part of it matched: its name, its
+  developer, a tag, a word from its description, or that it is a way to use the
+  service named; where none of those, which store's own search found it. On a
+  computer, results are shown one to a line under "Results for “…”", with how
+  popular each is and its price beside it.
+
+### Linux
+
+- 1Password is offered as its makers' own Flathub app, picture and all, rather than
+  its Windows program.
+
 ## 0.4.0 (2026-12-08)
 
 ### GOG
