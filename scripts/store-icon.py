@@ -13,7 +13,8 @@ sheet does: the object is measured, scaled to the room it has, and moved until a
 Writes packaging/crumpet-store.svg (the full square, for platforms that shape icons
 themselves), packaging/crumpet-store.png (512 px, corners rounded at 22%, for
 desktops, which do not), the interface's own logo (crates/app/ui/icons/logo.svg),
-Android's launcher icon and its TV banner. Needs
+Android's launcher icon and its TV banner, and the README's banner (docs/social-preview.png,
+from the Discover screenshot). Needs
 rsvg-convert and ImageMagick (`magick`); the banner's words need the Rubik typeface
 installed (Google Fonts, Open Font License).
 """
@@ -162,6 +163,41 @@ def banner(inner):
     )
 
 
+def social(inner):
+    """The README's banner and GitHub's link preview (1280 x 640): the icon, the name
+    and what the store is, beside the Discover page (docs/screenshots/desktop-discover.png,
+    taken first)."""
+    import base64
+
+    shot = os.path.join(ROOT, "docs/screenshots/desktop-discover.png")
+    with open(shot, "rb") as f:
+        picture = base64.b64encode(f.read()).decode()
+    mark = icon(inner, True).replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">', "").replace("</svg>", "")
+    words = "".join(
+        f'<text x="80" y="{y}" font-family="Rubik" font-weight="{w}" font-size="{size}" fill="{c}">{t}</text>'
+        for y, w, size, c, t in [
+            (310, 700, 44, "#eceef3", "One store for all your"),
+            (362, 700, 44, "#eceef3", "software, wherever it"),
+            (414, 700, 44, "#eceef3", "comes from."),
+            (488, 400, 25, "#aab2c5", "Stores · packages · releases · torrents"),
+            (524, 400, 25, "#aab2c5", "Tells you how safe each source is"),
+            (560, 400, 25, "#aab2c5", "Linux · Windows · macOS · Android · TV"),
+        ]
+    )
+    return (
+        '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 640">'
+        '<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">'
+        '<stop offset="0" stop-color="#10131b"/><stop offset="1" stop-color="#1c2236"/></linearGradient>'
+        '<clipPath id="shot"><rect x="600" y="110" width="760" height="496" rx="14"/></clipPath></defs>'
+        '<rect width="1280" height="640" fill="url(#sky)"/>'
+        f'<g transform="translate(80 132) scale(1.69)">{mark}</g>'
+        '<text x="210" y="205" font-family="Rubik" font-weight="700" font-size="52" letter-spacing="-1.5" fill="#eceef3">Crumpet Store</text>'
+        f"{words}"
+        f'<image x="600" y="110" width="794" height="496" clip-path="url(#shot)" xlink:href="data:image/png;base64,{picture}"/>'
+        '<rect x="600" y="110" width="760" height="496" rx="14" fill="none" stroke="#2e3447" stroke-width="2"/></svg>'
+    )
+
+
 def main():
     inner = solve()
     print(f"object starts {inner:.2f} units inside the portal; hidden {hidden_share(inner):.3f}")
@@ -174,6 +210,7 @@ def main():
     render(icon(inner, True), os.path.join(OUT, "crumpet-store.png"), 512)
     render(icon(inner, True), os.path.join(OUT, "android/res/mipmap-xxxhdpi/ic_launcher.png"), 192)
     render(banner(inner), os.path.join(OUT, "android/res/drawable-xhdpi/banner.png"), 320, 180)
+    render(social(inner), os.path.join(ROOT, "docs/social-preview.png"), 1280, 640)
 
 
 if __name__ == "__main__":
