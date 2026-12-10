@@ -3,3 +3,5 @@
 # Personal Claude Code settings and notes; the shared ones are committed.
 .claude/settings.local.json
 CLAUDE.local.md
+# Pointing Cargo at a copy of Crumpet Fetch while working on both (see Cargo.toml).
+.cargo/config.toml
