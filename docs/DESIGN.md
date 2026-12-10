@@ -272,7 +272,7 @@ of each section with "Show all", and a chip per section shows the whole of it.
 ### Web apps (`source/web.rs`, `data/SOURCES.md`)
 
 A website is added like an app on every system. On a Linux TV it opens in
-[Longboard](https://github.com/AndrewGBest/Longboard), a browser driven by a remote;
+[Longboard](https://github.com/OnCrumpet/Crumpet-Browser), a browser driven by a remote;
 anywhere else in the person's own browser. Nothing is downloaded, and removing it
 from the library removes its entry.
 

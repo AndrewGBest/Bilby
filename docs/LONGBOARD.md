@@ -1,6 +1,6 @@
 # What Crumpet Store asks of Longboard
 
-[Longboard](https://github.com/AndrewGBest/Longboard) is a web browser made for a TV
+[Longboard](https://github.com/OnCrumpet/Crumpet-Browser) is a web browser made for a TV
 remote. Crumpet Store uses it on a Linux TV for two things, and this page is the agreement
 between the two programs. Released copies of Crumpet Store depend on it, so neither side
 should change it without the other.

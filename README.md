@@ -237,7 +237,7 @@ Each release lists a `SHA256SUMS` file to check a download against, and
 - Websites can be added like apps. On a computer they open in a window of their own,
   in your default browser when it can do that and otherwise in another browser that
   can; on a Linux TV they open in
-  [Longboard](https://github.com/AndrewGBest/Longboard), a browser made for remotes.
+  [Longboard](https://github.com/OnCrumpet/Crumpet-Browser), a browser made for remotes.
 
 **Say what you think of it**
 

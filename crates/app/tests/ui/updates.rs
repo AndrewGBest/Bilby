@@ -250,13 +250,15 @@ fn the_library_lists_waiting_updates_first() {
 #[test]
 fn an_app_that_was_given_the_stores_name_gets_its_own_back() {
     // An earlier version could note an app updated from the Library under the name
-    // of whichever page was open: Longboard, listed as "Crumpet Store".
+    // of whichever page was open: Longboard, listed as "Bilby", as the store was called.
     let seed = r#"{"settings":{"welcomed":true},"library":[
-        {"id":"github:AndrewGBest/Longboard","name":"Crumpet Store","version":"v0.3.0"},
+        {"id":"github:AndrewGBest/Longboard","name":"Bilby","version":"v0.3.0"},
+        {"id":"github:someone/another","name":"Crumpet Store","version":"v1.0.0"},
         {"id":"github:lumen-labs/lumen","name":"Lumen","version":"v0.19.2"}]}"#;
     let s = start_as_store_with("linux-x64-debian", "github:kestrel-sh/kestrel", seed);
     let names: Vec<(String, String)> = s.saved().library.iter().map(|a| (a.id.clone(), a.name.clone())).collect();
     assert!(names.contains(&("github:AndrewGBest/Longboard".into(), "Longboard".into())), "{names:?}");
+    assert!(names.contains(&("github:someone/another".into(), "another".into())), "{names:?}");
     assert!(names.contains(&("github:lumen-labs/lumen".into(), "Lumen".into())));
     assert_eq!(names.iter().filter(|(_, name)| name == "Crumpet Store").count(), 1, "the store itself, and only it");
 }

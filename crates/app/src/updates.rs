@@ -415,10 +415,11 @@ impl App {
             own.version == running || (placed && crumpet_fetch::version::is_newer(&own.version, &running))
         });
         // An earlier version could write the store's name over another app's when that
-        // app was updated from the Library. Such an entry gets its own name back.
+        // app was updated from the Library: "Bilby", as the store was called then. Such
+        // an entry gets its own name back.
         let own_id = id.to_string();
         let misnamed = |app: &InstalledApp| {
-            app.name == "Crumpet Store"
+            matches!(app.name.as_str(), "Bilby" | "Crumpet Store") // (not shown)
                 && !app.id.eq_ignore_ascii_case(&own_id)
                 && AppId::parse(&app.id).is_some_and(|id| id.source.is_forge() && !id.key.ends_with("/Bilby"))
         };
