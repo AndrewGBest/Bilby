@@ -2062,6 +2062,10 @@ msgctxt "SettingsCards"
 msgid "Nothing: trailers open in another player"
 msgstr "Rien : les bandes-annonces s’ouvrent dans un autre lecteur"
 
+msgctxt "ChartEntry"
+msgid "Number {0}: {1}"
+msgstr "Numéro {0} : {1}"
+
 msgctxt "SettingsCards"
 msgid "OK"
 msgstr "OK"

@@ -157,6 +157,10 @@ impl App {
             // Then what the person bought or saved and has not installed.
             let mine: Vec<Section> = [self.continue_row(), self.yours_row()].into_iter().flatten().collect();
             home.splice(0..0, mine);
+            // What is popular now across the stores, near the top: a chart, not a row.
+            if let Some(row) = self.top_row() {
+                home.insert(2.min(home.len()), row);
+            }
             // A big new version of something the person has, under the first rows.
             if let Some(row) = self.big_update_row() {
                 home.insert(2.min(home.len()), row);

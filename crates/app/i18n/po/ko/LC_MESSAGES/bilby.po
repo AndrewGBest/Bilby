@@ -2059,6 +2059,10 @@ msgctxt "SettingsCards"
 msgid "Nothing: trailers open in another player"
 msgstr "없음: 예고편은 다른 플레이어에서 열립니다"
 
+msgctxt "ChartEntry"
+msgid "Number {0}: {1}"
+msgstr "{0}위: {1}"
+
 msgctxt "SettingsCards"
 msgid "OK"
 msgstr "확인"

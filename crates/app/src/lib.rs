@@ -402,6 +402,10 @@ pub struct App {
     /// How many apps were known when it was last measured: more known since (the
     /// list of what the system has arrives after start-up), and it is measured again.
     room_measured_for: std::sync::atomic::AtomicUsize,
+    /// Home's "Top this week", once asked for: each app with the ranking it is from
+    /// (see `Catalog::top_this_week`). Asked once a run.
+    top_this_week: Mutex<Vec<(bilby_core::model::AppSummary, String)>>,
+    top_asked: AtomicBool,
     /// Where a review of the open app can be left.
     review_places: Mutex<Vec<bilby_core::reviewing::Place>>,
     /// Where the quiet sounds of moving about go. Tests record them; a run that draws

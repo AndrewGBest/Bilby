@@ -313,6 +313,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         home_review_busy: AtomicBool::new(false),
         room: Mutex::new(None),
         room_measured_for: std::sync::atomic::AtomicUsize::new(0),
+        top_this_week: Mutex::new(Vec::new()),
+        top_asked: AtomicBool::new(false),
         review_places: Mutex::new(Vec::new()),
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),

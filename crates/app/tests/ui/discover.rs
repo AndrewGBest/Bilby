@@ -202,8 +202,13 @@ fn the_home_page_adds_the_lists_a_source_keeps() {
     let tool = tools.apps.row_data(tools.apps.row_count() - 1).unwrap().id;
     assert!(tool.starts_with("flathub:"), "{tool}");
     assert!(titles.iter().position(|t| t == "Utilities") < titles.iter().position(|t| t == "Web apps"));
-    let listed =
-        s.store().get_sections().iter().filter(|section| section.apps.iter().any(|app| app.id == tool)).count();
+    // (Home's panels that name apps from its rows, a chart or a table, are not rows.)
+    let listed = s
+        .store()
+        .get_sections()
+        .iter()
+        .filter(|section| !matches!(section.look, 4 | 5 | 7 | 9 | 10) && section.apps.iter().any(|app| app.id == tool))
+        .count();
     assert_eq!(listed, 1, "in one row only");
 
     // Where Flathub is not a source, there are no such lists and nothing is asked for.
@@ -545,4 +550,26 @@ fn each_pick_is_shown_with_its_own_pictures() {
             assert!(!look.trailer, "only a game's store has trailers");
         }
     }
+}
+
+/// Home has a chart of what is popular now: each store's own ranking, taken in turn,
+/// numbered, saying whose rankings they are.
+#[test]
+fn home_has_a_chart_of_what_is_popular_now() {
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("linux-x64-debian", shell);
+        let row = s.store().get_sections().iter().find(|row| row.look == 10).expect("no chart");
+        assert_eq!(row.title, "Top this week");
+        assert_eq!(row.note, "Trending on Flathub, taken in turn");
+        // In the store's own order.
+        let ids: Vec<String> = row.apps.iter().map(|card| card.id.to_string()).collect();
+        assert_eq!(ids, ["flathub:org.sundial.Sundial", "flathub:io.quillpad.Quillpad", "flathub:org.reelstudio.Reel"]);
+        if shell == Shell::Desktop {
+            s.activate("Number 2: Quillpad");
+            assert_eq!(s.store().get_app().id, "flathub:io.quillpad.Quillpad");
+        }
+    }
+    // A TV charts only what belongs on a TV: here, too few for a chart.
+    let tv = start("linux-x64-debian", Shell::Tv);
+    assert!(tv.store().get_tv_rows().iter().all(|row| row.look != 10));
 }

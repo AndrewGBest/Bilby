@@ -2065,6 +2065,10 @@ msgctxt "SettingsCards"
 msgid "Nothing: trailers open in another player"
 msgstr "Ничего: трейлеры открываются в другом проигрывателе"
 
+msgctxt "ChartEntry"
+msgid "Number {0}: {1}"
+msgstr "Место {0}: {1}"
+
 msgctxt "SettingsCards"
 msgid "OK"
 msgstr "ОК"

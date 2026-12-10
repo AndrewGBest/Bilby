@@ -1503,6 +1503,62 @@ impl App {
         })
     }
 
+    /// Ask the stores for Home's "Top this week". Once a run: each store's ranking is
+    /// a request or two, and the chart changes slowly.
+    pub(crate) fn load_top_this_week(self: &Arc<Self>) {
+        const ASKED: usize = 12;
+        if self.top_asked.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        self.job(
+            |app| {
+                let catalog = app.catalog();
+                if !app.state().settings.hide_ratings {
+                    catalog.load_ratings(&app.dirs.cache);
+                }
+                catalog.top_this_week(ASKED)
+            },
+            |app, ui, top| {
+                if !top.is_empty() {
+                    *app.top_this_week.lock().unwrap() = top;
+                    app.refresh(ui);
+                }
+            },
+        );
+    }
+
+    /// "Top this week" on Home: the first few of the stores' rankings taken in turn,
+    /// numbered. On a TV, only what belongs on a TV.
+    pub(crate) fn top_row(&self) -> Option<Section> {
+        const SHOWN: usize = 6;
+        let top = self.top_this_week.lock().unwrap().clone();
+        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
+        let mut orders: Vec<String> = Vec::new();
+        let cards: Vec<AppCard> = top
+            .into_iter()
+            .filter(|(app, _)| !bilby_core::model::is_itself(&app.id) && (!on_tv || app.suits_tv()))
+            .map(|(app, order)| {
+                if !orders.contains(&order) {
+                    orders.push(order);
+                }
+                self.card(&app)
+            })
+            .filter(|card| !card.adult)
+            .take(SHOWN)
+            .collect();
+        if cards.len() < 3 {
+            return None;
+        }
+        let from = orders.iter().map(|order| crate::i18n::tr(order)).collect::<Vec<_>>().join(", ");
+        Some(Section {
+            title: crate::l("Top this week"),
+            note: crate::l(format!("{from}, taken in turn")),
+            apps: ModelRc::new(VecModel::from(cards)),
+            look: 10,
+            ..Default::default()
+        })
+    }
+
     /// "Like Krita, side by side" on Home: the app the person has first, then the
     /// others, each with what people choose by. Three at least, or nothing.
     pub(crate) fn side_by_side_row(&self) -> Option<Section> {

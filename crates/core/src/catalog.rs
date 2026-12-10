@@ -636,6 +636,49 @@ impl Catalog {
         apps
     }
 
+    /// Home's "Top this week": each store's own ranking of what is popular now
+    /// (Flathub's trending list, Steam's and GOG's top sellers), taken in turn: every
+    /// store's first, then every store's second, and so on. A store's first counts as
+    /// much as another's, whatever their own numbers (installs, sales, stars), which
+    /// cannot be weighed against each other. Each with the name of the ranking it is
+    /// from. [A store's place is its rank in its own list, not a share of everything it
+    /// has: the lists do not say how much that is.]
+    pub fn top_this_week(&self, limit: usize) -> Vec<(AppSummary, String)> {
+        let ranked: Vec<(String, Vec<AppSummary>)> = std::thread::scope(|scope| {
+            let asked: Vec<_> = self
+                .sources
+                .iter()
+                .filter(|source| self.uses(source.as_ref()))
+                .filter(|source| matches!(source.kind(), SourceKind::Flathub | SourceKind::Steam | SourceKind::Gog))
+                .map(|source| {
+                    scope.spawn(move || match source.kind() {
+                        SourceKind::Flathub => {
+                            let title = "Trending on Flathub"; // (not shown)
+                            Some((title.to_string(), source.collection(title, limit)))
+                        }
+                        _ => source.browse("games", None, limit).map(|browsed| (browsed.order, browsed.apps)),
+                    })
+                })
+                .collect();
+            asked.into_iter().filter_map(|asked| asked.join().ok().flatten()).collect()
+        });
+        let lists: Vec<std::vec::IntoIter<(AppSummary, String)>> = ranked
+            .into_iter()
+            .map(|(order, apps)| apps.into_iter().map(|app| (app, order.clone())).collect::<Vec<_>>().into_iter())
+            .collect();
+        let mut seen = std::collections::HashSet::new();
+        crate::source::in_turn(lists)
+            // As on the home page: never what is not for whoever is using the device.
+            .filter(|(app, _)| {
+                !app.restricted
+                    && !(app.adult && (self.parental.family_mode || !self.parental.adult_on_home))
+                    && !self.parental.too_old(app)
+            })
+            .filter(|(app, _)| seen.insert(app.id.clone()))
+            .take(limit)
+            .collect()
+    }
+
     /// The same, a list at a time: Bilby's own picks (titled "Picked by Bilby", and
     /// always first when there are any), then each source's, titled with what its
     /// order is ("Top sellers on Steam"). The sources are asked at the same time.
