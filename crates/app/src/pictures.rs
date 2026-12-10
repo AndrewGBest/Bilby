@@ -576,6 +576,7 @@ impl App {
         self.load_side_by_side();
         self.load_home_news();
         self.load_home_review(ui);
+        self.load_room();
         let store = ui.global::<Store>();
         let mut shown: Vec<String> = Vec::new();
         // The home page's rows the person has had in view: a website's own icon is

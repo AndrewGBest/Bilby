@@ -752,3 +752,32 @@ fn home_shows_one_review_whole() {
         start_with("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true,"hide_ratings":true}}"#));
     assert!(hidden.store().get_sections().iter().all(|row| row.look != 7));
 }
+
+/// Home says how much room is left and what the person's apps take, the largest
+/// first, each a way to its page (where it is removed).
+#[test]
+fn home_says_what_is_taking_room() {
+    let folder = std::env::temp_dir().join(format!("bilby-room-ui-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let (big, small) = (folder.join("Big.AppImage"), folder.join("Small.AppImage"));
+    std::fs::write(&big, vec![0u8; 3 * 1024 * 1024]).unwrap();
+    std::fs::write(&small, vec![0u8; 1024 * 1024]).unwrap();
+    let seed = format!(
+        r#"{{"settings":{{"welcomed":true}},"library":[
+            {{"id":"github:small/small","name":"Small","version":"1","path":{:?},"store_managed":true}},
+            {{"id":"github:big/big","name":"Big","version":"1","path":{:?},"store_managed":true}}]}}"#,
+        small.to_string_lossy(),
+        big.to_string_lossy()
+    );
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let s = start_with("linux-x64-debian", shell, Some(&seed));
+        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        let row = rows.iter().find(|row| row.title == "Room on this device").expect("no room row");
+        assert_eq!(row.look, 9);
+        assert!(row.note.contains(" free  ·  Your apps take 4.0 MB"), "{shell:?}: {}", row.note);
+        let shown: Vec<(String, String)> =
+            row.apps.iter().map(|card| (card.name.to_string(), card.size.to_string())).collect();
+        assert_eq!(shown, [("Big".to_string(), "3.0 MB".to_string()), ("Small".to_string(), "1.0 MB".to_string())]);
+    }
+    std::fs::remove_dir_all(&folder).unwrap();
+}

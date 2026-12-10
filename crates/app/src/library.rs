@@ -1259,6 +1259,10 @@ impl App {
         {
             return;
         }
+        // Only from Home itself: a category being browsed has rows of its own.
+        if self.browsing.lock().unwrap().is_some() {
+            return;
+        }
         // The day's first picks; then, where those have none (a website, a project on
         // GitHub: no reviews to be had), the first app of each of Home's rows.
         let store = ui.global::<Store>();
@@ -1394,6 +1398,107 @@ impl App {
             title: crate::l("Where your apps come from"),
             note: format!("{}  ·  {}", store.get_device_name(), crate::l("Everything shown works here")).into(),
             look: 8,
+            ..Default::default()
+        })
+    }
+
+    /// Measure Home's "Room on this device": the room left on the disk Bilby keeps
+    /// its files on, and what each of the person's apps takes of its own (see
+    /// `bilby_core::room`). Again only when more of what is installed is known;
+    /// reading folders takes a moment, so off the event loop.
+    pub(crate) fn load_room(self: &Arc<Self>) {
+        let state = self.state();
+        let elsewhere = self.elsewhere.read().unwrap().apps.clone();
+        let known = state.library.len() + elsewhere.len();
+        if known <= self.room_measured_for.load(Ordering::SeqCst) {
+            return;
+        }
+        self.room_measured_for.store(known, Ordering::SeqCst);
+        let os = self.platform.read().unwrap().os;
+        let libraries =
+            self.steam_libraries.clone().unwrap_or_else(|| bilby_core::source::steam::default_libraries(os));
+        let mine: Vec<(String, String, String, Option<String>)> = state
+            .library
+            .iter()
+            .filter(|app| {
+                !bilby_core::model::is_itself(&AppId::parse(&app.id).unwrap_or(AppId::new(SourceKind::Own, "")))
+            })
+            .map(|app| {
+                (app.id.clone(), app.name.clone(), app.flatpak.clone(), app.path.clone().filter(|_| app.store_managed))
+            })
+            .chain(elsewhere.into_iter().map(|(id, name)| (id, name, String::new(), None)))
+            .collect();
+        self.job(
+            move |app| {
+                let roots = &app.dirs.flatpak_roots;
+                let free = bilby_core::room::free_space(&app.dirs.cache)
+                    .or_else(|| app.dirs.cache.parent().and_then(bilby_core::room::free_space));
+                let games = bilby_core::room::steam_game_sizes(&libraries);
+                let mut sizes: Vec<(String, String, u64)> = Vec::new();
+                for (id, name, flatpak, path) in mine {
+                    if sizes.iter().any(|(seen, ..)| seen.eq_ignore_ascii_case(&id)) {
+                        continue;
+                    }
+                    let parsed = AppId::parse(&id);
+                    let bytes = match parsed.as_ref().map(|id| id.source) {
+                        Some(SourceKind::Steam) => games
+                            .iter()
+                            .find(|(number, _)| parsed.as_ref().is_some_and(|id| id.key == *number))
+                            .map(|(_, bytes)| *bytes),
+                        Some(SourceKind::Flathub) => {
+                            let key = if flatpak.is_empty() {
+                                parsed.as_ref().map(|id| id.key.clone()).unwrap_or_default()
+                            } else {
+                                flatpak.clone()
+                            };
+                            bilby_core::room::flatpak_app_size(roots, &key)
+                        }
+                        _ if !flatpak.is_empty() => bilby_core::room::flatpak_app_size(roots, &flatpak),
+                        _ => path.as_deref().map(|path| bilby_core::room::size_on_disk(std::path::Path::new(path))),
+                    };
+                    if let Some(bytes) = bytes.filter(|bytes| *bytes > 0) {
+                        sizes.push((id, name, bytes));
+                    }
+                }
+                sizes.sort_by_key(|(.., bytes)| std::cmp::Reverse(*bytes));
+                (free, sizes)
+            },
+            |app, ui, measured| {
+                *app.room.lock().unwrap() = Some(measured);
+                app.refresh(ui);
+            },
+        );
+    }
+
+    /// "Room on this device" on Home: how much is free and what the person's apps
+    /// take, then the largest of them, each a way to its page (where it is removed).
+    pub(crate) fn room_row(&self) -> Option<Section> {
+        const SHOWN: usize = 5;
+        let (free, sizes) = self.room.lock().unwrap().clone()?;
+        if sizes.is_empty() {
+            return None;
+        }
+        let total: u64 = sizes.iter().map(|(.., bytes)| bytes).sum();
+        let take = crate::l(format!("Your apps take {}", bilby_core::model::human_size(total)));
+        let note = match free {
+            Some(free) => format!("{}  ·  {take}", crate::l(format!("{} free", bilby_core::model::human_size(free)))),
+            None => take.to_string(),
+        };
+        let cards: Vec<AppCard> = sizes
+            .into_iter()
+            .take(SHOWN)
+            .filter_map(|(id, name, bytes)| {
+                let mut app = bilby_core::model::AppSummary::new(AppId::parse(&id)?, name);
+                app.installed_size = Some(bytes);
+                Some(self.card(&app))
+            })
+            .filter(|card| !card.adult)
+            .collect();
+        (!cards.is_empty()).then(|| Section {
+            title: crate::l("Room on this device"),
+            note: note.into(),
+            apps: ModelRc::new(VecModel::from(cards)),
+            look: 9,
             ..Default::default()
         })
     }

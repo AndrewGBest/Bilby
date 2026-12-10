@@ -66,6 +66,7 @@ pub mod region;
 pub mod related;
 pub mod report;
 pub mod reviewing;
+pub mod room;
 pub mod runrecipe;
 pub mod safety;
 pub mod screenshots;

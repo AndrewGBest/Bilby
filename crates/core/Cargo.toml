@@ -71,6 +71,10 @@ libc = "0.2"
 [target.'cfg(target_os = "android")'.dependencies]
 libc = "0.2"
 
+# How much room is left on the disk (see `room`).
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "0.2"
+
 # The system's keyring: the Secret Service on Linux (spoken to with `zbus`, which the
 # interface already brings for screen readers), the Keychain on a Mac, the Credential
 # Manager on Windows. Its simple mode is all that is used: set, get, delete.

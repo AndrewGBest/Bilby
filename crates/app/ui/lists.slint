@@ -810,6 +810,53 @@ component NewsPost inherits Rectangle {
     }
 }
 
+// How much room is left and what the person's apps take, the largest first: each
+// opens its page, where it can be removed.
+export component RoomPanel inherits Rectangle {
+    in property <Section> section;
+    in property <bool> compact;
+    property <length> pad: compact ? 12px : 18px;
+    border-radius: 18px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: Theme.stroke;
+    height: inner.preferred-height;
+    inner := VerticalLayout {
+        padding: root.pad;
+        spacing: 4px;
+        VerticalLayout {
+            spacing: 2px;
+            padding-bottom: 8px;
+            Text { text: section.title; color: Theme.text; font-size: compact ? 17px : 20px; font-weight: 800; overflow: elide; }
+            Text { text: section.note; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
+        }
+        for app in section.apps : Rectangle {
+            height: 48px;
+            border-radius: Theme.corner;
+            background: ta.pressed ? Theme.surface-2 : transparent;
+            accessible-role: button;
+            accessible-label: app.name;
+            accessible-description: app.size;
+            accessible-action-default => { Store.open(app.id); }
+            ta := Press {
+                mouse-cursor: pointer;
+                clicked => { Store.open(app.id); }
+            }
+            HorizontalLayout {
+                padding-left: 6px;
+                padding-right: 8px;
+                spacing: 12px;
+                VerticalLayout {
+                    alignment: center;
+                    AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: 32px; }
+                }
+                Text { text: app.name; color: Theme.text; font-size: Theme.text-body; font-weight: 600; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; min-width: 0px; }
+                Text { text: app.size; color: Theme.text; font-size: Theme.text-body; font-weight: 700; vertical-alignment: center; }
+            }
+        }
+    }
+}
+
 // The sources in use, each in its colour with what it does for the person: what the
 // colours on every card mean, and the way to Settings, where sources are kept.
 export component SourcesPanel inherits Rectangle {

@@ -106,6 +106,10 @@ struct Aur {
     pending: Vec<bilby_core::os::Pending>,
 }
 
+/// Home's "Room on this device" as measured: the room left on the disk (where the
+/// system says), and each app's id, name and what it takes, largest first.
+type Room = (Option<u64>, Vec<(String, String, u64)>);
+
 /// Apps on the device that were installed some other way than through the store.
 #[derive(Default)]
 struct Elsewhere {
@@ -392,6 +396,12 @@ pub struct App {
     /// The apps already asked about for it, by id; and whether a look is under way.
     home_review_tried: Mutex<HashSet<String>>,
     home_review_busy: AtomicBool,
+    /// Home's "Room on this device", once measured: the room left (where the system
+    /// says), and what each of the person's apps takes, largest first.
+    room: Mutex<Option<Room>>,
+    /// How many apps were known when it was last measured: more known since (the
+    /// list of what the system has arrives after start-up), and it is measured again.
+    room_measured_for: std::sync::atomic::AtomicUsize,
     /// Where a review of the open app can be left.
     review_places: Mutex<Vec<bilby_core::reviewing::Place>>,
     /// Where the quiet sounds of moving about go. Tests record them; a run that draws

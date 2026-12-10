@@ -180,6 +180,10 @@ impl App {
             if let Some(row) = self.home_sources_row(ui) {
                 home.insert(9.min(home.len()), row);
             }
+            // What is taking room, largest first: a way in to removing things.
+            if let Some(row) = self.room_row() {
+                home.insert(10.min(home.len()), row);
+            }
         }
         // Set only when they differ: the chips are made again when this is, and the
         // one just pressed would lose the keyboard's focus.

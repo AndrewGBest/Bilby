@@ -311,6 +311,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         home_review: Mutex::new(None),
         home_review_tried: Mutex::new(HashSet::new()),
         home_review_busy: AtomicBool::new(false),
+        room: Mutex::new(None),
+        room_measured_for: std::sync::atomic::AtomicUsize::new(0),
         review_places: Mutex::new(Vec::new()),
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),
