@@ -1138,7 +1138,8 @@ impl App {
 
     /// Look for Home's "News from apps you have": what the makers of a few of the
     /// person's apps posted lately: a Steam game's announcements, and the release notes
-    /// of what was installed from a code host. Once a run, once one of those is known.
+    /// of what was installed from a code host. Again only when more of those are
+    /// known (the system's list of what Steam has arrives after start-up).
     pub(crate) fn load_home_news(self: &Arc<Self>) {
         const ASKED: usize = 5;
         const SHOWN: usize = 3;
@@ -1178,9 +1179,10 @@ impl App {
         games.extend(
             projects.into_iter().take(ASKED).filter_map(|app| Some((AppId::parse(&app.id)?, app.name.clone()))),
         );
-        if games.is_empty() || self.home_news_asked.swap(true, Ordering::SeqCst) {
+        if games.len() <= self.home_news_for.load(Ordering::SeqCst) {
             return;
         }
+        self.home_news_for.store(games.len(), Ordering::SeqCst);
         self.job(
             move |app| {
                 let catalog = app.catalog();

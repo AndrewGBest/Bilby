@@ -387,9 +387,11 @@ pub struct App {
     side_by_side_tried: Mutex<HashSet<String>>,
     side_by_side_busy: AtomicBool,
     /// Home's "News from apps you have", once asked for: each post with the app it is
-    /// from, newest first. Asked once a run, once something it could be from is known.
+    /// from, newest first.
     home_news: Mutex<Vec<(bilby_core::model::AppSummary, bilby_core::model::News)>>,
-    home_news_asked: AtomicBool,
+    /// How many apps it could be from were known when it was last asked for: more
+    /// known since (the system's list arrives after start-up), and it is asked again.
+    home_news_for: std::sync::atomic::AtomicUsize,
     /// Home's "What people say": the app and the one review chosen of it, once found.
     /// Looked for among what Home shows, each app once a run.
     home_review: Mutex<Option<(bilby_core::model::AppSummary, bilby_core::ratings::Review)>>,
