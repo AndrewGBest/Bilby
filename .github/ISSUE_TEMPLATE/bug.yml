@@ -47,7 +47,7 @@ body:
         - Desktop
         - TV
         - Phone
-        - Command line (bilby-cli)
+        - Command line (crumpet-fetch)
     validations:
       required: true
   - type: textarea
@@ -55,7 +55,7 @@ body:
     attributes:
       label: Device details
       description: >
-        On a computer, paste what `bilby-cli device` prints. Otherwise the system's
+        On a computer, paste what `crumpet-fetch device` prints. Otherwise the system's
         name and version (for example "Fedora Kinoite 44" or "Android 14 on a Shield TV").
       render: text
   - type: textarea

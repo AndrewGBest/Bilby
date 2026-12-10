@@ -158,7 +158,7 @@ impl Source for Recipes {
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {
         let recipe = self.find(key)?;
-        // Why it failed is for whoever mends the recipe (`bilby-cli recipe check`
+        // Why it failed is for whoever mends the recipe (`crumpet-fetch recipe check`
         // prints it); the person is told what it means for them.
         // Not reaching the website is not the recipe's fault: only what the site
         // answered and the recipe could not read is. What went wrong on the way is

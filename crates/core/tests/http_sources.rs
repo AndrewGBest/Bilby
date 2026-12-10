@@ -6,13 +6,13 @@
 //! (including nulls, missing optional fields and fields it does not know), not that the
 //! documentation matches production.
 
-use bilby_core::catalog::{Catalog, UpdateStatus};
-use bilby_core::compat::Level;
-use bilby_core::http::{CachedHttp, Http, NetHttp};
-use bilby_core::index::Index;
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::source::{aur::Aur, github::GitHub, Source};
-use bilby_core::{Error, Platform};
+use crumpet_fetch::catalog::{Catalog, UpdateStatus};
+use crumpet_fetch::compat::Level;
+use crumpet_fetch::http::{CachedHttp, Http, NetHttp};
+use crumpet_fetch::index::Index;
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::source::{aur::Aur, github::GitHub, Source};
+use crumpet_fetch::{Error, Platform};
 use std::collections::HashMap;
 use std::io::{BufRead, BufReader, Write};
 use std::net::{TcpListener, TcpStream};
@@ -283,7 +283,7 @@ fn downloads_report_progress_and_hash_what_they_wrote() {
         .unwrap();
     assert_eq!(std::fs::read(&dest).unwrap(), body);
     use sha2::{Digest, Sha256};
-    assert_eq!(hash, bilby_core::http::hex(&Sha256::digest(&body)));
+    assert_eq!(hash, crumpet_fetch::http::hex(&Sha256::digest(&body)));
     assert!(calls.windows(2).all(|w| w[0].0 < w[1].0), "progress only moves forward");
     assert_eq!(calls.last().unwrap(), &(200_000, Some(200_000)));
     assert!(!dest.with_extension("part").exists(), "no leftovers");
@@ -567,7 +567,7 @@ const FORGEJO_RELEASES: &str = r#"[
 
 #[test]
 fn codeberg_search_and_releases_parse_the_documented_shape() {
-    use bilby_core::source::forgejo::Forgejo;
+    use crumpet_fetch::source::forgejo::Forgejo;
     let server = Server::start(vec![
         ("/forge/v1/repos/search?q=notes&limit=5&sort=stars&order=desc", Reply::json(FORGEJO_SEARCH)),
         (
@@ -602,7 +602,7 @@ fn codeberg_search_and_releases_parse_the_documented_shape() {
 
 #[test]
 fn flathub_search_and_details_parse_the_shapes_its_source_code_describes() {
-    use bilby_core::source::flathub::Flathub;
+    use crumpet_fetch::source::flathub::Flathub;
     let search = r#"{"hits":[
       {"app_id":"org.example.Notes","id":"org_example_Notes","name":"Notes","summary":"Write things down",
        "icon":"https://dl.flathub.org/media/org/example/Notes/icon.png","developer_name":"Example","project_license":"MIT",
@@ -679,7 +679,7 @@ fn flathub_search_and_details_parse_the_shapes_its_source_code_describes() {
 
 #[test]
 fn gitlab_projects_and_their_release_links_are_read() {
-    use bilby_core::source::gitlab::GitLab;
+    use crumpet_fetch::source::gitlab::GitLab;
     let server = Server::start(vec![
         (
             "/gl/projects?search=inkscape&order_by=star_count&sort=desc&visibility=public&per_page=5",
@@ -698,7 +698,7 @@ fn gitlab_projects_and_their_release_links_are_read() {
     assert!(source.search("ab", 5).unwrap().is_empty(), "GitLab refuses searches under three letters");
 
     assert!(source.releases("someone/no-releases").unwrap().is_empty(), "Releases turned off: none, not a failure");
-    assert!(matches!(source.releases("someone/throttled"), Err(bilby_core::error::Error::RateLimited { .. })));
+    assert!(matches!(source.releases("someone/throttled"), Err(crumpet_fetch::error::Error::RateLimited { .. })));
     let releases = source.releases("fdroid/fdroidclient").unwrap();
     assert_eq!(releases[0].version, "1.23.2");
     let names: Vec<&str> = releases[0].assets.iter().map(|a| a.name.as_str()).collect();
@@ -711,7 +711,7 @@ fn gitlab_projects_and_their_release_links_are_read() {
 
 #[test]
 fn a_homebrew_cask_becomes_a_checked_download_for_this_mac() {
-    use bilby_core::source::homebrew::Homebrew;
+    use crumpet_fetch::source::homebrew::Homebrew;
     let server = Server::start(vec![
         ("/brew/analytics/cask-install/30d.json", Reply::json(&fixture("brew_analytics.json"))),
         ("/brew/cask/firefox.json", Reply::json(&fixture("brew_cask.json"))),
@@ -731,13 +731,13 @@ fn a_homebrew_cask_becomes_a_checked_download_for_this_mac() {
     let file = &release.assets[0];
     assert!(file.name.ends_with(".dmg") && file.url.starts_with("https://"), "{}", file.name);
     assert!(file.digest.as_deref().unwrap().starts_with("sha256:"), "the cask's checksum is checked after download");
-    assert_eq!(file.info.as_ref().unwrap().format, bilby_core::asset::Format::Dmg);
+    assert_eq!(file.info.as_ref().unwrap().format, crumpet_fetch::asset::Format::Dmg);
     assert!(matches!(source.summary("../x"), Err(Error::NotFound(_))));
 }
 
 #[test]
 fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
-    use bilby_core::source::snap::SnapStore;
+    use crumpet_fetch::source::snap::SnapStore;
     let fields = "title,summary,description,publisher,version,media,download,license,confinement,categories";
     let find = format!("/snap/find?q=vlc&fields={fields}");
     let info = format!("/snap/info/vlc?fields={fields}");
@@ -757,16 +757,16 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     assert_eq!(hits[0].categories, ["graphics"]);
     let release = &source.releases("vlc").unwrap()[0];
     assert!(!release.version.is_empty() && release.assets[0].size > 0);
-    assert_eq!(release.assets[0].info.as_ref().unwrap().format, bilby_core::asset::Format::SnapStore);
+    assert_eq!(release.assets[0].info.as_ref().unwrap().format, crumpet_fetch::asset::Format::SnapStore);
     assert!(source.about("vlc").unwrap().unwrap().starts_with("VLC is"));
     // On an arm64 machine: the store is asked for arm64 builds, and a snap built for
     // amd64 alone (as this one is) has nothing to install there.
     let arm = SnapStore::with_api(Arc::new(client(&server, None)), &server.url("/snap"))
-        .for_arch(bilby_core::platform::Arch::Aarch64);
+        .for_arch(crumpet_fetch::platform::Arch::Aarch64);
     assert!(arm.search("vlc", 5).unwrap().is_empty(), "asked for arm64 builds only");
     assert!(arm.releases("vlc").unwrap().is_empty(), "no amd64 build offered on arm64");
     let amd = SnapStore::with_api(Arc::new(client(&server, None)), &server.url("/snap"))
-        .for_arch(bilby_core::platform::Arch::X86_64);
+        .for_arch(crumpet_fetch::platform::Arch::X86_64);
     assert_eq!(amd.releases("vlc").unwrap().len(), 1);
     // Nothing is installed where snapd has no folders. (Asked of an empty folder, not
     // of the computer the test runs on, which may well have snaps.)
@@ -809,7 +809,7 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
 
 #[test]
 fn f_droid_apps_are_found_and_each_version_is_one_apk() {
-    use bilby_core::source::fdroid::FDroid;
+    use crumpet_fetch::source::fdroid::FDroid;
     let server = Server::start(vec![
         ("/fs/search_apps?q=newpipe", Reply::json(&fixture("fdroid_search.json"))),
         ("/fd/api/v1/packages/org.schabi.newpipe", Reply::json(&fixture("fdroid_package.json"))),
@@ -831,8 +831,8 @@ fn f_droid_apps_are_found_and_each_version_is_one_apk() {
 
 #[test]
 fn a_steam_game_lists_its_add_ons_and_is_ranked_by_how_many_reviewed_it() {
-    use bilby_core::source::steam::Steam;
-    use bilby_core::source::Source;
+    use crumpet_fetch::source::steam::Steam;
+    use crumpet_fetch::source::Source;
     let game = r#"{"10":{"success":true,"data":{"type":"game","name":"Night City","steam_appid":10,"is_free":false,
         "dlc":[11,12],"price_overview":{"currency":"USD","final":5999,"final_formatted":"$59.99"}}}}"#;
     let add_on = r#"{"11":{"success":true,"data":{"type":"dlc","name":"Night City: Dogtown","steam_appid":11,
@@ -878,7 +878,7 @@ fn a_steam_game_lists_its_add_ons_and_is_ranked_by_how_many_reviewed_it() {
 
 #[test]
 fn steam_apps_are_found_and_handed_to_steam() {
-    use bilby_core::source::steam::Steam;
+    use crumpet_fetch::source::steam::Steam;
     let server = Server::start(vec![
         ("/st/storesearch/?term=portal&l=english&cc=US", Reply::json(&fixture("steam_search.json"))),
         ("/st/appdetails?appids=620&l=english&cc=US", Reply::json(&fixture("steam_app.json"))),
@@ -960,18 +960,18 @@ fn steam_apps_are_found_and_handed_to_steam() {
     let blocked = tested(
         r##"{"success":1,"results":{"steamos_resolved_category":1,"steamos_resolved_items":[{"display_type":1,"loc_token":"#SteamOS_TestResult_UnsupportedAntiCheat_Other"}]}}"##,
     );
-    assert!(blocked.starts_with(bilby_core::source::steam::VALVE[1]), "{blocked}");
+    assert!(blocked.starts_with(crumpet_fetch::source::steam::VALVE[1]), "{blocked}");
     assert!(blocked.contains("Runs well on Linux, players say."), "players' word stays beside Valve's: {blocked}");
     assert!(
         blocked.contains("Steam says it also needs: EA Account.") && !blocked.contains("Supports Linking"),
         "{blocked}"
     );
     let works = tested(r#"{"results":{"steamos_resolved_category":2,"steamos_resolved_items":[]}}"#);
-    assert!(works.starts_with(bilby_core::source::steam::VALVE[0]), "{works}");
+    assert!(works.starts_with(crumpet_fetch::source::steam::VALVE[0]), "{works}");
     // Not tested by Valve, or an answer that is not one: players' word alone, as before.
     for untested in [r#"{"results":{"steamos_resolved_category":0}}"#, "<html>"] {
         let said = tested(untested);
-        assert!(!bilby_core::source::steam::VALVE.iter().any(|v| said.contains(v)), "{said}");
+        assert!(!crumpet_fetch::source::steam::VALVE.iter().any(|v| said.contains(v)), "{said}");
         assert!(said.contains("Runs well on Linux, players say."), "{said}");
     }
 
@@ -984,7 +984,7 @@ fn steam_apps_are_found_and_handed_to_steam() {
 
 #[test]
 fn mac_app_store_apps_are_found_and_handed_to_the_app_store() {
-    use bilby_core::source::appstore::MacAppStore;
+    use crumpet_fetch::source::appstore::MacAppStore;
     let fixture_text = fixture("appstore_search.json");
     let server = Server::start(vec![
         ("/as/search?term=pixelmator&entity=macSoftware&country=us&limit=5", Reply::json(&fixture_text)),
@@ -1030,7 +1030,7 @@ fn mac_app_store_apps_are_found_and_handed_to_the_app_store() {
 
 #[test]
 fn microsoft_store_apps_and_games_are_found_and_handed_to_the_store_app() {
-    use bilby_core::source::msstore::MicrosoftStore;
+    use crumpet_fetch::source::msstore::MicrosoftStore;
     const WHERE: &str = "market=US&locale=en-US&deviceFamily=Windows.Desktop";
     let server = Server::start(vec![
         (&format!("/ms/search?{WHERE}&query=forza"), Reply::json(&fixture("msstore_search.json"))),
@@ -1074,7 +1074,7 @@ fn microsoft_store_apps_and_games_are_found_and_handed_to_the_store_app() {
     assert!(pictures.iter().all(|url| url.ends_with("?w=1280&format=jpg")));
     let release = &source.releases("9NCBCSZSJRSB").unwrap()[0];
     assert_eq!(release.assets[0].url, "ms-windows-store://pdp/?ProductId=9NCBCSZSJRSB");
-    assert!(bilby_core::install::store_link_ok(&release.assets[0].url));
+    assert!(crumpet_fetch::install::store_link_ok(&release.assets[0].url));
     assert!(release.assets[0].size > 1_000_000 && release.published == "2026-11-18");
 
     // What people wrote there, with the Store's bare carriage returns made line breaks.
@@ -1097,7 +1097,7 @@ fn microsoft_store_apps_and_games_are_found_and_handed_to_the_store_app() {
 
 #[test]
 fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website() {
-    use bilby_core::source::gog::Gog;
+    use crumpet_fetch::source::gog::Gog;
     // A game GOG no longer sells: it says the game runs nowhere, and still lists its
     // installers for those who own it.
     let unsold = fixture("gog_product.json")
@@ -1205,7 +1205,7 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
     assert_eq!(release.assets.len(), 3);
     for asset in &release.assets {
         assert_eq!(asset.url, "https://www.gog.com/en/game/stardew_valley");
-        assert!(bilby_core::install::store_link_ok(&asset.url) && asset.size > 1_000_000);
+        assert!(crumpet_fetch::install::store_link_ok(&asset.url) && asset.size > 1_000_000);
     }
     assert_eq!(release.published.len(), 10);
 
@@ -1230,9 +1230,9 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
     // On this Linux computer its plan is to fetch and unpack it, not to open a page.
     let linux = Platform::preset("linux-x64-debian").unwrap();
     let installer = &release.assets[4];
-    let plan = bilby_core::install::plan(installer, installer.info.as_ref().unwrap(), &linux);
-    assert_eq!(plan.action, bilby_core::install::Action::GogGame);
-    assert!(bilby_core::compat::evaluate(installer.info.as_ref().unwrap(), &linux).usable());
+    let plan = crumpet_fetch::install::plan(installer, installer.info.as_ref().unwrap(), &linux);
+    assert_eq!(plan.action, crumpet_fetch::install::Action::GogGame);
+    assert!(crumpet_fetch::compat::evaluate(installer.info.as_ref().unwrap(), &linux).usable());
     // A game GOG no longer sells is offered to no one but those who own it: to them,
     // for every system it has an installer for.
     assert!(source.releases("7").unwrap()[0].assets.is_empty());
@@ -1261,7 +1261,7 @@ fn gog_games_are_found_with_what_people_think_of_them_and_handed_to_gogs_website
 
 #[test]
 fn a_google_play_page_is_read_and_google_play_is_never_searched() {
-    use bilby_core::source::play::GooglePlay;
+    use crumpet_fetch::source::play::GooglePlay;
     let server = Server::start(vec![(
         "/gp/store/apps/details?id=com.mojang.minecraftpe&hl=en&gl=CA",
         Reply::json(&fixture("play_app.html")),
@@ -1285,7 +1285,7 @@ fn a_google_play_page_is_read_and_google_play_is_never_searched() {
     assert!(app.icon_url.as_deref().unwrap().starts_with("https://play-lh.googleusercontent.com/"));
     let release = &source.releases("com.mojang.minecraftpe").unwrap()[0];
     assert_eq!(release.assets[0].url, "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe");
-    assert!(bilby_core::install::store_link_ok(&release.assets[0].url));
+    assert!(crumpet_fetch::install::store_link_ok(&release.assets[0].url));
 
     // A search asks Google nothing: it finds the names everyone knows in Bilby's own list.
     let asked = server.requests().len();
@@ -1320,7 +1320,7 @@ fn where_a_latest_link_leads_is_found_without_fetching_the_file() {
 
 #[test]
 fn a_games_own_announcements_are_read_from_steam_as_plain_text() {
-    use bilby_core::source::steam::Steam;
+    use crumpet_fetch::source::steam::Steam;
     let linux = Platform::preset("linux-x64-arch").unwrap();
     let feed = r#"{"appnews":{"appid":620,"newsitems":[
         {"gid":"1849827110433709","title":"Patch 1.7 is on its way","author":"The Makers",
@@ -1348,7 +1348,7 @@ fn a_games_own_announcements_are_read_from_steam_as_plain_text() {
 /// keeps on the computer still fills the category: what is there, A to Z.
 #[test]
 fn flathubs_catalog_on_this_computer_fills_a_category_when_its_service_is_silent() {
-    use bilby_core::source::flathub::Flathub;
+    use crumpet_fetch::source::flathub::Flathub;
     let server = Server::start(vec![]);
     let roots = temp("flathub-catalog");
     let active = roots.join("appstream").join("flathub").join("x86_64").join("active");
@@ -1368,7 +1368,7 @@ fn flathubs_catalog_on_this_computer_fills_a_category_when_its_service_is_silent
     )
     .unwrap();
     let source = Flathub::with_api(Arc::new(client(&server, None)), &server.url("/fh"), vec![roots])
-        .for_arch(bilby_core::platform::Arch::X86_64);
+        .for_arch(crumpet_fetch::platform::Arch::X86_64);
     let music = source.browse("music", None, 10).expect("from the catalog on disk");
     assert_eq!(music.order, "Flathub's catalog on this computer, A to Z");
     let names: Vec<&str> = music.apps.iter().map(|app| app.name.as_str()).collect();
@@ -1385,7 +1385,7 @@ fn flathubs_catalog_on_this_computer_fills_a_category_when_its_service_is_silent
 /// happens to suggest.
 #[test]
 fn an_f_droid_app_built_for_each_processor_offers_this_devices_build() {
-    use bilby_core::source::fdroid::FDroid;
+    use crumpet_fetch::source::fdroid::FDroid;
     let package = r#"{"packageName":"org.videolan.vlc","suggestedVersionCode":13070208,"packages":[
         {"versionName":"3.7.2","versionCode":13070208},{"versionName":"3.7.2","versionCode":13070207},
         {"versionName":"3.7.2","versionCode":13070206},{"versionName":"3.7.1","versionCode":13070108}]}"#;
@@ -1404,7 +1404,7 @@ fn an_f_droid_app_built_for_each_processor_offers_this_devices_build() {
     assert_eq!(releases.len(), 2, "one release a version");
     assert_eq!(releases[0].assets.len(), 3, "a file for each of 3.7.2's builds");
     // On an arm64 phone, the build offered is the arm64 one.
-    let catalog = bilby_core::catalog::Catalog::demo(Platform::preset("android-arm64").unwrap());
+    let catalog = crumpet_fetch::catalog::Catalog::demo(Platform::preset("android-arm64").unwrap());
     let resolved = catalog.resolve_release(&releases[0]);
     assert!(
         resolved.options[0].asset.url.ends_with("/repo/org.videolan.vlc_13070206.apk"),
@@ -1420,7 +1420,7 @@ fn an_f_droid_app_built_for_each_processor_offers_this_devices_build() {
 /// and the next asks only for the rest: the file and its checksum are those of the whole.
 #[test]
 fn a_paused_download_carries_on_from_where_it_stopped() {
-    use bilby_core::http::Http;
+    use crumpet_fetch::http::Http;
     use std::io::{BufRead, BufReader, Write};
     let whole: Vec<u8> = (0..200_000u32).map(|n| (n % 251) as u8).collect();
     let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
@@ -1479,12 +1479,12 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
     });
     let dir = temp("resume");
     let dest = dir.join("app.AppImage");
-    let http = bilby_core::http::NetHttp::with_options(None, "https://api.github.com", false);
-    bilby_core::http::allow_plain_http(&format!("http://127.0.0.1:{port}/app"));
+    let http = crumpet_fetch::http::NetHttp::with_options(None, "https://api.github.com", false);
+    crumpet_fetch::http::allow_plain_http(&format!("http://127.0.0.1:{port}/app"));
     let url = format!("http://127.0.0.1:{port}/app");
     let first = http.download_resuming(&url, &dest, &mut |_, _| true);
     assert!(first.is_err(), "cut off");
-    let kept = bilby_core::http::resume_file(&dest);
+    let kept = crumpet_fetch::http::resume_file(&dest);
     assert_eq!(std::fs::metadata(&kept).unwrap().len(), 80_000, "what came is kept");
     let mut seen = Vec::new();
     let hash = http
@@ -1496,7 +1496,7 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
     assert_eq!(std::fs::read(&dest).unwrap(), whole, "the whole file");
     assert!(!kept.exists());
     use sha2::{Digest, Sha256};
-    assert_eq!(hash, bilby_core::http::hex(&Sha256::digest(&whole)), "the checksum of the whole");
+    assert_eq!(hash, crumpet_fetch::http::hex(&Sha256::digest(&whole)), "the checksum of the whole");
     assert_eq!(seen.first().unwrap().1, Some(200_000), "the size is the whole's");
     assert!(seen.first().unwrap().0 > 80_000, "counted on from what was there");
     assert_eq!(
@@ -1504,7 +1504,7 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
         ["None", "Some(80000) \"one\""],
         "only the rest was asked for, and only of the file the first answer named"
     );
-    assert!(!bilby_core::http::resume_tag(&dest).exists(), "nothing is left beside it");
+    assert!(!crumpet_fetch::http::resume_tag(&dest).exists(), "nothing is left beside it");
 }
 
 /// A part is carried on only where the server named the file it belongs to, and still
@@ -1512,7 +1512,7 @@ fn a_paused_download_carries_on_from_where_it_stopped() {
 /// nothing vouches for is started again.
 #[test]
 fn a_download_is_not_joined_to_a_different_file() {
-    use bilby_core::http::Http;
+    use crumpet_fetch::http::Http;
     use std::io::{BufRead, BufReader, Write};
     let old: Vec<u8> = vec![b'a'; 100_000];
     let new: Vec<u8> = vec![b'b'; 120_000];
@@ -1574,16 +1574,16 @@ fn a_download_is_not_joined_to_a_different_file() {
         }
     });
     let dir = temp("resume-changed");
-    let http = bilby_core::http::NetHttp::with_options(None, "https://api.github.com", false);
+    let http = crumpet_fetch::http::NetHttp::with_options(None, "https://api.github.com", false);
     let url = format!("http://127.0.0.1:{port}/app");
-    bilby_core::http::allow_plain_http(&url);
+    crumpet_fetch::http::allow_plain_http(&url);
     let dest = dir.join("app.AppImage");
     assert!(http.download_resuming(&url, &dest, &mut |_, _| true).is_err(), "cut off");
     http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
     assert_eq!(std::fs::read(&dest).unwrap(), new, "the new file alone, not the old one's start with its end");
 
     let url = format!("http://127.0.0.1:{port}/plain");
-    bilby_core::http::allow_plain_http(&url);
+    crumpet_fetch::http::allow_plain_http(&url);
     let dest = dir.join("plain.AppImage");
     assert!(http.download_resuming(&url, &dest, &mut |_, _| true).is_err(), "cut off");
     http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
@@ -1597,7 +1597,7 @@ fn a_download_is_not_joined_to_a_different_file() {
 /// is not built on; and a server that refuses the rest does not block the download.
 #[test]
 fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
-    use bilby_core::http::Http;
+    use crumpet_fetch::http::Http;
     use std::io::{BufRead, BufReader, Write};
     let whole: Vec<u8> = (0..60_000u32).map(|n| (n % 241) as u8).collect();
     let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
@@ -1661,25 +1661,25 @@ fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
     });
     let dir = temp("resume-planted");
     std::fs::create_dir_all(&dir).unwrap();
-    let http = bilby_core::http::NetHttp::with_options(None, "https://api.github.com", false);
+    let http = crumpet_fetch::http::NetHttp::with_options(None, "https://api.github.com", false);
     let asked_for =
         |path: &str| -> Vec<String> { asked.lock().unwrap().iter().filter(|a| a.starts_with(path)).cloned().collect() };
 
     // Planted: a part nobody left a note for.
     let url = format!("http://127.0.0.1:{port}/planted");
-    bilby_core::http::allow_plain_http(&url);
+    crumpet_fetch::http::allow_plain_http(&url);
     let dest = dir.join("planted.AppImage");
-    std::fs::write(bilby_core::http::resume_file(&dest), b"someone else's start").unwrap();
+    std::fs::write(crumpet_fetch::http::resume_file(&dest), b"someone else's start").unwrap();
     http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
     assert_eq!(std::fs::read(&dest).unwrap(), whole);
     assert_eq!(asked_for("/planted"), ["/planted None"]);
 
     // Cut off, then the part is changed behind Bilby's back: not built on.
     let url = format!("http://127.0.0.1:{port}/cut");
-    bilby_core::http::allow_plain_http(&url);
+    crumpet_fetch::http::allow_plain_http(&url);
     let dest = dir.join("cut.AppImage");
     assert!(http.download_resuming(&url, &dest, &mut |_, _| true).is_err());
-    let part = bilby_core::http::resume_file(&dest);
+    let part = crumpet_fetch::http::resume_file(&dest);
     assert_eq!(std::fs::metadata(&part).unwrap().len(), 20_000);
     std::fs::write(&part, vec![b'x'; 20_000]).unwrap();
     http.download_resuming(&url, &dest, &mut |_, _| true).unwrap();
@@ -1689,7 +1689,7 @@ fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
     // Stopped by the person on the very last piece: the part is the whole file, the
     // server has nothing more to give, and the download still finishes.
     let url = format!("http://127.0.0.1:{port}/whole");
-    bilby_core::http::allow_plain_http(&url);
+    crumpet_fetch::http::allow_plain_http(&url);
     let dest = dir.join("whole.AppImage");
     let stopped = http.download_resuming(&url, &dest, &mut |done, total| Some(done) != total);
     assert!(stopped.is_err(), "stopped as the last piece came");
@@ -1703,7 +1703,7 @@ fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
 /// every time is an error after the second try, not a loop.
 #[test]
 fn a_request_down_a_connection_the_server_closed_is_asked_again_once() {
-    use bilby_core::http::Http;
+    use crumpet_fetch::http::Http;
     use std::io::{BufRead, BufReader, Write};
     let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
     let port = listener.local_addr().unwrap().port();
@@ -1745,10 +1745,10 @@ fn a_request_down_a_connection_the_server_closed_is_asked_again_once() {
             stream.write_all(b"HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 6\r\n\r\nsecond").unwrap();
         }
     });
-    let http = bilby_core::http::NetHttp::with_options(None, "https://api.github.com", false);
+    let http = crumpet_fetch::http::NetHttp::with_options(None, "https://api.github.com", false);
     let at = |path: &str| {
         let url = format!("http://127.0.0.1:{port}{path}");
-        bilby_core::http::allow_plain_http(&url);
+        crumpet_fetch::http::allow_plain_http(&url);
         url
     };
     assert_eq!(http.get(&at("/one")).unwrap(), "first");

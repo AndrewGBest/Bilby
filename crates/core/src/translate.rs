@@ -823,7 +823,7 @@ mod tests {
 
     /// With real packs, and built as Bilby is released (unoptimised, the engine is a
     /// hundred times slower and this takes longer than anyone waits):
-    /// `BILBY_PACKS=<folder> cargo test --release -p bilby-core translate -- --ignored`.
+    /// `BILBY_PACKS=<folder> cargo test --release -p crumpet-fetch translate -- --ignored`.
     #[test]
     #[ignore = "needs real language packs, which are not part of the repository"]
     fn a_review_is_translated_with_real_packs() {

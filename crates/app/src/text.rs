@@ -2,7 +2,7 @@
 //! the interface.
 
 use crate::i18n;
-use bilby_core::model::human_count;
+use crumpet_fetch::model::human_count;
 use slint::SharedString;
 
 /// Letters and digits only, lower-cased, for comparing an app's name with a package's.

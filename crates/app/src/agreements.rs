@@ -1,13 +1,13 @@
 //! The licence agreements an install accepts for the person, said before it does
-//! (see `bilby_core::agreements`): listed on the app's page, asked about before the
+//! (see `crumpet_fetch::agreements`): listed on the app's page, asked about before the
 //! first install that accepts one, and listed in Settings once accepted.
 
 use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, LinkRow, Store};
-use bilby_core::agreements::{self, Accepted, Agreement, How};
-use bilby_core::install::Action;
-use bilby_core::model::SourceKind;
+use crumpet_fetch::agreements::{self, Accepted, Agreement, How};
+use crumpet_fetch::install::Action;
+use crumpet_fetch::model::SourceKind;
 use slint::{ComponentHandle, ModelRc, VecModel};
 
 impl App {
@@ -86,7 +86,7 @@ impl App {
 
     /// The person accepted these: kept with the day, never asked again.
     pub(crate) fn accept(&self, ui: &AppWindow, owed: Vec<Agreement>) {
-        let on = bilby_core::model::date_from_unix(bilby_core::state::now_unix() as i64);
+        let on = crumpet_fetch::model::date_from_unix(crumpet_fetch::state::now_unix() as i64);
         self.update_state(ui, move |state| {
             for agreement in owed {
                 if !state.accepted.iter().any(|done| done.agreement.key == agreement.key) {

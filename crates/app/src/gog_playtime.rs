@@ -1,6 +1,6 @@
 //! Telling GOG how long the GOG games the store started were played, as GOG Galaxy
 //! does, so that the time is in the person's GOG account wherever they look at it
-//! (see `bilby_core::gog_played`).
+//! (see `crumpet_fetch::gog_played`).
 //!
 //! Each time played is written down as it goes, and told when the game ends. One GOG
 //! could not be told of (no network, GOG not answering), or one cut short because
@@ -8,8 +8,8 @@
 //! told the next time a game ends, the store opens, or the person signs in to GOG.
 
 use crate::App;
-use bilby_core::gog_played::{self, Session, Told};
-use bilby_core::model::{AppId, SourceKind};
+use crumpet_fetch::gog_played::{self, Session, Told};
+use crumpet_fetch::model::{AppId, SourceKind};
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::{Arc, MutexGuard};
@@ -58,7 +58,7 @@ impl App {
         let app = AppId::parse(id).filter(|app| app.source == SourceKind::Gog && self.owns(app))?;
         let game = app.key.parse().ok()?;
         let user = self.telling_gog_for()?;
-        let session = Session { user, game, started: bilby_core::state::now_unix(), seconds: 0 };
+        let session = Session { user, game, started: crumpet_fetch::state::now_unix(), seconds: 0 };
         self.playtime().running.insert(key(&session));
         Some(session)
     }
@@ -137,7 +137,7 @@ impl App {
                 }
                 (done.into_iter().map(|(_, game, _)| game).collect::<HashSet<u64>>(), failed, again)
             },
-            |app, _, (told, failed, again): (HashSet<u64>, Option<bilby_core::error::Error>, bool)| {
+            |app, _, (told, failed, again): (HashSet<u64>, Option<crumpet_fetch::error::Error>, bool)| {
                 // What GOG says of these games' time is asked again on their pages.
                 app.store_played.lock().unwrap().retain(|id, _| {
                     !id.strip_prefix("gog:").and_then(|game| game.parse().ok()).is_some_and(|game| told.contains(&game))
@@ -146,8 +146,8 @@ impl App {
                 // holds the account's number.
                 if let Some(e) = failed {
                     let why = match e {
-                        bilby_core::error::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
-                        bilby_core::error::Error::Network(_) => "the network".to_string(),              // (not shown)
+                        crumpet_fetch::error::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
+                        crumpet_fetch::error::Error::Network(_) => "the network".to_string(),              // (not shown)
                         _ => "something else".to_string(),                                              // (not shown)
                     };
                     eprintln!("bilby: GOG was not told how long a game was played, and is told next time: {why}");
@@ -162,7 +162,7 @@ impl App {
 
     /// Tell GOG of each in turn, stopping at the first that fails (the next would
     /// most likely fail too). Says which are done with, and why it stopped.
-    fn tell_gog(&self, waiting: &[Session]) -> (HashSet<(String, u64, u64)>, Option<bilby_core::error::Error>) {
+    fn tell_gog(&self, waiting: &[Session]) -> (HashSet<(String, u64, u64)>, Option<crumpet_fetch::error::Error>) {
         let mut done = HashSet::new();
         // Only what will be sent needs GOG's key.
         if waiting.iter().all(|session| session.seconds < 60) {

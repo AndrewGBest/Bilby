@@ -26,7 +26,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # The programs a release carries.
-SHIPPED = ["bilby", "bilby-cli", "bilby-signin"]
+SHIPPED = ["bilby", "crumpet-fetch", "crumpet-fetch-signin"]
 # A crate's own files that hold its licence or what it owes others.
 LICENCE_FILE = re.compile(r"^(licen[cs]e|copying|notice|copyright|unlicense)([-_.].*)?$", re.IGNORECASE)
 

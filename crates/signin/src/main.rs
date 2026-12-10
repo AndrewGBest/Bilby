@@ -3,5 +3,5 @@
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
-    bilby_signin::main_with(&args)
+    crumpet_fetch_signin::main_with(&args)
 }

@@ -5,9 +5,9 @@
 use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, Brief, SafetyFact, SafetyPermission, SourceSafety, Store};
-use bilby_core::advice;
-use bilby_core::model::{AppId, AppSummary, SourceKind};
-use bilby_core::safety::{self, About, Fact, Mark};
+use crumpet_fetch::advice;
+use crumpet_fetch::model::{AppId, AppSummary, SourceKind};
+use crumpet_fetch::safety::{self, About, Fact, Mark};
 use slint::{ComponentHandle, Model, ModelRc, VecModel};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
@@ -191,13 +191,13 @@ impl App {
             let only_fetched = current
                 .release()
                 .and_then(|release| release.options.get(index.max(0) as usize))
-                .is_some_and(|option| option.info.format == bilby_core::asset::Format::Torrent);
-            if only_fetched && id.source != bilby_core::model::SourceKind::Torrent {
+                .is_some_and(|option| option.info.format == crumpet_fetch::asset::Format::Torrent);
+            if only_fetched && id.source != crumpet_fetch::model::SourceKind::Torrent {
                 return false;
             }
             // A program a torrent brought is asked about every time, not once:
             // nobody has checked it, and it is about to be let loose.
-            let from_torrent = id.source == bilby_core::model::SourceKind::Torrent && !only_fetched;
+            let from_torrent = id.source == crumpet_fetch::model::SourceKind::Torrent && !only_fetched;
             if from_torrent {
                 if self.answered(&self.program_confirmed, &id.to_string()) {
                     return false;
@@ -264,19 +264,19 @@ impl App {
         // A player's review on Steam opens in the Steam app where that is installed:
         // the person is signed in there. Failing that, in the browser like the rest.
         if !self.lacks_steam() && !self.opens_sites_in_longboard() {
-            if let Some(inside) = bilby_core::source::steam::in_steam(url) {
+            if let Some(inside) = crumpet_fetch::source::steam::in_steam(url) {
                 if (self.opener)(std::path::Path::new(&inside)).is_ok() {
                     return;
                 }
             }
         }
         let longboard =
-            self.opens_sites_in_longboard().then(|| bilby_core::install::find_longboard(&self.dirs)).flatten();
+            self.opens_sites_in_longboard().then(|| crumpet_fetch::install::find_longboard(&self.dirs)).flatten();
         let opened = match longboard {
             // The same rule as for the browser (`install::open_url`): an address from a
             // listing is anyone's to write, and only an https one is opened.
             Some(_) if !url.starts_with("https://") || url.chars().any(|c| c.is_whitespace() || c.is_control()) => {
-                Err(bilby_core::Error::Unsupported(format!("Refusing to open \"{url}\": not an https link")))
+                Err(crumpet_fetch::Error::Unsupported(format!("Refusing to open \"{url}\": not an https link")))
             }
             Some(longboard) => (self.runner)(&longboard.program, &longboard.args(&[format!("--url={url}")])),
             None => (self.browser)(url),

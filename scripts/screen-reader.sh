@@ -3,7 +3,7 @@
 # with the accessibility bus beside it, as Orca would find it, and look for a button
 # by the name a screen reader reads out.
 #
-#   scripts/screen-reader.sh                 (after cargo build -p bilby)
+#   scripts/screen-reader.sh                 (after cargo build -p crumpet-store)
 #
 # Needs xvfb-run, dbus-run-session, at-spi2-core and Python with GObject's Atspi
 # (Debian and Ubuntu: at-spi2-core python3-gi gir1.2-atspi-2.0). Nothing of the
@@ -12,10 +12,10 @@
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-bilby=${BILBY:-$root/target/debug/bilby}
+bilby=${BILBY:-$root/target/debug/crumpet-store}
 
 if [ "${1:-}" != "--inside" ]; then
-    [ -x "$bilby" ] || { echo "No program at $bilby: run 'cargo build -p bilby' first." >&2; exit 1; }
+    [ -x "$bilby" ] || { echo "No program at $bilby: run 'cargo build -p crumpet-store' first." >&2; exit 1; }
     # What the check finds is said on 3; the programs' own chatter is left out.
     status=0
     timeout 120 dbus-run-session -- "$0" --inside 3>&1 >"${LOG:-/dev/null}" 2>&1 </dev/null || status=$?

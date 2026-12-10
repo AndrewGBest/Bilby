@@ -1,4 +1,4 @@
-//! The `bilby-cli` binary, run as a user would run it, against the demo catalog.
+//! The `crumpet-fetch` binary, run as a user would run it, against the demo catalog.
 
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
@@ -9,7 +9,7 @@ static COUNTER: AtomicU32 = AtomicU32::new(0);
 /// A throw-away home directory, so tests never touch real settings or downloads.
 fn home() -> PathBuf {
     let n = COUNTER.fetch_add(1, Ordering::SeqCst);
-    let dir = std::env::temp_dir().join(format!("bilby-clitest-{}-{n}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("crumpet-fetchtest-{}-{n}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
     dir
@@ -31,7 +31,7 @@ fn find(dir: &Path, name: &str) -> Option<PathBuf> {
 }
 
 fn run_in(home: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_bilby-cli"))
+    Command::new(env!("CARGO_BIN_EXE_crumpet-fetch"))
         .args(args)
         .env("HOME", home)
         .env("BILBY_NO_OPEN", "1")

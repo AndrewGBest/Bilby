@@ -7,10 +7,10 @@ use super::*;
 #[test]
 #[cfg(unix)]
 fn the_fuse_notice_is_only_for_an_appimage() {
-    use bilby_core::needs::Fuse;
+    use crumpet_fetch::needs::Fuse;
     use std::os::unix::fs::PermissionsExt;
     init_backend();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     std::fs::create_dir_all(&dirs.config).unwrap();
     std::fs::write(
@@ -61,10 +61,10 @@ fn the_fuse_notice_is_only_for_an_appimage() {
 
 #[test]
 fn an_appimage_on_a_system_without_fuse_has_it_installed_along_with_the_app() {
-    use bilby_core::needs::Fuse;
+    use crumpet_fetch::needs::Fuse;
     let start_with_fuse = |fuse: Fuse| {
         init_backend();
-        bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+        crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
         let dirs = dirs_in(&temp_root());
         std::fs::create_dir_all(&dirs.config).unwrap();
         std::fs::write(
@@ -137,9 +137,9 @@ fn an_appimage_on_a_system_without_fuse_has_it_installed_along_with_the_app() {
 
 #[test]
 fn where_fuse_cannot_be_installed_the_app_is_unpacked_instead_of_asking_the_person() {
-    use bilby_core::needs::Fuse;
+    use crumpet_fetch::needs::Fuse;
     init_backend();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     std::fs::create_dir_all(&dirs.config).unwrap();
     std::fs::write(
@@ -185,10 +185,10 @@ fn where_fuse_cannot_be_installed_the_app_is_unpacked_instead_of_asking_the_pers
 #[cfg(target_os = "linux")]
 #[test]
 fn on_a_read_only_system_fuse_is_added_and_a_restart_is_offered() {
-    use bilby_core::needs::Fuse;
+    use crumpet_fetch::needs::Fuse;
     use std::os::unix::fs::PermissionsExt;
     init_backend();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     std::fs::create_dir_all(&dirs.config).unwrap();
     std::fs::write(
@@ -279,10 +279,10 @@ fn on_a_read_only_system_fuse_is_added_and_a_restart_is_offered() {
 #[cfg(target_os = "linux")]
 #[test]
 fn bilby_updating_itself_is_never_unpacked_or_made_to_wait_on_fuse() {
-    use bilby_core::needs::Fuse;
+    use crumpet_fetch::needs::Fuse;
     let start_as = |store_app: &str| {
         init_backend();
-        bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+        crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
         let dirs = dirs_in(&temp_root());
         std::fs::create_dir_all(&dirs.config).unwrap();
         std::fs::write(

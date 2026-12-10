@@ -1,5 +1,5 @@
 [package]
-name = "bilby-signin"
+name = "crumpet-fetch-signin"
 description = "A small browser window for signing in to another store on its own page"
 version.workspace = true
 edition.workspace = true

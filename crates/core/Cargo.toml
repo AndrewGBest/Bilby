@@ -1,5 +1,5 @@
 [package]
-name = "bilby-core"
+name = "crumpet-fetch"
 description = "What Bilby knows and decides: the device, the sources, which file fits, and installing it"
 version.workspace = true
 edition.workspace = true

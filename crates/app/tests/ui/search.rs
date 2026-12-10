@@ -450,7 +450,7 @@ fn a_torrent_file_is_read_and_shown_with_what_is_in_it() {
     // Reached through a search result that gave only the file's address, the page
     // keeps what the search said of it: who has it, and where it was found.
     s.click("Back");
-    let result = bilby_core::torrent::Torrent {
+    let result = crumpet_fetch::torrent::Torrent {
         hash: "00000000000000000000000000000000000000ab".to_string(),
         name: "My App".to_string(),
         file: file.to_string_lossy().into_owned(),
@@ -459,7 +459,7 @@ fn a_torrent_file_is_read_and_shown_with_what_is_in_it() {
         site: "Site Example".to_string(),
         ..Default::default()
     };
-    bilby_core::torrent::remember(result);
+    crumpet_fetch::torrent::remember(result);
     s.app.open(&s.ui, "torrent:00000000000000000000000000000000000000ab");
     assert_eq!(s.store().get_app().name, "My App");
     assert_eq!(s.store().get_app().popularity, "42 seeders · 3 leechers");
@@ -477,7 +477,7 @@ fn a_torrent_file_is_read_and_shown_with_what_is_in_it() {
 #[cfg(unix)]
 #[test]
 fn a_search_plugin_the_person_added_finds_torrents() {
-    if bilby_core::torrent_search::python().is_none() {
+    if crumpet_fetch::torrent_search::python().is_none() {
         return;
     }
     let s = start("linux-x64-arch", Shell::Desktop);
@@ -510,10 +510,10 @@ class made_up(object):
     assert_eq!(s.store().get_gate(), 1);
     assert_eq!(s.store().get_gate_title(), "Add this search plugin?");
     let shown = s.store().get_gate_text().to_string();
-    let fingerprint = bilby_core::torrent_search::fingerprint(plugin);
+    let fingerprint = crumpet_fetch::torrent_search::fingerprint(plugin);
     assert!(shown.starts_with("made_up, from ") && shown.contains(&format!("SHA-256: {fingerprint}")), "{shown}");
     let reach =
-        if bilby_core::torrent_search::shut_in_here() { "shut away from your files" } else { "cannot be shut away" };
+        if crumpet_fetch::torrent_search::shut_in_here() { "shut away from your files" } else { "cannot be shut away" };
     assert!(shown.contains(reach), "{shown}");
     s.store().invoke_gate_cancel();
     assert_eq!(s.store().get_torrent_plugins().row_count(), 0, "turned down, it is not kept");
@@ -575,20 +575,20 @@ fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
     s.store().invoke_set_torrent_share(true);
     assert!(s.store().get_torrent_share() && s.saved().settings.torrent_share);
     // A wrong name is told so, in the place it was typed.
-    s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "nobody".into(), "x".into());
+    s.store().invoke_connect_qbittorrent(crumpet_fetch::demo::QBITTORRENT.into(), "nobody".into(), "x".into());
     assert!(s.store().get_qbittorrent_status().starts_with("qBittorrent turned the sign-in away."));
-    s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "me".into(), "secret".into());
+    s.store().invoke_connect_qbittorrent(crumpet_fetch::demo::QBITTORRENT.into(), "me".into(), "secret".into());
     assert_eq!(s.store().get_qbittorrent_status(), "Connected to qBittorrent v5.3.0.");
     assert_eq!(s.store().get_torrent_client(), 2);
     assert!(s.store().get_qbittorrent_has_password());
     assert_eq!(s.saved().settings.qbittorrent_name, "me");
     // Connecting again with no password typed keeps the saved one.
-    s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "me".into(), "".into());
+    s.store().invoke_connect_qbittorrent(crumpet_fetch::demo::QBITTORRENT.into(), "me".into(), "".into());
     assert_eq!(s.saved().settings.qbittorrent_password, "secret");
     // But it is never handed to another address.
     s.store().invoke_connect_qbittorrent("http://192.168.1.77:8080".into(), "me".into(), "".into());
     assert_eq!(s.saved().settings.qbittorrent_password, "");
-    s.store().invoke_connect_qbittorrent(bilby_core::demo::QBITTORRENT.into(), "me".into(), "secret".into());
+    s.store().invoke_connect_qbittorrent(crumpet_fetch::demo::QBITTORRENT.into(), "me".into(), "secret".into());
 
     // What the plugins installed in it find joins a search, under its site's name.
     s.store().invoke_search("harbor".into());
@@ -635,7 +635,7 @@ fn prowlarr_or_jackett_is_asked_when_searching() {
     assert!(names(&s).is_empty(), "nothing is asked until one is given");
 
     // A wrong key is told so, and nothing is searched with it.
-    s.store().invoke_connect_indexers(bilby_core::demo::PROWLARR.into(), "wrong".into());
+    s.store().invoke_connect_indexers(crumpet_fetch::demo::PROWLARR.into(), "wrong".into());
     assert!(
         s.store().get_indexers_status().starts_with("Prowlarr turned the key away."),
         "{}",
@@ -643,7 +643,7 @@ fn prowlarr_or_jackett_is_asked_when_searching() {
     );
     assert!(!s.store().get_indexers_connected() && names(&s).is_empty());
 
-    s.store().invoke_connect_indexers(bilby_core::demo::PROWLARR.into(), "a-key".into());
+    s.store().invoke_connect_indexers(crumpet_fetch::demo::PROWLARR.into(), "a-key".into());
     assert_eq!(s.store().get_indexers_status(), "Connected to Prowlarr 1.30.2. A search now also asks it.");
     assert!(s.store().get_indexers_connected() && s.store().get_indexers_has_key());
     assert_eq!(s.saved().settings.indexers_kind, "prowlarr");
@@ -653,7 +653,7 @@ fn prowlarr_or_jackett_is_asked_when_searching() {
     assert_eq!(s.store().get_app().popularity, "58 seeders · 6 leechers");
 
     // Jackett at another address, with the key typed again.
-    s.store().invoke_connect_indexers(bilby_core::demo::JACKETT.into(), "another".into());
+    s.store().invoke_connect_indexers(crumpet_fetch::demo::JACKETT.into(), "another".into());
     assert_eq!(s.store().get_indexers_status(), "Connected to Jackett. A search now also asks it.");
     assert_eq!(names(&s), ["Harbor Pilot 9 (Pilot Example)"]);
 
@@ -692,15 +692,15 @@ fn the_internet_archive_is_searched_and_says_whose_word_the_tag_is() {
     );
     // Its page says which licence, that nobody checked the tag, and how to have it removed.
     let id = s.store().get_results().iter().find(|card| card.name == "Harbor Almanac").unwrap().id;
-    let known = bilby_core::torrent::remembered(id.strip_prefix("torrent:").unwrap()).unwrap();
+    let known = crumpet_fetch::torrent::remembered(id.strip_prefix("torrent:").unwrap()).unwrap();
     assert_eq!(
-        bilby_core::source::torrent::rights_note(&known),
+        crumpet_fetch::source::torrent::rights_note(&known),
         "Its uploader tagged it as free to share (CC BY-SA 4.0). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby."
     );
     let silent = s.store().get_results().iter().find(|card| card.name == "Harbor Quest").unwrap().id;
-    let silent = bilby_core::torrent::remembered(silent.strip_prefix("torrent:").unwrap()).unwrap();
+    let silent = crumpet_fetch::torrent::remembered(silent.strip_prefix("torrent:").unwrap()).unwrap();
     assert_eq!(
-        bilby_core::source::torrent::rights_note(&silent),
+        crumpet_fetch::source::torrent::rights_note(&silent),
         "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby."
     );
     // That part can be switched off by itself.
@@ -737,7 +737,7 @@ fn a_program_a_torrent_brought_is_installed_only_when_asked_and_confirmed() {
     std::fs::write(folder.join("Tool-2.0-x86_64.AppImage"), b"\x7fELF pretend").unwrap();
     std::fs::write(folder.join("readme.txt"), b"hello").unwrap();
     let files = [("Tool-2.0-x86_64.AppImage".to_string(), 12u64), ("readme.txt".to_string(), 5u64)];
-    bilby_core::demo::pretend_arrival(&id, &folder.to_string_lossy(), &files);
+    crumpet_fetch::demo::pretend_arrival(&id, &folder.to_string_lossy(), &files);
 
     s.store().invoke_search(format!("magnet:?xt=urn:btih:{hash}&dn=Tool%20pack").into());
     assert_eq!(s.option_labels(), ["Torrent · any CPU"], "before it is downloaded, only the torrent");
@@ -782,7 +782,7 @@ fn the_pin_and_the_answers_before_it_are_spent_on_one_install() {
     std::fs::create_dir_all(&folder).unwrap();
     std::fs::write(folder.join("Tool-2.0-x86_64.AppImage"), b"\x7fELF pretend").unwrap();
     let files = [("Tool-2.0-x86_64.AppImage".to_string(), 12u64)];
-    bilby_core::demo::pretend_arrival(&id, &folder.to_string_lossy(), &files);
+    crumpet_fetch::demo::pretend_arrival(&id, &folder.to_string_lossy(), &files);
     s.store().invoke_search(format!("magnet:?xt=urn:btih:{hash}&dn=Tool%20pack").into());
     s.store().invoke_install(0);
     while s.store().get_gate() == 1 {
@@ -833,7 +833,7 @@ fn a_torrent_from_a_projects_page_leads_to_installing_what_it_brought() {
     std::fs::create_dir_all(&folder).unwrap();
     std::fs::write(folder.join("Mapstack-5.0.0-x86_64.AppImage"), b"\x7fELF pretend").unwrap();
     let files = [("Mapstack-5.0.0-x86_64.AppImage".to_string(), 12u64)];
-    bilby_core::demo::pretend_arrival(id, &folder.to_string_lossy(), &files);
+    crumpet_fetch::demo::pretend_arrival(id, &folder.to_string_lossy(), &files);
 
     s.app.open(&s.ui, id);
     assert_eq!(s.option_labels(), ["Torrent · x86_64"]);

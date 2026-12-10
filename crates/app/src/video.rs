@@ -2,7 +2,7 @@
 //!
 //! The stream is fetched a piece at a time and decoded here, away from the
 //! interface: the pictures by Cisco's OpenH264 (fetched from Cisco the first time, see
-//! `bilby_core::openh264`), the sound by Symphonia's AAC decoder. Decoded
+//! `crumpet_fetch::openh264`), the sound by Symphonia's AAC decoder. Decoded
 //! pictures wait in a short queue; a timer on the interface's side shows each one when
 //! its moment comes, by a clock that starts with the first picture and the sound.
 //!
@@ -20,8 +20,8 @@
 //! sound system they use begins. Never run there.]
 
 use crate::{App, AppWindow, Store};
-use bilby_core::http::Http;
-use bilby_core::video::{self, Codec};
+use crumpet_fetch::http::Http;
+use crumpet_fetch::video::{self, Codec};
 use slint::{ComponentHandle, Rgba8Pixel, SharedPixelBuffer};
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
@@ -320,7 +320,7 @@ impl App {
                 let from_piece = piece.min(seen.segments.len());
                 let coming =
                     ahead(http.clone(), folder.clone(), seen.segments[from_piece..].to_vec(), stop_too.clone());
-                let cisco = bilby_core::openh264::fetch(http.as_ref(), &codecs).map_err(|e| e.to_string())?;
+                let cisco = crumpet_fetch::openh264::fetch(http.as_ref(), &codecs).map_err(|e| e.to_string())?;
                 pictures(
                     http.as_ref(),
                     &folder,
@@ -523,7 +523,7 @@ impl App {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use bilby_core::{Error, Result};
+    use crumpet_fetch::{Error, Result};
 
     /// A server whose every piece takes a while to arrive, and which notes when each
     /// was asked for.

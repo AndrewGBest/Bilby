@@ -2,10 +2,10 @@
 //! in place of the real system.
 
 use crate::{sound, Shell};
-use bilby_core::install::{self, Dirs};
-use bilby_core::platform::PRESETS;
-use bilby_core::state::Settings;
-use bilby_core::{Catalog, Error, Platform};
+use crumpet_fetch::install::{self, Dirs};
+use crumpet_fetch::platform::PRESETS;
+use crumpet_fetch::state::Settings;
+use crumpet_fetch::{Catalog, Error, Platform};
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -18,7 +18,7 @@ USAGE:
 OPTIONS:
     --ui <desktop|mobile|tv>   Force an interface (default: detected; desktop and mobile
                                also switch with the window width)
-    --as <platform>            Preview the store as another machine (bilby-cli --list-platforms)
+    --as <platform>            Preview the store as another machine (crumpet-fetch --list-platforms)
     --demo                     Built-in fictional catalog, no network
     --open <id or link>        Start on an app's page (github:owner/repo, aur:package, URL)
     --search <words>           Start with a search
@@ -86,7 +86,7 @@ pub struct Options {
     /// How the person is asked for a folder. For tests.
     pub picker: Option<Picker>,
     /// What the system has of FUSE (looked up when not given). For tests.
-    pub fuse: Option<bilby_core::needs::Fuse>,
+    pub fuse: Option<crumpet_fetch::needs::Fuse>,
     /// `rpm-ostree`, on a system that is one read-only image. For tests; looked up
     /// otherwise.
     pub layering: Option<PathBuf>,
@@ -97,7 +97,7 @@ pub struct Options {
     pub notifier: Option<Notifier>,
     /// The machine whose system details and updates are shown. Defaults to this
     /// computer; the demo and previews of other devices get a made-up one.
-    pub host: Option<Arc<dyn bilby_core::os::Host>>,
+    pub host: Option<Arc<dyn crumpet_fetch::os::Host>>,
     /// Whether a game controller is attached (looked up when not given). For tests.
     pub controller: Option<bool>,
     /// Steam's library folders, instead of the usual places. For tests.
@@ -107,17 +107,17 @@ pub struct Options {
     pub self_program: Option<PathBuf>,
     pub catalog_factory: Option<CatalogFactory>,
     /// Where sign-ins are kept, instead of the system's keyring (see
-    /// `bilby_core::secrets`). For tests: the real keyring is asked only on the real
+    /// `crumpet_fetch::secrets`). For tests: the real keyring is asked only on the real
     /// device, never by the demo or a preview of another device.
-    pub vault: Option<std::sync::Arc<dyn bilby_core::secrets::Vault>>,
+    pub vault: Option<std::sync::Arc<dyn crumpet_fetch::secrets::Vault>>,
     /// The app id the store looks at for its own updates. Defaults to its GitHub
     /// repository; the demo catalog has no such project, so tests name a stand-in.
     pub store_app: Option<String>,
 }
 
-pub type Opener = Arc<dyn Fn(&std::path::Path) -> bilby_core::Result<()> + Send + Sync>;
+pub type Opener = Arc<dyn Fn(&std::path::Path) -> crumpet_fetch::Result<()> + Send + Sync>;
 
-pub type SignIn = Arc<dyn Fn(&str, &std::path::Path) -> bilby_core::Result<Option<String>> + Send + Sync>;
+pub type SignIn = Arc<dyn Fn(&str, &std::path::Path) -> crumpet_fetch::Result<Option<String>> + Send + Sync>;
 
 /// What a test's stand-in for the person's phone is given: the address the code on
 /// screen stands for.
@@ -147,7 +147,7 @@ pub(crate) fn system_picker(start: &std::path::Path) -> Picked {
 }
 
 /// Ask the system to restart, as its own menu would.
-pub(crate) fn restart_device() -> bilby_core::Result<()> {
+pub(crate) fn restart_device() -> crumpet_fetch::Result<()> {
     let ran = std::process::Command::new("systemctl").arg("reboot").status();
     match ran {
         Ok(status) if status.success() => Ok(()),
@@ -156,11 +156,11 @@ pub(crate) fn restart_device() -> bilby_core::Result<()> {
     }
 }
 
-pub type Restart = Arc<dyn Fn() -> bilby_core::Result<()> + Send + Sync>;
+pub type Restart = Arc<dyn Fn() -> crumpet_fetch::Result<()> + Send + Sync>;
 pub type Notifier = Arc<dyn Fn(&str, &str) + Send + Sync>;
 pub type Heard = Arc<dyn Fn(sound::Sound) + Send + Sync>;
-pub type Browser = Arc<dyn Fn(&str) -> bilby_core::Result<()> + Send + Sync>;
-pub type Runner = Arc<dyn Fn(&std::path::Path, &[String]) -> bilby_core::Result<()> + Send + Sync>;
+pub type Browser = Arc<dyn Fn(&str) -> crumpet_fetch::Result<()> + Send + Sync>;
+pub type Runner = Arc<dyn Fn(&std::path::Path, &[String]) -> crumpet_fetch::Result<()> + Send + Sync>;
 
 /// Builds the catalog for a platform and the current settings. The default talks to the
 /// real sources (or the demo); tests substitute one that can go offline on demand.

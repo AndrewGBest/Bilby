@@ -6,12 +6,12 @@ use crate::gate::Guarded;
 use crate::options::Picked;
 use crate::text::{l, plural};
 use crate::{App, AppWindow, Store, Waiting, ICON_PNG};
-use bilby_core::catalog::UpdateStatus;
-use bilby_core::install::{self, Action, Dirs};
-use bilby_core::model::{AppId, AppSummary, SourceKind};
-use bilby_core::platform::{FormFactor, Os};
-use bilby_core::state::{now_unix, InstalledApp};
-use bilby_core::Error;
+use crumpet_fetch::catalog::UpdateStatus;
+use crumpet_fetch::install::{self, Action, Dirs};
+use crumpet_fetch::model::{AppId, AppSummary, SourceKind};
+use crumpet_fetch::platform::{FormFactor, Os};
+use crumpet_fetch::state::{now_unix, InstalledApp};
+use crumpet_fetch::Error;
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -20,13 +20,13 @@ use std::sync::Arc;
 /// Would installing this accept licences the person has not read yet? (winget's, which
 /// it is told to accept.)
 fn owes_licences(
-    app: &bilby_core::model::AppSummary,
+    app: &crumpet_fetch::model::AppSummary,
     plan: &install::InstallPlan,
-    accepted: &[bilby_core::agreements::Accepted],
+    accepted: &[crumpet_fetch::agreements::Accepted],
 ) -> bool {
-    use bilby_core::agreements::{self, How};
+    use crumpet_fetch::agreements::{self, How};
     plan.action == Action::RunCommand
-        && app.id.source == bilby_core::model::SourceKind::Winget
+        && app.id.source == crumpet_fetch::model::SourceKind::Winget
         && !agreements::not_yet(&agreements::of_app(app, How::Winget), accepted).is_empty()
 }
 
@@ -62,7 +62,7 @@ impl App {
                 // A GOG game's installer for another system is fetched with the
                 // person's sign-in, like one that is installed here.
                 let from_gog =
-                    asset.info.as_ref().is_some_and(|info| info.format == bilby_core::asset::Format::GogGame);
+                    asset.info.as_ref().is_some_and(|info| info.format == crumpet_fetch::asset::Format::GogGame);
                 if from_gog {
                     app.lend_gog_key()?;
                 }
@@ -75,7 +75,7 @@ impl App {
                     &mut progress,
                 );
                 if from_gog {
-                    bilby_core::gog_account::take_back();
+                    crumpet_fetch::gog_account::take_back();
                 }
                 done
             },
@@ -104,7 +104,7 @@ impl App {
     /// Is Steam missing from this device? (It has no library of games anywhere.)
     pub(crate) fn lacks_steam(&self) -> bool {
         let os = self.platform.read().unwrap().os;
-        self.steam_libraries.clone().unwrap_or_else(|| bilby_core::source::steam::default_libraries(os)).is_empty()
+        self.steam_libraries.clone().unwrap_or_else(|| crumpet_fetch::source::steam::default_libraries(os)).is_empty()
     }
 
     /// Is this the app being downloaded right now?
@@ -241,7 +241,7 @@ impl App {
                     // here: a source nobody vets needs its warning read, and anything
                     // from one that came by a list needs a look at its page; licences it
                     // accepts for the person are read there too.
-                    let unvetted = bilby_core::safety::before_first_install(id.source).is_some();
+                    let unvetted = crumpet_fetch::safety::before_first_install(id.source).is_some();
                     if unvetted && (brought || !warned.iter().any(|seen| seen == id.source.prefix())) {
                         left.push(name);
                         continue;
@@ -383,7 +383,7 @@ impl App {
             move |app| {
                 // Everything it does is noted, for the person to read on the app's
                 // page if they ask: most useful when it goes wrong.
-                let (result, lines) = install::journal::keep(|| -> bilby_core::Result<install::Outcome> {
+                let (result, lines) = install::journal::keep(|| -> crumpet_fetch::Result<install::Outcome> {
                 // FUSE from the system's repositories where it can be had. Where it
                 // cannot (no such package, or the install did not go through), the app
                 // is unpacked instead, which needs none. Either way the person is not
@@ -436,8 +436,8 @@ impl App {
                 if work_option.plan.action == Action::WebApp {
                     let host = work_option.asset.url.trim_start_matches("https://").trim_end_matches('/');
                     if let Some(id) = AppId::parse(&format!("web:{host}")) {
-                        let key = bilby_core::icons::app_key(&id);
-                        let _ = bilby_core::icons::fetch_site(http.as_ref(), &app.dirs.cache.join("icons"), &key, &id.key);
+                        let key = crumpet_fetch::icons::app_key(&id);
+                        let _ = crumpet_fetch::icons::fetch_site(http.as_ref(), &app.dirs.cache.join("icons"), &key, &id.key);
                     }
                 }
                 // A build from the AUR runs on the computer the store looks at (a
@@ -499,7 +499,7 @@ impl App {
                     if let Some((file, _)) = &checked {
                         let _ = std::fs::remove_file(file);
                     }
-                    bilby_core::qbittorrent::sign_in(http.as_ref(), &qbittorrent)?.add(&link)?;
+                    crumpet_fetch::qbittorrent::sign_in(http.as_ref(), &qbittorrent)?.add(&link)?;
                     install::Outcome {
                         message: match checked {
                             Some(_) => "Checksum verified. qBittorrent has it, and is downloading it.".to_string(),
@@ -515,7 +515,7 @@ impl App {
                     // download is then held to that file's checksum.
                     #[cfg(target_os = "linux")]
                     if app.real_device && app.store_app.as_ref().is_some_and(|own| *own == log_id) {
-                        bilby_core::provenance::check(
+                        crumpet_fetch::provenance::check(
                             http.as_ref(),
                             &log_id.key,
                             install::checkable_digest(&work_option.asset),
@@ -538,14 +538,14 @@ impl App {
                         &mut progress,
                     );
                     if from_gog {
-                        bilby_core::gog_account::take_back();
+                        crumpet_fetch::gog_account::take_back();
                     }
                     done?
                 };
                 // On a read-only system, once the file is here and is seen to need it:
                 // FUSE is added on top of the image, to work from the next restart.
                 if let (Some(tool), Some(file)) = (&layering, outcome.file.as_ref()) {
-                    if bilby_core::needs::wants_fuse_library(file) != Some(false) {
+                    if crumpet_fetch::needs::wants_fuse_library(file) != Some(false) {
                         match app.stage_fuse(tool) {
                             true => {
                                 outcome.message = format!(
@@ -594,7 +594,7 @@ impl App {
                 let whose = (details.summary.id.to_string(), app.name_on_page(&store, &details.summary));
                 match &result {
                     Ok(outcome) => app.note_ended(&whose.0, &whose.1, &outcome.message, false),
-                    Err(bilby_core::Error::Cancelled) => {}
+                    Err(crumpet_fetch::Error::Cancelled) => {}
                     Err(e) => app.note_ended(&whose.0, &whose.1, &e.to_string(), true),
                 }
                 // Said in the Activity list at once, whichever way the rest of this
@@ -610,7 +610,7 @@ impl App {
                             store.set_install_state(2);
                             store.set_install_message(l(outcome.message.as_str()));
                         }
-                        use bilby_core::install::finish::{self, Keeper, Step};
+                        use crumpet_fetch::install::finish::{self, Keeper, Step};
                         match finish::keeper(&option.plan.action) {
                             // A command to run, or another store taking over: nothing was
                             // installed by this store, so nothing goes in its library.
@@ -855,7 +855,7 @@ impl App {
 
     /// Install a package an app needs before it will run, from the system's own
     /// repository, the way any package is installed (the system asks for the password).
-    pub(crate) fn install_requirement(&self, package: &AppId) -> bilby_core::Result<()> {
+    pub(crate) fn install_requirement(&self, package: &AppId) -> crumpet_fetch::Result<()> {
         let details = self.catalog().details(package)?;
         let option = details.release.as_ref().and_then(|release| release.options.first()).ok_or_else(|| {
             Error::Unsupported(format!("{} could not be installed: nothing to install was found.", package.key))
@@ -869,8 +869,8 @@ impl App {
         })?;
         // Look again at what the system has, so the notice goes once it is there.
         let now = match self.fuse_given {
-            true => bilby_core::needs::Fuse { library: true, mounter: true },
-            false => bilby_core::needs::fuse_here(),
+            true => crumpet_fetch::needs::Fuse { library: true, mounter: true },
+            false => crumpet_fetch::needs::fuse_here(),
         };
         *self.fuse.write().unwrap() = now;
         Ok(())
@@ -882,7 +882,7 @@ impl App {
     pub(crate) fn ensure_longboard(
         &self,
         progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
-    ) -> bilby_core::Result<install::Longboard> {
+    ) -> crumpet_fetch::Result<install::Longboard> {
         if let Some(found) = install::find_longboard(&self.dirs) {
             return Ok(found);
         }
@@ -891,7 +891,7 @@ impl App {
                 "This opens in Longboard, a browser for TVs, which Bilby tried to install for you and could not: {why}"
             ))
         };
-        let id = AppId::new(SourceKind::GitHub, bilby_core::source::web::LONGBOARD);
+        let id = AppId::new(SourceKind::GitHub, crumpet_fetch::source::web::LONGBOARD);
         let details = self.catalog().details(&id).map_err(|e| cannot(e.to_string()))?;
         let release = details.release.as_ref().ok_or_else(|| cannot("it has no release yet.".into()))?;
         // The kinds the store can finish on its own, in the order it prefers them here.
@@ -911,7 +911,7 @@ impl App {
         // nothing more and no password.
         if let Some(file) = outcome.file.clone().filter(|_| outcome.store_managed) {
             let fuse = *self.fuse.read().unwrap();
-            let starts = match bilby_core::needs::wants_fuse_library(&file) {
+            let starts = match crumpet_fetch::needs::wants_fuse_library(&file) {
                 Some(false) => fuse.mounter,
                 _ => fuse.library,
             };
@@ -958,7 +958,7 @@ impl App {
         if self.fuse_staged.load(Ordering::SeqCst) {
             return true;
         }
-        let added = bilby_core::needs::layer_fuse(tool).is_ok();
+        let added = crumpet_fetch::needs::layer_fuse(tool).is_ok();
         if added {
             self.fuse_staged.store(true, Ordering::SeqCst);
             self.fuse_just_staged.store(true, Ordering::SeqCst);
@@ -971,7 +971,7 @@ impl App {
     /// Where the notes of an app's last install are kept: one small file each, with
     /// the pictures and other things that can be fetched again.
     fn install_log_path(&self, id: &AppId) -> std::path::PathBuf {
-        self.dirs.cache.join("logs").join(format!("{}.log", bilby_core::icons::app_key(id)))
+        self.dirs.cache.join("logs").join(format!("{}.log", crumpet_fetch::icons::app_key(id)))
     }
 
     /// Write down what an install did, in place of what the one before it did.
@@ -1006,7 +1006,7 @@ impl App {
         let kept = self.state().installed(id).map(|a| a.found_at.clone()).filter(|at| !at.is_empty())?;
         let kept = PathBuf::from(kept);
         let new = outcome.file.as_ref().filter(|_| outcome.store_managed)?;
-        if bilby_core::needs::as_appimage(new).is_none() || !new.is_file() || *new == kept {
+        if crumpet_fetch::needs::as_appimage(new).is_none() || !new.is_file() || *new == kept {
             return None;
         }
         // Moved where that can be done; copied across to another disk where not.

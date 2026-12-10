@@ -79,7 +79,7 @@ A file has a `url`, written out or looked up, and may have a `name` and a `sha25
 Which device a file suits is worked out from its name, as for any release file:
 `tide-3.2.1-x86_64.AppImage`, `tide_3.2.1_arm64.deb`, `Tide-3.2.1-arm64-v8a.apk`. Give
 a `name` where the address does not end in a telling one (`…/latest/deb`,
-`Discord.deb`). `bilby-cli classify <file name>` says how a name is read.
+`Discord.deb`). `crumpet-fetch classify <file name>` says how a name is read.
 
 A file whose name ends in `.torrent` is a torrent the maker publishes, of the file
 it is named after: `tide-3.2.1-x86_64.AppImage.torrent`, or a whole system's image,
@@ -90,7 +90,7 @@ in that row of a computer's home page.
 A recipe with a torrent among its files says `"format": 2`. Bilby before 0.2.0 knew
 nothing of torrents and took such a file for a program to run; it reads up to form 1,
 so it leaves a form 2 recipe out, and the rest of the list still works for it.
-`bilby-cli recipe check` refuses a torrent in a form 1 recipe. Give each torrent a
+`crumpet-fetch recipe check` refuses a torrent in a form 1 recipe. Give each torrent a
 `name` ending in `.torrent` where its address does not end that way.
 
 `{version}` in an address, a name or a pattern stands for the version that was found.
@@ -119,9 +119,9 @@ Put the file in the `recipes` folder of Bilby's settings folder
 it wins over a shared one of the same id, so a mended recipe can be tried first.
 
 ```sh
-bilby-cli recipe check tide.json     # follow it against the real website
-bilby-cli show recipe:tide           # what this device would be offered
-bilby-cli install recipe:tide
+crumpet-fetch recipe check tide.json     # follow it against the real website
+crumpet-fetch show recipe:tide           # what this device would be offered
+crumpet-fetch install recipe:tide
 ```
 
 `check` downloads nothing. It prints the version and each file it found, what kind of
@@ -130,7 +130,7 @@ file Bilby takes each to be, and what it could not find and why.
 ## Sharing it
 
 ```sh
-bilby-cli recipe share tide.json
+crumpet-fetch recipe share tide.json
 ```
 
 checks the recipe and prints the address of a page on GitHub with the file filled in.

@@ -9,7 +9,7 @@
 //! and offer no way to send one from outside. Two of them, Steam and GOG, can still
 //! be posted to without the person doing anything more: the small window the store
 //! signs in with is a browser signed in to them, and the store's own page, in that
-//! window, posts the review as its form would (see `bilby-signin`'s `post`). The
+//! window, posts the review as its form would (see `crumpet-fetch-signin`'s `post`). The
 //! store itself never holds the sign-in: it hands the window the words and hears
 //! back "posted" or why not. For the rest (the App Store, Google Play, the Microsoft
 //! Store) there is no such way, and the store opens the page with the box to write

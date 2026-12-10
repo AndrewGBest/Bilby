@@ -10,7 +10,7 @@ Tests press buttons by name; they do not show that a page looks right. Use
 throw-away home, so nothing touches real settings or installs.
 
 ```sh
-cargo build -p bilby
+cargo build -p crumpet-store
 scripts/try.sh <out.png> [options for bilby]
 ```
 
@@ -22,7 +22,7 @@ report written beside it (what was on screen, as `key=value` lines).
 - `--demo`: the made-up catalog, no network. Leave it out to use the real sources
   (then pass `GITHUB_TOKEN=$(gh auth token)` in the environment to avoid GitHub's limit).
 - `--ui desktop|mobile|tv` and `--size 1280x800` / `412x892` / `1920x1080`.
-- `--as <platform>`: be another device; `cargo run -q -p bilby-cli -- --list-platforms`.
+- `--as <platform>`: be another device; `cargo run -q -p crumpet-fetch-cli -- --list-platforms`.
 - `--page discover|search|library|settings|system`, `--open <app id>`, `--search <words>`.
 - `--lang <code>`, `--theme light|dark`.
 - `--script "<steps>"`: `up down left right ok back tab wait click:X,Y wheel:X,Y text:WORD install:N section:N`,

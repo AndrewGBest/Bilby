@@ -5,12 +5,12 @@ use crate::cards::{at_the_top, spread_shares, tint_for, CATEGORY_CARD, SYSTEM_CA
 use crate::pictures::picture_for;
 use crate::text::{initials, kind_of, l, ratings_text};
 use crate::{i18n, App, AppCard, AppWindow, LibraryRow, Section, SourceChoice, Store, TvChoice, VersionChoice};
-use bilby_core::catalog::UpdateStatus;
-use bilby_core::index::Section as CoreSection;
-use bilby_core::install;
-use bilby_core::model::{age_label, date_from_unix, AppId, AppSummary, SourceKind};
-use bilby_core::platform::FormFactor;
-use bilby_core::state::now_unix;
+use crumpet_fetch::catalog::UpdateStatus;
+use crumpet_fetch::index::Section as CoreSection;
+use crumpet_fetch::install;
+use crumpet_fetch::model::{age_label, date_from_unix, AppId, AppSummary, SourceKind};
+use crumpet_fetch::platform::FormFactor;
+use crumpet_fetch::state::now_unix;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::Ordering;
@@ -51,7 +51,7 @@ impl App {
         let mut featured = self.catalog().featured();
         // Bilby is not recommended in Bilby: whoever sees this page has it.
         for row in &mut featured {
-            row.apps.retain(|app| !bilby_core::model::is_itself(&app.id));
+            row.apps.retain(|app| !crumpet_fetch::model::is_itself(&app.id));
         }
         // Bilby's own rows, before the sources' lists join them: what the pick of the
         // day is chosen from, so it is never simply what a store is selling this week.
@@ -62,7 +62,7 @@ impl App {
         let on_tv = self.platform.read().unwrap().form_factor == FormFactor::Tv;
         let later = self.later.lock().unwrap().clone();
         for mut section in self.collections.lock().unwrap().iter().cloned().chain(later) {
-            section.apps.retain(|app| !bilby_core::model::is_itself(&app.id) && seen.insert(app.id.to_string()));
+            section.apps.retain(|app| !crumpet_fetch::model::is_itself(&app.id) && seen.insert(app.id.to_string()));
             if section.apps.is_empty() {
                 continue;
             }
@@ -71,11 +71,11 @@ impl App {
             match featured.iter_mut().find(|row| row.title == section.title) {
                 Some(row) => row.apps.extend(section.apps),
                 // Nobody writes code from the sofa: a TV gets no rows it did not have.
-                None if on_tv && bilby_core::essentials::is_kind_row(&section.title) => {}
+                None if on_tv && crumpet_fetch::essentials::is_kind_row(&section.title) => {}
                 None => {
                     // Rows of a kind stay together, ahead of "Web apps" and the
                     // sources' own lists of what is popular.
-                    let at = match bilby_core::essentials::is_kind_row(&section.title) {
+                    let at = match crumpet_fetch::essentials::is_kind_row(&section.title) {
                         true => featured.iter().position(|row| row.title == "Web apps").unwrap_or(featured.len()),
                         // What a games store has on sale goes straight after the games.
                         false if section.title == "On sale" => featured
@@ -92,7 +92,7 @@ impl App {
         let browsing = self.browsing.lock().unwrap().clone();
         if let Some((title, apps)) = browsing.as_ref().filter(|(_, apps)| !apps.is_empty()) {
             if let Some(row) = featured.iter_mut().find(|row| row.title == *title) {
-                row.apps = apps.iter().filter(|app| !bilby_core::model::is_itself(&app.id)).cloned().collect();
+                row.apps = apps.iter().filter(|app| !crumpet_fetch::model::is_itself(&app.id)).cloned().collect();
             }
         }
         // A TV recommends what belongs on a TV (see `AppSummary::suits_tv`); a search
@@ -337,7 +337,7 @@ impl App {
         store.set_result_order(order);
         store.set_free_only(free_only);
         store.set_results_found(results.len() as i32);
-        let results = bilby_core::refine::arrange(results, bilby_core::refine::Order::from_number(order), free_only);
+        let results = crumpet_fetch::refine::arrange(results, crumpet_fetch::refine::Order::from_number(order), free_only);
         // The sources that can be browsed by themselves, and the one that is.
         let pinned = *self.pinned.lock().unwrap();
         store.set_pinned_source(pinned.map(|kind| l(kind.label())).unwrap_or_default());
@@ -372,11 +372,11 @@ impl App {
                 .collect::<Vec<_>>(),
         )));
         // One app from several sources is one result; its page offers the sources.
-        let groups = bilby_core::merge::group(results.clone());
+        let groups = crumpet_fetch::merge::group(results.clone());
         let mut alternates = HashMap::new();
         for group in groups.iter().filter(|g| !g.others.is_empty()) {
             let members: Vec<(String, String)> =
-                group.members().map(|m| (m.id.to_string(), bilby_core::merge::source_label(m))).collect();
+                group.members().map(|m| (m.id.to_string(), crumpet_fetch::merge::source_label(m))).collect();
             for member in group.members() {
                 alternates.insert(member.id.to_string(), members.clone());
             }
@@ -392,9 +392,9 @@ impl App {
             .filter(|g| !g.others.is_empty())
             .map(|g| {
                 let named = recommends
-                    && g.why == bilby_core::merge::Why::Ranked
-                    && bilby_core::essentials::is_essential(&g.lead.id, &device);
-                let why = if named { bilby_core::merge::RECOMMENDED } else { g.why.sentence() };
+                    && g.why == crumpet_fetch::merge::Why::Ranked
+                    && crumpet_fetch::essentials::is_essential(&g.lead.id, &device);
+                let why = if named { crumpet_fetch::merge::RECOMMENDED } else { g.why.sentence() };
                 (g.lead.id.to_string(), why.to_string())
             })
             .collect();
@@ -419,14 +419,14 @@ impl App {
             }
         }
         // In the store's own order of kinds.
-        kinds.sort_by_key(|(key, _)| bilby_core::categories::ALL.iter().position(|c| c.key == *key));
+        kinds.sort_by_key(|(key, _)| crumpet_fetch::categories::ALL.iter().position(|c| c.key == *key));
         let kind = self.kind_filter.lock().unwrap().filter(|key| kinds.iter().any(|(k, _)| k == key));
         store.set_kind_filter(kind.unwrap_or_default().into());
         store.set_result_kinds(ModelRc::new(VecModel::from(if kinds.len() > 1 {
             kinds
                 .iter()
                 .filter_map(|(key, n)| {
-                    let title = bilby_core::categories::by_key(key)?.title;
+                    let title = crumpet_fetch::categories::by_key(key)?.title;
                     Some(SourceChoice { id: (*key).into(), label: l(title), on: kind == Some(*key), count: *n })
                 })
                 .collect::<Vec<_>>()
@@ -442,13 +442,13 @@ impl App {
         });
         // Why each matched, said on its card: its name, its maker, its kind, its
         // description, the service named, or only its source's search.
-        let named = bilby_core::related::family_named(bilby_core::related::families(), &query);
+        let named = crumpet_fetch::related::family_named(crumpet_fetch::related::families(), &query);
         let matched = |app: &AppSummary, card: AppCard| -> AppCard {
             let id = app.id.to_string();
             let family = named
                 .filter(|family| family.members.iter().any(|m| m.id.eq_ignore_ascii_case(&id)))
                 .map(|family| family.name.as_str());
-            let (matched, matched_what) = bilby_core::rank::why(&query, app, family)
+            let (matched, matched_what) = crumpet_fetch::rank::why(&query, app, family)
                 .map(|why| crate::cards::matched_text(&why, app))
                 .unwrap_or_default();
             AppCard { matched, matched_what, ..card }
@@ -477,8 +477,8 @@ impl App {
             // to use it, the first that works here is put at the head of the list. Its
             // page leads to the others.
             let available = self.catalog().available_sources();
-            let families = bilby_core::related::families();
-            if let Some(family) = bilby_core::related::family_named(families, &query) {
+            let families = crumpet_fetch::related::families();
+            if let Some(family) = crumpet_fetch::related::family_named(families, &query) {
                 let platform = self.platform.read().unwrap().clone();
                 let here = family.here(&available, &platform);
                 let found = |id: &str| results.iter().any(|app| app.id.to_string().eq_ignore_ascii_case(id));
@@ -487,7 +487,7 @@ impl App {
                         let mut app = AppSummary::new(id, first.label.clone());
                         app.summary = first.note.clone();
                         let (matched, matched_what) =
-                            crate::cards::matched_text(&bilby_core::rank::Matched::Family(family.name.clone()), &app);
+                            crate::cards::matched_text(&crumpet_fetch::rank::Matched::Family(family.name.clone()), &app);
                         cards.insert(0, AppCard { matched, matched_what, ..self.card(&app) });
                     }
                 }
@@ -740,7 +740,7 @@ impl App {
                 // Bilby's own picks are simply the category's; a source's list says whose
                 // it is and in what order.
                 let title = match n {
-                    0 if list.title == bilby_core::catalog::Catalog::PICKS => l(&title),
+                    0 if list.title == crumpet_fetch::catalog::Catalog::PICKS => l(&title),
                     0 => format!("{} · {order}", l(&title)).into(),
                     _ => order,
                 };
@@ -822,7 +822,7 @@ impl App {
                 narrow.push(tile(crate::cards::KIND_CARD.to_string(), "All kinds", kind.is_none(), String::new()));
                 for choice in kinds.iter() {
                     let id = format!("{}{}", crate::cards::KIND_CARD, choice.id);
-                    let title = bilby_core::categories::by_key(&choice.id).map(|c| c.title).unwrap_or_default();
+                    let title = crumpet_fetch::categories::by_key(&choice.id).map(|c| c.title).unwrap_or_default();
                     narrow.push(tile(id, title, choice.on, choice.count.to_string()));
                 }
             }
@@ -912,14 +912,14 @@ impl App {
         // The app as one version of a service (VacuumTube, of YouTube): the versions
         // this device can use, to choose between.
         let available = self.catalog().available_sources();
-        let families = bilby_core::related::families();
+        let families = crumpet_fetch::related::families();
         // The page may be showing the app from a source the list does not name (its AUR
         // package, say): then it is known by one of its other sources.
         let known_as = std::iter::once(id.clone())
             .chain(store.get_app_sources().iter().map(|source| source.id.to_string()))
-            .find(|id| bilby_core::related::family_of(families, id).is_some())
+            .find(|id| crumpet_fetch::related::family_of(families, id).is_some())
             .unwrap_or_else(|| id.clone());
-        let family = bilby_core::related::family_of(families, &known_as);
+        let family = crumpet_fetch::related::family_of(families, &known_as);
         // One entry per app, however many sources have it: the one being shown, or
         // the first this device can use.
         let device = self.platform.read().unwrap().clone();
@@ -969,7 +969,7 @@ impl App {
         // A Steam game without Steam: offer Steam itself, from wherever this device gets it.
         let mut helper = (String::new(), String::new());
         if id.starts_with("steam:") {
-            use bilby_core::source::steam;
+            use crumpet_fetch::source::steam;
             let platform = self.platform.read().unwrap().clone();
             let libraries = self.steam_libraries.clone().unwrap_or_else(|| steam::default_libraries(platform.os));
             if libraries.is_empty() {
@@ -1002,14 +1002,14 @@ impl App {
         let mut another_kind = false;
         if helper.0.is_empty() && !own_page {
             let running = self.launchable(&id);
-            let placed = running.as_ref().and_then(|path| bilby_core::needs::as_appimage(path));
+            let placed = running.as_ref().and_then(|path| crumpet_fetch::needs::as_appimage(path));
             another_kind = running.is_some() && placed.is_none();
             let offered = store.get_options().row_data(0).is_some_and(|option| option.label.contains("AppImage"));
             if placed.is_some() || offered {
                 let platform = self.platform.read().unwrap().clone();
                 let catalog = self.catalog();
                 let in_repositories = |package: &AppId| catalog.source_summary(package).is_ok();
-                if let Some(need) = bilby_core::needs::for_appimage(
+                if let Some(need) = crumpet_fetch::needs::for_appimage(
                     &platform,
                     *self.fuse.read().unwrap(),
                     placed.as_deref(),
@@ -1137,11 +1137,11 @@ impl App {
         let _ = ui;
         // Only marked on Linux; a preview of another device makes do with the list
         // that came with Bilby.
-        if !self.real_device || self.platform.read().unwrap().os != bilby_core::platform::Os::Linux {
+        if !self.real_device || self.platform.read().unwrap().os != crumpet_fetch::platform::Os::Linux {
             return;
         }
         self.job(
-            |app| bilby_core::anticheat::load(app.catalog().http().as_ref(), &app.dirs.cache),
+            |app| crumpet_fetch::anticheat::load(app.catalog().http().as_ref(), &app.dirs.cache),
             |app, ui, loaded| {
                 if loaded {
                     app.refresh(ui);
@@ -1175,7 +1175,7 @@ impl App {
                     let open = AppId::parse(store.get_app().id.as_str());
                     if let Some(rating) = open.and_then(|id| app.catalog().rating_for(&id)) {
                         let mut card = store.get_app();
-                        card.rating = bilby_core::ratings::stars_text(rating).into();
+                        card.rating = crumpet_fetch::ratings::stars_text(rating).into();
                         card.rating_count = ratings_text(rating.count).into();
                         card.rating_spread = spread_shares(rating);
                         store.set_app(at_the_top(card));
@@ -1190,8 +1190,8 @@ impl App {
 /// opens, and whether it is the one shown. All of them first, then each kind.
 /// Nothing for any other page.
 fn game_kinds(title: &str) -> Vec<(&'static str, &'static str, bool)> {
-    use bilby_core::categories::GAME_KINDS;
-    let games = bilby_core::categories::by_key("games").map(|c| c.title).unwrap_or("Games");
+    use crumpet_fetch::categories::GAME_KINDS;
+    let games = crumpet_fetch::categories::by_key("games").map(|c| c.title).unwrap_or("Games");
     if title != games && !GAME_KINDS.iter().any(|kind| kind.title == title) {
         return Vec::new();
     }
@@ -1202,7 +1202,7 @@ fn game_kinds(title: &str) -> Vec<(&'static str, &'static str, bool)> {
 
 /// An app's own word on updating with nobody asked, as the interface counts it: 0 as
 /// Settings says, 1 always, 2 never.
-pub(crate) fn auto_choice(app: Option<&bilby_core::state::InstalledApp>) -> i32 {
+pub(crate) fn auto_choice(app: Option<&crumpet_fetch::state::InstalledApp>) -> i32 {
     match app.and_then(|app| app.auto_update) {
         None => 0,
         Some(true) => 1,

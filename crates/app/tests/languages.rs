@@ -3,9 +3,9 @@
 //!
 //! One test, in a file of its own: the language is one setting for the whole program.
 
-use bilby::{build, i18n, Options, Shell, Store};
-use bilby_core::install::Dirs;
-use bilby_core::Platform;
+use crumpet_store::{build, i18n, Options, Shell, Store};
+use crumpet_fetch::install::Dirs;
+use crumpet_fetch::Platform;
 use i_slint_backend_testing::ElementHandle;
 use slint::{ComponentHandle, Model};
 use std::collections::BTreeMap;
@@ -123,7 +123,7 @@ fn every_language_says_everything_and_the_interface_follows_the_one_chosen() {
 
     // ---- the interface ----
     i_slint_backend_testing::init_no_event_loop();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, std::sync::atomic::Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, std::sync::atomic::Ordering::Relaxed);
     let root = std::env::temp_dir().join(format!("bilby-languages-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&root);
     let dirs = Dirs {
@@ -159,7 +159,7 @@ fn every_language_says_everything_and_the_interface_follows_the_one_chosen() {
         (ui, app)
     };
     let shows =
-        |ui: &bilby::AppWindow, label: &str| ElementHandle::find_by_accessible_label(ui, label).next().is_some();
+        |ui: &crumpet_store::AppWindow, label: &str| ElementHandle::find_by_accessible_label(ui, label).next().is_some();
 
     // A preview of another device with nothing chosen is in English.
     let (ui, _app) = start(None);

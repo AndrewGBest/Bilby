@@ -121,11 +121,11 @@ fn settings_come_in_sections_and_windows_apps_have_choices_of_their_own() {
     s.store().invoke_set_windows_proton(1);
     s.store().invoke_set_windows_overlay(true);
     assert_eq!((s.store().get_windows_proton(), s.store().get_windows_overlay()), (1, true));
-    let kept = std::fs::read_to_string(bilby_core::winrun::general_choices(&s.dirs)).unwrap();
+    let kept = std::fs::read_to_string(crumpet_fetch::winrun::general_choices(&s.dirs)).unwrap();
     assert!(kept.contains("export PROTONPATH=GE-Proton") && kept.contains("export MANGOHUD=1"), "{kept}");
     s.store().invoke_set_windows_proton(0);
     s.store().invoke_set_windows_overlay(false);
-    assert!(!bilby_core::winrun::general_choices(&s.dirs).exists(), "nothing chosen leaves no file");
+    assert!(!crumpet_fetch::winrun::general_choices(&s.dirs).exists(), "nothing chosen leaves no file");
     // An app that is not installed has no choices to change.
     s.store().invoke_set_windows_app("github:nobody/nothing".into(), 2, 1);
     assert_eq!(s.store().get_windows_installed().row_count(), 0);
@@ -250,7 +250,7 @@ fn an_appimage_adds_itself_to_the_app_menu_and_can_be_told_not_to() {
         ..Default::default()
     };
     let (ui, _app) = build(&options).unwrap();
-    let entry = bilby_core::install::self_entry_path(&dirs);
+    let entry = crumpet_fetch::install::self_entry_path(&dirs);
     assert!(std::fs::read_to_string(&entry).unwrap().contains("Exec=\"/home/someone/bilby.AppImage\""));
     let store = ui.global::<Store>();
     assert!(store.get_can_register() && store.get_in_menu());
@@ -266,7 +266,7 @@ fn an_appimage_adds_itself_to_the_app_menu_and_can_be_told_not_to() {
     // Started any other way (from source, a package), there is nothing to add and no setting.
     let plain = start("linux-x64-debian", Shell::Desktop);
     assert!(!plain.store().get_can_register());
-    assert!(!bilby_core::install::self_entry_path(&plain.dirs).exists());
+    assert!(!crumpet_fetch::install::self_entry_path(&plain.dirs).exists());
 }
 
 #[test]
@@ -321,7 +321,7 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
     .unwrap();
     let state_file = dirs.config.join("demo-state.json");
     // The folder chooser: answers with whatever the test last put here.
-    let answer: Arc<Mutex<bilby::Picked>> = Arc::new(Mutex::new(bilby::Picked::Cancelled));
+    let answer: Arc<Mutex<crumpet_store::Picked>> = Arc::new(Mutex::new(crumpet_store::Picked::Cancelled));
     let asked: Arc<Mutex<usize>> = Arc::default();
     let (reply, count) = (answer.clone(), asked.clone());
     let options = Options {
@@ -350,7 +350,7 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
     assert!(saved().downloads_dir.is_empty());
     let chosen = root.join("my downloads");
     std::fs::create_dir_all(&chosen).unwrap();
-    *answer.lock().unwrap() = bilby::Picked::Folder(chosen.clone());
+    *answer.lock().unwrap() = crumpet_store::Picked::Folder(chosen.clone());
     store.invoke_choose_downloads();
     assert_eq!(saved().downloads_dir, chosen.display().to_string());
     assert!(store.get_downloads_custom() && store.get_downloads_dir() == chosen.display().to_string().as_str());
@@ -374,14 +374,14 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
     assert!(saved().ask_where);
     let once = root.join("just this once");
     std::fs::create_dir_all(&once).unwrap();
-    *answer.lock().unwrap() = bilby::Picked::Folder(once.clone());
+    *answer.lock().unwrap() = crumpet_store::Picked::Folder(once.clone());
     app.open(&ui, "github:kestrel-sh/kestrel");
     store.invoke_install(0);
     assert_eq!(*asked.lock().unwrap(), before + 1);
     assert!(std::fs::read_dir(&once).unwrap().count() >= 1, "saved where the person said");
     assert!(saved().downloads_dir.is_empty(), "a one-off answer does not change the setting");
     // Backing out of the question cancels the download.
-    *answer.lock().unwrap() = bilby::Picked::Cancelled;
+    *answer.lock().unwrap() = crumpet_store::Picked::Cancelled;
     app.open(&ui, "github:tidewave/tidewave");
     store.invoke_install(0);
     assert_eq!(store.get_install_state(), 0, "nothing was started");
@@ -398,7 +398,7 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
 #[test]
 fn a_list_on_the_persons_own_server_can_be_added_and_its_apps_installed() {
     let s = start("linux-x64-debian", Shell::Desktop);
-    let address = bilby_core::demo::OWN_SOURCE;
+    let address = crumpet_fetch::demo::OWN_SOURCE;
     assert_eq!(s.store().get_own_sources().row_count(), 0);
 
     // An address that is not such a list is refused, with the reason, and nothing is kept.
@@ -441,7 +441,7 @@ fn a_list_on_the_persons_own_server_can_be_added_and_its_apps_installed() {
 
 #[test]
 fn moving_about_makes_quiet_sounds_that_can_be_switched_off() {
-    use bilby::sound::Sound;
+    use crumpet_store::sound::Sound;
     init_backend();
     let dirs = dirs_in(&temp_root());
     std::fs::create_dir_all(&dirs.config).unwrap();
@@ -518,8 +518,8 @@ fn settings_say_what_each_source_does_to_keep_the_person_safe() {
     let s = start("linux-x64-arch", Shell::Desktop);
     s.store().set_page(3);
     s.store().set_settings_section(1);
-    let sources: Vec<bilby::SourceChoice> = s.store().get_sources().iter().collect();
-    let safety: Vec<bilby::SourceSafety> = s.store().get_sources_safety().iter().collect();
+    let sources: Vec<crumpet_store::SourceChoice> = s.store().get_sources().iter().collect();
+    let safety: Vec<crumpet_store::SourceSafety> = s.store().get_sources_safety().iter().collect();
     // One set of answers for each source, in the same order as the switches.
     assert_eq!(
         sources.iter().map(|source| source.id.to_string()).collect::<Vec<_>>(),
@@ -729,18 +729,18 @@ fn install_them_all_leaves_what_needs_a_look_for_its_page() {
 #[derive(Default)]
 struct PretendKeyring(Mutex<std::collections::BTreeMap<String, String>>);
 
-impl bilby_core::secrets::Vault for PretendKeyring {
-    fn place(&self) -> bilby_core::secrets::Place {
-        bilby_core::secrets::Place::Keyring
+impl crumpet_fetch::secrets::Vault for PretendKeyring {
+    fn place(&self) -> crumpet_fetch::secrets::Place {
+        crumpet_fetch::secrets::Place::Keyring
     }
-    fn get(&self, name: &str) -> bilby_core::Result<Option<String>> {
+    fn get(&self, name: &str) -> crumpet_fetch::Result<Option<String>> {
         Ok(self.0.lock().unwrap().get(name).cloned())
     }
-    fn set(&self, name: &str, value: &str) -> bilby_core::Result<()> {
+    fn set(&self, name: &str, value: &str) -> crumpet_fetch::Result<()> {
         self.0.lock().unwrap().insert(name.to_string(), value.to_string());
         Ok(())
     }
-    fn forget(&self, name: &str) -> bilby_core::Result<()> {
+    fn forget(&self, name: &str) -> crumpet_fetch::Result<()> {
         self.0.lock().unwrap().remove(name);
         Ok(())
     }
@@ -794,7 +794,7 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
     init_backend();
     for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
         let dirs = dirs_in(&temp_root());
-        let vault = Arc::new(bilby_core::secrets::FileVault::new(dirs.config.join("secrets.json")));
+        let vault = Arc::new(crumpet_fetch::secrets::FileVault::new(dirs.config.join("secrets.json")));
         let options = Options {
             demo: true,
             inline: true,
@@ -834,7 +834,7 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
     assert!(!plain.store().get_keys_in_file() && !plain.store().get_keys_in_keyring());
     // Nor does a phone, which keeps each app's files from the others by itself.
     let dirs = dirs_in(&temp_root());
-    let vault = Arc::new(bilby_core::secrets::FileVault::new(dirs.config.join("secrets.json")));
+    let vault = Arc::new(crumpet_fetch::secrets::FileVault::new(dirs.config.join("secrets.json")));
     let options = Options {
         demo: true,
         inline: true,

@@ -1,10 +1,10 @@
 //! What comes with a GOG game the person owns: its soundtrack, manual, artbook and
 //! the like, listed on its page and each downloaded with a press (see
-//! `bilby_core::gog_account::Extra`).
+//! `crumpet_fetch::gog_account::Extra`).
 
 use crate::{App, AppWindow, ExtraRow, Store};
-use bilby_core::gog_account::Extra;
-use bilby_core::model::{AppId, SourceKind};
+use crumpet_fetch::gog_account::Extra;
+use crumpet_fetch::model::{AppId, SourceKind};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::sync::Arc;
 
@@ -60,10 +60,10 @@ impl App {
         let id = id.to_string();
         self.job(
             move |app| {
-                let answer = app.catalog().http().get(&bilby_core::gog_account::product_url(game))?;
-                bilby_core::gog_account::extras(game, &answer)
+                let answer = app.catalog().http().get(&crumpet_fetch::gog_account::product_url(game))?;
+                crumpet_fetch::gog_account::extras(game, &answer)
             },
-            move |app, ui, found: bilby_core::Result<Vec<Extra>>| {
+            move |app, ui, found: crumpet_fetch::Result<Vec<Extra>>| {
                 if !ui.global::<Store>().get_app().id.as_str().eq_ignore_ascii_case(&id) {
                     return;
                 }
@@ -90,7 +90,7 @@ impl App {
                 if extra.count > 1 {
                     about.push(crate::i18n::trn("{n} file", "{n} files", extra.count as usize));
                 }
-                about.push(bilby_core::model::human_size(extra.total_size));
+                about.push(crumpet_fetch::model::human_size(extra.total_size));
                 about.retain(|part| !part.trim().is_empty());
                 let busy = fetching.contains(&(game, extra.id));
                 ExtraRow {
@@ -142,7 +142,7 @@ impl App {
                         }
                         true
                     };
-                    bilby_core::install::gog::save_extra(
+                    crumpet_fetch::install::gog::save_extra(
                         app.catalog().http().as_ref(),
                         &app.dirs_with(None),
                         game,
@@ -153,7 +153,7 @@ impl App {
                     )
                 }
             },
-            move |app, ui, saved: bilby_core::Result<std::path::PathBuf>| {
+            move |app, ui, saved: crumpet_fetch::Result<std::path::PathBuf>| {
                 app.extras_fetching.lock().unwrap().remove(&(game, extra));
                 match saved {
                     Ok(folder) => {

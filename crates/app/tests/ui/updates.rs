@@ -340,7 +340,7 @@ fn an_update_can_be_skipped_until_the_next_one() {
 fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
     let start_as = |store_app: &str| {
         init_backend();
-        bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+        crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
         let dirs = dirs_in(&temp_root());
         std::fs::create_dir_all(&dirs.config).unwrap();
         std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
@@ -426,19 +426,19 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
     // An older copy started later, from a shortcut that still points at it, finds the
     // newer one the store placed and hands over to it. The newer one does not.
     let state = State::load(&dirs.config.join("demo-state.json"));
-    let newer = bilby::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running));
+    let newer = crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running));
     assert_eq!(newer.as_ref(), Some(&launched[0]));
-    assert_eq!(bilby::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&launched[0])), None, "not to itself");
-    assert_eq!(bilby::newer_copy_in(&state, stand_in, &dirs, "999.0.0", Some(&running)), None, "not to an older one");
+    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&launched[0])), None, "not to itself");
+    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "999.0.0", Some(&running)), None, "not to an older one");
     std::fs::remove_file(&launched[0]).unwrap();
-    assert_eq!(bilby::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running)), None, "not to one that is gone");
+    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running)), None, "not to one that is gone");
 }
 
 #[cfg(target_os = "linux")]
 #[test]
 fn updating_bilby_from_the_library_also_asks_to_restart() {
     init_backend();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     std::fs::create_dir_all(&dirs.config).unwrap();
     let started: Arc<Mutex<Vec<PathBuf>>> = Arc::default();

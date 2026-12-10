@@ -66,7 +66,7 @@ format does not know makes the file no recipe at all.
   `umu` field names that id, and Proton then applies those fixes by itself. Without
   a recipe Bilby runs a program as `umu-default`: no game-specific fixes.
 - **Lutris** publishes its install scripts (`lutris.net/api/installers/<name>`).
-  They can run any command, so Bilby never follows one. `bilby-cli run-recipe
+  They can run any command, so Bilby never follows one. `crumpet-fetch run-recipe
   from-lutris <name>` drafts a run recipe from one: what a recipe can say is taken
   over, and everything else is listed apart for whoever writes the recipe to weigh.
 - **Heroic** keeps a small list of fixes of its own, under no stated licence, and
@@ -75,9 +75,9 @@ format does not know makes the file no recipe at all.
 ## The command-line program
 
 ```text
-bilby-cli run-recipe check <file>...          form, and what an install would do
-bilby-cli run-recipe index <folder> [file]    the one list that is published
-bilby-cli run-recipe from-lutris <name> [n]   a draft from Lutris's nth script
+crumpet-fetch run-recipe check <file>...          form, and what an install would do
+crumpet-fetch run-recipe index <folder> [file]    the one list that is published
+crumpet-fetch run-recipe from-lutris <name> [n]   a draft from Lutris's nth script
 ```
 
 ## What has and has not been tried

@@ -38,7 +38,7 @@ Sources:
 | Notices an app changing hands | Yes: a new publisher, or an AUR build that starts running an install script or downloading from a new host, is said on the page and asked about before the update | Not described elsewhere |
 | Similar apps from every source's own tags, set side by side | Yes | GNOME Software and Discover suggest within one catalog; none read compares across sources |
 | Linux package format, libc and emulation in the match | Yes | Komi describes CPU and OS matching |
-| Command-line twin | `bilby-cli` | UniGetUI, Gear Lever, AM have one; Komi and Obtainium do not describe one |
+| Command-line twin | `crumpet-fetch` | UniGetUI, Gear Lever, AM have one; Komi and Obtainium do not describe one |
 
 ## Feature by feature
 
@@ -122,7 +122,7 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 |---|---|---|
 | Favourites kept on the device | Komi | **New** |
 | Starred repositories from an account | Komi | **By design**: needs sign-in |
-| Export and import | Komi, Obtainium, UniGetUI | Yes, in Settings and from `bilby-cli`. A list brought in becomes favourites, not "installed". Not Obtainium's format |
+| Export and import | Komi, Obtainium, UniGetUI | Yes, in Settings and from `crumpet-fetch`. A list brought in becomes favourites, not "installed". Not Obtainium's format |
 | One list of what is being installed, queued and done | UniGetUI | **New**: Activity, at the top of the Library |
 | What the store's files take up, and leftovers | Warehouse (Flatpak data) | **New**, for what Bilby itself placed; spent installers are removed when asked |
 | Adopt apps that are already installed | Komi | Partly: Flatpaks, Steam games and the system's packages are listed, and can be opened, updated and removed. Snaps and loose AppImages are not found yet |

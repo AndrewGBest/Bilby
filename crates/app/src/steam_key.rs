@@ -1,5 +1,5 @@
 //! A Steam Web API key for the person's own account, kept to keep their hours and
-//! library up to date (see `bilby_signin::apikey`).
+//! library up to date (see `crumpet_fetch_signin::apikey`).
 //!
 //! Offered once, after a sign-in in Bilby's own window, and only taken on the
 //! person's word: an existing key is read from Steam's page; where there is none,
@@ -10,7 +10,7 @@
 
 use crate::text::l;
 use crate::{App, AppWindow, Store};
-use bilby_core::{secrets, Error};
+use crumpet_fetch::{secrets, Error};
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -116,7 +116,7 @@ impl App {
         let session = self.dirs.config.join("steam-session");
         self.job(
             move |app| (app.signin)(task, &session),
-            move |app, ui, said: bilby_core::Result<Option<String>>| {
+            move |app, ui, said: crumpet_fetch::Result<Option<String>>| {
                 let said = match said {
                     Ok(Some(line)) => answer_of(&line),
                     Ok(None) => Some(Answer::Word("closed".into())),
@@ -201,7 +201,7 @@ impl App {
         let _ = ui;
         self.job(
             move |app| (app.signin)("steam-key-revoke", &session), // (not shown)
-            move |app, ui, said: bilby_core::Result<Option<String>>| {
+            move |app, ui, said: crumpet_fetch::Result<Option<String>>| {
                 let revoked = matches!(said.ok().flatten().and_then(|line| answer_of(&line)), Some(Answer::Word(word)) if word == "revoked");
                 if revoked {
                     let _ = std::fs::remove_file(app.revoke_owed());

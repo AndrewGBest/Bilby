@@ -1,5 +1,5 @@
 [package]
-name = "bilby"
+name = "crumpet-store"
 description = "An app store that only shows what runs on your device"
 version.workspace = true
 edition.workspace = true
@@ -16,11 +16,11 @@ workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [[bin]]
-name = "bilby"
+name = "crumpet-store"
 path = "src/main.rs"
 
 [dependencies]
-bilby-core = { path = "../core" }
+crumpet-fetch = { path = "../core" }
 # Drawn with Skia, for its text: small light letters on a dark page come out even, where
 # FemtoVG draws their thin strokes fainter than the round ones. Skia tries the graphics
 # card (Vulkan, Direct3D or Metal), then OpenGL, then draws in software by itself.
@@ -42,7 +42,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 # to the window system's own events so they can be translated.
 [target.'cfg(not(target_os = "android"))'.dependencies]
 # Bilby's own torrent client. [Not built for Android yet.]
-bilby-core = { path = "../core", features = ["torrents", "keyring"] }
+crumpet-fetch = { path = "../core", features = ["torrents", "keyring"] }
 slint = { version = "1.19", default-features = false, features = ["unstable-winit-030", "system-tray"] }
 # The quiet sounds that go with moving about. Playback only: the sounds are made in
 # code, so no decoders are needed.
@@ -52,7 +52,7 @@ gilrs = "0.11"
 # Playing a store's trailers in the store's own window (see src/video.rs): a decoder
 # for the pictures (H.264; Cisco's OpenH264, built from its source and carried in the
 # program) and one for the sound (AAC). Reading the stream itself is Bilby's own code.
-# Loads Cisco's own build, fetched at run time (see bilby_core::openh264): one
+# Loads Cisco's own build, fetched at run time (see crumpet_fetch::openh264): one
 # compiled in from source would not be covered by Cisco's H.264 licence.
 openh264 = { version = "0.9", default-features = false, features = ["libloading"] }
 symphonia-core = "0.6"
@@ -67,9 +67,9 @@ wayland-backend = { version = "0.3", features = ["client_system"] }
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }
 
 # The window for signing in to another store on its own page. On Linux it is a separate
-# program (bilby-signin), so the store starts without the web engine being installed.
+# program (crumpet-fetch-signin), so the store starts without the web engine being installed.
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
-bilby-signin = { path = "../signin" }
+crumpet-fetch-signin = { path = "../signin" }
 
 [target.'cfg(target_os = "android")'.dependencies]
 slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility"] }

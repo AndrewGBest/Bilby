@@ -64,8 +64,8 @@ fn the_tv_says_how_long_something_was_played() {
 
 #[test]
 fn a_favourite_on_sale_shows_its_cut_and_the_person_is_told() {
-    use bilby_core::model::Discount;
-    use bilby_core::price_watch::Price;
+    use crumpet_fetch::model::Discount;
+    use crumpet_fetch::price_watch::Price;
     let seed = r#"{"settings":{"welcomed":true},"favourites":[
         {"id":"steam:620","name":"Portal 2"},{"id":"gog:7","name":"Messiah"}]}"#;
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
@@ -181,7 +181,7 @@ fn home_sets_apps_that_do_the_same_job_beside_one_the_person_has() {
         assert_eq!(row.look, 5);
         assert_eq!(row.note, "Apps that do the same job as one you have");
         // The one the person has first, then at least two to weigh against it.
-        let cards: Vec<bilby::AppCard> = row.apps.iter().collect();
+        let cards: Vec<crumpet_store::AppCard> = row.apps.iter().collect();
         assert!(cards.len() >= 3, "{shell:?}: {}", cards.len());
         assert_eq!(cards[0].name, "Firefox");
         assert!(cards[0].installed, "{shell:?}");
@@ -556,7 +556,7 @@ fn a_download_is_paused_resumed_or_let_go_from_its_page_and_the_library() {
 
 #[test]
 fn games_on_a_wishlist_join_the_favourites_once() {
-    use bilby_core::model::SourceKind;
+    use crumpet_fetch::model::SourceKind;
     let seed = r#"{"settings":{"welcomed":true},"favourites":[{"id":"gog:7","name":"Messiah"}],
         "gog":{"user":"48628349957132247","owned":[]}}"#;
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
@@ -575,7 +575,7 @@ fn games_on_a_wishlist_join_the_favourites_once() {
     assert_eq!(s.store().get_toast(), "");
     assert_eq!(ids().len(), 3);
     // One at a time is said by its name.
-    let one = bilby_core::state::Favourite {
+    let one = crumpet_fetch::state::Favourite {
         id: "steam:620".into(),
         name: "Portal 2".into(),
         author: String::new(),
@@ -789,7 +789,7 @@ fn a_projects_newest_release_is_news_from_its_makers() {
     let seed = r#"{"settings":{"welcomed":true},
         "library":[{"id":"github:tidewave/tidewave","name":"Tidewave","version":"3.0.0"}]}"#;
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
-    let posts: Vec<bilby::HomeNews> = s.store().get_home_news().iter().collect();
+    let posts: Vec<crumpet_store::HomeNews> = s.store().get_home_news().iter().collect();
     let post = posts.iter().find(|post| post.app.id == "github:tidewave/tidewave").expect("no news of Tidewave");
     assert_eq!(post.title, "Version 3.4.0", "the tag's v is not the version's");
     assert!(!post.text.is_empty() && !post.text.contains("##"), "{}", post.text);

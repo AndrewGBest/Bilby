@@ -12,7 +12,7 @@ The English text is written once, where it is used:
 
 It is gathered into crates/app/i18n/en.json. Each other language is a file beside
 it, English text to translated text (a list of forms for text that counts things).
-From those, crates/app/i18n/po/<language>/LC_MESSAGES/bilby.po is written for Slint,
+From those, crates/app/i18n/po/<language>/LC_MESSAGES/crumpet-store.po is written for Slint (Slint looks for the package's own name),
 which builds the translations into the program.
 """
 import glob, json, os, re, sys
@@ -249,7 +249,7 @@ def main():
             problems.append(f"{code}: {len(missing)} not translated, {len(stale)} no longer used")
         if not os.path.exists(path):
             wanted[path] = "{}\n"
-        wanted[os.path.join(I18N, "po", code, "LC_MESSAGES", "bilby.po")] = po_for(code, translations, interface)
+        wanted[os.path.join(I18N, "po", code, "LC_MESSAGES", "crumpet-store.po")] = po_for(code, translations, interface)
     changed = []
     for path, text in wanted.items():
         if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:

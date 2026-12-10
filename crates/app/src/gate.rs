@@ -49,7 +49,7 @@ pub(crate) enum Guarded {
     PlainHttp(String, AfterPlainHttp),
     /// Not a guard: installing option `.0` accepts these agreements for the person,
     /// and the question is whether they accept them.
-    Accept(i32, Vec<bilby_core::agreements::Agreement>),
+    Accept(i32, Vec<crumpet_fetch::agreements::Agreement>),
 }
 
 /// What goes on once the person has said to fetch an address over plain http.
@@ -65,18 +65,18 @@ pub(crate) enum AfterPlainHttp {
 
 impl App {
     /// What stands between the person and something for adults, right now.
-    pub(crate) fn gate_for_adult(&self) -> bilby_core::parental::Gate {
+    pub(crate) fn gate_for_adult(&self) -> crumpet_fetch::parental::Gate {
         let settings = self.state().settings;
         // Asked to show adult things as they are: that was the question, answered.
         if settings.adult_uncovered && !settings.family_mode {
-            return bilby_core::parental::Gate::Open;
+            return crumpet_fetch::parental::Gate::Open;
         }
-        let policy = bilby_core::parental::Policy {
+        let policy = crumpet_fetch::parental::Policy {
             family_mode: settings.family_mode,
             adult_on_home: settings.adult_on_home,
             up_to_age: settings.family_age,
         };
-        bilby_core::parental::to_open_adult(
+        crumpet_fetch::parental::to_open_adult(
             policy,
             !settings.pin_hash.is_empty(),
             settings.adult_confirmed,
@@ -335,7 +335,7 @@ impl App {
             *self.pending.lock().unwrap() = None;
             self.close_gate(ui);
             if yes {
-                bilby_core::http::allow_plain_http(&url);
+                crumpet_fetch::http::allow_plain_http(&url);
                 match then {
                     AfterPlainHttp::Install(index) => self.install(ui, index),
                     AfterPlainHttp::Plugin(from) => self.add_torrent_plugin(ui, &from),
@@ -417,7 +417,7 @@ impl App {
 
     /// Four digits were entered at the gate.
     pub fn gate_pin(self: &Arc<Self>, ui: &AppWindow, entry: &str) {
-        use bilby_core::parental;
+        use crumpet_fetch::parental;
         let store = ui.global::<Store>();
         match store.get_gate() {
             2 => {

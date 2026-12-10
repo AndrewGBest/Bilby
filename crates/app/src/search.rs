@@ -2,8 +2,8 @@
 
 use crate::text::{counted, l, plural};
 use crate::{i18n, App, AppWindow, Store};
-use bilby_core::catalog::SearchOutcome;
-use bilby_core::model::AppId;
+use crumpet_fetch::catalog::SearchOutcome;
+use crumpet_fetch::model::AppId;
 use slint::{ComponentHandle, ModelRc, SharedString};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
@@ -18,7 +18,7 @@ impl App {
         let mut titles: Vec<String> = self.catalog().categories();
         titles.extend(self.catalog().featured().into_iter().map(|row| row.title));
         titles.extend(self.collections.lock().unwrap().iter().map(|row| row.title.clone()));
-        titles.extend(bilby_core::categories::GAME_KINDS.iter().map(|kind| kind.title.to_string()));
+        titles.extend(crumpet_fetch::categories::GAME_KINDS.iter().map(|kind| kind.title.to_string()));
         let Some(title) = titles.into_iter().find(|title| title == name || i18n::tr(title) == name) else {
             *self.browsing.lock().unwrap() = None;
             return self.refresh(ui);
@@ -41,7 +41,7 @@ impl App {
         self.job(
             move |app| (app.catalog().category_lists(&title, 200), title),
             move |app, ui, (lists, title)| {
-                let apps = bilby_core::catalog::Catalog::in_turn(lists.clone(), 200);
+                let apps = crumpet_fetch::catalog::Catalog::in_turn(lists.clone(), 200);
                 // Only if this is still the category that is wanted, and no search has
                 // begun since: a search's results are not to be overwritten by it.
                 let mut browsing = app.browsing.lock().unwrap();
@@ -165,12 +165,12 @@ impl App {
             query.to_lowercase().ends_with(".flatpakref") && (!query.contains("://") || query.starts_with("file://"));
         if flatpakref {
             // (Such a file is a few lines: anything large by that name is not read.)
-            let path = bilby_core::torrent::local_path(&query);
+            let path = crumpet_fetch::torrent::local_path(&query);
             let small = std::fs::metadata(&path).is_ok_and(|file| file.is_file() && file.len() <= 64 * 1024);
             let app = small
                 .then(|| std::fs::read_to_string(&path).ok())
                 .flatten()
-                .and_then(|text| bilby_core::source::flathub::app_of_flatpakref(&text));
+                .and_then(|text| crumpet_fetch::source::flathub::app_of_flatpakref(&text));
             return match app {
                 Some(app) => self.open(ui, &format!("flathub:{app}")),
                 None => self.toast(ui, "That file is not one of Flathub's apps.", true),
@@ -250,7 +250,7 @@ impl App {
         let plugins = if long_enough { self.catalog().torrent_plugins() } else { Vec::new() };
         // The person's qBittorrent searches too, with the plugins installed in it.
         let qbittorrent = self.qbittorrent().filter(|_| long_enough);
-        let torrents_on = self.catalog().available_sources().contains(&bilby_core::model::SourceKind::Torrent)
+        let torrents_on = self.catalog().available_sources().contains(&crumpet_fetch::model::SourceKind::Torrent)
             && !settings.disabled_sources.iter().any(|name| name == "torrent"); // (not shown)
         let qbittorrent = qbittorrent.filter(|_| torrents_on);
         // And so does the person's Prowlarr or Jackett, with the sites set up in it.
@@ -267,8 +267,8 @@ impl App {
             self.job(
                 move |app| {
                     let http = app.catalog().http();
-                    let found = bilby_core::archive::search(http.as_ref(), &asked, unstated).unwrap_or_default();
-                    bilby_core::source::torrent::archive_as_apps(&found, 20)
+                    let found = crumpet_fetch::archive::search(http.as_ref(), &asked, unstated).unwrap_or_default();
+                    crumpet_fetch::source::torrent::archive_as_apps(&found, 20)
                 },
                 move |app, ui, found| {
                     if app.search_generation.load(Ordering::SeqCst) == generation {
@@ -283,8 +283,8 @@ impl App {
                 move |app| {
                     let http = app.catalog().http();
                     let found =
-                        bilby_core::indexers::search(http.as_ref(), &connection, kind, &asked).unwrap_or_default();
-                    bilby_core::source::torrent::found_by_site_as_apps(&found, 20)
+                        crumpet_fetch::indexers::search(http.as_ref(), &connection, kind, &asked).unwrap_or_default();
+                    crumpet_fetch::source::torrent::found_by_site_as_apps(&found, 20)
                 },
                 move |app, ui, found| {
                     if app.search_generation.load(Ordering::SeqCst) == generation {
@@ -298,10 +298,10 @@ impl App {
             self.job(
                 move |app| {
                     let http = app.catalog().http();
-                    let found = bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
+                    let found = crumpet_fetch::qbittorrent::sign_in(http.as_ref(), &connection)
                         .and_then(|session| session.search(&asked, std::time::Duration::from_secs(20)))
                         .unwrap_or_default();
-                    bilby_core::source::torrent::found_by_site_as_apps(&found, 20)
+                    crumpet_fetch::source::torrent::found_by_site_as_apps(&found, 20)
                 },
                 move |app, ui, found| {
                     if app.search_generation.load(Ordering::SeqCst) == generation {
@@ -325,7 +325,7 @@ impl App {
 
     /// What a torrent search plugin found, arriving after the rest: added to the
     /// results, at their end, if the page is still showing that search.
-    fn add_late_results(&self, ui: &AppWindow, query: &str, found: Vec<bilby_core::model::AppSummary>) {
+    fn add_late_results(&self, ui: &AppWindow, query: &str, found: Vec<crumpet_fetch::model::AppSummary>) {
         let store = ui.global::<Store>();
         // (Counted down on the interface's own thread, where every answer arrives.)
         let left = self.plugins_asked.load(Ordering::SeqCst);
@@ -411,6 +411,6 @@ impl App {
 
 /// How many tiles these results make: one an app found in several sources is shown
 /// once, as the page groups them (see `refresh`), and counted once.
-fn tiles(apps: &[bilby_core::model::AppSummary]) -> usize {
-    bilby_core::merge::group(apps.to_vec()).len()
+fn tiles(apps: &[crumpet_fetch::model::AppSummary]) -> usize {
+    crumpet_fetch::merge::group(apps.to_vec()).len()
 }

@@ -7,21 +7,21 @@ fn main() -> std::process::ExitCode {
     {
         let args: Vec<String> = std::env::args().skip(1).collect();
         if args.first().is_some_and(|a| a == "--signin") {
-            bilby_signin::main_with(&args[1..]);
+            crumpet_fetch_signin::main_with(&args[1..]);
         }
     }
     if std::env::args().skip(1).any(|a| a == "--version" || a == "-V") {
         println!("bilby {}", env!("CARGO_PKG_VERSION"));
         return std::process::ExitCode::SUCCESS;
     }
-    let options = match bilby::Options::from_args(std::env::args().skip(1)) {
+    let options = match crumpet_store::Options::from_args(std::env::args().skip(1)) {
         Ok(options) => options,
         Err(message) => {
             eprintln!("{message}");
             return std::process::ExitCode::from(2);
         }
     };
-    match bilby::run(options) {
+    match crumpet_store::run(options) {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("error: {e}");

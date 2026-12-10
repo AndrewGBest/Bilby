@@ -55,7 +55,7 @@ run the store against the demo catalog, how to see it as another device, and how
 drive it from a script. The short version:
 
 ```sh
-cargo run -p bilby -- --demo          # the store, with made-up apps and no network
+cargo run -p crumpet-store -- --demo          # the store, with made-up apps and no network
 cargo test --workspace                # every test; none need the internet
 ```
 
@@ -84,13 +84,13 @@ rules a change is reviewed against.
 **Where things go**
 
 - `crates/core` decides; `crates/app` shows. The core has no interface code and must
-  keep compiling for Android and iOS. Anything the interface shows, `bilby-cli` should
+  keep compiling for Android and iOS. Anything the interface shows, `crumpet-fetch` should
   be able to print.
 - The `.slint` files hold layout and no logic. They read properties of the global
   `Store` (`ui/types.slint`) and call its callbacks; the Rust side fills them in.
 - Anything that can be pressed can also be reached with Tab and pressed with Return.
   Use `Button`, or `Press` (`ui/widgets.slint`) where a bare `TouchArea` would go;
-  `cargo test -p bilby --test ui tab_reaches` fails otherwise.
+  `cargo test -p crumpet-store --test ui tab_reaches` fails otherwise.
 - The pieces in `ui/widgets.slint` are the way to draw the usual things: `Button`
   (filled only with `primary: true`, for the one thing a page is for),
   `ConfirmButton` for what cannot be undone, `TextField`, `ToggleRow`, `Callout`.
@@ -107,7 +107,7 @@ rules a change is reviewed against.
 
 - `cargo fmt` decides formatting (`rustfmt.toml`: 120 columns). Clippy must be clean.
 - No `unwrap()` or `expect()` on anything that comes from outside the program: a
-  file, the network, another program's output. Return `bilby_core::Result` and let
+  file, the network, another program's output. Return `crumpet_fetch::Result` and let
   the interface show the message. They are fine in tests and for things that cannot
   fail by construction.
 - Error messages are read by people. Write a sentence that says what happened and,

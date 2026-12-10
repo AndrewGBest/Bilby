@@ -8,11 +8,11 @@
 //! The tests are in the modules below, one per part of the store. What they share (a
 //! `Session` holding the window, and ways to press and find things in it) is here.
 
-use bilby::{build, App, AppCard, AppWindow, Options, PickLook, Shell, SourceChoice, Store, Theme, VersionChoice};
-use bilby_core::install::Dirs;
-use bilby_core::model::{AppId, AppSummary};
-use bilby_core::state::State;
-use bilby_core::Platform;
+use crumpet_store::{build, App, AppCard, AppWindow, Options, PickLook, Shell, SourceChoice, Store, Theme, VersionChoice};
+use crumpet_fetch::install::Dirs;
+use crumpet_fetch::model::{AppId, AppSummary};
+use crumpet_fetch::state::State;
+use crumpet_fetch::Platform;
 use i_slint_backend_testing::{ElementHandle, ElementRoot};
 use slint::platform::{Key, PointerEventButton, WindowEvent};
 use slint::{ComponentHandle, Model, SharedString};
@@ -107,9 +107,9 @@ fn start_with(preset: &str, shell: Shell, seed: Option<&str>) -> Session {
 }
 
 /// The same, on a made-up machine of the test's own.
-fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn bilby_core::os::Host>>) -> Session {
+fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn crumpet_fetch::os::Host>>) -> Session {
     init_backend();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let root = temp_root();
     let dirs = dirs_in(&root);
     let state_file = dirs.config.join("demo-state.json");
@@ -170,7 +170,7 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
         browser: Some(Arc::new(move |url: &str| {
             // As the real one does, it refuses anything that is not a plain https link.
             if !url.starts_with("https://") || url.chars().any(|c| c.is_whitespace() || c.is_control()) {
-                return Err(bilby_core::Error::Unsupported(format!("Refusing to open \"{url}\": not an https link")));
+                return Err(crumpet_fetch::Error::Unsupported(format!("Refusing to open \"{url}\": not an https link")));
             }
             browsed.lock().unwrap().push(PathBuf::from(url));
             Ok(())
@@ -235,7 +235,7 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
                     return Ok(None);
                 }
                 if session.join("no-answer").exists() {
-                    return Err(bilby_core::Error::Network("Steam did not answer.".into()));
+                    return Err(crumpet_fetch::Error::Network("Steam did not answer.".into()));
                 }
                 if session.join("no-times").exists() {
                     return Ok(Some(r#"{"steamid":"76561198000000001","owned":[620,440,10,730]}"#.to_string()));
@@ -517,7 +517,7 @@ fn start_unforced(preset: &str, seed: &str, controller: bool) -> (AppWindow, Arc
     init_backend();
     // The demo's downloads at once, as in `start_on`: run alone, a test would otherwise
     // wait for every made-up picture to arrive step by step.
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     let state_file = dirs.config.join("demo-state.json");
     std::fs::create_dir_all(&dirs.config).unwrap();
@@ -552,8 +552,8 @@ fn start_unforced(preset: &str, seed: &str, controller: bool) -> (AppWindow, Arc
 
 // ---- adult content, Family mode and the PIN ----
 
-fn adult_site() -> &'static bilby_core::source::web::Site {
-    bilby_core::source::web::sites().iter().find(|site| site.adult).unwrap()
+fn adult_site() -> &'static crumpet_fetch::source::web::Site {
+    crumpet_fetch::source::web::sites().iter().find(|site| site.adult).unwrap()
 }
 
 // ---- where downloads go ----

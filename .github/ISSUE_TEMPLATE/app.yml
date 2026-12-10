@@ -31,13 +31,13 @@ body:
     id: show
     attributes:
       label: What Bilby sees
-      description: Paste what `bilby-cli show <id>` prints, if you can. It lists the files it hid and why.
+      description: Paste what `crumpet-fetch show <id>` prints, if you can. It lists the files it hid and why.
       render: text
   - type: textarea
     id: device
     attributes:
       label: Your device
-      description: Paste what `bilby-cli device` prints, or name the system and processor.
+      description: Paste what `crumpet-fetch device` prints, or name the system and processor.
       render: text
     validations:
       required: true

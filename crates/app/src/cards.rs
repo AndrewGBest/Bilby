@@ -3,10 +3,10 @@
 use crate::pictures::{large_picture_for, own_icon, picture_for};
 use crate::text::{counted, initials, l, ratings_text};
 use crate::{i18n, App, AppCard, OptionRow, Store};
-use bilby_core::catalog::UpdateStatus;
-use bilby_core::install::{self, Action};
-use bilby_core::model::{human_size, AppId, AppSummary, InstallOption, SourceKind};
-use bilby_core::state::{Favourite, InstalledApp};
+use crumpet_fetch::catalog::UpdateStatus;
+use crumpet_fetch::install::{self, Action};
+use crumpet_fetch::model::{human_size, AppId, AppSummary, InstallOption, SourceKind};
+use crumpet_fetch::state::{Favourite, InstalledApp};
 use slint::{Model, ModelRc, SharedString, VecModel};
 
 /// How a listing shows something for adults: the card as it is, but for its logo,
@@ -85,7 +85,7 @@ pub(crate) const HIDDEN_BASE: i32 = 1000;
 
 /// The share of an app's ratings at five stars, then four, down to one. Empty when the
 /// breakdown is not known.
-pub(crate) fn spread_shares(rating: bilby_core::model::Rating) -> ModelRc<f32> {
+pub(crate) fn spread_shares(rating: crumpet_fetch::model::Rating) -> ModelRc<f32> {
     let total: u32 = rating.spread.iter().sum();
     if total == 0 {
         return ModelRc::default();
@@ -97,7 +97,7 @@ pub(crate) fn spread_shares(rating: bilby_core::model::Rating) -> ModelRc<f32> {
 pub(crate) fn option_row(o: &InstallOption) -> OptionRow {
     // Something another store installs is not a file: it goes by what pressing it
     // does ("Install with Steam"), with a line on what that means.
-    let handover = o.info.format == bilby_core::asset::Format::StoreApp;
+    let handover = o.info.format == crumpet_fetch::asset::Format::StoreApp;
     let (label, file) = match (handover, o.plan.verb.starts_with("Install")) {
         // (not shown)
         // "Portable archive · x86_64": each part by itself, the kind of file in words
@@ -115,7 +115,7 @@ pub(crate) fn option_row(o: &InstallOption) -> OptionRow {
         label,
         size: human_size(o.asset.size).into(),
         note: l(o.verdict.note.clone().unwrap_or_default()),
-        native: o.verdict.level == bilby_core::compat::Level::Native,
+        native: o.verdict.level == crumpet_fetch::compat::Level::Native,
         verified: install::checkable_digest(&o.asset).is_some() && o.plan.action != Action::ShowCommand,
         verb: l(&o.plan.verb),
         steps: ModelRc::new(VecModel::from(o.plan.steps.iter().map(l).collect::<Vec<_>>())),
@@ -164,8 +164,8 @@ pub(crate) fn picks_of_the_day(cards: &[AppCard], day: u64, how_many: usize) -> 
 
 /// Why a search found an app, for its card: what kind of match it was, in a word
 /// ("Tag"), and what matched ("notes").
-pub(crate) fn matched_text(why: &bilby_core::rank::Matched, app: &AppSummary) -> (SharedString, SharedString) {
-    use bilby_core::rank::Matched;
+pub(crate) fn matched_text(why: &crumpet_fetch::rank::Matched, app: &AppSummary) -> (SharedString, SharedString) {
+    use crumpet_fetch::rank::Matched;
     match why {
         Matched::Name => (l("Name"), app.name.clone().into()),
         Matched::Developer => (l("Developer"), app.author.clone().into()),
@@ -261,11 +261,11 @@ impl App {
         // A torrent a search found: how many were still fetching it, beside how
         // many had all of it.
         if app.id.source == SourceKind::Torrent {
-            let known = bilby_core::torrent::remembered(&app.id.key);
+            let known = crumpet_fetch::torrent::remembered(&app.id.key);
             // One from the Internet Archive says what is known of its rights there.
             match known.as_ref().map(|torrent| torrent.rights.as_str()).unwrap_or("") {
                 "" => {}
-                bilby_core::archive::UNSTATED => popularity = i18n::tr("Uploader stated no rights"),
+                crumpet_fetch::archive::UNSTATED => popularity = i18n::tr("Uploader stated no rights"),
                 // Whose word it is comes first: the tag is the uploader's, and unchecked.
                 _ => popularity = i18n::tr("Uploader-tagged free to share"),
             }
@@ -285,7 +285,7 @@ impl App {
         // Not a web app: opening one costs nothing, but the service may well not.
         let free = app.price.as_deref().is_none_or(|p| p.trim().is_empty())
             && app.id.source != SourceKind::Web
-            && bilby_core::refine::cost(app) == Some(0);
+            && crumpet_fetch::refine::cost(app) == Some(0);
         let price = if self.owns(&app.id) {
             i18n::tr("Owned")
         } else if free {
@@ -294,7 +294,7 @@ impl App {
             i18n::tr(&app.price.clone().unwrap_or_default())
         };
         let mut stat = match rating {
-            Some(r) => format!("★ {}  ·  {}", bilby_core::ratings::stars_text(r), i18n::tr(&ratings_text(r.count))),
+            Some(r) => format!("★ {}  ·  {}", crumpet_fetch::ratings::stars_text(r), i18n::tr(&ratings_text(r.count))),
             None => headline.clone(),
         };
         // On sale, unless it is already the person's: how much is off, and the usual price.
@@ -304,7 +304,7 @@ impl App {
         // The store itself and Longboard are made to be driven from the sofa.
         let made_for_it = self.store_app.as_ref().is_some_and(|own| own == &app.id)
             || (app.id.source == SourceKind::GitHub
-                && app.id.key.eq_ignore_ascii_case(bilby_core::source::web::LONGBOARD));
+                && app.id.key.eq_ignore_ascii_case(crumpet_fetch::source::web::LONGBOARD));
         let controls = match (app.controls.remote || made_for_it, app.controls.gamepad || made_for_it) {
             (true, true) => "Works with a remote control and a gamepad.",
             (true, false) => "Works with a remote control.",
@@ -316,9 +316,9 @@ impl App {
             stat = if stat.is_empty() { price } else { format!("{price}  ·  {stat}") };
         }
         // Shown although it does not run here: that is the one thing its tile says.
-        let not_here = app.install_label.as_deref() == Some(bilby_core::catalog::NOT_HERE);
+        let not_here = app.install_label.as_deref() == Some(crumpet_fetch::catalog::NOT_HERE);
         if not_here {
-            stat = i18n::tr(bilby_core::catalog::NOT_HERE);
+            stat = i18n::tr(crumpet_fetch::catalog::NOT_HERE);
         }
         if let Some(url) = &app.icon_url {
             self.icon_urls.lock().unwrap().insert(id.clone(), url.clone());
@@ -328,16 +328,16 @@ impl App {
             || app.installed_version.is_some()
             || self.installed_elsewhere(&app.id, &app.name);
         let has_update = matches!(self.updates.lock().unwrap().get(&id), Some(UpdateStatus::Available { .. }));
-        let rating_stars: SharedString = rating.map(bilby_core::ratings::stars_text).unwrap_or_default().into();
+        let rating_stars: SharedString = rating.map(crumpet_fetch::ratings::stars_text).unwrap_or_default().into();
         // A game whose anti-cheat keeps it from being played here says so first. On a
         // TV, what was made for a computer or a phone says so: it may want a mouse and
         // a keyboard, or a touch screen.
         let platform = self.platform.read().unwrap().clone();
-        let alert = bilby_core::anticheat::of(&app.id, &app.name, &platform)
+        let alert = crumpet_fetch::anticheat::of(&app.id, &app.name, &platform)
             .map(|blocked| blocked.alert())
             .unwrap_or_else(|| alert_of(app.warning.as_deref().unwrap_or("")));
         let alert = match app.made_for_other_than_tv() {
-            Some(other) if alert.is_empty() && platform.form_factor == bilby_core::platform::FormFactor::Tv => other,
+            Some(other) if alert.is_empty() && platform.form_factor == crumpet_fetch::platform::FormFactor::Tv => other,
             _ => alert,
         };
         AppCard {
@@ -377,13 +377,13 @@ impl App {
             discount: discount.into(),
             was: was.into(),
             controls: l(controls),
-            headline: if not_here { l(bilby_core::catalog::NOT_HERE) } else { l(headline) },
+            headline: if not_here { l(crumpet_fetch::catalog::NOT_HERE) } else { l(headline) },
             rating: if not_here { SharedString::new() } else { rating_stars },
             verified: app.verified,
             alert: l(alert),
-            installed_size: app.installed_size.map(bilby_core::model::human_size).unwrap_or_default().into(),
+            installed_size: app.installed_size.map(crumpet_fetch::model::human_size).unwrap_or_default().into(),
             // As it is here, once installed; else as its store says it will be.
-            size: app.installed_size.or(app.space).map(bilby_core::model::human_size).unwrap_or_default().into(),
+            size: app.installed_size.or(app.space).map(crumpet_fetch::model::human_size).unwrap_or_default().into(),
             more_sources: 0,
             source_hue: source_hue(app.id.source),
             more_hues: ModelRc::default(),

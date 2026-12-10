@@ -199,7 +199,7 @@ fn wishlist(http: &dyn Http, asked_with: &str, steamid: &str) -> Option<Vec<u32>
 }
 
 /// What the account owns and how long each was played, asked with the person's own
-/// Steam Web API key (kept in the keyring, see `bilby_signin::apikey`). An error from
+/// Steam Web API key (kept in the keyring, see `crumpet_fetch_signin::apikey`). An error from
 /// here never repeats the address, because the key is in it: a refusal is said as
 /// `Error::Status` with Steam's own address and the code.
 pub fn owned_with_key(http: &dyn Http, key: &str, steamid: &str) -> Result<Account> {

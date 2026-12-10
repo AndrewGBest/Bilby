@@ -6,7 +6,7 @@
 //!
 //! [Run for real in an Android 14 emulator. Not tried on a phone or an Android TV.]
 
-use bilby_core::{Error, Result};
+use crumpet_fetch::{Error, Result};
 use jni::objects::{JClass, JObject, JString, JValue};
 use jni::refs::Global;
 use jni::{jni_sig, jni_str, Env};

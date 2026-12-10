@@ -1,9 +1,9 @@
 //! A game's achievements on its page: which the person has earned and when, and
-//! how rare each of the others is (see `bilby_core::achievements`).
+//! how rare each of the others is (see `crumpet_fetch::achievements`).
 
 use crate::{App, AppWindow, Store};
-use bilby_core::achievements::Achievement;
-use bilby_core::model::{AppId, SourceKind};
+use crumpet_fetch::achievements::Achievement;
+use crumpet_fetch::model::{AppId, SourceKind};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
@@ -30,15 +30,15 @@ impl App {
             return;
         }
         let generation = self.steam_generation.load(Ordering::SeqCst);
-        let language = bilby_core::source::steam::language_name(crate::i18n::language()).unwrap_or("english"); // (not shown)
+        let language = crumpet_fetch::source::steam::language_name(crate::i18n::language()).unwrap_or("english"); // (not shown)
         let id = id.to_string();
         self.job(
             move |app| {
-                let key = app.keeper.take(bilby_core::secrets::STEAM_KEY).ok_or(bilby_core::Error::Cancelled)?;
+                let key = app.keeper.take(crumpet_fetch::secrets::STEAM_KEY).ok_or(crumpet_fetch::Error::Cancelled)?;
                 let http = app.catalog().http();
-                bilby_core::achievements::steam(http.as_ref(), &key, &steamid, game, language)
+                crumpet_fetch::achievements::steam(http.as_ref(), &key, &steamid, game, language)
             },
-            move |app, ui, found: bilby_core::Result<Option<Vec<Achievement>>>| {
+            move |app, ui, found: crumpet_fetch::Result<Option<Vec<Achievement>>>| {
                 // Signed out, or in as someone else, meanwhile; or another page open.
                 let store = ui.global::<Store>();
                 if app.steam_generation.load(Ordering::SeqCst) != generation
@@ -48,12 +48,12 @@ impl App {
                 }
                 match found {
                     Ok(Some(list)) => app.show_achievements(ui, &list),
-                    Ok(None) | Err(bilby_core::Error::Cancelled) => {}
+                    Ok(None) | Err(crumpet_fetch::Error::Cancelled) => {}
                     // Said where problems are written down, without what was asked.
                     Err(e) => {
                         let why = match e {
-                            bilby_core::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
-                            bilby_core::Error::Network(_) => "the network".to_string(),              // (not shown)
+                            crumpet_fetch::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
+                            crumpet_fetch::Error::Network(_) => "the network".to_string(),              // (not shown)
                             _ => "an answer that could not be read".to_string(),                     // (not shown)
                         };
                         eprintln!("bilby: Steam did not say which achievements were earned: {why}");
@@ -76,14 +76,14 @@ impl App {
         let locale = gog_locale(crate::i18n::language());
         let id = id.to_string();
         self.job(
-            move |app| -> bilby_core::Result<Option<Vec<Achievement>>> {
+            move |app| -> crumpet_fetch::Result<Option<Vec<Achievement>>> {
                 let Some(client) = app.gog_client_of(game)? else { return Ok(None) };
                 let (access, user) = app.gog_game_access(&client, generation)?;
                 let http = app.catalog().http();
-                match bilby_core::achievements::gog(http.as_ref(), &access, &client.id, &user, locale) {
+                match crumpet_fetch::achievements::gog(http.as_ref(), &access, &client.id, &user, locale) {
                     // A language GOG does not take: in English, then.
-                    Err(bilby_core::Error::Status { code: 400, .. }) if locale != "en-US" => {
-                        bilby_core::achievements::gog(http.as_ref(), &access, &client.id, &user, "en-US")
+                    Err(crumpet_fetch::Error::Status { code: 400, .. }) if locale != "en-US" => {
+                        crumpet_fetch::achievements::gog(http.as_ref(), &access, &client.id, &user, "en-US")
                         // (not shown)
                     }
                     other => other,
@@ -101,8 +101,8 @@ impl App {
                     Ok(None) => {}
                     Err(e) => {
                         let why = match e {
-                            bilby_core::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
-                            bilby_core::Error::Network(_) => "the network".to_string(),              // (not shown)
+                            crumpet_fetch::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
+                            crumpet_fetch::Error::Network(_) => "the network".to_string(),              // (not shown)
                             _ => "an answer that could not be read".to_string(),                     // (not shown)
                         };
                         eprintln!("bilby: GOG did not say which achievements were earned: {why}");
@@ -116,19 +116,19 @@ impl App {
     /// which is where GOG names it): learnt once a session, from what its cloud saves
     /// noted where they did, else from GOG. One look at a time at a game, with its
     /// saves': both unpack the same file.
-    fn gog_client_of(&self, game: u64) -> bilby_core::Result<Option<bilby_core::gog_saves::Client>> {
+    fn gog_client_of(&self, game: u64) -> crumpet_fetch::Result<Option<crumpet_fetch::gog_saves::Client>> {
         if let Some(known) = self.gog_clients.lock().unwrap().get(&game).cloned() {
             return Ok(known);
         }
         let lock = self.saves_locks.lock().unwrap().entry(game).or_default().clone();
         let _one_at_a_time = lock.lock().unwrap_or_else(|e| e.into_inner());
         let folder = self.dirs.cache.join("gog-saves");
-        let noted: Option<bilby_core::gog_saves::Setup> = std::fs::read_to_string(folder.join(format!("{game}.json")))
+        let noted: Option<crumpet_fetch::gog_saves::Setup> = std::fs::read_to_string(folder.join(format!("{game}.json")))
             .ok()
             .and_then(|text| serde_json::from_str(&text).ok());
         let client = match noted {
             Some(setup) => setup.client,
-            None => bilby_core::gog_saves::client_of(self.catalog().http().as_ref(), &folder, game)?,
+            None => crumpet_fetch::gog_saves::client_of(self.catalog().http().as_ref(), &folder, game)?,
         };
         self.gog_clients.lock().unwrap().insert(game, client.clone());
         Ok(client)
@@ -139,9 +139,9 @@ impl App {
     /// game does not ask GOG each time.
     fn gog_game_access(
         &self,
-        client: &bilby_core::gog_saves::Client,
+        client: &crumpet_fetch::gog_saves::Client,
         generation: u64,
-    ) -> bilby_core::Result<(String, String)> {
+    ) -> crumpet_fetch::Result<(String, String)> {
         const FOR: std::time::Duration = std::time::Duration::from_secs(45 * 60);
         if let Some((access, user, had, of)) = self.gog_game_keys.lock().unwrap().get(&client.id) {
             if *of == generation && had.elapsed() < FOR {
@@ -162,7 +162,7 @@ impl App {
         let store = ui.global::<Store>();
         let earned = list.iter().filter(|one| one.earned.is_some()).count();
         let total = list.len();
-        let now = bilby_core::state::now_unix();
+        let now = crumpet_fetch::state::now_unix();
         let rows: Vec<crate::AchievementRow> = list
             .iter()
             .filter(|one| one.earned.is_some() || !one.hidden)
@@ -170,7 +170,7 @@ impl App {
                 let when = match one.earned {
                     Some(0) => crate::l("Earned"),
                     Some(at) => {
-                        let ago = bilby_core::model::age_label(&bilby_core::model::date_from_unix(at as i64), now);
+                        let ago = crumpet_fetch::model::age_label(&crumpet_fetch::model::date_from_unix(at as i64), now);
                         // "3 days ago" is put into the person's language first, as in
                         // `played_text`.
                         crate::l(format!("Earned {}", crate::l(ago)))

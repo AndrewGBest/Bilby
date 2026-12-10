@@ -1,9 +1,9 @@
 //! Comet, standing in for GOG Galaxy while a GOG game the store started is running,
 //! so that what the game records (achievements, statistics, leaderboards) reaches
-//! the person's GOG account (see `bilby_core::galaxy`).
+//! the person's GOG account (see `crumpet_fetch::galaxy`).
 
 use crate::App;
-use bilby_core::galaxy;
+use crumpet_fetch::galaxy;
 use std::collections::HashMap;
 use std::sync::{Arc, MutexGuard};
 
@@ -69,7 +69,7 @@ impl App {
         }
         self.galaxy_service_for(program);
         if let Err(e) = self.start_galaxy() {
-            bilby_core::install::journal::note(format!(
+            crumpet_fetch::install::journal::note(format!(
                 "Comet could not be started, so what this game records may not reach your GOG account: {e}"
             ));
         }
@@ -137,7 +137,7 @@ impl App {
     /// starts all the same, the install log says why, and it is not tried again for
     /// a day, so that a start is not held up each time.
     fn galaxy_service_for(&self, program: &std::path::Path) {
-        use bilby_core::winrun;
+        use crumpet_fetch::winrun;
         let Some(folder) = winrun::folder_of(&self.dirs, program) else { return };
         let prefix = folder.join("prefix"); // (not shown)
         let failed = folder.join(".galaxy-service-failed"); // (not shown)
@@ -147,9 +147,9 @@ impl App {
         if galaxy::has_service(&prefix) || lately {
             return;
         }
-        let put = (|| -> bilby_core::Result<bool> {
+        let put = (|| -> crumpet_fetch::Result<bool> {
             let runner = winrun::find_runner(&self.dirs).ok_or_else(|| {
-                bilby_core::error::Error::Unsupported("What runs Windows programs is not on this device.".into())
+                crumpet_fetch::error::Error::Unsupported("What runs Windows programs is not on this device.".into())
             })?;
             let service = match galaxy::find_service(&self.dirs) {
                 Some(service) => service,
@@ -160,14 +160,14 @@ impl App {
         match put {
             Ok(true) => {
                 let _ = std::fs::remove_file(&failed);
-                bilby_core::install::journal::note(
+                crumpet_fetch::install::journal::note(
                     "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.",
                 );
             }
             Ok(false) => {}
             Err(e) => {
                 let _ = std::fs::write(&failed, e.to_string());
-                bilby_core::install::journal::note(format!(
+                crumpet_fetch::install::journal::note(format!(
                     "GOG Galaxy's service could not be set up in this game's Windows, so if the game looks for it, what it records may not reach your GOG account: {e}"
                 ));
             }
@@ -180,9 +180,9 @@ impl App {
     /// game would lose it): the person is told, in the install log.
     #[cfg(target_os = "linux")]
     fn galaxy_still_given(&self) {
-        let now = self.keeper.take(bilby_core::secrets::GOG).map(|key| galaxy::fingerprint(&key));
+        let now = self.keeper.take(crumpet_fetch::secrets::GOG).map(|key| galaxy::fingerprint(&key));
         if now.is_some() && now != self.galaxy().given {
-            bilby_core::install::journal::note(
+            crumpet_fetch::install::journal::note(
                 "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.",
             );
         }
@@ -192,8 +192,8 @@ impl App {
     fn galaxy_still_given(&self) {}
 
     #[cfg(target_os = "linux")]
-    fn start_galaxy(self: &Arc<Self>) -> bilby_core::Result<()> {
-        use bilby_core::error::Error;
+    fn start_galaxy(self: &Arc<Self>) -> crumpet_fetch::Result<()> {
+        use crumpet_fetch::error::Error;
         use std::sync::atomic::Ordering;
         // One start at a time; a game that comes while one is under way is served by it.
         let finishing = {
@@ -228,8 +228,8 @@ impl App {
     /// Everything that takes time, without holding `galaxy`: Comet fetched where it
     /// is not here yet, the keys and name had, and Comet started with them.
     #[cfg(target_os = "linux")]
-    fn prepare_galaxy(self: &Arc<Self>, generation: u64) -> bilby_core::Result<(galaxy::Running, Vec<u8>)> {
-        use bilby_core::error::Error;
+    fn prepare_galaxy(self: &Arc<Self>, generation: u64) -> crumpet_fetch::Result<(galaxy::Running, Vec<u8>)> {
+        use crumpet_fetch::error::Error;
         // Galaxy itself, or a Comet another launcher started (for which account is not
         // known): games will speak to that one, and a second cannot listen beside it.
         if galaxy::port_taken() {
@@ -246,7 +246,7 @@ impl App {
         // and Comet must be given the one that works now.
         let access = self.gog_working_key(std::time::Duration::from_secs(30 * 60), false)?;
         let signed_out = || Error::Unsupported("Sign in to GOG in Settings.".into());
-        let lasting = self.keeper.take(bilby_core::secrets::GOG).ok_or_else(signed_out)?;
+        let lasting = self.keeper.take(crumpet_fetch::secrets::GOG).ok_or_else(signed_out)?;
         let user = self.gog.read().unwrap().as_ref().map(|account| account.user.clone()).ok_or_else(signed_out)?;
         let known = self.galaxy().name.clone().filter(|(of, _)| *of == generation);
         let name = match known {
@@ -276,7 +276,7 @@ impl App {
     }
 
     #[cfg(not(target_os = "linux"))]
-    fn start_galaxy(self: &Arc<Self>) -> bilby_core::Result<()> {
-        Err(bilby_core::error::Error::Unsupported("Comet is not made for this system.".into()))
+    fn start_galaxy(self: &Arc<Self>) -> crumpet_fetch::Result<()> {
+        Err(crumpet_fetch::error::Error::Unsupported("Comet is not made for this system.".into()))
     }
 }

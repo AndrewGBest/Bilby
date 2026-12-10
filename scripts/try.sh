@@ -12,15 +12,15 @@
 # second run starts where the first left off. Remove it to start clean:
 #   rm -rf "${TMPDIR:-/tmp}/bilby-try"
 #
-# Needs xvfb-run. BILBY=path/to/bilby runs another build (default: target/debug/bilby).
+# Needs xvfb-run. BILBY=path/to/bilby runs another build (default: target/debug/crumpet-store).
 set -eu
 
 [ $# -ge 1 ] || { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
 out=$1; shift
 root=$(cd "$(dirname "$0")/.." && pwd)
-bilby=${BILBY:-$root/target/debug/bilby}
+bilby=${BILBY:-$root/target/debug/crumpet-store}
 home=${TMPDIR:-/tmp}/bilby-try
-[ -x "$bilby" ] || { echo "No program at $bilby: run 'cargo build -p bilby' first." >&2; exit 1; }
+[ -x "$bilby" ] || { echo "No program at $bilby: run 'cargo build -p crumpet-store' first." >&2; exit 1; }
 command -v xvfb-run >/dev/null || { echo "xvfb-run is not installed." >&2; exit 1; }
 
 mkdir -p "$home"

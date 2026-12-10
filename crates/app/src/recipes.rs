@@ -1,11 +1,11 @@
 //! Run recipes on an app's page: which one a Windows program is set up with, the
 //! person's choice of another or of none, and their word on whether it worked
-//! (see `bilby_core::runrecipe`).
+//! (see `crumpet_fetch::runrecipe`).
 
 use crate::{l, App, AppWindow, RecipeRow, Store};
-use bilby_core::model::InstallOption;
-use bilby_core::runrecipe::{self, Offer};
-use bilby_core::winrun;
+use crumpet_fetch::model::InstallOption;
+use crumpet_fetch::runrecipe::{self, Offer};
+use crumpet_fetch::winrun;
 use slint::{ComponentHandle, ModelRc, VecModel};
 use std::sync::Arc;
 
@@ -43,7 +43,7 @@ impl App {
     fn recipe_system(&self) -> String {
         let platform = self.platform.read().unwrap();
         let family =
-            platform.linux.as_ref().map(|linux| linux.family).unwrap_or(bilby_core::platform::LinuxFamily::Other);
+            platform.linux.as_ref().map(|linux| linux.family).unwrap_or(crumpet_fetch::platform::LinuxFamily::Other);
         runrecipe::system_of(family).to_string()
     }
 
@@ -62,7 +62,7 @@ impl App {
     fn windows_installer(&self) -> Option<(String, String)> {
         let current = self.current.lock().unwrap();
         let option: &InstallOption = current.release()?.options.first()?;
-        (option.plan.action == bilby_core::install::Action::WindowsApp)
+        (option.plan.action == crumpet_fetch::install::Action::WindowsApp)
             .then(|| (option.asset.name.clone(), option.asset.url.clone()))
     }
 
@@ -88,7 +88,7 @@ impl App {
                 let own = app.dirs.config.join("run-recipes");
                 Ok((runrecipe::offers(app.catalog().http().as_ref(), &own, &name, &url), app.recipe_system()))
             },
-            move |app, ui, found: bilby_core::Result<(Vec<Offer>, String)>| {
+            move |app, ui, found: crumpet_fetch::Result<(Vec<Offer>, String)>| {
                 let store = ui.global::<Store>();
                 if store.get_app().id != this.as_str() {
                     return;
@@ -169,7 +169,7 @@ impl App {
                 // Is there something only an install puts in?
                 Ok(recipe.is_some_and(|recipe| !recipe.winetricks.is_empty() || !recipe.files.is_empty()))
             },
-            move |app, ui, done: bilby_core::Result<bool>| match done {
+            move |app, ui, done: crumpet_fetch::Result<bool>| match done {
                 Ok(again) => {
                     app.load_recipes(ui);
                     if again {
@@ -200,7 +200,7 @@ impl App {
             Some(_) => "ge",    // (not shown)
             None => "standard", // (not shown)
         };
-        let vote = bilby_core::report::Vote {
+        let vote = crumpet_fetch::report::Vote {
             issue: u64::try_from(store.get_vote_issue()).unwrap_or(0),
             works,
             system: self.recipe_system(),
@@ -224,7 +224,7 @@ impl App {
                             false,
                         );
                     }
-                    Err(e) if bilby_core::report::needs_permission(&e) => {
+                    Err(e) if crumpet_fetch::report::needs_permission(&e) => {
                         app.update_state(ui, |state| state.settings.github_writes = false);
                         if still_here {
                             store.set_vote_state(ASKING_LEAVE);

@@ -5,11 +5,11 @@ use crate::gate::Guarded;
 use crate::options::Picked;
 use crate::text::{l, plural};
 use crate::{i18n, sound, App, AppWindow, Shell, SourceChoice, Store, Theme, WindowsApp, ICON_PNG};
-use bilby_core::install::{self, Dirs};
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::platform::{FormFactor, Os};
-use bilby_core::state::Settings;
-use bilby_core::{Catalog, Platform};
+use crumpet_fetch::install::{self, Dirs};
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::platform::{FormFactor, Os};
+use crumpet_fetch::state::Settings;
+use crumpet_fetch::{Catalog, Platform};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -45,8 +45,8 @@ pub enum Change {
 /// The country the system is set to, for prices: the United States where it does not say.
 pub(crate) fn system_country() -> String {
     sys_locale::get_locale()
-        .and_then(|locale| bilby_core::region::country_of(&locale))
-        .or_else(bilby_core::region::from_env)
+        .and_then(|locale| crumpet_fetch::region::country_of(&locale))
+        .or_else(crumpet_fetch::region::from_env)
         .unwrap_or_else(|| "US".to_string())
 }
 
@@ -132,7 +132,7 @@ pub(crate) fn make_catalog(platform: &Platform, demo: bool, settings: &Settings,
             .filter(|t| !t.trim().is_empty())
             .or_else(|| std::env::var("GITHUB_TOKEN").ok());
         // Prices are those of the country the person chose, else the system's own.
-        let country = bilby_core::region::country(&settings.country).unwrap_or_else(system_country);
+        let country = crumpet_fetch::region::country(&settings.country).unwrap_or_else(system_country);
         Catalog::live_in(platform.clone(), token, dirs.cache.clone(), &country)
     };
     catalog.include_prereleases = settings.include_prereleases;
@@ -142,14 +142,14 @@ pub(crate) fn make_catalog(platform: &Platform, demo: bool, settings: &Settings,
         settings
             .own_sources
             .iter()
-            .map(|own| bilby_core::source::own::Added { name: own.name.clone(), url: own.url.clone() })
+            .map(|own| crumpet_fetch::source::own::Added { name: own.name.clone(), url: own.url.clone() })
             .collect(),
     );
     catalog.use_torrent_plugins(crate::torrents::plugins_folder(dirs), dirs.cache.join("qbt"));
     // (The made-up demo catalog has it off already: the list names real apps.)
     catalog.essentials = catalog.essentials && !settings.hide_essentials;
-    catalog.prefer = bilby_core::compat::Prefer::named(&settings.prefer_kind);
-    catalog.set_parental(bilby_core::parental::Policy {
+    catalog.prefer = crumpet_fetch::compat::Prefer::named(&settings.prefer_kind);
+    catalog.set_parental(crumpet_fetch::parental::Policy {
         family_mode: settings.family_mode,
         adult_on_home: settings.adult_on_home,
         up_to_age: settings.family_age,
@@ -195,18 +195,18 @@ impl App {
         store.set_gog_playtime(!settings.leave_gog_playtime);
         // GOG games are started (and timed) by the store on Linux only.
         store.set_gog_playtime_possible(cfg!(target_os = "linux"));
-        store.set_gog_galaxy_possible(bilby_core::galaxy::release().is_some());
+        store.set_gog_galaxy_possible(crumpet_fetch::galaxy::release().is_some());
         store.set_show_essentials(!settings.hide_essentials);
         store.set_show_everything(settings.show_everything);
         // Offered only on the real device, where what it needs was looked for.
         let possible = self.real_device && self.platform.read().unwrap().could_run_windows();
         store.set_windows_possible(possible);
         // Bilby is becoming Crumpet Store: on Android, another app, so what is the
-        // person's is carried across by copying (see `bilby_core::state::for_moving`).
-        store.set_move_to_crumpet(self.platform.read().unwrap().os == bilby_core::platform::Os::Android);
+        // person's is carried across by copying (see `crumpet_fetch::state::for_moving`).
+        store.set_move_to_crumpet(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Android);
         store.set_windows_apps(possible && !settings.hide_windows_apps);
         // How they run: in general, and what each installed one does differently.
-        use bilby_core::winrun::{self, Choices, Proton};
+        use crumpet_fetch::winrun::{self, Choices, Proton};
         let general = Choices::read(&winrun::general_choices(&self.dirs));
         store.set_windows_proton(i32::from(general.proton == Proton::Ge));
         store.set_windows_overlay(general.overlay == Some(true));
@@ -240,8 +240,8 @@ impl App {
         store.set_windows_installed(ModelRc::new(VecModel::from(installed)));
         store.set_auto_update(settings.auto_update);
         store.set_close_to_tray(!settings.quit_on_close);
-        store.set_prefer_kind(bilby_core::compat::Prefer::named(&settings.prefer_kind).number());
-        store.set_prefer_applies(self.platform.read().unwrap().os == bilby_core::platform::Os::Linux);
+        store.set_prefer_kind(crumpet_fetch::compat::Prefer::named(&settings.prefer_kind).number());
+        store.set_prefer_applies(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Linux);
         store.set_own_sources(ModelRc::new(VecModel::from(
             settings
                 .own_sources
@@ -328,14 +328,14 @@ impl App {
         );
         store.set_languages(ModelRc::new(VecModel::from(languages)));
         // The countries, the same way: the system's own first, named.
-        let chosen = bilby_core::region::country(&settings.country);
+        let chosen = crumpet_fetch::region::country(&settings.country);
         let mut countries = vec![SourceChoice {
             id: SharedString::new(),
-            label: format!("{} ({})", i18n::tr("System"), bilby_core::region::name_of(&system_country())).into(),
+            label: format!("{} ({})", i18n::tr("System"), crumpet_fetch::region::name_of(&system_country())).into(),
             on: chosen.is_none(),
             count: 0,
         }];
-        countries.extend(bilby_core::region::countries().iter().map(|(code, name)| SourceChoice {
+        countries.extend(crumpet_fetch::region::countries().iter().map(|(code, name)| SourceChoice {
             id: code.into(),
             label: name.into(),
             on: chosen.as_deref() == Some(code.as_str()),
@@ -500,7 +500,7 @@ impl App {
     /// The folder of an installed Windows app, by the app's id.
     pub(crate) fn windows_folder(&self, id: &str) -> Option<PathBuf> {
         let path = self.state().installed(id)?.path.clone()?;
-        bilby_core::winrun::folder_of(&self.dirs, std::path::Path::new(&path))
+        crumpet_fetch::winrun::folder_of(&self.dirs, std::path::Path::new(&path))
     }
 
     /// Change how Windows apps run: in general, or (given an id) for one app alone.
@@ -509,9 +509,9 @@ impl App {
         &self,
         ui: &AppWindow,
         id: Option<&str>,
-        change: impl FnOnce(&mut bilby_core::winrun::Choices),
+        change: impl FnOnce(&mut crumpet_fetch::winrun::Choices),
     ) {
-        use bilby_core::winrun::{self, Choices};
+        use crumpet_fetch::winrun::{self, Choices};
         let file = match id {
             None => winrun::general_choices(&self.dirs),
             Some(id) => match self.windows_folder(id) {
@@ -530,7 +530,7 @@ impl App {
     /// Change the country whose prices the stores are asked for. An empty code means
     /// the system's own.
     pub fn set_country(self: &Arc<Self>, ui: &AppWindow, code: &str) {
-        let known = code.is_empty() || bilby_core::region::countries().iter().any(|(known, _)| known == code);
+        let known = code.is_empty() || crumpet_fetch::region::countries().iter().any(|(known, _)| known == code);
         if !known || self.state().settings.country == code {
             return;
         }
@@ -550,7 +550,7 @@ impl App {
     /// The country after this one in the list (or before it), and round again: for a remote.
     pub fn step_country(self: &Arc<Self>, ui: &AppWindow, forward: bool) {
         let mut codes = vec![""];
-        codes.extend(bilby_core::region::countries().iter().map(|(code, _)| code.as_str()));
+        codes.extend(crumpet_fetch::region::countries().iter().map(|(code, _)| code.as_str()));
         let now = self.state().settings.country;
         let at = codes.iter().position(|code| *code == now).unwrap_or(0);
         let next = if forward { at + 1 } else { at + codes.len() - 1 } % codes.len();
@@ -590,17 +590,17 @@ impl App {
         self.toast(ui, "Looking at that address…", false);
         let address = url.clone();
         self.job(
-            move |app| bilby_core::source::own::look(app.catalog().http().as_ref(), &address),
+            move |app| crumpet_fetch::source::own::look(app.catalog().http().as_ref(), &address),
             move |app, ui, found| match found {
                 Ok((name, apps)) => {
                     // Two sources may not go by the same short name: their apps' ids would clash.
                     let taken = |candidate: &str| {
-                        let slug = bilby_core::source::own::slug(candidate);
+                        let slug = crumpet_fetch::source::own::slug(candidate);
                         app.state()
                             .settings
                             .own_sources
                             .iter()
-                            .any(|own| bilby_core::source::own::slug(&own.name) == slug)
+                            .any(|own| crumpet_fetch::source::own::slug(&own.name) == slug)
                     };
                     let mut called = name.clone();
                     let mut n = 2;
@@ -608,7 +608,7 @@ impl App {
                         called = format!("{name} {n}");
                         n += 1;
                     }
-                    let own = bilby_core::state::OwnSource { name: called.clone(), url: url.clone() };
+                    let own = crumpet_fetch::state::OwnSource { name: called.clone(), url: url.clone() };
                     app.update_state(ui, |state| state.settings.own_sources.push(own));
                     app.rebuild_catalog();
                     app.collections.lock().unwrap().clear();
@@ -618,7 +618,7 @@ impl App {
                     let apps = if apps == 1 { "1 app".to_string() } else { format!("{apps} apps") };
                     app.toast(ui, &format!("Added “{called}”: {apps}"), false);
                 }
-                Err(bilby_core::Error::PlainHttp { url, host }) => {
+                Err(crumpet_fetch::Error::PlainHttp { url, host }) => {
                     app.ask_plain_http(ui, &url, &host, None, crate::gate::AfterPlainHttp::OwnSource(url.clone()))
                 }
                 Err(e) => app.toast(ui, &format!("Not added. {e}"), true),
@@ -648,10 +648,10 @@ impl App {
         store.set_storage_measuring(true);
         let (downloads, library) = (self.downloads_folder(), self.state().library);
         self.job(
-            move |app| bilby_core::storage::measure(&app.dirs, &downloads, &library),
+            move |app| crumpet_fetch::storage::measure(&app.dirs, &downloads, &library),
             |app, ui, report| {
                 let store = ui.global::<Store>();
-                let size = bilby_core::model::human_size;
+                let size = crumpet_fetch::model::human_size;
                 let rooms: Vec<crate::Fact> = report
                     .rooms
                     .iter()
@@ -691,8 +691,8 @@ impl App {
         if found.is_empty() {
             return;
         }
-        let (gone, bytes) = bilby_core::storage::remove_leftovers(&found);
-        let room = bilby_core::model::human_size(bytes);
+        let (gone, bytes) = crumpet_fetch::storage::remove_leftovers(&found);
+        let room = crumpet_fetch::model::human_size(bytes);
         self.toast(ui, &format!("Installers removed: {gone}. Room given back: {room}."), false);
         self.measure_storage(ui);
     }
@@ -713,7 +713,7 @@ impl App {
     }
 
     /// Keep this device's list of apps in a folder kept in sync between the person's
-    /// devices, and bring in the others' (see `bilby_core::sync`). Empty to stop.
+    /// devices, and bring in the others' (see `crumpet_fetch::sync`). Empty to stop.
     pub fn set_sync_folder(&self, ui: &AppWindow, folder: &str) {
         let folder = folder.trim().to_string();
         if !folder.is_empty() && !std::path::Path::new(&folder).is_absolute() {
@@ -728,7 +728,7 @@ impl App {
         ui.global::<Store>().set_sync_problem(false);
         self.update_state(ui, |state| {
             if state.settings.device_id.is_empty() {
-                state.settings.device_id = bilby_core::sync::new_device_id();
+                state.settings.device_id = crumpet_fetch::sync::new_device_id();
             }
             state.settings.sync_folder = folder.clone();
         });
@@ -738,7 +738,7 @@ impl App {
         }
         // Written now (it is written at every change after this), and the others read.
         let state = self.state();
-        match bilby_core::sync::write(std::path::Path::new(&folder), &state.settings.device_id, &state) {
+        match crumpet_fetch::sync::write(std::path::Path::new(&folder), &state.settings.device_id, &state) {
             Ok(()) => {
                 if !self.sync_now(ui) {
                     self.toast(
@@ -761,9 +761,9 @@ impl App {
             return false;
         }
         let folder = std::path::Path::new(&state.settings.sync_folder);
-        let others = bilby_core::sync::others(folder, &state.settings.device_id);
+        let others = crumpet_fetch::sync::others(folder, &state.settings.device_id);
         let platform = self.platform.read().unwrap().clone();
-        let (apps, seen) = bilby_core::sync::new_here(&state, others, &self.catalog().active_sources(), &platform);
+        let (apps, seen) = crumpet_fetch::sync::new_here(&state, others, &self.catalog().active_sources(), &platform);
         if seen.is_empty() {
             return false;
         }
@@ -802,11 +802,11 @@ impl App {
                 )
             }
         };
-        let Some(wanted) = bilby_core::bundle::read(&text) else {
+        let Some(wanted) = crumpet_fetch::bundle::read(&text) else {
             return self.toast(ui, "That file is not a list of apps saved by Bilby or by winget.", true);
         };
         let platform = self.platform.read().unwrap().clone();
-        let here = bilby_core::bundle::for_here(wanted, &self.catalog().active_sources(), &platform);
+        let here = crumpet_fetch::bundle::for_here(wanted, &self.catalog().active_sources(), &platform);
         let mut added = 0;
         self.update_state(ui, |state| {
             for app in here.apps {
@@ -885,7 +885,7 @@ impl App {
 
     /// Change a family or adult-content setting, asking first where that is called for.
     pub fn request_setting(self: &Arc<Self>, ui: &AppWindow, change: Change) {
-        use bilby_core::parental::{to_change_settings, Gate};
+        use crumpet_fetch::parental::{to_change_settings, Gate};
         let settings = self.state().settings;
         let has_pin = !settings.pin_hash.is_empty();
         // Switching something off, or asking for no more than is already allowed,
@@ -926,8 +926,8 @@ impl App {
     }
 
     /// At the start: the settings file was not what it should be, and what became of it.
-    pub(crate) fn say_how_settings_opened(&self, ui: &AppWindow, opened: &bilby_core::state::Opened) {
-        use bilby_core::state::Opened;
+    pub(crate) fn say_how_settings_opened(&self, ui: &AppWindow, opened: &crumpet_fetch::state::Opened) {
+        use crumpet_fetch::state::Opened;
         match opened {
             Opened::Read | Opened::Fresh => {}
             Opened::SetAside(aside) => self.toast(

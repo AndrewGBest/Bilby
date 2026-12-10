@@ -744,76 +744,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
-name = "bilby"
-version = "0.5.1"
-dependencies = [
- "bilby-core",
- "bilby-signin",
- "gilrs",
- "i-slint-backend-testing",
- "i-slint-core",
- "image",
- "jni 0.22.4",
- "openh264",
- "png",
- "rodio",
- "serde_json",
- "skrifa 0.50.0",
- "slint",
- "slint-build",
- "symphonia-codec-aac",
- "symphonia-core",
- "sys-locale",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
-]
-
-[[package]]
-name = "bilby-cli"
-version = "0.5.1"
-dependencies = [
- "bilby-core",
-]
-
-[[package]]
-name = "bilby-core"
-version = "0.5.1"
-dependencies = [
- "aes-gcm",
- "bzip2-rs",
- "flate2",
- "fxtranslate",
- "getrandom 0.3.4",
- "keyring",
- "libc",
- "librqbit",
- "lz4_flex",
- "md-5",
- "qrcode",
- "regex",
- "ruzstd",
- "serde",
- "serde_json",
- "sha1",
- "sha2 0.11.3",
- "sigstore-verify",
- "tar",
- "tokio",
- "ureq",
- "zip",
-]
-
-[[package]]
-name = "bilby-signin"
-version = "0.5.1"
-dependencies = [
- "serde_json",
- "tao",
- "wry",
-]
-
-[[package]]
 name = "bincode"
 version = "2.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1630,6 +1560,76 @@ name = "crossbeam-utils"
 version = "0.8.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
+
+[[package]]
+name = "crumpet-fetch"
+version = "0.5.1"
+dependencies = [
+ "aes-gcm",
+ "bzip2-rs",
+ "flate2",
+ "fxtranslate",
+ "getrandom 0.3.4",
+ "keyring",
+ "libc",
+ "librqbit",
+ "lz4_flex",
+ "md-5",
+ "qrcode",
+ "regex",
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2 0.11.3",
+ "sigstore-verify",
+ "tar",
+ "tokio",
+ "ureq",
+ "zip",
+]
+
+[[package]]
+name = "crumpet-fetch-cli"
+version = "0.5.1"
+dependencies = [
+ "crumpet-fetch",
+]
+
+[[package]]
+name = "crumpet-fetch-signin"
+version = "0.5.1"
+dependencies = [
+ "serde_json",
+ "tao",
+ "wry",
+]
+
+[[package]]
+name = "crumpet-store"
+version = "0.5.1"
+dependencies = [
+ "crumpet-fetch",
+ "crumpet-fetch-signin",
+ "gilrs",
+ "i-slint-backend-testing",
+ "i-slint-core",
+ "image",
+ "jni 0.22.4",
+ "openh264",
+ "png",
+ "rodio",
+ "serde_json",
+ "skrifa 0.50.0",
+ "slint",
+ "slint-build",
+ "symphonia-codec-aac",
+ "symphonia-core",
+ "sys-locale",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+]
 
 [[package]]
 name = "crunchy"

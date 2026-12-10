@@ -1050,7 +1050,7 @@ pub fn update_waiting(host: &dyn Host, report: &Report, pending: &[Pending], lin
         return Err(Error::Unsupported("There is nothing here that Bilby can update.".to_string()));
     }
     let wanted = |manager: &Manager| pending.is_empty() || pending.iter().any(|p| p.manager == *manager);
-    // Already the administrator (a server's root shell, `sudo bilby-cli`): there is
+    // Already the administrator (a server's root shell, `sudo crumpet-fetch`): there is
     // nobody to ask, and the tools are run as they are.
     let root = is_root(host);
     for (manager, program, args) in update_commands(report).into_iter().filter(|(manager, _, _)| wanted(manager)) {

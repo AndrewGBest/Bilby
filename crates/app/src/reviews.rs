@@ -2,8 +2,8 @@
 
 use crate::text::l;
 use crate::{i18n, App, AppWindow, ReviewPlace, Store};
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::{Catalog, Error};
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::{Catalog, Error};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::sync::Arc;
 
@@ -11,7 +11,7 @@ impl App {
     /// Where a review of this app can be left: the open ratings service, and the
     /// stores the same app comes from. A store the signed-in account does not own
     /// the game at is left out, since it would refuse the review.
-    pub(crate) fn review_places_for(&self, catalog: &Catalog, id: &AppId) -> Vec<bilby_core::reviewing::Place> {
+    pub(crate) fn review_places_for(&self, catalog: &Catalog, id: &AppId) -> Vec<crumpet_fetch::reviewing::Place> {
         if self.state().settings.hide_ratings {
             return Vec::new();
         }
@@ -29,8 +29,8 @@ impl App {
         // person writes, presses the button, and is done. (Not on a TV, where that
         // window cannot be worked with a remote.)
         if self.posts_reviews() {
-            for place in places.iter_mut().filter(|place| bilby_core::reviewing::posting_window(place).is_some()) {
-                bilby_core::reviewing::through_account(place);
+            for place in places.iter_mut().filter(|place| crumpet_fetch::reviewing::posting_window(place).is_some()) {
+                crumpet_fetch::reviewing::through_account(place);
             }
         }
         places
@@ -39,10 +39,10 @@ impl App {
     /// For tests, whose made-up catalog has no store that takes reviews: offer the
     /// places a review of the open app could go, as its page would.
     #[doc(hidden)]
-    pub fn offer_review_at(&self, ui: &AppWindow, mut places: Vec<bilby_core::reviewing::Place>) {
+    pub fn offer_review_at(&self, ui: &AppWindow, mut places: Vec<crumpet_fetch::reviewing::Place>) {
         if self.posts_reviews() {
-            for place in places.iter_mut().filter(|place| bilby_core::reviewing::posting_window(place).is_some()) {
-                bilby_core::reviewing::through_account(place);
+            for place in places.iter_mut().filter(|place| crumpet_fetch::reviewing::posting_window(place).is_some()) {
+                crumpet_fetch::reviewing::through_account(place);
             }
         }
         self.show_review_places(ui, places);
@@ -50,7 +50,7 @@ impl App {
 
     /// Can a store's own page post a review from this device, in the sign-in window?
     fn posts_reviews(&self) -> bool {
-        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
+        let on_tv = self.platform.read().unwrap().form_factor == crumpet_fetch::platform::FormFactor::Tv;
         self.signin_ready && !on_tv
     }
 
@@ -61,7 +61,7 @@ impl App {
         let rows = store.get_review_places();
         let chosen: Vec<String> = rows.iter().filter(|row| row.chosen).map(|row| row.id.to_string()).collect();
         let places = self.review_places.lock().unwrap();
-        let chosen: Vec<&bilby_core::reviewing::Place> =
+        let chosen: Vec<&crumpet_fetch::reviewing::Place> =
             places.iter().filter(|place| chosen.contains(&place.id)).collect();
         store.set_review_copies(chosen.iter().any(|place| !place.from_here && !place.account));
         store.set_review_from_here(chosen.iter().any(|place| place.from_here));
@@ -80,7 +80,7 @@ impl App {
     }
 
     /// Show where a review can go, each place chosen to begin with.
-    pub(crate) fn show_review_places(&self, ui: &AppWindow, places: Vec<bilby_core::reviewing::Place>) {
+    pub(crate) fn show_review_places(&self, ui: &AppWindow, places: Vec<crumpet_fetch::reviewing::Place>) {
         let store = ui.global::<Store>();
         let rows: Vec<ReviewPlace> = places
             .iter()
@@ -124,8 +124,8 @@ impl App {
     /// the open service gets it from here; and for a store that takes a review no
     /// other way, its page is opened (the words were copied by the page that called
     /// this, ready to paste).
-    pub fn send_review(self: &Arc<Self>, ui: &AppWindow, draft: bilby_core::reviewing::Draft) {
-        use bilby_core::reviewing;
+    pub fn send_review(self: &Arc<Self>, ui: &AppWindow, draft: crumpet_fetch::reviewing::Draft) {
+        use crumpet_fetch::reviewing;
         let store = ui.global::<Store>();
         if store.get_review_state() == 1 {
             return;
@@ -261,15 +261,15 @@ impl App {
     }
 
     /// Have a store's own page post the review, in the sign-in window (see
-    /// `bilby-signin`'s `post`). The review waits in a file in that window's folder,
+    /// `crumpet-fetch-signin`'s `post`). The review waits in a file in that window's folder,
     /// which the window reads once and removes. `None` when the person closed the
     /// window before the store had answered.
     fn post_through_account(
         &self,
-        place: &bilby_core::reviewing::Place,
-        draft: &bilby_core::reviewing::Draft,
-    ) -> bilby_core::Result<Option<bilby_core::reviewing::Posted>> {
-        use bilby_core::reviewing;
+        place: &crumpet_fetch::reviewing::Place,
+        draft: &crumpet_fetch::reviewing::Draft,
+    ) -> crumpet_fetch::Result<Option<crumpet_fetch::reviewing::Posted>> {
+        use crumpet_fetch::reviewing;
         let window = reviewing::posting_window(place)
             .ok_or_else(|| Error::Unsupported("That store cannot be posted to from here.".into()))?;
         // The same folder its sign-in uses: that is where it is still signed in.

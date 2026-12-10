@@ -1,6 +1,6 @@
 //! Saved games in GOG's cloud, for GOG games set up to run through Proton.
 //!
-//! What is moved, and when, is decided in the core (`bilby_core::gog_saves`): files
+//! What is moved, and when, is decided in the core (`crumpet_fetch::gog_saves`): files
 //! are compared by what is in them, nothing is ever removed, a copy is put aside
 //! before anything here is replaced, and where both sides changed the person is
 //! asked. Here: finding the game's folders, its client at GOG, and the key for its
@@ -14,9 +14,9 @@
 use crate::i18n::trn;
 use crate::text::l;
 use crate::{App, AppWindow, Store};
-use bilby_core::gog_saves::{self, Client, Cloud, Keep, Setup, Synced};
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::{install, Error};
+use crumpet_fetch::gog_saves::{self, Client, Cloud, Keep, Setup, Synced};
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::{install, Error};
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -41,14 +41,14 @@ impl App {
     fn gog_game_through_proton(&self, id: &str) -> Option<u64> {
         let app = AppId::parse(id).filter(|app| app.source == SourceKind::Gog && self.owns(app))?;
         let game: u64 = app.key.parse().ok()?;
-        let folder = bilby_core::winrun::folder_for(&self.dirs, &install::gog::name_of(game, "windows"));
+        let folder = crumpet_fetch::winrun::folder_for(&self.dirs, &install::gog::name_of(game, "windows"));
         gog_saves::install_folder(&folder.join("prefix"), game).map(|_| game)
     }
 
     /// The game's save folders on this device, by GOG's names for them: `None` where
     /// the game has no cloud saves, or is not set up here through Proton.
-    fn gog_save_places(&self, game: u64) -> bilby_core::Result<Option<Places>> {
-        let folder = bilby_core::winrun::folder_for(&self.dirs, &install::gog::name_of(game, "windows"));
+    fn gog_save_places(&self, game: u64) -> crumpet_fetch::Result<Option<Places>> {
+        let folder = crumpet_fetch::winrun::folder_for(&self.dirs, &install::gog::name_of(game, "windows"));
         let prefix = folder.join("prefix");
         let Some(install) = gog_saves::install_folder(&prefix, game) else { return Ok(None) };
         let known = self.dirs.cache.join("gog-saves").join(format!("{game}.json"));
@@ -80,17 +80,17 @@ impl App {
 
     /// The key for one game's saves, asked for with the person's lasting GOG key: one
     /// at a time with GOG's other keys, as they are swapped (see `gog_working_key`).
-    pub(crate) fn gog_saves_key(&self, client: &Client) -> bilby_core::Result<Cloud> {
+    pub(crate) fn gog_saves_key(&self, client: &Client) -> crumpet_fetch::Result<Cloud> {
         let _one_at_a_time = self.gog_renewing.lock().unwrap_or_else(|e| e.into_inner());
         let signed_out = || Error::Unsupported("Sign in to GOG in Settings to keep your saves in GOG's cloud.".into());
-        let lasting = self.keeper.take(bilby_core::secrets::GOG).ok_or_else(signed_out)?;
+        let lasting = self.keeper.take(crumpet_fetch::secrets::GOG).ok_or_else(signed_out)?;
         let (access, user) = gog_saves::game_key(self.catalog().http().as_ref(), client, &lasting)?;
         Ok(Cloud { access, user, client: client.clone() })
     }
 
     /// Look at, or bring into step, a game's saves on this device and in GOG's cloud
     /// (`keep` is `None` to look only). Nothing where the game has no cloud saves.
-    fn saves_now(&self, game: u64, keep: Option<Keep>) -> bilby_core::Result<Option<Said>> {
+    fn saves_now(&self, game: u64, keep: Option<Keep>) -> crumpet_fetch::Result<Option<Said>> {
         // One sync of a game at a time: before it starts, after it ends, and the
         // person's own choice could otherwise each write what both sides agreed.
         let lock = self.saves_locks.lock().unwrap().entry(game).or_default().clone();
@@ -130,7 +130,7 @@ impl App {
                 }
             }
             Some(keep) => {
-                let now = gog_saves::utc_time(bilby_core::state::now_unix());
+                let now = gog_saves::utc_time(crumpet_fetch::state::now_unix());
                 match gog_saves::sync(http.as_ref(), &cloud, &places, &agreed, &folder.join("aside"), keep, &now)? {
                     Synced::BothChanged { .. } => (differ().to_string(), true),
                     Synced::Moved { sent, fetched, kept_aside } => {
@@ -164,7 +164,7 @@ impl App {
     }
 
     /// Say on the game's page, if it is the one open, how its saves stand.
-    fn show_saves(&self, ui: &AppWindow, id: &str, said: bilby_core::Result<Option<Said>>) {
+    fn show_saves(&self, ui: &AppWindow, id: &str, said: crumpet_fetch::Result<Option<Said>>) {
         let store = ui.global::<Store>();
         if !store.get_app().id.as_str().eq_ignore_ascii_case(id) {
             return;
@@ -233,7 +233,7 @@ impl App {
     /// brought from GOG's cloud where they are newer there. Where both sides changed,
     /// it does not start, and its page asks which to keep. Where the cloud cannot be
     /// reached, it starts all the same, with its page saying so.
-    pub(crate) fn saves_before_play(self: &Arc<Self>, id: &str) -> bilby_core::Result<()> {
+    pub(crate) fn saves_before_play(self: &Arc<Self>, id: &str) -> crumpet_fetch::Result<()> {
         let Some(game) = self.gog_game_through_proton(id) else { return Ok(()) };
         let said = self.saves_now(game, Some(Keep::Ask));
         let differ = matches!(said, Ok(Some((_, true))));

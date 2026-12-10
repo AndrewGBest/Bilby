@@ -4,10 +4,10 @@ use crate::gate::Guarded;
 use crate::options::Options;
 use crate::text::{l, plural};
 use crate::{i18n, instance, App, AppWindow, Store, Waiting};
-use bilby_core::catalog::UpdateStatus;
-use bilby_core::install::{self, Dirs};
-use bilby_core::model::{AppId, AppSummary, SourceKind};
-use bilby_core::state::{now_unix, InstalledApp, State};
+use crumpet_fetch::catalog::UpdateStatus;
+use crumpet_fetch::install::{self, Dirs};
+use crumpet_fetch::model::{AppId, AppSummary, SourceKind};
+use crumpet_fetch::state::{now_unix, InstalledApp, State};
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -28,7 +28,7 @@ pub(crate) fn newer_own_copy(options: &Options) -> Option<PathBuf> {
     let own = options
         .store_app
         .clone()
-        .unwrap_or_else(|| AppId::new(SourceKind::GitHub, bilby_core::catalog::STORE_REPOSITORY).to_string());
+        .unwrap_or_else(|| AppId::new(SourceKind::GitHub, crumpet_fetch::catalog::STORE_REPOSITORY).to_string());
     newer_copy_in(&state, &own, &dirs, env!("CARGO_PKG_VERSION"), options.self_program.as_deref())
 }
 
@@ -45,7 +45,7 @@ pub fn newer_copy_in(
     let entry = state.library.iter().find(|app| app.id.eq_ignore_ascii_case(own))?;
     let path = PathBuf::from(entry.path.as_deref()?);
     let placed = entry.store_managed && path.starts_with(&dirs.applications) && path.is_file();
-    let newer = bilby_core::version::is_newer(&entry.version, running);
+    let newer = crumpet_fetch::version::is_newer(&entry.version, running);
     (placed && newer && program != Some(path.as_path())).then_some(path)
 }
 
@@ -97,7 +97,7 @@ impl App {
         // (Firmware is not something the store would have installed by itself.)
         let system = check
             .as_ref()
-            .map(|c| c.pending.iter().filter(|p| p.manager != bilby_core::os::Manager::Firmware).count())
+            .map(|c| c.pending.iter().filter(|p| p.manager != crumpet_fetch::os::Manager::Firmware).count())
             .unwrap_or(0);
         let device = check.as_ref().is_some_and(|c| c.restart_needed);
         let _ = ui;
@@ -286,10 +286,10 @@ impl App {
                 let quiet = app.unattended.load(Ordering::SeqCst);
                 // A list on the person's network that came over plain http could have
                 // been changed on the way: what it offers waits for the person.
-                let plain_list = details.summary.id.source == bilby_core::model::SourceKind::Own && {
+                let plain_list = details.summary.id.source == crumpet_fetch::model::SourceKind::Own && {
                     let list = details.summary.id.key.split('/').next().unwrap_or_default().to_string();
                     app.state().settings.own_sources.iter().any(|source| {
-                        bilby_core::source::own::slug(&source.name) == list && source.url.starts_with("http://")
+                        crumpet_fetch::source::own::slug(&source.name) == list && source.url.starts_with("http://")
                     })
                 };
                 if quiet && (plain_list || !install::unattended(&release.options[option].plan)) {
@@ -302,7 +302,7 @@ impl App {
                 let changes = entry
                     .seen
                     .as_ref()
-                    .map(|before| bilby_core::guard::changes(details.summary.id.source, before, &seen))
+                    .map(|before| crumpet_fetch::guard::changes(details.summary.id.source, before, &seen))
                     .unwrap_or_default();
                 let needs_pin = !quiet && app.needs_pin_to_install(&format!("install:{id}"));
                 if !changes.is_empty() || needs_pin {
@@ -412,7 +412,7 @@ impl App {
         let unchanged = self.state.lock().unwrap().installed(&id.to_string()).is_some_and(|own| {
             let placed =
                 own.store_managed && own.path.as_deref().is_some_and(|path| std::path::Path::new(path).is_file());
-            own.version == running || (placed && bilby_core::version::is_newer(&own.version, &running))
+            own.version == running || (placed && crumpet_fetch::version::is_newer(&own.version, &running))
         });
         // An earlier version could write the store's name over another app's when that
         // app was updated from the Library. Such an entry gets its own name back.
@@ -639,7 +639,7 @@ impl App {
 
 /// Bilby became Crumpet Store at 0.6.0: an update from then on is to the new name.
 fn is_crumpet_store(version: &str) -> bool {
-    bilby_core::version::is_newer(version, "0.5.999")
+    crumpet_fetch::version::is_newer(version, "0.5.999")
 }
 
 /// Say in Settings that a newer store is available (`""`: none), and whether it is

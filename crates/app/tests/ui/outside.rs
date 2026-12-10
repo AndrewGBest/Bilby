@@ -1,11 +1,11 @@
 //! Apps on the device that the store did not install: their updates.
 
 use super::*;
-use bilby_core::os::FakeHost;
+use crumpet_fetch::os::FakeHost;
 
 /// The made-up machine of `preset`, kept so the test can read what was run on it.
 fn machine(preset: &str, change: impl FnOnce(FakeHost) -> FakeHost) -> Arc<FakeHost> {
-    Arc::new(change(bilby_core::os::demo_host(&Platform::preset(preset).unwrap())))
+    Arc::new(change(crumpet_fetch::os::demo_host(&Platform::preset(preset).unwrap())))
 }
 
 fn start_there(preset: &str, shell: Shell, host: &Arc<FakeHost>) -> Session {
@@ -252,7 +252,7 @@ struct ArchBox {
     changed: Mutex<Vec<String>>,
 }
 
-impl bilby_core::os::Host for ArchBox {
+impl crumpet_fetch::os::Host for ArchBox {
     fn read(&self, path: &str) -> Option<String> {
         self.inner.read(path)
     }
@@ -268,8 +268,8 @@ impl bilby_core::os::Host for ArchBox {
     fn has(&self, program: &str) -> bool {
         self.inner.has(program)
     }
-    fn run(&self, program: &str, args: &[&str]) -> bilby_core::Result<bilby_core::os::Output> {
-        let said = |code: i32, stdout: String| Ok(bilby_core::os::Output { code, stdout });
+    fn run(&self, program: &str, args: &[&str]) -> crumpet_fetch::Result<crumpet_fetch::os::Output> {
+        let said = |code: i32, stdout: String| Ok(crumpet_fetch::os::Output { code, stdout });
         match (program, args) {
             ("pacman", ["-Qm"]) => said(0, self.foreign.lock().unwrap().clone()),
             // Nothing is missing for the build.
@@ -281,7 +281,7 @@ impl bilby_core::os::Host for ArchBox {
             _ => self.inner.run(program, args),
         }
     }
-    fn stream(&self, program: &str, args: &[&str], line: &mut dyn FnMut(&str)) -> bilby_core::Result<i32> {
+    fn stream(&self, program: &str, args: &[&str], line: &mut dyn FnMut(&str)) -> crumpet_fetch::Result<i32> {
         let whole = std::iter::once(program).chain(args.iter().copied()).collect::<Vec<_>>().join(" ");
         line("==> Making package: lumen-bin");
         // Once pacman has installed what was built, that is the version here.
@@ -296,7 +296,7 @@ impl bilby_core::os::Host for ArchBox {
 #[test]
 fn a_package_from_the_aur_is_updated_from_the_library_with_no_terminal() {
     let host = Arc::new(ArchBox {
-        inner: bilby_core::os::demo_host(&Platform::preset("linux-x64-arch").unwrap()),
+        inner: crumpet_fetch::os::demo_host(&Platform::preset("linux-x64-arch").unwrap()),
         foreign: Mutex::new("lumen-bin 0.1.0-1\n".to_string()),
         changed: Mutex::default(),
     });

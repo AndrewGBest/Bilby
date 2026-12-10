@@ -457,7 +457,7 @@ fn the_first_install_from_a_source_nobody_checks_is_explained_once() {
 
 #[test]
 fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
-    use bilby::SafetyFact;
+    use crumpet_store::SafetyFact;
     let s = start("linux-x64-arch", Shell::Desktop);
     s.app.open(&s.ui, "github:tidewave/tidewave");
     let facts: Vec<SafetyFact> = s.store().get_safety().iter().collect();
@@ -487,7 +487,7 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     s.store().invoke_search("relay".into());
     let lead = s.store().get_results().iter().find(|card| card.more_sources >= 1).expect("relay has two sources");
     s.app.open(&s.ui, &lead.id);
-    let others: Vec<bilby::SourceSafety> = s.store().get_other_sources().iter().collect();
+    let others: Vec<crumpet_store::SourceSafety> = s.store().get_other_sources().iter().collect();
     assert_eq!(others.len(), s.store().get_app_sources().row_count() - 1);
     assert_eq!(others[0].facts.row_count(), 5);
     assert!(!s.has("Use this source"));
@@ -504,12 +504,12 @@ fn the_safety_lines_follow_the_file_and_the_source_is_a_press_away() {
     let s = start_with("linux-x64-fedora", Shell::Desktop, unwarned);
     s.app.open(&s.ui, "github:tidewave/tidewave");
     assert_eq!(s.option_labels(), ["RPM package · x86_64", "AppImage · x86_64", "Portable archive · x86_64"]);
-    let said = |facts: slint::ModelRc<bilby::SafetyFact>| facts.iter().map(|f| f.text.to_string()).collect::<Vec<_>>();
+    let said = |facts: slint::ModelRc<crumpet_store::SafetyFact>| facts.iter().map(|f| f.text.to_string()).collect::<Vec<_>>();
     // The page speaks of the file its button installs: a package for the system.
     let page = said(s.store().get_safety());
     assert!(page[3].starts_with("Not sandboxed. Installing it needs administrator rights"), "{page:?}");
     // Each other file says only what would be different for it.
-    let options: Vec<bilby::OptionRow> = s.store().get_options().iter().collect();
+    let options: Vec<crumpet_store::OptionRow> = s.store().get_options().iter().collect();
     assert!(said(options[0].safety.clone()).is_empty());
     assert_eq!(said(options[1].safety.clone()), ["Not sandboxed. It can access your files and anything else you can."]);
     assert_eq!(
@@ -567,7 +567,7 @@ fn an_apps_page_lists_similar_apps_to_weigh_against_it() {
         let similar: Vec<String> = s.store().get_similar().iter().map(|card| card.name.to_string()).collect();
         assert_eq!(similar, ["Sundial"], "{shell:?}: what Flathub files under the same kind");
         // This app first, then the other, by the same few facts.
-        let weighed: Vec<bilby::Weighed> = s.store().get_weighed().iter().collect();
+        let weighed: Vec<crumpet_store::Weighed> = s.store().get_weighed().iter().collect();
         assert_eq!((weighed[0].name.as_str(), weighed[1].name.as_str()), ("Quillpad", "Sundial"));
         assert_eq!((weighed[1].licence.as_str(), weighed[1].price.as_str()), ("Open source", "Free"));
         assert_eq!(weighed[1].safety, "Reviewed by Flathub, Sandboxed");
@@ -699,7 +699,7 @@ fn a_game_blocked_here_leads_with_the_block() {
 
     // Its tile: the warning, and no button to install it from the list.
     card.name = "Blockedgame".into();
-    let section = bilby::Section {
+    let section = crumpet_store::Section {
         title: "Test".into(),
         apps: slint::ModelRc::new(slint::VecModel::from(vec![card])),
         ..Default::default()
@@ -760,7 +760,7 @@ fn a_page_with_only_files_for_other_devices_names_them_and_opens_onto_them() {
 
 #[test]
 fn what_comes_with_a_gog_game_is_listed_to_download() {
-    use bilby_core::gog_account::Extra;
+    use crumpet_fetch::gog_account::Extra;
     let extra = |id: u64, name: &str, kind: &str, count: u32, size: u64| Extra {
         id,
         name: name.into(),

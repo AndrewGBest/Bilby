@@ -11,11 +11,11 @@ use crate::settings::{
 };
 use crate::text::l;
 use crate::{askpass, i18n, osk, sound, App, AppWindow, Current, Elsewhere, Fact, Shell, Store, Theme, UpdateTable};
-use bilby_core::install::{self, Dirs};
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::platform::FormFactor;
-use bilby_core::state::{Settings, State};
-use bilby_core::{Error, Platform};
+use crumpet_fetch::install::{self, Dirs};
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::platform::FormFactor;
+use crumpet_fetch::state::{Settings, State};
+use crumpet_fetch::{Error, Platform};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -29,10 +29,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     // What is kept about an unfinished download goes where only Bilby writes, not
     // beside it in the downloads folder. (Each test has folders of its own.)
     if !options.inline {
-        bilby_core::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
+        crumpet_fetch::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
     }
     // Parcels left from a run that ended mid-install are of no use to this one.
-    bilby_core::install::sweep_parcels(&dirs);
+    crumpet_fetch::install::sweep_parcels(&dirs);
     // The made-up catalog and a preview of another device never look at what is
     // really on this computer: not at its Flatpaks either, which would otherwise
     // turn up in a made-up library, even a phone's. (A test brings folders of its own.)
@@ -59,24 +59,24 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     // own, and a test says where.
     let real = options.platform.is_none() && !options.demo;
     if real && state.settings.keys_id.is_empty() {
-        state.settings.keys_id = bilby_core::sync::new_device_id();
+        state.settings.keys_id = crumpet_fetch::sync::new_device_id();
     }
-    let vault: Arc<dyn bilby_core::secrets::Vault> = match &options.vault {
+    let vault: Arc<dyn crumpet_fetch::secrets::Vault> = match &options.vault {
         Some(vault) => vault.clone(),
-        None if real => bilby_core::secrets::open(&dirs.config, &state.settings.keys_id),
-        None => Arc::new(bilby_core::secrets::FileVault::new(dirs.config.join("secrets.json"))),
+        None if real => crumpet_fetch::secrets::open(&dirs.config, &state.settings.keys_id),
+        None => Arc::new(crumpet_fetch::secrets::FileVault::new(dirs.config.join("secrets.json"))),
     };
-    let keeper = bilby_core::secrets::Keeper::new(vault);
-    keeper.fill(&mut state.settings, bilby_core::secrets::AT_START);
+    let keeper = crumpet_fetch::secrets::Keeper::new(vault);
+    keeper.fill(&mut state.settings, crumpet_fetch::secrets::AT_START);
     // Worth saying only where a keyring could be had: a phone keeps each app's files
     // from the others by itself.
-    let keys_in_file = keeper.place() == bilby_core::secrets::Place::File
+    let keys_in_file = keeper.place() == crumpet_fetch::secrets::Place::File
         && (real || options.vault.is_some())
-        && !matches!(platform.os, bilby_core::platform::Os::Android | bilby_core::platform::Os::Ios);
+        && !matches!(platform.os, crumpet_fetch::platform::Os::Android | crumpet_fetch::platform::Os::Ios);
     // A list of the person's own that they added over plain http, having been asked
     // then, is read over it again without asking each time.
     for own in state.settings.own_sources.iter().filter(|own| own.url.starts_with("http://")) {
-        bilby_core::http::allow_plain_http(&own.url);
+        crumpet_fetch::http::allow_plain_http(&own.url);
     }
     // Which layout: the command line first, then the choice saved in Settings, then
     // what the device looks like. The TV layout also means "prefer TV builds".
@@ -98,7 +98,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         && !state.settings.asked_about_tv
         && options
             .controller
-            .unwrap_or_else(|| options.platform.is_none() && bilby_core::platform::controller_attached());
+            .unwrap_or_else(|| options.platform.is_none() && crumpet_fetch::platform::controller_attached());
     let demo = options.demo;
     let catalog_factory: CatalogFactory = options.catalog_factory.clone().unwrap_or_else(|| {
         Arc::new(move |platform: &Platform, settings: &Settings, dirs: &Dirs| {
@@ -145,19 +145,19 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     // A demo or a preview of another device must never look at, let alone change, the
     // real system: it gets a made-up one.
     let pretend = options.demo || options.platform.is_some();
-    bilby_core::icons::forget_moved(&dirs.cache.join("icons"));
-    bilby_core::icons::forget_small(&dirs.cache.join("icons"));
-    let host: Arc<dyn bilby_core::os::Host> = match &options.host {
+    crumpet_fetch::icons::forget_moved(&dirs.cache.join("icons"));
+    crumpet_fetch::icons::forget_small(&dirs.cache.join("icons"));
+    let host: Arc<dyn crumpet_fetch::os::Host> = match &options.host {
         Some(host) => host.clone(),
-        None if pretend => Arc::new(bilby_core::os::demo_host(&platform)),
+        None if pretend => Arc::new(crumpet_fetch::os::demo_host(&platform)),
         None => match &asking {
             Some(asking) => {
-                Arc::new(askpass::AskingHost { inner: bilby_core::os::RealHost, elevate: asking.elevate.clone() })
+                Arc::new(askpass::AskingHost { inner: crumpet_fetch::os::RealHost, elevate: asking.elevate.clone() })
             }
-            None => Arc::new(bilby_core::os::RealHost),
+            None => Arc::new(crumpet_fetch::os::RealHost),
         },
     };
-    let mut system = bilby_core::os::describe(host.as_ref(), &platform);
+    let mut system = crumpet_fetch::os::describe(host.as_ref(), &platform);
     if pretend && !options.demo && options.host.is_none() {
         system.note = format!("This is a preview of another device, so these details are made up. {}", system.note);
     }
@@ -176,7 +176,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         inline: options.inline,
         dirs,
         state_unreadable: match &opened {
-            bilby_core::state::Opened::Unreadable(why) => Some(why.clone()),
+            crumpet_fetch::state::Opened::Unreadable(why) => Some(why.clone()),
             _ => None,
         },
         state_path,
@@ -184,7 +184,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         keeper,
         keys_in_file,
         // Asked of the real device only: a preview of another has no desktop to ask.
-        plasma: real && bilby_core::platform::plasma_session(&|name| std::env::var(name).ok()),
+        plasma: real && crumpet_fetch::platform::plasma_session(&|name| std::env::var(name).ok()),
         results: Mutex::new((String::new(), Vec::new())),
         updates: Mutex::new(UpdateTable::default()),
         last_checked: AtomicU64::new(0),
@@ -203,7 +203,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         install_started: Mutex::new(None),
         installing: Mutex::new(None),
         real_device: options.platform.is_none(),
-        system_motion: options.platform.is_none() && bilby_core::platform::system_reduces_motion(),
+        system_motion: options.platform.is_none() && crumpet_fetch::platform::system_reduces_motion(),
         osk: Mutex::new(osk::Model::default()),
         handoff: Mutex::new(None),
         handoff_generation: std::sync::atomic::AtomicU64::new(0),
@@ -213,7 +213,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         store_app: match &options.store_app {
             Some(id) => AppId::parse(id),
             None if options.demo => None,
-            None => Some(AppId::new(SourceKind::GitHub, bilby_core::catalog::STORE_REPOSITORY)),
+            None => Some(AppId::new(SourceKind::GitHub, crumpet_fetch::catalog::STORE_REPOSITORY)),
         },
         update_queue: Mutex::new(std::collections::VecDeque::new()),
         browsing: Mutex::new(None),
@@ -252,13 +252,13 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             || (cfg!(not(target_os = "android")) && crate::accounts::signin_command().is_some()),
         // The demo is a made-up device with everything in place, unless told otherwise.
         fuse: std::sync::RwLock::new(options.fuse.unwrap_or_else(|| match options.demo {
-            true => bilby_core::needs::Fuse { library: true, mounter: true },
-            false => bilby_core::needs::fuse_here(),
+            true => crumpet_fetch::needs::Fuse { library: true, mounter: true },
+            false => crumpet_fetch::needs::fuse_here(),
         })),
         fuse_given: options.fuse.is_some() || options.demo,
         layering: options.layering.clone().or_else(|| match options.demo {
             true => None,
-            false => bilby_core::needs::layering_here(),
+            false => crumpet_fetch::needs::layering_here(),
         }),
         fuse_staged: std::sync::atomic::AtomicBool::new(false),
         fuse_just_staged: std::sync::atomic::AtomicBool::new(false),
@@ -272,7 +272,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             })
         }),
         fetching_packs: std::sync::atomic::AtomicBool::new(false),
-        translator: bilby_core::translate::Translator::new(packs_folder),
+        translator: crumpet_fetch::translate::Translator::new(packs_folder),
         reviews: Mutex::new(Vec::new()),
         in_tray: std::sync::atomic::AtomicBool::new(false),
         offered: std::sync::atomic::AtomicBool::new(false),
@@ -352,7 +352,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     // The store's own picture, kept under its own app's name before anything is drawn.
     if let Some(own) = &app.store_app {
         let picture = own_icon();
-        OWN_PICTURE.with(|kept| *kept.borrow_mut() = Some((bilby_core::icons::app_key(own), picture)));
+        OWN_PICTURE.with(|kept| *kept.borrow_mut() = Some((crumpet_fetch::icons::app_key(own), picture)));
     }
     app.note_self(&ui);
     app.say_how_settings_opened(&ui, &opened);
@@ -482,8 +482,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_install, |app, ui, index| { app.install(ui, index) });
     // Whether a version is an update, as the store's own check decides it.
     ui.global::<Store>().on_newer(|id, offered, installed| match AppId::parse(&id) {
-        Some(id) => bilby_core::version::offers_newer(id.source, &offered, &installed),
-        None => bilby_core::version::is_newer(&offered, &installed),
+        Some(id) => crumpet_fetch::version::offers_newer(id.source, &offered, &installed),
+        None => crumpet_fetch::version::is_newer(&offered, &installed),
     });
     on!(on_cancel_install, |app, ui| {
         let _ = ui;
@@ -609,7 +609,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_prepare_move, |app, ui| {
         // Never while a family PIN guards the device: it is not copied (see `for_moving`).
         let state = app.state();
-        let text = if state.settings.family_mode { String::new() } else { bilby_core::state::for_moving(&state) };
+        let text = if state.settings.family_mode { String::new() } else { crumpet_fetch::state::for_moving(&state) };
         ui.global::<Store>().set_move_text(text.into());
     });
     on!(on_steam_signin_qr, |app, ui| { app.steam_signin_qr(ui) });
@@ -622,7 +622,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.cloud_saves(ui, &id, None)
     });
     on!(on_cloud_saves_sync, |app, ui, keep| {
-        use bilby_core::gog_saves::Keep;
+        use crumpet_fetch::gog_saves::Keep;
         let id = ui.global::<Store>().get_app().id.to_string();
         let keep = match keep {
             1 => Keep::ThisDevice,
@@ -636,7 +636,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_gog_signout, |app, ui| { app.gog_signout(ui) });
     on!(on_toggle_review_place, |app, ui, id| { app.toggle_review_place(ui, &id) });
     on!(on_send_review, |app, ui, stars, title, text, name| {
-        let draft = bilby_core::reviewing::Draft {
+        let draft = crumpet_fetch::reviewing::Draft {
             stars: stars.clamp(0, 5) as u8,
             title: title.to_string(),
             text: text.to_string(),
@@ -740,7 +740,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.refresh_settings(ui);
     });
     on!(on_set_prefer_kind, |app, ui, kind| {
-        let kind = bilby_core::compat::Prefer::from_number(kind);
+        let kind = crumpet_fetch::compat::Prefer::from_number(kind);
         app.update_state(ui, |state| state.settings.prefer_kind = kind.name().to_string());
         // Which file is offered first depends on it: build the catalog again.
         app.rebuild_catalog();
@@ -787,7 +787,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_set_windows_proton, |app, ui, which| {
         app.change_windows(ui, None, |choices| {
             choices.proton =
-                if which == 1 { bilby_core::winrun::Proton::Ge } else { bilby_core::winrun::Proton::Unset };
+                if which == 1 { crumpet_fetch::winrun::Proton::Ge } else { crumpet_fetch::winrun::Proton::Unset };
         });
     });
     on!(on_set_windows_overlay, |app, ui, on| {
@@ -797,7 +797,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.change_windows(ui, None, |choices| choices.gamemode = on.then_some(true));
     });
     on!(on_set_windows_app, |app, ui, id, proton, overlay| {
-        use bilby_core::winrun::Proton;
+        use crumpet_fetch::winrun::Proton;
         app.change_windows(ui, Some(&id), |choices| {
             choices.proton = match proton {
                 1 => Proton::Standard,
@@ -815,7 +815,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         let opened = app
             .windows_folder(&id)
             .ok_or_else(|| Error::Unsupported("That Windows app is not installed.".to_string()))
-            .and_then(|folder| bilby_core::winrun::open_tool(&app.dirs, &folder, "winecfg"));
+            .and_then(|folder| crumpet_fetch::winrun::open_tool(&app.dirs, &folder, "winecfg"));
         match opened {
             Ok(()) => app.toast(ui, "Opening its Windows settings…", false),
             Err(e) => app.toast(ui, &e.to_string(), true),
@@ -865,7 +865,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.refresh(ui);
     });
     on!(on_filter_kind, |app, ui, key| {
-        *app.kind_filter.lock().unwrap() = bilby_core::categories::by_key(key.as_str()).map(|category| category.key);
+        *app.kind_filter.lock().unwrap() = crumpet_fetch::categories::by_key(key.as_str()).map(|category| category.key);
         app.refresh(ui);
     });
     on!(on_order_results, |app, ui, order| {
@@ -976,14 +976,14 @@ fn own_torrent_client(
     pretend: bool,
     folders: &(std::path::PathBuf, std::path::PathBuf),
     share: bool,
-) -> Option<Arc<dyn bilby_core::torrent::Client>> {
+) -> Option<Arc<dyn crumpet_fetch::torrent::Client>> {
     if pretend {
-        return Some(Arc::new(bilby_core::demo::PretendTorrents::default()));
+        return Some(Arc::new(crumpet_fetch::demo::PretendTorrents::default()));
     }
     #[cfg(not(target_os = "android"))]
     {
-        use bilby_core::torrent::Client;
-        let client = Arc::new(bilby_core::torrent_client::Own::new(&folders.0, &folders.1));
+        use crumpet_fetch::torrent::Client;
+        let client = Arc::new(crumpet_fetch::torrent_client::Own::new(&folders.0, &folders.1));
         client.share_when_done(share);
         // What was being fetched when Bilby was last closed goes on, apart from
         // the window opening: where there was nothing, nothing is started.

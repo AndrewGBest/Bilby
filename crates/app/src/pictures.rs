@@ -2,7 +2,7 @@
 //! the tiles that are waiting for them.
 
 use crate::{App, AppCard, AppWindow, Shell, Store, ICON_PNG};
-use bilby_core::model::{AppId, SourceKind};
+use crumpet_fetch::model::{AppId, SourceKind};
 use slint::{ComponentHandle, Model, ModelRc, SharedString};
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
@@ -276,7 +276,7 @@ pub(crate) fn large_picture_for(id: &str) -> slint::Image {
 
 pub(crate) fn picture_at(id: &str, drawn: Drawn) -> slint::Image {
     let Some(id) = AppId::parse(id) else { return slint::Image::default() };
-    let own = bilby_core::icons::app_key(&id);
+    let own = crumpet_fetch::icons::app_key(&id);
     // The store's own picture is the one it carries, wherever it is shown: not its
     // owner's picture from GitHub, nor a logo that happens to arrive later.
     if let Some(picture) =
@@ -288,7 +288,7 @@ pub(crate) fn picture_at(id: &str, drawn: Drawn) -> slint::Image {
         let pictures = p.borrow();
         pictures
             .get_key_value(&own)
-            .or_else(|| bilby_core::icons::icon_key(&id).and_then(|owner| pictures.get_key_value(&owner)))
+            .or_else(|| crumpet_fetch::icons::icon_key(&id).and_then(|owner| pictures.get_key_value(&owner)))
             .map(|(key, picture)| (key.clone(), picture.clone()))
     });
     let Some((key, picture)) = found else { return slint::Image::default() };
@@ -316,16 +316,16 @@ pub(crate) fn forget_large(key: &str) {
 /// tiny one (Spotify's is 32 pixels across), so where the service has a program of
 /// its own on Flathub, with a full-size icon published there, that one is used.
 pub(crate) fn site_picture(
-    http: &dyn bilby_core::http::Http,
+    http: &dyn crumpet_fetch::http::Http,
     dir: &std::path::Path,
     key: &str,
     id: &AppId,
-) -> bilby_core::Result<Option<PathBuf>> {
-    let own = bilby_core::icons::fetch_site(http, dir, key, &id.key);
+) -> crumpet_fetch::Result<Option<PathBuf>> {
+    let own = crumpet_fetch::icons::fetch_site(http, dir, key, &id.key);
     let small = |path: &PathBuf| image::image_dimensions(path).is_ok_and(|(width, _)| width < 96);
     if !matches!(&own, Ok(Some(path)) if !small(path)) {
-        let families = bilby_core::related::families();
-        let programs_icon = bilby_core::related::family_of(families, &id.to_string())
+        let families = crumpet_fetch::related::families();
+        let programs_icon = crumpet_fetch::related::family_of(families, &id.to_string())
             .and_then(|family| {
                 family
                     .members
@@ -333,10 +333,10 @@ pub(crate) fn site_picture(
                     .find(|m| m.official && m.id.starts_with("flathub:"))
                     .and_then(|m| AppId::parse(&m.id))
             })
-            .and_then(|program| bilby_core::icons::own_logo_url(&program));
+            .and_then(|program| crumpet_fetch::icons::own_logo_url(&program));
         if let Some(url) = programs_icon {
             let borrowed = format!("{key}-large");
-            if let Ok(Some(path)) = bilby_core::icons::fetch_picture(http, dir, &borrowed, &url, 2 * 1024 * 1024) {
+            if let Ok(Some(path)) = crumpet_fetch::icons::fetch_picture(http, dir, &borrowed, &url, 2 * 1024 * 1024) {
                 return Ok(Some(path));
             }
         }
@@ -347,7 +347,7 @@ pub(crate) fn site_picture(
 /// A code for a phone's camera, as a picture: one dot per square with a clear margin
 /// around it, to be drawn large without smoothing.
 pub(crate) fn code_image(text: &str) -> slint::Image {
-    let Some(code) = bilby_core::steam_qr::code(text) else { return slint::Image::default() };
+    let Some(code) = crumpet_fetch::steam_qr::code(text) else { return slint::Image::default() };
     const MARGIN: usize = 2;
     let side = code.size + 2 * MARGIN;
     let mut pixels = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::new(side as u32, side as u32);
@@ -396,12 +396,12 @@ fn pick_pictures(app: &App, id: &AppId) -> (i32, Vec<slint::SharedPixelBuffer<sl
     let mut urls = catalog.pictures(id);
     if urls.is_empty() && id.source == SourceKind::GitHub {
         let readme = catalog.about(id).ok().flatten().unwrap_or_default();
-        urls = bilby_core::screenshots::from_readme(&readme, id);
+        urls = crumpet_fetch::screenshots::from_readme(&readme, id);
     }
     let dir = app.dirs.cache.join("screenshots");
     let shots: Vec<_> = urls
         .iter()
-        .filter_map(|url| bilby_core::screenshots::fetch(http.as_ref(), &dir, url).ok().flatten())
+        .filter_map(|url| crumpet_fetch::screenshots::fetch(http.as_ref(), &dir, url).ok().flatten())
         .filter_map(|path| decode_screenshot(&path))
         .take(if wide { 1 } else { 2 })
         .collect();
@@ -618,7 +618,7 @@ impl App {
             let mut wanted = Vec::new();
             let icons = self.dirs.cache.join("icons");
             for id in shown.iter().filter_map(|id| AppId::parse(id)) {
-                let own = bilby_core::icons::app_key(&id);
+                let own = crumpet_fetch::icons::app_key(&id);
                 match urls.get(&id.to_string()) {
                     Some(url) => {
                         if requested.insert(own.clone()) {
@@ -638,13 +638,13 @@ impl App {
                     }
                     None if requested.contains(&own) => {}
                     None => {
-                        let kept = bilby_core::icons::cached(&icons, &own);
+                        let kept = crumpet_fetch::icons::cached(&icons, &own);
                         // Where the address follows from the app's name, or the project
                         // can be asked for its logo, a list shows it without the app's
                         // page having been opened first.
                         let how = if matches!(kept, Some(Some(_))) {
                             Some(String::new())
-                        } else if let Some(url) = bilby_core::icons::own_logo_url(&id) {
+                        } else if let Some(url) = crumpet_fetch::icons::own_logo_url(&id) {
                             Some(url)
                         } else if id.source == SourceKind::GitHub && kept.is_none() && few.contains(&id.to_string()) {
                             Some(PROJECT_LOGO.to_string())
@@ -657,7 +657,7 @@ impl App {
                         }
                     }
                 }
-                if let Some(owner) = bilby_core::icons::icon_key(&id) {
+                if let Some(owner) = crumpet_fetch::icons::icon_key(&id) {
                     if requested.insert(owner.clone()) {
                         wanted.push((owner, id, None));
                     }
@@ -691,18 +691,18 @@ impl App {
                             let fetched = match own {
                                 // No address: only what an earlier visit to its page left on disk.
                                 Some(url) if url.is_empty() && id.source != SourceKind::Web => {
-                                    Ok(bilby_core::icons::cached(&dir, &key).flatten())
+                                    Ok(crumpet_fetch::icons::cached(&dir, &key).flatten())
                                 }
                                 Some(url) if url.is_empty() || url == SITE_ICON => {
                                     site_picture(http.as_ref(), &dir, &key, &id)
                                 }
                                 Some(url) if url == PROJECT_LOGO => {
-                                    bilby_core::icons::fetch_project_logo(http.as_ref(), &dir, &key, &id)
+                                    crumpet_fetch::icons::fetch_project_logo(http.as_ref(), &dir, &key, &id)
                                 }
                                 Some(url) => {
-                                    bilby_core::icons::fetch_picture(http.as_ref(), &dir, &key, &url, 2 * 1024 * 1024)
+                                    crumpet_fetch::icons::fetch_picture(http.as_ref(), &dir, &key, &url, 2 * 1024 * 1024)
                                 }
-                                None => bilby_core::icons::fetch(http.as_ref(), &dir, &id),
+                                None => crumpet_fetch::icons::fetch(http.as_ref(), &dir, &id),
                             };
                             match fetched {
                                 Ok(path) => Some((key, path?)),

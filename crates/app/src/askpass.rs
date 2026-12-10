@@ -124,11 +124,11 @@ impl Asking {
 /// The system as it is, with commands that need the password sent through the
 /// stand-in, so that on a TV it is asked for on screen.
 pub struct AskingHost {
-    pub inner: bilby_core::os::RealHost,
+    pub inner: crumpet_fetch::os::RealHost,
     pub elevate: PathBuf,
 }
 
-impl bilby_core::os::Host for AskingHost {
+impl crumpet_fetch::os::Host for AskingHost {
     fn read(&self, path: &str) -> Option<String> {
         self.inner.read(path)
     }
@@ -144,10 +144,10 @@ impl bilby_core::os::Host for AskingHost {
     fn has(&self, program: &str) -> bool {
         program == "pkexec" || self.inner.has(program)
     }
-    fn run(&self, program: &str, args: &[&str]) -> bilby_core::Result<bilby_core::os::Output> {
+    fn run(&self, program: &str, args: &[&str]) -> crumpet_fetch::Result<crumpet_fetch::os::Output> {
         self.inner.run(program, args)
     }
-    fn stream(&self, program: &str, args: &[&str], line: &mut dyn FnMut(&str)) -> bilby_core::Result<i32> {
+    fn stream(&self, program: &str, args: &[&str], line: &mut dyn FnMut(&str)) -> crumpet_fetch::Result<i32> {
         let elevate = self.elevate.to_string_lossy().into_owned();
         match (program, args.first().copied()) {
             ("pkexec", _) => self.inner.stream(&elevate, args, line),

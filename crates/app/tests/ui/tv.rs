@@ -518,8 +518,8 @@ fn a_tv_remote_reads_reviews_and_picks_an_older_version() {
 fn on_a_tv_the_file_the_remote_is_on_says_what_is_different_about_its_security() {
     let s = start("linux-x64-fedora", Shell::Tv);
     s.app.open(&s.ui, "github:tidewave/tidewave");
-    let options: Vec<bilby::OptionRow> = s.store().get_options().iter().collect();
-    let said = |row: &bilby::OptionRow| row.safety.iter().map(|fact| fact.text.to_string()).collect::<Vec<_>>();
+    let options: Vec<crumpet_store::OptionRow> = s.store().get_options().iter().collect();
+    let said = |row: &crumpet_store::OptionRow| row.safety.iter().map(|fact| fact.text.to_string()).collect::<Vec<_>>();
     assert_eq!((said(&options[0]).len(), said(&options[1]).len(), said(&options[2]).len()), (0, 1, 2));
     let checked = "✓  Checked against the publisher's SHA-256 after download";
     assert!(options[1].verified, "the demo's release publishes a SHA-256 for it");
@@ -547,7 +547,7 @@ fn on_a_tv_the_file_the_remote_is_on_says_what_is_different_about_its_security()
 fn a_tv_remote_can_switch_version_from_the_versions_list() {
     let s = start("linux-tv", Shell::Tv);
     s.app.open(&s.ui, "web:youtube.com");
-    let choices: Vec<bilby::TvChoice> = s.store().get_tv_choices().iter().collect();
+    let choices: Vec<crumpet_store::TvChoice> = s.store().get_tv_choices().iter().collect();
     // Each row is an app's own name with a few words on what it is; the group says
     // what the rows are, once.
     assert!(choices.len() >= 2, "{}", choices.len());
@@ -605,7 +605,7 @@ fn on_a_tv_gog_sign_in_happens_in_longboard_which_hands_the_code_back() {
 #[test]
 fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
     init_backend();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     let shown: Arc<Mutex<Vec<String>>> = Arc::default();
     let seen = shown.clone();
@@ -619,7 +619,7 @@ fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
             seen.lock().unwrap().push(address.to_string());
             // The phone: GOG's sign-in ended with this code; sealed with the key in
             // the address, and the browser sent on to the TV with it.
-            let onward = bilby_core::sealed::as_the_page_would(address, "one-time-code-1").unwrap();
+            let onward = crumpet_fetch::sealed::as_the_page_would(address, "one-time-code-1").unwrap();
             std::thread::spawn(move || {
                 use std::io::{Read, Write};
                 std::thread::sleep(std::time::Duration::from_millis(200));
@@ -653,7 +653,7 @@ fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
 #[test]
 fn a_longboard_too_old_to_sign_in_to_gog_is_not_waited_for() {
     init_backend();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     let started: Arc<Mutex<Vec<String>>> = Arc::default();
     let noted = started.clone();
@@ -693,7 +693,7 @@ fn a_longboard_too_old_to_sign_in_to_gog_is_not_waited_for() {
 #[test]
 fn a_longboard_that_cannot_be_started_does_not_stop_a_gog_sign_in() {
     init_backend();
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
     let options = Options {
         demo: true,
@@ -702,7 +702,7 @@ fn a_longboard_that_cannot_be_started_does_not_stop_a_gog_sign_in() {
         shell: Some(Shell::Tv),
         dirs: Some(dirs.clone()),
         runner: Some(Arc::new(|_program: &std::path::Path, _args: &[String]| {
-            Err(bilby_core::Error::Unsupported("it will not start here".to_string()))
+            Err(crumpet_fetch::Error::Unsupported("it will not start here".to_string()))
         })),
         signin: Some(Arc::new(|_site: &str, session: &std::path::Path| {
             std::fs::create_dir_all(session)?;
@@ -770,10 +770,10 @@ fn a_tv_app_page_is_sections_to_move_down_through_and_open() {
 fn links_in_a_description_are_found_for_the_remote() {
     let text = "Docs at https://example.org/docs. Chat (https://chat.example.org/room), again https://example.org/docs and http://old.example.net; not a link: https://nodot or ftp://x.y";
     assert_eq!(
-        bilby::links_in(text),
+        crumpet_store::links_in(text),
         ["https://example.org/docs", "https://chat.example.org/room", "http://old.example.net"]
     );
-    assert!(bilby::links_in("nothing here").is_empty());
+    assert!(crumpet_store::links_in("nothing here").is_empty());
 }
 
 /// On a TV only OK changes a setting: Right, pressed on the way somewhere, leaves it
@@ -1334,7 +1334,7 @@ fn what_a_phone_types_lands_where_the_keyboard_was_typing() {
     // A review's words, held to the ratings service's limit.
     store.set_osk_target(2);
     s.app.typed_on_phone(&s.ui, &"word ".repeat(2000));
-    assert_eq!(store.get_review_text().chars().count(), bilby_core::reviewing::TEXT_LIMIT);
+    assert_eq!(store.get_review_text().chars().count(), crumpet_fetch::reviewing::TEXT_LIMIT);
     // The search.
     store.set_osk_target(0);
     s.app.typed_on_phone(&s.ui, "firefox");
@@ -1398,7 +1398,7 @@ fn a_secret_is_never_typed_on_a_phone() {
 
 #[test]
 fn a_tv_games_page_has_a_row_of_achievements_to_move_along() {
-    use bilby_core::achievements::Achievement;
+    use crumpet_fetch::achievements::Achievement;
     let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
     s.app.open(&s.ui, "steam:620");
     let one = |name: &str, earned: Option<u64>, hidden: bool| Achievement {

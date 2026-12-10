@@ -63,7 +63,7 @@ fn a_gog_games_saves_are_kept_in_step_with_gogs_cloud_and_never_overwritten_unas
     s.store().set_page(3);
     s.click("Sign in to GOG");
     // Starfall Tactics, set up here through Proton, with a save of its own.
-    let folder = bilby_core::winrun::folder_for(&s.dirs, &bilby_core::install::gog::name_of(1207658924, "windows"));
+    let folder = crumpet_fetch::winrun::folder_for(&s.dirs, &crumpet_fetch::install::gog::name_of(1207658924, "windows"));
     let game = folder.join("prefix").join("drive_c").join("GOG Games").join("Starfall Tactics");
     std::fs::create_dir_all(game.join("Saves")).unwrap();
     std::fs::write(game.join("goggame-1207658924.info"), "{}").unwrap();
@@ -71,15 +71,15 @@ fn a_gog_games_saves_are_kept_in_step_with_gogs_cloud_and_never_overwritten_unas
     // Its page says how they stand, without moving anything.
     s.app.open(&s.ui, "gog:1207658924");
     assert!(s.store().get_cloud_saves().contains("sent to GOG's cloud after"), "{}", s.store().get_cloud_saves());
-    assert_eq!(bilby_core::demo::demo_cloud_get("saves/slot1.sav"), None, "looking sends nothing");
+    assert_eq!(crumpet_fetch::demo::demo_cloud_get("saves/slot1.sav"), None, "looking sends nothing");
     // Brought into step: sent.
     s.store().invoke_cloud_saves_sync(0);
     assert_eq!(s.store().get_cloud_saves(), "1 saved file sent to GOG's cloud.");
-    assert_eq!(bilby_core::demo::demo_cloud_get("saves/slot1.sav").as_deref(), Some(&b"played here"[..]));
+    assert_eq!(crumpet_fetch::demo::demo_cloud_get("saves/slot1.sav").as_deref(), Some(&b"played here"[..]));
     s.store().invoke_cloud_saves_look();
     assert_eq!(s.store().get_cloud_saves(), "In step with GOG's cloud: 1 saved file.");
     // Played on another device, and here too: nothing moves, and the person chooses.
-    bilby_core::demo::demo_cloud_put("saves/slot1.sav", b"played elsewhere");
+    crumpet_fetch::demo::demo_cloud_put("saves/slot1.sav", b"played elsewhere");
     std::fs::write(game.join("Saves").join("slot1.sav"), "played here again").unwrap();
     s.store().invoke_cloud_saves_sync(0);
     assert!(s.store().get_cloud_saves_differ(), "{}", s.store().get_cloud_saves());
@@ -502,17 +502,17 @@ fn licences_an_install_accepts_are_shown_asked_about_once_and_kept_to_read() {
 /// A keyring that takes nothing.
 struct Refusing;
 
-impl bilby_core::secrets::Vault for Refusing {
-    fn place(&self) -> bilby_core::secrets::Place {
-        bilby_core::secrets::Place::Keyring
+impl crumpet_fetch::secrets::Vault for Refusing {
+    fn place(&self) -> crumpet_fetch::secrets::Place {
+        crumpet_fetch::secrets::Place::Keyring
     }
-    fn get(&self, _: &str) -> bilby_core::Result<Option<String>> {
+    fn get(&self, _: &str) -> crumpet_fetch::Result<Option<String>> {
         Ok(None)
     }
-    fn set(&self, _: &str, _: &str) -> bilby_core::Result<()> {
-        Err(bilby_core::Error::Unsupported("The keyring is full.".into()))
+    fn set(&self, _: &str, _: &str) -> crumpet_fetch::Result<()> {
+        Err(crumpet_fetch::Error::Unsupported("The keyring is full.".into()))
     }
-    fn forget(&self, _: &str) -> bilby_core::Result<()> {
+    fn forget(&self, _: &str) -> crumpet_fetch::Result<()> {
         Ok(())
     }
 }

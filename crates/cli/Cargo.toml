@@ -1,5 +1,5 @@
 [package]
-name = "bilby-cli"
+name = "crumpet-fetch-cli"
 description = "Command-line front end for Bilby"
 version.workspace = true
 edition.workspace = true
@@ -12,8 +12,8 @@ publish.workspace = true
 workspace = true
 
 [[bin]]
-name = "bilby-cli"
+name = "crumpet-fetch"
 path = "src/main.rs"
 
 [dependencies]
-bilby-core = { path = "../core", features = ["torrents", "keyring"] }
+crumpet-fetch = { path = "../core", features = ["torrents", "keyring"] }

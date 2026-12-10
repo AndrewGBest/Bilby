@@ -160,9 +160,9 @@ fn a_review_can_be_written_on_an_apps_page_and_sent_from_there() {
 
 #[test]
 fn a_review_of_a_steam_or_gog_game_is_posted_there_for_the_person() {
-    use bilby_core::reviewing::store_place;
+    use crumpet_fetch::reviewing::store_place;
     let s = start("linux-x64-arch", Shell::Desktop);
-    let linux = bilby_core::Platform::preset("linux-x64-arch").unwrap();
+    let linux = crumpet_fetch::Platform::preset("linux-x64-arch").unwrap();
     let steam = store_place(&AppId::parse("steam:413150").unwrap(), "", &linux).unwrap();
     let gog = store_place(&AppId::parse("gog:1207658924").unwrap(), "https://www.gog.com/en/game/the_witcher", &linux)
         .unwrap();

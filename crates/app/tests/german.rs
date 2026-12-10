@@ -2,9 +2,9 @@
 //! German translation, and nothing the code says goes untranslated. Its own test
 //! program, since the language in use is one for the whole program.
 
-use bilby::{build, i18n, Options, Shell, Store};
-use bilby_core::install::Dirs;
-use bilby_core::Platform;
+use crumpet_store::{build, i18n, Options, Shell, Store};
+use crumpet_fetch::install::Dirs;
+use crumpet_fetch::Platform;
 use i_slint_backend_testing::ElementQuery;
 use slint::ComponentHandle;
 use std::collections::{BTreeMap, BTreeSet};
@@ -19,7 +19,7 @@ fn read(name: &str) -> serde_json::Value {
 fn every_page_is_in_german() {
     i_slint_backend_testing::init_no_event_loop();
     // The demo's downloads take no time here.
-    bilby_core::demo::DOWNLOAD_STEP_MS.store(0, std::sync::atomic::Ordering::Relaxed);
+    crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, std::sync::atomic::Ordering::Relaxed);
     let en = read("en");
     let mut english: BTreeSet<String> = BTreeSet::new();
     for list in ["interface", "messages"] {

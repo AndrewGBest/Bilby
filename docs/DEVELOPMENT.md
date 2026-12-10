@@ -19,22 +19,22 @@ it is, see the [design notes](DESIGN.md).
 
 ```sh
 # The store, against the real sources
-cargo run --release -p bilby
+cargo run --release -p crumpet-store
 
 # The store, with the offline demo catalog (made-up apps, nothing is installed)
-cargo run -p bilby -- --demo
+cargo run -p crumpet-store -- --demo
 ```
 
 ### Try it as another device
 
 `--as <platform>` makes Bilby behave as another device, which is the quickest way to
 see what a phone, a TV or a Windows-on-Arm laptop would be offered.
-`bilby-cli --list-platforms` lists the choices.
+`crumpet-fetch --list-platforms` lists the choices.
 
 ```sh
-cargo run -p bilby -- --demo --as android-tv --ui tv
-cargo run -p bilby -- --demo --as windows-arm64
-cargo run -p bilby -- --demo --as android-arm64 --ui mobile --size 412x892
+cargo run -p crumpet-store -- --demo --as android-tv --ui tv
+cargo run -p crumpet-store -- --demo --as windows-arm64
+cargo run -p crumpet-store -- --demo --as android-arm64 --ui mobile --size 412x892
 ```
 
 A demo or an `--as` run never looks at or changes the real system: the device page and
@@ -43,11 +43,11 @@ system updates use a made-up machine.
 ### From a terminal
 
 ```sh
-cargo run -p bilby-cli -- device                 # what was detected about this machine
-cargo run -p bilby-cli -- search ripgrep         # search the real sources
-cargo run -p bilby-cli -- show github:sharkdp/fd # the files this machine can install
-cargo run -p bilby-cli -- classify ripgrep-14.1.0-x86_64-unknown-linux-musl.tar.gz
-cargo run -p bilby-cli -- doctor                 # check that the sources answer as expected
+cargo run -p crumpet-fetch-cli -- device                 # what was detected about this machine
+cargo run -p crumpet-fetch-cli -- search ripgrep         # search the real sources
+cargo run -p crumpet-fetch-cli -- show github:sharkdp/fd # the files this machine can install
+cargo run -p crumpet-fetch-cli -- classify ripgrep-14.1.0-x86_64-unknown-linux-musl.tar.gz
+cargo run -p crumpet-fetch-cli -- doctor                 # check that the sources answer as expected
 ```
 
 Add `--demo` to any of them to use the demo catalog instead of the network.
@@ -81,7 +81,7 @@ The real stores are asked only by the live tests, one search per store, which ru
 every day in CI (`.github/workflows/canary.yml`; a failure opens an issue) and by hand:
 
 ```sh
-cargo test -p bilby-core --test live -- --ignored
+cargo test -p crumpet-fetch --test live -- --ignored
 ```
 
 Before committing, run what CI runs:
@@ -99,7 +99,7 @@ is written.
 The app can be driven by a script, which is how the screenshots are made:
 
 ```sh
-cargo run -p bilby -- --demo --as android-tv --ui tv --size 1920x1080 \
+cargo run -p crumpet-store -- --demo --as android-tv --ui tv --size 1920x1080 \
     --script "down right ok" --screenshot tv.png --report tv.txt
 ```
 
@@ -134,7 +134,7 @@ wrong is followed by a new one.
 ## Where the code is
 
 ```
-crates/core     bilby-core    everything Bilby knows and decides, with no interface
+crates/core     crumpet-fetch    everything Bilby knows and decides, with no interface
   src/platform.rs               what this device is
   src/asset.rs, compat.rs       what a file is, and whether it runs here
   src/source/                   one file per place apps come from
@@ -167,8 +167,8 @@ crates/app      bilby         the window
                                 what `App` does, one file per part of the store
   i18n/                         the translations (see CONTRIBUTING.md)
   tests/                        the interface tests
-crates/cli      bilby-cli     the same store from a terminal
-crates/signin   bilby-signin  the small browser window for signing in to a store
+crates/cli      crumpet-fetch     the same store from a terminal
+crates/signin   crumpet-fetch-signin  the small browser window for signing in to a store
 packaging/                    icons, the Linux menu entry and AppImage script, the macOS bundle
 scripts/i18n.py               gathers the interface's text for translating
 scripts/try.sh                runs the real app without a display and takes a picture

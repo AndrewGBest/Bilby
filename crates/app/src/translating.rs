@@ -1,7 +1,7 @@
 //! Translating a review into the person's language, on the device.
 //!
 //! A review that is not in the person's language says which it is in, and can be
-//! translated where it stands (`bilby_core::translate`). The first translation from
+//! translated where it stands (`crumpet_fetch::translate`). The first translation from
 //! or into a language needs that language's pack, some 15 to 37 MB: the person is
 //! asked before it is fetched, and told what it is and that the translating itself
 //! happens on the device. Nothing of a review is ever sent anywhere.
@@ -9,7 +9,7 @@
 use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, ReviewRow, Store};
-use bilby_core::translate;
+use crumpet_fetch::translate;
 use slint::{ComponentHandle, Model};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
@@ -82,20 +82,20 @@ impl App {
         let written_then = written.clone();
         let weak = ui.as_weak();
         self.job(
-            move |app| -> bilby_core::Result<()> {
+            move |app| -> crumpet_fetch::Result<()> {
                 let http = app.catalog().http();
                 let missing = translate::missing(app.translator.packs(), &from, &to).unwrap_or_default();
-                let offered = translate::offered(&bilby_core::moved::get(http.as_ref(), translate::PACKS_LIST)?)?;
+                let offered = translate::offered(&crumpet_fetch::moved::get(http.as_ref(), translate::PACKS_LIST)?)?;
                 let wanted: Vec<&translate::Offered> = missing
                     .iter()
                     .map(|(from, to)| {
                         offered.iter().find(|pack| pack.from == *from && pack.to == *to).ok_or_else(|| {
-                            bilby_core::Error::Unsupported(format!(
+                            crumpet_fetch::Error::Unsupported(format!(
                                 "There is no language pack from {from} to {to} yet."
                             ))
                         })
                     })
-                    .collect::<bilby_core::Result<_>>()?;
+                    .collect::<crumpet_fetch::Result<_>>()?;
                 let whole: u64 = wanted.iter().map(|pack| pack.to_fetch()).sum::<u64>().max(1);
                 let mut before = 0u64;
                 for pack in wanted {
@@ -138,7 +138,7 @@ impl App {
     /// Is the review at this place still the one that was there when something was
     /// started for it? (The page may have been opened afresh, with its reviews in
     /// another order.)
-    fn is_still(&self, index: i32, written: &bilby_core::ratings::Review) -> bool {
+    fn is_still(&self, index: i32, written: &crumpet_fetch::ratings::Review) -> bool {
         self.reviews.lock().unwrap().get(index.max(0) as usize).is_some_and(|now| now == written)
     }
 
@@ -154,7 +154,7 @@ impl App {
         );
         let kept = written.clone();
         self.job(
-            move |app| -> bilby_core::Result<(String, String)> {
+            move |app| -> crumpet_fetch::Result<(String, String)> {
                 // (A store's verdict in place of a title is Bilby's own text, already
                 // in the person's language.)
                 let title = match written.stars {
@@ -206,7 +206,7 @@ impl App {
         let ours = |code: &str| name_of(if code == "zh-Hans" { "zh" } else { code });
         let named: Vec<String> = here.iter().map(|(from, to, _)| format!("{} → {}", ours(from), ours(to))).collect();
         let room: u64 = here.iter().map(|(_, _, room)| room).sum();
-        format!("{}: {}", named.join(", "), bilby_core::model::human_size(room))
+        format!("{}: {}", named.join(", "), crumpet_fetch::model::human_size(room))
     }
 
     /// Take every language pack off the device. The next translation asks again.

@@ -1,20 +1,20 @@
-//! `bilby-cli`: the store without a window. Useful on servers, in scripts, and for checking
+//! `crumpet-fetch`: the store without a window. Useful on servers, in scripts, and for checking
 //! what the compatibility engine thinks of a release.
 
-use bilby_core::catalog::UpdateStatus;
-use bilby_core::install::{self, Dirs};
-use bilby_core::model::{human_count, human_size, AppId, SourceKind};
-use bilby_core::platform::PRESETS;
-use bilby_core::state::{now_unix, InstalledApp, State};
-use bilby_core::{Catalog, Platform};
+use crumpet_fetch::catalog::UpdateStatus;
+use crumpet_fetch::install::{self, Dirs};
+use crumpet_fetch::model::{human_count, human_size, AppId, SourceKind};
+use crumpet_fetch::platform::PRESETS;
+use crumpet_fetch::state::{now_unix, InstalledApp, State};
+use crumpet_fetch::{Catalog, Platform};
 use std::path::Path;
 use std::process::ExitCode;
 
 const USAGE: &str = "\
-bilby-cli - an app store that only shows what runs on your device, without the window
+crumpet-fetch - an app store that only shows what runs on your device, without the window
 
 USAGE:
-    bilby-cli [OPTIONS] <COMMAND>
+    crumpet-fetch [OPTIONS] <COMMAND>
 
 COMMANDS:
     device                 Show what was detected about this machine
@@ -96,7 +96,7 @@ fn main() -> ExitCode {
                 return ExitCode::SUCCESS;
             }
             "-V" | "--version" => {
-                println!("bilby-cli {}", env!("CARGO_PKG_VERSION"));
+                println!("crumpet-fetch {}", env!("CARGO_PKG_VERSION"));
                 return ExitCode::SUCCESS;
             }
             _ => i += 1,
@@ -106,15 +106,15 @@ fn main() -> ExitCode {
     let mut platform = platform.unwrap_or_else(Platform::detect);
     let dirs = Dirs::for_current_user();
     // What is kept about an unfinished download goes where only Bilby writes.
-    bilby_core::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
+    crumpet_fetch::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
     let state_path = dirs.config.join(if demo { "demo-state.json" } else { "state.json" });
     let mut saved = State::load(&state_path);
     // A sign-in the app has put in the system's keyring is read from there (read
     // only: what the command line saves is the library, never a sign-in).
     // Not asked for where the token is given another way, and not waited for long.
     if !pretending && !demo && !saved.settings.keys_id.is_empty() && std::env::var_os("GITHUB_TOKEN").is_none() {
-        let vault = bilby_core::secrets::open(&dirs.config, &saved.settings.keys_id);
-        bilby_core::secrets::Keeper::new(vault).fill(&mut saved.settings, std::time::Duration::from_secs(3));
+        let vault = crumpet_fetch::secrets::open(&dirs.config, &saved.settings.keys_id);
+        crumpet_fetch::secrets::Keeper::new(vault).fill(&mut saved.settings, std::time::Duration::from_secs(3));
     }
     // Windows programs, set up to run here through Proton: on the real device only.
     if !pretending && !demo {
@@ -122,8 +122,8 @@ fn main() -> ExitCode {
     }
     let token = std::env::var("GITHUB_TOKEN").ok().or(Some(saved.settings.github_token.clone()));
     // Prices are those of the country in the settings, else the one the system is set to.
-    let country = bilby_core::region::country(&saved.settings.country)
-        .or_else(bilby_core::region::from_env)
+    let country = crumpet_fetch::region::country(&saved.settings.country)
+        .or_else(crumpet_fetch::region::from_env)
         .unwrap_or_else(|| "US".to_string());
     let catalog =
         if demo { Catalog::demo(platform) } else { Catalog::live_in(platform, token, dirs.cache.clone(), &country) };
@@ -171,11 +171,11 @@ fn main() -> ExitCode {
         Some("torrent") if args.len() == 3 => fetch_torrent(&args[1], &args[2]),
         Some("indexers") if args.len() >= 3 => indexers(&catalog, &args[1..]),
         Some("archive") if args.len() >= 2 => {
-            // bilby-cli archive [--unstated] <words>: what the Internet Archive search finds.
+            // crumpet-fetch archive [--unstated] <words>: what the Internet Archive search finds.
             let unstated = args[1] == "--unstated";
             let words = args[1 + usize::from(unstated)..].join(" ");
             let http = catalog.http();
-            match bilby_core::archive::search(http.as_ref(), &words, unstated) {
+            match crumpet_fetch::archive::search(http.as_ref(), &words, unstated) {
                 Ok(found) => {
                     for (one, rights) in found.iter().take(12) {
                         println!("{:>14}  {:16}  {}", one.size.unwrap_or(0), rights, one.name);
@@ -347,7 +347,7 @@ fn install_cmd(
         details
             .unavailable_reason
             .clone()
-            .unwrap_or_else(|| format!("there is no option {n}; see `bilby-cli show {id}`"))
+            .unwrap_or_else(|| format!("there is no option {n}; see `crumpet-fetch show {id}`"))
     })?;
     for step in &option.plan.steps {
         println!("- {step}");
@@ -386,9 +386,9 @@ fn install_cmd(
 fn record(
     dirs: &Dirs,
     state_path: &Path,
-    details: &bilby_core::model::AppDetails,
+    details: &crumpet_fetch::model::AppDetails,
     version: &str,
-    option: &bilby_core::model::InstallOption,
+    option: &crumpet_fetch::model::InstallOption,
     outcome: &install::Outcome,
 ) -> Result<(), String> {
     use install::finish::{self, Keeper, Step};
@@ -442,7 +442,7 @@ fn upgrade(catalog: &Catalog, dirs: &Dirs, state_path: &Path, named: &[String]) 
         .filter(|app| named.is_empty() || named.iter().any(|id| id.eq_ignore_ascii_case(&app.id)))
         .collect();
     if let Some(unknown) = named.iter().find(|id| !wanted.iter().any(|app| app.id.eq_ignore_ascii_case(id))) {
-        return Err(format!("{unknown} is not in the library; see `bilby-cli library`"));
+        return Err(format!("{unknown} is not in the library; see `crumpet-fetch library`"));
     }
     // (Only what has an id that can be read: each answer below is matched to its app
     // by its place in the list.)
@@ -501,7 +501,7 @@ fn upgrade(catalog: &Catalog, dirs: &Dirs, state_path: &Path, named: &[String]) 
 /// still there is said.
 fn remove(dirs: &Dirs, state_path: &Path, id: &str) -> Result<(), String> {
     let mut state = state_to_change(state_path)?;
-    let entry = state.remove(id).ok_or_else(|| format!("{id} is not in the library; see `bilby-cli library`"))?;
+    let entry = state.remove(id).ok_or_else(|| format!("{id} is not in the library; see `crumpet-fetch library`"))?;
     if let (true, Some(path)) = (entry.store_managed, entry.path.as_deref()) {
         if install::remove_placed(dirs, Path::new(path)) {
             println!("Removed {path}");
@@ -521,7 +521,7 @@ fn remove(dirs: &Dirs, state_path: &Path, id: &str) -> Result<(), String> {
     state.save(state_path).map_err(|e| format!("the library could not be saved: {e}"))?;
     println!("{} is no longer in the library.", entry.name);
     let systems = AppId::parse(&entry.id).is_some_and(|id| {
-        use bilby_core::model::SourceKind::*;
+        use crumpet_fetch::model::SourceKind::*;
         matches!(id.source, Pacman | Apt | Dnf | Zypper | Aur | Snap | Winget | Homebrew)
     });
     if systems {
@@ -533,7 +533,7 @@ fn remove(dirs: &Dirs, state_path: &Path, id: &str) -> Result<(), String> {
 fn library(catalog: &Catalog, state_path: &Path, check: bool) {
     let state = State::load(state_path);
     if state.library.is_empty() {
-        println!("Nothing here yet. Apps you install with `bilby-cli install` are listed here.");
+        println!("Nothing here yet. Apps you install with `crumpet-fetch install` are listed here.");
         return;
     }
     let statuses = if check {
@@ -574,7 +574,7 @@ fn export(state_path: &Path, to: Option<&String>) -> Result<(), String> {
 /// not be read, since saving would replace the library and settings in it.
 fn state_to_change(state_path: &Path) -> Result<State, String> {
     match State::open(state_path) {
-        (_, bilby_core::state::Opened::Unreadable(why)) => {
+        (_, crumpet_fetch::state::Opened::Unreadable(why)) => {
             Err(format!("the library could not be saved: {} could not be read ({why})", state_path.display()))
         }
         (state, _) => Ok(state),
@@ -588,7 +588,7 @@ fn import(state_path: &Path, file: &str) -> Result<(), String> {
     let (apps, favourites) = state.restore(&text).map_err(|e| e.to_string())?;
     state.save(state_path).map_err(|e| e.to_string())?;
     println!(
-        "Added {apps} to the library and {favourites} to favourites. Run `bilby-cli updates` to see what is newer."
+        "Added {apps} to the library and {favourites} to favourites. Run `crumpet-fetch updates` to see what is newer."
     );
     Ok(())
 }
@@ -596,7 +596,7 @@ fn import(state_path: &Path, file: &str) -> Result<(), String> {
 /// What waits for the system itself, and installing it: the same code the app's
 /// device page runs.
 fn system(catalog: &Catalog, what: Option<&str>) -> Result<(), String> {
-    use bilby_core::os;
+    use crumpet_fetch::os;
     let host = os::RealHost;
     let report = os::describe(&host, &catalog.platform);
     if report.managers.is_empty() {
@@ -631,7 +631,7 @@ fn system(catalog: &Catalog, what: Option<&str>) -> Result<(), String> {
             let mut packages = report.clone();
             packages.managers.retain(|manager| *manager != os::Manager::Firmware);
             if packages.managers.is_empty() {
-                return Err("there is nothing here but firmware; see `bilby-cli system firmware`".to_string());
+                return Err("there is nothing here but firmware; see `crumpet-fetch system firmware`".to_string());
             }
             os::update(&host, &packages, &mut |line| println!("{line}")).map_err(|e| e.to_string())?;
             said_after(&host, &report);
@@ -649,13 +649,13 @@ fn system(catalog: &Catalog, what: Option<&str>) -> Result<(), String> {
             said_after(&host, &report);
             Ok(())
         }
-        Some(other) => Err(format!("`system {other}` is not something bilby-cli does; see `bilby-cli help`")),
+        Some(other) => Err(format!("`system {other}` is not something crumpet-fetch does; see `crumpet-fetch help`")),
     }
 }
 
 /// How things stand once the tools have run.
-fn said_after(host: &dyn bilby_core::os::Host, report: &bilby_core::os::Report) {
-    let after = bilby_core::os::check(host, report);
+fn said_after(host: &dyn crumpet_fetch::os::Host, report: &crumpet_fetch::os::Report) {
+    let after = crumpet_fetch::os::check(host, report);
     println!("Done. {} still waiting.", after.pending.len());
     if after.restart_needed {
         println!("Restart this device to finish.");
@@ -726,7 +726,7 @@ fn doctor(catalog: &Catalog, demo: bool) -> Result<(), String> {
     report(true, format!("checked {checked} featured apps"));
 
     if let Some(quota) = catalog.quota() {
-        report(quota.remaining > 0, quota.describe(bilby_core::state::now_unix()));
+        report(quota.remaining > 0, quota.describe(crumpet_fetch::state::now_unix()));
     }
     if problems == 0 {
         println!("\nAll checks passed.");
@@ -737,10 +737,10 @@ fn doctor(catalog: &Catalog, demo: bool) -> Result<(), String> {
 }
 
 fn classify(catalog: &Catalog, name: &str) {
-    match bilby_core::asset::classify(name) {
+    match crumpet_fetch::asset::classify(name) {
         None => println!("{name}: not an installable file (checksum, signature, source, ...)"),
         Some(info) => {
-            let v = bilby_core::compat::evaluate(&info, &catalog.platform);
+            let v = crumpet_fetch::compat::evaluate(&info, &catalog.platform);
             println!("{name}");
             println!("  format   {}", info.format.label());
             println!("  system   {:?}", info.os);
@@ -760,10 +760,10 @@ fn classify(catalog: &Catalog, name: &str) {
 fn recipe_check(catalog: &Catalog, files: &[String]) -> Result<(), String> {
     // Asked afresh every time: an answer remembered from before a recipe was mended
     // would say it still fails.
-    let http = bilby_core::http::NetHttp::new(None);
+    let http = crumpet_fetch::http::NetHttp::new(None);
     let mut failed = 0;
     for file in files {
-        let recipe = match bilby_core::recipe::read_file(Path::new(file)) {
+        let recipe = match crumpet_fetch::recipe::read_file(Path::new(file)) {
             Ok(recipe) => recipe,
             Err(why) => {
                 println!("✗ {file}: {why}");
@@ -781,22 +781,22 @@ fn recipe_check(catalog: &Catalog, files: &[String]) -> Result<(), String> {
                 let mut said = Vec::new();
                 let mut wrong = found.missing.len();
                 for one in &found.files {
-                    let what = match bilby_core::asset::classify(&one.name) {
+                    let what = match crumpet_fetch::asset::classify(&one.name) {
                         Some(info) => format!("{}, {:?}, {:?}", info.format.label(), info.os, info.arch),
                         None => "not a file Bilby installs".to_string(),
                     };
-                    let here = bilby_core::asset::classify(&one.name)
-                        .map(|info| format!("{:?}", bilby_core::compat::evaluate(&info, &catalog.platform).level))
+                    let here = crumpet_fetch::asset::classify(&one.name)
+                        .map(|info| format!("{:?}", crumpet_fetch::compat::evaluate(&info, &catalog.platform).level))
                         .unwrap_or_else(|| "-".to_string());
                     said.push(format!("    {}  ({what}; on this device: {here})", one.name));
                     said.push(format!("      {}", one.url));
                     if let Some(sum) = &one.sha256 {
                         said.push(format!("      sha256 {sum}"));
                     }
-                    wrong += usize::from(bilby_core::asset::classify(&one.name).is_none());
+                    wrong += usize::from(crumpet_fetch::asset::classify(&one.name).is_none());
                     // Is the file really there? The address is asked for and the
                     // answer dropped unread, so nothing is downloaded.
-                    if let Err(e) = bilby_core::http::Http::lands_at(&http, &one.url) {
+                    if let Err(e) = crumpet_fetch::http::Http::lands_at(&http, &one.url) {
                         said.push(format!("      ✗ the file does not answer: {e}"));
                         wrong += 1;
                     }
@@ -819,14 +819,14 @@ fn recipe_check(catalog: &Catalog, files: &[String]) -> Result<(), String> {
 /// Write every recipe in a folder as the one list that is published. A folder with a
 /// broken recipe in it makes no list, so that a mistake is noticed where it was made.
 fn recipe_index(folder: &str, to: Option<&String>) -> Result<(), String> {
-    let (recipes, bad) = bilby_core::recipe::read_folder(Path::new(folder));
+    let (recipes, bad) = crumpet_fetch::recipe::read_folder(Path::new(folder));
     if let Some((path, why)) = bad.first() {
         return Err(format!("{}: {why}", path.display()));
     }
     if recipes.is_empty() {
         return Err(format!("there are no recipes in {folder}"));
     }
-    let text = bilby_core::recipe::as_shelf(&recipes);
+    let text = crumpet_fetch::recipe::as_shelf(&recipes);
     match to {
         Some(file) => {
             std::fs::write(file, text).map_err(|e| format!("cannot write {file}: {e}"))?;
@@ -845,11 +845,11 @@ fn run_recipe_check(files: &[String]) -> Result<(), String> {
         let name = path.file_name().unwrap_or_default().to_string_lossy().to_string();
         let read = std::fs::read_to_string(path)
             .map_err(|e| e.to_string())
-            .and_then(|text| bilby_core::runrecipe::read(&text, &name));
+            .and_then(|text| crumpet_fetch::runrecipe::read(&text, &name));
         match read {
             Ok(recipe) => {
                 println!("✓ {}", recipe.name);
-                for (name, value) in bilby_core::winrun::told_by(&recipe) {
+                for (name, value) in crumpet_fetch::winrun::told_by(&recipe) {
                     println!("    sets {name}={value}");
                 }
                 if !recipe.winetricks.is_empty() {
@@ -880,11 +880,11 @@ fn run_recipe_check(files: &[String]) -> Result<(), String> {
 
 /// Put a folder of run recipes together as the one list that is published.
 fn run_recipe_index(folder: &str, to: Option<&String>) -> Result<(), String> {
-    let (recipes, bad) = bilby_core::runrecipe::read_folder(Path::new(folder));
+    let (recipes, bad) = crumpet_fetch::runrecipe::read_folder(Path::new(folder));
     if let Some((path, why)) = bad.first() {
         return Err(format!("{}: {why}", path.display()));
     }
-    let text = bilby_core::runrecipe::as_shelf(&recipes);
+    let text = crumpet_fetch::runrecipe::as_shelf(&recipes);
     match to {
         Some(file) => {
             std::fs::write(file, text).map_err(|e| format!("cannot write {file}: {e}"))?;
@@ -905,8 +905,8 @@ fn run_recipe_from_lutris(catalog: &Catalog, name: &str, which: Option<&String>)
     }
     let which = which.and_then(|n| n.parse::<usize>().ok()).unwrap_or(1).max(1) - 1;
     let answer = catalog.http().get(&format!("https://lutris.net/api/installers/{name}")).map_err(|e| e.to_string())?;
-    let (recipe, left_out) = bilby_core::runrecipe::from_lutris(&answer, which)?;
-    print!("{}", bilby_core::runrecipe::as_text(&recipe));
+    let (recipe, left_out) = crumpet_fetch::runrecipe::from_lutris(&answer, which)?;
+    print!("{}", crumpet_fetch::runrecipe::as_text(&recipe));
     if let Some(problem) = recipe.problem() {
         eprintln!("\nAs drafted it is not yet in good form: {problem}");
     }
@@ -925,14 +925,14 @@ fn run_recipe_from_lutris(catalog: &Catalog, name: &str, which: Option<&String>)
 /// person opens the address and sends it under their own GitHub account.
 fn recipe_share(catalog: &Catalog, file: &str) -> Result<(), String> {
     recipe_check(catalog, std::slice::from_ref(&file.to_string()))?;
-    let recipe = bilby_core::recipe::read_file(Path::new(file))?;
+    let recipe = crumpet_fetch::recipe::read_file(Path::new(file))?;
     let text = std::fs::read_to_string(file).map_err(|e| e.to_string())?;
     println!();
     println!("It works. To share it, open this address and press \"Propose new file\":");
     println!(
         "https://github.com/AndrewGBest/bilby-recipes/new/main/recipes?filename={}.json&value={}",
         recipe.id,
-        bilby_core::http::url_encode(&text)
+        crumpet_fetch::http::url_encode(&text)
     );
     Ok(())
 }
@@ -948,7 +948,7 @@ fn scan(folders: &[String]) {
     } else {
         folders.iter().map(std::path::PathBuf::from).collect()
     };
-    let found = bilby_core::found::appimages(&folders);
+    let found = crumpet_fetch::found::appimages(&folders);
     if found.is_empty() {
         println!("No AppImages found.");
     }
@@ -962,13 +962,13 @@ fn scan(folders: &[String]) {
 /// and password are right, and to try what the app does with it.
 ///
 /// ```text
-///   bilby-cli qbittorrent <address> <name> <password> version
-///   bilby-cli qbittorrent <address> <name> <password> add <magnet link>
-///   bilby-cli qbittorrent <address> <name> <password> progress <hash>
-///   bilby-cli qbittorrent <address> <name> <password> search <words>...
+///   crumpet-fetch qbittorrent <address> <name> <password> version
+///   crumpet-fetch qbittorrent <address> <name> <password> add <magnet link>
+///   crumpet-fetch qbittorrent <address> <name> <password> progress <hash>
+///   crumpet-fetch qbittorrent <address> <name> <password> search <words>...
 /// ```
 fn qbittorrent(catalog: &Catalog, args: &[String]) -> Result<(), String> {
-    use bilby_core::qbittorrent::{sign_in, Connection};
+    use crumpet_fetch::qbittorrent::{sign_in, Connection};
     let connection = Connection { address: args[0].clone(), name: args[1].clone(), password: args[2].clone() };
     let http = catalog.http();
     let session = sign_in(http.as_ref(), &connection).map_err(|e| e.to_string())?;
@@ -1010,16 +1010,16 @@ fn qbittorrent(catalog: &Catalog, args: &[String]) -> Result<(), String> {
 /// until all of it is here: to try the client without the app.
 ///
 /// ```text
-///   bilby-cli torrent <magnet link, address or .torrent file> <folder>
+///   crumpet-fetch torrent <magnet link, address or .torrent file> <folder>
 /// ```
 fn fetch_torrent(link: &str, folder: &str) -> Result<(), String> {
-    use bilby_core::torrent::Client;
+    use crumpet_fetch::torrent::Client;
     let folder = std::path::Path::new(folder);
-    let hash = match bilby_core::torrent::from_magnet(link) {
+    let hash = match crumpet_fetch::torrent::from_magnet(link) {
         Some(torrent) => torrent.hash,
         None => return Err("give a magnet link: the hash in it is what progress is asked by".to_string()),
     };
-    let client = bilby_core::torrent_client::Own::new(folder, &folder.join(".bilby-torrent-notes"));
+    let client = crumpet_fetch::torrent_client::Own::new(folder, &folder.join(".bilby-torrent-notes"));
     client.add(&hash, link).map_err(|e| e.to_string())?;
     loop {
         std::thread::sleep(std::time::Duration::from_secs(2));
@@ -1040,10 +1040,10 @@ fn fetch_torrent(link: &str, folder: &str) -> Result<(), String> {
 /// words, what it finds for them.
 ///
 /// ```text
-///   bilby-cli indexers <address> <API key> [words...]
+///   crumpet-fetch indexers <address> <API key> [words...]
 /// ```
 fn indexers(catalog: &Catalog, args: &[String]) -> Result<(), String> {
-    use bilby_core::indexers::{check, search, Connection};
+    use crumpet_fetch::indexers::{check, search, Connection};
     let connection = Connection { address: args[0].clone(), key: args[1].clone() };
     let http = catalog.http();
     let (kind, what) = check(http.as_ref(), &connection).map_err(|e| e.to_string())?;
@@ -1052,7 +1052,7 @@ fn indexers(catalog: &Catalog, args: &[String]) -> Result<(), String> {
         let found = search(http.as_ref(), &connection, kind, &args[2..].join(" ")).map_err(|e| e.to_string())?;
         for (site, one) in found.iter().take(12) {
             let (seeds, leech) = (one.seeds.unwrap_or(0), one.leech.unwrap_or(0));
-            let day = one.published.map(bilby_core::model::date_from_unix).unwrap_or_default();
+            let day = one.published.map(crumpet_fetch::model::date_from_unix).unwrap_or_default();
             println!(
                 "{seeds:>5} seeds {leech:>4} leech  {:>12}  {day:10}  {site}: {}",
                 one.size.unwrap_or(0),

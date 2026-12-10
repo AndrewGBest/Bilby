@@ -293,7 +293,7 @@ fn a_tiles_words_stay_inside_the_tile() {
         (full.rating, full.rating_count) = ("4.8".into(), "120k ratings".into());
         (full.price, full.was, full.discount) = ("€59.99".into(), "€79.99".into(), "−25%".into());
         full.alert = "Anti-cheat may not work".into();
-        let section = bilby::Section {
+        let section = crumpet_store::Section {
             title: "Test".into(),
             apps: slint::ModelRc::new(slint::VecModel::from(vec![full])),
             ..Default::default()

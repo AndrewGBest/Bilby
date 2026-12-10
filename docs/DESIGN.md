@@ -84,7 +84,7 @@ that idea and takes it further in four directions:
             │        └──────────── global Store (types.slint) ─────────┘      │
             │        App (src/*.rs): worker threads <-> Store                 │
             └───────────────────────────────┬──────────────────────────────────┘
-   crates/cli (bilby-cli) ──────────────────┤        crates/signin (sign-in window)
+   crates/cli (crumpet-fetch) ──────────────────┤        crates/signin (sign-in window)
                                             ▼
 ┌──────────────────────────────── crates/core ─────────────────────────────────┐
 │  catalog   browse / search / details, filtered to this device                │
@@ -132,7 +132,7 @@ Four rules keep it sound:
 | Installable formats | `dpkg`, `rpm`, `pacman`, `flatpak`, `snap` and an AUR helper, found on the `PATH` |
 | Kind of device | See [Knowing it is a TV](#knowing-it-is-a-tv); otherwise the window's width |
 
-Detection runs for real on Debian, Fedora, openSUSE and Arch. `bilby-cli device`
+Detection runs for real on Debian, Fedora, openSUSE and Arch. `crumpet-fetch device`
 prints what was found.
 
 ## 4. Knowing the file (`asset.rs`) and deciding (`compat.rs`)
@@ -402,7 +402,7 @@ all Bilby keeps. Three ways are offered:
   code fills the screen. The short-lived key Steam returns is used once, to ask what
   the account owns, and dropped; it is never stored, cached or written into a
   message, and tests hold it to that.
-- **Posting a review** on Steam or GOG uses the same small window (`bilby-signin`'s
+- **Posting a review** on Steam or GOG uses the same small window (`crumpet-fetch-signin`'s
   `post`). Neither store takes a review from outside, only from a signed-in browser,
   and that window is one. Bilby writes the review into a file in the window's folder;
   the window, unseen while it is still signed in, goes to the store's page and a few
@@ -413,7 +413,7 @@ all Bilby keeps. Three ways are offered:
   With nobody signed in, the window shows itself on the store's sign-in page first.
   [How each store's form sends a review was read from its own public page script.
   It has not been run signed in: a made-up review would sit on a real game's page.]
-- **A small window of Bilby's own** (`bilby-signin`), on a computer or phone layout,
+- **A small window of Bilby's own** (`crumpet-fetch-signin`), on a computer or phone layout,
   built on the system's web engine. It goes to Steam's addresses and nowhere else,
   opens no other windows, and shows which site it is on in its title. On Linux it is
   a separate program, so Bilby itself starts on systems without WebKitGTK.
@@ -820,10 +820,10 @@ iOS.
 
 | Suite | Tests | What it exercises |
 |---|---|---|
-| `bilby-core` unit tests | 221 | Detection, classification, compatibility, versions, state, install plans and their execution, every source's parsing, ranking, merging, the home page |
+| `crumpet-fetch` unit tests | 221 | Detection, classification, compatibility, versions, state, install plans and their execution, every source's parsing, ranking, merging, the home page |
 | `core/tests/corpus.rs` | 4 | 169 file names; the cross-system safety property; 20,000 generated names |
 | `core/tests/http_sources.rs` | 28 | The real HTTP client and the sources against a local server: headers, token scoping, rate limits, progress, cancelling, the cache, malformed answers |
-| `cli/tests/cli.rs` | 9 | The `bilby-cli` program end to end, including install, library, updates and `doctor` |
+| `cli/tests/cli.rs` | 9 | The `crumpet-fetch` program end to end, including install, library, updates and `doctor` |
 | `app/tests/ui/` | 121 | The real window on Slint's headless backend: presses by accessible label, key presses, all three interfaces |
 | `app/tests/offline.rs` | 7 | The same window with a network that goes offline or runs out of allowance on demand, then recovers |
 | `app/tests/pictures.rs` | 1 | App pictures: fetched, decoded, shown, cached, harmless when missing |

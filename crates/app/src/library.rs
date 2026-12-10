@@ -5,9 +5,9 @@ use crate::activation::wayland_activation;
 use crate::gate::Guarded;
 use crate::text::{plain, plural};
 use crate::{App, AppCard, AppWindow, Elsewhere, Section, Store};
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::state::{InstalledApp, State};
-use bilby_core::{install, Error};
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::state::{InstalledApp, State};
+use crumpet_fetch::{install, Error};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
@@ -25,15 +25,15 @@ impl App {
                 // under the project it came from, and is not listed again here.)
                 let bundles: Vec<String> = app.state().library.iter().map(|entry| entry.flatpak.clone()).collect();
                 let mut apps: Vec<(String, String)> =
-                    bilby_core::source::flathub::installed_apps(&app.dirs.flatpak_roots)
+                    crumpet_fetch::source::flathub::installed_apps(&app.dirs.flatpak_roots)
                         .into_iter()
                         .filter(|(id, _)| !bundles.iter().any(|bundle| bundle == id))
                         .map(|(id, name)| (format!("flathub:{id}"), name))
                         .collect();
                 let libraries =
-                    app.steam_libraries.clone().unwrap_or_else(|| bilby_core::source::steam::default_libraries(os));
+                    app.steam_libraries.clone().unwrap_or_else(|| crumpet_fetch::source::steam::default_libraries(os));
                 apps.extend(
-                    bilby_core::source::steam::installed_games(&libraries)
+                    crumpet_fetch::source::steam::installed_games(&libraries)
                         .into_iter()
                         .map(|(id, name)| (format!("steam:{id}"), name)),
                 );
@@ -93,7 +93,7 @@ impl App {
                     .library
                     .iter()
                     .filter(|entry| entry.file.ends_with(".apk"))
-                    .filter_map(|entry| bilby_core::model::AppId::parse(&entry.id))
+                    .filter_map(|entry| crumpet_fetch::model::AppId::parse(&entry.id))
                     .filter(|id| id.source == SourceKind::FDroid)
                     .filter(|id| crate::android::has_package(&id.key) == Some(false))
                     .map(|id| id.to_string())
@@ -134,7 +134,7 @@ impl App {
             let entry = install::menu_entry_path(&self.dirs, &app.id);
             let plain = std::fs::read_to_string(&entry).is_ok_and(|text| !text.contains("--app="));
             if let (true, Some(host)) = (plain, app.id.strip_prefix("web:")) {
-                let url = bilby_core::source::web::address(host);
+                let url = crumpet_fetch::source::web::address(host);
                 let _ = install::write_web_shortcut(&self.dirs, &app.id, &app.name, &url);
             }
         }
@@ -208,7 +208,7 @@ impl App {
         // A Flatpak is run by Flatpak, whoever installed it.
         if let Some(app_id) = id.strip_prefix("flathub:") {
             // (An add-on from Flathub has nothing to start: no Open for it.)
-            return bilby_core::source::flathub::can_be_started(&self.dirs.flatpak_roots, app_id)
+            return crumpet_fetch::source::flathub::can_be_started(&self.dirs.flatpak_roots, app_id)
                 .then(|| self.dirs.flatpak.clone());
         }
         // So is one that arrived as a bundle from the developer's own page.
@@ -217,7 +217,7 @@ impl App {
         }
         // Something Steam has installed is started by asking Steam.
         if let Some(number) = id.strip_prefix("steam:") {
-            use bilby_core::source::steam;
+            use crumpet_fetch::source::steam;
             let os = self.platform.read().unwrap().os;
             let libraries = self.steam_libraries.clone().unwrap_or_else(|| steam::default_libraries(os));
             return steam::is_installed(&libraries, number).then(|| steam::run_link(number)).flatten();
@@ -306,7 +306,7 @@ impl App {
         let started = if let Some(host) = id.strip_prefix("web:").filter(|_| !self.opens_sites_in_longboard()) {
             // A window of its own where a browser here can give it one; else a page
             // in the usual browser.
-            let url = bilby_core::source::web::address(host);
+            let url = crumpet_fetch::source::web::address(host);
             match install::find_app_browser(&self.dirs) {
                 Some(browser) => (self.runner)(&browser.program, &browser.args(&url)),
                 None => (self.browser)(&url),
@@ -315,7 +315,7 @@ impl App {
             match install::find_longboard(&self.dirs) {
                 Some(longboard) => (self.runner)(
                     &longboard.program,
-                    &longboard.args(&[format!("--url={}", bilby_core::source::web::address(host))]),
+                    &longboard.args(&[format!("--url={}", crumpet_fetch::source::web::address(host))]),
                 ),
                 None => Err(Error::Unsupported("Longboard is no longer on this device.".into())),
             }
@@ -331,7 +331,7 @@ impl App {
             // one that closes straight away says why.
             let requirement = self.needed.lock().unwrap().clone();
             // Only an AppImage needs FUSE; one already unpacked starts as it is.
-            let lacks_fuse = self.lacks_fuse.load(Ordering::SeqCst) && bilby_core::needs::as_appimage(&path).is_some();
+            let lacks_fuse = self.lacks_fuse.load(Ordering::SeqCst) && crumpet_fetch::needs::as_appimage(&path).is_some();
             let layering = if lacks_fuse { self.layering.clone() } else { None };
             // Already added and waiting on a restart: starting it now would only fail.
             if layering.is_some() && self.fuse_staged.load(Ordering::SeqCst) {
@@ -405,7 +405,7 @@ impl App {
                                         app.galaxy_done(&id);
                                         // Only sent: nothing here is replaced, in case
                                         // the game is in truth still writing.
-                                        app.cloud_saves(&ui, &id, Some(bilby_core::gog_saves::Keep::SendOnly));
+                                        app.cloud_saves(&ui, &id, Some(crumpet_fetch::gog_saves::Keep::SendOnly));
                                     }
                                 }
                             });
@@ -427,7 +427,7 @@ impl App {
                     }
                     Ok((program != path).then_some(program))
                 },
-                move |app, ui, started: bilby_core::Result<Option<PathBuf>>| match started {
+                move |app, ui, started: crumpet_fetch::Result<Option<PathBuf>>| match started {
                     Ok(None) if app.fuse_just_staged.swap(false, Ordering::SeqCst) => {
                         app.show_app_sources(ui);
                         app.ask_restart(ui);
@@ -470,7 +470,7 @@ impl App {
         }
         let Some(app) = AppId::parse(&id) else { return false };
         match app.source {
-            SourceKind::Flathub => bilby_core::source::flathub::is_installed(&self.dirs.flatpak_roots, &app.key),
+            SourceKind::Flathub => crumpet_fetch::source::flathub::is_installed(&self.dirs.flatpak_roots, &app.key),
             SourceKind::Steam => {
                 self.elsewhere.read().unwrap().apps.iter().any(|(known, _)| known.eq_ignore_ascii_case(&id))
             }
@@ -550,7 +550,7 @@ impl App {
     /// where that is the one open.
     pub fn note_played(&self, ui: &AppWindow, id: &str, seconds: u64) {
         let mut known = false;
-        self.update_state(ui, |state| known = state.note_played(id, seconds, bilby_core::state::now_unix()));
+        self.update_state(ui, |state| known = state.note_played(id, seconds, crumpet_fetch::state::now_unix()));
         let store = ui.global::<Store>();
         if known && store.get_app().id.as_str().eq_ignore_ascii_case(id) {
             store.set_played(self.played_text(id));
@@ -573,12 +573,12 @@ impl App {
         let kept = self.steam_played_file();
         self.job(
             move |_| {
-                let learnt = bilby_core::steam_played::kept(&kept);
+                let learnt = crumpet_fetch::steam_played::kept(&kept);
                 if !real {
                     return learnt;
                 }
-                let here = bilby_core::steam_played::of(&bilby_core::source::steam::roots(os), steamid.as_deref());
-                bilby_core::steam_played::longer(learnt, here)
+                let here = crumpet_fetch::steam_played::of(&crumpet_fetch::source::steam::roots(os), steamid.as_deref());
+                crumpet_fetch::steam_played::longer(learnt, here)
             },
             |app, ui, found| app.take_steam_playtime(ui, found),
         );
@@ -596,7 +596,7 @@ impl App {
     pub(crate) fn take_steam_playtime(
         &self,
         ui: &AppWindow,
-        found: std::collections::HashMap<u32, bilby_core::steam_played::Played>,
+        found: std::collections::HashMap<u32, crumpet_fetch::steam_played::Played>,
     ) {
         if found.is_empty() {
             return;
@@ -639,9 +639,9 @@ impl App {
         self.job(
             move |app| {
                 let access = app.gog_working_key(std::time::Duration::from_secs(45 * 60), false)?;
-                bilby_core::gog_played::of(app.catalog().http().as_ref(), &access, &user, game)
+                crumpet_fetch::gog_played::of(app.catalog().http().as_ref(), &access, &user, game)
             },
-            move |app, ui, seconds: bilby_core::Result<Option<u64>>| {
+            move |app, ui, seconds: crumpet_fetch::Result<Option<u64>>| {
                 // Signed out, or in as someone else, meanwhile: not theirs to show,
                 // and not "asked" for whoever is signed in now.
                 if app.gog_generation.load(Ordering::SeqCst) != generation {
@@ -650,7 +650,7 @@ impl App {
                 }
                 match seconds {
                     Ok(Some(seconds)) => {
-                        let played = bilby_core::steam_played::Played { seconds, last: 0 };
+                        let played = crumpet_fetch::steam_played::Played { seconds, last: 0 };
                         app.store_played.lock().unwrap().insert(key.clone(), played);
                         let store = ui.global::<Store>();
                         if store.get_app().id.as_str().eq_ignore_ascii_case(&key) {
@@ -696,8 +696,8 @@ impl App {
             (0, minutes) => crate::l(format!("{minutes} min played")),
             (hours, minutes) => crate::l(format!("{hours} h {minutes} min played")),
         };
-        let now = bilby_core::state::now_unix();
-        let when = bilby_core::model::age_label(&bilby_core::model::date_from_unix(last_played as i64), now);
+        let now = crumpet_fetch::state::now_unix();
+        let when = crumpet_fetch::model::age_label(&crumpet_fetch::model::date_from_unix(last_played as i64), now);
         // "today" and "3 days ago" are put into the person's language first: filled
         // in as one word, they would be taken for a name and left as they are.
         // GOG says how long, and not when.
@@ -724,7 +724,7 @@ impl App {
         let state = self.state();
         let all: Vec<String> = state.favourites.iter().map(|favourite| favourite.id.clone()).collect();
         // A game the person has, installed or owned in its store, is not watched.
-        let wanted: Vec<bilby_core::state::Favourite> = state
+        let wanted: Vec<crumpet_fetch::state::Favourite> = state
             .favourites
             .iter()
             .filter(|favourite| favourite.id.starts_with("steam:") || favourite.id.starts_with("gog:"))
@@ -739,9 +739,9 @@ impl App {
         let told = self.dirs.config.join("sales-told.json");
         self.job(
             move |app| {
-                let wanted: Vec<&bilby_core::state::Favourite> = wanted.iter().collect();
-                let prices = bilby_core::price_watch::prices(&app.catalog(), &wanted);
-                let new = bilby_core::price_watch::newly_on_sale(&prices, &all, &told);
+                let wanted: Vec<&crumpet_fetch::state::Favourite> = wanted.iter().collect();
+                let prices = crumpet_fetch::price_watch::prices(&app.catalog(), &wanted);
+                let new = crumpet_fetch::price_watch::newly_on_sale(&prices, &all, &told);
                 app.asking_prices.store(false, Ordering::SeqCst);
                 (prices, new)
             },
@@ -755,8 +755,8 @@ impl App {
     pub fn show_prices(
         &self,
         ui: &AppWindow,
-        prices: Vec<bilby_core::price_watch::Price>,
-        new: Vec<bilby_core::price_watch::Price>,
+        prices: Vec<crumpet_fetch::price_watch::Price>,
+        new: Vec<crumpet_fetch::price_watch::Price>,
     ) {
         *self.fav_prices.lock().unwrap() = prices.into_iter().map(|price| (price.id.clone(), price)).collect();
         self.refresh(ui);
@@ -786,8 +786,8 @@ impl App {
             .library
             .iter()
             .filter_map(|app| match updates.get(&app.id) {
-                Some(bilby_core::catalog::UpdateStatus::Available { version, .. })
-                    if bilby_core::version::is_major_step(&app.version, version) =>
+                Some(crumpet_fetch::catalog::UpdateStatus::Available { version, .. })
+                    if crumpet_fetch::version::is_major_step(&app.version, version) =>
                 {
                     Some((app, version.clone()))
                 }
@@ -841,7 +841,7 @@ impl App {
             if last == 0 || found.iter().any(|(_, card)| card.id.as_str().eq_ignore_ascii_case(id)) {
                 continue;
             }
-            let mut card = self.card(&bilby_core::model::AppSummary::new(app_id, name.clone()));
+            let mut card = self.card(&crumpet_fetch::model::AppSummary::new(app_id, name.clone()));
             card.summary = self.played_text(id);
             found.push((last, card));
         }
@@ -859,7 +859,7 @@ impl App {
 
     /// Games the person's GOG account owns that are not on this device: each opens
     /// its page, where its installer is fetched with their sign-in.
-    pub(crate) fn gog_owned_cards(&self, state: &bilby_core::state::State) -> Vec<AppCard> {
+    pub(crate) fn gog_owned_cards(&self, state: &crumpet_fetch::state::State) -> Vec<AppCard> {
         self.gog_titles
             .lock()
             .unwrap()
@@ -867,7 +867,7 @@ impl App {
             .filter(|title| title.is_a_game())
             .map(|title| {
                 let id = AppId::new(SourceKind::Gog, title.id.to_string());
-                let mut app = bilby_core::model::AppSummary::new(id, title.title.clone());
+                let mut app = crumpet_fetch::model::AppSummary::new(id, title.title.clone());
                 app.categories = vec!["games"];
                 app.icon_url = Some(title.picture.clone()).filter(|picture| !picture.is_empty());
                 app
@@ -883,13 +883,13 @@ impl App {
     /// `yours_listed` for the rest. Nothing in family mode: favourites carry no word
     /// of whether they are for adults, and whoever is using the device then did not
     /// choose them.
-    fn yours(&self) -> Vec<bilby_core::model::AppSummary> {
+    fn yours(&self) -> Vec<crumpet_fetch::model::AppSummary> {
         const MOST: usize = 12;
         let state = self.state();
         if state.settings.family_mode {
             return Vec::new();
         }
-        let mut found: Vec<bilby_core::model::AppSummary> = Vec::new();
+        let mut found: Vec<crumpet_fetch::model::AppSummary> = Vec::new();
         // (As the Library's list of them: a GOG sign-in is offered only where its games
         // can be played.)
         for title in self.gog_titles.lock().unwrap().iter().filter(|title| title.is_a_game()) {
@@ -897,7 +897,7 @@ impl App {
             if state.installed(&id.to_string()).is_some() {
                 continue;
             }
-            let mut app = bilby_core::model::AppSummary::new(id, title.title.clone());
+            let mut app = crumpet_fetch::model::AppSummary::new(id, title.title.clone());
             app.categories = vec!["games"];
             app.icon_url = Some(title.picture.clone()).filter(|picture| !picture.is_empty());
             found.push(app);
@@ -922,7 +922,7 @@ impl App {
             games.sort_by_key(|id| std::cmp::Reverse((last(id), id.len(), id.clone())));
             for id in games.into_iter().take(STEAM_MOST) {
                 let Some(id) = AppId::parse(&id) else { continue };
-                let mut app = bilby_core::model::AppSummary::new(id, String::new());
+                let mut app = crumpet_fetch::model::AppSummary::new(id, String::new());
                 app.categories = vec!["games"];
                 found.push(app);
             }
@@ -930,15 +930,15 @@ impl App {
         for favourite in &state.favourites {
             // Bilby itself is on this device: it is what is showing this.
             let Some(id) =
-                AppId::parse(&favourite.id).filter(|id| here.contains(&id.source) && !bilby_core::model::is_itself(id))
+                AppId::parse(&favourite.id).filter(|id| here.contains(&id.source) && !crumpet_fetch::model::is_itself(id))
             else {
                 continue;
             };
-            let known = |app: &bilby_core::model::AppSummary| app.id.to_string().eq_ignore_ascii_case(&favourite.id);
+            let known = |app: &crumpet_fetch::model::AppSummary| app.id.to_string().eq_ignore_ascii_case(&favourite.id);
             if state.installed(&favourite.id).is_some() || found.iter().any(known) {
                 continue;
             }
-            let mut app = bilby_core::model::AppSummary::new(id, favourite.name.clone());
+            let mut app = crumpet_fetch::model::AppSummary::new(id, favourite.name.clone());
             app.author = favourite.author.clone();
             app.summary = favourite.summary.clone();
             // What its store asked at the last look, where it watches the price.
@@ -956,7 +956,7 @@ impl App {
     /// once its source has been asked (see `load_yours`), each says what that says.
     pub(crate) fn yours_row(&self) -> Option<Section> {
         let listed = self.yours_listed.lock().unwrap().clone();
-        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
+        let on_tv = self.platform.read().unwrap().form_factor == crumpet_fetch::platform::FormFactor::Tv;
         let cards: Vec<AppCard> = self
             .yours()
             .into_iter()
@@ -984,7 +984,7 @@ impl App {
             .filter(|app| !on_tv || app.suits_tv())
             // A game known so far only by its number waits for its name; one its
             // store says does not run here is not offered.
-            .filter(|app| !app.name.is_empty() && app.install_label.as_deref() != Some(bilby_core::catalog::NOT_HERE))
+            .filter(|app| !app.name.is_empty() && app.install_label.as_deref() != Some(crumpet_fetch::catalog::NOT_HERE))
             .map(|app| self.card(&app))
             .filter(|card| !card.adult)
             .collect();
@@ -1050,7 +1050,7 @@ impl App {
             let mut these: Vec<(AppId, String)> = apps
                 .iter()
                 .filter_map(|(id, name)| Some((AppId::parse(id)?, name.clone())))
-                .filter(|(id, _)| !bilby_core::model::is_itself(id))
+                .filter(|(id, _)| !crumpet_fetch::model::is_itself(id))
                 // A torrent or a website says nothing of what it is like.
                 .filter(|(id, _)| !matches!(id.source, SourceKind::Torrent | SourceKind::Web) && system(id) == packages)
                 .filter(|(id, _)| !seeds.iter().any(|(seen, _)| seen == id))
@@ -1101,7 +1101,7 @@ impl App {
             return;
         }
         self.side_by_side_busy.store(true, Ordering::SeqCst);
-        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
+        let on_tv = self.platform.read().unwrap().form_factor == crumpet_fetch::platform::FormFactor::Tv;
         self.job(
             move |app| {
                 let catalog = app.catalog();
@@ -1111,7 +1111,7 @@ impl App {
                 seeds.into_iter().find_map(|(id, name)| {
                     // An app its source no longer lists is still the one the person has.
                     let seed =
-                        catalog.source_summary(&id).unwrap_or_else(|_| bilby_core::model::AppSummary::new(id, name));
+                        catalog.source_summary(&id).unwrap_or_else(|_| crumpet_fetch::model::AppSummary::new(id, name));
                     // On a TV, only something to watch or play: a file manager set
                     // beside others is no use from the sofa.
                     let for_tv = ["video", "music", "games"]; // (not shown)
@@ -1168,11 +1168,11 @@ impl App {
         // And what the person installed from a code host, newest installed first: its
         // makers' release notes are their news. Not Bilby itself, whose own news is
         // its update.
-        let mut projects: Vec<&bilby_core::state::InstalledApp> = state
+        let mut projects: Vec<&crumpet_fetch::state::InstalledApp> = state
             .library
             .iter()
             .filter(|app| {
-                AppId::parse(&app.id).is_some_and(|id| id.source.is_forge() && !bilby_core::model::is_itself(&id))
+                AppId::parse(&app.id).is_some_and(|id| id.source.is_forge() && !crumpet_fetch::model::is_itself(&id))
             })
             .collect();
         projects.sort_by_key(|app| std::cmp::Reverse(app.installed_at));
@@ -1186,7 +1186,7 @@ impl App {
         self.job(
             move |app| {
                 let catalog = app.catalog();
-                let mut found: Vec<(bilby_core::model::AppSummary, bilby_core::model::News)> =
+                let mut found: Vec<(crumpet_fetch::model::AppSummary, crumpet_fetch::model::News)> =
                     std::thread::scope(|scope| {
                         let asked: Vec<_> = games
                             .into_iter()
@@ -1213,7 +1213,7 @@ impl App {
                                     };
                                     let summary = catalog
                                         .source_summary(&id)
-                                        .unwrap_or_else(|_| bilby_core::model::AppSummary::new(id, name));
+                                        .unwrap_or_else(|_| crumpet_fetch::model::AppSummary::new(id, name));
                                     Some((summary, newest))
                                 })
                             })
@@ -1221,9 +1221,9 @@ impl App {
                         asked.into_iter().filter_map(|answer| answer.join().ok().flatten()).collect()
                     });
                 // (Under test, whatever the made-up posts' dates: the tests run on any day.)
-                let now = bilby_core::state::now_unix();
+                let now = crumpet_fetch::state::now_unix();
                 found.retain(|(_, news)| {
-                    app.inline || bilby_core::model::days_since(&news.date, now).is_some_and(|days| days <= LATELY_DAYS)
+                    app.inline || crumpet_fetch::model::days_since(&news.date, now).is_some_and(|days| days <= LATELY_DAYS)
                 });
                 found.sort_by(|a, b| b.1.date.cmp(&a.1.date));
                 found.truncate(SHOWN);
@@ -1242,11 +1242,11 @@ impl App {
     /// apps they are from, each card titled with its post (a TV shows the row).
     pub(crate) fn home_news_row(&self, ui: &AppWindow) -> Option<Section> {
         let found = self.home_news.lock().unwrap().clone();
-        let now = bilby_core::state::now_unix();
+        let now = crumpet_fetch::state::now_unix();
         let posts: Vec<crate::HomeNews> = found
             .iter()
             .map(|(app, news)| {
-                let age = bilby_core::model::age_label(&news.date, now);
+                let age = crumpet_fetch::model::age_label(&news.date, now);
                 crate::HomeNews {
                     app: self.card(app),
                     title: news.title.clone().into(),
@@ -1298,7 +1298,7 @@ impl App {
         // The day's first picks; then, where those have none (a website, a project on
         // GitHub: no reviews to be had), the first app of each of Home's rows.
         let store = ui.global::<Store>();
-        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
+        let on_tv = self.platform.read().unwrap().form_factor == crumpet_fetch::platform::FormFactor::Tv;
         let rows: Vec<AppCard> = if on_tv { store.get_tv_rows() } else { store.get_sections() }
             .iter()
             .filter(|row| row.look == 0)
@@ -1396,7 +1396,7 @@ impl App {
             .map(|app| app.id.clone())
             .chain(elsewhere.into_iter().map(|(id, _)| id))
             .filter_map(|id| AppId::parse(&id))
-            .filter(|id| !bilby_core::model::is_itself(id))
+            .filter(|id| !crumpet_fetch::model::is_itself(id))
             .collect();
         let steam = self.steam.read().unwrap().as_ref().map(|account| account.owned.len());
         let gog = self.gog.read().unwrap().as_ref().map(|account| account.owned.len());
@@ -1436,7 +1436,7 @@ impl App {
 
     /// Measure Home's "Room on this device": the room left on the disk Bilby keeps
     /// its files on, and what each of the person's apps takes of its own (see
-    /// `bilby_core::room`). Again only when more of what is installed is known;
+    /// `crumpet_fetch::room`). Again only when more of what is installed is known;
     /// reading folders takes a moment, so off the event loop.
     pub(crate) fn load_room(self: &Arc<Self>) {
         let state = self.state();
@@ -1448,12 +1448,12 @@ impl App {
         self.room_measured_for.store(known, Ordering::SeqCst);
         let os = self.platform.read().unwrap().os;
         let libraries =
-            self.steam_libraries.clone().unwrap_or_else(|| bilby_core::source::steam::default_libraries(os));
+            self.steam_libraries.clone().unwrap_or_else(|| crumpet_fetch::source::steam::default_libraries(os));
         let mine: Vec<(String, String, String, Option<String>)> = state
             .library
             .iter()
             .filter(|app| {
-                !bilby_core::model::is_itself(&AppId::parse(&app.id).unwrap_or(AppId::new(SourceKind::Own, "")))
+                !crumpet_fetch::model::is_itself(&AppId::parse(&app.id).unwrap_or(AppId::new(SourceKind::Own, "")))
             })
             .map(|app| {
                 (app.id.clone(), app.name.clone(), app.flatpak.clone(), app.path.clone().filter(|_| app.store_managed))
@@ -1463,9 +1463,9 @@ impl App {
         self.job(
             move |app| {
                 let roots = &app.dirs.flatpak_roots;
-                let free = bilby_core::room::free_space(&app.dirs.cache)
-                    .or_else(|| app.dirs.cache.parent().and_then(bilby_core::room::free_space));
-                let games = bilby_core::room::steam_game_sizes(&libraries);
+                let free = crumpet_fetch::room::free_space(&app.dirs.cache)
+                    .or_else(|| app.dirs.cache.parent().and_then(crumpet_fetch::room::free_space));
+                let games = crumpet_fetch::room::steam_game_sizes(&libraries);
                 let mut sizes: Vec<(String, String, u64)> = Vec::new();
                 for (id, name, flatpak, path) in mine {
                     if sizes.iter().any(|(seen, ..)| seen.eq_ignore_ascii_case(&id)) {
@@ -1483,10 +1483,10 @@ impl App {
                             } else {
                                 flatpak.clone()
                             };
-                            bilby_core::room::flatpak_app_size(roots, &key)
+                            crumpet_fetch::room::flatpak_app_size(roots, &key)
                         }
-                        _ if !flatpak.is_empty() => bilby_core::room::flatpak_app_size(roots, &flatpak),
-                        _ => path.as_deref().map(|path| bilby_core::room::size_on_disk(std::path::Path::new(path))),
+                        _ if !flatpak.is_empty() => crumpet_fetch::room::flatpak_app_size(roots, &flatpak),
+                        _ => path.as_deref().map(|path| crumpet_fetch::room::size_on_disk(std::path::Path::new(path))),
                     };
                     if let Some(bytes) = bytes.filter(|bytes| *bytes > 0) {
                         sizes.push((id, name, bytes));
@@ -1511,16 +1511,16 @@ impl App {
             return None;
         }
         let total: u64 = sizes.iter().map(|(.., bytes)| bytes).sum();
-        let take = crate::l(format!("Your apps take {}", bilby_core::model::human_size(total)));
+        let take = crate::l(format!("Your apps take {}", crumpet_fetch::model::human_size(total)));
         let note = match free {
-            Some(free) => format!("{}  ·  {take}", crate::l(format!("{} free", bilby_core::model::human_size(free)))),
+            Some(free) => format!("{}  ·  {take}", crate::l(format!("{} free", crumpet_fetch::model::human_size(free)))),
             None => take.to_string(),
         };
         let cards: Vec<AppCard> = sizes
             .into_iter()
             .take(SHOWN)
             .filter_map(|(id, name, bytes)| {
-                let mut app = bilby_core::model::AppSummary::new(AppId::parse(&id)?, name);
+                let mut app = crumpet_fetch::model::AppSummary::new(AppId::parse(&id)?, name);
                 app.installed_size = Some(bytes);
                 Some(self.card(&app))
             })
@@ -1564,11 +1564,11 @@ impl App {
     pub(crate) fn top_row(&self) -> Option<Section> {
         const SHOWN: usize = 6;
         let top = self.top_this_week.lock().unwrap().clone();
-        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
+        let on_tv = self.platform.read().unwrap().form_factor == crumpet_fetch::platform::FormFactor::Tv;
         let mut orders: Vec<String> = Vec::new();
         let cards: Vec<AppCard> = top
             .into_iter()
-            .filter(|(app, _)| !bilby_core::model::is_itself(&app.id) && (!on_tv || app.suits_tv()))
+            .filter(|(app, _)| !crumpet_fetch::model::is_itself(&app.id) && (!on_tv || app.suits_tv()))
             .map(|(app, order)| {
                 if !orders.contains(&order) {
                     orders.push(order);
@@ -1610,7 +1610,7 @@ impl App {
     }
 
     /// Bring the games new to one of the person's store wishlists into their
-    /// favourites (see `bilby_core::wishlist`), named by the store, and say so. Not
+    /// favourites (see `crumpet_fetch::wishlist`), named by the store, and say so. Not
     /// where the person switched it off; nor in family mode, where what is shown is
     /// not left to a list kept elsewhere.
     pub fn bring_in_wishlist(self: &Arc<Self>, kind: SourceKind, wished: Vec<String>) {
@@ -1649,17 +1649,17 @@ impl App {
                     let names = |keys: &[String]| match kind {
                         SourceKind::Gog => {
                             let ids: Vec<u64> = keys.iter().filter_map(|key| key.parse().ok()).collect();
-                            bilby_core::gog_titles::names(app.catalog().http().as_ref(), &ids)
+                            crumpet_fetch::gog_titles::names(app.catalog().http().as_ref(), &ids)
                                 .into_iter()
                                 .map(|title| (title.id.to_string(), title.title))
                                 .collect()
                         }
                         _ => app.catalog().names(kind, keys),
                     };
-                    bilby_core::wishlist::bring(kind, &list, &wished, &favourites, &seen, theirs, names)
+                    crumpet_fetch::wishlist::bring(kind, &list, &wished, &favourites, &seen, theirs, names)
                 }
             },
-            move |app, ui, found: bilby_core::wishlist::Found| {
+            move |app, ui, found: crumpet_fetch::wishlist::Found| {
                 let now = match generation.0 {
                     SourceKind::Steam => app.steam_generation.load(Ordering::SeqCst),
                     _ => app.gog_generation.load(Ordering::SeqCst),
@@ -1670,14 +1670,14 @@ impl App {
                 app.show_brought(ui, found.favourites);
                 // Noted only once they are among the favourites: a game noted and then
                 // not kept (Bilby closed meanwhile) would never be brought.
-                bilby_core::wishlist::note(&list, &found.seen, &seen);
+                crumpet_fetch::wishlist::note(&list, &found.seen, &seen);
             },
         );
     }
 
     /// Games from a wishlist, put with the favourites (last, in the wishlist's own
     /// order), priced at once, and the person told.
-    pub fn show_brought(self: &Arc<Self>, ui: &AppWindow, brought: Vec<bilby_core::state::Favourite>) {
+    pub fn show_brought(self: &Arc<Self>, ui: &AppWindow, brought: Vec<crumpet_fetch::state::Favourite>) {
         let mut added: Vec<String> = Vec::new();
         self.update_state(ui, |state| {
             for favourite in brought {
@@ -1732,9 +1732,9 @@ impl App {
         self.job(
             |app| {
                 let access = app.gog_working_key(std::time::Duration::from_secs(45 * 60), false)?;
-                bilby_core::gog_account::wishlist(app.catalog().http().as_ref(), &access)
+                crumpet_fetch::gog_account::wishlist(app.catalog().http().as_ref(), &access)
             },
-            move |app, _ui, wished: bilby_core::Result<Vec<u64>>| {
+            move |app, _ui, wished: crumpet_fetch::Result<Vec<u64>>| {
                 // Signed out, or in as someone else, meanwhile: not theirs.
                 if app.gog_generation.load(Ordering::SeqCst) != generation {
                     return;
@@ -1862,7 +1862,7 @@ impl App {
                 let catalog = app.catalog();
                 let mut silent = 0;
                 let mut taken: Vec<InstalledApp> = Vec::new();
-                for found in bilby_core::found::appimages(&folders) {
+                for found in crumpet_fetch::found::appimages(&folders) {
                     let Some(id) = found.id.clone() else {
                         silent += 1;
                         continue;
@@ -1877,13 +1877,13 @@ impl App {
                     // Its name as its source gives it; the file's own where that cannot be had.
                     let mut summary = catalog
                         .source_summary(&id)
-                        .unwrap_or_else(|_| bilby_core::model::AppSummary::new(id.clone(), found.name.clone()));
+                        .unwrap_or_else(|_| crumpet_fetch::model::AppSummary::new(id.clone(), found.name.clone()));
                     if summary.name.is_empty() {
                         summary.name = found.name.clone();
                     }
                     let file = found.path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                     let mut entry =
-                        InstalledApp::new(&summary, &found.version, "AppImage", &file, bilby_core::state::now_unix());
+                        InstalledApp::new(&summary, &found.version, "AppImage", &file, crumpet_fetch::state::now_unix());
                     entry.path = Some(found.path.display().to_string());
                     entry.found_at = found.path.display().to_string();
                     taken.push(entry);

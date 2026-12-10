@@ -3,7 +3,7 @@
 use crate::gate::Guarded;
 use crate::text::{counted, l, plural};
 use crate::{i18n, App, AppWindow, Fact, Store, SystemUpdate};
-use bilby_core::state::now_unix;
+use crumpet_fetch::state::now_unix;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::sync::Arc;
 
@@ -40,8 +40,8 @@ pub enum SystemPart {
 }
 
 impl SystemPart {
-    fn takes(self, manager: bilby_core::os::Manager) -> bool {
-        let firmware = manager == bilby_core::os::Manager::Firmware;
+    fn takes(self, manager: crumpet_fetch::os::Manager) -> bool {
+        let firmware = manager == crumpet_fetch::os::Manager::Firmware;
         match self {
             SystemPart::Everything => true,
             SystemPart::Packages => !firmware,
@@ -91,7 +91,7 @@ impl App {
         store.set_system_updates(ModelRc::new(VecModel::from(rows)));
         // How many of them are firmware, and how many the system's own: each has its
         // button.
-        let firmware = pending.iter().filter(|p| p.manager == bilby_core::os::Manager::Firmware).count();
+        let firmware = pending.iter().filter(|p| p.manager == crumpet_fetch::os::Manager::Firmware).count();
         store.set_system_firmware(firmware as i32);
         store.set_system_packages((pending.len() - firmware) as i32);
         // (Kept in step here too: this is shown again whenever a check comes back.)
@@ -162,10 +162,10 @@ impl App {
         self.job(
             move |app| {
                 let refreshed = match stale {
-                    true => bilby_core::os::refresh_lists(app.host.as_ref(), &app.system, &mut |_| {}),
+                    true => crumpet_fetch::os::refresh_lists(app.host.as_ref(), &app.system, &mut |_| {}),
                     false => Ok(()),
                 };
-                (refreshed, bilby_core::os::check(app.host.as_ref(), &app.system))
+                (refreshed, crumpet_fetch::os::check(app.host.as_ref(), &app.system))
             },
             move |app, ui, (refreshed, check)| {
                 // The Library's card for the device says what was found.
@@ -192,7 +192,7 @@ impl App {
                 // rest is the person's to finish.
                 // (Firmware aside: it is never installed with nobody there, and its
                 // waiting does not hold up what can be.)
-                let waiting: Vec<bilby_core::os::Manager> = {
+                let waiting: Vec<crumpet_fetch::os::Manager> = {
                     let check = app.system_check.lock().unwrap();
                     check
                         .as_ref()
@@ -200,7 +200,7 @@ impl App {
                             c.pending
                                 .iter()
                                 .map(|p| p.manager)
-                                .filter(|manager| *manager != bilby_core::os::Manager::Firmware)
+                                .filter(|manager| *manager != crumpet_fetch::os::Manager::Firmware)
                                 .collect()
                         })
                         .unwrap_or_default()
@@ -224,7 +224,7 @@ impl App {
                 return;
             }
             app.job(
-                |app| bilby_core::os::check(app.host.as_ref(), &app.system),
+                |app| crumpet_fetch::os::check(app.host.as_ref(), &app.system),
                 |app, ui, check| {
                     // Something else took over meanwhile (an update started from here).
                     if !app.system_check.lock().unwrap().as_ref().is_some_and(|c| c.installing) {
@@ -264,7 +264,7 @@ impl App {
         }
         // Only what was asked for. (With nothing of that part waiting there is nothing
         // to do: an empty list would mean "run every tool".)
-        let wanted: Vec<bilby_core::os::Pending> = self
+        let wanted: Vec<crumpet_fetch::os::Pending> = self
             .system_check
             .lock()
             .unwrap()
@@ -285,9 +285,9 @@ impl App {
             move |app| {
                 let what = "Updating the system"; // (not shown)
                 let mut log = UpdateLog::start(&app.dirs, what, inline, weak.clone());
-                let mut progress = bilby_core::os::Progress::new(waiting);
+                let mut progress = crumpet_fetch::os::Progress::new(waiting);
                 let mut shown = (-1, String::new());
-                let result = bilby_core::os::update_waiting(app.host.as_ref(), &app.system, &pending, &mut |line| {
+                let result = crumpet_fetch::os::update_waiting(app.host.as_ref(), &app.system, &pending, &mut |line| {
                     log.line(line);
                     // How far it has got and what it is on, sent to the screen when
                     // either changes.
@@ -321,7 +321,7 @@ impl App {
                     }
                 });
                 log.end(&result);
-                (result, log.tail(), bilby_core::os::check(app.host.as_ref(), &app.system))
+                (result, log.tail(), crumpet_fetch::os::check(app.host.as_ref(), &app.system))
             },
             move |app, ui, (result, log, check)| {
                 let restart = check.restart_needed;
@@ -394,7 +394,7 @@ impl UpdateLog {
     /// Begin a log, in a new file named for the moment. Older ones are kept, up to
     /// ten. Where the file cannot be made, the update goes on without one.
     pub(crate) fn start(
-        dirs: &bilby_core::install::Dirs,
+        dirs: &crumpet_fetch::install::Dirs,
         what: &str,
         inline: bool,
         ui: slint::Weak<AppWindow>,
@@ -405,7 +405,7 @@ impl UpdateLog {
             .duration_since(std::time::UNIX_EPOCH)
             .map(|since| since.as_secs() as i64)
             .unwrap_or(0);
-        let day = bilby_core::model::date_from_unix(now);
+        let day = crumpet_fetch::model::date_from_unix(now);
         let clock = now.rem_euclid(86_400);
         let (hours, minutes, seconds) = (clock / 3600, clock % 3600 / 60, clock % 60);
         let path = folder.join(format!("system-update-{day}-{hours:02}{minutes:02}{seconds:02}.log")); // (not shown)
@@ -450,7 +450,7 @@ impl UpdateLog {
     }
 
     /// How it ended, as the file's last line.
-    pub(crate) fn end(&mut self, result: &bilby_core::Result<()>) {
+    pub(crate) fn end(&mut self, result: &crumpet_fetch::Result<()>) {
         use std::io::Write;
         if let Some(file) = self.file.as_mut() {
             let _ = match result {
@@ -507,7 +507,7 @@ impl App {
         let file = self.dirs.cache.join("bilby-licence-and-notices.txt"); // (not shown)
         let written = std::fs::create_dir_all(&self.dirs.cache)
             .and_then(|_| std::fs::write(&file, format!("{LICENCE}\n\n{NOTICES}")))
-            .map_err(bilby_core::Error::from);
+            .map_err(crumpet_fetch::Error::from);
         if written.and_then(|_| (self.opener)(&file)).is_err() {
             self.open_address(ui, ONLINE);
         }
@@ -517,7 +517,7 @@ impl App {
     pub fn open_system_logs(&self, ui: &AppWindow) {
         let folder = self.dirs.cache.join("logs");
         let opened =
-            std::fs::create_dir_all(&folder).map_err(bilby_core::Error::from).and_then(|_| (self.opener)(&folder));
+            std::fs::create_dir_all(&folder).map_err(crumpet_fetch::Error::from).and_then(|_| (self.opener)(&folder));
         if let Err(e) = opened {
             self.toast(ui, &e.to_string(), true);
         }

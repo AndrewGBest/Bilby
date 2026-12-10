@@ -71,7 +71,7 @@ fn a_web_app_asks_for_a_browser_that_can_give_it_a_window_of_its_own() {
     let desktop = s.dirs.desktop.clone().unwrap();
     std::fs::create_dir_all(&desktop).unwrap();
     s.store().invoke_install(0);
-    let entry = bilby_core::install::menu_entry_path(&s.dirs, "web:youtube.com");
+    let entry = crumpet_fetch::install::menu_entry_path(&s.dirs, "web:youtube.com");
     let written = std::fs::read_to_string(&entry).unwrap_or_else(|_| panic!("{}", s.store().get_toast()));
     assert!(!written.contains("--app="), "{written}");
     let icon = desktop.join(entry.file_name().unwrap());

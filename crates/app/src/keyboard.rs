@@ -96,7 +96,7 @@ impl App {
                 false => format!("{to}{text}").into(),
             }
         };
-        use bilby_core::reviewing::{TEXT_LIMIT, TITLE_LIMIT};
+        use crumpet_fetch::reviewing::{TEXT_LIMIT, TITLE_LIMIT};
         match store.get_osk_target() {
             1 => store.set_review_title(add(store.get_review_title(), TITLE_LIMIT)),
             2 => store.set_review_text(add(store.get_review_text(), TEXT_LIMIT)),
@@ -117,7 +117,7 @@ impl App {
 
     /// On a TV: while the keyboard is up, a phone on the same network may type for
     /// it, through a page at a secret address shown as a code to scan (see
-    /// `bilby_core::handoff`). Never for a secret (the system's password, a torrent
+    /// `crumpet_fetch::handoff`). Never for a secret (the system's password, a torrent
     /// client's, an indexer's key), which would cross the home network in plain text.
     pub(crate) fn offer_handoff(self: &Arc<Self>, ui: &AppWindow) {
         self.stop_handoff(ui);
@@ -125,14 +125,14 @@ impl App {
         if !self.phone_may_type(ui) || self.inline {
             return;
         }
-        let page = bilby_core::handoff::Page {
+        let page = crumpet_fetch::handoff::Page {
             what: l("Type it here, and it goes to the TV.").to_string(),
             send: l("Send to the TV").to_string(),
             done: l("Sent. You can put your phone away.").to_string(),
             sealed: false,
         };
         // No network (or only this device): the remote is the only way, as before.
-        let Ok(handoff) = bilby_core::handoff::start(page) else { return };
+        let Ok(handoff) = crumpet_fetch::handoff::start(page) else { return };
         store.set_handoff_code(crate::pictures::code_image(handoff.url()));
         store.set_handoff_address(handoff.url().into());
         *self.handoff.lock().unwrap() = Some(handoff);
@@ -177,7 +177,7 @@ impl App {
             return;
         }
         let cut = |limit: usize| -> SharedString { text.trim().chars().take(limit).collect::<String>().into() };
-        use bilby_core::reviewing::{TEXT_LIMIT, TITLE_LIMIT};
+        use crumpet_fetch::reviewing::{TEXT_LIMIT, TITLE_LIMIT};
         match store.get_osk_target() {
             1 => store.set_review_title(cut(TITLE_LIMIT)),
             2 => store.set_review_text(cut(TEXT_LIMIT)),

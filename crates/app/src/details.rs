@@ -7,10 +7,10 @@ use crate::text::{initials, l, links_in, plain_about, plain_licence, plain_notes
 use crate::{
     App, AppCard, AppWindow, Current, Detail, HiddenRow, NewsRow, PageLink, ReviewRow, Store, VideoRow, Weighed,
 };
-use bilby_core::advice;
-use bilby_core::install::{self, Action};
-use bilby_core::model::{age_label, AppDetails, AppId, AppSummary, SourceKind};
-use bilby_core::state::{now_unix, Favourite};
+use crumpet_fetch::advice;
+use crumpet_fetch::install::{self, Action};
+use crumpet_fetch::model::{age_label, AppDetails, AppId, AppSummary, SourceKind};
+use crumpet_fetch::state::{now_unix, Favourite};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -21,10 +21,10 @@ use std::sync::Arc;
 pub(crate) type PageExtras = (
     String,
     Vec<slint::SharedPixelBuffer<slint::Rgba8Pixel>>,
-    Vec<(bilby_core::model::Video, slint::SharedPixelBuffer<slint::Rgba8Pixel>)>,
+    Vec<(crumpet_fetch::model::Video, slint::SharedPixelBuffer<slint::Rgba8Pixel>)>,
     Option<PathBuf>,
-    Vec<bilby_core::ratings::Review>,
-    Vec<bilby_core::reviewing::Place>,
+    Vec<crumpet_fetch::ratings::Review>,
+    Vec<crumpet_fetch::reviewing::Place>,
 );
 
 /// Put the links of what is being shown where a remote can pick them.
@@ -75,7 +75,7 @@ impl App {
             return self.install_favourites(ui);
         }
         if let Some(key) = id.strip_prefix(crate::cards::KIND_CARD) {
-            *self.kind_filter.lock().unwrap() = bilby_core::categories::by_key(key).map(|category| category.key);
+            *self.kind_filter.lock().unwrap() = crumpet_fetch::categories::by_key(key).map(|category| category.key);
             return self.refresh(ui);
         }
         if let Some(name) = id.strip_prefix(crate::cards::SOURCE_CARD) {
@@ -87,10 +87,10 @@ impl App {
         }
         // Something for adults: ask first, once, or for the PIN; never in Family mode.
         let listed_adult = find_card(&store, id).is_some_and(|card| card.adult)
-            || id.strip_prefix("web:").and_then(bilby_core::source::web::listed).is_some_and(|site| site.adult)
+            || id.strip_prefix("web:").and_then(crumpet_fetch::source::web::listed).is_some_and(|site| site.adult)
             || self.known_adult.lock().unwrap().contains(id);
         if listed_adult {
-            use bilby_core::parental::Gate;
+            use crumpet_fetch::parental::Gate;
             self.known_adult.lock().unwrap().insert(id.to_string());
             match self.gate_for_adult() {
                 Gate::Open => {}
@@ -150,9 +150,9 @@ impl App {
         // something removed, for whoever holds the rights to it.
         let archived = id
             .strip_prefix("torrent:")
-            .and_then(bilby_core::torrent::remembered)
+            .and_then(crumpet_fetch::torrent::remembered)
             .is_some_and(|torrent| !torrent.rights.is_empty());
-        store.set_removal_link(if archived { bilby_core::archive::REMOVAL.into() } else { SharedString::new() });
+        store.set_removal_link(if archived { crumpet_fetch::archive::REMOVAL.into() } else { SharedString::new() });
         store.set_safety(ModelRc::default());
         store.set_verdict(ModelRc::default());
         // Folded behind their short line, but where the facts are the point (a
@@ -270,7 +270,7 @@ impl App {
                         let id = details.summary.id.to_string();
                         let before = app.state().installed(&id).and_then(|installed| installed.seen.clone());
                         let changes = before
-                            .map(|before| bilby_core::guard::changes(details.summary.id.source, &before, &seen))
+                            .map(|before| crumpet_fetch::guard::changes(details.summary.id.source, &before, &seen))
                             .unwrap_or_default();
                         *app.guard.lock().unwrap() = Some((id.clone(), seen, changes));
                         app.show_details(ui, details);
@@ -316,7 +316,7 @@ impl App {
     /// cannot be had (no README, offline, out of requests) the page simply has no
     /// About section.
     pub(crate) fn load_about(self: &Arc<Self>, id: AppId, generation: u64) {
-        let key = bilby_core::icons::app_key(&id);
+        let key = crumpet_fetch::icons::app_key(&id);
         let logo_known = PICTURES.with(|p| p.borrow().contains_key(&key));
         self.job(
             move |app| {
@@ -327,12 +327,12 @@ impl App {
                 // source's own screenshots first (Flathub has them), else the README's.
                 let mut urls = catalog.pictures(&id);
                 if urls.is_empty() {
-                    urls = bilby_core::screenshots::from_readme(&readme, &id);
+                    urls = crumpet_fetch::screenshots::from_readme(&readme, &id);
                 }
                 let dir = app.dirs.cache.join("screenshots");
                 let pictures = urls
                     .iter()
-                    .filter_map(|url| bilby_core::screenshots::fetch(http.as_ref(), &dir, url).ok().flatten())
+                    .filter_map(|url| crumpet_fetch::screenshots::fetch(http.as_ref(), &dir, url).ok().flatten())
                     .filter_map(|path| decode_screenshot(&path))
                     .collect();
                 // A video is shown as its still; one whose still cannot be had is left out.
@@ -341,7 +341,7 @@ impl App {
                     .into_iter()
                     .filter_map(|video| {
                         let still =
-                            bilby_core::screenshots::fetch(http.as_ref(), &dir, &video.thumbnail).ok().flatten()?;
+                            crumpet_fetch::screenshots::fetch(http.as_ref(), &dir, &video.thumbnail).ok().flatten()?;
                         Some((video, decode_screenshot(&still)?))
                     })
                     .collect();
@@ -349,15 +349,15 @@ impl App {
                 let mut logo = None;
                 if !logo_known && id.source == SourceKind::GitHub {
                     let icons = app.dirs.cache.join("icons");
-                    let key = bilby_core::icons::app_key(&id);
-                    let places = bilby_core::screenshots::logo_from_readme(&readme, &id)
+                    let key = crumpet_fetch::icons::app_key(&id);
+                    let places = crumpet_fetch::screenshots::logo_from_readme(&readme, &id)
                         .into_iter()
-                        .chain(bilby_core::screenshots::usual_logo_places(&id));
+                        .chain(crumpet_fetch::screenshots::usual_logo_places(&id));
                     for (n, url) in places.enumerate() {
                         // Each place is remembered separately, so a miss is not asked again.
                         let attempt = format!("{key}-try{n}");
                         if let Ok(Some(path)) =
-                            bilby_core::icons::fetch_picture(http.as_ref(), &icons, &attempt, &url, 2 * 1024 * 1024)
+                            crumpet_fetch::icons::fetch_picture(http.as_ref(), &icons, &attempt, &url, 2 * 1024 * 1024)
                         {
                             // Kept under the app's own name, where lists look for it.
                             let ext = path.extension().and_then(|e| e.to_str()).unwrap_or("png").to_string();
@@ -483,12 +483,12 @@ impl App {
         // Steam would refuse.
         let mut details = details;
         let owned = self.owns(&details.summary.id);
-        bilby_core::source::steam::lead_with_its_page(&mut details, owned);
+        crumpet_fetch::source::steam::lead_with_its_page(&mut details, owned);
         store.set_details_loading(false);
         // The list's display name ("Tidewave") reads better than the repository's ("tidewave").
         // Something for adults that was opened by its link, not chosen from a covered
         // tile: it is closed again, and the question is asked when it is next opened.
-        if details.summary.adult && self.gate_for_adult() != bilby_core::parental::Gate::Open {
+        if details.summary.adult && self.gate_for_adult() != crumpet_fetch::parental::Gate::Open {
             self.known_adult.lock().unwrap().insert(details.summary.id.to_string());
             store.set_details_open(false);
             store.invoke_open(details.summary.id.to_string().into());
@@ -516,7 +516,7 @@ impl App {
         // `anticheat`): said below, with a way to the report it rests on.
         let blocked = {
             let device = self.platform.read().unwrap();
-            bilby_core::anticheat::of(&details.summary.id, &details.summary.name, &device)
+            crumpet_fetch::anticheat::of(&details.summary.id, &details.summary.name, &device)
         };
         let mut links: Vec<PageLink> = details
             .summary
@@ -539,7 +539,7 @@ impl App {
         store.set_links(ModelRc::new(VecModel::from(links)));
         // The app's own page where it is downloaded from, always a press away.
         let distro = self.platform.read().unwrap().linux.as_ref().map(|linux| linux.distro.clone()).unwrap_or_default();
-        let source_page = bilby_core::model::source_page(&details.summary.id, &distro).or_else(|| {
+        let source_page = crumpet_fetch::model::source_page(&details.summary.id, &distro).or_else(|| {
             // A store whose pages go by a name: the page its own entry gives.
             let page = details.summary.homepage.clone();
             (details.summary.id.source == SourceKind::Gog && install::store_link_ok(&page)).then_some(page)
@@ -633,7 +633,7 @@ impl App {
         // Valve has tested it and says otherwise (`advice::runs_line`).
         let blocked = {
             let device = self.platform.read().unwrap();
-            bilby_core::anticheat::of(&details.summary.id, &details.summary.name, &device)
+            crumpet_fetch::anticheat::of(&details.summary.id, &details.summary.name, &device)
         };
         let runs = advice::runs_line(&said, blocked.as_ref());
         store.set_runs_state(match runs.as_ref().map(|(runs, _, _)| *runs) {
@@ -750,7 +750,7 @@ impl App {
                 let catalog = app.catalog();
                 Ok((catalog.add_ons(&id), catalog.add_on_to(&id)))
             },
-            move |app, ui, found: bilby_core::Result<(Vec<AppSummary>, Option<AppSummary>)>| {
+            move |app, ui, found: crumpet_fetch::Result<(Vec<AppSummary>, Option<AppSummary>)>| {
                 let store = ui.global::<Store>();
                 let Ok((add_ons, game)) = found else { return };
                 if store.get_app().id != shown.as_str() {
@@ -777,14 +777,14 @@ impl App {
         let _ = ui;
         self.job(
             move |app| Ok((app.catalog().elsewhere(&summary), summary)),
-            move |app, ui, found: bilby_core::Result<(Vec<AppSummary>, AppSummary)>| {
+            move |app, ui, found: crumpet_fetch::Result<(Vec<AppSummary>, AppSummary)>| {
                 let Ok((others, summary)) = found else { return };
                 if others.is_empty() {
                     return;
                 }
                 let members: Vec<(String, String)> = std::iter::once(&summary)
                     .chain(&others)
-                    .map(|member| (member.id.to_string(), bilby_core::merge::source_label(member)))
+                    .map(|member| (member.id.to_string(), crumpet_fetch::merge::source_label(member)))
                     .collect();
                 {
                     let mut alternates = app.alternates.lock().unwrap();
@@ -849,7 +849,7 @@ impl App {
     /// The few facts one app is weighed against another by, in words.
     fn weighed(&self, app: &AppSummary, system: &str) -> Weighed {
         let card = self.card_open(app);
-        let facts = bilby_core::safety::of_app(app, None, Vec::new(), system);
+        let facts = crumpet_fetch::safety::of_app(app, None, Vec::new(), system);
         let safety: Vec<String> = advice::verdict(&facts, app.id.source, system)
             .iter()
             .filter(|brief| brief.text != "Download checked") // (not shown)
@@ -947,7 +947,7 @@ impl App {
 
     /// Hand a video to a video player on the device, or to the browser where there
     /// is none.
-    pub(crate) fn play_outside(&self, url: &str) -> bilby_core::Result<()> {
+    pub(crate) fn play_outside(&self, url: &str) -> crumpet_fetch::Result<()> {
         // (Under the names their packages give them, and the ones Flatpak does.)
         const PLAYERS: [&str; 8] = [
             "mpv",       // (not shown)
@@ -973,7 +973,7 @@ impl App {
 
 /// What only some people ask of an app, as rows for the page's technical details:
 /// the exact version and licence, the file and its checksum, where it is filed.
-fn technical(summary: &AppSummary, release: Option<&bilby_core::model::ResolvedRelease>, store: &Store) -> Vec<Detail> {
+fn technical(summary: &AppSummary, release: Option<&crumpet_fetch::model::ResolvedRelease>, store: &Store) -> Vec<Detail> {
     let mut rows = Vec::new();
     let mut row = |name: &str, value: String, copy: bool| {
         if !value.is_empty() {

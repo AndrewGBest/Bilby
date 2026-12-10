@@ -1,6 +1,6 @@
 //! The graphical store. One Slint window, three layouts (desktop, phone, TV), all
 //! drawing the same `Store` (declared in `ui/types.slint`), which this crate fills in
-//! from `bilby-core`.
+//! from `crumpet-fetch`.
 //!
 //! [`App`] is the one controller behind the window. Its state is declared here; what it
 //! does is spread over the modules below, one per part of the store, each adding its
@@ -12,13 +12,13 @@
 //! result back to the interface's thread. Under test the same code runs inline, so the
 //! tests exercise the real handlers.
 
-use bilby_core::catalog::UpdateStatus;
-use bilby_core::index::Section as CoreSection;
-use bilby_core::install::{self, Dirs};
-use bilby_core::model::{AppDetails, AppId, AppSummary, SourceKind};
-use bilby_core::platform::FormFactor;
-use bilby_core::state::{InstalledApp, State};
-use bilby_core::{Catalog, Platform};
+use crumpet_fetch::catalog::UpdateStatus;
+use crumpet_fetch::index::Section as CoreSection;
+use crumpet_fetch::install::{self, Dirs};
+use crumpet_fetch::model::{AppDetails, AppId, AppSummary, SourceKind};
+use crumpet_fetch::platform::FormFactor;
+use crumpet_fetch::state::{InstalledApp, State};
+use crumpet_fetch::{Catalog, Platform};
 use slint::{ComponentHandle, SharedString};
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
@@ -103,7 +103,7 @@ use wiring::translate_remote_keys;
 #[derive(Default)]
 struct Aur {
     installed: Vec<(String, String)>,
-    pending: Vec<bilby_core::os::Pending>,
+    pending: Vec<crumpet_fetch::os::Pending>,
 }
 
 /// Home's "Room on this device" as measured: the room left on the disk (where the
@@ -145,7 +145,7 @@ impl UpdateTable {
 #[derive(Clone)]
 struct Waiting {
     details: AppDetails,
-    option: bilby_core::model::InstallOption,
+    option: crumpet_fetch::model::InstallOption,
     version: String,
     index: i32,
     /// Its name as its page gave it.
@@ -157,7 +157,7 @@ struct Waiting {
     lacks_fuse: bool,
     /// Who published it and what its build did, as found before this install: kept
     /// with it as what the next install is set against.
-    seen: Option<bilby_core::guard::Seen>,
+    seen: Option<crumpet_fetch::guard::Seen>,
 }
 
 /// The app currently on the details page.
@@ -171,7 +171,7 @@ struct Current {
 }
 
 impl Current {
-    fn release(&self) -> Option<&bilby_core::model::ResolvedRelease> {
+    fn release(&self) -> Option<&crumpet_fetch::model::ResolvedRelease> {
         let details = self.details.as_ref()?;
         match self.selected {
             Some(index) => details.versions.get(index),
@@ -203,7 +203,7 @@ pub struct App {
     state: Mutex<State>,
     /// Where sign-ins are kept (the system's keyring, or a private file), and what
     /// moves between there and the settings.
-    keeper: bilby_core::secrets::Keeper,
+    keeper: crumpet_fetch::secrets::Keeper,
     /// No keyring answered on a device that could have one: said in Settings.
     keys_in_file: bool,
     /// The real device runs KDE's Plasma, whose own keyring is then offered first.
@@ -245,7 +245,7 @@ pub struct App {
     osk: Mutex<osk::Model>,
     /// While a TV's keyboard is up: the page a phone on the home network can type
     /// into it from, and a count that tells an old wait for it to stop.
-    handoff: Mutex<Option<bilby_core::handoff::Handoff>>,
+    handoff: Mutex<Option<crumpet_fetch::handoff::Handoff>>,
     handoff_generation: std::sync::atomic::AtomicU64,
     /// The stand-in that asks for the system's password on screen, where there is one.
     asking: Option<askpass::Asking>,
@@ -262,7 +262,7 @@ pub struct App {
     browsing: Mutex<Option<(String, Vec<AppSummary>)>>,
     /// The same apps as each source listed them, under what its order is: a TV shows
     /// a row for each.
-    browsing_lists: Mutex<Vec<bilby_core::index::Section>>,
+    browsing_lists: Mutex<Vec<crumpet_fetch::index::Section>>,
     /// The rows (by title) that have been in view: websites' icons are fetched for these.
     seen_rows: Mutex<HashSet<String>>,
     /// The one kind of app search results are narrowed to (a category's key).
@@ -289,7 +289,7 @@ pub struct App {
     /// a test brought a stand-in): a store's own page can then post a review in it.
     signin_ready: bool,
     /// What this system has of FUSE, which AppImages need to start.
-    fuse: std::sync::RwLock<bilby_core::needs::Fuse>,
+    fuse: std::sync::RwLock<crumpet_fetch::needs::Fuse>,
     /// That was given rather than looked up (a test, or the made-up demo device).
     fuse_given: bool,
     /// `rpm-ostree`, where the system is one read-only image that packages are added
@@ -305,10 +305,10 @@ pub struct App {
     /// (two at once, of the same pack, would each undo the other's work).
     fetching_packs: std::sync::atomic::AtomicBool,
     /// Translates reviews on the device, with the language packs that are there.
-    translator: bilby_core::translate::Translator,
+    translator: crumpet_fetch::translate::Translator,
     /// The reviews on the open page as they were written, in the order shown: what a
     /// translation is made from, and gone back to.
-    reviews: Mutex<Vec<bilby_core::ratings::Review>>,
+    reviews: Mutex<Vec<crumpet_fetch::ratings::Review>>,
     /// The window is closed and the store is in the system tray.
     in_tray: std::sync::atomic::AtomicBool,
     /// "Finish the updates now?" has been asked since the window was last opened.
@@ -321,15 +321,15 @@ pub struct App {
     /// Where the videos of the app on screen are, in the order its page shows them.
     videos: Mutex<Vec<String>>,
     /// What the source of the app on screen says of that one app's safety.
-    safety_own: Mutex<Vec<bilby_core::safety::Fact>>,
+    safety_own: Mutex<Vec<crumpet_fetch::safety::Fact>>,
     /// The app on screen is an AppImage and this system lacks the FUSE it would use.
     lacks_fuse: std::sync::atomic::AtomicBool,
     /// The Steam account signed in to, kept beside the saved state for quick lookups.
-    steam: std::sync::RwLock<Option<bilby_core::steam_account::Account>>,
+    steam: std::sync::RwLock<Option<crumpet_fetch::steam_account::Account>>,
     /// Bumped whenever a Steam sign-in starts or is cancelled, so a late answer is dropped.
     steam_generation: AtomicU64,
     /// The GOG account signed in to, and what it owns.
-    gog: std::sync::RwLock<Option<bilby_core::gog_account::Account>>,
+    gog: std::sync::RwLock<Option<crumpet_fetch::gog_account::Account>>,
     gog_generation: AtomicU64,
     /// GOG's working key for the account, with when it was had: good for an hour,
     /// kept here (and nowhere else) for most of one, so that looking at a few games'
@@ -338,7 +338,7 @@ pub struct App {
     /// Held while GOG's lasting key is swapped for a new pair: one swap at a time.
     gog_renewing: Mutex<()>,
     /// What each favourite sold on Steam or GOG cost at the last look, by its id.
-    fav_prices: Mutex<HashMap<String, bilby_core::price_watch::Price>>,
+    fav_prices: Mutex<HashMap<String, crumpet_fetch::price_watch::Price>>,
     /// When the favourites' prices were last asked for, and whether they are being now.
     prices_asked: Mutex<Option<std::time::Instant>>,
     asking_prices: std::sync::atomic::AtomicBool,
@@ -346,7 +346,7 @@ pub struct App {
     gog_wishlist_asked: Mutex<Option<std::time::Instant>>,
     /// GOG games' own clients, as learnt this session (`None` for a game GOG lists no
     /// build of), by GOG's number for the game: for their achievements.
-    gog_clients: Mutex<HashMap<u64, Option<bilby_core::gog_saves::Client>>>,
+    gog_clients: Mutex<HashMap<u64, Option<crumpet_fetch::gog_saves::Client>>>,
     /// Keys for GOG games (for their achievements), by the game's client: the key,
     /// the account's number, when it was had, and for which sign-in.
     gog_game_keys: Mutex<HashMap<String, (String, String, std::time::Instant, u64)>>,
@@ -370,31 +370,31 @@ pub struct App {
     /// How long games were played as their stores have it, by app id: Steam's from
     /// its own files on this device, GOG's asked for a game when its page is opened.
     /// An entry with nothing in it says "asked, and nothing known".
-    store_played: Mutex<HashMap<String, bilby_core::steam_played::Played>>,
-    /// What the GOG account owns, by name (see `bilby_core::gog_titles`): for the
+    store_played: Mutex<HashMap<String, crumpet_fetch::steam_played::Played>>,
+    /// What the GOG account owns, by name (see `crumpet_fetch::gog_titles`): for the
     /// Library's list of games that are the person's and not installed yet.
-    gog_titles: Mutex<Vec<bilby_core::gog_titles::Title>>,
+    gog_titles: Mutex<Vec<crumpet_fetch::gog_titles::Title>>,
     /// What each app in Home's "Yours, not on this device" is, as its source says
     /// (its maker, what people think of it, what it costs): a favourite keeps only
     /// its name and a few words. `None` while it is being asked, or when it could
     /// not be had.
-    yours_listed: Mutex<HashMap<String, Option<bilby_core::model::AppSummary>>>,
+    yours_listed: Mutex<HashMap<String, Option<crumpet_fetch::model::AppSummary>>>,
     /// Home's "Side by side": an app the person has, and the apps its sources file
     /// with it, once they are found. Looked for once there is something installed
     /// to start from.
-    side_by_side: Mutex<Option<(bilby_core::model::AppSummary, bilby_core::similar::Similar)>>,
+    side_by_side: Mutex<Option<(crumpet_fetch::model::AppSummary, crumpet_fetch::similar::Similar)>>,
     /// The apps already asked about for it, by id.
     side_by_side_tried: Mutex<HashSet<String>>,
     side_by_side_busy: AtomicBool,
     /// Home's "News from apps you have", once asked for: each post with the app it is
     /// from, newest first.
-    home_news: Mutex<Vec<(bilby_core::model::AppSummary, bilby_core::model::News)>>,
+    home_news: Mutex<Vec<(crumpet_fetch::model::AppSummary, crumpet_fetch::model::News)>>,
     /// How many apps it could be from were known when it was last asked for: more
     /// known since (the system's list arrives after start-up), and it is asked again.
     home_news_for: std::sync::atomic::AtomicUsize,
     /// Home's "What people say": the app and the one review chosen of it, once found.
     /// Looked for among what Home shows, each app once a run.
-    home_review: Mutex<Option<(bilby_core::model::AppSummary, bilby_core::ratings::Review)>>,
+    home_review: Mutex<Option<(crumpet_fetch::model::AppSummary, crumpet_fetch::ratings::Review)>>,
     /// The apps already asked about for it, by id; and whether a look is under way.
     home_review_tried: Mutex<HashSet<String>>,
     home_review_busy: AtomicBool,
@@ -406,10 +406,10 @@ pub struct App {
     room_measured_for: std::sync::atomic::AtomicUsize,
     /// Home's "Top this week", once asked for: each app with the ranking it is from
     /// (see `Catalog::top_this_week`). Asked once a run.
-    top_this_week: Mutex<Vec<(bilby_core::model::AppSummary, String)>>,
+    top_this_week: Mutex<Vec<(crumpet_fetch::model::AppSummary, String)>>,
     top_asked: AtomicBool,
     /// Where a review of the open app can be left.
-    review_places: Mutex<Vec<bilby_core::reviewing::Place>>,
+    review_places: Mutex<Vec<crumpet_fetch::reviewing::Place>>,
     /// Where the quiet sounds of moving about go. Tests record them; a run that draws
     /// one picture and leaves makes none.
     heard: Option<Heard>,
@@ -450,7 +450,7 @@ pub struct App {
     aur: Mutex<Aur>,
     /// What the torrent search plugins have found for the search that is running,
     /// which is numbered: they answer after the rest, each in its own time.
-    late_results: Mutex<(u64, Vec<bilby_core::model::AppSummary>)>,
+    late_results: Mutex<(u64, Vec<crumpet_fetch::model::AppSummary>)>,
     /// How many of them have yet to answer.
     plugins_asked: std::sync::atomic::AtomicUsize,
     /// How many more matched the search and do not work on this device.
@@ -474,8 +474,8 @@ pub struct App {
     ended: Mutex<VecDeque<activity::Ended>>,
     /// For the app on the page: what is true of its publisher and build now, and
     /// what of that is different from when the person last installed it (see
-    /// `bilby_core::guard`). By the app's id.
-    guard: Mutex<Option<(String, bilby_core::guard::Seen, Vec<String>)>>,
+    /// `crumpet_fetch::guard`). By the app's id.
+    guard: Mutex<Option<(String, crumpet_fetch::guard::Seen, Vec<String>)>>,
     /// The person has just said to go on although the app changed hands: its id,
     /// good for that one install.
     change_accepted: Mutex<Option<String>>,
@@ -485,16 +485,16 @@ pub struct App {
     /// The list of downloads is being looked at again in a moment.
     watching_downloads: std::sync::atomic::AtomicBool,
     /// Bilby's own torrent client, where it has one (not on Android).
-    torrents: Option<Arc<dyn bilby_core::torrent::Client>>,
+    torrents: Option<Arc<dyn crumpet_fetch::torrent::Client>>,
     /// AUR packages waiting to be updated one after another ("Update all").
     aur_queue: Mutex<VecDeque<String>>,
     /// Icon addresses the sources gave, by app id.
     icon_urls: Mutex<HashMap<String, String>>,
     catalog_factory: CatalogFactory,
     /// The machine itself, what it is, and what the last look for updates found.
-    host: Arc<dyn bilby_core::os::Host>,
-    system: bilby_core::os::Report,
-    system_check: Mutex<Option<bilby_core::os::Check>>,
+    host: Arc<dyn crumpet_fetch::os::Host>,
+    system: crumpet_fetch::os::Report,
+    system_check: Mutex<Option<crumpet_fetch::os::Check>>,
     /// Lists fetched from the sources (popular on Flathub, ...), shown under the
     /// bundled ones once they arrive.
     collections: Mutex<Vec<CoreSection>>,
@@ -552,7 +552,7 @@ impl App {
             // The person's other devices see this one's list as it now is. (A folder
             // that cannot be written to is said in Settings, not at every change.)
             if !state.settings.sync_folder.is_empty() && !state.settings.device_id.is_empty() {
-                let written = bilby_core::sync::write(
+                let written = crumpet_fetch::sync::write(
                     std::path::Path::new(&state.settings.sync_folder),
                     &state.settings.device_id,
                     &state,

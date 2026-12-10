@@ -49,7 +49,7 @@ fn an_update_still_going_from_before_is_shown_as_going() {
     // it was closed and opened again while one was being installed.
     let platform = Platform::preset("linux-x64-fedora").unwrap();
     let busy = r#"{"transaction":["rebase","client","/run/x"],"deployments":[{"booted":true}]}"#;
-    let host = bilby_core::os::demo_host(&platform).file("/run/ostree-booted", "").program("rpm-ostree").command(
+    let host = crumpet_fetch::os::demo_host(&platform).file("/run/ostree-booted", "").program("rpm-ostree").command(
         "rpm-ostree status --json",
         0,
         busy,
@@ -71,7 +71,7 @@ fn updates_that_wait_for_a_restart_offer_one_and_ask_first() {
     let platform = Platform::preset("linux-x64-fedora").unwrap();
     let staged = r#"{"deployments":[{"booted":false,"staged":true},{"booted":true}]}"#;
     let machine = || {
-        bilby_core::os::demo_host(&platform)
+        crumpet_fetch::os::demo_host(&platform)
             .file("/run/ostree-booted", "")
             .program("rpm-ostree")
             .command("rpm-ostree status --json", 0, staged)
@@ -260,7 +260,7 @@ fn a_tv_remote_reaches_update_system_and_update_firmware() {
 #[test]
 fn a_restart_is_offered_while_the_other_part_still_waits() {
     let platform = Platform::preset("linux-x64-fedora").unwrap();
-    let machine = || bilby_core::os::demo_host(&platform).file("/run/reboot-required", "");
+    let machine = || crumpet_fetch::os::demo_host(&platform).file("/run/reboot-required", "");
     let seed = Some(r#"{"settings":{"welcomed":true}}"#);
     for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
         let s = start_on("linux-x64-fedora", shell, seed, Some(Arc::new(machine())));

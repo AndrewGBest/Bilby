@@ -855,7 +855,7 @@ mod site_tests {
     }
 
     /// Over the network, by hand: which of the listed sites still get no picture.
-    /// `BILBY_SITES_DIR=/some/empty/folder cargo test -p bilby-core listed_sites -- --ignored --nocapture`
+    /// `BILBY_SITES_DIR=/some/empty/folder cargo test -p crumpet-fetch listed_sites -- --ignored --nocapture`
     #[test]
     #[ignore]
     #[cfg(feature = "net")]

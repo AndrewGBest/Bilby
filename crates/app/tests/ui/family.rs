@@ -212,7 +212,7 @@ fn a_pin_guards_the_settings_adult_content_and_installs() {
 fn family_mode_also_takes_out_gambling_and_piracy_sites() {
     let s = start("linux-tv", Shell::Tv);
     let betting =
-        ["bet365.com", "pokerstars.com"].into_iter().find(|h| bilby_core::source::web::restricted_host(h)).unwrap();
+        ["bet365.com", "pokerstars.com"].into_iter().find(|h| crumpet_fetch::source::web::restricted_host(h)).unwrap();
     let id = format!("web:{betting}");
     // Ordinarily it is found like any other site, uncovered: it is not adult content.
     s.app.search(&s.ui, betting);

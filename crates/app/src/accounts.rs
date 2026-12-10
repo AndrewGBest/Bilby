@@ -3,8 +3,8 @@
 
 use crate::pictures::code_image;
 use crate::{App, AppWindow, Shell, Store};
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::{install, Error};
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::{install, Error};
 use slint::{ComponentHandle, SharedString};
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
@@ -24,7 +24,7 @@ pub(crate) fn signin_command() -> Option<std::process::Command> {
     }
     // Only the one beside this program, as every package puts it: one found anywhere
     // else on the PATH could be anyone's, and it is shown the person's sign-in.
-    let beside = me.parent().map(|dir| dir.join("bilby-signin")).filter(|p| p.is_file());
+    let beside = me.parent().map(|dir| dir.join("crumpet-fetch-signin")).filter(|p| p.is_file());
     beside.map(std::process::Command::new)
 }
 
@@ -38,7 +38,7 @@ pub(crate) fn close_signin_window() {
 
 /// Show a store's sign-in page (`steam`, `gog`) in the store's own small window and
 /// wait for it to hand back its answer, or to be closed.
-pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_core::Result<Option<String>> {
+pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> crumpet_fetch::Result<Option<String>> {
     use std::io::Read;
     use std::process::Stdio;
     let cannot = || {
@@ -105,7 +105,7 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> bilby_cor
 
 /// What the account owns and how long each was played, as one line of the kind a
 /// sign-in's window hands back: so that both ways are taken the same way.
-fn serde_line(account: &bilby_core::steam_account::Account) -> String {
+fn serde_line(account: &crumpet_fetch::steam_account::Account) -> String {
     let mut line = serde_json::json!({ "steamid": account.steamid, "owned": account.owned, "played": account.played });
     if let Some(wishlist) = &account.wishlist {
         line["wishlist"] = serde_json::json!(wishlist);
@@ -122,7 +122,7 @@ enum ViaLongboard {
     /// Not a TV: it was not asked.
     NotTried,
     /// It answered: a code, a no, or (never saying it was asked) that it is too old.
-    Answered(bilby_core::gog_account::HandedBack),
+    Answered(crumpet_fetch::gog_account::HandedBack),
     /// It is not here, and installing it needs the PIN nobody was asked for.
     NeedsPin,
     /// It could not be fetched or started, and why.
@@ -133,10 +133,10 @@ impl App {
     /// Sign in to GitHub with a code: show it, then wait for the person to enter it at
     /// GitHub. The token that comes back is kept exactly like a pasted one.
     /// The keyrings this system can install, its own desktop's first.
-    pub(crate) fn keyrings_to_offer(&self) -> Vec<bilby_core::model::AppSummary> {
+    pub(crate) fn keyrings_to_offer(&self) -> Vec<crumpet_fetch::model::AppSummary> {
         let catalog = self.catalog();
         let mut apps =
-            bilby_core::secrets::keyring_apps(&catalog.active_sources(), &self.platform.read().unwrap(), self.plasma);
+            crumpet_fetch::secrets::keyring_apps(&catalog.active_sources(), &self.platform.read().unwrap(), self.plasma);
         // What each is, in the person's language.
         apps.iter_mut().for_each(|app| app.summary = crate::text::l(&app.summary).to_string());
         apps
@@ -159,7 +159,7 @@ impl App {
         store.set_query(SharedString::new());
         store.set_search_error(SharedString::new());
         store.set_page(1);
-        let outcome = bilby_core::catalog::SearchOutcome { apps, ..Default::default() };
+        let outcome = crumpet_fetch::catalog::SearchOutcome { apps, ..Default::default() };
         self.show_search(ui, "", &outcome);
         store.set_search_note(crate::text::l("Keyring apps for this system. Bilby uses one the next time it starts."));
     }
@@ -172,7 +172,7 @@ impl App {
     /// `writes`: only ever at the moment they ask Bilby to file something for them
     /// (see `same`), which is then sent as soon as the leave is given.
     pub(crate) fn github_signin_for(self: &Arc<Self>, ui: &AppWindow, writes: bool) {
-        use bilby_core::github_login::{self, Poll};
+        use crumpet_fetch::github_login::{self, Poll};
         let scope = if writes { github_login::WRITES } else { "" };
         let generation = self.signin_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
@@ -232,7 +232,7 @@ impl App {
                             }
                         }
                     },
-                    move |app, ui, outcome: bilby_core::Result<Option<String>>| {
+                    move |app, ui, outcome: crumpet_fetch::Result<Option<String>>| {
                         if app.signin_generation.load(Ordering::SeqCst) != generation {
                             return;
                         }
@@ -286,8 +286,8 @@ impl App {
         self.forget_gog_hand_back();
         let me = self.clone();
         self.job(
-            move |app| -> bilby_core::Result<Option<(bilby_core::gog_account::Account, String)>> {
-                use bilby_core::gog_account;
+            move |app| -> crumpet_fetch::Result<Option<(crumpet_fetch::gog_account::Account, String)>> {
+                use crumpet_fetch::gog_account;
                 // On a TV, GOG's sign-in page is shown by Longboard, which a remote can
                 // drive; where the Longboard here is from before it knew how, or
                 // anywhere else, in the store's own small window.
@@ -338,7 +338,7 @@ impl App {
             move |app| {
                 let kept = app.dirs.cache.join("gog-owned.json");
                 let still = || app.gog_generation.load(Ordering::SeqCst) == generation;
-                bilby_core::gog_titles::of(app.catalog().http().as_ref(), &kept, &owned, &still)
+                crumpet_fetch::gog_titles::of(app.catalog().http().as_ref(), &kept, &owned, &still)
             },
             move |app, ui, titles| {
                 // Signed out, or in as someone else, meanwhile: not theirs to show.
@@ -358,7 +358,7 @@ impl App {
     fn gog_signed_in(
         self: &Arc<Self>,
         ui: &AppWindow,
-        result: bilby_core::Result<Option<(bilby_core::gog_account::Account, String)>>,
+        result: crumpet_fetch::Result<Option<(crumpet_fetch::gog_account::Account, String)>>,
     ) {
         let store = ui.global::<Store>();
         store.set_gog_state(0);
@@ -370,7 +370,7 @@ impl App {
                 // called off meanwhile: put away earlier, a key would be left there
                 // with nobody signed in. And not kept, the person is not signed in:
                 // half would be worse.
-                if let Err(e) = self.keeper.put(bilby_core::secrets::GOG, &lasting) {
+                if let Err(e) = self.keeper.put(crumpet_fetch::secrets::GOG, &lasting) {
                     return self.toast(ui, &format!("Could not sign in to GOG: {e}"), true);
                 }
                 let count = account.owned.len();
@@ -397,10 +397,10 @@ impl App {
     /// Sign in to GOG on a TV with the person's phone: the TV shows a code to scan,
     /// the phone signs in on GOG's own page in its own browser, and what GOG's
     /// sign-in ends with comes back sealed so that only this TV can read it (see
-    /// `bilby_core::sealed`). For a TV with a remote and no keyboard, and for whoever
+    /// `crumpet_fetch::sealed`). For a TV with a remote and no keyboard, and for whoever
     /// would rather not type a password with one.
     pub fn gog_signin_phone(self: &Arc<Self>, ui: &AppWindow) {
-        use bilby_core::{handoff, sealed};
+        use crumpet_fetch::{handoff, sealed};
         let generation = self.gog_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
         // The page the TV answers with itself says only where to look and that it worked.
@@ -429,8 +429,8 @@ impl App {
             scanned(&address);
         }
         self.job(
-            move |app| -> bilby_core::Result<Option<(bilby_core::gog_account::Account, String)>> {
-                use bilby_core::gog_account;
+            move |app| -> crumpet_fetch::Result<Option<(crumpet_fetch::gog_account::Account, String)>> {
+                use crumpet_fetch::gog_account;
                 let started = std::time::Instant::now();
                 // The page answers for ten minutes; so long is waited, unless the
                 // person stops it first.
@@ -488,11 +488,11 @@ impl App {
     /// (GOG gives a new one each time, and the old stops working), and the working
     /// one is lent to the install. Whoever calls takes it back when the install is
     /// over (`gog_account::take_back`).
-    pub(crate) fn lend_gog_key(&self) -> bilby_core::Result<()> {
+    pub(crate) fn lend_gog_key(&self) -> crumpet_fetch::Result<()> {
         // An install may go on for most of the hour a key is good for: it gets one
         // that is new, or nearly.
         let access = self.gog_working_key(std::time::Duration::from_secs(5 * 60), true)?;
-        bilby_core::gog_account::lend(&access);
+        crumpet_fetch::gog_account::lend(&access);
         Ok(())
     }
 
@@ -507,8 +507,8 @@ impl App {
         &self,
         no_older_than: std::time::Duration,
         for_an_install: bool,
-    ) -> bilby_core::Result<String> {
-        use bilby_core::{gog_account, secrets};
+    ) -> crumpet_fetch::Result<String> {
+        use crumpet_fetch::{gog_account, secrets};
         let _one_at_a_time = self.gog_renewing.lock().unwrap_or_else(|e| e.into_inner());
         let generation = self.gog_generation.load(Ordering::SeqCst);
         if let Some((access, had)) = self.gog_access.lock().unwrap().as_ref() {
@@ -530,7 +530,7 @@ impl App {
         // the working key in hand, and they are told, not left to find out.
         if let Err(e) = self.keeper.put(secrets::GOG, &keys.lasting) {
             if for_an_install {
-                bilby_core::install::journal::note(format!(
+                crumpet_fetch::install::journal::note(format!(
                     "Your GOG sign-in could not be kept ({e}). This install goes on; sign in to GOG again in Settings before the next."
                 ));
             }
@@ -544,13 +544,13 @@ impl App {
     /// Longboard cannot be had or used (no such thing on this system, nothing to
     /// fetch it with, an error starting it) is an answer too, not a failed sign-in.
     fn gog_ask_longboard(&self, generation: u64) -> ViaLongboard {
-        use bilby_core::gog_account;
+        use crumpet_fetch::gog_account;
         let going = || self.gog_generation.load(Ordering::SeqCst) == generation;
         // Installing is behind the PIN where one is set, and nobody was asked for it here.
         if install::find_longboard(&self.dirs).is_none() && self.needs_pin_to_install("") {
             return ViaLongboard::NeedsPin;
         }
-        let asked = (|| -> bilby_core::Result<gog_account::HandedBack> {
+        let asked = (|| -> crumpet_fetch::Result<gog_account::HandedBack> {
             let longboard = self.ensure_longboard(&mut |_, _| going())?;
             // The answer comes back as a file only this user can read, removed once read.
             let dir = self.dirs.cache.join("hand-back");
@@ -614,7 +614,7 @@ impl App {
         crate::achievements::clear_achievements_of(ui, gog);
         // Before the save, which writes down a key the keyring could not be told to
         // forget, to be forgotten at the next start.
-        self.keeper.forget(bilby_core::secrets::GOG);
+        self.keeper.forget(crumpet_fetch::secrets::GOG);
         self.share_gog_library();
         self.update_state(ui, |state| state.gog = None);
         let _ = std::fs::remove_dir_all(self.dirs.config.join("gog-session"));
@@ -658,11 +658,11 @@ impl App {
     }
 
     /// What a finished Steam sign-in leaves behind, whichever way it was done.
-    pub fn steam_signed_in(self: &Arc<Self>, ui: &AppWindow, account: bilby_core::steam_account::Account) {
+    pub fn steam_signed_in(self: &Arc<Self>, ui: &AppWindow, account: crumpet_fetch::steam_account::Account) {
         let count = account.owned.len();
         self.key_for_another_account(ui, &account.steamid);
         // Signed in just now: the next quiet look is a day away, and nothing is owed.
-        self.note_steam_refreshed(bilby_core::state::now_unix(), "ok");
+        self.note_steam_refreshed(crumpet_fetch::state::now_unix(), "ok");
         self.take_steam_account(ui, account, false);
         self.toast(ui, &format!("Signed in to Steam. {count} games and tools are in your library."), false);
     }
@@ -672,7 +672,7 @@ impl App {
     fn take_steam_account(
         self: &Arc<Self>,
         ui: &AppWindow,
-        account: bilby_core::steam_account::Account,
+        account: crumpet_fetch::steam_account::Account,
         asked_again: bool,
     ) {
         // How long each game was played, where the sign-in learnt it: kept in a file
@@ -685,7 +685,7 @@ impl App {
                 let _ = std::fs::remove_file(&file);
             }
         } else {
-            let _ = bilby_core::steam_played::keep(&file, &account.played);
+            let _ = crumpet_fetch::steam_played::keep(&file, &account.played);
         }
         self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("steam:"));
         self.read_steam_playtime();
@@ -735,7 +735,7 @@ impl App {
         if !(keyed || session.is_dir()) || ui.global::<Store>().get_steam_state() != 0 {
             return;
         }
-        let now = bilby_core::state::now_unix();
+        let now = crumpet_fetch::state::now_unix();
         if self.steam_refreshed().is_some_and(|(at, _)| now.saturating_sub(at) < EVERY) {
             return;
         }
@@ -748,9 +748,9 @@ impl App {
                 let steamid = steamid.clone();
                 move |app| {
                     if keyed {
-                        if let Some(key) = app.keeper.take(bilby_core::secrets::STEAM_KEY) {
+                        if let Some(key) = app.keeper.take(crumpet_fetch::secrets::STEAM_KEY) {
                             let http = app.catalog().http();
-                            match bilby_core::steam_qr::owned_with_key(http.as_ref(), &key, &steamid) {
+                            match crumpet_fetch::steam_qr::owned_with_key(http.as_ref(), &key, &steamid) {
                                 Ok(account) => {
                                     let before = app.steam.read().unwrap().clone();
                                     return Ok(Some(serde_line(&account.keeping_what_was_owned(before.as_ref()))));
@@ -770,7 +770,7 @@ impl App {
                     (app.signin)("steam-refresh", &session)
                 }
             },
-            move |app, ui, answer: bilby_core::Result<Option<String>>| {
+            move |app, ui, answer: crumpet_fetch::Result<Option<String>>| {
                 // Signed out, or in again, meanwhile: this answer is not theirs.
                 if app.steam_generation.load(Ordering::SeqCst) != generation {
                     return;
@@ -784,7 +784,7 @@ impl App {
                     Ok(Some(line)) => {
                         // Only the same account's word: the window's session could be
                         // someone else's after a sign-in another way.
-                        let Some(account) = bilby_core::steam_account::parse(&line).filter(|a| a.steamid == steamid)
+                        let Some(account) = crumpet_fetch::steam_account::parse(&line).filter(|a| a.steamid == steamid)
                         else {
                             return;
                         };
@@ -807,7 +807,7 @@ impl App {
 
     /// Steam no longer took the key kept: said in Settings, and the key forgotten.
     fn say_key_refused(self: &Arc<Self>, ui: &AppWindow) {
-        self.keeper.forget(bilby_core::secrets::STEAM_KEY);
+        self.keeper.forget(crumpet_fetch::secrets::STEAM_KEY);
         let _ = std::fs::remove_file(self.steam_key_marker());
         let store = ui.global::<Store>();
         store.set_steam_key_state(5);
@@ -817,7 +817,7 @@ impl App {
     /// Sign in to Steam with a code: draw it, and wait for the person to scan it with
     /// the Steam app on their phone and approve there.
     pub fn steam_signin_qr(self: &Arc<Self>, ui: &AppWindow) {
-        use bilby_core::steam_qr;
+        use crumpet_fetch::steam_qr;
         let generation = self.steam_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
         store.set_steam_qr(slint::Image::default());
@@ -847,11 +847,11 @@ impl App {
     /// show what changed and ask again.
     pub(crate) fn steam_qr_wait(
         self: &Arc<Self>,
-        mut session: bilby_core::steam_qr::Session,
+        mut session: crumpet_fetch::steam_qr::Session,
         generation: u64,
         since: std::time::Instant,
     ) {
-        use bilby_core::steam_qr::{self, Poll};
+        use crumpet_fetch::steam_qr::{self, Poll};
         let shown = session.challenge_url.clone();
         self.job(
             move |app| {
@@ -905,8 +905,8 @@ impl App {
         &self,
         via_longboard: bool,
         generation: u64,
-    ) -> bilby_core::Result<Option<bilby_core::steam_account::Account>> {
-        use bilby_core::steam_account;
+    ) -> crumpet_fetch::Result<Option<crumpet_fetch::steam_account::Account>> {
+        use crumpet_fetch::steam_account;
         if !via_longboard {
             let line = (self.signin)("steam", &self.dirs.config.join("steam-session"))?;
             return line

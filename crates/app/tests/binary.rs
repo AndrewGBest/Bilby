@@ -51,7 +51,7 @@ fn run(seed: &str, args: &[&str]) -> Run {
         // Each run starts looking for a free display at its own number: tests run side by
         // side, and two that both find the same number free take each other's display down.
         .args(["-n", &(99 + n).to_string(), "-a", "-s", "-screen 0 1600x1000x24"])
-        .arg(env!("CARGO_BIN_EXE_bilby"))
+        .arg(env!("CARGO_BIN_EXE_crumpet-store"))
         .args(["--demo", "--theme", "dark", "--state"])
         .arg(&state)
         .args(args)

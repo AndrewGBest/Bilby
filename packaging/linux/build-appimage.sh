@@ -16,9 +16,9 @@ mkdir -p "$app/usr/bin" "$app/usr/share/applications" "$app/usr/share/icons/hico
 cp "$binary" "$app/usr/bin/bilby"
 chmod 755 "$app/usr/bin/bilby"
 # The sign-in window, when it was built: bilby looks for it beside itself.
-if [ -f "$(dirname "$binary")/bilby-signin" ]; then
-  cp "$(dirname "$binary")/bilby-signin" "$app/usr/bin/bilby-signin"
-  chmod 755 "$app/usr/bin/bilby-signin"
+if [ -f "$(dirname "$binary")/crumpet-fetch-signin" ]; then
+  cp "$(dirname "$binary")/crumpet-fetch-signin" "$app/usr/bin/crumpet-fetch-signin"
+  chmod 755 "$app/usr/bin/crumpet-fetch-signin"
 fi
 # Bilby's licence, and the notices owed to what it is built from where a release
 # made them (scripts/notices.py), where a system keeps such things.

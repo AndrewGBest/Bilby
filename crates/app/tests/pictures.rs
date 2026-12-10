@@ -1,11 +1,11 @@
 //! App pictures: fetched in the background, shown when they arrive, cached on disk,
 //! and never in the way when they do not exist.
 
-use bilby::{build, App, AppWindow, CatalogFactory, Options, Shell, Store};
-use bilby_core::demo::{self, DemoHttp};
-use bilby_core::http::Http;
-use bilby_core::install::Dirs;
-use bilby_core::{Catalog, Error, Platform, Result};
+use crumpet_store::{build, App, AppWindow, CatalogFactory, Options, Shell, Store};
+use crumpet_fetch::demo::{self, DemoHttp};
+use crumpet_fetch::http::Http;
+use crumpet_fetch::install::Dirs;
+use crumpet_fetch::{Catalog, Error, Platform, Result};
 use slint::{ComponentHandle, Model};
 use std::path::Path;
 use std::sync::atomic::{AtomicUsize, Ordering};

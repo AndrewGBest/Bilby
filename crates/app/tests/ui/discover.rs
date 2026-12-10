@@ -422,7 +422,7 @@ fn a_big_new_version_has_a_banner_and_a_small_one_does_not() {
         let s = start_with("linux-x64-fedora", shell, Some(seed));
         s.app.check_updates(&s.ui, false);
         let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
-        let big: Vec<bilby::Section> = rows.iter().filter(|row| row.look == 2).collect();
+        let big: Vec<crumpet_store::Section> = rows.iter().filter(|row| row.look == 2).collect();
         assert_eq!(big.len(), 1, "{shell:?}: Kestrel's 1.21 is a small step");
         assert_eq!((big[0].title.as_str(), big[0].note.as_str()), ("Tidewave 3.4.0 is out", "You have 2.8.0."));
         assert_eq!(big[0].apps.row_data(0).unwrap().id, "github:tidewave/tidewave");
@@ -454,11 +454,11 @@ fn a_big_new_version_has_a_banner_and_a_small_one_does_not() {
 fn rows_say_how_they_were_made_and_picks_come_back_between_them() {
     for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
         let s = start("linux-x64-fedora", shell);
-        let rows: Vec<bilby::Section> =
+        let rows: Vec<crumpet_store::Section> =
             if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() }.iter().collect();
         // (A TV's own row of the sources to browse is no list of apps.)
         let listed =
-            |row: &&bilby::Section| row.look == 0 && row.apps.row_count() > 0 && row.title != "Browse one source";
+            |row: &&crumpet_store::Section| row.look == 0 && row.apps.row_count() > 0 && row.title != "Browse one source";
         for row in rows.iter().filter(listed) {
             assert!(!row.note.is_empty(), "{shell:?}: {} says nothing of itself", row.title);
             if row.marked {
@@ -472,7 +472,7 @@ fn rows_say_how_they_were_made_and_picks_come_back_between_them() {
         assert!(own.note.starts_with("Chosen by Bilby, "), "{shell:?}: {}", own.note);
         assert!(!own.marked);
 
-        let again: Vec<&bilby::Section> = rows.iter().filter(|row| row.look == 4).collect();
+        let again: Vec<&crumpet_store::Section> = rows.iter().filter(|row| row.look == 4).collect();
         if shell == Shell::Tv {
             assert!(again.is_empty(), "a TV's picks are a row of their own");
             continue;
@@ -496,7 +496,7 @@ fn what_is_being_installed_shows_on_home() {
     for shell in [Shell::Desktop, Shell::Mobile] {
         let s = start("linux-x64-fedora", shell);
         assert!(!s.has("Activity: Kestrel"));
-        let row = bilby::ActivityRow {
+        let row = crumpet_store::ActivityRow {
             id: "github:kestrel-sh/kestrel".into(),
             name: "Kestrel".into(),
             status: "Downloading…  40%".into(),

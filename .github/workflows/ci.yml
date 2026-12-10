@@ -80,12 +80,12 @@ jobs:
       # while a release was being made.
       - name: macOS disk image
         if: runner.os == 'macOS'
-        run: sh packaging/macos/build-dmg.sh target/debug/bilby 0.0.0 THIRD-PARTY-NOTICES.md "$RUNNER_TEMP/bilby-ci.dmg"
+        run: sh packaging/macos/build-dmg.sh target/debug/crumpet-store 0.0.0 THIRD-PARTY-NOTICES.md "$RUNNER_TEMP/bilby-ci.dmg"
       # A screen reader can find the app's buttons by their names (see the script).
       - if: runner.os == 'Linux'
         run: |
           sudo apt-get install -y at-spi2-core python3-gi gir1.2-atspi-2.0 dbus
-          cargo build -p bilby
+          cargo build -p crumpet-store
           scripts/screen-reader.sh
         env:
           PYTHON: /usr/bin/python3
@@ -115,8 +115,8 @@ jobs:
           toolchain: stable
           targets: aarch64-linux-android, aarch64-apple-ios
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: cargo check -p bilby-core --no-default-features --target aarch64-linux-android
-      - run: cargo check -p bilby-core --no-default-features --target aarch64-apple-ios
+      - run: cargo check -p crumpet-fetch --no-default-features --target aarch64-linux-android
+      - run: cargo check -p crumpet-fetch --no-default-features --target aarch64-apple-ios
 
   # The Android app has code no other system compiles (its entry point above all), so
   # it is built here too, the same way a release builds it but unsigned.

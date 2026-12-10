@@ -9,8 +9,8 @@
 use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, Store};
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::os::{self, Manager, Pending};
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::os::{self, Manager, Pending};
 use slint::ComponentHandle;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -166,10 +166,10 @@ impl App {
 
     /// Start an app the system's package manager installed, the way its menu entry
     /// says to.
-    pub(crate) fn launch_outside(&self, entry: &std::path::Path) -> bilby_core::Result<()> {
+    pub(crate) fn launch_outside(&self, entry: &std::path::Path) -> crumpet_fetch::Result<()> {
         let text = std::fs::read_to_string(entry)?;
-        let (program, args) = bilby_core::source::system::menu_entry_command(&text)
-            .ok_or_else(|| bilby_core::Error::Unsupported("Its menu entry does not say how to start it.".into()))?;
+        let (program, args) = crumpet_fetch::source::system::menu_entry_command(&text)
+            .ok_or_else(|| crumpet_fetch::Error::Unsupported("Its menu entry does not say how to start it.".into()))?;
         (self.runner)(std::path::Path::new(&program), &args)
     }
 }

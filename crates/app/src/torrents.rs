@@ -5,9 +5,9 @@
 use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, Download, Store, TorrentFile};
-use bilby_core::install::Dirs;
-use bilby_core::model::{AppId, SourceKind};
-use bilby_core::torrent;
+use crumpet_fetch::install::Dirs;
+use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch::torrent;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::Path;
 use std::path::PathBuf;
@@ -37,7 +37,7 @@ impl App {
         let input = input.trim().to_string();
         self.job(
             move |app| -> Result<AppId, String> {
-                let local = bilby_core::torrent::local_path(&input);
+                let local = crumpet_fetch::torrent::local_path(&input);
                 let file = if input.starts_with("https://") || input.starts_with("http://") {
                     let kept = app.dirs.cache.join("torrents").join("fetched.torrent");
                     if let Some(folder) = kept.parent() {
@@ -118,12 +118,12 @@ impl App {
     /// Show in Settings which search plugins there are, and whether they can run.
     pub(crate) fn show_torrent_plugins(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
-        let names: Vec<SharedString> = bilby_core::torrent_search::plugins(&plugins_folder(&self.dirs))
+        let names: Vec<SharedString> = crumpet_fetch::torrent_search::plugins(&plugins_folder(&self.dirs))
             .into_iter()
             .map(SharedString::from)
             .collect();
         store.set_torrent_plugins(ModelRc::new(VecModel::from(names)));
-        store.set_torrent_search_ready(bilby_core::torrent_search::python().is_some());
+        store.set_torrent_search_ready(crumpet_fetch::torrent_search::python().is_some());
     }
 
     /// Look at a search plugin the person chose: a file on the computer, or the
@@ -136,7 +136,7 @@ impl App {
             return;
         }
         self.job(
-            move |app| -> bilby_core::Result<(String, String, String)> {
+            move |app| -> crumpet_fetch::Result<(String, String, String)> {
                 let text = if from.starts_with("https://") || from.starts_with("http://") {
                     // Fetched afresh: a plugin is a program, and an answer kept from
                     // earlier is not what the address holds now. Plain http on the
@@ -146,12 +146,12 @@ impl App {
                     let file = Path::new(from.strip_prefix("file://").unwrap_or(&from));
                     std::fs::read_to_string(file)?
                 };
-                let name = bilby_core::torrent_search::check(&from, &text)?;
+                let name = crumpet_fetch::torrent_search::check(&from, &text)?;
                 Ok((name, from, text))
             },
             move |app, ui, checked| match checked {
                 Ok((name, from, text)) => app.ask_to_add_plugin(ui, name, from, text),
-                Err(bilby_core::Error::PlainHttp { url, host }) => {
+                Err(crumpet_fetch::Error::PlainHttp { url, host }) => {
                     app.ask_plain_http(ui, &url, &host, None, crate::gate::AfterPlainHttp::Plugin(url.clone()))
                 }
                 Err(e) => app.toast(ui, &format!("Couldn't add that plugin: {e}"), true),
@@ -162,15 +162,15 @@ impl App {
     /// Before a plugin is kept: where it is from, its fingerprint to compare with its
     /// maker's, and what it will be able to do on this device.
     fn ask_to_add_plugin(&self, ui: &AppWindow, name: String, from: String, text: String) {
-        let fingerprint = bilby_core::torrent_search::fingerprint(&text);
-        let reach = if bilby_core::torrent_search::shut_in_here() {
+        let fingerprint = crumpet_fetch::torrent_search::fingerprint(&text);
+        let reach = if crumpet_fetch::torrent_search::shut_in_here() {
             l("It is a program. It will run shut away from your files, with only the network.")
         } else {
             l("It is a program. On this device it cannot be shut away: it runs as you, and can read and change everything you can. Add it only if you trust whoever wrote it.")
         };
         // Fetched over plain http, it could have been changed on the way: said again
         // beside the fingerprint, which is how the person can tell.
-        let plain = from.starts_with("http://") && !bilby_core::http::is_local(&from);
+        let plain = from.starts_with("http://") && !crumpet_fetch::http::is_local(&from);
         let said = match plain {
             true => format!("{name}, from {from}, over plain http"),
             false => format!("{name}, from {from}"),
@@ -185,7 +185,7 @@ impl App {
 
     /// The person said yes to a plugin they were shown.
     pub(crate) fn keep_torrent_plugin(&self, ui: &AppWindow, name: &str, text: &str) {
-        match bilby_core::torrent_search::add(&plugins_folder(&self.dirs), &format!("{name}.py"), text) {
+        match crumpet_fetch::torrent_search::add(&plugins_folder(&self.dirs), &format!("{name}.py"), text) {
             Ok(name) => self.toast(ui, &format!("{name} added. Torrents it finds now show when you search."), false),
             Err(e) => self.toast(ui, &format!("Couldn't add that plugin: {e}"), true),
         }
@@ -193,18 +193,18 @@ impl App {
     }
 
     pub fn remove_torrent_plugin(&self, ui: &AppWindow, name: &str) {
-        bilby_core::torrent_search::remove(&plugins_folder(&self.dirs), name);
+        crumpet_fetch::torrent_search::remove(&plugins_folder(&self.dirs), name);
         self.show_torrent_plugins(ui);
     }
 
     /// The person's qBittorrent, where they chose it as their torrent client.
-    pub(crate) fn qbittorrent(&self) -> Option<bilby_core::qbittorrent::Connection> {
+    pub(crate) fn qbittorrent(&self) -> Option<crumpet_fetch::qbittorrent::Connection> {
         let settings = self.state().settings;
         let chosen = settings.torrent_client == "qbittorrent"; // (not shown)
         if !chosen || settings.qbittorrent_address.trim().is_empty() {
             return None;
         }
-        Some(bilby_core::qbittorrent::Connection {
+        Some(crumpet_fetch::qbittorrent::Connection {
             address: settings.qbittorrent_address,
             name: settings.qbittorrent_name,
             password: settings.qbittorrent_password,
@@ -224,14 +224,14 @@ impl App {
     }
 
     /// The person's Prowlarr or Jackett, once it has answered to its key.
-    pub(crate) fn indexers(&self) -> Option<(bilby_core::indexers::Connection, bilby_core::indexers::Kind)> {
+    pub(crate) fn indexers(&self) -> Option<(crumpet_fetch::indexers::Connection, crumpet_fetch::indexers::Kind)> {
         let settings = self.state().settings;
-        let kind = bilby_core::indexers::Kind::named(&settings.indexers_kind)?;
+        let kind = crumpet_fetch::indexers::Kind::named(&settings.indexers_kind)?;
         if settings.indexers_address.trim().is_empty() {
             return None;
         }
         let connection =
-            bilby_core::indexers::Connection { address: settings.indexers_address, key: settings.indexers_key };
+            crumpet_fetch::indexers::Connection { address: settings.indexers_address, key: settings.indexers_key };
         Some((connection, kind))
     }
 
@@ -271,12 +271,12 @@ impl App {
         }
         let settings = self.state().settings;
         let connection =
-            bilby_core::indexers::Connection { address: settings.indexers_address, key: settings.indexers_key };
+            crumpet_fetch::indexers::Connection { address: settings.indexers_address, key: settings.indexers_key };
         store.set_indexers_status(l("Asking it…"));
         self.job(
             move |app| {
                 let http = app.catalog().http();
-                bilby_core::indexers::check(http.as_ref(), &connection).map_err(|e| e.to_string())
+                crumpet_fetch::indexers::check(http.as_ref(), &connection).map_err(|e| e.to_string())
             },
             |app, ui, answered| {
                 let said = match answered {
@@ -294,7 +294,7 @@ impl App {
 
     /// Bilby's own torrent client, where it is the one chosen: it is, unless the
     /// person chose another, wherever Bilby has one (not on Android).
-    pub(crate) fn own_torrents(&self) -> Option<Arc<dyn bilby_core::torrent::Client>> {
+    pub(crate) fn own_torrents(&self) -> Option<Arc<dyn crumpet_fetch::torrent::Client>> {
         self.state().settings.torrent_client.is_empty().then(|| self.torrents.clone()).flatten()
     }
 
@@ -439,7 +439,7 @@ impl App {
         self.job(
             move |app| {
                 let http = app.catalog().http();
-                bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
+                crumpet_fetch::qbittorrent::sign_in(http.as_ref(), &connection)
                     .and_then(|session| session.version())
                     .map_err(|e| e.to_string())
             },
@@ -474,7 +474,7 @@ impl App {
                     let http = app.catalog().http();
                     // qBittorrent knows a torrent by its hash alone.
                     let hash = asked.strip_prefix("torrent:").unwrap_or(&asked).to_string(); // (not shown)
-                    bilby_core::qbittorrent::sign_in(http.as_ref(), &connection)
+                    crumpet_fetch::qbittorrent::sign_in(http.as_ref(), &connection)
                         .and_then(|session| session.progress(&hash))
                         .ok()
                         .flatten()
@@ -517,8 +517,8 @@ impl App {
                         .take(8)
                         .map(|(name, size)| TorrentFile {
                             name: name.rsplit(['/', '\\']).next().unwrap_or(name).into(),
-                            kind: l(bilby_core::torrent::what_is(name)),
-                            size: bilby_core::model::human_size(*size).into(),
+                            kind: l(crumpet_fetch::torrent::what_is(name)),
+                            size: crumpet_fetch::model::human_size(*size).into(),
                         })
                         .collect(),
                     false => Vec::new(),
@@ -538,7 +538,7 @@ impl App {
                 // page of its own, which is where what it brought is installed from.
                 let offer = match by_bilby && !progress.trouble && !hash.starts_with("torrent:") {
                     // (not shown)
-                    true => bilby_core::source::torrent::offer_from(&progress).unwrap_or_default(),
+                    true => crumpet_fetch::source::torrent::offer_from(&progress).unwrap_or_default(),
                     false => String::new(),
                 };
                 if !offer.is_empty() {
@@ -576,8 +576,8 @@ impl App {
 /// The figures under a torrent's progress, in the person's language: how much is
 /// here, how fast it comes, how long the rest takes, how many it is connected to,
 /// and what has been given to others. Each only where there is something to say.
-fn torrent_figures(progress: &bilby_core::torrent::Progress) -> String {
-    use bilby_core::model::human_size;
+fn torrent_figures(progress: &crumpet_fetch::torrent::Progress) -> String {
+    use crumpet_fetch::model::human_size;
     let tr = |text: String| crate::i18n::tr(&text);
     let mut parts = Vec::new();
     let fetching = !progress.finished && !progress.waiting && !progress.checking && !progress.trouble;
