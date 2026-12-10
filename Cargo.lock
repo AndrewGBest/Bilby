@@ -745,7 +745,7 @@ checksum = "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06"
 
 [[package]]
 name = "bilby"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "bilby-core",
  "bilby-signin",
@@ -771,14 +771,14 @@ dependencies = [
 
 [[package]]
 name = "bilby-cli"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "bilby-core",
 ]
 
 [[package]]
 name = "bilby-core"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "aes-gcm",
  "bzip2-rs",
@@ -806,7 +806,7 @@ dependencies = [
 
 [[package]]
 name = "bilby-signin"
-version = "0.5.1"
+version = "0.5.2"
 dependencies = [
  "serde_json",
  "tao",

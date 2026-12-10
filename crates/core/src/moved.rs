@@ -9,11 +9,11 @@ use crate::http::Http;
 
 /// Each repository's old place and its new one, as both appear in addresses.
 const MOVES: [(&str, &str); 5] = [
-    ("AndrewGBest/Bilby/", "OnCrumpet/store/"),
-    ("AndrewGBest/bilby-language-packs/", "OnCrumpet/store-language-packs/"),
-    ("AndrewGBest/bilby-recipes/", "OnCrumpet/fetch-recipes/"),
-    ("AndrewGBest/bilby-run-recipes/", "OnCrumpet/fetch-run-recipes/"),
-    ("AndrewGBest/Longboard/", "OnCrumpet/browser/"),
+    ("AndrewGBest/Bilby/", "OnCrumpet/Crumpet-Store/"),
+    ("AndrewGBest/bilby-language-packs/", "OnCrumpet/Crumpet-Store-Language-Packs/"),
+    ("AndrewGBest/bilby-recipes/", "OnCrumpet/Crumpet-Fetch-Recipes/"),
+    ("AndrewGBest/bilby-run-recipes/", "OnCrumpet/Crumpet-Fetch-Run-Recipes/"),
+    ("AndrewGBest/Longboard/", "OnCrumpet/Crumpet-Browser/"),
 ]; // (not shown)
 
 /// The new address of `old`, where it names one of the repositories that moved.
@@ -59,11 +59,11 @@ mod tests {
     fn each_moved_repository_has_its_new_address() {
         assert_eq!(
             new_home("https://raw.githubusercontent.com/AndrewGBest/bilby-recipes/published/index.json").as_deref(),
-            Some("https://raw.githubusercontent.com/OnCrumpet/fetch-recipes/published/index.json")
+            Some("https://raw.githubusercontent.com/OnCrumpet/Crumpet-Fetch-Recipes/published/index.json")
         );
         assert_eq!(
             new_home("https://api.github.com/repos/AndrewGBest/Bilby/issues").as_deref(),
-            Some("https://api.github.com/repos/OnCrumpet/store/issues")
+            Some("https://api.github.com/repos/OnCrumpet/Crumpet-Store/issues")
         );
         // Not the start of another repository's name.
         assert_eq!(new_home("https://api.github.com/repos/AndrewGBest/Bilby-Web/issues"), None);

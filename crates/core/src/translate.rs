@@ -170,7 +170,7 @@ pub const PACKS_LIST: &str = "https://raw.githubusercontent.com/AndrewGBest/bilb
 /// The only place a pack's files are fetched from: that repository's releases.
 const PACKS_FROM: &str = "https://github.com/AndrewGBest/bilby-language-packs/releases/download/"; // (not shown)
 /// The same, where the repository went when Bilby became Crumpet Store (see `moved`).
-const PACKS_FROM_MOVED: &str = "https://github.com/OnCrumpet/store-language-packs/releases/download/"; // (not shown)
+const PACKS_FROM_MOVED: &str = "https://github.com/OnCrumpet/Crumpet-Store-Language-Packs/releases/download/"; // (not shown)
 
 /// A language as the packs name it, for one of Bilby's own codes: the same, but
 /// that Chinese is named by its writing there, and Bilby's is the simplified one.
