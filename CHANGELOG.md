@@ -6,6 +6,13 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.5.2 (2026-12-10)
+
+- Crumpet Store's home on GitHub is named github.com/OnCrumpet/Crumpet-Store (and its
+  language packs and recipes Crumpet-Store-Language-Packs, Crumpet-Fetch-Recipes and
+  Crumpet-Fetch-Run-Recipes). This version looks there, and takes Crumpet Store's
+  releases built there as its next version.
+
 ## 0.5.1 (2026-12-10)
 
 - Bilby is becoming Crumpet Store. This version gets ready for the move: it takes
