@@ -20,8 +20,8 @@ publish = false
 #     crumpet-fetch = { path = "../fetch/crates/fetch" }
 #     crumpet-fetch-signin = { path = "../fetch/crates/signin" }
 [workspace.dependencies]
-crumpet-fetch = { path = "../../../.cache/crumpet-move/fetch/crates/fetch" }
-crumpet-fetch-signin = { path = "../../../.cache/crumpet-move/fetch/crates/signin" }
+crumpet-fetch = { git = "https://github.com/OnCrumpet/fetch", rev = "8a0a74ffac929b9a7418d57eb70c95402565d821" }
+crumpet-fetch-signin = { git = "https://github.com/OnCrumpet/fetch", rev = "8a0a74ffac929b9a7418d57eb70c95402565d821" }
 
 # The same few extra checks for every crate. `cargo clippy -- -D warnings` in CI makes
 # them errors.
