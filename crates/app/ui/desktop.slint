@@ -4,7 +4,7 @@
 import { Theme } from "theme.slint";
 import { AppCard, Section, Store } from "types.slint";
 import { AppIcon, Button, Busy, Chip, ChipRow, ChoiceChip, EmptyState, ProgressBar, SearchField, Appear, FadeIn, Press } from "widgets.slint";
-import { ActivityStrip, OnePick, AppTile, ResultRow, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, SideBySide, NewsPanel, ReviewPanel, UpdatesBanner, Welcome } from "lists.slint";
+import { ActivityStrip, OnePick, AppTile, ResultRow, GameKinds, KindFilter, ResultOrder, SourceBrowser, SourceFilter, Picks, SaleBanner, NewVersionBanner, SideBySide, NewsPanel, ReviewPanel, SourcesPanel, UpdatesBanner, Welcome } from "lists.slint";
 import { DetailsBody } from "details.slint";
 import { LibraryBody } from "library.slint";
 import { SettingsBody } from "settings-page.slint";
@@ -419,6 +419,11 @@ export component DesktopShell inherits Rectangle {
                                         padding-bottom: 28px;
                                         OnePick { app: section.apps[0]; look: Store.pick-looks[section.pick]; }
                                     }
+                                    // Where the person's apps come from, in the sources' colours.
+                                    if Store.category == "" && section.look == 8 : VerticalLayout {
+                                        padding-bottom: 28px;
+                                        SourcesPanel { section: section; }
+                                    }
                                     // One review of one of the day's picks.
                                     if Store.category == "" && section.look == 7 : VerticalLayout {
                                         padding-bottom: 28px;
@@ -434,7 +439,7 @@ export component DesktopShell inherits Rectangle {
                                         padding-bottom: 28px;
                                         SideBySide { section: section; }
                                     }
-                                    if section.look != 4 && ((Store.category == "" && section.look != 1 && section.look != 2 && section.look != 5 && section.look != 6 && section.look != 7) || Store.category == section.title) : VerticalLayout {
+                                    if section.look != 4 && ((Store.category == "" && section.look != 1 && section.look != 2 && section.look != 5 && section.look != 6 && section.look != 7 && section.look != 8) || Store.category == section.title) : VerticalLayout {
                                         spacing: 14px;
                                         padding-bottom: 28px;
                                         HorizontalLayout {

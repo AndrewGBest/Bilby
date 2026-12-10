@@ -1865,6 +1865,14 @@ msgctxt "TvShell"
 msgid "Made by"
 msgstr "Разработчик"
 
+msgctxt "SourcesPanel"
+msgid "Manage"
+msgstr "Управление"
+
+msgctxt "SourcesPanel"
+msgid "Manage sources in Settings"
+msgstr "Управлять источниками в настройках"
+
 msgctxt "SettingsCards"
 msgid "Many apps come more than one way. Choose which Bilby offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page."
 msgstr "Многие приложения доступны в нескольких вариантах. Выберите, какой Bilby предлагает первым, если есть выбор. «Автоматически» подбирает то, что подходит этой системе: её собственные пакеты в большинстве случаев, Flatpak — в системах только для чтения, таких как Fedora Kinoite. На странице приложения всегда можно выбрать другой вариант."

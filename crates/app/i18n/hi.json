@@ -464,6 +464,8 @@
  "MSIX package": "MSIX पैकेज",
  "Mac App Store": "Mac App Store",
  "Made by": "निर्माता",
+ "Manage": "प्रबंधित करें",
+ "Manage sources in Settings": "सेटिंग्स में स्रोत प्रबंधित करें",
  "Made for TV": "TV के लिए बना",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Windows के लिए बना है। Bilby इसे Proton के ज़रिए यहाँ चलने के लिए सेट करता है। ज़्यादातर प्रोग्राम चलते हैं, सब नहीं।",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Windows के लिए बना। Linux पर Steam इसे Proton से चलाता है, जो ज़्यादातर गेम में काम करता है, पर सब में नहीं।",
@@ -1052,6 +1054,7 @@
  "Where apps come from": "ऐप कहाँ से आते हैं",
  "Where should downloads go?": "डाउनलोड कहाँ जाएँ?",
  "Where software is developed in the open.": "जहाँ सॉफ़्टवेयर खुले में बनाया जाता है।",
+ "Where your apps come from": "आपके ऐप्स कहाँ से आते हैं",
  "Wikipedia app": "Wikipedia ऐप",
  "Wikipedia website": "Wikipedia वेबसाइट",
  "Wikipedia's own Android app": "Wikipedia का अपना Android ऐप",
@@ -1379,6 +1382,7 @@
  "Bilby downloads new versions. You unpack and run them yourself.": "Bilby नए संस्करण डाउनलोड करता है। उन्हें खोलना और चलाना आपको ख़ुद करना होता है।",
  "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "सैंडबॉक्स नहीं। इंस्टॉल करने के लिए व्यवस्थापक अधिकार चाहिए, और यह पूरे सिस्टम को बदल सकता है।",
  "Not sandboxed. This snap has full access to your system.": "सैंडबॉक्स नहीं। इस स्नैप को आपके सिस्टम तक पूरी पहुँच है।",
+ "Not signed in": "साइन इन नहीं है",
  "Open its page on {}": "{} पर इसका पेज खोलें",
  "Sandboxed by Android. It can only access what you allow.": "Android द्वारा सैंडबॉक्स में। यह केवल उसी तक पहुँच सकता है जिसकी आप अनुमति दें।",
  "Sandboxed. This snap is confined to the access it declares.": "सैंडबॉक्स में। यह स्नैप उसी पहुँच तक सीमित है जिसकी यह घोषणा करता है।",
@@ -2411,6 +2415,14 @@
  "{n} of your favourites is on sale.": [
   "आपके पसंदीदा में से {n} सेल पर है।",
   "आपके पसंदीदा में से {n} सेल पर हैं।"
+ ],
+ "{n} of yours": [
+  "आपका {n}",
+  "आपके {n}"
+ ],
+ "{n} owned": [
+  "{n} आपका",
+  "{n} आपके"
  ],
  "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "साइन इन हो गया। Bilby आपकी Steam लाइब्रेरी के {} जानता है, उन्हें आपके स्वामित्व वाले के रूप में दिखाता है और बताता है कि आपने उन्हें कितनी देर खेला।",
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "साइन इन करें और देखें कि आपके पास कौन-से Steam गेम पहले से हैं और आपने उन्हें कितनी देर खेला। Bilby वह सूची इसी डिवाइस पर रखता है। तरीका चुनें:",

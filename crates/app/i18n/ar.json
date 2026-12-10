@@ -472,6 +472,8 @@
  "MSIX package": "حزمة MSIX",
  "Mac App Store": "Mac App Store",
  "Made by": "من صنع",
+ "Manage": "إدارة",
+ "Manage sources in Settings": "إدارة المصادر في الإعدادات",
  "Made for TV": "مصمم للتلفاز",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "صُنع لنظام Windows. يُعدّه Bilby ليعمل هنا عبر Proton. تعمل معظم البرامج، وليس كلها.",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "مصمم لـ Windows. على Linux يشغّله Steam عبر Proton، وهو يعمل مع أغلب الألعاب لا كلها.",
@@ -1064,6 +1066,7 @@
  "Where apps come from": "من أين تأتي التطبيقات",
  "Where should downloads go?": "أين تُحفظ التنزيلات؟",
  "Where software is developed in the open.": "حيث تُطوَّر البرمجيات في العلن.",
+ "Where your apps come from": "من أين تأتي تطبيقاتك",
  "Wikipedia app": "تطبيق Wikipedia",
  "Wikipedia website": "موقع Wikipedia",
  "Wikipedia's own Android app": "تطبيق Wikipedia الرسمي لـ Android",
@@ -1415,6 +1418,7 @@
  "Bilby downloads new versions. You unpack and run them yourself.": "ينزّل Bilby الإصدارات الجديدة. وأنت تفك ضغطها وتشغّلها بنفسك.",
  "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "بلا صندوق عزل. التثبيت يحتاج إلى صلاحيات المدير ويستطيع تغيير النظام كله.",
  "Not sandboxed. This snap has full access to your system.": "بلا صندوق عزل. لهذا الـ snap وصول كامل إلى نظامك.",
+ "Not signed in": "غير مسجَّل الدخول",
  "Open its page on {}": "افتح صفحته على {}",
  "Sandboxed by Android. It can only access what you allow.": "معزول داخل صندوق عزل من Android. لا يستطيع الوصول إلا إلى ما تسمح به أنت.",
  "Sandboxed. This snap is confined to the access it declares.": "داخل صندوق عزل. هذا الـ snap مقيَّد بالوصول الذي يعلنه.",
@@ -2535,6 +2539,22 @@
   "{n} من مفضلاتك بخصم.",
   "{n} من مفضلاتك بخصم.",
   "{n} من مفضلاتك بخصم."
+ ],
+ "{n} of yours": [
+  "{n} لك",
+  "{n} لك",
+  "{n} لك",
+  "{n} لك",
+  "{n} لك",
+  "{n} لك"
+ ],
+ "{n} owned": [
+  "{n} مملوك",
+  "{n} مملوك",
+  "{n} مملوك",
+  "{n} مملوك",
+  "{n} مملوك",
+  "{n} مملوك"
  ],
  "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "تم تسجيل الدخول. يعرف Bilby {} في مكتبتك على Steam، ويضع عليها علامة «مملوكة»، ويعرض المدة التي لعبتها بكل منها.",
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "سجّل الدخول لترى ألعاب Steam التي تملكها بالفعل والمدة التي لعبتها بكل منها. يحتفظ Bilby بهذه القائمة على هذا الجهاز. اختر الطريقة:",

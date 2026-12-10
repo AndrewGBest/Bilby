@@ -462,6 +462,8 @@
  "MSIX package": "MSIX パッケージ",
  "Mac App Store": "Mac App Store",
  "Made by": "作成者",
+ "Manage": "管理",
+ "Manage sources in Settings": "設定でソースを管理",
  "Made for TV": "テレビ向け",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Windows 向けです。Bilby が Proton を使ってここで動くように設定します。ほとんどのプログラムは動きますが、すべてではありません。",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Windows 向けです。Linux では Steam が Proton を使って実行します。ほとんどのゲームは動きますが、すべてではありません。",
@@ -1049,6 +1051,7 @@
  "Where apps come from": "アプリの提供元",
  "Where should downloads go?": "ダウンロードの保存先を選んでください",
  "Where software is developed in the open.": "ソフトウェアがオープンに開発される場所。",
+ "Where your apps come from": "アプリの入手元",
  "Wikipedia app": "Wikipedia アプリ",
  "Wikipedia website": "Wikipedia ウェブサイト",
  "Wikipedia's own Android app": "Wikipedia 公式の Android アプリ",
@@ -1370,6 +1373,7 @@
  "Bilby downloads new versions. You unpack and run them yourself.": "Bilby が新しいバージョンをダウンロードします。展開と実行はご自身で行います。",
  "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "サンドボックスなし。インストールには管理者権限が必要で、システム全体を変更できます。",
  "Not sandboxed. This snap has full access to your system.": "サンドボックスなし。この snap はシステムに完全にアクセスできます。",
+ "Not signed in": "未ログイン",
  "Open its page on {}": "{} のページを開く",
  "Sandboxed by Android. It can only access what you allow.": "Android によりサンドボックス化されています。あなたが許可したものにしかアクセスできません。",
  "Sandboxed. This snap is confined to the access it declares.": "サンドボックス内で動作。この snap は宣言したアクセスの範囲に制限されます。",
@@ -2380,6 +2384,12 @@
  "{} is on sale: −{}%, now {}.": "{} がセール中です: −{}%、現在 {}。",
  "{n} of your favourites is on sale.": [
   "お気に入りのうち {n} 件がセール中です。"
+ ],
+ "{n} of yours": [
+  "{n} 件あなたのもの"
+ ],
+ "{n} owned": [
+  "{n} 本所有"
  ],
  "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "サインインしました。Bilby は Steam ライブラリの {} を把握し、所有済みとして示し、プレイ時間を表示します。",
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "サインインすると、所有している Steam ゲームとそれぞれのプレイ時間がわかります。Bilby はその一覧をこのデバイスに保存します。方法を選んでください:",

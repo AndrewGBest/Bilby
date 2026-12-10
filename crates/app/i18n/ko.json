@@ -462,6 +462,8 @@
  "MSIX package": "MSIX 패키지",
  "Mac App Store": "Mac App Store",
  "Made by": "제작",
+ "Manage": "관리",
+ "Manage sources in Settings": "설정에서 소스 관리",
  "Made for TV": "TV용으로 제작됨",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Windows용입니다. Bilby가 Proton으로 여기서 실행되도록 설정합니다. 대부분의 프로그램은 작동하지만 전부는 아닙니다.",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Windows용으로 제작되었습니다. Linux에서는 Steam이 Proton으로 실행하며, 대부분의 게임에서 작동하지만 전부는 아닙니다.",
@@ -1049,6 +1051,7 @@
  "Where apps come from": "앱을 가져오는 곳",
  "Where should downloads go?": "다운로드를 어디에 저장할까요?",
  "Where software is developed in the open.": "소프트웨어가 공개적으로 개발되는 곳.",
+ "Where your apps come from": "내 앱의 출처",
  "Wikipedia app": "Wikipedia 앱",
  "Wikipedia website": "Wikipedia 웹사이트",
  "Wikipedia's own Android app": "Wikipedia 공식 Android 앱",
@@ -1370,6 +1373,7 @@
  "Bilby downloads new versions. You unpack and run them yourself.": "Bilby가 새 버전을 다운로드합니다. 압축 풀기와 실행은 사용자가 직접 합니다.",
  "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "샌드박스 없음. 설치에는 관리자 권한이 필요하며 시스템 전체를 변경할 수 있습니다.",
  "Not sandboxed. This snap has full access to your system.": "샌드박스 없음. 이 스냅은 시스템에 대한 전체 접근 권한을 가집니다.",
+ "Not signed in": "로그인 안 됨",
  "Open its page on {}": "{}에서 페이지 열기",
  "Sandboxed by Android. It can only access what you allow.": "Android가 샌드박스에서 실행합니다. 사용자가 허용한 것에만 접근할 수 있습니다.",
  "Sandboxed. This snap is confined to the access it declares.": "샌드박스에서 실행. 이 스냅은 선언한 접근 범위로 제한됩니다.",
@@ -2380,6 +2384,12 @@
  "{} is on sale: −{}%, now {}.": "{} 할인 중: −{}%, 지금 {}.",
  "{n} of your favourites is on sale.": [
   "즐겨찾기 중 {n}개가 할인 중입니다."
+ ],
+ "{n} of yours": [
+  "내 앱 {n}개"
+ ],
+ "{n} owned": [
+  "{n}개 보유"
  ],
  "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "로그인했습니다. Bilby는 Steam 라이브러리의 {}을(를) 알고 있으며, 보유 중으로 표시하고 플레이한 시간을 보여 줍니다.",
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "로그인하면 이미 보유한 Steam 게임과 각각 플레이한 시간을 볼 수 있습니다. Bilby는 그 목록을 이 기기에 보관합니다. 방법을 선택하세요:",

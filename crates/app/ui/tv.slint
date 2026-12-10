@@ -189,7 +189,9 @@ component TvPicksBanner inherits Rectangle {
     VerticalLayout {
         x: root.margin;
         y: 112 * u;
-        width: 430 * u;
+        // Beside screenshots, the words stop well short of them: on a narrower screen
+        // a long summary would otherwise run into the first.
+        width: look.shape == 2 ? min(430 * u, root.width - 2 * root.margin - (2 * 224 * u + 16 * u) - 40 * u) : 430 * u;
         height: 200 * u;
         spacing: 6 * u;
         alignment: start;

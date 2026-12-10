@@ -175,6 +175,11 @@ impl App {
             if let Some(row) = self.home_review_row(ui) {
                 home.insert(7.min(home.len()), row);
             }
+            // The sources, in their colours, near the end: what the colours on every
+            // card mean, and the way to more of them.
+            if let Some(row) = self.home_sources_row(ui) {
+                home.insert(9.min(home.len()), row);
+            }
         }
         // Set only when they differ: the chips are made again when this is, and the
         // one just pressed would lose the keyboard's focus.
@@ -744,7 +749,9 @@ impl App {
                     ..Default::default()
                 });
             }
-            tv.extend(home);
+            // (A section of no apps, the sources' panel, is shown by the TV's own row
+            // of sources to browse.)
+            tv.extend(home.into_iter().filter(|row| row.apps.row_count() > 0));
             tv.extend(self.tv_browse_row(pinned));
         } else {
             const TOP: usize = 6;

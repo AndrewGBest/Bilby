@@ -464,6 +464,8 @@
  "MSIX package": "Pacchetto MSIX",
  "Mac App Store": "Mac App Store",
  "Made by": "Creata da",
+ "Manage": "Gestisci",
+ "Manage sources in Settings": "Gestisci le fonti nelle impostazioni",
  "Made for TV": "Per la TV",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Fatto per Windows. Bilby lo configura per funzionare qui tramite Proton. La maggior parte dei programmi funziona, non tutti.",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Creato per Windows. Su Linux, Steam lo esegue tramite Proton, che funziona con la maggior parte dei giochi ma non con tutti.",
@@ -1052,6 +1054,7 @@
  "Where apps come from": "Da dove provengono le app",
  "Where should downloads go?": "Dove salvare i download?",
  "Where software is developed in the open.": "Dove il software si sviluppa alla luce del sole.",
+ "Where your apps come from": "Da dove arrivano le tue app",
  "Wikipedia app": "App Wikipedia",
  "Wikipedia website": "Sito web di Wikipedia",
  "Wikipedia's own Android app": "L'app Android ufficiale di Wikipedia",
@@ -1379,6 +1382,7 @@
  "Bilby downloads new versions. You unpack and run them yourself.": "Bilby scarica le nuove versioni. Le estrai e le avvii tu.",
  "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "Senza sandbox. L'installazione richiede i diritti di amministratore e può modificare l'intero sistema.",
  "Not sandboxed. This snap has full access to your system.": "Senza sandbox. Questo snap ha accesso completo al tuo sistema.",
+ "Not signed in": "Accesso non effettuato",
  "Open its page on {}": "Apri la sua pagina su {}",
  "Sandboxed by Android. It can only access what you allow.": "In sandbox, grazie ad Android. Può accedere solo a ciò che consenti tu.",
  "Sandboxed. This snap is confined to the access it declares.": "In sandbox. Questo snap è limitato agli accessi che dichiara.",
@@ -2411,6 +2415,14 @@
  "{n} of your favourites is on sale.": [
   "{n} dei tuoi preferiti è in offerta.",
   "{n} dei tuoi preferiti sono in offerta."
+ ],
+ "{n} of yours": [
+  "{n} tua",
+  "{n} tue"
+ ],
+ "{n} owned": [
+  "{n} posseduto",
+  "{n} posseduti"
  ],
  "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "Accesso effettuato. Bilby conosce {} della tua libreria Steam, li segna come tuoi e mostra quanto ci hai giocato.",
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "Accedi per vedere quali giochi Steam possiedi già e quanto ci hai giocato. Bilby tiene quell'elenco su questo dispositivo. Scegli come:",

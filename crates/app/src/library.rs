@@ -1345,6 +1345,59 @@ impl App {
         })
     }
 
+    /// "Where your apps come from" on Home: each source in use, in its colour, with
+    /// what it does for the person. Teaches the colours the cards use, and leads to
+    /// where sources are kept. [The design counts the apps each source has for this
+    /// device; nothing here knows that without fetching each one's whole list, so
+    /// each says what it is to the person instead.]
+    pub(crate) fn home_sources_row(&self, ui: &AppWindow) -> Option<Section> {
+        let state = self.state();
+        let store = ui.global::<Store>();
+        let elsewhere = self.elsewhere.read().unwrap().apps.clone();
+        let mine: Vec<AppId> = state
+            .library
+            .iter()
+            .map(|app| app.id.clone())
+            .chain(elsewhere.into_iter().map(|(id, _)| id))
+            .filter_map(|id| AppId::parse(&id))
+            .filter(|id| !bilby_core::model::is_itself(id))
+            .collect();
+        let steam = self.steam.read().unwrap().as_ref().map(|account| account.owned.len());
+        let gog = self.gog.read().unwrap().as_ref().map(|account| account.owned.len());
+        let tiles: Vec<crate::SourceTile> = self
+            .catalog()
+            .active_sources()
+            .into_iter()
+            // A torrent is no source of apps one keeps.
+            .filter(|kind| *kind != SourceKind::Torrent)
+            .map(|kind| {
+                let yours = mine.iter().filter(|id| id.source == kind).count();
+                let status = match (kind, steam, gog) {
+                    (SourceKind::Steam, Some(owned), _) => crate::i18n::trn("{n} owned", "{n} owned", owned),
+                    (SourceKind::Steam, None, _) if store.get_steam_available() => {
+                        crate::l("Not signed in").to_string()
+                    }
+                    (SourceKind::Gog, _, Some(owned)) => crate::i18n::trn("{n} owned", "{n} owned", owned),
+                    (SourceKind::Gog, _, None) if store.get_gog_available() => crate::l("Not signed in").to_string(),
+                    _ if yours > 0 => crate::i18n::trn("{n} of yours", "{n} of yours", yours),
+                    _ => crate::l("On").to_string(),
+                };
+                crate::SourceTile {
+                    name: crate::l(kind.label()),
+                    hue: crate::cards::source_hue(kind),
+                    status: status.into(),
+                }
+            })
+            .collect();
+        store.set_home_sources(ModelRc::new(VecModel::from(tiles.clone())));
+        (!tiles.is_empty()).then(|| Section {
+            title: crate::l("Where your apps come from"),
+            note: format!("{}  ·  {}", store.get_device_name(), crate::l("Everything shown works here")).into(),
+            look: 8,
+            ..Default::default()
+        })
+    }
+
     /// "Like Krita, side by side" on Home: the app the person has first, then the
     /// others, each with what people choose by. Three at least, or nothing.
     pub(crate) fn side_by_side_row(&self) -> Option<Section> {

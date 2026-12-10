@@ -634,3 +634,23 @@ fn games_the_steam_account_owns_are_on_home_by_name() {
     // Known by the name its store page gives; the other waits for one, unseen.
     assert_eq!(steam, [("steam:4100010".to_string(), "Hollow Peaks".to_string())]);
 }
+
+/// Home shows each source in use in its colour, with what it does for the person:
+/// how many the account owns once signed in, or that it is not.
+#[test]
+fn home_says_where_the_persons_apps_come_from() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    let tile = |name: &str| s.store().get_home_sources().iter().find(|tile| tile.name == name);
+    let row = s.store().get_sections().iter().find(|row| row.look == 8).expect("no panel of sources");
+    assert_eq!(row.title, "Where your apps come from");
+    assert!(row.note.ends_with("  ·  Everything shown works here"), "{}", row.note);
+    assert!(tile("Flathub").is_some_and(|tile| tile.hue > 0 && tile.status == "On"));
+    assert_eq!(tile("Steam").unwrap().status, "Not signed in");
+    s.store().set_page(3);
+    s.click("Sign in to Steam in a browser");
+    let owned = s.saved().steam.unwrap().owned.len();
+    assert_eq!(tile("Steam").unwrap().status, format!("{owned} owned"));
+    // A TV has no empty row for it: its own row of sources is where they are.
+    let tv = start("linux-x64-debian", Shell::Tv);
+    assert!(tv.store().get_tv_rows().iter().all(|row| row.apps.row_count() > 0));
+}

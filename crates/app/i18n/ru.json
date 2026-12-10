@@ -466,6 +466,8 @@
  "MSIX package": "Пакет MSIX",
  "Mac App Store": "Mac App Store",
  "Made by": "Разработчик",
+ "Manage": "Управление",
+ "Manage sources in Settings": "Управлять источниками в настройках",
  "Made for TV": "Создано для ТВ",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "Сделано для Windows. Bilby настраивает его для работы здесь через Proton. Большинство программ работает, но не все.",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "Создано для Windows. В Linux Steam запускает его через Proton: он подходит для большинства игр, но не для всех.",
@@ -1055,6 +1057,7 @@
  "Where apps come from": "Откуда берутся приложения",
  "Where should downloads go?": "Куда сохранять загрузки?",
  "Where software is developed in the open.": "Место, где программы разрабатывают открыто.",
+ "Where your apps come from": "Откуда ваши приложения",
  "Wikipedia app": "Приложение «Википедия»",
  "Wikipedia website": "Сайт Википедии",
  "Wikipedia's own Android app": "Официальное приложение Википедии для Android",
@@ -1388,6 +1391,7 @@
  "Bilby downloads new versions. You unpack and run them yourself.": "Bilby загружает новые версии. Вы распаковываете и запускаете их сами.",
  "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "Без песочницы. Для установки нужны права администратора, и она может изменить всю систему.",
  "Not sandboxed. This snap has full access to your system.": "Без песочницы. У этого снапа полный доступ к вашей системе.",
+ "Not signed in": "Вход не выполнен",
  "Open its page on {}": "Открыть его страницу на {}",
  "Sandboxed by Android. It can only access what you allow.": "В песочнице Android. Ему доступно только то, что вы разрешите.",
  "Sandboxed. This snap is confined to the access it declares.": "В песочнице. Этот снап ограничен доступом, который он объявляет.",
@@ -2442,6 +2446,16 @@
   "{n} из избранного со скидкой.",
   "{n} из избранного со скидкой.",
   "{n} из избранного со скидкой."
+ ],
+ "{n} of yours": [
+  "{n} ваше",
+  "{n} ваших",
+  "{n} ваших"
+ ],
+ "{n} owned": [
+  "{n} куплена",
+  "{n} куплены",
+  "{n} куплено"
  ],
  "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "Вход выполнен. Bilby знает {} из вашей библиотеки Steam, отмечает их как ваши и показывает, сколько вы в них играли.",
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "Войдите, чтобы увидеть, какие игры Steam у вас уже есть и сколько вы в них играли. Bilby хранит этот список на этом устройстве. Выберите способ:",

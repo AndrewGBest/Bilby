@@ -462,6 +462,8 @@
  "MSIX package": "MSIX 软件包",
  "Mac App Store": "Mac App Store",
  "Made by": "开发者",
+ "Manage": "管理",
+ "Manage sources in Settings": "在设置中管理来源",
  "Made for TV": "专为电视打造",
  "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.": "为 Windows 制作。Bilby 会将其设置为通过 Proton 在此运行。大多数程序可用，但不是全部。",
  "Made for Windows. On Linux, Steam runs it through Proton, which works for most games but not all.": "专为 Windows 打造。在 Linux 上，Steam 通过 Proton 运行它，多数游戏可用，但并非全部。",
@@ -1049,6 +1051,7 @@
  "Where apps come from": "应用来源",
  "Where should downloads go?": "下载内容保存到哪里？",
  "Where software is developed in the open.": "公开开发软件的地方。",
+ "Where your apps come from": "你的应用从哪里来",
  "Wikipedia app": "Wikipedia 应用",
  "Wikipedia website": "Wikipedia 网站",
  "Wikipedia's own Android app": "Wikipedia 官方 Android 应用",
@@ -1370,6 +1373,7 @@
  "Bilby downloads new versions. You unpack and run them yourself.": "Bilby 会下载新版本。你需要自己解压并运行。",
  "Not sandboxed. Installing it needs administrator rights, and it can change the whole system.": "没有沙盒。安装需要管理员权限，并且可以更改整个系统。",
  "Not sandboxed. This snap has full access to your system.": "没有沙盒。此 snap 可以完全访问你的系统。",
+ "Not signed in": "未登录",
  "Open its page on {}": "打开它在 {} 上的页面",
  "Sandboxed by Android. It can only access what you allow.": "由 Android 置于沙盒中。它只能访问你允许的内容。",
  "Sandboxed. This snap is confined to the access it declares.": "在沙盒中运行。此 snap 仅限于它声明的访问权限。",
@@ -2380,6 +2384,12 @@
  "{} is on sale: −{}%, now {}.": "{} 正在促销：−{}%，现价 {}。",
  "{n} of your favourites is on sale.": [
   "你的收藏中有 {n} 个正在促销。"
+ ],
+ "{n} of yours": [
+  "你有 {n} 个"
+ ],
+ "{n} owned": [
+  "已拥有 {n} 个"
  ],
  "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.": "已登录。Bilby 知道你 Steam 库中的 {}，将它们标为已拥有，并显示你玩了多久。",
  "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:": "登录以查看你已拥有哪些 Steam 游戏以及各玩了多久。Bilby 将该列表保存在此设备上。选择方式：",

@@ -1,7 +1,7 @@
 // An app as lists show it (a tile, a row), and the banners that sit above lists.
 
 import { Theme } from "theme.slint";
-import { ActivityRow, AppCard, HomeNews, HomeReview, PickLook, Section, Store } from "types.slint";
+import { ActivityRow, AppCard, HomeNews, HomeReview, PickLook, Section, SourceTile, Store } from "types.slint";
 import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press, ProgressBar } from "widgets.slint";
 
 // Where an app comes from: its source's colour and name, with a dot for each other
@@ -807,6 +807,72 @@ component NewsPost inherits Rectangle {
         }
         Text { text: post.title; color: Theme.text; font-size: Theme.text-heading; font-weight: 700; wrap: word-wrap; max-height: self.font-size * 2.7; overflow: elide; }
         Text { text: post.text; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; max-height: self.font-size * (compact ? 2.8 : 4.2); overflow: elide; }
+    }
+}
+
+// The sources in use, each in its colour with what it does for the person: what the
+// colours on every card mean, and the way to Settings, where sources are kept.
+export component SourcesPanel inherits Rectangle {
+    in property <Section> section;
+    in property <bool> compact;
+    property <length> pad: compact ? 12px : 18px;
+    property <int> columns: compact ? 2 : 5;
+    property <length> gap: 10px;
+    property <length> tile-w: (self.width - 2 * pad - (columns - 1) * gap) / columns;
+    property <length> tile-h: 58px;
+    property <int> lines: Math.ceil(Store.home-sources.length / columns);
+    border-radius: 18px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: Theme.stroke;
+    height: head.preferred-height + pad * 2 + 12px + lines * tile-h + max(0, lines - 1) * gap;
+    head := HorizontalLayout {
+        x: root.pad;
+        y: root.pad;
+        width: parent.width - 2 * root.pad;
+        height: self.preferred-height;
+        spacing: 12px;
+        VerticalLayout {
+            spacing: 2px;
+            horizontal-stretch: 1;
+            min-width: 0px;
+            Text { text: section.title; color: Theme.text; font-size: compact ? 17px : 20px; font-weight: 800; overflow: elide; }
+            Text { text: section.note; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
+        }
+        VerticalLayout {
+            alignment: center;
+            ChoiceChip {
+                text: @tr("Manage");
+                selected: false;
+                accessible-label: @tr("Manage sources in Settings");
+                clicked => { Store.page = 3; }
+            }
+        }
+    }
+    for tile[i] in Store.home-sources : Rectangle {
+        x: root.pad + Math.mod(i, root.columns) * (root.tile-w + root.gap);
+        y: head.y + head.preferred-height + 12px + floor(i / root.columns) * (root.tile-h + root.gap);
+        width: root.tile-w;
+        height: root.tile-h;
+        border-radius: Theme.corner-large;
+        background: Theme.source-hues[tile.hue].with-alpha(0.14);
+        accessible-role: text;
+        accessible-label: tile.name + ": " + tile.status;
+        HorizontalLayout {
+            padding-left: 12px;
+            padding-right: 10px;
+            spacing: 10px;
+            VerticalLayout {
+                alignment: center;
+                Rectangle { width: 10px; height: 10px; border-radius: 5px; background: Theme.source-hues[tile.hue]; }
+            }
+            VerticalLayout {
+                alignment: center;
+                min-width: 0px;
+                Text { text: tile.name; color: Theme.text; font-size: Theme.text-body; font-weight: 700; overflow: elide; }
+                Text { text: tile.status; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
+            }
+        }
     }
 }
 
