@@ -682,3 +682,29 @@ fn the_switch_for_telling_gog_playtime_is_in_settings_once_signed_in_on_every_la
     s.press(Key::Return);
     assert!(!s.store().get_gog_playtime() && s.saved().settings.leave_gog_playtime);
 }
+
+/// What the makers of the person's games posted lately is on Home, with the game it
+/// is from; pressed, it opens that game's page.
+#[test]
+fn home_has_news_from_the_persons_apps() {
+    let seed = r#"{"settings":{"welcomed":true},
+        "library":[{"id":"steam:4100010","name":"Hollow Peaks","version":"1.0"}]}"#;
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let s = start_with("linux-x64-debian", shell, Some(seed));
+        let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
+        let row = rows.iter().find(|row| row.title == "News from apps you have").expect("no news");
+        assert_eq!(row.look, 6);
+        assert_eq!(row.note, "Written by their makers");
+        // On a TV, the game's card, titled with its post.
+        let card = row.apps.row_data(0).unwrap();
+        assert_eq!((card.name.as_str(), card.summary.as_str()), ("Hollow Peaks", "The winter routes are open"));
+        let post = s.store().get_home_news().row_data(0).unwrap();
+        assert_eq!(post.title, "The winter routes are open");
+        assert!(post.meta.contains("Tarn Studio"), "{}", post.meta);
+        assert!(post.text.starts_with("Four new climbs"), "{}", post.text);
+        if shell == Shell::Desktop {
+            s.activate("Hollow Peaks: The winter routes are open");
+            assert_eq!(s.store().get_app().id, "steam:4100010");
+        }
+    }
+}

@@ -1,7 +1,7 @@
 // An app as lists show it (a tile, a row), and the banners that sit above lists.
 
 import { Theme } from "theme.slint";
-import { ActivityRow, AppCard, PickLook, Section, Store } from "types.slint";
+import { ActivityRow, AppCard, HomeNews, PickLook, Section, Store } from "types.slint";
 import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press, ProgressBar } from "widgets.slint";
 
 // Where an app comes from: its source's colour and name, with a dot for each other
@@ -762,6 +762,70 @@ export component SideBySide inherits Rectangle {
             Text { text: @tr("Price"); color: Theme.text-dim; font-size: Theme.text-tiny; font-weight: 700; width: 80px; horizontal-alignment: right; }
         }
         for app[i] in section.apps : SideRow { app: app; compact: root.compact; mine: i == 0; }
+    }
+}
+
+// One post in Home's "News from apps you have": whose it is and when, then what
+// it says. Pressed, it opens the app's page, where its news is.
+component NewsPost inherits Rectangle {
+    in property <HomeNews> post;
+    in property <bool> compact;
+    border-radius: Theme.corner-large;
+    background: ta.pressed ? Theme.surface-2 : Theme.bg;
+    height: inner.preferred-height;
+    accessible-role: button;
+    accessible-label: post.app.name + ": " + post.title;
+    accessible-description: post.text;
+    accessible-action-default => { Store.open(post.app.id); }
+    ta := Press {
+        mouse-cursor: pointer;
+        clicked => { Store.open(post.app.id); }
+    }
+    inner := VerticalLayout {
+        padding: 14px;
+        spacing: 8px;
+        HorizontalLayout {
+            spacing: 10px;
+            AppIcon { initials: post.app.initials; tint: post.app.tint; icon: post.app.icon; size: 32px; }
+            VerticalLayout {
+                alignment: center;
+                min-width: 0px;
+                Text { text: post.app.name; color: Theme.text; font-size: Theme.text-body; font-weight: 700; overflow: elide; }
+                Text { text: post.meta; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
+            }
+        }
+        Text { text: post.title; color: Theme.text; font-size: Theme.text-heading; font-weight: 700; wrap: word-wrap; max-height: self.font-size * 2.7; overflow: elide; }
+        Text { text: post.text; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; max-height: self.font-size * (compact ? 2.8 : 4.2); overflow: elide; }
+    }
+}
+
+// What the makers of apps the person has wrote lately, as a panel of its own: side
+// by side on a desk, one under another on a phone.
+export component NewsPanel inherits Rectangle {
+    in property <Section> section;
+    in property <bool> compact;
+    property <length> pad: compact ? 12px : 18px;
+    border-radius: 18px;
+    background: Theme.surface;
+    border-width: 1px;
+    border-color: Theme.stroke;
+    height: inner.preferred-height;
+    inner := VerticalLayout {
+        padding: root.pad;
+        spacing: 12px;
+        VerticalLayout {
+            spacing: 2px;
+            Text { text: section.title; color: Theme.text; font-size: compact ? 17px : 20px; font-weight: 800; overflow: elide; }
+            Text { text: section.note; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
+        }
+        if compact : VerticalLayout {
+            spacing: 10px;
+            for post in Store.home-news : NewsPost { post: post; compact: true; }
+        }
+        if !compact : HorizontalLayout {
+            spacing: 12px;
+            for post in Store.home-news : NewsPost { post: post; horizontal-stretch: 1; min-width: 0px; }
+        }
     }
 }
 

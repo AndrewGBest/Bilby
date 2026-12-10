@@ -306,6 +306,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         side_by_side: Mutex::new(None),
         side_by_side_tried: Mutex::new(HashSet::new()),
         side_by_side_busy: AtomicBool::new(false),
+        home_news: Mutex::new(Vec::new()),
+        home_news_asked: AtomicBool::new(false),
         review_places: Mutex::new(Vec::new()),
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),

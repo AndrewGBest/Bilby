@@ -1261,6 +1261,15 @@ impl Http for DemoHttp {
                 .collect();
             return Ok(json!({ "total": items.len(), "items": items }).to_string());
         }
+        // What the makers of one made-up game posted for its players.
+        if url.contains("/ISteamNews/GetNewsForApp/v2/?appid=4100010&") {
+            return Ok(json!({ "appnews": { "appid": 4_100_010, "newsitems": [{
+                "gid": "1", "title": "The winter routes are open", "author": "Tarn Studio",
+                "contents": "Four new climbs above the snow line, and a photo mode for the way down. (Fictional news.)",
+                "date": 1_796_000_000i64,
+            }] } })
+            .to_string());
+        }
         if let Some(rest) = url.strip_prefix("https://store.steampowered.com/api/appdetails?appids=") {
             let key = rest.split('&').next().unwrap_or("");
             if let Some(game) = STEAM_GAMES.iter().find(|game| game.0.to_string() == key) {

@@ -1136,6 +1136,110 @@ impl App {
         );
     }
 
+    /// Look for Home's "News from apps you have": what the makers of a few of the
+    /// person's apps posted lately. Only Steam's games say anything today (their
+    /// announcements); [no other source gives news to Bilby yet]. Once a run, once an
+    /// installed Steam game is known.
+    pub(crate) fn load_home_news(self: &Arc<Self>) {
+        const ASKED: usize = 8;
+        const SHOWN: usize = 3;
+        // What is older than this is not news.
+        const LATELY_DAYS: i64 = 90;
+        if self.state().settings.family_mode {
+            return;
+        }
+        let state = self.state();
+        let elsewhere = self.elsewhere.read().unwrap().apps.clone();
+        let mut games: Vec<(AppId, String)> = state
+            .library
+            .iter()
+            .filter(|app| !app.adult)
+            .map(|app| (app.id.clone(), app.name.clone()))
+            .chain(elsewhere)
+            .filter_map(|(id, name)| Some((AppId::parse(&id).filter(|id| id.source == SourceKind::Steam)?, name)))
+            .collect();
+        games.sort_by_key(|(id, _)| id.to_string());
+        games.dedup_by(|a, b| a.0 == b.0);
+        // The games played last are the ones whose news the person cares about.
+        let played = self.store_played.lock().unwrap().clone();
+        games
+            .sort_by_key(|(id, _)| std::cmp::Reverse(played.get(&id.to_string().to_lowercase()).map_or(0, |p| p.last)));
+        games.truncate(ASKED);
+        if games.is_empty() || self.home_news_asked.swap(true, Ordering::SeqCst) {
+            return;
+        }
+        self.job(
+            move |app| {
+                let catalog = app.catalog();
+                let mut found: Vec<(bilby_core::model::AppSummary, bilby_core::model::News)> =
+                    std::thread::scope(|scope| {
+                        let asked: Vec<_> = games
+                            .into_iter()
+                            .map(|(id, name)| {
+                                let catalog = &catalog;
+                                scope.spawn(move || {
+                                    let newest = catalog.news(&id).into_iter().next()?;
+                                    let summary = catalog
+                                        .source_summary(&id)
+                                        .unwrap_or_else(|_| bilby_core::model::AppSummary::new(id, name));
+                                    Some((summary, newest))
+                                })
+                            })
+                            .collect();
+                        asked.into_iter().filter_map(|answer| answer.join().ok().flatten()).collect()
+                    });
+                // (Under test, whatever the made-up posts' dates: the tests run on any day.)
+                let now = bilby_core::state::now_unix();
+                found.retain(|(_, news)| {
+                    app.inline || bilby_core::model::days_since(&news.date, now).is_some_and(|days| days <= LATELY_DAYS)
+                });
+                found.sort_by(|a, b| b.1.date.cmp(&a.1.date));
+                found.truncate(SHOWN);
+                found
+            },
+            |app, ui, found| {
+                if !found.is_empty() {
+                    *app.home_news.lock().unwrap() = found;
+                    app.refresh(ui);
+                }
+            },
+        );
+    }
+
+    /// "News from apps you have" on Home: the posts for the panel, and a row of the
+    /// apps they are from, each card titled with its post (a TV shows the row).
+    pub(crate) fn home_news_row(&self, ui: &AppWindow) -> Option<Section> {
+        let found = self.home_news.lock().unwrap().clone();
+        let now = bilby_core::state::now_unix();
+        let posts: Vec<crate::HomeNews> = found
+            .iter()
+            .map(|(app, news)| {
+                let age = bilby_core::model::age_label(&news.date, now);
+                crate::HomeNews {
+                    app: self.card(app),
+                    title: news.title.clone().into(),
+                    meta: [crate::l(age).to_string(), news.by.clone()]
+                        .into_iter()
+                        .filter(|part| !part.is_empty())
+                        .collect::<Vec<_>>()
+                        .join("  ·  ")
+                        .into(),
+                    text: news.text.clone().into(),
+                }
+            })
+            .filter(|post| !post.app.adult)
+            .collect();
+        ui.global::<Store>().set_home_news(ModelRc::new(VecModel::from(posts.clone())));
+        let cards: Vec<AppCard> = posts.into_iter().map(|post| AppCard { summary: post.title, ..post.app }).collect();
+        (!cards.is_empty()).then(|| Section {
+            title: crate::l("News from apps you have"),
+            note: crate::l("Written by their makers"),
+            apps: ModelRc::new(VecModel::from(cards)),
+            look: 6,
+            ..Default::default()
+        })
+    }
+
     /// "Like Krita, side by side" on Home: the app the person has first, then the
     /// others, each with what people choose by. Three at least, or nothing.
     pub(crate) fn side_by_side_row(&self) -> Option<Section> {

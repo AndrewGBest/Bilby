@@ -166,6 +166,11 @@ impl App {
             if let Some(row) = self.side_by_side_row() {
                 home.insert(3.min(home.len()), row);
             }
+            // What the makers of the person's apps wrote lately: a reason to come back
+            // to Home besides installing something.
+            if let Some(row) = self.home_news_row(ui) {
+                home.insert(5.min(home.len()), row);
+            }
         }
         // Set only when they differ: the chips are made again when this is, and the
         // one just pressed would lose the keyboard's focus.
