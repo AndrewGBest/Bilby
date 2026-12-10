@@ -4705,6 +4705,10 @@ msgctxt "TvShell"
 msgid "{} stars"
 msgstr "звёзд: {}"
 
+msgctxt "ReviewPanel"
+msgid "{} stars out of 5"
+msgstr "{} из 5 звёзд"
+
 msgctxt "RecipePanel"
 msgid "{}, chosen"
 msgstr "{}, выбрано"

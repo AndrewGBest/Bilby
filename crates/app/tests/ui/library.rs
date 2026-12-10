@@ -721,3 +721,34 @@ fn a_card_says_how_much_room_the_app_takes() {
     assert_eq!(card.id, "flathub:io.quillpad.Quillpad");
     assert!(card.size.ends_with(" MB") || card.size.ends_with(" KB"), "{:?}", card.size);
 }
+
+/// Home puts forward one review of an app it shows, whole, beside what everyone who
+/// rated the app thinks: never one of few stars, never one cut short.
+#[test]
+fn home_shows_one_review_whole() {
+    // On a TV, only of what belongs on a TV (here, none of those has reviews).
+    let tv = start("linux-x64-debian", Shell::Tv);
+    for row in tv.store().get_tv_rows().iter().filter(|row| row.look == 7) {
+        assert!(row.apps.iter().all(|card| !card.alert.starts_with("For ")), "{}", row.title);
+    }
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("linux-x64-debian", shell);
+        let review = s.store().get_home_review();
+        assert!(!review.app.id.is_empty(), "{shell:?}: no review");
+        // The most helpful of four stars or more, as the service gave it.
+        assert_eq!((review.stars, review.title.as_str()), (5, "Exactly what I wanted"), "{shell:?}");
+        assert!(review.text.ends_with("I moved everything over in an evening."), "{}", review.text);
+        assert!(review.by.starts_with("Marta"), "{}", review.by);
+        let row = s.store().get_sections().iter().find(|row| row.title == "What people say").expect("no row");
+        assert_eq!(row.look, 7);
+        assert_eq!(row.apps.row_data(0).unwrap().summary, "“Exactly what I wanted”");
+        if shell == Shell::Desktop {
+            s.activate(&format!("What people say: {}", review.app.name));
+            assert_eq!(s.store().get_app().id, review.app.id);
+        }
+    }
+    // Not where the person hid ratings.
+    let hidden =
+        start_with("linux-x64-debian", Shell::Desktop, Some(r#"{"settings":{"welcomed":true,"hide_ratings":true}}"#));
+    assert!(hidden.store().get_sections().iter().all(|row| row.look != 7));
+}

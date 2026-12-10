@@ -386,6 +386,12 @@ pub struct App {
     /// from, newest first. Asked once a run, once something it could be from is known.
     home_news: Mutex<Vec<(bilby_core::model::AppSummary, bilby_core::model::News)>>,
     home_news_asked: AtomicBool,
+    /// Home's "What people say": the app and the one review chosen of it, once found.
+    /// Looked for among what Home shows, each app once a run.
+    home_review: Mutex<Option<(bilby_core::model::AppSummary, bilby_core::ratings::Review)>>,
+    /// The apps already asked about for it, by id; and whether a look is under way.
+    home_review_tried: Mutex<HashSet<String>>,
+    home_review_busy: AtomicBool,
     /// Where a review of the open app can be left.
     review_places: Mutex<Vec<bilby_core::reviewing::Place>>,
     /// Where the quiet sounds of moving about go. Tests record them; a run that draws

@@ -105,6 +105,8 @@ export struct Section {
     // 5 (look): apps that do the same job as one the person has, as a small table
     // (a TV's row of cards); the one they have first. 6: what the makers of apps the
     // person has wrote lately (`Store.home-news`; on a TV, cards titled with them).
+    // 7: one review of one of the day's picks (`Store.home-review`; on a TV, its card
+    // with the review's words).
     // 4 (look): one of the day's picks again, further down the page: which of them.
     pick: int,
 }
@@ -180,6 +182,16 @@ export struct ActivityRow {
 
 // Something an app's makers wrote for the people who use it: its title, when and
 // by whom ("2026-11-20  ·  ConcernedApe"), how it begins, and where the rest is.
+// One review for Home's "What people say": the app, then the review as written,
+// whole, by whom.
+export struct HomeReview {
+    app: AppCard,
+    stars: int,
+    title: string,
+    text: string,
+    by: string,
+}
+
 // A post by the makers of an app the person has, for Home's "News from apps you
 // have": the app, then the post as an app's page lists it.
 export struct HomeNews {
@@ -660,6 +672,9 @@ export global Store {
     // Home's "News from apps you have": the newest post of each of a few apps the
     // person has, newest first. Empty where none of them has said anything lately.
     in property <[HomeNews]> home-news;
+    // Home's "What people say": one review of one of the day's picks, as written.
+    // Its app's id is "" where there is none to show.
+    in property <HomeReview> home-review;
     // "These are the same app": the person says the open listing and another are
     // one, and Bilby files that with its makers under the person's GitHub name.
     // `same-state`: 0 choosing the other listing, 1 asking leave at GitHub to send

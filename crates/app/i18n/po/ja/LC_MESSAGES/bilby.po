@@ -4675,6 +4675,10 @@ msgctxt "TvShell"
 msgid "{} stars"
 msgstr "スター {} 件"
 
+msgctxt "ReviewPanel"
+msgid "{} stars out of 5"
+msgstr "5つ星中{}つ星"
+
 msgctxt "RecipePanel"
 msgid "{}, chosen"
 msgstr "{}、選択中"

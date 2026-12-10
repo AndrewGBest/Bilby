@@ -4675,6 +4675,10 @@ msgctxt "TvShell"
 msgid "{} stars"
 msgstr "{} 颗星"
 
+msgctxt "ReviewPanel"
+msgid "{} stars out of 5"
+msgstr "{} 星（满分 5 星）"
+
 msgctxt "RecipePanel"
 msgid "{}, chosen"
 msgstr "{},已选择"

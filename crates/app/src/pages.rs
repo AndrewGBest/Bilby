@@ -171,6 +171,10 @@ impl App {
             if let Some(row) = self.home_news_row(ui) {
                 home.insert(5.min(home.len()), row);
             }
+            // One review of one of the day's picks, further down.
+            if let Some(row) = self.home_review_row(ui) {
+                home.insert(7.min(home.len()), row);
+            }
         }
         // Set only when they differ: the chips are made again when this is, and the
         // one just pressed would lose the keyboard's focus.

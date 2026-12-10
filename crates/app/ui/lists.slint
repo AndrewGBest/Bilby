@@ -1,7 +1,7 @@
 // An app as lists show it (a tile, a row), and the banners that sit above lists.
 
 import { Theme } from "theme.slint";
-import { ActivityRow, AppCard, HomeNews, PickLook, Section, Store } from "types.slint";
+import { ActivityRow, AppCard, HomeNews, HomeReview, PickLook, Section, Store } from "types.slint";
 import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press, ProgressBar } from "widgets.slint";
 
 // Where an app comes from: its source's colour and name, with a dot for each other
@@ -807,6 +807,81 @@ component NewsPost inherits Rectangle {
         }
         Text { text: post.title; color: Theme.text; font-size: Theme.text-heading; font-weight: 700; wrap: word-wrap; max-height: self.font-size * 2.7; overflow: elide; }
         Text { text: post.text; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; max-height: self.font-size * (compact ? 2.8 : 4.2); overflow: elide; }
+    }
+}
+
+// One review of one of the day's picks, whole, as its writer put it, beside what
+// everyone who rated the app thinks of it. Pressed, it opens the app's page.
+export component ReviewPanel inherits Rectangle {
+    in property <Section> section;
+    in property <bool> compact;
+    property <HomeReview> review: Store.home-review;
+    property <length> pad: compact ? 14px : 20px;
+    border-radius: 18px;
+    background: ta.pressed ? Theme.surface-2 : Theme.surface;
+    border-width: 1px;
+    border-color: Theme.stroke;
+    height: inner.preferred-height;
+    accessible-role: button;
+    accessible-label: section.title + ": " + review.app.name;
+    accessible-description: review.title + ". " + review.text;
+    accessible-action-default => { Store.open(review.app.id); }
+    ta := Press {
+        mouse-cursor: pointer;
+        clicked => { Store.open(review.app.id); }
+    }
+    inner := VerticalLayout {
+        padding: root.pad;
+        spacing: 10px;
+        VerticalLayout {
+            spacing: 2px;
+            Text { text: section.title; color: Theme.text; font-size: compact ? 17px : 20px; font-weight: 800; overflow: elide; }
+            Text { text: section.note; color: Theme.text-dim; font-size: Theme.text-body; overflow: elide; }
+        }
+        HorizontalLayout {
+            spacing: 16px;
+            if !compact : VerticalLayout {
+                alignment: start;
+                AppIcon { initials: review.app.initials; tint: review.app.tint; icon: review.app.icon; size: 56px; }
+            }
+            VerticalLayout {
+                spacing: 6px;
+                horizontal-stretch: 1;
+                min-width: 0px;
+                Text {
+                    // Filled and empty stars, as many as were given.
+                    text: "★★★★★"; color: Theme.warn; font-size: Theme.text-heading;
+                    accessible-label: @tr("{} stars out of 5", review.stars);
+                    visible: review.stars >= 5;
+                    height: review.stars >= 5 ? self.preferred-height : 0px;
+                }
+                Text {
+                    text: "★★★★☆"; color: Theme.warn; font-size: Theme.text-heading;
+                    accessible-label: @tr("{} stars out of 5", review.stars);
+                    visible: review.stars == 4;
+                    height: review.stars == 4 ? self.preferred-height : 0px;
+                }
+                if review.title != "" : Text { text: "“" + review.title + "”"; color: Theme.text; font-size: Theme.text-heading; font-weight: 700; wrap: word-wrap; }
+                Text { text: (review.title == "" ? "“" : "") + review.text + (review.title == "" ? "”" : ""); color: Theme.text; font-size: Theme.text-body; wrap: word-wrap; }
+                if review.by != "" : Text { text: review.by; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
+                HorizontalLayout {
+                    spacing: 10px;
+                    padding-top: 4px;
+                    if compact : AppIcon { initials: review.app.initials; tint: review.app.tint; icon: review.app.icon; size: 32px; }
+                    VerticalLayout {
+                        alignment: center;
+                        min-width: 0px;
+                        Text { text: review.app.name; color: Theme.text; font-size: Theme.text-body; font-weight: 700; overflow: elide; }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            alignment: start;
+                            if review.app.source-hue > 0 : SourceChip { app: review.app; font-size: Theme.text-tiny; }
+                            Popularity { app: review.app; font-size: Theme.text-small; color: Theme.text-dim; min-width: 0px; }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 

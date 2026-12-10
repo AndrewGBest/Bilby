@@ -4750,6 +4750,10 @@ msgctxt "TvShell"
 msgid "{} stars"
 msgstr "{} نجمة"
 
+msgctxt "ReviewPanel"
+msgid "{} stars out of 5"
+msgstr "{} من 5 نجوم"
+
 msgctxt "RecipePanel"
 msgid "{}, chosen"
 msgstr "{}، مُختار"

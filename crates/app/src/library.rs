@@ -8,7 +8,7 @@ use crate::{App, AppCard, AppWindow, Elsewhere, Section, Store};
 use bilby_core::model::{AppId, SourceKind};
 use bilby_core::state::{InstalledApp, State};
 use bilby_core::{install, Error};
-use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
@@ -1236,6 +1236,111 @@ impl App {
             note: crate::l("Written by their makers"),
             apps: ModelRc::new(VecModel::from(cards)),
             look: 6,
+            ..Default::default()
+        })
+    }
+
+    /// Look for Home's "What people say": of the first few of the day's picks (or of
+    /// Home's rows), the first with a review worth putting forward. The services give their reviews
+    /// most helpful first [as they say; not checked for each], and the first is taken
+    /// that is of four or five stars and came whole, short enough to show whole: a
+    /// review is never cut here, where cutting could change what it says. Its app's
+    /// average stands beside it. Not where ratings are hidden.
+    pub(crate) fn load_home_review(self: &Arc<Self>, ui: &AppWindow) {
+        const FROM_PICKS: usize = 3;
+        const AT_ONCE: usize = 6;
+        // Each is a request to a ratings service: past this many, there is no review.
+        const AT_MOST: usize = 10;
+        const LONGEST: usize = 420;
+        // (Asked from the event loop only, so the flag is not raced for.)
+        if self.state().settings.hide_ratings
+            || self.home_review.lock().unwrap().is_some()
+            || self.home_review_busy.load(Ordering::SeqCst)
+        {
+            return;
+        }
+        // The day's first picks; then, where those have none (a website, a project on
+        // GitHub: no reviews to be had), the first app of each of Home's rows.
+        let store = ui.global::<Store>();
+        let on_tv = self.platform.read().unwrap().form_factor == bilby_core::platform::FormFactor::Tv;
+        let rows: Vec<AppCard> = if on_tv { store.get_tv_rows() } else { store.get_sections() }
+            .iter()
+            .filter(|row| row.look == 0)
+            .filter_map(|row| row.apps.row_data(0))
+            .collect();
+        let mut picks: Vec<AppId> = Vec::new();
+        for card in store.get_picks().iter().take(FROM_PICKS).chain(rows) {
+            if let Some(id) = AppId::parse(&card.id).filter(|id| !card.adult && !picks.contains(id)) {
+                picks.push(id);
+            }
+        }
+        // Those not asked about yet: Home's rows grow as the sources' lists arrive.
+        let picks: Vec<AppId> = {
+            let mut tried = self.home_review_tried.lock().unwrap();
+            let room = AT_ONCE.min(AT_MOST.saturating_sub(tried.len()));
+            let fresh: Vec<AppId> =
+                picks.into_iter().filter(|id| !tried.contains(&id.to_string())).take(room).collect();
+            tried.extend(fresh.iter().map(|id| id.to_string()));
+            fresh
+        };
+        if picks.is_empty() {
+            return;
+        }
+        self.home_review_busy.store(true, Ordering::SeqCst);
+        self.job(
+            move |app| {
+                let catalog = app.catalog();
+                catalog.load_ratings(&app.dirs.cache);
+                picks.into_iter().find_map(|id| {
+                    let review = catalog.reviews_in(&id, crate::i18n::language()).into_iter().find(|review| {
+                        review.stars >= 4
+                            && !review.cut
+                            && !review.text.trim().is_empty()
+                            && review.text.chars().count() <= LONGEST
+                    })?;
+                    let summary = catalog.source_summary(&id).ok()?;
+                    Some((summary, review))
+                })
+            },
+            // (After this, the pictures are asked for, which asks about apps Home has
+            // shown since, where these had nothing.)
+            |app, ui, found| {
+                app.home_review_busy.store(false, Ordering::SeqCst);
+                if found.is_some() {
+                    *app.home_review.lock().unwrap() = found;
+                    app.refresh(ui);
+                }
+            },
+        );
+    }
+
+    /// "What people say" on Home, once a review was found: the review for the panel,
+    /// and a row of its app's card with the review's words (a TV shows the row).
+    pub(crate) fn home_review_row(&self, ui: &AppWindow) -> Option<Section> {
+        let (app, review) = self.home_review.lock().unwrap().clone()?;
+        let card = self.card(&app);
+        if card.adult {
+            return None;
+        }
+        let by = [review.author.clone(), review.date.clone()]
+            .into_iter()
+            .filter(|part| !part.is_empty())
+            .collect::<Vec<_>>()
+            .join("  ·  ");
+        ui.global::<Store>().set_home_review(crate::HomeReview {
+            app: card.clone(),
+            stars: review.stars as i32,
+            title: review.title.clone().into(),
+            text: review.text.clone().into(),
+            by: by.into(),
+        });
+        let words = if review.title.is_empty() { review.text.clone() } else { review.title.clone() };
+        let quoted = AppCard { summary: format!("“{words}”").into(), ..card };
+        Some(Section {
+            title: crate::l("What people say"),
+            note: crate::l("One review, as its writer put it"),
+            apps: ModelRc::new(VecModel::from(vec![quoted])),
+            look: 7,
             ..Default::default()
         })
     }

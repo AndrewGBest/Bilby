@@ -4690,6 +4690,10 @@ msgctxt "TvShell"
 msgid "{} stars"
 msgstr "{} स्टार"
 
+msgctxt "ReviewPanel"
+msgid "{} stars out of 5"
+msgstr "5 में से {} सितारे"
+
 msgctxt "RecipePanel"
 msgid "{}, chosen"
 msgstr "{}, चुना गया"
