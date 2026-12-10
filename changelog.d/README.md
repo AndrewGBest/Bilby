@@ -1,6 +1,6 @@
 # Changes waiting for the next release
 
-One small file per change that a person using Bilby would notice, named after the
+One small file per change that a person using Crumpet Store would notice, named after the
 change (`pause-downloads.md`). Each holds the lines that will go into
 [CHANGELOG.md](../CHANGELOG.md), written as they should read there:
 

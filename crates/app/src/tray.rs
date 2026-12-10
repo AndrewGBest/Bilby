@@ -1,14 +1,14 @@
-//! The icon in the system tray, where Bilby waits when its window is closed.
+//! The icon in the system tray, where Crumpet Store waits when its window is closed.
 
 #[cfg(not(target_os = "android"))]
 use crate::pictures::own_icon;
-use crate::{instance, App, AppWindow, BilbyTray, Store};
+use crate::{instance, App, AppWindow, Store, StoreTray};
 use slint::ComponentHandle;
 use std::sync::Arc;
 
 thread_local! {
     /// The store's icon in the system tray, where there is a tray to put it in.
-    pub(crate) static TRAY: std::cell::RefCell<Option<BilbyTray>> = const { std::cell::RefCell::new(None) };
+    pub(crate) static TRAY: std::cell::RefCell<Option<StoreTray>> = const { std::cell::RefCell::new(None) };
 }
 
 /// Show the tray icon, or take it away. With it showing, closing the window leaves
@@ -38,7 +38,7 @@ pub(crate) fn set_up_tray(ui: &AppWindow, app: &Arc<App>) {
     if !instance::has_a_tray() {
         return;
     }
-    let Ok(tray) = BilbyTray::new() else { return };
+    let Ok(tray) = StoreTray::new() else { return };
     tray.set_picture(own_icon());
     let (opened, weak) = (app.clone(), ui.as_weak());
     tray.on_open(move || {
@@ -58,7 +58,7 @@ pub(crate) fn set_up_tray(ui: &AppWindow, app: &Arc<App>) {
         // window comes back and says so instead.
         if let Some(ui) = weak.upgrade().filter(|ui| leaving.working(ui)) {
             bring_back(&ui, &leaving);
-            leaving.toast(&ui, "Something is still being installed. Quit Bilby when it has finished.", true);
+            leaving.toast(&ui, "Something is still being installed. Quit Crumpet Store when it has finished.", true);
             return;
         }
         show_tray(false);
@@ -82,7 +82,7 @@ pub(crate) fn set_up_tray(ui: &AppWindow, app: &Arc<App>) {
         // With no icon in the tray, closing ends the program: not while something
         // is being installed, which that would cut off.
         if let Some(ui) = weak.upgrade().filter(|ui| closing.working(ui)) {
-            closing.toast(&ui, "Something is still being installed. Close Bilby when it has finished.", true);
+            closing.toast(&ui, "Something is still being installed. Close Crumpet Store when it has finished.", true);
             return slint::CloseRequestResponse::KeepWindowShown;
         }
         slint::CloseRequestResponse::HideWindow

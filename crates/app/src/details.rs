@@ -281,7 +281,7 @@ impl App {
                         // And what is sold to add to it, or the game it adds to.
                         app.load_add_ons(ui);
                         // A torrent the chosen client already has: how far it has got.
-                        // (Its own page, or a project's that offers one Bilby is fetching.)
+                        // (Its own page, or a project's that offers one Crumpet Store is fetching.)
                         let fetching = app.torrents.as_ref().is_some_and(|client| client.progress(&id).is_some());
                         if id.starts_with("torrent:") || fetching {
                             app.watch_torrent(ui, &id);
@@ -434,7 +434,7 @@ impl App {
                                 },
                                 // What a person wrote is shown as they wrote it. Only a
                                 // store's own verdict in place of a title ("Recommended",
-                                // which comes without stars) is Bilby's to translate: a
+                                // which comes without stars) is Crumpet Store's to translate: a
                                 // title that began with "New" came out half translated.
                                 title: match r.stars {
                                     0 => l(r.title.as_str()),
@@ -651,7 +651,7 @@ impl App {
             && self.opens_sites_in_longboard()
             && install::find_longboard(&self.dirs).is_none()
         {
-            warnings.push("Websites open in Longboard, a browser for TVs. It is not on this TV yet, so Bilby installs it along with this.".to_string());
+            warnings.push("Websites open in Longboard, a browser for TVs. It is not on this TV yet, so Crumpet Store installs it along with this.".to_string());
         }
         // What is no longer as it was when the person installed it comes first.
         let shown_id = details.summary.id.to_string();
@@ -973,7 +973,11 @@ impl App {
 
 /// What only some people ask of an app, as rows for the page's technical details:
 /// the exact version and licence, the file and its checksum, where it is filed.
-fn technical(summary: &AppSummary, release: Option<&crumpet_fetch::model::ResolvedRelease>, store: &Store) -> Vec<Detail> {
+fn technical(
+    summary: &AppSummary,
+    release: Option<&crumpet_fetch::model::ResolvedRelease>,
+    store: &Store,
+) -> Vec<Detail> {
     let mut rows = Vec::new();
     let mut row = |name: &str, value: String, copy: bool| {
         if !value.is_empty() {
@@ -996,7 +1000,7 @@ fn technical(summary: &AppSummary, release: Option<&crumpet_fetch::model::Resolv
     row("Repository", summary.origin.clone().unwrap_or_default(), false);
     row("Downloads", [card.downloads.as_str(), card.downloads_note.as_str()].join(" ").trim().to_string(), false);
     row("Popularity", card.popularity.to_string(), false);
-    row("Known to Bilby as", summary.id.to_string(), true);
+    row("Known to Crumpet Store as", summary.id.to_string(), true);
     rows
 }
 

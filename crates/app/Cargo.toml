@@ -28,7 +28,7 @@ crumpet-fetch = { path = "../core" }
 # the plain software renderer are kept for `SLINT_BACKEND=winit-femtovg` or
 # `winit-software`, which a person can set, and which tests and the docs' pictures use.]
 # On Linux, Skia needs the system's freetype and C++ library beside the fontconfig
-# Bilby needed before; a desktop that has fontconfig has both.
+# Crumpet Store needed before; a desktop that has fontconfig has both.
 slint = { version = "1.19", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-software", "renderer-femtovg", "renderer-skia", "accessibility"] }
 png = "0.18"
 # Translations are kept as JSON; the system says which language it is set to.
@@ -41,7 +41,7 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 # Remote controls send keys Slint does not pass on (Back, above all); this gives access
 # to the window system's own events so they can be translated.
 [target.'cfg(not(target_os = "android"))'.dependencies]
-# Bilby's own torrent client. [Not built for Android yet.]
+# Crumpet Store's own torrent client. [Not built for Android yet.]
 crumpet-fetch = { path = "../core", features = ["torrents", "keyring"] }
 slint = { version = "1.19", default-features = false, features = ["unstable-winit-030", "system-tray"] }
 # The quiet sounds that go with moving about. Playback only: the sounds are made in
@@ -51,7 +51,7 @@ rodio = { version = "0.23", default-features = false, features = ["playback"] }
 gilrs = "0.11"
 # Playing a store's trailers in the store's own window (see src/video.rs): a decoder
 # for the pictures (H.264; Cisco's OpenH264, built from its source and carried in the
-# program) and one for the sound (AAC). Reading the stream itself is Bilby's own code.
+# program) and one for the sound (AAC). Reading the stream itself is Crumpet Store's own code.
 # Loads Cisco's own build, fetched at run time (see crumpet_fetch::openh264): one
 # compiled in from source would not be covered by Cisco's H.264 licence.
 openh264 = { version = "0.9", default-features = false, features = ["libloading"] }
@@ -81,7 +81,7 @@ i-slint-backend-testing = "=1.19.0"
 # Which control the keyboard is on (tests/ui: `Session::focused`): Slint's tests can
 # press keys but not ask where they went. The same version Slint itself uses.
 i-slint-core = "=1.19.0"
-# Reading which letters the CJK font Bilby carries has (tests/cjk_font.rs). Already
+# Reading which letters the CJK font Crumpet Store carries has (tests/cjk_font.rs). Already
 # among Slint's own dependencies, at this version.
 skrifa = "0.50"
 
@@ -92,8 +92,8 @@ slint-build = "1.19"
 # APK serves phones, tablets and TVs: the launcher entry for a phone, and the one a
 # TV's home screen looks for.
 [package.metadata.android]
-package = "io.github.andrewgbest.bilby"
-apk_name = "bilby"
+package = "io.github.oncrumpet.store"
+apk_name = "crumpet-store"
 # 64-bit ARM only: the drawing library underneath (Skia) comes ready-built for it and
 # not for 32-bit ARM, which some older phones and TV sticks still use. An emulator on
 # a PC is built for by naming its target: `--target x86_64-linux-android`.
@@ -127,12 +127,12 @@ name = "android.software.leanback"
 required = false
 
 [package.metadata.android.application]
-label = "Bilby"
+label = "Crumpet Store"
 icon = "@mipmap/ic_launcher"
 banner = "@drawable/banner"
 
 [package.metadata.android.application.activity]
-label = "Bilby"
+label = "Crumpet Store"
 launch_mode = "singleTask"
 config_changes = "orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"
 

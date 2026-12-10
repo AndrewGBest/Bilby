@@ -21,7 +21,7 @@ use std::sync::Arc;
 
 pub const STEAM_API: &str = "https://store.steampowered.com/api";
 
-/// A language of Bilby's (`de`) as Steam names it (`german`): `None` for one Steam
+/// A language of Crumpet Store's (`de`) as Steam names it (`german`): `None` for one Steam
 /// has nothing in. \[Each asked of the real service on 2026-12-05; it has none in
 /// Arabic or Hindi.\]
 pub fn language_name(code: &str) -> Option<&'static str> {
@@ -532,9 +532,9 @@ fn listed_in(html: &str) -> Vec<ListedGame> {
             linux: entry.contains("platform_img linux"), // (not shown)
         };
         // The page names one of Steam's picture hosts, as it pleases; the same picture
-        // is on the one Bilby takes most of Steam's pictures from (tried on
+        // is on the one Crumpet Store takes most of Steam's pictures from (tried on
         // 2026-12-02). Any other of its own hosts is taken as it is (see
-        // `own_picture`): on 2026-12-07 a list came back with a picture Bilby passed
+        // `own_picture`): on 2026-12-07 a list came back with a picture Crumpet Store passed
         // over.
         let picture = entry.split("<img src=\"").nth(1).and_then(|rest| rest.split('"').next()).map(|url| {
             match url.strip_prefix("https://shared.fastly.steamstatic.com/") {
@@ -1542,7 +1542,7 @@ pub fn run_link(id: &str) -> Option<PathBuf> {
 }
 
 impl Steam {
-    /// The game's reviews written in one language (one of Bilby's, by its code). None
+    /// The game's reviews written in one language (one of Crumpet Store's, by its code). None
     /// for a language Steam has no reviews in.
     fn reviews_spoken(&self, key: &str, code: &str) -> Vec<crate::ratings::Review> {
         #[derive(Deserialize)]
@@ -1660,7 +1660,7 @@ mod tests {
         assert_eq!(
             picture.as_deref(),
             Some("https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/281990/capsule_231x87.jpg?t=1"),
-            "on the host Bilby takes Steam's pictures from"
+            "on the host Crumpet Store takes Steam's pictures from"
         );
         assert_eq!(tags, &[9, 1676, 1685]);
         assert_eq!(found[1].4.iter().position(|t| *t == 9), Some(3), "Strategy, but far down");

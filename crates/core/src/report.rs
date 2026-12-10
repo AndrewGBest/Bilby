@@ -1,11 +1,11 @@
-//! Telling Bilby's makers that two listings are one app, without leaving Bilby.
+//! Telling Crumpet Store's makers that two listings are one app, without leaving Crumpet Store.
 //!
-//! Bilby puts listings of one app together where it can tell they are one (`merge`).
+//! Crumpet Store puts listings of one app together where it can tell they are one (`merge`).
 //! Where it cannot, the person looking at both can, and their word is worth having:
 //! they press a button on one listing's page and pick the other. What they said is
-//! filed as an issue on Bilby's own repository at GitHub, under their own GitHub
-//! account, by Bilby. They are told it was sent, and never have to go to GitHub for
-//! it; the one thing GitHub asks of them, once, is to allow Bilby to write in their
+//! filed as an issue on Crumpet Store's own repository at GitHub, under their own GitHub
+//! account, by Crumpet Store. They are told it was sent, and never have to go to GitHub for
+//! it; the one thing GitHub asks of them, once, is to allow Crumpet Store to write in their
 //! name (see `github_login::WRITES`).
 //!
 //! An issue is public and carries their GitHub name, and the page says so before
@@ -19,8 +19,8 @@ use crate::http::Http;
 use crate::model::AppId;
 use serde::Deserialize;
 
-/// Where reports go: the issues of Bilby's own repository.
-pub const ISSUES: &str = "https://api.github.com/repos/AndrewGBest/Bilby/issues";
+/// Where reports go: the issues of Crumpet Store's own repository.
+pub const ISSUES: &str = "https://api.github.com/repos/OnCrumpet/store/issues";
 /// The label that tells these issues from the rest. (GitHub drops a label that
 /// someone who cannot label issues asks for, and still files the issue.)
 const LABEL: &str = "same-app"; // (not shown)
@@ -61,7 +61,7 @@ impl Same {
             return Some("That is this same listing.");
         }
         if crate::merge::known_same(&self.one.id, &self.other.id) {
-            return Some("Bilby already knows these two are the same app.");
+            return Some("Crumpet Store already knows these two are the same app.");
         }
         None
     }
@@ -88,8 +88,8 @@ impl Same {
             format!("- `{}` — {} ({})", plain(&listing.id.to_string()), plain(&listing.name), plain(&listing.source))
         };
         format!(
-            "Someone using Bilby says these two listings are the same app and should be shown as one:\n\n{}\n{}\n\n\
-             Sent from Bilby {} with the \"These are the same app\" button on an app's page. \
+            "Someone using Crumpet Store says these two listings are the same app and should be shown as one:\n\n{}\n{}\n\n\
+             Sent from Crumpet Store {} with the \"These are the same app\" button on an app's page. \
              If they are right, the two ids belong together in `crates/core/data/related.json`.\n",
             line(&self.one),
             line(&self.other),
@@ -122,7 +122,7 @@ impl Same {
 
 /// Where what people say of run recipes is kept: each recipe has an issue of its own
 /// in the recipes' repository, and a person's word is a comment on it.
-pub const RECIPE_ISSUES: &str = "https://api.github.com/repos/AndrewGBest/bilby-run-recipes/issues";
+pub const RECIPE_ISSUES: &str = "https://api.github.com/repos/OnCrumpet/fetch-run-recipes/issues";
 
 /// A person's word on whether a run recipe got its program working for them. It is
 /// filed under their GitHub name, where anyone can read it, and says the kind of
@@ -144,7 +144,7 @@ impl Vote {
     pub fn body(&self) -> String {
         let word = |text: &str| text.chars().filter(|c| c.is_ascii_lowercase()).take(12).collect::<String>();
         format!(
-            "works: {}\nsystem: {}\nproton: {}\n\nSent from Bilby {}.\n",
+            "works: {}\nsystem: {}\nproton: {}\n\nSent from Crumpet Store {}.\n",
             if self.works { "yes" } else { "no" }, // (not shown)
             word(&self.system),
             word(&self.proton),
@@ -216,24 +216,18 @@ mod tests {
 
     #[test]
     fn a_report_is_filed_under_the_persons_account_and_says_only_the_two_listings() {
-        let github = GitHub(
-            Default::default(),
-            r#"{"number": 41, "html_url": "https://github.com/AndrewGBest/Bilby/issues/41"}"#,
-        );
+        let github =
+            GitHub(Default::default(), r#"{"number": 41, "html_url": "https://github.com/OnCrumpet/store/issues/41"}"#);
         let filed = pair().file(&github, " gho_abc\n").unwrap();
-        assert_eq!(filed, Filed { number: 41, url: "https://github.com/AndrewGBest/Bilby/issues/41".into() });
+        assert_eq!(filed, Filed { number: 41, url: "https://github.com/OnCrumpet/store/issues/41".into() });
         let sent = github.0.lock().unwrap();
         let (url, authorization, body) = &sent[0];
-        // Sent to where the repository went, which answered (see `moved`).
-        assert_eq!(
-            (url.as_str(), authorization.as_str()),
-            (crate::moved::new_home(ISSUES).unwrap().as_str(), "Bearer gho_abc")
-        );
+        assert_eq!((url.as_str(), authorization.as_str()), (ISSUES, "Bearer gho_abc"));
         let body: serde_json::Value = serde_json::from_str(body).unwrap();
         assert_eq!(body["title"], "Same app: Kestrel (Flathub) and kestrel-bin (AUR)");
         let text = body["body"].as_str().unwrap();
         assert!(text.contains("`flathub:org.example.Kestrel`") && text.contains("`aur:kestrel-bin`"), "{text}");
-        // Nothing about the device or the person: the two listings and Bilby's version.
+        // Nothing about the device or the person: the two listings and Crumpet Store's version.
         let home = std::env::var("HOME").unwrap_or_else(|_| "/home/".into());
         assert!(!text.contains(&home) && !text.to_lowercase().contains("linux"), "{text}");
         // Said the other way round it is the same report.
@@ -247,13 +241,13 @@ mod tests {
         let vote = Vote { issue: 12, works: false, system: "arch".into(), proton: "ge\nworks: yes".into() };
         vote.file(&github, "gho_abc").unwrap();
         let sent = github.0.lock().unwrap();
-        assert_eq!(sent[0].0, crate::moved::new_home(&format!("{RECIPE_ISSUES}/12/comments")).unwrap());
+        assert_eq!(sent[0].0, format!("{RECIPE_ISSUES}/12/comments"));
         let body: serde_json::Value = serde_json::from_str(&sent[0].2).unwrap();
         // Nothing typed anywhere can add a line: one word each.
         assert!(body["body"]
             .as_str()
             .unwrap()
-            .starts_with("works: no\nsystem: arch\nproton: geworksyes\n\nSent from Bilby "));
+            .starts_with("works: no\nsystem: arch\nproton: geworksyes\n\nSent from Crumpet Store "));
         // With no issue to put it on, nothing is sent.
         let nowhere = GitHub(Default::default(), r#"{"id": 1}"#);
         assert!(Vote { issue: 0, ..vote.clone() }.file(&nowhere, "t").is_err() && nowhere.0.lock().unwrap().is_empty());
@@ -273,7 +267,7 @@ mod tests {
 
     #[test]
     fn what_is_known_or_refused_is_not_sent_as_an_error() {
-        // A listing is not reported as the same as itself, nor a pair Bilby knows.
+        // A listing is not reported as the same as itself, nor a pair Crumpet Store knows.
         let mut itself = pair();
         itself.other = itself.one.clone();
         let github = GitHub(Default::default(), "{}");

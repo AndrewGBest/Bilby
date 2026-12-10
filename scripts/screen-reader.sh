@@ -1,5 +1,5 @@
 #!/bin/sh
-# Check that a screen reader can see Bilby: run the real app on a private session bus
+# Check that a screen reader can see Crumpet Store: run the real app on a private session bus
 # with the accessibility bus beside it, as Orca would find it, and look for a button
 # by the name a screen reader reads out.
 #
@@ -71,11 +71,11 @@ def names(node, depth=0):
 desk = Atspi.get_desktop(0)
 for i in range(desk.get_child_count()):
     app = desk.get_child_at_index(i)
-    if app is None or "bilby" not in (app.get_name() or "").lower():
+    if app is None or "crumpet" not in (app.get_name() or "").lower():
         continue
     seen = list(names(app))
     buttons = [name for role, name in seen if role == "button" and name]
-    print(f"Bilby shows a screen reader {len(seen)} things, {len(buttons)} of them buttons.")
+    print(f"Crumpet Store shows a screen reader {len(seen)} things, {len(buttons)} of them buttons.")
     # A demo app's card, which opens its page, read out by the app's name.
     sys.exit(0 if "Tidewave" in buttons else 1)
 sys.exit(1)
@@ -97,5 +97,5 @@ for environ in /proc/[0-9]*/environ; do
     fi
 done
 rm -rf "$home"
-[ $status -eq 0 ] || echo "A screen reader could not find Bilby's buttons." >&3
+[ $status -eq 0 ] || echo "A screen reader could not find Crumpet Store's buttons." >&3
 exit $status

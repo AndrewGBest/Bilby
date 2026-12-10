@@ -219,7 +219,7 @@ pub fn shut_in_here() -> bool {
     false
 }
 
-/// What a plugin is given of Bilby's surroundings: enough to find Python, read text
+/// What a plugin is given of Crumpet Store's surroundings: enough to find Python, read text
 /// and go through the person's proxy. Nothing else, so that nothing it is handed
 /// leads it to the desktop session (its message bus, above all) or to secrets.
 #[cfg(target_os = "linux")]
@@ -443,7 +443,7 @@ class made_up(object):
 
     /// A shut-in plugin looks for the ways out it was once shown to have: the
     /// session's message bus (by its address, and by its socket under `/run`), the
-    /// variables Bilby was started with, and the files in anyone's home.
+    /// variables Crumpet Store was started with, and the files in anyone's home.
     #[cfg(target_os = "linux")]
     #[test]
     fn a_shut_in_plugin_sees_no_session_and_no_ones_files() {

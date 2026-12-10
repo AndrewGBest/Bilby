@@ -138,12 +138,12 @@ fn the_games_played_last_are_first_on_home() {
 #[test]
 fn what_the_person_saved_and_has_not_installed_is_near_the_top_of_home() {
     // Saved: one not installed, one installed, one only a Windows computer has, and
-    // Bilby itself, which is on every device that shows this.
+    // Crumpet Store itself, which is on every device that shows this.
     let seed = r#"{"settings":{"welcomed":true},"favourites":[
         {"id":"github:lumen-labs/lumen","name":"Lumen"},
         {"id":"github:quill-editor/quill","name":"Quill"},
         {"id":"winget:Notepad++.Notepad++","name":"Notepad++"},
-        {"id":"github:andrewgbest/bilby","name":"Bilby"}],
+        {"id":"github:andrewgbest/bilby","name":"Crumpet Store"}],
         "library":[{"id":"github:quill-editor/quill","name":"Quill","version":"1.0"}]}"#;
     // A TV recommends only what belongs on a TV, even of the person's own: Lumen is a
     // tool for a computer.
@@ -299,7 +299,7 @@ fn apps_the_store_did_not_install_can_be_uninstalled() {
 #[test]
 fn the_library_shows_the_device_the_store_and_what_was_installed_some_other_way() {
     let s = start("linux-tv", Shell::Tv);
-    // A Flatpak and a Steam game that Bilby had no part in.
+    // A Flatpak and a Steam game that Crumpet Store had no part in.
     let flatpak = s.dirs.flatpak_roots[0].join("app/org.example.Paint/current/active/export/share/applications");
     std::fs::create_dir_all(&flatpak).unwrap();
     std::fs::write(flatpak.join("org.example.Paint.desktop"), "[Desktop Entry]\nName=Paint Box\n").unwrap();
@@ -327,7 +327,7 @@ fn the_library_shows_the_device_the_store_and_what_was_installed_some_other_way(
     let own_id = "github:kestrel-sh/kestrel";
     let running = format!("v{}", env!("CARGO_PKG_VERSION"));
     let noted = own.saved().library.into_iter().find(|a| a.id == own_id).expect("the store is in its own library");
-    assert_eq!((noted.name.as_str(), noted.version.as_str()), ("Bilby", running.as_str()));
+    assert_eq!((noted.name.as_str(), noted.version.as_str()), ("Crumpet Store", running.as_str()));
     assert!(own.store().get_library().iter().any(|row| row.card.id == own_id), "listed on the Library page");
     assert!(own.store().get_tv_library_rows().iter().any(|row| row.apps.iter().any(|c| c.id == own_id)));
     // It is marked installed wherever it is shown, and cannot be removed from its own library.
@@ -335,9 +335,9 @@ fn the_library_shows_the_device_the_store_and_what_was_installed_some_other_way(
     assert!(own.store().get_in_library());
     own.store().invoke_remove_from_library(own_id.into());
     assert!(own.saved().library.iter().any(|a| a.id == own_id));
-    assert!(own.store().get_toast().contains("Bilby itself"), "{}", own.store().get_toast());
+    assert!(own.store().get_toast().contains("Crumpet Store itself"), "{}", own.store().get_toast());
     own.store().invoke_check_store_update();
-    assert!(own.store().get_toast().contains("Bilby"), "{}", own.store().get_toast());
+    assert!(own.store().get_toast().contains("Crumpet Store"), "{}", own.store().get_toast());
 }
 
 #[cfg(target_os = "linux")]

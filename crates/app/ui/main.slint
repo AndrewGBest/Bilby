@@ -6,7 +6,7 @@ import { TvShell } from "tv.slint";
 import { GateOverlay, PictureOverlay, VideoOverlay } from "overlays.slint";
 // Chinese, Japanese and Korean, for a system that has no font for them: Noto Sans CJK
 // (SIL Open Font License, see fonts/NotoSansCJK-LICENSE.txt), cut down to the
-// characters Bilby's own text uses (scripts/cjk-font.py makes it again).
+// characters Crumpet Store's own text uses (scripts/cjk-font.py makes it again).
 import "fonts/NotoSansCJK-Regular-subset.otf";
 import "fonts/NotoSansCJK-Bold-subset.otf";
 
@@ -14,9 +14,9 @@ export { Store, Shell, Theme, AppCard, Section, OptionRow, HiddenRow, Fact, Libr
 
 // The store in the system tray: it stays there when its window is closed, keeping
 // things up to date, and its menu brings the window back or ends it.
-export component BilbyTray inherits SystemTrayIcon {
-    tooltip: "Bilby";
-    title: "Bilby";
+export component StoreTray inherits SystemTrayIcon {
+    tooltip: "Crumpet Store";
+    title: "Crumpet Store";
     // The store's own picture, given by the program.
     in property <image> picture;
     icon: root.picture;
@@ -29,7 +29,7 @@ export component BilbyTray inherits SystemTrayIcon {
     clicked => { root.open(); }
     Menu {
         MenuItem {
-            title: @tr("Open Bilby");
+            title: @tr("Open Crumpet Store");
             activated => { root.open(); }
         }
         MenuItem {
@@ -38,7 +38,7 @@ export component BilbyTray inherits SystemTrayIcon {
         }
         MenuSeparator { }
         MenuItem {
-            title: @tr("Quit Bilby");
+            title: @tr("Quit Crumpet Store");
             activated => { root.quit(); }
         }
     }
@@ -46,14 +46,14 @@ export component BilbyTray inherits SystemTrayIcon {
 
 export component AppWindow inherits Window {
     icon: @image-url("icons/logo.svg");
-    title: Store.details-open && Store.app.name != "" ? Store.app.name + " · Bilby" : "Bilby";
+    title: Store.details-open && Store.app.name != "" ? Store.app.name + " · Crumpet Store" : "Crumpet Store";
     preferred-width: 1180px;
     preferred-height: 760px;
     min-width: 320px;
     min-height: 480px;
     background: Theme.bg;
     // The CJK font has its own Latin letters too. [Slint looks for a missing letter
-    // in the system's fonts only, never in one Bilby carries: so it is named here.]
+    // in the system's fonts only, never in one Crumpet Store carries: so it is named here.]
     default-font-family: Store.cjk-text ? "Noto Sans CJK SC" : "Inter";
 
     // TV is chosen by the device (or a flag). Otherwise the window decides: a narrow

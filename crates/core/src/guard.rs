@@ -169,7 +169,7 @@ mod tests {
         assert!(
             changes(SourceKind::Aur, &orphaned, &after)[0].starts_with("Its package has a new maintainer, stranger.")
         );
-        // Nothing kept from before (an app installed by an older Bilby): nothing to compare.
+        // Nothing kept from before (an app installed by an older Crumpet Store): nothing to compare.
         assert!(changes(SourceKind::Aur, &Seen::default(), &after).is_empty());
         // A project on a code host carries its owner in its address: no publisher is kept.
         let mut project = AppSummary::new(AppId::parse("github:harbor/harbor").unwrap(), "Harbor");

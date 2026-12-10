@@ -46,14 +46,14 @@ COMMANDS:
     run-recipe index <folder> [file]    Put a folder of run recipes together as the one published list
     run-recipe from-lutris <name> [n]   Draft a run recipe from Lutris's install script of that name
     recipe index <folder> [file]
-                           Put a folder of recipes together as the one list Bilby fetches
+                           Put a folder of recipes together as the one list Crumpet Store fetches
     scan [folder]...       Find AppImages already on this computer and where each
                            says its updates come from
 
     <id> is github:owner/repo or aur:package; a repository URL works too
 
     A recipe says how to get an app from its maker's website (docs/RECIPES.md). One
-    in the recipes folder of Bilby's settings folder is used on this device.
+    in the recipes folder of Crumpet Store's settings folder is used on this device.
 
 OPTIONS:
     --as <platform>        Pretend to be another machine (see --list-platforms)
@@ -105,7 +105,7 @@ fn main() -> ExitCode {
     let pretending = platform.is_some();
     let mut platform = platform.unwrap_or_else(Platform::detect);
     let dirs = Dirs::for_current_user();
-    // What is kept about an unfinished download goes where only Bilby writes.
+    // What is kept about an unfinished download goes where only Crumpet Store writes.
     crumpet_fetch::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
     let state_path = dirs.config.join(if demo { "demo-state.json" } else { "state.json" });
     let mut saved = State::load(&state_path);
@@ -422,7 +422,7 @@ fn record(
             Step::RemoveOld(old) => {
                 install::remove_placed(dirs, old);
             }
-            Step::BecomeBilby(_) => {}
+            Step::BecomeStore(_) => {}
         }
     }
     // Extra content for a GOG game went into that game: it leaves the library with it.
@@ -601,7 +601,7 @@ fn system(catalog: &Catalog, what: Option<&str>) -> Result<(), String> {
     let report = os::describe(&host, &catalog.platform);
     if report.managers.is_empty() {
         return Err(match report.note.is_empty() {
-            true => "there is nothing here that Bilby can update".to_string(),
+            true => "there is nothing here that Crumpet Store can update".to_string(),
             false => report.note.clone(),
         });
     }
@@ -783,7 +783,7 @@ fn recipe_check(catalog: &Catalog, files: &[String]) -> Result<(), String> {
                 for one in &found.files {
                     let what = match crumpet_fetch::asset::classify(&one.name) {
                         Some(info) => format!("{}, {:?}, {:?}", info.format.label(), info.os, info.arch),
-                        None => "not a file Bilby installs".to_string(),
+                        None => "not a file Crumpet Store installs".to_string(),
                     };
                     let here = crumpet_fetch::asset::classify(&one.name)
                         .map(|info| format!("{:?}", crumpet_fetch::compat::evaluate(&info, &catalog.platform).level))
@@ -930,7 +930,7 @@ fn recipe_share(catalog: &Catalog, file: &str) -> Result<(), String> {
     println!();
     println!("It works. To share it, open this address and press \"Propose new file\":");
     println!(
-        "https://github.com/AndrewGBest/bilby-recipes/new/main/recipes?filename={}.json&value={}",
+        "https://github.com/OnCrumpet/fetch-recipes/new/main/recipes?filename={}.json&value={}",
         recipe.id,
         crumpet_fetch::http::url_encode(&text)
     );
@@ -1006,7 +1006,7 @@ fn qbittorrent(catalog: &Catalog, args: &[String]) -> Result<(), String> {
     Ok(())
 }
 
-/// Fetch a torrent with Bilby's own client into a folder, saying how far it is
+/// Fetch a torrent with Crumpet Store's own client into a folder, saying how far it is
 /// until all of it is here: to try the client without the app.
 ///
 /// ```text

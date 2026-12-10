@@ -85,7 +85,7 @@ impl App {
                     }
                 }
                 app.give_web_apps_their_own_windows();
-                // On Android: an app Bilby installed that has since been removed (from
+                // On Android: an app Crumpet Store installed that has since been removed (from
                 // Android's own settings, say) leaves the library.
                 #[cfg(target_os = "android")]
                 let gone: Vec<String> = app
@@ -331,7 +331,8 @@ impl App {
             // one that closes straight away says why.
             let requirement = self.needed.lock().unwrap().clone();
             // Only an AppImage needs FUSE; one already unpacked starts as it is.
-            let lacks_fuse = self.lacks_fuse.load(Ordering::SeqCst) && crumpet_fetch::needs::as_appimage(&path).is_some();
+            let lacks_fuse =
+                self.lacks_fuse.load(Ordering::SeqCst) && crumpet_fetch::needs::as_appimage(&path).is_some();
             let layering = if lacks_fuse { self.layering.clone() } else { None };
             // Already added and waiting on a restart: starting it now would only fail.
             if layering.is_some() && self.fuse_staged.load(Ordering::SeqCst) {
@@ -577,7 +578,8 @@ impl App {
                 if !real {
                     return learnt;
                 }
-                let here = crumpet_fetch::steam_played::of(&crumpet_fetch::source::steam::roots(os), steamid.as_deref());
+                let here =
+                    crumpet_fetch::steam_played::of(&crumpet_fetch::source::steam::roots(os), steamid.as_deref());
                 crumpet_fetch::steam_played::longer(learnt, here)
             },
             |app, ui, found| app.take_steam_playtime(ui, found),
@@ -668,7 +670,7 @@ impl App {
                             Error::Parse(_) => "an answer that could not be read".to_string(), // (not shown)
                             _ => "something else".to_string(),                           // (not shown)
                         };
-                        eprintln!("bilby: GOG did not say how long a game was played: {why}");
+                        eprintln!("crumpet-store: GOG did not say how long a game was played: {why}");
                         app.store_played.lock().unwrap().remove(&key);
                     }
                 }
@@ -678,7 +680,7 @@ impl App {
 
     /// "3 h 20 min played  ·  Last played yesterday": how long something was played
     /// and when last. The longer of what its store says (Steam's own files, GOG's
-    /// answer) and what was counted here when it was started from Bilby; nothing
+    /// answer) and what was counted here when it was started from Crumpet Store; nothing
     /// where neither knows of any.
     pub(crate) fn played_text(&self, id: &str) -> SharedString {
         let of_store = self.store_played.lock().unwrap().get(&id.to_lowercase()).copied().unwrap_or_default();
@@ -750,7 +752,7 @@ impl App {
     }
 
     /// What the favourites cost now, on their tiles; and the person told of those
-    /// newly on sale: as a notice from the system while Bilby is in the tray, else
+    /// newly on sale: as a notice from the system while Crumpet Store is in the tray, else
     /// on screen.
     pub fn show_prices(
         &self,
@@ -770,7 +772,7 @@ impl App {
             ),
         };
         if self.in_tray.load(Ordering::SeqCst) {
-            (self.notifier)("Bilby", &crate::i18n::tr(&said));
+            (self.notifier)("Crumpet Store", &crate::i18n::tr(&said));
         } else {
             self.toast(ui, &said, false);
         }
@@ -807,7 +809,7 @@ impl App {
     }
 
     /// "Continue playing": the person's games, by when they were last played, newest
-    /// first: those in the library (Bilby's own count, and what their store says) and
+    /// first: those in the library (Crumpet Store's own count, and what their store says) and
     /// those the Steam app installed (what Steam says). Each says how long it was
     /// played and when, and opens its page, where Open starts it. Nothing when no game
     /// has been played that anyone knows of.
@@ -928,9 +930,9 @@ impl App {
             }
         }
         for favourite in &state.favourites {
-            // Bilby itself is on this device: it is what is showing this.
-            let Some(id) =
-                AppId::parse(&favourite.id).filter(|id| here.contains(&id.source) && !crumpet_fetch::model::is_itself(id))
+            // Crumpet Store itself is on this device: it is what is showing this.
+            let Some(id) = AppId::parse(&favourite.id)
+                .filter(|id| here.contains(&id.source) && !crumpet_fetch::model::is_itself(id))
             else {
                 continue;
             };
@@ -984,7 +986,9 @@ impl App {
             .filter(|app| !on_tv || app.suits_tv())
             // A game known so far only by its number waits for its name; one its
             // store says does not run here is not offered.
-            .filter(|app| !app.name.is_empty() && app.install_label.as_deref() != Some(crumpet_fetch::catalog::NOT_HERE))
+            .filter(|app| {
+                !app.name.is_empty() && app.install_label.as_deref() != Some(crumpet_fetch::catalog::NOT_HERE)
+            })
             .map(|app| self.card(&app))
             .filter(|card| !card.adult)
             .collect();
@@ -1030,10 +1034,10 @@ impl App {
     }
 
     /// Apps the person has that Home's "Side by side" could start from, the likeliest
-    /// first: what Bilby installed, then what came from another store (Flathub, a
+    /// first: what Crumpet Store installed, then what came from another store (Flathub, a
     /// Snap), then the system's own packages, which are as often parts of the desktop
     /// as apps anyone chose. Within each, a different one first each day, so the
-    /// table is not always about the same app. Bilby itself is not one.
+    /// table is not always about the same app. Crumpet Store itself is not one.
     fn side_by_side_seeds(&self) -> Vec<(AppId, String)> {
         let state = self.state();
         let elsewhere = self.elsewhere.read().unwrap().apps.clone();
@@ -1166,7 +1170,7 @@ impl App {
             .sort_by_key(|(id, _)| std::cmp::Reverse(played.get(&id.to_string().to_lowercase()).map_or(0, |p| p.last)));
         games.truncate(ASKED);
         // And what the person installed from a code host, newest installed first: its
-        // makers' release notes are their news. Not Bilby itself, whose own news is
+        // makers' release notes are their news. Not Crumpet Store itself, whose own news is
         // its update.
         let mut projects: Vec<&crumpet_fetch::state::InstalledApp> = state
             .library
@@ -1223,7 +1227,8 @@ impl App {
                 // (Under test, whatever the made-up posts' dates: the tests run on any day.)
                 let now = crumpet_fetch::state::now_unix();
                 found.retain(|(_, news)| {
-                    app.inline || crumpet_fetch::model::days_since(&news.date, now).is_some_and(|days| days <= LATELY_DAYS)
+                    app.inline
+                        || crumpet_fetch::model::days_since(&news.date, now).is_some_and(|days| days <= LATELY_DAYS)
                 });
                 found.sort_by(|a, b| b.1.date.cmp(&a.1.date));
                 found.truncate(SHOWN);
@@ -1434,7 +1439,7 @@ impl App {
         })
     }
 
-    /// Measure Home's "Room on this device": the room left on the disk Bilby keeps
+    /// Measure Home's "Room on this device": the room left on the disk Crumpet Store keeps
     /// its files on, and what each of the person's apps takes of its own (see
     /// `crumpet_fetch::room`). Again only when more of what is installed is known;
     /// reading folders takes a moment, so off the event loop.
@@ -1513,7 +1518,9 @@ impl App {
         let total: u64 = sizes.iter().map(|(.., bytes)| bytes).sum();
         let take = crate::l(format!("Your apps take {}", crumpet_fetch::model::human_size(total)));
         let note = match free {
-            Some(free) => format!("{}  ·  {take}", crate::l(format!("{} free", crumpet_fetch::model::human_size(free)))),
+            Some(free) => {
+                format!("{}  ·  {take}", crate::l(format!("{} free", crumpet_fetch::model::human_size(free))))
+            }
             None => take.to_string(),
         };
         let cards: Vec<AppCard> = sizes
@@ -1669,7 +1676,7 @@ impl App {
                 }
                 app.show_brought(ui, found.favourites);
                 // Noted only once they are among the favourites: a game noted and then
-                // not kept (Bilby closed meanwhile) would never be brought.
+                // not kept (Crumpet Store closed meanwhile) would never be brought.
                 crumpet_fetch::wishlist::note(&list, &found.seen, &seen);
             },
         );
@@ -1700,7 +1707,7 @@ impl App {
         *self.prices_asked.lock().unwrap() = None;
         self.check_prices();
         if self.in_tray.load(Ordering::SeqCst) {
-            (self.notifier)("Bilby", &crate::i18n::tr(&said));
+            (self.notifier)("Crumpet Store", &crate::i18n::tr(&said));
         } else {
             self.toast(ui, &said, false);
         }
@@ -1750,7 +1757,7 @@ impl App {
                             Error::Parse(_) => "an answer that could not be read".to_string(), // (not shown)
                             _ => "something else".to_string(),                           // (not shown)
                         };
-                        eprintln!("bilby: GOG did not say what is on the wishlist: {why}");
+                        eprintln!("crumpet-store: GOG did not say what is on the wishlist: {why}");
                     }
                 }
             },
@@ -1759,7 +1766,7 @@ impl App {
 
     pub fn remove_from_library(self: &Arc<Self>, ui: &AppWindow, id: &str) {
         if self.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(id)) {
-            self.toast(ui, "That is Bilby itself, which you are using. To remove it, delete its file.", true);
+            self.toast(ui, "That is Crumpet Store itself, which you are using. To remove it, delete its file.", true);
             return;
         }
         if self.needs_pin_to_install(&format!("remove:{id}")) {
@@ -1906,7 +1913,7 @@ impl App {
                 } else if silent > 0 {
                     app.toast(
                         ui,
-                        "The AppImages on this computer do not say where their updates come from, so Bilby cannot look after them.",
+                        "The AppImages on this computer do not say where their updates come from, so Crumpet Store cannot look after them.",
                         false,
                     );
                 } else {

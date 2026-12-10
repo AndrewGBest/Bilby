@@ -1,4 +1,4 @@
-//! Updates to apps and to Bilby itself.
+//! Updates to apps and to Crumpet Store itself.
 
 use super::*;
 
@@ -250,15 +250,15 @@ fn the_library_lists_waiting_updates_first() {
 #[test]
 fn an_app_that_was_given_the_stores_name_gets_its_own_back() {
     // An earlier version could note an app updated from the Library under the name
-    // of whichever page was open: Longboard, listed as "Bilby".
+    // of whichever page was open: Longboard, listed as "Crumpet Store".
     let seed = r#"{"settings":{"welcomed":true},"library":[
-        {"id":"github:AndrewGBest/Longboard","name":"Bilby","version":"v0.3.0"},
+        {"id":"github:AndrewGBest/Longboard","name":"Crumpet Store","version":"v0.3.0"},
         {"id":"github:lumen-labs/lumen","name":"Lumen","version":"v0.19.2"}]}"#;
     let s = start_as_store_with("linux-x64-debian", "github:kestrel-sh/kestrel", seed);
     let names: Vec<(String, String)> = s.saved().library.iter().map(|a| (a.id.clone(), a.name.clone())).collect();
     assert!(names.contains(&("github:AndrewGBest/Longboard".into(), "Longboard".into())), "{names:?}");
     assert!(names.contains(&("github:lumen-labs/lumen".into(), "Lumen".into())));
-    assert_eq!(names.iter().filter(|(_, name)| name == "Bilby").count(), 1, "the store itself, and only it");
+    assert_eq!(names.iter().filter(|(_, name)| name == "Crumpet Store").count(), 1, "the store itself, and only it");
 }
 
 #[test]
@@ -271,12 +271,7 @@ fn the_store_finds_its_own_updates_like_any_other_apps() {
     s.app.check_store_update(&s.ui);
     assert_eq!(s.store().get_store_update(), "v1.21.0");
     assert_eq!(s.store().get_toast(), "", "it does not interrupt");
-    // From 0.6.0 on, the store's next version is Crumpet Store, and Settings says so.
-    assert!(s.store().get_store_update_renamed());
-    let said = format!(
-        "Bilby is now Crumpet Store. Version v1.21.0 is available, and you have {}.",
-        env!("CARGO_PKG_VERSION")
-    );
+    let said = format!("Crumpet Store v1.21.0 is available. You have {}.", env!("CARGO_PKG_VERSION"));
     assert!(s.has(&said), "said in Settings");
 
     // The update is an ordinary app page: the file for this device, checksum and all.
@@ -368,7 +363,7 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
         let (ui, app) = build(&options).unwrap();
         (ui, app, dirs, started, running)
     };
-    // A demo project standing in for Bilby whose file for this system is an AppImage.
+    // A demo project standing in for Crumpet Store whose file for this system is an AppImage.
     let stand_in = ["github:tidewave/tidewave", "github:lumen-labs/lumen", "github:kestrel-sh/kestrel"]
         .into_iter()
         .find(|id| {
@@ -379,7 +374,7 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
         .expect("a demo app that comes as an AppImage");
     let (ui, app, dirs, started, running) = start_as(stand_in);
     let store = ui.global::<Store>();
-    let own_entry = dirs.menu.join("bilby.desktop");
+    let own_entry = crumpet_fetch::install::self_entry_path(&dirs);
     assert!(
         std::fs::read_to_string(&own_entry).unwrap().contains("bilby-old.AppImage"),
         "the menu starts the running copy"
@@ -389,7 +384,7 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
     app.open(&ui, stand_in);
     assert!(store.get_in_library() && !store.get_can_open());
 
-    // Updating it places the new file and points Bilby's own menu entry at it.
+    // Updating it places the new file and points Crumpet Store's own menu entry at it.
     store.invoke_install(0);
     assert_eq!(store.get_install_state(), 2, "{}", store.get_install_message());
     assert!(store.get_install_message().contains("restart into it"), "{}", store.get_install_message());
@@ -401,12 +396,12 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
         .flatten()
         .filter(|e| e.file_name().to_string_lossy().ends_with(".desktop"))
         .count();
-    assert_eq!(entries, 1, "one entry for Bilby, not a second beside it");
+    assert_eq!(entries, 1, "one entry for Crumpet Store, not a second beside it");
     assert!(running.exists(), "the copy the person put there themselves is left alone");
 
     // It asks at once whether to restart into it; Later leaves things as they are.
     assert_eq!(store.get_gate(), 1);
-    assert_eq!((store.get_gate_no().as_str(), store.get_gate_yes().as_str()), ("Later", "Restart Bilby now"));
+    assert_eq!((store.get_gate_no().as_str(), store.get_gate_yes().as_str()), ("Later", "Restart Crumpet Store now"));
     store.invoke_gate_answer(false);
     assert!(store.get_gate() == 0 && started.lock().unwrap().is_empty());
 
@@ -416,7 +411,7 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
     assert!(store.get_can_open());
     store.invoke_launch();
     assert!(started.lock().unwrap().is_empty(), "nothing is started in the middle of an update");
-    assert_eq!(store.get_toast(), "Bilby will restart when what is being installed has finished.");
+    assert_eq!(store.get_toast(), "Crumpet Store will restart when what is being installed has finished.");
     store.set_system_state(0);
     store.invoke_update_all();
     let launched = started.lock().unwrap().clone();
@@ -428,10 +423,22 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
     let state = State::load(&dirs.config.join("demo-state.json"));
     let newer = crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running));
     assert_eq!(newer.as_ref(), Some(&launched[0]));
-    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&launched[0])), None, "not to itself");
-    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "999.0.0", Some(&running)), None, "not to an older one");
+    assert_eq!(
+        crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&launched[0])),
+        None,
+        "not to itself"
+    );
+    assert_eq!(
+        crumpet_store::newer_copy_in(&state, stand_in, &dirs, "999.0.0", Some(&running)),
+        None,
+        "not to an older one"
+    );
     std::fs::remove_file(&launched[0]).unwrap();
-    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running)), None, "not to one that is gone");
+    assert_eq!(
+        crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running)),
+        None,
+        "not to one that is gone"
+    );
 }
 
 #[cfg(target_os = "linux")]
@@ -477,14 +484,14 @@ fn updating_bilby_from_the_library_also_asks_to_restart() {
     // The Library's own Update, with no app page open.
     app.update_app(&ui, stand_in);
     assert_eq!(store.get_gate(), 1, "the question comes up over the Library");
-    assert!(store.get_gate_text().contains("Restart Bilby"), "{}", store.get_gate_text());
+    assert!(store.get_gate_text().contains("Restart Crumpet Store"), "{}", store.get_gate_text());
     store.invoke_gate_answer(true);
     let launched = started.lock().unwrap().clone();
     assert_eq!(launched.len(), 1, "Restart now starts the new copy");
     assert!(launched[0].starts_with(&dirs.applications));
 }
 
-/// The first time the window is closed the person is asked whether Bilby stays in
+/// The first time the window is closed the person is asked whether Crumpet Store stays in
 /// the tray or closes; the answer is kept, and it is asked once.
 #[test]
 fn closing_the_window_asks_once_what_closing_means() {
@@ -497,9 +504,9 @@ fn closing_the_window_asks_once_what_closing_means() {
         assert_eq!(s.store().get_gate_title(), "When you close this window");
         assert_eq!(
             (s.store().get_gate_yes().as_str(), s.store().get_gate_no().as_str()),
-            ("Keep it in the tray", "Close Bilby")
+            ("Keep it in the tray", "Close Crumpet Store")
         );
-        assert!(s.has("Keep it in the tray") && s.has("Close Bilby"), "{shell:?}");
+        assert!(s.has("Keep it in the tray") && s.has("Close Crumpet Store"), "{shell:?}");
         // Put aside without an answer: nothing is decided, and it is asked again.
         s.store().invoke_gate_cancel();
         assert_eq!(s.store().get_gate(), 0);

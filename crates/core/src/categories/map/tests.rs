@@ -60,7 +60,7 @@ fn every_stores_list_files_into_bilbys_categories() {
     assert_eq!(steam("Indie"), NOTHING, "not a kind");
     assert_eq!(gog("Role-playing"), game("rpg"));
     assert_eq!(gog("Point-and-click"), game("adventure"));
-    assert_eq!(gog("Exploration"), category("games"), "a game, of no kind Bilby has");
+    assert_eq!(gog("Exploration"), category("games"), "a game, of no kind Crumpet Store has");
     // What people type themselves: only what plainly names a kind.
     assert_eq!(word("video-player").category, Some("video"));
     assert_eq!(word("rust"), NOTHING);

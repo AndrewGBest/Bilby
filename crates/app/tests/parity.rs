@@ -1,6 +1,6 @@
 //! Every layout can do what the others can.
 //!
-//! Bilby is one store on a desk, in a hand and on a TV. Whatever the interface can
+//! Crumpet Store is one store on a desk, in a hand and on a TV. Whatever the interface can
 //! show or do is declared once, in the `Store` of `ui/types.slint`, so what a layout
 //! is able to do can be read off the names of the store it uses. This compares them:
 //!

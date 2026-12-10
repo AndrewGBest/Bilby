@@ -6,13 +6,13 @@ name: Release
 #
 # What is published, per system:
 #   Linux    an AppImage (one file, runs as it is) and a .tar.gz with the command-line tool
-#   Windows  bilby.exe on its own (runs as it is) and a .zip with the command-line tool
-#   macOS    a .dmg holding Bilby.app and a .tar.gz with the command-line tool
+#   Windows  crumpet-store.exe on its own (runs as it is) and a .zip with the command-line tool
+#   macOS    a .dmg holding Crumpet Store.app and a .tar.gz with the command-line tool
 #
 # It can also be started by hand from the Actions page with the version to release;
 # the release then creates the tag, on the commit the workflow ran from.
 #
-# Every file carries Bilby's licence and the notices owed to everything it is built
+# Every file carries Crumpet Store's licence and the notices owed to everything it is built
 # from (scripts/notices.py): inside the program, where About opens them, and beside it
 # in the archives, the .dmg and the AppImage.
 #
@@ -80,14 +80,14 @@ jobs:
           # `$PWD` is "/d/a/…", which the build, run outside this shell, cannot open.
           echo "BILBY_NOTICES=$GITHUB_WORKSPACE/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
       - run: cargo build --locked --release --target ${{ matrix.target }} -p crumpet-store -p crumpet-fetch-cli
-      # The sign-in window. On Windows and macOS it is part of bilby itself; on Linux it
-      # is its own program, so bilby starts on systems without WebKitGTK.
+      # The sign-in window. On Windows and macOS it is part of crumpet-store itself; on Linux it
+      # is its own program, so crumpet-store starts on systems without WebKitGTK.
       - if: runner.os == 'Linux'
         run: cargo build --locked --release --target ${{ matrix.target }} -p crumpet-fetch-signin
       - name: Package
         shell: bash
         run: |
-          name="bilby-${VERSION}-${{ matrix.target }}"
+          name="crumpet-store-${VERSION}-${{ matrix.target }}"
           mkdir "$name"
           cp README.md LICENSE THIRD-PARTY-NOTICES.md "$name/"
           if [ "${{ matrix.archive }}" = "zip" ]; then
@@ -115,26 +115,26 @@ jobs:
             2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d | sha256sum -c
           chmod +x appimagetool
           sh packaging/linux/build-appimage.sh "target/${{ matrix.target }}/release/crumpet-store" "$PWD/appimagetool" \
-            "$PWD/bilby-${VERSION}-x86_64.AppImage" "$PWD/runtime"
+            "$PWD/crumpet-store-${VERSION}-x86_64.AppImage" "$PWD/runtime"
           rm appimagetool runtime
       - name: Windows program
         if: runner.os == 'Windows'
         shell: bash
-        run: cp "target/${{ matrix.target }}/release/crumpet-store.exe" "bilby-${VERSION}-x86_64-windows.exe"
+        run: cp "target/${{ matrix.target }}/release/crumpet-store.exe" "crumpet-store-${VERSION}-x86_64-windows.exe"
       - name: macOS app
         if: runner.os == 'macOS'
         run: |
           sh packaging/macos/build-dmg.sh "target/${{ matrix.target }}/release/crumpet-store" "$VERSION" \
-            THIRD-PARTY-NOTICES.md "bilby-${VERSION}-aarch64-macos.dmg"
+            THIRD-PARTY-NOTICES.md "crumpet-store-${VERSION}-aarch64-macos.dmg"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.target }}
           path: |
-            bilby-v*.AppImage
-            bilby-v*.exe
-            bilby-v*.dmg
-            bilby-v*.zip
-            bilby-v*.tar.gz
+            crumpet-store-v*.AppImage
+            crumpet-store-v*.exe
+            crumpet-store-v*.dmg
+            crumpet-store-v*.zip
+            crumpet-store-v*.tar.gz
           if-no-files-found: error
 
   # The Android package: one APK for phones, tablets and TVs with a 64-bit ARM
@@ -182,15 +182,15 @@ jobs:
           [ -n "$KEYSTORE" ] || { echo "::warning::No Android package: the signing key is not in the repository's secrets"; exit 0; }
           tools="$ANDROID_HOME/build-tools/34.0.0"
           echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"
-          "$tools/zipalign" -f -p 4 target/release/apk/bilby.apk "$RUNNER_TEMP/aligned.apk"
+          "$tools/zipalign" -f -p 4 target/release/apk/crumpet-store.apk "$RUNNER_TEMP/aligned.apk"
           "$tools/apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-pass env:KS_PASS \
-            --out "bilby-${VERSION}-android-arm64.apk" "$RUNNER_TEMP/aligned.apk"
+            --out "crumpet-store-${VERSION}-android-arm64.apk" "$RUNNER_TEMP/aligned.apk"
           rm -f "$RUNNER_TEMP/release.jks" "$RUNNER_TEMP/aligned.apk"
-          "$tools/apksigner" verify --print-certs "bilby-${VERSION}-android-arm64.apk"
+          "$tools/apksigner" verify --print-certs "crumpet-store-${VERSION}-android-arm64.apk"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: bilby-android
-          path: bilby-*.apk
+          name: crumpet-store-android
+          path: crumpet-store-*.apk
           if-no-files-found: ignore
 
   publish:
@@ -209,10 +209,10 @@ jobs:
           merge-multiple: true
       - name: Checksums
         working-directory: dist
-        run: sha256sum bilby-* > SHA256SUMS
+        run: sha256sum crumpet-store-* > SHA256SUMS
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: dist/bilby-*
+          subject-path: dist/crumpet-store-*
       - name: Notes
         # This version's part of CHANGELOG.md, when it has one. GitHub adds the list
         # of merged pull requests underneath.
@@ -224,5 +224,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$VERSION" dist/bilby-* dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" \
+          gh release create "$VERSION" dist/crumpet-store-* dist/SHA256SUMS --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --title "$VERSION" --notes-file notes.md --generate-notes

@@ -1,4 +1,4 @@
-# Bilby's own stand-in for the module of this name that qBittorrent gives its search
+# Crumpet Store's own stand-in for the module of this name that qBittorrent gives its search
 # plugins. A plugin hands each result to prettyPrinter(); it is written out as one
 # line, in the order qBittorrent uses:
 #   link|name|size|seeds|leech|engine_url|desc_link|pub_date

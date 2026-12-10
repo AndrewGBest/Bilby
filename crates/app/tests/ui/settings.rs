@@ -539,7 +539,7 @@ fn a_list_of_apps_goes_to_another_device_and_becomes_favourites_there() {
     first.app.open(&first.ui, "github:tidewave/tidewave");
     first.store().invoke_toggle_favourite();
     first.store().invoke_save_app_list();
-    let saved = first.dirs.downloads.join("bilby-apps.json");
+    let saved = first.dirs.downloads.join("crumpet-store-apps.json");
     assert!(first.store().get_toast().starts_with("Your list of apps was saved to "), "{}", first.store().get_toast());
     let text = std::fs::read_to_string(&saved).unwrap();
     assert!(text.contains("github:kestrel-sh/kestrel") && !text.contains("warned_sources"), "no settings go with it");
@@ -549,6 +549,7 @@ fn a_list_of_apps_goes_to_another_device_and_becomes_favourites_there() {
     second.store().invoke_bring_in_app_list();
     assert!(second.store().get_toast().starts_with("There is no list to bring in."), "{}", second.store().get_toast());
     std::fs::create_dir_all(&second.dirs.downloads).unwrap();
+    // (Saved by Bilby, under the name it used: still brought in.)
     std::fs::write(second.dirs.downloads.join("bilby-apps.json"), &text).unwrap();
     second.store().invoke_bring_in_app_list();
     assert_eq!(
@@ -564,7 +565,7 @@ fn a_list_of_apps_goes_to_another_device_and_becomes_favourites_there() {
     assert_eq!(second.store().get_toast(), "Everything on that list is already here.");
     std::fs::write(second.dirs.downloads.join("bilby-apps.json"), "{\"something\": 1}").unwrap();
     second.store().invoke_bring_in_app_list();
-    assert_eq!(second.store().get_toast(), "That file is not a list of apps saved by Bilby or by winget.");
+    assert_eq!(second.store().get_toast(), "That file is not a list of apps saved by Crumpet Store or by winget.");
 }
 
 /// A list from a Windows computer (winget's export) brought to a Linux one: each app as
@@ -638,7 +639,7 @@ fn about_opens_bilbys_licence_and_what_it_owes_others() {
     let text = std::fs::read_to_string(&opened).unwrap();
     assert!(text.starts_with("                    GNU GENERAL PUBLIC LICENSE"), "the licence comes first");
     assert!(text.contains("# Third-party notices"), "then the notices");
-    assert!(s.has("Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."));
+    assert!(s.has("Copyright © the Crumpet Store contributors. Crumpet Store is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."));
 }
 
 #[test]
@@ -774,10 +775,10 @@ fn a_sign_in_moves_from_the_settings_file_into_the_keyring_and_settings_says_so(
         store.set_settings_section(4);
         // (A TV's settings are walked with the remote; what they say there is looked
         // at in the real app.)
-        let said = "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.";
+        let said = "Your sign-ins are kept in your system's keyring, encrypted, and not in Crumpet Store's own files.";
         assert!(shell == Shell::Tv || ElementHandle::find_by_accessible_label(&ui, said).next().is_some(), "{shell:?}");
         // By the time Settings says so it is true: the token left the file for the
-        // keyring as Bilby started, not at some later save.
+        // keyring as Crumpet Store started, not at some later save.
         let written = std::fs::read_to_string(&file).unwrap();
         assert!(!written.contains("token-from-before"), "{shell:?}, at the start: {written}");
         store.invoke_set_sounds(false);
@@ -809,7 +810,8 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
         assert!(store.get_keys_in_file() && !store.get_keys_in_keyring() && store.get_keyring_apps(), "{shell:?}");
         store.set_page(3);
         store.set_settings_section(4);
-        let warned = "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only \
+        let warned =
+            "No keyring was found on this system, so Crumpet Store keeps your sign-ins in a private file that only \
                       you can read. A keyring keeps them encrypted and opens with your login.";
         assert!(
             shell == Shell::Tv || ElementHandle::find_by_accessible_label(&ui, warned).next().is_some(),
@@ -847,27 +849,30 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
     assert!(!phone.global::<Store>().get_keys_in_file());
 }
 
-/// On Android, Bilby offers to copy what is the person's for Crumpet Store, which it
-/// is becoming and which cannot read its files there: never the sign-ins, and nothing
-/// while a family PIN guards the device. Elsewhere Crumpet Store moves it itself.
+/// On Android, where Crumpet Store is a new app beside Bilby, what Bilby copied for
+/// it (library, favourites, settings) is pasted in; never a sign-in. Elsewhere Crumpet
+/// Store moves Bilby's files itself, and nothing is offered.
 #[test]
-fn on_android_what_is_yours_can_be_copied_for_crumpet_store() {
-    let seed = r#"{"settings":{"welcomed":true,"github_token":"gho_secret"},
-        "favourites":[{"id":"flathub:org.kde.krita","name":"Krita"}]}"#;
+fn on_android_what_bilby_copied_can_be_pasted_in() {
+    let bilbys: crumpet_fetch::state::State = serde_json::from_str(
+        r#"{"settings":{"welcomed":true,"show_everything":true,"github_token":"gho_secret"},
+            "favourites":[{"id":"flathub:org.kde.krita","name":"Krita"}]}"#,
+    )
+    .unwrap();
+    let copied = crumpet_fetch::state::for_moving(&bilbys);
     for shell in [Shell::Mobile, Shell::Tv] {
-        let s = start_with("android-arm64", shell, Some(seed));
-        assert!(s.store().get_move_to_crumpet(), "{shell:?}");
-        s.store().invoke_prepare_move();
-        let text = s.store().get_move_text().to_string();
-        assert!(text.starts_with("bilby-move:1\n"), "{shell:?}: {text}");
-        assert!(text.contains("org.kde.krita") && !text.contains("gho_secret"), "{shell:?}");
+        let s = start("android-arm64", shell);
+        assert!(s.store().get_from_bilby(), "{shell:?}");
+        s.store().invoke_paste_from_bilby(copied.clone().into());
+        let saved = s.saved();
+        assert_eq!(saved.favourites[0].id, "flathub:org.kde.krita", "{shell:?}");
+        assert!(saved.settings.show_everything, "{shell:?}: Bilby's choices came too");
+        assert!(saved.settings.github_token.is_empty(), "{shell:?}: no sign-in");
+        assert!(s.store().get_toast().starts_with("Your library, favourites and settings from Bilby are here."));
+        // Something else on the clipboard is not taken for it.
+        s.store().invoke_paste_from_bilby("a shopping list".into());
+        assert!(s.store().get_toast().starts_with("That is not what Bilby copied."));
     }
-    // Not on a computer, where Crumpet Store moves it by itself.
-    let desk = start_with("linux-x64-debian", Shell::Desktop, Some(seed));
-    assert!(!desk.store().get_move_to_crumpet());
-    // Nothing while family mode is on: its PIN would not come along.
-    let family = seed.replace(r#""welcomed":true"#, r#""welcomed":true,"family_mode":true"#);
-    let s = start_with("android-arm64", Shell::Mobile, Some(&family));
-    s.store().invoke_prepare_move();
-    assert_eq!(s.store().get_move_text(), "");
+    let desk = start("linux-x64-debian", Shell::Desktop);
+    assert!(!desk.store().get_from_bilby());
 }

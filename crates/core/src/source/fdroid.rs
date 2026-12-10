@@ -397,7 +397,7 @@ fn native_code(html: &str) -> std::collections::HashMap<u64, Vec<String>> {
     found
 }
 
-/// Android's name for a processor, as Bilby's.
+/// Android's name for a processor, as Crumpet Store's.
 fn arch_of_abi(abi: &str) -> TargetArch {
     use crate::platform::Arch;
     match abi {

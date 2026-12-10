@@ -365,7 +365,7 @@ struct Metadata {
     permissions: Permissions,
 }
 
-/// What the app asks to reach outside its sandbox. Only the two lists Bilby reads.
+/// What the app asks to reach outside its sandbox. Only the two lists Crumpet Store reads.
 #[derive(Deserialize, Default)]
 struct Permissions {
     #[serde(default)]
@@ -651,7 +651,7 @@ impl Source for Flathub {
     fn collection(&self, title: &str, limit: usize) -> Vec<AppSummary> {
         let kind = KINDS.iter().find(|(name, _)| *name == title).map(|(_, paths)| paths.to_vec());
         let list = LISTS.iter().find(|(name, _)| *name == title).map(|(_, path)| vec![format!("{path}?")]);
-        // (A category of Bilby's is `browse`'s.)
+        // (A category of Crumpet Store's is `browse`'s.)
         let Some(paths) = kind.map(|paths| paths.iter().map(|p| p.to_string()).collect::<Vec<_>>()).or(list) else {
             return Vec::new();
         };

@@ -44,7 +44,7 @@ pub struct Draft {
     pub stars: u8,
     pub title: String,
     pub text: String,
-    /// The language it is written in, as Bilby names languages ("en", "pt").
+    /// The language it is written in, as Crumpet Store names languages ("en", "pt").
     pub language: String,
     /// GOG: the game's own page, which is where the window goes.
     pub page: String,

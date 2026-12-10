@@ -63,7 +63,7 @@ impl App {
     /// question, with each to read. True when it was asked (the install waits).
     pub(crate) fn asks_to_accept(&self, ui: &AppWindow, index: i32) -> bool {
         let Some(wanted) = self.agreements_for(index) else {
-            self.toast(ui, "One moment: Bilby is still finding out what this needs.", false);
+            self.toast(ui, "One moment: Crumpet Store is still finding out what this needs.", false);
             return true;
         };
         let accepted = self.state().accepted;

@@ -231,7 +231,7 @@ export component OptionCard inherits Rectangle {
                 Image { source: @image-url("icons/shield.svg"); colorize: Theme.ok; width: 13px; height: 13px; }
             }
             Text {
-                text: plain ? @tr("Bilby checks the download is the genuine file before installing it") : @tr("Checked against the publisher's SHA-256 after download");
+                text: plain ? @tr("Crumpet Store checks the download is the genuine file before installing it") : @tr("Checked against the publisher's SHA-256 after download");
                 color: Theme.ok;
                 font-size: Theme.text-tiny;
                 font-weight: 600;
@@ -1161,15 +1161,15 @@ component MoreLink inherits HorizontalLayout {
     }
 }
 
-// Leave to write in the person's GitHub name, asked once, at the moment Bilby is
+// Leave to write in the person's GitHub name, asked once, at the moment Crumpet Store is
 // first asked to post something for them, and nowhere else. The code GitHub wants
-// typed is shown here, so the only thing done outside Bilby is typing it.
+// typed is shown here, so the only thing done outside Crumpet Store is typing it.
 component GitHubLeave inherits VerticalLayout {
     callback allow();
     callback not-now();
     spacing: 10px;
     Text {
-        text: @tr("To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send.");
+        text: @tr("To post it for you, Crumpet Store needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Crumpet Store uses it only to send what you ask it to send.");
         color: Theme.text-dim;
         font-size: Theme.text-small;
         wrap: word-wrap;
@@ -1277,7 +1277,7 @@ component RecipePanel inherits VerticalLayout {
                             overflow: elide;
                         }
                         if row.usual : Text {
-                            text: @tr("Bilby's choice");
+                            text: @tr("Crumpet Store's choice");
                             color: Theme.text-dim;
                             font-size: Theme.text-small;
                             vertical-alignment: center;
@@ -1302,7 +1302,7 @@ component RecipePanel inherits VerticalLayout {
     }
 }
 
-// "Did it work?": one press, and Bilby posts the answer for the person where the
+// "Did it work?": one press, and Crumpet Store posts the answer for the person where the
 // next one choosing a recipe will see it counted.
 component VotePanel inherits Rectangle {
     border-radius: Theme.corner-large;
@@ -1322,7 +1322,7 @@ component VotePanel inherits Rectangle {
             wrap: word-wrap;
         }
         if Store.vote-state == 1 : Text {
-            text: @tr("Your answer helps the next person choose. Bilby posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it.");
+            text: @tr("Your answer helps the next person choose. Crumpet Store posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it.");
             color: Theme.text-dim;
             font-size: Theme.text-small;
             wrap: word-wrap;
@@ -1350,7 +1350,7 @@ component VotePanel inherits Rectangle {
     }
 }
 
-// "These are the same app": find the other listing, say so, and Bilby sends it to
+// "These are the same app": find the other listing, say so, and Crumpet Store sends it to
 // its makers under the person's own GitHub name. What is sent, where it goes and
 // who can read it are said before the button that sends it.
 component SamePanel inherits VerticalLayout {
@@ -1389,14 +1389,14 @@ component SamePanel inherits VerticalLayout {
             padding: 16px;
             spacing: 10px;
             if Store.same-state == 3 : Text {
-                text: @tr("Sent to Bilby's makers under your GitHub name. Thank you.");
+                text: @tr("Sent to Crumpet Store's makers under your GitHub name. Thank you.");
                 color: Theme.text;
                 font-size: Theme.text-label;
                 wrap: word-wrap;
             }
             if Store.same-state == 2 : Busy { }
             if Store.same-state == 0 : Text {
-                text: @tr("When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you.");
+                text: @tr("When two listings are one app, Crumpet Store should show them as one. Find the other listing and Crumpet Store tells its makers for you.");
                 color: Theme.text-dim;
                 font-size: Theme.text-body;
                 wrap: word-wrap;
@@ -1448,7 +1448,7 @@ component SamePanel inherits VerticalLayout {
                 wrap: word-wrap;
             }
             if Store.same-state == 0 && Store.same-picked.id != "" : Text {
-                text: @tr("Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it.");
+                text: @tr("Crumpet Store posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it.");
                 color: Theme.text-dim;
                 font-size: Theme.text-small;
                 wrap: word-wrap;
@@ -2093,7 +2093,7 @@ export component DetailsBody inherits Rectangle {
             }
 
             // How long it was played and when last: as its store has it, or as counted
-            // here when it was started from Bilby.
+            // here when it was started from Crumpet Store.
             if Store.played != "" : Text {
                 text: Store.played;
                 color: Theme.text-dim;
@@ -2196,7 +2196,7 @@ export component DetailsBody inherits Rectangle {
                         font-size: Theme.text-small;
                     }
                     Text {
-                        text: @tr("Bilby has opened none of it. Check that it is what you expected before you open anything.");
+                        text: @tr("Crumpet Store has opened none of it. Check that it is what you expected before you open anything.");
                         color: Theme.text-dim;
                         font-size: Theme.text-small;
                         wrap: word-wrap;
@@ -2389,7 +2389,7 @@ export component DetailsBody inherits Rectangle {
                     font-size: Theme.text-tiny;
                     wrap: word-wrap;
                 }
-                // Steam only takes a review from someone who owns the game, and Bilby
+                // Steam only takes a review from someone who owns the game, and Crumpet Store
                 // only knows that once the person's Steam account is connected.
                 if Store.is-steam && !Store.steam-signed-in : Rectangle {
                     border-radius: Theme.corner;
@@ -2401,7 +2401,7 @@ export component DetailsBody inherits Rectangle {
                         spacing: 12px;
                         Text {
                             horizontal-stretch: 1;
-                            text: @tr("Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours.");
+                            text: @tr("Steam takes reviews from people who own the game. Connect your Steam account so Crumpet Store knows which games are yours.");
                             color: Theme.text-dim;
                             font-size: Theme.text-body;
                             wrap: word-wrap;
@@ -2430,7 +2430,7 @@ export component DetailsBody inherits Rectangle {
                 spacing: 4px;
                 Text { text: @tr("Licences installing it accepts for you"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
                 Text {
-                    text: @tr("Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy.");
+                    text: @tr("Crumpet Store asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;

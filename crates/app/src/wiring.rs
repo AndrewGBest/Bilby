@@ -26,7 +26,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     let mut platform = options.platform.clone().unwrap_or_else(Platform::detect);
     let detected = platform.form_factor;
     let mut dirs = options.dirs.clone().unwrap_or_else(Dirs::for_current_user);
-    // What is kept about an unfinished download goes where only Bilby writes, not
+    // What is kept about an unfinished download goes where only Crumpet Store writes, not
     // beside it in the downloads folder. (Each test has folders of its own.)
     if !options.inline {
         crumpet_fetch::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
@@ -47,6 +47,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         .flatten();
     if let Some(asking) = &asking {
         dirs.elevate = asking.elevate.clone();
+    }
+    // Crumpet Store's folders become Crumpet's, once, before anything is read from them.
+    if !options.demo && options.platform.is_none() && options.dirs.is_none() && dirs.move_from_bilby() {
+        eprintln!("crumpet-store: moved Crumpet Store's settings, library, cache and downloads to Crumpet's folders");
     }
     // The demo catalog gets its own library so fictional apps never mix with real ones.
     let state_path = options
@@ -577,7 +581,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         }
         app.refresh_settings(ui);
     });
-    // 0 only when Bilby opens, then every hour, 4 hours, day.
+    // 0 only when Crumpet Store opens, then every hour, 4 hours, day.
     on!(on_set_check_every, |app, ui, choice| {
         let hours = [0, 1, 4, 24][choice.clamp(0, 3) as usize];
         app.update_state(ui, |state| state.settings.check_every_hours = Some(hours));
@@ -606,12 +610,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_vote, |app, ui, works| { app.vote(ui, works) });
     on!(on_steam_signin, |app, ui| { app.steam_signin(ui) });
     on!(on_check_store_update, |app, ui| { app.check_store_update_now(ui) });
-    on!(on_prepare_move, |app, ui| {
-        // Never while a family PIN guards the device: it is not copied (see `for_moving`).
-        let state = app.state();
-        let text = if state.settings.family_mode { String::new() } else { crumpet_fetch::state::for_moving(&state) };
-        ui.global::<Store>().set_move_text(text.into());
-    });
+    on!(on_paste_from_bilby, |app, ui, text| { app.paste_from_bilby(ui, text.as_str()) });
     on!(on_steam_signin_qr, |app, ui| { app.steam_signin_qr(ui) });
     on!(on_steam_cancel, |app, ui| { app.steam_cancel(ui) });
     on!(on_steam_signout, |app, ui| { app.steam_signout(ui) });
@@ -647,7 +646,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_save_token, |app, ui, token| {
         let token = token.trim().to_string();
         let cleared = token.is_empty();
-        // A token typed in may write or may not: Bilby asks before it counts on it.
+        // A token typed in may write or may not: Crumpet Store asks before it counts on it.
         app.update_state(ui, |state| {
             state.settings.github_token = token;
             state.settings.github_writes = false;
@@ -969,7 +968,7 @@ pub(crate) fn translate_remote_keys(ui: &AppWindow, app: &Arc<App>) {
     });
 }
 
-/// Bilby's own torrent client: the real one, which fetches into the person's
+/// Crumpet Store's own torrent client: the real one, which fetches into the person's
 /// downloads folder, or one that fetches nothing for a demo or a preview of
 /// another device. There is none on Android. [Not built there yet.]
 fn own_torrent_client(
@@ -985,7 +984,7 @@ fn own_torrent_client(
         use crumpet_fetch::torrent::Client;
         let client = Arc::new(crumpet_fetch::torrent_client::Own::new(&folders.0, &folders.1));
         client.share_when_done(share);
-        // What was being fetched when Bilby was last closed goes on, apart from
+        // What was being fetched when Crumpet Store was last closed goes on, apart from
         // the window opening: where there was nothing, nothing is started.
         let resumed = client.clone();
         std::thread::spawn(move || resumed.resume());

@@ -45,7 +45,7 @@ fn the_system_s_updates_are_in_the_library_and_on_their_own_page() {
 
 #[test]
 fn an_update_still_going_from_before_is_shown_as_going() {
-    // The system's updater is in the middle of a change that this Bilby did not start:
+    // The system's updater is in the middle of a change that this Crumpet Store did not start:
     // it was closed and opened again while one was being installed.
     let platform = Platform::preset("linux-x64-fedora").unwrap();
     let busy = r#"{"transaction":["rebase","client","/run/x"],"deployments":[{"booted":true}]}"#;

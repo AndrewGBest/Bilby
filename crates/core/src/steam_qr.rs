@@ -275,7 +275,7 @@ mod tests {
     #[test]
     fn a_code_is_started_refreshed_and_approved() {
         let http = DemoHttp;
-        let mut session = start(&http, "Bilby").unwrap();
+        let mut session = start(&http, "Crumpet Store").unwrap();
         assert_eq!((session.challenge_url.as_str(), session.interval), ("https://s.team/q/1/1001", 0));
         // Steam swaps the code now and then: the new one is the one to draw.
         assert_eq!(poll(&http, &mut session).unwrap(), Poll::Waiting { scanned: true });

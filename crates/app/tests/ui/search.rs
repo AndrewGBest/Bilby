@@ -363,13 +363,13 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
     // The page says what a torrent is and is not.
     let said: Vec<String> = s.store().get_safety().iter().map(|fact| fact.text.to_string()).collect();
     assert_eq!(said[0], "Nobody reviews a torrent. Anyone can make one and name it anything.");
-    assert_eq!(said[4], "Bilby cannot update it. A newer version is another torrent.");
+    assert_eq!(said[4], "Crumpet Store cannot update it. A newer version is another torrent.");
     // It is written down, so the page is there the next time too.
     // (Among whatever other tests running beside this one have brought.)
     let kept = s.saved().torrents.into_iter().find(|torrent| torrent.hash == hash).expect("written down");
     assert_eq!(kept.trackers, ["udp://tracker.example.org:1337"]);
 
-    // The first time, a word on what torrents are; then Bilby's own client has it,
+    // The first time, a word on what torrents are; then Crumpet Store's own client has it,
     // and the page says how far it has got.
     s.store().invoke_install(0);
     assert_eq!((s.store().get_gate(), s.store().get_gate_title().as_str()), (1, "Your first torrent"));
@@ -377,7 +377,7 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
     assert_eq!(s.store().get_torrent_status(), "", "nothing is fetched before the answer");
     s.store().invoke_gate_answer(true);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
-    assert_eq!(s.store().get_install_message(), "Bilby is downloading it.");
+    assert_eq!(s.store().get_install_message(), "Crumpet Store is downloading it.");
     assert_eq!(s.store().get_torrent_status(), "Downloading: 50%");
     assert_eq!(s.store().get_torrent_progress(), 0.5);
     // With how much is here, how fast it comes, how long is left and how many give it.
@@ -417,7 +417,7 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
     assert_eq!(s.store().get_toast(), "Taken off the list. What was downloaded is still in its folder.");
 
     // With the device's own torrent app chosen instead, the link is handed to it,
-    // and Bilby has nothing to say about how far that has got.
+    // and Crumpet Store has nothing to say about how far that has got.
     s.store().invoke_set_torrent_client(1);
     assert_eq!(s.saved().settings.torrent_client, "system");
     s.app.open(&s.ui, &format!("torrent:{hash}"));
@@ -430,7 +430,7 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
         opened[0].to_string_lossy().starts_with(&format!("magnet:?xt=urn:btih:{hash}&dn=Example%20Image")),
         "{opened:?}"
     );
-    // Bilby did not download it, so it is not in its library, and nothing was run.
+    // Crumpet Store did not download it, so it is not in its library, and nothing was run.
     assert!(s.saved().library.is_empty());
     assert_eq!(s.saved().settings.warned_sources.iter().filter(|name| *name == "torrent").count(), 1);
 }
@@ -568,7 +568,7 @@ fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
     let s = start("linux-x64-arch", Shell::Desktop);
     s.store().set_page(3);
     s.store().set_settings_section(1);
-    assert_eq!(s.store().get_torrent_client(), 0, "Bilby's own client, until another is chosen");
+    assert_eq!(s.store().get_torrent_client(), 0, "Crumpet Store's own client, until another is chosen");
     assert!(s.store().get_torrent_client_built_in());
     // Sharing after a download is off until asked for.
     assert!(!s.store().get_torrent_share());
@@ -695,13 +695,13 @@ fn the_internet_archive_is_searched_and_says_whose_word_the_tag_is() {
     let known = crumpet_fetch::torrent::remembered(id.strip_prefix("torrent:").unwrap()).unwrap();
     assert_eq!(
         crumpet_fetch::source::torrent::rights_note(&known),
-        "Its uploader tagged it as free to share (CC BY-SA 4.0). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby."
+        "Its uploader tagged it as free to share (CC BY-SA 4.0). Nobody has checked that tag. It is held by the Internet Archive, not by Crumpet Store."
     );
     let silent = s.store().get_results().iter().find(|card| card.name == "Harbor Quest").unwrap().id;
     let silent = crumpet_fetch::torrent::remembered(silent.strip_prefix("torrent:").unwrap()).unwrap();
     assert_eq!(
         crumpet_fetch::source::torrent::rights_note(&silent),
-        "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby."
+        "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Crumpet Store."
     );
     // That part can be switched off by itself.
     s.store().invoke_set_archive_search(true, false);
@@ -1007,7 +1007,7 @@ fn a_tv_narrows_search_results_by_kind_with_tiles() {
 }
 
 /// Flathub's website's Install button gives a `.flatpakref` (or an `appstream://` link):
-/// handed to Bilby, it opens that app's page here, where it is installed as usual.
+/// handed to Crumpet Store, it opens that app's page here, where it is installed as usual.
 #[test]
 fn flathubs_install_links_open_the_apps_page() {
     let s = start("linux-x64-arch", Shell::Desktop);

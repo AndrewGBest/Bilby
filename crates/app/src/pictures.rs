@@ -430,7 +430,7 @@ impl App {
                         return None;
                     }
                     looks.insert(id.clone(), None);
-                    // A pick from Bilby's own list knows only its name and words; its
+                    // A pick from Crumpet Store's own list knows only its name and words; its
                     // source is asked for the rest (what it costs, what people think).
                     // ("Free" is said of such a pick before its source is asked.)
                     let bare = card.rating.is_empty() && card.headline.is_empty();
@@ -488,7 +488,7 @@ impl App {
     /// notes (the GitHub release's text, the Mac App Store's "what's new"), and a
     /// picture, as a pick has. Asked for once for each app; nothing is said where the
     /// source has neither. [Flathub's release notes are not read: its listing gives
-    /// none to Bilby today.]
+    /// none to Crumpet Store today.]
     fn load_update_look(self: &Arc<Self>, ui: &AppWindow) {
         let store = ui.global::<Store>();
         let big = store.get_sections().iter().find(|row| row.look == 2).and_then(|row| row.apps.row_data(0));
@@ -628,7 +628,7 @@ impl App {
                     // No address yet. A logo found on an earlier visit is used; otherwise
                     // the question stays open, because the address may still arrive.
                     // A website's picture comes from the site itself: only for one
-                    // Bilby lists, or one on a page the person has before them. Not
+                    // Crumpet Store lists, or one on a page the person has before them. Not
                     // for an address typed into a search: the site would learn of it.
                     None if id.source == SourceKind::Web => {
                         let before_them = seen.contains(&id.to_string()) || on_a_page.contains(&id.to_string());
@@ -699,9 +699,13 @@ impl App {
                                 Some(url) if url == PROJECT_LOGO => {
                                     crumpet_fetch::icons::fetch_project_logo(http.as_ref(), &dir, &key, &id)
                                 }
-                                Some(url) => {
-                                    crumpet_fetch::icons::fetch_picture(http.as_ref(), &dir, &key, &url, 2 * 1024 * 1024)
-                                }
+                                Some(url) => crumpet_fetch::icons::fetch_picture(
+                                    http.as_ref(),
+                                    &dir,
+                                    &key,
+                                    &url,
+                                    2 * 1024 * 1024,
+                                ),
                                 None => crumpet_fetch::icons::fetch(http.as_ref(), &dir, &id),
                             };
                             match fetched {

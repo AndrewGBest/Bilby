@@ -2,7 +2,7 @@
 
 ## What this changes
 
-<!-- What someone using Bilby will notice, in a sentence or two. Link the issue if there is one. -->
+<!-- What someone using Crumpet Store will notice, in a sentence or two. Link the issue if there is one. -->
 
 ## How it was tried
 

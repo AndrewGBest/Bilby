@@ -224,7 +224,11 @@ fn on_a_linux_tv_a_website_is_added_and_opened_like_an_app() {
     // nobody is sent to install it themselves.
     s.app.open(&s.ui, "web:lichess.org");
     assert_eq!(s.store().get_app().name, "Lichess");
-    assert!(s.store().get_warning().contains("Bilby installs it along with this"), "{}", s.store().get_warning());
+    assert!(
+        s.store().get_warning().contains("Crumpet Store installs it along with this"),
+        "{}",
+        s.store().get_warning()
+    );
     s.press(Key::Return);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     assert!(s.store().get_install_message().contains("Longboard was installed for it"));
@@ -642,7 +646,7 @@ fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
     // The page on the web, and after its # what no server is sent: where on the home
     // network to hand the result, the key, which sign-in, the person's language.
     let (page, kept) = address.split_once('#').unwrap();
-    assert_eq!(page, "https://andrewgbest.github.io/Bilby/signin/");
+    assert_eq!(page, "https://oncrumpet.github.io/store/signin/");
     assert!(kept.starts_with("to=") && kept.contains("&k=") && kept.ends_with("&s=gog&l=en"), "{kept}");
     assert!(store.get_gog_signed_in(), "{}", store.get_toast());
     assert_eq!(store.get_gog_state(), 0, "and the code is gone from the screen");
@@ -876,10 +880,10 @@ fn the_tv_has_a_settings_tab_with_every_setting_reachable_by_remote() {
     if s.store().get_gate() != 0 {
         s.store().invoke_gate_answer(false);
     }
-    // Just below: how often to look while Bilby stays open. OK goes round the choices.
+    // Just below: how often to look while Crumpet Store stays open. OK goes round the choices.
     let every = s.store().get_check_every();
     s.press(Key::DownArrow);
-    assert!(s.tv_on("Look for updates while Bilby stays open"));
+    assert!(s.tv_on("Look for updates while Crumpet Store stays open"));
     s.press(Key::Return);
     assert_eq!(s.store().get_check_every(), (every + 1) % 4);
     // Under What is shown: whether to show what does not run here.
@@ -1119,7 +1123,7 @@ fn a_tv_chooses_a_run_recipe_and_says_whether_it_worked() {
     std::fs::write(folder.join("run"), "#!/bin/sh\n").unwrap();
     std::fs::write(
         folder.join("recipe"),
-        "# Written by Bilby from the run recipe \"winspect\". Rewritten on every install.\n",
+        "# Written by Crumpet Store from the run recipe \"winspect\". Rewritten on every install.\n",
     )
     .unwrap();
     s.store().invoke_open("github:winspect/winspect".into());

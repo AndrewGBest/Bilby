@@ -80,7 +80,7 @@ jobs:
       # while a release was being made.
       - name: macOS disk image
         if: runner.os == 'macOS'
-        run: sh packaging/macos/build-dmg.sh target/debug/crumpet-store 0.0.0 THIRD-PARTY-NOTICES.md "$RUNNER_TEMP/bilby-ci.dmg"
+        run: sh packaging/macos/build-dmg.sh target/debug/crumpet-store 0.0.0 THIRD-PARTY-NOTICES.md "$RUNNER_TEMP/crumpet-store-ci.dmg"
       # A screen reader can find the app's buttons by their names (see the script).
       - if: runner.os == 'Linux'
         run: |
@@ -150,7 +150,7 @@ jobs:
       - run: cargo apk build --lib
         working-directory: crates/app
 
-  # Every dependency's licence can be combined with Bilby's, none has a known security
+  # Every dependency's licence can be combined with Crumpet Store's, none has a known security
   # problem, and all come from crates.io. The rules are in deny.toml.
   dependencies:
     runs-on: ubuntu-latest

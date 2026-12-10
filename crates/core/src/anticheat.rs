@@ -8,10 +8,10 @@
 //! reports of a game that runs well alone can hide it. Valve tests Steam games on
 //! SteamOS and says when anti-cheat is why one fails (`steam::VALVE`), and its word
 //! comes first (`advice::runs_line`). AreWeAntiCheatYet keeps a list by hand of what
-//! each such game does under Proton, at Steam and elsewhere: on Linux, Bilby marks
+//! each such game does under Proton, at Steam and elsewhere: on Linux, Crumpet Store marks
 //! the ones it lists as broken or denied, on tiles and where Valve has not tested.
 //!
-//! The list comes with Bilby (`data/anticheat.json`, cut down to those two kinds; see
+//! The list comes with Crumpet Store (`data/anticheat.json`, cut down to those two kinds; see
 //! `data/SOURCES.md`) and is fetched again once a day (`load`), because games change
 //! their minds, both ways.
 
@@ -80,7 +80,7 @@ impl Blocked {
     }
 }
 
-/// One game as the list writes it. Only what Bilby uses is read.
+/// One game as the list writes it. Only what Crumpet Store uses is read.
 #[derive(Deserialize)]
 struct Entry {
     name: String,
@@ -103,7 +103,7 @@ struct StoreIds {
     steam: Option<String>,
 }
 
-/// The list, as Bilby looks things up in it.
+/// The list, as Crumpet Store looks things up in it.
 #[derive(Debug, Default)]
 pub struct Known {
     by_steam: HashMap<String, Blocked>,
@@ -126,7 +126,7 @@ fn squash(name: &str) -> String {
     name.chars().filter(|c| c.is_alphanumeric()).flat_map(char::to_lowercase).collect()
 }
 
-/// Read the list, as published or as it came with Bilby. `None` for anything that is
+/// Read the list, as published or as it came with Crumpet Store. `None` for anything that is
 /// not one, or is empty: a broken download does not unmark every game.
 pub fn parse(text: &str) -> Option<Known> {
     let entries: Vec<Entry> = serde_json::from_str(text).ok()?;
@@ -167,7 +167,7 @@ fn now() -> &'static RwLock<Option<Arc<Known>>> {
     &NOW
 }
 
-/// The list in use: the one fetched last, or the one that came with Bilby.
+/// The list in use: the one fetched last, or the one that came with Crumpet Store.
 fn known() -> Arc<Known> {
     if let Some(known) = now().read().unwrap().clone() {
         return known;

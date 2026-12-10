@@ -1,6 +1,6 @@
 //! Typing on a phone instead of with a TV's remote.
 //!
-//! While the TV's keyboard is up, Bilby answers on the home network at an address
+//! While the TV's keyboard is up, Crumpet Store answers on the home network at an address
 //! with a secret in it, shown on the TV as a code to scan. The phone gets a page with
 //! one box; what is sent from it goes into what the TV is typing. Nothing leaves the
 //! home network and no server of anyone's is involved: the TV is the server, for as
@@ -276,7 +276,7 @@ fn escape(text: &str) -> String {
 
 fn form(page: &Page) -> String {
     format!(
-        r#"<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bilby</title><style>body{{font:18px system-ui,sans-serif;margin:24px;background:#0e1014;color:#eceef3}}textarea{{width:100%;box-sizing:border-box;font:inherit;min-height:8em;padding:12px;border-radius:12px;border:1px solid #6e7689;background:#161920;color:inherit}}button{{margin-top:16px;width:100%;padding:14px;font:inherit;font-weight:700;border:0;border-radius:24px;background:#8aa6ff;color:#0a1022}}</style></head><body><p>{}</p><form method="post"><textarea name="text" autofocus autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><button>{}</button></form></body></html>"#, // (not shown)
+        r#"<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crumpet Store</title><style>body{{font:18px system-ui,sans-serif;margin:24px;background:#0e1014;color:#eceef3}}textarea{{width:100%;box-sizing:border-box;font:inherit;min-height:8em;padding:12px;border-radius:12px;border:1px solid #6e7689;background:#161920;color:inherit}}button{{margin-top:16px;width:100%;padding:14px;font:inherit;font-weight:700;border:0;border-radius:24px;background:#8aa6ff;color:#0a1022}}</style></head><body><p>{}</p><form method="post"><textarea name="text" autofocus autocapitalize="off" autocomplete="off" spellcheck="false"></textarea><button>{}</button></form></body></html>"#, // (not shown)
         escape(&page.what),
         escape(&page.send)
     )
@@ -289,7 +289,7 @@ fn said(words: &str) -> String {
 
 fn thanks(page: &Page) -> String {
     format!(
-        r#"<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bilby</title><style>body{{font:18px system-ui,sans-serif;margin:24px;background:#0e1014;color:#eceef3}}</style></head><body><p>{}</p></body></html>"#, // (not shown)
+        r#"<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Crumpet Store</title><style>body{{font:18px system-ui,sans-serif;margin:24px;background:#0e1014;color:#eceef3}}</style></head><body><p>{}</p></body></html>"#, // (not shown)
         escape(&page.done)
     )
 }

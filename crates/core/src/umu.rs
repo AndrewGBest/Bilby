@@ -2,7 +2,7 @@
 //!
 //! Proton carries fixes for particular games (a library put in first, a setting, a
 //! launcher skipped), and finds a game's by its number in the "umu database", which
-//! the people behind the launcher Bilby uses keep. A game bought on Steam has that
+//! the people behind the launcher Crumpet Store uses keep. A game bought on Steam has that
 //! number already; one from another store has to be looked up, by the store and
 //! the store's own number for it. Looked up, a game set up from the person's GOG
 //! library runs with the fixes people have already worked out for it, with no run

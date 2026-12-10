@@ -8,7 +8,7 @@
 //! So the code is sealed on the phone before it travels:
 //!
 //! 1. The TV makes a key (256 random bits) and shows a QR code for a small page kept
-//!    on the web for Bilby (GitHub Pages: [`PAGE`]), with the key and the TV's own
+//!    on the web for Crumpet Store (GitHub Pages: [`PAGE`]), with the key and the TV's own
 //!    address on the home network after the `#` of the page's address. A browser
 //!    keeps what comes after `#` to itself: it is not sent to the page's server, nor
 //!    to anyone.
@@ -26,7 +26,7 @@
 //!   photographs that screen, and afterwards in the phone's own history of pages.
 //!   Someone who has the key and is also on the home network can read the code.
 //!   (A sign-in's code is used once, moments later, and is then of no use.)
-//! - The page is the page in Bilby's repository: served from there over https, and
+//! - The page is the page in Crumpet Store's repository: served from there over https, and
 //!   short enough to read. Whoever can change that repository's main branch, or how
 //!   it is published, can change the page.
 //! - The page cannot tell a TV from something else at a home-network address. A
@@ -42,8 +42,8 @@
 use crate::error::{Error, Result};
 use aes_gcm::aead::{Aead, KeyInit};
 
-/// The page that does the sealing, on the web for Bilby.
-pub const PAGE: &str = "https://andrewgbest.github.io/Bilby/signin/"; // (not shown)
+/// The page that does the sealing, on the web for Crumpet Store.
+pub const PAGE: &str = "https://oncrumpet.github.io/store/signin/"; // (not shown)
 
 /// The most that is opened: a sign-in's code is a few hundred letters.
 const MOST: usize = 4096;
@@ -99,7 +99,7 @@ impl Seal {
 /// What the page does with an address like the one [`Seal::address`] makes, done here
 /// instead of in a browser: where the phone's browser would be sent with `words`
 /// sealed (`http://<the TV>/<secret>?d=<sealed words>`). For trying the exchange
-/// without a phone, as tests do; Bilby itself never seals, it only opens. `None` for
+/// without a phone, as tests do; Crumpet Store itself never seals, it only opens. `None` for
 /// an address that is not such a one.
 pub fn as_the_page_would(address: &str, words: &str) -> Option<String> {
     let kept = address.strip_prefix(PAGE)?.strip_prefix('#')?;

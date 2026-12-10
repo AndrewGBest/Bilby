@@ -173,7 +173,7 @@ impl AppId {
         // Flathub's own install links, which its website's Install button gives:
         // `appstream://org.gimp.GIMP` and `flatpak+https://dl.flathub.org/repo/appstream/
         // org.gimp.GIMP.flatpakref` (or the same without `flatpak+`). The app's page in
-        // Bilby, not an install: the person installs from there.
+        // Crumpet Store, not an install: the person installs from there.
         if let Some(name) = input.strip_prefix("appstream://").or_else(|| input.strip_prefix("appstream:")) {
             let name = name.trim_end_matches(".desktop");
             return valid_key(SourceKind::Flathub, name).then(|| AppId::new(SourceKind::Flathub, name));
@@ -301,14 +301,18 @@ pub fn source_page(id: &AppId, distro: &str) -> Option<String> {
 }
 
 /// Keys end up in URLs, so they are checked against what the source allows in names.
-/// Bilby itself, where it is published. Someone using Bilby already has it: it is
+/// The store itself, where it is published. Someone using it already has it: it is
 /// not recommended to them, though a search can still find it.
 /// [Only its GitHub releases: no other source was known to carry it on 2026-12-09.]
-pub const ITSELF: &str = "github:AndrewGBest/Bilby"; // (not shown)
+pub const ITSELF: &str = "github:OnCrumpet/store"; // (not shown)
+/// Where it was published as Bilby, before it became Crumpet Store.
+pub const ITSELF_AS_BILBY: &str = "github:AndrewGBest/Bilby"; // (not shown)
 
-/// Whether `id` is Bilby itself (see [`ITSELF`]), however it is capitalised.
+/// Whether `id` is the store itself (see [`ITSELF`]), under either name, however it
+/// is capitalised.
 pub fn is_itself(id: &AppId) -> bool {
-    id.to_string().eq_ignore_ascii_case(ITSELF)
+    let id = id.to_string();
+    id.eq_ignore_ascii_case(ITSELF) || id.eq_ignore_ascii_case(ITSELF_AS_BILBY)
 }
 
 pub fn valid_key(source: SourceKind, key: &str) -> bool {

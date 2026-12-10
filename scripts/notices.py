@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Put together the notices owed to everything Bilby is built from.
+"""Put together the notices owed to everything Crumpet Store is built from.
 
     python3 scripts/notices.py OUT.md
 
-Most of what Bilby is made of is other people's code (some 700 crates, and the C
+Most of what Crumpet Store is made of is other people's code (some 700 crates, and the C
 inside a few of them), under licences that ask for their notice to travel with every
 copy: MIT, BSD, Apache-2.0, ISC and the like. And it carries lists other people made
 (see crates/core/data/SOURCES.md), some of which ask for credit. This writes one file
 with all of it: each licence text the crates ship, once, with the crates under it,
 then the credits for the lists (crates/core/data/NOTICES.md).
 
-Only what ships is listed: what Bilby's programs depend on to run, not what builds
+Only what ships is listed: what Crumpet Store's programs depend on to run, not what builds
 or tests them. A release puts the file beside each program and into the program
 itself (see crates/app/build.rs); About opens it.
 
@@ -57,7 +57,7 @@ def shipped(meta):
         for dep in nodes[here]["deps"]:
             if any(kind["kind"] is None for kind in dep["dep_kinds"]):
                 todo.append(dep["pkg"])
-    # Bilby's own crates are under Bilby's licence, which comes first in a release.
+    # Crumpet Store's own crates are under Crumpet Store's licence, which comes first in a release.
     return [by_id[i] for i in seen if by_id[i]["source"] is not None]
 
 
@@ -76,7 +76,7 @@ def texts_of(package):
 # them). A file that is there and not named here, or named here and not there, stops
 # the script: a licence text left out by an oversight is the thing to prevent.
 SKIA = [
-    ("skia.txt", "Skia, which Bilby draws with (and skcms, which is part of it)"),
+    ("skia.txt", "Skia, which Crumpet Store draws with (and skcms, which is part of it)"),
     ("libpng.txt", "libpng, built into Skia"),
     ("libjpeg-turbo.txt", "libjpeg-turbo, built into Skia"),
     ("libjpeg-turbo-ijg.txt", "libjpeg-turbo: the Independent JPEG Group's own notes, which its licence points to"),
@@ -99,7 +99,7 @@ def inside_skia():
     parts = [
         "---",
         "",
-        "Bilby draws with Skia, which comes ready-made with other libraries built into",
+        "Crumpet Store draws with Skia, which comes ready-made with other libraries built into",
         "it. These are their licences.",
         "",
     ]
@@ -128,11 +128,11 @@ def main():
     parts = [
         "# Third-party notices",
         "",
-        "Bilby is free software under the GNU General Public License, version 3 only (the",
+        "Crumpet Store is free software under the GNU General Public License, version 3 only (the",
         "`LICENSE` file beside this one), and comes with no warranty. It is built from the",
         "work of many others. Their licences ask for these notices to go with every copy.",
         "",
-        f"{len(packages)} crates are part of Bilby's programs. Each licence text they carry",
+        f"{len(packages)} crates are part of Crumpet Store's programs. Each licence text they carry",
         "is given once, after the crates that carry it.",
         "",
     ]

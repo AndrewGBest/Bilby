@@ -1,6 +1,6 @@
 //! Keeping one's apps the same across one's devices without any server: a folder the
 //! person keeps in sync themselves (Syncthing, Nextcloud, Dropbox, a USB stick) holds
-//! each device's list of apps, one file each (`bilby-<device>.json`, as Bilby saves a
+//! each device's list of apps, one file each (`bilby-<device>.json`, as Crumpet Store saves a
 //! list). Each device writes its own, and brings in the apps on the others' it does not
 //! have: as favourites here, each as this device has it (see `bundle`), to install
 //! with one press or "Install them all". Nothing leaves the device but into that folder.

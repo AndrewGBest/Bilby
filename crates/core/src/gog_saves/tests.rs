@@ -298,7 +298,7 @@ fn a_choice_settles_everything_so_the_next_start_is_not_held_up() {
 #[test]
 fn the_same_saves_on_both_sides_are_no_disagreement() {
     // A new device with the same saves the cloud has (copied over by hand, or
-    // played before Bilby knew the game), with names in other capitals: compared,
+    // played before Crumpet Store knew the game), with names in other capitals: compared,
     // and agreed, with nothing moved.
     let root = folder("same");
     let saves = root.join("saves");
@@ -338,7 +338,7 @@ fn a_save_for_a_place_this_device_has_not_holds_nothing_up() {
 
 #[test]
 fn a_file_here_that_was_not_taken_for_a_save_is_copied_before_it_is_replaced() {
-    // This device has a file Bilby does not send (here, a link's place is taken by
+    // This device has a file Crumpet Store does not send (here, a link's place is taken by
     // a file it cannot read as a save: a name the cloud would not take), and the
     // cloud has a file of the same name: whatever is there is copied first.
     let root = folder("not-taken");

@@ -1,8 +1,8 @@
-//! Bilby in other languages.
+//! Crumpet Store in other languages.
 //!
 //! The interface's own text (`@tr(...)` in the `.slint` files) is translated by Slint
 //! from the `.po` files under `i18n/po`. Everything the Rust side puts on screen
-//! (notices, errors, what an install did, the lists Bilby carries) goes through
+//! (notices, errors, what an install did, the lists Crumpet Store carries) goes through
 //! [`tr`] on its way there. Both read the same translations: `i18n/<language>.json`,
 //! English text to translated text. `scripts/i18n.py` gathers the English and writes
 //! the `.po` files from those.
@@ -16,7 +16,7 @@
 use std::collections::HashMap;
 use std::sync::{OnceLock, RwLock};
 
-/// The languages Bilby comes in: code (also the folder of its `.po` file), its own
+/// The languages Crumpet Store comes in: code (also the folder of its `.po` file), its own
 /// name for itself, and its translations.
 const LANGUAGES: &[(&str, &str, &str)] = &[
     ("en", "English", ""),
@@ -289,8 +289,8 @@ pub fn missed() -> Vec<String> {
     MISSED.lock().unwrap_or_else(|e| e.into_inner()).iter().cloned().collect()
 }
 
-/// The same, for text that Bilby did not write unless it is word for word one of its
-/// own (an app's summary: Bilby's for the apps it lists itself, the store's otherwise).
+/// The same, for text that Crumpet Store did not write unless it is word for word one of its
+/// own (an app's summary: Crumpet Store's for the apps it lists itself, the store's otherwise).
 /// Never matched by pattern: somebody else's sentence may only look like one of ours.
 pub fn exact(text: &str) -> String {
     let catalog = current().read().unwrap();

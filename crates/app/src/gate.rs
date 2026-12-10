@@ -27,11 +27,11 @@ pub(crate) enum Guarded {
     /// is not on the device, and the question is whether to fetch it.
     FetchPacks(i32),
     /// Not a guard: the window was closed for the first time, and the question is
-    /// whether Bilby stays in the system tray or closes.
+    /// whether Crumpet Store stays in the system tray or closes.
     CloseOrTray,
-    /// Not a guard: a newer Bilby is in place and the question is whether to restart
-    /// Bilby into it now.
-    RestartBilby,
+    /// Not a guard: a newer Crumpet Store is in place and the question is whether to restart
+    /// Crumpet Store into it now.
+    RestartStore,
     /// Not a guard: updates that need the person are waiting, and the question is
     /// whether to finish them now.
     FinishUpdates,
@@ -141,9 +141,9 @@ impl App {
             "{host} sends this over plain http, without encryption. Anyone between you and {host}, such as others on the same Wi-Fi or your internet provider, can see what you fetch and swap it for something harmful."
         );
         let check = match checked {
-            Some(true) => "Bilby still checks it against the checksum its source publishes, which would catch a swapped file.",
-            Some(false) => "Its source publishes no checksum, so Bilby cannot tell whether it was changed. Go on only if you trust the network you are on.",
-            None => "Bilby cannot tell whether it was changed on the way. Go on only if you trust the network you are on.",
+            Some(true) => "Crumpet Store still checks it against the checksum its source publishes, which would catch a swapped file.",
+            Some(false) => "Its source publishes no checksum, so Crumpet Store cannot tell whether it was changed. Go on only if you trust the network you are on.",
+            None => "Crumpet Store cannot tell whether it was changed on the way. Go on only if you trust the network you are on.",
         };
         let text = format!("{} {}", crate::i18n::tr(&risk), crate::i18n::tr(check));
         self.ask(ui, 1, "This download is not encrypted", "", Guarded::PlainHttp(url.to_string(), then));
@@ -181,10 +181,10 @@ impl App {
             ui,
             1,
             "When you close this window",
-            "Bilby can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.",
+            "Crumpet Store can stay in the system tray, where it goes on looking for updates, or close completely. You can change this in Settings.",
             Guarded::CloseOrTray,
         );
-        store.set_gate_no(l("Close Bilby"));
+        store.set_gate_no(l("Close Crumpet Store"));
         store.set_gate_yes(l("Keep it in the tray"));
         true
     }
@@ -209,7 +209,7 @@ impl App {
             return;
         }
         if self.working(ui) {
-            self.toast(ui, "Something is still being installed. Close Bilby when it has finished.", true);
+            self.toast(ui, "Something is still being installed. Close Crumpet Store when it has finished.", true);
             return;
         }
         let _ = ui.hide();
@@ -222,7 +222,7 @@ impl App {
             ui,
             1,
             "Restart to finish",
-            "Bilby has added FUSE to this system, which this app needs to run. It starts working after a restart.",
+            "Crumpet Store has added FUSE to this system, which this app needs to run. It starts working after a restart.",
             Guarded::Restart,
         );
         let store = ui.global::<Store>();
@@ -397,12 +397,12 @@ impl App {
             self.close_as_chosen(ui);
             return;
         }
-        if matches!(*self.pending.lock().unwrap(), Some(Guarded::RestartBilby)) {
+        if matches!(*self.pending.lock().unwrap(), Some(Guarded::RestartStore)) {
             *self.pending.lock().unwrap() = None;
             self.close_gate(ui);
             match yes {
                 true => self.restart_into_new(ui),
-                false => self.toast(ui, "The new Bilby starts the next time you open it.", false),
+                false => self.toast(ui, "The new Crumpet Store starts the next time you open it.", false),
             }
             return;
         }
@@ -509,7 +509,7 @@ impl App {
             Guarded::Restart
             | Guarded::FetchPacks(..)
             | Guarded::CloseOrTray
-            | Guarded::RestartBilby
+            | Guarded::RestartStore
             | Guarded::FinishUpdates
             | Guarded::UpdateSystem
             | Guarded::AddPlugin(..)

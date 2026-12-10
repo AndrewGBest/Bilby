@@ -67,7 +67,7 @@ impl App {
         store.set_review_from_here(chosen.iter().any(|place| place.from_here));
         store.set_review_titled(chosen.iter().any(|place| place.from_here || place.id == "gog")); // (not shown)
                                                                                                   // Named for where it goes, when it goes to one store's own pages: it is a
-                                                                                                  // post there, under the person's account, not something kept by Bilby.
+                                                                                                  // post there, under the person's account, not something kept by Crumpet Store.
         let button = match chosen.as_slice() {
             [one] if one.account => i18n::tr(&format!("Post on {}", one.name)),
             all if !all.is_empty() && all.iter().all(|place| !place.from_here && !place.account) => {

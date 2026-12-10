@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build crates/app/android/installer.dex from its Java source: the small part of the
 # Android app that has to be Java (see crates/app/src/android.rs). Run it after
-# changing the source, and commit the .dex, so that building Bilby needs no Java.
+# changing the source, and commit the .dex, so that building Crumpet Store needs no Java.
 #   ANDROID_HOME=~/Android/Sdk scripts/android-dex.sh
 #   ANDROID_HOME=~/Android/Sdk scripts/android-dex.sh --check
 #

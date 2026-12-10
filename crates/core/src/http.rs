@@ -187,7 +187,7 @@ pub fn is_local(url: &str) -> bool {
 }
 
 /// Addresses the person said may be fetched over plain http although they are on
-/// the internet, after being told what that means, for as long as Bilby runs. An
+/// the internet, after being told what that means, for as long as Crumpet Store runs. An
 /// https address here may also be led on to plain http.
 static PLAIN_HTTP_ALLOWED: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::new());
 
@@ -529,7 +529,9 @@ fn describe_transport_error(url: &str, error: &ureq::Error) -> String {
     match error {
         ureq::Error::StatusCode(..) => format!("{host} answered with an error"),
         ureq::Error::RequireHttpsOnly(_) => {
-            format!("{host} was asked for over plain http, which Bilby uses only for devices on your own network.")
+            format!(
+                "{host} was asked for over plain http, which Crumpet Store uses only for devices on your own network."
+            )
         }
         ureq::Error::HostNotFound => format!("couldn't find {host}. Check your internet connection."),
         ureq::Error::ConnectionFailed => format!("couldn't connect to {host}. Check your internet connection."),
@@ -731,7 +733,7 @@ impl Http for NetHttp {
         use std::io::{Read, Write};
         let partial = resume_file(dest);
         let note_file = resume_tag(dest);
-        // Carried on only from a part Bilby itself left, of a file the server named (an
+        // Carried on only from a part Crumpet Store itself left, of a file the server named (an
         // ETag, or its date), and only if the server still has that file. The note says
         // how long the part was and its checksum: a part that is not that (planted
         // beside it, or changed since) is not built on, nor is one of a file replaced
@@ -779,7 +781,7 @@ impl Http for NetHttp {
         let mut done = if carried_on { had } else { 0 };
         let total = rest.map(|rest| rest + done);
         if total.is_some_and(|total| total > MOST_DOWNLOADED) {
-            return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
+            return Err(Error::Unsupported(format!("{url} is larger than Crumpet Store downloads by itself.")));
         }
         if let Some(parent) = dest.parent() {
             std::fs::create_dir_all(parent)?;
@@ -835,7 +837,7 @@ impl Http for NetHttp {
             if done > MOST_DOWNLOADED {
                 drop(file);
                 forget_resume(dest);
-                return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
+                return Err(Error::Unsupported(format!("{url} is larger than Crumpet Store downloads by itself.")));
             }
             if !progress(done, total) {
                 keep(file, &hasher, done);
@@ -858,7 +860,7 @@ impl Http for NetHttp {
         let resp = self.call(url)?;
         let total = header(&resp, "content-length").and_then(|v| v.parse::<u64>().ok());
         if total.is_some_and(|total| total > MOST_DOWNLOADED) {
-            return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
+            return Err(Error::Unsupported(format!("{url} is larger than Crumpet Store downloads by itself.")));
         }
         let mut reader = resp.into_body().into_reader();
         // Write next to the destination and rename, so a cancelled download never
@@ -894,7 +896,7 @@ impl Http for NetHttp {
             if done > MOST_DOWNLOADED {
                 drop(file);
                 let _ = std::fs::remove_file(&partial);
-                return Err(Error::Unsupported(format!("{url} is larger than Bilby downloads by itself.")));
+                return Err(Error::Unsupported(format!("{url} is larger than Crumpet Store downloads by itself.")));
             }
             if !progress(done, total) {
                 drop(file);
@@ -922,7 +924,7 @@ pub fn resume_file(dest: &Path) -> std::path::PathBuf {
 }
 
 /// Where the note about that unfinished file is kept (see `Http::download_resuming`):
-/// in the folder given to [`keep_resume_notes_in`], which is Bilby's own and nobody
+/// in the folder given to [`keep_resume_notes_in`], which is Crumpet Store's own and nobody
 /// else's to write in, under a name made from where the part is; beside the part
 /// (`<name>.part.tag`) only where no such folder was given.
 pub fn resume_tag(dest: &Path) -> std::path::PathBuf {
@@ -941,7 +943,7 @@ pub fn resume_tag(dest: &Path) -> std::path::PathBuf {
 
 static RESUME_NOTES: std::sync::OnceLock<std::path::PathBuf> = std::sync::OnceLock::new();
 
-/// Keep the notes about unfinished downloads in this folder (Bilby's own cache), made
+/// Keep the notes about unfinished downloads in this folder (Crumpet Store's own cache), made
 /// if need be. Said once, at the start.
 pub fn keep_resume_notes_in(folder: &Path) {
     if std::fs::create_dir_all(folder).is_ok() {
@@ -950,7 +952,7 @@ pub fn keep_resume_notes_in(folder: &Path) {
 }
 
 /// What is kept about an unfinished download: what the server called the file, and how
-/// long the part was and its checksum when Bilby left it.
+/// long the part was and its checksum when Crumpet Store left it.
 struct Note {
     tag: String,
     length: u64,

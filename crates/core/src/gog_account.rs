@@ -116,7 +116,7 @@ pub fn await_hand_back(
 
 /// Swap the code for a key and ask what the account owns. With the account comes the
 /// key that lasts (GOG's "refresh token"), for whoever called to keep in the system's
-/// keyring, and nowhere else: with it Bilby can fetch what the account owns later
+/// keyring, and nowhere else: with it Crumpet Store can fetch what the account owns later
 /// without asking the person to sign in again. An error where GOG gave none.
 pub fn library(http: &dyn Http, code: &str) -> Result<(Account, String)> {
     #[derive(Deserialize)]
@@ -425,7 +425,7 @@ pub fn file_name(url: &str) -> Option<String> {
         .map(|c| if c.is_ascii_alphanumeric() || matches!(c, '.' | '_' | '-' | '(' | ')') { c } else { '_' })
         .collect();
     // Not a name Windows keeps for itself, nor one that ends as Windows would cut it,
-    // nor one Bilby uses beside a download for what has come of it so far.
+    // nor one Crumpet Store uses beside a download for what has come of it so far.
     let stem = name.split('.').next().unwrap_or_default().to_ascii_uppercase();
     let kept_by_windows = matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL")
         || (stem.len() == 4
@@ -533,7 +533,7 @@ fn fetch_parts(
     for part in &installer.files {
         // Asked for just before it is wanted: the answer is good for a short while.
         let place = place_of(http, id, part, access)?;
-        let unnamed = || Error::Unsupported("GOG named a file in a way Bilby will not save it under.".into());
+        let unnamed = || Error::Unsupported("GOG named a file in a way Crumpet Store will not save it under.".into());
         let name = file_name(&place.url).ok_or_else(unnamed)?;
         let dest = folder.join(&name);
         // Two files of one installer under one name: the second would take the
@@ -684,7 +684,7 @@ mod tests {
                 if md5 == "none kept" {
                     return Err(Error::Status { code: 404, url: url.to_string() });
                 }
-                // The same, as Bilby's own connection words a 404.
+                // The same, as Crumpet Store's own connection words a 404.
                 if md5 == "nothing there" {
                     return Err(Error::NotFound(url.to_string()));
                 }

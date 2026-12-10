@@ -220,7 +220,7 @@ fn download_picture(http: &dyn Http, dir: &Path, key: &str, url: &str, max_bytes
     }
 }
 
-/// Pictures kept from before Bilby asked for larger ones (GitHub's avatars at 128,
+/// Pictures kept from before Crumpet Store asked for larger ones (GitHub's avatars at 128,
 /// Flathub's icons at 128, Steam's at 231×87 or 460×215, Google Play's at 256, a
 /// website's where its manifest was not looked for) are
 /// dropped, once, so the larger ones are fetched in their place. A note in the folder
@@ -283,12 +283,12 @@ pub fn fetch_site(http: &dyn Http, dir: &Path, key: &str, host: &str) -> Result<
         Some(known) => return Ok(known),
         None => {}
     }
-    // Not a device on the person's own network: asking it would say what Bilby is
+    // Not a device on the person's own network: asking it would say what Crumpet Store is
     // looking at to whatever answers there.
     if !crate::model::valid_key(SourceKind::Web, host) || crate::http::is_local(&format!("https://{host}/")) {
         return Ok(None);
     }
-    // A site that turned Bilby away is left alone for a day, not asked at every start.
+    // A site that turned Crumpet Store away is left alone for a day, not asked at every start.
     if fresh_note(&dir.join(format!("{key}.refused")), 24 * 3600) {
         return Ok(None);
     }
@@ -702,7 +702,7 @@ mod site_tests {
     use std::sync::Mutex;
 
     /// A device on the person's own network is never asked for a picture, nor is a
-    /// site that turned Bilby away within the last day.
+    /// site that turned Crumpet Store away within the last day.
     #[test]
     fn a_local_device_and_a_site_that_refused_are_not_asked() {
         let dir = std::env::temp_dir().join(format!("bilby-site-quiet-{}", std::process::id()));

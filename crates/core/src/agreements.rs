@@ -1,4 +1,4 @@
-//! Licence agreements Bilby accepts for the person, and the record of what they
+//! Licence agreements Crumpet Store accepts for the person, and the record of what they
 //! accepted.
 //!
 //! Some installs accept a licence on the person's behalf: winget is told to accept a

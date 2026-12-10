@@ -1,4 +1,4 @@
-//! The CJK font Bilby carries is cut down to the characters its own text uses
+//! The CJK font Crumpet Store carries is cut down to the characters its own text uses
 //! (`scripts/cjk-font.py`). A translation that brings a new one must bring it into
 //! the font too, or it is drawn as nothing on a system without such a font.
 

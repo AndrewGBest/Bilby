@@ -89,7 +89,7 @@ impl App {
                 let mut waiting = gog_played::waiting(&file);
                 gog_played::note(&mut waiting, session.clone());
                 if let Err(e) = gog_played::keep_waiting(&file, &waiting) {
-                    eprintln!("bilby: how long a GOG game was played could not be written down: {e}");
+                    eprintln!("crumpet-store: how long a GOG game was played could not be written down: {e}");
                 }
             }
         }
@@ -147,10 +147,12 @@ impl App {
                 if let Some(e) = failed {
                     let why = match e {
                         crumpet_fetch::error::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
-                        crumpet_fetch::error::Error::Network(_) => "the network".to_string(),              // (not shown)
-                        _ => "something else".to_string(),                                              // (not shown)
+                        crumpet_fetch::error::Error::Network(_) => "the network".to_string(), // (not shown)
+                        _ => "something else".to_string(),                                    // (not shown)
                     };
-                    eprintln!("bilby: GOG was not told how long a game was played, and is told next time: {why}");
+                    eprintln!(
+                        "crumpet-store: GOG was not told how long a game was played, and is told next time: {why}"
+                    );
                 } else if again {
                     // (After a failure, a game that ended meanwhile waits with the
                     // rest for next time: asking again now would most likely fail too.)

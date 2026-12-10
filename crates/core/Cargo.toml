@@ -1,6 +1,6 @@
 [package]
 name = "crumpet-fetch"
-description = "What Bilby knows and decides: the device, the sources, which file fits, and installing it"
+description = "What Crumpet Store knows and decides: the device, the sources, which file fits, and installing it"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -16,7 +16,7 @@ default = ["net"]
 # Real HTTP (rustls). Without it the crate is pure Rust: classification, compatibility,
 # planning and the demo catalog still work, which is what the cross-target checks use.
 net = ["dep:ureq", "dep:sigstore-verify"]
-# Bilby's own torrent client (the `librqbit` library, which needs an async runtime).
+# Crumpet Store's own torrent client (the `librqbit` library, which needs an async runtime).
 # Apart from `net` so that what only reads and plans stays small.
 torrents = ["dep:librqbit", "dep:tokio"]
 # Keeping sign-ins in the system's keyring (see src/secrets.rs). A feature of its own:
@@ -60,9 +60,9 @@ aes-gcm = "0.11"
 # Unpacking Cisco's OpenH264, which Cisco publishes as .bz2. Pure Rust, decoding only.
 bzip2-rs = "0.1"
 
-# Checking that an update of Bilby itself was built by Bilby's own release workflow
+# Checking that an update of Crumpet Store itself was built by Crumpet Store's own release workflow
 # (GitHub's build attestation, signed through Sigstore). Linux only: that is where
-# Bilby updates itself, as an AppImage. Its cryptography (aws-lc) is built from C.
+# Crumpet Store updates itself, as an AppImage. Its cryptography (aws-lc) is built from C.
 [target.'cfg(target_os = "linux")'.dependencies]
 sigstore-verify = { version = "0.18", default-features = false, features = ["aws-lc-rs"], optional = true }
 # A pipe for handing GOG's keys to Comet (see `galaxy`).

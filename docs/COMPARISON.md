@@ -1,6 +1,6 @@
-# Bilby next to other stores
+# Crumpet Store next to other stores
 
-What other stores for release files and packages offer, and where Bilby stands on each
+What other stores for release files and packages offer, and where Crumpet Store stands on each
 point. Written 2026-11-20.
 
 **How this was researched.** Only GitHub was reachable from where this was written, so
@@ -27,9 +27,9 @@ Sources:
 - **Zapstore**: [README](https://raw.githubusercontent.com/zapstore/zapstore/master/README.md);
   **AM**: [README](https://raw.githubusercontent.com/ivan-hc/AM/main/README.md)
 
-## Where Bilby is ahead
+## Where Crumpet Store is ahead
 
-| | Bilby | Others, as far as their pages say |
+| | Crumpet Store | Others, as far as their pages say |
 |---|---|---|
 | Release files **and** distribution packages in one store | GitHub, Codeberg, AUR, pacman repositories (incl. CachyOS), apt repositories | None of the stores read combines release files with the AUR and system repositories |
 | TV interface | Yes, remote-only | None mentions one |
@@ -42,12 +42,12 @@ Sources:
 
 ## Feature by feature
 
-Status: **Yes** = in Bilby; **New** = added in the change that added this document;
+Status: **Yes** = in Crumpet Store; **New** = added in the change that added this document;
 **Not yet** = a gap worth closing; **By design** = left out on purpose.
 
 ### Sources
 
-| Feature | Who has it | Bilby |
+| Feature | Who has it | Crumpet Store |
 |---|---|---|
 | GitHub Releases | Komi, Obtainium | Yes |
 | Codeberg | Komi, Obtainium | **New** (search, open by link, device matching) |
@@ -59,7 +59,7 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 
 ### Discovery and search
 
-| Feature | Who has it | Bilby |
+| Feature | Who has it | Crumpet Store |
 |---|---|---|
 | Featured apps by category | GNOME Software, Discover; Komi (topics) | Yes, from a list shipped with the app |
 | Trending / hot / most popular feeds, daily explore feed, top charts | Komi | **By design**, for now. Komi serves these from its own backend. Doing it client-side costs one GitHub request per candidate to check for usable files, which the anonymous limit (60 an hour) cannot carry. Worth revisiting for users with a token |
@@ -68,12 +68,12 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 | Filters by language and sort order | Komi | Not yet |
 | Paste a link to open a project | Komi (clipboard detection) | Yes (pasted into search; the clipboard is not read unasked) |
 | Hide projects you have seen or do not want | Komi | Not yet |
-| A misspelt search is set right; a search for a job finds the apps for it | Google Play, Microsoft Store | **New**: from names and groups Bilby already holds, with no service asked |
-| Similar apps on an app's page | Play, App Store, GNOME Software | **New**: from each source's own tags and Bilby's groups of apps of a kind, with a side-by-side comparison |
+| A misspelt search is set right; a search for a job finds the apps for it | Google Play, Microsoft Store | **New**: from names and groups Crumpet Store already holds, with no service asked |
+| Similar apps on an app's page | Play, App Store, GNOME Software | **New**: from each source's own tags and Crumpet Store's groups of apps of a kind, with a side-by-side comparison |
 
 ### App page
 
-| Feature | Who has it | Bilby |
+| Feature | Who has it | Crumpet Store |
 |---|---|---|
 | What the project says about itself | Komi (fully rendered README) | **New**: the start of the README as plain text. Headings, pictures and tables are not rendered |
 | Release notes, stars, licence | Komi | Yes |
@@ -92,14 +92,14 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 
 ### Installing
 
-| Feature | Who has it | Bilby |
+| Feature | Who has it | Crumpet Store |
 |---|---|---|
 | Picks the file for the device | Komi, Obtainium | Yes |
 | Checksum checked against what the host publishes | Komi | Yes |
 | Signature, certificate or attestation checks | Komi, Obtainium, AppImageUpdate, Zapstore | Not yet |
 | Shows what will happen before doing it | not described elsewhere | Yes |
 | AppImage in the app menu | Gear Lever, AppImageLauncher, AM | **New**; the replaced version's file is deleted on update |
-| Silent install on Android (Shizuku, root) | Komi; Obtainium and Zapstore in the background | Not silent: Bilby hands the file to Android's own installer, which asks each time. Installing without asking (Shizuku, root): not yet |
+| Silent install on Android (Shizuku, root) | Komi; Obtainium and Zapstore in the background | Not silent: Crumpet Store hands the file to Android's own installer, which asks each time. Installing without asking (Shizuku, root): not yet |
 | Pause and resume downloads | Komi | Yes: carried on only if the server still has the very same file |
 | Download mirrors | Komi | **By design** for now: a mirror is a third party serving the files |
 | Proxy | Komi (settings screen) | From the `HTTPS_PROXY` / `ALL_PROXY` environment variables, which the HTTP library reads; untested behind a real proxy, and there is no settings screen |
@@ -107,32 +107,32 @@ Status: **Yes** = in Bilby; **New** = added in the change that added this docume
 
 ### Updates
 
-| Feature | Who has it | Bilby |
+| Feature | Who has it | Crumpet Store |
 |---|---|---|
 | Check for updates, update one or all | most | Yes |
 | Skip a version / ignore updates | Komi, Obtainium, UniGetUI | Yes: skip the waiting version, or keep an app at the version installed until told otherwise |
 | Pre-release channel | Komi, Obtainium | Yes, as one setting (Komi also has it per app) |
-| Checks in the background with notifications | Komi, Obtainium, UniGetUI, Gear Lever, GNOME Software | Yes: Bilby can wait in the system tray, check on its own and say what is waiting |
+| Checks in the background with notifications | Komi, Obtainium, UniGetUI, Gear Lever, GNOME Software | Yes: Crumpet Store can wait in the system tray, check on its own and say what is waiting |
 | Updates installed without asking | Komi, Obtainium, UniGetUI, Zapstore | Yes, when switched on in Settings; what needs the person is left for them |
 | The store updates itself | not described | Finds its own update; applying it is still a manual install |
 
 ### Library
 
-| Feature | Who has it | Bilby |
+| Feature | Who has it | Crumpet Store |
 |---|---|---|
 | Favourites kept on the device | Komi | **New** |
 | Starred repositories from an account | Komi | **By design**: needs sign-in |
 | Export and import | Komi, Obtainium, UniGetUI | Yes, in Settings and from `crumpet-fetch`. A list brought in becomes favourites, not "installed". Not Obtainium's format |
 | One list of what is being installed, queued and done | UniGetUI | **New**: Activity, at the top of the Library |
-| What the store's files take up, and leftovers | Warehouse (Flatpak data) | **New**, for what Bilby itself placed; spent installers are removed when asked |
+| What the store's files take up, and leftovers | Warehouse (Flatpak data) | **New**, for what Crumpet Store itself placed; spent installers are removed when asked |
 | Adopt apps that are already installed | Komi | Partly: Flatpaks, Steam games and the system's packages are listed, and can be opened, updated and removed. Snaps and loose AppImages are not found yet |
 | Recently viewed, categories | Komi, Obtainium | Categories: yes. Recently viewed: not yet |
 
 ### Everything else
 
-| Feature | Who has it | Bilby |
+| Feature | Who has it | Crumpet Store |
 |---|---|---|
-| Sign-in | Komi (optional) | **By design**: no Bilby account. Signing in to GitHub, Steam or GOG is optional and stays between the device and that service |
+| Sign-in | Komi (optional) | **By design**: no Crumpet Store account. Signing in to GitHub, Steam or GOG is optional and stays between the device and that service |
 | Light and dark themes | Komi (plus AMOLED, dynamic colour, skins) | Yes (light, dark, follow the system) |
 | Translated interface | Komi (14 languages), Obtainium | Yes: twelve languages, not yet checked by native speakers |
 | Keyboard, remote and screen-reader use | not documented elsewhere | Keyboard and remote: yes, tested. Screen readers: every control has a tested label, and on Linux a check in CI finds the buttons over AT-SPI, as Orca does; Orca itself has not been tried |

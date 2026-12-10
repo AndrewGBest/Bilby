@@ -131,8 +131,8 @@ pub fn for_appimage(
     if wants_library == Some(false) {
         let package = fuse3_packages(platform).into_iter().find(|id| offered(id));
         let why = match &package {
-            Some(_) => "This app needs FUSE 3 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.",
-            None => "This app needs FUSE 3 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.",
+            Some(_) => "This app needs FUSE 3 to run, which this system does not have. Crumpet Store will install it for you along with the app. Your system will ask for your password. If that cannot be done, Crumpet Store unpacks the app so that it runs without it.",
+            None => "This app needs FUSE 3 to run, which this system does not have. Crumpet Store will unpack it instead, so that it runs without it. Nothing for you to do.",
         };
         return Some(Need { action: "Install FUSE".to_string(), why: why.to_string(), package });
     }
@@ -140,9 +140,9 @@ pub fn for_appimage(
     let _ = sure;
     let why = match &package {
         // The store takes care of it: say what will happen, not what to go and do.
-        Some(_) => "This app needs FUSE 2 to run, which this system does not have. Bilby will install it for you along with the app. Your system will ask for your password. If that cannot be done, Bilby unpacks the app so that it runs without it.".to_string(),
+        Some(_) => "This app needs FUSE 2 to run, which this system does not have. Crumpet Store will install it for you along with the app. Your system will ask for your password. If that cannot be done, Crumpet Store unpacks the app so that it runs without it.".to_string(),
         // No package to be had: the app is unpacked instead, which needs no FUSE at all.
-        None => "This app usually needs FUSE 2 to run, which this system does not have. Bilby will unpack it instead, so that it runs without it. Nothing for you to do.".to_string(),
+        None => "This app usually needs FUSE 2 to run, which this system does not have. Crumpet Store will unpack it instead, so that it runs without it. Nothing for you to do.".to_string(),
     };
     Some(Need { action: "Install FUSE".to_string(), why, package })
 }
@@ -166,7 +166,7 @@ mod tests {
         let modern = Fuse { library: false, mounter: true };
         // Before downloading: a warning in "most of those" words, with the package to install.
         let before = for_appimage(&debian, modern, None, &all).unwrap();
-        assert!(before.why.contains("needs FUSE 2") && before.why.contains("Bilby will install it for you"));
+        assert!(before.why.contains("needs FUSE 2") && before.why.contains("Crumpet Store will install it for you"));
         assert_eq!(before.package.unwrap().to_string(), "apt:libfuse2t64");
         // An older Debian has it under the plain name.
         let older = for_appimage(&debian, modern, None, &|id| id.key == "libfuse2").unwrap();
@@ -174,7 +174,7 @@ mod tests {
         // No package to be had: say what to look for instead of offering a button.
         let none = for_appimage(&debian, modern, None, &|_| false).unwrap();
         assert!(
-            none.package.is_none() && none.why.contains("Bilby will unpack it"),
+            none.package.is_none() && none.why.contains("Crumpet Store will unpack it"),
             "nothing is left to the person: {}",
             none.why
         );

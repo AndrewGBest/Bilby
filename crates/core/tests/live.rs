@@ -1,12 +1,12 @@
 //! The real stores, asked for real. Run by hand, or every day by the canary
 //! (`.github/workflows/canary.yml`), which opens an issue when one fails: a store that
-//! changes what it answers otherwise breaks Bilby quietly, for everyone, while every
+//! changes what it answers otherwise breaks Crumpet Store quietly, for everyone, while every
 //! other test (which never touches the network) still passes.
 //!
 //!     cargo test -p crumpet-fetch --test live -- --ignored
 //!
 //! Each asks one store a search a person would make and checks that the answer holds
-//! what Bilby reads from it: the app looked for, with a name and something said of it.
+//! what Crumpet Store reads from it: the app looked for, with a name and something said of it.
 #![cfg(feature = "net")]
 
 use crumpet_fetch::http::{Http, NetHttp};
@@ -99,19 +99,20 @@ fn live_microsoft_store() {
     finds(&crumpet_fetch::source::msstore::MicrosoftStore::new(net()), "whatsapp", "whatsapp");
 }
 
-/// Cisco still publishes the OpenH264 Bilby fetches for trailers, and it is still the
-/// file whose checksum Bilby knows.
+/// Cisco still publishes the OpenH264 Crumpet Store fetches for trailers, and it is still the
+/// file whose checksum Crumpet Store knows.
 #[test]
 #[ignore]
 fn live_cisco_openh264() {
     let folder = std::env::temp_dir().join(format!("bilby-live-openh264-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&folder);
-    let kept = crumpet_fetch::openh264::fetch(net().as_ref(), &folder).unwrap_or_else(|e| panic!("Cisco's OpenH264: {e}"));
+    let kept =
+        crumpet_fetch::openh264::fetch(net().as_ref(), &folder).unwrap_or_else(|e| panic!("Cisco's OpenH264: {e}"));
     assert!(std::fs::metadata(&kept).unwrap().len() > 100_000);
     let _ = std::fs::remove_dir_all(&folder);
 }
 
-/// Each store still says what kind of app each is, as Bilby files it.
+/// Each store still says what kind of app each is, as Crumpet Store files it.
 #[test]
 #[ignore]
 fn live_categories() {
@@ -135,7 +136,7 @@ fn live_categories() {
     assert!(!found[0].categories.is_empty(), "Snap: {:?}", found[0].categories);
 }
 
-/// Each store still lists a kind of app as Bilby asks for it, and what it lists is
+/// Each store still lists a kind of app as Crumpet Store asks for it, and what it lists is
 /// filed under that kind.
 #[test]
 #[ignore]
@@ -148,7 +149,8 @@ fn live_category_lists() {
         assert!(browsed.apps.iter().all(|app| !app.name.is_empty()), "{:?}", source.kind());
         browsed.apps
     };
-    let flathub = lists(&crumpet_fetch::source::flathub::Flathub::new(net(), Vec::new()), "games", Some("strategy"), 10);
+    let flathub =
+        lists(&crumpet_fetch::source::flathub::Flathub::new(net(), Vec::new()), "games", Some("strategy"), 10);
     assert!(flathub.iter().any(|app| app.game_kind == Some("strategy")), "Flathub's strategy games");
     lists(&crumpet_fetch::source::flathub::Flathub::new(net(), Vec::new()), "browsers", None, 5);
     let snap = lists(&crumpet_fetch::source::snap::SnapStore::new(net()), "health", None, 5);
@@ -178,7 +180,8 @@ fn live_fdroid_builds_per_processor() {
     let source = crumpet_fetch::source::fdroid::FDroid::new(net());
     let releases = source.releases("org.videolan.vlc").unwrap();
     assert!(releases[0].assets.len() >= 2, "VLC's builds, one file each: {:?}", releases[0].assets);
-    let catalog = crumpet_fetch::catalog::Catalog::demo(crumpet_fetch::platform::Platform::preset("android-arm64").unwrap());
+    let catalog =
+        crumpet_fetch::catalog::Catalog::demo(crumpet_fetch::platform::Platform::preset("android-arm64").unwrap());
     let options = catalog.resolve_release(&releases[0]).options;
     assert!(!options.is_empty(), "something for an arm64 phone");
     assert_eq!(options[0].info.arch, crumpet_fetch::asset::TargetArch::One(crumpet_fetch::platform::Arch::Aarch64));

@@ -1,7 +1,7 @@
 //! Building a package from the AUR, and telling which of the ones on this computer
 //! have a newer version there.
 //!
-//! An AUR package is a build script. Bilby does what a person would do at a terminal,
+//! An AUR package is a build script. Crumpet Store does what a person would do at a terminal,
 //! step by step, and asks nothing on the way: it fetches the script, installs what
 //! the build needs, builds the package as the person (never as administrator), and
 //! installs what was built. The two installs go through the system's password prompt.
@@ -96,7 +96,7 @@ fn package_of(file: &str) -> String {
 pub struct Build<'a> {
     pub host: &'a dyn Host,
     pub http: &'a dyn Http,
-    /// A folder of Bilby's own to build in.
+    /// A folder of Crumpet Store's own to build in.
     pub work: &'a Path,
     /// The program that asks for the password and runs a command as administrator.
     pub elevate: &'a str,
@@ -148,7 +148,7 @@ impl<'a> Build<'a> {
         //    folder named after it.
         step(0)?;
         // A name that is a package's and nothing else: the folder it is built in is
-        // emptied first, and must be one of Bilby's own.
+        // emptied first, and must be one of Crumpet Store's own.
         let folder = self.work.join(name);
         if !crate::model::valid_key(crate::model::SourceKind::Aur, name) || folder.parent() != Some(self.work) {
             return Err(Error::NotFound(format!("\"{name}\" is not an AUR package name")));
@@ -239,7 +239,7 @@ impl<'a> Build<'a> {
         if built != 0 {
             return Err(Error::Unsupported(match unknown_key {
                 Some(key) => format!(
-                    "{name} could not be built: its files are signed with a key this computer does not know ({key}). Bilby adds no signing keys by itself. The package's page on the AUR usually says how to add it."
+                    "{name} could not be built: its files are signed with a key this computer does not know ({key}). Crumpet Store adds no signing keys by itself. The package's page on the AUR usually says how to add it."
                 ),
                 None => format!("{name} could not be built. The install log shows what the build said."),
             }));
@@ -329,7 +329,7 @@ mod tests {
         let srcinfo = "pkgbase = lumen\n\tdepends = gtk4\n\tdepends = libfoo>=1.2\n\tmakedepends = cargo\n\tdepends_x86_64 = lib32-thing\n\tdepends_aarch64 = other\n\toptdepends = extras: more\n\npkgname = lumen\n\tdepends = gtk4\n";
         assert_eq!(needs(srcinfo, "x86_64"), ["gtk4", "libfoo>=1.2", "cargo", "lib32-thing"]);
         assert_eq!(plain("libfoo>=1.2"), "libfoo");
-        // A script's writer cannot name a folder outside Bilby's, nor an option.
+        // A script's writer cannot name a folder outside Crumpet Store's, nor an option.
         let hostile = "depends = ../../../.config\ndepends = /home\ndepends = .hidden\ndepends = $(rm -rf ~)\ndepends = foo bar\nmakedepends = python>=3:3.12-1\n";
         assert_eq!(needs(hostile, "x86_64"), ["python>=3:3.12-1"]);
         assert_eq!(package_of("/w/lumen/paru-bin-2.0.4-1-x86_64.pkg.tar.zst"), "paru-bin");

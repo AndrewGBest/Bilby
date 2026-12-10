@@ -62,7 +62,7 @@ log-open = the last install's log is read in the opened description
 settings-section = the list of sections on the left of Settings (`set-at`)
 system-from = the system's page is a tab of its own, "This TV"
 
-steam-key-state = a Steam Web API key is had in Bilby's own sign-in window, which a TV does not use (it signs in by code or Longboard)
+steam-key-state = a Steam Web API key is had in Crumpet Store's own sign-in window, which a TV does not use (it signs in by code or Longboard)
 steam-key-note = the same
 steam-key-answer = the same
 updates-names = the TV's top bar says how many, "Library · 2 updates", and its library has each by name

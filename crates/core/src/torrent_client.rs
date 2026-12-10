@@ -1,4 +1,4 @@
-//! Bilby's own torrent client, so that torrents need no other program.
+//! Crumpet Store's own torrent client, so that torrents need no other program.
 //!
 //! The work is the `librqbit` library's; this is the small part that fits it to
 //! the store: one session for as long as the app runs, started the first time it
@@ -111,9 +111,9 @@ impl Own {
             .thread_name("torrents") // (not shown)
             .enable_all()
             .build()
-            .map_err(|e| Error::Unsupported(format!("Bilby's torrent client could not start. ({e:#})")))?;
+            .map_err(|e| Error::Unsupported(format!("Crumpet Store's torrent client could not start. ({e:#})")))?;
         let options = SessionOptions {
-            // Its notes stay in Bilby's own folder, not one of the library's choosing.
+            // Its notes stay in Crumpet Store's own folder, not one of the library's choosing.
             persistence: Some(SessionPersistenceConfig::Json { folder: Some(self.notes.clone()) }),
             fastresume: true,
             dht: (!self.alone).then(|| librqbit::SessionOptions::default().dht).flatten().map(|mut dht| {
@@ -124,7 +124,7 @@ impl Own {
                 dht
             }),
             // Others are reached out to and never let in: listening for them would
-            // have the system's firewall ask the person about Bilby, and fetching
+            // have the system's firewall ask the person about Crumpet Store, and fetching
             // does not need it. [A test's giver listens, to be fetched from.]
             listen: self.alone.then(|| librqbit::ListenerOptions {
                 listen_addr: (std::net::Ipv4Addr::LOCALHOST, 0).into(),
@@ -133,12 +133,12 @@ impl Own {
             disable_trackers: self.alone,
             // Never said to the local network which torrents this device has.
             disable_local_service_discovery: true,
-            client_name_and_version: Some(format!("Bilby {}", env!("CARGO_PKG_VERSION"))), // (not shown)
+            client_name_and_version: Some(format!("Crumpet Store {}", env!("CARGO_PKG_VERSION"))), // (not shown)
             ..Default::default()
         };
         let session = runtime
             .block_on(Session::new_with_opts(self.folder.clone(), options))
-            .map_err(|e| Error::Unsupported(format!("Bilby's torrent client could not start. ({e:#})")))?;
+            .map_err(|e| Error::Unsupported(format!("Crumpet Store's torrent client could not start. ({e:#})")))?;
         // Once all of a torrent is here it is no longer shared, unless the person
         // asked for that: looked at every few seconds, for as long as the app runs.
         let (watched, share) = (session.clone(), self.share.clone());

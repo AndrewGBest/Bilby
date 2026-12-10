@@ -1,4 +1,4 @@
-// The words of Bilby's sign-in page in its twelve languages, and the little that
+// The words of Crumpet Store's sign-in page in its twelve languages, and the little that
 // joins the page to seal.js: read what came after "#", show the two steps, and on
 // "Send" seal the code and go on to the TV.
 
@@ -10,7 +10,7 @@
 const WORDS = {
  "en": [
   "Sign in to GOG for your TV",
-  "Bilby on your TV asked for this. Go on only if you scanned this code from your own TV's screen just now. Two steps:",
+  "Crumpet Store on your TV asked for this. Go on only if you scanned this code from your own TV's screen just now. Two steps:",
   "1. Sign in to GOG",
   "Open GOG's sign-in",
   "When you have signed in, GOG shows an empty page. Copy that page's address, come back here and paste it below.",
@@ -23,7 +23,7 @@ const WORDS = {
  ],
  "es": [
   "Inicia sesión en GOG para tu televisor",
-  "El Bilby de tu televisor lo ha pedido. Continúa solo si acabas de escanear este código en la pantalla de tu propio televisor. Dos pasos:",
+  "El Crumpet Store de tu televisor lo ha pedido. Continúa solo si acabas de escanear este código en la pantalla de tu propio televisor. Dos pasos:",
   "1. Inicia sesión en GOG",
   "Abrir el inicio de sesión de GOG",
   "Cuando hayas iniciado sesión, GOG muestra una página vacía. Copia la dirección de esa página, vuelve aquí y pégala abajo.",
@@ -36,7 +36,7 @@ const WORDS = {
  ],
  "fr": [
   "Connectez-vous à GOG pour votre téléviseur",
-  "Le Bilby de votre téléviseur l'a demandé. Ne continuez que si vous venez de scanner ce code sur l'écran de votre propre téléviseur. Deux étapes :",
+  "Le Crumpet Store de votre téléviseur l'a demandé. Ne continuez que si vous venez de scanner ce code sur l'écran de votre propre téléviseur. Deux étapes :",
   "1. Connectez-vous à GOG",
   "Ouvrir la connexion à GOG",
   "Une fois connecté, GOG affiche une page vide. Copiez l'adresse de cette page, revenez ici et collez-la ci-dessous.",
@@ -49,7 +49,7 @@ const WORDS = {
  ],
  "de": [
   "Bei GOG für deinen Fernseher anmelden",
-  "Bilby auf deinem Fernseher hat darum gebeten. Mach nur weiter, wenn du diesen Code gerade eben vom Bildschirm deines eigenen Fernsehers gescannt hast. Zwei Schritte:",
+  "Crumpet Store auf deinem Fernseher hat darum gebeten. Mach nur weiter, wenn du diesen Code gerade eben vom Bildschirm deines eigenen Fernsehers gescannt hast. Zwei Schritte:",
   "1. Bei GOG anmelden",
   "GOG-Anmeldung öffnen",
   "Nach der Anmeldung zeigt GOG eine leere Seite. Kopiere die Adresse dieser Seite, komm hierher zurück und füge sie unten ein.",
@@ -62,7 +62,7 @@ const WORDS = {
  ],
  "pt": [
   "Inicie sessão no GOG para a sua TV",
-  "O Bilby na sua TV pediu isto. Continue apenas se acabou de ler este código no ecrã da sua própria TV. Dois passos:",
+  "O Crumpet Store na sua TV pediu isto. Continue apenas se acabou de ler este código no ecrã da sua própria TV. Dois passos:",
   "1. Inicie sessão no GOG",
   "Abrir o início de sessão do GOG",
   "Depois de iniciar sessão, o GOG mostra uma página vazia. Copie o endereço dessa página, volte aqui e cole-o abaixo.",
@@ -75,7 +75,7 @@ const WORDS = {
  ],
  "it": [
   "Accedi a GOG per la tua TV",
-  "Lo ha chiesto Bilby sulla tua TV. Continua solo se hai appena scansionato questo codice dallo schermo della tua TV. Due passaggi:",
+  "Lo ha chiesto Crumpet Store sulla tua TV. Continua solo se hai appena scansionato questo codice dallo schermo della tua TV. Due passaggi:",
   "1. Accedi a GOG",
   "Apri l'accesso a GOG",
   "Dopo l'accesso, GOG mostra una pagina vuota. Copia l'indirizzo di quella pagina, torna qui e incollalo sotto.",
@@ -88,7 +88,7 @@ const WORDS = {
  ],
  "ru": [
   "Вход в GOG для вашего телевизора",
-  "Об этом попросил Bilby на вашем телевизоре. Продолжайте, только если вы только что отсканировали этот код с экрана своего телевизора. Два шага:",
+  "Об этом попросил Crumpet Store на вашем телевизоре. Продолжайте, только если вы только что отсканировали этот код с экрана своего телевизора. Два шага:",
   "1. Войдите в GOG",
   "Открыть вход в GOG",
   "После входа GOG покажет пустую страницу. Скопируйте адрес этой страницы, вернитесь сюда и вставьте его ниже.",
@@ -101,7 +101,7 @@ const WORDS = {
  ],
  "zh": [
   "为你的电视登录 GOG",
-  "你电视上的 Bilby 请求进行此操作。只有在你刚刚从自己电视的屏幕上扫描了这个二维码时才继续。分两步：",
+  "你电视上的 Crumpet Store 请求进行此操作。只有在你刚刚从自己电视的屏幕上扫描了这个二维码时才继续。分两步：",
   "1. 登录 GOG",
   "打开 GOG 登录页面",
   "登录后，GOG 会显示一个空白页面。复制该页面的地址，回到这里并粘贴在下面。",
@@ -114,7 +114,7 @@ const WORDS = {
  ],
  "ja": [
   "テレビ用に GOG にサインイン",
-  "テレビの Bilby からの依頼です。ご自分のテレビの画面からこのコードを今読み取った場合にのみ進めてください。手順は 2 つです。",
+  "テレビの Crumpet Store からの依頼です。ご自分のテレビの画面からこのコードを今読み取った場合にのみ進めてください。手順は 2 つです。",
   "1. GOG にサインイン",
   "GOG のサインインを開く",
   "サインインすると、GOG は空白のページを表示します。そのページのアドレスをコピーし、ここに戻って下に貼り付けてください。",
@@ -127,7 +127,7 @@ const WORDS = {
  ],
  "ko": [
   "TV용 GOG 로그인",
-  "TV의 Bilby가 요청했습니다. 방금 본인 TV 화면에서 이 코드를 스캔한 경우에만 계속하세요. 두 단계입니다.",
+  "TV의 Crumpet Store가 요청했습니다. 방금 본인 TV 화면에서 이 코드를 스캔한 경우에만 계속하세요. 두 단계입니다.",
   "1. GOG에 로그인",
   "GOG 로그인 열기",
   "로그인하면 GOG가 빈 페이지를 보여 줍니다. 그 페이지의 주소를 복사한 뒤 여기로 돌아와 아래에 붙여 넣으세요.",
@@ -140,7 +140,7 @@ const WORDS = {
  ],
  "hi": [
   "अपने टीवी के लिए GOG में साइन इन करें",
-  "आपके टीवी के Bilby ने यह माँगा है। तभी आगे बढ़ें जब आपने यह कोड अभी-अभी अपने ही टीवी की स्क्रीन से स्कैन किया हो। दो चरण:",
+  "आपके टीवी के Crumpet Store ने यह माँगा है। तभी आगे बढ़ें जब आपने यह कोड अभी-अभी अपने ही टीवी की स्क्रीन से स्कैन किया हो। दो चरण:",
   "1. GOG में साइन इन करें",
   "GOG का साइन-इन खोलें",
   "साइन इन करने के बाद GOG एक खाली पेज दिखाता है। उस पेज का पता कॉपी करें, यहाँ वापस आएँ और नीचे पेस्ट करें।",
@@ -153,7 +153,7 @@ const WORDS = {
  ],
  "ar": [
   "سجّل الدخول إلى GOG لتلفازك",
-  "طلب ذلك Bilby على تلفازك. تابع فقط إذا كنت قد مسحت هذا الرمز للتو من شاشة تلفازك أنت. خطوتان:",
+  "طلب ذلك Crumpet Store على تلفازك. تابع فقط إذا كنت قد مسحت هذا الرمز للتو من شاشة تلفازك أنت. خطوتان:",
   "1. سجّل الدخول إلى GOG",
   "فتح تسجيل الدخول إلى GOG",
   "بعد تسجيل الدخول يعرض GOG صفحة فارغة. انسخ عنوان تلك الصفحة، ثم عد إلى هنا والصقه أدناه.",

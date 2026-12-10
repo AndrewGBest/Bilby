@@ -2,7 +2,7 @@ name: Canary
 
 # Every day, the real stores are asked one search each (crates/core/tests/live.rs).
 # The other tests never touch the network, so a store that changes what it answers
-# would break Bilby for everyone while they still pass. When one fails here, an issue
+# would break Crumpet Store for everyone while they still pass. When one fails here, an issue
 # says which; while one is open, later failures are added to it, not opened again.
 on:
   schedule:
@@ -54,7 +54,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          title="Canary: a store no longer answers as Bilby expects"
+          title="Canary: a store no longer answers as Crumpet Store expects"
           {
             echo "The daily check of the real stores failed ($RUN)."
             echo

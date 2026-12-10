@@ -5,7 +5,7 @@
 //! file, never a verdict on one app: a careful project on GitHub can be safer than a
 //! careless one anywhere.
 //!
-//! [The lines are Bilby's own wording of how each source works, written from what
+//! [The lines are Crumpet Store's own wording of how each source works, written from what
 //! the sources publish about themselves. Nobody at those sources has read them.]
 
 use crate::asset::Format;
@@ -95,7 +95,7 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         S::Gog => (Good, "GOG picks and tests every game it sells."),
         S::Winget => (Note, "Microsoft runs automatic checks, and moderators approve each listing."),
         S::Snap => (Note, "The Snap Store runs automatic checks. Few apps are reviewed by a person."),
-        S::Recipe => (Note, "Bilby's maintainers review the recipe, but nobody reviews the app."),
+        S::Recipe => (Note, "Crumpet Store's maintainers review the recipe, but nobody reviews the app."),
         S::Web => (Note, "Nobody reviews it. It is a website like any other."),
         S::GitHub | S::GitLab | S::Codeberg => (Risk, unreviewed.as_str()),
         S::Aur => (Risk, "The AUR has no review process. Other users can report bad packages."),
@@ -115,10 +115,10 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
     };
     let download = match kind {
         S::Pacman | S::Apt | S::Dnf | S::Zypper | S::Flathub | S::Snap | S::FDroid => (Good, signed.as_str()),
-        S::Homebrew | S::Winget => (Good, "Bilby checks that the download matches its listing."),
+        S::Homebrew | S::Winget => (Good, "Crumpet Store checks that the download matches its listing."),
         S::Steam | S::MacAppStore | S::MicrosoftStore | S::GooglePlay | S::Gog => (Good, by_store.as_str()),
         S::GitHub | S::GitLab | S::Codeberg | S::Own | S::Recipe => {
-            (Note, "Bilby verifies the download when the developer publishes a checksum.")
+            (Note, "Crumpet Store verifies the download when the developer publishes a checksum.")
         }
         S::Aur => (Note, "Downloads are checked only when the build script includes checksums."),
         S::Torrent => (
@@ -150,10 +150,10 @@ pub fn of_source(kind: SourceKind, system: &str) -> Vec<Fact> {
         S::Steam | S::MacAppStore | S::MicrosoftStore | S::GooglePlay => (Good, store_updates.as_str()),
         S::Web => (Good, "Always current. A website needs no updates."),
         S::Gog => (Note, "You update it yourself, from GOG."),
-        S::Torrent => (Note, "Bilby cannot update it. A newer version is another torrent."),
+        S::Torrent => (Note, "Crumpet Store cannot update it. A newer version is another torrent."),
         // snapd refreshes what it installed, several times a day, and asks nobody.
         S::Snap => (Good, "Updates by itself in the background. You do not need to do anything."),
-        _ => (Good, "Bilby updates it, based on your settings."),
+        _ => (Good, "Crumpet Store updates it, based on your settings."),
     };
     let five = [checks, builds, download, reach, updates];
     five.into_iter().zip(IN_ORDER).map(|((mark, text), about)| Fact { about, ..fact(mark, text) }).collect()
@@ -168,8 +168,8 @@ pub fn of_app(app: &AppSummary, option: Option<&InstallOption>, own: Vec<Fact>, 
     let listed = matches!(kind, SourceKind::GitHub | SourceKind::GitLab | SourceKind::Codeberg | SourceKind::Own);
     if let Some(option) = option.filter(|option| listed && option.plan.action != Action::ShowCommand) {
         facts[2] = match install::checkable_digest(&option.asset) {
-            Some(_) => fact(Mark::Good, "Bilby checks that the download is the genuine file."),
-            None => fact(Mark::Note, "Bilby cannot check this download. No checksum is published for it."),
+            Some(_) => fact(Mark::Good, "Crumpet Store checks that the download is the genuine file."),
+            None => fact(Mark::Note, "Crumpet Store cannot check this download. No checksum is published for it."),
         };
         // A Flatpak is sandboxed wherever it was fetched from.
         if option.plan.action == Action::FlatpakBundle {
@@ -199,7 +199,7 @@ pub fn of_app(app: &AppSummary, option: Option<&InstallOption>, own: Vec<Fact>, 
         }
         // Only fetched, never installed: the next version is fetched the same way.
         if option.plan.action == Action::Reveal {
-            facts[4] = fact(Mark::Note, "Bilby downloads new versions. You unpack and run them yourself.");
+            facts[4] = fact(Mark::Note, "Crumpet Store downloads new versions. You unpack and run them yourself.");
         }
     }
     // A torrent its maker offers (an image, a large download): the torrent comes
@@ -211,8 +211,8 @@ pub fn of_app(app: &AppSummary, option: Option<&InstallOption>, own: Vec<Fact>, 
             Mark::Good,
             &format!("The torrent comes from {from}, and every piece is checked against it as it arrives."),
         );
-        facts[3] = fact(Mark::Note, "Bilby only downloads it. Nothing in it is opened or installed.");
-        facts[4] = fact(Mark::Note, "Bilby cannot update it. A newer version is another download.");
+        facts[3] = fact(Mark::Note, "Crumpet Store only downloads it. Nothing in it is opened or installed.");
+        facts[4] = fact(Mark::Note, "Crumpet Store cannot update it. A newer version is another download.");
         let _ = option;
     }
     // A snap says for itself whether it is confined, and a Flatpak what it asks to
@@ -310,7 +310,7 @@ pub fn before_first_install(kind: SourceKind) -> Option<(String, String)> {
         ),
         SourceKind::Torrent => "Nobody reviews a torrent, and anyone can make one and name it anything. The download is checked against the torrent, which does not prove the files are what their names say. Programs from torrents are a common way for malware to spread. Open only what you trust.".to_string(),
         SourceKind::Own => "This app is on a list you added yourself. Nobody but the list's keeper vouches for it, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.".to_string(),
-        SourceKind::Recipe => "Bilby fetches this app from its maker's website by following a shared recipe. Nobody checks the app itself, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.".to_string(),
+        SourceKind::Recipe => "Crumpet Store fetches this app from its maker's website by following a shared recipe. Nobody checks the app itself, and it runs without a sandbox, so it can do whatever you can. Install only what you trust.".to_string(),
         _ => return None,
     };
     let title = match kind {
@@ -407,11 +407,11 @@ mod tests {
         // A package for the system, from GitHub: administrator rights, the whole system.
         let deb = said("app.deb", Format::Deb, Vec::new(), SourceKind::GitHub);
         assert!(deb[3].starts_with("Not sandboxed. Installing it needs administrator rights"), "{deb:?}");
-        assert_eq!(deb[4], "Bilby updates it, based on your settings.");
+        assert_eq!(deb[4], "Crumpet Store updates it, based on your settings.");
         // An archive is only fetched.
         let archive = said("app.tar.gz", Format::Archive, Vec::new(), SourceKind::GitHub);
         assert_eq!(archive[3], "Not sandboxed. It can access your files and anything else you can.");
-        assert_eq!(archive[4], "Bilby downloads new versions. You unpack and run them yourself.");
+        assert_eq!(archive[4], "Crumpet Store downloads new versions. You unpack and run them yourself.");
         // A snap's own confinement takes the place of the Snap Store's general line.
         let snap = said("app", Format::SnapStore, of_snap("classic"), SourceKind::Snap);
         assert_eq!(snap.len(), 5);

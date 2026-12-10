@@ -2,11 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>Bilby</string>
-    <key>CFBundleDisplayName</key><string>Bilby</string>
-    <key>CFBundleIdentifier</key><string>io.github.andrewgbest.bilby</string>
-    <key>CFBundleExecutable</key><string>bilby</string>
-    <key>CFBundleIconFile</key><string>bilby</string>
+    <key>CFBundleName</key><string>Crumpet Store</string>
+    <key>CFBundleDisplayName</key><string>Crumpet Store</string>
+    <key>CFBundleIdentifier</key><string>io.github.oncrumpet.store</string>
+    <key>CFBundleExecutable</key><string>crumpet-store</string>
+    <key>CFBundleIconFile</key><string>crumpet-store</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>__VERSION__</string>
     <key>CFBundleVersion</key><string>__VERSION__</string>

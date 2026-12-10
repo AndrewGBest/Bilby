@@ -2,7 +2,7 @@
 //!
 //! The recipes come from three places. The shared list is fetched from the public
 //! repository where people send theirs (see [`crate::recipe`]). The list bundled with
-//! this version of Bilby stands in when that cannot be fetched. And the person's own
+//! this version of Crumpet Store stands in when that cannot be fetched. And the person's own
 //! folder holds recipes they are writing or keep to themselves, which win over a
 //! shared one of the same id so that a mended recipe can be tried before it is sent.
 
@@ -41,7 +41,7 @@ impl Recipes {
     /// Every recipe in use: the person's own, then the shared ones they do not replace.
     pub fn all(&self) -> Vec<Recipe> {
         // A list that cannot be fetched, or that is not a list, must not empty the
-        // store: what came with Bilby is used instead, and is added to one that is.
+        // store: what came with Crumpet Store is used instead, and is added to one that is.
         let shared = self
             .shared
             .as_deref()
@@ -225,7 +225,7 @@ mod tests {
 
     #[test]
     fn with_no_list_to_fetch_the_bundled_one_is_used_and_the_persons_own_recipe_wins() {
-        // Nothing answers: the list that came with Bilby stands in.
+        // Nothing answers: the list that came with Crumpet Store stands in.
         let offline = Recipes::new(Arc::new(tide_web())).shared_at(Some(SHARED.into()));
         let bundled = crate::recipe::bundled();
         assert_eq!(offline.all().len(), bundled.len());

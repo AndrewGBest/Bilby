@@ -1,11 +1,11 @@
 ---
 name: release
-description: Release a new version of Bilby - changelog, version, CI, the Release workflow, and checking what was published. Only when the maintainer asks for a release.
+description: Release a new version of Crumpet Store - changelog, version, CI, the Release workflow, and checking what was published. Only when the maintainer asks for a release.
 disable-model-invocation: true
 argument-hint: "[version, like 0.1.41; default: the next patch version]"
 ---
 
-# Release Bilby
+# Release Crumpet Store
 
 Version asked for: `$ARGUMENTS` (if empty, the patch version after the one in
 `Cargo.toml`).
@@ -20,7 +20,7 @@ new version. So stop and say so at the first step that fails; never retry by del
    change (the files in `changelog.d/`, and any lines still under "Unreleased") to a
    new heading `## X.Y.Z (YYYY-MM-DD)` in `CHANGELOG.md` and empties the folder. Then
    read the new section: put related lines together, and compare with
-   `git log <last tag>..HEAD`, adding anything a person using Bilby would notice that
+   `git log <last tag>..HEAD`, adding anything a person using Crumpet Store would notice that
    is missing. This section becomes the release's notes.
 3. **Version.** Change `version` under `[workspace.package]` in `Cargo.toml`, then
    `cargo update --workspace --offline` so `Cargo.lock` follows.

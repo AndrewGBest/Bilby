@@ -34,7 +34,7 @@ impl Verdict {
 
 /// What a Windows installer's page says on a Linux that can be made to run it.
 pub const VIA_PROTON: &str =
-    "Made for Windows. Bilby sets it up to run here through Proton. Most programs work, not all.";
+    "Made for Windows. Crumpet Store sets it up to run here through Proton. Most programs work, not all.";
 
 pub fn evaluate(info: &AssetInfo, p: &Platform) -> Verdict {
     // A torrent can be downloaded on any system. Whether what is in it runs here is

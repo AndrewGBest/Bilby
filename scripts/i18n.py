@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bilby's translations: gather the English, write what Slint reads.
+"""Crumpet Store's translations: gather the English, write what Slint reads.
 
     python3 scripts/i18n.py          gather, then write the .po files
     python3 scripts/i18n.py --check  the same, but fail if anything would change or
@@ -37,7 +37,7 @@ LANGUAGES = {
 PUT_TOGETHER = [
     "Makers' websites",
     # One of the things that take room, in Settings.
-    "Bilby's cache",
+    "Crumpet Store's cache",
     # How many players a game's "runs on Linux" answer rests on.
     "{} players reported on it at ProtonDB.",
     # How another source of an app differs, and what an app costs where nothing does.
@@ -148,7 +148,7 @@ def rust_strings():
                 one_word = own and re.fullmatch(r"[A-Z][a-z]{2,}(…|\.)?", text)
                 # Commands, file contents and the like are not for people to read.
                 code = "\n" in text or re.search(r"[;=$<>|\\]|--|\./|^[a-z-]+ [a-z-]+ ", text)
-                if not (words or one_word) or code or text.startswith(("http", "/", "bilby ")):
+                if not (words or one_word) or code or text.startswith(("http", "/", "bilby ", "crumpet-store: ")):
                     continue
                 found.append(gap(text))
     return found

@@ -1,5 +1,5 @@
 //! Games on the person's store wishlists, brought into their favourites, where
-//! Bilby shows what they cost and says when one goes on sale (see `price_watch`).
+//! Crumpet Store shows what they cost and says when one goes on sale (see `price_watch`).
 //!
 //! Each game is brought once: what each wishlist has held is kept on this device,
 //! by store and account, and only a game not seen on it before is brought. So a game

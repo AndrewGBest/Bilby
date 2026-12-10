@@ -128,7 +128,7 @@ export struct TorrentFile {
     size: string,
 }
 
-// One torrent Bilby's own client has: what it is, how far it is in words, from 0
+// One torrent Crumpet Store's own client has: what it is, how far it is in words, from 0
 // to 1 (-1 when it is not arriving), and where it is once all of it is here.
 export struct Download {
     id: string,
@@ -177,7 +177,7 @@ export struct ActivityRow {
     progress: float,
     state: int,
     // What it is: 0 an app being installed, 1 the system's update, 2 a download
-    // of Bilby's own torrent client.
+    // of Crumpet Store's own torrent client.
     kind: int,
     // For a download that is all here: where it is.
     place: string,
@@ -185,7 +185,7 @@ export struct ActivityRow {
 
 // Something an app's makers wrote for the people who use it: its title, when and
 // by whom ("2026-11-20  ·  ConcernedApe"), how it begins, and where the rest is.
-// One of the sources Bilby uses, for Home's "Where your apps come from": its name
+// One of the sources Crumpet Store uses, for Home's "Where your apps come from": its name
 // and colour (a place in `Theme.source-hues`) and what it is doing for the person
 // ("212 owned", "5 of yours", "Not signed in").
 export struct SourceTile {
@@ -222,7 +222,7 @@ export struct NewsRow {
 
 // A run recipe that fits the open Windows program (or, with no id, "no recipe"):
 // its name, what people have said of it, its notes, whether the program is set up
-// with it, and whether it is what Bilby would use unasked.
+// with it, and whether it is what Crumpet Store would use unasked.
 // Something to read, by what it is called and its address: a licence an install
 // accepts.
 export struct LinkRow {
@@ -269,7 +269,7 @@ export struct SafetyFact {
 }
 
 export struct OptionRow {
-    // Another store installs it: nothing is downloaded or updated by Bilby.
+    // Another store installs it: nothing is downloaded or updated by Crumpet Store.
     handover: bool,
     file: string,
     label: string,
@@ -303,9 +303,9 @@ export struct ReviewRow {
     link: string,
     // Only its opening is shown: the rest is at the link.
     cut: bool,
-    // It is in another language than the person's, and Bilby can translate it.
+    // It is in another language than the person's, and Crumpet Store can translate it.
     translatable: bool,
-    // What is shown is Bilby's translation, not what was written.
+    // What is shown is Crumpet Store's translation, not what was written.
     translated: bool,
 }
 
@@ -458,7 +458,7 @@ export global Store {
     // the store, which knows how its source numbers its versions: "different" is not
     // "newer", and a step back is never called an update.
     pure callback newer(string, string, string) -> bool;
-    // The system asks for less motion, so Bilby moves less whatever its own setting.
+    // The system asks for less motion, so Crumpet Store moves less whatever its own setting.
     in property <bool> system-reduce-motion;
     in property <string> app-version;
 
@@ -554,7 +554,7 @@ export global Store {
     in property <[SourceSafety]> sources-safety;
     // The search plugins for torrents the person added, by name; and whether this
     // device can run them (it has Python).
-    // Which torrent client torrents go to: 0 Bilby's own (where it has one), 1 the
+    // Which torrent client torrents go to: 0 Crumpet Store's own (where it has one), 1 the
     // device's torrent app, 2 the person's qBittorrent, with where that is and what
     // it last said.
     in property <int> torrent-client;
@@ -574,10 +574,10 @@ export global Store {
     // On the page of something the Internet Archive holds: where the Archive says
     // how to have it removed ("" for anything else).
     in property <string> removal-link;
-    // Bilby's own client keeps sharing a torrent once all of it is here.
+    // Crumpet Store's own client keeps sharing a torrent once all of it is here.
     in property <bool> torrent-share;
     callback set-torrent-share(bool);
-    // Where a torrent Bilby fetched is, once all of it is here ("" otherwise).
+    // Where a torrent Crumpet Store fetched is, once all of it is here ("" otherwise).
     in property <string> torrent-place;
     callback show-torrent-files();
     // The page that offers to install what a torrent started from this one
@@ -596,7 +596,7 @@ export global Store {
     // What it brought, once all of it is here, and how many more files than listed.
     in property <[TorrentFile]> torrent-files;
     in property <int> torrent-files-more;
-    // Every torrent Bilby's own client has, for the Library.
+    // Every torrent Crumpet Store's own client has, for the Library.
     in property <[Download]> downloads;
     callback show-download-files(string);
     callback forget-download(string);
@@ -690,7 +690,7 @@ export global Store {
     // Home's "Where your apps come from": each source in use, in its colour.
     in property <[SourceTile]> home-sources;
     // "These are the same app": the person says the open listing and another are
-    // one, and Bilby files that with its makers under the person's GitHub name.
+    // one, and Crumpet Store files that with its makers under the person's GitHub name.
     // `same-state`: 0 choosing the other listing, 1 asking leave at GitHub to send
     // it (the sign-in's code shows in `signin-code`), 2 sending, 3 sent.
     in-out property <bool> same-open;
@@ -877,7 +877,7 @@ export global Store {
     in property <int> theme-mode;
     in property <bool> include-prereleases;
     in property <bool> show-ratings;
-    // Trailers play in Bilby's own window, with Cisco's OpenH264 (not on Android, where
+    // Trailers play in Crumpet Store's own window, with Cisco's OpenH264 (not on Android, where
     // another player always has them), and whether that is switched on.
     in property <bool> plays-trailers;
     // The number the ratings service knows this device's reviews by, once one was
@@ -944,14 +944,9 @@ export global Store {
     in property <bool> ask-where;
     // A newer release of the store itself that has a file for this device, "" when none.
     in property <string> store-update;
-    // That newer release is Crumpet Store, which Bilby became (from 0.6.0).
-    in property <bool> store-update-renamed;
-    // On a phone or a TV box with Android: Bilby is becoming Crumpet Store, another app
-    // that cannot read Bilby's files, so the person carries them over by copying.
-    in property <bool> move-to-crumpet;
-    // What is copied for that (library, favourites, settings; no sign-ins), filled in
-    // when asked for.
-    in property <string> move-text;
+    // On Android, where Crumpet Store is a new app beside Bilby and cannot read its
+    // files: what Bilby copied (library, favourites, settings) can be pasted in.
+    in property <bool> from-bilby;
     // GitHub's remaining request allowance, in words. Empty until known.
     in property <string> quota-text;
     // First run: explain what this store is before anything is installed.
@@ -1049,10 +1044,10 @@ export global Store {
     callback search(string);
     // Out of a search and back to Home: the box emptied, the results put away.
     callback leave-search();
-    // The languages Bilby comes in, "System" first; `on` marks the one chosen.
+    // The languages Crumpet Store comes in, "System" first; `on` marks the one chosen.
     in property <[SourceChoice]> languages;
     in property <string> language-name;
-    // The text is in Chinese, Japanese or Korean: drawn with the CJK font Bilby
+    // The text is in Chinese, Japanese or Korean: drawn with the CJK font Crumpet Store
     // carries, which a system may not have (see main.slint).
     in property <bool> cjk-text;
     // By code ("fr"); empty for the system's own.
@@ -1129,7 +1124,7 @@ export global Store {
     // 2 never.
     in property <int> app-auto-update;
     callback set-app-auto-update(int);
-    // How often to look for updates while Bilby stays open: 0 only when it opens,
+    // How often to look for updates while Crumpet Store stays open: 0 only when it opens,
     // 1 every hour, 2 every 4 hours, 3 every day.
     in property <int> check-every;
     callback set-check-every(int);
@@ -1142,7 +1137,7 @@ export global Store {
     callback set-prereleases(bool);
     callback set-ratings(bool);
     callback set-openh264(bool);
-    // Bilby's licence and the notices it owes, opened as a file.
+    // Crumpet Store's licence and the notices it owes, opened as a file.
     callback open-licences();
     callback set-check-on-start(bool);
     callback open-downloads();
@@ -1174,8 +1169,8 @@ export global Store {
     callback view-store-update();
     // Look for a newer version of the store itself, and say what was found.
     callback check-store-update();
-    // Fill in `move-text` for copying to Crumpet Store.
-    callback prepare-move();
+    // Take in what Bilby copied for Crumpet Store (see `from-bilby`).
+    callback paste-from-bilby(string);
     callback set-interface(int);
     callback set-source(string, bool);
     // Choose the downloads folder with the system's dialog, or set it by its path

@@ -14,7 +14,7 @@ use slint::{ComponentHandle, Model};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
-/// The language's own name, for one of Bilby's codes ("Deutsch").
+/// The language's own name, for one of Crumpet Store's codes ("Deutsch").
 fn name_of(language: &str) -> String {
     let own = crate::i18n::languages().into_iter().find(|(code, _)| *code == language);
     own.map_or_else(|| language.to_string(), |(_, name)| name.to_string())
@@ -53,8 +53,8 @@ impl App {
         }
         // Asked first: it is a download, and the person should know what and why.
         let said = match missing.len() {
-            1 => "To translate this, Bilby needs a language pack, about 25 MB. It is fetched once, from Bilby's own copies of the open translation models Firefox uses. The translating itself happens on this device: no part of a review is sent anywhere.",
-            _ => "To translate this, Bilby needs two language packs, about 50 MB together. They are fetched once, from Bilby's own copies of the open translation models Firefox uses. The translating itself happens on this device: no part of a review is sent anywhere.",
+            1 => "To translate this, Crumpet Store needs a language pack, about 25 MB. It is fetched once, from Crumpet Store's own copies of the open translation models Firefox uses. The translating itself happens on this device: no part of a review is sent anywhere.",
+            _ => "To translate this, Crumpet Store needs two language packs, about 50 MB together. They are fetched once, from Crumpet Store's own copies of the open translation models Firefox uses. The translating itself happens on this device: no part of a review is sent anywhere.",
         };
         self.ask(ui, 1, "Download a language pack?", said, Guarded::FetchPacks(index));
         store.set_gate_no(l("Not now"));
@@ -155,7 +155,7 @@ impl App {
         let kept = written.clone();
         self.job(
             move |app| -> crumpet_fetch::Result<(String, String)> {
-                // (A store's verdict in place of a title is Bilby's own text, already
+                // (A store's verdict in place of a title is Crumpet Store's own text, already
                 // in the person's language.)
                 let title = match written.stars {
                     0 => written.title.clone(),
@@ -202,7 +202,7 @@ impl App {
         if here.is_empty() {
             return String::new();
         }
-        // (A pack's languages by Bilby's own codes: Chinese is "zh" here.)
+        // (A pack's languages by Crumpet Store's own codes: Chinese is "zh" here.)
         let ours = |code: &str| name_of(if code == "zh-Hans" { "zh" } else { code });
         let named: Vec<String> = here.iter().map(|(from, to, _)| format!("{} → {}", ours(from), ours(to))).collect();
         let room: u64 = here.iter().map(|(_, _, room)| room).sum();
@@ -225,7 +225,9 @@ impl App {
         // Said as it turned out: a file something still holds open stays (on Windows).
         match translate::packs_here(self.translator.packs()).is_empty() {
             true => self.toast(ui, "The language packs were removed", false),
-            false => self.toast(ui, "Some language packs could not be removed. Close Bilby and try again.", true),
+            false => {
+                self.toast(ui, "Some language packs could not be removed. Close Crumpet Store and try again.", true)
+            }
         }
     }
 }

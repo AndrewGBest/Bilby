@@ -2,7 +2,7 @@
 //! Home's "Room on this device", a way in to removing what is no longer wanted.
 //!
 //! What an app takes is what is on disk of its own: a Flatpak app's own folder (not
-//! the runtimes it shares with others), what Bilby put in place for it, and the size
+//! the runtimes it shares with others), what Crumpet Store put in place for it, and the size
 //! Steam records for a game it installed.
 
 use std::path::{Path, PathBuf};

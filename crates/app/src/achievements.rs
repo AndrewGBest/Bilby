@@ -9,7 +9,7 @@ use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
 impl App {
-    /// A game's page was opened: where it is a Steam game the person owns and Bilby
+    /// A game's page was opened: where it is a Steam game the person owns and Crumpet Store
     /// keeps a Steam Web API key for their account, Steam is asked which of its
     /// achievements they have. Asked each time the page is opened, so that one
     /// earned meanwhile is there.
@@ -54,9 +54,9 @@ impl App {
                         let why = match e {
                             crumpet_fetch::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
                             crumpet_fetch::Error::Network(_) => "the network".to_string(),              // (not shown)
-                            _ => "an answer that could not be read".to_string(),                     // (not shown)
+                            _ => "an answer that could not be read".to_string(),                        // (not shown)
                         };
-                        eprintln!("bilby: Steam did not say which achievements were earned: {why}");
+                        eprintln!("crumpet-store: Steam did not say which achievements were earned: {why}");
                     }
                 }
             },
@@ -103,9 +103,9 @@ impl App {
                         let why = match e {
                             crumpet_fetch::Error::Status { code, .. } => format!("it answered {code}"), // (not shown)
                             crumpet_fetch::Error::Network(_) => "the network".to_string(),              // (not shown)
-                            _ => "an answer that could not be read".to_string(),                     // (not shown)
+                            _ => "an answer that could not be read".to_string(),                        // (not shown)
                         };
-                        eprintln!("bilby: GOG did not say which achievements were earned: {why}");
+                        eprintln!("crumpet-store: GOG did not say which achievements were earned: {why}");
                     }
                 }
             },
@@ -123,9 +123,10 @@ impl App {
         let lock = self.saves_locks.lock().unwrap().entry(game).or_default().clone();
         let _one_at_a_time = lock.lock().unwrap_or_else(|e| e.into_inner());
         let folder = self.dirs.cache.join("gog-saves");
-        let noted: Option<crumpet_fetch::gog_saves::Setup> = std::fs::read_to_string(folder.join(format!("{game}.json")))
-            .ok()
-            .and_then(|text| serde_json::from_str(&text).ok());
+        let noted: Option<crumpet_fetch::gog_saves::Setup> =
+            std::fs::read_to_string(folder.join(format!("{game}.json")))
+                .ok()
+                .and_then(|text| serde_json::from_str(&text).ok());
         let client = match noted {
             Some(setup) => setup.client,
             None => crumpet_fetch::gog_saves::client_of(self.catalog().http().as_ref(), &folder, game)?,
@@ -170,7 +171,8 @@ impl App {
                 let when = match one.earned {
                     Some(0) => crate::l("Earned"),
                     Some(at) => {
-                        let ago = crumpet_fetch::model::age_label(&crumpet_fetch::model::date_from_unix(at as i64), now);
+                        let ago =
+                            crumpet_fetch::model::age_label(&crumpet_fetch::model::date_from_unix(at as i64), now);
                         // "3 days ago" is put into the person's language first, as in
                         // `played_text`.
                         crate::l(format!("Earned {}", crate::l(ago)))
@@ -222,7 +224,7 @@ pub(crate) fn clear_achievements(ui: &AppWindow) {
     store.set_achievements_hidden(SharedString::new());
 }
 
-/// A language of Bilby's as GOG names it for its words (`de-DE`): English where GOG
+/// A language of Crumpet Store's as GOG names it for its words (`de-DE`): English where GOG
 /// has none of its own.
 fn gog_locale(code: &str) -> &'static str {
     match code {

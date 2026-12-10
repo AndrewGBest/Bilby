@@ -1,7 +1,7 @@
-//! Lists of apps people bring to a device: the list Bilby saves (to carry one's apps to
+//! Lists of apps people bring to a device: the list Crumpet Store saves (to carry one's apps to
 //! another device), or `winget export`'s file from a Windows computer, to move from
 //! Windows in one step. Each app is taken as it is where it can be installed here, or
-//! as the version this device has of the same app (Bilby's list of well-known apps
+//! as the version this device has of the same app (Crumpet Store's list of well-known apps
 //! names each by its ids at every store); one with neither is counted, not offered.
 
 use crate::essentials;
@@ -17,7 +17,7 @@ pub struct Wanted {
     pub name: String,
 }
 
-/// The apps on a list: Bilby's own (`state::Backup`), or winget's export. `None` for
+/// The apps on a list: Crumpet Store's own (`state::Backup`), or winget's export. `None` for
 /// anything else.
 pub fn read(text: &str) -> Option<Vec<Wanted>> {
     if let Ok(backup) = serde_json::from_str::<crate::state::Backup>(text) {
@@ -69,7 +69,7 @@ pub struct Here {
 }
 
 /// The apps of a list as this device can have them: the same id where its store is in
-/// use here, else this device's version of the same app (by Bilby's list of well-known
+/// use here, else this device's version of the same app (by Crumpet Store's list of well-known
 /// apps), else missing. A name already taken (two ids of one app) is not repeated.
 pub fn for_here(wanted: Vec<Wanted>, sources: &[SourceKind], platform: &Platform) -> Here {
     let mut here = Here::default();

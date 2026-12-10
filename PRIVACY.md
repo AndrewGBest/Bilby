@@ -1,47 +1,47 @@
 # Privacy
 
-Bilby is an app store that runs entirely on your device. This is what that means for
+Crumpet Store is an app store that runs entirely on your device. This is what that means for
 what is known about you.
 
-## What Bilby's makers learn
+## What Crumpet Store's makers learn
 
-Nothing. Bilby has no server, no account and no tracking of its own, and sends
+Nothing. Crumpet Store has no server, no account and no tracking of its own, and sends
 nothing to the people who make it: no usage figures, no crash reports, no device id.
-There is nobody at Bilby to ask for your data, because there is none.
+There is nobody at Crumpet Store to ask for your data, because there is none.
 
 That is how it is today. Three things are planned that would change it for those who
 use them, and none exists yet:
 
-- **An optional Bilby account**, added in Settings like the sign-ins to GitHub, Steam
-  or GOG, with extra features, some free and some paid. Whoever makes one tells Bilby
+- **An optional Crumpet Store account**, added in Settings like the sign-ins to GitHub, Steam
+  or GOG, with extra features, some free and some paid. Whoever makes one tells Crumpet Store
   what the account needs; whoever does not tells it nothing.
 - **Affiliate links.** Going to a store through one tells that store you came from
-  Bilby.
+  Crumpet Store.
 - **Sponsored apps**: apps their makers paid to have shown.
 
 Affiliate links and sponsored apps can be switched off completely in Settings. Each of
 the three will have its own switch there and will be described on this page, with
 exactly what it sends and to whom, before it ships. With all of them off, and without
-an account, Bilby works as it does today and its makers learn nothing.
+an account, Crumpet Store works as it does today and its makers learn nothing.
 
 ## What stays on your device
 
-Your library, your settings and your search history are kept in one file in Bilby's
+Your library, your settings and your search history are kept in one file in Crumpet Store's
 folder on your device, readable only by you. Uninstalling
-Bilby and removing that folder removes them.
+Crumpet Store and removing that folder removes them.
 
 Sign-ins (a GitHub sign-in, GOG's key to your account there, a torrent client's password,
 a Prowlarr or Jackett key) are
 kept in your system's keyring where there is one: encrypted, opened by your login, and
-not in Bilby's own files, so not in a backup or a synced folder of them either. Where
+not in Crumpet Store's own files, so not in a backup or a synced folder of them either. Where
 no keyring answers, they are kept in a file only you can read, and Settings › Accounts
 says so and shows the keyrings your system can install. Signing out removes a sign-in
-from the keyring. Removing Bilby without signing out does not: what is left is listed
-under "Bilby" in your keyring's own app, where it can be removed.
+from the keyring. Removing Crumpet Store without signing out does not: what is left is listed
+under "Crumpet Store" in your keyring's own app, where it can be removed.
 
-## Whom Bilby talks to, for you
+## Whom Crumpet Store talks to, for you
 
-To find, install and update apps, Bilby talks directly to the stores and sites they
+To find, install and update apps, Crumpet Store talks directly to the stores and sites they
 come from, as a web browser would. Each of them sees your network address and what
 was asked of it, and its own privacy policy applies. The
 [README](README.md#your-privacy) lists every one, when, and what it learns; in short:
@@ -55,9 +55,9 @@ was asked of it, and its own privacy policy applies. The
   from or into a language: GitHub learns that a pack was fetched and for which two
   languages (the review itself is translated on your device and goes nowhere);
 - GitHub Pages, when you sign in to a store on a TV with your phone: your phone
-  opens a small page kept there for Bilby. The page is sent nothing of yours; what
+  opens a small page kept there for Crumpet Store. The page is sent nothing of yours; what
   it hands your TV is sealed with a key shown only in the code on your TV's screen;
-- GOG's cloud, for a GOG game Bilby runs through Proton that has cloud saves, when
+- GOG's cloud, for a GOG game Crumpet Store runs through Proton that has cloud saves, when
   you have signed in to GOG: the game's saves are sent there after it ends and
   brought from there before it starts, as GOG's own app does. Nothing is deleted
   there or on your device, and before a save is replaced on either side a copy of
@@ -81,7 +81,7 @@ was asked of it, and its own privacy policy applies. The
 
 ## Reviews
 
-A review written in Bilby for an app the GNOME and KDE ratings service covers goes to
+A review written in Crumpet Store for an app the GNOME and KDE ratings service covers goes to
 that service, with the name you chose and a random number made on your device. To have
 your reviews removed, give the service that number (Settings › Privacy shows it), as
 [its privacy page](https://odrs.gnome.org/privacy) describes. A review posted on Steam
@@ -89,5 +89,5 @@ or GOG is under your account there, and is removed there.
 
 ## Questions
 
-Open an issue at https://github.com/AndrewGBest/Bilby/issues. For anything you would
+Open an issue at https://github.com/OnCrumpet/store/issues. For anything you would
 rather not say in public, see [SECURITY.md](SECURITY.md).

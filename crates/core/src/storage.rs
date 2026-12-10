@@ -68,7 +68,7 @@ pub fn measure(dirs: &Dirs, downloads: &Path, library: &[InstalledApp]) -> Repor
     };
     room("Downloads", downloads.to_path_buf());
     room("Windows apps", crate::winrun::root(dirs));
-    room("Bilby's cache", dirs.cache.clone());
+    room("Crumpet Store's cache", dirs.cache.clone());
     // The apps placed as one file, each by its own size.
     let mut placed = 0;
     for app in library.iter().filter(|app| app.store_managed) {
@@ -107,7 +107,7 @@ pub fn measure(dirs: &Dirs, downloads: &Path, library: &[InstalledApp]) -> Repor
         }
     }
     // Parts of downloads that were never finished and that nothing will carry on: a
-    // paused one is forgotten when Bilby closes, and a newer version has another
+    // paused one is forgotten when Crumpet Store closes, and a newer version has another
     // address. (A day old, so that one going on or paused just now is left alone.)
     if let Ok(entries) = std::fs::read_dir(downloads) {
         for entry in entries.flatten() {
@@ -183,7 +183,7 @@ mod tests {
 
         let report = measure(&dirs, &dirs.downloads, &library);
         let rooms: Vec<(&str, u64)> = report.rooms.iter().map(|room| (room.what, room.bytes)).collect();
-        assert_eq!(rooms, [("Apps that run as one file", 9_000), ("Downloads", 8_700), ("Bilby's cache", 400)]);
+        assert_eq!(rooms, [("Apps that run as one file", 9_000), ("Downloads", 8_700), ("Crumpet Store's cache", 400)]);
         assert_eq!(report.largest, [("tidewave".to_string(), 9_000)]);
         assert_eq!(report.leftovers, [(dirs.downloads.join("harbor_2.1_amd64.deb"), 5_000)]);
 

@@ -1,7 +1,7 @@
-// What Bilby's sign-in page does, all of it. Kept short so that it can be read.
+// What Crumpet Store's sign-in page does, all of it. Kept short so that it can be read.
 //
 // The address this page was opened with ends in "#to=…&k=…&s=…&l=…", put there by
-// the Bilby on the TV and shown as a QR code. A browser keeps what comes after "#"
+// the Crumpet Store on the TV and shown as a QR code. A browser keeps what comes after "#"
 // to itself: it is not sent to this page's server or to anyone. "k" is a key only
 // that TV has; "to" is the TV's own address on the home network.
 //

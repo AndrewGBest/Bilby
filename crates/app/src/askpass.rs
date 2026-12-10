@@ -3,14 +3,14 @@
 //! Changing the system (its packages, a new release of it) needs the password of
 //! someone allowed to. On a desk the system's own prompt asks for it; on a TV that
 //! prompt is a box nobody can type in, because a remote has no letters. So in the TV
-//! layout Bilby asks itself, with its on-screen keyboard, and hands the answer to
+//! layout Crumpet Store asks itself, with its on-screen keyboard, and hands the answer to
 //! `sudo`, which asks through a helper program of the caller's choosing.
 //!
 //! The pieces, all in a folder only this person can read:
 //! * `pkexec`: stands in for the system's prompt. In the TV layout it runs the command
 //!   through `sudo`; otherwise it runs the real `pkexec`.
 //! * `ask`: what `sudo` runs to get the password. It reads it from a pipe.
-//! * the pipe: Bilby waits at its other end, and asks on screen when `ask` turns up.
+//! * the pipe: Crumpet Store waits at its other end, and asks on screen when `ask` turns up.
 //!
 //! The password goes from the screen to `sudo` and nowhere else; nothing is kept.
 
@@ -60,12 +60,12 @@ pub fn set_up(dir: &Path) -> Option<Asking> {
     };
     program(
         &ask,
-        format!("#!/bin/sh\n# Bilby: the password, as typed on screen.\nword=$(cat '{}')\n[ -n \"$word\" ] || exit 1\nprintf '%s\\n' \"$word\"\n", asking.pipe.display()),
+        format!("#!/bin/sh\n# Crumpet Store: the password, as typed on screen.\nword=$(cat '{}')\n[ -n \"$word\" ] || exit 1\nprintf '%s\\n' \"$word\"\n", asking.pipe.display()),
     )?;
     program(
         &asking.elevate,
         format!(
-            "#!/bin/sh\n# Bilby: in the TV layout the password is asked for on screen; otherwise by the system.\n\
+            "#!/bin/sh\n# Crumpet Store: in the TV layout the password is asked for on screen; otherwise by the system.\n\
              [ -f '{tv}' ] || exec pkexec \"$@\"\n\
              rm -f '{cancelled}'\n\
              SUDO_ASKPASS='{ask}' sudo -A -- \"$@\"\n\
@@ -86,7 +86,7 @@ pub fn set_up(_dir: &Path) -> Option<Asking> {
 }
 
 impl Asking {
-    /// Say whether the TV layout is showing: only then does Bilby ask itself.
+    /// Say whether the TV layout is showing: only then does Crumpet Store ask itself.
     pub fn on_tv(&self, tv: bool) {
         let _ = if tv { std::fs::write(&self.tv, b"") } else { std::fs::remove_file(&self.tv) };
     }

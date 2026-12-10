@@ -1,4 +1,4 @@
-//! One Bilby at a time.
+//! One Crumpet Store at a time.
 //!
 //! With the store kept in the system tray, opening it again from the app menu must
 //! bring back the one that is running, not start a second. The first to start listens
@@ -124,7 +124,7 @@ pub fn listen(listening: Listening, heard: impl Fn(String) + Send + 'static) {
             if reader.read_line(&mut line).is_err() {
                 continue;
             }
-            // Only another Bilby of the same person's says this; whatever else knocks
+            // Only another Crumpet Store of the same person's says this; whatever else knocks
             // gets no answer.
             let Some(rest) = line.trim_end().strip_prefix(HELLO) else { continue };
             let Some(message) = rest.strip_prefix(word.as_str()).and_then(|rest| rest.strip_prefix(' ')) else {
@@ -200,7 +200,7 @@ mod tests {
         assert!(heard.recv_timeout(Duration::from_millis(500)).is_err(), "nothing heard without the word");
 
         // A note left by a store that is gone, or pointing at something that is not
-        // Bilby, does not stop the next one starting.
+        // Crumpet Store, does not stop the next one starting.
         let other = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
         std::fs::write(note(&cache), other.local_addr().unwrap().port().to_string()).unwrap();
         std::thread::spawn(move || {

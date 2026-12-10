@@ -84,8 +84,8 @@ pub fn archive_as_apps(found: &[(crate::torrent_search::Found, String)], limit: 
 pub fn rights_note(torrent: &Torrent) -> String {
     match torrent.rights.as_str() {
         "" => String::new(),
-        crate::archive::UNSTATED => "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Bilby.".to_string(),
-        licence => format!("Its uploader tagged it as free to share ({licence}). Nobody has checked that tag. It is held by the Internet Archive, not by Bilby."),
+        crate::archive::UNSTATED => "Its uploader stated no rights for it: nobody has said it may be shared. It is held by the Internet Archive, not by Crumpet Store.".to_string(),
+        licence => format!("Its uploader tagged it as free to share ({licence}). Nobody has checked that tag. It is held by the Internet Archive, not by Crumpet Store."),
     }
 }
 
@@ -196,7 +196,7 @@ impl Source for Torrents {
 
     fn summary(&self, key: &str) -> Result<AppSummary> {
         let torrent = crate::torrent::remembered(key).ok_or_else(|| {
-            Error::NotFound("Bilby has not been given that torrent. Paste its magnet link.".to_string())
+            Error::NotFound("Crumpet Store has not been given that torrent. Paste its magnet link.".to_string())
         })?;
         let app = summary_of(&torrent);
         Ok(app)
@@ -204,7 +204,7 @@ impl Source for Torrents {
 
     fn releases(&self, key: &str) -> Result<Vec<Release>> {
         let torrent = crate::torrent::remembered(key).ok_or_else(|| {
-            Error::NotFound("Bilby has not been given that torrent. Paste its magnet link.".to_string())
+            Error::NotFound("Crumpet Store has not been given that torrent. Paste its magnet link.".to_string())
         })?;
         // The torrent itself, to download. Once it has been, also each file it
         // brought that the store knows how to install, to be installed from where

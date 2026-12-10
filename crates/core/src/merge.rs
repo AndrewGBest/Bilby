@@ -48,7 +48,7 @@ impl Why {
 
 /// What is said instead where the store's own list of well-known apps names this
 /// source as the one for a system like this.
-pub const RECOMMENDED: &str = "This source is shown first because it is the one Bilby's own list of well-known apps names for a system like this.";
+pub const RECOMMENDED: &str = "This source is shown first because it is the one Crumpet Store's own list of well-known apps names for a system like this.";
 
 impl Group {
     /// Every entry, the one shown first.
@@ -181,7 +181,7 @@ pub fn known_same(a: &crate::model::AppId, b: &crate::model::AppId) -> bool {
 }
 
 /// Regions a game is published for one by one in winget ("RiotGames.LeagueOfLegends.EUW"):
-/// one game, which Bilby shows once.
+/// one game, which Crumpet Store shows once.
 const REGIONS: &[&str] = &[
     "EUW", "EUNE", "NA", "BR", "LAN", "LAS", "OCE", "RU", "TR", "JP", "KR", "PBE", "SG", "PH", "TW", "VN", "TH", "ME",
 ];

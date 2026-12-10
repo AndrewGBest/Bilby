@@ -1,10 +1,10 @@
-//! Bilby in German, page by page: nothing on screen is left in English that has a
+//! Crumpet Store in German, page by page: nothing on screen is left in English that has a
 //! German translation, and nothing the code says goes untranslated. Its own test
 //! program, since the language in use is one for the whole program.
 
-use crumpet_store::{build, i18n, Options, Shell, Store};
 use crumpet_fetch::install::Dirs;
 use crumpet_fetch::Platform;
+use crumpet_store::{build, i18n, Options, Shell, Store};
 use i_slint_backend_testing::ElementQuery;
 use slint::ComponentHandle;
 use std::collections::{BTreeMap, BTreeSet};

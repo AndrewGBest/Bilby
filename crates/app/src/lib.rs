@@ -187,7 +187,7 @@ pub struct App {
     /// Running on the device it describes, not showing a preview of another: then the
     /// system's own language is the one to follow.
     real_device: bool,
-    /// The system asks for less motion (read once, as Bilby starts; never in a
+    /// The system asks for less motion (read once, as Crumpet Store starts; never in a
     /// preview of another device).
     system_motion: bool,
     /// What the device was found to be, before any choice of layout was applied.
@@ -459,7 +459,7 @@ pub struct App {
     /// of app it described, where either applies (see `Catalog::search`); and whether
     /// what was meant was put ahead of what the words found.
     search_said: Mutex<(Option<String>, Option<String>, bool)>,
-    /// A newer Bilby is in place and the person has yet to be asked about
+    /// A newer Crumpet Store is in place and the person has yet to be asked about
     /// restarting into it (its version), or has said yes while something was still
     /// being installed: both wait until nothing is.
     restart_to_ask: Mutex<Option<String>>,
@@ -484,7 +484,7 @@ pub struct App {
     recipe_pieces: Mutex<Option<(String, Vec<String>)>>,
     /// The list of downloads is being looked at again in a moment.
     watching_downloads: std::sync::atomic::AtomicBool,
-    /// Bilby's own torrent client, where it has one (not on Android).
+    /// Crumpet Store's own torrent client, where it has one (not on Android).
     torrents: Option<Arc<dyn crumpet_fetch::torrent::Client>>,
     /// AUR packages waiting to be updated one after another ("Update all").
     aur_queue: Mutex<VecDeque<String>>,
@@ -532,7 +532,7 @@ pub struct App {
 }
 
 /// The store's icon, written beside its app-menu entry.
-const ICON_PNG: &[u8] = include_bytes!("../../../packaging/bilby.png");
+const ICON_PNG: &[u8] = include_bytes!("../../../packaging/crumpet-store.png");
 
 impl App {
     fn catalog(&self) -> Arc<Catalog> {
@@ -623,10 +623,10 @@ impl App {
 
 pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     // The window says which app it belongs to, by the name of the store's own menu
-    // entry: the desktop then gives it Bilby's icon (in the title bar, the task bar
+    // entry: the desktop then gives it Crumpet Store's icon (in the title bar, the task bar
     // and the window switcher) where it would otherwise show a stand-in.
     #[cfg(target_os = "linux")]
-    let _ = slint::set_xdg_app_id("bilby");
+    let _ = slint::set_xdg_app_id(crumpet_fetch::install::SELF_ID);
     // An AppImage says where its file is. A demo, a preview of another device or a
     // screenshot run is not a real start and adds nothing to the app menu.
     let real = !options.demo && options.platform.is_none() && options.screenshot.is_none();
@@ -641,7 +641,7 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     }
     // An older copy, started from a shortcut that still points at it, hands over to
     // the newer one the store has since placed, so an update is never undone by the
-    // way Bilby happens to be opened.
+    // way Crumpet Store happens to be opened.
     if real {
         if let Some(newer) = newer_own_copy(&options) {
             let mut command = std::process::Command::new(&newer);
@@ -653,7 +653,7 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             }
         }
     }
-    // One Bilby at a time: with one already running (in the system tray, perhaps),
+    // One Crumpet Store at a time: with one already running (in the system tray, perhaps),
     // this start tells it what was asked for and leaves.
     let mut later_starts = None;
     if real && options.dirs.is_none() && options.state_file.is_none() {
@@ -687,7 +687,7 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             });
         });
     }
-    // Downloads that were going when Bilby was last closed go on by themselves
+    // Downloads that were going when Crumpet Store was last closed go on by themselves
     // (see `own_torrent_client`): once they have had a moment to start, the
     // Library lists them. (Also when a picture of the window is being taken.)
     if !options.demo && options.platform.is_none() && !options.inline {
@@ -706,7 +706,11 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
         let (closing, weak) = (app.clone(), ui.as_weak());
         ui.window().on_close_requested(move || match weak.upgrade().filter(|ui| closing.working(ui)) {
             Some(ui) => {
-                closing.toast(&ui, "Something is still being installed. Close Bilby when it has finished.", true);
+                closing.toast(
+                    &ui,
+                    "Something is still being installed. Close Crumpet Store when it has finished.",
+                    true,
+                );
                 slint::CloseRequestResponse::KeepWindowShown
             }
             None => slint::CloseRequestResponse::HideWindow,
@@ -840,6 +844,6 @@ fn android_main(android_app: slint::android::AndroidApp) {
         ..Default::default()
     };
     if let Err(e) = run(options) {
-        eprintln!("bilby: {e}");
+        eprintln!("crumpet-store: {e}");
     }
 }

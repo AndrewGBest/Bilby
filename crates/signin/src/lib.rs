@@ -380,7 +380,7 @@ pub fn run(site: Site, data_dir: &Path, unseen: bool) -> ! {
             if site == Site::Gog {
                 // [Any frame's move is seen here, not only the window's own: a frame
                 // of the human check could send itself to this address with a code of
-                // its maker's and have Bilby signed in to another account. The check's
+                // its maker's and have Crumpet Store signed in to another account. The check's
                 // makers are trusted not to. The window library says only where a
                 // move goes, not which frame makes it.]
                 if let Some(result) = gog_result(&url) {
@@ -694,7 +694,7 @@ pub fn run_key(task: apikey::Task, data_dir: &Path) -> ! {
 
     let mut patience = Instant::now() + task.patience();
     // Asked for in this run (Steam waited on the phone, or the person was shown the
-    // page to do it there): a key that then appears is one Bilby made.
+    // page to do it there): a key that then appears is one Crumpet Store made.
     let mut asked_for = false;
     // On Steam's sign-in page. The first visit to the community site after signing
     // in on the store comes here, and Steam's page sends the window on, signed in,

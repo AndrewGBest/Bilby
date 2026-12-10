@@ -40,7 +40,7 @@ for (const language of ['__proto__', 'constructor']) {
 if (s.asked(`#to=10.0.0.5:80/${secret}&k=short&s=gog`) || s.asked(`#to=10.0.0.5:80/${secret}&k=${key}&s=steam`)) wrong += console.log('a bad key or sign-in was taken') || 1;
 
 // The same key, nonce and words must always seal to the same thing: vector.json holds
-// one such sealing, and Bilby's own test opens it.
+// one such sealing, and Crumpet Store's own test opens it.
 const vector = JSON.parse(readFileSync(new URL('./vector.json', import.meta.url), 'utf8'));
 const sealed = await s.seal(s.fromLetters(vector.key), vector.words, s.fromLetters(vector.nonce));
 if (sealed !== vector.sealed) wrong += console.log('sealing has changed') || 1;

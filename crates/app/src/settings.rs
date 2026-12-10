@@ -154,13 +154,15 @@ pub(crate) fn make_catalog(platform: &Platform, demo: bool, settings: &Settings,
         adult_on_home: settings.adult_on_home,
         up_to_age: settings.family_age,
     });
-    // In the language Bilby is being shown in, which is set before any catalog is made.
+    // In the language Crumpet Store is being shown in, which is set before any catalog is made.
     catalog.use_flatpak(dirs.flatpak_roots.clone(), i18n::language());
     Arc::new(catalog)
 }
 
 /// The file a list of apps is saved to and brought in from, in the downloads folder.
-pub(crate) const APP_LIST: &str = "bilby-apps.json"; // (not shown)
+pub(crate) const APP_LIST: &str = "crumpet-store-apps.json"; // (not shown)
+/// The name Bilby saved it under, before it became Crumpet Store: still brought in.
+const BILBYS_APP_LIST: &str = "bilby-apps.json"; // (not shown)
 
 impl App {
     pub(crate) fn refresh_settings(&self, ui: &AppWindow) {
@@ -201,9 +203,9 @@ impl App {
         // Offered only on the real device, where what it needs was looked for.
         let possible = self.real_device && self.platform.read().unwrap().could_run_windows();
         store.set_windows_possible(possible);
-        // Bilby is becoming Crumpet Store: on Android, another app, so what is the
-        // person's is carried across by copying (see `crumpet_fetch::state::for_moving`).
-        store.set_move_to_crumpet(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Android);
+        // On Android, Crumpet Store is a new app beside Bilby: what Bilby copied for it
+        // is pasted in (see `paste_from_bilby`).
+        store.set_from_bilby(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Android);
         store.set_windows_apps(possible && !settings.hide_windows_apps);
         // How they run: in general, and what each installed one does differently.
         use crumpet_fetch::winrun::{self, Choices, Proton};
@@ -468,11 +470,11 @@ impl App {
         if self.state().settings.hide_from_menu {
             install::unregister_self(&self.dirs);
         } else if let Err(e) = install::register_self(&self.dirs, program, ICON_PNG) {
-            self.toast(ui, &format!("Could not add Bilby to the app menu: {e}"), true);
+            self.toast(ui, &format!("Could not add Crumpet Store to the app menu: {e}"), true);
         }
     }
 
-    /// Change the language Bilby is shown in. An empty code means the system's own.
+    /// Change the language Crumpet Store is shown in. An empty code means the system's own.
     pub fn set_language(self: &Arc<Self>, ui: &AppWindow, code: &str) {
         let known = code.is_empty() || i18n::languages().iter().any(|(known, _)| *known == code);
         if !known {
@@ -722,7 +724,7 @@ impl App {
         // Made now if it is not there (only now: see `sync::write`).
         if !folder.is_empty() {
             if let Err(e) = std::fs::create_dir_all(&folder) {
-                return self.toast(ui, &format!("Bilby could not write to that folder: {e}"), true);
+                return self.toast(ui, &format!("Crumpet Store could not write to that folder: {e}"), true);
             }
         }
         ui.global::<Store>().set_sync_problem(false);
@@ -748,7 +750,7 @@ impl App {
                     );
                 }
             }
-            Err(e) => self.toast(ui, &format!("Bilby could not write to that folder: {e}"), true),
+            Err(e) => self.toast(ui, &format!("Crumpet Store could not write to that folder: {e}"), true),
         }
     }
 
@@ -786,12 +788,14 @@ impl App {
         count > 0
     }
 
-    /// Read a list of apps from the downloads folder: one Bilby saved on another
+    /// Read a list of apps from the downloads folder: one Crumpet Store saved on another
     /// device, or `winget export`'s file from a Windows computer (saved under the same
     /// name). Its apps become favourites here, each as this device has it, not library
     /// entries: they are not installed here yet ("Install them all" does that).
     pub fn bring_in_app_list(&self, ui: &AppWindow) {
         let file = self.downloads_folder().join(APP_LIST);
+        let bilbys = self.downloads_folder().join(BILBYS_APP_LIST);
+        let file = if !file.exists() && bilbys.exists() { bilbys } else { file };
         let text = match std::fs::read_to_string(&file) {
             Ok(text) => text,
             Err(_) => {
@@ -803,7 +807,7 @@ impl App {
             }
         };
         let Some(wanted) = crumpet_fetch::bundle::read(&text) else {
-            return self.toast(ui, "That file is not a list of apps saved by Bilby or by winget.", true);
+            return self.toast(ui, "That file is not a list of apps saved by Crumpet Store or by winget.", true);
         };
         let platform = self.platform.read().unwrap().clone();
         let here = crumpet_fetch::bundle::for_here(wanted, &self.catalog().active_sources(), &platform);
@@ -837,7 +841,7 @@ impl App {
             Picked::Cancelled => {}
             Picked::NoDialog => self.toast(
                 ui,
-                "This system has no folder chooser Bilby can call. Type the folder's path instead.",
+                "This system has no folder chooser Crumpet Store can call. Type the folder's path instead.",
                 true,
             ),
         }
@@ -933,14 +937,14 @@ impl App {
             Opened::SetAside(aside) => self.toast(
                 ui,
                 &format!(
-                    "Your settings file was damaged, so Bilby started afresh. The old one is kept as {}.",
+                    "Your settings file was damaged, so Crumpet Store started afresh. The old one is kept as {}.",
                     aside.display()
                 ),
                 true,
             ),
             Opened::Unreadable(why) => self.toast(
                 ui,
-                &format!("Bilby could not read your settings file ({why}). Nothing will be saved until it can, so that your library and settings in it are not lost."),
+                &format!("Crumpet Store could not read your settings file ({why}). Nothing will be saved until it can, so that your library and settings in it are not lost."),
                 true,
             ),
         }
@@ -1036,5 +1040,55 @@ impl App {
         self.load_collections(ui);
         self.refresh_settings(ui);
         self.refresh(ui);
+    }
+}
+
+impl App {
+    /// Take in what Bilby copied for Crumpet Store, on Android (see
+    /// `crumpet_fetch::state::from_moving`): its library, favourites and settings join
+    /// what is here. Sign-ins never come across: the person signs in again.
+    pub fn paste_from_bilby(&self, ui: &AppWindow, text: &str) {
+        let Some(moved) = crumpet_fetch::state::from_moving(text) else {
+            self.toast(
+                ui,
+                "That is not what Bilby copied. In Bilby, press Copy for Crumpet Store, then paste it here.",
+                true,
+            );
+            return;
+        };
+        self.update_state(ui, |state| {
+            for app in moved.library {
+                if state.installed(&app.id).is_none() {
+                    state.library.push(app);
+                }
+            }
+            for favourite in moved.favourites {
+                if !state.favourites.iter().any(|one| one.id.eq_ignore_ascii_case(&favourite.id)) {
+                    state.favourites.push(favourite);
+                }
+            }
+            // Bilby's choices, but this device's own sign-ins (none come across).
+            let mut settings = moved.settings;
+            let here = &state.settings;
+            settings.github_token = here.github_token.clone();
+            settings.indexers_key = here.indexers_key.clone();
+            settings.qbittorrent_password = here.qbittorrent_password.clone();
+            settings.keys_id = here.keys_id.clone();
+            settings.pin_hash = here.pin_hash.clone();
+            settings.pin_salt = here.pin_salt.clone();
+            settings.welcomed = true;
+            state.settings = settings;
+            state.accepted = moved.accepted;
+            if state.recent_searches.is_empty() {
+                state.recent_searches = moved.recent_searches;
+            }
+        });
+        self.refresh_settings(ui);
+        self.refresh(ui);
+        self.toast(
+            ui,
+            "Your library, favourites and settings from Bilby are here. Sign in again where you were signed in.",
+            false,
+        );
     }
 }

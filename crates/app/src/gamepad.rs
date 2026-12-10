@@ -10,8 +10,8 @@
 //! is Back.
 //!
 //! Only while the store's window is the one in front. A controller is read wherever
-//! the pointer or the keyboard is, and the person playing a game Bilby started
-//! must not be moving about in Bilby behind it. A window that cannot be asked
+//! the pointer or the keyboard is, and the person playing a game Crumpet Store started
+//! must not be moving about in Crumpet Store behind it. A window that cannot be asked
 //! whether it is in front is taken not to be: hidden in the system tray on Wayland
 //! there is no window to ask, and "yes" there would be the store pressed blind.
 //!

@@ -1,4 +1,4 @@
-# Bilby
+# Crumpet Store
 
 An app store that only shows what runs on the device. Rust workspace, Slint interface.
 Start with `docs/DEVELOPMENT.md` (code map, running, testing) and `CONTRIBUTING.md`
@@ -13,7 +13,7 @@ python3 scripts/i18n.py --check && python3 scripts/changelog.py --check
 scripts/screen-reader.sh
 ```
 
-About three minutes. The last asks a real screen reader (AT-SPI, Linux) for Bilby's
+About three minutes. The last asks a real screen reader (AT-SPI, Linux) for Crumpet Store's
 buttons, as CI does; it is not part of `cargo test`, and a renamed button has failed
 CI on main through it. `cargo test -p crumpet-store --test ui <name>` runs one interface test.
 If it can be seen or pressed, also look at it in the real app:
@@ -52,11 +52,11 @@ If it can be seen or pressed, also look at it in the real app:
   files serve both) and the TV (`ui/tv.slint`, reachable with a remote) in the same
   piece of work. `cargo test -p crumpet-store --test parity` fails otherwise;
   `crates/app/tests/tv-owed.txt` says how a TV shows what it shows another way.
-- Comments say why, in plain words, and call whoever uses Bilby "the person". Say
+- Comments say why, in plain words, and call whoever uses Crumpet Store "the person". Say
   what was not tried, in square brackets, where code was written without running it
   against the real thing.
 - Commit subjects are a short sentence about what is different for someone using
-  Bilby. A change they would notice also gets a file of its own in `changelog.d/`
+  Crumpet Store. A change they would notice also gets a file of its own in `changelog.d/`
   (see its README), not a line in `CHANGELOG.md`: the release joins them.
 - Report honestly what was verified and what was not. Trying it in the real app
   counts; passing tests alone often do not.

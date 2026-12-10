@@ -54,38 +54,30 @@ component FamilyRow inherits Rectangle {
 }
 
 // The other ways to use the service an app belongs to, each its own line.
-// Copy the library, favourites and settings for Crumpet Store, which Bilby is
-// becoming: on Android it is another app and cannot read Bilby's files.
-component MoveToCrumpet inherits VerticalLayout {
-    property <bool> copied;
+// Bring in what Bilby copied: on Android, Crumpet Store is a new app and cannot read
+// Bilby's files, so Bilby copies them for it, and they are pasted here.
+component FromBilby inherits VerticalLayout {
     spacing: 8px;
     Text {
-        text: Store.family-mode
-            ? @tr("Bilby is becoming Crumpet Store, a new app. To bring your library, favourites and settings across, first turn off family mode: its PIN is not copied, and Crumpet Store asks for a new one.")
-            : @tr("Bilby is becoming Crumpet Store, a new app. Copy your library, favourites and settings here, then paste them into Crumpet Store when it first starts. Sign-ins are not copied: you sign in again there.");
+        text: @tr("Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in.");
         color: Theme.text;
         font-size: Theme.text-body;
         wrap: word-wrap;
     }
     HorizontalLayout {
         alignment: start;
-        spacing: 12px;
         Button {
-            text: root.copied ? @tr("Copied") : @tr("Copy for Crumpet Store");
+            text: @tr("Paste from Bilby");
             primary: false;
-            enabled: !Store.family-mode;
             clicked => {
-                Store.prepare-move();
-                copier.select-all();
-                copier.copy();
-                copier.clear-selection();
-                root.copied = true;
+                paster.text = "";
+                paster.paste();
+                Store.paste-from-bilby(paster.text);
             }
         }
     }
-    // What is copied, out of sight: the system's clipboard is reached through a text
-    // field, as the details' Copy buttons do.
-    copier := TextInput { text: Store.move-text; read-only: true; height: 0px; opacity: 0; accessible-role: none; }
+    // What was copied, read out of sight: the clipboard is reached through a text field.
+    paster := TextInput { height: 0px; opacity: 0; accessible-role: none; }
 }
 
 export component FamilyPanel inherits VerticalLayout {
@@ -200,7 +192,7 @@ export component SettingsCards inherits Rectangle {
             alignment: start;
             if Store.settings-section == 0 : SettingsCard {
                 // In English as well, always: findable by someone who cannot read
-                // the language Bilby is in.
+                // the language Crumpet Store is in.
                 title: @tr("Language") == "Language" ? "Language" : @tr("Language") + "  ·  Language";
                 // On a phone, one row that slides: two names in two writings side by side
                 // ("简体中文 · Chinese", "日本語 · Japanese") are wider than a small phone.
@@ -309,8 +301,8 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 0 && (Store.can-register) : SettingsCard {
                 title: @tr("App menu");
                 ToggleRow {
-                    about: @tr("Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place.");
-                    label: @tr("Show Bilby in the app menu");
+                    about: @tr("Crumpet Store adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place.");
+                    label: @tr("Show Crumpet Store in the app menu");
                     checked: Store.in-menu;
                     toggled(on) => { Store.set-in-menu(on); }
                 }
@@ -330,7 +322,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 1 && (Store.prefer-applies) : SettingsCard {
                 title: @tr("Preferred kind of app");
                 Text {
-                    text: @tr("Many apps come more than one way. Choose which Bilby offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page.");
+                    text: @tr("Many apps come more than one way. Choose which Crumpet Store offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -393,7 +385,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 1 : SettingsCard {
                 title: @tr("Torrents");
                 Text {
-                    text: @tr("Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.");
+                    text: @tr("Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Crumpet Store lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -410,7 +402,7 @@ export component SettingsCards inherits Rectangle {
                     alignment: start;
                     spacing: 8px;
                     if Store.torrent-client-built-in : ChoiceChip {
-                        text: "Bilby";
+                        text: "Crumpet Store";
                         selected: Store.torrent-client == 0;
                         clicked => { Store.set-torrent-client(0); }
                     }
@@ -428,7 +420,7 @@ export component SettingsCards inherits Rectangle {
                 if Store.torrent-client == 0 : VerticalLayout {
                     spacing: 8px;
                     Text {
-                        text: @tr("Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby.");
+                        text: @tr("Crumpet Store downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Crumpet Store is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Crumpet Store.");
                         color: Theme.text-dim;
                         font-size: Theme.text-body;
                         wrap: word-wrap;
@@ -441,7 +433,7 @@ export component SettingsCards inherits Rectangle {
                     }
                 }
                 if Store.torrent-client == 1 : Text {
-                    text: @tr("Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got.");
+                    text: @tr("Download hands the torrent to whichever program this device opens magnet links with. Crumpet Store cannot say how far that program has got.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -449,7 +441,7 @@ export component SettingsCards inherits Rectangle {
                 if Store.torrent-client == 2 : VerticalLayout {
                     spacing: 8px;
                     Text {
-                        text: @tr("Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device.");
+                        text: @tr("Crumpet Store speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Crumpet Store's settings file on this device.");
                         color: Theme.text-dim;
                         font-size: Theme.text-body;
                         wrap: word-wrap;
@@ -530,7 +522,7 @@ export component SettingsCards inherits Rectangle {
                 // The Internet Archive, for whoever wants it searched.
                 Text { text: "Internet Archive"; color: Theme.text; font-size: Theme.text-label; font-weight: 600; }
                 ToggleRow {
-                    about: @tr("A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.");
+                    about: @tr("A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Crumpet Store marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.");
                     label: @tr("Search the Internet Archive");
                     checked: Store.archive-search;
                     toggled(on) => { Store.set-archive-search(on, Store.archive-unstated); }
@@ -544,7 +536,7 @@ export component SettingsCards inherits Rectangle {
                 // The person's own Prowlarr or Jackett, searched as well.
                 Text { text: @tr("Prowlarr or Jackett"); color: Theme.text; font-size: Theme.text-label; font-weight: 600; }
                 Text {
-                    text: @tr("If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device.");
+                    text: @tr("If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Crumpet Store adds none. The key is kept in Crumpet Store's settings file on this device.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -599,7 +591,7 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Recommendations");
                 ToggleRow {
                     title: @tr("Recommend the apps everyone knows");
-                    about: @tr("Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.");
+                    about: @tr("Crumpet Store keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.");
                     checked: Store.show-essentials;
                     toggled(on) => { Store.set-essentials(on); }
                 }
@@ -659,7 +651,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 3 : SettingsCard {
                 title: @tr("Licences you accepted");
                 Text {
-                    text: Store.accepted-agreements.length == 0 ? @tr("None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again.") : @tr("Accepted for installs, each with where to read it.");
+                    text: Store.accepted-agreements.length == 0 ? @tr("None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again.") : @tr("Accepted for installs, each with where to read it.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -711,8 +703,8 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 3 && Store.plays-trailers : SettingsCard {
                 title: @tr("Trailers");
                 ToggleRow {
-                    title: @tr("Play trailers in Bilby");
-                    about: @tr("Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.");
+                    title: @tr("Play trailers in Crumpet Store");
+                    about: @tr("Their pictures are decoded by OpenH264, which Crumpet Store fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.");
                     checked: Store.openh264;
                     toggled(on) => { Store.set-openh264(on); }
                 }
@@ -721,7 +713,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 3 : SettingsCard {
                 title: @tr("What leaves this device");
                 Text {
-                    text: @tr("Bilby has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address.");
+                    text: @tr("Crumpet Store has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -729,7 +721,7 @@ export component SettingsCards inherits Rectangle {
                 VerticalLayout {
                     spacing: 0px;
                     PrivacyRow { compact: root.compact; name: @tr("Searching or opening an app"); value: @tr("The stores switched on for this device, or that app's own"); }
-                    PrivacyRow { compact: root.compact; name: @tr("Checking for updates"); value: @tr("The stores of the apps in your library, and GitHub for Bilby itself"); }
+                    PrivacyRow { compact: root.compact; name: @tr("Checking for updates"); value: @tr("The stores of the apps in your library, and GitHub for Crumpet Store itself"); }
                     PrivacyRow { compact: root.compact; name: @tr("Ratings and reviews"); value: Store.show-ratings ? @tr("The service GNOME and KDE use") : @tr("Nothing: they are switched off"); }
                     PrivacyRow { compact: root.compact; name: @tr("Signing in"); value: @tr("Only the store signed in to"); }
                     if Store.plays-trailers : PrivacyRow {
@@ -739,7 +731,7 @@ export component SettingsCards inherits Rectangle {
                     }
                 }
                 Text {
-                    text: @tr("Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them.");
+                    text: @tr("Features that use a server of Crumpet Store's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -750,7 +742,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && Store.keys-in-file : SettingsCard {
                 title: @tr("Where sign-ins are kept");
                 Callout {
-                    text: @tr("No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.");
+                    text: @tr("No keyring was found on this system, so Crumpet Store keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.");
                 }
                 if Store.keyring-apps : HorizontalLayout {
                     alignment: start;
@@ -760,13 +752,13 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && Store.keys-trouble : SettingsCard {
                 title: @tr("Where sign-ins are kept");
                 Callout {
-                    text: @tr("Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.");
+                    text: @tr("Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Crumpet Store is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.");
                 }
             }
             if Store.settings-section == 4 && Store.keys-in-keyring : SettingsCard {
                 title: @tr("Where sign-ins are kept");
                 Text {
-                    text: @tr("Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files.");
+                    text: @tr("Your sign-ins are kept in your system's keyring, encrypted, and not in Crumpet Store's own files.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -776,7 +768,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && (Store.steam-available) : SettingsCard {
                 title: @tr("Steam");
                 Text {
-                    text: Store.steam-signed-in ? @tr("Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Longboard, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : @tr("Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:");
+                    text: Store.steam-signed-in ? @tr("Signed in. Crumpet Store knows {} in your Steam library, marks them Owned, and shows how long you have played them.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Longboard, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : @tr("Sign in to see which Steam games you already own and how long you have played them. Crumpet Store keeps that list on this device. Choose how:");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -784,10 +776,10 @@ export component SettingsCards inherits Rectangle {
                 if Store.steam-signed-in && Store.steam-key-state != 0 : VerticalLayout {
                     spacing: 10px;
                     Text {
-                        text: Store.steam-key-state == 1 ? @tr("Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.")
-                            : Store.steam-key-state == 2 ? @tr("Steam asks you to accept its Web API terms before it makes a key. Bilby then asks Steam for one, and you approve it in the Steam app on your phone.")
-                            : Store.steam-key-state == 3 ? @tr("Approve the request in the Steam app on your phone. Bilby waits a few minutes.")
-                            : Store.steam-key-state == 4 ? @tr("Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.") + (Store.steam-key-note != "" ? " " + Store.steam-key-note : "")
+                        text: Store.steam-key-state == 1 ? @tr("Keep your Steam hours and library up to date? Crumpet Store can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else.")
+                            : Store.steam-key-state == 2 ? @tr("Steam asks you to accept its Web API terms before it makes a key. Crumpet Store then asks Steam for one, and you approve it in the Steam app on your phone.")
+                            : Store.steam-key-state == 3 ? @tr("Approve the request in the Steam app on your phone. Crumpet Store waits a few minutes.")
+                            : Store.steam-key-state == 4 ? @tr("Crumpet Store keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements.") + (Store.steam-key-note != "" ? " " + Store.steam-key-note : "")
                             : Store.steam-key-note;
                         color: Store.steam-key-state == 5 ? Theme.warn : Theme.text-dim;
                         font-size: Theme.text-body;
@@ -819,7 +811,7 @@ export component SettingsCards inherits Rectangle {
                             alignment: center;
                             Button { primary: true; text: @tr("Sign in with a QR code"); min-width: 200px; accessible-label: @tr("Sign in to Steam with a QR code"); clicked => { Store.steam-signin-qr(); } }
                         }
-                        Text { horizontal-stretch: 1; text: @tr("Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
+                        Text { horizontal-stretch: 1; text: @tr("Scan a code with the Steam app on your phone. Nothing to type. Steam gives Crumpet Store a key to your account, which Crumpet Store uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
                     }
                     HorizontalLayout {
                         spacing: 12px;
@@ -827,7 +819,7 @@ export component SettingsCards inherits Rectangle {
                             alignment: center;
                             Button { text: @tr("Sign in in a browser"); primary: false; min-width: 200px; accessible-label: @tr("Sign in to Steam in a browser"); clicked => { Store.steam-signin(); } }
                         }
-                        Text { horizontal-stretch: 1; text: @tr("Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
+                        Text { horizontal-stretch: 1; text: @tr("Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Crumpet Store never gets it."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
                     }
                 }
                 if Store.steam-state == 3 : HorizontalLayout {
@@ -866,7 +858,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && (Store.gog-available) : SettingsCard {
                 title: @tr("GOG");
                 Text {
-                    text: Store.gog-signed-in ? @tr("Signed in. Bilby knows {} in your GOG library and marks them Owned.", Store.gog-summary) : Store.gog-state == 1 ? @tr("Sign in on GOG's page in the window that opened. Close it to stop.") : @tr("Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.");
+                    text: Store.gog-signed-in ? @tr("Signed in. Crumpet Store knows {} in your GOG library and marks them Owned.", Store.gog-summary) : Store.gog-state == 1 ? @tr("Sign in on GOG's page in the window that opened. Close it to stop.") : @tr("Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Crumpet Store keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -880,13 +872,13 @@ export component SettingsCards inherits Rectangle {
                 }
                 if Store.gog-signed-in && Store.gog-galaxy-possible : ToggleRow {
                     title: @tr("Record achievements in GOG games");
-                    about: @tr("GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.");
+                    about: @tr("GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Crumpet Store does not use. While a GOG game you started from Crumpet Store runs, Crumpet Store runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.");
                     checked: Store.gog-galaxy;
                     toggled(on) => { Store.set-gog-galaxy(on); }
                 }
                 if Store.gog-signed-in && Store.gog-playtime-possible : ToggleRow {
                     title: @tr("Tell GOG how long you play");
-                    about: @tr("When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent.");
+                    about: @tr("When a GOG game you started from Crumpet Store ends, Crumpet Store tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Crumpet Store tells it the next time it can. Nothing else about the game is sent.");
                     checked: Store.gog-playtime;
                     toggled(on) => { Store.set-gog-playtime(on); }
                 }
@@ -895,7 +887,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && (Store.steam-signed-in || Store.gog-signed-in) : SettingsCard {
                 title: @tr("Wishlists");
                 ToggleRow {
-                    about: @tr("Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.");
+                    about: @tr("Games you put on your Steam or GOG wishlist are added to your Favourites, where Crumpet Store shows their price and tells you when one goes on sale. Crumpet Store looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.");
                     title: @tr("Add wishlist games to Favourites");
                     checked: Store.wishlists;
                     toggled(on) => { Store.set-wishlists(on); }
@@ -905,7 +897,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 : SettingsCard {
                 title: @tr("GitHub access");
                 Text {
-                    text: Store.has-token ? @tr("You are signed in. GitHub allows 5,000 requests an hour.") : @tr("Everything works without signing in, but GitHub then allows only 60 requests an hour for your whole network, which a few searches can use up. Signing in raises that to 5,000. Bilby asks for no access to your account.");
+                    text: Store.has-token ? @tr("You are signed in. GitHub allows 5,000 requests an hour.") : @tr("Everything works without signing in, but GitHub then allows only 60 requests an hour for your whole network, which a few searches can use up. Signing in raises that to 5,000. Crumpet Store asks for no access to your account.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -1006,7 +998,7 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Windows apps");
                 ToggleRow {
                     title: @tr("Offer Windows apps");
-                    about: @tr("Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads.");
+                    about: @tr("Crumpet Store sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads.");
                     checked: Store.windows-apps;
                     toggled(on) => { Store.set-windows-apps(on); }
                 }
@@ -1157,7 +1149,7 @@ export component SettingsCards inherits Rectangle {
                     toggled(on) => { Store.set-pin-for-installs(on); }
                 }
                 Text {
-                    text: @tr("Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.");
+                    text: @tr("Crumpet Store goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -1174,13 +1166,13 @@ export component SettingsCards inherits Rectangle {
                 }
                 ToggleRow {
                     title: @tr("Update apps automatically");
-                    about: @tr("Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.");
+                    about: @tr("Crumpet Store installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.");
                     checked: Store.auto-update;
                     toggled(on) => { Store.set-auto-update(on); }
                 }
                 VerticalLayout {
                     spacing: 6px;
-                    Text { text: @tr("Look for updates while Bilby stays open"); color: Theme.text; font-size: Theme.text-label; wrap: word-wrap; }
+                    Text { text: @tr("Look for updates while Crumpet Store stays open"); color: Theme.text; font-size: Theme.text-label; wrap: word-wrap; }
                     ChipRow {
                         height: 36px;
                         under: Theme.surface;
@@ -1197,7 +1189,7 @@ export component SettingsCards inherits Rectangle {
                         spacing: 3px;
                         Text { text: @tr("Find apps already on this computer"); color: Theme.text; font-size: Theme.text-label; wrap: word-wrap; }
                         Text {
-                            text: @tr("Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.");
+                            text: @tr("Looks in your folders for AppImages that Crumpet Store did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.");
                             color: Theme.text-dim;
                             font-size: Theme.text-small;
                             wrap: word-wrap;
@@ -1215,8 +1207,8 @@ export component SettingsCards inherits Rectangle {
                     }
                 }
                 if Store.tray-available : ToggleRow {
-                    title: @tr("Keep Bilby in the system tray when its window is closed");
-                    about: @tr("Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby.");
+                    title: @tr("Keep Crumpet Store in the system tray when its window is closed");
+                    about: @tr("Crumpet Store goes on looking for updates there. Its tray icon opens the window again or quits Crumpet Store.");
                     checked: Store.close-to-tray;
                     toggled(on) => { Store.set-close-to-tray(on); }
                 }
@@ -1230,7 +1222,7 @@ export component SettingsCards inherits Rectangle {
                         alignment: center;
                         horizontal-stretch: 1;
                         Text {
-                            text: Store.store-update-renamed ? @tr("Bilby is now Crumpet Store. Version {0} is available, and you have {1}.", Store.store-update, Store.app-version) : @tr("Bilby {0} is available. You have {1}.", Store.store-update, Store.app-version);
+                            text: @tr("Crumpet Store {0} is available. You have {1}.", Store.store-update, Store.app-version);
                             color: Theme.accent;
                             font-size: Theme.text-label;
                             font-weight: 600;
@@ -1246,26 +1238,24 @@ export component SettingsCards inherits Rectangle {
                 }
                 if Store.store-update == "" : HorizontalLayout {
                     alignment: start;
-                    Button { text: @tr("Check for a newer Bilby"); primary: false; clicked => { Store.check-store-update(); } }
+                    Button { text: @tr("Check for a newer Crumpet Store"); primary: false; clicked => { Store.check-store-update(); } }
                 }
-                // Android only: Crumpet Store is another app, so what is yours is copied
-                // across by hand. Not while a family PIN guards the device: the PIN is
-                // never copied, so it would arrive unguarded.
-                if Store.move-to-crumpet : MoveToCrumpet {}
+                // Android only: what Bilby copied for Crumpet Store, pasted in.
+                if Store.from-bilby : FromBilby {}
                 Text {
-                    text: @tr("Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device.", Store.app-version);
+                    text: @tr("Crumpet Store {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device.", Store.app-version);
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
                 Text {
-                    text: @tr("Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.");
+                    text: @tr("Copyright © the Crumpet Store contributors. Crumpet Store is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
                 Text {
-                    text: @tr("Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners.");
+                    text: @tr("Crumpet Store is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -1287,7 +1277,7 @@ export component SettingsCards inherits Rectangle {
                     wrap: word-wrap;
                 }
                 Text {
-                    text: @tr("Apps come from the sources listed above and are not reviewed by Bilby. Install software you trust. Made with Slint.");
+                    text: @tr("Apps come from the sources listed above and are not reviewed by Crumpet Store. Install software you trust. Made with Slint.");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -1308,7 +1298,7 @@ export component SettingsCards inherits Rectangle {
                     Text { horizontal-stretch: 1; text: Store.downloads-dir; color: Theme.text; font-size: Theme.text-body; wrap: char-wrap; }
                 }
                 Text {
-                    text: @tr("Installers and other files Bilby downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them.");
+                    text: @tr("Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -1370,7 +1360,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 8 : SettingsCard {
                 title: @tr("What takes room");
                 Text {
-                    text: @tr("What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.");
+                    text: @tr("What Crumpet Store itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -1380,13 +1370,13 @@ export component SettingsCards inherits Rectangle {
                     Text { width: compact ? 110px : 190px; text: room.name; color: Theme.text; font-size: Theme.text-body; font-weight: 600; wrap: word-wrap; }
                     Text { horizontal-stretch: 1; text: room.value; color: Theme.text-dim; font-size: Theme.text-body; wrap: char-wrap; }
                 }
-                if Store.storage-apps.length > 0 : Text { text: @tr("The largest apps Bilby placed"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
+                if Store.storage-apps.length > 0 : Text { text: @tr("The largest apps Crumpet Store placed"); color: Theme.text-dim; font-size: Theme.text-small; font-weight: 700; }
                 for one in Store.storage-apps : HorizontalLayout {
                     spacing: 12px;
                     Text { width: compact ? 110px : 190px; text: one.name; color: Theme.text; font-size: Theme.text-body; overflow: elide; }
                     Text { horizontal-stretch: 1; text: one.value; color: Theme.text-dim; font-size: Theme.text-body; }
                 }
-                if Store.storage-measured && Store.storage-rooms.length == 0 : Text { text: @tr("Nothing of Bilby's takes any room yet."); color: Theme.text-dim; font-size: Theme.text-body; }
+                if Store.storage-measured && Store.storage-rooms.length == 0 : Text { text: @tr("Nothing of Crumpet Store's takes any room yet."); color: Theme.text-dim; font-size: Theme.text-body; }
                 if Store.storage-left != "" : Text { text: Store.storage-left; color: Theme.text; font-size: Theme.text-body; wrap: word-wrap; }
                 HorizontalLayout {
                     spacing: 8px;
@@ -1395,7 +1385,7 @@ export component SettingsCards inherits Rectangle {
                         text: Store.storage-measuring ? @tr("Measuring…") : Store.storage-measured ? @tr("Measure again") : @tr("See what takes room");
                         primary: false;
                         enabled: !Store.storage-measuring;
-                        accessible-label: @tr("Measure what Bilby's files take up");
+                        accessible-label: @tr("Measure what Crumpet Store's files take up");
                         clicked => { Store.measure-storage(); }
                     }
                     // Asked twice: these are files in the person's own folder.
@@ -1412,7 +1402,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 8 : SettingsCard {
                 title: @tr("Your list of apps");
                 Text {
-                    text: @tr("Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.");
+                    text: @tr("Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.");
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -1435,7 +1425,7 @@ export component SettingsCards inherits Rectangle {
                     Button { text: @tr("Stop"); primary: false; accessible-label: @tr("Stop keeping your list in that folder"); clicked => { Store.set-sync-folder(""); } }
                 }
                 if Store.sync-folder != "" && Store.sync-problem : Text {
-                    text: @tr("Bilby cannot write to that folder just now. Your list will be written there again when the folder is back.");
+                    text: @tr("Crumpet Store cannot write to that folder just now. Your list will be written there again when the folder is back.");
                     color: Theme.warn;
                     font-size: Theme.text-small;
                     wrap: word-wrap;

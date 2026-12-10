@@ -347,7 +347,7 @@ export component SystemBody inherits Rectangle {
                 Text { text: @tr("Information"); color: Theme.text; font-size: Theme.text-heading; font-weight: 700; }
                 Rectangle { height: 6px; }
                 for fact in Store.system-facts : InfoRow { name: fact.name; value: fact.value; }
-                InfoRow { name: "Bilby"; value: Store.app-version; }
+                InfoRow { name: "Crumpet Store"; value: Store.app-version; }
             }
 
             // What the store goes by when it chooses what to offer.
@@ -524,7 +524,7 @@ export component LibraryBody inherits Rectangle {
             if Store.activity.length > 0 : ActivityBox { compact: root.compact; }
             // The system itself comes first: it is the update that matters most.
             if Store.system-supported : SystemCard { compact: root.compact; }
-            // Torrents Bilby's own client is fetching, or has fetched.
+            // Torrents Crumpet Store's own client is fetching, or has fetched.
             if Store.everything.length == 0 && Store.favourites.length == 0 : Text {
                 text: @tr("Apps you install from the store show up here, and the store can tell you when they have a new release.");
                 color: Theme.text-dim;

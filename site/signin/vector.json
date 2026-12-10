@@ -1,5 +1,5 @@
 {
- "about": "One sealing, done with a fixed key and nonce, that the page's script and Bilby's own code must both agree on. Read by site/signin/check.mjs and by the test in crates/core/src/sealed.rs. The key is for this test alone: it seals nothing real.",
+ "about": "One sealing, done with a fixed key and nonce, that the page's script and Crumpet Store's own code must both agree on. Read by site/signin/check.mjs and by the test in crates/core/src/sealed.rs. The key is for this test alone: it seals nothing real.",
  "key": "q6urq6urq6urq6urq6urq6urq6urq6urq6urq6urq6s",
  "nonce": "BwcHBwcHBwcHBwcH",
  "words": "one-time-code_123",

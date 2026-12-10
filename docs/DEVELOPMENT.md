@@ -1,6 +1,6 @@
-# Building, running and working on Bilby
+# Building, running and working on Crumpet Store
 
-For what Bilby is, start with the [README](../README.md). For why it is built the way
+For what Crumpet Store is, start with the [README](../README.md). For why it is built the way
 it is, see the [design notes](DESIGN.md).
 
 ## What you need
@@ -27,7 +27,7 @@ cargo run -p crumpet-store -- --demo
 
 ### Try it as another device
 
-`--as <platform>` makes Bilby behave as another device, which is the quickest way to
+`--as <platform>` makes Crumpet Store behave as another device, which is the quickest way to
 see what a phone, a TV or a Windows-on-Arm laptop would be offered.
 `crumpet-fetch --list-platforms` lists the choices.
 
@@ -134,7 +134,7 @@ wrong is followed by a new one.
 ## Where the code is
 
 ```
-crates/core     crumpet-fetch    everything Bilby knows and decides, with no interface
+crates/core     crumpet-fetch    everything Crumpet Store knows and decides, with no interface
   src/platform.rs               what this device is
   src/asset.rs, compat.rs       what a file is, and whether it runs here
   src/source/                   one file per place apps come from
@@ -155,7 +155,7 @@ crates/core     crumpet-fetch    everything Bilby knows and decides, with no int
   src/state.rs                  settings and the library, one file on disk
   src/demo.rs                   the made-up catalog behind --demo and the tests
   data/                         the lists the store carries (see data/SOURCES.md)
-crates/app      bilby         the window
+crates/app      crumpet-store the window
   ui/types.slint                `Store`: everything the layouts show and can ask for
   ui/desktop.slint, mobile.slint, tv.slint    the three layouts
   ui/widgets.slint, lists.slint, details.slint, library.slint, settings.slint,
@@ -173,7 +173,7 @@ packaging/                    icons, the Linux menu entry and AppImage script, t
 scripts/i18n.py               gathers the interface's text for translating
 scripts/try.sh                runs the real app without a display and takes a picture
 scripts/screen-reader.sh      checks that a screen reader (AT-SPI, as Orca uses) finds the app's buttons
-scripts/cjk-font.py           remakes the cut-down Chinese, Japanese and Korean font Bilby carries
+scripts/cjk-font.py           remakes the cut-down Chinese, Japanese and Korean font Crumpet Store carries
 ```
 
 To add a source, start from a small one such as `crates/core/src/source/snap.rs`. To
@@ -186,21 +186,21 @@ More to read:
 | | |
 |---|---|
 | [DESIGN.md](DESIGN.md) | The design, its trade-offs, and what is still open |
-| [COMPARISON.md](COMPARISON.md) | Bilby next to other stores, feature by feature |
+| [COMPARISON.md](COMPARISON.md) | Crumpet Store next to other stores, feature by feature |
 | [ANDROID.md](ANDROID.md) | Building and running the Android package |
-| [LONGBOARD.md](LONGBOARD.md) | What Bilby asks of the Longboard browser on a TV |
+| [LONGBOARD.md](LONGBOARD.md) | What Crumpet Store asks of the Longboard browser on a TV |
 | [OWN-SOURCES.md](OWN-SOURCES.md) | The format of a list of apps on your own server |
 | [RECIPES.md](RECIPES.md) | Recipes: how an app is fetched from its maker's website, and how they are shared |
 | [RUN-RECIPES.md](RUN-RECIPES.md) | Run recipes: what a Windows program needs in order to run on Linux |
 
-## Where Bilby keeps things
+## Where Crumpet Store keeps things
 
 | | Linux | Windows | macOS |
 |---|---|---|---|
-| Settings and library | `~/.config/bilby/state.json` | `%APPDATA%\bilby` | `~/Library/Application Support/bilby` |
-| Downloads | `~/Downloads/bilby` | same | same |
+| Settings and library | `~/.config/crumpet/state.json` | `%APPDATA%\crumpet` | `~/Library/Application Support/crumpet` |
+| Downloads | `~/Downloads/crumpet` | same | same |
 | AppImages | `~/Applications` | | |
-| Cache | `~/.cache/bilby` | `%LOCALAPPDATA%\bilby` | `~/Library/Caches/bilby` |
-| Its own menu entry | `~/.local/share/applications/bilby.desktop` | | |
+| Cache | `~/.cache/crumpet` | `%LOCALAPPDATA%\crumpet` | `~/Library/Caches/crumpet` |
+| Its own menu entry | `~/.local/share/applications/io.github.oncrumpet.store.desktop` | | |
 
 Only the Linux column has been tried.

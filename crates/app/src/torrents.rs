@@ -292,13 +292,13 @@ impl App {
         );
     }
 
-    /// Bilby's own torrent client, where it is the one chosen: it is, unless the
-    /// person chose another, wherever Bilby has one (not on Android).
+    /// Crumpet Store's own torrent client, where it is the one chosen: it is, unless the
+    /// person chose another, wherever Crumpet Store has one (not on Android).
     pub(crate) fn own_torrents(&self) -> Option<Arc<dyn crumpet_fetch::torrent::Client>> {
         self.state().settings.torrent_client.is_empty().then(|| self.torrents.clone()).flatten()
     }
 
-    /// Show in Settings which torrent client is chosen: 0 Bilby's own, 1 the
+    /// Show in Settings which torrent client is chosen: 0 Crumpet Store's own, 1 the
     /// device's torrent app, 2 the person's qBittorrent.
     pub(crate) fn show_torrent_client(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
@@ -315,7 +315,7 @@ impl App {
         store.set_qbittorrent_has_password(!settings.qbittorrent_password.is_empty());
     }
 
-    /// Torrents go to Bilby's own client (0), the device's torrent app (1) or the
+    /// Torrents go to Crumpet Store's own client (0), the device's torrent app (1) or the
     /// person's qBittorrent (2).
     pub fn set_torrent_client(&self, ui: &AppWindow, which: i32) {
         let name = match which {
@@ -328,7 +328,7 @@ impl App {
         self.show_torrent_client(ui);
     }
 
-    /// Bilby's own client keeps sharing a torrent once all of it is here, or stops.
+    /// Crumpet Store's own client keeps sharing a torrent once all of it is here, or stops.
     pub fn set_torrent_share(&self, ui: &AppWindow, share: bool) {
         self.update_state(ui, |state| state.settings.torrent_share = share);
         if let Some(client) = &self.torrents {
@@ -337,7 +337,7 @@ impl App {
         self.show_torrent_client(ui);
     }
 
-    /// Show in the Library every torrent Bilby's own client has, and look again in
+    /// Show in the Library every torrent Crumpet Store's own client has, and look again in
     /// a moment for as long as one of them is still arriving.
     pub(crate) fn show_downloads(self: &Arc<Self>, ui: &AppWindow) {
         let all = self.torrents.as_ref().map(|client| client.all()).unwrap_or_default();
@@ -453,7 +453,7 @@ impl App {
         );
     }
 
-    /// Say on a torrent's page how far the chosen client has got with it (Bilby's
+    /// Say on a torrent's page how far the chosen client has got with it (Crumpet Store's
     /// own, or the person's qBittorrent), and look again every few seconds for as
     /// long as that page is open.
     /// `id` is the page's: a torrent's own, or an app's that offers one.
@@ -546,7 +546,8 @@ impl App {
                 }
                 store.set_torrent_offer(offer.as_str().into());
                 // The line under the button said it was on its way: now it is here.
-                if by_bilby && progress.finished && store.get_install_message() == l("Bilby is downloading it.") {
+                if by_bilby && progress.finished && store.get_install_message() == l("Crumpet Store is downloading it.")
+                {
                     store.set_install_message(l("Downloaded"));
                 }
                 store.set_torrent_files_more(more as i32);
@@ -556,7 +557,7 @@ impl App {
                 } else {
                     progress.done
                 });
-                // Bilby's own files are on this device, and can be shown in their folder.
+                // Crumpet Store's own files are on this device, and can be shown in their folder.
                 let here = by_bilby && progress.finished && !progress.trouble;
                 store.set_torrent_place(if here { progress.path.as_str().into() } else { SharedString::new() });
                 // Looked at again in a moment, until it is all here. (A test asks once.)

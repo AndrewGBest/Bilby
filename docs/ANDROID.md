@@ -1,4 +1,4 @@
-# Bilby on Android
+# Crumpet Store on Android
 
 One package serves phones, tablets and TVs with a 64-bit ARM processor. It is the
 same Rust program as on a desktop, running inside a single Android activity, with the
@@ -9,7 +9,7 @@ phone layout on a phone and the TV layout on a TV.
 | | State |
 |---|---|
 | Starting, searching, opening an app's page | Run for real in an Android 14 emulator |
-| F-Droid and Google Play as sources | Shown. Google Play is handed over to; Bilby does not search it |
+| F-Droid and Google Play as sources | Shown. Google Play is handed over to; Crumpet Store does not search it |
 | Opening a link or another store's page | Through Android's own "view" request (`crates/app/src/android.rs`) |
 | Installing a downloaded `.apk` | Through Android's own installer, which asks the person each time. Run for real in an Android 14 emulator (an F-Droid app, start to "Installed") |
 | A real phone or an Android TV | Not tried |
@@ -49,7 +49,7 @@ for a TV's home screen) are in `crates/app/Cargo.toml` under
 ## How it differs from the desktop program
 
 - The entry point is `android_main` in `crates/app/src/lib.rs`, not `main.rs`. It
-  names the folders Bilby may use (the app's own storage) and builds the same
+  names the folders Crumpet Store may use (the app's own storage) and builds the same
   `Options` the desktop program does. **It is only compiled for Android**, so a
   change to `Options` or `Dirs` that compiles on a desktop can still break it; CI
   builds the Android library on every push to catch that.

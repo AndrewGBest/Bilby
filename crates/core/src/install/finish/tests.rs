@@ -76,8 +76,8 @@ fn a_placed_app_goes_in_the_menu_and_its_old_file_goes() {
 fn bilby_itself_points_its_own_entry_at_the_new_copy() {
     let (summary, outcome) = (summary(), placed("/apps/Bilby-0.3.0.AppImage"));
     let finished = finish(Done { is_bilby: true, version: "0.3.0", ..done(&summary, &outcome) });
-    assert_eq!(finished.steps, [Step::BecomeBilby("/apps/Bilby-0.3.0.AppImage".into())], "no second menu entry");
-    assert!(finished.message.unwrap().starts_with("Bilby 0.3.0 is on this device."));
+    assert_eq!(finished.steps, [Step::BecomeStore("/apps/Bilby-0.3.0.AppImage".into())], "no second menu entry");
+    assert!(finished.message.unwrap().starts_with("Crumpet Store 0.3.0 is on this device."));
 }
 
 #[test]

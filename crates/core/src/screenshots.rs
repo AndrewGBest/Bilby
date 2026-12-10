@@ -255,16 +255,16 @@ mod tests {
         );
     }
 
-    /// Bilby is a project on GitHub too, so its own README decides what Bilby shows
+    /// Crumpet Store is a project on GitHub too, so its own README decides what Crumpet Store shows
     /// for itself. A wide banner once stood where the logo was and would have been
     /// taken as the icon.
     #[test]
     fn bilbys_own_readme_gives_its_logo_and_keeps_the_banner_out() {
         let readme = include_str!("../../../README.md");
-        let id = AppId::new(SourceKind::GitHub, "AndrewGBest/Bilby");
+        let id = AppId::new(SourceKind::GitHub, "OnCrumpet/store");
         assert_eq!(
             logo_from_readme(readme, &id).as_deref(),
-            Some("https://raw.githubusercontent.com/AndrewGBest/Bilby/HEAD/docs/logo.png")
+            Some("https://raw.githubusercontent.com/OnCrumpet/store/HEAD/docs/logo.png")
         );
         let pictures = from_readme(readme, &id);
         assert!(!pictures.is_empty());

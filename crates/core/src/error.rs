@@ -27,7 +27,7 @@ pub enum Error {
     Unsupported(String),
     /// The person stopped a download.
     Cancelled,
-    /// The address, or one it led to, is plain http on the internet, which Bilby does
+    /// The address, or one it led to, is plain http on the internet, which Crumpet Store does
     /// not use unless the person has said to for this address (see
     /// `http::allow_plain_http`). `url` is the address that was asked for.
     PlainHttp {
@@ -45,7 +45,7 @@ impl fmt::Display for Error {
                 let rest = url.split_once("://").map_or(url.as_str(), |(_, rest)| rest);
                 let host = rest.split(['/', '?', '#']).next().unwrap_or(rest);
                 match code {
-                    429 => write!(f, "{host} is busy and asked Bilby to wait. Try again in a few minutes."),
+                    429 => write!(f, "{host} is busy and asked Crumpet Store to wait. Try again in a few minutes."),
                     500..=599 => write!(f, "{host} has a problem of its own (error {code}). Try again later."),
                     401 | 403 => write!(f, "{host} turned the request away (error {code})."),
                     _ => write!(f, "{host} answered with error {code}."),
@@ -64,7 +64,7 @@ impl fmt::Display for Error {
             Error::Cancelled => write!(f, "cancelled"),
             Error::PlainHttp { host, .. } => write!(
                 f,
-                "{host} sends this over plain http, without encryption, which Bilby does not use for anything on the internet without asking you first."
+                "{host} sends this over plain http, without encryption, which Crumpet Store does not use for anything on the internet without asking you first."
             ),
         }
     }

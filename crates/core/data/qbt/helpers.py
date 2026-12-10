@@ -1,4 +1,4 @@
-# Bilby's own stand-in for the module of this name that qBittorrent gives its search
+# Crumpet Store's own stand-in for the module of this name that qBittorrent gives its search
 # plugins: fetching a page, and fetching a torrent file to a temporary place.
 
 import gzip

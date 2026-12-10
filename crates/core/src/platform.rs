@@ -479,7 +479,7 @@ pub fn controller_attached() -> bool {
 }
 
 /// The system asks for less motion: GNOME's or KDE's animations are off, GTK's own
-/// setting says so, or macOS's "Reduce motion" is on. Asked once, as Bilby starts.
+/// setting says so, or macOS's "Reduce motion" is on. Asked once, as Crumpet Store starts.
 /// [Windows and Android are not asked yet. The macOS form is written from Apple's
 /// documentation, not tried on a Mac.]
 pub fn system_reduces_motion() -> bool {

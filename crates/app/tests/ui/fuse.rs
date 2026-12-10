@@ -110,7 +110,7 @@ fn an_appimage_on_a_system_without_fuse_has_it_installed_along_with_the_app() {
     // Before anything is downloaded the page says what is needed and that the store
     // will see to it. There is no errand to run: no button leading elsewhere.
     let note = store.get_need_note();
-    assert!(note.contains("needs FUSE 2") && note.contains("Bilby will install it for you"), "{note}");
+    assert!(note.contains("needs FUSE 2") && note.contains("Crumpet Store will install it for you"), "{note}");
     assert_eq!(store.get_helper_id(), "");
 
     // Installing the app installs FUSE first, through the system's package manager.
@@ -169,7 +169,7 @@ fn where_fuse_cannot_be_installed_the_app_is_unpacked_instead_of_asking_the_pers
         return; // no AppImage is the best file on this made-up system: nothing to check
     };
     let note = store.get_need_note();
-    assert!(note.contains("Bilby will unpack it") && note.contains("Nothing for you to do"), "{note}");
+    assert!(note.contains("Crumpet Store will unpack it") && note.contains("Nothing for you to do"), "{note}");
     assert!(
         !note.contains("Install your system") && store.get_helper_id().is_empty(),
         "no errand for the person: {note}"
@@ -235,7 +235,7 @@ fn on_a_read_only_system_fuse_is_added_and_a_restart_is_offered() {
         return;
     };
     let note = store.get_need_note();
-    assert!(note.contains("Bilby will add it to your system") && note.contains("restart"), "{note}");
+    assert!(note.contains("Crumpet Store will add it to your system") && note.contains("restart"), "{note}");
     store.invoke_install(0);
     assert_eq!(store.get_install_state(), 2, "{}", store.get_install_message());
     // The made-up download is not a real AppImage. Make it one that asks for FUSE 2.
@@ -248,7 +248,7 @@ fn on_a_read_only_system_fuse_is_added_and_a_restart_is_offered() {
     std::fs::write(&placed, b"\x7fELF....libfuse.so.2....").unwrap();
     let _ = std::fs::remove_file(&asked);
     app.open(&ui, id);
-    assert!(store.get_need_note().contains("Bilby will add it to your system"), "{}", store.get_need_note());
+    assert!(store.get_need_note().contains("Crumpet Store will add it to your system"), "{}", store.get_need_note());
 
     // Opening it adds FUSE through the system's own tool, and asks about restarting.
     store.invoke_launch();

@@ -154,7 +154,7 @@ fn what_is_wrong_with_a_recipe_is_said_without_fetching_anything() {
     assert!(wrong(r#""at": "files.1.url""#, r#""find": "(x)""#).contains("needs \"at\""));
     assert!(wrong(r#""name": "tide_{version}_amd64.deb""#, r#""name": "../tide.deb""#).contains("plain file name"));
     assert!(wrong(r#""id": "tide""#, r#""id": "tide", "format": 3"#).contains("form 3"));
-    // A torrent in a recipe an older Bilby would read is refused: that Bilby would
+    // A torrent in a recipe an older Crumpet Store would read is refused: that Crumpet Store would
     // take the torrent for a program. In form 2, which it leaves out, it is fine.
     let with_torrent = r#""name": "tide_{version}_amd64.deb.torrent""#;
     assert!(wrong(r#""name": "tide_{version}_amd64.deb""#, with_torrent).contains("must say \"format\": 2"));
@@ -164,7 +164,7 @@ fn what_is_wrong_with_a_recipe_is_said_without_fetching_anything() {
         1,
     );
     assert_eq!(serde_json::from_str::<Recipe>(&in_form_two).unwrap().problem(), None);
-    // A lookup with a word this Bilby does not know is not a recipe at all, so that a
+    // A lookup with a word this Crumpet Store does not know is not a recipe at all, so that a
     // step added later is never quietly skipped.
     assert!(
         serde_json::from_str::<Recipe>(&TIDE.replace(r#""at": "files.1.url""#, r#""at": "a", "run": "rm""#)).is_err()
@@ -185,9 +185,9 @@ fn a_published_list_keeps_what_this_bilby_can_read_and_drops_the_rest() {
     // What is written out is read back the same.
     assert_eq!(shelf(&as_shelf(&read)).unwrap(), read);
     // The list's own layout is the first one still, whatever its recipes say, so
-    // that a Bilby from before form 2 reads everything in it that it can.
+    // that a Crumpet Store from before form 2 reads everything in it that it can.
     assert!(as_shelf(&read).starts_with("{\n  \"format\": 1,"));
-    // The list that comes with Bilby is all usable, and each id is there once.
+    // The list that comes with Crumpet Store is all usable, and each id is there once.
     let bundled = bundled();
     let raw: Shelf = serde_json::from_str(include_str!("../../data/recipes.json")).unwrap();
     assert_eq!(bundled.len(), raw.recipes.len());

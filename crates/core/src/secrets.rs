@@ -2,17 +2,17 @@
 //! where there is not.
 //!
 //! A token stands in for the person at a store or a service, so it is worth more than
-//! anything else Bilby remembers. The system's keyring (the Secret Service on Linux,
+//! anything else Crumpet Store remembers. The system's keyring (the Secret Service on Linux,
 //! which GNOME Keyring, KWallet and KeePassXC provide; the Keychain on a Mac; the
 //! Credential Manager on Windows) keeps it encrypted, opens with the person's login,
 //! and is left out of what a backup or a synced folder copies. Where no keyring
-//! answers, the sign-in is kept in a file only the person can read, and Bilby says so
+//! answers, the sign-in is kept in a file only the person can read, and Crumpet Store says so
 //! and offers a keyring to install: silently falling back would be a promise broken.
 //!
 //! Everything goes through [`Vault`], so tests and the demo never touch a real
 //! keyring, as everything on the network goes through `Http`.
 //!
-//! Each install of Bilby has an id of its own for its entries (kept in its settings):
+//! Each install of Crumpet Store has an id of its own for its entries (kept in its settings):
 //! a second copy run in another home folder, to try something, neither reads nor
 //! removes the sign-ins of the first.
 //!
@@ -35,7 +35,7 @@ pub enum Place {
     File,
 }
 
-/// Somewhere to keep sign-ins, each under a short name of Bilby's own.
+/// Somewhere to keep sign-ins, each under a short name of Crumpet Store's own.
 pub trait Vault: Send + Sync {
     fn place(&self) -> Place;
     /// What is kept under `name`: `None` when nothing is, an error when it could not
@@ -95,7 +95,7 @@ enum Known {
 
 /// How long the keyring is waited for when the settings are first read, and for each
 /// change after that. A locked keyring asks for its password and waits for as long as
-/// that takes; Bilby does not wait with it.
+/// that takes; Crumpet Store does not wait with it.
 pub const AT_START: std::time::Duration = std::time::Duration::from_secs(5);
 const A_CHANGE: std::time::Duration = std::time::Duration::from_secs(3);
 
@@ -258,7 +258,7 @@ impl Keeper {
     /// After the settings are read. With a keyring: a sign-out still owed is carried
     /// out, a sign-in still written in the settings file is noted to be moved (see
     /// [`Keeper::moving`]), and one the keyring holds is brought into the settings in
-    /// memory, where the rest of Bilby looks for it. The keyring is waited for no
+    /// memory, where the rest of Crumpet Store looks for it. The keyring is waited for no
     /// longer than `wait`: past that, the person is signed out for this run and
     /// nothing the keyring holds is touched. With a file for a vault nothing moves:
     /// the settings file is that private file.
@@ -474,6 +474,14 @@ impl Vault for FileVault {
     }
 }
 
+/// The name sign-ins are kept under in the system's keyring: shared by every
+/// Crumpet app, so one sign-in serves them all.
+#[cfg(all(feature = "keyring", not(any(target_os = "android", target_os = "ios"))))]
+const SERVICE: &str = "Crumpet"; // (not shown)
+/// The name Bilby kept them under, before it became Crumpet Store.
+#[cfg(all(feature = "keyring", not(any(target_os = "android", target_os = "ios"))))]
+const BILBY_SERVICE: &str = "Bilby"; // (not shown)
+
 /// The system's keyring, with this install's own id on every entry.
 #[cfg(all(feature = "keyring", not(any(target_os = "android", target_os = "ios"))))]
 pub struct Keyring {
@@ -483,16 +491,21 @@ pub struct Keyring {
 #[cfg(all(feature = "keyring", not(any(target_os = "android", target_os = "ios"))))]
 impl Keyring {
     /// The keyring, if one answers. (Asked once for the life of the program: a
-    /// keyring installed meanwhile is found the next time Bilby starts.)
+    /// keyring installed meanwhile is found the next time Crumpet Store starts.)
     pub fn new(id: &str) -> Option<Keyring> {
         let fit = !id.is_empty() && id.len() <= 64 && id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-');
         (fit && keyring::Entry::store_status().is_ok()).then(|| Keyring { id: id.to_string() })
     }
 
     fn entry(&self, name: &str) -> Result<keyring::Entry> {
-        // In the keyring's own list the entry reads "keyring:GitHub sign-in (…)@Bilby":
-        // which sign-in, of which install. These words are also what it is found by.
-        keyring::Entry::new("Bilby", &format!("{} ({})", label(name), self.id)).map_err(said)
+        // In the keyring's own list the entry reads "keyring:GitHub sign-in (…)@Crumpet":
+        // which sign-in, of which install, kept for every Crumpet app. These words are
+        // also what it is found by.
+        self.entry_of(SERVICE, name)
+    }
+
+    fn entry_of(&self, service: &str, name: &str) -> Result<keyring::Entry> {
+        keyring::Entry::new(service, &format!("{} ({})", label(name), self.id)).map_err(said)
     }
 }
 
@@ -509,7 +522,21 @@ impl Vault for Keyring {
 
     fn get(&self, name: &str) -> Result<Option<String>> {
         match self.entry(name)?.get_password() {
-            Ok(kept) => Ok(Some(kept)),
+            Ok(kept) => return Ok(Some(kept)),
+            Err(keyring::Error::NoEntry) => {}
+            Err(e) => return Err(said(e)),
+        }
+        // Kept by Bilby, before it became Crumpet Store: moved under Crumpet's name the
+        // first time it is wanted. (Where it cannot be written there, it is still used,
+        // and moved another time.) [Not run against a real keyring here.]
+        let old = self.entry_of(BILBY_SERVICE, name)?;
+        match old.get_password() {
+            Ok(kept) => {
+                if self.set(name, &kept).is_ok() {
+                    let _ = old.delete_credential();
+                }
+                Ok(Some(kept))
+            }
             Err(keyring::Error::NoEntry) => Ok(None),
             Err(e) => Err(said(e)),
         }
@@ -520,6 +547,8 @@ impl Vault for Keyring {
     }
 
     fn forget(&self, name: &str) -> Result<()> {
+        // Crumpet Store's copy too, where it was never moved.
+        let _ = self.entry_of(BILBY_SERVICE, name)?.delete_credential();
         match self.entry(name)?.delete_credential() {
             Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
             Err(e) => Err(said(e)),
@@ -539,7 +568,7 @@ pub fn open(config: &Path, id: &str) -> std::sync::Arc<dyn Vault> {
     std::sync::Arc::new(FileVault::new(config.join("secrets.json")))
 }
 
-/// A keyring to install, with the ids it goes by where Bilby has checked them.
+/// A keyring to install, with the ids it goes by where Crumpet Store has checked them.
 struct KeyringApp {
     name: &'static str,
     summary: &'static str,

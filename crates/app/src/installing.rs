@@ -470,9 +470,9 @@ impl App {
                     };
                     install::aur::carry_out(app.host.as_ref(), http.as_ref(), &app.dirs, name, &mut stepping)?
                 } else if let (Action::Torrent, Some(client)) = (&work_option.plan.action, app.own_torrents()) {
-                    // Bilby's own client fetches it, unless the person chose another:
+                    // Crumpet Store's own client fetches it, unless the person chose another:
                     // the torrent file itself, where its checksum is published, once
-                    // Bilby has checked it.
+                    // Crumpet Store has checked it.
                     let checked = install::checked_torrent(http.as_ref(), &work_option.asset, &app.dirs)?;
                     match &checked {
                         Some((file, _)) => client.add(&log_id.to_string(), &file.to_string_lossy())?,
@@ -484,8 +484,8 @@ impl App {
                     }
                     install::Outcome {
                         message: match checked {
-                            Some(_) => "Checksum verified. Bilby is downloading it.".to_string(),
-                            None => "Bilby is downloading it.".to_string(),
+                            Some(_) => "Checksum verified. Crumpet Store is downloading it.".to_string(),
+                            None => "Crumpet Store is downloading it.".to_string(),
                         },
                         file: None,
                         store_managed: false,
@@ -493,7 +493,7 @@ impl App {
                     }
                 } else if let (Action::Torrent, Some(qbittorrent)) = (&work_option.plan.action, app.qbittorrent()) {
                     // The person's own qBittorrent takes it, where they chose that: by
-                    // the magnet link of the torrent file Bilby checked, where it could.
+                    // the magnet link of the torrent file Crumpet Store checked, where it could.
                     let checked = install::checked_torrent(http.as_ref(), &work_option.asset, &app.dirs)?;
                     let link = checked.as_ref().map_or(work_option.asset.url.clone(), |(_, magnet)| magnet.clone());
                     if let Some((file, _)) = &checked {
@@ -510,7 +510,7 @@ impl App {
                         flatpak_app: None,
                     }
                 } else {
-                    // Bilby itself: only a file that Bilby's own release workflow built,
+                    // Crumpet Store itself: only a file that Crumpet Store's own release workflow built,
                     // as GitHub's signed build record says, is put in place. The
                     // download is then held to that file's checksum.
                     #[cfg(target_os = "linux")]
@@ -659,7 +659,7 @@ impl App {
                         let before = app.state().installed(&id).cloned();
                         let is_bilby = app.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(&id));
                         // An app found on the computer gets its new version where the person
-                        // keeps it: the file is moved there now (never Bilby's own update).
+                        // keeps it: the file is moved there now (never Crumpet Store's own update).
                         let kept_at = if is_bilby { None } else { app.written_over_found(&id, &outcome) };
                         // What the core makes of it (see `install::finish`); carried out here.
                         let offered = details.release.as_ref();
@@ -696,7 +696,7 @@ impl App {
                                 // included, where there is no Open button to find. (Installed
                                 // by the store itself with nobody asking, it is offered with
                                 // whatever else is left, when the round is over.)
-                                Step::BecomeBilby(file) => {
+                                Step::BecomeStore(file) => {
                                     let _ = install::register_self(&app.dirs, file, ICON_PNG);
                                     *app.self_new.lock().unwrap() = Some(file.clone());
                                     if !app.unattended.load(Ordering::SeqCst) {
@@ -888,7 +888,7 @@ impl App {
         }
         let cannot = |why: String| {
             Error::Unsupported(format!(
-                "This opens in Longboard, a browser for TVs, which Bilby tried to install for you and could not: {why}"
+                "This opens in Longboard, a browser for TVs, which Crumpet Store tried to install for you and could not: {why}"
             ))
         };
         let id = AppId::new(SourceKind::GitHub, crumpet_fetch::source::web::LONGBOARD);
@@ -980,7 +980,7 @@ impl App {
             return;
         }
         let platform = self.platform.read().unwrap().title();
-        let head = format!("{title}\n{id}\nBilby {} on {platform}\n\n", env!("CARGO_PKG_VERSION")); // (not shown)
+        let head = format!("{title}\n{id}\nCrumpet Store {} on {platform}\n\n", env!("CARGO_PKG_VERSION")); // (not shown)
         let path = self.install_log_path(id);
         let _ = path.parent().map(std::fs::create_dir_all);
         let _ = std::fs::write(path, format!("{head}{}\n", lines.join("\n")));

@@ -107,9 +107,9 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
         }
         Format::Exe if p.runs_windows() => {
             steps.push(
-                "The first time, Bilby fetches what Windows programs need to run here (about 700 MB, and 2 GB of space)".to_string(),
+                "The first time, Crumpet Store fetches what Windows programs need to run here (about 700 MB, and 2 GB of space)".to_string(),
             );
-            steps.push("Bilby runs the installer for you, in a folder of the app's own".to_string());
+            steps.push("Crumpet Store runs the installer for you, in a folder of the app's own".to_string());
             steps.push("The app is added to your apps, and removing it removes everything it brought".to_string());
             (Action::WindowsApp, "Install", None)
         }
@@ -228,7 +228,7 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
                 action: Action::GogGame,
                 verb: "Install".to_string(),
                 steps: vec![
-                    "Bilby fetches the game's installer from GOG, with your sign-in there".to_string(),
+                    "Crumpet Store fetches the game's installer from GOG, with your sign-in there".to_string(),
                     "Each file is checked against what GOG says it should be".to_string(),
                     last.to_string(),
                 ],
@@ -252,9 +252,9 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
                 action: Action::OpenStore,
                 verb: verb.to_string(),
                 steps: vec![
-                    format!("Bilby opens {store} on this app"),
+                    format!("Crumpet Store opens {store} on this app"),
                     "That store asks for anything it needs (an account, a payment) and installs it".to_string(),
-                    "Bilby downloads nothing itself".to_string(),
+                    "Crumpet Store downloads nothing itself".to_string(),
                 ],
                 command: None,
             };
@@ -291,9 +291,10 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
                 action: Action::Torrent,
                 verb: "Download".to_string(),
                 steps: vec![
-                    "The torrent client chosen in Settings takes it: Bilby's own, unless you changed that".to_string(),
+                    "The torrent client chosen in Settings takes it: Crumpet Store's own, unless you changed that"
+                        .to_string(),
                     "It is downloaded from other people, and every piece is checked".to_string(),
-                    "Nothing in it is opened or run by Bilby".to_string(),
+                    "Nothing in it is opened or run by Crumpet Store".to_string(),
                 ],
                 command: None,
             };
@@ -306,7 +307,7 @@ pub fn plan(asset: &Asset, info: &AssetInfo, p: &Platform) -> InstallPlan {
                 None => format!("git clone https://aur.archlinux.org/{name}.git && cd {name} && makepkg -si"),
             };
             steps = vec![
-                "Bilby fetches the build script, which another user wrote, from the AUR".to_string(),
+                "Crumpet Store fetches the build script, which another user wrote, from the AUR".to_string(),
                 "It installs what the build needs, and your system asks for your password".to_string(),
                 "It builds the package on this computer, which can take a while".to_string(),
                 "It installs the package, and your system asks for your password again".to_string(),
@@ -393,7 +394,7 @@ pub struct Outcome {
 /// other stores and web apps do not: they have their own places, or none.
 pub fn saves_a_file(action: &Action) -> bool {
     match action {
-        // On Android an APK to install is a parcel in Bilby's own folder (see
+        // On Android an APK to install is a parcel in Crumpet Store's own folder (see
         // `parcel_folder`): there is no place to choose for it.
         Action::AndroidInstaller => !cfg!(target_os = "android"),
         Action::OpenFile | Action::PlaceAppImage | Action::Reveal | Action::WindowsApp => true,
@@ -748,7 +749,7 @@ fn execute_step(
             if let Some(repo) = bundle_runtime_repo(&dest).filter(|repo| !FLATHUB_REPO_FILES.contains(&repo.as_str())) {
                 let _ = std::fs::remove_file(&dest);
                 return Err(Error::Unsupported(format!(
-                    "{verified}This bundle would also add {repo} as a lasting place for Flatpak to install from, which Bilby does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it."
+                    "{verified}This bundle would also add {repo} as a lasting place for Flatpak to install from, which Crumpet Store does not let a bundle do. Install it from its maker's Flatpak source instead, if you trust it."
                 )));
             }
             let before = flatpak_app_ids(&dirs.flatpak_roots);
@@ -795,9 +796,9 @@ fn execute_step(
     }
 }
 
-/// A `.torrent` file a source published with its SHA-256: fetched by Bilby and
+/// A `.torrent` file a source published with its SHA-256: fetched by Crumpet Store and
 /// checked, before any torrent client is handed it. A client fetching it from the
-/// address itself would take whatever is there. Gives the checked file, in Bilby's
+/// address itself would take whatever is there. Gives the checked file, in Crumpet Store's
 /// cache, and the magnet link it stands for (for a client that is given only links);
 /// `None` where there is nothing to check (a magnet link, no checksum).
 pub fn checked_torrent(http: &dyn Http, asset: &Asset, dirs: &Dirs) -> Result<Option<(PathBuf, String)>> {
@@ -834,12 +835,12 @@ fn staged_for(folder: &Path, asset: &Asset) -> PathBuf {
 }
 
 /// Where the file for this install is fetched to. Most go to the downloads folder,
-/// where the person finds them. Two are only parcels, kept in Bilby's own folder and
+/// where the person finds them. Two are only parcels, kept in Crumpet Store's own folder and
 /// thrown away afterwards: a Flatpak bundle (Flatpak copies the app out of it), and on
 /// Android an APK about to be installed. The downloads folder there is storage other
 /// apps may write to (on Android 7 to 10, any app allowed at shared storage), and a
 /// file swapped between its check and Android's installer would be installed in its
-/// place; nothing else can write where Bilby keeps its own.
+/// place; nothing else can write where Crumpet Store keeps its own.
 fn parcel_folder(plan: &InstallPlan, dirs: &Dirs) -> PathBuf {
     match plan.action {
         Action::FlatpakBundle => dirs.cache.join("bundles"),
@@ -848,9 +849,9 @@ fn parcel_folder(plan: &InstallPlan, dirs: &Dirs) -> PathBuf {
     }
 }
 
-/// Throw away the parcels left from before: Bilby closed (or was closed) while one was
+/// Throw away the parcels left from before: Crumpet Store closed (or was closed) while one was
 /// being fetched or installed, and nothing carries those on. Done once, at the start,
-/// before anything is fetched. Only Bilby's own two folders for them, and only files.
+/// before anything is fetched. Only Crumpet Store's own two folders for them, and only files.
 pub fn sweep_parcels(dirs: &Dirs) {
     for folder in [dirs.cache.join("bundles"), dirs.cache.join("apks")] {
         for entry in std::fs::read_dir(&folder).into_iter().flatten().flatten() {

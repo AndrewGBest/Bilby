@@ -153,7 +153,7 @@ fn report(errors: &mut Vec<String>, offline: &mut bool, source: SourceKind, erro
 
 /// Where the store itself is published. Its own releases are found, filtered and
 /// installed exactly like any other app's.
-pub const STORE_REPOSITORY: &str = "AndrewGBest/Bilby";
+pub const STORE_REPOSITORY: &str = "OnCrumpet/store";
 
 /// Result of checking one library entry for a newer release.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -612,8 +612,8 @@ impl Catalog {
             .collect()
     }
 
-    /// The title of a category's first list: what Bilby itself knows of the kind.
-    pub const PICKS: &'static str = "Picked by Bilby";
+    /// The title of a category's first list: what Crumpet Store itself knows of the kind.
+    pub const PICKS: &'static str = "Picked by Crumpet Store";
 
     /// A category, a kind of game, or one of the home page's rows, in full: the names
     /// everyone knows first, then each source's apps of the kind taken in turn, each
@@ -622,7 +622,7 @@ impl Catalog {
         Self::in_turn(self.category_lists(title, limit), limit)
     }
 
-    /// A category's lists as one: Picked by Bilby first, then one from each source in
+    /// A category's lists as one: Picked by Crumpet Store first, then one from each source in
     /// turn. The sources' own orders do not compare (installs on Flathub, sales on
     /// Steam), so none is put above another.
     pub fn in_turn(mut lists: Vec<Section>, limit: usize) -> Vec<AppSummary> {
@@ -679,7 +679,7 @@ impl Catalog {
             .collect()
     }
 
-    /// The same, a list at a time: Bilby's own picks (titled "Picked by Bilby", and
+    /// The same, a list at a time: Crumpet Store's own picks (titled "Picked by Crumpet Store", and
     /// always first when there are any), then each source's, titled with what its
     /// order is ("Top sellers on Steam"). The sources are asked at the same time.
     pub fn category_lists(&self, title: &str, limit: usize) -> Vec<Section> {
@@ -737,7 +737,7 @@ impl Catalog {
             }
             list.apps.retain(|app| !app.restricted && !self.parental.too_old(app));
             // Launchers and game tools have a page of their own: the whole of Games is
-            // the games themselves (Bilby's own picks aside, which name the launchers).
+            // the games themselves (Crumpet Store's own picks aside, which name the launchers).
             if kind == Some(("games", None)) && list.title != Self::PICKS {
                 list.apps.retain(|app| app.game_kind != Some("launchers"));
             }
@@ -745,7 +745,7 @@ impl Catalog {
                 app.rating = app.rating.or_else(|| self.rating_for(&app.id));
             }
         }
-        // What Bilby picked is not shown again in a source's list: one of each.
+        // What Crumpet Store picked is not shown again in a source's list: one of each.
         let picked: Vec<AppId> = lists
             .first()
             .filter(|first| first.title == Self::PICKS)
@@ -952,7 +952,7 @@ impl Catalog {
         self.reviews_in(id, "en")
     }
 
-    /// The same for someone who reads `language` (one of Bilby's, by its code):
+    /// The same for someone who reads `language` (one of Crumpet Store's, by its code):
     /// reviews in their language first, and English ones after where those are few.
     pub fn reviews_in(&self, id: &AppId, language: &str) -> Vec<crate::ratings::Review> {
         match self.rated_as(id) {

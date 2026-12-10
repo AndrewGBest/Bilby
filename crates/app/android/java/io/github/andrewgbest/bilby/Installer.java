@@ -83,7 +83,7 @@ public class Installer extends BroadcastReceiver {
                 in.close();
             }
             // Only this app hears the answer, and it carries a word only this run of
-            // Bilby knows: before Android 13 any app may send this receiver something,
+            // Crumpet Store knows: before Android 13 any app may send this receiver something,
             // and what it sends must not be taken for Android's answer.
             Intent answer = new Intent(ACTION).setPackage(app.getPackageName()).putExtra(WORD, SECRET);
             int flags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0);
@@ -114,7 +114,7 @@ public class Installer extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         int id = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1);
-        // Not Android answering about an install Bilby began: not acted on.
+        // Not Android answering about an install Crumpet Store began: not acted on.
         if (!SECRET.equals(intent.getStringExtra(WORD)) || !STATUS.containsKey(id)) {
             return;
         }

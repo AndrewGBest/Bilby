@@ -1,6 +1,6 @@
-# Contributing to Bilby
+# Contributing to Crumpet Store
 
-Thank you for wanting to help. Bilby is young and has one maintainer, so small, clear
+Thank you for wanting to help. Crumpet Store is young and has one maintainer, so small, clear
 changes land fastest. This page says how to get one in.
 
 - [Ways to help](#ways-to-help)
@@ -18,17 +18,17 @@ changes land fastest. This page says how to get one in.
 
 You do not need to write Rust to be useful.
 
-- **Try it and say what happened.** Much of Bilby is written and tested but has not
+- **Try it and say what happened.** Much of Crumpet Store is written and tested but has not
   been run on a real Windows PC, Mac, phone or TV. The
   [README](README.md#how-ready-is-it) lists what has been tried. A report that says
   "installing from winget worked on Windows 11" is as valuable as a bug.
-- **Report a wrong or missing app.** Bilby works out which file fits a device from the
-  file's name. When it gets one wrong, [tell us](https://github.com/AndrewGBest/Bilby/issues/new/choose);
+- **Report a wrong or missing app.** Crumpet Store works out which file fits a device from the
+  file's name. When it gets one wrong, [tell us](https://github.com/OnCrumpet/store/issues/new/choose);
   the fix is usually one line and one test.
 - **Check a translation.** The eleven translations have not been read by native
   speakers. See [Text in the interface](#text-in-the-interface).
 - **Fix something.** Issues labelled
-  [good first issue](https://github.com/AndrewGBest/Bilby/labels/good%20first%20issue)
+  [good first issue](https://github.com/OnCrumpet/store/labels/good%20first%20issue)
   are small and self-contained.
 
 ## Before you start
@@ -36,12 +36,12 @@ You do not need to write Rust to be useful.
 - **For a bug fix, a wrong file choice or a translation:** go ahead and open a pull
   request.
 - **For a new feature, a new source or a change to how something looks:** open an
-  issue or a [discussion](https://github.com/AndrewGBest/Bilby/discussions) first.
-  Bilby leaves some things out on purpose (no account that is needed, no tracking, no
+  issue or a [discussion](https://github.com/OnCrumpet/store/discussions) first.
+  Crumpet Store leaves some things out on purpose (no account that is needed, no tracking, no
   list of approved apps), and it is serverless: the store works on the device alone. A
-  feature that would use a server of Bilby's own must be optional, must be able to be
+  feature that would use a server of Crumpet Store's own must be optional, must be able to be
   switched off in Settings, and must leave everything else working without it. An
-  optional Bilby account, affiliate links and sponsored apps are planned on those
+  optional Crumpet Store account, affiliate links and sponsored apps are planned on those
   terms (see [the README](README.md#what-may-come-later-and-what-will-not-change)).
   [The comparison](docs/COMPARISON.md) and
   [design notes](docs/DESIGN.md) explain the choices already made. It is quicker to
@@ -128,12 +128,12 @@ rules a change is reviewed against.
 - Be honest about what has been tried. Where code was written from documentation and
   never run against the real thing, say so in square brackets, as the code already
   does: `[Run for real on Debian 13. Not tried on Arch.]`
-- Write "the person" for whoever is using Bilby, and plain words throughout: the
+- Write "the person" for whoever is using Crumpet Store, and plain words throughout: the
   comments are read by people who do not know the code yet.
 
 ## Text in the interface
 
-Bilby speaks twelve languages, and every sentence it can show must exist in all of
+Crumpet Store speaks twelve languages, and every sentence it can show must exist in all of
 them.
 
 - Use the words people already use: "Install", "Library", "Update". Say what a thing
@@ -172,9 +172,9 @@ script.
 
 - One change per pull request. A fix and an unrelated tidy-up are two.
 - Write the commit subject as a short sentence about what is different for someone
-  using Bilby: "A web app opens in front when Longboard is already running", not
+  using Crumpet Store: "A web app opens in front when Longboard is already running", not
   "fix focus bug". Put the reasoning in the body.
-- When the change is one a person using Bilby would notice, add a small file to
+- When the change is one a person using Crumpet Store would notice, add a small file to
   [changelog.d](changelog.d/README.md) with the line as it should read in the
   changelog. A file of its own, not a line in `CHANGELOG.md`: two changes made at the
   same time then never conflict there.
@@ -185,8 +185,8 @@ script.
 
 ## Using AI tools
 
-You may use them; most of Bilby was written with one, Anthropic's Claude, directed and
-tried by the maintainer (see [How Bilby is made](README.md#how-bilby-is-made)). The
+You may use them; most of Crumpet Store was written with one, Anthropic's Claude, directed and
+tried by the maintainer (see [How Crumpet Store is made](README.md#how-crumpet-store-is-made)). The
 same rule applies to everyone:
 
 - You are the author of what you submit. Read all of it, understand it, and be able
@@ -199,7 +199,7 @@ Pull requests that are plainly unread tool output will be closed.
 
 ## Licence
 
-Bilby is licensed under [GPL-3.0-only](LICENSE). By contributing you agree that your
+Crumpet Store is licensed under [GPL-3.0-only](LICENSE). By contributing you agree that your
 contribution is under the same licence, and that you have the right to give it. There
 is no contributor agreement to sign.
 

@@ -145,10 +145,10 @@ fn pictures(
     cisco: &Path,
 ) -> Result<(), String> {
     use openh264::formats::YUVSource;
-    let track =
-        video::track(&fetch(http, folder, &list.init, stop)?).ok_or("its video is of a kind Bilby cannot read")?;
+    let track = video::track(&fetch(http, folder, &list.init, stop)?)
+        .ok_or("its video is of a kind Crumpet Store cannot read")?;
     let Codec::H264 { sets, length_size, .. } = &track.codec else {
-        return Err("its video is of a kind Bilby cannot decode".to_string());
+        return Err("its video is of a kind Crumpet Store cannot decode".to_string());
     };
     // The decoder is left to hold pictures back until their turn: a stream stores some
     // of them ahead of when they are shown, and one made to give up each picture at
@@ -213,10 +213,10 @@ fn sound(
     use symphonia_core::codecs::audio::{AudioCodecParameters, AudioDecoder, AudioDecoderOptions};
     use symphonia_core::packet::PacketRef;
     use symphonia_core::units::{Duration as Ticks, Timestamp};
-    let track =
-        video::track(&fetch(http, folder, &list.init, stop)?).ok_or("its sound is of a kind Bilby cannot read")?;
+    let track = video::track(&fetch(http, folder, &list.init, stop)?)
+        .ok_or("its sound is of a kind Crumpet Store cannot read")?;
     let Codec::Aac { config, .. } = &track.codec else {
-        return Err("its sound is of a kind Bilby cannot decode".to_string());
+        return Err("its sound is of a kind Crumpet Store cannot decode".to_string());
     };
     let mut settings = AudioCodecParameters::new();
     settings.for_codec(CODEC_ID_AAC).with_extra_data(config.clone().into_boxed_slice());
@@ -297,10 +297,10 @@ impl App {
             let outcome = (|| -> Result<(), String> {
                 let text = http.get(&list).map_err(|e| e.to_string())?;
                 let master = video::master(&text, &list);
-                let size = video::pick(&master.variants, view).ok_or("it is not a stream Bilby can play")?;
+                let size = video::pick(&master.variants, view).ok_or("it is not a stream Crumpet Store can play")?;
                 let read = |url: &str| -> Result<video::Playlist, String> {
                     let text = http.get(url).map_err(|e| e.to_string())?;
-                    video::playlist(&text, url).ok_or_else(|| "it is not a stream Bilby can play".to_string())
+                    video::playlist(&text, url).ok_or_else(|| "it is not a stream Crumpet Store can play".to_string())
                 };
                 let seen = read(&size.url)?;
                 length_too.store((seen.length() * 1000.0) as u64, Ordering::SeqCst);

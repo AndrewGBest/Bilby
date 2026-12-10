@@ -1,6 +1,6 @@
 ---
 name: try-it
-description: Run the real Bilby app without a display and look at what it shows - to check a change to the interface, reproduce a report, or make a screenshot. Use after any change that can be seen or pressed.
+description: Run the real Crumpet Store app without a display and look at what it shows - to check a change to the interface, reproduce a report, or make a screenshot. Use after any change that can be seen or pressed.
 ---
 
 # Try it in the real app
@@ -11,7 +11,7 @@ throw-away home, so nothing touches real settings or installs.
 
 ```sh
 cargo build -p crumpet-store
-scripts/try.sh <out.png> [options for bilby]
+scripts/try.sh <out.png> [options for crumpet-store]
 ```
 
 Put the picture in the scratch folder, then **read the picture** and the `.txt`

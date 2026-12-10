@@ -36,7 +36,7 @@ mod planning_and_installing {
         Asset { name: name.to_string(), size: 4, url: format!("https://example.invalid/{name}"), digest, info: None }
     }
 
-    /// A torrent file published with its checksum is fetched and checked by Bilby,
+    /// A torrent file published with its checksum is fetched and checked by Crumpet Store,
     /// and only then handed on; one that differs is refused; a magnet link or a file
     /// without a checksum has nothing to check.
     #[test]
@@ -270,7 +270,7 @@ mod planning_and_installing {
         let program = Path::new("/home/someone/My Apps/bilby-v0.1.3-x86_64.AppImage");
         assert!(register_self(&dirs, program, b"png").unwrap(), "the first run writes the entry");
         let entry = std::fs::read_to_string(self_entry_path(&dirs)).unwrap();
-        assert!(entry.contains("\nName=Bilby\n"));
+        assert!(entry.contains("\nName=Crumpet Store\n"));
         // What it is asked to open comes after it, and it says it opens torrents and
         // Flathub's install links.
         assert!(entry.contains("\nExec=\"/home/someone/My Apps/bilby-v0.1.3-x86_64.AppImage\" %u\n"), "{entry}");
@@ -288,7 +288,11 @@ mod planning_and_installing {
         let icon = icon_named_in(&entry);
         assert_eq!(icon.parent(), Some(icons.as_path()), "{entry}");
         assert_eq!(std::fs::read(&icon).unwrap(), b"png");
-        assert_eq!(std::fs::read(icons.join("bilby.png")).unwrap(), b"png", "found by name too, for notifications");
+        assert_eq!(
+            std::fs::read(icons.join(format!("{SELF_ID}.png"))).unwrap(),
+            b"png",
+            "found by name too, for notifications"
+        );
 
         // A new logo goes in a file with a new name, because a launcher that has shown
         // the old file goes on showing what it remembers of it. The old file is removed.
@@ -296,7 +300,7 @@ mod planning_and_installing {
         let newer = icon_named_in(&std::fs::read_to_string(self_entry_path(&dirs)).unwrap());
         assert_ne!(newer, icon);
         assert_eq!(std::fs::read(&newer).unwrap(), b"new logo");
-        assert_eq!(std::fs::read(icons.join("bilby.png")).unwrap(), b"new logo");
+        assert_eq!(std::fs::read(icons.join(format!("{SELF_ID}.png"))).unwrap(), b"new logo");
         assert!(!icon.exists(), "the earlier logo is not left behind");
         assert!(register_self(&dirs, program, b"png").unwrap());
 

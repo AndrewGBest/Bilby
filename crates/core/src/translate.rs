@@ -17,7 +17,7 @@
 //!
 //! German to Japanese is two packs, German to English and English to Japanese, one
 //! after the other. A pack is fetched ([`fetch_pack`]) only when the person asks for
-//! a translation that needs it, from Bilby's own copies of Mozilla's files (the
+//! a translation that needs it, from Crumpet Store's own copies of Mozilla's files (the
 //! repository `bilby-language-packs`: Mozilla's hosting is for Firefox, not for
 //! other programs), and each file is checked twice against the list before it is
 //! used: as it came, and as it unpacks.
@@ -26,7 +26,7 @@
 //! same repository, so they catch a file damaged or cut short on the way, and a
 //! file swapped without the list. They do not catch the repository itself being
 //! changed by someone who can write to it; a pack is trusted as far as that
-//! repository is, which is Bilby's maintainer's, as Bilby's own releases are.
+//! repository is, which is Crumpet Store's maintainer's, as Crumpet Store's own releases are.
 //!
 //! [Tried for real on Arch on 2026-12-05 with Mozilla's packs for German, Japanese and
 //! Arabic: a review of a few sentences is translated in about a second, readably.
@@ -42,7 +42,7 @@ use std::sync::Mutex;
 const HUB: &str = "en"; // (not shown)
 
 /// The most that is translated at once. A review is a few hundred letters; this is
-/// several times the longest Bilby shows. It is a bound on work, not on reading: the
+/// several times the longest Crumpet Store shows. It is a bound on work, not on reading: the
 /// engine takes its time by the word, and a text of thousands of rare signs with no
 /// full stop in it would keep a processor busy for minutes.
 const MOST_LETTERS: usize = 3000;
@@ -164,16 +164,18 @@ fn pieces_of(sentence: &str) -> Vec<&str> {
     pieces
 }
 
-/// The list of packs there are to fetch: Bilby's copies of Mozilla's models.
-pub const PACKS_LIST: &str = "https://raw.githubusercontent.com/AndrewGBest/bilby-language-packs/published/index.json"; // (not shown)
+/// The list of packs there are to fetch: Crumpet Store's copies of Mozilla's models.
+pub const PACKS_LIST: &str = "https://raw.githubusercontent.com/OnCrumpet/store-language-packs/published/index.json"; // (not shown)
 
-/// The only place a pack's files are fetched from: that repository's releases.
+/// The only place a pack's files are fetched from: that repository's releases, under
+/// the name it had when Crumpet Store was Bilby (the published list still says so;
+/// GitHub sends those addresses on to where it is now) ...
 const PACKS_FROM: &str = "https://github.com/AndrewGBest/bilby-language-packs/releases/download/"; // (not shown)
-/// The same, where the repository went when Bilby became Crumpet Store (see `moved`).
+/// ... or where it is now, under OnCrumpet (see `moved`).
 const PACKS_FROM_MOVED: &str = "https://github.com/OnCrumpet/store-language-packs/releases/download/"; // (not shown)
 
-/// A language as the packs name it, for one of Bilby's own codes: the same, but
-/// that Chinese is named by its writing there, and Bilby's is the simplified one.
+/// A language as the packs name it, for one of Crumpet Store's own codes: the same, but
+/// that Chinese is named by its writing there, and Crumpet Store's is the simplified one.
 pub fn as_packs_name(language: &str) -> &str {
     match language {
         "zh" => "zh-Hans", // (not shown)
@@ -265,7 +267,7 @@ pub fn offered(list: &str) -> Result<Vec<Offered>> {
     let list: List = serde_json::from_str(list)?;
     if list.format != 1 {
         return Err(Error::Unsupported(
-            "The list of language packs is in a newer form than this Bilby reads.".to_string(),
+            "The list of language packs is in a newer form than this Crumpet Store reads.".to_string(),
         ));
     }
     Ok(list
@@ -821,7 +823,7 @@ mod tests {
         assert_eq!(as_packs_name("de"), "de");
     }
 
-    /// With real packs, and built as Bilby is released (unoptimised, the engine is a
+    /// With real packs, and built as Crumpet Store is released (unoptimised, the engine is a
     /// hundred times slower and this takes longer than anyone waits):
     /// `BILBY_PACKS=<folder> cargo test --release -p crumpet-fetch translate -- --ignored`.
     #[test]

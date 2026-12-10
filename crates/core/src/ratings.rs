@@ -46,7 +46,7 @@ pub struct Review {
     pub link: String,
     /// Only its opening is given here: the rest is at `link`.
     pub cut: bool,
-    /// The language it is written in, as one of Bilby's codes ("de") or the first
+    /// The language it is written in, as one of Crumpet Store's codes ("de") or the first
     /// part of whatever the service calls it. Empty where the service does not say.
     pub language: String,
 }
@@ -129,7 +129,7 @@ pub fn parse_reviews(json: &str) -> Result<Vec<Review>> {
                 link: String::new(),
                 cut: false,
                 // "de_DE.UTF-8" is "de". (Chinese as written in Taiwan and Hong Kong
-                // is not the Chinese Bilby's own "zh" is: left unsaid, not mislabelled.)
+                // is not the Chinese Crumpet Store's own "zh" is: left unsaid, not mislabelled.)
                 language: r
                     .locale
                     .filter(|locale| {

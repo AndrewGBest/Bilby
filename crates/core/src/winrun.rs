@@ -83,7 +83,7 @@ impl Choices {
     /// The choices as lines the launcher reads: a few fixed lines, each of which the
     /// store wrote whole, so nothing a person types ever lands in them.
     fn lines(&self) -> String {
-        let mut text = String::from("# Written by Bilby. Change these in Bilby's Settings.\n");
+        let mut text = String::from("# Written by Crumpet Store. Change these in Crumpet Store's Settings.\n");
         match self.proton {
             Proton::Unset => {}
             Proton::Standard => text.push_str("unset PROTONPATH\n"), // (not shown)
@@ -426,7 +426,7 @@ pub fn set_game(folder: &Path, game: Option<(&str, &str)>) -> Result<()> {
     match game {
         Some((id, store)) if crate::umu::id_ok(id) && crate::umu::store_ok(store) => {
             let text = format!(
-                "# Written by Bilby: which game this is in the umu database.\nexport GAMEID='{id}'\nexport STORE='{store}'\n"
+                "# Written by Crumpet Store: which game this is in the umu database.\nexport GAMEID='{id}'\nexport STORE='{store}'\n"
             );
             std::fs::write(game_file(folder), text)?;
             Ok(())
@@ -448,7 +448,8 @@ pub fn recipe_file(folder: &Path) -> PathBuf {
 /// each time it starts. Written by the store from values it has checked, each in
 /// single quotes, inside which nothing has a meaning.
 pub fn write_recipe(folder: &Path, recipe: &crate::runrecipe::RunRecipe) -> Result<()> {
-    let mut text = format!("# Written by Bilby from the run recipe \"{}\". Rewritten on every install.\n", recipe.id);
+    let mut text =
+        format!("# Written by Crumpet Store from the run recipe \"{}\". Rewritten on every install.\n", recipe.id);
     // A recipe that names the game and no store means no store: one written down
     // for the game before (see `set_game`) is not to go with another game's number.
     if recipe.umu.as_ref().is_some_and(|umu| umu.store.is_empty()) {
@@ -609,7 +610,7 @@ pub fn write_launcher_from(
     // Inside single quotes nothing has a meaning but the quote itself.
     let quoted = |path: &Path| format!("'{}'", path.display().to_string().replace('\'', "'\\''"));
     let prefix = folder.join("prefix");
-    let mut script = String::from("#!/bin/sh\n# Written by Bilby: starts a Windows program through Proton.\n");
+    let mut script = String::from("#!/bin/sh\n# Written by Crumpet Store: starts a Windows program through Proton.\n");
     script.push_str("BILBY_GAMEMODE=\n");
     // Whose Windows this is, first; then which game it is, where that is known;
     // then what its run recipe sets, where it has one; then how it is run: the general choices, and this program's own over

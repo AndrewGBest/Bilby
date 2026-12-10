@@ -1,6 +1,6 @@
 # What comes inside Skia
 
-Bilby draws with [Skia](https://skia.org), which is not a Rust crate with a licence file
+Crumpet Store draws with [Skia](https://skia.org), which is not a Rust crate with a licence file
 of its own: the build downloads it ready-made (`skia-bindings` fetches an archive from
 `rust-skia/skia-binaries`), with several other libraries built into it. Their licences
 ask for their texts to go with every copy, and `scripts/notices.py` can only read the

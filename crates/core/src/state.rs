@@ -18,7 +18,7 @@ pub struct Settings {
     /// the system's keyring where there is one, and then not written here: `secrets`.)
     pub github_token: String,
     /// This install's own id for what it keeps in the system's keyring, so that
-    /// another copy of Bilby run in another home never touches it. Made when first
+    /// another copy of Crumpet Store run in another home never touches it. Made when first
     /// needed.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub keys_id: String,
@@ -26,7 +26,7 @@ pub struct Settings {
     /// (by the names `secrets` keeps them under): forgotten there at the next start.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub signed_out: Vec<String>,
-    /// The person allowed that sign-in to write in their name, so that Bilby can
+    /// The person allowed that sign-in to write in their name, so that Crumpet Store can
     /// file a report for them (see `report`).
     pub github_writes: bool,
     /// The pairs of listings the person has reported as one app, so that none is
@@ -37,7 +37,7 @@ pub struct Settings {
     pub recipe_votes: Vec<String>,
     /// Offer pre-releases (betas, release candidates) as if they were stable.
     pub include_prereleases: bool,
-    /// Which torrent client torrents go to: empty for Bilby's own (where it has
+    /// Which torrent client torrents go to: empty for Crumpet Store's own (where it has
     /// one: not on Android), `system` for whichever program the device opens
     /// magnet links with, or `qbittorrent` for the person's qBittorrent, at the
     /// address and with the name and password that follow.
@@ -53,7 +53,7 @@ pub struct Settings {
     /// off, or only what has no rights stated.
     pub archive_off: bool,
     pub archive_stated_only: bool,
-    /// Bilby's own client keeps sharing a torrent after all of it is here.
+    /// Crumpet Store's own client keeps sharing a torrent after all of it is here.
     pub torrent_share: bool,
     pub qbittorrent_address: String,
     pub qbittorrent_name: String,
@@ -126,7 +126,7 @@ pub struct Settings {
     /// Install updates to the library's apps as they are found, without being asked.
     /// Off unless the person switched it on. (An app may say otherwise for itself.)
     pub auto_update: bool,
-    /// How often to look for updates while Bilby stays open (or in the tray), in hours;
+    /// How often to look for updates while Crumpet Store stays open (or in the tray), in hours;
     /// 0 only when it opens. Not chosen: every 4 hours where anything updates by
     /// itself, else only when it opens, as before there was a choice.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -359,6 +359,22 @@ impl State {
     /// reads but is not a state is set aside, under a name with the time in it, so
     /// that a second one does not replace the first; if it cannot be moved, it too
     /// must not be saved over.
+    /// Bilby became Crumpet Store: the store's own entry in the library (and as a
+    /// favourite, where someone made it one) goes by Crumpet Store's id and name.
+    pub fn follow_bilby(&mut self) {
+        let old = crate::model::ITSELF_AS_BILBY;
+        for app in self.library.iter_mut().filter(|app| app.id.eq_ignore_ascii_case(old)) {
+            app.id = crate::model::ITSELF.to_string();
+            if app.name == "Bilby" {
+                app.name = "Crumpet Store".to_string();
+            }
+        }
+        for favourite in self.favourites.iter_mut().filter(|one| one.id.eq_ignore_ascii_case(old)) {
+            favourite.id = crate::model::ITSELF.to_string();
+            favourite.name = "Crumpet Store".to_string();
+        }
+    }
+
     pub fn open(path: &Path) -> (State, Opened) {
         let text = match std::fs::read(path) {
             Ok(bytes) => bytes,
@@ -374,6 +390,7 @@ impl State {
                         crate::torrent::remember(torrent.clone());
                     }
                 }
+                state.follow_bilby();
                 state.merge_duplicates();
                 (state, Opened::Read)
             }
@@ -413,7 +430,7 @@ impl State {
         self.library.iter().any(|app| self.updates_itself(app))
     }
 
-    /// How many hours between looks for updates while Bilby stays open; 0 for only
+    /// How many hours between looks for updates while Crumpet Store stays open; 0 for only
     /// when it opens.
     pub fn check_every_hours(&self) -> u32 {
         self.settings.check_every_hours.unwrap_or(if self.any_updates_itself() { 4 } else { 0 })
@@ -531,7 +548,7 @@ impl State {
     pub fn restore(&mut self, text: &str) -> Result<(usize, usize)> {
         let backup: Backup = serde_json::from_str(text)?;
         if backup.bilby_backup == 0 {
-            return Err(crate::error::Error::Parse("this is not a Bilby backup file".into()));
+            return Err(crate::error::Error::Parse("this is not a Crumpet Store backup file".into()));
         }
         let ok = |id: &str| crate::model::AppId::parse(id).is_some_and(|i| crate::model::valid_key(i.source, &i.key));
         let (mut apps, mut favourites) = (0, 0);
@@ -638,9 +655,9 @@ pub fn now_unix() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
 }
 
-/// What Bilby hands to Crumpet Store on a phone, where Crumpet Store, being another
-/// app, cannot read Bilby's files: the library, favourites and settings, as text to
-/// copy, starting with [`MOVE_MARK`]. Never a sign-in or anything that stands in for
+/// What Bilby (from 0.5.1) handed to Crumpet Store on a phone, where Crumpet Store,
+/// being another app, cannot read Bilby's files: the library, favourites and settings,
+/// as text to copy, starting with [`MOVE_MARK`]. Never a sign-in or anything that stands in for
 /// one: the Steam and GOG accounts, the tokens, keys and passwords in the settings,
 /// the reviewer's name and the family PIN (a short PIN's hash is guessed in moments)
 /// are left out; Crumpet Store asks for those again.
@@ -662,6 +679,18 @@ pub fn for_moving(state: &State) -> String {
 
 /// How a text copied for moving begins, so Crumpet Store knows one when it is pasted.
 pub const MOVE_MARK: &str = "bilby-move:1\n"; // (not shown)
+
+/// Read what Bilby copied for Crumpet Store (see [`for_moving`]). `None` for anything
+/// else that was on the clipboard. Whatever was in it, no sign-in comes across.
+pub fn from_moving(text: &str) -> Option<State> {
+    let json = text.trim_start().strip_prefix(MOVE_MARK.trim_end())?.trim_start();
+    let mut moved: State = serde_json::from_str(json).ok()?;
+    // Should a copy carry more than Bilby put in it, it is still not taken.
+    let cleared = for_moving(&moved);
+    moved = serde_json::from_str(cleared.strip_prefix(MOVE_MARK)?).ok()?;
+    moved.follow_bilby();
+    Some(moved)
+}
 
 #[cfg(test)]
 mod tests {
@@ -685,6 +714,11 @@ mod tests {
         }
         // What it is for: the library, favourites and settings, read back whole.
         let back: State = serde_json::from_str(text).unwrap();
+        // And Crumpet Store reads it back, the store's own entry under its new name.
+        let read = from_moving(&moved).expect("read back");
+        assert_eq!(read.favourites[0].id, "flathub:org.kde.krita");
+        assert!(read.settings.github_token.is_empty());
+        assert!(from_moving("just some words someone copied").is_none());
         assert_eq!(back.library[0].id, "github:tidewave/tidewave");
         assert_eq!(back.favourites[0].id, "flathub:org.kde.krita");
         assert!(back.settings.welcomed);
@@ -948,7 +982,7 @@ mod tests {
         state.record_install(app("github:a/one", "1"));
         state.record_install(app("github:a/two", "1"));
         assert!(!state.any_updates_itself());
-        assert_eq!(state.check_every_hours(), 0, "nothing updates itself: only when Bilby opens");
+        assert_eq!(state.check_every_hours(), 0, "nothing updates itself: only when Crumpet Store opens");
         // One app, always, with the setting off.
         assert!(state.set_auto_update("github:A/One", Some(true)));
         assert!(state.updates_itself(state.installed("github:a/one").unwrap()));

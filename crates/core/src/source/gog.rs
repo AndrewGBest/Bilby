@@ -867,7 +867,7 @@ impl Gog {
         named.iter().find(|game| owned.binary_search(game).is_ok()).or(named.first()).copied()
     }
 
-    /// The game's reviews written in one language (one of Bilby's, by its code).
+    /// The game's reviews written in one language (one of Crumpet Store's, by its code).
     fn reviews_spoken(&self, key: &str, code: &str) -> Vec<Review> {
         #[derive(Deserialize)]
         struct Page {

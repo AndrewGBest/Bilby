@@ -1,11 +1,11 @@
 //! What a person sees when the network misbehaves: offline, rate limited, then back.
 //! The demo catalog is wrapped in a transport whose mood the test controls.
 
-use crumpet_store::{build, App, AppWindow, CatalogFactory, Options, Shell, Store};
 use crumpet_fetch::demo::{self, DemoHttp};
 use crumpet_fetch::http::{Http, Quota};
 use crumpet_fetch::install::Dirs;
 use crumpet_fetch::{Catalog, Error, Platform, Result};
+use crumpet_store::{build, App, AppWindow, CatalogFactory, Options, Shell, Store};
 use slint::{ComponentHandle, Model};
 use std::path::Path;
 use std::sync::atomic::{AtomicU8, Ordering};

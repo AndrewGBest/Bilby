@@ -1,5 +1,5 @@
-//! What each source calls a kind of app, as Bilby's categories (and, for games, their
-//! kinds). Every store files apps under a list of its own; Bilby regroups them, as
+//! What each source calls a kind of app, as Crumpet Store's categories (and, for games, their
+//! kinds). Every store files apps under a list of its own; Crumpet Store regroups them, as
 //! GNOME Software regroups freedesktop's, and asks no one to file again.
 //!
 //! The lists were read from each store's published list on 2026-12-03: freedesktop's
@@ -60,7 +60,7 @@ pub fn game_kind(name: &str) -> Option<&'static str> {
 }
 
 /// freedesktop's categories (`.desktop` files, AppStream: Flathub and the system's
-/// packages) as up to two of Bilby's, the most telling first: a narrow category
+/// packages) as up to two of Crumpet Store's, the most telling first: a narrow category
 /// ("WebBrowser") says more than a main one ("Network"). A game also gets its kind.
 pub fn freedesktop<S: AsRef<str>>(names: &[S]) -> (Vec<&'static str>, Option<&'static str>) {
     let narrow = |name: &str| -> Option<&'static str> {
@@ -238,7 +238,7 @@ pub fn fdroid(name: &str) -> Filed {
 /// (`/store/apps/category/VIDEO_PLAYERS`).
 pub fn play(id: &str) -> Filed {
     if let Some(genre) = id.strip_prefix("GAME_") {
-        // Casino games are gambling, which Bilby never recommends.
+        // Casino games are gambling, which Crumpet Store never recommends.
         return match genre {
             "CASINO" => NOTHING,
             other => game_kind(other).map(game).unwrap_or(category("games")),
@@ -258,7 +258,7 @@ pub fn play(id: &str) -> Filed {
         "SHOPPING" => category("shopping"),
         "AUTO_AND_VEHICLES" | "MAPS_AND_NAVIGATION" | "PERSONALIZATION" | "TOOLS" => category("utilities"),
         // Beauty, events, food, home, lifestyle, parenting, sports and travel: kinds
-        // Bilby has no category for yet.
+        // Crumpet Store has no category for yet.
         _ => NOTHING,
     }
 }

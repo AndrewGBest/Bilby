@@ -1,4 +1,4 @@
-# Bilby's runner for a qBittorrent search plugin: what qBittorrent's own "nova2.py"
+# Crumpet Store's runner for a qBittorrent search plugin: what qBittorrent's own "nova2.py"
 # does for one plugin. Started as
 #   python3 run.py <folder of plugins> <plugin> <search words...>
 # it prints the plugin's results, one to a line (see novaprinter.py). The first line

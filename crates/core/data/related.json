@@ -131,7 +131,7 @@
     {
       "name": "Battle.net",
       "members": [
-        { "id": "winget:Blizzard.BattleNet", "label": "Battle.net app", "note": "Blizzard's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "winget:Blizzard.BattleNet", "label": "Battle.net app", "note": "Blizzard's own launcher, a Windows program, which Crumpet Store sets up to run through Proton", "official": true, "proton": true },
         { "id": "brew:battle-net", "label": "Battle.net app", "note": "Blizzard's own launcher", "official": true },
         { "id": "web:battle.net", "label": "Battle.net website", "note": "Your account, the shop and news, in your browser", "official": true },
         { "id": "aur:battlenet-proton", "label": "battlenet-proton", "note": "Runs Blizzard's launcher through GE-Proton, with updates and a rollback" },
@@ -159,7 +159,7 @@
     {
       "name": "GOG Galaxy",
       "members": [
-        { "id": "winget:GOG.Galaxy", "label": "GOG Galaxy app", "note": "GOG's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "winget:GOG.Galaxy", "label": "GOG Galaxy app", "note": "GOG's own launcher, a Windows program, which Crumpet Store sets up to run through Proton", "official": true, "proton": true },
         { "id": "brew:gog-galaxy", "label": "GOG Galaxy app", "note": "GOG's own launcher", "official": true },
         { "id": "flathub:com.heroicgameslauncher.hgl", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too", "shared": true },
         { "id": "aur:heroic-games-launcher-bin", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too", "shared": true },
@@ -171,7 +171,7 @@
     {
       "name": "Amazon Games",
       "members": [
-        { "id": "winget:Amazon.Games", "label": "Amazon Games app", "note": "Amazon's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "winget:Amazon.Games", "label": "Amazon Games app", "note": "Amazon's own launcher, a Windows program, which Crumpet Store sets up to run through Proton", "official": true, "proton": true },
         { "id": "flathub:com.heroicgameslauncher.hgl", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too", "shared": true },
         { "id": "aur:heroic-games-launcher-bin", "label": "Heroic Games Launcher", "note": "Plays your Epic, GOG and Amazon games, and is made for Linux too", "shared": true }
       ]
@@ -179,7 +179,7 @@
     {
       "name": "EA",
       "members": [
-        { "id": "winget:ElectronicArts.EADesktop", "label": "EA app", "note": "EA's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "winget:ElectronicArts.EADesktop", "label": "EA app", "note": "EA's own launcher, a Windows program, which Crumpet Store sets up to run through Proton", "official": true, "proton": true },
         { "id": "brew:ea", "label": "EA app", "note": "EA's own launcher", "official": true },
         { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs EA's launcher through Wine, with its community's settings", "shared": true }
       ]
@@ -187,14 +187,14 @@
     {
       "name": "Ubisoft",
       "members": [
-        { "id": "winget:Ubisoft.Connect", "label": "Ubisoft Connect", "note": "Ubisoft's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "winget:Ubisoft.Connect", "label": "Ubisoft Connect", "note": "Ubisoft's own launcher, a Windows program, which Crumpet Store sets up to run through Proton", "official": true, "proton": true },
         { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs Ubisoft's launcher through Wine, with its community's settings", "shared": true }
       ]
     },
     {
       "name": "Rockstar Games",
       "members": [
-        { "id": "winget:RockstarGames.Launcher", "label": "Rockstar Games Launcher", "note": "Rockstar's own launcher, a Windows program, which Bilby sets up to run through Proton", "official": true, "proton": true },
+        { "id": "winget:RockstarGames.Launcher", "label": "Rockstar Games Launcher", "note": "Rockstar's own launcher, a Windows program, which Crumpet Store sets up to run through Proton", "official": true, "proton": true },
         { "id": "flathub:net.lutris.Lutris", "label": "Lutris", "note": "Installs and runs Rockstar's launcher through Wine, with its community's settings", "shared": true }
       ]
     },

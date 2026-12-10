@@ -169,7 +169,7 @@ fn a_review_of_a_steam_or_gog_game_is_posted_there_for_the_person() {
     s.app.open(&s.ui, "github:tidewave/tidewave");
 
     // Steam: the button names where it goes, and what is said makes plain that it
-    // is posted on Steam, under the person's own account, not kept by Bilby.
+    // is posted on Steam, under the person's own account, not kept by Crumpet Store.
     s.app.offer_review_at(&s.ui, vec![steam.clone()]);
     assert_eq!(s.store().get_review_button(), "Post on Steam");
     let place = s.store().get_review_places().row_data(0).unwrap();

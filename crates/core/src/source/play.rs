@@ -8,7 +8,7 @@
 //! reads the page of an app whose name it already has, and never searches Google
 //! Play. An app gets here by its link being pasted, or by being one of the names
 //! everyone knows (`essentials`), which carry their Google Play names. A search finds
-//! those by name, from the list Bilby carries, without asking Google anything.
+//! those by name, from the list Crumpet Store carries, without asking Google anything.
 //!
 //! A page describes its app in a block of structured data (schema.org's
 //! `SoftwareApplication`): name, maker, picture, rating, how many rated it, price and
@@ -211,7 +211,7 @@ impl Source for GooglePlay {
     }
 
     /// Never asks Google: its search is closed to programs. The names everyone knows
-    /// that are on Google Play are found in the list Bilby carries.
+    /// that are on Google Play are found in the list Crumpet Store carries.
     fn search(&self, query: &str, limit: usize) -> Result<Vec<AppSummary>> {
         let words: Vec<String> = query.split_whitespace().map(str::to_lowercase).collect();
         if words.iter().map(String::len).sum::<usize>() < 2 {

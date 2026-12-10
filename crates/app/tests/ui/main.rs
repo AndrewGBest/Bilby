@@ -8,11 +8,13 @@
 //! The tests are in the modules below, one per part of the store. What they share (a
 //! `Session` holding the window, and ways to press and find things in it) is here.
 
-use crumpet_store::{build, App, AppCard, AppWindow, Options, PickLook, Shell, SourceChoice, Store, Theme, VersionChoice};
 use crumpet_fetch::install::Dirs;
 use crumpet_fetch::model::{AppId, AppSummary};
 use crumpet_fetch::state::State;
 use crumpet_fetch::Platform;
+use crumpet_store::{
+    build, App, AppCard, AppWindow, Options, PickLook, Shell, SourceChoice, Store, Theme, VersionChoice,
+};
 use i_slint_backend_testing::{ElementHandle, ElementRoot};
 use slint::platform::{Key, PointerEventButton, WindowEvent};
 use slint::{ComponentHandle, Model, SharedString};
@@ -170,7 +172,9 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
         browser: Some(Arc::new(move |url: &str| {
             // As the real one does, it refuses anything that is not a plain https link.
             if !url.starts_with("https://") || url.chars().any(|c| c.is_whitespace() || c.is_control()) {
-                return Err(crumpet_fetch::Error::Unsupported(format!("Refusing to open \"{url}\": not an https link")));
+                return Err(crumpet_fetch::Error::Unsupported(format!(
+                    "Refusing to open \"{url}\": not an https link"
+                )));
             }
             browsed.lock().unwrap().push(PathBuf::from(url));
             Ok(())

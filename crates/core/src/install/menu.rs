@@ -39,6 +39,8 @@ pub(super) fn put_on_desktop(dirs: &Dirs, id: &str, entry: &Path) {
     }
 }
 
+/// (Named and marked as Bilby named them, before it became Crumpet Store: entries it
+/// made are still found, replaced and removed by the same names.)
 pub fn menu_entry_path(dirs: &Dirs, id: &str) -> PathBuf {
     let slug: String =
         id.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '-' }).collect();
@@ -285,7 +287,19 @@ pub(super) fn give_entry_its_picture(dirs: &Dirs, id: &str, entry: &Path) {
 
 /// Where the store's own app-menu entry goes.
 pub fn self_entry_path(dirs: &Dirs) -> PathBuf {
-    dirs.menu.join("bilby.desktop")
+    dirs.menu.join(format!("{SELF_ID}.desktop"))
+}
+
+/// The store's own id on the desktop: its menu entry, its icon, its windows.
+pub const SELF_ID: &str = "io.github.oncrumpet.store"; // (not shown)
+
+/// Bilby's own entry, from before it became Crumpet Store: taken away, once there is
+/// Crumpet Store's.
+fn bilbys_entry(dirs: &Dirs) {
+    let old = dirs.menu.join("bilby.desktop");
+    if std::fs::read_to_string(&old).is_ok_and(|text| text.contains("X-Bilby-Self=true")) {
+        let _ = std::fs::remove_file(old);
+    }
 }
 
 /// What the store offers to open, beside whatever program the person already has
@@ -320,19 +334,20 @@ pub fn register_self(dirs: &Dirs, program: &Path, icon: &[u8]) -> Result<bool> {
     // (seen on Plasma Bigscreen). A new name also changes the entry, which the desktop
     // does notice. [Not tried on a Bigscreen itself.]
     let mark: String = Sha256::digest(icon).iter().take(4).map(|b| format!("{b:02x}")).collect();
-    let icon_path = icons.join(format!("bilby-{mark}.png"));
-    // The plain name stays as well: notifications ask for the icon called "bilby".
-    let named = icons.join("bilby.png");
+    let icon_path = icons.join(format!("{SELF_ID}-{mark}.png"));
+    // The plain name stays as well: notifications ask for the icon by the store's id.
+    let named = icons.join(format!("{SELF_ID}.png"));
     let entry = format!(
-        "[Desktop Entry]\nType=Application\nName=Bilby\nGenericName=App Store\n\
+        "[Desktop Entry]\nType=Application\nName=Crumpet Store\nGenericName=App Store\n\
          Comment=Apps from GitHub Releases, Codeberg and other repositories that run on this device\n\
          Exec={} %u\nIcon={}\nTerminal=false\nCategories=System;PackageManager;\n\
          Keywords=apps;store;install;update;software;torrent;\nMimeType={OPENS}\n\
-         StartupWMClass=bilby\nX-Bilby-Self=true\n",
+         StartupWMClass={SELF_ID}\nX-Crumpet-Self=true\n",
         quoted(&program.display().to_string()),
         icon_path.display().to_string().chars().filter(|c| !c.is_control()).collect::<String>(),
     );
     let path = self_entry_path(dirs);
+    bilbys_entry(dirs);
     let mut changed = false;
     for file in [&icon_path, &named] {
         if std::fs::read(file).ok().as_deref() != Some(icon) {
@@ -344,7 +359,9 @@ pub fn register_self(dirs: &Dirs, program: &Path, icon: &[u8]) -> Result<bool> {
     // Earlier logos are not left behind.
     for old in std::fs::read_dir(&icons).into_iter().flatten().flatten().map(|file| file.path()) {
         let name = old.file_name().and_then(|n| n.to_str()).unwrap_or_default();
-        if name.starts_with("bilby-") && name.ends_with(".png") && old != icon_path {
+        // (Bilby's too, from before it became Crumpet Store.)
+        let ours = name.starts_with(&format!("{SELF_ID}-")) || name.starts_with("bilby");
+        if ours && name.ends_with(".png") && old != icon_path && old != named {
             let _ = std::fs::remove_file(old);
         }
     }
@@ -354,7 +371,7 @@ pub fn register_self(dirs: &Dirs, program: &Path, icon: &[u8]) -> Result<bool> {
         changed = true;
         // Desktops read which programs open what from a list made of the entries,
         // not from the entries themselves: have it made again, where the tool that
-        // does it is there. Without it Bilby is only missing from "Open with".
+        // does it is there. Without it Crumpet Store is only missing from "Open with".
         let _ = std::process::Command::new("update-desktop-database") // (not shown)
             .arg(&dirs.menu)
             .stdout(std::process::Stdio::null())
@@ -367,9 +384,10 @@ pub fn register_self(dirs: &Dirs, program: &Path, icon: &[u8]) -> Result<bool> {
 /// Take the store's own entry out of the app menu again, if it wrote one.
 pub fn unregister_self(dirs: &Dirs) {
     let path = self_entry_path(dirs);
-    if std::fs::read_to_string(&path).is_ok_and(|text| text.contains("X-Bilby-Self=true")) {
+    if std::fs::read_to_string(&path).is_ok_and(|text| text.contains("X-Crumpet-Self=true")) {
         let _ = std::fs::remove_file(path);
     }
+    bilbys_entry(dirs);
 }
 
 /// Take an app's entry out of the app menu, if the store put one there.

@@ -753,7 +753,7 @@ fn the_snap_store_is_searched_and_installs_are_left_to_snapd() {
     let hits = source.search("vlc", 5).unwrap();
     assert_eq!(hits[0].id, AppId::new(SourceKind::Snap, "vlc"));
     assert_eq!((hits[0].name.as_str(), hits[0].author.as_str()), ("VLC", "VideoLAN"));
-    // Filed under Bilby's kind for the Snap Store's "photo-and-video".
+    // Filed under Crumpet Store's kind for the Snap Store's "photo-and-video".
     assert_eq!(hits[0].categories, ["graphics"]);
     let release = &source.releases("vlc").unwrap()[0];
     assert!(!release.version.is_empty() && release.assets[0].size > 0);
@@ -1287,7 +1287,7 @@ fn a_google_play_page_is_read_and_google_play_is_never_searched() {
     assert_eq!(release.assets[0].url, "https://play.google.com/store/apps/details?id=com.mojang.minecraftpe");
     assert!(crumpet_fetch::install::store_link_ok(&release.assets[0].url));
 
-    // A search asks Google nothing: it finds the names everyone knows in Bilby's own list.
+    // A search asks Google nothing: it finds the names everyone knows in Crumpet Store's own list.
     let asked = server.requests().len();
     let hits = source.search("spotify", 10).unwrap();
     assert_eq!(hits[0].id, AppId::new(SourceKind::GooglePlay, "com.spotify.music"));
@@ -1593,7 +1593,7 @@ fn a_download_is_not_joined_to_a_different_file() {
     assert_eq!(asked[3], "/plain range=false", "nothing vouches for the part: asked for whole. {asked:?}");
 }
 
-/// A part that is not what Bilby left (planted beside the download, or changed since)
+/// A part that is not what Crumpet Store left (planted beside the download, or changed since)
 /// is not built on; and a server that refuses the rest does not block the download.
 #[test]
 fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
@@ -1674,7 +1674,7 @@ fn a_part_bilby_did_not_leave_is_not_carried_on_from() {
     assert_eq!(std::fs::read(&dest).unwrap(), whole);
     assert_eq!(asked_for("/planted"), ["/planted None"]);
 
-    // Cut off, then the part is changed behind Bilby's back: not built on.
+    // Cut off, then the part is changed behind Crumpet Store's back: not built on.
     let url = format!("http://127.0.0.1:{port}/cut");
     crumpet_fetch::http::allow_plain_http(&url);
     let dest = dir.join("cut.AppImage");

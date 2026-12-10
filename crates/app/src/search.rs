@@ -54,7 +54,7 @@ impl App {
                 if listed {
                     store.set_searched(true);
                     store.set_search_note(l(format!(
-                        "What Bilby has under {}: {}.",
+                        "What Crumpet Store has under {}: {}.",
                         i18n::tr(&title),
                         plural(tiles(&apps), "app")
                     )));
@@ -367,7 +367,7 @@ impl App {
         }
         // A search that described a job: the apps kept on record for it lead.
         if let Some(kind) = about.filter(|_| shown > 0) {
-            note.push(format!("The first are what Bilby knows for this: {kind}."));
+            note.push(format!("The first are what Crumpet Store knows for this: {kind}."));
         }
         let hidden = self.search_hidden.load(Ordering::SeqCst) as u64;
         if hidden > 0 {

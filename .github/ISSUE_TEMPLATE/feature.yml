@@ -1,5 +1,5 @@
 name: A concrete request
-description: Something specific Bilby should do. For a loose idea, start a discussion instead.
+description: Something specific Crumpet Store should do. For a loose idea, start a discussion instead.
 labels: [enhancement]
 body:
   - type: textarea
@@ -12,7 +12,7 @@ body:
   - type: textarea
     id: request
     attributes:
-      label: What should Bilby do
+      label: What should Crumpet Store do
     validations:
       required: true
   - type: checkboxes
@@ -29,5 +29,5 @@ body:
     attributes:
       label: How it fits
       description: >
-        Bilby keeps no server, no account and no tracking, and leaves some things out
+        Crumpet Store keeps no server, no account and no tracking, and leaves some things out
         on purpose (see docs/COMPARISON.md). Say if your request touches any of that.

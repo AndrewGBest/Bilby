@@ -2,7 +2,7 @@
 //!
 //! H.264 is under patents in some countries until about 2031. Cisco pays the licence
 //! for its own build of OpenH264, but only for a copy each device fetches from Cisco
-//! itself: one compiled into Bilby, or handed on by Bilby, is not covered. So Bilby
+//! itself: one compiled into Crumpet Store, or handed on by Crumpet Store, is not covered. So Crumpet Store
 //! carries none, and fetches Cisco's file for this system the first time a trailer
 //! plays, keeps it, and loads it only when its SHA-256 is one Cisco published.
 //! The person can switch this off in Settings; trailers then open in another player.

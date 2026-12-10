@@ -177,7 +177,7 @@ fn one_click_update_with_real_threads() {
     assert_eq!(run.get("updating"), "");
     assert_eq!(run.get("updates"), "0");
     assert_eq!(run.get("toast"), "Kestrel updated to v1.21.0");
-    assert!(run.home.join("Downloads").join("bilby").join("kestrel-x86_64-unknown-linux-gnu.tar.gz").is_file());
+    assert!(run.home.join("Downloads").join("crumpet").join("kestrel-x86_64-unknown-linux-gnu.tar.gz").is_file());
 }
 
 #[test]

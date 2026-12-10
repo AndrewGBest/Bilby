@@ -35,8 +35,8 @@ pub fn keeper(action: &Action) -> Keeper {
 /// icon) or is best done where the result is shown.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Step {
-    /// A newer copy of Bilby itself: its menu entry is pointed at this file.
-    BecomeBilby(PathBuf),
+    /// A newer copy of Crumpet Store itself: its menu entry is pointed at this file.
+    BecomeStore(PathBuf),
     /// Started from the app menu like anything else installed: an entry for it.
     MenuEntry { id: String, name: String, file: PathBuf },
     /// The version this replaces was another file: it goes.
@@ -56,7 +56,7 @@ pub struct Done<'a> {
     pub outcome: &'a Outcome,
     /// The library's entry for it before this install, if it had one.
     pub before: Option<&'a InstalledApp>,
-    /// This is Bilby itself.
+    /// This is Crumpet Store itself.
     pub is_bilby: bool,
     /// The app was found on the computer, and its new version went where the person
     /// keeps it (see `found`): that place.
@@ -100,10 +100,10 @@ pub fn finish(done: Done) -> Finished {
     match (&done.kept_at, done.outcome.file.as_ref()) {
         // A newer copy of the store itself: its own menu entry, not a second one.
         (_, Some(file)) if done.is_bilby && done.outcome.store_managed => {
-            steps.push(Step::BecomeBilby(file.clone()));
+            steps.push(Step::BecomeStore(file.clone()));
             steps.extend(old(file).map(Step::RemoveOld));
             message = Some(format!(
-                "Bilby {} is on this device. Press Open to restart into it; it also starts next time you open Bilby from your app menu.",
+                "Crumpet Store {} is on this device. Press Open to restart into it; it also starts next time you open Crumpet Store from your app menu.",
                 done.version
             ));
         }

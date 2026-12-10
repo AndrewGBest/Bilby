@@ -102,22 +102,27 @@ pub fn notify(title: &str, body: &str) -> bool {
                 .env("BILBY_NOTE_BODY", body), // (not shown)
         );
     }
-    quiet(Command::new("notify-send").args(["--app-name=Bilby", "--icon=bilby", "--", title, body]))
-        || quiet(Command::new("gdbus").args([
-            "call",
-            "--session",
-            "--dest=org.freedesktop.Notifications",
-            "--object-path=/org/freedesktop/Notifications",
-            "--method=org.freedesktop.Notifications.Notify",
-            "Bilby",
-            "0",
-            "bilby",
-            title,
-            body,
-            "[]",
-            "{}",
-            "10000",
-        ]))
+    quiet(Command::new("notify-send").args([
+        "--app-name=Crumpet Store",
+        &format!("--icon={}", super::menu::SELF_ID),
+        "--",
+        title,
+        body,
+    ])) || quiet(Command::new("gdbus").args([
+        "call",
+        "--session",
+        "--dest=org.freedesktop.Notifications",
+        "--object-path=/org/freedesktop/Notifications",
+        "--method=org.freedesktop.Notifications.Notify",
+        "Crumpet Store",
+        "0",
+        super::menu::SELF_ID,
+        title,
+        body,
+        "[]",
+        "{}",
+        "10000",
+    ]))
 }
 
 /// Let the person choose a folder with the system's own dialog, starting at `start`.

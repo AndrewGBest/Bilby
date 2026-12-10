@@ -1,4 +1,4 @@
-//! "These are the same app": the person says two listings are one, and Bilby files
+//! "These are the same app": the person says two listings are one, and Crumpet Store files
 //! that for them with its makers (see `crumpet_fetch::report`).
 
 use crate::{App, AppWindow, SameRow, Store};
@@ -52,7 +52,7 @@ impl App {
                 let rows: Vec<SameRow> = found
                     .unwrap_or_default()
                     .iter()
-                    // Not this listing, and none Bilby already shows with it.
+                    // Not this listing, and none Crumpet Store already shows with it.
                     .filter(|app| {
                         here.as_ref()
                             .is_some_and(|here| *here != app.id && !crumpet_fetch::merge::known_same(here, &app.id))
@@ -124,7 +124,7 @@ impl App {
                         if still_here {
                             store.set_same_state(SENT);
                         }
-                        app.toast(ui, "Sent to Bilby's makers under your GitHub name. Thank you.", false);
+                        app.toast(ui, "Sent to Crumpet Store's makers under your GitHub name. Thank you.", false);
                     }
                     // GitHub no longer lets this sign-in write: ask again.
                     Err(e) if crumpet_fetch::report::needs_permission(&e) => {

@@ -405,7 +405,7 @@ fn an_installs_log_is_on_the_apps_page_folded_away_until_asked_for() {
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     // It says what was fetched, from where, how it was checked and how it ended.
     let log = s.store().get_install_log().to_string();
-    assert!(log.starts_with("Tidewave · RPM package · x86_64\ngithub:tidewave/tidewave\nBilby "), "{log}");
+    assert!(log.starts_with("Tidewave · RPM package · x86_64\ngithub:tidewave/tidewave\nCrumpet Store "), "{log}");
     assert!(log.contains("\nFetching https://") && log.contains("SHA-256") && log.contains("\nDone: "), "{log}");
     // Not shown until asked for.
     assert!(!s.store().get_log_open());
@@ -464,7 +464,10 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     assert_eq!(facts.len(), 5);
     // Nobody checks GitHub (a risk); this file has a checksum beside it (a protection).
     assert_eq!((facts[0].mark, facts[0].text.as_str()), (2, "GitHub has no review process. Anyone can publish there."));
-    assert_eq!((facts[2].mark, facts[2].text.as_str()), (0, "Bilby checks that the download is the genuine file."));
+    assert_eq!(
+        (facts[2].mark, facts[2].text.as_str()),
+        (0, "Crumpet Store checks that the download is the genuine file.")
+    );
     // The verdict is in view in a few words; the facts are one press below it.
     let verdict: Vec<(i32, String)> = s.store().get_verdict().iter().map(|b| (b.mark, b.text.to_string())).collect();
     assert_eq!(
@@ -504,7 +507,8 @@ fn the_safety_lines_follow_the_file_and_the_source_is_a_press_away() {
     let s = start_with("linux-x64-fedora", Shell::Desktop, unwarned);
     s.app.open(&s.ui, "github:tidewave/tidewave");
     assert_eq!(s.option_labels(), ["RPM package · x86_64", "AppImage · x86_64", "Portable archive · x86_64"]);
-    let said = |facts: slint::ModelRc<crumpet_store::SafetyFact>| facts.iter().map(|f| f.text.to_string()).collect::<Vec<_>>();
+    let said =
+        |facts: slint::ModelRc<crumpet_store::SafetyFact>| facts.iter().map(|f| f.text.to_string()).collect::<Vec<_>>();
     // The page speaks of the file its button installs: a package for the system.
     let page = said(s.store().get_safety());
     assert!(page[3].starts_with("Not sandboxed. Installing it needs administrator rights"), "{page:?}");
@@ -516,7 +520,7 @@ fn the_safety_lines_follow_the_file_and_the_source_is_a_press_away() {
         said(options[2].safety.clone()),
         [
             "Not sandboxed. It can access your files and anything else you can.",
-            "Bilby downloads new versions. You unpack and run them yourself."
+            "Crumpet Store downloads new versions. You unpack and run them yourself."
         ]
     );
 
@@ -551,8 +555,12 @@ fn an_apps_page_says_whether_it_is_looked_after_and_keeps_the_fine_print_a_press
     let rows: Vec<(String, String, bool)> =
         s.store().get_technical().iter().map(|d| (d.name.to_string(), d.value.to_string(), d.copy)).collect();
     assert!(rows.contains(&("Exact licence".to_string(), "GPL-3.0-or-later".to_string(), false)), "{rows:?}");
-    assert!(rows.contains(&("Known to Bilby as".to_string(), "flathub:io.quillpad.Quillpad".to_string(), true)));
-    assert!(s.has("Copy Known to Bilby as"));
+    assert!(rows.contains(&(
+        "Known to Crumpet Store as".to_string(),
+        "flathub:io.quillpad.Quillpad".to_string(),
+        true
+    )));
+    assert!(s.has("Copy Known to Crumpet Store as"));
     // A file with a published checksum shows it, to be copied.
     s.app.open(&s.ui, "github:tidewave/tidewave");
     let checksum = s.store().get_technical().iter().find(|d| d.name == "Checksum (SHA-256)").expect("a checksum");

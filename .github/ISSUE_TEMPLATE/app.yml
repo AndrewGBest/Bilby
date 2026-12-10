@@ -5,14 +5,14 @@ body:
   - type: markdown
     attributes:
       value: |
-        Bilby has no list of approved apps: it reads each source and works out which
+        Crumpet Store has no list of approved apps: it reads each source and works out which
         file fits your device from the file's name. When that goes wrong, the file
         names are what we need.
   - type: input
     id: app
     attributes:
       label: The app
-      description: Its page at the source, or its id in Bilby (for example `github:sharkdp/fd`).
+      description: Its page at the source, or its id in Crumpet Store (for example `github:sharkdp/fd`).
     validations:
       required: true
   - type: dropdown
@@ -22,15 +22,15 @@ body:
       options:
         - It cannot be found by searching
         - It is shown as not running on my device, and it does
-        - Bilby offers a file that does not run on my device
-        - Bilby picks a worse file than the one I would choose
+        - Crumpet Store offers a file that does not run on my device
+        - Crumpet Store picks a worse file than the one I would choose
         - Something else
     validations:
       required: true
   - type: textarea
     id: show
     attributes:
-      label: What Bilby sees
+      label: What Crumpet Store sees
       description: Paste what `crumpet-fetch show <id>` prints, if you can. It lists the files it hid and why.
       render: text
   - type: textarea

@@ -316,7 +316,7 @@ fn a_package_from_the_aur_is_updated_from_the_library_with_no_terminal() {
     assert_eq!((option.verb.as_str(), option.command.as_str()), ("Build and install", "paru -S lumen-bin"));
     s.click("Back");
 
-    // Update, from the Library: Bilby builds it itself and installs what it built.
+    // Update, from the Library: Crumpet Store builds it itself and installs what it built.
     s.store().invoke_update_app(id.as_str().into());
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     assert_eq!(s.store().get_install_message(), "Built and installed.");

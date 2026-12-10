@@ -45,8 +45,8 @@ msgid "A folder chooser opens before each file is fetched. Backing out of it can
 msgstr "Prima di scaricare ogni file si apre la scelta della cartella. Se la chiudi, il download viene annullato."
 
 msgctxt "TvQuestion"
-msgid "A game controller is connected. Bilby has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
-msgstr "È collegato un controller di gioco. Bilby ha un layout con testo grande per il divano, da usare con i tasti freccia di un telecomando o di una tastiera. Puoi cambiarlo in seguito nelle Impostazioni."
+msgid "A game controller is connected. Crumpet Store has a layout with large text for the sofa, driven with the arrow keys of a remote or keyboard. You can change this later in Settings."
+msgstr "È collegato un controller di gioco. Crumpet Store ha un layout con testo grande per il divano, da usare con i tasti freccia di un telecomando o di una tastiera. Puoi cambiarlo in seguito nelle Impostazioni."
 
 msgctxt "SettingsCards"
 msgid "A plugin's file or address"
@@ -73,8 +73,8 @@ msgid "A run recipe is what others found this Windows program needs in order to 
 msgstr "Una ricetta di esecuzione è ciò che altri hanno scoperto servire a questo programma Windows per funzionare qui. Quella che abbastanza persone con un sistema come il tuo dicono funzionare viene usata senza chiedere; le altre puoi sceglierle tu."
 
 msgctxt "SettingsCards"
-msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Bilby marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
-msgstr "Una ricerca comprende anche il software che l'Internet Archive offre via torrent, quando chi l'ha caricato lo ha etichettato con una licenza per condividerlo. Bilby segna ciascuno come \"Etichettato come liberamente condivisibile da chi l'ha caricato\": nessuno controlla l'etichetta, e parte di esso non appartiene a chi l'ha caricato."
+msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Crumpet Store marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
+msgstr "Una ricerca comprende anche il software che l'Internet Archive offre via torrent, quando chi l'ha caricato lo ha etichettato con una licenza per condividerlo. Crumpet Store segna ciascuno come \"Etichettato come liberamente condivisibile da chi l'ha caricato\": nessuno controlla l'etichetta, e parte di esso non appartiene a chi l'ha caricato."
 
 msgctxt "ReviewForm"
 msgid "A short title"
@@ -361,16 +361,16 @@ msgid "Appearance"
 msgstr "Aspetto"
 
 msgctxt "SettingsCards"
-msgid "Approve the request in the Steam app on your phone. Bilby waits a few minutes."
-msgstr "Approva la richiesta nell'app di Steam sul telefono. Bilby attende qualche minuto."
+msgid "Approve the request in the Steam app on your phone. Crumpet Store waits a few minutes."
+msgstr "Approva la richiesta nell'app di Steam sul telefono. Crumpet Store attende qualche minuto."
 
 msgctxt "SettingsCards"
 msgid "Apps can also come from a list on your own server or storage: a small file saying what the apps are and where their files live. Add its address and its apps are searched, shown on the home page and installed like any others. Nobody but its owner vouches for what is on such a list, so add only ones you trust."
 msgstr "Le app possono arrivare anche da un elenco sul tuo server o spazio di archiviazione: un piccolo file che dice quali sono le app e dove si trovano i loro file. Aggiungi il suo indirizzo e le sue app vengono cercate, mostrate nella pagina iniziale e installate come tutte le altre. Solo il proprietario garantisce per ciò che c'è in un elenco del genere, quindi aggiungi solo quelli di cui ti fidi."
 
 msgctxt "SettingsCards"
-msgid "Apps come from the sources listed above and are not reviewed by Bilby. Install software you trust. Made with Slint."
-msgstr "Le app provengono dalle sorgenti elencate sopra e non sono verificate da Bilby. Installa solo software di cui ti fidi. Realizzato con Slint."
+msgid "Apps come from the sources listed above and are not reviewed by Crumpet Store. Install software you trust. Made with Slint."
+msgstr "Le app provengono dalle sorgenti elencate sopra e non sono verificate da Crumpet Store. Installa solo software di cui ti fidi. Realizzato con Slint."
 
 msgctxt "LibraryBody"
 msgid "Apps you install from the store show up here, and the store can tell you when they have a new release."
@@ -381,8 +381,8 @@ msgid "Apps you install from the store show up here, and the store can tell you 
 msgstr "Le app che installi dallo store compaiono qui, e lo store può avvisarti quando esce una nuova versione. Qui trovi anche i preferiti."
 
 msgctxt "TvShell"
-msgid "Apps you install with Bilby show up here, and so do your favourites."
-msgstr "Le app che installi con Bilby compaiono qui, insieme ai tuoi preferiti."
+msgid "Apps you install with Crumpet Store show up here, and so do your favourites."
+msgstr "Le app che installi con Crumpet Store compaiono qui, insieme ai tuoi preferiti."
 
 msgctxt "TvQuestion"
 msgid "Are you using this on a TV?"
@@ -455,134 +455,6 @@ msgstr "Ideale per questo dispositivo"
 msgctxt "ResultOrder"
 msgid "Best match"
 msgstr "Più pertinente"
-
-msgctxt "SettingsCards"
-msgid "Bilby adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
-msgstr "Bilby si aggiunge all'elenco delle app di questo dispositivo al primo avvio, così puoi aprirlo come qualsiasi altra app. Se sposti il suo file, avvialo una volta dalla nuova posizione."
-
-msgctxt "DetailsBody"
-msgid "Bilby asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
-msgstr "Bilby chiede prima della prima installazione che ne accetta una. Tutte quelle che hai accettato sono elencate in Impostazioni › Privacy."
-
-msgctxt "SettingsCards"
-msgid "Bilby cannot write to that folder just now. Your list will be written there again when the folder is back."
-msgstr "Bilby non riesce a scrivere in quella cartella in questo momento. Il tuo elenco verrà scritto di nuovo lì quando la cartella sarà tornata."
-
-msgctxt "TvShell"
-msgid "Bilby checks the download is the genuine file"
-msgstr "Bilby verifica che il download sia il file autentico"
-
-msgctxt "OptionCard"
-msgid "Bilby checks the download is the genuine file before installing it"
-msgstr "Bilby verifica che il download sia il file autentico prima di installarlo"
-
-msgctxt "SettingsCards"
-msgid "Bilby downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Bilby is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Bilby."
-msgstr "Bilby scarica i torrent da sé, nella tua cartella dei download, e dice nella pagina di un torrent a che punto è. Scarica finché Bilby è aperto e la volta dopo riprende da dove si era fermato. Niente di un torrent viene aperto o eseguito da Bilby."
-
-msgctxt "SettingsCards"
-msgid "Bilby goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
-msgstr "Bilby si basa su ciò che dicono le sue sorgenti: i contrassegni “solo per adulti” di Steam, la classificazione per età dell'app e il proprio elenco di noti siti per adulti. Un sito che non conosce non viene riconosciuto, e la maggior parte delle sorgenti non dice nulla sull'età."
-
-msgctxt "SettingsCards"
-msgid "Bilby goes on looking for updates there. Its tray icon opens the window again or quits Bilby."
-msgstr "Bilby continua a cercare aggiornamenti da lì. La sua icona nell'area di notifica riapre la finestra o chiude Bilby."
-
-msgctxt "SettingsCards"
-msgid "Bilby has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address."
-msgstr "Bilby non ha un server suo. Parla direttamente con i luoghi da cui vengono le app, e ciascuno viene a sapere ciò che saprebbe qualsiasi sito web: cosa è stato chiesto e l'indirizzo di rete di questo dispositivo."
-
-msgctxt "TvShell"
-msgid "Bilby has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address."
-msgstr "Bilby non ha un server suo. Parla direttamente con i luoghi da cui vengono le app, e ciascuno viene a sapere ciò che saprebbe qualsiasi sito web: cosa è stato chiesto e l'indirizzo di rete di questo dispositivo."
-
-msgctxt "DetailsBody"
-msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
-msgstr "Bilby non ha aperto nulla. Controlla che sia ciò che ti aspettavi prima di aprire qualcosa."
-
-msgctxt "TvShell"
-msgid "Bilby has opened none of it. Check that it is what you expected before you open anything."
-msgstr "Bilby non ha aperto nulla. Controlla che sia ciò che ti aspettavi prima di aprire qualcosa."
-
-msgctxt "SettingsCards"
-msgid "Bilby installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
-msgstr "Bilby installa gli aggiornamenti delle tue app appena li trova. Quelli che richiedono la password o aprono un programma di installazione ti aspettano nella Libreria. La pagina di ogni app può decidere diversamente per quell’app."
-
-msgctxt "MoveToCrumpet"
-msgid "Bilby is becoming Crumpet Store, a new app. Copy your library, favourites and settings here, then paste them into Crumpet Store when it first starts. Sign-ins are not copied: you sign in again there."
-msgstr "Bilby diventa Crumpet Store, una nuova app. Copia qui la tua raccolta, i preferiti e le impostazioni, poi incollali in Crumpet Store al primo avvio. Gli accessi non vengono copiati: lì accederai di nuovo."
-
-msgctxt "MoveToCrumpet"
-msgid "Bilby is becoming Crumpet Store, a new app. To bring your library, favourites and settings across, first turn off family mode: its PIN is not copied, and Crumpet Store asks for a new one."
-msgstr "Bilby diventa Crumpet Store, una nuova app. Per portare con te raccolta, preferiti e impostazioni, disattiva prima la modalità famiglia: il suo PIN non viene copiato e Crumpet Store ne chiederà uno nuovo."
-
-msgctxt "TvShell"
-msgid "Bilby is becoming Crumpet Store. Copy your library and settings, then paste them into it when it first starts"
-msgstr "Bilby diventa Crumpet Store. Copia raccolta e impostazioni, poi incollale lì al primo avvio"
-
-msgctxt "TvShell"
-msgid "Bilby is becoming Crumpet Store. Turn off family mode to copy your library and settings across"
-msgstr "Bilby diventa Crumpet Store. Disattiva la modalità famiglia per portare con te raccolta e impostazioni"
-
-msgctxt "SettingsCards"
-msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
-msgstr "Bilby non è realizzato, approvato né affiliato ad alcuno degli store e dei progetti che mostra. I loro nomi, loghi e app appartengono ai rispettivi proprietari."
-
-msgctxt "TvShell"
-msgid "Bilby is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
-msgstr "Bilby non è realizzato, approvato né affiliato ad alcuno degli store e dei progetti che mostra. I loro nomi, loghi e app appartengono ai rispettivi proprietari."
-
-msgctxt "TvShell"
-msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}"
-msgstr "Bilby ora è Crumpet Store. È disponibile la versione {0} e tu hai la {1}"
-
-msgctxt "SettingsCards"
-msgid "Bilby is now Crumpet Store. Version {0} is available, and you have {1}."
-msgstr "Bilby ora è Crumpet Store. È disponibile la versione {0} e tu hai la {1}."
-
-msgctxt "SettingsCards"
-msgid "Bilby keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
-msgstr "Bilby conserva una chiave API Web di Steam per il tuo account, per tenere aggiornate le tue ore e la tua libreria e mostrare i tuoi obiettivi."
-
-msgctxt "SettingsCards"
-msgid "Bilby keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
-msgstr "Bilby tiene un breve elenco, scelto da persone, delle app e dei siti web che quasi tutti cercano: un browser, un lettore video, i grandi nomi. Se attivo, la pagina iniziale si apre con questi, nella versione per questo dispositivo, e nelle ricerche compaiono un po' più in alto. Se disattivato, vedi solo ciò che dicono i dati delle sorgenti."
-
-msgctxt "SamePanel"
-msgid "Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
-msgstr "Bilby lo pubblica su GitHub per te, come segnalazione a tuo nome GitHub che chiunque può leggere. Contiene solo le due schede."
-
-msgctxt "TvShell"
-msgid "Bilby posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
-msgstr "Bilby lo pubblica su GitHub per te, come segnalazione a tuo nome GitHub che chiunque può leggere. Contiene solo le due schede."
-
-msgctxt "SettingsCards"
-msgid "Bilby sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
-msgstr "Bilby configura i programmi Windows per funzionare qui tramite Proton, ciascuno in una cartella propria. La maggior parte funziona, non tutti. Il primo richiede circa 700 MB di download."
-
-msgctxt "SettingsCards"
-msgid "Bilby speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Bilby's settings file on this device."
-msgstr "Bilby parla con qBittorrent tramite la sua interfaccia web, che attivi nelle impostazioni di qBittorrent dandole un nome e una password. I torrent gli vengono consegnati, il loro avanzamento è mostrato nelle loro pagine e una ricerca interroga anche i plugin installati lì. La password è conservata nel file delle impostazioni di Bilby su questo dispositivo."
-
-msgctxt "TvShell"
-msgid "Bilby {0} is available. You have {1}"
-msgstr "È disponibile Bilby {0}. Hai la {1}"
-
-msgctxt "SettingsCards"
-msgid "Bilby {0} is available. You have {1}."
-msgstr "È disponibile Bilby {0}. Hai la {1}."
-
-msgctxt "SettingsCards"
-msgid "Bilby {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
-msgstr "Bilby {}. Tutto funziona su questo dispositivo: non c'è nessun account e nessun nostro server. Lo store comunica direttamente con i luoghi da cui provengono le app e conserva la tua libreria e le impostazioni in un file su questo dispositivo."
-
-msgctxt "RecipePanel"
-msgid "Bilby's choice"
-msgstr "Scelta di Bilby"
-
-msgctxt "TvShell"
-msgid "Bilby's choice"
-msgstr "Scelta di Bilby"
 
 msgctxt "SettingsCards"
 msgid "Bring in a list"
@@ -721,8 +593,8 @@ msgid "Change version"
 msgstr "Cambia versione"
 
 msgctxt "TvShell"
-msgid "Changing the system needs the password you sign in to this device with. Bilby passes it to the system and does not keep it."
-msgstr "Per modificare il sistema serve la password con cui accedi a questo dispositivo. Bilby la passa al sistema e non la conserva."
+msgid "Changing the system needs the password you sign in to this device with. Crumpet Store passes it to the system and does not keep it."
+msgstr "Per modificare il sistema serve la password con cui accedi a questo dispositivo. Crumpet Store la passa al sistema e non la conserva."
 
 msgctxt "SystemBody"
 msgid "Check again"
@@ -733,24 +605,24 @@ msgid "Check again"
 msgstr "Controlla di nuovo"
 
 msgctxt "SettingsCards"
-msgid "Check for a newer Bilby"
-msgstr "Cerca una versione più recente di Bilby"
-
-msgctxt "BilbyTray"
-msgid "Check for updates"
-msgstr "Cerca aggiornamenti"
+msgid "Check for a newer Crumpet Store"
+msgstr "Cerca una versione più recente di Crumpet Store"
 
 msgctxt "LibraryBody"
 msgid "Check for updates"
 msgstr "Cerca aggiornamenti"
 
+msgctxt "StoreTray"
+msgid "Check for updates"
+msgstr "Cerca aggiornamenti"
+
 msgctxt "TvShell"
 msgid "Check for updates"
 msgstr "Cerca aggiornamenti"
 
 msgctxt "TvShell"
-msgid "Check for updates when Bilby opens"
-msgstr "Cerca aggiornamenti all'apertura di Bilby"
+msgid "Check for updates when Crumpet Store opens"
+msgstr "Cerca aggiornamenti all'apertura di Crumpet Store"
 
 msgctxt "SettingsCards"
 msgid "Check for updates when the store opens"
@@ -884,6 +756,14 @@ msgctxt "TvShell"
 msgid "Comes with it"
 msgstr "Incluso"
 
+msgctxt "TvShell"
+msgid "Coming from Bilby? Copy for Crumpet Store in Bilby's settings, then paste it here"
+msgstr "Arrivi da Bilby? Premi «Copia per Crumpet Store» nelle impostazioni di Bilby, poi incolla qui"
+
+msgctxt "FromBilby"
+msgid "Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in."
+msgstr "Arrivi da Bilby? Nelle impostazioni di Bilby, in Informazioni, premi «Copia per Crumpet Store», torna qui e incolla. Raccolta, preferiti e impostazioni ti seguono; accedi di nuovo dove avevi effettuato l’accesso."
+
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Comando"
@@ -984,23 +864,11 @@ msgctxt "DetailRow"
 msgid "Copied"
 msgstr "Copiato"
 
-msgctxt "MoveToCrumpet"
-msgid "Copied"
-msgstr "Copiato"
-
-msgctxt "TvShell"
-msgid "Copied"
-msgstr "Copiato"
-
 msgctxt "CommandBox"
 msgid "Copy"
 msgstr "Copia"
 
 msgctxt "DetailRow"
-msgid "Copy"
-msgstr "Copia"
-
-msgctxt "TvShell"
 msgid "Copy"
 msgstr "Copia"
 
@@ -1012,10 +880,6 @@ msgctxt "CommandBox"
 msgid "Copy command"
 msgstr "Copia comando"
 
-msgctxt "MoveToCrumpet"
-msgid "Copy for Crumpet Store"
-msgstr "Copia per Crumpet Store"
-
 msgctxt "DetailsBody"
 msgid "Copy the log"
 msgstr "Copia il registro"
@@ -1025,12 +889,12 @@ msgid "Copy {}"
 msgstr "Copia {}"
 
 msgctxt "SettingsCards"
-msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
-msgstr "Copyright © i collaboratori di Bilby. Bilby è software libero: puoi condividerlo e modificarlo secondo la GNU General Public License, versione 3. È fornito senza alcuna garanzia."
+msgid "Copyright © the Crumpet Store contributors. Crumpet Store is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © i collaboratori di Crumpet Store. Crumpet Store è software libero: puoi condividerlo e modificarlo secondo la GNU General Public License, versione 3. È fornito senza alcuna garanzia."
 
 msgctxt "TvShell"
-msgid "Copyright © the Bilby contributors. Bilby is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
-msgstr "Copyright © i collaboratori di Bilby. Bilby è software libero: puoi condividerlo e modificarlo secondo la GNU General Public License, versione 3. È fornito senza alcuna garanzia."
+msgid "Copyright © the Crumpet Store contributors. Crumpet Store is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
+msgstr "Copyright © i collaboratori di Crumpet Store. Crumpet Store è software libero: puoi condividerlo e modificarlo secondo la GNU General Public License, versione 3. È fornito senza alcuna garanzia."
 
 msgctxt "DetailsBody"
 msgid "Couldn't load this app"
@@ -1043,6 +907,110 @@ msgstr "Paese per i prezzi"
 msgctxt "TvShell"
 msgid "Country for prices"
 msgstr "Paese per i prezzi"
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
+msgstr "Crumpet Store si aggiunge all'elenco delle app di questo dispositivo al primo avvio, così puoi aprirlo come qualsiasi altra app. Se sposti il suo file, avvialo una volta dalla nuova posizione."
+
+msgctxt "DetailsBody"
+msgid "Crumpet Store asks before the first install that accepts one. Every one you accepted is listed in Settings › Privacy."
+msgstr "Crumpet Store chiede prima della prima installazione che ne accetta una. Tutte quelle che hai accettato sono elencate in Impostazioni › Privacy."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store cannot write to that folder just now. Your list will be written there again when the folder is back."
+msgstr "Crumpet Store non riesce a scrivere in quella cartella in questo momento. Il tuo elenco verrà scritto di nuovo lì quando la cartella sarà tornata."
+
+msgctxt "TvShell"
+msgid "Crumpet Store checks the download is the genuine file"
+msgstr "Crumpet Store verifica che il download sia il file autentico"
+
+msgctxt "OptionCard"
+msgid "Crumpet Store checks the download is the genuine file before installing it"
+msgstr "Crumpet Store verifica che il download sia il file autentico prima di installarlo"
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Crumpet Store is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Crumpet Store."
+msgstr "Crumpet Store scarica i torrent da sé, nella tua cartella dei download, e dice nella pagina di un torrent a che punto è. Scarica finché Crumpet Store è aperto e la volta dopo riprende da dove si era fermato. Niente di un torrent viene aperto o eseguito da Crumpet Store."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
+msgstr "Crumpet Store si basa su ciò che dicono le sue sorgenti: i contrassegni “solo per adulti” di Steam, la classificazione per età dell'app e il proprio elenco di noti siti per adulti. Un sito che non conosce non viene riconosciuto, e la maggior parte delle sorgenti non dice nulla sull'età."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store goes on looking for updates there. Its tray icon opens the window again or quits Crumpet Store."
+msgstr "Crumpet Store continua a cercare aggiornamenti da lì. La sua icona nell'area di notifica riapre la finestra o chiude Crumpet Store."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address."
+msgstr "Crumpet Store non ha un server suo. Parla direttamente con i luoghi da cui vengono le app, e ciascuno viene a sapere ciò che saprebbe qualsiasi sito web: cosa è stato chiesto e l'indirizzo di rete di questo dispositivo."
+
+msgctxt "TvShell"
+msgid "Crumpet Store has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address."
+msgstr "Crumpet Store non ha un server suo. Parla direttamente con i luoghi da cui vengono le app, e ciascuno viene a sapere ciò che saprebbe qualsiasi sito web: cosa è stato chiesto e l'indirizzo di rete di questo dispositivo."
+
+msgctxt "DetailsBody"
+msgid "Crumpet Store has opened none of it. Check that it is what you expected before you open anything."
+msgstr "Crumpet Store non ha aperto nulla. Controlla che sia ciò che ti aspettavi prima di aprire qualcosa."
+
+msgctxt "TvShell"
+msgid "Crumpet Store has opened none of it. Check that it is what you expected before you open anything."
+msgstr "Crumpet Store non ha aperto nulla. Controlla che sia ciò che ti aspettavi prima di aprire qualcosa."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
+msgstr "Crumpet Store installa gli aggiornamenti delle tue app appena li trova. Quelli che richiedono la password o aprono un programma di installazione ti aspettano nella Libreria. La pagina di ogni app può decidere diversamente per quell’app."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
+msgstr "Crumpet Store non è realizzato, approvato né affiliato ad alcuno degli store e dei progetti che mostra. I loro nomi, loghi e app appartengono ai rispettivi proprietari."
+
+msgctxt "TvShell"
+msgid "Crumpet Store is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
+msgstr "Crumpet Store non è realizzato, approvato né affiliato ad alcuno degli store e dei progetti che mostra. I loro nomi, loghi e app appartengono ai rispettivi proprietari."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
+msgstr "Crumpet Store conserva una chiave API Web di Steam per il tuo account, per tenere aggiornate le tue ore e la tua libreria e mostrare i tuoi obiettivi."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
+msgstr "Crumpet Store tiene un breve elenco, scelto da persone, delle app e dei siti web che quasi tutti cercano: un browser, un lettore video, i grandi nomi. Se attivo, la pagina iniziale si apre con questi, nella versione per questo dispositivo, e nelle ricerche compaiono un po' più in alto. Se disattivato, vedi solo ciò che dicono i dati delle sorgenti."
+
+msgctxt "SamePanel"
+msgid "Crumpet Store posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
+msgstr "Crumpet Store lo pubblica su GitHub per te, come segnalazione a tuo nome GitHub che chiunque può leggere. Contiene solo le due schede."
+
+msgctxt "TvShell"
+msgid "Crumpet Store posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
+msgstr "Crumpet Store lo pubblica su GitHub per te, come segnalazione a tuo nome GitHub che chiunque può leggere. Contiene solo le due schede."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
+msgstr "Crumpet Store configura i programmi Windows per funzionare qui tramite Proton, ciascuno in una cartella propria. La maggior parte funziona, non tutti. Il primo richiede circa 700 MB di download."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Crumpet Store's settings file on this device."
+msgstr "Crumpet Store parla con qBittorrent tramite la sua interfaccia web, che attivi nelle impostazioni di qBittorrent dandole un nome e una password. I torrent gli vengono consegnati, il loro avanzamento è mostrato nelle loro pagine e una ricerca interroga anche i plugin installati lì. La password è conservata nel file delle impostazioni di Crumpet Store su questo dispositivo."
+
+msgctxt "TvShell"
+msgid "Crumpet Store {0} is available. You have {1}"
+msgstr "È disponibile Crumpet Store {0}. Hai la {1}"
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store {0} is available. You have {1}."
+msgstr "È disponibile Crumpet Store {0}. Hai la {1}."
+
+msgctxt "SettingsCards"
+msgid "Crumpet Store {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device."
+msgstr "Crumpet Store {}. Tutto funziona su questo dispositivo: non c'è nessun account e nessun nostro server. Lo store comunica direttamente con i luoghi da cui provengono le app e conserva la tua libreria e le impostazioni in un file su questo dispositivo."
+
+msgctxt "RecipePanel"
+msgid "Crumpet Store's choice"
+msgstr "Scelta di Crumpet Store"
+
+msgctxt "TvShell"
+msgid "Crumpet Store's choice"
+msgstr "Scelta di Crumpet Store"
 
 msgctxt "SettingsCards"
 msgid "Dark"
@@ -1141,8 +1109,8 @@ msgid "Download check"
 msgstr "Verifica del download"
 
 msgctxt "SettingsCards"
-msgid "Download hands the torrent to whichever program this device opens magnet links with. Bilby cannot say how far that program has got."
-msgstr "Scarica consegna il torrent al programma con cui questo dispositivo apre i link magnet. Bilby non può dire a che punto è quel programma."
+msgid "Download hands the torrent to whichever program this device opens magnet links with. Crumpet Store cannot say how far that program has got."
+msgstr "Scarica consegna il torrent al programma con cui questo dispositivo apre i link magnet. Crumpet Store non può dire a che punto è quel programma."
 
 msgctxt "TvShell"
 msgid "Download size"
@@ -1213,8 +1181,8 @@ msgid "Everything shown works here"
 msgstr "Tutto ciò che vedi funziona qui"
 
 msgctxt "SettingsCards"
-msgid "Everything works without signing in, but GitHub then allows only 60 requests an hour for your whole network, which a few searches can use up. Signing in raises that to 5,000. Bilby asks for no access to your account."
-msgstr "Tutto funziona anche senza accedere, ma in quel caso GitHub consente solo 60 richieste all'ora per tutta la tua rete, e bastano poche ricerche per esaurirle. Accedendo si sale a 5.000. Bilby non chiede alcun accesso al tuo account."
+msgid "Everything works without signing in, but GitHub then allows only 60 requests an hour for your whole network, which a few searches can use up. Signing in raises that to 5,000. Crumpet Store asks for no access to your account."
+msgstr "Tutto funziona anche senza accedere, ma in quel caso GitHub consente solo 60 richieste all'ora per tutta la tua rete, e bastano poche ricerche per esaurirle. Accedendo si sale a 5.000. Crumpet Store non chiede alcun accesso al tuo account."
 
 msgctxt "SettingsSections"
 msgid "Family"
@@ -1245,8 +1213,8 @@ msgid "Favourites"
 msgstr "Preferiti"
 
 msgctxt "SettingsCards"
-msgid "Features that use a server of Bilby's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
-msgstr "Più avanti potrebbero arrivare funzioni che usano un server di Bilby. Ognuna sarà facoltativa e avrà qui il suo interruttore, e lo store continua a funzionare senza."
+msgid "Features that use a server of Crumpet Store's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
+msgstr "Più avanti potrebbero arrivare funzioni che usano un server di Crumpet Store. Ognuna sarà facoltativa e avrà qui il suo interruttore, e lo store continua a funzionare senza."
 
 msgctxt "DetailsBody"
 msgid "Fetching the language pack… {}%"
@@ -1385,8 +1353,8 @@ msgid "GOG"
 msgstr "GOG"
 
 msgctxt "SettingsCards"
-msgid "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Bilby does not use. While a GOG game you started from Bilby runs, Bilby runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet."
-msgstr "I giochi GOG salvano obiettivi, statistiche e classifiche tramite GOG Galaxy, che Bilby non usa. Mentre è in esecuzione un gioco GOG avviato da Bilby, Bilby esegue Comet al suo posto, un programma aperto fatto per questo, così ciò che ottieni arriva al tuo account GOG. Comet viene scaricato dai suoi autori la prima volta. Riceve il tuo accesso a GOG mentre è in esecuzione e non ne conserva nulla. Alcuni giochi non lo trovano ancora."
+msgid "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Crumpet Store does not use. While a GOG game you started from Crumpet Store runs, Crumpet Store runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet."
+msgstr "I giochi GOG salvano obiettivi, statistiche e classifiche tramite GOG Galaxy, che Crumpet Store non usa. Mentre è in esecuzione un gioco GOG avviato da Crumpet Store, Crumpet Store esegue Comet al suo posto, un programma aperto fatto per questo, così ciò che ottieni arriva al tuo account GOG. Comet viene scaricato dai suoi autori la prima volta. Riceve il tuo accesso a GOG mentre è in esecuzione e non ne conserva nulla. Alcuni giochi non lo trovano ancora."
 
 msgctxt "SettingsCards"
 msgid "Game controller"
@@ -1405,8 +1373,8 @@ msgid "Games you own there and have not installed. Open one to install it."
 msgstr "Giochi che possiedi lì e non hai installato. Aprine uno per installarlo."
 
 msgctxt "SettingsCards"
-msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Bilby shows their price and tells you when one goes on sale. Bilby looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again."
-msgstr "I giochi che metti nella tua lista dei desideri di Steam o GOG vengono aggiunti ai tuoi Preferiti, dove Bilby ne mostra il prezzo e ti avvisa quando uno è in offerta. Bilby controlla quando accedi e poi di tanto in tanto: quella di GOG alcune volte al giorno, quella di Steam ogni volta che la tua libreria Steam viene aggiornata. Un gioco che togli dai Preferiti non viene aggiunto di nuovo."
+msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Crumpet Store shows their price and tells you when one goes on sale. Crumpet Store looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again."
+msgstr "I giochi che metti nella tua lista dei desideri di Steam o GOG vengono aggiunti ai tuoi Preferiti, dove Crumpet Store ne mostra il prezzo e ti avvisa quando uno è in offerta. Crumpet Store controlla quando accedi e poi di tanto in tanto: quella di GOG alcune volte al giorno, quella di Steam ogni volta che la tua libreria Steam viene aggiornata. Un gioco che togli dai Preferiti non viene aggiunto di nuovo."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -1529,8 +1497,8 @@ msgid "How to ask the Internet Archive to remove this"
 msgstr "Come chiedere all'Internet Archive di rimuoverlo"
 
 msgctxt "SettingsCards"
-msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Bilby adds none. The key is kept in Bilby's settings file on this device."
-msgstr "Se usi Prowlarr o Jackett, una ricerca può interrogare anche lui, e con lui tutti i siti di torrent che hai configurato lì. Indica il suo indirizzo e la chiave API dalle sue impostazioni. Quali siti vengono cercati si decide lì: Bilby non ne aggiunge nessuno. La chiave è conservata nel file delle impostazioni di Bilby su questo dispositivo."
+msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Crumpet Store adds none. The key is kept in Crumpet Store's settings file on this device."
+msgstr "Se usi Prowlarr o Jackett, una ricerca può interrogare anche lui, e con lui tutti i siti di torrent che hai configurato lì. Indica il suo indirizzo e la chiave API dalle sue impostazioni. Quali siti vengono cercati si decide lì: Crumpet Store non ne aggiunge nessuno. La chiave è conservata nel file delle impostazioni di Crumpet Store su questo dispositivo."
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -1633,8 +1601,8 @@ msgid "Installed  ·  {}"
 msgstr "Installata  ·  {}"
 
 msgctxt "SettingsCards"
-msgid "Installers and other files Bilby downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
-msgstr "I programmi di installazione e gli altri file scaricati da Bilby vengono salvati qui. Le app composte da un solo file (AppImage) vengono poi spostate nella cartella Applications della tua cartella home; pacchetti, Flatpak e app degli store vanno dove li mette il sistema."
+msgid "Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
+msgstr "I programmi di installazione e gli altri file scaricati da Crumpet Store vengono salvati qui. Le app composte da un solo file (AppImage) vengono poi spostate nella cartella Applications della tua cartella home; pacchetti, Flatpak e app degli store vanno dove li mette il sistema."
 
 msgctxt "SourceRow"
 msgid "Installing from {}"
@@ -1685,8 +1653,8 @@ msgid "Its privacy page"
 msgstr "La sua pagina sulla privacy"
 
 msgctxt "SettingsCards"
-msgid "Keep Bilby in the system tray when its window is closed"
-msgstr "Tieni Bilby nell'area di notifica quando la finestra viene chiusa"
+msgid "Keep Crumpet Store in the system tray when its window is closed"
+msgstr "Tieni Crumpet Store nell'area di notifica quando la finestra viene chiusa"
 
 msgctxt "TvShell"
 msgid "Keep my list in a synced folder"
@@ -1737,8 +1705,8 @@ msgid "Keep this version"
 msgstr "Mantieni questa versione"
 
 msgctxt "SettingsCards"
-msgid "Keep your Steam hours and library up to date? Bilby can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "Tenere aggiornate le tue ore e la tua libreria Steam? Bilby può conservare una chiave API Web di Steam per il tuo account, creata sulla pagina stessa di Steam. Legge cosa possiedi, quanto hai giocato e quali obiettivi hai. Non può comprare né vendere nulla né modificare il tuo account, ma chi la possiede può anche vedere e rifiutare le tue offerte di scambio, quindi viene conservata dove sono conservati i tuoi accessi e da nessun'altra parte."
+msgid "Keep your Steam hours and library up to date? Crumpet Store can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
+msgstr "Tenere aggiornate le tue ore e la tua libreria Steam? Crumpet Store può conservare una chiave API Web di Steam per il tuo account, creata sulla pagina stessa di Steam. Legge cosa possiedi, quanto hai giocato e quali obiettivi hai. Non può comprare né vendere nulla né modificare il tuo account, ma chi la possiede può anche vedere e rifiutare le tue offerte di scambio, quindi viene conservata dove sono conservati i tuoi accessi e da nessun'altra parte."
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1871,12 +1839,12 @@ msgid "Loading the video…"
 msgstr "Caricamento del video…"
 
 msgctxt "SettingsCards"
-msgid "Look for updates while Bilby stays open"
-msgstr "Cerca aggiornamenti mentre Bilby resta aperto"
+msgid "Look for updates while Crumpet Store stays open"
+msgstr "Cerca aggiornamenti mentre Crumpet Store resta aperto"
 
 msgctxt "TvShell"
-msgid "Look for updates while Bilby stays open"
-msgstr "Cerca aggiornamenti mentre Bilby resta aperto"
+msgid "Look for updates while Crumpet Store stays open"
+msgstr "Cerca aggiornamenti mentre Crumpet Store resta aperto"
 
 msgctxt "SettingsCards"
 msgid "Looking…"
@@ -1887,8 +1855,8 @@ msgid "Looking…"
 msgstr "Ricerca…"
 
 msgctxt "SettingsCards"
-msgid "Looks in your folders for AppImages that Bilby did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
-msgstr "Cerca nelle tue cartelle le AppImage che Bilby non ha installato. Quella che indica da dove arrivano i suoi aggiornamenti entra nella tua libreria. Resta dov’è, e un aggiornamento viene scritto sopra."
+msgid "Looks in your folders for AppImages that Crumpet Store did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
+msgstr "Cerca nelle tue cartelle le AppImage che Crumpet Store non ha installato. Quella che indica da dove arrivano i suoi aggiornamenti entra nella tua libreria. Resta dov’è, e un aggiornamento viene scritto sopra."
 
 msgctxt "ResultOrder"
 msgid "Lowest price"
@@ -1911,8 +1879,8 @@ msgid "Manage sources in Settings"
 msgstr "Gestisci le fonti nelle impostazioni"
 
 msgctxt "SettingsCards"
-msgid "Many apps come more than one way. Choose which Bilby offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page."
-msgstr "Molte app sono disponibili in più formati. Scegli quale Bilby propone per primo quando c'è una scelta. Automatico sceglie ciò che si adatta a questo sistema: i suoi pacchetti sulla maggior parte, Flatpak su un sistema in sola lettura come Fedora Kinoite. Puoi sempre sceglierne un altro nella pagina di un'app."
+msgid "Many apps come more than one way. Choose which Crumpet Store offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page."
+msgstr "Molte app sono disponibili in più formati. Scegli quale Crumpet Store propone per primo quando c'è una scelta. Automatico sceglie ciò che si adatta a questo sistema: i suoi pacchetti sulla maggior parte, Flatpak su un sistema in sola lettura come Fedora Kinoite. Puoi sempre sceglierne un altro nella pagina di un'app."
 
 msgctxt "SettingsCards"
 msgid "Match system"
@@ -1931,8 +1899,8 @@ msgid "Measure again"
 msgstr "Misura di nuovo"
 
 msgctxt "SettingsCards"
-msgid "Measure what Bilby's files take up"
-msgstr "Misura quanto occupano i file di Bilby"
+msgid "Measure what Crumpet Store's files take up"
+msgstr "Misura quanto occupano i file di Crumpet Store"
 
 msgctxt "SettingsCards"
 msgid "Measuring…"
@@ -2027,20 +1995,20 @@ msgid "No apps for this device"
 msgstr "Nessuna app per questo dispositivo"
 
 msgctxt "SettingsCards"
-msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
-msgstr "Su questo sistema non è stato trovato alcun portachiavi, quindi Bilby conserva i tuoi accessi in un file privato che solo tu puoi leggere. Un portachiavi li conserva cifrati e si apre con il tuo accesso al sistema."
+msgid "No keyring was found on this system, so Crumpet Store keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "Su questo sistema non è stato trovato alcun portachiavi, quindi Crumpet Store conserva i tuoi accessi in un file privato che solo tu puoi leggere. Un portachiavi li conserva cifrati e si apre con il tuo accesso al sistema."
 
 msgctxt "TvShell"
-msgid "No keyring was found on this system, so Bilby keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
-msgstr "Su questo sistema non è stato trovato alcun portachiavi, quindi Bilby conserva i tuoi accessi in un file privato che solo tu puoi leggere. Un portachiavi li conserva cifrati e si apre con il tuo accesso al sistema."
+msgid "No keyring was found on this system, so Crumpet Store keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
+msgstr "Su questo sistema non è stato trovato alcun portachiavi, quindi Crumpet Store conserva i tuoi accessi in un file privato che solo tu puoi leggere. Un portachiavi li conserva cifrati e si apre con il tuo accesso al sistema."
 
 msgctxt "GateOverlay"
 msgid "No, I am not"
 msgstr "No, non ancora"
 
 msgctxt "SettingsCards"
-msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Bilby shows it first and asks, then lists it here to read again."
-msgstr "Nessuna per ora. Quando un'installazione accetta una licenza per te (winget, o un programma Windows preparato con Proton), Bilby te la mostra prima e chiede, poi la elenca qui da rileggere."
+msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again."
+msgstr "Nessuna per ora. Quando un'installazione accetta una licenza per te (winget, o un programma Windows preparato con Proton), Crumpet Store te la mostra prima e chiede, poi la elenca qui da rileggere."
 
 msgctxt "AchievementsPanel"
 msgid "Not earned yet"
@@ -2091,8 +2059,8 @@ msgid "Nothing for this TV yet. Press Up to search."
 msgstr "Ancora niente per questa TV. Premi Su per cercare."
 
 msgctxt "SettingsCards"
-msgid "Nothing of Bilby's takes any room yet."
-msgstr "Niente di Bilby occupa ancora spazio."
+msgid "Nothing of Crumpet Store's takes any room yet."
+msgstr "Niente di Crumpet Store occupa ancora spazio."
 
 msgctxt "SettingsCards"
 msgid "Nothing: they are switched off"
@@ -2234,9 +2202,9 @@ msgctxt "TvShell"
 msgid "Open"
 msgstr "Apri"
 
-msgctxt "BilbyTray"
-msgid "Open Bilby"
-msgstr "Apri Bilby"
+msgctxt "StoreTray"
+msgid "Open Crumpet Store"
+msgstr "Apri Crumpet Store"
 
 msgctxt "SettingsCards"
 msgid "Open downloads folder"
@@ -2391,8 +2359,8 @@ msgid "Password to sign in to qBittorrent with"
 msgstr "Password per accedere a qBittorrent"
 
 msgctxt "SettingsCards"
-msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Bilby lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own."
-msgstr "Incolla un link magnet, o l'indirizzo di un file torrent, dove cerchi, e il torrent ha una pagina tutta sua. Bilby non include siti di torrent propri: una ricerca trova i torrent che gli autori pubblicano per il proprio software, quelli dell'Internet Archive (sotto, finché non lo disattivi) e ciò che aggiungi qui. In modalità famiglia trova solo quelli degli autori."
+msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Crumpet Store lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own."
+msgstr "Incolla un link magnet, o l'indirizzo di un file torrent, dove cerchi, e il torrent ha una pagina tutta sua. Crumpet Store non include siti di torrent propri: una ricerca trova i torrent che gli autori pubblicano per il proprio software, quelli dell'Internet Archive (sotto, finché non lo disattivi) e ciò che aggiungi qui. In modalità famiglia trova solo quelli degli autori."
 
 msgctxt "SettingsCards"
 msgid "Paste a new token to replace it"
@@ -2401,6 +2369,14 @@ msgstr "Incolla un nuovo token per sostituirlo"
 msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "Incolla un token"
+
+msgctxt "FromBilby"
+msgid "Paste from Bilby"
+msgstr "Incolla da Bilby"
+
+msgctxt "TvShell"
+msgid "Paste from Bilby"
+msgstr "Incolla da Bilby"
 
 msgctxt "ActivityBox"
 msgid "Pause"
@@ -2475,12 +2451,12 @@ msgid "Play time"
 msgstr "Tempo di gioco"
 
 msgctxt "SettingsCards"
-msgid "Play trailers in Bilby"
-msgstr "Riproduci i trailer in Bilby"
+msgid "Play trailers in Crumpet Store"
+msgstr "Riproduci i trailer in Crumpet Store"
 
 msgctxt "TvShell"
-msgid "Play trailers in Bilby, with Cisco's OpenH264"
-msgstr "Riproduci i trailer in Bilby, con OpenH264 di Cisco"
+msgid "Play trailers in Crumpet Store, with Cisco's OpenH264"
+msgstr "Riproduci i trailer in Crumpet Store, con OpenH264 di Cisco"
 
 msgctxt "DetailsBody"
 msgid "Play video: {}"
@@ -2610,9 +2586,9 @@ msgctxt "DetailsBody"
 msgid "Queued · take it out"
 msgstr "In coda · togli"
 
-msgctxt "BilbyTray"
-msgid "Quit Bilby"
-msgstr "Esci da Bilby"
+msgctxt "StoreTray"
+msgid "Quit Crumpet Store"
+msgstr "Esci da Crumpet Store"
 
 msgctxt "SideBySide"
 msgid "Rating"
@@ -2975,8 +2951,8 @@ msgid "Saves in GOG's cloud"
 msgstr "Salvataggi nel cloud di GOG"
 
 msgctxt "SettingsCards"
-msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Bilby a key to your account, which Bilby uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."
-msgstr "Scansiona un codice con l'app Steam sul telefono. Niente da digitare. Steam dà a Bilby una chiave del tuo account, che Bilby usa una volta per leggere cosa possiedi e quanto hai giocato, poi la butta. Per aggiornare le tue ore, accedi di nuovo."
+msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Crumpet Store a key to your account, which Crumpet Store uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."
+msgstr "Scansiona un codice con l'app Steam sul telefono. Niente da digitare. Steam dà a Crumpet Store una chiave del tuo account, che Crumpet Store usa una volta per leggere cosa possiedi e quanto hai giocato, poi la butta. Per aggiornare le tue ore, accedi di nuovo."
 
 msgctxt "TvShell"
 msgid "Scan it with a phone on the same network."
@@ -3179,12 +3155,12 @@ msgid "Sending…"
 msgstr "Invio…"
 
 msgctxt "SamePanel"
-msgid "Sent to Bilby's makers under your GitHub name. Thank you."
-msgstr "Inviato a chi realizza Bilby con il tuo nome GitHub. Grazie."
+msgid "Sent to Crumpet Store's makers under your GitHub name. Thank you."
+msgstr "Inviato a chi realizza Crumpet Store con il tuo nome GitHub. Grazie."
 
 msgctxt "TvShell"
-msgid "Sent to Bilby's makers under your GitHub name. Thank you."
-msgstr "Inviato a chi realizza Bilby con il tuo nome GitHub. Grazie."
+msgid "Sent to Crumpet Store's makers under your GitHub name. Thank you."
+msgstr "Inviato a chi realizza Crumpet Store con il tuo nome GitHub. Grazie."
 
 msgctxt "VotePanel"
 msgid "Sent under your GitHub name. Thank you: it helps the next person choose."
@@ -3227,12 +3203,12 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 msgctxt "SettingsCards"
-msgid "Show Bilby in the app menu"
-msgstr "Mostra Bilby nel menu delle app"
+msgid "Show Crumpet Store in the app menu"
+msgstr "Mostra Crumpet Store nel menu delle app"
 
 msgctxt "TvShell"
-msgid "Show Bilby in the app menu"
-msgstr "Mostra Bilby nel menu delle app"
+msgid "Show Crumpet Store in the app menu"
+msgstr "Mostra Crumpet Store nel menu delle app"
 
 msgctxt "SettingsCards"
 msgid "Show adult content uncovered"
@@ -3451,12 +3427,12 @@ msgid "Sign in to Steam with a QR code, to see what you own"
 msgstr "Accedi a Steam con un codice QR per vedere cosa possiedi"
 
 msgctxt "SettingsCards"
-msgid "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Bilby keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it."
-msgstr "Accedi per vedere quali giochi GOG possiedi già. La pagina di accesso di GOG si apre in una piccola finestra. Bilby conserva la chiave che GOG gli dà, nello stesso posto degli altri tuoi accessi, per poter recuperare i tuoi giochi; uscendo viene rimossa."
+msgid "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Crumpet Store keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it."
+msgstr "Accedi per vedere quali giochi GOG possiedi già. La pagina di accesso di GOG si apre in una piccola finestra. Crumpet Store conserva la chiave che GOG gli dà, nello stesso posto degli altri tuoi accessi, per poter recuperare i tuoi giochi; uscendo viene rimossa."
 
 msgctxt "SettingsCards"
-msgid "Sign in to see which Steam games you already own and how long you have played them. Bilby keeps that list on this device. Choose how:"
-msgstr "Accedi per vedere quali giochi Steam possiedi già e quanto ci hai giocato. Bilby tiene quell'elenco su questo dispositivo. Scegli come:"
+msgid "Sign in to see which Steam games you already own and how long you have played them. Crumpet Store keeps that list on this device. Choose how:"
+msgstr "Accedi per vedere quali giochi Steam possiedi già e quanto ci hai giocato. Crumpet Store tiene quell'elenco su questo dispositivo. Scegli come:"
 
 msgctxt "SettingsCards"
 msgid "Sign in with GitHub"
@@ -3511,16 +3487,16 @@ msgid "Signed in to Steam  ·  {}"
 msgstr "Accesso a Steam effettuato  ·  {}"
 
 msgctxt "SettingsCards"
-msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
-msgstr "Accesso effettuato. Bilby conosce {} nella tua libreria GOG e li contrassegna come Posseduto."
+msgid "Signed in. Crumpet Store knows {} in your GOG library and marks them Owned."
+msgstr "Accesso effettuato. Crumpet Store conosce {} nella tua libreria GOG e li contrassegna come Posseduto."
 
 msgctxt "TvShell"
-msgid "Signed in. Bilby knows {} in your GOG library and marks them Owned."
-msgstr "Accesso effettuato. Bilby conosce {} nella tua libreria GOG e li contrassegna come Posseduto."
+msgid "Signed in. Crumpet Store knows {} in your GOG library and marks them Owned."
+msgstr "Accesso effettuato. Crumpet Store conosce {} nella tua libreria GOG e li contrassegna come Posseduto."
 
 msgctxt "SettingsCards"
-msgid "Signed in. Bilby knows {} in your Steam library, marks them Owned, and shows how long you have played them."
-msgstr "Accesso effettuato. Bilby conosce {} della tua libreria Steam, li segna come tuoi e mostra quanto ci hai giocato."
+msgid "Signed in. Crumpet Store knows {} in your Steam library, marks them Owned, and shows how long you have played them."
+msgstr "Accesso effettuato. Crumpet Store conosce {} della tua libreria Steam, li segna come tuoi e mostra quanto ci hai giocato."
 
 msgctxt "SettingsCards"
 msgid "Signing in"
@@ -3619,20 +3595,20 @@ msgid "Steam"
 msgstr "Steam"
 
 msgctxt "SettingsCards"
-msgid "Steam asks you to accept its Web API terms before it makes a key. Bilby then asks Steam for one, and you approve it in the Steam app on your phone."
-msgstr "Steam chiede di accettare i suoi termini dell'API Web prima di creare una chiave. Poi Bilby la chiede a Steam e tu la approvi nell'app di Steam sul telefono."
+msgid "Steam asks you to accept its Web API terms before it makes a key. Crumpet Store then asks Steam for one, and you approve it in the Steam app on your phone."
+msgstr "Steam chiede di accettare i suoi termini dell'API Web prima di creare una chiave. Poi Crumpet Store la chiede a Steam e tu la approvi nell'app di Steam sul telefono."
 
 msgctxt "TvShell"
-msgid "Steam gives Bilby a key to your account. Bilby uses it once to read what you own, then throws it away."
-msgstr "Steam dà a Bilby una chiave del tuo account. Bilby la usa una sola volta per leggere ciò che possiedi, poi la elimina."
+msgid "Steam gives Crumpet Store a key to your account. Crumpet Store uses it once to read what you own, then throws it away."
+msgstr "Steam dà a Crumpet Store una chiave del tuo account. Crumpet Store la usa una sola volta per leggere ciò che possiedi, poi la elimina."
 
 msgctxt "DetailsBody"
-msgid "Steam takes reviews from people who own the game. Connect your Steam account so Bilby knows which games are yours."
-msgstr "Steam accetta recensioni da chi possiede il gioco. Collega il tuo account Steam così Bilby sa quali giochi sono tuoi."
+msgid "Steam takes reviews from people who own the game. Connect your Steam account so Crumpet Store knows which games are yours."
+msgstr "Steam accetta recensioni da chi possiede il gioco. Collega il tuo account Steam così Crumpet Store sa quali giochi sono tuoi."
 
 msgctxt "SettingsCards"
-msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Bilby never gets it."
-msgstr "La pagina di accesso di Steam si apre in una piccola finestra. La finestra stessa chiede a Steam cosa possiedi e le tue ore, e resta connessa per aggiornarle circa una volta al giorno, senza mostrarsi. Il tuo accesso a Steam resta in quella finestra: Bilby non lo riceve mai."
+msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Crumpet Store never gets it."
+msgstr "La pagina di accesso di Steam si apre in una piccola finestra. La finestra stessa chiede a Steam cosa possiedi e le tue ore, e resta connessa per aggiornarle circa una volta al giorno, senza mostrarsi. Il tuo accesso a Steam resta in quella finestra: Crumpet Store non lo riceve mai."
 
 msgctxt "ActivityBox"
 msgid "Stop"
@@ -3735,8 +3711,8 @@ msgid "TV"
 msgstr "TV"
 
 msgctxt "SettingsCards"
-msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as bilby-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
-msgstr "Porta le app che hai e i tuoi preferiti su un altro dispositivo, qualunque sistema usi. L’elenco viene salvato come bilby-apps.json nella cartella dei download. Sull’altro dispositivo, metti quel file nella sua cartella dei download e importalo: le app che esistono per quel dispositivo diventano preferiti lì, a un tocco dall’installazione. Le tue impostazioni e i tuoi account non sono nel file."
+msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
+msgstr "Porta le app che hai e i tuoi preferiti su un altro dispositivo, qualunque sistema usi. L’elenco viene salvato come crumpet-store-apps.json nella cartella dei download. Sull’altro dispositivo, metti quel file nella sua cartella dei download e importalo: le app che esistono per quel dispositivo diventano preferiti lì, a un tocco dall’installazione. Le tue impostazioni e i tuoi account non sono nel file."
 
 msgctxt "ActivityBox"
 msgid "Take {} off the list"
@@ -3775,8 +3751,8 @@ msgid "The code refreshes by itself."
 msgstr "Il codice si aggiorna da solo."
 
 msgctxt "SettingsCards"
-msgid "The largest apps Bilby placed"
-msgstr "Le app più grandi collocate da Bilby"
+msgid "The largest apps Crumpet Store placed"
+msgstr "Le app più grandi collocate da Crumpet Store"
 
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
@@ -3803,8 +3779,8 @@ msgid "The store only lists apps with a file that can be installed here. This is
 msgstr "Lo store elenca solo le app con un file installabile qui. Ecco cosa ha rilevato."
 
 msgctxt "SettingsCards"
-msgid "The stores of the apps in your library, and GitHub for Bilby itself"
-msgstr "Gli store delle app nella tua libreria, e GitHub per Bilby stesso"
+msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
+msgstr "Gli store delle app nella tua libreria, e GitHub per Crumpet Store stesso"
 
 msgctxt "SettingsCards"
 msgid "The stores switched on for this device, or that app's own"
@@ -3819,8 +3795,8 @@ msgid "The torrent app on this device"
 msgstr "L'app per i torrent di questo dispositivo"
 
 msgctxt "SettingsCards"
-msgid "Their pictures are decoded by OpenH264, which Bilby fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player."
-msgstr "Le immagini sono decodificate da OpenH264, che Bilby scarica da Cisco la prima volta che si riproduce un trailer, come chiede la licenza di Cisco. Cisco viene a sapere che questo dispositivo l'ha scaricato. Se disattivato, i trailer si aprono in un altro lettore."
+msgid "Their pictures are decoded by OpenH264, which Crumpet Store fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player."
+msgstr "Le immagini sono decodificate da OpenH264, che Crumpet Store scarica da Cisco la prima volta che si riproduce un trailer, come chiede la licenza di Cisco. Cisco viene a sapere che questo dispositivo l'ha scaricato. Se disattivato, i trailer si aprono in un altro lettore."
 
 msgctxt "TvShell"
 msgid "Theme of the computer and phone layouts"
@@ -3887,12 +3863,12 @@ msgid "To add to {}. Each is installed from its own page, and needs the app itse
 msgstr "Da aggiungere a {}. Ognuno si installa dalla propria pagina e richiede l'app stessa."
 
 msgctxt "GitHubLeave"
-msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
-msgstr "Per pubblicarlo al posto tuo, Bilby ha bisogno del tuo permesso su GitHub, una volta sola. GitHub lo chiama accesso ai repository pubblici: è ciò che serve per scrivere una segnalazione. Bilby lo usa solo per inviare ciò che gli chiedi."
+msgid "To post it for you, Crumpet Store needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Crumpet Store uses it only to send what you ask it to send."
+msgstr "Per pubblicarlo al posto tuo, Crumpet Store ha bisogno del tuo permesso su GitHub, una volta sola. GitHub lo chiama accesso ai repository pubblici: è ciò che serve per scrivere una segnalazione. Crumpet Store lo usa solo per inviare ciò che gli chiedi."
 
 msgctxt "TvShell"
-msgid "To post it for you, Bilby needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Bilby uses it only to send what you ask it to send."
-msgstr "Per pubblicarlo al posto tuo, Bilby ha bisogno del tuo permesso su GitHub, una volta sola. GitHub lo chiama accesso ai repository pubblici: è ciò che serve per scrivere una segnalazione. Bilby lo usa solo per inviare ciò che gli chiedi."
+msgid "To post it for you, Crumpet Store needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Crumpet Store uses it only to send what you ask it to send."
+msgstr "Per pubblicarlo al posto tuo, Crumpet Store ha bisogno del tuo permesso su GitHub, una volta sola. GitHub lo chiama accesso ai repository pubblici: è ciò che serve per scrivere una segnalazione. Crumpet Store lo usa solo per inviare ciò che gli chiedi."
 
 msgctxt "SettingsCards"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
@@ -4275,12 +4251,12 @@ msgid "Waiting to be installed"
 msgstr "In attesa di installazione"
 
 msgctxt "Welcome"
-msgid "Welcome to Bilby"
-msgstr "Ti diamo il benvenuto in Bilby"
+msgid "Welcome to Crumpet Store"
+msgstr "Ti diamo il benvenuto in Crumpet Store"
 
 msgctxt "SettingsCards"
-msgid "What Bilby itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
-msgstr "Ciò che Bilby stesso ha messo su questo dispositivo. Le app installate dal sistema o da Flatpak le contano loro; la pagina di ciascuna ne indica la dimensione quando la fonte la fornisce."
+msgid "What Crumpet Store itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
+msgstr "Ciò che Crumpet Store stesso ha messo su questo dispositivo. Le app installate dal sistema o da Flatpak le contano loro; la pagina di ciascuna ne indica la dimensione quando la fonte la fornisce."
 
 msgctxt "ReviewForm"
 msgid "What do you think of it?"
@@ -4355,16 +4331,16 @@ msgid "What's new in {}"
 msgstr "Novità di {}"
 
 msgctxt "SettingsCards"
-msgid "When a GOG game you started from Bilby ends, Bilby tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Bilby tells it the next time it can. Nothing else about the game is sent."
-msgstr "Quando un gioco GOG che hai avviato da Bilby termina, Bilby comunica a GOG quando ci hai giocato e per quanti minuti, come fa GOG Galaxy, così il tempo compare nel tuo account GOG. Se GOG non è raggiungibile, Bilby lo comunica la prossima volta che può. Non viene inviato nient'altro sul gioco."
+msgid "When a GOG game you started from Crumpet Store ends, Crumpet Store tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Crumpet Store tells it the next time it can. Nothing else about the game is sent."
+msgstr "Quando un gioco GOG che hai avviato da Crumpet Store termina, Crumpet Store comunica a GOG quando ci hai giocato e per quanti minuti, come fa GOG Galaxy, così il tempo compare nel tuo account GOG. Se GOG non è raggiungibile, Crumpet Store lo comunica la prossima volta che può. Non viene inviato nient'altro sul gioco."
 
 msgctxt "SamePanel"
-msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."
-msgstr "Quando due schede sono la stessa app, Bilby dovrebbe mostrarle come una sola. Trova l'altra scheda e Bilby avvisa chi lo realizza per te."
+msgid "When two listings are one app, Crumpet Store should show them as one. Find the other listing and Crumpet Store tells its makers for you."
+msgstr "Quando due schede sono la stessa app, Crumpet Store dovrebbe mostrarle come una sola. Trova l'altra scheda e Crumpet Store avvisa chi lo realizza per te."
 
 msgctxt "TvShell"
-msgid "When two listings are one app, Bilby should show them as one. Find the other listing and Bilby tells its makers for you."
-msgstr "Quando due schede sono la stessa app, Bilby dovrebbe mostrarle come una sola. Trova l'altra scheda e Bilby avvisa chi lo realizza per te."
+msgid "When two listings are one app, Crumpet Store should show them as one. Find the other listing and Crumpet Store tells its makers for you."
+msgstr "Quando due schede sono la stessa app, Crumpet Store dovrebbe mostrarle come una sola. Trova l'altra scheda e Crumpet Store avvisa chi lo realizza per te."
 
 msgctxt "SettingsCards"
 msgid "Where apps come from"
@@ -4463,8 +4439,8 @@ msgid "Your Windows apps"
 msgstr "Le tue app Windows"
 
 msgctxt "VotePanel"
-msgid "Your answer helps the next person choose. Bilby posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it."
-msgstr "La tua risposta aiuta la prossima persona a scegliere. Bilby la pubblica su GitHub per te, con il tuo nome GitHub, il tipo di sistema e il Proton usati. Chiunque può leggerla."
+msgid "Your answer helps the next person choose. Crumpet Store posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it."
+msgstr "La tua risposta aiuta la prossima persona a scegliere. Crumpet Store la pubblica su GitHub per te, con il tuo nome GitHub, il tipo di sistema e il Proton usati. Chiunque può leggerla."
 
 msgctxt "LibraryBody"
 msgid "Your library is empty"
@@ -4507,12 +4483,12 @@ msgid "Your reviewer number"
 msgstr "Il tuo numero di recensore"
 
 msgctxt "SettingsCards"
-msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
-msgstr "I tuoi accessi sono conservati nel portachiavi del sistema, cifrati, e non nei file di Bilby."
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Crumpet Store's own files."
+msgstr "I tuoi accessi sono conservati nel portachiavi del sistema, cifrati, e non nei file di Crumpet Store."
 
 msgctxt "TvShell"
-msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Bilby's own files."
-msgstr "I tuoi accessi sono conservati nel portachiavi del sistema, cifrati, e non nei file di Bilby."
+msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Crumpet Store's own files."
+msgstr "I tuoi accessi sono conservati nel portachiavi del sistema, cifrati, e non nei file di Crumpet Store."
 
 msgctxt "SettingsCards"
 msgid "Your system asks for less motion, so it stays on."
@@ -4523,12 +4499,12 @@ msgid "Your system asks for less motion, so it stays on."
 msgstr "Il sistema chiede meno movimento, quindi resta attivo."
 
 msgctxt "SettingsCards"
-msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
-msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Bilby non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Crumpet Store is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Crumpet Store non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
 
 msgctxt "TvShell"
-msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Bilby is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
-msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Bilby non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
+msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Crumpet Store is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
+msgstr "Il portachiavi del sistema è bloccato o non ha risposto. Gli accessi conservati lì non vengono usati finché Crumpet Store non viene riavviato con il portachiavi sbloccato, e un accesso fatto nel frattempo è conservato in un file privato che solo tu puoi leggere."
 
 msgctxt "LibraryBody"
 msgid "Yours on GOG"
@@ -4755,8 +4731,8 @@ msgid "{}. Everything shown works here."
 msgstr "{}. Tutto ciò che vedi funziona qui."
 
 msgctxt "Welcome"
-msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Bilby does not review them, so only install software you trust."
-msgstr "•  Le app provengono da molti luoghi: gestori di pacchetti, altri store e le pagine di rilascio degli sviluppatori. Bilby non le verifica, quindi installa solo software di cui ti fidi."
+msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
+msgstr "•  Le app provengono da molti luoghi: gestori di pacchetti, altri store e le pagine di rilascio degli sviluppatori. Crumpet Store non le verifica, quindi installa solo software di cui ti fidi."
 
 msgctxt "Welcome"
 msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."

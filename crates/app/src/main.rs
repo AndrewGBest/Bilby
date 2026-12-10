@@ -11,7 +11,7 @@ fn main() -> std::process::ExitCode {
         }
     }
     if std::env::args().skip(1).any(|a| a == "--version" || a == "-V") {
-        println!("bilby {}", env!("CARGO_PKG_VERSION"));
+        println!("crumpet-store {}", env!("CARGO_PKG_VERSION"));
         return std::process::ExitCode::SUCCESS;
     }
     let options = match crumpet_store::Options::from_args(std::env::args().skip(1)) {

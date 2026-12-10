@@ -100,7 +100,7 @@ static INSTALLER_DEX: &[u8] = include_bytes!("../android/installer.dex");
 static INSTALLER: OnceLock<Global<JClass<'static>>> = OnceLock::new();
 
 /// Install an APK through Android's own installer, which asks the person first, and
-/// wait for the answer: `Ok` once it is installed. Where Bilby is not yet allowed to
+/// wait for the answer: `Ok` once it is installed. Where Crumpet Store is not yet allowed to
 /// install apps, Android's setting for that is opened, and it says so.
 /// [Run in an Android 14 emulator; not tried on a phone or an Android TV.]
 pub fn install_apk(apk: &std::path::Path) -> Result<()> {
@@ -125,7 +125,7 @@ pub fn install_apk(apk: &std::path::Path) -> Result<()> {
             .z()?;
         if !allowed {
             return Ok(Err(Error::Unsupported(
-                "Android needs your permission for Bilby to install apps: allow it on the screen that opened, then press Install again."
+                "Android needs your permission for Crumpet Store to install apps: allow it on the screen that opened, then press Install again."
                     .to_string(),
             )));
         }

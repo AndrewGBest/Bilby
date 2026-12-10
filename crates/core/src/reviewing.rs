@@ -61,7 +61,7 @@ pub fn open_place(appstream_id: &str) -> Place {
         name: "Linux app stores".to_string(),
         from_here: true,
         target: appstream_id.to_string(),
-        note: "Sent from here. It shows in Bilby, GNOME Software and KDE Discover.".to_string(),
+        note: "Sent from here. It shows in Crumpet Store, GNOME Software and KDE Discover.".to_string(),
         key: String::new(),
         account: false,
     }
@@ -129,8 +129,8 @@ pub fn posting_window(place: &Place) -> Option<&'static str> {
 /// the review goes on the store itself, under the person's account there.
 pub fn through_account(place: &mut Place) {
     let note = match place.id.as_str() {
-        "steam" => "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.",
-        "gog" => "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Bilby's sign-in window: Bilby never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.",
+        "steam" => "Posted on Steam itself, in public, under your Steam account. Steam's own page sends it, in Crumpet Store's sign-in window: Crumpet Store never sees your password or keeps your sign-in. On Steam a review is Recommended or Not recommended: 4 or 5 stars is sent as Recommended. Steam takes reviews from people who own the game.",
+        "gog" => "Posted on GOG itself, in public, under your GOG account, with your stars and title. GOG's own page sends it, in Crumpet Store's sign-in window: Crumpet Store never sees your password or keeps your sign-in. GOG takes reviews from people who own the game.",
         _ => return,
     };
     place.account = true;

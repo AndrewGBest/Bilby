@@ -149,7 +149,7 @@ pub fn look(http: &dyn Http, url: &str) -> Result<(String, usize)> {
     let apps = file.apps.iter().filter(|app| usable(app)).count();
     if apps == 0 {
         return Err(Error::Unsupported(
-            "That file lists no apps Bilby can use. Each needs an id, a name and at least one release with a file."
+            "That file lists no apps Crumpet Store can use. Each needs an id, a name and at least one release with a file."
                 .into(),
         ));
     }
@@ -162,7 +162,8 @@ fn read(http: &dyn Http, url: &str) -> Result<File> {
     let text = http.get(url)?;
     serde_json::from_str::<File>(&text).map_err(|_| {
         Error::Parse(
-            "That address did not give a list of apps in the form Bilby reads (see docs/OWN-SOURCES.md).".into(),
+            "That address did not give a list of apps in the form Crumpet Store reads (see docs/OWN-SOURCES.md)."
+                .into(),
         )
     })
 }
