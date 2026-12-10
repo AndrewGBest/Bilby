@@ -10,9 +10,12 @@ obvious and what has gone wrong before.
 ```sh
 cargo fmt --all && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace
 python3 scripts/i18n.py --check && python3 scripts/changelog.py --check
+scripts/screen-reader.sh
 ```
 
-About three minutes. `cargo test -p bilby --test ui <name>` runs one interface test.
+About three minutes. The last asks a real screen reader (AT-SPI, Linux) for Bilby's
+buttons, as CI does; it is not part of `cargo test`, and a renamed button has failed
+CI on main through it. `cargo test -p bilby --test ui <name>` runs one interface test.
 If it can be seen or pressed, also look at it in the real app:
 `scripts/try.sh out.png --demo ...` (or the `/try-it` skill), then read the picture.
 
