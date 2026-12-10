@@ -1182,7 +1182,7 @@ export component SettingsCards inherits Rectangle {
                         ChoiceChip { text: @tr("Every day"); selected: Store.check-every == 3; clicked => { Store.set-check-every(3); } }
                     }
                 }
-                HorizontalLayout {
+                if Store.can-find-apps : HorizontalLayout {
                     spacing: 12px;
                     VerticalLayout {
                         horizontal-stretch: 1;

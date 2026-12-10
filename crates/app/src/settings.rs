@@ -206,6 +206,8 @@ impl App {
         // On Android, Crumpet Store is a new app beside Bilby: what Bilby copied for it
         // is pasted in (see `paste_from_bilby`).
         store.set_from_bilby(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Android);
+        // Finding apps already here looks for AppImages, which only Linux has.
+        store.set_can_find_apps(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Linux);
         store.set_windows_apps(possible && !settings.hide_windows_apps);
         // How they run: in general, and what each installed one does differently.
         use crumpet_fetch::winrun::{self, Choices, Proton};

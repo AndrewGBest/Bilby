@@ -794,3 +794,22 @@ fn a_projects_newest_release_is_news_from_its_makers() {
     assert_eq!(post.title, "Version 3.4.0", "the tag's v is not the version's");
     assert!(!post.text.is_empty() && !post.text.contains("##"), "{}", post.text);
 }
+
+#[test]
+fn finding_apps_already_here_is_offered_only_where_there_are_appimages() {
+    // AppImages are Linux's alone: elsewhere the button would find nothing, ever.
+    for (platform, shell, offered) in [
+        ("linux-x64-debian", Shell::Desktop, true),
+        ("windows-x64", Shell::Desktop, false),
+        ("android-arm64", Shell::Mobile, false),
+    ] {
+        let s = start(platform, shell);
+        s.store().set_page(3);
+        // In whichever section holds the updates, which differ by device.
+        let found = (0..10).any(|section| {
+            s.store().set_settings_section(section);
+            s.has("Find apps already on this computer")
+        });
+        assert_eq!(found, offered, "{platform}");
+    }
+}

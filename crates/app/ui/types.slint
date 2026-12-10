@@ -947,6 +947,9 @@ export global Store {
     // On Android, where Crumpet Store is a new app beside Bilby and cannot read its
     // files: what Bilby copied (library, favourites, settings) can be pasted in.
     in property <bool> from-bilby;
+    // Whether "Find apps already on this computer" applies: it looks for AppImages,
+    // which only Linux has.
+    in property <bool> can-find-apps;
     // GitHub's remaining request allowance, in words. Empty until known.
     in property <string> quota-text;
     // First run: explain what this store is before anything is installed.
