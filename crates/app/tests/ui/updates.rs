@@ -273,7 +273,11 @@ fn the_store_finds_its_own_updates_like_any_other_apps() {
     assert_eq!(s.store().get_toast(), "", "it does not interrupt");
     // From 0.6.0 on, the store's next version is Crumpet Store, and Settings says so.
     assert!(s.store().get_store_update_renamed());
-    assert!(s.has("Bilby is now Crumpet Store. Version v1.21.0 is available, and you have 0.5.0."), "said in Settings");
+    let said = format!(
+        "Bilby is now Crumpet Store. Version v1.21.0 is available, and you have {}.",
+        env!("CARGO_PKG_VERSION")
+    );
+    assert!(s.has(&said), "said in Settings");
 
     // The update is an ordinary app page: the file for this device, checksum and all.
     // (The About card is far down the page, so the button is pressed through its action.)
