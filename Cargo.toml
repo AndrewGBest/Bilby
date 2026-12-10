@@ -3,7 +3,7 @@ resolver = "2"
 members = ["crates/app", "crates/signin"]
 
 [workspace.package]
-version = "0.6.0"
+version = "0.6.1"
 edition = "2021"
 # The oldest Rust that builds it: what Slint, the interface toolkit, asks for.
 rust-version = "1.95"
