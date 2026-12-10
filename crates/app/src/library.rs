@@ -903,6 +903,30 @@ impl App {
             found.push(app);
         }
         let here = self.catalog().active_sources();
+        // Games the Steam account owns, played last first: Steam gives only their
+        // numbers, so each has no name until its store page is asked (`load_yours`),
+        // and is shown only then. A few: each is a request to Steam.
+        if here.contains(&SourceKind::Steam) {
+            const STEAM_MOST: usize = 6;
+            let owned = self.steam.read().unwrap().as_ref().map(|account| account.owned.clone()).unwrap_or_default();
+            let on_device: std::collections::HashSet<String> =
+                self.elsewhere.read().unwrap().apps.iter().map(|(id, _)| id.to_lowercase()).collect();
+            let played = self.store_played.lock().unwrap().clone();
+            let last = |id: &str| played.get(id).map_or(0, |played| played.last);
+            let mut games: Vec<String> = owned
+                .iter()
+                .map(|number| format!("steam:{number}"))
+                .filter(|id| state.installed(id).is_none() && !on_device.contains(id))
+                .collect();
+            // Played last first; then the newest on Steam, whose numbers are larger.
+            games.sort_by_key(|id| std::cmp::Reverse((last(id), id.len(), id.clone())));
+            for id in games.into_iter().take(STEAM_MOST) {
+                let Some(id) = AppId::parse(&id) else { continue };
+                let mut app = bilby_core::model::AppSummary::new(id, String::new());
+                app.categories = vec!["games"];
+                found.push(app);
+            }
+        }
         for favourite in &state.favourites {
             // Bilby itself is on this device: it is what is showing this.
             let Some(id) =
@@ -941,7 +965,9 @@ impl App {
                 let mut app = full.unwrap_or_else(|| mine.clone());
                 // The name the person knows it by, and its own picture where the
                 // source gave none; the price watched, where the store said one.
-                app.name = mine.name.clone();
+                if !mine.name.is_empty() {
+                    app.name = mine.name.clone();
+                }
                 if app.icon_url.is_none() {
                     app.icon_url = mine.icon_url.clone();
                 }
@@ -956,6 +982,9 @@ impl App {
             // A TV recommends only what belongs on a TV, even of the person's own: by
             // what its source says of it, so a favourite waits for that.
             .filter(|app| !on_tv || app.suits_tv())
+            // A game known so far only by its number waits for its name; one its
+            // store says does not run here is not offered.
+            .filter(|app| !app.name.is_empty() && app.install_label.as_deref() != Some(bilby_core::catalog::NOT_HERE))
             .map(|app| self.card(&app))
             .filter(|card| !card.adult)
             .collect();

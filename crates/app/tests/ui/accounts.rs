@@ -606,3 +606,31 @@ fn a_gog_games_page_shows_the_achievements_gog_keeps() {
     s.app.gog_signout(&s.ui);
     assert_eq!(s.store().get_achievements().row_count(), 0);
 }
+
+/// What the Steam account owns and is not on this device is among the person's own
+/// on Home, by the names Steam's store gives them (the account says only numbers).
+#[test]
+fn games_the_steam_account_owns_are_on_home_by_name() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.store().set_page(3);
+    s.click("Sign in to Steam in a browser");
+    // The account owns a game Steam's store describes, and one it says nothing of.
+    let mut account = s.saved().steam.unwrap();
+    account.owned = vec![10, 4_100_010];
+    s.app.steam_signed_in(&s.ui, account);
+    s.app.load_pictures(&s.ui);
+    let row = s
+        .store()
+        .get_sections()
+        .iter()
+        .find(|row| row.title == "Yours, not on this device")
+        .expect("no row of the person's own");
+    let steam: Vec<(String, String)> = row
+        .apps
+        .iter()
+        .filter(|card| card.id.starts_with("steam:"))
+        .map(|card| (card.id.to_string(), card.name.to_string()))
+        .collect();
+    // Known by the name its store page gives; the other waits for one, unseen.
+    assert_eq!(steam, [("steam:4100010".to_string(), "Hollow Peaks".to_string())]);
+}
