@@ -48,10 +48,6 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     if let Some(asking) = &asking {
         dirs.elevate = asking.elevate.clone();
     }
-    // Crumpet Store's folders become Crumpet's, once, before anything is read from them.
-    if !options.demo && options.platform.is_none() && options.dirs.is_none() && dirs.move_from_bilby() {
-        eprintln!("crumpet-store: moved Crumpet Store's settings, library, cache and downloads to Crumpet's folders");
-    }
     // The demo catalog gets its own library so fictional apps never mix with real ones.
     let state_path = crate::files_of(options, &dirs);
     let (mut state, opened) = State::open(&state_path);
@@ -176,6 +172,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         detected,
         theme_override: options.theme.clone(),
         inline: options.inline,
+        toasts_stay: options.screenshot.is_some() || options.report.is_some(),
         dirs,
         state_unreadable: match &opened {
             crate::state::Opened::Unreadable(why) => Some(why.clone()),
@@ -608,7 +605,6 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_vote, |app, ui, works| { app.vote(ui, works) });
     on!(on_steam_signin, |app, ui| { app.steam_signin(ui) });
     on!(on_check_store_update, |app, ui| { app.check_store_update_now(ui) });
-    on!(on_paste_from_bilby, |app, ui, text| { app.paste_from_bilby(ui, text.as_str()) });
     on!(on_steam_signin_qr, |app, ui| { app.steam_signin_qr(ui) });
     on!(on_steam_cancel, |app, ui| { app.steam_cancel(ui) });
     on!(on_steam_signout, |app, ui| { app.steam_signout(ui) });

@@ -20,8 +20,9 @@ name: Release
 # in the archives, the .dmg and the AppImage.
 #
 # Beside the files go SHA256SUMS, for checking a download by hand, and a signed
-# record of where each file was built (`gh attestation verify`). [An installed copy
-# does not read either yet: it checks its update against GitHub's own checksum.]
+# record of where each file was built (`gh attestation verify`). On Linux an installed
+# copy checks that record before it takes an update of itself (crates/app/src/provenance.rs);
+# on Windows, macOS and Android it checks the download against GitHub's own checksum only.
 on:
   push:
     tags: ["v*"]
@@ -33,6 +34,11 @@ on:
 
 env:
   VERSION: ${{ inputs.version || github.ref_name }}
+
+# One release at a time, and one that has started is never cut short half published.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 # Each job asks for what it needs; only `publish` may write.
 permissions:
@@ -46,7 +52,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Check the version
         run: |
+          # Only from main, or from a version's tag: a copy that updates itself takes
+          # nothing built from anywhere else, and a release cannot be taken back.
+          case "$GITHUB_REF" in refs/heads/main|refs/tags/v*) ;; *) echo "::error::a release is made from main or a v tag, not $GITHUB_REF"; exit 1;; esac
           [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$ ]] || { echo "::error::not a version: $VERSION"; exit 1; }
+          # A release is built on a version of Crumpet Fetch that will not change under it.
+          if grep -E '^crumpet-fetch[a-z-]* *=.*(branch|path) *=' Cargo.toml; then echo "::error::Cargo.toml names a branch or a folder of Crumpet Fetch. Name a tag."; exit 1; fi
           grep -qx "version = \"${VERSION#v}\"" Cargo.toml || { echo "::error::Cargo.toml does not say ${VERSION#v}. Change it and commit first."; exit 1; }
 
   build:
@@ -81,7 +92,7 @@ jobs:
           python3 scripts/notices.py THIRD-PARTY-NOTICES.md || python scripts/notices.py THIRD-PARTY-NOTICES.md
           # The workspace as the system itself writes it: on Windows this shell's own
           # `$PWD` is "/d/a/…", which the build, run outside this shell, cannot open.
-          echo "BILBY_NOTICES=$GITHUB_WORKSPACE/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
+          echo "CRUMPET_NOTICES=$GITHUB_WORKSPACE/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
       - run: cargo build --locked --release --target ${{ matrix.target }} -p crumpet-store
       # The sign-in window. On Windows and macOS it is part of crumpet-store itself; on Linux it
       # is its own program, so crumpet-store starts on systems without WebKitGTK.
@@ -162,7 +173,7 @@ jobs:
       - name: Notices
         run: |
           python3 scripts/notices.py THIRD-PARTY-NOTICES.md
-          echo "BILBY_NOTICES=$PWD/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
+          echo "CRUMPET_NOTICES=$PWD/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
       # Built without the project's key: the build runs every dependency's own build
       # script, and none of them is to see it. cargo-apk will not build a release
       # without some key, so it is given one made for this run and thrown away.

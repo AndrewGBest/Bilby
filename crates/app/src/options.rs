@@ -26,7 +26,8 @@ OPTIONS:
     --theme <system|light|dark>  Override the saved appearance for this run
     --lang <code>              Override the language for this run (en, es, fr, de, ...)
     --size <WxH>               Initial window size
-    --state <file>             Use this file for settings and library instead of the default
+    --state <file>             Keep the settings in this file, and the library beside it
+                               (library.json), instead of in the usual places
     --screenshot <file.png>    Render one frame to a PNG and exit
     --script <steps>           With --screenshot: replay input first. Steps are separated by
                                spaces: up down left right ok back tab wait click:X,Y
@@ -265,13 +266,25 @@ fn handed(argument: &str) -> String {
         // (not shown)
         return argument.to_string();
     }
-    let path = std::path::Path::new(argument.strip_prefix("file://").unwrap_or(argument)); // (not shown)
-    std::path::absolute(path).unwrap_or_else(|_| path.to_path_buf()).to_string_lossy().into_owned()
+    // A file manager hands a file over as an address, its spaces and other letters
+    // written as %20 and the like.
+    let path = crumpet_fetch::torrent::local_path(argument);
+    std::path::absolute(&path).unwrap_or(path).to_string_lossy().into_owned()
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A file manager hands a file over as an address; a name with a space or an
+    /// accent in it once came out as one that is not there.
+    #[cfg(unix)]
+    #[test]
+    fn a_file_handed_over_as_an_address_is_the_file_it_names() {
+        assert_eq!(handed("file:///home/me/My%20Linux%20%C3%A9.torrent"), "/home/me/My Linux é.torrent");
+        assert_eq!(handed("file:///home/me/a+b.torrent"), "/home/me/a+b.torrent");
+        assert_eq!(handed("/home/me/plain.torrent"), "/home/me/plain.torrent");
+    }
 
     #[test]
     fn options_parse() {

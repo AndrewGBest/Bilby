@@ -756,14 +756,6 @@ msgctxt "TvShell"
 msgid "Comes with it"
 msgstr "В комплекте"
 
-msgctxt "TvShell"
-msgid "Coming from Bilby? Copy for Crumpet Store in Bilby's settings, then paste it here"
-msgstr "Переходите с Bilby? Нажмите «Скопировать для Crumpet Store» в настройках Bilby, а затем вставьте сюда"
-
-msgctxt "FromBilby"
-msgid "Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in."
-msgstr "Переходите с Bilby? В настройках Bilby, в разделе «О программе», нажмите «Скопировать для Crumpet Store», вернитесь сюда и вставьте. Библиотека, избранное и настройки перейдут вместе с вами; войдите заново туда, где вы были вошли."
-
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Команда"
@@ -918,7 +910,7 @@ msgstr "Crumpet Store спрашивает перед первой устано�
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store cannot write to that folder just now. Your list will be written there again when the folder is back."
-msgstr "Crumpet Store сейчас не может записать в эту папку. Твой список снова будет записан туда, когда папка вернётся."
+msgstr "Crumpet Store сейчас не может записать в эту папку. Ваш список снова будет записан туда, когда папка вернётся."
 
 msgctxt "TvShell"
 msgid "Crumpet Store checks the download is the genuine file"
@@ -958,7 +950,7 @@ msgstr "Crumpet Store ничего из этого не открывал. Убе
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
-msgstr "Crumpet Store устанавливает обновления приложений, как только находит их. Обновления, которым нужен пароль или установщик, ждут тебя в Библиотеке. На странице каждого приложения это можно изменить для него."
+msgstr "Crumpet Store устанавливает обновления приложений, как только находит их. Обновления, которым нужен пароль или установщик, ждут вас в Библиотеке. На странице каждого приложения это можно изменить для него."
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -1266,7 +1258,7 @@ msgstr "Flatpak"
 
 msgctxt "SettingsCards"
 msgid "Folder kept in sync between your devices"
-msgstr "Папка, синхронизируемая между твоими устройствами"
+msgstr "Папка, синхронизируемая между вашими устройствами"
 
 msgctxt "SettingsCards"
 msgid "For ages"
@@ -1366,7 +1358,7 @@ msgstr "Игровой контроллер: крестовина или сти�
 
 msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
-msgstr "Игры и приложения, рассчитанные на детей постарше, тоже скрываются — по рейтингу в твоей стране (PEGI, ESRB, USK) или по собственному рейтингу приложения. У многих приложений рейтинга нет, и они показываются."
+msgstr "Игры и приложения, рассчитанные на детей постарше, тоже скрываются — по рейтингу в вашей стране (PEGI, ESRB, USK) или по собственному рейтингу приложения. У многих приложений рейтинга нет, и они показываются."
 
 msgctxt "LibraryBody"
 msgid "Games you own there and have not installed. Open one to install it."
@@ -1708,7 +1700,7 @@ msgstr "Оставить эту версию"
 
 msgctxt "SettingsCards"
 msgid "Keep your Steam hours and library up to date? Crumpet Store can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "Обновлять ваши часы и библиотеку Steam? Crumpet Store может хранить ключ Steam Web API для вашего аккаунта, созданный на странице самого Steam. С ним читается, что у вас есть, сколько вы играли и какие у вас достижения. Он не может ничего покупать или продавать и менять ваш аккаунт, но тот, у кого он есть, также может видеть и отклонять ваши предложения обмена, поэтому он хранится там, где хранятся ваши входы, и больше нигде."
+msgstr "Обновлять ваши часы и библиотеку Steam? Crumpet Store может хранить ключ Steam Web API для вашего аккаунта, созданный на странице самого Steam. Он читает, какие игры у вас есть, сколько вы играли и какие у вас достижения. Он не может ничего покупать или продавать и менять ваш аккаунт, но тот, у кого он есть, также может видеть и отклонять ваши предложения обмена, поэтому он хранится там, где хранятся ваши входы, и больше нигде."
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -2299,7 +2291,7 @@ msgstr "Открывается в Crumpet Browser, управляется пул
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
-msgstr "Или храни его в папке, которую синхронизируешь между устройствами (например, через Syncthing, Nextcloud или Dropbox): каждое устройство хранит там свой список и подхватывает списки других. Больше никуда ничего не уходит."
+msgstr "Или храните его в папке, которую синхронизируете между устройствами (например, через Syncthing, Nextcloud или Dropbox): каждое устройство хранит там свой список и подхватывает списки других. Больше никуда ничего не уходит."
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -2319,7 +2311,7 @@ msgstr "Или введите полный путь к папке и нажми�
 
 msgctxt "TvShell"
 msgid "Or type on your phone"
-msgstr "Или набери на телефоне"
+msgstr "Или наберите на телефоне"
 
 msgctxt "SettingsCards"
 msgid "Other devices"
@@ -2372,14 +2364,6 @@ msgstr "Вставьте новый токен, чтобы заменить те
 msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "Вставить токен"
-
-msgctxt "FromBilby"
-msgid "Paste from Bilby"
-msgstr "Вставить из Bilby"
-
-msgctxt "TvShell"
-msgid "Paste from Bilby"
-msgstr "Вставить из Bilby"
 
 msgctxt "ActivityBox"
 msgid "Pause"
@@ -2959,7 +2943,7 @@ msgstr "Отсканируйте код приложением Steam на тел
 
 msgctxt "TvShell"
 msgid "Scan it with a phone on the same network."
-msgstr "Отсканируй его телефоном в той же сети."
+msgstr "Отсканируйте его телефоном в той же сети."
 
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
@@ -4517,7 +4501,7 @@ msgstr "Ваши на GOG"
 
 msgctxt "ExtrasPanel"
 msgid "Yours with the game on GOG. Each is saved to your downloads folder."
-msgstr "Ваше вместе с игрой на GOG. Каждый файл сохраняется в папку загрузок."
+msgstr "Прилагается к вашей игре на GOG. Каждый файл сохраняется в вашу папку загрузок."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

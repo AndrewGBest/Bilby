@@ -66,11 +66,11 @@ msgstr "Um risco"
 
 msgctxt "RecipePanel"
 msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
-msgstr "Uma receita de execução é o que outras pessoas descobriram que este programa do Windows precisa para funcionar aqui. A que pessoas suficientes num sistema como o seu dizem que funciona é usada sem perguntar; qualquer outra fica à sua escolha."
+msgstr "Uma receita de execução é o que outras pessoas descobriram que este programa do Windows precisa para funcionar aqui. A que pessoas suficientes em um sistema como o seu dizem que funciona é usada sem perguntar; qualquer outra fica à sua escolha."
 
 msgctxt "TvShell"
 msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
-msgstr "Uma receita de execução é o que outras pessoas descobriram que este programa do Windows precisa para funcionar aqui. A que pessoas suficientes num sistema como o seu dizem que funciona é usada sem perguntar; qualquer outra fica à sua escolha."
+msgstr "Uma receita de execução é o que outras pessoas descobriram que este programa do Windows precisa para funcionar aqui. A que pessoas suficientes em um sistema como o seu dizem que funciona é usada sem perguntar; qualquer outra fica à sua escolha."
 
 msgctxt "SettingsCards"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Crumpet Store marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
@@ -186,7 +186,7 @@ msgstr "Adicionar"
 
 msgctxt "TvShell"
 msgid "Add games on your Steam and GOG wishlists to Favourites"
-msgstr "Adicionar aos Favoritos os jogos das suas listas de desejos da Steam e da GOG"
+msgstr "Adicionar aos Favoritos os jogos das suas listas de desejos do Steam e da GOG"
 
 msgctxt "SettingsCards"
 msgid "Add this plugin"
@@ -362,7 +362,7 @@ msgstr "Aparência"
 
 msgctxt "SettingsCards"
 msgid "Approve the request in the Steam app on your phone. Crumpet Store waits a few minutes."
-msgstr "Aprove o pedido na aplicação Steam do seu telemóvel. O Crumpet Store espera alguns minutos."
+msgstr "Aprove o pedido no app Steam do seu celular. O Crumpet Store espera alguns minutos."
 
 msgctxt "SettingsCards"
 msgid "Apps can also come from a list on your own server or storage: a small file saying what the apps are and where their files live. Add its address and its apps are searched, shown on the home page and installed like any others. Nobody but its owner vouches for what is on such a list, so add only ones you trust."
@@ -494,7 +494,7 @@ msgstr "Explorar {}"
 
 msgctxt "SourceBrowser"
 msgid "Browsing"
-msgstr "A explorar"
+msgstr "Explorando"
 
 msgctxt "DetailsBody"
 msgid "Build and install"
@@ -742,7 +742,7 @@ msgstr "Fechar"
 
 msgctxt "TvShell"
 msgid "Code to scan with a phone on the same network"
-msgstr "Código para escanear com um telefone na mesma rede"
+msgstr "Código para escanear com um celular na mesma rede"
 
 msgctxt "SourceRow"
 msgid "Comes from {}"
@@ -755,14 +755,6 @@ msgstr "Incluído"
 msgctxt "TvShell"
 msgid "Comes with it"
 msgstr "Incluído"
-
-msgctxt "TvShell"
-msgid "Coming from Bilby? Copy for Crumpet Store in Bilby's settings, then paste it here"
-msgstr "Vem do Bilby? Toque em “Copiar para o Crumpet Store” nas configurações do Bilby e cole aqui"
-
-msgctxt "FromBilby"
-msgid "Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in."
-msgstr "Vem do Bilby? Nas configurações do Bilby, em Sobre, toque em “Copiar para o Crumpet Store”, volte aqui e cole. Sua biblioteca, favoritos e configurações vêm junto; entre de novo onde você tinha entrado."
 
 msgctxt "CommandBox"
 msgid "Command"
@@ -810,7 +802,7 @@ msgstr "Confirmar a remoção de {}"
 
 msgctxt "SettingsCards"
 msgid "Confirm signing out of GOG"
-msgstr "Confirmar a saída do GOG"
+msgstr "Confirmar a saída da GOG"
 
 msgctxt "SettingsCards"
 msgid "Confirm signing out of GitHub"
@@ -830,7 +822,7 @@ msgstr "Conectar"
 
 msgctxt "DetailsBody"
 msgid "Connect Steam"
-msgstr "Conectar a Steam"
+msgstr "Conectar o Steam"
 
 msgctxt "SettingsCards"
 msgid "Connect to Prowlarr or Jackett"
@@ -850,11 +842,11 @@ msgstr "Conectar ao qBittorrent"
 
 msgctxt "DetailsBody"
 msgid "Connect your Steam account"
-msgstr "Conectar a sua conta da Steam"
+msgstr "Conectar a sua conta do Steam"
 
 msgctxt "TvShell"
 msgid "Connect your Steam account"
-msgstr "Conectar a sua conta da Steam"
+msgstr "Conectar a sua conta do Steam"
 
 msgctxt "CommandBox"
 msgid "Copied"
@@ -882,7 +874,7 @@ msgstr "Copiar comando"
 
 msgctxt "DetailsBody"
 msgid "Copy the log"
-msgstr "Copiar o registo"
+msgstr "Copiar o registro"
 
 msgctxt "DetailRow"
 msgid "Copy {}"
@@ -970,7 +962,7 @@ msgstr "O Crumpet Store não é feito, endossado nem afiliado a nenhuma das loja
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
-msgstr "O Crumpet Store guarda uma chave da API Web da Steam para a sua conta, para manter suas horas e sua biblioteca atualizadas e mostrar suas conquistas."
+msgstr "O Crumpet Store guarda uma chave da API Web do Steam para a sua conta, para manter suas horas e sua biblioteca atualizadas e mostrar suas conquistas."
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -978,11 +970,11 @@ msgstr "O Crumpet Store mantém uma lista curta, escolhida por pessoas, dos apps
 
 msgctxt "SamePanel"
 msgid "Crumpet Store posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
-msgstr "O Crumpet Store publica isto no GitHub por si, como uma issue com o seu nome do GitHub que qualquer pessoa pode ler. Contém apenas as duas fichas."
+msgstr "O Crumpet Store publica isto no GitHub por você, como uma issue com o seu nome do GitHub que qualquer pessoa pode ler. Contém apenas as duas fichas."
 
 msgctxt "TvShell"
 msgid "Crumpet Store posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
-msgstr "O Crumpet Store publica isto no GitHub por si, como uma issue com o seu nome do GitHub que qualquer pessoa pode ler. Contém apenas as duas fichas."
+msgstr "O Crumpet Store publica isto no GitHub por você, como uma issue com o seu nome do GitHub que qualquer pessoa pode ler. Contém apenas as duas fichas."
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
@@ -1086,11 +1078,11 @@ msgstr "Concluído"
 
 msgctxt "DetailsBody"
 msgid "Download"
-msgstr "Transferir"
+msgstr "Baixar"
 
 msgctxt "ExtrasPanel"
 msgid "Download"
-msgstr "Transferir"
+msgstr "Baixar"
 
 msgctxt "DetailsBody"
 msgid "Download anyway"
@@ -1218,11 +1210,11 @@ msgstr "Recursos que usam um servidor próprio do Crumpet Store podem chegar mai
 
 msgctxt "DetailsBody"
 msgid "Fetching the language pack… {}%"
-msgstr "A transferir o pacote de idioma… {}%"
+msgstr "Baixando o pacote de idioma… {}%"
 
 msgctxt "TvShell"
 msgid "Fetching the language pack… {}%"
-msgstr "A transferir o pacote de idioma… {}%"
+msgstr "Baixando o pacote de idioma… {}%"
 
 msgctxt "TvShell"
 msgid "Files for other devices"
@@ -1362,7 +1354,7 @@ msgstr "Comando de jogo"
 
 msgctxt "SettingsCards"
 msgid "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses."
-msgstr "Comando de jogo: o botão direcional ou o manípulo movem, o botão de baixo é OK e o da direita Voltar. Desative isto se cada pressão contar duas vezes, o que acontece quando outra coisa (o Steam, por exemplo) já transforma o comando em teclas."
+msgstr "Controle de jogo: o direcional ou o analógico movem, o botão de baixo é OK e o da direita Voltar. Desative isto se cada toque contar duas vezes, o que acontece quando outra coisa (o Steam, por exemplo) já transforma o controle em teclas."
 
 msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
@@ -1374,7 +1366,7 @@ msgstr "Jogos que tem lá e ainda não instalou. Abra um para o instalar."
 
 msgctxt "SettingsCards"
 msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Crumpet Store shows their price and tells you when one goes on sale. Crumpet Store looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again."
-msgstr "Os jogos que você coloca na sua lista de desejos da Steam ou da GOG são adicionados aos seus Favoritos, onde o Crumpet Store mostra o preço deles e avisa quando algum entra em promoção. O Crumpet Store verifica quando você entra e depois de tempos em tempos: a da GOG algumas vezes por dia, e a da Steam sempre que sua biblioteca da Steam é atualizada. Um jogo que você tira dos Favoritos não é adicionado de novo."
+msgstr "Os jogos que você coloca na sua lista de desejos do Steam ou da GOG são adicionados aos seus Favoritos, onde o Crumpet Store mostra o preço deles e avisa quando algum entra em promoção. O Crumpet Store verifica quando você entra e depois de tempos em tempos: a da GOG algumas vezes por dia, e a do Steam sempre que sua biblioteca do Steam é atualizada. Um jogo que você tira dos Favoritos não é adicionado de novo."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -1438,7 +1430,7 @@ msgstr "Ocultar a comparação"
 
 msgctxt "DetailsBody"
 msgid "Hide the install log"
-msgstr "Ocultar o registo da instalação"
+msgstr "Ocultar o registro da instalação"
 
 msgctxt "SafetyPanel"
 msgid "Hide the other sources"
@@ -1562,11 +1554,11 @@ msgstr "Instalar de {} em vez disso"
 
 msgctxt "DetailsBody"
 msgid "Install log"
-msgstr "Registo da instalação"
+msgstr "Registro da instalação"
 
 msgctxt "TvShell"
 msgid "Install log"
-msgstr "Registo da instalação"
+msgstr "Registro da instalação"
 
 msgctxt "LibraryBody"
 msgid "Install them all"
@@ -1614,11 +1606,11 @@ msgstr "Instalando atualizações"
 
 msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
-msgstr "É a mesma aplicação que outra ficha?"
+msgstr "É o mesmo app que outra ficha?"
 
 msgctxt "TvShell"
 msgid "Is this the same app as another listing?"
-msgstr "É a mesma aplicação que outra ficha?"
+msgstr "É o mesmo app que outra ficha?"
 
 msgctxt "SettingsCards"
 msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
@@ -1658,7 +1650,7 @@ msgstr "Manter o Crumpet Store na bandeja do sistema ao fechar a janela"
 
 msgctxt "TvShell"
 msgid "Keep my list in a synced folder"
-msgstr "Manter minha lista numa pasta sincronizada"
+msgstr "Manter minha lista em uma pasta sincronizada"
 
 msgctxt "SettingsCards"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
@@ -1674,11 +1666,11 @@ msgstr "Continuar compartilhando após um download"
 
 msgctxt "DetailsBody"
 msgid "Keep the cloud's saves"
-msgstr "Manter os jogos guardados na nuvem"
+msgstr "Manter os jogos salvos na nuvem"
 
 msgctxt "TvShell"
 msgid "Keep the cloud's saves"
-msgstr "Manter os jogos guardados na nuvem"
+msgstr "Manter os jogos salvos na nuvem"
 
 msgctxt "SettingsCards"
 msgid "Keep them up to date"
@@ -1686,11 +1678,11 @@ msgstr "Manter atualizadas"
 
 msgctxt "DetailsBody"
 msgid "Keep this device's saves"
-msgstr "Manter os jogos guardados deste dispositivo"
+msgstr "Manter os jogos salvos deste dispositivo"
 
 msgctxt "TvShell"
 msgid "Keep this device's saves"
-msgstr "Manter os jogos guardados deste dispositivo"
+msgstr "Manter os jogos salvos deste dispositivo"
 
 msgctxt "TvQuestion"
 msgid "Keep this layout"
@@ -1706,7 +1698,7 @@ msgstr "Manter esta versão"
 
 msgctxt "SettingsCards"
 msgid "Keep your Steam hours and library up to date? Crumpet Store can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "Manter suas horas e sua biblioteca da Steam atualizadas? O Crumpet Store pode guardar uma chave da API Web da Steam para a sua conta, criada na própria página da Steam. Ela lê o que você tem, quanto tempo jogou e quais conquistas você tem. Ela não pode comprar nem vender nada nem alterar sua conta, mas quem a tiver também pode ver e recusar suas ofertas de troca, então ela é guardada onde ficam seus logins e em nenhum outro lugar."
+msgstr "Manter suas horas e sua biblioteca do Steam atualizadas? O Crumpet Store pode guardar uma chave da API Web do Steam para a sua conta, criada na página do próprio Steam. Ela lê o que você tem, quanto tempo jogou e quais conquistas você tem. Ela não pode comprar nem vender nada nem alterar sua conta, mas quem a tiver também pode ver e recusar suas ofertas de troca, então ela é guardada onde ficam seus logins e em nenhum outro lugar."
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -1872,11 +1864,11 @@ msgstr "Feito por"
 
 msgctxt "SourcesPanel"
 msgid "Manage"
-msgstr "Gerir"
+msgstr "Gerenciar"
 
 msgctxt "SourcesPanel"
 msgid "Manage sources in Settings"
-msgstr "Gerir as fontes nas definições"
+msgstr "Gerenciar as fontes em Configurações"
 
 msgctxt "SettingsCards"
 msgid "Many apps come more than one way. Choose which Crumpet Store offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page."
@@ -2296,7 +2288,7 @@ msgstr "Abre no Crumpet Browser, usado com o controle remoto"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
-msgstr "Ou mantenha-a numa pasta que você sincroniza entre seus dispositivos (com Syncthing, Nextcloud ou Dropbox, por exemplo): cada dispositivo guarda ali sua lista e traz as dos outros. Nada vai para outro lugar."
+msgstr "Ou mantenha-a em uma pasta que você sincroniza entre seus dispositivos (com Syncthing, Nextcloud ou Dropbox, por exemplo): cada dispositivo guarda ali sua lista e traz as dos outros. Nada vai para outro lugar."
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -2304,7 +2296,7 @@ msgstr "Ou cole um token de acesso pessoal (um sem escopos já basta):"
 
 msgctxt "TvShell"
 msgid "Or sign in to GOG with your phone"
-msgstr "Ou inicie sessão no GOG com o seu telemóvel"
+msgstr "Ou entre na GOG com o seu celular"
 
 msgctxt "TvShell"
 msgid "Or sign in to Steam in a browser (Crumpet Browser)"
@@ -2316,7 +2308,7 @@ msgstr "Ou digite o caminho completo de uma pasta e pressione Enter"
 
 msgctxt "TvShell"
 msgid "Or type on your phone"
-msgstr "Ou digite no seu telefone"
+msgstr "Ou digite no seu celular"
 
 msgctxt "SettingsCards"
 msgid "Other devices"
@@ -2369,14 +2361,6 @@ msgstr "Cole um novo token para substituí-lo"
 msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "Colar um token"
-
-msgctxt "FromBilby"
-msgid "Paste from Bilby"
-msgstr "Colar do Bilby"
-
-msgctxt "TvShell"
-msgid "Paste from Bilby"
-msgstr "Colar do Bilby"
 
 msgctxt "ActivityBox"
 msgid "Pause"
@@ -2512,7 +2496,7 @@ msgstr "Pressione OK para o próximo idioma"
 
 msgctxt "TvShell"
 msgid "Press OK to type"
-msgstr "Prima OK para escrever"
+msgstr "Pressione OK para digitar"
 
 msgctxt "Picks"
 msgid "Previous pick"
@@ -2576,7 +2560,7 @@ msgstr "Código QR para escanear com o app Steam"
 
 msgctxt "TvShell"
 msgid "QR code to scan with your phone's camera"
-msgstr "Código QR para ler com a câmara do seu telemóvel"
+msgstr "Código QR para escanear com a câmera do seu celular"
 
 msgctxt "TvShell"
 msgid "Queued"
@@ -2904,11 +2888,11 @@ msgstr "As avaliações são escritas por outras pessoas, em {}."
 
 msgctxt "DetailsBody"
 msgid "Reviews are written by people who own the game, on Steam."
-msgstr "As avaliações são escritas na Steam por quem tem o jogo."
+msgstr "As avaliações são escritas no Steam por quem tem o jogo."
 
 msgctxt "TvShell"
 msgid "Reviews are written by people who own the game, on Steam."
-msgstr "As avaliações são escritas na Steam por quem tem o jogo."
+msgstr "As avaliações são escritas no Steam por quem tem o jogo."
 
 msgctxt "SettingsCards"
 msgid "Reviews you wrote"
@@ -2948,15 +2932,15 @@ msgstr "Salvo"
 
 msgctxt "TvShell"
 msgid "Saves in GOG's cloud"
-msgstr "Jogos guardados na nuvem da GOG"
+msgstr "Jogos salvos na nuvem da GOG"
 
 msgctxt "SettingsCards"
 msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Crumpet Store a key to your account, which Crumpet Store uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."
-msgstr "Leia um código com o app Steam no seu telefone. Nada para digitar. A Steam dá ao Crumpet Store uma chave da sua conta, que o Crumpet Store usa uma vez para ler o que você tem e quanto tempo jogou, e depois descarta. Para atualizar suas horas, inicie sessão de novo."
+msgstr "Escaneie um código com o app Steam no seu celular. Nada para digitar. O Steam dá ao Crumpet Store uma chave da sua conta, que o Crumpet Store usa uma vez para ler o que você tem e quanto tempo jogou, e depois descarta. Para atualizar suas horas, entre de novo."
 
 msgctxt "TvShell"
 msgid "Scan it with a phone on the same network."
-msgstr "Escaneie com um telefone na mesma rede."
+msgstr "Escaneie com um celular na mesma rede."
 
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
@@ -2964,7 +2948,7 @@ msgstr "Escaneie o código com o app Steam no celular"
 
 msgctxt "TvShell"
 msgid "Scan this code with your phone's camera. The page that opens takes you to GOG's own sign-in, and then hands the result to this TV."
-msgstr "Leia este código com a câmara do seu telemóvel. A página que se abre leva-o ao início de sessão do GOG e depois entrega o resultado a esta TV."
+msgstr "Escaneie este código com a câmera do seu celular. A página que abre leva você ao login da própria GOG e depois entrega o resultado a esta TV."
 
 msgctxt "SettingsCards"
 msgid "Scan this with the Steam app on your phone and approve the sign-in there."
@@ -3096,11 +3080,11 @@ msgstr "Ver a avaliação {} onde foi escrita"
 
 msgctxt "DetailsBody"
 msgid "See the app"
-msgstr "Ver a aplicação"
+msgstr "Ver o app"
 
 msgctxt "TvShell"
 msgid "See the app"
-msgstr "Ver a aplicação"
+msgstr "Ver o app"
 
 msgctxt "DetailsBody"
 msgid "See the game"
@@ -3140,7 +3124,7 @@ msgstr "Enviar avaliação"
 
 msgctxt "SamePanel"
 msgid "Send that these are the same app"
-msgstr "Enviar que são a mesma aplicação"
+msgstr "Enviar que são o mesmo app"
 
 msgctxt "ReviewForm"
 msgid "Send your review"
@@ -3152,7 +3136,7 @@ msgstr "Envie sua avaliação"
 
 msgctxt "TvShell"
 msgid "Sending…"
-msgstr "A enviar…"
+msgstr "Enviando…"
 
 msgctxt "SamePanel"
 msgid "Sent to Crumpet Store's makers under your GitHub name. Thank you."
@@ -3224,7 +3208,7 @@ msgstr "Mostrar tudo ({})"
 
 msgctxt "LibraryBody"
 msgid "Show all installed apps"
-msgstr "Mostrar todas as aplicações instaladas"
+msgstr "Mostrar todos os apps instalados"
 
 msgctxt "LibraryBody"
 msgid "Show all of your GOG games"
@@ -3280,7 +3264,7 @@ msgstr "Mostrar menos"
 
 msgctxt "LibraryBody"
 msgid "Show fewer installed apps"
-msgstr "Mostrar menos aplicações instaladas"
+msgstr "Mostrar menos apps instalados"
 
 msgctxt "LibraryBody"
 msgid "Show fewer of your GOG games"
@@ -3324,7 +3308,7 @@ msgstr "Mostrar os arquivos baixados na pasta deles"
 
 msgctxt "DetailsBody"
 msgid "Show the install log"
-msgstr "Mostrar o registo da instalação"
+msgstr "Mostrar o registro da instalação"
 
 msgctxt "DetailsBody"
 msgid "Show the original"
@@ -3404,7 +3388,7 @@ msgstr "Entrar na GOG"
 
 msgctxt "TvShell"
 msgid "Sign in to GOG with your phone"
-msgstr "Inicie sessão no GOG com o seu telemóvel"
+msgstr "Entre na GOG com o seu celular"
 
 msgctxt "TvShell"
 msgid "Sign in to GitHub for more searches an hour"
@@ -3432,7 +3416,7 @@ msgstr "Faça login para ver quais jogos da GOG você já tem. A página de logi
 
 msgctxt "SettingsCards"
 msgid "Sign in to see which Steam games you already own and how long you have played them. Crumpet Store keeps that list on this device. Choose how:"
-msgstr "Inicie sessão para ver quais jogos Steam você já tem e quanto tempo jogou cada um. O Crumpet Store guarda essa lista neste dispositivo. Escolha como:"
+msgstr "Entre para ver quais jogos Steam você já tem e quanto tempo jogou cada um. O Crumpet Store guarda essa lista neste dispositivo. Escolha como:"
 
 msgctxt "SettingsCards"
 msgid "Sign in with GitHub"
@@ -3480,7 +3464,7 @@ msgstr "Conectado ao GitHub"
 
 msgctxt "TvShell"
 msgid "Signed in to Steam  ·  sign in again to update your hours"
-msgstr "Sessão iniciada no Steam  ·  inicie sessão de novo para atualizar as horas"
+msgstr "Conectado ao Steam  ·  entre de novo para atualizar as horas"
 
 msgctxt "TvShell"
 msgid "Signed in to Steam  ·  {}"
@@ -3496,7 +3480,7 @@ msgstr "Conectado. O Crumpet Store conhece {} na sua biblioteca da GOG e os marc
 
 msgctxt "SettingsCards"
 msgid "Signed in. Crumpet Store knows {} in your Steam library, marks them Owned, and shows how long you have played them."
-msgstr "Sessão iniciada. O Crumpet Store conhece {} da sua biblioteca Steam, marca-os como seus e mostra quanto tempo você jogou cada um."
+msgstr "Conectado. O Crumpet Store conhece {} da sua biblioteca Steam, os marca como seus e mostra quanto tempo você jogou cada um."
 
 msgctxt "SettingsCards"
 msgid "Signing in"
@@ -3596,7 +3580,7 @@ msgstr "Steam"
 
 msgctxt "SettingsCards"
 msgid "Steam asks you to accept its Web API terms before it makes a key. Crumpet Store then asks Steam for one, and you approve it in the Steam app on your phone."
-msgstr "O Steam pede que aceite os termos da API Web antes de criar uma chave. Depois o Crumpet Store pede-a ao Steam e aprova-a na aplicação Steam do seu telemóvel."
+msgstr "O Steam pede que você aceite os termos da API Web antes de criar uma chave. Depois o Crumpet Store pede uma ao Steam, e você a aprova no app Steam do seu celular."
 
 msgctxt "TvShell"
 msgid "Steam gives Crumpet Store a key to your account. Crumpet Store uses it once to read what you own, then throws it away."
@@ -3604,11 +3588,11 @@ msgstr "O Steam dá ao Crumpet Store uma chave da sua conta. O Crumpet Store a u
 
 msgctxt "DetailsBody"
 msgid "Steam takes reviews from people who own the game. Connect your Steam account so Crumpet Store knows which games are yours."
-msgstr "A Steam aceita avaliações de quem tem o jogo. Conecte a sua conta da Steam para o Crumpet Store saber quais jogos são seus."
+msgstr "O Steam aceita avaliações de quem tem o jogo. Conecte a sua conta do Steam para o Crumpet Store saber quais jogos são seus."
 
 msgctxt "SettingsCards"
 msgid "Steam's own sign-in page opens in a small window. The window asks Steam for what you own and your hours itself, and stays signed in so that it can bring them up to date about once a day, unseen. Your Steam sign-in stays in that window: Crumpet Store never gets it."
-msgstr "A página de início de sessão da Steam abre numa janela pequena. A própria janela pede à Steam o que você tem e suas horas, e continua com a sessão iniciada para atualizá-los cerca de uma vez por dia, sem aparecer. Sua sessão da Steam fica nessa janela: o Crumpet Store nunca a recebe."
+msgstr "A página de login do próprio Steam abre em uma janela pequena. A própria janela pede ao Steam o que você tem e suas horas, e continua conectada para atualizá-los cerca de uma vez por dia, sem aparecer. Seu login do Steam fica nessa janela: o Crumpet Store nunca o recebe."
 
 msgctxt "ActivityBox"
 msgid "Stop"
@@ -3800,7 +3784,7 @@ msgstr "As imagens são decodificadas pelo OpenH264, que o Crumpet Store baixa d
 
 msgctxt "TvShell"
 msgid "Theme of the computer and phone layouts"
-msgstr "Tema dos layouts de computador e telefone"
+msgstr "Tema dos layouts de computador e celular"
 
 msgctxt "SettingsCards"
 msgid "These apply to every Windows app, unless an app below says otherwise."
@@ -3860,15 +3844,15 @@ msgstr "Título da sua avaliação"
 
 msgctxt "AddOnsPanel"
 msgid "To add to {}. Each is installed from its own page, and needs the app itself."
-msgstr "Para adicionar a {}. Cada um instala-se a partir da sua própria página e precisa da própria aplicação."
+msgstr "Para adicionar a {}. Cada um é instalado pela sua própria página e precisa do próprio app."
 
 msgctxt "GitHubLeave"
 msgid "To post it for you, Crumpet Store needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Crumpet Store uses it only to send what you ask it to send."
-msgstr "Para o publicar por si, o Crumpet Store precisa da sua permissão no GitHub, uma única vez. O GitHub chama-lhe acesso a repositórios públicos: é o que é preciso para escrever uma issue. O Crumpet Store só a usa para enviar o que lhe pedir."
+msgstr "Para publicar por você, o Crumpet Store precisa da sua permissão no GitHub, uma única vez. O GitHub chama isso de acesso a repositórios públicos: é o necessário para escrever uma issue. O Crumpet Store só a usa para enviar o que você pedir."
 
 msgctxt "TvShell"
 msgid "To post it for you, Crumpet Store needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Crumpet Store uses it only to send what you ask it to send."
-msgstr "Para o publicar por si, o Crumpet Store precisa da sua permissão no GitHub, uma única vez. O GitHub chama-lhe acesso a repositórios públicos: é o que é preciso para escrever uma issue. O Crumpet Store só a usa para enviar o que lhe pedir."
+msgstr "Para publicar por você, o Crumpet Store precisa da sua permissão no GitHub, uma única vez. O GitHub chama isso de acesso a repositórios públicos: é o necessário para escrever uma issue. O Crumpet Store só a usa para enviar o que você pedir."
 
 msgctxt "SettingsCards"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
@@ -3928,11 +3912,11 @@ msgstr "Traduzir a avaliação {}"
 
 msgctxt "DetailsBody"
 msgid "Translating…"
-msgstr "A traduzir…"
+msgstr "Traduzindo…"
 
 msgctxt "TvShell"
 msgid "Translating…"
-msgstr "A traduzir…"
+msgstr "Traduzindo…"
 
 msgctxt "DesktopShell"
 msgid "Try a different name, or check the spelling. Projects without a file for {} are left out."
@@ -4240,7 +4224,7 @@ msgstr "Aguardando você digitar o código. Esta página se atualiza sozinha."
 
 msgctxt "TvShell"
 msgid "Waiting for your phone…"
-msgstr "A aguardar o seu telemóvel…"
+msgstr "Aguardando o seu celular…"
 
 msgctxt "SystemBody"
 msgid "Waiting to be installed"
@@ -4316,11 +4300,11 @@ msgstr "O que vai acontecer?"
 
 msgctxt "TvShell"
 msgid "What you have typed"
-msgstr "O que escreveu"
+msgstr "O que você digitou"
 
 msgctxt "TvShell"
 msgid "What your phone sends is sealed with a key that is only in this code: scan it where you would type a password. Your phone and this TV must be on the same home network."
-msgstr "O que o seu telemóvel envia vai selado com uma chave que só está neste código: leia-o onde escreveria uma palavra-passe. O telemóvel e esta TV têm de estar na mesma rede doméstica."
+msgstr "O que o seu celular envia vai selado com uma chave que só está neste código: escaneie-o onde você digitaria uma senha. O celular e esta TV precisam estar na mesma rede doméstica."
 
 msgctxt "WhatsNew"
 msgid "What's new"
@@ -4336,11 +4320,11 @@ msgstr "Quando um jogo da GOG que você abriu pelo Crumpet Store termina, o Crum
 
 msgctxt "SamePanel"
 msgid "When two listings are one app, Crumpet Store should show them as one. Find the other listing and Crumpet Store tells its makers for you."
-msgstr "Quando duas fichas são a mesma aplicação, o Crumpet Store deve mostrá-las como uma só. Encontre a outra ficha e o Crumpet Store avisa quem o faz por si."
+msgstr "Quando duas fichas são o mesmo app, o Crumpet Store deve mostrá-las como uma só. Encontre a outra ficha e o Crumpet Store avisa por você quem o faz."
 
 msgctxt "TvShell"
 msgid "When two listings are one app, Crumpet Store should show them as one. Find the other listing and Crumpet Store tells its makers for you."
-msgstr "Quando duas fichas são a mesma aplicação, o Crumpet Store deve mostrá-las como uma só. Encontre a outra ficha e o Crumpet Store avisa quem o faz por si."
+msgstr "Quando duas fichas são o mesmo app, o Crumpet Store deve mostrá-las como uma só. Encontre a outra ficha e o Crumpet Store avisa por você quem o faz."
 
 msgctxt "SettingsCards"
 msgid "Where apps come from"
@@ -4440,7 +4424,7 @@ msgstr "Seus apps do Windows"
 
 msgctxt "VotePanel"
 msgid "Your answer helps the next person choose. Crumpet Store posts it on GitHub for you, under your GitHub name, with the kind of system and the Proton you ran it on. Anyone can read it."
-msgstr "A sua resposta ajuda a próxima pessoa a escolher. O Crumpet Store publica-a no GitHub por si, com o seu nome do GitHub, o tipo de sistema e o Proton que usou. Qualquer pessoa pode lê-la."
+msgstr "Sua resposta ajuda a próxima pessoa a escolher. O Crumpet Store a publica no GitHub por você, com o seu nome do GitHub, o tipo de sistema e o Proton que você usou. Qualquer pessoa pode lê-la."
 
 msgctxt "LibraryBody"
 msgid "Your library is empty"
@@ -4688,11 +4672,11 @@ msgstr "{} (não pode ser gravada agora)"
 
 msgctxt "SamePanel"
 msgid "{} ({}) and {} ({}) are the same app."
-msgstr "{} ({}) e {} ({}) são a mesma aplicação."
+msgstr "{} ({}) e {} ({}) são o mesmo app."
 
 msgctxt "TvShell"
 msgid "{} ({}) and {} ({}) are the same app."
-msgstr "{} ({}) e {} ({}) são a mesma aplicação."
+msgstr "{} ({}) e {} ({}) são o mesmo app."
 
 msgctxt "OptionCard"
 msgid "{} download"

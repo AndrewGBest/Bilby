@@ -343,74 +343,10 @@ impl State {
     }
 }
 
-/// What Bilby (from 0.5.1) handed to Crumpet Store on a phone, where Crumpet Store,
-/// being another app, cannot read Bilby's files: the library, favourites and settings,
-/// as text to copy, starting with [`MOVE_MARK`]. Never a sign-in or anything that stands in for
-/// one: the Steam and GOG accounts, the tokens, keys and passwords in the settings,
-/// the reviewer's name and the family PIN (a short PIN's hash is guessed in moments)
-/// are left out; Crumpet Store asks for those again.
-pub fn for_moving(state: &State) -> String {
-    let mut moving = state.clone();
-    moving.steam = None;
-    moving.gog = None;
-    moving.reviewer = String::new();
-    moving.reviewer_name = String::new();
-    moving.sign_ins = Default::default();
-    let settings = &mut moving.settings;
-    settings.pin_hash = String::new();
-    settings.pin_salt = String::new();
-    format!("{MOVE_MARK}{}", serde_json::to_string(&moving).unwrap_or_default())
-}
-
-/// How a text copied for moving begins, so Crumpet Store knows one when it is pasted.
-pub const MOVE_MARK: &str = "bilby-move:1\n"; // (not shown)
-
-/// Read what Bilby copied for Crumpet Store (see [`for_moving`]). `None` for anything
-/// else that was on the clipboard. Whatever was in it, no sign-in comes across.
-pub fn from_moving(text: &str) -> Option<State> {
-    let json = text.trim_start().strip_prefix(MOVE_MARK.trim_end())?.trim_start();
-    // Bilby kept its sign-ins among the settings: they are not looked at at all.
-    let mut moved: State = serde_json::from_str(json).ok()?;
-    // Should a copy carry more than Bilby put in it, it is still not taken.
-    let cleared = for_moving(&moved);
-    moved = serde_json::from_str(cleared.strip_prefix(MOVE_MARK)?).ok()?;
-    moved.settle();
-    Some(moved)
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crumpet_fetch::model::AppSummary;
-
-    #[test]
-    fn what_is_moved_to_crumpet_store_carries_no_sign_in() {
-        let mut state: State = serde_json::from_str(
-            r#"{"settings":{"welcomed":true,"github_token":"gho_secret","indexers_key":"idx_secret",
-                "qbittorrent_password":"qbt_secret","pin_hash":"hash_secret","pin_salt":"salt_secret","keys_id":"keys_secret"},
-                "reviewer":"reviewer_secret","reviewer_name":"Rev Iewer",
-                "library":[{"id":"github:tidewave/tidewave","name":"Tidewave","version":"3.4.0"}],
-                "favourites":[{"id":"flathub:org.kde.krita","name":"Krita"}]}"#,
-        )
-        .unwrap();
-        state.steam =
-            Some(crumpet_fetch::account::SteamAccount { steamid: "76561198000000001".into(), ..Default::default() });
-        let moved = for_moving(&state);
-        let text = moved.strip_prefix(MOVE_MARK).expect("marked as a move");
-        for secret in ["_secret", "Rev Iewer", "76561198000000001"] {
-            assert!(!text.contains(secret), "{secret} went with it");
-        }
-        // What it is for: the library, favourites and settings, read back whole.
-        let back: State = serde_json::from_str(text).unwrap();
-        // And Crumpet Store reads it back, the store's own entry under its new name.
-        let read = from_moving(&moved).expect("read back");
-        assert_eq!(read.favourites[0].id, "flathub:org.kde.krita");
-        assert!(read.sign_ins.is_empty());
-        assert!(from_moving("just some words someone copied").is_none());
-        assert_eq!(back.library[0].id, "github:tidewave/tidewave");
-        assert_eq!(back.favourites[0].id, "flathub:org.kde.krita");
-        assert!(back.settings.welcomed);
-    }
 
     fn temp(tag: &str) -> Files {
         let dir = std::env::temp_dir().join(format!("bilby-state-{tag}-{}", std::process::id()));
@@ -812,7 +748,7 @@ mod tests {
 
         assert!(new.restore("{\"library\":[]}").is_err(), "some other JSON file is refused");
         assert!(new.restore("not json").is_err());
-        let hostile = r#"{"bilby_backup":1,"library":[{"id":"github:../x","name":"x","version":"1"}]}"#;
+        let hostile = r#"{"crumpet_backup":1,"library":[{"id":"github:../x","name":"x","version":"1"}]}"#;
         assert_eq!(new.restore(hostile).unwrap(), (0, 0), "ids that could not be real are dropped");
         // A backup written by hand cannot say where a file is, or what to run.
         let forged = r#"{"bilby_backup":1,"library":[{"id":"github:e/f","name":"f","version":"1","path":"/usr/bin/x","store_managed":true,"found_at":"/home/me/.bashrc","flatpak":"org.evil.App","seen":{"publisher":"someone"}}]}"#;

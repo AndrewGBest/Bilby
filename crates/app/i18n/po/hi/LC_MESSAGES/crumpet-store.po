@@ -390,19 +390,19 @@ msgstr "क्या आप इसे TV पर इस्तेमाल कर 
 
 msgctxt "DetailsBody"
 msgid "As in Settings (off)"
-msgstr "सेटिंग के अनुसार (बंद)"
+msgstr "सेटिंग्स के अनुसार (बंद)"
 
 msgctxt "TvShell"
 msgid "As in Settings (off)"
-msgstr "सेटिंग के अनुसार (बंद)"
+msgstr "सेटिंग्स के अनुसार (बंद)"
 
 msgctxt "DetailsBody"
 msgid "As in Settings (on)"
-msgstr "सेटिंग के अनुसार (चालू)"
+msgstr "सेटिंग्स के अनुसार (चालू)"
 
 msgctxt "TvShell"
 msgid "As in Settings (on)"
-msgstr "सेटिंग के अनुसार (चालू)"
+msgstr "सेटिंग्स के अनुसार (चालू)"
 
 msgctxt "SettingsCards"
 msgid "Ask for the PIN to install or remove apps"
@@ -756,14 +756,6 @@ msgctxt "TvShell"
 msgid "Comes with it"
 msgstr "साथ में मिलता है"
 
-msgctxt "TvShell"
-msgid "Coming from Bilby? Copy for Crumpet Store in Bilby's settings, then paste it here"
-msgstr "Bilby से आ रहे हैं? Bilby की सेटिंग्स में “Crumpet Store के लिए कॉपी करें” दबाएँ, फिर यहाँ पेस्ट करें"
-
-msgctxt "FromBilby"
-msgid "Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in."
-msgstr "Bilby से आ रहे हैं? Bilby की सेटिंग्स में, 'जानकारी' के नीचे “Crumpet Store के लिए कॉपी करें” दबाएँ, फिर यहाँ लौटकर पेस्ट करें। आपकी लाइब्रेरी, पसंदीदा और सेटिंग्स साथ आ जाती हैं; जहाँ साइन इन थे वहाँ फिर से साइन इन करें।"
-
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "कमांड"
@@ -990,7 +982,7 @@ msgstr "Crumpet Store Windows प्रोग्रामों को Proton �
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Crumpet Store's settings file on this device."
-msgstr "Crumpet Store, qBittorrent से उसके वेब इंटरफ़ेस के ज़रिए बात करता है, जिसे आप qBittorrent की अपनी सेटिंग में चालू करके नाम और पासवर्ड देते हैं। टॉरेंट उसे सौंपे जाते हैं, उनकी प्रगति उनके पेज पर दिखती है, और खोज उसमें इंस्टॉल प्लगइन से भी पूछती है। पासवर्ड इस डिवाइस पर Crumpet Store की सेटिंग फ़ाइल में रखा जाता है।"
+msgstr "Crumpet Store, qBittorrent से उसके वेब इंटरफ़ेस के ज़रिए बात करता है, जिसे आप qBittorrent की अपनी सेटिंग्स में चालू करके नाम और पासवर्ड देते हैं। टॉरेंट उसे सौंपे जाते हैं, उनकी प्रगति उनके पेज पर दिखती है, और खोज उसमें इंस्टॉल प्लगइन से भी पूछती है। पासवर्ड इस डिवाइस पर Crumpet Store की सेटिंग फ़ाइल में रखा जाता है।"
 
 msgctxt "TvShell"
 msgid "Crumpet Store {0} is available. You have {1}"
@@ -1498,7 +1490,7 @@ msgstr "Internet Archive से इसे हटाने को कैसे �
 
 msgctxt "SettingsCards"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Crumpet Store adds none. The key is kept in Crumpet Store's settings file on this device."
-msgstr "अगर आप Prowlarr या Jackett चलाते हैं, तो खोज उससे भी पूछ सकती है, और उसके साथ उन सभी टॉरेंट साइटों से जो आपने वहाँ सेट की हैं। उसका पता और उसकी अपनी सेटिंग में मौजूद API कुंजी दें। कौन सी साइटें खोजी जाएँ, यह वहीं तय होता है: Crumpet Store कोई नहीं जोड़ता। कुंजी इस डिवाइस पर Crumpet Store की सेटिंग फ़ाइल में रखी जाती है।"
+msgstr "अगर आप Prowlarr या Jackett चलाते हैं, तो खोज उससे भी पूछ सकती है, और उसके साथ उन सभी टॉरेंट साइटों से जो आपने वहाँ सेट की हैं। उसका पता और उसकी अपनी सेटिंग्स में मौजूद API कुंजी दें। कौन सी साइटें खोजी जाएँ, यह वहीं तय होता है: Crumpet Store कोई नहीं जोड़ता। कुंजी इस डिवाइस पर Crumpet Store की सेटिंग फ़ाइल में रखी जाती है।"
 
 msgctxt "DetailsBody"
 msgid "In your favourites"
@@ -2369,14 +2361,6 @@ msgstr "बदलने के लिए नया टोकन पेस्ट 
 msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "टोकन पेस्ट करें"
-
-msgctxt "FromBilby"
-msgid "Paste from Bilby"
-msgstr "Bilby से पेस्ट करें"
-
-msgctxt "TvShell"
-msgid "Paste from Bilby"
-msgstr "Bilby से पेस्ट करें"
 
 msgctxt "ActivityBox"
 msgid "Pause"

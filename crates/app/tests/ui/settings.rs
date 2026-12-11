@@ -878,31 +878,3 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
     let (phone, _app) = build(&options).unwrap();
     assert!(!phone.global::<Store>().get_keys_in_file());
 }
-
-/// On Android, where Crumpet Store is a new app beside Bilby, what Bilby copied for
-/// it (library, favourites, settings) is pasted in; never a sign-in. Elsewhere Crumpet
-/// Store moves Bilby's files itself, and nothing is offered.
-#[test]
-fn on_android_what_bilby_copied_can_be_pasted_in() {
-    let bilbys: crumpet_store::state::State = serde_json::from_str(
-        r#"{"settings":{"welcomed":true,"show_everything":true,"github_token":"gho_secret"},
-            "favourites":[{"id":"flathub:org.kde.krita","name":"Krita"}]}"#,
-    )
-    .unwrap();
-    let copied = crumpet_store::state::for_moving(&bilbys);
-    for shell in [Shell::Mobile, Shell::Tv] {
-        let s = start("android-arm64", shell);
-        assert!(s.store().get_from_bilby(), "{shell:?}");
-        s.store().invoke_paste_from_bilby(copied.clone().into());
-        let saved = s.saved();
-        assert_eq!(saved.favourites[0].id, "flathub:org.kde.krita", "{shell:?}");
-        assert!(saved.settings.show_everything, "{shell:?}: Bilby's choices came too");
-        assert!(saved.sign_ins.github_token.is_empty(), "{shell:?}: no sign-in");
-        assert!(s.store().get_toast().starts_with("Your library, favourites and settings from Bilby are here."));
-        // Something else on the clipboard is not taken for it.
-        s.store().invoke_paste_from_bilby("a shopping list".into());
-        assert!(s.store().get_toast().starts_with("That is not what Bilby copied."));
-    }
-    let desk = start("linux-x64-debian", Shell::Desktop);
-    assert!(!desk.store().get_from_bilby());
-}

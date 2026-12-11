@@ -186,7 +186,7 @@ msgstr "Ajouter"
 
 msgctxt "TvShell"
 msgid "Add games on your Steam and GOG wishlists to Favourites"
-msgstr "Ajouter aux favoris les jeux de tes listes de souhaits Steam et GOG"
+msgstr "Ajouter aux favoris les jeux de vos listes de souhaits Steam et GOG"
 
 msgctxt "SettingsCards"
 msgid "Add this plugin"
@@ -210,7 +210,7 @@ msgstr "Ajouter aux favoris"
 
 msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
-msgstr "Ajouter aux favoris les jeux de ta liste de souhaits"
+msgstr "Ajouter aux favoris les jeux de votre liste de souhaits"
 
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
@@ -756,14 +756,6 @@ msgctxt "TvShell"
 msgid "Comes with it"
 msgstr "Inclus"
 
-msgctxt "TvShell"
-msgid "Coming from Bilby? Copy for Crumpet Store in Bilby's settings, then paste it here"
-msgstr "Vous venez de Bilby ? Appuyez sur « Copier pour Crumpet Store » dans les réglages de Bilby, puis collez ici"
-
-msgctxt "FromBilby"
-msgid "Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in."
-msgstr "Vous venez de Bilby ? Dans les réglages de Bilby, sous À propos, appuyez sur « Copier pour Crumpet Store », revenez ici et collez. Votre bibliothèque, vos favoris et vos réglages suivent ; reconnectez-vous là où vous étiez connecté."
-
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Commande"
@@ -918,7 +910,7 @@ msgstr "Crumpet Store demande avant la première installation qui en accepte une
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store cannot write to that folder just now. Your list will be written there again when the folder is back."
-msgstr "Crumpet Store ne peut pas écrire dans ce dossier pour l’instant. Ta liste y sera de nouveau écrite quand le dossier sera revenu."
+msgstr "Crumpet Store ne peut pas écrire dans ce dossier pour l’instant. Votre liste y sera de nouveau écrite quand le dossier sera revenu."
 
 msgctxt "TvShell"
 msgid "Crumpet Store checks the download is the genuine file"
@@ -958,7 +950,7 @@ msgstr "Crumpet Store n'a rien ouvert. Vérifiez que c'est bien ce que vous atte
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
-msgstr "Crumpet Store installe les mises à jour de tes apps dès qu’il les trouve. Celles qui demandent ton mot de passe ou ouvrent un installateur t’attendent dans la Bibliothèque. La page de chaque app peut en décider autrement pour elle."
+msgstr "Crumpet Store installe les mises à jour de vos apps dès qu’il les trouve. Celles qui demandent votre mot de passe ou ouvrent un installateur vous attendent dans la Bibliothèque. La page de chaque app peut en décider autrement pour elle."
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store is not made by, endorsed by or affiliated with any of the stores and projects it shows. Their names, logos and apps belong to their owners."
@@ -970,7 +962,7 @@ msgstr "Crumpet Store n’est ni fait, ni approuvé, ni affilié par aucune des 
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
-msgstr "Crumpet Store garde une clé d'API Web Steam pour ton compte, pour tenir à jour tes heures et ta bibliothèque et afficher tes succès."
+msgstr "Crumpet Store garde une clé d'API Web Steam pour votre compte, pour tenir à jour vos heures et votre bibliothèque et afficher vos succès."
 
 msgctxt "SettingsCards"
 msgid "Crumpet Store keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
@@ -1266,7 +1258,7 @@ msgstr "Flatpak"
 
 msgctxt "SettingsCards"
 msgid "Folder kept in sync between your devices"
-msgstr "Dossier synchronisé entre tes appareils"
+msgstr "Dossier synchronisé entre vos appareils"
 
 msgctxt "SettingsCards"
 msgid "For ages"
@@ -1366,7 +1358,7 @@ msgstr "Manette de jeu : sa croix directionnelle ou son stick déplace, son bout
 
 msgctxt "SettingsCards"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
-msgstr "Les jeux et apps classés pour des enfants plus âgés sont aussi écartés, selon la classification de ton pays (PEGI, ESRB, USK) ou celle de l’app elle-même. Beaucoup d’apps n’ont pas de classification, et celles-là sont affichées."
+msgstr "Les jeux et apps classés pour des enfants plus âgés sont aussi écartés, selon la classification de votre pays (PEGI, ESRB, USK) ou celle de l’app elle-même. Beaucoup d’apps n’ont pas de classification, et celles-là sont affichées."
 
 msgctxt "LibraryBody"
 msgid "Games you own there and have not installed. Open one to install it."
@@ -1374,7 +1366,7 @@ msgstr "Des jeux que vous y possédez et n'avez pas installés. Ouvrez-en un pou
 
 msgctxt "SettingsCards"
 msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Crumpet Store shows their price and tells you when one goes on sale. Crumpet Store looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again."
-msgstr "Les jeux que tu mets dans ta liste de souhaits Steam ou GOG sont ajoutés à tes favoris, où Crumpet Store affiche leur prix et te prévient quand l'un d'eux est en promotion. Crumpet Store regarde quand tu te connectes, puis de temps en temps : celle de GOG plusieurs fois par jour, et celle de Steam chaque fois que ta bibliothèque Steam est mise à jour. Un jeu que tu retires de tes favoris n'est pas ajouté à nouveau."
+msgstr "Les jeux que vous mettez dans votre liste de souhaits Steam ou GOG sont ajoutés à vos favoris, où Crumpet Store affiche leur prix et vous prévient quand l'un d'eux est en promotion. Crumpet Store regarde quand vous vous connectez, puis de temps en temps : celle de GOG plusieurs fois par jour, et celle de Steam chaque fois que votre bibliothèque Steam est mise à jour. Un jeu que vous retirez de vos favoris n'est pas ajouté à nouveau."
 
 msgctxt "SettingsSections"
 msgid "General"
@@ -1706,7 +1698,7 @@ msgstr "Garder cette version"
 
 msgctxt "SettingsCards"
 msgid "Keep your Steam hours and library up to date? Crumpet Store can keep a Steam Web API key for your account, made on Steam's own page. It reads what you own, how long you have played and which achievements you have. It cannot buy or sell anything or change your account, but whoever holds it can also see and decline your trade offers, so it is kept where your sign-ins are kept and nowhere else."
-msgstr "Tenir à jour tes heures et ta bibliothèque Steam ? Crumpet Store peut garder une clé d'API Web Steam pour ton compte, créée sur la page de Steam elle-même. Elle lit ce que tu possèdes, combien de temps tu as joué et quels succès tu as. Elle ne peut rien acheter ni vendre ni modifier ton compte, mais qui la détient peut aussi voir et refuser tes offres d'échange : elle est donc gardée là où tes connexions sont gardées, et nulle part ailleurs."
+msgstr "Tenir à jour vos heures et votre bibliothèque Steam ? Crumpet Store peut garder une clé d'API Web Steam pour votre compte, créée sur la page de Steam elle-même. Elle lit ce que vous possédez, combien de temps vous avez joué et quels succès vous avez. Elle ne peut rien acheter ni vendre ni modifier votre compte, mais qui la détient peut aussi voir et refuser vos offres d'échange : elle est donc gardée là où vos connexions sont gardées, et nulle part ailleurs."
 
 msgctxt "DetailsBody"
 msgid "Keep {} at this version"
@@ -2296,7 +2288,7 @@ msgstr "S’ouvre dans Crumpet Browser, piloté à la télécommande"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
-msgstr "Ou garde-la dans un dossier que tu synchronises entre tes appareils (avec Syncthing, Nextcloud ou Dropbox, par exemple) : chaque appareil y garde sa liste et récupère celles des autres. Rien ne va ailleurs."
+msgstr "Ou gardez-la dans un dossier que vous synchronisez entre vos appareils (avec Syncthing, Nextcloud ou Dropbox, par exemple) : chaque appareil y garde sa liste et récupère celles des autres. Rien ne va ailleurs."
 
 msgctxt "SettingsCards"
 msgid "Or paste a personal access token (one with no scopes is enough):"
@@ -2316,7 +2308,7 @@ msgstr "Ou saisissez le chemin complet d’un dossier et appuyez sur Entrée"
 
 msgctxt "TvShell"
 msgid "Or type on your phone"
-msgstr "Ou tape sur ton téléphone"
+msgstr "Ou tapez sur votre téléphone"
 
 msgctxt "SettingsCards"
 msgid "Other devices"
@@ -2369,14 +2361,6 @@ msgstr "Collez un nouveau jeton pour le remplacer"
 msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "Coller un jeton"
-
-msgctxt "FromBilby"
-msgid "Paste from Bilby"
-msgstr "Coller depuis Bilby"
-
-msgctxt "TvShell"
-msgid "Paste from Bilby"
-msgstr "Coller depuis Bilby"
 
 msgctxt "ActivityBox"
 msgid "Pause"
@@ -2956,7 +2940,7 @@ msgstr "Scannez un code avec l'application Steam sur votre téléphone. Rien à 
 
 msgctxt "TvShell"
 msgid "Scan it with a phone on the same network."
-msgstr "Scanne-le avec un téléphone connecté au même réseau."
+msgstr "Scannez-le avec un téléphone connecté au même réseau."
 
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
@@ -3628,7 +3612,7 @@ msgstr "Arrêter le téléchargement de {}"
 
 msgctxt "SettingsCards"
 msgid "Stop keeping your list in that folder"
-msgstr "Ne plus garder ta liste dans ce dossier"
+msgstr "Ne plus garder votre liste dans ce dossier"
 
 msgctxt "SettingsCards"
 msgid "Stop waiting"
@@ -3732,11 +3716,11 @@ msgstr "Détails techniques"
 
 msgctxt "SettingsCards"
 msgid "Tell GOG how long you play"
-msgstr "Indiquer à GOG combien de temps tu joues"
+msgstr "Indiquer à GOG combien de temps vous jouez"
 
 msgctxt "TvShell"
 msgid "Tell GOG how long you play"
-msgstr "Indiquer à GOG combien de temps tu joues"
+msgstr "Indiquer à GOG combien de temps vous jouez"
 
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
@@ -4332,7 +4316,7 @@ msgstr "Nouveautés de {}"
 
 msgctxt "SettingsCards"
 msgid "When a GOG game you started from Crumpet Store ends, Crumpet Store tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Crumpet Store tells it the next time it can. Nothing else about the game is sent."
-msgstr "Quand un jeu GOG que tu as lancé depuis Crumpet Store se termine, Crumpet Store indique à GOG quand tu y as joué et pendant combien de minutes, comme le fait GOG Galaxy, pour que ce temps apparaisse dans ton compte GOG. Si GOG est injoignable, Crumpet Store le lui indique dès que possible. Rien d'autre sur le jeu n'est envoyé."
+msgstr "Quand un jeu GOG que vous avez lancé depuis Crumpet Store se termine, Crumpet Store indique à GOG quand vous y avez joué et pendant combien de minutes, comme le fait GOG Galaxy, pour que ce temps apparaisse dans votre compte GOG. Si GOG est injoignable, Crumpet Store le lui indique dès que possible. Rien d'autre sur le jeu n'est envoyé."
 
 msgctxt "SamePanel"
 msgid "When two listings are one app, Crumpet Store should show them as one. Find the other listing and Crumpet Store tells its makers for you."
@@ -4512,7 +4496,7 @@ msgstr "À vous sur GOG"
 
 msgctxt "ExtrasPanel"
 msgid "Yours with the game on GOG. Each is saved to your downloads folder."
-msgstr "À toi avec le jeu sur GOG. Chacun est enregistré dans ton dossier de téléchargements."
+msgstr "À vous avec le jeu sur GOG. Chacun est enregistré dans votre dossier de téléchargements."
 
 msgctxt "DetailsBody"
 msgid "Yours? Ask the Internet Archive to remove it"

@@ -306,20 +306,18 @@ fn bilby_updating_itself_is_never_unpacked_or_made_to_wait_on_fuse() {
         let (ui, app) = build(&options).unwrap();
         (ui, app, dirs)
     };
-    let Some(stand_in) =
-        ["github:tidewave/tidewave", "github:lumen-labs/lumen", "github:kestrel-sh/kestrel"].into_iter().find(|id| {
-            let (ui, app, _) = start_as(id);
-            app.open(&ui, id);
-            ui.global::<Store>().get_options().row_data(0).is_some_and(|o| o.label.contains("AppImage"))
-        })
-    else {
-        return;
-    };
+    // A made-up app stands in for the store, taken as the AppImage it also comes as
+    // (on this system a package leads the list; the store's own copy is the AppImage).
+    let stand_in = "github:tidewave/tidewave";
     let (ui, app, dirs) = start_as(stand_in);
     let store = ui.global::<Store>();
     app.open(&ui, stand_in);
+    let options = store.get_options();
+    let appimage = (0..options.row_count())
+        .find(|row| options.row_data(*row).is_some_and(|o| o.label.contains("AppImage")))
+        .expect("the stand-in comes as an AppImage");
     assert_eq!(store.get_need_note(), "", "nothing is said about FUSE on the store's own page");
-    store.invoke_install(0);
+    store.invoke_install(appimage as i32);
     assert_eq!(store.get_install_state(), 2, "{}", store.get_install_message());
     let placed: Vec<String> = std::fs::read_dir(&dirs.applications)
         .unwrap()
@@ -328,7 +326,7 @@ fn bilby_updating_itself_is_never_unpacked_or_made_to_wait_on_fuse() {
         .collect();
     assert!(placed.iter().any(|name| name.ends_with(".AppImage")), "{placed:?}");
     assert!(!placed.iter().any(|name| name.ends_with(".AppDir")), "it is left as the file it is: {placed:?}");
-    let entry = std::fs::read_to_string(dirs.menu.join("bilby.desktop")).unwrap();
+    let entry = std::fs::read_to_string(crumpet_fetch_install::install::self_entry_path(&dirs)).unwrap();
     assert!(entry.contains(".AppImage"), "and the menu starts that file: {entry}");
     assert!(store.get_can_open(), "with Open to restart into it");
 }

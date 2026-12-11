@@ -15,7 +15,7 @@ use std::sync::Arc;
 
 /// Set for a copy that was started by an older one handing over, so that two copies
 /// can never pass the person back and forth.
-pub(crate) const HANDED_OVER: &str = "BILBY_HANDED_OVER";
+pub(crate) const HANDED_OVER: &str = "CRUMPET_HANDED_OVER";
 
 /// A newer copy of the store than the one starting, which the store itself placed and
 /// which is still there.
@@ -426,7 +426,7 @@ impl App {
         let misnamed = |app: &InstalledApp| {
             matches!(app.name.as_str(), "Bilby" | "Crumpet Store") // (not shown)
                 && !app.id.eq_ignore_ascii_case(&own_id)
-                && AppId::parse(&app.id).is_some_and(|id| id.source.is_forge() && !id.key.ends_with("/Bilby"))
+                && AppId::parse(&app.id).is_some_and(|id| id.source.is_forge() && !id.key.ends_with("/Bilby") && !id.key.ends_with("/Crumpet-Store"))
         };
         let renamed: Vec<InstalledApp> =
             self.state.lock().unwrap().library.iter().filter(|a| misnamed(a)).cloned().collect();

@@ -944,9 +944,6 @@ export global Store {
     in property <bool> ask-where;
     // A newer release of the store itself that has a file for this device, "" when none.
     in property <string> store-update;
-    // On Android, where Crumpet Store is a new app beside Bilby and cannot read its
-    // files: what Bilby copied (library, favourites, settings) can be pasted in.
-    in property <bool> from-bilby;
     // Whether "Find apps already on this computer" applies: it looks for AppImages,
     // which only Linux has.
     in property <bool> can-find-apps;
@@ -1172,8 +1169,6 @@ export global Store {
     callback view-store-update();
     // Look for a newer version of the store itself, and say what was found.
     callback check-store-update();
-    // Take in what Bilby copied for Crumpet Store (see `from-bilby`).
-    callback paste-from-bilby(string);
     callback set-interface(int);
     callback set-source(string, bool);
     // Choose the downloads folder with the system's dialog, or set it by its path

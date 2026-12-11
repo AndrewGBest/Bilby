@@ -318,7 +318,7 @@ fn the_library_shows_the_device_the_store_and_what_was_installed_some_other_way(
 
     // The device's card opens its page; the store's own card opens the store's.
     s.store().set_page(2);
-    s.store().invoke_open("bilby:this-device".into());
+    s.store().invoke_open("crumpet:this-device".into());
     assert_eq!(s.store().get_page(), 4);
     assert!(!s.store().get_details_open());
 

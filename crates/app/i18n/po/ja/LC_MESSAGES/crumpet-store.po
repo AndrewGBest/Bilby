@@ -756,14 +756,6 @@ msgctxt "TvShell"
 msgid "Comes with it"
 msgstr "付属品"
 
-msgctxt "TvShell"
-msgid "Coming from Bilby? Copy for Crumpet Store in Bilby's settings, then paste it here"
-msgstr "Bilby からの移行ですか？Bilby の設定で「Crumpet Store 用にコピー」を押してから、ここに貼り付けてください"
-
-msgctxt "FromBilby"
-msgid "Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in."
-msgstr "Bilby からの移行ですか？Bilby の設定の「情報」で「Crumpet Store 用にコピー」を押し、ここに戻って貼り付けてください。ライブラリ、お気に入り、設定が引き継がれます。サインインしていたところには、改めてサインインしてください。"
-
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "コマンド"
@@ -1054,11 +1046,11 @@ msgstr "{} の詳細"
 
 msgctxt "TvShell"
 msgid "Did {} work with the recipe \"{}\"?"
-msgstr "{} はレシピ「{}」で動きましたか?"
+msgstr "{} はレシピ「{}」で動きましたか？"
 
 msgctxt "VotePanel"
 msgid "Did {} work with the recipe \"{}\"?"
-msgstr "{} はレシピ「{}」で動きましたか?"
+msgstr "{} はレシピ「{}」で動きましたか？"
 
 msgctxt "GateOverlay"
 msgid "Digit 0"
@@ -1612,11 +1604,11 @@ msgstr "アップデートをインストール中"
 
 msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
-msgstr "別の掲載と同じアプリですか?"
+msgstr "別の掲載と同じアプリですか？"
 
 msgctxt "TvShell"
 msgid "Is this the same app as another listing?"
-msgstr "別の掲載と同じアプリですか?"
+msgstr "別の掲載と同じアプリですか？"
 
 msgctxt "SettingsCards"
 msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
@@ -1736,11 +1728,11 @@ msgstr "言語"
 
 msgctxt "SettingsCards"
 msgid "Language packs for translating reviews: {}"
-msgstr "レビュー翻訳用の言語パック: {}"
+msgstr "レビュー翻訳用の言語パック：{}"
 
 msgctxt "TvShell"
 msgid "Language packs for translating reviews: {}"
-msgstr "レビュー翻訳用の言語パック: {}"
+msgstr "レビュー翻訳用の言語パック：{}"
 
 msgctxt "LibraryBody"
 msgid "Last checked {}"
@@ -2367,14 +2359,6 @@ msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "トークンを貼り付け"
 
-msgctxt "FromBilby"
-msgid "Paste from Bilby"
-msgstr "Bilby から貼り付け"
-
-msgctxt "TvShell"
-msgid "Paste from Bilby"
-msgstr "Bilby から貼り付け"
-
 msgctxt "ActivityBox"
 msgid "Pause"
 msgstr "一時停止"
@@ -2457,11 +2441,11 @@ msgstr "予告編を Crumpet Store で再生（Cisco の OpenH264 を使用）"
 
 msgctxt "DetailsBody"
 msgid "Play video: {}"
-msgstr "動画を再生: {}"
+msgstr "動画を再生：{}"
 
 msgctxt "TvShell"
 msgid "Play video: {}"
-msgstr "動画を再生: {}"
+msgstr "動画を再生：{}"
 
 msgctxt "SettingsCards"
 msgid "Playing a trailer the first time"
@@ -3181,11 +3165,11 @@ msgstr "PIN を設定して、これらの設定、成人向けコンテンツ�
 
 msgctxt "RecipePanel"
 msgid "Set up with: {}"
-msgstr "セットアップ方法: {}"
+msgstr "セットアップ方法：{}"
 
 msgctxt "TvShell"
 msgid "Set up with: {}"
-msgstr "セットアップ方法: {}"
+msgstr "セットアップ方法：{}"
 
 msgctxt "DesktopShell"
 msgid "Settings"
@@ -3427,7 +3411,7 @@ msgstr "サインインすると、すでに持っている GOG のゲームが�
 
 msgctxt "SettingsCards"
 msgid "Sign in to see which Steam games you already own and how long you have played them. Crumpet Store keeps that list on this device. Choose how:"
-msgstr "サインインすると、所有している Steam ゲームとそれぞれのプレイ時間がわかります。Crumpet Store はその一覧をこのデバイスに保存します。方法を選んでください:"
+msgstr "サインインすると、所有している Steam ゲームとそれぞれのプレイ時間がわかります。Crumpet Store はその一覧をこのデバイスに保存します。方法を選んでください："
 
 msgctxt "SettingsCards"
 msgid "Sign in with GitHub"
@@ -4673,11 +4657,11 @@ msgstr "{}（今は書き込めません）"
 
 msgctxt "SamePanel"
 msgid "{} ({}) and {} ({}) are the same app."
-msgstr "{}({})と {}({})は同じアプリです。"
+msgstr "{}（{}）と {}（{}）は同じアプリです。"
 
 msgctxt "TvShell"
 msgid "{} ({}) and {} ({}) are the same app."
-msgstr "{}({})と {}({})は同じアプリです。"
+msgstr "{}（{}）と {}（{}）は同じアプリです。"
 
 msgctxt "OptionCard"
 msgid "{} download"
@@ -4685,7 +4669,7 @@ msgstr "{} ダウンロード"
 
 msgctxt "SamePanel"
 msgid "{} from {}"
-msgstr "{}({} より)"
+msgstr "{}（{} より）"
 
 msgctxt "SafetyPanel"
 msgid "{} security details"

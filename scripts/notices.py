@@ -114,6 +114,24 @@ def inside_skia():
     return parts
 
 
+def fonts():
+    """The typeface drawn for Chinese, Japanese and Korean, a cut-down copy of which is
+    inside every program: its licence asks to travel with it."""
+    with open(os.path.join(ROOT, "crates/app/ui/fonts/NotoSansCJK-LICENSE.txt"), encoding="utf-8") as f:
+        text = f.read().strip()
+    return [
+        "---",
+        "",
+        "**Noto Sans CJK** (a subset, for Chinese, Japanese and Korean text), under the SIL Open Font",
+        "License 1.1:",
+        "",
+        "```text",
+        text,
+        "```",
+        "",
+    ]
+
+
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
@@ -155,6 +173,7 @@ def main():
         parts += [f"- {named}: {licence}, copyright {authors}" for named, licence, authors in without]
         parts += [""]
     parts += inside_skia()
+    parts += fonts()
     with open(os.path.join(folder("crumpet-fetch"), "data/NOTICES.md"), encoding="utf-8") as f:
         parts += ["---", "", f.read().strip(), ""]
     # The same file on every system: Windows would end each line its own way.

@@ -201,6 +201,9 @@ pub struct App {
     /// A theme given on the command line, which outranks the saved one.
     theme_override: Option<String>,
     inline: bool,
+    /// A run that takes a picture or writes a report of what is on screen: what it
+    /// says stays said, or the picture shows whatever a slow machine left of it.
+    toasts_stay: bool,
     dirs: Dirs,
     state_path: Files,
     /// The settings file is there and could not be read, for this reason: nothing
@@ -615,7 +618,7 @@ impl App {
         store.set_toast(l(message));
         store.set_toast_is_error(is_error);
         let generation = self.toast_generation.fetch_add(1, Ordering::SeqCst) + 1;
-        if self.inline {
+        if self.inline || self.toasts_stay {
             return;
         }
         // Errors stay longer. The timer only clears the toast it was started for.
@@ -648,6 +651,13 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
         options.self_program = std::env::current_exe()
             .ok()
             .and_then(|exe| install::own_program(&exe, named("APPIMAGE").as_deref(), named("APPDIR").as_deref()));
+    }
+    // Bilby's folders become Crumpet's before anything is read from, or made in, either:
+    // the cache above all, which the first thing this start makes would otherwise
+    // strand where it was. Only for the person's own store on their own device: not a
+    // preview, a test, or a run told where to keep its files.
+    if real && options.dirs.is_none() && options.state_file.is_none() && Dirs::for_current_user().move_from_bilby() {
+        eprintln!("crumpet-store: moved Bilby's settings, library, cache and downloads to Crumpet's folders");
     }
     // An older copy, started from a shortcut that still points at it, hands over to
     // the newer one the store has since placed, so an update is never undone by the

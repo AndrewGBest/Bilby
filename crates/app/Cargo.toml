@@ -62,8 +62,8 @@ rodio = { version = "0.23", default-features = false, features = ["playback"] }
 # Reading a game controller, so that the store can be driven from one (src/gamepad.rs).
 gilrs = "0.11"
 # Playing a store's trailers in the store's own window (see src/video.rs): a decoder
-# for the pictures (H.264; Cisco's OpenH264, built from its source and carried in the
-# program) and one for the sound (AAC). Reading the stream itself is Crumpet Store's own code.
+# for the pictures (H.264; Cisco's OpenH264) and one for the sound (AAC). Reading the
+# stream itself is Crumpet Store's own code (src/hls.rs).
 # Loads Cisco's own build, fetched at run time (see crumpet_fetch::openh264): one
 # compiled in from source would not be covered by Cisco's H.264 licence.
 openh264 = { version = "0.9", default-features = false, features = ["libloading"] }

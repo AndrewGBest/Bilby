@@ -70,7 +70,7 @@ jobs:
         shell: bash
         run: |
           python3 scripts/notices.py THIRD-PARTY-NOTICES.md || python scripts/notices.py THIRD-PARTY-NOTICES.md
-          echo "BILBY_NOTICES=$GITHUB_WORKSPACE/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
+          echo "CRUMPET_NOTICES=$GITHUB_WORKSPACE/THIRD-PARTY-NOTICES.md" >> "$GITHUB_ENV"
       # The interface's tests, pressed without a screen (Crumpet Fetch's own tests run
       # in its repository). None of them need the internet. On Linux, tests/binary.rs
       # also runs the real application under xvfb.

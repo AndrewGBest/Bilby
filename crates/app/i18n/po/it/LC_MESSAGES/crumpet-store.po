@@ -756,14 +756,6 @@ msgctxt "TvShell"
 msgid "Comes with it"
 msgstr "Incluso"
 
-msgctxt "TvShell"
-msgid "Coming from Bilby? Copy for Crumpet Store in Bilby's settings, then paste it here"
-msgstr "Arrivi da Bilby? Premi «Copia per Crumpet Store» nelle impostazioni di Bilby, poi incolla qui"
-
-msgctxt "FromBilby"
-msgid "Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in."
-msgstr "Arrivi da Bilby? Nelle impostazioni di Bilby, in Informazioni, premi «Copia per Crumpet Store», torna qui e incolla. Raccolta, preferiti e impostazioni ti seguono; accedi di nuovo dove avevi effettuato l’accesso."
-
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Comando"
@@ -2369,14 +2361,6 @@ msgstr "Incolla un nuovo token per sostituirlo"
 msgctxt "SettingsCards"
 msgid "Paste a token"
 msgstr "Incolla un token"
-
-msgctxt "FromBilby"
-msgid "Paste from Bilby"
-msgstr "Incolla da Bilby"
-
-msgctxt "TvShell"
-msgid "Paste from Bilby"
-msgstr "Incolla da Bilby"
 
 msgctxt "ActivityBox"
 msgid "Pause"

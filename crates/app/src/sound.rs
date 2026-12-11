@@ -185,12 +185,12 @@ mod by_ear {
     use super::*;
 
     /// Not a check: writes the sounds as WAV files to listen to, and plays them through
-    /// whatever sound device there is. `BILBY_SOUNDS_TO=<folder> cargo test by_ear -- --ignored`
+    /// whatever sound device there is. `CRUMPET_SOUNDS_TO=<folder> cargo test by_ear -- --ignored`
     #[test]
     #[ignore]
     fn write_and_play_them() {
         let folder =
-            std::env::var("BILBY_SOUNDS_TO").map(std::path::PathBuf::from).unwrap_or_else(|_| std::env::temp_dir());
+            std::env::var("CRUMPET_SOUNDS_TO").map(std::path::PathBuf::from).unwrap_or_else(|_| std::env::temp_dir());
         for (name, sound) in
             [("move", Sound::Move), ("select", Sound::Select), ("back", Sound::Back), ("toggle", Sound::Toggle)]
         {
@@ -216,7 +216,7 @@ mod by_ear {
             file.extend(b"data");
             file.extend(bytes.to_le_bytes());
             file.extend(data.iter().flat_map(|s| s.to_le_bytes()));
-            std::fs::write(folder.join(format!("bilby-{name}.wav")), file).unwrap();
+            std::fs::write(folder.join(format!("crumpet-{name}.wav")), file).unwrap();
         }
         #[cfg(not(target_os = "android"))]
         {

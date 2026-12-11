@@ -2,7 +2,7 @@
 Type=Application
 Name=Crumpet Store
 GenericName=App Store
-Comment=Apps from GitHub Releases, Codeberg and other repositories that run on this device
+Comment=An app store that only shows what runs on your device
 Exec=crumpet-store %u
 Icon=io.github.oncrumpet.store
 Terminal=false

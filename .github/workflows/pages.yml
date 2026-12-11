@@ -1,5 +1,5 @@
 # Puts the folder `site/` on the web (GitHub Pages): the small page a phone opens to
-# sign in to a store for a TV (site/signin, see Crumpet Fetch's src/sealed.rs). Plain
+# sign in to a store for a TV (site/signin, see Crumpet Fetch's crates/accounts/src/sealed.rs). Plain
 # files, published as they are: nothing is built, so what is served is what is in
 # the repository to be read.
 name: Pages

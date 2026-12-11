@@ -5,3 +5,4 @@
 CLAUDE.local.md
 # Pointing Cargo at a copy of Crumpet Fetch while working on both (see Cargo.toml).
 .cargo/config.toml
+__pycache__/

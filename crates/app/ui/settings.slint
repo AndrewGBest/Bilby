@@ -54,32 +54,6 @@ component FamilyRow inherits Rectangle {
 }
 
 // The other ways to use the service an app belongs to, each its own line.
-// Bring in what Bilby copied: on Android, Crumpet Store is a new app and cannot read
-// Bilby's files, so Bilby copies them for it, and they are pasted here.
-component FromBilby inherits VerticalLayout {
-    spacing: 8px;
-    Text {
-        text: @tr("Coming from Bilby? In Bilby's Settings, under About, press \"Copy for Crumpet Store\", then come back here and paste it. Your library, favourites and settings come across; sign in again where you were signed in.");
-        color: Theme.text;
-        font-size: Theme.text-body;
-        wrap: word-wrap;
-    }
-    HorizontalLayout {
-        alignment: start;
-        Button {
-            text: @tr("Paste from Bilby");
-            primary: false;
-            clicked => {
-                paster.text = "";
-                paster.paste();
-                Store.paste-from-bilby(paster.text);
-            }
-        }
-    }
-    // What was copied, read out of sight: the clipboard is reached through a text field.
-    paster := TextInput { height: 0px; opacity: 0; accessible-role: none; }
-}
-
 export component FamilyPanel inherits VerticalLayout {
     in property <string> service;
     in property <[VersionChoice]> others;
@@ -1240,8 +1214,6 @@ export component SettingsCards inherits Rectangle {
                     alignment: start;
                     Button { text: @tr("Check for a newer Crumpet Store"); primary: false; clicked => { Store.check-store-update(); } }
                 }
-                // Android only: what Bilby copied for Crumpet Store, pasted in.
-                if Store.from-bilby : FromBilby {}
                 Text {
                     text: @tr("Crumpet Store {}. Everything runs on this device: there is no account and no server of ours. The store talks directly to the places apps come from, and keeps your library and settings in a file on this device.", Store.app-version);
                     color: Theme.text-dim;

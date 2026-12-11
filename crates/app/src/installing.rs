@@ -514,7 +514,9 @@ impl App {
                     // as GitHub's signed build record says, is put in place. The
                     // download is then held to that file's checksum.
                     #[cfg(target_os = "linux")]
-                    if app.real_device && app.store_app.as_ref().is_some_and(|own| *own == log_id) {
+                    if app.real_device
+                        && app.store_app.as_ref().is_some_and(|own| own.to_string().eq_ignore_ascii_case(&log_id.to_string()))
+                    {
                         crate::provenance::check(
                             http.as_ref(),
                             &log_id.key,

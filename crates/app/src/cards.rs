@@ -202,7 +202,7 @@ pub(crate) fn find_card(store: &Store, id: &str) -> Option<AppCard> {
 }
 
 /// The id of the Library's card for the device itself, which opens its page.
-pub(crate) const SYSTEM_CARD: &str = "bilby:this-device";
+pub(crate) const SYSTEM_CARD: &str = "crumpet:this-device";
 
 /// A TV tile that is a category, not an app: what follows is the category's title.
 pub(crate) const CATEGORY_CARD: &str = "category:";

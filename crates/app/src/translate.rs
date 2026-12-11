@@ -826,11 +826,11 @@ mod tests {
 
     /// With real packs, and built as Crumpet Store is released (unoptimised, the engine is a
     /// hundred times slower and this takes longer than anyone waits):
-    /// `BILBY_PACKS=<folder> cargo test --release -p crumpet-fetch translate -- --ignored`.
+    /// `CRUMPET_PACKS=<folder> cargo test --release -p crumpet-store translate -- --ignored`.
     #[test]
     #[ignore = "needs real language packs, which are not part of the repository"]
     fn a_review_is_translated_with_real_packs() {
-        let Some(packs) = std::env::var_os("BILBY_PACKS") else { panic!("BILBY_PACKS is not set") };
+        let Some(packs) = std::env::var_os("CRUMPET_PACKS") else { panic!("CRUMPET_PACKS is not set") };
         let translator = Translator::new(PathBuf::from(packs));
         let german = "Noch besser als Portal, länger und lustiger.\n\nHat ziemlich Spaß gemacht, aber war zu kurz.";
         let english = translator.translate(german, "de", "en").unwrap();

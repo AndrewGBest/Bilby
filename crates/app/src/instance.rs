@@ -17,8 +17,8 @@ use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::path::Path;
 use std::time::Duration;
 
-const HELLO: &str = "bilby 1 ";
-const HEARD: &str = "bilby ok";
+const HELLO: &str = "crumpet-store 1 ";
+const HEARD: &str = "crumpet-store ok";
 
 /// Whether this start is the one that stays.
 pub enum Claim {

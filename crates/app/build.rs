@@ -9,9 +9,9 @@ fn main() {
     // The notices owed to everything Crumpet Store is built from (scripts/notices.py), put
     // into the program by a release so that they go wherever it goes: an .exe, an
     // AppImage or an APK has nothing beside it. Other builds say where to find them.
-    println!("cargo:rerun-if-env-changed=BILBY_NOTICES");
+    println!("cargo:rerun-if-env-changed=CRUMPET_NOTICES");
     let out = std::path::PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("notices.md");
-    match std::env::var("BILBY_NOTICES") {
+    match std::env::var("CRUMPET_NOTICES") {
         Ok(path) => {
             println!("cargo:rerun-if-changed={path}");
             std::fs::copy(&path, &out).unwrap_or_else(|e| panic!("the notices at {path}: {e}"));

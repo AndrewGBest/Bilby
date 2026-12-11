@@ -138,7 +138,7 @@ pub(crate) fn make_catalog(
             Some(token.to_string()).filter(|t| !t.trim().is_empty()).or_else(|| std::env::var("GITHUB_TOKEN").ok());
         // Prices are those of the country the person chose, else the system's own.
         let country = crumpet_fetch::region::country(&settings.country).unwrap_or_else(system_country);
-        Catalog::live_in(platform.clone(), token, dirs.cache.clone(), &country)
+        Catalog::live_for(platform.clone(), token, dirs, &country)
     };
     catalog.include_prereleases = settings.include_prereleases;
     catalog.show_everything = settings.show_everything;
@@ -208,9 +208,6 @@ impl App {
         // Offered only on the real device, where what it needs was looked for.
         let possible = self.real_device && self.platform.read().unwrap().could_run_windows();
         store.set_windows_possible(possible);
-        // On Android, Crumpet Store is a new app beside Bilby: what Bilby copied for it
-        // is pasted in (see `paste_from_bilby`).
-        store.set_from_bilby(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Android);
         // Finding apps already here looks for AppImages, which only Linux has.
         store.set_can_find_apps(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Linux);
         store.set_windows_apps(possible && !settings.hide_windows_apps);
@@ -864,8 +861,8 @@ impl App {
             let folder = PathBuf::from(path);
             let usable = folder.is_absolute()
                 && std::fs::create_dir_all(&folder).is_ok()
-                && std::fs::write(folder.join(".bilby-write-test"), b"").is_ok();
-            let _ = std::fs::remove_file(folder.join(".bilby-write-test"));
+                && std::fs::write(folder.join(".crumpet-write-test"), b"").is_ok();
+            let _ = std::fs::remove_file(folder.join(".crumpet-write-test"));
             if !usable {
                 self.toast(
                     ui,
@@ -1049,52 +1046,5 @@ impl App {
         self.load_collections(ui);
         self.refresh_settings(ui);
         self.refresh(ui);
-    }
-}
-
-impl App {
-    /// Take in what Bilby copied for Crumpet Store, on Android (see
-    /// `crate::state::from_moving`): its library, favourites and settings join
-    /// what is here. Sign-ins never come across: the person signs in again.
-    pub fn paste_from_bilby(&self, ui: &AppWindow, text: &str) {
-        let Some(moved) = crate::state::from_moving(text) else {
-            self.toast(
-                ui,
-                "That is not what Bilby copied. In Bilby, press Copy for Crumpet Store, then paste it here.",
-                true,
-            );
-            return;
-        };
-        self.update_state(ui, |state| {
-            for app in moved.shared.library {
-                if state.installed(&app.id).is_none() {
-                    state.library.push(app);
-                }
-            }
-            for favourite in moved.shared.favourites {
-                if !state.favourites.iter().any(|one| one.id.eq_ignore_ascii_case(&favourite.id)) {
-                    state.favourites.push(favourite);
-                }
-            }
-            // Bilby's choices, but this device's own PIN (and its sign-ins, which are
-            // the shared library's and were never in what Bilby copied).
-            let mut settings = moved.settings;
-            let here = &state.settings;
-            settings.pin_hash = here.pin_hash.clone();
-            settings.pin_salt = here.pin_salt.clone();
-            settings.welcomed = true;
-            state.settings = settings;
-            state.accepted = moved.shared.accepted;
-            if state.recent_searches.is_empty() {
-                state.recent_searches = moved.recent_searches;
-            }
-        });
-        self.refresh_settings(ui);
-        self.refresh(ui);
-        self.toast(
-            ui,
-            "Your library, favourites and settings from Bilby are here. Sign in again where you were signed in.",
-            false,
-        );
     }
 }

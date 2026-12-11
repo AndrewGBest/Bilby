@@ -1022,17 +1022,7 @@ export component TvShell inherits Rectangle {
     property <int> c-find: Store.can-find-apps ? 1 : 0;
     property <int> r-find: root.every-row + 1;
     property <int> r-store: root.r-find + root.c-find;
-    // On Android only: pasting in what Bilby copied for Crumpet Store.
-    property <int> c-move: Store.from-bilby ? 1 : 0;
-    property <int> r-move: root.r-store + 1;
-    property <int> r-lic: root.r-move + root.c-move;
-    function paste-from-bilby() {
-        tv-paster.text = "";
-        tv-paster.paste();
-        Store.paste-from-bilby(tv-paster.text);
-    }
-    // What was copied, read out of sight: the clipboard is reached through a text field.
-    tv-paster := TextInput { width: 0px; height: 0px; opacity: 0; accessible-role: none; }
+    property <int> r-lic: root.r-store + 1;
     property <int> c-log: Store.system-log != "" ? 2 : 0;
     property <int> r-log: root.r-lic + 1;
     property <int> c-hand: Store.system-handoff != "" ? 1 : 0;
@@ -2100,8 +2090,6 @@ export component TvShell inherits Rectangle {
                         }
                     } else if (root.sys-row >= root.r-acc && root.sys-row < root.r-github) {
                         Store.open-url(Store.accepted-agreements[root.sys-row - root.r-acc].url);
-                    } else if (root.c-move > 0 && root.sys-row == root.r-move) {
-                        root.paste-from-bilby();
                     } else if (root.sys-row == root.r-lic) {
                         Store.open-licences();
                     } else if (root.sys-row == root.r-h264 && root.c-h264 > 0) {
@@ -3439,14 +3427,6 @@ export component TvShell inherits Rectangle {
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-store;
                         clicked => { Store.check-store-update(); }
-                    }
-                    if root.c-move > 0 : TvSetting {
-                        u: root.u;
-                        label: @tr("Coming from Bilby? Copy for Crumpet Store in Bilby's settings, then paste it here");
-                        value: @tr("Paste from Bilby");
-                        on: false;
-                        focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-move;
-                        clicked => { root.sys-row = root.r-move; root.paste-from-bilby(); }
                     }
                     Text {
                         text: @tr("Copyright © the Crumpet Store contributors. Crumpet Store is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.");
