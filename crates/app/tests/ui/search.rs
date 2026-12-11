@@ -287,6 +287,48 @@ fn an_app_found_at_several_sources_is_one_result_with_its_sources_by_the_button(
 }
 
 #[test]
+fn an_apps_sources_stay_with_it_and_a_tv_switches_with_one_button() {
+    let s = start("linux-x64-arch", Shell::Tv);
+    s.app.search(&s.ui, "relay");
+    let lead = s.store().get_results().iter().find(|c| c.name.to_lowercase() == "relay").unwrap().id.to_string();
+    // Another search since, and the page opened from somewhere that is not a search:
+    // its other sources are still its own. (Each search used to throw them away.)
+    s.app.search(&s.ui, "lumen");
+    s.store().set_details_open(false);
+    s.app.open(&s.ui, &lead);
+    let sources: Vec<SourceChoice> = s.store().get_app_sources().iter().collect();
+    assert!(sources.len() >= 2, "{}", sources.len());
+    let (here, other) = (sources.iter().find(|c| c.on).unwrap(), sources.iter().find(|c| !c.on).unwrap());
+    assert_eq!(here.id, lead.as_str());
+    // A TV has one button for it beside the others, which says where the page is
+    // from and goes round the sources.
+    let line = s.store().get_sources_line().to_string();
+    assert!(line.starts_with(here.label.as_str()) && line.contains(other.label.as_str()), "{line}");
+    let next = s.store().get_next_source().to_string();
+    s.click(&format!("From {line}. Press to switch source"));
+    assert_eq!(s.store().get_app().id, next.as_str());
+    let turned = s.store().get_sources_line().to_string();
+    assert!(!turned.starts_with(here.label.as_str()) && turned.contains(here.label.as_str()), "{turned}");
+    assert_eq!(s.store().get_app_sources().row_count(), sources.len());
+    // Its card says it has another source wherever it is shown, not only in a search.
+    assert!(
+        s.app.card(&crumpet_fetch::model::AppSummary::new(AppId::parse(&lead).unwrap(), "Relay")).more_sources >= 1
+    );
+
+    // Somebody who has it from one source gets that one's page, whichever card of
+    // it they pressed; the page's own switch still goes to the one named.
+    let has = other.id.to_string();
+    let seed =
+        format!(r#"{{"settings":{{"welcomed":true}},"library":[{{"id":"{has}","name":"Relay","version":"1"}}]}}"#);
+    let theirs = start_with("linux-x64-arch", Shell::Desktop, Some(&seed));
+    theirs.app.search(&theirs.ui, "relay");
+    theirs.app.open(&theirs.ui, &lead);
+    assert_eq!(theirs.store().get_app().id, has.as_str());
+    theirs.app.switch_source(&theirs.ui, &lead);
+    assert_eq!(theirs.store().get_app().id, lead.as_str());
+}
+
+#[test]
 fn a_service_with_several_apps_leads_its_results_and_its_page_offers_the_others() {
     // A Linux TV can use YouTube's own site (in Crumpet Browser) and the desktop apps on Flathub and GitHub.
     let s = start("linux-tv", Shell::Tv);

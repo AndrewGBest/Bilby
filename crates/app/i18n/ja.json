@@ -2528,5 +2528,7 @@
  "Slint's software renderer": "Slint のソフトウェアレンダラー",
  "This system's own packages": "このシステム自身のパッケージ",
  "Websites that open like apps": "アプリのように開くウェブサイト",
- "Windows apps, from Microsoft's community list": "Microsoft のコミュニティ一覧にある Windows アプリ"
+ "Windows apps, from Microsoft's community list": "Microsoft のコミュニティ一覧にある Windows アプリ",
+ "From:  {}": "入手元:  {}",
+ "From {}. Press to switch source": "入手元: {}。押すと入手元を切り替えます"
 }

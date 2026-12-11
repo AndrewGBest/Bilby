@@ -102,11 +102,16 @@ impl App {
         let own_rows = featured.clone();
         // What a row above already shows is not shown again further down: the same
         // few well-known apps would otherwise fill the start of every list.
-        let mut seen: HashSet<String> = featured.iter().flat_map(|s| &s.apps).map(|a| a.id.to_string()).collect();
+        // Nor is the same thing from another source: a game high on both Steam's and
+        // GOG's lists is one card, which says it has both.
+        let mut seen = crate::one::Shown::default();
+        for app in featured.iter().flat_map(|section| &section.apps) {
+            seen.first(app);
+        }
         let on_tv = self.platform.read().unwrap().form_factor == FormFactor::Tv;
         let later = self.later.lock().unwrap().clone();
         for mut section in self.collections.lock().unwrap().iter().cloned().chain(later) {
-            section.apps.retain(|app| !crumpet_fetch::model::is_itself(&app.id) && seen.insert(app.id.to_string()));
+            section.apps.retain(|app| !crumpet_fetch::model::is_itself(&app.id) && seen.first(app));
             if section.apps.is_empty() {
                 continue;
             }
@@ -366,7 +371,8 @@ impl App {
         if let Some(made) = crate::models::put(store.get_library(), rows) {
             store.set_library(made);
         }
-        let favourites: Vec<AppCard> = state.favourites.iter().map(|f| self.favourite_card(f)).collect();
+        let favourites: Vec<AppCard> =
+            crate::one::once_each(state.favourites.iter().map(|f| self.favourite_card(f)).collect());
         if let Some(made) = crate::models::put(store.get_favourites(), favourites) {
             store.set_favourites(made);
         }
@@ -437,15 +443,7 @@ impl App {
         )));
         // One app from several sources is one result; its page offers the sources.
         let groups = crumpet_fetch::merge::group(results.clone());
-        let mut alternates = HashMap::new();
-        for group in groups.iter().filter(|g| !g.others.is_empty()) {
-            let members: Vec<(String, String)> =
-                group.members().map(|m| (m.id.to_string(), crumpet_fetch::merge::source_label(m))).collect();
-            for member in group.members() {
-                alternates.insert(member.id.to_string(), members.clone());
-            }
-        }
-        *self.alternates.lock().unwrap() = alternates;
+        // (Grouping also keeps what it found for every other page: `merge::remember`.)
         // Why each such app's first source is its first: the store's own list
         // names it for this system, or what the grouping itself found.
         let device = self.platform.read().unwrap().clone();
@@ -519,9 +517,12 @@ impl App {
         };
         let cards: Vec<AppCard> = match filter {
             // Narrowed to one source, each entry is shown as that source has it.
-            Some(kind) => {
-                results.iter().filter(|app| app.id.source == kind).map(|app| matched(app, self.card(app))).collect()
-            }
+            // (With no word of its other sources: the person asked for this one's.)
+            Some(kind) => results
+                .iter()
+                .filter(|app| app.id.source == kind)
+                .map(|app| AppCard { more_sources: 0, more_hues: ModelRc::default(), ..matched(app, self.card(app)) })
+                .collect(),
             None => groups
                 .iter()
                 .map(|group| {
@@ -732,7 +733,7 @@ impl App {
                     ..Default::default()
                 });
             }
-            cards.extend(state.favourites.iter().map(|f| self.favourite_card(f)));
+            cards.extend(crate::one::once_each(state.favourites.iter().map(|f| self.favourite_card(f)).collect()));
             tv_library.push(section("Favourites", cards));
         }
         // What the person owns on GOG and has not installed: each opens its page,
@@ -1000,23 +1001,27 @@ impl App {
     pub(crate) fn show_app_sources(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
         let id = store.get_app().id.to_string();
-        let choices: Vec<SourceChoice> = self
-            .alternates
-            .lock()
-            .unwrap()
-            .get(&id)
-            .map(|members| {
-                members
-                    .iter()
-                    .map(|(app, label)| SourceChoice {
-                        id: app.as_str().into(),
-                        label: l(label.as_str()),
-                        on: *app == id,
-                        count: 0,
-                    })
-                    .collect()
+        let members = self.sources_of(&id);
+        let choices: Vec<SourceChoice> = members
+            .iter()
+            .map(|(app, label)| SourceChoice {
+                id: app.as_str().into(),
+                label: l(label.as_str()),
+                on: app.eq_ignore_ascii_case(&id),
+                count: 0,
             })
-            .unwrap_or_default();
+            .collect();
+        // For a remote, which has one button for it: the sources in a line, the one
+        // the page is on first, and the one a press goes to.
+        let here = members.iter().position(|(app, _)| app.eq_ignore_ascii_case(&id));
+        let (mut line, mut next) = (String::new(), String::new());
+        if let (Some(here), true) = (here, members.len() > 1) {
+            let turned: Vec<&(String, String)> = members.iter().cycle().skip(here).take(members.len()).collect();
+            line = turned.iter().map(|(_, label)| l(label.as_str()).to_string()).collect::<Vec<_>>().join("  ·  ");
+            next = turned[1].0.clone();
+        }
+        store.set_sources_line(line.into());
+        store.set_next_source(next.into());
         store.set_app_sources(ModelRc::new(VecModel::from(choices)));
         self.show_source_comparison(&store);
 

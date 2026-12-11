@@ -2528,5 +2528,7 @@
  "Slint's software renderer": "Slint의 소프트웨어 렌더러",
  "This system's own packages": "이 시스템 자체의 패키지",
  "Websites that open like apps": "앱처럼 열리는 웹사이트",
- "Windows apps, from Microsoft's community list": "Microsoft 커뮤니티 목록의 Windows 앱"
+ "Windows apps, from Microsoft's community list": "Microsoft 커뮤니티 목록의 Windows 앱",
+ "From:  {}": "출처:  {}",
+ "From {}. Press to switch source": "출처: {}. 눌러서 출처를 바꿉니다"
 }

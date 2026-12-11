@@ -40,7 +40,16 @@ pub(crate) fn show_links(store: &Store) {
 }
 
 impl App {
+    /// Open an app's page. A thing known at several sources opens on the one the
+    /// person has (see `lead_of`); [`App::switch_source`] opens the one named.
     pub fn open(self: &Arc<Self>, ui: &AppWindow, id: &str) {
+        let lead = self.lead_of(id);
+        self.switch_source(ui, &lead)
+    }
+
+    /// The page of an app from this source of it, as the person chose with the
+    /// page's switch (or of anything that has one source only).
+    pub fn switch_source(self: &Arc<Self>, ui: &AppWindow, id: &str) {
         let store = ui.global::<Store>();
         if id == SYSTEM_CARD {
             store.set_details_open(false);
@@ -771,7 +780,9 @@ impl App {
     pub(crate) fn load_elsewhere(self: &Arc<Self>, ui: &AppWindow) {
         let Some(summary) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.clone()) else { return };
         let id = summary.id.to_string();
-        if self.alternates.lock().unwrap().contains_key(&id) {
+        // Asked once for a game: what was found is kept (see `merge::remember`).
+        let stores = |member: &(String, String)| member.0.starts_with("steam:") || member.0.starts_with("gog:");
+        if self.sources_of(&id).iter().filter(|member| stores(member)).count() > 1 {
             return;
         }
         let _ = ui;
@@ -782,18 +793,11 @@ impl App {
                 if others.is_empty() {
                     return;
                 }
-                let members: Vec<(String, String)> = std::iter::once(&summary)
-                    .chain(&others)
-                    .map(|member| (member.id.to_string(), crumpet_fetch::merge::source_label(member)))
-                    .collect();
-                {
-                    let mut alternates = app.alternates.lock().unwrap();
-                    for (member, _) in &members {
-                        alternates.entry(member.clone()).or_insert_with(|| members.clone());
-                    }
-                }
+                let _ = summary;
                 if ui.global::<Store>().get_app().id == id.as_str() {
                     app.show_app_sources(ui);
+                    // Cards of it on the pages behind say so too.
+                    app.refresh(ui);
                 }
             },
         );
@@ -804,13 +808,7 @@ impl App {
     pub(crate) fn load_similar(self: &Arc<Self>, generation: u64) {
         let Some(summary) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.clone()) else { return };
         let id = summary.id.to_string();
-        let also: Vec<AppId> = self
-            .alternates
-            .lock()
-            .unwrap()
-            .get(&id)
-            .map(|members| members.iter().filter_map(|(other, _)| AppId::parse(other)).collect())
-            .unwrap_or_default();
+        let also: Vec<AppId> = self.sources_of(&id).iter().filter_map(|(other, _)| AppId::parse(other)).collect();
         self.job(
             move |app| {
                 let catalog = app.catalog();

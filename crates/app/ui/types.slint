@@ -527,6 +527,10 @@ export global Store {
     // Every source that has this app, when more than one does. `id` is the app's id at
     // that source and `on` marks the one this page is showing.
     in property <[SourceChoice]> app-sources;
+    // The same for a remote's one button: the sources' names in a line, the one the
+    // page is on first; and the id of the one a press of it goes to.
+    in property <string> sources-line;
+    in property <string> next-source;
     // The other ways to use the service this app belongs to, that work on this device
     // ("YouTube": VacuumTube, FreeTube, ...). On the service's own app, everything
     // else; on an app someone else made, the service's own.
@@ -1109,6 +1113,8 @@ export global Store {
     callback password-submit();
     callback password-cancel();
     callback open(string);
+    // The page of the open app from another of its sources (an id from `app-sources`).
+    callback switch-source(string);
     // Fetch everything in the category of this name ("" for none in particular).
     callback browse-category(string);
     // A row of apps (by its title) has come into view: its websites' icons may be fetched.

@@ -233,6 +233,8 @@
   "Free only",
   "From",
   "From its makers",
+  "From {}. Press to switch source",
+  "From:  {}",
   "GE-Proton",
   "GOG",
   "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Crumpet Store does not use. While a GOG game you started from Crumpet Store runs, Crumpet Store runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.",

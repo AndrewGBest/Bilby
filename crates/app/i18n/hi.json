@@ -2567,5 +2567,7 @@
  "Slint's software renderer": "Slint का सॉफ़्टवेयर रेंडरर",
  "This system's own packages": "इस सिस्टम के अपने पैकेज",
  "Websites that open like apps": "वेबसाइटें जो ऐप की तरह खुलती हैं",
- "Windows apps, from Microsoft's community list": "Windows ऐप, Microsoft की सामुदायिक सूची से"
+ "Windows apps, from Microsoft's community list": "Windows ऐप, Microsoft की सामुदायिक सूची से",
+ "From:  {}": "स्रोत:  {}",
+ "From {}. Press to switch source": "स्रोत: {}. स्रोत बदलने के लिए दबाएँ"
 }

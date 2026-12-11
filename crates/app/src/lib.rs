@@ -52,6 +52,7 @@ mod device;
 mod drawing;
 mod extras;
 mod models;
+mod one;
 mod pages;
 mod pictures;
 pub mod power;
@@ -567,7 +568,7 @@ pub struct App {
     pinned: Mutex<Option<SourceKind>>,
     /// For each app the last search found at several sources: every source's entry
     /// for it, as (app id, what to call the source).
-    alternates: Mutex<HashMap<String, Vec<(String, String)>>>,
+    // (Which sources are of one app is kept by Crumpet Fetch: see `one.rs`.)
     /// Why the entry the search showed for such an app is the one it showed, by
     /// that entry's id: the reason kept as the choice was made.
     lead_why: Mutex<HashMap<String, String>>,

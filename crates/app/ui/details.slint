@@ -31,7 +31,7 @@ component OtherSource inherits Rectangle {
                 primary: false;
                 font-size: Theme.text-small;
                 accessible-label: @tr("Install from {} instead", source.label);
-                clicked => { Store.open(source.id); }
+                clicked => { Store.switch-source(source.id); }
             }
         }
     }
@@ -1089,7 +1089,7 @@ component SourceRow inherits HorizontalLayout {
         accessible-label: source.on ? @tr("Installing from {}", source.label) : @tr("Switch to {}", source.label);
         clicked => {
             if (!source.on) {
-                Store.open(source.id);
+                Store.switch-source(source.id);
             }
         }
     }
@@ -1104,7 +1104,7 @@ component SourceRow inherits HorizontalLayout {
             accessible-label: source.on ? @tr("Installing from {}", source.label) : @tr("Switch to {}", source.label);
             clicked => {
                 if (!source.on) {
-                    Store.open(source.id);
+                    Store.switch-source(source.id);
                 }
             }
         }

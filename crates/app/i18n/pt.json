@@ -2567,5 +2567,7 @@
  "Slint's software renderer": "O renderizador por software do Slint",
  "This system's own packages": "Os pacotes do próprio sistema",
  "Websites that open like apps": "Sites que abrem como apps",
- "Windows apps, from Microsoft's community list": "Apps do Windows, da lista comunitária da Microsoft"
+ "Windows apps, from Microsoft's community list": "Apps do Windows, da lista comunitária da Microsoft",
+ "From:  {}": "De:  {}",
+ "From {}. Press to switch source": "De {}. Prima para mudar de fonte"
 }

@@ -1336,6 +1336,14 @@ msgctxt "TvShell"
 msgid "From its makers"
 msgstr "Von den Machern"
 
+msgctxt "TvShell"
+msgid "From {}. Press to switch source"
+msgstr "Quelle: {}. Drücken, um die Quelle zu wechseln"
+
+msgctxt "TvShell"
+msgid "From:  {}"
+msgstr "Quelle:  {}"
+
 msgctxt "SettingsCards"
 msgid "GE-Proton"
 msgstr "GE-Proton"

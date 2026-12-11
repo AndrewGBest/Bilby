@@ -860,6 +860,12 @@ impl App {
             found.push((last, card));
         }
         found.sort_by_key(|(last, _)| std::cmp::Reverse(*last));
+        // A game had at two stores is one game to carry on with: the copy played last.
+        let mut once = crate::one::Shown::default();
+        found.retain(|(_, card)| match AppId::parse(card.id.as_str()) {
+            Some(id) => once.first(&crumpet_fetch::model::AppSummary::new(id, card.name.to_string())),
+            None => true,
+        });
         found.truncate(MOST);
         // (Cards were made for every played game before this; a library's played games
         // are few enough for that.)

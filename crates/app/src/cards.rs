@@ -60,8 +60,13 @@ pub(crate) fn hue_of(id: &str) -> i32 {
 /// The colours of an app's other sources, for the dots beside its source's name: at
 /// most two, each source once, and not the colour of the one it is shown from.
 pub(crate) fn other_hues(lead: SourceKind, others: &[AppSummary]) -> ModelRc<i32> {
+    hues_beside(lead, others.iter().map(|other| other.id.source))
+}
+
+/// The same, from the sources themselves.
+pub(crate) fn hues_beside(lead: SourceKind, others: impl Iterator<Item = SourceKind>) -> ModelRc<i32> {
     let mut hues: Vec<i32> = Vec::new();
-    for hue in others.iter().map(|other| source_hue(other.id.source)) {
+    for hue in others.map(source_hue) {
         if hue != source_hue(lead) && !hues.contains(&hue) && hues.len() < 2 {
             hues.push(hue);
         }
@@ -232,6 +237,18 @@ impl App {
         // Shown as it is: then it is a card like any other.
         let mut card = self.card_open(app);
         card.adult = false;
+        // Known at other sources too (a search, a page or a list found so): said on
+        // the card wherever it is shown, as a search's own cards say it.
+        let id = app.id.to_string();
+        let others: Vec<SourceKind> = crumpet_fetch::merge::sources_of(&id)
+            .iter()
+            .filter(|member| !member.id.eq_ignore_ascii_case(&id))
+            .filter_map(|member| AppId::parse(&member.id).map(|id| id.source))
+            .collect();
+        if !others.is_empty() {
+            card.more_sources = others.len() as i32;
+            card.more_hues = hues_beside(app.id.source, others.into_iter());
+        }
         card
     }
 

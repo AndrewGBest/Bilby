@@ -2606,5 +2606,7 @@
  "Slint's software renderer": "Программная отрисовка Slint",
  "This system's own packages": "Собственные пакеты этой системы",
  "Websites that open like apps": "Сайты, которые открываются как приложения",
- "Windows apps, from Microsoft's community list": "Приложения Windows из списка сообщества Microsoft"
+ "Windows apps, from Microsoft's community list": "Приложения Windows из списка сообщества Microsoft",
+ "From:  {}": "Источник:  {}",
+ "From {}. Press to switch source": "Источник: {}. Нажмите, чтобы сменить источник"
 }

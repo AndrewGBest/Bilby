@@ -2567,5 +2567,7 @@
  "Slint's software renderer": "Slints Software-Renderer",
  "This system's own packages": "Die eigenen Pakete dieses Systems",
  "Websites that open like apps": "Websites, die sich wie Apps öffnen",
- "Windows apps, from Microsoft's community list": "Windows-Apps, aus Microsofts Community-Liste"
+ "Windows apps, from Microsoft's community list": "Windows-Apps, aus Microsofts Community-Liste",
+ "From:  {}": "Quelle:  {}",
+ "From {}. Press to switch source": "Quelle: {}. Drücken, um die Quelle zu wechseln"
 }

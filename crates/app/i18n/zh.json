@@ -2528,5 +2528,7 @@
  "Slint's software renderer": "Slint 的软件渲染器",
  "This system's own packages": "本系统自己的软件包",
  "Websites that open like apps": "像应用一样打开的网站",
- "Windows apps, from Microsoft's community list": "来自 Microsoft 社区列表的 Windows 应用"
+ "Windows apps, from Microsoft's community list": "来自 Microsoft 社区列表的 Windows 应用",
+ "From:  {}": "来源：  {}",
+ "From {}. Press to switch source": "来源：{}。按下可切换来源"
 }

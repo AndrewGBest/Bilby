@@ -1485,10 +1485,15 @@ export component TvShell inherits Rectangle {
     }
     // Something the app needs first, which the store can install (FUSE, Steam).
     property <bool> has-helper: Store.helper-id != "";
-    property <int> helper-idx: !has-helper ? -1 : has-files ? 3 : 2;
+    // The same thing from another source (a game at both game stores): one button
+    // beside Favourite that says where the page is from and goes to the next.
+    property <bool> has-from: Store.next-source != "";
+    property <int> from-idx: root.has-from ? 2 : -1;
+    property <int> files-idx: !has-files ? -1 : root.has-from ? 3 : 2;
+    property <int> helper-idx: !has-helper ? -1 : 2 + (root.has-from ? 1 : 0) + (has-files ? 1 : 0);
     property <bool> removable: Store.in-library || Store.can-uninstall;
-    property <int> remove-idx: !root.removable ? -1 : 2 + (has-files ? 1 : 0) + (has-helper ? 1 : 0);
-    property <int> base-last: 1 + (has-files ? 1 : 0) + (has-helper ? 1 : 0) + (root.removable ? 1 : 0);
+    property <int> remove-idx: !root.removable ? -1 : 2 + (root.has-from ? 1 : 0) + (has-files ? 1 : 0) + (has-helper ? 1 : 0);
+    property <int> base-last: 1 + (root.has-from ? 1 : 0) + (has-files ? 1 : 0) + (has-helper ? 1 : 0) + (root.removable ? 1 : 0);
     property <int> more-idx: root.has-more ? root.base-last + 1 : -1;
     property <int> last-act: root.base-last + (root.has-more ? 1 : 0);
     // "More": everything else an app's page can do, as one list down the screen,
@@ -1894,6 +1899,7 @@ export component TvShell inherits Rectangle {
     property <bool> remove-armed: false;
     changed act => { root.remove-armed = false; }
     changed last-act => { root.act = min(root.act, root.last-act); }
+    property <bool> switching: false;
     property <string> shown-id: Store.app.id;
     changed shown-id => {
         root.remove-armed = false;
@@ -1901,7 +1907,10 @@ export component TvShell inherits Rectangle {
         root.writing = false;
         root.rev = 0;
         root.ach = 0;
-        root.act = 0;
+        // Another source of the same thing was asked for with the page's own
+        // button: the highlight stays on it, to go on to the next or back.
+        root.act = root.switching && root.has-from ? root.from-idx : 0;
+        root.switching = false;
         root.files = false;
         root.ver-open = false;
         root.opt = 0;
@@ -2614,6 +2623,9 @@ export component TvShell inherits Rectangle {
                         root.press-main();
                     } else if (root.act == 1) {
                         Store.toggle-favourite();
+                    } else if (root.act == root.from-idx) {
+                        root.switching = true;
+                        Store.switch-source(Store.next-source);
                     } else if (root.act == root.remove-idx) {
                         if (root.remove-armed) {
                             root.remove-armed = false;
@@ -4376,15 +4388,32 @@ export component TvShell inherits Rectangle {
                             Store.toggle-favourite();
                         }
                     }
+                    if root.has-from : TvButton {
+                        u: root.u;
+                        text: @tr("From:  {}", Store.sources-line);
+                        accessible-role: button;
+                        accessible-label: @tr("From {}. Press to switch source", Store.sources-line);
+                        accessible-action-default => {
+                            root.act = root.from-idx;
+                            root.switching = true;
+                        Store.switch-source(Store.next-source);
+                        }
+                        focused: root.act == root.from-idx && !root.files && !root.reading && root.sec == 0 && root.zone != 1;
+                        clicked => {
+                            root.act = root.from-idx;
+                            root.switching = true;
+                        Store.switch-source(Store.next-source);
+                        }
+                    }
                     // The list it opens holds the other ways to use the service and the
                     // other sources, then this release's files. A website has no files,
                     // and still has the button when there is another way to use it.
                     if root.has-files : TvButton {
                         u: root.u;
                         text: root.choices == 0 ? @tr("Versions and files") : root.nfiles == 0 && Store.app-family.length > 0 ? @tr("Other ways to use {}", Store.app-family-name) : @tr("More choices");
-                        focused: root.act == 2 && !root.files && !root.reading && root.sec == 0 && root.zone != 1;
+                        focused: root.act == root.files-idx && !root.files && !root.reading && root.sec == 0 && root.zone != 1;
                         clicked => {
-                            root.act = 2;
+                            root.act = root.files-idx;
                             root.opt = 0;
                             root.reading = false;
                             root.files = true;

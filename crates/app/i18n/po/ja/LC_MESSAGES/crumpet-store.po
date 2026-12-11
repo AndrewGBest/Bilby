@@ -1336,6 +1336,14 @@ msgctxt "TvShell"
 msgid "From its makers"
 msgstr "開発元より"
 
+msgctxt "TvShell"
+msgid "From {}. Press to switch source"
+msgstr "入手元: {}。押すと入手元を切り替えます"
+
+msgctxt "TvShell"
+msgid "From:  {}"
+msgstr "入手元:  {}"
+
 msgctxt "SettingsCards"
 msgid "GE-Proton"
 msgstr "GE-Proton"

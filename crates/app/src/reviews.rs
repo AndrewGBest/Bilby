@@ -16,9 +16,8 @@ impl App {
             return Vec::new();
         }
         let mut ids = vec![id.clone()];
-        if let Some(members) = self.alternates.lock().unwrap().get(&id.to_string()) {
-            ids.extend(members.iter().filter_map(|(other, _)| AppId::parse(other)).filter(|other| other != id));
-        }
+        let members = self.sources_of(&id.to_string());
+        ids.extend(members.iter().filter_map(|(other, _)| AppId::parse(other)).filter(|other| other != id));
         let signed_in = |source: SourceKind| match source {
             SourceKind::Steam => self.steam.read().unwrap().is_some(),
             SourceKind::Gog => self.gog.read().unwrap().is_some(),
