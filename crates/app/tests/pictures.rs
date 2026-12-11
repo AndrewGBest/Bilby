@@ -79,7 +79,7 @@ fn start(root: &Path) -> Session {
     std::fs::write(dirs.config.join("store").join("demo-settings.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
     let downloads = Arc::new(AtomicUsize::new(0));
     let counter = downloads.clone();
-    let factory: CatalogFactory = Arc::new(move |platform, _settings, _dirs| {
+    let factory: CatalogFactory = Arc::new(move |platform, _settings, _token, _dirs| {
         let http: Arc<dyn Http> = Arc::new(WithPictures { downloads: counter.clone() });
         Arc::new(Catalog::new(platform.clone(), http, demo::index()))
     });

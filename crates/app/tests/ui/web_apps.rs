@@ -13,7 +13,7 @@ fn a_browser_installed_another_way_is_used_for_websites() {
     assert_eq!(s.store().get_warning(), "");
     s.press(Key::Return);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
-    assert_eq!(s.saved().library.len(), 1, "no second Crumpet Browser was fetched");
+    assert_eq!(s.saved().shared.library.len(), 1, "no second Crumpet Browser was fetched");
     assert!(!s.dirs.applications.exists());
     let entry = std::fs::read_to_string(s.dirs.menu.join("bilby-web-lichess-org.desktop")).unwrap();
     assert!(
@@ -36,7 +36,7 @@ fn a_browser_installed_another_way_is_used_for_websites() {
     s.app.open(&s.ui, "web:lichess.org");
     assert_eq!(s.store().get_warning(), "");
     s.press(Key::Return);
-    assert_eq!(s.saved().library.len(), 1);
+    assert_eq!(s.saved().shared.library.len(), 1);
     s.press(Key::Return);
     assert_eq!(s.web_opened.lock().unwrap().last().unwrap().0, folder.join("AppRun"));
 }

@@ -19,9 +19,9 @@
 //! oldest Android raised from 7 to 8 (`min_sdk_version = 26`), which is where the
 //! sound system they use begins. Never run there.]
 
+use crate::hls::{self, Codec};
 use crate::{App, AppWindow, Store};
 use crumpet_fetch::http::Http;
-use crumpet_fetch::video::{self, Codec};
 use slint::{ComponentHandle, Rgba8Pixel, SharedPixelBuffer};
 use std::cell::RefCell;
 use std::path::{Path, PathBuf};
@@ -138,14 +138,14 @@ fn ahead(
 fn pictures(
     http: &dyn Http,
     folder: &Path,
-    list: &video::Playlist,
+    list: &hls::Playlist,
     (pieces, starts): (Receiver<Result<Vec<u8>, String>>, Duration),
     frames: &SyncSender<Frame>,
     stop: &AtomicBool,
     cisco: &Path,
 ) -> Result<(), String> {
     use openh264::formats::YUVSource;
-    let track = video::track(&fetch(http, folder, &list.init, stop)?)
+    let track = hls::track(&fetch(http, folder, &list.init, stop)?)
         .ok_or("its video is of a kind Crumpet Store cannot read")?;
     let Codec::H264 { sets, length_size, .. } = &track.codec else {
         return Err("its video is of a kind Crumpet Store cannot decode".to_string());
@@ -175,13 +175,13 @@ fn pictures(
     for bytes in pieces {
         let bytes = bytes?;
         let mut first = true;
-        for (range, duration) in video::samples(&track, &bytes) {
+        for (range, duration) in hls::samples(&track, &bytes) {
             if stop.load(Ordering::SeqCst) {
                 return Ok(());
             }
             lasts = duration;
             let mut units = if std::mem::take(&mut first) { settings.clone() } else { Vec::new() };
-            units.extend(video::with_start_marks(&bytes[range], *length_size));
+            units.extend(hls::with_start_marks(&bytes[range], *length_size));
             // A picture that cannot be decoded is passed over; the next whole one mends it.
             if let Ok(Some(yuv)) = decoder.decode(&units) {
                 if !send(&yuv, duration) {
@@ -204,7 +204,7 @@ fn pictures(
 fn sound(
     http: &dyn Http,
     folder: &Path,
-    list: &video::Playlist,
+    list: &hls::Playlist,
     pieces: Receiver<Result<Vec<u8>, String>>,
     sink: &rodio::Player,
     stop: &AtomicBool,
@@ -213,7 +213,7 @@ fn sound(
     use symphonia_core::codecs::audio::{AudioCodecParameters, AudioDecoder, AudioDecoderOptions};
     use symphonia_core::packet::PacketRef;
     use symphonia_core::units::{Duration as Ticks, Timestamp};
-    let track = video::track(&fetch(http, folder, &list.init, stop)?)
+    let track = hls::track(&fetch(http, folder, &list.init, stop)?)
         .ok_or("its sound is of a kind Crumpet Store cannot read")?;
     let Codec::Aac { config, .. } = &track.codec else {
         return Err("its sound is of a kind Crumpet Store cannot decode".to_string());
@@ -240,7 +240,7 @@ fn sound(
         let bytes = bytes?;
         let mut heard: Vec<f32> = Vec::new();
         let (mut rate, mut channels) = (0, 0);
-        for (range, duration) in video::samples(&track, &bytes) {
+        for (range, duration) in hls::samples(&track, &bytes) {
             let packet = PacketRef::new(0, Timestamp::new(ticks as i64), Ticks::new(duration as u64), &bytes[range]);
             ticks += duration as u64;
             let Ok(decoded) = decoder.decode_ref(&packet) else { continue };
@@ -296,11 +296,11 @@ impl App {
         std::thread::spawn(move || {
             let outcome = (|| -> Result<(), String> {
                 let text = http.get(&list).map_err(|e| e.to_string())?;
-                let master = video::master(&text, &list);
-                let size = video::pick(&master.variants, view).ok_or("it is not a stream Crumpet Store can play")?;
-                let read = |url: &str| -> Result<video::Playlist, String> {
+                let master = hls::master(&text, &list);
+                let size = hls::pick(&master.variants, view).ok_or("it is not a stream Crumpet Store can play")?;
+                let read = |url: &str| -> Result<hls::Playlist, String> {
                     let text = http.get(url).map_err(|e| e.to_string())?;
-                    video::playlist(&text, url).ok_or_else(|| "it is not a stream Crumpet Store can play".to_string())
+                    hls::playlist(&text, url).ok_or_else(|| "it is not a stream Crumpet Store can play".to_string())
                 };
                 let seen = read(&size.url)?;
                 length_too.store((seen.length() * 1000.0) as u64, Ordering::SeqCst);

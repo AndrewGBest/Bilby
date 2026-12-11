@@ -12,11 +12,11 @@
 //! result back to the interface's thread. Under test the same code runs inline, so the
 //! tests exercise the real handlers.
 
+use crate::state::{Files, InstalledApp, State};
 use crumpet_fetch::catalog::UpdateStatus;
 use crumpet_fetch::index::Section as CoreSection;
 use crumpet_fetch::model::{AppDetails, AppId, AppSummary, SourceKind};
 use crumpet_fetch::platform::FormFactor;
-use crumpet_fetch::state::{Files, InstalledApp, State};
 use crumpet_fetch::{Catalog, Platform};
 use crumpet_fetch_install::install::{self, Dirs};
 use slint::{ComponentHandle, SharedString};
@@ -32,8 +32,14 @@ slint::include_modules!();
 // Starting up.
 #[cfg(not(target_os = "android"))]
 mod gamepad;
+mod hls;
 mod options;
+#[cfg(target_os = "linux")]
+mod provenance;
+mod room;
 mod script;
+pub mod state;
+mod translate;
 mod translating;
 mod tray;
 mod wiring;
@@ -245,7 +251,7 @@ pub struct App {
     osk: Mutex<osk::Model>,
     /// While a TV's keyboard is up: the page a phone on the home network can type
     /// into it from, and a count that tells an old wait for it to stop.
-    handoff: Mutex<Option<crumpet_fetch::handoff::Handoff>>,
+    handoff: Mutex<Option<crumpet_fetch_accounts::handoff::Handoff>>,
     handoff_generation: std::sync::atomic::AtomicU64,
     /// The stand-in that asks for the system's password on screen, where there is one.
     asking: Option<askpass::Asking>,
@@ -305,7 +311,7 @@ pub struct App {
     /// (two at once, of the same pack, would each undo the other's work).
     fetching_packs: std::sync::atomic::AtomicBool,
     /// Translates reviews on the device, with the language packs that are there.
-    translator: crumpet_fetch::translate::Translator,
+    translator: crate::translate::Translator,
     /// The reviews on the open page as they were written, in the order shown: what a
     /// translation is made from, and gone back to.
     reviews: Mutex<Vec<crumpet_fetch::ratings::Review>>,
@@ -563,7 +569,11 @@ impl App {
             match &self.state_unreadable {
                 Some(why) => Err(why.clone()),
                 // Sign-ins go to the keyring, where there is one, and not into the file.
-                None => self.keeper.stow(&state).save(&self.state_path).map_err(|e| e.to_string()),
+                None => {
+                    let mut written = state.clone();
+                    written.sign_ins = self.keeper.stow(&state.sign_ins);
+                    written.save(&self.state_path).map_err(|e| e.to_string())
+                }
             }
         };
         if let Err(e) = result {

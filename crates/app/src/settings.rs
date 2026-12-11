@@ -3,11 +3,11 @@
 
 use crate::gate::Guarded;
 use crate::options::Picked;
+use crate::state::Settings;
 use crate::text::{l, plural};
 use crate::{i18n, sound, App, AppWindow, Shell, SourceChoice, Store, Theme, WindowsApp, ICON_PNG};
 use crumpet_fetch::model::{AppId, SourceKind};
 use crumpet_fetch::platform::{FormFactor, Os};
-use crumpet_fetch::state::Settings;
 use crumpet_fetch::{Catalog, Platform};
 use crumpet_fetch_install::install::{self, Dirs};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
@@ -123,14 +123,19 @@ pub(crate) fn source_named(name: &str) -> Option<SourceKind> {
     AppId::parse(&format!("{name}:x")).map(|id| id.source)
 }
 
-pub(crate) fn make_catalog(platform: &Platform, demo: bool, settings: &Settings, dirs: &Dirs) -> Arc<Catalog> {
+pub(crate) fn make_catalog(
+    platform: &Platform,
+    demo: bool,
+    settings: &Settings,
+    token: &str,
+    dirs: &Dirs,
+) -> Arc<Catalog> {
     let mut catalog = if demo {
         Catalog::demo(platform.clone())
     } else {
         // A token typed into Settings wins over the environment.
-        let token = Some(settings.github_token.clone())
-            .filter(|t| !t.trim().is_empty())
-            .or_else(|| std::env::var("GITHUB_TOKEN").ok());
+        let token =
+            Some(token.to_string()).filter(|t| !t.trim().is_empty()).or_else(|| std::env::var("GITHUB_TOKEN").ok());
         // Prices are those of the country the person chose, else the system's own.
         let country = crumpet_fetch::region::country(&settings.country).unwrap_or_else(system_country);
         Catalog::live_in(platform.clone(), token, dirs.cache.clone(), &country)
@@ -184,7 +189,7 @@ impl App {
             _ => 2,
         });
         store.set_sync_folder(settings.sync_folder.as_str().into());
-        store.set_has_token(!settings.github_token.trim().is_empty());
+        store.set_has_token(!self.state().sign_ins.github_token.trim().is_empty());
         store.set_keys_in_file(self.keys_in_file);
         store.set_keys_in_keyring(self.keeper.all_in_keyring());
         store.set_keys_trouble(self.keeper.in_trouble());
@@ -381,7 +386,8 @@ impl App {
 
     pub(crate) fn rebuild_catalog(&self) {
         let settings = self.state().settings;
-        let fresh = (self.catalog_factory)(&self.platform.read().unwrap(), &settings, &self.dirs);
+        let token = self.state().shared.sign_ins.github_token;
+        let fresh = (self.catalog_factory)(&self.platform.read().unwrap(), &settings, &token, &self.dirs);
         // Ratings fetched earlier stay; the factory hands back a shared catalog, so the
         // old one's are passed on only where that is possible.
         let old = self.catalog();
@@ -612,7 +618,7 @@ impl App {
                         called = format!("{name} {n}");
                         n += 1;
                     }
-                    let own = crumpet_fetch::state::OwnSource { name: called.clone(), url: url.clone() };
+                    let own = crate::state::OwnSource { name: called.clone(), url: url.clone() };
                     app.update_state(ui, |state| state.settings.own_sources.push(own));
                     app.rebuild_catalog();
                     app.collections.lock().unwrap().clear();
@@ -650,7 +656,7 @@ impl App {
             return;
         }
         store.set_storage_measuring(true);
-        let (downloads, library) = (self.downloads_folder(), self.state().library);
+        let (downloads, library) = (self.downloads_folder(), self.state().shared.library);
         self.job(
             move |app| crumpet_fetch_install::storage::measure(&app.dirs, &downloads, &library),
             |app, ui, report| {
@@ -933,8 +939,8 @@ impl App {
     }
 
     /// At the start: the settings file was not what it should be, and what became of it.
-    pub(crate) fn say_how_settings_opened(&self, ui: &AppWindow, opened: &crumpet_fetch::state::Opened) {
-        use crumpet_fetch::state::Opened;
+    pub(crate) fn say_how_settings_opened(&self, ui: &AppWindow, opened: &crate::state::Opened) {
+        use crate::state::Opened;
         match opened {
             Opened::Read | Opened::Fresh => {}
             Opened::SetAside(aside) => self.toast(
@@ -1048,10 +1054,10 @@ impl App {
 
 impl App {
     /// Take in what Bilby copied for Crumpet Store, on Android (see
-    /// `crumpet_fetch::state::from_moving`): its library, favourites and settings join
+    /// `crate::state::from_moving`): its library, favourites and settings join
     /// what is here. Sign-ins never come across: the person signs in again.
     pub fn paste_from_bilby(&self, ui: &AppWindow, text: &str) {
-        let Some(moved) = crumpet_fetch::state::from_moving(text) else {
+        let Some(moved) = crate::state::from_moving(text) else {
             self.toast(
                 ui,
                 "That is not what Bilby copied. In Bilby, press Copy for Crumpet Store, then paste it here.",
@@ -1060,28 +1066,25 @@ impl App {
             return;
         };
         self.update_state(ui, |state| {
-            for app in moved.library {
+            for app in moved.shared.library {
                 if state.installed(&app.id).is_none() {
                     state.library.push(app);
                 }
             }
-            for favourite in moved.favourites {
+            for favourite in moved.shared.favourites {
                 if !state.favourites.iter().any(|one| one.id.eq_ignore_ascii_case(&favourite.id)) {
                     state.favourites.push(favourite);
                 }
             }
-            // Bilby's choices, but this device's own sign-ins (none come across).
+            // Bilby's choices, but this device's own PIN (and its sign-ins, which are
+            // the shared library's and were never in what Bilby copied).
             let mut settings = moved.settings;
             let here = &state.settings;
-            settings.github_token = here.github_token.clone();
-            settings.indexers_key = here.indexers_key.clone();
-            settings.qbittorrent_password = here.qbittorrent_password.clone();
-            settings.keys_id = here.keys_id.clone();
             settings.pin_hash = here.pin_hash.clone();
             settings.pin_salt = here.pin_salt.clone();
             settings.welcomed = true;
             state.settings = settings;
-            state.accepted = moved.accepted;
+            state.accepted = moved.shared.accepted;
             if state.recent_searches.is_empty() {
                 state.recent_searches = moved.recent_searches;
             }

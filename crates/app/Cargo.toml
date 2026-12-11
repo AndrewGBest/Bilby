@@ -35,6 +35,14 @@ slint = { version = "1.19", default-features = false, features = ["std", "compat
 png = "0.18"
 # Translations are kept as JSON; the system says which language it is set to.
 serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+# Translating reviews on the device, with the models Firefox's translator uses. Its
+# scalar kernel only ("portable"): pure Rust, the same on every system, and no
+# instruction a processor might lack. Pinned: it reads one generation of model files.
+fxtranslate = { version = "=0.5.0", default-features = false, features = ["portable", "icu-segmenter"] }
+# A language pack's checksums, and unpacking it.
+sha2 = "0.11"
+ruzstd = "0.9.1"
 sys-locale = "0.3"
 # App pictures are PNGs or JPEGs. Slint's own "image-default-formats" would pull in every
 # format the image crate knows (AVIF, EXR, WebP, ...); two decoders are enough.
@@ -69,6 +77,10 @@ symphonia-codec-aac = "0.6"
 wayland-client = "0.31"
 wayland-backend = { version = "0.3", features = ["client_system"] }
 wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+# Checking that an update of Crumpet Store itself was built by its own release workflow
+# (GitHub's build attestation, signed through Sigstore). Linux only: that is where
+# Crumpet Store updates itself, as an AppImage. Its cryptography (aws-lc) is built from C.
+sigstore-verify = { version = "0.18", default-features = false, features = ["aws-lc-rs"] }
 
 # The window for signing in to another store on its own page. On Linux it is a separate
 # program (crumpet-fetch-signin), so the store starts without the web engine being installed.
@@ -143,3 +155,7 @@ config_changes = "orientation|screenSize|screenLayout|keyboard|keyboardHidden|na
 [[package.metadata.android.application.activity.intent_filter]]
 actions = ["android.intent.action.MAIN"]
 categories = ["android.intent.category.LAUNCHER", "android.intent.category.LEANBACK_LAUNCHER"]
+
+# How much room is left on the device (src/room.rs).
+[target.'cfg(any(target_os = "linux", target_os = "android", target_os = "macos"))'.dependencies]
+libc = "0.2"

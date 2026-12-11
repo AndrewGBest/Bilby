@@ -248,7 +248,7 @@ impl App {
                         match outcome {
                             Ok(Some(token)) => {
                                 app.update_state(ui, |state| {
-                                    state.settings.github_token = token;
+                                    state.sign_ins.github_token = token;
                                     state.settings.github_writes = writes;
                                 });
                                 app.rebuild_catalog();
@@ -406,7 +406,7 @@ impl App {
     /// `crumpet_fetch_accounts::sealed`). For a TV with a remote and no keyboard, and for whoever
     /// would rather not type a password with one.
     pub fn gog_signin_phone(self: &Arc<Self>, ui: &AppWindow) {
-        use crumpet_fetch::handoff;
+        use crumpet_fetch_accounts::handoff;
         use crumpet_fetch_accounts::sealed;
         let generation = self.gog_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
@@ -669,7 +669,7 @@ impl App {
         let count = account.owned.len();
         self.key_for_another_account(ui, &account.steamid);
         // Signed in just now: the next quiet look is a day away, and nothing is owed.
-        self.note_steam_refreshed(crumpet_fetch::state::now_unix(), "ok");
+        self.note_steam_refreshed(crate::state::now_unix(), "ok");
         self.take_steam_account(ui, account, false);
         self.toast(ui, &format!("Signed in to Steam. {count} games and tools are in your library."), false);
     }
@@ -742,7 +742,7 @@ impl App {
         if !(keyed || session.is_dir()) || ui.global::<Store>().get_steam_state() != 0 {
             return;
         }
-        let now = crumpet_fetch::state::now_unix();
+        let now = crate::state::now_unix();
         if self.steam_refreshed().is_some_and(|(at, _)| now.saturating_sub(at) < EVERY) {
             return;
         }

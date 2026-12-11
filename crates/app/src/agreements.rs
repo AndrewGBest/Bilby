@@ -66,7 +66,7 @@ impl App {
             self.toast(ui, "One moment: Crumpet Store is still finding out what this needs.", false);
             return true;
         };
-        let accepted = self.state().accepted;
+        let accepted = self.state().shared.accepted;
         let owed: Vec<Agreement> = agreements::not_yet(&wanted, &accepted).into_iter().cloned().collect();
         if owed.is_empty() {
             return false;
@@ -86,7 +86,7 @@ impl App {
 
     /// The person accepted these: kept with the day, never asked again.
     pub(crate) fn accept(&self, ui: &AppWindow, owed: Vec<Agreement>) {
-        let on = crumpet_fetch::model::date_from_unix(crumpet_fetch::state::now_unix() as i64);
+        let on = crumpet_fetch::model::date_from_unix(crate::state::now_unix() as i64);
         self.update_state(ui, move |state| {
             for agreement in owed {
                 if !state.accepted.iter().any(|done| done.agreement.key == agreement.key) {
@@ -99,7 +99,7 @@ impl App {
 
     /// The keys of every agreement the person accepted, for an install to go by.
     pub(crate) fn accepted_keys(&self) -> Vec<String> {
-        self.state().accepted.into_iter().map(|done| done.agreement.key).collect()
+        self.state().shared.accepted.into_iter().map(|done| done.agreement.key).collect()
     }
 }
 

@@ -83,7 +83,7 @@ fn start(seed: &str) -> Session {
     std::fs::write(dirs.config.join("store").join("demo-settings.json"), seed).unwrap();
     let mood = Arc::new(AtomicU8::new(ONLINE));
     let factory_mood = mood.clone();
-    let factory: CatalogFactory = Arc::new(move |platform, _settings, _dirs| {
+    let factory: CatalogFactory = Arc::new(move |platform, _settings, _token, _dirs| {
         let http: Arc<dyn Http> = Arc::new(Moody { mood: factory_mood.clone() });
         Arc::new(Catalog::new(platform.clone(), http, demo::index()))
     });

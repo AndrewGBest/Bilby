@@ -234,7 +234,7 @@ fn on_a_linux_tv_a_website_is_added_and_opened_like_an_app() {
     assert!(s.store().get_install_message().contains("Crumpet Browser was installed for it"));
     let browser = s.dirs.applications.join("Crumpet-Browser-x86_64.AppImage");
     assert!(browser.is_file(), "Crumpet Browser was fetched and placed");
-    let library: Vec<String> = s.saved().library.iter().map(|a| a.id.clone()).collect();
+    let library: Vec<String> = s.saved().shared.library.iter().map(|a| a.id.clone()).collect();
     assert_eq!(library, ["web:lichess.org", "github:OnCrumpet/Crumpet-Browser"], "both are in the library");
     assert!(s.dirs.menu.join("bilby-github-oncrumpet-crumpet-browser.desktop").exists());
 
@@ -245,7 +245,7 @@ fn on_a_linux_tv_a_website_is_added_and_opened_like_an_app() {
     s.press(Key::Return);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     assert!(!s.store().get_install_message().contains("Crumpet Browser was installed"));
-    assert_eq!(s.saved().library[0].id, "web:lichess.org");
+    assert_eq!(s.saved().shared.library[0].id, "web:lichess.org");
     let entry = std::fs::read_to_string(s.dirs.menu.join("bilby-web-lichess-org.desktop")).unwrap();
     assert!(entry.contains("Name=Lichess\n"), "{entry}");
     assert!(entry.contains("Crumpet-Browser-x86_64.AppImage\" \"--url=https://lichess.org/\"\n"), "{entry}");
@@ -401,7 +401,7 @@ fn the_tv_layout_has_a_way_back_that_a_remote_can_reach() {
     press(Key::Return);
     assert_eq!(ui.get_effective(), Shell::Desktop);
     assert_eq!(
-        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+        State::load(&crumpet_store::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
             .settings
             .interface,
         "desktop"
@@ -454,9 +454,9 @@ fn a_tv_remote_reaches_settings_and_can_remove_an_app() {
         s.press(Key::RightArrow);
     }
     s.press(Key::Return);
-    assert!(s.has("Confirm") && s.saved().library.len() == 1, "the first OK only asks");
+    assert!(s.has("Confirm") && s.saved().shared.library.len() == 1, "the first OK only asks");
     s.press(Key::Return);
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
     assert!(!s.store().get_in_library() && !s.has("Remove"));
 }
 
@@ -579,13 +579,13 @@ fn on_a_tv_steam_sign_in_happens_in_the_browser_which_hands_the_list_back() {
     assert!(!browser.exists());
     s.store().invoke_steam_signin();
     assert!(browser.is_file(), "{}", s.store().get_toast());
-    assert_eq!(s.saved().library[0].id, "github:OnCrumpet/Crumpet-Browser");
+    assert_eq!(s.saved().shared.library[0].id, "github:OnCrumpet/Crumpet-Browser");
     let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Crumpet Browser was started");
     assert_eq!(program, browser);
     assert!(args.starts_with("--hand-back=steam-library --hand-back-to="), "{args}");
     assert!(args.ends_with("--url=https://store.steampowered.com/login/?redir=&redir_ssl=1"), "{args}");
     assert!(s.store().get_steam_signed_in());
-    assert_eq!(s.saved().steam.unwrap().owned, [440, 570]);
+    assert_eq!(s.saved().shared.steam.unwrap().owned, [440, 570]);
     assert!(!s.dirs.cache.join("hand-back").join("steam.json").exists(), "the answer is removed once read");
 }
 
@@ -723,7 +723,7 @@ fn a_browser_that_cannot_be_started_does_not_stop_a_gog_sign_in() {
     assert!(dirs.config.join("gog-session").join("cookies").exists(), "the store's own window was used");
     assert!(store.get_gog_signed_in(), "{}", store.get_toast());
     // The Crumpet Browser that was fetched for it is in the library all the same.
-    assert!(State::load(&crumpet_fetch::state::Files::of(&dirs.config, "store", true))
+    assert!(State::load(&crumpet_store::state::Files::of(&dirs.config, "store", true))
         .library
         .iter()
         .any(|app| app.id == "github:OnCrumpet/Crumpet-Browser"));

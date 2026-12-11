@@ -29,7 +29,7 @@ fn a_flathub_app_is_found_installed_opened_and_removed() {
         std::fs::read_to_string(&log).unwrap().trim(),
         "install --assumeyes --or-update flathub io.quillpad.Quillpad"
     );
-    assert_eq!(s.saved().library[0].id, "flathub:io.quillpad.Quillpad");
+    assert_eq!(s.saved().shared.library[0].id, "flathub:io.quillpad.Quillpad");
 
     // Now the button opens it, through Flatpak.
     assert!(s.store().get_can_open());
@@ -83,7 +83,7 @@ fn a_flatpak_bundle_is_opened_installed_again_and_removed() {
 
     // The library knows which Flatpak it became, so the page opens it instead of
     // offering to install it again.
-    assert_eq!(s.saved().library[0].flatpak, "org.driftnotes.Drift");
+    assert_eq!(s.saved().shared.library[0].flatpak, "org.driftnotes.Drift");
     assert!(s.store().get_can_open());
     assert!(!s.has("Install again"));
     s.app.launch(&s.ui);
@@ -111,7 +111,7 @@ fn a_flatpak_installed_by_something_else_is_recognised() {
     assert_eq!(s.store().get_installed_version(), "installed");
     assert!(s.store().get_can_open(), "it can be opened even though this store did not install it");
     assert!(s.has("Open Sundial"));
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
 }
 
 #[test]

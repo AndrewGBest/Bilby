@@ -9,11 +9,11 @@ use crate::pictures::{own_icon, OWN_PICTURE};
 use crate::settings::{
     apply_language, form_for, make_catalog, shell_chosen, source_named, system_language, theme_mode, Change,
 };
+use crate::state::{Settings, State};
 use crate::text::l;
 use crate::{askpass, i18n, osk, sound, App, AppWindow, Current, Elsewhere, Fact, Shell, Store, Theme, UpdateTable};
 use crumpet_fetch::model::{AppId, SourceKind};
 use crumpet_fetch::platform::FormFactor;
-use crumpet_fetch::state::{Settings, State};
 use crumpet_fetch::{Error, Platform};
 use crumpet_fetch_install::install::{self, Dirs};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
@@ -59,16 +59,16 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     // device asks it: the demo and a preview of another device keep to a file of their
     // own, and a test says where.
     let real = options.platform.is_none() && !options.demo;
-    if real && state.settings.keys_id.is_empty() {
-        state.settings.keys_id = crumpet_fetch_accounts::sync::new_device_id();
+    if real && state.sign_ins.keys_id.is_empty() {
+        state.sign_ins.keys_id = crumpet_fetch_accounts::sync::new_device_id();
     }
     let vault: Arc<dyn crumpet_fetch_accounts::secrets::Vault> = match &options.vault {
         Some(vault) => vault.clone(),
-        None if real => crumpet_fetch_accounts::secrets::open(&dirs.config, &state.settings.keys_id),
+        None if real => crumpet_fetch_accounts::secrets::open(&dirs.config, &state.sign_ins.keys_id),
         None => Arc::new(crumpet_fetch_accounts::secrets::FileVault::new(dirs.config.join("secrets.json"))),
     };
     let keeper = crumpet_fetch_accounts::secrets::Keeper::new(vault);
-    keeper.fill(&mut state.settings, crumpet_fetch_accounts::secrets::AT_START);
+    keeper.fill(&mut state.sign_ins, crumpet_fetch_accounts::secrets::AT_START);
     // Worth saying only where a keyring could be had: a phone keeps each app's files
     // from the others by itself.
     let keys_in_file = keeper.place() == crumpet_fetch_accounts::secrets::Place::File
@@ -102,8 +102,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             .unwrap_or_else(|| options.platform.is_none() && crumpet_fetch::platform::controller_attached());
     let demo = options.demo;
     let catalog_factory: CatalogFactory = options.catalog_factory.clone().unwrap_or_else(|| {
-        Arc::new(move |platform: &Platform, settings: &Settings, dirs: &Dirs| {
-            make_catalog(platform, demo, settings, dirs)
+        Arc::new(move |platform: &Platform, settings: &Settings, token: &str, dirs: &Dirs| {
+            make_catalog(platform, demo, settings, token, dirs)
         })
     });
     // The language: what was asked for this once, else what was chosen in Settings,
@@ -117,7 +117,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         .filter(|code| !code.is_empty())
         .unwrap_or_else(|| system_language(options.platform.is_none()).to_string());
     i18n::set_language(&language);
-    let catalog = catalog_factory(&platform, &state.settings, &dirs);
+    let catalog = catalog_factory(&platform, &state.settings, &state.sign_ins.github_token, &dirs);
 
     let ui = AppWindow::new()?;
     // Slint's own text follows, now that there is a window to follow it.
@@ -178,7 +178,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         inline: options.inline,
         dirs,
         state_unreadable: match &opened {
-            crumpet_fetch::state::Opened::Unreadable(why) => Some(why.clone()),
+            crate::state::Opened::Unreadable(why) => Some(why.clone()),
             _ => None,
         },
         state_path,
@@ -274,7 +274,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             })
         }),
         fetching_packs: std::sync::atomic::AtomicBool::new(false),
-        translator: crumpet_fetch::translate::Translator::new(packs_folder),
+        translator: crate::translate::Translator::new(packs_folder),
         reviews: Mutex::new(Vec::new()),
         in_tray: std::sync::atomic::AtomicBool::new(false),
         offered: std::sync::atomic::AtomicBool::new(false),
@@ -359,8 +359,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     app.note_self(&ui);
     app.say_how_settings_opened(&ui, &opened);
     app.scan_installed(&ui);
-    *app.steam.write().unwrap() = app.state().steam;
-    *app.gog.write().unwrap() = app.state().gog;
+    *app.steam.write().unwrap() = app.state().shared.steam;
+    *app.gog.write().unwrap() = app.state().shared.gog;
     app.share_gog_library();
     app.name_gog_games();
     // What was played while GOG could not be told, or as the store was last closed.
@@ -646,7 +646,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         let cleared = token.is_empty();
         // A token typed in may write or may not: Crumpet Store asks before it counts on it.
         app.update_state(ui, |state| {
-            state.settings.github_token = token;
+            state.sign_ins.github_token = token;
             state.settings.github_writes = false;
         });
         app.rebuild_catalog();

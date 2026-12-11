@@ -2,11 +2,11 @@
 
 use crate::gate::Guarded;
 use crate::options::Options;
+use crate::state::{now_unix, InstalledApp, State};
 use crate::text::{l, plural};
 use crate::{i18n, instance, App, AppWindow, Store, Waiting};
 use crumpet_fetch::catalog::UpdateStatus;
 use crumpet_fetch::model::{AppId, AppSummary, SourceKind};
-use crumpet_fetch::state::{now_unix, InstalledApp, State};
 use crumpet_fetch_install::install::{self, Dirs};
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
@@ -123,7 +123,7 @@ impl App {
         }
         // Asked once about everything, not about each half as it comes in: wait until
         // both the apps and the system have been looked at.
-        let apps_unknown = self.last_checked.load(Ordering::SeqCst) == 0 && !self.state().library.is_empty();
+        let apps_unknown = self.last_checked.load(Ordering::SeqCst) == 0 && !self.state().shared.library.is_empty();
         let system_unknown = self.system_check.lock().unwrap().is_none() && !self.system.managers.is_empty();
         if apps_unknown || system_unknown {
             return;
@@ -336,8 +336,13 @@ impl App {
 
     pub fn check_updates(self: &Arc<Self>, ui: &AppWindow, announce: bool) {
         let store = ui.global::<Store>();
-        let apps: Vec<(AppId, String)> =
-            self.state().library.iter().filter_map(|a| Some((AppId::parse(&a.id)?, a.version.clone()))).collect();
+        let apps: Vec<(AppId, String)> = self
+            .state()
+            .shared
+            .library
+            .iter()
+            .filter_map(|a| Some((AppId::parse(&a.id)?, a.version.clone())))
+            .collect();
         if apps.is_empty() || store.get_checking_updates() {
             return;
         }

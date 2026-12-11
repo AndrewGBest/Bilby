@@ -4,12 +4,12 @@
 use crate::cards::HIDDEN_BASE;
 use crate::gate::Guarded;
 use crate::options::Picked;
+use crate::state::{now_unix, InstalledApp};
 use crate::text::{l, plural};
 use crate::{App, AppWindow, Store, Waiting, ICON_PNG};
 use crumpet_fetch::catalog::UpdateStatus;
 use crumpet_fetch::model::{AppId, AppSummary, SourceKind};
 use crumpet_fetch::platform::{FormFactor, Os};
-use crumpet_fetch::state::{now_unix, InstalledApp};
 use crumpet_fetch::Error;
 use crumpet_fetch_install::install::{self, Action, Dirs};
 use slint::{ComponentHandle, SharedString};
@@ -515,7 +515,7 @@ impl App {
                     // download is then held to that file's checksum.
                     #[cfg(target_os = "linux")]
                     if app.real_device && app.store_app.as_ref().is_some_and(|own| *own == log_id) {
-                        crumpet_fetch::provenance::check(
+                        crate::provenance::check(
                             http.as_ref(),
                             &log_id.key,
                             install::checkable_digest(&work_option.asset),

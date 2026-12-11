@@ -92,7 +92,7 @@ impl App {
     /// there the next time the store is opened.
     pub(crate) fn keep_torrents(&self, ui: &AppWindow) {
         let known = torrent::all_remembered();
-        if self.state().torrents != known {
+        if self.state().shared.torrents != known {
             self.update_state(ui, |state| state.torrents = known);
         }
     }
@@ -207,7 +207,7 @@ impl App {
         Some(crumpet_fetch_install::qbittorrent::Connection {
             address: settings.qbittorrent_address,
             name: settings.qbittorrent_name,
-            password: settings.qbittorrent_password,
+            password: self.state().shared.sign_ins.qbittorrent_password,
         })
     }
 
@@ -230,8 +230,10 @@ impl App {
         if settings.indexers_address.trim().is_empty() {
             return None;
         }
-        let connection =
-            crumpet_fetch::indexers::Connection { address: settings.indexers_address, key: settings.indexers_key };
+        let connection = crumpet_fetch::indexers::Connection {
+            address: settings.indexers_address,
+            key: self.state().shared.sign_ins.indexers_key,
+        };
         Some((connection, kind))
     }
 
@@ -240,7 +242,7 @@ impl App {
         let store = ui.global::<Store>();
         let settings = self.state().settings;
         store.set_indexers_address(settings.indexers_address.clone().as_str().into());
-        store.set_indexers_has_key(!settings.indexers_key.is_empty());
+        store.set_indexers_has_key(!self.state().sign_ins.indexers_key.is_empty());
         store.set_indexers_connected(self.indexers().is_some());
         store.set_archive_search(!settings.archive_off);
         store.set_archive_unstated(!settings.archive_stated_only);
@@ -258,9 +260,9 @@ impl App {
             state.settings.indexers_kind = String::new();
             state.settings.indexers_address = address;
             if forget || (moved && key.is_empty()) {
-                state.settings.indexers_key = String::new();
+                state.sign_ins.indexers_key = String::new();
             } else if !key.is_empty() {
-                state.settings.indexers_key = key;
+                state.sign_ins.indexers_key = key;
             }
         });
         self.show_indexers(ui);
@@ -270,8 +272,10 @@ impl App {
             return;
         }
         let settings = self.state().settings;
-        let connection =
-            crumpet_fetch::indexers::Connection { address: settings.indexers_address, key: settings.indexers_key };
+        let connection = crumpet_fetch::indexers::Connection {
+            address: settings.indexers_address,
+            key: self.state().shared.sign_ins.indexers_key,
+        };
         store.set_indexers_status(l("Asking it…"));
         self.job(
             move |app| {
@@ -312,7 +316,7 @@ impl App {
         store.set_torrent_share(settings.torrent_share);
         store.set_qbittorrent_address(settings.qbittorrent_address.as_str().into());
         store.set_qbittorrent_name(settings.qbittorrent_name.as_str().into());
-        store.set_qbittorrent_has_password(!settings.qbittorrent_password.is_empty());
+        store.set_qbittorrent_has_password(!self.state().sign_ins.qbittorrent_password.is_empty());
     }
 
     /// Torrents go to Crumpet Store's own client (0), the device's torrent app (1) or the
@@ -425,12 +429,12 @@ impl App {
             state.settings.torrent_client = "qbittorrent".to_string(); // (not shown)
                                                                        // A password saved for one address is never handed to another.
             if state.settings.qbittorrent_address != address && password.is_empty() {
-                state.settings.qbittorrent_password = String::new();
+                state.sign_ins.qbittorrent_password = String::new();
             }
             state.settings.qbittorrent_address = address;
             state.settings.qbittorrent_name = name;
             if !password.is_empty() {
-                state.settings.qbittorrent_password = password;
+                state.sign_ins.qbittorrent_password = password;
             }
         });
         self.show_torrent_client(ui);

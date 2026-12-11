@@ -1,11 +1,11 @@
 //! Tiles: one app as the lists on every page show it.
 
 use crate::pictures::{large_picture_for, own_icon, picture_for};
+use crate::state::{Favourite, InstalledApp};
 use crate::text::{counted, initials, l, ratings_text};
 use crate::{i18n, App, AppCard, OptionRow, Store};
 use crumpet_fetch::catalog::UpdateStatus;
 use crumpet_fetch::model::{human_size, AppId, AppSummary, InstallOption, SourceKind};
-use crumpet_fetch::state::{Favourite, InstalledApp};
 use crumpet_fetch_install::install::{self, Action};
 use slint::{Model, ModelRc, SharedString, VecModel};
 

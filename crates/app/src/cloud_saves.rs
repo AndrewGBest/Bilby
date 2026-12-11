@@ -131,7 +131,7 @@ impl App {
                 }
             }
             Some(keep) => {
-                let now = gog_saves::utc_time(crumpet_fetch::state::now_unix());
+                let now = gog_saves::utc_time(crate::state::now_unix());
                 match gog_saves::sync(http.as_ref(), &cloud, &places, &agreed, &folder.join("aside"), keep, &now)? {
                     Synced::BothChanged { .. } => (differ().to_string(), true),
                     Synced::Moved { sent, fetched, kept_aside } => {

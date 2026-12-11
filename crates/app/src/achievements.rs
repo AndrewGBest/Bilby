@@ -166,7 +166,7 @@ impl App {
         let store = ui.global::<Store>();
         let earned = list.iter().filter(|one| one.earned.is_some()).count();
         let total = list.len();
-        let now = crumpet_fetch::state::now_unix();
+        let now = crate::state::now_unix();
         let rows: Vec<crate::AchievementRow> = list
             .iter()
             .filter(|one| one.earned.is_some() || !one.hidden)

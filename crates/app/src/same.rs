@@ -105,7 +105,7 @@ impl App {
             self.toast(ui, "You have already sent this. Thank you.", false);
             return;
         }
-        let token = settings.github_token.trim().to_string();
+        let token = self.state().sign_ins.github_token.trim().to_string();
         if token.is_empty() || !settings.github_writes {
             store.set_same_state(ASKING);
             return;

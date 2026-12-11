@@ -1,15 +1,15 @@
 //! Translating a review into the person's language, on the device.
 //!
 //! A review that is not in the person's language says which it is in, and can be
-//! translated where it stands (`crumpet_fetch::translate`). The first translation from
+//! translated where it stands (`crate::translate`). The first translation from
 //! or into a language needs that language's pack, some 15 to 37 MB: the person is
 //! asked before it is fetched, and told what it is and that the translating itself
 //! happens on the device. Nothing of a review is ever sent anywhere.
 
 use crate::gate::Guarded;
 use crate::text::l;
+use crate::translate;
 use crate::{App, AppWindow, ReviewRow, Store};
-use crumpet_fetch::translate;
 use slint::{ComponentHandle, Model};
 use std::sync::atomic::Ordering;
 use std::sync::Arc;

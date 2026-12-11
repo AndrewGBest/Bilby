@@ -1563,12 +1563,10 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 
 [[package]]
 name = "crumpet-fetch"
-version = "0.7.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.7.0#72d58b84473a34a464f48c94825fa8bd2e92cf4a"
+version = "0.8.0"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?branch=settings-out#72a2cd7a18dd3b2d1bcd75eac8ade9cfa1b4824c"
 dependencies = [
  "flate2",
- "fxtranslate",
- "getrandom 0.3.4",
  "libc",
  "lz4_flex",
  "md-5",
@@ -1578,15 +1576,14 @@ dependencies = [
  "serde_json",
  "sha1",
  "sha2 0.11.3",
- "sigstore-verify",
  "tar",
  "ureq",
 ]
 
 [[package]]
 name = "crumpet-fetch-accounts"
-version = "0.7.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.7.0#72d58b84473a34a464f48c94825fa8bd2e92cf4a"
+version = "0.8.0"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?branch=settings-out#72a2cd7a18dd3b2d1bcd75eac8ade9cfa1b4824c"
 dependencies = [
  "aes-gcm",
  "crumpet-fetch",
@@ -1600,8 +1597,8 @@ dependencies = [
 
 [[package]]
 name = "crumpet-fetch-install"
-version = "0.7.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.7.0#72d58b84473a34a464f48c94825fa8bd2e92cf4a"
+version = "0.8.0"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?branch=settings-out#72a2cd7a18dd3b2d1bcd75eac8ade9cfa1b4824c"
 dependencies = [
  "bzip2-rs",
  "crumpet-fetch",
@@ -1621,8 +1618,8 @@ dependencies = [
 
 [[package]]
 name = "crumpet-fetch-signin"
-version = "0.7.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.7.0#72d58b84473a34a464f48c94825fa8bd2e92cf4a"
+version = "0.8.0"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?branch=settings-out#72a2cd7a18dd3b2d1bcd75eac8ade9cfa1b4824c"
 dependencies = [
  "serde_json",
  "tao",
@@ -1637,15 +1634,21 @@ dependencies = [
  "crumpet-fetch-accounts",
  "crumpet-fetch-install",
  "crumpet-fetch-signin",
+ "fxtranslate",
  "gilrs",
  "i-slint-backend-testing",
  "i-slint-core",
  "image",
  "jni 0.22.4",
+ "libc",
  "openh264",
  "png",
  "rodio",
+ "ruzstd",
+ "serde",
  "serde_json",
+ "sha2 0.11.3",
+ "sigstore-verify",
  "skrifa 0.50.0",
  "slint",
  "slint-build",
@@ -9472,7 +9475,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.61.2",
+ "windows-sys 0.48.0",
 ]
 
 [[package]]

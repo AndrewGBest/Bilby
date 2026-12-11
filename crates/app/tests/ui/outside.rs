@@ -336,5 +336,5 @@ fn a_package_from_the_aur_is_updated_from_the_library_with_no_terminal() {
     assert_eq!(s.store().get_updates_waiting(), before - 1);
     assert_eq!(s.store().get_installed_version(), "9.9-1");
     assert!(!s.store().get_outside_update());
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
 }

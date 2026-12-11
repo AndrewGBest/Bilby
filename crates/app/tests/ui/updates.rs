@@ -20,7 +20,7 @@ fn updates_are_found_and_applied() {
     // One click updates in place: no detour through the app page.
     s.click("Update Kestrel");
     assert!(!s.store().get_details_open());
-    assert_eq!(s.saved().library[0].version, "v1.21.0");
+    assert_eq!(s.saved().shared.library[0].version, "v1.21.0");
     assert_eq!(s.store().get_updates_count(), 0);
     assert_eq!(s.store().get_library().row_data(0).unwrap().status, 2);
     assert_eq!(s.store().get_toast(), "Kestrel updated to v1.21.0");
@@ -52,7 +52,7 @@ fn update_all_works_through_the_queue_and_survives_a_failure() {
 
     s.click("Update all");
     let versions: Vec<(String, String)> =
-        s.saved().library.iter().map(|a| (a.name.clone(), a.version.clone())).collect();
+        s.saved().shared.library.iter().map(|a| (a.name.clone(), a.version.clone())).collect();
     assert!(versions.contains(&("Kestrel".into(), "v1.21.0".into())), "{versions:?}");
     assert!(versions.contains(&("Tidewave".into(), "v3.4.0".into())), "{versions:?}");
     assert!(versions.contains(&("Lumen".into(), "v0.19.2".into())), "up-to-date apps are left alone");
@@ -71,7 +71,7 @@ fn apps_can_be_updated_automatically_and_what_needs_the_person_waits() {
         {"id":"github:tidewave/tidewave","name":"Tidewave","version":"v3.0.0"}]"#;
     // Kestrel's version, then Tidewave's, wherever the library lists them.
     let versions = |s: &Session| -> Vec<String> {
-        let mut apps = s.saved().library;
+        let mut apps = s.saved().shared.library;
         apps.sort_by(|a, b| a.name.cmp(&b.name));
         apps.into_iter().map(|a| a.version).collect()
     };
@@ -160,7 +160,7 @@ fn updating_an_app_that_lost_its_build_says_so() {
     assert_eq!(s.store().get_toast(), "Winspect no longer has a file for this device");
     assert!(s.store().get_toast_is_error());
     assert_eq!(s.store().get_updating_id(), "");
-    assert_eq!(s.saved().library[0].version, "v0.1", "the library is untouched");
+    assert_eq!(s.saved().shared.library[0].version, "v0.1", "the library is untouched");
     // Unknown ids and apps outside the library are ignored.
     s.app.update_app(&s.ui, "github:tidewave/tidewave");
     s.app.update_app(&s.ui, "nonsense");
@@ -178,12 +178,12 @@ fn an_update_leaves_the_open_page_alone() {
     s.app.update_app(&s.ui, "github:tidewave/tidewave");
     assert_eq!(s.store().get_app().id, "github:lumen-labs/lumen", "the page is still Lumen's");
     assert_eq!(s.store().get_install_state(), 0, "and its button is untouched");
-    let tidewave = s.saved().library.into_iter().find(|app| app.id == "github:tidewave/tidewave").unwrap();
+    let tidewave = s.saved().shared.library.into_iter().find(|app| app.id == "github:tidewave/tidewave").unwrap();
     assert_ne!(tidewave.version, "v3.0.0", "Tidewave was updated");
     assert!(tidewave.seen.is_some(), "with what was found of it, for the next time");
     s.store().invoke_install(0);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
-    assert!(s.saved().library.iter().any(|app| app.id == "github:lumen-labs/lumen"), "Install installed Lumen");
+    assert!(s.saved().shared.library.iter().any(|app| app.id == "github:lumen-labs/lumen"), "Install installed Lumen");
 }
 
 /// An update is checked for a change of hands as an install from the page is: by
@@ -200,7 +200,7 @@ fn an_update_of_an_app_that_changed_hands_is_not_installed_without_a_word() {
     assert_eq!(s.store().get_app().id, "flathub:io.quillpad.Quillpad", "its page opens");
     assert_eq!((s.store().get_gate(), s.store().get_gate_yes().as_str()), (1, "Install anyway"));
     s.store().invoke_gate_answer(false);
-    let kept = s.saved().library[0].clone();
+    let kept = s.saved().shared.library[0].clone();
     assert_eq!(kept.version, "4.1.0", "nothing installed on a no");
     assert_eq!(kept.seen.unwrap().publisher, "Somebody Else", "and the old word is kept");
 }
@@ -257,7 +257,8 @@ fn an_app_that_was_given_the_stores_name_gets_its_own_back() {
         {"id":"github:someone/another","name":"Crumpet Store","version":"v1.0.0"},
         {"id":"github:lumen-labs/lumen","name":"Lumen","version":"v0.19.2"}]}"#;
     let s = start_as_store_with("linux-x64-debian", "github:kestrel-sh/kestrel", seed);
-    let names: Vec<(String, String)> = s.saved().library.iter().map(|a| (a.id.clone(), a.name.clone())).collect();
+    let names: Vec<(String, String)> =
+        s.saved().shared.library.iter().map(|a| (a.id.clone(), a.name.clone())).collect();
     assert!(names.contains(&("github:OnCrumpet/Crumpet-Browser".into(), "Crumpet-Browser".into())), "{names:?}");
     assert!(names.contains(&("github:someone/another".into(), "another".into())), "{names:?}");
     assert!(names.contains(&("github:lumen-labs/lumen".into(), "Lumen".into())));
@@ -322,7 +323,7 @@ fn an_update_can_be_skipped_until_the_next_one() {
     s.click("Skip this update of Kestrel");
     assert_eq!(s.store().get_updates_count(), 0);
     assert!(s.store().get_toast().contains("Skipping Kestrel v1.21.0"));
-    assert_eq!(s.saved().library.iter().find(|a| a.name == "Kestrel").unwrap().skipped_version, "v1.21.0");
+    assert_eq!(s.saved().shared.library.iter().find(|a| a.name == "Kestrel").unwrap().skipped_version, "v1.21.0");
     let row = s.store().get_library().iter().find(|r| r.card.name == "Kestrel").unwrap();
     assert_eq!(row.status_text, "Up to date  ·  skipping v1.21.0");
     assert!(!s.has("Skip this update of Kestrel"));
@@ -424,7 +425,7 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
 
     // An older copy started later, from a shortcut that still points at it, finds the
     // newer one the store placed and hands over to it. The newer one does not.
-    let state = State::load(&crumpet_fetch::state::Files::of(&dirs.config, "store", true));
+    let state = State::load(&crumpet_store::state::Files::of(&dirs.config, "store", true));
     let newer = crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running));
     assert_eq!(newer.as_ref(), Some(&launched[0]));
     assert_eq!(

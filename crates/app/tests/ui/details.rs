@@ -57,7 +57,7 @@ fn install_an_appimage_end_to_end() {
     s.click("Confirm removing Tidewave");
     assert!(!file.exists(), "the store deletes the AppImage it placed");
     assert!(!entry.exists(), "and takes it out of the app menu");
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
     assert_eq!(s.store().get_toast(), "Tidewave uninstalled");
     assert!(s.has("Browse apps"), "the empty library offers a way forward");
 }
@@ -97,7 +97,7 @@ fn app_without_a_build_for_this_machine_says_so() {
     s.activate("Download anyway: WinspectSetup-0.77-x64.exe");
     assert!(s.store().get_toast().starts_with("Checksum verified. Saved to "), "{}", s.store().get_toast());
     assert!(s.dirs.downloads.join("WinspectSetup-0.77-x64.exe").is_file());
-    assert!(s.saved().library.is_empty(), "a file for another device is not an installed app");
+    assert!(s.saved().shared.library.is_empty(), "a file for another device is not an installed app");
 }
 
 #[test]
@@ -146,7 +146,7 @@ fn an_older_version_can_be_chosen_and_installed() {
 
     s.app.install(&s.ui, 0);
     assert_eq!(s.store().get_install_state(), 2);
-    assert_eq!(s.saved().library[0].version, "v1.20.0");
+    assert_eq!(s.saved().shared.library[0].version, "v1.20.0");
     assert_eq!(s.store().get_installed_version(), "v1.20.0");
     // The library knows a newer one exists, without another request.
     assert_eq!(s.store().get_updates_count(), 1);
@@ -188,7 +188,7 @@ fn failed_lookups_can_be_retried() {
 #[test]
 fn a_download_asked_for_while_another_is_going_waits_its_turn() {
     let s = start("linux-x64-arch", Shell::Desktop);
-    let names = |s: &Session| -> Vec<String> { s.saved().library.iter().map(|a| a.name.clone()).collect() };
+    let names = |s: &Session| -> Vec<String> { s.saved().shared.library.iter().map(|a| a.name.clone()).collect() };
     // Something else is downloading.
     s.app.hold_download(&s.ui, Some(("github:kestrel-sh/kestrel".into(), "Kestrel".into())));
     s.app.open(&s.ui, "github:tidewave/tidewave");
@@ -227,9 +227,9 @@ fn a_download_asked_for_while_another_is_going_waits_its_turn() {
     s.app.check_updates(&s.ui, false);
     s.app.hold_download(&s.ui, Some(("github:tidewave/tidewave".into(), "Tidewave".into())));
     s.app.update_app(&s.ui, "github:kestrel-sh/kestrel");
-    assert_eq!(s.saved().library[0].version, "v1.20.0");
+    assert_eq!(s.saved().shared.library[0].version, "v1.20.0");
     s.app.hold_download(&s.ui, None);
-    assert_eq!(s.saved().library[0].version, "v1.21.0");
+    assert_eq!(s.saved().shared.library[0].version, "v1.21.0");
 }
 
 #[test]
@@ -265,12 +265,12 @@ fn a_tile_opens_its_page_and_the_page_installs() {
     assert!(s.store().get_details_open());
     assert_eq!(s.store().get_app().id, "github:kestrel-sh/kestrel");
     assert_eq!(s.store().get_install_state(), 0, "opening a page never installs anything by itself");
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
 
     // (Its file here is an archive, only fetched: the page says so.)
     s.click("Download");
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
-    assert_eq!(s.saved().library[0].id, "github:kestrel-sh/kestrel");
+    assert_eq!(s.saved().shared.library[0].id, "github:kestrel-sh/kestrel");
 }
 
 #[test]
@@ -279,7 +279,7 @@ fn a_repository_package_installs_with_one_press() {
     s.app.open(&s.ui, "pacman:swiftkernel");
     assert!(s.store().get_details_open());
     s.click("Install");
-    assert!(s.saved().library.is_empty(), "pacman keeps track of it, not the store's library");
+    assert!(s.saved().shared.library.is_empty(), "pacman keeps track of it, not the store's library");
     #[cfg(unix)]
     {
         assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
@@ -639,12 +639,12 @@ fn an_app_that_changed_hands_says_so_and_asks_before_it_is_installed_again() {
     assert!(s.store().get_gate_text().starts_with(change), "{}", s.store().get_gate_text());
     s.store().invoke_gate_answer(false);
     assert_eq!(s.store().get_install_state(), 0, "nothing is installed on a no");
-    assert_eq!(s.saved().library[0].version, "4.1.0");
+    assert_eq!(s.saved().shared.library[0].version, "4.1.0");
     // Going on installs it, and who publishes it now is what is kept.
     s.store().invoke_install(0);
     s.store().invoke_gate_answer(true);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
-    let kept = s.saved().library[0].clone();
+    let kept = s.saved().shared.library[0].clone();
     assert_eq!((kept.version.as_str(), kept.seen.unwrap().publisher.as_str()), ("4.2.0", "Quillpad contributors"));
     // It is not news the next time.
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
@@ -661,7 +661,7 @@ fn a_first_install_keeps_who_published_it_and_asks_nothing() {
     s.app.open(&s.ui, "flathub:org.sundial.Sundial");
     s.store().invoke_install(0);
     assert_eq!((s.store().get_gate(), s.store().get_install_state()), (0, 2), "{}", s.store().get_install_message());
-    assert_eq!(s.saved().library[0].seen.clone().unwrap().publisher, "Sundial project");
+    assert_eq!(s.saved().shared.library[0].seen.clone().unwrap().publisher, "Sundial project");
 }
 
 /// A version that differs is not always newer: the page calls it an update only when
@@ -797,7 +797,7 @@ fn what_comes_with_a_gog_game_is_listed_to_download() {
     s.store().set_toast("".into());
     s.click("Download Soundtrack (MP3)");
     assert!(s.store().get_toast().starts_with("Could not download it"), "asked again");
-    assert!(s.saved().library.is_empty(), "nothing is installed");
+    assert!(s.saved().shared.library.is_empty(), "nothing is installed");
 
     // On a TV, the same, last in More: OK on a row downloads that one.
     let tv = start("linux-tv", Shell::Tv);

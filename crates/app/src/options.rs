@@ -1,9 +1,9 @@
 //! What the program is started with: the command line, and the stand-ins tests pass
 //! in place of the real system.
 
+use crate::state::Settings;
 use crate::{sound, Shell};
 use crumpet_fetch::platform::PRESETS;
-use crumpet_fetch::state::Settings;
 use crumpet_fetch::{Catalog, Error, Platform};
 use crumpet_fetch_install::install::{self, Dirs};
 use std::path::PathBuf;
@@ -164,7 +164,9 @@ pub type Runner = Arc<dyn Fn(&std::path::Path, &[String]) -> crumpet_fetch::Resu
 
 /// Builds the catalog for a platform and the current settings. The default talks to the
 /// real sources (or the demo); tests substitute one that can go offline on demand.
-pub type CatalogFactory = Arc<dyn Fn(&Platform, &Settings, &Dirs) -> Arc<Catalog> + Send + Sync>;
+/// Makes the catalog for a device from the settings, the person's GitHub token (one of
+/// the sign-ins every Crumpet client shares; empty where there is none) and the folders.
+pub type CatalogFactory = Arc<dyn Fn(&Platform, &Settings, &str, &Dirs) -> Arc<Catalog> + Send + Sync>;
 
 impl Options {
     pub fn from_args(args: impl Iterator<Item = String>) -> Result<Options, String> {

@@ -96,7 +96,7 @@ fn system_repositories_are_searched_first_and_installed_packages_marked() {
     s.app.install(&s.ui, 0);
     #[cfg(unix)]
     assert_eq!(s.store().get_install_message(), "Installed.");
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
 
     // A package pacman already has, with a newer version in the repository.
     s.app.search(&s.ui, "containers");
@@ -366,7 +366,7 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
     assert_eq!(said[4], "Crumpet Store cannot update it. A newer version is another torrent.");
     // It is written down, so the page is there the next time too.
     // (Among whatever other tests running beside this one have brought.)
-    let kept = s.saved().torrents.into_iter().find(|torrent| torrent.hash == hash).expect("written down");
+    let kept = s.saved().shared.torrents.into_iter().find(|torrent| torrent.hash == hash).expect("written down");
     assert_eq!(kept.trackers, ["udp://tracker.example.org:1337"]);
 
     // The first time, a word on what torrents are; then Crumpet Store's own client has it,
@@ -431,7 +431,7 @@ fn a_pasted_magnet_link_becomes_a_page_and_is_handed_to_a_torrent_client() {
         "{opened:?}"
     );
     // Crumpet Store did not download it, so it is not in its library, and nothing was run.
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
     assert_eq!(s.saved().settings.warned_sources.iter().filter(|name| *name == "torrent").count(), 1);
 }
 
@@ -584,10 +584,10 @@ fn qbittorrent_takes_torrents_searches_and_says_how_far_it_is() {
     assert_eq!(s.saved().settings.qbittorrent_name, "me");
     // Connecting again with no password typed keeps the saved one.
     s.store().invoke_connect_qbittorrent(crumpet_fetch::demo::QBITTORRENT.into(), "me".into(), "".into());
-    assert_eq!(s.saved().settings.qbittorrent_password, "secret");
+    assert_eq!(s.saved().shared.sign_ins.qbittorrent_password, "secret");
     // But it is never handed to another address.
     s.store().invoke_connect_qbittorrent("http://192.168.1.77:8080".into(), "me".into(), "".into());
-    assert_eq!(s.saved().settings.qbittorrent_password, "");
+    assert_eq!(s.saved().shared.sign_ins.qbittorrent_password, "");
     s.store().invoke_connect_qbittorrent(crumpet_fetch::demo::QBITTORRENT.into(), "me".into(), "secret".into());
 
     // What the plugins installed in it find joins a search, under its site's name.
@@ -662,10 +662,12 @@ fn prowlarr_or_jackett_is_asked_when_searching() {
     s.store().set_page(3);
     s.store().set_settings_section(1);
     s.click("Forget this Prowlarr or Jackett");
-    assert!(!s.saved().settings.indexers_key.is_empty(), "one press only asks");
+    assert!(!s.saved().shared.sign_ins.indexers_key.is_empty(), "one press only asks");
     s.click("Confirm forgetting this Prowlarr or Jackett");
     let kept = s.saved().settings;
-    assert!(kept.indexers_address.is_empty() && kept.indexers_key.is_empty() && kept.indexers_kind.is_empty());
+    assert!(
+        kept.indexers_address.is_empty() && s.saved().sign_ins.indexers_key.is_empty() && kept.indexers_kind.is_empty()
+    );
     assert!(names(&s).is_empty());
 }
 
@@ -747,20 +749,20 @@ fn a_program_a_torrent_brought_is_installed_only_when_asked_and_confirmed() {
     }
     // All here: the page now also offers the program, first, and names it.
     assert_eq!(s.option_labels(), ["AppImage · x86_64", "Torrent · any CPU"]);
-    assert!(s.saved().library.is_empty(), "nothing is installed by the download itself");
+    assert!(s.saved().shared.library.is_empty(), "nothing is installed by the download itself");
     // Installing asks first, every time; "Cancel" installs nothing.
     s.store().invoke_install(0);
     assert_eq!(s.store().get_gate_title(), "Install a program from a torrent?");
     assert!(s.store().get_gate_text().starts_with("Tool-2.0-x86_64.AppImage came from a torrent."));
     s.store().invoke_gate_answer(false);
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
     s.store().invoke_install(0);
     assert_eq!(s.store().get_gate_title(), "Install a program from a torrent?", "asked again, not remembered");
     s.store().invoke_gate_answer(true);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     let placed = s.dirs.applications.join("Tool-2.0-x86_64.AppImage");
     assert!(placed.is_file(), "{}", s.store().get_install_message());
-    assert_eq!(s.saved().library.len(), 1);
+    assert_eq!(s.saved().shared.library.len(), 1);
     assert!(folder.join("Tool-2.0-x86_64.AppImage").is_file(), "the downloaded copy stays where it was");
 }
 
@@ -799,7 +801,7 @@ fn the_pin_and_the_answers_before_it_are_spent_on_one_install() {
     s.store().invoke_gate_answer(true);
     assert_eq!(s.store().get_gate(), 2, "then the PIN");
     s.store().invoke_gate_cancel();
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
     // Another app is not let through by what was said for this one.
     s.app.open(&s.ui, "github:lumen-labs/lumen");
     s.store().invoke_install(0);
@@ -808,7 +810,7 @@ fn the_pin_and_the_answers_before_it_are_spent_on_one_install() {
     }
     assert_eq!(s.store().get_gate(), 2, "the PIN is asked for this one too");
     s.store().invoke_gate_cancel();
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
 
     // Both answered: the torrent's question is not asked a second time after the PIN.
     s.store().invoke_open(id.clone().into());
@@ -819,7 +821,7 @@ fn the_pin_and_the_answers_before_it_are_spent_on_one_install() {
     enter("2580");
     assert_eq!(s.store().get_gate(), 0, "nothing more to ask: {}", s.store().get_gate_title());
     assert!(s.dirs.applications.join("Tool-2.0-x86_64.AppImage").is_file(), "{}", s.store().get_install_message());
-    assert_eq!(s.saved().library.len(), 1);
+    assert_eq!(s.saved().shared.library.len(), 1);
 }
 
 /// A torrent started from a project's page: once it is here, that page leads to
@@ -850,7 +852,7 @@ fn a_torrent_from_a_projects_page_leads_to_installing_what_it_brought() {
     );
     let offer = s.store().get_torrent_offer().to_string();
     assert!(offer.starts_with("torrent:") && offer.len() == 48, "{offer}");
-    assert!(s.saved().library.is_empty(), "nothing is installed by the download itself");
+    assert!(s.saved().shared.library.is_empty(), "nothing is installed by the download itself");
     // Its own page offers the program, behind the question asked every time.
     s.store().invoke_open(offer.into());
     assert_eq!(s.option_labels(), ["AppImage · x86_64", "Torrent · any CPU"]);

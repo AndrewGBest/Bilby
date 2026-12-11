@@ -195,7 +195,7 @@ fn the_system_firmware_and_apps_each_have_their_own_update_button() {
     s.store().set_page(2);
     assert!(s.has("Update all") && s.has("Update apps"));
     s.click("Update apps");
-    assert_ne!(s.saved().library[0].version, "v3.3.0", "the app is updated");
+    assert_ne!(s.saved().shared.library[0].version, "v3.3.0", "the app is updated");
     assert_eq!((packages(&s), firmware(&s)), (6, 1), "and nothing else");
     // And everything, firmware too.
     let s = start_with("linux-x64-fedora", Shell::Desktop, Some(OLD_TIDEWAVE));
@@ -203,7 +203,7 @@ fn the_system_firmware_and_apps_each_have_their_own_update_button() {
     s.app.check_system(&s.ui, false);
     s.store().set_page(2);
     s.click("Update all");
-    assert_ne!(s.saved().library[0].version, "v3.3.0");
+    assert_ne!(s.saved().shared.library[0].version, "v3.3.0");
     assert_eq!((packages(&s), firmware(&s)), (0, 0));
 }
 

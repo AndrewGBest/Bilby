@@ -1,9 +1,9 @@
 //! The page about this device, and the operating system's own updates.
 
 use crate::gate::Guarded;
+use crate::state::now_unix;
 use crate::text::{counted, l, plural};
 use crate::{i18n, App, AppWindow, Fact, Store, SystemUpdate};
-use crumpet_fetch::state::now_unix;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::sync::Arc;
 

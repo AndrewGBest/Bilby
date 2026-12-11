@@ -9,9 +9,9 @@
 //! `Session` holding the window, and ways to press and find things in it) is here.
 
 use crumpet_fetch::model::{AppId, AppSummary};
-use crumpet_fetch::state::State;
 use crumpet_fetch::Platform;
 use crumpet_fetch_install::install::Dirs;
+use crumpet_store::state::State;
 use crumpet_store::{
     build, App, AppCard, AppWindow, Options, PickLook, Shell, SourceChoice, Store, Theme, VersionChoice,
 };
@@ -394,7 +394,7 @@ impl Session {
     }
 
     fn saved(&self) -> State {
-        State::load(&crumpet_fetch::state::Files::of(
+        State::load(&crumpet_store::state::Files::of(
             self.state_file.parent().unwrap().parent().unwrap(),
             "store",
             true,

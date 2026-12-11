@@ -3,10 +3,10 @@
 #[cfg(target_os = "linux")]
 use crate::activation::wayland_activation;
 use crate::gate::Guarded;
+use crate::state::{InstalledApp, State};
 use crate::text::{plain, plural};
 use crate::{App, AppCard, AppWindow, Elsewhere, Section, Store};
 use crumpet_fetch::model::{AppId, SourceKind};
-use crumpet_fetch::state::{InstalledApp, State};
 use crumpet_fetch::Error;
 use crumpet_fetch_install::install;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
@@ -24,7 +24,8 @@ impl App {
                 let os = app.platform.read().unwrap().os;
                 // (A Flatpak the store installed from a bundle is in its library
                 // under the project it came from, and is not listed again here.)
-                let bundles: Vec<String> = app.state().library.iter().map(|entry| entry.flatpak.clone()).collect();
+                let bundles: Vec<String> =
+                    app.state().shared.library.iter().map(|entry| entry.flatpak.clone()).collect();
                 let mut apps: Vec<(String, String)> =
                     crumpet_fetch::source::flathub::installed_apps(&app.dirs.flatpak_roots)
                         .into_iter()
@@ -131,7 +132,7 @@ impl App {
         if self.opens_sites_in_browser() || install::find_app_browser(&self.dirs).is_none() {
             return;
         }
-        for app in self.state().library.iter().filter(|app| app.id.starts_with("web:")) {
+        for app in self.state().shared.library.iter().filter(|app| app.id.starts_with("web:")) {
             let entry = install::menu_entry_path(&self.dirs, &app.id);
             let plain = std::fs::read_to_string(&entry).is_ok_and(|text| !text.contains("--app="));
             if let (true, Some(host)) = (plain, app.id.strip_prefix("web:")) {
@@ -556,7 +557,7 @@ impl App {
     /// where that is the one open.
     pub fn note_played(&self, ui: &AppWindow, id: &str, seconds: u64) {
         let mut known = false;
-        self.update_state(ui, |state| known = state.note_played(id, seconds, crumpet_fetch::state::now_unix()));
+        self.update_state(ui, |state| known = state.note_played(id, seconds, crate::state::now_unix()));
         let store = ui.global::<Store>();
         if known && store.get_app().id.as_str().eq_ignore_ascii_case(id) {
             store.set_played(self.played_text(id));
@@ -705,7 +706,7 @@ impl App {
             (0, minutes) => crate::l(format!("{minutes} min played")),
             (hours, minutes) => crate::l(format!("{hours} h {minutes} min played")),
         };
-        let now = crumpet_fetch::state::now_unix();
+        let now = crate::state::now_unix();
         let when = crumpet_fetch::model::age_label(&crumpet_fetch::model::date_from_unix(last_played as i64), now);
         // "today" and "3 days ago" are put into the person's language first: filled
         // in as one word, they would be taken for a name and left as they are.
@@ -733,7 +734,7 @@ impl App {
         let state = self.state();
         let all: Vec<String> = state.favourites.iter().map(|favourite| favourite.id.clone()).collect();
         // A game the person has, installed or owned in its store, is not watched.
-        let wanted: Vec<crumpet_fetch::state::Favourite> = state
+        let wanted: Vec<crate::state::Favourite> = state
             .favourites
             .iter()
             .filter(|favourite| favourite.id.starts_with("steam:") || favourite.id.starts_with("gog:"))
@@ -748,7 +749,7 @@ impl App {
         let told = self.dirs.config.join("sales-told.json");
         self.job(
             move |app| {
-                let wanted: Vec<&crumpet_fetch::state::Favourite> = wanted.iter().collect();
+                let wanted: Vec<&crate::state::Favourite> = wanted.iter().collect();
                 let prices = crumpet_fetch_accounts::price_watch::prices(&app.catalog(), &wanted);
                 let new = crumpet_fetch_accounts::price_watch::newly_on_sale(&prices, &all, &told);
                 app.asking_prices.store(false, Ordering::SeqCst);
@@ -868,7 +869,7 @@ impl App {
 
     /// Games the person's GOG account owns that are not on this device: each opens
     /// its page, where its installer is fetched with their sign-in.
-    pub(crate) fn gog_owned_cards(&self, state: &crumpet_fetch::state::State) -> Vec<AppCard> {
+    pub(crate) fn gog_owned_cards(&self, state: &crate::state::State) -> Vec<AppCard> {
         self.gog_titles
             .lock()
             .unwrap()
@@ -1179,7 +1180,7 @@ impl App {
         // And what the person installed from a code host, newest installed first: its
         // makers' release notes are their news. Not Crumpet Store itself, whose own news is
         // its update.
-        let mut projects: Vec<&crumpet_fetch::state::InstalledApp> = state
+        let mut projects: Vec<&crate::state::InstalledApp> = state
             .library
             .iter()
             .filter(|app| {
@@ -1232,7 +1233,7 @@ impl App {
                         asked.into_iter().filter_map(|answer| answer.join().ok().flatten()).collect()
                     });
                 // (Under test, whatever the made-up posts' dates: the tests run on any day.)
-                let now = crumpet_fetch::state::now_unix();
+                let now = crate::state::now_unix();
                 found.retain(|(_, news)| {
                     app.inline
                         || crumpet_fetch::model::days_since(&news.date, now).is_some_and(|days| days <= LATELY_DAYS)
@@ -1254,7 +1255,7 @@ impl App {
     /// apps they are from, each card titled with its post (a TV shows the row).
     pub(crate) fn home_news_row(&self, ui: &AppWindow) -> Option<Section> {
         let found = self.home_news.lock().unwrap().clone();
-        let now = crumpet_fetch::state::now_unix();
+        let now = crate::state::now_unix();
         let posts: Vec<crate::HomeNews> = found
             .iter()
             .map(|(app, news)| {
@@ -1448,7 +1449,7 @@ impl App {
 
     /// Measure Home's "Room on this device": the room left on the disk Crumpet Store keeps
     /// its files on, and what each of the person's apps takes of its own (see
-    /// `crumpet_fetch::room`). Again only when more of what is installed is known;
+    /// `crate::room`). Again only when more of what is installed is known;
     /// reading folders takes a moment, so off the event loop.
     pub(crate) fn load_room(self: &Arc<Self>) {
         let state = self.state();
@@ -1475,9 +1476,9 @@ impl App {
         self.job(
             move |app| {
                 let roots = &app.dirs.flatpak_roots;
-                let free = crumpet_fetch::room::free_space(&app.dirs.cache)
-                    .or_else(|| app.dirs.cache.parent().and_then(crumpet_fetch::room::free_space));
-                let games = crumpet_fetch::room::steam_game_sizes(&libraries);
+                let free = crate::room::free_space(&app.dirs.cache)
+                    .or_else(|| app.dirs.cache.parent().and_then(crate::room::free_space));
+                let games = crate::room::steam_game_sizes(&libraries);
                 let mut sizes: Vec<(String, String, u64)> = Vec::new();
                 for (id, name, flatpak, path) in mine {
                     if sizes.iter().any(|(seen, ..)| seen.eq_ignore_ascii_case(&id)) {
@@ -1495,10 +1496,10 @@ impl App {
                             } else {
                                 flatpak.clone()
                             };
-                            crumpet_fetch::room::flatpak_app_size(roots, &key)
+                            crate::room::flatpak_app_size(roots, &key)
                         }
-                        _ if !flatpak.is_empty() => crumpet_fetch::room::flatpak_app_size(roots, &flatpak),
-                        _ => path.as_deref().map(|path| crumpet_fetch::room::size_on_disk(std::path::Path::new(path))),
+                        _ if !flatpak.is_empty() => crate::room::flatpak_app_size(roots, &flatpak),
+                        _ => path.as_deref().map(|path| crate::room::size_on_disk(std::path::Path::new(path))),
                     };
                     if let Some(bytes) = bytes.filter(|bytes| *bytes > 0) {
                         sizes.push((id, name, bytes));
@@ -1691,7 +1692,7 @@ impl App {
 
     /// Games from a wishlist, put with the favourites (last, in the wishlist's own
     /// order), priced at once, and the person told.
-    pub fn show_brought(self: &Arc<Self>, ui: &AppWindow, brought: Vec<crumpet_fetch::state::Favourite>) {
+    pub fn show_brought(self: &Arc<Self>, ui: &AppWindow, brought: Vec<crate::state::Favourite>) {
         let mut added: Vec<String> = Vec::new();
         self.update_state(ui, |state| {
             for favourite in brought {
@@ -1897,7 +1898,7 @@ impl App {
                     }
                     let file = found.path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
                     let mut entry =
-                        InstalledApp::new(&summary, &found.version, "AppImage", &file, crumpet_fetch::state::now_unix());
+                        InstalledApp::new(&summary, &found.version, "AppImage", &file, crate::state::now_unix());
                     entry.path = Some(found.path.display().to_string());
                     entry.found_at = found.path.display().to_string();
                     taken.push(entry);

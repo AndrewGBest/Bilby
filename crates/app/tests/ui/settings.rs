@@ -20,7 +20,7 @@ fn settings_apply_immediately_and_survive_a_restart() {
     assert!(!s.store().get_has_token());
     s.store().invoke_save_token("  ghp_example  ".into());
     assert!(s.store().get_has_token());
-    assert_eq!(s.saved().settings.github_token, "ghp_example");
+    assert_eq!(s.saved().shared.sign_ins.github_token, "ghp_example");
     #[cfg(unix)]
     {
         use std::os::unix::fs::PermissionsExt;
@@ -30,7 +30,7 @@ fn settings_apply_immediately_and_survive_a_restart() {
     // (The GitHub card is far down the Settings page, so it is pressed through its action.)
     s.store().invoke_save_token("".into());
     assert!(!s.store().get_has_token());
-    assert_eq!(s.saved().settings.github_token, "");
+    assert_eq!(s.saved().shared.sign_ins.github_token, "");
 
     // A second launch on the same files comes back the same way.
     let saved = std::fs::read_to_string(&s.state_file).unwrap();
@@ -183,7 +183,7 @@ fn the_layout_chosen_in_settings_is_remembered_and_switches_at_once() {
     assert_eq!(ui.get_effective(), Shell::Desktop);
     assert_eq!(store.get_device_name(), "This Linux computer");
     assert_eq!(
-        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+        State::load(&crumpet_store::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
             .settings
             .interface,
         "desktop"
@@ -208,7 +208,7 @@ fn the_layout_chosen_in_settings_is_remembered_and_switches_at_once() {
     assert_eq!((wide.get_effective(), wide.global::<Store>().get_interface_mode()), (Shell::Mobile, 3));
     assert_eq!(wide.global::<Store>().get_device_name(), "This Linux computer");
     assert_eq!(
-        State::load(&crumpet_fetch::state::Files::of(wide_state.parent().unwrap().parent().unwrap(), "store", true))
+        State::load(&crumpet_store::state::Files::of(wide_state.parent().unwrap().parent().unwrap(), "store", true))
             .settings
             .interface,
         "phone"
@@ -229,7 +229,7 @@ fn a_controller_on_an_ordinary_desktop_gets_one_question() {
     store.invoke_answer_tv(false);
     assert!(!store.get_ask_tv());
     let saved =
-        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+        State::load(&crumpet_store::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
             .settings;
     assert!(saved.asked_about_tv && saved.interface.is_empty());
 
@@ -243,7 +243,7 @@ fn a_controller_on_an_ordinary_desktop_gets_one_question() {
     yes.global::<Store>().invoke_answer_tv(true);
     assert_eq!(yes.get_effective(), Shell::Tv);
     assert_eq!(
-        State::load(&crumpet_fetch::state::Files::of(yes_file.parent().unwrap().parent().unwrap(), "store", true))
+        State::load(&crumpet_store::state::Files::of(yes_file.parent().unwrap().parent().unwrap(), "store", true))
             .settings
             .interface,
         "tv"
@@ -357,7 +357,7 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
     let (ui, app) = build(&options).unwrap();
     let store = ui.global::<Store>();
     let saved = || {
-        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+        State::load(&crumpet_store::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
             .settings
     };
 
@@ -448,7 +448,7 @@ fn a_list_on_the_persons_own_server_can_be_added_and_its_apps_installed() {
     assert!(s.store().get_details_error().is_empty(), "{}", s.store().get_details_error());
     assert_eq!(s.option_labels()[0], "Debian package · x86_64");
     s.store().invoke_install(0);
-    assert!(s.saved().library.iter().any(|a| a.id == "own:workshop-apps/gauge"));
+    assert!(s.saved().shared.library.iter().any(|a| a.id == "own:workshop-apps/gauge"));
 
     // Removing the source takes its apps out of searches; what was installed stays.
     s.store().set_details_open(false);
@@ -456,7 +456,7 @@ fn a_list_on_the_persons_own_server_can_be_added_and_its_apps_installed() {
     assert!(s.saved().settings.own_sources.is_empty());
     s.app.search(&s.ui, "gauge");
     assert!(!s.store().get_results().iter().any(|c| c.id.starts_with("own:")));
-    assert!(s.saved().library.iter().any(|a| a.id == "own:workshop-apps/gauge"));
+    assert!(s.saved().shared.library.iter().any(|a| a.id == "own:workshop-apps/gauge"));
 }
 
 #[test]
@@ -498,7 +498,7 @@ fn moving_about_makes_quiet_sounds_that_can_be_switched_off() {
     // Switched off, there is silence, and it is remembered.
     store.invoke_set_sounds(false);
     assert!(
-        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+        State::load(&crumpet_store::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
             .settings
             .mute_sounds
             && !store.get_sounds()
@@ -531,7 +531,7 @@ fn the_kind_of_app_offered_first_can_be_chosen_in_settings() {
     // Asked for, the AppImage leads; it is remembered; Automatic puts things back.
     store.invoke_set_prefer_kind(2);
     assert_eq!(
-        State::load(&crumpet_fetch::state::Files::of(s.state_file.parent().unwrap().parent().unwrap(), "store", true))
+        State::load(&crumpet_store::state::Files::of(s.state_file.parent().unwrap().parent().unwrap(), "store", true))
             .settings
             .prefer_kind,
         "appimage"
@@ -611,9 +611,9 @@ fn a_windows_list_of_apps_becomes_this_devices_versions() {
     let toast = s.store().get_toast().to_string();
     assert!(toast.starts_with("2 apps from your list are now in your favourites."), "{toast}");
     assert!(toast.ends_with("No version for this device: WindowsOnlyTool."), "{toast}");
-    let marked: Vec<String> = s.saved().favourites.iter().map(|app| app.id.clone()).collect();
+    let marked: Vec<String> = s.saved().shared.favourites.iter().map(|app| app.id.clone()).collect();
     assert!(marked.iter().all(|id| !id.starts_with("winget:")), "this device's versions: {marked:?}");
-    assert!(s.saved().favourites.iter().any(|app| app.name == "VLC"));
+    assert!(s.saved().shared.favourites.iter().any(|app| app.name == "VLC"));
 }
 
 /// Every favourite not here yet is installed in one go, one after another; one that
@@ -628,7 +628,7 @@ fn favourites_are_installed_in_one_go() {
     assert_eq!(s.store().get_favourites_to_install(), 2);
     s.click("Library");
     s.click("Install all 2 favourites that are not here yet");
-    let library: Vec<String> = s.saved().library.iter().map(|app| app.id.clone()).collect();
+    let library: Vec<String> = s.saved().shared.library.iter().map(|app| app.id.clone()).collect();
     assert_eq!(library, ["github:tidewave/tidewave"], "the AppImage, with nobody there");
     let toast = s.store().get_toast().to_string();
     assert!(toast.contains("Open these to install them: Kestrel") || toast.contains("Kestrel"), "{toast}");
@@ -712,12 +712,12 @@ fn a_synced_folder_brings_one_devices_apps_to_another() {
         second.store().get_toast(),
         "1 app from your other devices are in your favourites. Install them all from there."
     );
-    assert!(second.saved().favourites.iter().any(|app| app.id == "github:tidewave/tidewave"));
+    assert!(second.saved().shared.favourites.iter().any(|app| app.id == "github:tidewave/tidewave"));
     // Taken off the list here, it does not come back.
     second.app.open(&second.ui, "github:tidewave/tidewave");
     second.store().invoke_toggle_favourite();
     second.app.sync_now(&second.ui);
-    assert!(!second.saved().favourites.iter().any(|app| app.id == "github:tidewave/tidewave"));
+    assert!(!second.saved().shared.favourites.iter().any(|app| app.id == "github:tidewave/tidewave"));
     // A path that is not whole is refused; empty stops.
     second.store().invoke_set_sync_folder("relative/folder".into());
     assert_eq!(second.store().get_toast(), "Type the folder's full path.");
@@ -736,7 +736,7 @@ fn install_them_all_leaves_what_needs_a_look_for_its_page() {
         "favourites":[{"id":"github:tidewave/tidewave","name":"Tidewave"}]}"#;
     let s = start_with("linux-x64-arch", Shell::Desktop, Some(unread));
     s.store().invoke_install_favourites();
-    assert!(s.saved().library.is_empty(), "not installed with the warning unread");
+    assert!(s.saved().shared.library.is_empty(), "not installed with the warning unread");
     assert!(s.store().get_toast().contains("Tidewave"), "{}", s.store().get_toast());
 
     // Read, but this one came by a list, under a name the list gave it.
@@ -744,16 +744,16 @@ fn install_them_all_leaves_what_needs_a_look_for_its_page() {
         "favourites":[{"id":"github:tidewave/tidewave","name":"Firefox","brought":true}]}"#;
     let s = start_with("linux-x64-arch", Shell::Desktop, Some(brought));
     s.store().invoke_install_favourites();
-    assert!(s.saved().library.is_empty(), "not installed unseen");
+    assert!(s.saved().shared.library.is_empty(), "not installed unseen");
     // Its page has been opened: it goes by its real name, and is the person's own now.
     s.app.open(&s.ui, "github:tidewave/tidewave");
-    let favourite = s.saved().favourites[0].clone();
+    let favourite = s.saved().shared.favourites[0].clone();
     assert_eq!((favourite.name.as_str(), favourite.brought), ("Tidewave", false));
     s.store().invoke_close_details();
     // Pressed twice in a row, it is installed once.
     s.store().invoke_install_favourites();
     s.store().invoke_install_favourites();
-    assert_eq!(s.saved().library.len(), 1);
+    assert_eq!(s.saved().shared.library.len(), 1);
 }
 
 /// A keyring that is a list in memory.
@@ -884,12 +884,12 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
 /// Store moves Bilby's files itself, and nothing is offered.
 #[test]
 fn on_android_what_bilby_copied_can_be_pasted_in() {
-    let bilbys: crumpet_fetch::state::State = serde_json::from_str(
+    let bilbys: crumpet_store::state::State = serde_json::from_str(
         r#"{"settings":{"welcomed":true,"show_everything":true,"github_token":"gho_secret"},
             "favourites":[{"id":"flathub:org.kde.krita","name":"Krita"}]}"#,
     )
     .unwrap();
-    let copied = crumpet_fetch::state::for_moving(&bilbys);
+    let copied = crumpet_store::state::for_moving(&bilbys);
     for shell in [Shell::Mobile, Shell::Tv] {
         let s = start("android-arm64", shell);
         assert!(s.store().get_from_bilby(), "{shell:?}");
@@ -897,7 +897,7 @@ fn on_android_what_bilby_copied_can_be_pasted_in() {
         let saved = s.saved();
         assert_eq!(saved.favourites[0].id, "flathub:org.kde.krita", "{shell:?}");
         assert!(saved.settings.show_everything, "{shell:?}: Bilby's choices came too");
-        assert!(saved.settings.github_token.is_empty(), "{shell:?}: no sign-in");
+        assert!(saved.sign_ins.github_token.is_empty(), "{shell:?}: no sign-in");
         assert!(s.store().get_toast().starts_with("Your library, favourites and settings from Bilby are here."));
         // Something else on the clipboard is not taken for it.
         s.store().invoke_paste_from_bilby("a shopping list".into());

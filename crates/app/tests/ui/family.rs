@@ -166,7 +166,7 @@ fn a_pin_guards_the_settings_adult_content_and_installs() {
     assert_eq!(s.store().get_install_state(), 0, "nothing starts until the PIN is given");
     enter("2580");
     assert_ne!(s.store().get_install_state(), 0, "then it goes ahead");
-    assert!(s.saved().library.iter().any(|a| a.id == "github:lumen-labs/lumen"));
+    assert!(s.saved().shared.library.iter().any(|a| a.id == "github:lumen-labs/lumen"));
 
     // Whatever lets new programs or apps in needs it as well: a source switched on,
     // a search plugin, a list on somebody's server, a torrent client or indexer.

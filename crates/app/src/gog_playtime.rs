@@ -58,7 +58,7 @@ impl App {
         let app = AppId::parse(id).filter(|app| app.source == SourceKind::Gog && self.owns(app))?;
         let game = app.key.parse().ok()?;
         let user = self.telling_gog_for()?;
-        let session = Session { user, game, started: crumpet_fetch::state::now_unix(), seconds: 0 };
+        let session = Session { user, game, started: crate::state::now_unix(), seconds: 0 };
         self.playtime().running.insert(key(&session));
         Some(session)
     }

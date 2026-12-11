@@ -188,7 +188,7 @@ impl App {
         let store = ui.global::<Store>();
         store.set_vote_works(works);
         let settings = self.state().settings;
-        let token = settings.github_token.trim().to_string();
+        let token = self.state().sign_ins.github_token.trim().to_string();
         if token.is_empty() || !settings.github_writes {
             store.set_vote_state(ASKING_LEAVE);
             return;

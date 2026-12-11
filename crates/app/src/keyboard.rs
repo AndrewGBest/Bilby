@@ -117,7 +117,7 @@ impl App {
 
     /// On a TV: while the keyboard is up, a phone on the same network may type for
     /// it, through a page at a secret address shown as a code to scan (see
-    /// `crumpet_fetch::handoff`). Never for a secret (the system's password, a torrent
+    /// `crumpet_fetch_accounts::handoff`). Never for a secret (the system's password, a torrent
     /// client's, an indexer's key), which would cross the home network in plain text.
     pub(crate) fn offer_handoff(self: &Arc<Self>, ui: &AppWindow) {
         self.stop_handoff(ui);
@@ -125,14 +125,14 @@ impl App {
         if !self.phone_may_type(ui) || self.inline {
             return;
         }
-        let page = crumpet_fetch::handoff::Page {
+        let page = crumpet_fetch_accounts::handoff::Page {
             what: l("Type it here, and it goes to the TV.").to_string(),
             send: l("Send to the TV").to_string(),
             done: l("Sent. You can put your phone away.").to_string(),
             sealed: false,
         };
         // No network (or only this device): the remote is the only way, as before.
-        let Ok(handoff) = crumpet_fetch::handoff::start(page) else { return };
+        let Ok(handoff) = crumpet_fetch_accounts::handoff::start(page) else { return };
         store.set_handoff_code(crate::pictures::code_image(handoff.url()));
         store.set_handoff_address(handoff.url().into());
         *self.handoff.lock().unwrap() = Some(handoff);

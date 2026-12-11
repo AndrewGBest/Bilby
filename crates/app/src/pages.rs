@@ -3,13 +3,13 @@
 
 use crate::cards::{at_the_top, spread_shares, tint_for, CATEGORY_CARD, SYSTEM_CARD};
 use crate::pictures::picture_for;
+use crate::state::now_unix;
 use crate::text::{initials, kind_of, l, ratings_text};
 use crate::{i18n, App, AppCard, AppWindow, LibraryRow, Section, SourceChoice, Store, TvChoice, VersionChoice};
 use crumpet_fetch::catalog::UpdateStatus;
 use crumpet_fetch::index::Section as CoreSection;
 use crumpet_fetch::model::{age_label, date_from_unix, AppId, AppSummary, SourceKind};
 use crumpet_fetch::platform::FormFactor;
-use crumpet_fetch::state::now_unix;
 use crumpet_fetch_install::install;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::collections::{HashMap, HashSet};
@@ -1204,7 +1204,7 @@ fn game_kinds(title: &str) -> Vec<(&'static str, &'static str, bool)> {
 
 /// An app's own word on updating with nobody asked, as the interface counts it: 0 as
 /// Settings says, 1 always, 2 never.
-pub(crate) fn auto_choice(app: Option<&crumpet_fetch::state::InstalledApp>) -> i32 {
+pub(crate) fn auto_choice(app: Option<&crate::state::InstalledApp>) -> i32 {
     match app.and_then(|app| app.auto_update) {
         None => 0,
         Some(true) => 1,

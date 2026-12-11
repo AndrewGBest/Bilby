@@ -3,13 +3,13 @@
 use crate::cards::{at_the_top, find_card, option_row, tint_for, CATEGORY_CARD, SYSTEM_CARD};
 use crate::gate::Guarded;
 use crate::pictures::{decode_picture, decode_screenshot, picture_for, picture_sizes, PICTURES};
+use crate::state::{now_unix, Favourite};
 use crate::text::{initials, l, links_in, plain_about, plain_licence, plain_notes};
 use crate::{
     App, AppCard, AppWindow, Current, Detail, HiddenRow, NewsRow, PageLink, ReviewRow, Store, VideoRow, Weighed,
 };
 use crumpet_fetch::advice;
 use crumpet_fetch::model::{age_label, AppDetails, AppId, AppSummary, SourceKind};
-use crumpet_fetch::state::{now_unix, Favourite};
 use crumpet_fetch_install::install::{self, Action};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::path::PathBuf;
@@ -468,7 +468,7 @@ impl App {
         // A favourite that came by a list has now been looked at: it goes by the name
         // its store gives it, not the one the list gave, and is the person's own.
         let id = details.summary.id.to_string();
-        if self.state().favourites.iter().any(|f| f.brought && f.id.eq_ignore_ascii_case(&id)) {
+        if self.state().shared.favourites.iter().any(|f| f.brought && f.id.eq_ignore_ascii_case(&id)) {
             let name = details.summary.name.clone();
             self.update_state(ui, |state| {
                 for favourite in state.favourites.iter_mut().filter(|f| f.id.eq_ignore_ascii_case(&id)) {

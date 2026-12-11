@@ -48,7 +48,7 @@ fn how_long_something_was_played_is_said_in_the_library_and_on_its_page() {
     // Something that is not in the library is not kept track of, and another page
     // does not show this one's time.
     s.app.note_played(&s.ui, "github:nobody/nothing", 600);
-    assert_eq!(s.saved().library.len(), 1);
+    assert_eq!(s.saved().shared.library.len(), 1);
     s.app.open(&s.ui, "github:kestrel-sh/kestrel");
     assert_eq!(s.store().get_played(), "");
 }
@@ -203,9 +203,9 @@ fn favourites_are_kept_in_the_library_without_installing() {
     assert!(!s.store().get_is_favourite());
     s.click("Add to favourites");
     assert!(s.store().get_is_favourite());
-    assert_eq!(s.saved().favourites[0].id, "github:lumen-labs/lumen");
-    assert_eq!(s.saved().favourites[0].name, "Lumen");
-    assert!(s.saved().library.is_empty(), "a favourite is not an install");
+    assert_eq!(s.saved().shared.favourites[0].id, "github:lumen-labs/lumen");
+    assert_eq!(s.saved().shared.favourites[0].name, "Lumen");
+    assert!(s.saved().shared.library.is_empty(), "a favourite is not an install");
 
     // The library page lists it even though nothing is installed, and it opens from there.
     s.store().set_details_open(false);
@@ -216,7 +216,7 @@ fn favourites_are_kept_in_the_library_without_installing() {
     assert!(s.store().get_details_open());
     assert!(s.store().get_is_favourite(), "the page remembers");
     s.click("Remove from favourites");
-    assert!(s.saved().favourites.is_empty());
+    assert!(s.saved().shared.favourites.is_empty());
     assert!(!s.store().get_is_favourite());
 }
 
@@ -326,7 +326,8 @@ fn the_library_shows_the_device_the_store_and_what_was_installed_some_other_way(
     let own = start_as_store("linux-x64-debian", "github:kestrel-sh/kestrel");
     let own_id = "github:kestrel-sh/kestrel";
     let running = format!("v{}", env!("CARGO_PKG_VERSION"));
-    let noted = own.saved().library.into_iter().find(|a| a.id == own_id).expect("the store is in its own library");
+    let noted =
+        own.saved().shared.library.into_iter().find(|a| a.id == own_id).expect("the store is in its own library");
     assert_eq!((noted.name.as_str(), noted.version.as_str()), ("Crumpet Store", running.as_str()));
     assert!(own.store().get_library().iter().any(|row| row.card.id == own_id), "listed on the Library page");
     assert!(own.store().get_tv_library_rows().iter().any(|row| row.apps.iter().any(|c| c.id == own_id)));
@@ -334,7 +335,7 @@ fn the_library_shows_the_device_the_store_and_what_was_installed_some_other_way(
     own.app.open(&own.ui, own_id);
     assert!(own.store().get_in_library());
     own.store().invoke_remove_from_library(own_id.into());
-    assert!(own.saved().library.iter().any(|a| a.id == own_id));
+    assert!(own.saved().shared.library.iter().any(|a| a.id == own_id));
     assert!(own.store().get_toast().contains("Crumpet Store itself"), "{}", own.store().get_toast());
     own.store().invoke_check_store_update();
     assert!(own.store().get_toast().contains("Crumpet Store"), "{}", own.store().get_toast());
@@ -367,19 +368,19 @@ fn an_appimage_found_on_the_computer_joins_the_library_and_is_updated_where_it_i
     s.store().set_settings_section(5);
     s.click("Find apps already on this computer");
     assert_eq!(s.store().get_toast(), "1 app added to your library from this computer.");
-    let entry = s.saved().library.into_iter().find(|a| a.id == "github:tidewave/tidewave").expect("taken on");
+    let entry = s.saved().shared.library.into_iter().find(|a| a.id == "github:tidewave/tidewave").expect("taken on");
     assert_eq!((entry.version.as_str(), entry.found_at.as_str()), ("3.0.0", old.to_str().unwrap()));
-    assert_eq!(s.saved().library.len(), 1, "the one that says nothing is not guessed at");
+    assert_eq!(s.saved().shared.library.len(), 1, "the one that says nothing is not guessed at");
     // Looking again adds nothing twice.
     s.app.find_apps(&s.ui);
-    assert_eq!(s.saved().library.len(), 1);
+    assert_eq!(s.saved().shared.library.len(), 1);
 
     // It has an update, like anything else in the library, and can be opened where it is.
     assert_eq!(s.store().get_updates_count(), 1);
     s.app.open(&s.ui, "github:tidewave/tidewave");
     assert!(s.store().get_can_open());
     s.app.update_app(&s.ui, "github:tidewave/tidewave");
-    let entry = s.saved().library.into_iter().find(|a| a.id == "github:tidewave/tidewave").unwrap();
+    let entry = s.saved().shared.library.into_iter().find(|a| a.id == "github:tidewave/tidewave").unwrap();
     assert_eq!(entry.version, "v3.4.0");
     assert_eq!(entry.found_at, old.to_str().unwrap(), "still the person's own file");
     assert_ne!(std::fs::read(&old).unwrap(), before, "written over with the new version");
@@ -430,18 +431,18 @@ fn an_app_can_be_kept_at_the_version_that_is_installed() {
     // Asked for on its page: the update is no longer offered, nor made with the rest.
     s.app.open(&s.ui, "github:kestrel-sh/kestrel");
     s.click("Keep Kestrel at this version");
-    assert!(s.store().get_held() && s.saved().library[0].held);
+    assert!(s.store().get_held() && s.saved().shared.library[0].held);
     assert_eq!(s.store().get_updates_count(), 0);
-    let installed = s.saved().library[0].version.clone();
+    let installed = s.saved().shared.library[0].version.clone();
     assert_eq!(status(&s), format!("Kept at {installed}"));
     s.app.check_updates(&s.ui, false);
     assert_eq!(s.store().get_updates_count(), 0, "looking again does not bring it back");
     s.app.update_all(&s.ui);
-    assert_eq!(s.saved().library[0].version, installed, "updating everything leaves it where it is");
+    assert_eq!(s.saved().shared.library[0].version, installed, "updating everything leaves it where it is");
     // And offered again when the person says so.
     s.app.open(&s.ui, "github:kestrel-sh/kestrel");
     s.click("Get updates for Kestrel again");
-    assert!(!s.store().get_held() && !s.saved().library[0].held);
+    assert!(!s.store().get_held() && !s.saved().shared.library[0].held);
     assert_eq!(s.store().get_updates_count(), 1);
 }
 
@@ -456,27 +457,27 @@ fn each_app_updates_by_itself_or_not() {
     // Always, with the setting off: updated with nobody asked.
     let s = start_with("linux-x64-arch", Shell::Desktop, Some(OLD_TIDEWAVE));
     s.app.check_updates(&s.ui, false);
-    let before = s.saved().library[0].version.clone();
+    let before = s.saved().shared.library[0].version.clone();
     s.app.open(&s.ui, "github:tidewave/tidewave");
     assert!(s.has("Updates by itself") && s.has("As in Settings (off)"));
     assert_eq!(s.store().get_app_auto_update(), 0);
     s.app.update_unattended(&s.ui);
-    assert_eq!(s.saved().library[0].version, before, "as the setting says: off");
+    assert_eq!(s.saved().shared.library[0].version, before, "as the setting says: off");
     s.click("Always");
-    assert_eq!((s.store().get_app_auto_update(), s.saved().library[0].auto_update), (1, Some(true)));
+    assert_eq!((s.store().get_app_auto_update(), s.saved().shared.library[0].auto_update), (1, Some(true)));
     s.app.update_unattended(&s.ui);
-    assert_ne!(s.saved().library[0].version, before, "updated by itself");
+    assert_ne!(s.saved().shared.library[0].version, before, "updated by itself");
 
     // Never, with the setting then switched on: left as it is.
     let s = start_with("linux-x64-arch", Shell::Desktop, Some(OLD_TIDEWAVE));
     s.app.check_updates(&s.ui, false);
     s.app.open(&s.ui, "github:tidewave/tidewave");
     s.click("Never");
-    assert_eq!(s.saved().library[0].auto_update, Some(false));
+    assert_eq!(s.saved().shared.library[0].auto_update, Some(false));
     s.store().invoke_set_auto_update(true);
     assert!(s.has("As in Settings (on)"));
     s.app.update_unattended(&s.ui);
-    assert_eq!(s.saved().library[0].version, before, "it said never");
+    assert_eq!(s.saved().shared.library[0].version, before, "it said never");
     assert_eq!(s.store().get_gate(), 0, "nothing updates by itself: nothing to offer to finish");
 
     // An app that never updates by itself is not "waiting for you to finish" beside
@@ -489,7 +490,7 @@ fn each_app_updates_by_itself_or_not() {
     s.app.update_unattended(&s.ui);
     s.app.offer_to_finish(&s.ui);
     assert_eq!(s.store().get_gate(), 0, "{}", s.store().get_gate_text());
-    assert_eq!(s.saved().library[0].version, "v3.3.0");
+    assert_eq!(s.saved().shared.library[0].version, "v3.3.0");
 
     let s = start_with("linux-x64-arch", Shell::Desktop, Some(OLD_TIDEWAVE));
     s.store().invoke_set_pin();
@@ -497,7 +498,7 @@ fn each_app_updates_by_itself_or_not() {
     s.store().invoke_gate_pin("2580".into());
     s.app.open(&s.ui, "github:tidewave/tidewave");
     s.click("Always");
-    assert_eq!(s.saved().library[0].auto_update, None, "not without the PIN's say");
+    assert_eq!(s.saved().shared.library[0].auto_update, None, "not without the PIN's say");
     assert!(s.store().get_toast().contains("PIN"), "{}", s.store().get_toast());
 
     // How often to look: offered in Settings, kept.
@@ -516,14 +517,14 @@ fn a_download_is_paused_resumed_or_let_go_from_its_page_and_the_library() {
         s.app.pause_the_next_download();
         s.store().invoke_install(0);
         assert_eq!(s.store().get_install_state(), 4, "{shell:?}: paused, not failed and not done");
-        assert!(s.saved().library.is_empty(), "{shell:?}");
+        assert!(s.saved().shared.library.is_empty(), "{shell:?}");
         assert_eq!(s.store().get_toast(), "Tidewave paused", "{shell:?}");
         // Its page says Resume where it said Install.
         assert!(s.has("Resume"), "{shell:?}");
         // Carried on: installed.
         s.store().invoke_resume_install(id.into());
         assert_ne!(s.store().get_install_state(), 4, "{shell:?}");
-        assert_eq!(s.saved().library.len(), 1, "{shell:?}");
+        assert_eq!(s.saved().shared.library.len(), 1, "{shell:?}");
     }
 
     // In the Library's Activity, by name; and let go from there.
@@ -536,7 +537,7 @@ fn a_download_is_paused_resumed_or_let_go_from_its_page_and_the_library() {
     assert!(s.has("Resume downloading Tidewave"), "the Activity list offers it");
     s.store().invoke_discard_paused(id.into());
     assert!(!s.has("Resume downloading Tidewave"));
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
     s.app.open(&s.ui, id);
     assert_eq!(s.store().get_install_state(), 0, "its page offers Install again");
 
@@ -549,9 +550,9 @@ fn a_download_is_paused_resumed_or_let_go_from_its_page_and_the_library() {
     s.store().invoke_resume_install(id.into());
     assert_eq!(s.store().get_install_state(), 0);
     assert!(s.store().get_queued(), "queued behind the one that is going, not still paused");
-    assert!(s.saved().library.is_empty());
+    assert!(s.saved().shared.library.is_empty());
     s.app.hold_download(&s.ui, None);
-    assert_eq!(s.saved().library.len(), 1, "installed when its turn came");
+    assert_eq!(s.saved().shared.library.len(), 1, "installed when its turn came");
 }
 
 #[test]
@@ -575,7 +576,7 @@ fn games_on_a_wishlist_join_the_favourites_once() {
     assert_eq!(s.store().get_toast(), "");
     assert_eq!(ids().len(), 3);
     // One at a time is said by its name.
-    let one = crumpet_fetch::state::Favourite {
+    let one = crumpet_store::state::Favourite {
         id: "steam:620".into(),
         name: "Portal 2".into(),
         author: String::new(),

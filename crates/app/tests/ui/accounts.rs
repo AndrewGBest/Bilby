@@ -7,16 +7,16 @@ fn a_steam_sign_in_in_the_browser_is_asked_again_about_once_a_day_unseen() {
     let s = start("linux-x64-debian", Shell::Desktop);
     s.store().set_page(3);
     s.click("Sign in to Steam in a browser");
-    assert_eq!(s.saved().steam.unwrap().owned, [10, 440, 620]);
+    assert_eq!(s.saved().shared.steam.unwrap().owned, [10, 440, 620]);
     let toast = s.store().get_toast();
     // Just signed in: not asked again yet.
     s.app.refresh_steam_quietly(&s.ui);
-    assert_eq!(s.saved().steam.unwrap().owned, [10, 440, 620]);
+    assert_eq!(s.saved().shared.steam.unwrap().owned, [10, 440, 620]);
     // A day later: what was bought since, and the hours, without a word on screen.
     let noted = s.dirs.config.join("steam-refreshed");
     std::fs::write(&noted, "1 ok").unwrap();
     s.app.refresh_steam_quietly(&s.ui);
-    assert_eq!(s.saved().steam.unwrap().owned, [10, 440, 620, 730]);
+    assert_eq!(s.saved().shared.steam.unwrap().owned, [10, 440, 620, 730]);
     assert_eq!(s.store().get_steam_summary(), "4 games and tools");
     assert_eq!(s.store().get_toast(), toast, "nothing is said");
     s.app.open(&s.ui, "steam:730");
@@ -45,7 +45,7 @@ fn a_steam_sign_in_in_the_browser_is_asked_again_about_once_a_day_unseen() {
     std::fs::write(&noted, "1 ok").unwrap();
     std::fs::write(s.dirs.config.join("steam-session").join("signed-out"), "").unwrap();
     s.app.refresh_steam_quietly(&s.ui);
-    assert!(s.store().get_steam_signed_in() && s.saved().steam.unwrap().owned.len() == 4);
+    assert!(s.store().get_steam_signed_in() && s.saved().shared.steam.unwrap().owned.len() == 4);
     assert!(s.store().get_steam_note().contains("Sign in again"), "{}", s.store().get_steam_note());
     assert!(s.has(s.store().get_steam_note().as_str()));
     // Signing in again is offered there, and takes the note away.
@@ -125,7 +125,7 @@ fn a_steam_web_api_key_is_had_on_the_persons_word_and_kept_only_in_the_keyring()
     let on_disk = std::fs::read_to_string(&s.state_file).unwrap();
     assert!(!on_disk.contains("0123456789ABCDEF"), "never in the settings");
     // And used at once: what was bought since, and its hours.
-    assert_eq!(s.saved().steam.unwrap().owned, [10, 440, 620, 732]);
+    assert_eq!(s.saved().shared.steam.unwrap().owned, [10, 440, 620, 732]);
     s.app.open(&s.ui, "steam:732");
     assert!(s.store().get_played().starts_with("45 min played"), "{}", s.store().get_played());
     s.store().set_details_open(false);
@@ -185,7 +185,7 @@ fn a_steam_key_is_never_used_for_another_account() {
     assert_eq!(s.store().get_steam_key_state(), 4);
     // Signed in as someone else (by the code, say): the key is the other account's,
     // and is forgotten here; the person is told it may still be on that account.
-    let mut other = s.saved().steam.unwrap();
+    let mut other = s.saved().shared.steam.unwrap();
     other.steamid = "76561198000000002".into();
     s.app.steam_signed_in(&s.ui, other);
     assert!(!s.dirs.config.join("steam-key").exists());
@@ -200,7 +200,7 @@ fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_
     s.click("Sign in to GOG");
     assert!(s.store().get_gog_signed_in(), "{}", s.store().get_toast());
     assert_eq!(s.store().get_gog_summary(), "2 games");
-    assert_eq!(s.saved().gog.unwrap().owned, [1207658924, 1495134320]);
+    assert_eq!(s.saved().shared.gog.unwrap().owned, [1207658924, 1495134320]);
     let kept = std::fs::read_to_string(&s.state_file).unwrap();
     assert!(
         !kept.contains("demo-gog-key") && !kept.contains("one-time-code") && !kept.contains("demo-gog-lasting-key")
@@ -251,7 +251,7 @@ fn signing_in_to_gog_keeps_the_list_in_the_settings_and_gogs_key_where_sign_ins_
     s.click("Sign out of GOG");
     assert!(s.store().get_gog_signed_in(), "one press only asks");
     s.click("Confirm signing out of GOG");
-    assert!(!s.store().get_gog_signed_in() && s.saved().gog.is_none());
+    assert!(!s.store().get_gog_signed_in() && s.saved().shared.gog.is_none());
     assert!(!s.dirs.config.join("gog-session").exists(), "the sign-in window's own data goes too");
     assert!(!vault.exists(), "and so does GOG's key");
     assert_eq!(s.store().get_owned().row_count(), 0, "what it owned is no longer listed");
@@ -270,13 +270,13 @@ fn signing_in_to_github_shows_a_code_and_keeps_the_token_it_is_given() {
     // (The GitHub card is far down the Settings page, so it is pressed through its action.)
     s.store().invoke_github_signin();
     assert!(s.store().get_has_token());
-    assert_eq!(s.saved().settings.github_token, "demo-token");
+    assert_eq!(s.saved().shared.sign_ins.github_token, "demo-token");
     assert_eq!((s.store().get_signin_state(), s.store().get_signin_code().as_str()), (0, ""));
     assert_eq!(s.store().get_toast(), "Signed in to GitHub");
     assert!(s.store().get_has_token(), "nothing to sign in to twice");
 
     s.store().invoke_save_token("".into());
-    assert!(!s.store().get_has_token() && s.saved().settings.github_token.is_empty());
+    assert!(!s.store().get_has_token() && s.saved().shared.sign_ins.github_token.is_empty());
     assert!(!s.store().get_has_token());
 
     // On a TV it is under Accounts on the Settings tab, reached with the remote.
@@ -308,7 +308,7 @@ fn signing_in_to_steam_in_the_stores_window_records_what_the_account_owns() {
     assert!(s.store().get_steam_signed_in());
     assert_eq!(s.store().get_steam_summary(), "3 games and tools");
     assert!(s.store().get_toast().contains("3 games and tools"), "{}", s.store().get_toast());
-    let saved = s.saved().steam.expect("kept for next time");
+    let saved = s.saved().shared.steam.expect("kept for next time");
     assert_eq!((saved.steamid.as_str(), saved.owned.as_slice()), ("76561198000000001", &[10, 440, 620][..]));
     assert!(s.app.owns(&AppId::parse("steam:440").unwrap()) && !s.app.owns(&AppId::parse("steam:570").unwrap()));
     assert!(!s.app.owns(&AppId::parse("flathub:440").unwrap()), "only Steam's own ids");
@@ -321,7 +321,7 @@ fn signing_in_to_steam_in_the_stores_window_records_what_the_account_owns() {
     s.click("Sign out of Steam");
     assert!(s.store().get_steam_signed_in(), "one press only asks");
     s.click("Confirm signing out of Steam");
-    assert!(!s.store().get_steam_signed_in() && s.saved().steam.is_none());
+    assert!(!s.store().get_steam_signed_in() && s.saved().shared.steam.is_none());
     assert!(!s.dirs.config.join("steam-session").exists());
     assert!(!s.app.owns(&AppId::parse("steam:440").unwrap()));
 }
@@ -333,7 +333,7 @@ fn signing_in_to_steam_with_a_code_shows_it_and_keeps_only_the_list() {
     // The demo's Steam swaps the code once and approves the second time it is asked.
     s.click("Sign in to Steam with a QR code");
     assert!(s.store().get_steam_signed_in() && s.store().get_steam_state() == 0);
-    assert_eq!(s.saved().steam.unwrap().owned, [440, 620]);
+    assert_eq!(s.saved().shared.steam.unwrap().owned, [440, 620]);
     let on_disk = std::fs::read_to_string(&s.state_file).unwrap();
     assert!(!on_disk.contains("demo.") && !on_disk.contains("refresh"), "no key from Steam is kept: {on_disk}");
     assert_eq!(s.store().get_steam_qr().size().width, 0, "the code is taken down afterwards");
@@ -377,7 +377,7 @@ fn two_listings_are_reported_as_one_app_without_leaving_bilby() {
     // Allowed (the demo's GitHub says yes at once), it is sent without another press.
     s.store().invoke_same_allow();
     let saved = s.saved().settings;
-    assert!(saved.github_writes && saved.github_token == "demo-token");
+    assert!(saved.github_writes && s.saved().sign_ins.github_token == "demo-token");
     assert_eq!(s.store().get_same_state(), 3, "{}", s.store().get_toast());
     assert_eq!(s.store().get_toast(), "Sent to Crumpet Store's makers under your GitHub name. Thank you.");
     assert_eq!(saved.reported_same.len(), 1);
@@ -477,11 +477,11 @@ fn licences_an_install_accepts_are_shown_asked_about_once_and_kept_to_read() {
     assert_eq!((s.store().get_gate(), s.store().get_gate_title().as_str()), (1, "Licences you accept"));
     assert_eq!(s.store().get_gate_links().row_count(), 2);
     s.store().invoke_gate_answer(false);
-    assert!(s.saved().accepted.is_empty() && s.store().get_install_state() == 0);
+    assert!(s.saved().shared.accepted.is_empty() && s.store().get_install_state() == 0);
     // Accepted: kept with the day, listed in Settings, and the install goes ahead.
     s.store().invoke_install(0);
     s.store().invoke_gate_answer(true);
-    let accepted = s.saved().accepted;
+    let accepted = s.saved().shared.accepted;
     assert_eq!(accepted.len(), 2);
     assert!(accepted.iter().all(|done| done.on.len() == 10));
     assert_eq!(s.store().get_accepted_agreements().row_count(), 2);
@@ -542,7 +542,7 @@ fn a_gog_key_that_cannot_be_kept_is_not_a_sign_in() {
     store.invoke_gog_signin();
     assert!(!store.get_gog_signed_in(), "{}", store.get_toast());
     assert!(store.get_toast().starts_with("Could not sign in to GOG:"), "{}", store.get_toast());
-    assert!(State::load(&crumpet_fetch::state::Files::of(&dirs.config, "store", true)).gog.is_none());
+    assert!(State::load(&crumpet_store::state::Files::of(&dirs.config, "store", true)).shared.gog.is_none());
 }
 
 #[test]
@@ -618,7 +618,7 @@ fn games_the_steam_account_owns_are_on_home_by_name() {
     s.store().set_page(3);
     s.click("Sign in to Steam in a browser");
     // The account owns a game Steam's store describes, and one it says nothing of.
-    let mut account = s.saved().steam.unwrap();
+    let mut account = s.saved().shared.steam.unwrap();
     account.owned = vec![10, 4_100_010];
     s.app.steam_signed_in(&s.ui, account);
     s.app.load_pictures(&s.ui);
@@ -651,7 +651,7 @@ fn home_says_where_the_persons_apps_come_from() {
     assert_eq!(tile("Steam").unwrap().status, "Not signed in");
     s.store().set_page(3);
     s.click("Sign in to Steam in a browser");
-    let owned = s.saved().steam.unwrap().owned.len();
+    let owned = s.saved().shared.steam.unwrap().owned.len();
     assert_eq!(tile("Steam").unwrap().status, format!("{owned} owned"));
     // A TV has no empty row for it: its own row of sources is where they are.
     let tv = start("linux-x64-debian", Shell::Tv);
