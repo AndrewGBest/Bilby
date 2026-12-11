@@ -97,7 +97,12 @@ impl App {
         // (Kept in step here too: this is shown again whenever a check comes back.)
         let aur = self.aur.lock().unwrap().pending.len();
         store.set_all_waiting(store.get_updates_count() + (pending.len() + aur) as i32);
-        store.set_system_restart(check.as_ref().is_some_and(|c| c.restart_needed));
+        // (A restart that did not take the update in is not asked for a second time:
+        // it would go round again. What happened is said instead.)
+        let not_applied = check.as_ref().and_then(|c| c.restart_failed.clone());
+        store.set_system_restart(check.as_ref().is_some_and(|c| c.restart_needed) && not_applied.is_none());
+        let repair = check.as_ref().and_then(|c| c.repair);
+        store.set_system_repair(repair.is_some());
         let problems = check.as_ref().map(|c| c.problems.join(" ")).unwrap_or_default();
         let (state, headline) = match (state, &check) {
             (1, _) => (1, "Checking for updates…".to_string()),
@@ -105,6 +110,8 @@ impl App {
             // Begun earlier and still going (Crumpet Store was closed and opened again).
             (_, Some(c)) if c.installing => (4, "Installing updates…".to_string()),
             (_, None) => (0, "Not checked yet".to_string()),
+            // An update that was cut off comes before anything else can be installed.
+            (_, Some(_)) if repair.is_some() => (5, "An earlier update did not finish".to_string()),
             // A whole new release of the system is named, not counted.
             (_, Some(_)) if pending.iter().any(|p| p.release.is_some()) => {
                 let release = pending.iter().find(|p| p.release.is_some()).map(|p| p.name.clone()).unwrap_or_default();
@@ -115,6 +122,9 @@ impl App {
             }
             (_, Some(_)) if pending.len() == 1 => (3, "1 update available".to_string()),
             (_, Some(_)) if !pending.is_empty() => (3, format!("{} updates available", pending.len())),
+            (_, Some(_)) if not_applied.is_some() => {
+                (5, "The update was not applied when this device restarted".to_string())
+            }
             (_, Some(_)) if !problems.is_empty() => (5, "Could not check for updates".to_string()),
             (_, Some(c)) if c.restart_needed => (2, "Restart to finish updating".to_string()),
             (_, Some(_)) => (2, "Up to date".to_string()),
@@ -135,9 +145,19 @@ impl App {
                 ),
             });
         // Each sentence in the language in use by itself, then together.
-        let detail = check
+        // First what has to be put right, and an update that did not go in at the
+        // last restart, with the system's own word for why (its own, so as it wrote it).
+        let mut first: Vec<String> = repair.iter().map(|repair| repair.why().to_string()).collect();
+        if let Some(why) = &not_applied {
+            if !pending.is_empty() || repair.is_some() {
+                first.push("The last update was not applied when this device restarted.".to_string());
+            }
+            first.push(why.clone());
+            first.push("Updating again has another try.".to_string());
+        }
+        let detail = first
             .iter()
-            .flat_map(|c| c.problems.iter())
+            .chain(check.iter().flat_map(|c| c.problems.iter()))
             .chain(age.iter())
             .filter(|t| !t.is_empty())
             .map(|t| i18n::tr(t))
@@ -165,9 +185,24 @@ impl App {
                     true => crumpet_fetch_install::os::refresh_lists(app.host.as_ref(), &app.system, &mut |_| {}),
                     false => Ok(()),
                 };
-                (refreshed, crumpet_fetch_install::os::check(app.host.as_ref(), &app.system))
+                let check = crumpet_fetch_install::os::check_at(app.host.as_ref(), &app.system, &app.dirs.cache);
+                // For "Update automatically": is this a moment an update can be left
+                // to itself in? Not on the battery, nor short of room, nor beside
+                // another updater; and never a move to a whole new release, which
+                // somebody should be there for and have chosen.
+                let own: Vec<_> = check
+                    .pending
+                    .iter()
+                    .filter(|p| p.manager != crumpet_fetch_install::os::Manager::Firmware)
+                    .cloned()
+                    .collect();
+                let settled = check.repair.is_none()
+                    && check.restart_failed.is_none()
+                    && own.iter().all(|p| p.release.is_none())
+                    && crumpet_fetch_install::os::preflight(app.host.as_ref(), &app.system, &own, false).is_ok();
+                (refreshed, check, settled)
             },
-            move |app, ui, (refreshed, check)| {
+            move |app, ui, (refreshed, check, settled)| {
                 // The Library's card for the device says what was found.
                 let after = app.clone();
                 let weak = ui.as_weak();
@@ -206,7 +241,7 @@ impl App {
                         .unwrap_or_default()
                 };
                 let alone = !waiting.is_empty() && waiting.iter().all(|manager| !manager.asks_for_password());
-                if app.state().settings.auto_update && !asked && !installing && alone {
+                if app.state().settings.auto_update && !asked && !installing && alone && settled {
                     app.update_system(ui);
                 } else {
                     app.offer_to_finish(ui);
@@ -224,7 +259,7 @@ impl App {
                 return;
             }
             app.job(
-                |app| crumpet_fetch_install::os::check(app.host.as_ref(), &app.system),
+                |app| crumpet_fetch_install::os::check_at(app.host.as_ref(), &app.system, &app.dirs.cache),
                 |app, ui, check| {
                     // Something else took over meanwhile (an update started from here).
                     if !app.system_check.lock().unwrap().as_ref().is_some_and(|c| c.installing) {
@@ -287,42 +322,53 @@ impl App {
                 let mut log = UpdateLog::start(&app.dirs, what, inline, weak.clone());
                 let mut progress = crumpet_fetch_install::os::Progress::new(waiting);
                 let mut shown = (-1, String::new());
-                let result =
-                    crumpet_fetch_install::os::update_waiting(app.host.as_ref(), &app.system, &pending, &mut |line| {
-                        log.line(line);
-                        // How far it has got and what it is on, sent to the screen when
-                        // either changes.
-                        let percent = (progress.line(line) * 100.0) as i32;
-                        // What it is on: a name where one can be read, else what it
-                        // just said, so that something is seen to be happening.
-                        let said: String = line.trim().chars().take(70).collect();
-                        let step = system_step(line)
-                            .or_else(|| (said.chars().filter(|c| c.is_alphabetic()).count() > 3).then_some(said))
-                            .unwrap_or_else(|| shown.1.clone());
-                        if (percent, &step) == (shown.0, &shown.1) {
-                            return;
+                let mut said = |line: &str| {
+                    log.line(line);
+                    // How far it has got and what it is on, sent to the screen when
+                    // either changes.
+                    let percent = (progress.line(line) * 100.0) as i32;
+                    // What it is on: a name where one can be read, else what it
+                    // just said, so that something is seen to be happening.
+                    let said: String = line.trim().chars().take(70).collect();
+                    let step = system_step(line)
+                        .or_else(|| (said.chars().filter(|c| c.is_alphabetic()).count() > 3).then_some(said))
+                        .unwrap_or_else(|| shown.1.clone());
+                    if (percent, &step) == (shown.0, &shown.1) {
+                        return;
+                    }
+                    shown = (percent, step.clone());
+                    let set = move |ui: AppWindow| {
+                        let store = ui.global::<Store>();
+                        store.set_system_progress(percent as f32 / 100.0);
+                        store.set_system_step(l(step.as_str()));
+                    };
+                    if inline {
+                        if let Some(ui) = weak.upgrade() {
+                            set(ui);
                         }
-                        shown = (percent, step.clone());
-                        let set = move |ui: AppWindow| {
-                            let store = ui.global::<Store>();
-                            store.set_system_progress(percent as f32 / 100.0);
-                            store.set_system_step(l(step.as_str()));
-                        };
-                        if inline {
+                    } else {
+                        let weak = weak.clone();
+                        let _ = slint::invoke_from_event_loop(move || {
                             if let Some(ui) = weak.upgrade() {
                                 set(ui);
                             }
-                        } else {
-                            let weak = weak.clone();
-                            let _ = slint::invoke_from_event_loop(move || {
-                                if let Some(ui) = weak.upgrade() {
-                                    set(ui);
-                                }
-                            });
-                        }
-                    });
+                        });
+                    }
+                };
+                // Looked over first: an update likely to be cut off (a low battery, a
+                // full disk, another updater at work) is not begun. What is only
+                // worth knowing ("on battery") is said and it goes ahead.
+                let ready = crumpet_fetch_install::os::preflight(app.host.as_ref(), &app.system, &pending, true);
+                let result = ready.and_then(|notes| {
+                    notes.iter().for_each(|note| said(&i18n::tr(note)));
+                    crumpet_fetch_install::os::update_waiting(app.host.as_ref(), &app.system, &pending, &mut said)
+                });
                 log.end(&result);
-                (result, log.tail(), crumpet_fetch_install::os::check(app.host.as_ref(), &app.system))
+                (
+                    result,
+                    log.tail(),
+                    crumpet_fetch_install::os::check_at(app.host.as_ref(), &app.system, &app.dirs.cache),
+                )
             },
             move |app, ui, (result, log, check)| {
                 let restart = check.restart_needed;
@@ -356,6 +402,47 @@ impl App {
                 // work through pacman, one at a time.
                 app.update_next_aur(ui);
                 // And a restart into a newer Crumpet Store waited for all of it.
+                app.when_idle(ui);
+            },
+        );
+    }
+
+    /// Put right what an update that was cut off left behind (see `os::Repair`), so
+    /// that updates can be installed again. Asks for the password as an update does.
+    pub fn repair_system(self: &Arc<Self>, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let wanted = self.system_check.lock().unwrap().as_ref().and_then(|c| c.repair);
+        let Some(repair) = wanted.filter(|_| !matches!(store.get_system_state(), 1 | 4)) else { return };
+        self.show_system(ui, 4, "");
+        store.set_system_progress(0.0);
+        store.set_system_step(l("Repairing…"));
+        let (weak, inline) = (self.ui.clone(), self.inline);
+        self.job(
+            move |app| {
+                let what = "Repairing after an update that was cut off"; // (not shown)
+                let mut log = UpdateLog::start(&app.dirs, what, inline, weak.clone());
+                let result = crumpet_fetch_install::os::repair(app.host.as_ref(), repair, &mut |line| log.line(line));
+                log.end(&result);
+                (
+                    result,
+                    log.tail(),
+                    crumpet_fetch_install::os::check_at(app.host.as_ref(), &app.system, &app.dirs.cache),
+                )
+            },
+            move |app, ui, (result, log, check)| {
+                let still = check.repair.is_some();
+                *app.system_check.lock().unwrap() = Some(check);
+                app.show_system(ui, 0, if log.is_empty() { " " } else { &log });
+                app.refresh(ui);
+                match result {
+                    // Said to have worked, and it is still as it was: said so.
+                    Ok(()) if still => {
+                        app.toast(ui, "The repair did not put it right. The details show what it said.", true)
+                    }
+                    Ok(()) => app.toast(ui, "Repaired. Updates can be installed again.", false),
+                    Err(e) => app.toast(ui, &e.to_string(), true),
+                }
+                app.offer_to_finish(ui);
                 app.when_idle(ui);
             },
         );

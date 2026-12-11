@@ -269,7 +269,8 @@ impl crumpet_fetch_install::os::Host for ArchBox {
         self.inner.has(program)
     }
     fn run(&self, program: &str, args: &[&str]) -> crumpet_fetch::Result<crumpet_fetch_install::os::Output> {
-        let said = |code: i32, stdout: String| Ok(crumpet_fetch_install::os::Output { code, stdout });
+        let said =
+            |code: i32, stdout: String| Ok(crumpet_fetch_install::os::Output { code, stdout, stderr: String::new() });
         match (program, args) {
             ("pacman", ["-Qm"]) => said(0, self.foreign.lock().unwrap().clone()),
             // Nothing is missing for the build.

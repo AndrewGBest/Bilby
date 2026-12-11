@@ -52,6 +52,7 @@ mod device;
 mod extras;
 mod pages;
 mod pictures;
+pub mod power;
 mod recipes;
 mod search;
 mod text;
@@ -101,7 +102,7 @@ use text::l;
 use tray::bring_back;
 #[cfg(not(target_os = "android"))]
 use tray::set_up_tray;
-use updates::{newer_own_copy, HANDED_OVER};
+use updates::newer_own_copy;
 #[cfg(not(target_os = "android"))]
 use wiring::translate_remote_keys;
 
@@ -242,6 +243,9 @@ pub struct App {
     /// Stops the install under way, and the download of a file for another device:
     /// each its own, so that Cancel on one never stops the other.
     cancel_install: Mutex<Arc<AtomicBool>>,
+    /// What is being installed is installed by the system's package manager, which
+    /// is not stopped half way: Cancel says so instead.
+    install_changes_system: AtomicBool,
     /// The stop asked for is a pause: what has come is kept, to carry on from.
     pausing: AtomicBool,
     /// For tests, where a download is over before Pause could be pressed: the next
@@ -321,6 +325,10 @@ pub struct App {
     /// That has just happened, and the person has not been asked about restarting yet.
     fuse_just_staged: std::sync::atomic::AtomicBool,
     restart: Restart,
+    /// Asks the system to stay on while something is installed (see `power`), and
+    /// whether it has been asked.
+    awake: power::Awake,
+    kept_awake: std::sync::atomic::AtomicBool,
     notifier: Notifier,
     /// A language pack is being fetched: one at a time, whatever page asked for it
     /// (two at once, of the same pack, would each undo the other's work).
@@ -662,6 +670,7 @@ impl App {
                 done(self, &ui, result);
                 self.refresh_quota(&ui);
                 self.load_pictures(&ui);
+                self.keep_awake(&ui);
             }
             return;
         }
@@ -674,9 +683,20 @@ impl App {
                     done(&app, &ui, result);
                     app.refresh_quota(&ui);
                     app.load_pictures(&ui);
+                    app.keep_awake(&ui);
                 }
             });
         });
+    }
+
+    /// Have the system stay on for as long as something is being installed, and no
+    /// longer: asked where work begins and wherever it may have ended. Shutting
+    /// down, going to sleep or a closed lid would cut an update off half way.
+    pub(crate) fn keep_awake(&self, ui: &AppWindow) {
+        let working = self.working(ui);
+        if self.kept_awake.swap(working, Ordering::SeqCst) != working {
+            (self.awake)(working);
+        }
     }
 
     fn toast(&self, ui: &AppWindow, message: &str, is_error: bool) {
@@ -730,11 +750,8 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     // way Crumpet Store happens to be opened.
     if real {
         if let Some(newer) = newer_own_copy(&options) {
-            let mut command = std::process::Command::new(&newer);
-            for name in install::APPIMAGE_SAYS {
-                command.env_remove(name);
-            }
-            if command.args(std::env::args_os().skip(1)).env(HANDED_OVER, "1").spawn().is_ok() {
+            let dirs = options.dirs.clone().unwrap_or_else(Dirs::for_current_user);
+            if updates::hand_over_to(&newer, &dirs) {
                 return Ok(());
             }
         }

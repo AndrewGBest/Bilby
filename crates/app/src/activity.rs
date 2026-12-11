@@ -64,6 +64,8 @@ impl App {
 
     /// Put the list together from what the store knows right now.
     pub(crate) fn show_activity(&self, ui: &AppWindow) {
+        // Whatever is listed here is what the device must stay on for.
+        self.keep_awake(ui);
         let store = ui.global::<Store>();
         let mut rows: Vec<ActivityRow> = Vec::new();
         // The install under way: one at a time.

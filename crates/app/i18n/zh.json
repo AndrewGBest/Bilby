@@ -2481,5 +2481,29 @@
  "{}, {} and {n} more": [
   "{}、{} 等另外 {n} 个"
  ],
- "See them": "查看"
+ "See them": "查看",
+ "Repair": "修复",
+ "An earlier update did not finish": "之前的更新未完成",
+ "An earlier update was cut off and left pacman locked. Repair removes the lock.": "之前的更新被中断，使 pacman 处于锁定状态。“修复”会移除该锁。",
+ "An earlier update was cut off before it finished, and has to be finished first.": "之前的更新在完成前被中断，必须先将其完成。",
+ "An earlier update was cut off before it finished. Repair lets it finish.": "之前的更新在完成前被中断。“修复”会让它完成。",
+ "Another updater is running ({}). Wait for it to finish, then try again.": "另一个更新程序正在运行（{}）。请等它完成后再试。",
+ "It will finish first: stopping the system's package manager half way could leave the system broken.": "它会先完成：中途停止系统的软件包管理器可能会损坏系统。",
+ "Repaired. Updates can be installed again.": "已修复。可以再次安装更新。",
+ "Repairing…": "正在修复…",
+ "The battery is at {}%. Plug this device in before updating: an update cut off by an empty battery can leave the system unable to start.": "电量为 {}%。请在更新前接通电源：因电量用完而中断的更新可能导致系统无法启动。",
+ "The last update was not applied when this device restarted.": "此设备重启时未应用上次更新。",
+ "The repair did not put it right. The details show what it said.": "修复未能解决问题。详情中显示了它的输出。",
+ "The repair stopped with an error (code {}). The details show what it said.": "修复因错误停止（代码 {}）。详情中显示了它的输出。",
+ "The system's list of installed packages could not be read.": "无法读取系统的已安装软件包列表。",
+ "The system's list of installed packages is damaged. Repair rebuilds it.": "系统的已安装软件包列表已损坏。“修复”会重建它。",
+ "The update was not applied when this device restarted": "此设备重启时未应用更新",
+ "The updates could not be fetched: the network could not be reached.": "无法获取更新：无法连接网络。",
+ "There is not enough room left on this device to install the updates.": "此设备上没有足够的空间来安装更新。",
+ "There is not enough room to update safely: {} has {} MB free, and {} MB is wanted. Free some room and try again.": "没有足够的空间来安全更新：{} 有 {} MB 可用，需要 {} MB。请释放空间后再试。",
+ "This device is running on its battery ({}%). Keep it on until the update has finished.": "此设备未接通电源（电量 {}%）。请保持开机直到更新完成。",
+ "This system has updates its package lists already know of. Update the system first, then install this: one package brought in ahead of the rest can stop others from working.": "此系统有其软件包列表已知的更新。请先更新系统，再安装此项：先于其他软件包安装的软件包可能导致其他软件无法运行。",
+ "Updates are not installed by themselves while this device runs on its battery.": "此设备未接通电源时不会自动安装更新。",
+ "Updating again has another try.": "再次更新会重新尝试。",
+ "{} is busy: another updater is running. Try again when it has finished.": "{} 正忙：另一个更新程序正在运行。请等它完成后再试。"
 }

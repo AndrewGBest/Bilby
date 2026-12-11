@@ -2481,5 +2481,29 @@
  "{}, {} and {n} more": [
   "{}、{} ほか {n} 件"
  ],
- "See them": "見る"
+ "See them": "見る",
+ "Repair": "修復",
+ "An earlier update did not finish": "前回のアップデートが完了していません",
+ "An earlier update was cut off and left pacman locked. Repair removes the lock.": "前回のアップデートが中断され、pacman がロックされたままになっています。「修復」でロックを解除します。",
+ "An earlier update was cut off before it finished, and has to be finished first.": "前回のアップデートが完了前に中断されたため、先に完了させる必要があります。",
+ "An earlier update was cut off before it finished. Repair lets it finish.": "前回のアップデートが完了前に中断されました。「修復」で完了させます。",
+ "Another updater is running ({}). Wait for it to finish, then try again.": "別のアップデーターが実行中です（{}）。終了を待ってからもう一度お試しください。",
+ "It will finish first: stopping the system's package manager half way could leave the system broken.": "先に最後まで実行されます：システムのパッケージマネージャーを途中で止めると、システムが壊れるおそれがあります。",
+ "Repaired. Updates can be installed again.": "修復しました。再びアップデートをインストールできます。",
+ "Repairing…": "修復中…",
+ "The battery is at {}%. Plug this device in before updating: an update cut off by an empty battery can leave the system unable to start.": "バッテリー残量は {}% です。アップデートの前に電源に接続してください：バッテリー切れで中断されたアップデートは、システムが起動できなくなる原因になります。",
+ "The last update was not applied when this device restarted.": "このデバイスの再起動時に、前回のアップデートは適用されませんでした。",
+ "The repair did not put it right. The details show what it said.": "修復では直りませんでした。詳細に出力内容が表示されます。",
+ "The repair stopped with an error (code {}). The details show what it said.": "修復がエラーで停止しました（コード {}）。詳細に出力内容が表示されます。",
+ "The system's list of installed packages could not be read.": "システムのインストール済みパッケージ一覧を読み取れませんでした。",
+ "The system's list of installed packages is damaged. Repair rebuilds it.": "システムのインストール済みパッケージ一覧が壊れています。「修復」で作り直します。",
+ "The update was not applied when this device restarted": "このデバイスの再起動時にアップデートが適用されませんでした",
+ "The updates could not be fetched: the network could not be reached.": "アップデートを取得できませんでした：ネットワークに接続できません。",
+ "There is not enough room left on this device to install the updates.": "このデバイスにはアップデートをインストールするための空き容量が足りません。",
+ "There is not enough room to update safely: {} has {} MB free, and {} MB is wanted. Free some room and try again.": "安全にアップデートするための空き容量が足りません：{} の空きは {} MB で、{} MB 必要です。空きを増やしてからもう一度お試しください。",
+ "This device is running on its battery ({}%). Keep it on until the update has finished.": "このデバイスはバッテリーで動作しています（{}%）。アップデートが終わるまで電源を切らないでください。",
+ "This system has updates its package lists already know of. Update the system first, then install this: one package brought in ahead of the rest can stop others from working.": "このシステムには、パッケージ一覧がすでに把握しているアップデートがあります。先にシステムをアップデートしてからこれをインストールしてください：ほかより先に入れたパッケージが、ほかのものを動かなくすることがあります。",
+ "Updates are not installed by themselves while this device runs on its battery.": "このデバイスがバッテリーで動作している間は、アップデートは自動ではインストールされません。",
+ "Updating again has another try.": "もう一度アップデートすると再試行します。",
+ "{} is busy: another updater is running. Try again when it has finished.": "{} は使用中です：別のアップデーターが実行中です。終了してからもう一度お試しください。"
 }

@@ -104,9 +104,14 @@ impl App {
             move |app| {
                 let what = format!("Updating {}", pending.name); // (not shown)
                 let mut log = crate::device::UpdateLog::start(&app.dirs, &what, inline, weak.clone());
-                let result = os::update_one(app.host.as_ref(), &pending, &mut |line| log.line(line));
+                // Looked over first, as before any change to the system (`os::preflight`).
+                let one = std::slice::from_ref(&pending);
+                let result = os::preflight(app.host.as_ref(), &app.system, one, true).and_then(|notes| {
+                    notes.iter().for_each(|note| log.line(&crate::i18n::tr(note)));
+                    os::update_one(app.host.as_ref(), &pending, &mut |line| log.line(line))
+                });
                 log.end(&result);
-                (result, log.tail(), os::check(app.host.as_ref(), &app.system))
+                (result, log.tail(), os::check_at(app.host.as_ref(), &app.system, &app.dirs.cache))
             },
             move |app, ui, (result, log, check)| {
                 *app.system_check.lock().unwrap() = Some(check);

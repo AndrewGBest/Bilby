@@ -1259,7 +1259,9 @@ export component TvShell inherits Rectangle {
     // Updates are in place and wait for a restart: the first button offers one.
     // (Offered beside the update buttons too: one part installed and waiting for a
     // restart, the other still to do.)
-    property <bool> sys-can-restart: Store.system-restart && Store.system-state != 1 && Store.system-state != 4;
+    // (The same button is "Repair" where an update was cut off and has to be put
+    // right: a restart is not what is wanted then.)
+    property <bool> sys-can-restart: (Store.system-restart || Store.system-repair) && Store.system-state != 1 && Store.system-state != 4;
     // The buttons that lead: "Update system" and "Update firmware", each where it has
     // something to do, or "Restart now"; then "Check again"; then the way out.
     property <bool> sys-upd: root.sys-can-update && Store.system-packages > 0;
@@ -2166,7 +2168,11 @@ export component TvShell inherits Rectangle {
                     } else if (root.sys-fw && root.sys-act == (root.sys-upd ? 1 : 0)) {
                         Store.firmware-update();
                     } else if (root.sys-can-restart && root.sys-act == root.sys-updates) {
-                        Store.system-restart-now();
+                        if (Store.system-repair) {
+                            Store.system-repair-now();
+                        } else {
+                            Store.system-restart-now();
+                        }
                     } else {
                         Store.system-check();
                     }
@@ -2700,10 +2706,16 @@ export component TvShell inherits Rectangle {
                     }
                     if root.sys-can-restart && root.sys-updates < 2 && !root.sys-working : TvButton {
                         u: root.u;
-                        text: @tr("Restart now");
-                        primary: root.sys-updates == 0;
+                        text: Store.system-repair ? @tr("Repair") : @tr("Restart now");
+                        primary: root.sys-updates == 0 || Store.system-repair;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == root.sys-updates;
-                        clicked => { Store.system-restart-now(); }
+                        clicked => {
+                            if (Store.system-repair) {
+                                Store.system-repair-now();
+                            } else {
+                                Store.system-restart-now();
+                            }
+                        }
                     }
                     // With two buttons leading, the rest go on a line below: four in a
                     // row would run into the facts beside them. Right and Left still
@@ -2730,10 +2742,16 @@ export component TvShell inherits Rectangle {
                     // three in a row is one too many in some languages.)
                     if root.sys-can-restart && root.sys-updates == 2 && !root.sys-working : TvButton {
                         u: root.u;
-                        text: @tr("Restart now");
-                        primary: false;
+                        text: Store.system-repair ? @tr("Repair") : @tr("Restart now");
+                        primary: Store.system-repair;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == 0 && root.sys-act == root.sys-updates;
-                        clicked => { Store.system-restart-now(); }
+                        clicked => {
+                            if (Store.system-repair) {
+                                Store.system-repair-now();
+                            } else {
+                                Store.system-restart-now();
+                            }
+                        }
                     }
                     if Store.system-supported && !root.sys-working : TvButton {
                         u: root.u;

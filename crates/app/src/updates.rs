@@ -46,7 +46,50 @@ pub fn newer_copy_in(
     let path = PathBuf::from(entry.path.as_deref()?);
     let placed = entry.store_managed && path.starts_with(&dirs.applications) && path.is_file();
     let newer = crumpet_fetch::version::is_newer(&entry.version, running);
-    (placed && newer && program != Some(path.as_path())).then_some(path)
+    if !(placed && newer && program != Some(path.as_path())) {
+        return None;
+    }
+    // Handing over to a copy that cannot start would leave no Crumpet Store that
+    // opens at all: not to one that failed to start before, nor to a file that is
+    // no longer what was put in place (the power went as it was written, say).
+    let failed = std::fs::read_to_string(bad_copy_note(dirs)).is_ok_and(|bad| bad.trim() == path.to_string_lossy());
+    (!failed && entry.file_is_whole()).then_some(path)
+}
+
+/// Where it is kept that a newer copy of the store was started and did not start.
+fn bad_copy_note(dirs: &Dirs) -> PathBuf {
+    dirs.cache.join("own-copy-did-not-start") // (not shown)
+}
+
+/// Hand over to the newer copy at `newer`: start it with what this one was started
+/// with, and say whether it took over. It is watched for a moment first. One that
+/// ends at once with an error (a damaged file, a system it cannot run on) did not
+/// take over: that is kept, so it is not tried at every start, and this copy
+/// carries on as the store. [Tried with stand-in scripts; a real AppImage that
+/// fails to start was not at hand.]
+pub(crate) fn hand_over_to(newer: &std::path::Path, dirs: &Dirs) -> bool {
+    let mut command = std::process::Command::new(newer);
+    for name in crumpet_fetch_install::install::APPIMAGE_SAYS {
+        command.env_remove(name);
+    }
+    let Ok(mut child) = command.args(std::env::args_os().skip(1)).env(HANDED_OVER, "1").spawn() else {
+        return false;
+    };
+    let started = std::time::Instant::now();
+    while started.elapsed() < std::time::Duration::from_millis(2500) {
+        match child.try_wait() {
+            // Ended already and well: it passed what was asked on to a store that
+            // is running, as a second start does.
+            Ok(Some(status)) if status.success() => return true,
+            Ok(Some(_)) | Err(_) => {
+                let _ = std::fs::create_dir_all(&dirs.cache);
+                let _ = std::fs::write(bad_copy_note(dirs), newer.to_string_lossy().as_bytes());
+                return false;
+            }
+            Ok(None) => std::thread::sleep(std::time::Duration::from_millis(50)),
+        }
+    }
+    true
 }
 
 impl App {
@@ -581,6 +624,7 @@ impl App {
     /// its turn. A restart into the new Crumpet Store the person already said yes to
     /// happens now, and one they have yet to be asked about is asked now.
     pub(crate) fn when_idle(&self, ui: &AppWindow) {
+        self.keep_awake(ui);
         if self.working(ui) {
             return;
         }
@@ -643,4 +687,34 @@ impl App {
 /// Say in Settings that a newer store is available (`""`: none).
 fn show_store_update(ui: &AppWindow, version: String) {
     ui.global::<Store>().set_store_update(version.into());
+}
+
+#[cfg(test)]
+mod tests {
+    /// A newer copy that ends at once with an error did not take over, and that is
+    /// remembered; one that ends well, or is still running a moment later, did.
+    #[cfg(unix)]
+    #[test]
+    fn a_newer_copy_that_does_not_start_is_not_handed_over_to() {
+        use std::os::unix::fs::PermissionsExt;
+        let root = std::env::temp_dir().join(format!("crumpet-handover-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        std::fs::create_dir_all(&root).unwrap();
+        let mut dirs = super::Dirs::for_current_user();
+        dirs.cache = root.join("cache");
+        let copy = |name: &str, does: &str| {
+            let path = root.join(name);
+            std::fs::write(&path, format!("#!/bin/sh\n{does}\n")).unwrap();
+            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).unwrap();
+            path
+        };
+        let note = super::bad_copy_note(&dirs);
+        assert!(super::hand_over_to(&copy("passes-on", "exit 0"), &dirs) && !note.exists());
+        assert!(super::hand_over_to(&copy("opens", "sleep 4"), &dirs) && !note.exists());
+        let broken = copy("broken", "exit 1");
+        assert!(!super::hand_over_to(&broken, &dirs));
+        assert_eq!(std::fs::read_to_string(&note).unwrap(), broken.to_string_lossy());
+        assert!(!super::hand_over_to(&root.join("not-there"), &dirs));
+        let _ = std::fs::remove_dir_all(&root);
+    }
 }

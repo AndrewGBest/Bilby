@@ -50,6 +50,8 @@ struct Session {
     web_opened: Arc<Mutex<Vec<(PathBuf, String)>>>,
     /// What the store put in the desktop's notifications.
     notified: Arc<Mutex<Vec<String>>>,
+    /// Each time the system was asked to stay on (true) or let go again (false).
+    awake: Arc<Mutex<Vec<bool>>>,
 }
 
 /// A session's folder goes with it: a few hundred of them, left behind by every
@@ -117,6 +119,7 @@ fn start_on(
 ) -> Session {
     init_backend();
     crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
+    let awake: Arc<Mutex<Vec<bool>>> = Arc::default();
     let root = temp_root();
     let dirs = dirs_in(&root);
     let state_file = dirs.config.join("store").join("demo-settings.json");
@@ -262,6 +265,10 @@ fn start_on(
             }))
         })),
         host,
+        awake: Some({
+            let asked = awake.clone();
+            Arc::new(move |on| asked.lock().unwrap().push(on))
+        }),
         ..Default::default()
     };
     let (ui, app) = build(&options).unwrap();
@@ -274,7 +281,7 @@ fn start_on(
     };
     ui.window().set_size(slint::LogicalSize::new(w, h));
     ui.show().unwrap();
-    Session { ui, app, dirs, state_file, opened, web_opened, notified }
+    Session { ui, app, dirs, state_file, opened, web_opened, notified, awake }
 }
 
 /// A store that has been opened before (the first-run welcome is out of the way).
@@ -454,7 +461,16 @@ fn start_as_store_with(preset: &str, store_app: &str, seed: &str) -> Session {
     ui.window().set_size(slint::LogicalSize::new(1280.0, 2400.0));
     ui.show().unwrap();
     let state_file = dirs.config.join("store").join("demo-settings.json");
-    Session { ui, app, dirs, state_file, opened: Arc::default(), web_opened: Arc::default(), notified: Arc::default() }
+    Session {
+        ui,
+        app,
+        dirs,
+        state_file,
+        opened: Arc::default(),
+        web_opened: Arc::default(),
+        notified: Arc::default(),
+        awake: Arc::default(),
+    }
 }
 
 // ---- keyboard, mobile, TV ---------------------------------------------------------

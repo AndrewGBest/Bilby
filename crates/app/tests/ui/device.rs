@@ -277,3 +277,174 @@ fn a_restart_is_offered_while_the_other_part_still_waits() {
     assert_ne!(s.store().get_gate(), 0, "the restart asks first");
     assert_eq!((s.store().get_system_packages(), s.store().get_system_firmware()), (6, 1), "nothing was installed");
 }
+
+/// An update that was cut off (the power went) left the system's packages half set
+/// up: said on every layout, with a button that puts it right.
+#[test]
+fn what_a_cut_off_update_left_is_said_and_repaired() {
+    let platform = Platform::preset("linux-x64-debian").unwrap();
+    let machine = || {
+        crumpet_fetch_install::os::demo_host(&platform)
+            .command("dpkg --audit", 0, "The following packages are only half configured:\n libc6\n")
+            .then("dpkg --audit", 0, "")
+    };
+    let seed = Some(r#"{"settings":{"welcomed":true}}"#);
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let host = Arc::new(machine());
+        let s = start_on("linux-x64-debian", shell, seed, Some(host.clone()));
+        s.app.check_system(&s.ui, false);
+        assert_eq!(s.store().get_system_headline(), "An earlier update did not finish", "{shell:?}");
+        assert!(s.store().get_system_detail().starts_with("An earlier update was cut off before it finished."));
+        s.store().set_page(4);
+        // Repair comes first: updating is offered again once it is done.
+        assert!(s.has("Repair") && !s.has("Update system"), "{shell:?}");
+        match shell {
+            Shell::Tv => s.press(Key::Return),
+            _ => s.click("Repair"),
+        }
+        let ran = host.streamed.lock().unwrap().clone();
+        assert_eq!(ran.len(), 1, "{shell:?}: {ran:?}");
+        assert!(ran[0].starts_with("pkexec sh -c dpkg --configure -a"), "{ran:?}");
+        assert_eq!(s.store().get_toast(), "Repaired. Updates can be installed again.");
+        assert!(!s.has("Repair") && s.has("Update system"), "{shell:?}");
+        assert_ne!(s.store().get_system_headline(), "An earlier update did not finish");
+    }
+}
+
+/// A whole-image system that came back from its restart on the old image: another
+/// restart is not asked for, what happened is said, and nothing is tried again by
+/// itself.
+#[test]
+fn a_restart_that_did_not_take_the_update_in_is_said() {
+    let platform = Platform::preset("linux-x64-fedora").unwrap();
+    let old = r#"{"deployments":[{"booted":true,"checksum":"old"}]}"#;
+    let available = "AvailableUpdate:\n        Version: 44.2 (2026-12-10T01:02:03Z)\n           Diff: 3 upgraded\n";
+    let machine = || {
+        crumpet_fetch_install::os::demo_host(&platform)
+            .file("/run/ostree-booted", "")
+            .file("/proc/sys/kernel/random/boot_id", "this-run\n")
+            .program("rpm-ostree")
+            .command("rpm-ostree status --json", 0, old)
+            .command("rpm-ostree upgrade --check", 0, available)
+            .command(
+                "journalctl -b -1 -u ostree-finalize-staged.service -p err -o cat --no-pager -n 5",
+                0,
+                "error: Installing kernel: No space left on device\n",
+            )
+            .command("flatpak update --user", 0, "Nothing to do.\n")
+            .command("flatpak update --system", 0, "Nothing to do.\n")
+            .command("fwupdmgr get-updates --json --no-unreported-check", 2, "")
+    };
+    let seed = Some(r#"{"settings":{"welcomed":true,"auto_update":true}}"#);
+    for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
+        let host = Arc::new(machine());
+        let s = start_on("linux-x64-fedora", shell, seed, Some(host.clone()));
+        // Before the restart, the new image was waiting.
+        std::fs::create_dir_all(&s.dirs.cache).unwrap();
+        std::fs::write(s.dirs.cache.join("restart-waiting"), "the-run-before\nnew\nold\nwaiting\n").unwrap();
+        s.app.check_system(&s.ui, false);
+        let detail = s.store().get_system_detail().to_string();
+        assert!(
+            detail.starts_with("The last update was not applied when this device restarted. error: Installing kernel: No space left on device Updating again has another try."),
+            "{shell:?}: {detail}"
+        );
+        assert!(host.streamed.lock().unwrap().is_empty(), "not put in place again with nobody there");
+        s.store().set_page(4);
+        assert!(s.has("Update system") && !s.has("Restart now"), "{shell:?}");
+    }
+    // With the same image still in place and not running, a restart is not offered
+    // again: the headline says what happened.
+    let stuck = r#"{"deployments":[{"booted":false,"checksum":"new"},{"booted":true,"checksum":"old"}]}"#;
+    let host = Arc::new(machine().command("rpm-ostree status --json", 0, stuck));
+    let s = start_on("linux-x64-fedora", Shell::Desktop, seed, Some(host));
+    std::fs::create_dir_all(&s.dirs.cache).unwrap();
+    std::fs::write(s.dirs.cache.join("restart-waiting"), "the-run-before\nnew\nold\nwaiting\n").unwrap();
+    s.app.check_system(&s.ui, false);
+    assert_eq!(s.store().get_system_headline(), "The update was not applied when this device restarted");
+    s.store().set_page(4);
+    assert!(!s.has("Restart now"));
+}
+
+/// "Update automatically" installs what needs no password with nobody there. Not on
+/// the battery, and never a move to a whole new release; asked for, an update goes
+/// ahead on a battery with enough in it, and not on one nearly empty.
+#[test]
+fn nothing_is_updated_by_itself_on_the_battery_or_to_a_new_release() {
+    let platform = Platform::preset("linux-x64-fedora").unwrap();
+    let running = r#"{"deployments":[{"booted":true,"checksum":"old","origin":"fedora:fedora/44/x86_64/kinoite"}]}"#;
+    let available = "AvailableUpdate:\n        Version: 44.2 (2026-12-10T01:02:03Z)\n           Diff: 3 upgraded\n";
+    let machine = |percent: &str| {
+        crumpet_fetch_install::os::demo_host(&platform)
+            .file("/run/ostree-booted", "")
+            .program("rpm-ostree")
+            .command("rpm-ostree status --json", 0, running)
+            .command("rpm-ostree upgrade --check", 0, available)
+            .command("flatpak update --user", 0, "Nothing to do.\n")
+            .command("flatpak update --system", 0, "Nothing to do.\n")
+            .command("fwupdmgr get-updates --json --no-unreported-check", 2, "")
+            .file("/sys/class/power_supply/BAT0/type", "Battery\n")
+            .file("/sys/class/power_supply/BAT0/status", if percent.is_empty() { "Full\n" } else { "Discharging\n" })
+            .file("/sys/class/power_supply/BAT0/capacity", if percent.is_empty() { "100" } else { percent })
+    };
+    let seed = Some(r#"{"settings":{"welcomed":true,"auto_update":true}}"#);
+    let ran = |host: &Arc<crumpet_fetch_install::os::FakeHost>| host.streamed.lock().unwrap().clone();
+    // Plugged in: installed with nobody asking.
+    let host = Arc::new(machine(""));
+    let s = start_on("linux-x64-fedora", Shell::Desktop, seed, Some(host.clone()));
+    s.app.check_system(&s.ui, false);
+    assert_eq!(ran(&host), ["rpm-ostree upgrade"]);
+    // On the battery: left alone, and nothing is said about it. Asked for, it goes
+    // ahead, and says to keep the device on.
+    let host = Arc::new(machine("64"));
+    let s = start_on("linux-x64-fedora", Shell::Desktop, seed, Some(host.clone()));
+    s.app.check_system(&s.ui, false);
+    assert!(ran(&host).is_empty());
+    assert_eq!(s.store().get_toast(), "");
+    s.app.update_system(&s.ui);
+    assert_eq!(ran(&host), ["rpm-ostree upgrade"]);
+    assert!(s.store().get_system_log().contains("running on its battery (64%)"), "{}", s.store().get_system_log());
+    // Nearly empty: not even when asked.
+    let host = Arc::new(machine("12"));
+    let s = start_on("linux-x64-fedora", Shell::Desktop, seed, Some(host.clone()));
+    s.app.check_system(&s.ui, false);
+    s.app.update_system(&s.ui);
+    assert!(ran(&host).is_empty());
+    assert!(s.store().get_toast().contains("The battery is at 12%"), "{}", s.store().get_toast());
+    assert_eq!(s.store().get_system_headline(), "1 update available", "still waiting");
+
+    // A whole new release: offered, never begun by itself.
+    let about = "NAME=\"Fedora Linux\"\nID=fedora\nVERSION_ID=44\nVARIANT=\"Kinoite\"\nVARIANT_ID=kinoite\n";
+    let list = r#"[{"version":"44","variant":"Kinoite"},{"version":"45","variant":"Kinoite"}]"#;
+    let mut host = machine("")
+        .file("/etc/os-release", about)
+        .program("curl")
+        .program("ostree")
+        .command("rpm-ostree upgrade --check", 77, "No updates available.\n")
+        .command("ostree remote refs fedora", 0, "fedora:fedora/45/x86_64/kinoite\n");
+    let curl: Vec<String> = host.commands.keys().filter(|line| line.starts_with("curl ")).cloned().collect();
+    assert!(curl.is_empty(), "the made-up machine has no answer for the release list yet");
+    host = host.command("curl -fsSL --max-time 20 https://fedoraproject.org/releases.json", 0, list);
+    let host = Arc::new(host);
+    let s = start_on("linux-x64-fedora", Shell::Desktop, seed, Some(host.clone()));
+    s.app.check_system(&s.ui, false);
+    assert_eq!(s.store().get_system_headline(), "Fedora Kinoite 45 is available");
+    assert!(ran(&host).is_empty(), "a new release is the person's to begin");
+}
+
+/// The system is asked to stay on (no shutting down, no sleep, no closed lid) for as
+/// long as something is being installed, and let go when it is done: once each, for
+/// an update of the system and for an app.
+#[test]
+fn the_device_is_kept_on_while_something_is_installed() {
+    let s = start("linux-x64-debian", Shell::Desktop);
+    assert!(s.awake.lock().unwrap().is_empty(), "nothing to stay on for");
+    s.app.check_system(&s.ui, false);
+    assert!(s.awake.lock().unwrap().is_empty(), "looking is not installing");
+    s.app.update_system(&s.ui);
+    assert_eq!(*s.awake.lock().unwrap(), [true, false]);
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.click("Lumen");
+    s.click("Install Debian package · x86_64");
+    assert_eq!(s.store().get_install_state(), 2);
+    assert_eq!(*s.awake.lock().unwrap(), [true, false]);
+}

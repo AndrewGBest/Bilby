@@ -2481,5 +2481,29 @@
  "{}, {} and {n} more": [
   "{}, {} 외 {n}개"
  ],
- "See them": "보기"
+ "See them": "보기",
+ "Repair": "복구",
+ "An earlier update did not finish": "이전 업데이트가 완료되지 않았습니다",
+ "An earlier update was cut off and left pacman locked. Repair removes the lock.": "이전 업데이트가 중단되어 pacman이 잠긴 상태로 남았습니다. ‘복구’가 잠금을 해제합니다.",
+ "An earlier update was cut off before it finished, and has to be finished first.": "이전 업데이트가 완료 전에 중단되어, 먼저 완료해야 합니다.",
+ "An earlier update was cut off before it finished. Repair lets it finish.": "이전 업데이트가 완료 전에 중단되었습니다. ‘복구’가 이를 완료하게 합니다.",
+ "Another updater is running ({}). Wait for it to finish, then try again.": "다른 업데이트 프로그램이 실행 중입니다({}). 끝날 때까지 기다린 뒤 다시 시도하세요.",
+ "It will finish first: stopping the system's package manager half way could leave the system broken.": "먼저 끝까지 진행됩니다: 시스템 패키지 관리자를 중간에 멈추면 시스템이 손상될 수 있습니다.",
+ "Repaired. Updates can be installed again.": "복구했습니다. 다시 업데이트를 설치할 수 있습니다.",
+ "Repairing…": "복구 중…",
+ "The battery is at {}%. Plug this device in before updating: an update cut off by an empty battery can leave the system unable to start.": "배터리가 {}%입니다. 업데이트하기 전에 전원을 연결하세요: 배터리 방전으로 중단된 업데이트는 시스템이 시작되지 않게 만들 수 있습니다.",
+ "The last update was not applied when this device restarted.": "이 기기가 다시 시작될 때 마지막 업데이트가 적용되지 않았습니다.",
+ "The repair did not put it right. The details show what it said.": "복구로 해결되지 않았습니다. 자세한 내용에 출력이 표시됩니다.",
+ "The repair stopped with an error (code {}). The details show what it said.": "복구가 오류로 중지되었습니다(코드 {}). 자세한 내용에 출력이 표시됩니다.",
+ "The system's list of installed packages could not be read.": "시스템의 설치된 패키지 목록을 읽을 수 없습니다.",
+ "The system's list of installed packages is damaged. Repair rebuilds it.": "시스템의 설치된 패키지 목록이 손상되었습니다. ‘복구’가 다시 만듭니다.",
+ "The update was not applied when this device restarted": "이 기기가 다시 시작될 때 업데이트가 적용되지 않았습니다",
+ "The updates could not be fetched: the network could not be reached.": "업데이트를 가져올 수 없습니다: 네트워크에 연결할 수 없습니다.",
+ "There is not enough room left on this device to install the updates.": "이 기기에 업데이트를 설치할 공간이 부족합니다.",
+ "There is not enough room to update safely: {} has {} MB free, and {} MB is wanted. Free some room and try again.": "안전하게 업데이트할 공간이 부족합니다: {}에 {} MB가 남아 있고 {} MB가 필요합니다. 공간을 확보한 뒤 다시 시도하세요.",
+ "This device is running on its battery ({}%). Keep it on until the update has finished.": "이 기기는 배터리로 작동 중입니다({}%). 업데이트가 끝날 때까지 켜 두세요.",
+ "This system has updates its package lists already know of. Update the system first, then install this: one package brought in ahead of the rest can stop others from working.": "이 시스템에는 패키지 목록이 이미 알고 있는 업데이트가 있습니다. 먼저 시스템을 업데이트한 뒤 이것을 설치하세요: 다른 것보다 먼저 설치된 패키지는 다른 패키지를 작동하지 않게 만들 수 있습니다.",
+ "Updates are not installed by themselves while this device runs on its battery.": "이 기기가 배터리로 작동하는 동안에는 업데이트가 저절로 설치되지 않습니다.",
+ "Updating again has another try.": "다시 업데이트하면 한 번 더 시도합니다.",
+ "{} is busy: another updater is running. Try again when it has finished.": "{}이(가) 사용 중입니다: 다른 업데이트 프로그램이 실행 중입니다. 끝난 뒤 다시 시도하세요."
 }

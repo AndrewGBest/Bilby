@@ -204,6 +204,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         install_when_loaded: Mutex::new(None),
         toast_generation: Arc::new(AtomicU64::new(0)),
         cancel_install: Mutex::new(Arc::new(AtomicBool::new(false))),
+        install_changes_system: AtomicBool::new(false),
         pausing: AtomicBool::new(false),
         pause_next: AtomicBool::new(false),
         paused: Mutex::new(Vec::new()),
@@ -273,6 +274,15 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         fuse_staged: std::sync::atomic::AtomicBool::new(false),
         fuse_just_staged: std::sync::atomic::AtomicBool::new(false),
         restart: options.restart.clone().unwrap_or_else(|| Arc::new(restart_device)),
+        // The real system is asked only by a real start: a demo, a preview of another
+        // device or a test holds nothing on.
+        awake: options.awake.clone().unwrap_or_else(|| {
+            match !options.demo && options.platform.is_none() && options.dirs.is_none() {
+                true => crate::power::real(),
+                false => Arc::new(|_| {}),
+            }
+        }),
+        kept_awake: std::sync::atomic::AtomicBool::new(false),
         notifier: options.notifier.clone().unwrap_or_else(|| {
             let real = !options.demo && options.platform.is_none() && options.dirs.is_none();
             Arc::new(move |title: &str, body: &str| {
@@ -501,6 +511,13 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         if !started.is_some_and(|at| at.elapsed() < std::time::Duration::from_secs(1)) {
             // The Cancel pressed is the one of what this page is fetching.
             let hidden = ui.global::<Store>().get_install_index() >= crate::cards::HIDDEN_BASE;
+            // The system's package manager at work: stopped half way it can leave
+            // packages half put in place, and a system that does not start. It is
+            // let finish (Crumpet Fetch would not stop it either), and that is said.
+            if !hidden && app.install_changes_system.load(Ordering::SeqCst) {
+                let why = "It will finish first: stopping the system's package manager half way could leave the system broken.";
+                return app.toast(ui, why, false);
+            }
             let flag = if hidden { &app.cancel_hidden } else { &app.cancel_install };
             flag.lock().unwrap().store(true, Ordering::SeqCst);
         }
@@ -896,6 +913,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_system_check, |app, ui| { app.check_system(ui, true) });
     on!(on_system_update, |app, ui| { app.update_system(ui) });
     on!(on_firmware_update, |app, ui| { app.update_firmware(ui) });
+    on!(on_system_repair_now, |app, ui| { app.repair_system(ui) });
     on!(on_system_restart_now, |app, ui| { app.ask_restart_for_updates(ui) });
     on!(on_system_handoff_open, |app, ui| {
         if let Some(handoff) = &app.system.handoff {

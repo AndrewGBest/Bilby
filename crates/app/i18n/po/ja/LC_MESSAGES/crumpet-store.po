@@ -2796,6 +2796,14 @@ msgid "Remove {}"
 msgstr "{} を削除"
 
 msgctxt "SystemBody"
+msgid "Repair"
+msgstr "修復"
+
+msgctxt "TvShell"
+msgid "Repair"
+msgstr "修復"
+
+msgctxt "SystemBody"
 msgid "Restart now"
 msgstr "今すぐ再起動"
 

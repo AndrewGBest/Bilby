@@ -420,6 +420,8 @@ mod tests {
             played: 0,
             last_played: 0,
             adult: false,
+            bytes: 0,
+            sha256: String::new(),
         }
     }
 

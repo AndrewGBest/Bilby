@@ -1236,6 +1236,10 @@ export global Store {
     callback system-update();
     // The firmware waiting, and nothing else.
     callback firmware-update();
+    // An update was cut off and left the system's packages to be put right first:
+    // the button that does it is offered, and this is it pressed.
+    in property <bool> system-repair;
+    callback system-repair-now();
     // How many of the system's waiting updates are its own, and how many firmware.
     // Every update waiting, of every kind (apps, system, firmware, the AUR's).
     in property <int> all-waiting;

@@ -2802,6 +2802,14 @@ msgid "Remove {}"
 msgstr "Удалить {}"
 
 msgctxt "SystemBody"
+msgid "Repair"
+msgstr "Исправить"
+
+msgctxt "TvShell"
+msgid "Repair"
+msgstr "Исправить"
+
+msgctxt "SystemBody"
 msgid "Restart now"
 msgstr "Перезагрузить сейчас"
 

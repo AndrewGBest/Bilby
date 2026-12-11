@@ -93,6 +93,9 @@ pub struct Options {
     pub layering: Option<PathBuf>,
     /// How the device is restarted. Tests record it instead.
     pub restart: Option<Restart>,
+    /// How the system is asked to stay on while something is installed, and let go
+    /// after. Tests record it instead.
+    pub awake: Option<crate::power::Awake>,
     /// Shows one of the desktop's notifications: its title and what it says. A real
     /// start uses the system's own; a demo or a test shows none unless given one.
     pub notifier: Option<Notifier>,

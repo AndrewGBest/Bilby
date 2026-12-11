@@ -438,6 +438,20 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
         None,
         "not to an older one"
     );
+    // What the file was when it was put in place is kept, and looked at first: not
+    // to one that has since been cut short (the power going as it was written), nor
+    // to one that was started before and did not start.
+    let kept = state.library.iter().find(|app| app.id.eq_ignore_ascii_case(stand_in)).unwrap();
+    assert_eq!(kept.sha256.len(), 64, "{kept:?}");
+    let whole = std::fs::read(&launched[0]).unwrap();
+    std::fs::write(&launched[0], &whole[..whole.len() / 2]).unwrap();
+    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running)), None, "cut short");
+    std::fs::write(&launched[0], &whole).unwrap();
+    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running)), newer);
+    let note = dirs.cache.join("own-copy-did-not-start");
+    std::fs::write(&note, launched[0].to_string_lossy().as_bytes()).unwrap();
+    assert_eq!(crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running)), None, "failed before");
+    std::fs::remove_file(&note).unwrap();
     std::fs::remove_file(&launched[0]).unwrap();
     assert_eq!(
         crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running)),

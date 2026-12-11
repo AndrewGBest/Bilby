@@ -255,6 +255,7 @@ export component SystemBody inherits Rectangle {
                         if Store.system-state == 3 && Store.system-packages > 0 : Button { primary: true; text: @tr("Update system"); clicked => { Store.system-update(); } }
                         if Store.system-state == 3 && Store.system-firmware > 0 : Button { primary: Store.system-packages == 0; text: @tr("Update firmware"); clicked => { Store.firmware-update(); } }
                         if Store.system-restart && Store.system-state != 1 && Store.system-state != 4 : Button { primary: Store.system-state != 3; text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
+                        if Store.system-repair && Store.system-state != 1 && Store.system-state != 4 : Button { primary: true; text: @tr("Repair"); clicked => { Store.system-repair-now(); } }
                         if Store.system-supported : Button {
                             text: @tr("Check again");
                             primary: false;
@@ -266,6 +267,7 @@ export component SystemBody inherits Rectangle {
                     if compact && Store.system-state == 3 && Store.system-packages > 0 : Button { primary: true; text: @tr("Update system"); clicked => { Store.system-update(); } }
                     if compact && Store.system-state == 3 && Store.system-firmware > 0 : Button { primary: Store.system-packages == 0; text: @tr("Update firmware"); clicked => { Store.firmware-update(); } }
                     if compact && Store.system-restart && Store.system-state != 1 && Store.system-state != 4 : Button { primary: Store.system-state != 3; text: @tr("Restart now"); clicked => { Store.system-restart-now(); } }
+                    if compact && Store.system-repair && Store.system-state != 1 && Store.system-state != 4 : Button { primary: true; text: @tr("Repair"); clicked => { Store.system-repair-now(); } }
                     if compact && Store.system-supported : Button {
                         text: @tr("Check again");
                         primary: false;

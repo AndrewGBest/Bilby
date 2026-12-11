@@ -2811,6 +2811,14 @@ msgid "Remove {}"
 msgstr "إزالة {}"
 
 msgctxt "SystemBody"
+msgid "Repair"
+msgstr "إصلاح"
+
+msgctxt "TvShell"
+msgid "Repair"
+msgstr "إصلاح"
+
+msgctxt "SystemBody"
 msgid "Restart now"
 msgstr "إعادة التشغيل الآن"
 
