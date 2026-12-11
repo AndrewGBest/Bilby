@@ -3,9 +3,9 @@
 // Every size is a multiple of `u` so the layout looks the same on a 540dp Android TV
 // surface and a 1080p or 4K desktop window.
 import { Theme } from "theme.slint";
-import { AppCard, PickLook, Section, Store } from "types.slint";
+import { AppCard, PickLook, Section, SourceTile, Store } from "types.slint";
 import { AppIcon, Busy, FadeIn, ProgressBar, SafetyRows } from "widgets.slint";
-import { CardFace, CardLook } from "lists.slint";
+import { CardFace, CardLook, CornerPill, Price, SourceChip } from "lists.slint";
 import { VideoControls } from "overlays.slint";
 
 // Sizes follow Android TV's guidance: content stays inside a 48dp side and 27dp
@@ -15,14 +15,23 @@ component TvTile inherits Rectangle {
     in property <AppCard> app;
     in property <bool> focused;
     in property <length> u;
+    // On or beside the screen: only then is its larger picture asked for.
+    in property <bool> near: true;
     callback clicked;
+    // A game's art is wide (a store's capsule, with the game's own lettering): it is
+    // the tile, whole, with the name under it. Cut to a square beside the name it
+    // showed a few letters from the middle of the title.
+    property <bool> wide: app.icon.height > 0 && app.icon.width > app.icon.height * 1.3;
     // What a screen reader on the TV says of it.
     accessible-role: button;
     accessible-label: root.app.name;
     accessible-description: root.app.matched != "" ? root.app.matched + ": " + root.app.matched-what + ". " + root.app.summary : root.app.summary;
     accessible-action-default => { root.clicked(); }
+    // The focused tile is drawn slightly larger, about 1.05x: its ground and border
+    // grow around it. What is on it stays where it is. (Grown with the ground, the
+    // words were laid out again for every frame of the growing, on two tiles at
+    // once, at each press of the remote.)
     Rectangle {
-        // The focused tile is drawn slightly larger, about 1.05x.
         x: focused ? -5 * u : 0;
         y: focused ? -3 * u : 0;
         width: parent.width + (focused ? 10 * u : 0);
@@ -31,16 +40,19 @@ component TvTile inherits Rectangle {
         background: focused ? Theme.surface-2 : CardLook.background(app);
         border-width: focused ? 2 * u : app.has-update ? 1 * u : 0.5 * u;
         border-color: focused ? Theme.focus : CardLook.edge(app);
+        animate x, y, width, height, border-width, background { duration: Theme.quick; easing: ease-out; }
+    }
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+    Rectangle {
         // The one the remote is on stands out; one with an update a little less.
         opacity: focused ? 1 : app.has-update ? 0.92 : 0.82;
-        animate x, y, width, height, border-width, opacity, background { duration: Theme.quick; easing: ease-out; }
-        TouchArea {
-            clicked => { root.clicked(); }
-        }
+        animate opacity { duration: Theme.quick; }
         // The same card as the desktop's, in the TV's sizes: no word smaller than 12.
-        CardFace {
+        if !root.wide : CardFace {
             app: root.app;
-            ring: parent.background;
+            ring: focused ? Theme.surface-2 : CardLook.background(app);
             pad: 10 * u;
             gap: 6 * u;
             icon: 30 * u;
@@ -49,66 +61,74 @@ component TvTile inherits Rectangle {
             name: 15 * u;
             narrow: true;
         }
-    }
-}
-
-// Today's picks on a TV: a banner above the first row of cards, showing one pick at a
-// time. They turn on their own while the remote is elsewhere; on the banner, Left and
-// Right turn them and OK opens the one shown.
-component TvPicks inherits Rectangle {
-    in property <[AppCard]> picks;
-    // The one shown: the remote's while it is on the banner, else the turning one.
-    in property <int> shown;
-    in property <bool> focused;
-    in property <length> u;
-    callback clicked;
-    property <AppCard> app: picks[Math.max(0, Math.min(root.shown, picks.length - 1))];
-    accessible-role: button;
-    accessible-label: @tr("Today’s picks") + ": " + root.app.name;
-    accessible-description: root.app.summary;
-    accessible-action-default => { root.clicked(); }
-    Rectangle {
-        x: focused ? -5 * u : 0;
-        y: focused ? -3 * u : 0;
-        width: parent.width + (focused ? 10 * u : 0);
-        height: parent.height + (focused ? 6 * u : 0);
-        border-radius: 14 * u;
-        background: @linear-gradient(100deg, CardLook.tint(app).darker(45%) 0%, CardLook.tint(app).darker(10%) 100%);
-        border-width: focused ? 2 * u : 0;
-        border-color: Theme.focus;
-        opacity: focused ? 1 : 0.9;
-        animate x, y, width, height, border-width, opacity, background { duration: Theme.quick; easing: ease-out; }
-        TouchArea {
-            clicked => { root.clicked(); }
-        }
-        HorizontalLayout {
-            padding-left: 16 * u;
-            padding-right: 20 * u;
-            spacing: 14 * u;
-            VerticalLayout {
-                alignment: center;
-                AppIcon { initials: app.initials; tint: app.tint; icon: app.icon; size: 56 * u; }
+        if root.wide : Rectangle {
+            x: 3 * u;
+            y: 3 * u;
+            width: parent.width - 6 * u;
+            height: parent.height - 6 * u;
+            border-radius: 8 * u;
+            clip: true;
+            background: Theme.surface-2;
+            Image {
+                width: parent.width;
+                height: parent.height;
+                // At the tile's own size once that is decoded; the small one until then.
+                source: root.near ? Store.picture-at(app.id, app.icon, 2, Store.pictures-tick) : app.icon;
+                image-fit: cover;
+                accessible-role: none;
+            }
+            // The words are on the picture's darkened foot.
+            Rectangle {
+                y: parent.height - self.height;
+                height: 62 * u;
+                background: Theme.plain ? #07090de0 : @linear-gradient(180deg, #07090d00 0%, #07090de0 40%, #07090df6 100%);
+            }
+            HorizontalLayout {
+                x: 7 * u;
+                y: 7 * u;
+                width: parent.width - 14 * u;
+                height: 22 * u;
+                spacing: 6 * u;
+                Rectangle {
+                    horizontal-stretch: 1;
+                    min-width: 0px;
+                    SourceChip {
+                        x: 0;
+                        width: min(self.preferred-width, parent.width);
+                        app: root.app;
+                        font-size: 12 * u;
+                        on-picture: true;
+                        visible: root.app.source-hue > 0;
+                    }
+                }
+                CornerPill { app: root.app; font-size: 12 * u; narrow: true; }
             }
             VerticalLayout {
-                alignment: center;
-                spacing: 2 * u;
-                horizontal-stretch: 1;
-                min-width: 0px;
-                Text { text: @tr("Today’s picks"); color: white.with-alpha(0.85); font-size: 12 * u; font-weight: 700; overflow: elide; }
-                Text { text: app.name; color: white; font-size: 22 * u; font-weight: 800; overflow: elide; }
-                Text { text: app.summary; color: white.with-alpha(0.9); font-size: 12 * u; overflow: elide; }
-            }
-            // Which of them this is, and that there are more either side.
-            if picks.length > 1 : VerticalLayout {
-                alignment: center;
+                x: 9 * u;
+                width: parent.width - 18 * u;
+                y: parent.height - self.height - 7 * u;
+                height: self.preferred-height;
+                spacing: 1 * u;
+                Text { text: app.name; color: white; font-size: 14 * u; font-weight: 700; overflow: elide; }
                 HorizontalLayout {
-                    spacing: 5 * u;
-                    for pick[i] in root.picks : Rectangle {
-                        width: i == root.shown ? 16 * u : 6 * u;
-                        height: 6 * u;
-                        border-radius: 3 * u;
-                        background: i == root.shown ? white : white.with-alpha(0.4);
-                        animate width { duration: Theme.quick; }
+                    spacing: 8 * u;
+                    // How long it was played, what people think of it, or what it is:
+                    // one line, ended with an ellipsis where it does not fit.
+                    Text {
+                        horizontal-stretch: 1;
+                        min-width: 0px;
+                        text: app.rating != "" ? "★ " + app.rating + " · " + app.rating-count : app.headline != "" ? app.headline : app.summary;
+                        color: #ffffffc8;
+                        font-size: 12 * u;
+                        overflow: elide;
+                        vertical-alignment: center;
+                    }
+                    if app.price != "" : Text {
+                        text: app.price;
+                        color: app.was != "" ? #7be3b0 : white;
+                        font-size: 12 * u;
+                        font-weight: 700;
+                        vertical-alignment: center;
                     }
                 }
             }
@@ -116,10 +136,114 @@ component TvPicks inherits Rectangle {
     }
 }
 
+// One of the sources to browse by itself, in a TV's row of them: its colour, its
+// name, what it is in a line, what it is doing for the person, and a few of the
+// things it has. (They were tiles like any app's, with every line of an app's
+// empty.) The first tile of the row while one source is being browsed is the way
+// back to all of them, and has only its name.
+component TvSourceTile inherits Rectangle {
+    in property <AppCard> app;
+    in property <SourceTile> tile;
+    in property <bool> focused;
+    in property <length> u;
+    callback clicked;
+    property <color> hue: Theme.source-hues[tile.hue];
+    accessible-role: button;
+    accessible-label: root.app.name;
+    accessible-description: tile.about + (tile.status != "" ? ". " + tile.status : "");
+    accessible-item-selected: root.focused;
+    accessible-action-default => { root.clicked(); }
+    Rectangle {
+        x: focused ? -5 * u : 0;
+        y: focused ? -3 * u : 0;
+        width: parent.width + (focused ? 10 * u : 0);
+        height: parent.height + (focused ? 6 * u : 0);
+        border-radius: 10 * u;
+        background: focused ? Theme.surface-2 : Theme.surface;
+        border-width: focused ? 2 * u : tile.on ? 1 * u : 0.5 * u;
+        border-color: focused ? Theme.focus : tile.on ? root.hue : Theme.stroke;
+        animate x, y, width, height, border-width, background { duration: Theme.quick; easing: ease-out; }
+    }
+    TouchArea {
+        clicked => { root.clicked(); }
+    }
+    Rectangle {
+        opacity: focused || tile.on ? 1 : 0.86;
+        animate opacity { duration: Theme.quick; }
+        // The source's colour, as on every card that comes from it.
+        Rectangle {
+            x: 3 * u;
+            y: 3 * u;
+            width: parent.width - 6 * u;
+            height: 30 * u;
+            border-radius: 8 * u;
+            background: tile.hue > 0 ? root.hue.with-alpha(0.26) : Theme.surface-2;
+            Rectangle {
+                x: 9 * u;
+                y: (parent.height - self.height) / 2;
+                width: 10 * u;
+                height: 10 * u;
+                border-radius: 5 * u;
+                background: root.hue;
+                visible: tile.hue > 0;
+            }
+            Text {
+                x: tile.hue > 0 ? 26 * u : 10 * u;
+                width: parent.width - self.x - 8 * u;
+                height: parent.height;
+                text: app.name;
+                color: Theme.text;
+                font-size: 15 * u;
+                font-weight: 700;
+                overflow: elide;
+                vertical-alignment: center;
+            }
+        }
+        Text {
+            x: 11 * u;
+            y: 40 * u;
+            width: parent.width - 22 * u;
+            height: 34 * u;
+            text: tile.about;
+            color: Theme.text-dim;
+            font-size: 12 * u;
+            wrap: word-wrap;
+            overflow: elide;
+            vertical-alignment: top;
+        }
+        HorizontalLayout {
+            x: 11 * u;
+            y: parent.height - self.height - 9 * u;
+            width: parent.width - 22 * u;
+            height: 24 * u;
+            spacing: 5 * u;
+            Text {
+                horizontal-stretch: 1;
+                min-width: 0px;
+                text: tile.on ? @tr("Browsing") : tile.status;
+                color: tile.on ? Theme.accent : Theme.text;
+                font-size: 12 * u;
+                font-weight: 600;
+                overflow: elide;
+                vertical-alignment: center;
+            }
+            for icon in tile.icons : Rectangle {
+                width: 24 * u;
+                height: 24 * u;
+                border-radius: 6 * u;
+                clip: true;
+                background: Theme.surface-2;
+                Image { width: parent.width; height: parent.height; source: icon; image-fit: cover; accessible-role: none; }
+            }
+        }
+    }
+}
+
 // Today's picks across the top of a TV's home page, behind the bar and the search:
 // a game's wide picture, else screenshots on the app's colour, else its icon large.
-// The first row of cards sits under it, and the remote starts there; Up reaches the
-// picks, and OK opens the one shown.
+// The remote starts on it: Left and Right turn the picks (they also turn on their
+// own), OK opens the one shown, and Down leaves for the first row of cards, which
+// sits under it.
 component TvPicksBanner inherits Rectangle {
     in property <[AppCard]> picks;
     in property <[PickLook]> looks;
@@ -137,7 +261,7 @@ component TvPicksBanner inherits Rectangle {
     accessible-item-selected: root.focused;
     accessible-action-default => { root.clicked(); }
     clip: true;
-    background: @linear-gradient(140deg, CardLook.tint(app).darker(55%) 0%, CardLook.tint(app).darker(25%) 60%, CardLook.tint(app).darker(65%) 100%);
+    background: Theme.plain ? CardLook.tint(app).darker(45%) : @linear-gradient(140deg, CardLook.tint(app).darker(55%) 0%, CardLook.tint(app).darker(25%) 60%, CardLook.tint(app).darker(65%) 100%);
     animate background { duration: Theme.slow; }
     TouchArea {
         clicked => { root.clicked(); }
@@ -174,25 +298,30 @@ component TvPicksBanner inherits Rectangle {
         size: 150 * u;
     }
     // The words are on the picture's darkened left; the bottom fades into the page.
-    Rectangle { background: @linear-gradient(90deg, #07090dee 0%, #07090dc4 38%, #07090d00 70%); }
+    // (Drawn without a graphics card, the fades across and from the top are one even
+    // darkening: each is the width of the screen, every frame. The one into the page
+    // stays: without it the picture ends in a hard edge.)
+    if !Theme.plain : Rectangle { background: @linear-gradient(90deg, #07090dee 0%, #07090dc4 38%, #07090d00 70%); }
+    if Theme.plain : Rectangle { background: #07090da8; }
     Rectangle {
         y: parent.height - self.height;
         height: 130 * u;
         background: @linear-gradient(180deg, Theme.bg.with-alpha(0) 0%, Theme.bg 100%);
     }
     // The bar and the search are drawn over its top: darkened there, so they read.
-    Rectangle {
+    if !Theme.plain : Rectangle {
         y: 0;
         height: 110 * u;
         background: @linear-gradient(180deg, #07090dcc 0%, #07090d00 100%);
     }
+
     VerticalLayout {
         x: root.margin;
         y: 112 * u;
         // Beside screenshots, the words stop well short of them: on a narrower screen
         // a long summary would otherwise run into the first.
         width: look.shape == 2 ? min(430 * u, root.width - 2 * root.margin - (2 * 224 * u + 16 * u) - 40 * u) : 430 * u;
-        height: 200 * u;
+        height: 222 * u;
         spacing: 6 * u;
         alignment: start;
         Text { text: @tr("Today’s picks"); color: #ffffffc8; font-size: 12 * u; font-weight: 700; overflow: elide; }
@@ -259,6 +388,21 @@ component TvPicksBanner inherits Rectangle {
                 view := Text { text: @tr("View"); color: root.focused ? #111318 : white; font-size: 13 * u; font-weight: 700; vertical-alignment: center; }
             }
         }
+        // Which of them this is: under the button, however many lines the words took.
+        if picks.length > 1 : HorizontalLayout {
+            padding-top: 6 * u;
+            height: 12 * u;
+            spacing: 6 * u;
+            alignment: start;
+            for pick[i] in root.picks : Rectangle {
+                y: 6 * u;
+                width: i == root.at ? 18 * u : 6 * u;
+                height: 6 * u;
+                border-radius: 3 * u;
+                background: i == root.at ? white : white.with-alpha(0.4);
+                animate width { duration: Theme.quick; }
+            }
+        }
     }
     if look.trailer : Rectangle {
         x: parent.width - self.width - root.margin;
@@ -276,21 +420,6 @@ component TvPicksBanner inherits Rectangle {
             stroke-width: 0px;
         }
         trailer := Text { x: 26 * u; text: @tr("Trailer"); color: white; font-size: 12 * u; font-weight: 600; vertical-alignment: center; }
-    }
-    // Which of them this is.
-    if picks.length > 1 : HorizontalLayout {
-        x: root.margin;
-        y: 296 * u;
-        height: 6 * u;
-        spacing: 6 * u;
-        alignment: start;
-        for pick[i] in root.picks : Rectangle {
-            width: i == root.at ? 18 * u : 6 * u;
-            height: 6 * u;
-            border-radius: 3 * u;
-            background: i == root.at ? white : white.with-alpha(0.4);
-            animate width { duration: Theme.quick; }
-        }
     }
 }
 
@@ -575,10 +704,15 @@ component TvButton inherits Rectangle {
     in property <length> u;
     // 0 to 1 while this button's action is under way.
     in property <float> progress: -1;
+    // Not to be pressed just now (something is being updated): still there, greyed,
+    // so that the buttons do not jump about under the remote.
+    in property <bool> enabled: true;
     callback clicked;
     accessible-role: button;
     accessible-label: root.text;
-    accessible-action-default => { root.clicked(); }
+    accessible-enabled: root.enabled;
+    accessible-item-selected: root.focused;
+    accessible-action-default => { if (root.enabled) { root.clicked(); } }
     height: 34 * u;
     width: label.preferred-width + 28 * u;
     Rectangle {
@@ -590,7 +724,7 @@ component TvButton inherits Rectangle {
         background: primary ? Theme.accent : Theme.surface-2;
         border-width: focused ? 2 * u : 0;
         border-color: Theme.focus;
-        opacity: focused ? 1 : 0.75;
+        opacity: !root.enabled ? 0.38 : focused ? 1 : 0.75;
         animate x, y, width, height, border-width, opacity { duration: Theme.quick; easing: ease-out; }
         clip: root.progress >= 0;
         if root.progress >= 0 : Rectangle {
@@ -601,7 +735,7 @@ component TvButton inherits Rectangle {
             animate width { duration: Theme.smooth; easing: ease-out; }
         }
         TouchArea {
-            clicked => { root.clicked(); }
+            clicked => { if (root.enabled) { root.clicked(); } }
         }
         label := Text {
             width: parent.width;
@@ -773,33 +907,34 @@ export component TvShell inherits Rectangle {
     // Focused option on the details screen.
     property <int> opt: 0;
     property <AppCard> current: rows[cur-row].apps[cur-col];
-    // Today's picks, when they head the rows: a banner lower than a row of cards, above
-    // the first of them, where the remote starts. Up reaches them.
+    // Today's picks, when they head the rows: a picture across the top of the page,
+    // where the remote starts. They are the page's first stop, and are there only
+    // while the remote is on them: one press Down and they are gone, the first row
+    // of cards has the top of the page to say what is pointed at, and from there the
+    // page moves a row at a time. (They used to stay over the first row as well, so
+    // its preview was never seen, and the next press moved the page two rows while
+    // the picture was taken away and a smaller strip of the picks was put in.)
     property <bool> picks-on-top: rows.length > 1 && rows[0].look == 3;
+    // The room the first row of cards is given under the picture.
     property <length> picks-h: 104 * u;
     // How much less room the picks take than a row of cards.
     property <length> picks-lead: root.picks-on-top ? row-h - root.picks-h : 0;
-    // The person went up to the picks: they are not taken back down from them.
-    property <bool> up-to-picks: false;
-    // The row the page is scrolled to: on the first row of cards, the picks above it
-    // stay in view.
-    property <int> view-row: root.picks-on-top && root.cur-row == 1 ? 0 : root.cur-row;
-    // The pick shown while the remote is elsewhere, turning on its own.
+    // The row the page is scrolled to.
+    property <int> view-row: root.cur-row;
+    // The pick that was showing when the remote left them: the one it comes back to.
     property <int> pick-at: 0;
-    // At the top of the home page the picks are a picture across the top, in place of
-    // the large name of the app pointed at.
-    property <bool> picks-big: Store.page == 0 && root.picks-on-top && root.view-row == 0 && !Store.details-open && !root.on-cats;
+    // The picks have the top of the page: the remote is on them.
+    property <bool> picks-big: Store.page == 0 && root.picks-on-top && root.cur-row == 0 && !Store.details-open && !root.on-cats;
     // On a banner about many apps (what is on sale), no one app is named large above it.
     property <bool> on-banner: rows.length > root.cur-row && (rows[root.cur-row].look == 1 || rows[root.cur-row].look == 2);
     // Where a row starts, counted from the top of the rows.
     pure function row-y(r: int) -> length {
         r * row-h - (r > 0 ? root.picks-lead : 0)
     }
-    // The remote starts on the first row of cards, not on the picks above it.
+    // On the picks, the column is which of them is shown.
     function settle() {
-        if (root.picks-on-top && root.cur-row == 0 && !root.up-to-picks) {
-            root.cur-row = 1;
-            root.cur-col = 0;
+        if (root.picks-on-top && root.cur-row == 0) {
+            root.cur-col = max(0, min(root.pick-at, rows[0].apps.length - 1));
         }
     }
     // Four tiles fill a row inside the safe area (Android TV's four-card width).
@@ -828,20 +963,70 @@ export component TvShell inherits Rectangle {
     property <int> zone: 0;
     property <int> tab: 0;
     property <int> lib-act: 0;
-    // An update is an update, whoever installed the app: the button counts what the
-    // system's tools have waiting too, and is there with nothing in the store's own
-    // library.
-    property <bool> lib-can-update-all: Store.all-waiting > 1 && Store.updating-id == "" && Store.system-state != 1 && Store.system-state != 4;
-    // "Update apps", where apps wait beside the system or firmware.
-    property <bool> lib-apps-apart: root.lib-can-update-all && Store.updates-count > 0 && Store.system-updates.length > 0;
-    property <int> lib-leads: (root.lib-can-update-all ? 1 : 0) + (root.lib-apps-apart ? 1 : 0);
-    changed lib-leads => { root.lib-act = min(root.lib-act, root.lib-leads); }
-    property <bool> lib-has-actions: root.on-library && (Store.library.length > 0 || root.lib-can-update-all);
+    // The library has two lines of buttons, as a desk's has: the system's (its
+    // name, what waits for it, "Update system", "Update firmware", "Restart now" or
+    // "Repair") and, under it, the apps' ("Update all", "Update apps", "Check for
+    // updates"). 0 is the system's line, 1 the apps'.
+    property <int> lib-line: 1;
+    // Nothing can be started while something is being updated: the buttons stay,
+    // greyed, as a desk's do. (They used to go, and the rest moved under the remote.)
+    property <bool> lib-can-update: Store.updating-id == "" && Store.system-state != 1 && Store.system-state != 4;
+    // An update is an update, whoever installed the app: "Update all" counts what
+    // the system's tools have waiting too, and is there with nothing in the store's
+    // own library.
+    property <bool> lib-all: Store.all-waiting > 1;
+    // "Update apps", wherever apps have updates and it is not "Update all" under
+    // another name (which it is while only apps wait, and more than one).
+    property <bool> lib-apps: Store.updates-count > 0 && !(root.lib-all && Store.system-updates.length == 0);
+    property <int> lib-leads: (root.lib-all ? 1 : 0) + (root.lib-apps ? 1 : 0);
+    // The system's line: there while it has something to do or is doing it.
+    property <bool> lib-sys-doing: Store.system-state == 3 || Store.system-state == 4;
+    property <bool> lib-sys-upd: Store.system-supported && root.lib-sys-doing && Store.system-packages > 0;
+    property <bool> lib-sys-fw: Store.system-supported && root.lib-sys-doing && Store.system-firmware > 0;
+    property <bool> lib-sys-restart: Store.system-supported && (Store.system-restart || Store.system-repair) && Store.system-state != 1 && Store.system-state != 4;
+    property <int> lib-sys-n: (root.lib-sys-upd ? 1 : 0) + (root.lib-sys-fw ? 1 : 0) + (root.lib-sys-restart ? 1 : 0);
+    // How many buttons the line the remote is on has, less one.
+    property <int> lib-last: root.lib-line == 0 ? root.lib-sys-n - 1 : root.lib-leads;
+    changed lib-last => { root.lib-act = max(0, min(root.lib-act, root.lib-last)); }
+    changed lib-sys-n => {
+        if (root.lib-sys-n == 0 && root.lib-line == 0) {
+            root.lib-line = 1;
+            root.lib-act = 0;
+        }
+    }
+    property <bool> lib-has-actions: root.on-library && (Store.library.length > 0 || root.lib-all || root.lib-sys-n > 0);
     // The buttons can go while one is focused (everything updated, nothing of the
     // store's own in the library): the focus goes back to the apps.
     changed lib-has-actions => {
         if (!root.lib-has-actions && root.zone == 2) {
             root.zone = 0;
+        }
+    }
+    // Into the library: on its buttons, the system's first where it has any to
+    // press, so that the two lines are met in the order they are read.
+    function enter-library() {
+        root.lib-act = 0;
+        root.lib-line = root.lib-sys-n > 0 ? 0 : 1;
+        root.zone = root.lib-has-actions ? 2 : Store.tv-library-rows.length > 0 ? 0 : 1;
+    }
+    // OK on one of the library's buttons.
+    function lib-press() {
+        if (root.lib-line == 0) {
+            if (root.lib-sys-upd && root.lib-act == 0) {
+                if (root.lib-can-update && Store.system-state == 3) { Store.system-update(); }
+            } else if (root.lib-sys-fw && root.lib-act == (root.lib-sys-upd ? 1 : 0)) {
+                if (root.lib-can-update && Store.system-state == 3) { Store.firmware-update(); }
+            } else if (Store.system-repair) {
+                Store.system-repair-now();
+            } else {
+                Store.system-restart-now();
+            }
+        } else if (root.lib-all && root.lib-act == 0) {
+            if (root.lib-can-update) { Store.update-everything(); }
+        } else if (root.lib-apps && root.lib-act == root.lib-leads - 1) {
+            if (root.lib-can-update) { Store.update-all(); }
+        } else if (!Store.checking-updates && Store.updating-id == "") {
+            Store.check-updates();
         }
     }
     property <int> sys-act: 0;
@@ -910,12 +1095,10 @@ export component TvShell inherits Rectangle {
             // Home is Home: a search that was open is put away.
             Store.leave-search();
             root.zone = 0;
-            root.up-to-picks = false;
             root.settle();
         } else if (root.tab == 1) {
             Store.page = 2;
-            root.lib-act = 0;
-            root.zone = Store.library.length > 0 ? 2 : Store.tv-library-rows.length > 0 ? 0 : 1;
+            root.enter-library();
         } else if (root.tab == 2) {
             if (!root.has-search) {
                 Store.page = 0;
@@ -1747,7 +1930,7 @@ export component TvShell inherits Rectangle {
         }
     }
 
-    background: @linear-gradient(180deg, Theme.tv-sky-top 0%, Theme.tv-sky-bottom 70%);
+    background: Theme.plain ? Theme.tv-sky-bottom : @linear-gradient(180deg, Theme.tv-sky-top 0%, Theme.tv-sky-bottom 70%);
 
     init => {
         scope.focus();
@@ -1761,21 +1944,41 @@ export component TvShell inherits Rectangle {
         root.cur-col = max(0, min(root.cur-col, rows[root.cur-row].apps.length - 1));
         root.settle();
     }
-    changed cur-row => {
-        if (root.cur-row != 0) {
-            root.up-to-picks = false;
-        }
+    // Rows are changed where they stand now, not handed over anew (see
+    // `crate::models`): their number, and how many the row pointed at holds, are
+    // watched for themselves.
+    property <int> rows-n: rows.length;
+    changed rows-n => {
+        root.cur-row = max(0, min(root.cur-row, rows.length - 1));
+        root.cur-col = max(0, min(root.cur-col, rows[root.cur-row].apps.length - 1));
     }
-    // The picks gone (a search fills the page): the first row is the first again.
+    property <int> cols-n: rows.length > root.cur-row ? rows[root.cur-row].apps.length : 0;
+    changed cols-n => { root.cur-col = max(0, min(root.cur-col, root.cols-n - 1)); }
+    // The picks gone (a search fills the page) or come: from the top.
+    // The picks come (a moment after the rows, at start) or go: the remote stays on
+    // the row it was on, which is now one further down or up; from the first row,
+    // it is on the picks.
     changed picks-on-top => {
-        if (!root.picks-on-top && root.cur-row == 1) {
-            root.cur-row = 0;
+        if (Store.page != 0) {
+            return;
+        }
+        if (root.picks-on-top && root.cur-row > 0) {
+            root.cur-row = min(rows.length - 1, root.cur-row + 1);
+        } else if (root.picks-on-top) {
+            root.cur-col = 0;
+        } else if (root.cur-row > 0) {
+            root.cur-row -= 1;
         }
     }
-    Timer {
+    // The picks turn on their own while they are shown, the remote on them or on
+    // the bar above; a press that turns them by hand starts the wait again.
+    picks-turn := Timer {
         interval: 7s;
-        running: root.picks-on-top && !Theme.reduce-motion && !(root.zone == 0 && root.cur-row == 0) && !Store.details-open;
-        triggered => { root.pick-at = Math.mod(root.pick-at + 1, rows[0].apps.length); }
+        running: root.picks-big && !Theme.reduce-motion;
+        triggered => {
+            root.cur-col = Math.mod(root.cur-col + 1, rows[0].apps.length);
+            root.pick-at = root.cur-col;
+        }
     }
 
     scope := FocusScope {
@@ -1918,8 +2121,7 @@ export component TvShell inherits Rectangle {
                         // On Home, down from any tab is search. Only OK changes page.
                         root.tab = 2;
                     } else if (Store.page == 2) {
-                        root.lib-act = 0;
-                        root.zone = Store.library.length > 0 ? 2 : Store.tv-library-rows.length > 0 ? 0 : 1;
+                        root.enter-library();
                     } else if (Store.page == 3) {
                         root.sys-row = 1;
                         root.zone = 0;
@@ -2432,23 +2634,23 @@ export component TvShell inherits Rectangle {
                 return accept;
             }
             if (root.zone == 2) {
-                // The library's own buttons.
+                // The library's own buttons, in their two lines.
                 if (event.text == Key.LeftArrow) {
                     root.lib-act = max(0, root.lib-act - 1);
                 } else if (event.text == Key.RightArrow) {
-                    root.lib-act = min(root.lib-leads, root.lib-act + 1);
+                    root.lib-act = min(root.lib-last, root.lib-act + 1);
                 } else if (event.text == Key.Return || event.text == " ") {
-                    if (root.lib-can-update-all && root.lib-act == 0) {
-                        Store.update-everything();
-                    } else if (root.lib-apps-apart && root.lib-act == 1) {
-                        Store.update-all();
-                    } else {
-                        Store.check-updates();
-                    }
+                    root.lib-press();
                 } else if (event.text == Key.DownArrow) {
-                    if (rows.length > 0) {
+                    if (root.lib-line == 0) {
+                        root.lib-line = 1;
+                        root.lib-act = 0;
+                    } else if (rows.length > 0) {
                         root.zone = 0;
                     }
+                } else if (event.text == Key.UpArrow && root.lib-line == 1 && root.lib-sys-n > 0) {
+                    root.lib-line = 0;
+                    root.lib-act = 0;
                 } else {
                     root.enter-bar();
                 }
@@ -2460,17 +2662,29 @@ export component TvShell inherits Rectangle {
             }
             if (event.text == Key.RightArrow) {
                 root.cur-col = max(0, min(rows[cur-row].apps.length - 1, root.cur-col + 1));
+                if (root.picks-big) {
+                    root.pick-at = root.cur-col;
+                    picks-turn.restart();
+                }
             } else if (event.text == Key.LeftArrow) {
                 root.cur-col = max(0, root.cur-col - 1);
+                if (root.picks-big) {
+                    root.pick-at = root.cur-col;
+                    picks-turn.restart();
+                }
             } else if (event.text == Key.DownArrow) {
-                if (root.cur-row < rows.length - 1) {
+                if (root.picks-big) {
+                    // Off the picks, to the first card of the first row.
+                    root.pick-at = root.cur-col;
+                    root.cur-row = 1;
+                    root.cur-col = 0;
+                } else if (root.cur-row < rows.length - 1) {
                     root.cur-row += 1;
                     root.cur-col = root.col-in-next-row();
                 }
             } else if (event.text == Key.UpArrow) {
-                if (root.cur-row == 1 && root.picks-on-top) {
+                if (root.cur-row == 1 && root.picks-on-top && Store.page == 0) {
                     // Up to the picks, on the one that was showing.
-                    root.up-to-picks = true;
                     root.cur-row = 0;
                     root.cur-col = Math.min(root.pick-at, rows[0].apps.length - 1);
                 } else if (root.cur-row > 0) {
@@ -2478,6 +2692,8 @@ export component TvShell inherits Rectangle {
                     root.cur-col = root.col-in-next-row();
                 } else if (root.lib-has-actions) {
                     root.zone = 2;
+                    root.lib-line = 1;
+                    root.lib-act = 0;
                 } else {
                     root.enter-bar();
                 }
@@ -2492,10 +2708,11 @@ export component TvShell inherits Rectangle {
                 if (Store.page == 1) {
                     // Back from what a search found is Home; from a category, the categories.
                     root.back-from-results();
-                } else if (Store.page == 0 && root.cur-row > (root.picks-on-top ? 1 : 0)) {
-                    // Back from further down the home page: to its top, the first row.
-                    root.cur-row = root.picks-on-top ? 1 : 0;
+                } else if (Store.page == 0 && root.cur-row > 0) {
+                    // Back from further down the home page: to its top.
+                    root.cur-row = 0;
                     root.cur-col = 0;
+                    root.settle();
                 } else {
                     // Back from the apps goes up to the top bar, as on other TV stores.
                     root.enter-bar();
@@ -2507,21 +2724,28 @@ export component TvShell inherits Rectangle {
         }
 
         // ---- today's picks, across the top of the home page, behind the bar ----
-        if root.picks-big : TvPicksBanner {
+        // Kept while the home page is, and faded and moved off its top when the
+        // remote goes down from it: made anew each time, its picture was sent to
+        // the graphics card again and it came and went in one frame.
+        if root.picks-on-top && Store.page == 0 && !root.on-cats : TvPicksBanner {
+            property <bool> on: root.picks-big;
             x: 0;
-            y: 0;
+            y: self.on ? 0 : -44 * u;
             width: parent.width;
             height: 340 * u;
+            opacity: self.on ? 1 : 0;
+            visible: self.opacity > 0;
+            animate y, opacity { duration: Theme.smooth; easing: ease-out; }
             u: root.u;
             margin: margin;
             picks: rows[0].apps;
             looks: Store.pick-looks;
-            focused: root.zone == 0 && root.cur-row == 0 && !search.has-focus;
-            shown: root.zone == 0 && root.cur-row == 0 ? root.cur-col : root.pick-at;
+            focused: root.zone == 0 && root.picks-big && !search.has-focus;
+            shown: root.picks-big ? root.cur-col : root.pick-at;
             clicked => {
-                root.up-to-picks = true;
                 root.cur-row = 0;
                 root.cur-col = self.shown;
+                root.pick-at = self.shown;
                 root.zone = 0;
                 scope.focus();
                 Store.open(root.current.id);
@@ -3724,35 +3948,55 @@ export component TvShell inherits Rectangle {
         if !Store.details-open && !root.on-system && !root.on-settings && !root.on-cats : FadeIn {
             // The highlighted app, large, beside what is said of it: the top of the page
             // shows the one thing pointed at, not a blank beside a line of text.
-            property <length> picture: current.id == "" ? 0 : (root.has-search ? 96 : 128) * u;
+            // (Under the day's picks it is the first card of the first row: what the
+            // remote lands on when it leaves them, there already as they go.)
+            property <AppCard> head-app: root.picks-big ? rows[1].apps[0] : root.current;
+            // The library has a line of its own above: the system, and its buttons.
+            property <bool> lib-strip: root.on-library && Store.system-supported;
+            property <bool> head-low: root.has-search || self.lib-strip;
+            property <length> head-pic: self.head-app.id == "" ? 0 : (self.head-low ? 96 : 128) * u;
             // Its picture at the size it has here, four times a tile's: the tile's
             // own, stretched, was a blur. A game's art is wide, and is shown whole.
-            property <image> shown: current.id == "" ? current.icon : Store.picture-at(current.id, current.icon, 2, Store.pictures-tick);
-            property <float> wide: self.shown.height > 0 && self.shown.width > self.shown.height * 1.3 ? min(self.shown.width / self.shown.height, 1.78) : 1;
-            if current.id != "" && !root.picks-big && !root.on-banner : AppIcon {
+            property <image> head-shown: self.head-app.id == "" ? self.head-app.icon : Store.picture-at(self.head-app.id, self.head-app.icon, 2, Store.pictures-tick);
+            property <float> head-wide: self.head-shown.height > 0 && self.head-shown.width > self.head-shown.height * 1.3 ? min(self.head-shown.width / self.head-shown.height, 1.78) : 1;
+            // The picks' picture lies over all of this while the remote is on them.
+            // Leaving them, it goes first and this comes after it; going back, this
+            // is gone at once and the picture comes over an empty page: never the
+            // two showing through one another.
+            property <float> head-seen: 1;
+            states [
+                under when root.picks-big : {
+                    head-seen: 0;
+                    in { animate head-seen { duration: 0ms; } }
+                    out { animate head-seen { duration: Theme.smooth; delay: Theme.quick; easing: ease-out; } }
+                }
+            ]
+            if self.head-app.id != "" && !root.on-banner : AppIcon {
                 x: margin;
-                y: (root.has-search ? 112 : 78) * u;
-                initials: current.initials;
-                tint: current.tint;
-                icon: parent.shown;
-                size: parent.picture;
-                wide: parent.wide;
+                y: (head-low ? 112 : 78) * u;
+                initials: head-app.initials;
+                tint: head-app.tint;
+                icon: head-shown;
+                size: head-pic;
+                wide: head-wide;
+                opacity: head-seen;
             }
             VerticalLayout {
-                visible: !root.picks-big && !root.on-banner;
-                x: margin + (parent.picture > 0 ? parent.picture * parent.wide + 24 * u : 0);
-                y: (root.has-search ? 110 : 74) * u;
+                visible: !root.on-banner;
+                opacity: head-seen;
+                x: margin + (head-pic > 0 ? head-pic * head-wide + 24 * u : 0);
+                y: (head-low ? 110 : 74) * u;
                 // The library's buttons share the line: the name ends before them,
                 // however long their words are in the person's language.
                 width: min(520 * u, parent.width - margin - self.x - (root.lib-has-actions ? lib-buttons.preferred-width + 24 * u : 0));
-                height: (root.has-search ? 106 : 140) * u;
+                height: (head-low ? 106 : 140) * u;
                 spacing: 5 * u;
                 alignment: start;
-                Text { text: current.name; color: Theme.text; font-size: (root.has-search ? 28 : 36) * u; font-weight: 800; overflow: elide; }
-                Text { text: current.summary; color: Theme.text; font-size: 14 * u; wrap: word-wrap; }
+                Text { text: head-app.name; color: Theme.text; font-size: (head-low ? 28 : 36) * u; font-weight: 800; overflow: elide; }
+                Text { text: head-app.summary; color: Theme.text; font-size: 14 * u; wrap: word-wrap; }
                 Text {
-                    text: current.id == "" ? "" : (current.has-update ? @tr("Update available") + "  ·  " : current.installed ? @tr("Installed") + "  ·  " : "") + (current.alert != "" ? current.alert + "  ·  " : "") + (current.rating != "" ? "★ " + current.rating + " (" + current.rating-count + ")  ·  " : current.headline != "" ? current.headline + "  ·  " : "") + (current.size != "" ? current.size + "  ·  " : "") + current.author;
-                    color: current.has-update || current.installed ? Theme.accent : Theme.text-dim;
+                    text: head-app.id == "" ? "" : (head-app.has-update ? @tr("Update available") + "  ·  " : head-app.installed ? @tr("Installed") + "  ·  " : "") + (head-app.alert != "" ? head-app.alert + "  ·  " : "") + (head-app.rating != "" ? "★ " + head-app.rating + " (" + head-app.rating-count + ")" : head-app.headline) + ((head-app.rating != "" || head-app.headline != "") && (head-app.size != "" || head-app.author != "") ? "  ·  " : "") + head-app.size + (head-app.size != "" && head-app.author != "" ? "  ·  " : "") + head-app.author;
+                    color: head-app.has-update || head-app.installed ? Theme.accent : Theme.text-dim;
                     font-size: 12 * u;
                 }
                 if rows.length == 0 && Store.searching : Busy {
@@ -3766,35 +4010,103 @@ export component TvShell inherits Rectangle {
                     font-size: 14 * u;
                 }
             }
-            // The library's own buttons, beside the focused app. They are set against
+            // The library's first line: the system as one more thing that can be up to
+            // date or not, and what can be done about it, as on a desk's Library.
+            if self.lib-strip : Rectangle {
+                x: margin;
+                y: 70 * u;
+                width: parent.width - 2 * margin;
+                height: 34 * u;
+                HorizontalLayout {
+                    spacing: 12 * u;
+                    HorizontalLayout {
+                        horizontal-stretch: 1;
+                        min-width: 0px;
+                        spacing: 10 * u;
+                        Text {
+                            text: Store.system-name;
+                            color: Theme.text;
+                            font-size: 14 * u;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                        Text {
+                            horizontal-stretch: 1;
+                            min-width: 0px;
+                            text: Store.system-state == 4 ? (Store.system-progress <= 0.01 ? "" : round(Store.system-progress * 100) + "%" + (Store.system-step != "" ? "  ·  " : "")) + Store.system-step : Store.system-headline;
+                            color: Store.system-state == 2 && !Store.system-restart ? Theme.ok : Store.system-state == 5 ? Theme.bad : Store.system-state == 3 || Store.system-restart ? Theme.warn : Theme.text-dim;
+                            font-size: 13 * u;
+                            font-weight: 600;
+                            vertical-alignment: center;
+                            overflow: elide;
+                        }
+                    }
+                    if root.lib-sys-upd : TvButton {
+                        u: root.u;
+                        text: @tr("Update system");
+                        primary: true;
+                        enabled: root.lib-can-update;
+                        progress: Store.system-state == 4 ? Store.system-progress : -1;
+                        focused: root.zone == 2 && root.lib-line == 0 && root.lib-act == 0;
+                        clicked => { Store.system-update(); }
+                    }
+                    if root.lib-sys-fw : TvButton {
+                        u: root.u;
+                        text: @tr("Update firmware");
+                        primary: !root.lib-sys-upd;
+                        enabled: root.lib-can-update;
+                        focused: root.zone == 2 && root.lib-line == 0 && root.lib-act == (root.lib-sys-upd ? 1 : 0);
+                        clicked => { Store.firmware-update(); }
+                    }
+                    if root.lib-sys-restart : TvButton {
+                        u: root.u;
+                        text: Store.system-repair ? @tr("Repair") : @tr("Restart now");
+                        primary: Store.system-repair || (!root.lib-sys-upd && !root.lib-sys-fw);
+                        focused: root.zone == 2 && root.lib-line == 0 && root.lib-act == root.lib-sys-n - 1;
+                        clicked => {
+                            if (Store.system-repair) {
+                                Store.system-repair-now();
+                            } else {
+                                Store.system-restart-now();
+                            }
+                        }
+                    }
+                }
+            }
+            // The apps' own buttons, beside the focused app. They are set against
             // the right edge: counted from the app's picture and name, the last of them
             // ran off the screen.
             lib-buttons := HorizontalLayout {
                 x: margin;
                 width: parent.width - 2 * margin;
-                y: 78 * u;
+                y: (head-low ? 114 : 78) * u;
                 spacing: 12 * u;
                 alignment: end;
-                if root.lib-has-actions && root.lib-can-update-all : TvButton {
+                if root.lib-has-actions && root.lib-all : TvButton {
                     u: root.u;
                     text: @tr("Update all");
                     primary: true;
-                    focused: root.zone == 2 && root.lib-act == 0;
+                    enabled: root.lib-can-update;
+                    focused: root.zone == 2 && root.lib-line == 1 && root.lib-act == 0;
                     clicked => { Store.update-everything(); }
                 }
-                if root.lib-has-actions && root.lib-apps-apart : TvButton {
+                if root.lib-has-actions && root.lib-apps : TvButton {
                     u: root.u;
                     text: @tr("Update apps");
-                    focused: root.zone == 2 && root.lib-act == 1;
+                    primary: !root.lib-all;
+                    enabled: root.lib-can-update;
+                    focused: root.zone == 2 && root.lib-line == 1 && root.lib-act == root.lib-leads - 1;
                     clicked => { Store.update-all(); }
                 }
                 // Beside "Update all" it is the short "Check again": three buttons in
                 // French or German would otherwise leave the app's name a few letters.
                 if root.lib-has-actions : TvButton {
                     u: root.u;
-                    text: Store.checking-updates ? @tr("Checking…") : root.lib-can-update-all ? @tr("Check again") : @tr("Check for updates");
-                    primary: !root.lib-can-update-all;
-                    focused: root.zone == 2 && root.lib-act == root.lib-leads;
+                    text: Store.checking-updates ? @tr("Checking…") : root.lib-leads > 0 ? @tr("Check again") : @tr("Check for updates");
+                    primary: root.lib-leads == 0;
+                    enabled: !Store.checking-updates && Store.updating-id == "";
+                    focused: root.zone == 2 && root.lib-line == 1 && root.lib-act == root.lib-leads;
                     clicked => { Store.check-updates(); }
                 }
             }
@@ -3816,7 +4128,8 @@ export component TvShell inherits Rectangle {
                 Rectangle {
                     y: 4 * u - root.row-y(root.view-row);
                     height: root.row-y(rows.length);
-                    animate y { duration: Theme.smooth; easing: ease-out; }
+                    // Short enough to be over before a held button's next step comes.
+                    animate y { duration: Theme.glide; easing: ease-out; }
                     for section[r] in rows : Rectangle {
                         property <int> n: section.apps.length;
                         // The rows on screen say so (the one pointed at and the two below):
@@ -3824,31 +4137,20 @@ export component TvShell inherits Rectangle {
                         property <bool> in-view: r >= root.view-row && r < root.cur-row + 3;
                         init => { if (self.in-view) { Store.row-seen(section.title); } }
                         changed in-view => { if (self.in-view) { Store.row-seen(section.title); } }
+                        // The row the remote is in. Its tiles alone ask which column it
+                        // is on: a step along a row is then one row's affair, where it
+                        // was a question put to every tile on the page.
+                        property <bool> here: root.zone == 0 && r == root.cur-row && !search.has-focus;
                         // Keep the focused tile in view: scroll once it passes the third column.
                         property <int> shift: r == root.cur-row && section.look != 3 ? max(0, root.cur-col - 2) : 0;
                         y: root.row-y(r);
                         height: section.look == 3 ? root.picks-h : row-h;
+                        // Only the rows on the screen, and the one just left above it
+                        // while it fades, are drawn at all.
+                        property <bool> drawn: r >= root.view-row - 1 && r <= root.view-row + 3;
+                        visible: self.drawn;
                         opacity: r < root.view-row ? 0 : 1;
                         animate opacity { duration: Theme.quick; }
-                        // Drawn across the top of the page instead while it is at its top.
-                        if section.look == 3 && !root.picks-big : TvPicks {
-                            x: margin;
-                            y: 4 * u;
-                            width: parent.width - 2 * margin;
-                            height: root.picks-h - 20 * u;
-                            u: root.u;
-                            picks: section.apps;
-                            focused: root.zone == 0 && r == root.cur-row && !search.has-focus;
-                            shown: root.zone == 0 && r == root.cur-row ? root.cur-col : root.pick-at;
-                            clicked => {
-                                root.up-to-picks = true;
-                                root.cur-row = r;
-                                root.cur-col = self.shown;
-                                root.zone = 0;
-                                scope.focus();
-                                Store.open(root.current.id);
-                            }
-                        }
                         if section.look == 1 : TvSaleBanner {
                             x: margin;
                             y: 4 * u;
@@ -3856,7 +4158,7 @@ export component TvShell inherits Rectangle {
                             height: row-h - 24 * u;
                             u: root.u;
                             section: section;
-                            focused: root.zone == 0 && r == root.cur-row && !search.has-focus;
+                            focused: parent.here;
                             clicked => {
                                 root.cur-row = r;
                                 root.cur-col = 0;
@@ -3872,7 +4174,7 @@ export component TvShell inherits Rectangle {
                             height: row-h - 24 * u;
                             u: root.u;
                             section: section;
-                            focused: root.zone == 0 && r == root.cur-row && !search.has-focus;
+                            focused: parent.here;
                             clicked => {
                                 root.cur-row = r;
                                 root.cur-col = 0;
@@ -3918,25 +4220,43 @@ export component TvShell inherits Rectangle {
                             y: 28 * u;
                             height: tile-h;
                             width: n * (tile-w + tile-gap);
-                            animate x { duration: Theme.smooth; easing: ease-out; }
-                            for app[c] in section.apps : TvTile {
-                                x: c * (tile-w + tile-gap);
-                                width: tile-w;
-                                height: tile-h;
-                                u: root.u;
-                                app: app;
+                            animate x { duration: Theme.glide; easing: ease-out; }
+                            for app[c] in section.apps : Rectangle {
                                 // Only the tiles on or beside the screen are drawn. A long
                                 // row would otherwise be drawn in full, most of it far off
                                 // to the right, which is slow and, past some seventy
                                 // tiles, further than the software renderer can count.
-                                visible: c >= shift - 3 && c <= shift + 8;
-                                focused: root.zone == 0 && r == root.cur-row && c == root.cur-col && !search.has-focus;
-                                clicked => {
-                                    root.cur-row = r;
-                                    root.cur-col = c;
-                                    root.zone = 0;
-                                    scope.focus();
-                                    Store.open(app.id);
+                                property <bool> near: c >= shift - 3 && c <= shift + 8;
+                                property <bool> on: here && c == root.cur-col;
+                                x: c * (tile-w + tile-gap);
+                                width: tile-w;
+                                height: tile-h;
+                                visible: self.near;
+                                if section.look != 11 : TvTile {
+                                    u: root.u;
+                                    app: app;
+                                    near: parent.near && drawn;
+                                    focused: parent.on;
+                                    clicked => {
+                                        root.cur-row = r;
+                                        root.cur-col = c;
+                                        root.zone = 0;
+                                        scope.focus();
+                                        Store.open(app.id);
+                                    }
+                                }
+                                if section.look == 11 : TvSourceTile {
+                                    u: root.u;
+                                    app: app;
+                                    tile: Store.browse-tiles[c];
+                                    focused: parent.on;
+                                    clicked => {
+                                        root.cur-row = r;
+                                        root.cur-col = c;
+                                        root.zone = 0;
+                                        scope.focus();
+                                        Store.open(app.id);
+                                    }
                                 }
                             }
                         }

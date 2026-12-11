@@ -197,7 +197,7 @@ fn tv_remote_and_typed_search_with_real_key_events() {
     if !have_xvfb() {
         return;
     }
-    // Up past today's picks reaches Search in the top bar, OK starts typing, OK searches
+    // Up from today's picks reaches Search in the top bar, OK starts typing, OK searches
     // (on a worker), Right moves, OK opens the result.
     let run = run(
         RETURNING,
@@ -209,7 +209,7 @@ fn tv_remote_and_typed_search_with_real_key_events() {
             "--size",
             "1920x1080",
             "--script",
-            "up up ok text:play ok wait right ok wait",
+            "up ok text:play ok wait right ok wait",
         ],
     );
     assert_eq!(run.get("shell"), "tv");

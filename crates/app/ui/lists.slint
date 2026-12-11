@@ -942,7 +942,8 @@ export component SourcesPanel inherits Rectangle {
     property <int> columns: compact ? 2 : 5;
     property <length> gap: 10px;
     property <length> tile-w: (self.width - 2 * pad - (columns - 1) * gap) / columns;
-    property <length> tile-h: 58px;
+    // The source, what it is (in two lines), and what it is doing for the person.
+    property <length> tile-h: 94px;
     property <int> lines: Math.ceil(Store.home-sources.length / columns);
     border-radius: 18px;
     background: Theme.surface;
@@ -980,7 +981,7 @@ export component SourcesPanel inherits Rectangle {
         border-radius: Theme.corner-large;
         background: Theme.source-hues[tile.hue].with-alpha(0.14);
         accessible-role: text;
-        accessible-label: tile.name + ": " + tile.status;
+        accessible-label: tile.name + ": " + tile.about + ". " + tile.status;
         HorizontalLayout {
             padding-left: 12px;
             padding-right: 10px;
@@ -993,7 +994,8 @@ export component SourcesPanel inherits Rectangle {
                 alignment: center;
                 min-width: 0px;
                 Text { text: tile.name; color: Theme.text; font-size: Theme.text-body; font-weight: 700; overflow: elide; }
-                Text { text: tile.status; color: Theme.text-dim; font-size: Theme.text-small; overflow: elide; }
+                Text { text: tile.about; color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; overflow: elide; height: Theme.text-small * 2.5; vertical-alignment: top; }
+                Text { text: tile.status; color: Theme.text; font-size: Theme.text-small; font-weight: 600; overflow: elide; }
             }
         }
     }

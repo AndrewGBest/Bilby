@@ -496,6 +496,10 @@ msgctxt "SourceBrowser"
 msgid "Browsing"
 msgstr "閲覧中"
 
+msgctxt "TvSourceTile"
+msgid "Browsing"
+msgstr "閲覧中"
+
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "ビルドしてインストール"
@@ -3866,10 +3870,6 @@ msgid "Today’s picks"
 msgstr "今日のおすすめ"
 
 msgctxt "Picks"
-msgid "Today’s picks"
-msgstr "今日のおすすめ"
-
-msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "今日のおすすめ"
 

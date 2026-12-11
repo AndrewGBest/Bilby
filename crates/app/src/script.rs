@@ -22,6 +22,17 @@ pub(crate) fn screenshot_after_script(
     let mut steps = script.into_iter().filter(|s| !s.is_empty());
     let timer = std::rc::Rc::new(slint::Timer::default());
     let timer_handle = timer.clone();
+    // How long the window takes to draw itself after each press of the script, to
+    // put a number on "it feels choppy": a whole frame drawn the moment a key has
+    // been handled. Asked for with CRUMPET_TIME_STEPS, since drawing an extra frame
+    // per step is not what a picture or a test wants. (Under `scripts/try.sh` the
+    // drawing is done in software: the numbers compare one build with another on
+    // one machine, and say nothing of a TV's own speed.)
+    let timing = std::env::var_os("CRUMPET_TIME_STEPS").is_some(); // (not shown)
+    let mut drawn: Vec<f64> = Vec::new();
+    // And how long the step itself took: the key taken in and everything that
+    // follows from it at once, before anything is drawn.
+    let mut handled: Vec<f64> = Vec::new();
     timer.start(slint::TimerMode::Repeated, std::time::Duration::from_millis(250), move || {
         let Some(ui) = weak.upgrade() else { return };
         let window = ui.window();
@@ -29,6 +40,7 @@ pub(crate) fn screenshot_after_script(
             window.dispatch_event(WindowEvent::KeyPressed { text: text.clone() });
             window.dispatch_event(WindowEvent::KeyReleased { text });
         };
+        let began = std::time::Instant::now();
         match steps.next() {
             Some(step) => match step.as_str() {
                 "up" => key(Key::UpArrow.into()),
@@ -111,6 +123,7 @@ pub(crate) fn screenshot_after_script(
                 let weak = ui.as_weak();
                 let path = path.clone();
                 let report = report.clone();
+                let timings = timings(&drawn, &handled);
                 slint::Timer::single_shot(settle, move || {
                     let Some(ui) = weak.upgrade() else { return };
                     let result = ui.window().take_snapshot().map_err(|e| e.to_string()).and_then(|pixels| {
@@ -126,15 +139,46 @@ pub(crate) fn screenshot_after_script(
                         eprintln!("screenshot failed: {e}");
                     }
                     if let Some(report) = &report {
-                        if let Err(e) = std::fs::write(report, describe(&ui)) {
+                        if let Err(e) = std::fs::write(report, describe(&ui) + &timings) {
                             eprintln!("report failed: {e}");
                         }
                     }
                     let _ = slint::quit_event_loop();
                 });
+                return;
             }
         }
+        if timing {
+            handled.push(began.elapsed().as_secs_f64() * 1000.0);
+            let began = std::time::Instant::now();
+            let _ = window.take_snapshot();
+            drawn.push(began.elapsed().as_secs_f64() * 1000.0);
+        }
     });
+}
+
+/// The frames timed after each step, as lines for the report: how many, the usual
+/// one, the slowest, and how often and for how long the pages were made again.
+fn timings(drawn: &[f64], handled: &[f64]) -> String {
+    if drawn.is_empty() {
+        return String::new();
+    }
+    let mut sorted = drawn.to_vec();
+    sorted.sort_by(|a, b| a.total_cmp(b));
+    let (count, time) = crate::pages::refreshes();
+    let mut steps = handled.to_vec();
+    steps.sort_by(|a, b| a.total_cmp(b));
+    let most = steps.last().copied().unwrap_or_default();
+    format!(
+        "step_ms_median={:.2}\nstep_ms_mean={:.2}\nstep_ms_max={most:.2}\ntimed_steps={}\nframe_ms_median={:.1}\nframe_ms_mean={:.1}\nframe_ms_max={:.1}\nrefreshes={count}\nrefresh_ms_total={:.1}\n",
+        steps.get(steps.len() / 2).copied().unwrap_or_default(),
+        steps.iter().sum::<f64>() / steps.len().max(1) as f64,
+        sorted.len(),
+        sorted[sorted.len() / 2],
+        sorted.iter().sum::<f64>() / sorted.len() as f64,
+        sorted[sorted.len() - 1],
+        time,
+    )
 }
 
 /// What the interface is showing, as `key=value` lines. Lets a script check the real,

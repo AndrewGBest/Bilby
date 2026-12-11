@@ -7,8 +7,14 @@ export global Theme {
     // Motion: short and purposeful, as on phones. With "reduce motion" on, things
     // change at once instead of moving.
     in property <bool> reduce-motion: false;
+    // The window is drawn without a graphics card: wide fades from one colour to
+    // another, the costliest thing to draw that way, are left flat.
+    in property <bool> plain: false;
     out property <duration> quick: reduce-motion ? 0ms : 110ms;
     out property <duration> smooth: reduce-motion ? 0ms : 220ms;
+    // A page or a row moving under a remote: done before a held button's next step
+    // arrives (every 110 ms), or each step would start from the middle of the last.
+    out property <duration> glide: reduce-motion ? 0ms : 100ms;
     out property <duration> slow: reduce-motion ? 0ms : 380ms;
     out property <bool> dark: mode == 2 || (mode == 0 && Palette.color-scheme == ColorScheme.dark);
     // Pressed with a finger (the phone layout): whatever can be pressed takes presses

@@ -17,8 +17,8 @@ fn moving_to_another_row_after_scrolling_along_one_starts_at_its_beginning() {
                 rows.iter().map(|row| (row.title.to_string(), row.apps.row_count())).collect();
             panic!("a long row with another above it: {sizes:?}")
         });
-    // (The remote starts on the first row of cards, under today's picks.)
-    for _ in 1..long {
+    // (The remote starts on today's picks, above the first row of cards.)
+    for _ in 0..long {
         s.press(Key::DownArrow);
     }
     let first_above = rows.row_data(long - 1).unwrap().apps.row_data(0).unwrap().id;
@@ -49,7 +49,8 @@ fn tv_is_driven_entirely_by_the_remote() {
     assert_eq!(rows.row_data(1).unwrap().title, "Made for TV");
     let second = rows.row_data(1).unwrap().apps.row_data(1).unwrap();
 
-    // Right, OK: open the second app in the first row.
+    // Down off the picks, Right, OK: open the second app in the first row.
+    s.press(Key::DownArrow);
     s.press(Key::RightArrow);
     s.press(Key::Return);
     assert!(s.store().get_details_open());
@@ -145,15 +146,16 @@ fn the_tv_has_a_library_page_and_a_home_that_is_the_store() {
     assert_eq!(library, ["This TV", "Updates available", "Installed"], "the device and the store itself come first");
     assert!(s.has("Library  ·  1 update"), "the top bar says an update is waiting");
 
-    // With the remote: Up to search, Up to the tabs, Right to Library, OK.
-    // Up past today's picks first.
-    s.press(Key::UpArrow);
+    // With the remote, from today's picks: Up to search, Up to the tabs, Right to
+    // Library, OK.
     s.press(Key::UpArrow);
     s.press(Key::UpArrow);
     s.press(Key::RightArrow);
     s.press(Key::Return);
     assert_eq!(s.store().get_page(), 2);
-    assert!(s.has("Check for updates"));
+    // One app has an update: "Update apps" is there for it, with nothing else waiting.
+    assert!(s.has("Update apps") && s.has("Check again") && !s.has("Update all"));
+    assert!(s.tv_on("Update apps"));
     // The library's buttons have the focus; Down goes to the device's own row, Down
     // again to the apps, OK opens the first.
     s.press(Key::DownArrow);
@@ -174,6 +176,7 @@ fn the_tv_has_a_library_page_and_a_home_that_is_the_store() {
 #[test]
 fn the_tv_app_page_has_one_main_button_and_the_rest_a_step_away() {
     let s = start("android-tv", Shell::Tv);
+    s.press(Key::DownArrow);
     s.press(Key::RightArrow);
     s.press(Key::Return);
     let id = s.store().get_app().id.to_string();
@@ -969,8 +972,7 @@ fn a_tv_remote_enters_the_pin_digit_by_digit() {
 #[test]
 fn on_tv_typing_with_the_search_bar_highlighted_goes_straight_into_it() {
     let s = start("linux-tv", Shell::Tv);
-    // Up past today's picks to search: highlighted, not yet typing.
-    s.press(Key::UpArrow);
+    // Up from today's picks to search: highlighted, not yet typing.
     s.press(Key::UpArrow);
     assert!(!s.store().get_query().contains('x'));
     // A keyboard, or a remote's keys, types without OK.
@@ -1465,4 +1467,76 @@ fn a_tv_recommends_what_belongs_on_a_tv_and_finds_the_rest() {
     let desk = start("linux-x64-debian", Shell::Desktop);
     desk.store().invoke_search("lumen".into());
     assert!(desk.store().get_results().iter().all(|card| card.alert != "For desktop"));
+}
+
+/// A TV's Library has the buttons a desk's has, in two lines the remote meets in the
+/// order they are read: the system's own, then "Update all" and the apps'. While
+/// something is being updated they stay where they are, and do nothing.
+#[test]
+fn the_tv_library_has_the_systems_buttons_and_the_apps_on_lines_of_their_own() {
+    let platform = crumpet_fetch::platform::Platform::preset("linux-x64-fedora").unwrap();
+    let host = std::sync::Arc::new(crumpet_fetch_install::os::demo_host(&platform).file("/run/reboot-required", ""));
+    let seed = Some(r#"{"settings":{"welcomed":true}}"#);
+    let s = start_on("linux-x64-fedora", Shell::Tv, seed, Some(host.clone()));
+    s.app.check_system(&s.ui, false);
+    // From today's picks: Up to search, Up to the tabs, Right to Library, OK.
+    for key in [Key::UpArrow, Key::UpArrow, Key::RightArrow, Key::Return] {
+        s.press(key);
+    }
+    assert_eq!(s.store().get_page(), 2);
+    for button in ["Update system", "Update firmware", "Restart now", "Update all", "Check again"] {
+        assert!(s.has(button), "{button}");
+    }
+    // The system's line first, left to right; then the line under it; then the apps.
+    assert!(s.tv_on("Update system"));
+    s.press(Key::RightArrow);
+    assert!(s.tv_on("Update firmware"));
+    s.press(Key::RightArrow);
+    assert!(s.tv_on("Restart now"));
+    s.press(Key::DownArrow);
+    assert!(s.tv_on("Update all"));
+    s.press(Key::UpArrow);
+    assert!(s.tv_on("Update system"));
+    // While something is being installed nothing more is started, and nothing moves.
+    s.store().set_system_state(4);
+    assert!(s.has("Update system") && s.has("Update all"), "the buttons stay");
+    s.press(Key::Return);
+    s.press(Key::DownArrow);
+    assert!(s.tv_on("Update all"));
+    s.press(Key::Return);
+    assert!(host.streamed.lock().unwrap().is_empty(), "nothing was run");
+    // Back to waiting: OK on "Update system" asks the system's tools.
+    s.store().set_system_state(3);
+    s.press(Key::UpArrow);
+    s.press(Key::Return);
+    assert!(!host.streamed.lock().unwrap().is_empty(), "the system's update was started");
+}
+
+/// A TV's tiles of the sources to browse say what each is and what it does for the
+/// person, as a desk's panel of them does; and the pages are not made again for
+/// nothing.
+#[test]
+fn a_source_to_browse_says_what_it_is_and_rows_that_did_not_change_are_kept() {
+    let s = start("linux-x64-fedora", Shell::Tv);
+    let rows = s.store().get_tv_rows();
+    let browse = rows.iter().find(|row| row.look == 11).expect("the row of sources");
+    let tiles = s.store().get_browse_tiles();
+    assert_eq!(tiles.row_count(), browse.apps.row_count(), "one of each, in step");
+    for (card, tile) in browse.apps.iter().zip(tiles.iter()) {
+        assert_eq!(card.name, tile.name);
+        assert!(!tile.about.is_empty() && !tile.status.is_empty(), "{}", tile.name);
+    }
+    let github = tiles.iter().find(|tile| tile.name == "GitHub").expect("GitHub");
+    assert_eq!(github.about, "Open-source projects, from their makers' release pages");
+    // Made again with nothing different, the rows are the ones that were there: the
+    // list itself, and each row's own list of cards.
+    let first = rows.row_data(1).unwrap().apps;
+    s.app.refresh(&s.ui);
+    assert!(s.store().get_tv_rows() == rows, "the same list");
+    assert!(s.store().get_tv_rows().row_data(1).unwrap().apps == first, "and the same cards in it");
+    // The desk's panel says the same of it. (Last: pictures are kept per thread, at
+    // the size of the layout that asked last.)
+    let desk = start("linux-x64-fedora", Shell::Desktop);
+    let panel = desk.store().get_home_sources().iter().find(|tile| tile.name == "GitHub").unwrap();
+    assert_eq!((panel.about, panel.status), (github.about.clone(), github.status.clone()));
 }

@@ -102,7 +102,8 @@ impl App {
                     .collect();
                 #[cfg(not(target_os = "android"))]
                 let gone: Vec<String> = Vec::new();
-                (Elsewhere { apps, packages, entries }, aur, gone)
+                let ids = apps.iter().map(|(id, _)| id.to_ascii_lowercase()).collect();
+                (Elsewhere { apps, ids, packages, entries }, aur, gone)
             },
             |app, ui, (found, aur, gone)| {
                 *app.elsewhere.write().unwrap() = found;
@@ -148,7 +149,7 @@ impl App {
     pub(crate) fn installed_elsewhere(&self, id: &AppId, name: &str) -> bool {
         let known = self.elsewhere.read().unwrap();
         let text = id.to_string();
-        if known.apps.iter().any(|(app, _)| app.eq_ignore_ascii_case(&text)) {
+        if known.ids.contains(&text.to_ascii_lowercase()) {
             return true;
         }
         // By name, only when the app's name and the last part of its id agree on it,
@@ -496,8 +497,11 @@ impl App {
         let store = ui.global::<Store>();
         let shown = store.get_app();
         let name = if shown.id == id && !shown.name.is_empty() { shown.name.to_string() } else { app_id.key.clone() };
-        let forget =
-            |app: &App| app.elsewhere.write().unwrap().apps.retain(|(known, _)| !known.eq_ignore_ascii_case(id));
+        let forget = |app: &App| {
+            let mut known = app.elsewhere.write().unwrap();
+            known.apps.retain(|(known, _)| !known.eq_ignore_ascii_case(id));
+            known.ids.remove(&id.to_ascii_lowercase());
+        };
         match app_id.source {
             SourceKind::Flathub => {
                 let args = ["uninstall", "--noninteractive", "--assumeyes", app_id.key.as_str()].map(String::from);
@@ -1394,32 +1398,18 @@ impl App {
         })
     }
 
-    /// "Where your apps come from" on Home: each source in use, in its colour, with
-    /// what it does for the person. Teaches the colours the cards use, and leads to
-    /// where sources are kept. [The design counts the apps each source has for this
-    /// device; nothing here knows that without fetching each one's whole list, so
-    /// each says what it is to the person instead.]
-    pub(crate) fn home_sources_row(&self, ui: &AppWindow) -> Option<Section> {
-        let state = self.state();
+    /// Each of `kinds` as a tile: its name and colour, what it is in a line, and
+    /// what it is doing for the person ("212 owned", "5 of yours", "Not signed in").
+    /// `mine` is what the person has, from anywhere. A desk's and a phone's panel
+    /// "Where your apps come from" and a TV's row "Browse one source" say the same
+    /// of a source, from here.
+    pub(crate) fn source_tiles(&self, ui: &AppWindow, kinds: &[SourceKind], mine: &[AppId]) -> Vec<crate::SourceTile> {
         let store = ui.global::<Store>();
-        let elsewhere = self.elsewhere.read().unwrap().apps.clone();
-        let mine: Vec<AppId> = state
-            .library
-            .iter()
-            .map(|app| app.id.clone())
-            .chain(elsewhere.into_iter().map(|(id, _)| id))
-            .filter_map(|id| AppId::parse(&id))
-            .filter(|id| !crumpet_fetch::model::is_itself(id))
-            .collect();
         let steam = self.steam.read().unwrap().as_ref().map(|account| account.owned.len());
         let gog = self.gog.read().unwrap().as_ref().map(|account| account.owned.len());
-        let tiles: Vec<crate::SourceTile> = self
-            .catalog()
-            .active_sources()
-            .into_iter()
-            // A torrent is no source of apps one keeps.
-            .filter(|kind| *kind != SourceKind::Torrent)
-            .map(|kind| {
+        kinds
+            .iter()
+            .map(|&kind| {
                 let yours = mine.iter().filter(|id| id.source == kind).count();
                 let status = match (kind, steam, gog) {
                     (SourceKind::Steam, Some(owned), _) => crate::i18n::trn("{n} owned", "{n} owned", owned),
@@ -1435,10 +1425,46 @@ impl App {
                     name: crate::l(kind.label()),
                     hue: crate::cards::source_hue(kind),
                     status: status.into(),
+                    about: crate::l(kind.about()),
+                    ..Default::default()
                 }
             })
+            .collect()
+    }
+
+    /// What the person has, from anywhere: the store's own library and what the
+    /// system's tools installed.
+    pub(crate) fn everything_mine(&self) -> Vec<AppId> {
+        let elsewhere = self.elsewhere.read().unwrap().apps.clone();
+        self.state()
+            .library
+            .iter()
+            .map(|app| app.id.clone())
+            .chain(elsewhere.into_iter().map(|(id, _)| id))
+            .filter_map(|id| AppId::parse(&id))
+            .filter(|id| !crumpet_fetch::model::is_itself(id))
+            .collect()
+    }
+
+    /// "Where your apps come from" on Home: each source in use, in its colour, with
+    /// what it does for the person. Teaches the colours the cards use, and leads to
+    /// where sources are kept. [The design counts the apps each source has for this
+    /// device; nothing here knows that without fetching each one's whole list, so
+    /// each says what it is to the person instead.]
+    pub(crate) fn home_sources_row(&self, ui: &AppWindow) -> Option<Section> {
+        let store = ui.global::<Store>();
+        let mine = self.everything_mine();
+        let kinds: Vec<SourceKind> = self
+            .catalog()
+            .active_sources()
+            .into_iter()
+            // A torrent is no source of apps one keeps.
+            .filter(|kind| *kind != SourceKind::Torrent)
             .collect();
-        store.set_home_sources(ModelRc::new(VecModel::from(tiles.clone())));
+        let tiles = self.source_tiles(ui, &kinds, &mine);
+        if let Some(made) = crate::models::put_by(store.get_home_sources(), tiles.clone(), same_tile) {
+            store.set_home_sources(made);
+        }
         (!tiles.is_empty()).then(|| Section {
             title: crate::l("Where your apps come from"),
             note: format!("{}  ·  {}", store.get_device_name(), crate::l("Everything shown works here")).into(),
@@ -1930,4 +1956,13 @@ impl App {
             },
         );
     }
+}
+
+/// Are two tiles of a source the same to look at? (Their pictures are lists, which
+/// are compared by what is in them.)
+pub(crate) fn same_tile(was: &crate::SourceTile, is: &crate::SourceTile) -> bool {
+    use slint::Model;
+    (&was.name, was.hue, &was.status, &was.about, was.on) == (&is.name, is.hue, &is.status, &is.about, is.on)
+        && was.icons.row_count() == is.icons.row_count()
+        && was.icons.iter().zip(is.icons.iter()).all(|(was, is)| was == is)
 }

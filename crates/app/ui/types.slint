@@ -110,6 +110,7 @@ export struct Section {
     // (`Store.home-sources`; a TV has its row of sources to browse). 9: what is
     // taking room on the device, largest first (a TV's row of the same cards). 10:
     // what is popular now across the stores, numbered (a TV's row, in that order).
+    // 11: a TV's row of the sources to browse by themselves (`Store.browse-tiles`).
     // 4 (look): one of the day's picks again, further down the page: which of them.
     pick: int,
 }
@@ -188,10 +189,15 @@ export struct ActivityRow {
 // One of the sources Crumpet Store uses, for Home's "Where your apps come from": its name
 // and colour (a place in `Theme.source-hues`) and what it is doing for the person
 // ("212 owned", "5 of yours", "Not signed in").
+// (`about` is what the source is, in a line; `icons`, a few of the things from it
+// that are already on the page; `on`, that it is the one being browsed.)
 export struct SourceTile {
     name: string,
     hue: int,
     status: string,
+    about: string,
+    icons: [image],
+    on: bool,
 }
 
 // One review for Home's "What people say": the app, then the review as written,
@@ -696,6 +702,12 @@ export global Store {
     in property <HomeReview> home-review;
     // Home's "Where your apps come from": each source in use, in its colour.
     in property <[SourceTile]> home-sources;
+    // The same of each tile in a TV's row "Browse one source", in the row's order
+    // (the row's look is 10).
+    in property <[SourceTile]> browse-tiles;
+    // How the window is being drawn ("Skia, OpenGL: Mesa Intel…"), for the device
+    // page: the first thing to know when it moves slowly.
+    in property <string> drawn-by;
     // "These are the same app": the person says the open listing and another are
     // one, and Crumpet Store files that with its makers under the person's GitHub name.
     // `same-state`: 0 choosing the other listing, 1 asking leave at GitHub to send

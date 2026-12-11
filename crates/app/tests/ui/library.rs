@@ -98,8 +98,9 @@ fn the_games_played_last_are_first_on_home() {
         {"id":"github:lumen-labs/lumen","name":"Lumen","version":"1.0","played":60,"last_played":1700900000}]}"#;
     for shell in [Shell::Desktop, Shell::Tv] {
         let s = start_with("linux-x64-debian", shell, Some(seed));
-        // (On a TV, under today's picks: the first row of cards, where the remote starts.)
-        let under = if shell == Shell::Tv { 1 } else { 0 };
+        // (On a TV, under today's picks and the device's own first row: across a room
+        // the shop window comes first, and what was being played next.)
+        let under = if shell == Shell::Tv { 2 } else { 0 };
         let rows = if shell == Shell::Tv { s.store().get_tv_rows() } else { s.store().get_sections() };
         let first = rows.row_data(under).expect("no rows");
         assert_eq!(first.title, "Continue playing", "{shell:?}");

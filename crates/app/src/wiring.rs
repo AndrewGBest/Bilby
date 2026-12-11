@@ -186,6 +186,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             crate::state::Opened::Unreadable(why) => Some(why.clone()),
             _ => None,
         },
+        slow_drawing: std::sync::atomic::AtomicBool::new(false),
+        me: std::sync::OnceLock::new(),
+        refreshed: std::sync::atomic::AtomicBool::new(false),
+        refresh_due: std::sync::atomic::AtomicBool::new(false),
         state_path,
         state: Mutex::new(state),
         library_on_disk: Mutex::new(library_on_disk),
@@ -370,6 +374,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         adult_unlocked: std::sync::atomic::AtomicBool::new(false),
         install_cleared: Mutex::new(None),
     });
+    let _ = app.me.set(Arc::downgrade(&app));
     // The store's own picture, kept under its own app's name before anything is drawn.
     if let Some(own) = &app.store_app {
         let picture = own_icon();
@@ -388,6 +393,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     app.settle_owed_revoke(&ui);
     app.apply_menu_entry(&ui);
     app.show_system(&ui, 0, "");
+    // (Not under test: a test has no window that is drawn.)
+    if !options.inline {
+        app.watch_drawing(&ui);
+    }
 
     // The TV interface is designed dark; elsewhere the saved preference applies.
     let theme = options.theme.clone().unwrap_or_else(|| app.state().settings.theme);

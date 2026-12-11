@@ -58,9 +58,13 @@ impl App {
         let report = &self.system;
         store.set_system_name(report.name.as_str().into());
         store.set_system_tagline(l(report.tagline.as_str()));
-        store.set_system_facts(ModelRc::new(VecModel::from(
-            report.facts.iter().map(|f| Fact { name: l(f.name), value: l(&f.value) }).collect::<Vec<_>>(),
-        )));
+        let mut facts: Vec<Fact> = report.facts.iter().map(|f| Fact { name: l(f.name), value: l(&f.value) }).collect();
+        // What draws the window: the first thing to know of a device it moves slowly on.
+        let drawn_by = store.get_drawn_by();
+        if !drawn_by.is_empty() {
+            facts.push(Fact { name: l("Drawn with"), value: drawn_by });
+        }
+        store.set_system_facts(ModelRc::new(VecModel::from(facts)));
         store.set_system_supported(!report.managers.is_empty());
         store.set_system_note(l(report.note.as_str()));
         store.set_system_handoff(l(report.handoff.as_ref().map(|h| h.label).unwrap_or_default()));

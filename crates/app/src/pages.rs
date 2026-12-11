@@ -42,10 +42,54 @@ fn names_in_a_line(apps: &[AppCard]) -> SharedString {
     said.into()
 }
 
+/// How often the pages have been made again, and how long that took in all, in
+/// thousandths of a millisecond: read by a timed script run (see `script::timings`).
+static REFRESHES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+static REFRESH_MICROS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// How many times the pages were made again, and the milliseconds it took in all.
+pub(crate) fn refreshes() -> (u64, f64) {
+    (REFRESHES.load(Ordering::Relaxed), REFRESH_MICROS.load(Ordering::Relaxed) as f64 / 1000.0)
+}
+
 impl App {
     /// Discover, the TV rows and the library all depend on the same data; redraw them
     /// together so "Installed" and "Update" markers never disagree between pages.
+    ///
+    /// Several things ending at once (a start-up's worth of lists arriving) each ask
+    /// for this. The first asking in a turn of the event loop is done there and
+    /// then, so whoever asked sees the pages as they now are; the rest of that turn's
+    /// become one more, when the turn is over.
     pub fn refresh(&self, ui: &AppWindow) {
+        let me = self.me.get().and_then(std::sync::Weak::upgrade).filter(|_| !self.inline);
+        if let Some(me) = me {
+            if self.refreshed.swap(true, Ordering::SeqCst) {
+                self.refresh_due.store(true, Ordering::SeqCst);
+                return;
+            }
+            let weak = ui.as_weak();
+            slint::Timer::single_shot(std::time::Duration::ZERO, move || {
+                me.refreshed.store(false, Ordering::SeqCst);
+                if !me.refresh_due.swap(false, Ordering::SeqCst) {
+                    return;
+                }
+                if let Some(ui) = weak.upgrade() {
+                    me.refresh_timed(&ui);
+                    me.load_pictures(&ui);
+                }
+            });
+        }
+        self.refresh_timed(ui);
+    }
+
+    fn refresh_timed(&self, ui: &AppWindow) {
+        let began = std::time::Instant::now();
+        self.refresh_now(ui);
+        REFRESHES.fetch_add(1, Ordering::Relaxed);
+        REFRESH_MICROS.fetch_add(began.elapsed().as_micros() as u64, Ordering::Relaxed);
+    }
+
+    fn refresh_now(&self, ui: &AppWindow) {
         let store = ui.global::<Store>();
         // The bundled starter list first, then the lists the sources keep themselves.
         let mut featured = self.catalog().featured();
@@ -189,6 +233,17 @@ impl App {
                 home.insert(10.min(home.len()), row);
             }
         }
+        // On a TV the page opens on the day's picks and the row under them, which is
+        // the device's own first row ("Made for TV"): what the person was playing
+        // comes next, not first. Across a room the first thing seen is the shop
+        // window; on a desk it stays what they are most likely to open.
+        if on_tv && browsing.is_none() {
+            let first = featured.first().map(|row| l(&row.title));
+            if let Some(at) = first.and_then(|title| home.iter().position(|row| row.title == title)) {
+                let row = home.remove(at);
+                home.insert(0, row);
+            }
+        }
         // Set only when they differ: the chips are made again when this is, and the
         // one just pressed would lose the keyboard's focus.
         let categories: Vec<SharedString> = featured.iter().map(|s| l(&s.title)).collect();
@@ -228,7 +283,9 @@ impl App {
         let day = if self.inline { 0 } else { now_unix() / (24 * 60 * 60) };
         let picks: Vec<AppCard> =
             crate::cards::picks_of_the_day(&offered, day, PICKS).into_iter().map(at_the_top).collect();
-        store.set_picks(ModelRc::new(VecModel::from(picks.clone())));
+        if let Some(made) = crate::models::put(store.get_picks(), picks.clone()) {
+            store.set_picks(made);
+        }
         // Further down a page that goes on and on, the day's other picks come back one
         // at a time between the rows, every few rows. (Not on a TV, where the picks
         // are a row of their own.)
@@ -243,7 +300,9 @@ impl App {
                 );
             }
         }
-        store.set_sections(ModelRc::new(VecModel::from(shown)));
+        if let Some(made) = crate::models::put_sections(store.get_sections(), shown) {
+            store.set_sections(made);
+        }
         crate::pictures::tint_banners(ui);
 
         let state = self.state();
@@ -304,9 +363,13 @@ impl App {
         let aur = self.aur.lock().unwrap().pending.len();
         store.set_all_waiting((update_count + system + aur) as i32);
         let mut everything = rows.clone();
-        store.set_library(ModelRc::new(VecModel::from(rows)));
+        if let Some(made) = crate::models::put(store.get_library(), rows) {
+            store.set_library(made);
+        }
         let favourites: Vec<AppCard> = state.favourites.iter().map(|f| self.favourite_card(f)).collect();
-        store.set_favourites(ModelRc::new(VecModel::from(favourites)));
+        if let Some(made) = crate::models::put(store.get_favourites(), favourites) {
+            store.set_favourites(made);
+        }
         // How many of them are not on this device yet: "Install them all" is for those.
         store.set_favourites_to_install(
             state.favourites.iter().filter(|f| state.installed(&f.id).is_none()).count() as i32
@@ -500,7 +563,9 @@ impl App {
         let (mut cards, adult): (Vec<AppCard>, Vec<AppCard>) = cards.into_iter().partition(|card| !card.adult);
         cards.extend(adult);
         let found = cards.clone();
-        store.set_results(ModelRc::new(VecModel::from(cards)));
+        if let Some(made) = crate::models::put(store.get_results(), cards) {
+            store.set_results(made);
+        }
         self.show_app_sources(ui);
 
         // TV: the Library page has updates first, then the rest, then favourites.
@@ -607,7 +672,9 @@ impl App {
             card: card.clone(),
         }));
         everything.sort_by_key(|row| row.status != 3);
-        store.set_everything(ModelRc::new(VecModel::from(everything)));
+        if let Some(made) = crate::models::put(store.get_everything(), everything) {
+            store.set_everything(made);
+        }
         // On a TV an update is an update, whoever installed the app.
         let (others_waiting, others): (Vec<AppCard>, Vec<AppCard>) =
             others.into_iter().partition(|card| card.has_update);
@@ -675,7 +742,9 @@ impl App {
             tv_library.push(section("Yours on GOG", yours.clone()));
         }
         store.set_owned(ModelRc::new(VecModel::from(yours)));
-        store.set_tv_library_rows(ModelRc::new(VecModel::from(tv_library)));
+        if let Some(made) = crate::models::put_sections(store.get_tv_library_rows(), tv_library) {
+            store.set_tv_library_rows(made);
+        }
         // On the Games page and each kind's: the kinds of game, each a way to narrow it.
         let narrowing = browsing.as_ref().map(|(title, _)| game_kinds(title)).unwrap_or_default();
         store.set_game_kinds(ModelRc::new(VecModel::from(
@@ -763,7 +832,8 @@ impl App {
             // (A section of no apps, the sources' panel, is shown by the TV's own row
             // of sources to browse.)
             tv.extend(home.into_iter().filter(|row| row.apps.row_count() > 0));
-            tv.extend(self.tv_browse_row(pinned));
+            let known: Vec<AppCard> = tv.iter().flat_map(|row| row.apps.iter()).collect();
+            tv.extend(self.tv_browse_row(ui, pinned, &known));
         } else {
             const TOP: usize = 6;
             // Things for adults are never among the top results or the other rows:
@@ -834,7 +904,7 @@ impl App {
                 apps: ModelRc::new(VecModel::from(narrow)),
                 ..Default::default()
             });
-            tv.extend(self.tv_browse_row(pinned).filter(|_| pinned.is_some()));
+            tv.extend(self.tv_browse_row(ui, pinned, &found).filter(|_| pinned.is_some()));
             for kind in
                 ["Apps", "Games", "Web apps", "From your own sources", "From developers", "System packages", "Adult"]
             {
@@ -852,34 +922,72 @@ impl App {
                 }
             }
         }
-        store.set_tv_rows(ModelRc::new(VecModel::from(tv)));
+        if let Some(made) = crate::models::put_sections(store.get_tv_rows(), tv) {
+            store.set_tv_rows(made);
+        }
         crate::pictures::tint_banners(ui);
         self.show_activity(ui);
     }
 
     /// A TV's row of the sources that can be browsed by themselves: one tile each,
-    /// and first, while one is being browsed, the way back to all of them.
-    fn tv_browse_row(&self, pinned: Option<SourceKind>) -> Option<Section> {
+    /// and first, while one is being browsed, the way back to all of them. What
+    /// each tile says besides its name is in `Store.browse-tiles`, in the same
+    /// order: what the source is, what it does for the person, and the pictures of
+    /// a few things from it, taken from `known` (the cards already on the page:
+    /// nothing is fetched for a tile).
+    fn tv_browse_row(&self, ui: &AppWindow, pinned: Option<SourceKind>, known: &[AppCard]) -> Option<Section> {
+        let store = ui.global::<Store>();
         let sources = self.catalog().active_sources();
         if sources.len() < 2 {
+            if let Some(made) = crate::models::put_by(store.get_browse_tiles(), Vec::new(), crate::library::same_tile) {
+                store.set_browse_tiles(made);
+            }
             return None;
         }
-        let tile = |id: String, name: &str, on: bool| AppCard {
-            initials: if on { "✓".into() } else { crate::text::initials(name).into() },
+        let card = |id: String, name: &str| AppCard {
+            initials: crate::text::initials(name).into(),
             tint: tint_for(&id),
             name: l(name),
-            summary: if on { l("Browsing") } else { SharedString::new() },
             id: id.into(),
             ..Default::default()
         };
+        let mut cards = Vec::new();
         let mut tiles = Vec::new();
         if pinned.is_some() {
-            tiles.push(tile(crate::cards::BROWSE_CARD.to_string(), "All sources", false));
+            cards.push(card(crate::cards::BROWSE_CARD.to_string(), "All sources"));
+            tiles.push(crate::SourceTile {
+                name: l("All sources"),
+                about: l("Everything, from every source this device uses"),
+                ..Default::default()
+            });
         }
-        tiles.extend(sources.into_iter().map(|kind| {
-            tile(format!("{}{}", crate::cards::BROWSE_CARD, kind.prefix()), kind.label(), pinned == Some(kind))
-        }));
-        Some(Section { title: l("Browse one source"), apps: ModelRc::new(VecModel::from(tiles)), ..Default::default() })
+        for (kind, mut tile) in sources.iter().zip(self.source_tiles(ui, &sources, &self.everything_mine())) {
+            let mut card = card(format!("{}{}", crate::cards::BROWSE_CARD, kind.prefix()), kind.label());
+            // What the top of the page says of the tile pointed at.
+            card.summary = tile.about.clone();
+            tile.on = pinned == Some(*kind);
+            // (An app is on the page in several rows: its picture once.)
+            let mut seen = HashSet::new();
+            let icons: Vec<slint::Image> = known
+                .iter()
+                .filter(|app| app.source_hue == tile.hue && app.icon.size().width > 0 && !app.adult)
+                .filter(|app| seen.insert(app.id.to_string()))
+                .map(|app| app.icon.clone())
+                .take(3)
+                .collect();
+            tile.icons = ModelRc::new(VecModel::from(icons));
+            cards.push(card);
+            tiles.push(tile);
+        }
+        if let Some(made) = crate::models::put_by(store.get_browse_tiles(), tiles, crate::library::same_tile) {
+            store.set_browse_tiles(made);
+        }
+        Some(Section {
+            title: l("Browse one source"),
+            apps: ModelRc::new(VecModel::from(cards)),
+            look: 11,
+            ..Default::default()
+        })
     }
 
     /// Show how much of GitHub's hourly allowance is left, once GitHub has told us.

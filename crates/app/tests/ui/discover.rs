@@ -280,10 +280,9 @@ fn todays_picks_are_in_every_layout() {
         .collect();
     assert!(own.iter().all(|id| tv_ones.contains(id)), "{own:?}");
     // At the top of the page the picks are a picture across the top, with no app named
-    // large above the rows; Up goes to them.
+    // large above the rows; the remote starts on them.
     let first = tv.store().get_picks().row_data(0).unwrap().name;
     assert!(tv.has(&format!("Today’s picks: {first}")));
-    tv.press(Key::UpArrow);
     assert!(tv.tv_on(&format!("Today’s picks: {first}")));
 }
 
@@ -302,10 +301,11 @@ fn the_picks_turn_with_the_arrows() {
     assert_eq!(s.store().get_app().name, names[4].as_str(), "the one shown is the one opened");
 }
 
-/// On a TV the remote starts on the first row of cards, under the picks; Up reaches
-/// them, and Back from further down goes back to the top.
+/// On a TV the remote starts on the picks: Right turns them, OK opens the one shown,
+/// Down leaves them for the first row of cards, a row at a time from there, and Up
+/// or Back from further down comes back to the one that was showing.
 #[test]
-fn a_tv_starts_under_the_picks() {
+fn a_tv_starts_on_the_picks() {
     let tv = start("linux-x64-fedora", Shell::Tv);
     let rows = tv.store().get_tv_rows();
     let card = |row: usize, at: usize| rows.row_data(row).unwrap().apps.row_data(at).unwrap();
@@ -313,22 +313,26 @@ fn a_tv_starts_under_the_picks() {
     // watch: which one the remote is on says where it is.)
     let (first_card, first_pick, second_pick) = (card(1, 0), card(0, 0), card(0, 1));
     let on_pick = |name: &str| tv.tv_on(&format!("Today’s picks: {name}"));
-    assert!(!on_pick(&first_pick.name), "the remote starts on the cards, not a pick");
-    tv.press(Key::Return);
-    assert_eq!(tv.store().get_app().id, first_card.id);
-    tv.press(Key::Escape);
-    tv.press(Key::UpArrow);
-    assert!(on_pick(&first_pick.name), "Up is the picks");
+    assert!(on_pick(&first_pick.name), "the remote starts on the picks");
     tv.press(Key::RightArrow);
     assert!(on_pick(&second_pick.name), "Right turns them");
     tv.press(Key::Return);
     assert_eq!(tv.store().get_app().id, second_pick.id);
     tv.press(Key::Escape);
-    // Down from them, further down the page, and Back: the first row of cards again.
-    for key in [Key::DownArrow, Key::DownArrow, Key::DownArrow, Key::Escape, Key::Return] {
+    // One press Down is the first card of the first row, not a row further.
+    tv.press(Key::DownArrow);
+    assert!(!on_pick(&second_pick.name));
+    tv.press(Key::Return);
+    assert_eq!(tv.store().get_app().id, first_card.id);
+    tv.press(Key::Escape);
+    // Up is the picks again, on the one that was showing.
+    tv.press(Key::UpArrow);
+    assert!(on_pick(&second_pick.name), "Up is the picks");
+    // Further down the page, and Back: the top of the page, which is the picks.
+    for key in [Key::DownArrow, Key::DownArrow, Key::DownArrow, Key::Escape] {
         tv.press(key);
     }
-    assert_eq!(tv.store().get_app().id, first_card.id);
+    assert!(on_pick(&second_pick.name), "Back is the top of the page");
 }
 
 /// A list that costs megabytes to fetch (what F-Droid added lately) is not asked for

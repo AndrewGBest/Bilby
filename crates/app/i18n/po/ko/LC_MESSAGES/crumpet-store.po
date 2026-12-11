@@ -496,6 +496,10 @@ msgctxt "SourceBrowser"
 msgid "Browsing"
 msgstr "둘러보는 중"
 
+msgctxt "TvSourceTile"
+msgid "Browsing"
+msgstr "둘러보는 중"
+
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "빌드 및 설치"
@@ -3866,10 +3870,6 @@ msgid "Today’s picks"
 msgstr "오늘의 추천"
 
 msgctxt "Picks"
-msgid "Today’s picks"
-msgstr "오늘의 추천"
-
-msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "오늘의 추천"
 

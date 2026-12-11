@@ -496,6 +496,10 @@ msgctxt "SourceBrowser"
 msgid "Browsing"
 msgstr "Просмотр"
 
+msgctxt "TvSourceTile"
+msgid "Browsing"
+msgstr "Просмотр"
+
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "Собрать и установить"
@@ -3876,10 +3880,6 @@ msgid "Today’s picks"
 msgstr "Выбор дня"
 
 msgctxt "Picks"
-msgid "Today’s picks"
-msgstr "Выбор дня"
-
-msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "Выбор дня"
 

@@ -49,7 +49,9 @@ mod achievements;
 mod cards;
 mod details;
 mod device;
+mod drawing;
 mod extras;
+mod models;
 mod pages;
 mod pictures;
 pub mod power;
@@ -121,6 +123,9 @@ type Room = (Option<u64>, Vec<(String, String, u64)>);
 #[derive(Default)]
 struct Elsewhere {
     apps: Vec<(String, String)>,
+    /// The ids of `apps` in small letters, to ask "is this one of them" of every
+    /// card on every page without reading the list through each time.
+    ids: HashSet<String>,
     packages: HashSet<String>,
     /// The app-menu entry of each app the system's package manager installed, by its
     /// id in small letters: the file that says how to start it.
@@ -206,6 +211,14 @@ pub struct App {
     /// says stays said, or the picture shows whatever a slow machine left of it.
     toasts_stay: bool,
     dirs: Dirs,
+    /// The window is drawn without a graphics card (see `drawing`): nothing moves.
+    slow_drawing: std::sync::atomic::AtomicBool,
+    /// The app itself, for work it puts off until later in the event loop.
+    me: std::sync::OnceLock<std::sync::Weak<App>>,
+    /// The pages were made again in this turn of the event loop already; and
+    /// somebody has asked for them again since (see `App::refresh`).
+    refreshed: std::sync::atomic::AtomicBool,
+    refresh_due: std::sync::atomic::AtomicBool,
     state_path: Files,
     /// The settings file is there and could not be read, for this reason: nothing
     /// is written over it, or the library, PIN and Family mode in it would be lost.

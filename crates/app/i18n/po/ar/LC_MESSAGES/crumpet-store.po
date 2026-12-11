@@ -496,6 +496,10 @@ msgctxt "SourceBrowser"
 msgid "Browsing"
 msgstr "جارٍ تصفّح"
 
+msgctxt "TvSourceTile"
+msgid "Browsing"
+msgstr "جارٍ تصفّح"
+
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "بناء وتثبيت"
@@ -3891,10 +3895,6 @@ msgid "Today’s picks"
 msgstr "اختيارات اليوم"
 
 msgctxt "Picks"
-msgid "Today’s picks"
-msgstr "اختيارات اليوم"
-
-msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "اختيارات اليوم"
 

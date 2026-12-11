@@ -496,6 +496,10 @@ msgctxt "SourceBrowser"
 msgid "Browsing"
 msgstr "Parcours de"
 
+msgctxt "TvSourceTile"
+msgid "Browsing"
+msgstr "Parcours de"
+
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "Compiler et installer"
@@ -3871,10 +3875,6 @@ msgid "Today’s picks"
 msgstr "La sélection du jour"
 
 msgctxt "Picks"
-msgid "Today’s picks"
-msgstr "La sélection du jour"
-
-msgctxt "TvPicks"
 msgid "Today’s picks"
 msgstr "La sélection du jour"
 
