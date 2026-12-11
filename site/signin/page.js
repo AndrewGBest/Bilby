@@ -23,7 +23,7 @@ const WORDS = {
  ],
  "es": [
   "Inicia sesión en GOG para tu televisor",
-  "El Crumpet Store de tu televisor lo ha pedido. Continúa solo si acabas de escanear este código en la pantalla de tu propio televisor. Dos pasos:",
+  "Crumpet Store, en tu televisor, lo ha pedido. Continúa solo si acabas de escanear este código en la pantalla de tu propio televisor. Dos pasos:",
   "1. Inicia sesión en GOG",
   "Abrir el inicio de sesión de GOG",
   "Cuando hayas iniciado sesión, GOG muestra una página vacía. Copia la dirección de esa página, vuelve aquí y pégala abajo.",
@@ -36,7 +36,7 @@ const WORDS = {
  ],
  "fr": [
   "Connectez-vous à GOG pour votre téléviseur",
-  "Le Crumpet Store de votre téléviseur l'a demandé. Ne continuez que si vous venez de scanner ce code sur l'écran de votre propre téléviseur. Deux étapes :",
+  "Crumpet Store, sur votre téléviseur, l'a demandé. Ne continuez que si vous venez de scanner ce code sur l'écran de votre propre téléviseur. Deux étapes :",
   "1. Connectez-vous à GOG",
   "Ouvrir la connexion à GOG",
   "Une fois connecté, GOG affiche une page vide. Copiez l'adresse de cette page, revenez ici et collez-la ci-dessous.",
@@ -167,7 +167,16 @@ const WORDS = {
 };
 
 (function () {
-  const want = asked(location.hash);
+  // Inside another site's page this one does nothing: whoever framed it could lay
+  // their own page over it and have the person paste a sign-in into theirs.
+  const framed = (function () {
+    try {
+      return window.top !== window.self;
+    } catch (e) {
+      return true;
+    }
+  })();
+  const want = framed ? null : asked(location.hash);
   const browsers = String((typeof navigator !== 'undefined' && navigator.language) || 'en').slice(0, 2);
   const language = (want && WORDS[want.language] && want.language) || (WORDS[browsers] ? browsers : 'en');
   const said = WORDS[language];
@@ -186,6 +195,9 @@ const WORDS = {
   put('after', said[4]);
   put('two', said[5]);
   put('send', said[7]);
+  // Where the sealed code will go, shown so that it can be held against the TV: the
+  // address alone, which needs no words.
+  put('where', '\u2192 ' + want.to.replace(/\/[0-9a-f]{32}$/, ''));
   const pasted = document.getElementById('pasted');
   pasted.placeholder = said[6];
   pasted.setAttribute('aria-label', said[6]);

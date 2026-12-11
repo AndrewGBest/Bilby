@@ -40,13 +40,15 @@ function onHomeNetwork(host) {
   if (four) {
     const [a, b] = [Number(four[1]), Number(four[2])];
     if (four.slice(1).some((number) => Number(number) > 255)) return false;
-    // The ranges kept for networks at home, and the one a device gives itself when
-    // nothing hands it an address. (Not the range carriers share among customers:
-    // an address there is somebody else's network.)
-    return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 169 && b === 254);
+    // The ranges kept for networks at home. (Not the range carriers share among
+    // customers: an address there is somebody else's network. And not the one a
+    // device gives itself when nothing hands it an address: a TV with only that is
+    // not on a network a phone can reach it over, and elsewhere that range holds
+    // things a sign-in must never be sent to.)
+    return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
   }
-  // The newer kind of address, in brackets: only the ranges kept for home networks.
-  return /^\[(f[cd][0-9a-f]{2}|fe[89ab][0-9a-f]):[0-9a-f:]+\]$/.test(host);
+  // The newer kind of address, in brackets: only the range kept for home networks.
+  return /^\[f[cd][0-9a-f]{2}:[0-9a-f:]+\]$/.test(host);
 }
 
 // What came after "#", checked: where to send, the key, which sign-in, which language.

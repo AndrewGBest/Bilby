@@ -8,11 +8,13 @@ const s = createRequire(import.meta.url)('./seal.js');
 const key = 'q6urq6urq6urq6urq6urq6urq6urq6urq6urq6urq6s';
 const secret = '0f'.repeat(16);
 const taken = (to) => !!s.asked(`#to=${to}&k=${key}&s=gog`);
-const home = ['192.168.1.20:41234', '10.0.0.5:80', '172.20.3.4:8080', '169.254.1.2:5000', '[fd12:3456::1]:5000', '[fe80::1]:5000'];
+const home = ['192.168.1.20:41234', '10.0.0.5:80', '172.20.3.4:8080', '[fd12:3456::1]:5000'];
 const not = [
   // A browser reads a number with a zero in front as octal: these are public addresses.
   '010.1.2.3:80', '172.016.0.1:80', '100.064.0.1:80', '192.168.01.1:80', '0x0a.0.0.1:80',
   // Someone else's network, a name that only begins like an address, a name before an @.
+  // What a device gives itself with no network, where other things live too.
+  '169.254.1.2:5000', '169.254.169.254:80', '[fe80::1]:5000',
   '100.100.1.1:80', '8.8.8.8:80', '127.0.0.1:80', '[2001:db8::1]:80', '192.168.1.1.evil.com:80', 'user@192.168.1.1:80',
   '10.0.0.1%2e:80', '10.0.0.1 :80', '192.168.1.1:080', '192.168.1.1:99999',
   // An address written as one number, or with parts left out, or a dot after it.

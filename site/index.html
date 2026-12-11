@@ -3,12 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crumpet Store</title>
-<style>body{font:18px system-ui,sans-serif;margin:0;padding:24px;max-width:34em;margin-inline:auto;line-height:1.45}</style>
+<title>Crumpet Store: an app store that only shows what runs on your device</title>
+<meta name="description" content="One store for all your software, wherever it comes from, with a plain word on how far each source can be trusted. For Linux, Windows, macOS and Android, on a desktop, a phone or a TV.">
+<link rel="icon" href="img/favicon.png">
+<style>
+:root{--ink:#2d2d2d;--mute:#5c5752;--soft:#fff3ea;--rule:#efe4da;--blue:#30539a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#fff;font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.in{max-width:44em;margin:0 auto;padding:0 20px}
+header{padding:44px 0 8px}
+header img{width:96px;height:96px;display:block}
+h1{font-size:clamp(28px,5vw,38px);line-height:1.15;margin:18px 0 10px}
+a{color:var(--blue)}
+.go{display:inline-block;margin:10px 12px 0 0;padding:12px 20px;border-radius:12px;background:#4571c6;color:#fff;font-weight:600;text-decoration:none}
+.go.plain{background:var(--soft);color:var(--ink)}
+ul{padding:0;margin:28px 0 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+li{background:var(--soft);border-radius:14px;padding:14px 16px}
+li b{display:block}
+footer{border-top:1px solid var(--rule);margin-top:44px;padding:20px 0 40px;color:var(--mute);font-size:15px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style>
 </head>
 <body>
-<h1>Crumpet Store</h1>
-<p>An app store that only shows what runs on your device.</p>
-<p><a href="https://github.com/OnCrumpet/Crumpet-Store">Crumpet Store on GitHub</a></p>
+<header><div class="in">
+  <img src="img/store.png" width="96" height="96" alt="Crumpet Store icon: a shopping cart carrying app tiles, coming out of a portal on a blue tile">
+  <h1>An app store that only shows what runs on your device.</h1>
+  <p>One store for all your software, wherever it comes from: stores, package managers, developers' own release pages and torrents, with a plain word on how far each of them can be trusted. For Linux, Windows, macOS and Android, on a desktop, a phone or a TV.</p>
+  <p><a class="go" href="https://github.com/OnCrumpet/Crumpet-Store/releases/latest">Download</a><a class="go plain" href="https://github.com/OnCrumpet/Crumpet-Store#readme">What it does</a></p>
+</div></header>
+<main class="in">
+  <ul>
+    <li><b>Only what runs</b>What does not work on the device in front of you is left out, or shown with the reason.</li>
+    <li><b>Plain about trust</b>Every source says how it checks what it offers: reviewed, sandboxed, signed, or none of these.</li>
+    <li><b>No account of ours</b>No server of ours in between. <a href="https://github.com/OnCrumpet/Crumpet-Store/blob/main/PRIVACY.md">What it asks of whom</a> is written down, row by row.</li>
+    <li><b>Free software</b>Under the GPL&#8209;3.0, made in the open. Part of <a href="https://oncrumpet.github.io">Crumpet</a>.</li>
+  </ul>
+</main>
+<footer class="in">
+  <p>Crumpet Store was called Bilby until version 0.5.2. It is an independent project, not affiliated with, endorsed by or sponsored by any store, site or system it works with; their names belong to their owners.</p>
+  <p>This page uses no cookies and fetches nothing from anyone but GitHub, which hosts it.</p>
+</footer>
 </body>
 </html>

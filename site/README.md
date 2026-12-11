@@ -8,4 +8,6 @@ the web: plain files, published as they are by `.github/workflows/pages.yml` to
   store for that TV. It is static, receives nothing, and stores nothing: what the TV
   needs comes after the `#` of the page's address, which a browser sends to no
   server. `seal.js` is all it does and is short enough to read;
-  Crumpet Fetch's `src/sealed.rs` says why it is safe and what that rests on.
+  `sealed.rs` in Crumpet Fetch's accounts crate (`crates/accounts/src/sealed.rs`
+  there) says why it is safe and what that rests on. `check.mjs` is its test, which
+  CI runs with Node.
