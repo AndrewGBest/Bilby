@@ -336,7 +336,8 @@ component TvSaleBanner inherits Rectangle {
                 border-radius: 8 * u;
                 clip: true;
                 background: @linear-gradient(140deg, CardLook.tint(app).darker(40%) 0%, CardLook.tint(app).darker(10%) 100%);
-                if app.icon.width > 0 : Image { width: parent.width; height: parent.height; source: app.icon; image-fit: cover; accessible-role: none; }
+                // (At the size it is drawn, not a tile's picture stretched to it.)
+                if app.icon.width > 0 : Image { width: parent.width; height: parent.height; source: Store.picture-at(app.id, app.icon, 2, Store.pictures-tick); image-fit: cover; accessible-role: none; }
                 if app.discount != "" : Rectangle {
                     x: 6 * u;
                     y: 6 * u;
@@ -3724,17 +3725,22 @@ export component TvShell inherits Rectangle {
             // The highlighted app, large, beside what is said of it: the top of the page
             // shows the one thing pointed at, not a blank beside a line of text.
             property <length> picture: current.id == "" ? 0 : (root.has-search ? 96 : 128) * u;
+            // Its picture at the size it has here, four times a tile's: the tile's
+            // own, stretched, was a blur. A game's art is wide, and is shown whole.
+            property <image> shown: current.id == "" ? current.icon : Store.picture-at(current.id, current.icon, 2, Store.pictures-tick);
+            property <float> wide: self.shown.height > 0 && self.shown.width > self.shown.height * 1.3 ? min(self.shown.width / self.shown.height, 1.78) : 1;
             if current.id != "" && !root.picks-big && !root.on-banner : AppIcon {
                 x: margin;
                 y: (root.has-search ? 112 : 78) * u;
                 initials: current.initials;
                 tint: current.tint;
-                icon: current.icon;
+                icon: parent.shown;
                 size: parent.picture;
+                wide: parent.wide;
             }
             VerticalLayout {
                 visible: !root.picks-big && !root.on-banner;
-                x: margin + (parent.picture > 0 ? parent.picture + 24 * u : 0);
+                x: margin + (parent.picture > 0 ? parent.picture * parent.wide + 24 * u : 0);
                 y: (root.has-search ? 110 : 74) * u;
                 // The library's buttons share the line: the name ends before them,
                 // however long their words are in the person's language.

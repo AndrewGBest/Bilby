@@ -9,10 +9,13 @@ export component AppIcon inherits Rectangle {
     in property <color> tint;
     in property <image> icon;
     in property <length> size: 44px;
+    // How many times as wide as it is high: more than 1 where a game's wide art is
+    // shown whole, not as the square cut from its middle.
+    in property <float> wide: 1;
     property <bool> has-picture: icon.width > 0;
-    width: size;
+    width: size * wide;
     height: size;
-    border-radius: size * 0.26;
+    border-radius: wide > 1 ? size * 0.1 : size * 0.26;
     clip: true;
     // Until (or unless) a picture arrives: the app's initials on its own colour.
     background: has-picture ? Theme.surface-2 : @linear-gradient(135deg, tint.brighter(25%) 0%, tint.darker(35%) 100%);

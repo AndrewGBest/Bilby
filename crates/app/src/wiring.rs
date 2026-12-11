@@ -234,6 +234,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         download_queue: Mutex::new(std::collections::VecDeque::new()),
         unattended: std::sync::atomic::AtomicBool::new(false),
         pictures_requested: Mutex::new(HashSet::new()),
+        art_asked: Mutex::new(HashSet::new()),
         picture_failures: Mutex::new(HashMap::new()),
         opener: options.opener.clone().unwrap_or_else(|| Arc::new(install::open_with_system)),
         times_play: options.launcher.is_none(),
@@ -501,6 +502,18 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_select_version, |app, ui, index| { app.select_version(ui, index) });
     on!(on_install, |app, ui, index| { app.install(ui, index) });
     // Whether a version is an update, as the store's own check decides it.
+    ui.global::<Store>().on_picture_at(|id, given, size, _| crate::pictures::picture_drawn(&id, given, size));
+    // Larger pictures are decoded off this thread, where there is another to do it on.
+    if !app.inline {
+        let (decoding, weak) = (app.clone(), ui.as_weak());
+        crate::pictures::decode_with(Some(Box::new(move || {
+            if weak.upgrade().is_some() {
+                decoding.decode_wanted();
+            }
+        })));
+    } else {
+        crate::pictures::decode_with(None);
+    }
     ui.global::<Store>().on_newer(|id, offered, installed| match AppId::parse(&id) {
         Some(id) => crumpet_fetch::version::offers_newer(id.source, &offered, &installed),
         None => crumpet_fetch::version::is_newer(&offered, &installed),

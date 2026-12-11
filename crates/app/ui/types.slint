@@ -458,6 +458,13 @@ export global Store {
     // the store, which knows how its source numbers its versions: "different" is not
     // "newer", and a step back is never called an update.
     pure callback newer(string, string, string) -> bool;
+    // An app's picture at the size something larger than a tile draws it: the app's
+    // id, the picture its tile has (returned until the larger one is decoded, and
+    // for an app that has none), 1 for the size at the top of a page or 2 for the
+    // largest, and `pictures-tick`, which changes when larger pictures have arrived,
+    // so that whatever asked asks again.
+    pure callback picture-at(string, image, int, int) -> image;
+    in property <int> pictures-tick;
     // The system asks for less motion, so Crumpet Store moves less whatever its own setting.
     in property <bool> system-reduce-motion;
     in property <string> app-version;

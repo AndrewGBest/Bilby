@@ -299,6 +299,8 @@ pub struct App {
     unattended: std::sync::atomic::AtomicBool,
     /// Owners whose picture has been asked for in this session (found or not).
     pictures_requested: Mutex<HashSet<String>>,
+    /// Steam games whose picture Steam has been asked the address of, by number.
+    art_asked: Mutex<HashSet<String>>,
     /// How often fetching a picture failed for want of a network, by its key.
     picture_failures: Mutex<HashMap<String, u8>>,
     opener: Opener,

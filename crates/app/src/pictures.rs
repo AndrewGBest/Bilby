@@ -47,6 +47,52 @@ pub(crate) struct Sizes {
 thread_local! {
     /// Pictures decoded larger than a tile's, by the same key as `PICTURES` and size.
     static LARGE: RefCell<HashMap<(String, u32), slint::Image>> = RefCell::new(HashMap::new());
+    /// Larger pictures something on screen has asked for and that are not decoded
+    /// yet: which file, and how large. Decoding is the slow part of showing a
+    /// picture (a 616-pixel capsule shrunk with care takes a few milliseconds, a
+    /// project's own logo can take fifty), and done as it was asked for it held up
+    /// the very frame the person was waiting on: moving along a row of games on a
+    /// TV stuttered. So what is asked for is noted here, the tile's own picture
+    /// stands in, and the lot is decoded off the interface's thread (`decode_wanted`).
+    static WANTED: RefCell<Vec<(String, PathBuf, u32)>> = const { RefCell::new(Vec::new()) };
+    /// What starts that decoding, once whatever asked has finished asking; and
+    /// whether it has been told to already.
+    static DECODER: RefCell<Option<Box<dyn Fn()>>> = const { RefCell::new(None) };
+    static DECODER_TOLD: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    /// The sizes the pictures in `PICTURES` were decoded for.
+    static DECODED_FOR: std::cell::Cell<Option<Sizes>> = const { std::cell::Cell::new(None) };
+}
+
+/// How many larger pictures are kept decoded. A TV's preview of the app pointed at
+/// asks for one for every app the person passes, each a megabyte or more on a
+/// sharp screen: the oldest make way. What is on screen holds its own.
+const LARGE_KEPT: usize = 96;
+
+/// Keep a larger picture, and let the ones decoded longest ago go past [`LARGE_KEPT`].
+fn keep_large(at: (String, u32), image: slint::Image) {
+    thread_local! {
+        static ORDER: RefCell<std::collections::VecDeque<(String, u32)>> = const { RefCell::new(std::collections::VecDeque::new()) };
+    }
+    LARGE.with(|large| {
+        let mut large = large.borrow_mut();
+        ORDER.with(|order| {
+            let mut order = order.borrow_mut();
+            if large.insert(at.clone(), image).is_none() {
+                order.push_back(at);
+            }
+            while order.len() > LARGE_KEPT {
+                if let Some(oldest) = order.pop_front() {
+                    large.remove(&oldest);
+                }
+            }
+        });
+    });
+}
+
+/// Say what decodes the larger pictures asked for (see `WANTED`). `None` for a run
+/// that has no second thread to do it on (a test): there they are decoded as asked.
+pub(crate) fn decode_with(decoder: Option<Box<dyn Fn()>>) {
+    DECODER.with(|kept| *kept.borrow_mut() = decoder);
 }
 
 thread_local! {
@@ -207,14 +253,16 @@ const LARGEST: u32 = 4096;
 /// Decode a cached PNG or JPEG at `edge` pixels across, as it is drawn. The drawing code
 /// scales a picture by picking pixels, which leaves a 128-pixel icon shown at 44 jagged;
 /// scaled here, with care, it is drawn as it is. Absurd sizes are refused before they
-/// are decoded: they would only cost memory.
-fn decode_at(path: &std::path::Path, edge: u32) -> Option<slint::Image> {
+/// are decoded: they would only cost memory. Pixels only, so that any thread can do
+/// it: a picture as Slint holds one belongs to the interface's thread.
+pub(crate) fn decode_pixels(path: &std::path::Path, edge: u32) -> Option<slint::SharedPixelBuffer<slint::Rgba8Pixel>> {
     let (width, height) = image::image_dimensions(path).ok()?;
     if width == 0 || height == 0 || width > LARGEST || height > LARGEST {
         return None;
     }
     let decoded = image::open(path).ok()?.to_rgba8();
     // The shorter side fills the square it is shown in; the rest is cropped there.
+    // (Wide art, a game's, keeps its shape: where it is drawn wide, all of it shows.)
     let shorter = width.min(height) as f32;
     let (w, h) = (
         ((width as f32 * edge as f32 / shorter).round() as u32).max(1),
@@ -227,13 +275,25 @@ fn decode_at(path: &std::path::Path, edge: u32) -> Option<slint::Image> {
             if w < width { image::imageops::FilterType::Lanczos3 } else { image::imageops::FilterType::CatmullRom };
         image::imageops::resize(&decoded, w, h, filter)
     };
-    let buffer = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(sized.as_raw(), w, h);
-    Some(slint::Image::from_rgba8(buffer))
+    Some(slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(sized.as_raw(), w, h))
+}
+
+fn decode_at(path: &std::path::Path, edge: u32) -> Option<slint::Image> {
+    decode_pixels(path, edge).map(slint::Image::from_rgba8)
 }
 
 /// Decode a cached picture at a tile's size, remembering where it is for the larger ones.
 pub(crate) fn decode_picture(path: &std::path::Path, sizes: Sizes) -> Option<Picture> {
     Some(Picture { small: decode_at(path, sizes.small)?, path: path.to_path_buf(), sizes })
+}
+
+/// The same from pixels decoded elsewhere (see `decode_pixels`).
+pub(crate) fn picture_of(
+    pixels: slint::SharedPixelBuffer<slint::Rgba8Pixel>,
+    path: &std::path::Path,
+    sizes: Sizes,
+) -> Picture {
+    Picture { small: slint::Image::from_rgba8(pixels), path: path.to_path_buf(), sizes }
 }
 
 /// Decode a cached screenshot, scaled down to what a page can use. Tiny images are
@@ -297,14 +357,54 @@ pub(crate) fn picture_at(id: &str, drawn: Drawn) -> slint::Image {
         Drawn::Top => picture.sizes.top,
         Drawn::Pick => picture.sizes.pick,
     };
+    // No larger than a tile's on this screen: the tile's own.
+    if edge <= picture.sizes.small {
+        return picture.small;
+    }
     let at = (key, edge);
     if let Some(image) = LARGE.with(|kept| kept.borrow().get(&at).cloned()) {
         return image;
     }
-    // A file gone from the cache since leaves the tile's picture, drawn larger.
-    let image = decode_at(&picture.path, edge).unwrap_or(picture.small);
-    LARGE.with(|kept| kept.borrow_mut().insert(at, image.clone()));
-    image
+    if DECODER.with(|decoder| decoder.borrow().is_none()) {
+        // A file gone from the cache since leaves the tile's picture, drawn larger.
+        let image = decode_at(&picture.path, edge).unwrap_or(picture.small);
+        keep_large(at, image.clone());
+        return image;
+    }
+    // Decoded elsewhere, and painted when it is: the tile's stands in until then.
+    WANTED.with(|wanted| {
+        let mut wanted = wanted.borrow_mut();
+        if !wanted.iter().any(|(key, _, edge)| (key, *edge) == (&at.0, at.1)) {
+            wanted.push((at.0, picture.path.clone(), edge));
+        }
+    });
+    if !DECODER_TOLD.replace(true) {
+        slint::Timer::single_shot(std::time::Duration::ZERO, || {
+            DECODER_TOLD.set(false);
+            DECODER.with(|decoder| {
+                if let Some(decode) = decoder.borrow().as_ref() {
+                    decode();
+                }
+            });
+        });
+    }
+    picture.small
+}
+
+/// What a layout draws larger than a tile (a TV's preview of the app pointed at,
+/// what is on sale, a review's app): the app's picture at that size, or the tile's
+/// own, `given`, until that is decoded (and for what has no picture at all).
+pub(crate) fn picture_drawn(id: &str, given: slint::Image, size: i32) -> slint::Image {
+    // Something for adults keeps its logo covered, as its tile does.
+    if given.size().width == 0 {
+        return given;
+    }
+    let found = picture_at(id, if size >= 2 { Drawn::Pick } else { Drawn::Top });
+    if found.size().width > 0 {
+        found
+    } else {
+        given
+    }
 }
 
 /// Forget the larger pictures decoded earlier, when their key gets a new picture.
@@ -579,6 +679,16 @@ impl App {
         self.load_room();
         self.load_top_this_week();
         let store = ui.global::<Store>();
+        // The window is another size than the pictures were decoded for (a TV's
+        // window went full screen after the first of them arrived, or was moved to a
+        // sharper screen): they are decoded again from the files kept, or every one
+        // of them would be drawn stretched for as long as the store stays open.
+        let sizes = picture_sizes(ui);
+        if DECODED_FOR.replace(Some(sizes)).is_some_and(|before| before != sizes) {
+            PICTURES.with(|pictures| pictures.borrow_mut().clear());
+            LARGE.with(|large| large.borrow_mut().clear());
+            self.pictures_requested.lock().unwrap().clear();
+        }
         let mut shown: Vec<String> = Vec::new();
         // The home page's rows the person has had in view: a website's own icon is
         // fetched from the site, which learns of the visit, so not for rows never seen.
@@ -595,6 +705,17 @@ impl App {
             shown.extend(section.apps.iter().map(|c| c.id.to_string()));
         }
         shown.extend(store.get_owned().iter().map(|c| c.id.to_string()));
+        // (These were never looked through: a favourite, a pick or an add-on showed
+        // a picture only where another list happened to have fetched it.)
+        for cards in [
+            store.get_favourites(),
+            store.get_picks(),
+            store.get_add_ons(),
+            store.get_also_installed(),
+            store.get_updates_ready(),
+        ] {
+            shown.extend(cards.iter().map(|c| c.id.to_string()));
+        }
         shown.push(store.get_app().id.to_string());
         shown.extend(store.get_similar().iter().map(|c| c.id.to_string()));
         // The home page, the library and the open app: few enough that a project's
@@ -612,6 +733,10 @@ impl App {
 
         // For each app: its own logo (an address the source gave, or one found earlier
         // and kept on disk), and its owner's picture to fall back on.
+        // Steam games known by their number and name only (one installed, a
+        // favourite, one in "Continue playing"): no list from Steam has said where
+        // their picture is, and for most newer games that cannot be worked out.
+        let mut unpictured: Vec<String> = Vec::new();
         let mut wanted: Vec<(String, AppId, Option<String>)> = {
             let mut requested = self.pictures_requested.lock().unwrap();
             let urls = self.icon_urls.lock().unwrap();
@@ -638,6 +763,9 @@ impl App {
                     }
                     None if requested.contains(&own) => {}
                     None => {
+                        if id.source == SourceKind::Steam {
+                            unpictured.push(id.key.clone());
+                        }
                         let kept = crumpet_fetch::icons::cached(&icons, &own);
                         // Where the address follows from the app's name, or the project
                         // can be asked for its logo, a list shows it without the app's
@@ -665,6 +793,7 @@ impl App {
             }
             wanted
         };
+        self.ask_for_art(unpictured);
         if wanted.is_empty() {
             return;
         }
@@ -709,7 +838,13 @@ impl App {
                                 None => crumpet_fetch::icons::fetch(http.as_ref(), &dir, &id),
                             };
                             match fetched {
-                                Ok(path) => Some((key, path?)),
+                                // Decoded here, off the interface's thread: a file
+                                // that will not decode is simply not shown.
+                                Ok(path) => {
+                                    let path = path?;
+                                    let pixels = decode_pixels(&path, sizes.small)?;
+                                    Some((key, path, pixels))
+                                }
                                 // The network let it down, which says nothing about the
                                 // picture: it is asked for again later, a couple of times.
                                 Err(_) => {
@@ -725,24 +860,92 @@ impl App {
                         })
                         .collect::<Vec<_>>()
                 },
-                |app, ui, found| {
+                move |app, ui, found| {
                     if found.is_empty() {
                         return;
                     }
-                    let sizes = picture_sizes(ui);
+                    // Decoded for a window that has changed size since: asked for
+                    // again at the next look, not shown at the wrong size.
+                    if DECODED_FOR.get() != Some(sizes) {
+                        let mut requested = app.pictures_requested.lock().unwrap();
+                        for (key, _, _) in &found {
+                            requested.remove(key);
+                        }
+                        return;
+                    }
                     PICTURES.with(|pictures| {
-                        for (key, path) in found {
-                            // A file that will not decode is simply not shown.
-                            if let Some(image) = decode_picture(&path, sizes) {
-                                forget_large(&key);
-                                pictures.borrow_mut().insert(key, image);
-                            }
+                        for (key, path, pixels) in found {
+                            forget_large(&key);
+                            pictures.borrow_mut().insert(key, picture_of(pixels, &path, sizes));
                         }
                     });
                     app.repaint_pictures(ui);
                 },
             );
         }
+    }
+
+    /// Ask Steam where the pictures of these games are, all in one go, once for each
+    /// game while the store is open. What it says is kept as the address a list
+    /// from Steam would have given, and the game's picture is then fetched like any
+    /// other (and takes the place of a smaller one kept from before).
+    fn ask_for_art(self: &Arc<Self>, keys: Vec<String>) {
+        let keys: Vec<String> = {
+            let mut asked = self.art_asked.lock().unwrap();
+            keys.into_iter().filter(|key| asked.insert(key.clone())).collect()
+        };
+        if keys.is_empty() {
+            return;
+        }
+        self.job(
+            move |app| app.catalog().art(SourceKind::Steam, &keys),
+            |app, _, found| {
+                let mut urls = app.icon_urls.lock().unwrap();
+                let mut requested = app.pictures_requested.lock().unwrap();
+                for (key, url) in found {
+                    let id = AppId::new(SourceKind::Steam, key);
+                    // Looked for again, now that there is somewhere to look. (This
+                    // runs before the look that follows every job.)
+                    requested.remove(&crumpet_fetch::icons::app_key(&id));
+                    urls.entry(id.to_string()).or_insert(url);
+                }
+            },
+        );
+    }
+
+    /// Decode the larger pictures that were asked for while something was being
+    /// shown (see `WANTED`), off the interface's thread, and paint them.
+    pub(crate) fn decode_wanted(self: &Arc<Self>) {
+        let wanted = WANTED.with(|wanted| std::mem::take(&mut *wanted.borrow_mut()));
+        if wanted.is_empty() {
+            return;
+        }
+        self.job(
+            move |_| {
+                wanted
+                    .into_iter()
+                    .map(|(key, path, edge)| {
+                        let pixels = decode_pixels(&path, edge);
+                        (key, edge, pixels)
+                    })
+                    .collect::<Vec<_>>()
+            },
+            |app, ui, decoded| {
+                for (key, edge, pixels) in decoded {
+                    // A file gone from the cache since: the tile's own stays.
+                    let image = pixels
+                        .map(slint::Image::from_rgba8)
+                        .or_else(|| PICTURES.with(|pictures| pictures.borrow().get(&key).map(|p| p.small.clone())));
+                    if let Some(image) = image {
+                        keep_large((key, edge), image);
+                    }
+                }
+                // What draws a picture by asking for it (`Store.picture-at`) asks again.
+                let store = ui.global::<Store>();
+                store.set_pictures_tick(store.get_pictures_tick().wrapping_add(1));
+                app.repaint_pictures(ui);
+            },
+        );
     }
 
     /// Put pictures that have just arrived into the tiles already on screen. Only the
@@ -800,6 +1003,10 @@ impl App {
         repaint(store.get_results());
         repaint(store.get_similar());
         repaint(store.get_owned());
+        repaint(store.get_favourites());
+        repaint(store.get_add_ons());
+        repaint(store.get_also_installed());
+        repaint(store.get_updates_ready());
         for library in [store.get_library(), store.get_everything()] {
             for row in 0..library.row_count() {
                 let Some(mut entry) = library.row_data(row) else { continue };

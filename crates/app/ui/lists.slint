@@ -1031,7 +1031,7 @@ export component ReviewPanel inherits Rectangle {
             spacing: 16px;
             if !compact : VerticalLayout {
                 alignment: start;
-                AppIcon { initials: review.app.initials; tint: review.app.tint; icon: review.app.icon; size: 56px; }
+                AppIcon { initials: review.app.initials; tint: review.app.tint; icon: Store.picture-at(review.app.id, review.app.icon, 1, Store.pictures-tick); size: 56px; }
             }
             VerticalLayout {
                 spacing: 6px;
