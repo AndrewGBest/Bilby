@@ -36,6 +36,9 @@ pub struct Activation {
     activation: xdg_activation_v1::XdgActivationV1,
     seat: wl_seat::WlSeat,
     surface: wl_surface::WlSurface,
+    /// Which window's surface that is: a window closed to the tray and opened again
+    /// is a new one, and this must then be made again for it.
+    of: usize,
 }
 
 impl Activation {
@@ -62,7 +65,7 @@ impl Activation {
         // The seat says what it has (a keyboard, a pointer); those are then listened to.
         queue.roundtrip(&mut heard).ok()?;
         queue.roundtrip(&mut heard).ok()?;
-        Some(Activation { queue, heard, activation, seat, surface })
+        Some(Activation { queue, heard, activation, seat, surface, of: 0 })
     }
 
     /// Take in what has arrived since last time, so the newest serial is known and
@@ -90,6 +93,16 @@ impl Activation {
         }
         request.destroy();
         self.heard.token.take()
+    }
+
+    /// Come to the front on the word of whoever started the store again: the
+    /// launcher the person pressed it in gave that start a token, and the start
+    /// passed it here (see `instance::with_token`). Presenting it is also what tells
+    /// the launcher that what it started has arrived, so that it stops waiting.
+    /// [Run on KDE Plasma's desktop; not on a Plasma Bigscreen, where it was missed.]
+    pub fn activate(&mut self, token: &str) {
+        self.activation.activate(token.to_string(), &self.surface);
+        let _ = self.queue.flush();
     }
 }
 
@@ -207,21 +220,30 @@ pub(crate) fn wayland_activation<T>(ui: &AppWindow, with: impl FnOnce(&mut Activ
     use slint::winit_030::WinitWindowAccessor;
     ACTIVATION.with(|kept| {
         let mut kept = kept.borrow_mut();
-        if kept.is_none() {
-            let made = ui.window().with_winit_window(|window| {
-                let (display, surface) =
-                    match (window.display_handle().ok()?.as_raw(), window.window_handle().ok()?.as_raw()) {
-                        (RawDisplayHandle::Wayland(display), RawWindowHandle::Wayland(surface)) => {
-                            (display.display.as_ptr(), surface.surface.as_ptr())
-                        }
-                        _ => return None,
-                    };
-                // SAFETY: both come from the live window, which is kept for as long as
-                // the program runs, on this same thread.
-                unsafe { Activation::on(display, surface) }
+        // The window as it is now: no window (none yet, or closed to the tray) and
+        // nothing can be asked.
+        let (display, surface) = ui.window().with_winit_window(|window| {
+            match (window.display_handle().ok()?.as_raw(), window.window_handle().ok()?.as_raw()) {
+                (RawDisplayHandle::Wayland(display), RawWindowHandle::Wayland(surface)) => {
+                    Some((display.display.as_ptr(), surface.surface.as_ptr()))
+                }
+                // Not Wayland: remembered, and not asked again.
+                _ => Some((std::ptr::null_mut(), std::ptr::null_mut())),
+            }
+        })??;
+        let same = match kept.as_ref() {
+            Some(Some(ear)) => ear.of == surface as usize,
+            Some(None) => surface.is_null(),
+            None => false,
+        };
+        if !same {
+            *kept = Some(if surface.is_null() {
+                None
+            } else {
+                // SAFETY: both come from the live window, on this same thread; and
+                // what is made from them is made again once the window is another.
+                unsafe { Activation::on(display, surface) }.map(|ear| Activation { of: surface as usize, ..ear })
             });
-            // No window yet: try again another time. Otherwise the answer is kept.
-            *kept = Some(made?);
         }
         kept.as_mut().and_then(|ear| ear.as_mut()).map(with)
     })

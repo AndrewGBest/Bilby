@@ -743,7 +743,9 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     // this start tells it what was asked for and leaves.
     let mut later_starts = None;
     if real && options.dirs.is_none() && options.state_file.is_none() {
+        let token = ["XDG_ACTIVATION_TOKEN", "DESKTOP_STARTUP_ID"].iter().find_map(|name| std::env::var(name).ok()); // (not shown)
         let message = instance::message(options.open.as_deref(), options.search.as_deref());
+        let message = instance::with_token(&message, token.as_deref());
         match instance::claim(&Dirs::for_current_user().cache, &message) {
             instance::Claim::Second => return Ok(()),
             instance::Claim::First(listener) => later_starts = Some(listener),
@@ -758,7 +760,8 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             let (app, weak) = (app.clone(), weak.clone());
             let _ = slint::invoke_from_event_loop(move || {
                 let Some(ui) = weak.upgrade() else { return };
-                bring_back(&ui, &app);
+                let (token, message) = instance::token_of(&message);
+                bring_back(&ui, &app, token);
                 if let Some(target) = message.strip_prefix("open ") {
                     if torrents::names_a_file(target) {
                         return app.open_torrent_file(&ui, target);

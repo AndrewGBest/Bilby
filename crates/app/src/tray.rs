@@ -27,9 +27,22 @@ pub(crate) fn tray_showing() -> bool {
 }
 
 /// Open the window again, from the tray or because the store was started a second time.
-pub(crate) fn bring_back(ui: &AppWindow, app: &Arc<App>) {
+/// `token` is what the launcher gave a second start (see `instance::with_token`):
+/// with it the window may come to the front, and the launcher knows it has.
+pub(crate) fn bring_back(ui: &AppWindow, app: &Arc<App>, token: Option<&str>) {
+    let hidden = !ui.window().is_visible();
+    if let (true, Some(token)) = (hidden, token) {
+        // Closed to the tray, there is no window: the one made now presents the
+        // token itself, read from where a first start finds its own.
+        std::env::set_var("XDG_ACTIVATION_TOKEN", token); // (not shown)
+    }
     let _ = ui.show();
     ui.window().set_minimized(false);
+    if let (false, Some(token)) = (hidden, token) {
+        // Still open, behind something else (a TV's home screen).
+        #[cfg(target_os = "linux")]
+        crate::activation::wayland_activation(ui, |activation| activation.activate(token));
+    }
     app.window_opened(ui);
 }
 
@@ -43,7 +56,7 @@ pub(crate) fn set_up_tray(ui: &AppWindow, app: &Arc<App>) {
     let (opened, weak) = (app.clone(), ui.as_weak());
     tray.on_open(move || {
         if let Some(ui) = weak.upgrade() {
-            bring_back(&ui, &opened);
+            bring_back(&ui, &opened, None);
         }
     });
     let (checking, weak) = (app.clone(), ui.as_weak());
@@ -57,7 +70,7 @@ pub(crate) fn set_up_tray(ui: &AppWindow, app: &Arc<App>) {
         // Not while something is being installed: quitting would cut it off. The
         // window comes back and says so instead.
         if let Some(ui) = weak.upgrade().filter(|ui| leaving.working(ui)) {
-            bring_back(&ui, &leaving);
+            bring_back(&ui, &leaving, None);
             leaving.toast(&ui, "Something is still being installed. Quit Crumpet Store when it has finished.", true);
             return;
         }

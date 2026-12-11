@@ -691,6 +691,10 @@ impl App {
                             app.galaxy_ahead();
                         }
                         let mut message = finished.message.clone();
+                        // A newer Crumpet Browser is another file: the websites in a
+                        // TV's list of apps are pointed at it (once the steps below
+                        // have taken the old one away).
+                        let browser = id.eq_ignore_ascii_case(&format!("github:{}", crumpet_fetch::source::web::BROWSER));
                         for step in &finished.steps {
                             match step {
                                 // A newer copy of the store itself. It offers to restart into
@@ -715,6 +719,9 @@ impl App {
                                     install::remove_placed(&app.dirs, old);
                                 }
                             }
+                        }
+                        if browser {
+                            install::mend_tv_web_entries(&app.dirs);
                         }
                         if let (Some(message), true) = (message, on_page) {
                             store.set_install_message(l(message));

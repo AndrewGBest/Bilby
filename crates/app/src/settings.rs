@@ -471,6 +471,9 @@ impl App {
     /// Keep the store's own app-menu entry in step with the setting: there, and pointing
     /// at the file it is running from, or gone.
     pub(crate) fn apply_menu_entry(&self, ui: &AppWindow) {
+        // Websites in a TV's list of apps start Crumpet Browser by its file, which
+        // an update since may have replaced: without this they start nothing.
+        install::mend_tv_web_entries(&self.dirs);
         let Some(program) = &self.self_program else { return };
         if self.state().settings.hide_from_menu {
             install::unregister_self(&self.dirs);

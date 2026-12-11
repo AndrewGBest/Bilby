@@ -148,6 +148,30 @@ pub fn message(open: Option<&str>, search: Option<&str>) -> String {
     }
 }
 
+/// The same, with the token the launcher gave this start (Wayland's
+/// `XDG_ACTIVATION_TOKEN`; the startup id of older desktops), where it gave one. The
+/// one that is running needs it: a window may only come to the front on the word of
+/// whatever the person just pressed, and a launcher goes on showing "starting" until
+/// somebody presents the token it handed out. (A Plasma Bigscreen did so for good:
+/// the second start left, the running store could not raise itself, and the token
+/// went unused.) A store from before this hears a message it does not know, and
+/// only shows its window, as it would have.
+pub fn with_token(message: &str, token: Option<&str>) -> String {
+    let token: String = token.unwrap_or_default().chars().filter(|c| c.is_ascii_graphic()).take(200).collect();
+    if token.is_empty() {
+        return message.to_string();
+    }
+    format!("token {token} {message}")
+}
+
+/// The token a later start passed, and the rest of what it said.
+pub fn token_of(message: &str) -> (Option<&str>, &str) {
+    match message.strip_prefix("token ").and_then(|rest| rest.split_once(' ')) {
+        Some((token, rest)) => (Some(token), rest),
+        None => (None, message),
+    }
+}
+
 /// Does this desktop show tray icons at all? Where it does not (GNOME without its
 /// extension), a store "in the tray" would be running with no way to reach it.
 pub fn has_a_tray() -> bool {
@@ -178,6 +202,18 @@ pub fn has_a_tray() -> bool {
 mod tests {
     use super::*;
     use std::sync::mpsc;
+
+    #[test]
+    fn a_second_start_passes_on_the_launchers_token() {
+        let said = with_token(&message(Some("github:a/b"), None), Some("kwin-42 \u{7}x"));
+        assert_eq!(said, "token kwin-42x open github:a/b");
+        assert_eq!(token_of(&said), (Some("kwin-42x"), "open github:a/b"));
+        // Started from a terminal, there is none; and nothing is made of a search
+        // for the word.
+        assert_eq!(with_token("show", None), "show");
+        assert_eq!(token_of("show"), (None, "show"));
+        assert_eq!(token_of("search token gesture"), (None, "search token gesture"));
+    }
 
     #[test]
     fn a_second_start_tells_the_first_and_leaves() {
