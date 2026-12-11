@@ -252,6 +252,9 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         collections: Mutex::new(Vec::new()),
         later: Mutex::new(Vec::new()),
         later_asked: AtomicBool::new(false),
+        later_paging: Mutex::new(HashMap::new()),
+        later_empty: std::sync::atomic::AtomicU32::new(0),
+        collections_in: AtomicBool::new(false),
         later_wanted: AtomicBool::new(false),
         self_program: options.self_program.clone(),
         signin_generation: AtomicU64::new(0),
@@ -807,7 +810,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             store.get_results().row_count() == 0 && !store.get_searching() && app.browsing.lock().unwrap().is_none();
         let sections = store.get_sections();
         let last = sections.row_data(sections.row_count().saturating_sub(1));
-        if home && last.is_some_and(|row| row.title == title) {
+        if home && app.collections_in.load(Ordering::SeqCst) && last.is_some_and(|row| row.title == title) {
             app.load_later_collections(ui);
         }
     });

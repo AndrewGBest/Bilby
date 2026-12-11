@@ -549,6 +549,17 @@ pub struct App {
     later: Mutex<Vec<CoreSection>>,
     /// They have been asked for, of the catalog as it now is.
     later_asked: AtomicBool,
+    /// How far each source has been followed at the end of the home page, which
+    /// goes on for as long as any of them has more (see `load_later_collections`).
+    later_paging: Mutex<HashMap<SourceKind, crate::pages::Paging>>,
+    /// How many times running the end of the page was asked for and nothing new
+    /// came to be shown: a few such are followed at once, and then it waits for
+    /// the person to come to the end again.
+    later_empty: std::sync::atomic::AtomicU32,
+    /// The sources' own lists have answered (or failed to) since the start. Until
+    /// then the home page is a few rows whose last is on screen without anyone
+    /// having gone to it: not the end of the page, and nothing is fetched for it.
+    collections_in: AtomicBool,
     /// The person has come to the end of the home page at some point: after the lists
     /// are made anew (a setting changed), these are fetched again without waiting for
     /// the last row to leave the screen and come back.

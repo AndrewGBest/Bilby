@@ -124,8 +124,24 @@ pub(crate) fn screenshot_after_script(
                 let path = path.clone();
                 let report = report.clone();
                 let timings = timings(&drawn, &handled);
-                slint::Timer::single_shot(settle, move || {
+                // The picture is taken once the page has had its moment to settle
+                // and nothing it is waiting for is still out: a look for updates, a
+                // search, an app's page loading. A fixed wait alone took the picture
+                // before the start-up's look for updates had answered, on a slow
+                // machine (CI's, once: "0 updates" where there was one). Not for
+                // ever: after twenty seconds it is taken as it is.
+                let began = std::time::Instant::now();
+                let waiting = std::rc::Rc::new(slint::Timer::default());
+                let stop = waiting.clone();
+                waiting.start(slint::TimerMode::Repeated, std::time::Duration::from_millis(100), move || {
                     let Some(ui) = weak.upgrade() else { return };
+                    let store = ui.global::<Store>();
+                    let out = store.get_checking_updates() || store.get_searching() || store.get_details_loading();
+                    let waited = began.elapsed();
+                    if waited < settle || (out && waited < std::time::Duration::from_secs(20)) {
+                        return;
+                    }
+                    stop.stop();
                     let result = ui.window().take_snapshot().map_err(|e| e.to_string()).and_then(|pixels| {
                         let file = std::fs::File::create(&path).map_err(|e| e.to_string())?;
                         let mut encoder =

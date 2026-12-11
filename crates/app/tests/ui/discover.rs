@@ -372,10 +372,28 @@ fn a_heavy_list_is_fetched_only_at_the_end_of_the_home_page() {
         let s = start("android-arm64", shell);
         s.store().invoke_row_seen(last(&s).as_str().into());
         let now = titles(&s);
-        assert_eq!(now.last().map(String::as_str), Some("New on F-Droid"), "{shell:?}: {now:?}");
         assert_eq!(now.iter().filter(|t| *t == "New on F-Droid").count(), 1, "once");
         let row = s.store().get_sections().iter().find(|row| row.title == "New on F-Droid").unwrap();
         assert_eq!(row.apps.row_data(0).unwrap().name, "Pebble Notes", "newest first");
+
+        // The page goes on for as long as a source has more: each coming to its end
+        // asks every source for its next helping. (In a test's window each new last
+        // row is in view at once, so one coming to the end runs to the end of them.)
+        // The made-up F-Droid's second helping has nothing in it, which nobody is
+        // left waiting at the end for: its third is asked for at once, and is a row
+        // under the same name, told apart by its number.
+        assert_eq!(now.last().map(String::as_str), Some("New on F-Droid  ·  2"), "{shell:?}: {now:?}");
+        let second = s.store().get_sections().iter().find(|row| row.title == "New on F-Droid  ·  2").unwrap();
+        assert_eq!(second.apps.row_count(), 2);
+        // Then it has no more, says so, and is not asked again; nor is any other
+        // source, all of which ended at their first asking. The page ends there,
+        // with nothing said about it.
+        let followed = s.app.later_followed();
+        let fdroid = followed.iter().find(|(kind, ..)| *kind == crumpet_fetch::model::SourceKind::FDroid);
+        assert_eq!(fdroid.map(|(_, step, done)| (*step, *done)), Some((3, true)));
+        assert!(followed.iter().all(|(_, _, done)| *done), "{followed:?}");
+        s.store().invoke_row_seen(last(&s).as_str().into());
+        assert_eq!(titles(&s), now, "the same page, however often its end is seen");
     }
 }
 

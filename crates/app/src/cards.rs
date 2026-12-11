@@ -71,7 +71,15 @@ pub(crate) fn hues_beside(lead: SourceKind, others: impl Iterator<Item = SourceK
             hues.push(hue);
         }
     }
-    ModelRc::new(VecModel::from(hues))
+    // The same hues are the same list each time: a card made again with nothing
+    // different is then equal to the one on screen, which is left as it is (see
+    // `models::put`) and not drawn again.
+    thread_local! {
+        static KEPT: std::cell::RefCell<std::collections::HashMap<Vec<i32>, ModelRc<i32>>> = Default::default();
+    }
+    KEPT.with(|kept| {
+        kept.borrow_mut().entry(hues.clone()).or_insert_with(|| ModelRc::new(VecModel::from(hues))).clone()
+    })
 }
 
 pub(crate) const TINTS: [u32; 10] =

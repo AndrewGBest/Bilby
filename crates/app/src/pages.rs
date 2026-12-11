@@ -52,6 +52,34 @@ pub(crate) fn refreshes() -> (u64, f64) {
     (REFRESHES.load(Ordering::Relaxed), REFRESH_MICROS.load(Ordering::Relaxed) as f64 / 1000.0)
 }
 
+/// How far one source has been followed at the end of the home page.
+#[derive(Default)]
+pub(crate) struct Paging {
+    /// The last helping had of it (see `Source::more`); 0 before the first.
+    step: usize,
+    /// It said it has no more.
+    done: bool,
+    /// Its next helping has been asked for and has not come.
+    busy: bool,
+    /// How many times running it could not be had, and when to ask again.
+    failures: u32,
+    wait_until: Option<std::time::Instant>,
+}
+
+/// Between a row's title and its place in a run of rows of that name ("Top sellers
+/// on Steam", and its second and third helpings at the end of the home page): never
+/// shown, and in no title a source gives.
+const NTH: char = '\u{1f}';
+
+/// A row's title as it is shown: in the person's language, and with its place in
+/// the run where it is not the first.
+fn row_title(title: &str) -> SharedString {
+    match title.split_once(NTH) {
+        Some((name, nth)) => format!("{}  ·  {nth}", l(name)).into(),
+        None => l(title),
+    }
+}
+
 impl App {
     /// Discover, the TV rows and the library all depend on the same data; redraw them
     /// together so "Installed" and "Update" markers never disagree between pages.
@@ -156,7 +184,7 @@ impl App {
         }
         let to_sections = |list: &[CoreSection]| -> Vec<Section> {
             list.iter()
-                .map(|s| Section { title: l(&s.title), apps: self.cards(&s.apps), ..Default::default() })
+                .map(|s| Section { title: row_title(&s.title), apps: self.cards(&s.apps), ..Default::default() })
                 .collect()
         };
         // Built once and shared with the TV's rows below: the same tiles, not a second set.
@@ -972,7 +1000,9 @@ impl App {
             let icons: Vec<slint::Image> = known
                 .iter()
                 .filter(|app| app.source_hue == tile.hue && app.icon.size().width > 0 && !app.adult)
-                .filter(|app| seen.insert(app.id.to_string()))
+                // (By name: the same app from a second source, or under another
+                // spelling of its id, has the same picture.)
+                .filter(|app| seen.insert(app.name.to_lowercase()))
                 .map(|app| app.icon.clone())
                 .take(3)
                 .collect();
@@ -1198,10 +1228,13 @@ impl App {
         // What is fetched at the end of the page belonged to the lists as they were.
         self.later.lock().unwrap().clear();
         self.later_asked.store(false, Ordering::SeqCst);
+        self.later_paging.lock().unwrap().clear();
+        self.later_empty.store(0, Ordering::SeqCst);
         self.job(
             |app| app.catalog().collections(24),
             |app, ui, sections| {
                 *app.collections.lock().unwrap() = sections;
+                app.collections_in.store(true, Ordering::SeqCst);
                 app.refresh(ui);
                 // The person had come to the end before: its lists again, at once.
                 if app.later_wanted.load(Ordering::SeqCst) {
@@ -1211,32 +1244,120 @@ impl App {
         );
     }
 
-    /// Fetch the lists that are only worth their weight once the person has come to the
-    /// end of the home page, and add them there. Once: they then stay with the rest.
+    /// The person has come to the end of the home page: every source that may have
+    /// more to show there is asked for its next helping (see `Source::more`), and the
+    /// rows are added after the last. Again at each coming to the end, until every
+    /// source has said it has no more; the page then simply ends.
+    ///
+    /// The sources are not hammered: one request each per coming to the end, none
+    /// while its last is still out, and one that failed is left alone for a while
+    /// (half a minute, doubling to ten) and asked again after, not given up on.
     pub fn load_later_collections(self: &Arc<Self>, ui: &AppWindow) {
         let _ = ui;
         self.later_wanted.store(true, Ordering::SeqCst);
-        if self.later_asked.swap(true, Ordering::SeqCst) {
+        self.later_asked.store(true, Ordering::SeqCst);
+        let asked_of = self.catalog();
+        let now = std::time::Instant::now();
+        let mut asking: Vec<(SourceKind, usize)> = Vec::new();
+        {
+            let mut paging = self.later_paging.lock().unwrap();
+            for kind in asked_of.active_sources() {
+                let at = paging.entry(kind).or_default();
+                if at.done || at.busy || at.wait_until.is_some_and(|until| until > now) {
+                    continue;
+                }
+                at.busy = true;
+                asking.push((kind, at.step + 1));
+            }
+        }
+        if asking.is_empty() {
             return;
         }
-        let asked_of = self.catalog();
         self.job(
             move |_| {
-                asked_of.later_collections(24).into_iter().map(|list| (list, asked_of.clone())).collect::<Vec<_>>()
+                // All at once: the page waits as long as the slowest, not their sum.
+                let answers = std::thread::scope(|scope| {
+                    let asked: Vec<_> = asking
+                        .iter()
+                        .map(|(kind, step)| {
+                            let catalog = &asked_of;
+                            (*kind, *step, scope.spawn(move || catalog.more_collections(*kind, *step, 24)))
+                        })
+                        .collect();
+                    asked
+                        .into_iter()
+                        .map(|(kind, step, answer)| {
+                            let answer = answer.join().unwrap_or(Ok(None)).map_err(|e| e.to_string());
+                            (kind, step, answer)
+                        })
+                        .collect::<Vec<_>>()
+                });
+                (answers, asked_of)
             },
-            |app, ui, lists| {
+            |app, ui, (answers, asked_of)| {
                 // The catalog was made anew meanwhile (a source switched off): what the
-                // old one answered is not shown, and the new one has been asked.
-                let current = app.catalog();
-                let sections: Vec<CoreSection> =
-                    lists.into_iter().filter(|(_, of)| Arc::ptr_eq(of, &current)).map(|(list, _)| list).collect();
-                if sections.is_empty() {
+                // old one answered is not shown, and the new one is asked from its start.
+                if !Arc::ptr_eq(&asked_of, &app.catalog()) {
                     return;
                 }
-                *app.later.lock().unwrap() = sections;
-                app.refresh(ui);
+                let now = std::time::Instant::now();
+                let mut more_to_come = false;
+                {
+                    let mut paging = app.later_paging.lock().unwrap();
+                    let mut later = app.later.lock().unwrap();
+                    let own: Vec<String> = app.collections.lock().unwrap().iter().map(|s| s.title.clone()).collect();
+                    for (kind, step, answer) in answers {
+                        let at = paging.entry(kind).or_default();
+                        at.busy = false;
+                        match answer {
+                            Ok(Some(rows)) => {
+                                at.step = step;
+                                at.failures = 0;
+                                more_to_come = true;
+                                for mut row in rows.into_iter().filter(|row| !row.apps.is_empty()) {
+                                    // A list goes on under its own name: told apart from
+                                    // what came before by its place in the run.
+                                    let plain = |title: &str| title.split(NTH).next() == Some(row.title.as_str());
+                                    let before = own.iter().filter(|title| plain(title)).count()
+                                        + later.iter().filter(|section| plain(&section.title)).count();
+                                    if before > 0 {
+                                        row.title = format!("{}{NTH}{}", row.title, before + 1);
+                                    }
+                                    later.push(row);
+                                }
+                            }
+                            Ok(None) => at.done = true,
+                            Err(_) => {
+                                at.failures += 1;
+                                let wait = 30u64.saturating_mul(1 << at.failures.min(6).saturating_sub(1)).min(600);
+                                at.wait_until = Some(now + std::time::Duration::from_secs(wait));
+                            }
+                        }
+                    }
+                }
+                let store = ui.global::<Store>();
+                let last = |store: &Store| store.get_sections().iter().last().map(|row| row.title);
+                let was = last(&store);
+                app.refresh_timed(ui);
+                // Nothing new came to be shown (a helping of things the page has, or
+                // that do not run here) and the person is still at the end, where no
+                // row will come into view to ask again: the next helping, a few times.
+                let shown_more = last(&store) != was;
+                let empty = if shown_more { 0 } else { app.later_empty.fetch_add(1, Ordering::SeqCst) + 1 };
+                if shown_more {
+                    app.later_empty.store(0, Ordering::SeqCst);
+                } else if more_to_come && empty < 4 {
+                    app.load_later_collections(ui);
+                }
             },
         );
+    }
+
+    /// For tests: how far each source has been followed at the end of the home page,
+    /// and whether it has said it has no more.
+    #[doc(hidden)]
+    pub fn later_followed(&self) -> Vec<(SourceKind, usize, bool)> {
+        self.later_paging.lock().unwrap().iter().map(|(kind, at)| (*kind, at.step, at.done)).collect()
     }
 
     /// For tests: whether the lists fetched at the end of the home page were asked for.

@@ -47,7 +47,11 @@ component TvTile inherits Rectangle {
     }
     Rectangle {
         // The one the remote is on stands out; one with an update a little less.
-        opacity: focused ? 1 : app.has-update ? 0.92 : 0.82;
+        // (A tile that is a picture is dimmed by a veil over it instead, further
+        // down: where drawing is done without a graphics card, a see-through group
+        // is each of its parts made see-through, and the picture showed through
+        // the foot its words stand on.)
+        opacity: focused || root.wide ? 1 : app.has-update ? 0.92 : 0.82;
         animate opacity { duration: Theme.quick; }
         // The same card as the desktop's, in the TV's sizes: no word smaller than 12.
         if !root.wide : CardFace {
@@ -77,11 +81,24 @@ component TvTile inherits Rectangle {
                 image-fit: cover;
                 accessible-role: none;
             }
-            // The words are on the picture's darkened foot.
+            // The words are on a foot of their own, not on the picture: the art's
+            // own lettering is often at its foot too, and showed through a foot that
+            // was only darkened. The picture fades into it.
+            Rectangle {
+                y: parent.height - 46 * u - self.height;
+                height: 30 * u;
+                visible: !Theme.plain;
+                background: @linear-gradient(180deg, #07090d00 0%, #07090dff 100%);
+            }
             Rectangle {
                 y: parent.height - self.height;
-                height: 62 * u;
-                background: Theme.plain ? #07090de0 : @linear-gradient(180deg, #07090d00 0%, #07090de0 40%, #07090df6 100%);
+                height: 46 * u;
+                background: #07090d;
+            }
+            Rectangle {
+                background: #0b0d12;
+                opacity: focused ? 0 : app.has-update ? 0.08 : 0.18;
+                animate opacity { duration: Theme.quick; }
             }
             HorizontalLayout {
                 x: 7 * u;
@@ -907,6 +924,10 @@ export component TvShell inherits Rectangle {
     // Focused option on the details screen.
     property <int> opt: 0;
     property <AppCard> current: rows[cur-row].apps[cur-col];
+    // Two things said in a line, with a dot between them where both are there.
+    pure function and-then(said: string, next: string) -> string {
+        return said == "" ? next : next == "" ? said : said + "  ·  " + next;
+    }
     // Today's picks, when they head the rows: a picture across the top of the page,
     // where the remote starts. They are the page's first stop, and are there only
     // while the remote is on them: one press Down and they are gone, the first row
@@ -3966,6 +3987,10 @@ export component TvShell inherits Rectangle {
             // The library has a line of its own above: the system, and its buttons.
             property <bool> lib-strip: root.on-library && Store.system-supported;
             property <bool> head-low: root.has-search || self.lib-strip;
+            // The remote is on that line: the top of the page says what is waiting
+            // for the system, not once more which app is first in the rows below
+            // (which, in a library, is the system again).
+            property <bool> on-sys-line: self.lib-strip && root.zone == 2 && root.lib-line == 0;
             property <length> head-pic: self.head-app.id == "" ? 0 : (self.head-low ? 96 : 128) * u;
             // Its picture at the size it has here, four times a tile's: the tile's
             // own, stretched, was a blur. A game's art is wide, and is shown whole.
@@ -3983,7 +4008,25 @@ export component TvShell inherits Rectangle {
                     out { animate head-seen { duration: Theme.smooth; delay: Theme.quick; easing: ease-out; } }
                 }
             ]
-            if self.head-app.id != "" && !root.on-banner : AppIcon {
+            if self.on-sys-line && Store.system-updates.length > 0 : VerticalLayout {
+                x: margin;
+                y: 112 * u;
+                width: parent.width - 2 * margin;
+                height: 106 * u;
+                spacing: 3 * u;
+                alignment: start;
+                Text { text: @tr("Waiting to be installed"); color: Theme.text; font-size: 13 * u; font-weight: 700; }
+                for update[i] in Store.system-updates : Text {
+                    visible: i < 4;
+                    height: i < 4 ? self.preferred-height : 0;
+                    text: update.name + "   " + update.change;
+                    color: Theme.text-dim;
+                    font-size: 12 * u;
+                    overflow: elide;
+                }
+                if Store.system-updates.length > 4 : Text { text: @tr("and {} more", Store.system-updates.length - 4); color: Theme.text-dim; font-size: 12 * u; }
+            }
+            if self.head-app.id != "" && !root.on-banner && !self.on-sys-line : AppIcon {
                 x: margin;
                 y: (head-low ? 112 : 78) * u;
                 initials: head-app.initials;
@@ -3994,7 +4037,7 @@ export component TvShell inherits Rectangle {
                 opacity: head-seen;
             }
             VerticalLayout {
-                visible: !root.on-banner;
+                visible: !root.on-banner && !on-sys-line;
                 opacity: head-seen;
                 x: margin + (head-pic > 0 ? head-pic * head-wide + 24 * u : 0);
                 y: (head-low ? 110 : 74) * u;
@@ -4007,7 +4050,8 @@ export component TvShell inherits Rectangle {
                 Text { text: head-app.name; color: Theme.text; font-size: (head-low ? 28 : 36) * u; font-weight: 800; overflow: elide; }
                 Text { text: head-app.summary; color: Theme.text; font-size: 14 * u; wrap: word-wrap; }
                 Text {
-                    text: head-app.id == "" ? "" : (head-app.has-update ? @tr("Update available") + "  ·  " : head-app.installed ? @tr("Installed") + "  ·  " : "") + (head-app.alert != "" ? head-app.alert + "  ·  " : "") + (head-app.rating != "" ? "★ " + head-app.rating + " (" + head-app.rating-count + ")" : head-app.headline) + ((head-app.rating != "" || head-app.headline != "") && (head-app.size != "" || head-app.author != "") ? "  ·  " : "") + head-app.size + (head-app.size != "" && head-app.author != "" ? "  ·  " : "") + head-app.author;
+                    // Each fact that there is, with a dot between two and none after the last.
+                    text: head-app.id == "" ? "" : root.and-then(root.and-then(root.and-then(root.and-then(head-app.has-update ? @tr("Update available") : head-app.installed ? @tr("Installed") : "", head-app.alert), head-app.rating != "" ? "★ " + head-app.rating + " (" + head-app.rating-count + ")" : head-app.headline), head-app.size), head-app.author);
                     color: head-app.has-update || head-app.installed ? Theme.accent : Theme.text-dim;
                     font-size: 12 * u;
                 }
