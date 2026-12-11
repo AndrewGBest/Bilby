@@ -2288,8 +2288,8 @@ msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "OpenH264 视频编解码器由 Cisco Systems, Inc. 提供"
 
 msgctxt "TvShell"
-msgid "Opens in Longboard, driven with your remote"
-msgstr "在 Longboard 中打开，用遥控器操作"
+msgid "Opens in Crumpet Browser, driven with your remote"
+msgstr "在 Crumpet Browser 中打开，用遥控器操作"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
@@ -2304,8 +2304,8 @@ msgid "Or sign in to GOG with your phone"
 msgstr "或用手机登录 GOG"
 
 msgctxt "TvShell"
-msgid "Or sign in to Steam in a browser (Longboard)"
-msgstr "或在浏览器（Longboard）中登录 Steam"
+msgid "Or sign in to Steam in a browser (Crumpet Browser)"
+msgstr "或在浏览器（Crumpet Browser）中登录 Steam"
 
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
@@ -3378,12 +3378,12 @@ msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "在打开的窗口中的 GOG 页面上登录。关闭窗口即可停止。"
 
 msgctxt "SettingsCards"
-msgid "Sign in on Steam's page in Longboard, then choose to share your library."
-msgstr "在 Longboard 中打开的 Steam 页面上登录，然后选择共享你的 Steam 库。"
+msgid "Sign in on Steam's page in Crumpet Browser, then choose to share your library."
+msgstr "在 Crumpet Browser 中打开的 Steam 页面上登录，然后选择共享你的 Steam 库。"
 
 msgctxt "TvShell"
-msgid "Sign in on Steam's page in Longboard, then share your library"
-msgstr "在 Longboard 中的 Steam 页面登录，然后共享你的 Steam 库"
+msgid "Sign in on Steam's page in Crumpet Browser, then share your library"
+msgstr "在 Crumpet Browser 中的 Steam 页面登录，然后共享你的 Steam 库"
 
 msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."

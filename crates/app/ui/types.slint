@@ -755,7 +755,7 @@ export global Store {
     in property <bool> cloud-saves-differ;
     // The app is a package (AUR or a system repository) rather than a project's release.
     in property <bool> is-package;
-    // The app is a website that opens in Longboard (Linux TVs).
+    // The app is a website that opens in Crumpet Browser (Linux TVs).
     in property <bool> is-website;
     // Releases that have a file for this machine, newest first, and the one shown.
     in property <[string]> versions;
@@ -902,7 +902,7 @@ export global Store {
     // Signing in to GitHub with a code: 0 not signing in, 1 asking GitHub for a code,
     // 2 waiting for the person to enter `signin-code` at github.com/login/device.
     // Signing in to Steam on Steam's own page: 0 not signing in, 1 its page is open
-    // in the store's sign-in window, 2 it is open in Longboard.
+    // in the store's sign-in window, 2 it is open in Crumpet Browser.
     // 3: a code is on screen for the Steam app on a phone to scan.
     in property <int> steam-state;
     in property <image> steam-qr;
@@ -927,7 +927,7 @@ export global Store {
     in property <string> steam-key-note;
     // 1 yes, 0 not now, 2 accept the terms, 3 stop or close, 4 remove, 5 read the terms.
     callback steam-key-answer(int);
-    // GOG: 0 idle, 1 waiting for the sign-in window (or Longboard), 3 showing a
+    // GOG: 0 idle, 1 waiting for the sign-in window (or Crumpet Browser), 3 showing a
     // code for the person's phone to scan.
     in property <int> gog-state;
     // That code, while it is shown.

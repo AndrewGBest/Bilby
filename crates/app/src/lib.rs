@@ -14,11 +14,11 @@
 
 use crumpet_fetch::catalog::UpdateStatus;
 use crumpet_fetch::index::Section as CoreSection;
-use crumpet_fetch::install::{self, Dirs};
 use crumpet_fetch::model::{AppDetails, AppId, AppSummary, SourceKind};
 use crumpet_fetch::platform::FormFactor;
-use crumpet_fetch::state::{InstalledApp, State};
+use crumpet_fetch::state::{Files, InstalledApp, State};
 use crumpet_fetch::{Catalog, Platform};
+use crumpet_fetch_install::install::{self, Dirs};
 use slint::{ComponentHandle, SharedString};
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::PathBuf;
@@ -103,7 +103,7 @@ use wiring::translate_remote_keys;
 #[derive(Default)]
 struct Aur {
     installed: Vec<(String, String)>,
-    pending: Vec<crumpet_fetch::os::Pending>,
+    pending: Vec<crumpet_fetch_install::os::Pending>,
 }
 
 /// Home's "Room on this device" as measured: the room left on the disk (where the
@@ -196,14 +196,14 @@ pub struct App {
     theme_override: Option<String>,
     inline: bool,
     dirs: Dirs,
-    state_path: PathBuf,
+    state_path: Files,
     /// The settings file is there and could not be read, for this reason: nothing
     /// is written over it, or the library, PIN and Family mode in it would be lost.
     state_unreadable: Option<String>,
     state: Mutex<State>,
     /// Where sign-ins are kept (the system's keyring, or a private file), and what
     /// moves between there and the settings.
-    keeper: crumpet_fetch::secrets::Keeper,
+    keeper: crumpet_fetch_accounts::secrets::Keeper,
     /// No keyring answered on a device that could have one: said in Settings.
     keys_in_file: bool,
     /// The real device runs KDE's Plasma, whose own keyring is then offered first.
@@ -289,7 +289,7 @@ pub struct App {
     /// a test brought a stand-in): a store's own page can then post a review in it.
     signin_ready: bool,
     /// What this system has of FUSE, which AppImages need to start.
-    fuse: std::sync::RwLock<crumpet_fetch::needs::Fuse>,
+    fuse: std::sync::RwLock<crumpet_fetch_install::needs::Fuse>,
     /// That was given rather than looked up (a test, or the made-up demo device).
     fuse_given: bool,
     /// `rpm-ostree`, where the system is one read-only image that packages are added
@@ -325,11 +325,11 @@ pub struct App {
     /// The app on screen is an AppImage and this system lacks the FUSE it would use.
     lacks_fuse: std::sync::atomic::AtomicBool,
     /// The Steam account signed in to, kept beside the saved state for quick lookups.
-    steam: std::sync::RwLock<Option<crumpet_fetch::steam_account::Account>>,
+    steam: std::sync::RwLock<Option<crumpet_fetch_accounts::steam_account::Account>>,
     /// Bumped whenever a Steam sign-in starts or is cancelled, so a late answer is dropped.
     steam_generation: AtomicU64,
     /// The GOG account signed in to, and what it owns.
-    gog: std::sync::RwLock<Option<crumpet_fetch::gog_account::Account>>,
+    gog: std::sync::RwLock<Option<crumpet_fetch_accounts::gog_account::Account>>,
     gog_generation: AtomicU64,
     /// GOG's working key for the account, with when it was had: good for an hour,
     /// kept here (and nowhere else) for most of one, so that looking at a few games'
@@ -338,7 +338,7 @@ pub struct App {
     /// Held while GOG's lasting key is swapped for a new pair: one swap at a time.
     gog_renewing: Mutex<()>,
     /// What each favourite sold on Steam or GOG cost at the last look, by its id.
-    fav_prices: Mutex<HashMap<String, crumpet_fetch::price_watch::Price>>,
+    fav_prices: Mutex<HashMap<String, crumpet_fetch_accounts::price_watch::Price>>,
     /// When the favourites' prices were last asked for, and whether they are being now.
     prices_asked: Mutex<Option<std::time::Instant>>,
     asking_prices: std::sync::atomic::AtomicBool,
@@ -346,7 +346,7 @@ pub struct App {
     gog_wishlist_asked: Mutex<Option<std::time::Instant>>,
     /// GOG games' own clients, as learnt this session (`None` for a game GOG lists no
     /// build of), by GOG's number for the game: for their achievements.
-    gog_clients: Mutex<HashMap<u64, Option<crumpet_fetch::gog_saves::Client>>>,
+    gog_clients: Mutex<HashMap<u64, Option<crumpet_fetch_install::gog_saves::Client>>>,
     /// Keys for GOG games (for their achievements), by the game's client: the key,
     /// the account's number, when it was had, and for which sign-in.
     gog_game_keys: Mutex<HashMap<String, (String, String, std::time::Instant, u64)>>,
@@ -370,7 +370,7 @@ pub struct App {
     /// How long games were played as their stores have it, by app id: Steam's from
     /// its own files on this device, GOG's asked for a game when its page is opened.
     /// An entry with nothing in it says "asked, and nothing known".
-    store_played: Mutex<HashMap<String, crumpet_fetch::steam_played::Played>>,
+    store_played: Mutex<HashMap<String, crumpet_fetch_accounts::steam_played::Played>>,
     /// What the GOG account owns, by name (see `crumpet_fetch::gog_titles`): for the
     /// Library's list of games that are the person's and not installed yet.
     gog_titles: Mutex<Vec<crumpet_fetch::gog_titles::Title>>,
@@ -426,7 +426,7 @@ pub struct App {
     self_new: Mutex<Option<PathBuf>>,
     /// Open was pressed and the app is started once the window system has answered.
     launch_waiting: AtomicBool,
-    /// Longboard, just installed on the way to something that needs it, waiting to be
+    /// Crumpet Browser, just installed on the way to something that needs it, waiting to be
     /// written into the library.
     fetched: Mutex<Option<InstalledApp>>,
     /// What is waiting on an answer at the gate (an age question or the PIN).
@@ -492,9 +492,9 @@ pub struct App {
     icon_urls: Mutex<HashMap<String, String>>,
     catalog_factory: CatalogFactory,
     /// The machine itself, what it is, and what the last look for updates found.
-    host: Arc<dyn crumpet_fetch::os::Host>,
-    system: crumpet_fetch::os::Report,
-    system_check: Mutex<Option<crumpet_fetch::os::Check>>,
+    host: Arc<dyn crumpet_fetch_install::os::Host>,
+    system: crumpet_fetch_install::os::Report,
+    system_check: Mutex<Option<crumpet_fetch_install::os::Check>>,
     /// Lists fetched from the sources (popular on Flathub, ...), shown under the
     /// bundled ones once they arrive.
     collections: Mutex<Vec<CoreSection>>,
@@ -552,7 +552,7 @@ impl App {
             // The person's other devices see this one's list as it now is. (A folder
             // that cannot be written to is said in Settings, not at every change.)
             if !state.settings.sync_folder.is_empty() && !state.settings.device_id.is_empty() {
-                let written = crumpet_fetch::sync::write(
+                let written = crumpet_fetch_accounts::sync::write(
                     std::path::Path::new(&state.settings.sync_folder),
                     &state.settings.device_id,
                     &state,
@@ -626,7 +626,7 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     // entry: the desktop then gives it Crumpet Store's icon (in the title bar, the task bar
     // and the window switcher) where it would otherwise show a stand-in.
     #[cfg(target_os = "linux")]
-    let _ = slint::set_xdg_app_id(crumpet_fetch::install::SELF_ID);
+    let _ = slint::set_xdg_app_id(crumpet_fetch_install::install::SELF_ID);
     // An AppImage says where its file is. A demo, a preview of another device or a
     // screenshot run is not a real start and adds nothing to the app menu.
     let real = !options.demo && options.platform.is_none() && options.screenshot.is_none();
@@ -845,5 +845,21 @@ fn android_main(android_app: slint::android::AndroidApp) {
     };
     if let Err(e) = run(options) {
         eprintln!("crumpet-store: {e}");
+    }
+}
+
+/// The store's two files: its own settings (`store/settings.json` in Crumpet's settings
+/// folder) and the library every Crumpet client shares (`library.json` there). The demo
+/// catalog gets files of its own, so that fictional apps never mix with real ones. The
+/// one file both were before becomes the store's own, and opening it shares the
+/// library out. A settings file named on the command line has its library beside it.
+pub(crate) fn files_of(options: &Options, dirs: &Dirs) -> Files {
+    match &options.state_file {
+        Some(named) => Files::beside(named),
+        None => {
+            let files = Files::of(&dirs.config, "store", options.demo);
+            files.take_over_the_old_file(&dirs.config, options.demo);
+            files
+        }
     }
 }

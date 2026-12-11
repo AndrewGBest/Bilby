@@ -17,8 +17,9 @@ One codebase, in Rust, with three interfaces: desktop (pointer and keyboard), ph
 
 Crumpet Store is serverless and client-only: it has no server, no account, no telemetry and no
 hosted catalog, and the design keeps the store itself that way. The app talks only to the sources
-themselves, and everything it remembers lives in one file on the device (`state.json`:
-settings, library, recent searches). That one decision shapes the rest:
+themselves, and everything it remembers lives in two files on the device: its own
+settings and recent searches (`store/settings.json`), and the library every Crumpet
+client shares (`library.json`). That one decision shapes the rest:
 
 - The Discover catalog is compiled into the program and is updated with it.
 - GitHub's request allowance is treated as a budget: responses are cached, each search
@@ -272,7 +273,7 @@ of each section with "Show all", and a chip per section shows the whole of it.
 ### Web apps (`source/web.rs`, `data/SOURCES.md`)
 
 A website is added like an app on every system. On a Linux TV it opens in
-[Longboard](https://github.com/OnCrumpet/Crumpet-Browser), a browser driven by a remote;
+[Crumpet Browser](https://github.com/OnCrumpet/Crumpet-Browser), a browser driven by a remote;
 anywhere else in the person's own browser. Nothing is downloaded, and removing it
 from the library removes its entry.
 
@@ -286,7 +287,7 @@ Three bundled lists stand behind it:
 - **Some sixty thousand addresses of sites for adults**, so that one is recognised
   whether or not it is on the other lists, including an address typed by hand.
 
-**Longboard is fetched when it is needed.** Crumpet Store recognises Longboard however it was
+**Crumpet Browser is fetched when it is needed.** Crumpet Store recognises Crumpet Browser however it was
 installed (an AppImage, an unpacked folder, its Flatpak, or on the `PATH`). Where a
 website or a Steam sign-in on a TV needs it and it is not there, Crumpet Store installs it
 first and carries on. The person is never sent to fetch something themselves.
@@ -417,7 +418,7 @@ all Crumpet Store keeps. Three ways are offered:
   built on the system's web engine. It goes to Steam's addresses and nowhere else,
   opens no other windows, and shows which site it is on in its title. On Linux it is
   a separate program, so Crumpet Store itself starts on systems without WebKitGTK.
-- **Longboard**, on a TV, which a remote can drive. Longboard asks the person whether
+- **Crumpet Browser**, on a TV, which a remote can drive. Crumpet Browser asks the person whether
   to share the list once they are signed in.
 
 ### Adult content, Family mode and the PIN (`parental.rs`)
@@ -546,7 +547,7 @@ it out. Crumpet Store never runs as administrator itself.
 | Steam, Mac App Store, Microsoft Store | The other store's app takes over |
 
 Downloads can be cancelled; a cancelled or failed download leaves no file behind.
-What an install needs first (FUSE for an AppImage, Longboard for a website on a TV) is
+What an install needs first (FUSE for an AppImage, Crumpet Browser for a website on a TV) is
 installed as part of it.
 
 ### Library and updates
@@ -687,7 +688,7 @@ For an ordinary desktop shown on a television, Crumpet Store asks once when a ga
 is attached: "Are you using this on a TV?". The answer is remembered.
 
 Choosing the TV layout is more than appearance: TV builds of apps are preferred, and
-websites open in Longboard.
+websites open in Crumpet Browser.
 
 A game controller drives Crumpet Store as a remote does (`crates/app/src/gamepad.rs`): its
 D-pad and left stick are the arrows, its lower button OK and its right one Back,

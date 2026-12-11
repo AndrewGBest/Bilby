@@ -347,7 +347,7 @@ pub(crate) fn site_picture(
 /// A code for a phone's camera, as a picture: one dot per square with a clear margin
 /// around it, to be drawn large without smoothing.
 pub(crate) fn code_image(text: &str) -> slint::Image {
-    let Some(code) = crumpet_fetch::steam_qr::code(text) else { return slint::Image::default() };
+    let Some(code) = crumpet_fetch_accounts::steam_qr::code(text) else { return slint::Image::default() };
     const MARGIN: usize = 2;
     let side = code.size + 2 * MARGIN;
     let mut pixels = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::new(side as u32, side as u32);

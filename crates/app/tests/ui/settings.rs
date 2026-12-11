@@ -121,11 +121,11 @@ fn settings_come_in_sections_and_windows_apps_have_choices_of_their_own() {
     s.store().invoke_set_windows_proton(1);
     s.store().invoke_set_windows_overlay(true);
     assert_eq!((s.store().get_windows_proton(), s.store().get_windows_overlay()), (1, true));
-    let kept = std::fs::read_to_string(crumpet_fetch::winrun::general_choices(&s.dirs)).unwrap();
+    let kept = std::fs::read_to_string(crumpet_fetch_install::winrun::general_choices(&s.dirs)).unwrap();
     assert!(kept.contains("export PROTONPATH=GE-Proton") && kept.contains("export MANGOHUD=1"), "{kept}");
     s.store().invoke_set_windows_proton(0);
     s.store().invoke_set_windows_overlay(false);
-    assert!(!crumpet_fetch::winrun::general_choices(&s.dirs).exists(), "nothing chosen leaves no file");
+    assert!(!crumpet_fetch_install::winrun::general_choices(&s.dirs).exists(), "nothing chosen leaves no file");
     // An app that is not installed has no choices to change.
     s.store().invoke_set_windows_app("github:nobody/nothing".into(), 2, 1);
     assert_eq!(s.store().get_windows_installed().row_count(), 0);
@@ -182,7 +182,12 @@ fn the_layout_chosen_in_settings_is_remembered_and_switches_at_once() {
     app.gate_answer(&ui, true);
     assert_eq!(ui.get_effective(), Shell::Desktop);
     assert_eq!(store.get_device_name(), "This Linux computer");
-    assert_eq!(State::load(&state_file).settings.interface, "desktop");
+    assert_eq!(
+        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+            .settings
+            .interface,
+        "desktop"
+    );
     assert!(websites(&store), "and on a computer, to open in its own browser");
 
     // "Automatic" on a device that is a TV is the TV layout; "Desktop" there is honoured.
@@ -202,7 +207,12 @@ fn the_layout_chosen_in_settings_is_remembered_and_switches_at_once() {
     wide_app.set_interface(&wide, 3);
     assert_eq!((wide.get_effective(), wide.global::<Store>().get_interface_mode()), (Shell::Mobile, 3));
     assert_eq!(wide.global::<Store>().get_device_name(), "This Linux computer");
-    assert_eq!(State::load(&wide_state).settings.interface, "phone");
+    assert_eq!(
+        State::load(&crumpet_fetch::state::Files::of(wide_state.parent().unwrap().parent().unwrap(), "store", true))
+            .settings
+            .interface,
+        "phone"
+    );
     let (again, _, _) =
         start_unforced("linux-x64-debian", r#"{"settings":{"welcomed":true,"interface":"phone"}}"#, false);
     again.window().set_size(slint::LogicalSize::new(1280.0, 800.0));
@@ -218,7 +228,9 @@ fn a_controller_on_an_ordinary_desktop_gets_one_question() {
     assert_eq!(ui.get_effective(), Shell::Desktop, "nothing changes until it is answered");
     store.invoke_answer_tv(false);
     assert!(!store.get_ask_tv());
-    let saved = State::load(&state_file).settings;
+    let saved =
+        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+            .settings;
     assert!(saved.asked_about_tv && saved.interface.is_empty());
 
     // It is not asked again, with or without the controller.
@@ -230,7 +242,12 @@ fn a_controller_on_an_ordinary_desktop_gets_one_question() {
     let (yes, _app, yes_file) = start_unforced("linux-x64-arch", seed, true);
     yes.global::<Store>().invoke_answer_tv(true);
     assert_eq!(yes.get_effective(), Shell::Tv);
-    assert_eq!(State::load(&yes_file).settings.interface, "tv");
+    assert_eq!(
+        State::load(&crumpet_fetch::state::Files::of(yes_file.parent().unwrap().parent().unwrap(), "store", true))
+            .settings
+            .interface,
+        "tv"
+    );
 
     // No controller, or a device already known to be a TV: no question.
     assert!(!start_unforced("linux-x64-arch", seed, false).0.global::<Store>().get_ask_tv());
@@ -250,7 +267,7 @@ fn an_appimage_adds_itself_to_the_app_menu_and_can_be_told_not_to() {
         ..Default::default()
     };
     let (ui, _app) = build(&options).unwrap();
-    let entry = crumpet_fetch::install::self_entry_path(&dirs);
+    let entry = crumpet_fetch_install::install::self_entry_path(&dirs);
     assert!(std::fs::read_to_string(&entry).unwrap().contains("Exec=\"/home/someone/bilby.AppImage\""));
     let store = ui.global::<Store>();
     assert!(store.get_can_register() && store.get_in_menu());
@@ -266,7 +283,7 @@ fn an_appimage_adds_itself_to_the_app_menu_and_can_be_told_not_to() {
     // Started any other way (from source, a package), there is nothing to add and no setting.
     let plain = start("linux-x64-debian", Shell::Desktop);
     assert!(!plain.store().get_can_register());
-    assert!(!crumpet_fetch::install::self_entry_path(&plain.dirs).exists());
+    assert!(!crumpet_fetch_install::install::self_entry_path(&plain.dirs).exists());
 }
 
 #[test]
@@ -313,13 +330,13 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
     init_backend();
     let root = temp_root();
     let dirs = dirs_in(&root);
-    std::fs::create_dir_all(&dirs.config).unwrap();
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
     std::fs::write(
-        dirs.config.join("demo-state.json"),
+        dirs.config.join("store").join("demo-settings.json"),
         r#"{"settings":{"welcomed":true,"warned_sources":["github"]}}"#,
     )
     .unwrap();
-    let state_file = dirs.config.join("demo-state.json");
+    let state_file = dirs.config.join("store").join("demo-settings.json");
     // The folder chooser: answers with whatever the test last put here.
     let answer: Arc<Mutex<crumpet_store::Picked>> = Arc::new(Mutex::new(crumpet_store::Picked::Cancelled));
     let asked: Arc<Mutex<usize>> = Arc::default();
@@ -339,7 +356,10 @@ fn the_downloads_folder_can_be_chosen_and_each_download_can_ask() {
     };
     let (ui, app) = build(&options).unwrap();
     let store = ui.global::<Store>();
-    let saved = || State::load(&state_file).settings;
+    let saved = || {
+        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+            .settings
+    };
 
     // To begin with: the usual folder, and no questions.
     assert_eq!(store.get_downloads_dir(), dirs.downloads.display().to_string().as_str());
@@ -444,8 +464,8 @@ fn moving_about_makes_quiet_sounds_that_can_be_switched_off() {
     use crumpet_store::sound::Sound;
     init_backend();
     let dirs = dirs_in(&temp_root());
-    std::fs::create_dir_all(&dirs.config).unwrap();
-    let state_file = dirs.config.join("demo-state.json");
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
+    let state_file = dirs.config.join("store").join("demo-settings.json");
     std::fs::write(&state_file, r#"{"settings":{"welcomed":true}}"#).unwrap();
     let heard: Arc<Mutex<Vec<Sound>>> = Arc::default();
     let record = heard.clone();
@@ -477,7 +497,12 @@ fn moving_about_makes_quiet_sounds_that_can_be_switched_off() {
 
     // Switched off, there is silence, and it is remembered.
     store.invoke_set_sounds(false);
-    assert!(State::load(&state_file).settings.mute_sounds && !store.get_sounds());
+    assert!(
+        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+            .settings
+            .mute_sounds
+            && !store.get_sounds()
+    );
     heard.lock().unwrap().clear();
     press(Key::RightArrow);
     press(Key::Return);
@@ -505,7 +530,12 @@ fn the_kind_of_app_offered_first_can_be_chosen_in_settings() {
     assert!(!first.contains("AppImage"));
     // Asked for, the AppImage leads; it is remembered; Automatic puts things back.
     store.invoke_set_prefer_kind(2);
-    assert_eq!(State::load(&s.state_file).settings.prefer_kind, "appimage");
+    assert_eq!(
+        State::load(&crumpet_fetch::state::Files::of(s.state_file.parent().unwrap().parent().unwrap(), "store", true))
+            .settings
+            .prefer_kind,
+        "appimage"
+    );
     s.app.open(&s.ui, id);
     assert!(store.get_options().row_data(0).unwrap().label.contains("AppImage"));
     store.invoke_set_prefer_kind(0);
@@ -730,9 +760,9 @@ fn install_them_all_leaves_what_needs_a_look_for_its_page() {
 #[derive(Default)]
 struct PretendKeyring(Mutex<std::collections::BTreeMap<String, String>>);
 
-impl crumpet_fetch::secrets::Vault for PretendKeyring {
-    fn place(&self) -> crumpet_fetch::secrets::Place {
-        crumpet_fetch::secrets::Place::Keyring
+impl crumpet_fetch_accounts::secrets::Vault for PretendKeyring {
+    fn place(&self) -> crumpet_fetch_accounts::secrets::Place {
+        crumpet_fetch_accounts::secrets::Place::Keyring
     }
     fn get(&self, name: &str) -> crumpet_fetch::Result<Option<String>> {
         Ok(self.0.lock().unwrap().get(name).cloned())
@@ -753,8 +783,8 @@ impl crumpet_fetch::secrets::Vault for PretendKeyring {
 fn a_sign_in_moves_from_the_settings_file_into_the_keyring_and_settings_says_so() {
     init_backend();
     let dirs = dirs_in(&temp_root());
-    let file = dirs.config.join("demo-state.json");
-    std::fs::create_dir_all(&dirs.config).unwrap();
+    let file = dirs.config.join("store").join("demo-settings.json");
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
     std::fs::write(&file, r#"{"settings":{"welcomed":true,"github_token":"token-from-before"}}"#).unwrap();
     let keyring = Arc::new(PretendKeyring::default());
     for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
@@ -795,7 +825,7 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
     init_backend();
     for shell in [Shell::Desktop, Shell::Mobile, Shell::Tv] {
         let dirs = dirs_in(&temp_root());
-        let vault = Arc::new(crumpet_fetch::secrets::FileVault::new(dirs.config.join("secrets.json")));
+        let vault = Arc::new(crumpet_fetch_accounts::secrets::FileVault::new(dirs.config.join("secrets.json")));
         let options = Options {
             demo: true,
             inline: true,
@@ -836,7 +866,7 @@ fn without_a_keyring_settings_says_so_and_offers_the_ones_this_system_can_instal
     assert!(!plain.store().get_keys_in_file() && !plain.store().get_keys_in_keyring());
     // Nor does a phone, which keeps each app's files from the others by itself.
     let dirs = dirs_in(&temp_root());
-    let vault = Arc::new(crumpet_fetch::secrets::FileVault::new(dirs.config.join("secrets.json")));
+    let vault = Arc::new(crumpet_fetch_accounts::secrets::FileVault::new(dirs.config.join("secrets.json")));
     let options = Options {
         demo: true,
         inline: true,

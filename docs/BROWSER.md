@@ -1,33 +1,33 @@
-# What Crumpet Store asks of Longboard
+# What Crumpet Store asks of Crumpet Browser
 
-[Longboard](https://github.com/OnCrumpet/Crumpet-Browser) is a web browser made for a TV
+[Crumpet Browser](https://github.com/OnCrumpet/Crumpet-Browser) is a web browser made for a TV
 remote. Crumpet Store uses it on a Linux TV for two things, and this page is the agreement
 between the two programs. Released copies of Crumpet Store depend on it, so neither side
 should change it without the other.
 
 ## Opening a website
 
-A web app in Crumpet Store's library is a website. On a Linux TV, Crumpet Store starts Longboard on
-its address; if Longboard is already running, the second copy passes the address to
+A web app in Crumpet Store's library is a website. On a Linux TV, Crumpet Store starts Crumpet Browser on
+its address; if Crumpet Browser is already running, the second copy passes the address to
 the first, which comes to the front.
 
-Crumpet Store recognises Longboard however it was installed (an AppImage, an unpacked folder,
+Crumpet Store recognises Crumpet Browser however it was installed (an AppImage, an unpacked folder,
 its Flatpak, or on the `PATH`) and installs it first when it is missing
-(`install/browser.rs`, `ensure_longboard` in the app).
+(`install/browser.rs`, `ensure_browser` in the app).
 
 ## Signing in to Steam
 
 Crumpet Store can mark the games a person already owns on Steam. A remote cannot drive an
-ordinary browser window, so on a TV the sign-in happens in Longboard, which hands the
+ordinary browser window, so on a TV the sign-in happens in Crumpet Browser, which hands the
 list back in a file. The rules are in Crumpet Fetch's `src/steam_account.rs`.
 
-Crumpet Store starts Longboard like this:
+Crumpet Store starts Crumpet Browser like this:
 
 ```
 longboard --hand-back=steam-library --hand-back-to=/absolute/path/steam.json --url=https://store.steampowered.com/login/?redir=&redir_ssl=1
 ```
 
-Longboard then:
+Crumpet Browser then:
 
 1. Shows Steam's own sign-in page. The person signs in there. Neither program reads
    or types the password.
@@ -45,13 +45,13 @@ Longboard then:
    Crumpet Store stops waiting.
 
 `steam-library` is the only thing that can be asked for. A program cannot name an
-address, a page or a cookie for Longboard to hand back.
+address, a page or a cookie for Crumpet Browser to hand back.
 
 Crumpet Store waits for the file (`await_hand_back`), keeps the list of owned apps in its
 state file, and deletes the hand-back file.
 
 ## What has been tried
 
-Both halves are tested against stand-ins: Crumpet Store's with an invented Longboard
-(`crates/app/tests/ui/`), Longboard's with an invented Steam. Nobody has yet
+Both halves are tested against stand-ins: Crumpet Store's with an invented Crumpet Browser
+(`crates/app/tests/ui/`), Crumpet Browser's with an invented Steam. Nobody has yet
 completed a real Steam sign-in through the pair.

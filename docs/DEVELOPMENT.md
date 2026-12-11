@@ -137,8 +137,10 @@ wrong is followed by a new one.
 ## Where the code is
 
 ```
-Crumpet Fetch     crumpet-fetch, from github.com/OnCrumpet/Crumpet-Fetch at a tag: everything
-                  Crumpet Store knows and decides, with no interface
+Crumpet Fetch     from github.com/OnCrumpet/Crumpet-Fetch at a tag: everything Crumpet Store
+                  knows and decides, with no interface. Three crates: crumpet-fetch (finding),
+                  crumpet-fetch-accounts (sign-ins) and crumpet-fetch-install (installing);
+                  the files below are in whichever of them the thing belongs to
   src/platform.rs               what this device is
   src/asset.rs, compat.rs       what a file is, and whether it runs here
   src/source/                   one file per place apps come from
@@ -191,7 +193,7 @@ More to read:
 | [DESIGN.md](DESIGN.md) | The design, its trade-offs, and what is still open |
 | [COMPARISON.md](COMPARISON.md) | Crumpet Store next to other stores, feature by feature |
 | [ANDROID.md](ANDROID.md) | Building and running the Android package |
-| [LONGBOARD.md](LONGBOARD.md) | What Crumpet Store asks of the Longboard browser on a TV |
+| [BROWSER.md](BROWSER.md) | What Crumpet Store asks of the Crumpet Browser browser on a TV |
 | [OWN-SOURCES.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/OWN-SOURCES.md) | The format of a list of apps on your own server (in Fetch) |
 | [RECIPES.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/RECIPES.md) | Recipes: how an app is fetched from its maker's website, and how they are shared (in Fetch) |
 | [RUN-RECIPES.md](https://github.com/OnCrumpet/Crumpet-Fetch/blob/main/docs/RUN-RECIPES.md) | Run recipes: what a Windows program needs in order to run on Linux (in Fetch) |
@@ -200,7 +202,8 @@ More to read:
 
 | | Linux | Windows | macOS |
 |---|---|---|---|
-| Settings and library | `~/.config/crumpet/state.json` | `%APPDATA%\crumpet` | `~/Library/Application Support/crumpet` |
+| The store's settings | `~/.config/crumpet/store/settings.json` | `%APPDATA%\crumpet\store` | `~/Library/Application Support/crumpet/store` |
+| The library, shared by every Crumpet client | `~/.config/crumpet/library.json` | `%APPDATA%\crumpet` | `~/Library/Application Support/crumpet` |
 | Downloads | `~/Downloads/crumpet` | same | same |
 | AppImages | `~/Applications` | | |
 | Cache | `~/.cache/crumpet` | `%LOCALAPPDATA%\crumpet` | `~/Library/Caches/crumpet` |

@@ -7,7 +7,8 @@ use crate::text::{plain, plural};
 use crate::{App, AppCard, AppWindow, Elsewhere, Section, Store};
 use crumpet_fetch::model::{AppId, SourceKind};
 use crumpet_fetch::state::{InstalledApp, State};
-use crumpet_fetch::{install, Error};
+use crumpet_fetch::Error;
+use crumpet_fetch_install::install;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::Ordering;
@@ -127,7 +128,7 @@ impl App {
     /// open as pages in the usual browser. Once such a browser is installed, their
     /// menu entries are written again to use it.
     pub(crate) fn give_web_apps_their_own_windows(&self) {
-        if self.opens_sites_in_longboard() || install::find_app_browser(&self.dirs).is_none() {
+        if self.opens_sites_in_browser() || install::find_app_browser(&self.dirs).is_none() {
             return;
         }
         for app in self.state().library.iter().filter(|app| app.id.starts_with("web:")) {
@@ -196,14 +197,14 @@ impl App {
             return self.self_new.lock().unwrap().clone();
         }
         let state = self.state.lock().unwrap();
-        // A web app is opened by starting Longboard on its address on a TV, and in
+        // A web app is opened by starting Crumpet Browser on its address on a TV, and in
         // the person's own browser anywhere else.
         if id.starts_with("web:") {
             state.installed(id)?;
-            if !self.opens_sites_in_longboard() {
+            if !self.opens_sites_in_browser() {
                 return Some(PathBuf::from("browser"));
             }
-            return install::find_longboard(&self.dirs).map(|longboard| longboard.program);
+            return install::find_tv_browser(&self.dirs).map(|browser| browser.program);
         }
         // A Flatpak is run by Flatpak, whoever installed it.
         if let Some(app_id) = id.strip_prefix("flathub:") {
@@ -303,7 +304,7 @@ impl App {
             self.restart_into_new(ui);
             return;
         }
-        let started = if let Some(host) = id.strip_prefix("web:").filter(|_| !self.opens_sites_in_longboard()) {
+        let started = if let Some(host) = id.strip_prefix("web:").filter(|_| !self.opens_sites_in_browser()) {
             // A window of its own where a browser here can give it one; else a page
             // in the usual browser.
             let url = crumpet_fetch::source::web::address(host);
@@ -312,12 +313,12 @@ impl App {
                 None => (self.browser)(&url),
             }
         } else if let Some(host) = id.strip_prefix("web:") {
-            match install::find_longboard(&self.dirs) {
-                Some(longboard) => (self.runner)(
-                    &longboard.program,
-                    &longboard.args(&[format!("--url={}", crumpet_fetch::source::web::address(host))]),
+            match install::find_tv_browser(&self.dirs) {
+                Some(browser) => (self.runner)(
+                    &browser.program,
+                    &browser.args(&[format!("--url={}", crumpet_fetch::source::web::address(host))]),
                 ),
-                None => Err(Error::Unsupported("Longboard is no longer on this device.".into())),
+                None => Err(Error::Unsupported("Crumpet Browser is no longer on this device.".into())),
             }
         } else if let Some(app_id) = self.flatpak_app(&id) {
             (self.runner)(&path, &["run".to_string(), app_id])
@@ -332,7 +333,7 @@ impl App {
             let requirement = self.needed.lock().unwrap().clone();
             // Only an AppImage needs FUSE; one already unpacked starts as it is.
             let lacks_fuse =
-                self.lacks_fuse.load(Ordering::SeqCst) && crumpet_fetch::needs::as_appimage(&path).is_some();
+                self.lacks_fuse.load(Ordering::SeqCst) && crumpet_fetch_install::needs::as_appimage(&path).is_some();
             let layering = if lacks_fuse { self.layering.clone() } else { None };
             // Already added and waiting on a restart: starting it now would only fail.
             if layering.is_some() && self.fuse_staged.load(Ordering::SeqCst) {
@@ -406,7 +407,11 @@ impl App {
                                         app.galaxy_done(&id);
                                         // Only sent: nothing here is replaced, in case
                                         // the game is in truth still writing.
-                                        app.cloud_saves(&ui, &id, Some(crumpet_fetch::gog_saves::Keep::SendOnly));
+                                        app.cloud_saves(
+                                            &ui,
+                                            &id,
+                                            Some(crumpet_fetch_install::gog_saves::Keep::SendOnly),
+                                        );
                                     }
                                 }
                             });
@@ -574,13 +579,15 @@ impl App {
         let kept = self.steam_played_file();
         self.job(
             move |_| {
-                let learnt = crumpet_fetch::steam_played::kept(&kept);
+                let learnt = crumpet_fetch_accounts::steam_played::kept(&kept);
                 if !real {
                     return learnt;
                 }
-                let here =
-                    crumpet_fetch::steam_played::of(&crumpet_fetch::source::steam::roots(os), steamid.as_deref());
-                crumpet_fetch::steam_played::longer(learnt, here)
+                let here = crumpet_fetch_accounts::steam_played::of(
+                    &crumpet_fetch::source::steam::roots(os),
+                    steamid.as_deref(),
+                );
+                crumpet_fetch_accounts::steam_played::longer(learnt, here)
             },
             |app, ui, found| app.take_steam_playtime(ui, found),
         );
@@ -598,7 +605,7 @@ impl App {
     pub(crate) fn take_steam_playtime(
         &self,
         ui: &AppWindow,
-        found: std::collections::HashMap<u32, crumpet_fetch::steam_played::Played>,
+        found: std::collections::HashMap<u32, crumpet_fetch_accounts::steam_played::Played>,
     ) {
         if found.is_empty() {
             return;
@@ -641,7 +648,7 @@ impl App {
         self.job(
             move |app| {
                 let access = app.gog_working_key(std::time::Duration::from_secs(45 * 60), false)?;
-                crumpet_fetch::gog_played::of(app.catalog().http().as_ref(), &access, &user, game)
+                crumpet_fetch_accounts::gog_played::of(app.catalog().http().as_ref(), &access, &user, game)
             },
             move |app, ui, seconds: crumpet_fetch::Result<Option<u64>>| {
                 // Signed out, or in as someone else, meanwhile: not theirs to show,
@@ -652,7 +659,7 @@ impl App {
                 }
                 match seconds {
                     Ok(Some(seconds)) => {
-                        let played = crumpet_fetch::steam_played::Played { seconds, last: 0 };
+                        let played = crumpet_fetch_accounts::steam_played::Played { seconds, last: 0 };
                         app.store_played.lock().unwrap().insert(key.clone(), played);
                         let store = ui.global::<Store>();
                         if store.get_app().id.as_str().eq_ignore_ascii_case(&key) {
@@ -742,8 +749,8 @@ impl App {
         self.job(
             move |app| {
                 let wanted: Vec<&crumpet_fetch::state::Favourite> = wanted.iter().collect();
-                let prices = crumpet_fetch::price_watch::prices(&app.catalog(), &wanted);
-                let new = crumpet_fetch::price_watch::newly_on_sale(&prices, &all, &told);
+                let prices = crumpet_fetch_accounts::price_watch::prices(&app.catalog(), &wanted);
+                let new = crumpet_fetch_accounts::price_watch::newly_on_sale(&prices, &all, &told);
                 app.asking_prices.store(false, Ordering::SeqCst);
                 (prices, new)
             },
@@ -757,8 +764,8 @@ impl App {
     pub fn show_prices(
         &self,
         ui: &AppWindow,
-        prices: Vec<crumpet_fetch::price_watch::Price>,
-        new: Vec<crumpet_fetch::price_watch::Price>,
+        prices: Vec<crumpet_fetch_accounts::price_watch::Price>,
+        new: Vec<crumpet_fetch_accounts::price_watch::Price>,
     ) {
         *self.fav_prices.lock().unwrap() = prices.into_iter().map(|price| (price.id.clone(), price)).collect();
         self.refresh(ui);
@@ -1617,7 +1624,7 @@ impl App {
     }
 
     /// Bring the games new to one of the person's store wishlists into their
-    /// favourites (see `crumpet_fetch::wishlist`), named by the store, and say so. Not
+    /// favourites (see `crumpet_fetch_accounts::wishlist`), named by the store, and say so. Not
     /// where the person switched it off; nor in family mode, where what is shown is
     /// not left to a list kept elsewhere.
     pub fn bring_in_wishlist(self: &Arc<Self>, kind: SourceKind, wished: Vec<String>) {
@@ -1663,10 +1670,10 @@ impl App {
                         }
                         _ => app.catalog().names(kind, keys),
                     };
-                    crumpet_fetch::wishlist::bring(kind, &list, &wished, &favourites, &seen, theirs, names)
+                    crumpet_fetch_accounts::wishlist::bring(kind, &list, &wished, &favourites, &seen, theirs, names)
                 }
             },
-            move |app, ui, found: crumpet_fetch::wishlist::Found| {
+            move |app, ui, found: crumpet_fetch_accounts::wishlist::Found| {
                 let now = match generation.0 {
                     SourceKind::Steam => app.steam_generation.load(Ordering::SeqCst),
                     _ => app.gog_generation.load(Ordering::SeqCst),
@@ -1677,7 +1684,7 @@ impl App {
                 app.show_brought(ui, found.favourites);
                 // Noted only once they are among the favourites: a game noted and then
                 // not kept (Crumpet Store closed meanwhile) would never be brought.
-                crumpet_fetch::wishlist::note(&list, &found.seen, &seen);
+                crumpet_fetch_accounts::wishlist::note(&list, &found.seen, &seen);
             },
         );
     }
@@ -1739,7 +1746,7 @@ impl App {
         self.job(
             |app| {
                 let access = app.gog_working_key(std::time::Duration::from_secs(45 * 60), false)?;
-                crumpet_fetch::gog_account::wishlist(app.catalog().http().as_ref(), &access)
+                crumpet_fetch_accounts::gog_account::wishlist(app.catalog().http().as_ref(), &access)
             },
             move |app, _ui, wished: crumpet_fetch::Result<Vec<u64>>| {
                 // Signed out, or in as someone else, meanwhile: not theirs.

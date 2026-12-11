@@ -250,14 +250,15 @@ fn the_library_lists_waiting_updates_first() {
 #[test]
 fn an_app_that_was_given_the_stores_name_gets_its_own_back() {
     // An earlier version could note an app updated from the Library under the name
-    // of whichever page was open: Longboard, listed as "Bilby", as the store was called.
+    // of whichever page was open: Longboard (Crumpet Browser now, which its id follows),
+    // listed as "Bilby", as the store was called. It is named after its repository.
     let seed = r#"{"settings":{"welcomed":true},"library":[
         {"id":"github:AndrewGBest/Longboard","name":"Bilby","version":"v0.3.0"},
         {"id":"github:someone/another","name":"Crumpet Store","version":"v1.0.0"},
         {"id":"github:lumen-labs/lumen","name":"Lumen","version":"v0.19.2"}]}"#;
     let s = start_as_store_with("linux-x64-debian", "github:kestrel-sh/kestrel", seed);
     let names: Vec<(String, String)> = s.saved().library.iter().map(|a| (a.id.clone(), a.name.clone())).collect();
-    assert!(names.contains(&("github:AndrewGBest/Longboard".into(), "Longboard".into())), "{names:?}");
+    assert!(names.contains(&("github:OnCrumpet/Crumpet-Browser".into(), "Crumpet-Browser".into())), "{names:?}");
     assert!(names.contains(&("github:someone/another".into(), "another".into())), "{names:?}");
     assert!(names.contains(&("github:lumen-labs/lumen".into(), "Lumen".into())));
     assert_eq!(names.iter().filter(|(_, name)| name == "Crumpet Store").count(), 1, "the store itself, and only it");
@@ -339,8 +340,9 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
         init_backend();
         crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
         let dirs = dirs_in(&temp_root());
-        std::fs::create_dir_all(&dirs.config).unwrap();
-        std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+        std::fs::create_dir_all(dirs.config.join("store")).unwrap();
+        std::fs::write(dirs.config.join("store").join("demo-settings.json"), r#"{"settings":{"welcomed":true}}"#)
+            .unwrap();
         let started: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
         let record = started.clone();
         // The copy that is running, somewhere the person put it.
@@ -376,7 +378,7 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
         .expect("a demo app that comes as an AppImage");
     let (ui, app, dirs, started, running) = start_as(stand_in);
     let store = ui.global::<Store>();
-    let own_entry = crumpet_fetch::install::self_entry_path(&dirs);
+    let own_entry = crumpet_fetch_install::install::self_entry_path(&dirs);
     assert!(
         std::fs::read_to_string(&own_entry).unwrap().contains("bilby-old.AppImage"),
         "the menu starts the running copy"
@@ -422,7 +424,7 @@ fn updating_bilby_itself_repoints_its_menu_entry_and_offers_to_restart() {
 
     // An older copy started later, from a shortcut that still points at it, finds the
     // newer one the store placed and hands over to it. The newer one does not.
-    let state = State::load(&dirs.config.join("demo-state.json"));
+    let state = State::load(&crumpet_fetch::state::Files::of(&dirs.config, "store", true));
     let newer = crumpet_store::newer_copy_in(&state, stand_in, &dirs, "0.0.1", Some(&running));
     assert_eq!(newer.as_ref(), Some(&launched[0]));
     assert_eq!(
@@ -449,12 +451,15 @@ fn updating_bilby_from_the_library_also_asks_to_restart() {
     init_backend();
     crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
-    std::fs::create_dir_all(&dirs.config).unwrap();
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
     let started: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
     let record = started.clone();
     let find = |seed: Option<&str>, store_app: &str| {
-        std::fs::write(dirs.config.join("demo-state.json"), seed.unwrap_or(r#"{"settings":{"welcomed":true}}"#))
-            .unwrap();
+        std::fs::write(
+            dirs.config.join("store").join("demo-settings.json"),
+            seed.unwrap_or(r#"{"settings":{"welcomed":true}}"#),
+        )
+        .unwrap();
         let record = record.clone();
         let options = Options {
             demo: true,

@@ -2291,8 +2291,8 @@ msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "Códec de vídeo OpenH264 proporcionado por Cisco Systems, Inc."
 
 msgctxt "TvShell"
-msgid "Opens in Longboard, driven with your remote"
-msgstr "Se abre en Longboard y se maneja con tu control remoto"
+msgid "Opens in Crumpet Browser, driven with your remote"
+msgstr "Se abre en Crumpet Browser y se maneja con tu control remoto"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
@@ -2307,8 +2307,8 @@ msgid "Or sign in to GOG with your phone"
 msgstr "O inicia sesión en GOG con tu teléfono"
 
 msgctxt "TvShell"
-msgid "Or sign in to Steam in a browser (Longboard)"
-msgstr "O inicia sesión en Steam en un navegador (Longboard)"
+msgid "Or sign in to Steam in a browser (Crumpet Browser)"
+msgstr "O inicia sesión en Steam en un navegador (Crumpet Browser)"
 
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
@@ -3383,12 +3383,12 @@ msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "Inicia sesión en la página de GOG en la ventana que se abrió. Ciérrala para detener."
 
 msgctxt "SettingsCards"
-msgid "Sign in on Steam's page in Longboard, then choose to share your library."
-msgstr "Inicia sesión en la página de Steam en Longboard y luego elige compartir tu biblioteca."
+msgid "Sign in on Steam's page in Crumpet Browser, then choose to share your library."
+msgstr "Inicia sesión en la página de Steam en Crumpet Browser y luego elige compartir tu biblioteca."
 
 msgctxt "TvShell"
-msgid "Sign in on Steam's page in Longboard, then share your library"
-msgstr "Inicia sesión en la página de Steam en Longboard y luego comparte tu biblioteca"
+msgid "Sign in on Steam's page in Crumpet Browser, then share your library"
+msgstr "Inicia sesión en la página de Steam en Crumpet Browser y luego comparte tu biblioteca"
 
 msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."

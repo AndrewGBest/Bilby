@@ -2291,8 +2291,8 @@ msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "Codec de vídeo OpenH264 fornecido pela Cisco Systems, Inc."
 
 msgctxt "TvShell"
-msgid "Opens in Longboard, driven with your remote"
-msgstr "Abre no Longboard, usado com o controle remoto"
+msgid "Opens in Crumpet Browser, driven with your remote"
+msgstr "Abre no Crumpet Browser, usado com o controle remoto"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
@@ -2307,8 +2307,8 @@ msgid "Or sign in to GOG with your phone"
 msgstr "Ou inicie sessão no GOG com o seu telemóvel"
 
 msgctxt "TvShell"
-msgid "Or sign in to Steam in a browser (Longboard)"
-msgstr "Ou entre no Steam por um navegador (Longboard)"
+msgid "Or sign in to Steam in a browser (Crumpet Browser)"
+msgstr "Ou entre no Steam por um navegador (Crumpet Browser)"
 
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
@@ -3383,12 +3383,12 @@ msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "Entre na página da GOG na janela que abriu. Feche-a para parar."
 
 msgctxt "SettingsCards"
-msgid "Sign in on Steam's page in Longboard, then choose to share your library."
-msgstr "Entre na página do Steam no Longboard e depois escolha compartilhar sua biblioteca."
+msgid "Sign in on Steam's page in Crumpet Browser, then choose to share your library."
+msgstr "Entre na página do Steam no Crumpet Browser e depois escolha compartilhar sua biblioteca."
 
 msgctxt "TvShell"
-msgid "Sign in on Steam's page in Longboard, then share your library"
-msgstr "Entre na página do Steam no Longboard e depois compartilhe sua biblioteca"
+msgid "Sign in on Steam's page in Crumpet Browser, then share your library"
+msgstr "Entre na página do Steam no Crumpet Browser e depois compartilhe sua biblioteca"
 
 msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."

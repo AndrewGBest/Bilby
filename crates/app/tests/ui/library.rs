@@ -65,7 +65,7 @@ fn the_tv_says_how_long_something_was_played() {
 #[test]
 fn a_favourite_on_sale_shows_its_cut_and_the_person_is_told() {
     use crumpet_fetch::model::Discount;
-    use crumpet_fetch::price_watch::Price;
+    use crumpet_fetch_accounts::price_watch::Price;
     let seed = r#"{"settings":{"welcomed":true},"favourites":[
         {"id":"steam:620","name":"Portal 2"},{"id":"gog:7","name":"Messiah"}]}"#;
     let s = start_with("linux-x64-debian", Shell::Desktop, Some(seed));

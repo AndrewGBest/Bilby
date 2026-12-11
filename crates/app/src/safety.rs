@@ -258,27 +258,29 @@ impl App {
 pub(crate) const FROM_TORRENT: &str = "a program from a torrent"; // (not shown)
 
 impl App {
-    /// Open an address for the person: in Longboard on a TV, where that is the
+    /// Open an address for the person: in Crumpet Browser on a TV, where that is the
     /// browser a remote can work, and in their usual browser anywhere else.
     pub fn open_address(&self, ui: &AppWindow, url: &str) {
         // A player's review on Steam opens in the Steam app where that is installed:
         // the person is signed in there. Failing that, in the browser like the rest.
-        if !self.lacks_steam() && !self.opens_sites_in_longboard() {
+        if !self.lacks_steam() && !self.opens_sites_in_browser() {
             if let Some(inside) = crumpet_fetch::source::steam::in_steam(url) {
                 if (self.opener)(std::path::Path::new(&inside)).is_ok() {
                     return;
                 }
             }
         }
-        let longboard =
-            self.opens_sites_in_longboard().then(|| crumpet_fetch::install::find_longboard(&self.dirs)).flatten();
-        let opened = match longboard {
+        let browser = self
+            .opens_sites_in_browser()
+            .then(|| crumpet_fetch_install::install::find_tv_browser(&self.dirs))
+            .flatten();
+        let opened = match browser {
             // The same rule as for the browser (`install::open_url`): an address from a
             // listing is anyone's to write, and only an https one is opened.
             Some(_) if !url.starts_with("https://") || url.chars().any(|c| c.is_whitespace() || c.is_control()) => {
                 Err(crumpet_fetch::Error::Unsupported(format!("Refusing to open \"{url}\": not an https link")))
             }
-            Some(longboard) => (self.runner)(&longboard.program, &longboard.args(&[format!("--url={url}")])),
+            Some(browser) => (self.runner)(&browser.program, &browser.args(&[format!("--url={url}")])),
             None => (self.browser)(url),
         };
         if let Err(e) = opened {

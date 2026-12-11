@@ -2,10 +2,10 @@
 
 use super::*;
 
-/// Longboard is Longboard however it was installed: its Flatpak, or an AppImage that
+/// Crumpet Browser is Crumpet Browser however it was installed: its Flatpak, or an AppImage that
 /// had to be unpacked, is used as it is and nothing is downloaded.
 #[test]
-fn a_longboard_installed_another_way_is_used_for_websites() {
+fn a_browser_installed_another_way_is_used_for_websites() {
     // As a Flatpak: started through Flatpak.
     let s = start("linux-tv", Shell::Tv);
     std::fs::create_dir_all(s.dirs.flatpak_roots[0].join("app").join("io.github.andrewgbest.Longboard")).unwrap();
@@ -13,7 +13,7 @@ fn a_longboard_installed_another_way_is_used_for_websites() {
     assert_eq!(s.store().get_warning(), "");
     s.press(Key::Return);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
-    assert_eq!(s.saved().library.len(), 1, "no second Longboard was fetched");
+    assert_eq!(s.saved().library.len(), 1, "no second Crumpet Browser was fetched");
     assert!(!s.dirs.applications.exists());
     let entry = std::fs::read_to_string(s.dirs.menu.join("bilby-web-lichess-org.desktop")).unwrap();
     assert!(
@@ -71,7 +71,7 @@ fn a_web_app_asks_for_a_browser_that_can_give_it_a_window_of_its_own() {
     let desktop = s.dirs.desktop.clone().unwrap();
     std::fs::create_dir_all(&desktop).unwrap();
     s.store().invoke_install(0);
-    let entry = crumpet_fetch::install::menu_entry_path(&s.dirs, "web:youtube.com");
+    let entry = crumpet_fetch_install::install::menu_entry_path(&s.dirs, "web:youtube.com");
     let written = std::fs::read_to_string(&entry).unwrap_or_else(|_| panic!("{}", s.store().get_toast()));
     assert!(!written.contains("--app="), "{written}");
     let icon = desktop.join(entry.file_name().unwrap());
@@ -100,7 +100,7 @@ fn a_web_app_asks_for_a_browser_that_can_give_it_a_window_of_its_own() {
     s.app.remove_from_library(&s.ui, "web:youtube.com");
     assert!(!entry.exists() && !icon.exists());
 
-    // A TV opens web apps in Longboard, made for a remote: no other browser is asked for.
+    // A TV opens web apps in Crumpet Browser, made for a remote: no other browser is asked for.
     let tv = start("linux-tv", Shell::Tv);
     tv.app.open(&tv.ui, "web:youtube.com");
     assert_ne!(tv.store().get_helper_id(), "pacman:chromium");
@@ -114,8 +114,8 @@ fn a_web_app_asks_for_a_browser_that_can_give_it_a_window_of_its_own() {
 fn on_a_computer_a_web_app_opens_in_the_persons_own_browser() {
     init_backend();
     let dirs = dirs_in(&temp_root());
-    std::fs::create_dir_all(&dirs.config).unwrap();
-    std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
+    std::fs::write(dirs.config.join("store").join("demo-settings.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
     let opened: Arc<Mutex<Vec<String>>> = Arc::default();
     let record = opened.clone();
     let options = Options {
@@ -169,7 +169,7 @@ fn on_a_computer_a_web_app_opens_in_the_persons_own_browser() {
     );
     assert!(!text.to_lowercase().contains("longboard"));
 
-    // Open goes to the browser, not to Longboard.
+    // Open goes to the browser, not to Crumpet Browser.
     assert!(store.get_can_open());
     store.invoke_launch();
     assert_eq!(*opened.lock().unwrap(), ["https://lichess.org/"]);

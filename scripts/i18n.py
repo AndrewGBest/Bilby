@@ -19,6 +19,9 @@ import glob, json, os, re, sys
 
 from crates import folder
 
+# Crumpet Fetch's crates, whose words the store shows: finding, accounts, installing.
+FETCH = ("crumpet-fetch", "crumpet-fetch-accounts", "crumpet-fetch-install")
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = os.path.join(ROOT, "crates/app/i18n")
 # Code: (its own name, gettext's rule for which form goes with a number, forms).
@@ -122,7 +125,9 @@ def gap(text):
 def rust_strings():
     """Text the Rust code puts on screen: literals of two words or more outside tests."""
     found = []
-    paths = sorted(glob.glob(os.path.join(folder("crumpet-fetch"), "src/**/*.rs"), recursive=True))
+    paths = []
+    for crate in FETCH:
+        paths += sorted(glob.glob(os.path.join(folder(crate), "src/**/*.rs"), recursive=True))
     app = os.path.join(ROOT, "crates/app/src")
     paths += sorted(os.path.join(app, name) for name in os.listdir(app) if name.endswith(".rs") and name not in NOT_SHOWN)
     for path in paths:
@@ -161,7 +166,7 @@ def rust_counted():
     found = []
     # The store's own, and the engine's and its sign-in window's, wherever Cargo has them.
     paths = glob.glob(os.path.join(ROOT, "crates/app/src/**/*.rs"), recursive=True)
-    for crate in ("crumpet-fetch", "crumpet-fetch-signin"):
+    for crate in FETCH + ("crumpet-fetch-signin",):
         paths += glob.glob(os.path.join(folder(crate), "src/**/*.rs"), recursive=True)
     for path in sorted(paths):
         if path.endswith(("demo.rs", "i18n.rs", "tests.rs")):

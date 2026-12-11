@@ -5,9 +5,9 @@
 use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, Download, Store, TorrentFile};
-use crumpet_fetch::install::Dirs;
 use crumpet_fetch::model::{AppId, SourceKind};
 use crumpet_fetch::torrent;
+use crumpet_fetch_install::install::Dirs;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::Path;
 use std::path::PathBuf;
@@ -198,13 +198,13 @@ impl App {
     }
 
     /// The person's qBittorrent, where they chose it as their torrent client.
-    pub(crate) fn qbittorrent(&self) -> Option<crumpet_fetch::qbittorrent::Connection> {
+    pub(crate) fn qbittorrent(&self) -> Option<crumpet_fetch_install::qbittorrent::Connection> {
         let settings = self.state().settings;
         let chosen = settings.torrent_client == "qbittorrent"; // (not shown)
         if !chosen || settings.qbittorrent_address.trim().is_empty() {
             return None;
         }
-        Some(crumpet_fetch::qbittorrent::Connection {
+        Some(crumpet_fetch_install::qbittorrent::Connection {
             address: settings.qbittorrent_address,
             name: settings.qbittorrent_name,
             password: settings.qbittorrent_password,
@@ -439,7 +439,7 @@ impl App {
         self.job(
             move |app| {
                 let http = app.catalog().http();
-                crumpet_fetch::qbittorrent::sign_in(http.as_ref(), &connection)
+                crumpet_fetch_install::qbittorrent::sign_in(http.as_ref(), &connection)
                     .and_then(|session| session.version())
                     .map_err(|e| e.to_string())
             },
@@ -474,7 +474,7 @@ impl App {
                     let http = app.catalog().http();
                     // qBittorrent knows a torrent by its hash alone.
                     let hash = asked.strip_prefix("torrent:").unwrap_or(&asked).to_string(); // (not shown)
-                    crumpet_fetch::qbittorrent::sign_in(http.as_ref(), &connection)
+                    crumpet_fetch_install::qbittorrent::sign_in(http.as_ref(), &connection)
                         .and_then(|session| session.progress(&hash))
                         .ok()
                         .flatten()

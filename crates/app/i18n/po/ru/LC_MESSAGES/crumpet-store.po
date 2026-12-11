@@ -2294,8 +2294,8 @@ msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "Видеокодек OpenH264 предоставлен Cisco Systems, Inc."
 
 msgctxt "TvShell"
-msgid "Opens in Longboard, driven with your remote"
-msgstr "Открывается в Longboard, управляется пультом"
+msgid "Opens in Crumpet Browser, driven with your remote"
+msgstr "Открывается в Crumpet Browser, управляется пультом"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
@@ -2310,8 +2310,8 @@ msgid "Or sign in to GOG with your phone"
 msgstr "Или войдите в GOG с телефона"
 
 msgctxt "TvShell"
-msgid "Or sign in to Steam in a browser (Longboard)"
-msgstr "Или войдите в Steam через браузер (Longboard)"
+msgid "Or sign in to Steam in a browser (Crumpet Browser)"
+msgstr "Или войдите в Steam через браузер (Crumpet Browser)"
 
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
@@ -3388,12 +3388,12 @@ msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "Войдите на странице GOG в открывшемся окне. Закройте его, чтобы остановить."
 
 msgctxt "SettingsCards"
-msgid "Sign in on Steam's page in Longboard, then choose to share your library."
-msgstr "Войдите на странице Steam в Longboard, затем разрешите доступ к своей библиотеке."
+msgid "Sign in on Steam's page in Crumpet Browser, then choose to share your library."
+msgstr "Войдите на странице Steam в Crumpet Browser, затем разрешите доступ к своей библиотеке."
 
 msgctxt "TvShell"
-msgid "Sign in on Steam's page in Longboard, then share your library"
-msgstr "Войдите на странице Steam в Longboard и разрешите доступ к библиотеке"
+msgid "Sign in on Steam's page in Crumpet Browser, then share your library"
+msgstr "Войдите на странице Steam в Crumpet Browser и разрешите доступ к библиотеке"
 
 msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."

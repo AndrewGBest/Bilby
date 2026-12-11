@@ -2288,8 +2288,8 @@ msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "OpenH264 Video Codec は Cisco Systems, Inc. が提供しています"
 
 msgctxt "TvShell"
-msgid "Opens in Longboard, driven with your remote"
-msgstr "Longboard で開き、リモコンで操作します"
+msgid "Opens in Crumpet Browser, driven with your remote"
+msgstr "Crumpet Browser で開き、リモコンで操作します"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
@@ -2304,8 +2304,8 @@ msgid "Or sign in to GOG with your phone"
 msgstr "またはスマートフォンで GOG にサインイン"
 
 msgctxt "TvShell"
-msgid "Or sign in to Steam in a browser (Longboard)"
-msgstr "またはブラウザー（Longboard）で Steam にサインイン"
+msgid "Or sign in to Steam in a browser (Crumpet Browser)"
+msgstr "またはブラウザー（Crumpet Browser）で Steam にサインイン"
 
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
@@ -3378,12 +3378,12 @@ msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "開いたウィンドウで GOG のページにサインインしてください。中止するにはウィンドウを閉じます。"
 
 msgctxt "SettingsCards"
-msgid "Sign in on Steam's page in Longboard, then choose to share your library."
-msgstr "Longboard で Steam のページにサインインし、ライブラリの共有を選んでください。"
+msgid "Sign in on Steam's page in Crumpet Browser, then choose to share your library."
+msgstr "Crumpet Browser で Steam のページにサインインし、ライブラリの共有を選んでください。"
 
 msgctxt "TvShell"
-msgid "Sign in on Steam's page in Longboard, then share your library"
-msgstr "Longboard で Steam のページにサインインし、ライブラリを共有"
+msgid "Sign in on Steam's page in Crumpet Browser, then share your library"
+msgstr "Crumpet Browser で Steam のページにサインインし、ライブラリを共有"
 
 msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."

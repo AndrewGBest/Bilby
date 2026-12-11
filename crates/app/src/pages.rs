@@ -7,10 +7,10 @@ use crate::text::{initials, kind_of, l, ratings_text};
 use crate::{i18n, App, AppCard, AppWindow, LibraryRow, Section, SourceChoice, Store, TvChoice, VersionChoice};
 use crumpet_fetch::catalog::UpdateStatus;
 use crumpet_fetch::index::Section as CoreSection;
-use crumpet_fetch::install;
 use crumpet_fetch::model::{age_label, date_from_unix, AppId, AppSummary, SourceKind};
 use crumpet_fetch::platform::FormFactor;
 use crumpet_fetch::state::now_unix;
+use crumpet_fetch_install::install;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::Ordering;
@@ -983,10 +983,9 @@ impl App {
         }
         // A web app on a computer whose browsers cannot give a website a window of its
         // own: said on its page, with a browser that can one press away. (A TV opens
-        // them in Longboard, which is made for it.)
+        // them in Crumpet Browser, which is made for it.)
         let mut web_note = String::new();
-        if id.starts_with("web:") && !self.opens_sites_in_longboard() && install::find_app_browser(&self.dirs).is_none()
-        {
+        if id.starts_with("web:") && !self.opens_sites_in_browser() && install::find_app_browser(&self.dirs).is_none() {
             let platform = self.platform.read().unwrap().clone();
             if let Some(browser) = install::app_browser_to_install(&platform, &available) {
                 helper = (browser.to_string(), "Install Chromium".to_string());
@@ -1005,14 +1004,14 @@ impl App {
         let mut another_kind = false;
         if helper.0.is_empty() && !own_page {
             let running = self.launchable(&id);
-            let placed = running.as_ref().and_then(|path| crumpet_fetch::needs::as_appimage(path));
+            let placed = running.as_ref().and_then(|path| crumpet_fetch_install::needs::as_appimage(path));
             another_kind = running.is_some() && placed.is_none();
             let offered = store.get_options().row_data(0).is_some_and(|option| option.label.contains("AppImage"));
             if placed.is_some() || offered {
                 let platform = self.platform.read().unwrap().clone();
                 let catalog = self.catalog();
                 let in_repositories = |package: &AppId| catalog.source_summary(package).is_ok();
-                if let Some(need) = crumpet_fetch::needs::for_appimage(
+                if let Some(need) = crumpet_fetch_install::needs::for_appimage(
                     &platform,
                     *self.fuse.read().unwrap(),
                     placed.as_deref(),

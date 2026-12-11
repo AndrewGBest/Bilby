@@ -3,8 +3,8 @@
 //!
 //! One test, in a file of its own: the language is one setting for the whole program.
 
-use crumpet_fetch::install::Dirs;
 use crumpet_fetch::Platform;
+use crumpet_fetch_install::install::Dirs;
 use crumpet_store::{build, i18n, Options, Shell, Store};
 use i_slint_backend_testing::ElementHandle;
 use slint::{ComponentHandle, Model};
@@ -140,8 +140,8 @@ fn every_language_says_everything_and_the_interface_follows_the_one_chosen() {
         config: root.join("config"),
         desktop: None,
     };
-    std::fs::create_dir_all(&dirs.config).unwrap();
-    let state = dirs.config.join("demo-state.json");
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
+    let state = dirs.config.join("store").join("demo-settings.json");
     std::fs::write(&state, r#"{"settings":{"welcomed":true}}"#).unwrap();
     let start = |language: Option<&str>| {
         let options = Options {

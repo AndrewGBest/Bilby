@@ -175,7 +175,7 @@ fn a_damaged_state_file_does_not_stop_the_app() {
         .unwrap()
         .flatten()
         .map(|entry| entry.path())
-        .find(|path| path.file_name().unwrap().to_string_lossy().starts_with("demo-state.json.corrupt-"))
+        .find(|path| path.file_name().unwrap().to_string_lossy().starts_with("demo-settings.json.corrupt-"))
         .expect("set aside");
     assert_eq!(std::fs::read_to_string(&set_aside).unwrap(), "{{{ not json");
     let said = s.store().get_toast().to_string();

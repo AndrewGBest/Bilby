@@ -10,7 +10,7 @@ use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, Store};
 use crumpet_fetch::model::{AppId, SourceKind};
-use crumpet_fetch::os::{self, Manager, Pending};
+use crumpet_fetch_install::os::{self, Manager, Pending};
 use slint::ComponentHandle;
 use std::path::PathBuf;
 use std::sync::Arc;

@@ -3,8 +3,8 @@
 
 use crumpet_fetch::demo::{self, DemoHttp};
 use crumpet_fetch::http::Http;
-use crumpet_fetch::install::Dirs;
 use crumpet_fetch::{Catalog, Error, Platform, Result};
+use crumpet_fetch_install::install::Dirs;
 use crumpet_store::{build, App, AppWindow, CatalogFactory, Options, Shell, Store};
 use slint::{ComponentHandle, Model};
 use std::path::Path;
@@ -75,8 +75,8 @@ fn start(root: &Path) -> Session {
         config: root.join("config"),
         desktop: None,
     };
-    std::fs::create_dir_all(&dirs.config).unwrap();
-    std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
+    std::fs::write(dirs.config.join("store").join("demo-settings.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
     let downloads = Arc::new(AtomicUsize::new(0));
     let counter = downloads.clone();
     let factory: CatalogFactory = Arc::new(move |platform, _settings, _dirs| {

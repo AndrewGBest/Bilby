@@ -11,11 +11,11 @@ use crate::settings::{
 };
 use crate::text::l;
 use crate::{askpass, i18n, osk, sound, App, AppWindow, Current, Elsewhere, Fact, Shell, Store, Theme, UpdateTable};
-use crumpet_fetch::install::{self, Dirs};
 use crumpet_fetch::model::{AppId, SourceKind};
 use crumpet_fetch::platform::FormFactor;
 use crumpet_fetch::state::{Settings, State};
 use crumpet_fetch::{Error, Platform};
+use crumpet_fetch_install::install::{self, Dirs};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -32,7 +32,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         crumpet_fetch::http::keep_resume_notes_in(&dirs.cache.join("resume")); // (not shown)
     }
     // Parcels left from a run that ended mid-install are of no use to this one.
-    crumpet_fetch::install::sweep_parcels(&dirs);
+    crumpet_fetch_install::install::sweep_parcels(&dirs);
     // The made-up catalog and a preview of another device never look at what is
     // really on this computer: not at its Flatpaks either, which would otherwise
     // turn up in a made-up library, even a phone's. (A test brings folders of its own.)
@@ -53,28 +53,25 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         eprintln!("crumpet-store: moved Crumpet Store's settings, library, cache and downloads to Crumpet's folders");
     }
     // The demo catalog gets its own library so fictional apps never mix with real ones.
-    let state_path = options
-        .state_file
-        .clone()
-        .unwrap_or_else(|| dirs.config.join(if options.demo { "demo-state.json" } else { "state.json" }));
+    let state_path = crate::files_of(options, &dirs);
     let (mut state, opened) = State::open(&state_path);
     // Sign-ins are kept in the system's keyring where one answers. Only the real
     // device asks it: the demo and a preview of another device keep to a file of their
     // own, and a test says where.
     let real = options.platform.is_none() && !options.demo;
     if real && state.settings.keys_id.is_empty() {
-        state.settings.keys_id = crumpet_fetch::sync::new_device_id();
+        state.settings.keys_id = crumpet_fetch_accounts::sync::new_device_id();
     }
-    let vault: Arc<dyn crumpet_fetch::secrets::Vault> = match &options.vault {
+    let vault: Arc<dyn crumpet_fetch_accounts::secrets::Vault> = match &options.vault {
         Some(vault) => vault.clone(),
-        None if real => crumpet_fetch::secrets::open(&dirs.config, &state.settings.keys_id),
-        None => Arc::new(crumpet_fetch::secrets::FileVault::new(dirs.config.join("secrets.json"))),
+        None if real => crumpet_fetch_accounts::secrets::open(&dirs.config, &state.settings.keys_id),
+        None => Arc::new(crumpet_fetch_accounts::secrets::FileVault::new(dirs.config.join("secrets.json"))),
     };
-    let keeper = crumpet_fetch::secrets::Keeper::new(vault);
-    keeper.fill(&mut state.settings, crumpet_fetch::secrets::AT_START);
+    let keeper = crumpet_fetch_accounts::secrets::Keeper::new(vault);
+    keeper.fill(&mut state.settings, crumpet_fetch_accounts::secrets::AT_START);
     // Worth saying only where a keyring could be had: a phone keeps each app's files
     // from the others by itself.
-    let keys_in_file = keeper.place() == crumpet_fetch::secrets::Place::File
+    let keys_in_file = keeper.place() == crumpet_fetch_accounts::secrets::Place::File
         && (real || options.vault.is_some())
         && !matches!(platform.os, crumpet_fetch::platform::Os::Android | crumpet_fetch::platform::Os::Ios);
     // A list of the person's own that they added over plain http, having been asked
@@ -151,17 +148,18 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     let pretend = options.demo || options.platform.is_some();
     crumpet_fetch::icons::forget_moved(&dirs.cache.join("icons"));
     crumpet_fetch::icons::forget_small(&dirs.cache.join("icons"));
-    let host: Arc<dyn crumpet_fetch::os::Host> = match &options.host {
+    let host: Arc<dyn crumpet_fetch_install::os::Host> = match &options.host {
         Some(host) => host.clone(),
-        None if pretend => Arc::new(crumpet_fetch::os::demo_host(&platform)),
+        None if pretend => Arc::new(crumpet_fetch_install::os::demo_host(&platform)),
         None => match &asking {
-            Some(asking) => {
-                Arc::new(askpass::AskingHost { inner: crumpet_fetch::os::RealHost, elevate: asking.elevate.clone() })
-            }
-            None => Arc::new(crumpet_fetch::os::RealHost),
+            Some(asking) => Arc::new(askpass::AskingHost {
+                inner: crumpet_fetch_install::os::RealHost,
+                elevate: asking.elevate.clone(),
+            }),
+            None => Arc::new(crumpet_fetch_install::os::RealHost),
         },
     };
-    let mut system = crumpet_fetch::os::describe(host.as_ref(), &platform);
+    let mut system = crumpet_fetch_install::os::describe(host.as_ref(), &platform);
     if pretend && !options.demo && options.host.is_none() {
         system.note = format!("This is a preview of another device, so these details are made up. {}", system.note);
     }
@@ -256,13 +254,13 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             || (cfg!(not(target_os = "android")) && crate::accounts::signin_command().is_some()),
         // The demo is a made-up device with everything in place, unless told otherwise.
         fuse: std::sync::RwLock::new(options.fuse.unwrap_or_else(|| match options.demo {
-            true => crumpet_fetch::needs::Fuse { library: true, mounter: true },
-            false => crumpet_fetch::needs::fuse_here(),
+            true => crumpet_fetch_install::needs::Fuse { library: true, mounter: true },
+            false => crumpet_fetch_install::needs::fuse_here(),
         })),
         fuse_given: options.fuse.is_some() || options.demo,
         layering: options.layering.clone().or_else(|| match options.demo {
             true => None,
-            false => crumpet_fetch::needs::layering_here(),
+            false => crumpet_fetch_install::needs::layering_here(),
         }),
         fuse_staged: std::sync::atomic::AtomicBool::new(false),
         fuse_just_staged: std::sync::atomic::AtomicBool::new(false),
@@ -621,7 +619,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.cloud_saves(ui, &id, None)
     });
     on!(on_cloud_saves_sync, |app, ui, keep| {
-        use crumpet_fetch::gog_saves::Keep;
+        use crumpet_fetch_install::gog_saves::Keep;
         let id = ui.global::<Store>().get_app().id.to_string();
         let keep = match keep {
             1 => Keep::ThisDevice,
@@ -785,8 +783,11 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     });
     on!(on_set_windows_proton, |app, ui, which| {
         app.change_windows(ui, None, |choices| {
-            choices.proton =
-                if which == 1 { crumpet_fetch::winrun::Proton::Ge } else { crumpet_fetch::winrun::Proton::Unset };
+            choices.proton = if which == 1 {
+                crumpet_fetch_install::winrun::Proton::Ge
+            } else {
+                crumpet_fetch_install::winrun::Proton::Unset
+            };
         });
     });
     on!(on_set_windows_overlay, |app, ui, on| {
@@ -796,7 +797,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         app.change_windows(ui, None, |choices| choices.gamemode = on.then_some(true));
     });
     on!(on_set_windows_app, |app, ui, id, proton, overlay| {
-        use crumpet_fetch::winrun::Proton;
+        use crumpet_fetch_install::winrun::Proton;
         app.change_windows(ui, Some(&id), |choices| {
             choices.proton = match proton {
                 1 => Proton::Standard,
@@ -814,7 +815,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         let opened = app
             .windows_folder(&id)
             .ok_or_else(|| Error::Unsupported("That Windows app is not installed.".to_string()))
-            .and_then(|folder| crumpet_fetch::winrun::open_tool(&app.dirs, &folder, "winecfg"));
+            .and_then(|folder| crumpet_fetch_install::winrun::open_tool(&app.dirs, &folder, "winecfg"));
         match opened {
             Ok(()) => app.toast(ui, "Opening its Windows settings…", false),
             Err(e) => app.toast(ui, &e.to_string(), true),
@@ -982,7 +983,7 @@ fn own_torrent_client(
     #[cfg(not(target_os = "android"))]
     {
         use crumpet_fetch::torrent::Client;
-        let client = Arc::new(crumpet_fetch::torrent_client::Own::new(&folders.0, &folders.1));
+        let client = Arc::new(crumpet_fetch_install::torrent_client::Own::new(&folders.0, &folders.1));
         client.share_when_done(share);
         // What was being fetched when Crumpet Store was last closed goes on, apart from
         // the window opening: where there was nothing, nothing is started.

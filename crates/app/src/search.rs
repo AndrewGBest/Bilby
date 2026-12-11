@@ -298,7 +298,7 @@ impl App {
             self.job(
                 move |app| {
                     let http = app.catalog().http();
-                    let found = crumpet_fetch::qbittorrent::sign_in(http.as_ref(), &connection)
+                    let found = crumpet_fetch_install::qbittorrent::sign_in(http.as_ref(), &connection)
                         .and_then(|session| session.search(&asked, std::time::Duration::from_secs(20)))
                         .unwrap_or_default();
                     crumpet_fetch::source::torrent::found_by_site_as_apps(&found, 20)

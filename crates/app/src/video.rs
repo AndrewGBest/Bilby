@@ -2,7 +2,7 @@
 //!
 //! The stream is fetched a piece at a time and decoded here, away from the
 //! interface: the pictures by Cisco's OpenH264 (fetched from Cisco the first time, see
-//! `crumpet_fetch::openh264`), the sound by Symphonia's AAC decoder. Decoded
+//! `crumpet_fetch_install::openh264`), the sound by Symphonia's AAC decoder. Decoded
 //! pictures wait in a short queue; a timer on the interface's side shows each one when
 //! its moment comes, by a clock that starts with the first picture and the sound.
 //!
@@ -320,7 +320,8 @@ impl App {
                 let from_piece = piece.min(seen.segments.len());
                 let coming =
                     ahead(http.clone(), folder.clone(), seen.segments[from_piece..].to_vec(), stop_too.clone());
-                let cisco = crumpet_fetch::openh264::fetch(http.as_ref(), &codecs).map_err(|e| e.to_string())?;
+                let cisco =
+                    crumpet_fetch_install::openh264::fetch(http.as_ref(), &codecs).map_err(|e| e.to_string())?;
                 pictures(
                     http.as_ref(),
                     &folder,

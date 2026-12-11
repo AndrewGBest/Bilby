@@ -10,7 +10,8 @@
 
 use crate::text::l;
 use crate::{App, AppWindow, Store};
-use crumpet_fetch::{secrets, Error};
+use crumpet_fetch::Error;
+use crumpet_fetch_accounts::secrets;
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
 use std::sync::Arc;

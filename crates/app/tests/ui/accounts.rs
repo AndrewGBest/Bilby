@@ -63,8 +63,10 @@ fn a_gog_games_saves_are_kept_in_step_with_gogs_cloud_and_never_overwritten_unas
     s.store().set_page(3);
     s.click("Sign in to GOG");
     // Starfall Tactics, set up here through Proton, with a save of its own.
-    let folder =
-        crumpet_fetch::winrun::folder_for(&s.dirs, &crumpet_fetch::install::gog::name_of(1207658924, "windows"));
+    let folder = crumpet_fetch_install::winrun::folder_for(
+        &s.dirs,
+        &crumpet_fetch_install::install::gog::name_of(1207658924, "windows"),
+    );
     let game = folder.join("prefix").join("drive_c").join("GOG Games").join("Starfall Tactics");
     std::fs::create_dir_all(game.join("Saves")).unwrap();
     std::fs::write(game.join("goggame-1207658924.info"), "{}").unwrap();
@@ -503,9 +505,9 @@ fn licences_an_install_accepts_are_shown_asked_about_once_and_kept_to_read() {
 /// A keyring that takes nothing.
 struct Refusing;
 
-impl crumpet_fetch::secrets::Vault for Refusing {
-    fn place(&self) -> crumpet_fetch::secrets::Place {
-        crumpet_fetch::secrets::Place::Keyring
+impl crumpet_fetch_accounts::secrets::Vault for Refusing {
+    fn place(&self) -> crumpet_fetch_accounts::secrets::Place {
+        crumpet_fetch_accounts::secrets::Place::Keyring
     }
     fn get(&self, _: &str) -> crumpet_fetch::Result<Option<String>> {
         Ok(None)
@@ -540,7 +542,7 @@ fn a_gog_key_that_cannot_be_kept_is_not_a_sign_in() {
     store.invoke_gog_signin();
     assert!(!store.get_gog_signed_in(), "{}", store.get_toast());
     assert!(store.get_toast().starts_with("Could not sign in to GOG:"), "{}", store.get_toast());
-    assert!(State::load(&dirs.config.join("demo-state.json")).gog.is_none());
+    assert!(State::load(&crumpet_fetch::state::Files::of(&dirs.config, "store", true)).gog.is_none());
 }
 
 #[test]

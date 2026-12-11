@@ -2,8 +2,8 @@
 //! German translation, and nothing the code says goes untranslated. Its own test
 //! program, since the language in use is one for the whole program.
 
-use crumpet_fetch::install::Dirs;
 use crumpet_fetch::Platform;
+use crumpet_fetch_install::install::Dirs;
 use crumpet_store::{build, i18n, Options, Shell, Store};
 use i_slint_backend_testing::ElementQuery;
 use slint::ComponentHandle;
@@ -47,8 +47,8 @@ fn every_page_is_in_german() {
         config: root.join("config"),
         desktop: None,
     };
-    std::fs::create_dir_all(&dirs.config).unwrap();
-    std::fs::write(dirs.config.join("demo-state.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
+    std::fs::write(dirs.config.join("store").join("demo-settings.json"), r#"{"settings":{"welcomed":true}}"#).unwrap();
     let options = Options {
         demo: true,
         inline: true,

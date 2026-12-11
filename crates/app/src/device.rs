@@ -40,8 +40,8 @@ pub enum SystemPart {
 }
 
 impl SystemPart {
-    fn takes(self, manager: crumpet_fetch::os::Manager) -> bool {
-        let firmware = manager == crumpet_fetch::os::Manager::Firmware;
+    fn takes(self, manager: crumpet_fetch_install::os::Manager) -> bool {
+        let firmware = manager == crumpet_fetch_install::os::Manager::Firmware;
         match self {
             SystemPart::Everything => true,
             SystemPart::Packages => !firmware,
@@ -91,7 +91,7 @@ impl App {
         store.set_system_updates(ModelRc::new(VecModel::from(rows)));
         // How many of them are firmware, and how many the system's own: each has its
         // button.
-        let firmware = pending.iter().filter(|p| p.manager == crumpet_fetch::os::Manager::Firmware).count();
+        let firmware = pending.iter().filter(|p| p.manager == crumpet_fetch_install::os::Manager::Firmware).count();
         store.set_system_firmware(firmware as i32);
         store.set_system_packages((pending.len() - firmware) as i32);
         // (Kept in step here too: this is shown again whenever a check comes back.)
@@ -162,10 +162,10 @@ impl App {
         self.job(
             move |app| {
                 let refreshed = match stale {
-                    true => crumpet_fetch::os::refresh_lists(app.host.as_ref(), &app.system, &mut |_| {}),
+                    true => crumpet_fetch_install::os::refresh_lists(app.host.as_ref(), &app.system, &mut |_| {}),
                     false => Ok(()),
                 };
-                (refreshed, crumpet_fetch::os::check(app.host.as_ref(), &app.system))
+                (refreshed, crumpet_fetch_install::os::check(app.host.as_ref(), &app.system))
             },
             move |app, ui, (refreshed, check)| {
                 // The Library's card for the device says what was found.
@@ -192,7 +192,7 @@ impl App {
                 // rest is the person's to finish.
                 // (Firmware aside: it is never installed with nobody there, and its
                 // waiting does not hold up what can be.)
-                let waiting: Vec<crumpet_fetch::os::Manager> = {
+                let waiting: Vec<crumpet_fetch_install::os::Manager> = {
                     let check = app.system_check.lock().unwrap();
                     check
                         .as_ref()
@@ -200,7 +200,7 @@ impl App {
                             c.pending
                                 .iter()
                                 .map(|p| p.manager)
-                                .filter(|manager| *manager != crumpet_fetch::os::Manager::Firmware)
+                                .filter(|manager| *manager != crumpet_fetch_install::os::Manager::Firmware)
                                 .collect()
                         })
                         .unwrap_or_default()
@@ -224,7 +224,7 @@ impl App {
                 return;
             }
             app.job(
-                |app| crumpet_fetch::os::check(app.host.as_ref(), &app.system),
+                |app| crumpet_fetch_install::os::check(app.host.as_ref(), &app.system),
                 |app, ui, check| {
                     // Something else took over meanwhile (an update started from here).
                     if !app.system_check.lock().unwrap().as_ref().is_some_and(|c| c.installing) {
@@ -264,7 +264,7 @@ impl App {
         }
         // Only what was asked for. (With nothing of that part waiting there is nothing
         // to do: an empty list would mean "run every tool".)
-        let wanted: Vec<crumpet_fetch::os::Pending> = self
+        let wanted: Vec<crumpet_fetch_install::os::Pending> = self
             .system_check
             .lock()
             .unwrap()
@@ -285,43 +285,44 @@ impl App {
             move |app| {
                 let what = "Updating the system"; // (not shown)
                 let mut log = UpdateLog::start(&app.dirs, what, inline, weak.clone());
-                let mut progress = crumpet_fetch::os::Progress::new(waiting);
+                let mut progress = crumpet_fetch_install::os::Progress::new(waiting);
                 let mut shown = (-1, String::new());
-                let result = crumpet_fetch::os::update_waiting(app.host.as_ref(), &app.system, &pending, &mut |line| {
-                    log.line(line);
-                    // How far it has got and what it is on, sent to the screen when
-                    // either changes.
-                    let percent = (progress.line(line) * 100.0) as i32;
-                    // What it is on: a name where one can be read, else what it
-                    // just said, so that something is seen to be happening.
-                    let said: String = line.trim().chars().take(70).collect();
-                    let step = system_step(line)
-                        .or_else(|| (said.chars().filter(|c| c.is_alphabetic()).count() > 3).then_some(said))
-                        .unwrap_or_else(|| shown.1.clone());
-                    if (percent, &step) == (shown.0, &shown.1) {
-                        return;
-                    }
-                    shown = (percent, step.clone());
-                    let set = move |ui: AppWindow| {
-                        let store = ui.global::<Store>();
-                        store.set_system_progress(percent as f32 / 100.0);
-                        store.set_system_step(l(step.as_str()));
-                    };
-                    if inline {
-                        if let Some(ui) = weak.upgrade() {
-                            set(ui);
+                let result =
+                    crumpet_fetch_install::os::update_waiting(app.host.as_ref(), &app.system, &pending, &mut |line| {
+                        log.line(line);
+                        // How far it has got and what it is on, sent to the screen when
+                        // either changes.
+                        let percent = (progress.line(line) * 100.0) as i32;
+                        // What it is on: a name where one can be read, else what it
+                        // just said, so that something is seen to be happening.
+                        let said: String = line.trim().chars().take(70).collect();
+                        let step = system_step(line)
+                            .or_else(|| (said.chars().filter(|c| c.is_alphabetic()).count() > 3).then_some(said))
+                            .unwrap_or_else(|| shown.1.clone());
+                        if (percent, &step) == (shown.0, &shown.1) {
+                            return;
                         }
-                    } else {
-                        let weak = weak.clone();
-                        let _ = slint::invoke_from_event_loop(move || {
+                        shown = (percent, step.clone());
+                        let set = move |ui: AppWindow| {
+                            let store = ui.global::<Store>();
+                            store.set_system_progress(percent as f32 / 100.0);
+                            store.set_system_step(l(step.as_str()));
+                        };
+                        if inline {
                             if let Some(ui) = weak.upgrade() {
                                 set(ui);
                             }
-                        });
-                    }
-                });
+                        } else {
+                            let weak = weak.clone();
+                            let _ = slint::invoke_from_event_loop(move || {
+                                if let Some(ui) = weak.upgrade() {
+                                    set(ui);
+                                }
+                            });
+                        }
+                    });
                 log.end(&result);
-                (result, log.tail(), crumpet_fetch::os::check(app.host.as_ref(), &app.system))
+                (result, log.tail(), crumpet_fetch_install::os::check(app.host.as_ref(), &app.system))
             },
             move |app, ui, (result, log, check)| {
                 let restart = check.restart_needed;
@@ -394,7 +395,7 @@ impl UpdateLog {
     /// Begin a log, in a new file named for the moment. Older ones are kept, up to
     /// ten. Where the file cannot be made, the update goes on without one.
     pub(crate) fn start(
-        dirs: &crumpet_fetch::install::Dirs,
+        dirs: &crumpet_fetch_install::install::Dirs,
         what: &str,
         inline: bool,
         ui: slint::Weak<AppWindow>,

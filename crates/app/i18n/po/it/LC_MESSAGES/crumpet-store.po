@@ -2291,8 +2291,8 @@ msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "Codec video OpenH264 fornito da Cisco Systems, Inc."
 
 msgctxt "TvShell"
-msgid "Opens in Longboard, driven with your remote"
-msgstr "Si apre in Longboard, da usare con il telecomando"
+msgid "Opens in Crumpet Browser, driven with your remote"
+msgstr "Si apre in Crumpet Browser, da usare con il telecomando"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
@@ -2307,8 +2307,8 @@ msgid "Or sign in to GOG with your phone"
 msgstr "Oppure accedi a GOG con il telefono"
 
 msgctxt "TvShell"
-msgid "Or sign in to Steam in a browser (Longboard)"
-msgstr "Oppure accedi a Steam in un browser (Longboard)"
+msgid "Or sign in to Steam in a browser (Crumpet Browser)"
+msgstr "Oppure accedi a Steam in un browser (Crumpet Browser)"
 
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
@@ -3383,12 +3383,12 @@ msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "Accedi dalla pagina di GOG nella finestra che si è aperta. Chiudila per interrompere."
 
 msgctxt "SettingsCards"
-msgid "Sign in on Steam's page in Longboard, then choose to share your library."
-msgstr "Accedi dalla pagina di Steam in Longboard, poi scegli di condividere la tua libreria."
+msgid "Sign in on Steam's page in Crumpet Browser, then choose to share your library."
+msgstr "Accedi dalla pagina di Steam in Crumpet Browser, poi scegli di condividere la tua libreria."
 
 msgctxt "TvShell"
-msgid "Sign in on Steam's page in Longboard, then share your library"
-msgstr "Accedi dalla pagina di Steam in Longboard, poi condividi la tua libreria"
+msgid "Sign in on Steam's page in Crumpet Browser, then share your library"
+msgstr "Accedi dalla pagina di Steam in Crumpet Browser, poi condividi la tua libreria"
 
 msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."

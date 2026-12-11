@@ -4,7 +4,8 @@
 use crate::pictures::code_image;
 use crate::{App, AppWindow, Shell, Store};
 use crumpet_fetch::model::{AppId, SourceKind};
-use crumpet_fetch::{install, Error};
+use crumpet_fetch::Error;
+use crumpet_fetch_install::install;
 use slint::{ComponentHandle, SharedString};
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex};
@@ -105,7 +106,7 @@ pub(crate) fn signin_window(site: &str, data_dir: &std::path::Path) -> crumpet_f
 
 /// What the account owns and how long each was played, as one line of the kind a
 /// sign-in's window hands back: so that both ways are taken the same way.
-fn serde_line(account: &crumpet_fetch::steam_account::Account) -> String {
+fn serde_line(account: &crumpet_fetch_accounts::steam_account::Account) -> String {
     let mut line = serde_json::json!({ "steamid": account.steamid, "owned": account.owned, "played": account.played });
     if let Some(wishlist) = &account.wishlist {
         line["wishlist"] = serde_json::json!(wishlist);
@@ -113,16 +114,16 @@ fn serde_line(account: &crumpet_fetch::steam_account::Account) -> String {
     line.to_string()
 }
 
-/// The file Longboard's answer to a GOG sign-in comes back in, in the folder kept
+/// The file Crumpet Browser's answer to a GOG sign-in comes back in, in the folder kept
 /// for such answers.
 const GOG_HAND_BACK: &str = "gog.json"; // (not shown)
 
-/// How asking Longboard to sign the person in to GOG went.
-enum ViaLongboard {
+/// How asking Crumpet Browser to sign the person in to GOG went.
+enum ViaBrowser {
     /// Not a TV: it was not asked.
     NotTried,
     /// It answered: a code, a no, or (never saying it was asked) that it is too old.
-    Answered(crumpet_fetch::gog_account::HandedBack),
+    Answered(crumpet_fetch_accounts::gog_account::HandedBack),
     /// It is not here, and installing it needs the PIN nobody was asked for.
     NeedsPin,
     /// It could not be fetched or started, and why.
@@ -135,7 +136,7 @@ impl App {
     /// The keyrings this system can install, its own desktop's first.
     pub(crate) fn keyrings_to_offer(&self) -> Vec<crumpet_fetch::model::AppSummary> {
         let catalog = self.catalog();
-        let mut apps = crumpet_fetch::secrets::keyring_apps(
+        let mut apps = crumpet_fetch_accounts::secrets::keyring_apps(
             &catalog.active_sources(),
             &self.platform.read().unwrap(),
             self.plasma,
@@ -177,7 +178,7 @@ impl App {
     /// `writes`: only ever at the moment they ask Crumpet Store to file something for them
     /// (see `same`), which is then sent as soon as the leave is given.
     pub(crate) fn github_signin_for(self: &Arc<Self>, ui: &AppWindow, writes: bool) {
-        use crumpet_fetch::github_login::{self, Poll};
+        use crumpet_fetch_accounts::github_login::{self, Poll};
         let scope = if writes { github_login::WRITES } else { "" };
         let generation = self.signin_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
@@ -285,32 +286,32 @@ impl App {
     /// settings, the key where sign-ins are kept.
     pub fn gog_signin(self: &Arc<Self>, ui: &AppWindow) {
         let generation = self.gog_generation.fetch_add(1, Ordering::SeqCst) + 1;
-        let via_longboard = ui.global::<Store>().get_shell() == Shell::Tv;
+        let via_browser = ui.global::<Store>().get_shell() == Shell::Tv;
         ui.global::<Store>().set_gog_state(1);
         // Nothing of an earlier try is left to be taken for this one's answer.
         self.forget_gog_hand_back();
         let me = self.clone();
         self.job(
-            move |app| -> crumpet_fetch::Result<Option<(crumpet_fetch::gog_account::Account, String)>> {
-                use crumpet_fetch::gog_account;
-                // On a TV, GOG's sign-in page is shown by Longboard, which a remote can
-                // drive; where the Longboard here is from before it knew how, or
+            move |app| -> crumpet_fetch::Result<Option<(crumpet_fetch_accounts::gog_account::Account, String)>> {
+                use crumpet_fetch_accounts::gog_account;
+                // On a TV, GOG's sign-in page is shown by Crumpet Browser, which a remote can
+                // drive; where the Crumpet Browser here is from before it knew how, or
                 // anywhere else, in the store's own small window.
-                let asked = match via_longboard {
-                    true => app.gog_ask_longboard(generation),
-                    false => ViaLongboard::NotTried,
+                let asked = match via_browser {
+                    true => app.gog_ask_browser(generation),
+                    false => ViaBrowser::NotTried,
                 };
                 let code = match asked {
-                    ViaLongboard::Answered(gog_account::HandedBack::Code(code)) => code,
-                    ViaLongboard::Answered(gog_account::HandedBack::Declined) => return Ok(None),
-                    // Longboard could not do it, for whatever reason: said, and the
+                    ViaBrowser::Answered(gog_account::HandedBack::Code(code)) => code,
+                    ViaBrowser::Answered(gog_account::HandedBack::Declined) => return Ok(None),
+                    // Crumpet Browser could not do it, for whatever reason: said, and the
                     // store's own window opened, which is what a TV had before.
                     other => {
                         let why = match other {
-                            ViaLongboard::Answered(_) => Some("The Longboard on this TV is from before it could sign you in to GOG. Update Longboard to sign in with the remote. The sign-in window is opening instead.".to_string()),
-                            ViaLongboard::NeedsPin => Some("Longboard, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.".to_string()),
-                            ViaLongboard::Failed(e) => Some(format!("Longboard could not be used to sign in ({e}). The sign-in window is opening instead.")),
-                            ViaLongboard::NotTried => None,
+                            ViaBrowser::Answered(_) => Some("The Crumpet Browser on this TV is from before it could sign you in to GOG. Update Crumpet Browser to sign in with the remote. The sign-in window is opening instead.".to_string()),
+                            ViaBrowser::NeedsPin => Some("Crumpet Browser, which a remote can drive, is not on this TV, and installing it needs this device's PIN. The sign-in window is opening instead.".to_string()),
+                            ViaBrowser::Failed(e) => Some(format!("Crumpet Browser could not be used to sign in ({e}). The sign-in window is opening instead.")),
+                            ViaBrowser::NotTried => None,
                         };
                         if let Some(why) = why {
                             let me = me.clone();
@@ -323,7 +324,7 @@ impl App {
                 gog_account::library(app.catalog().http().as_ref(), &code).map(Some)
             },
             move |app, ui, result| {
-                // A Longboard fetched for this is the person's now, in their library.
+                // A Crumpet Browser fetched for this is the person's now, in their library.
                 app.record_fetched(ui);
                 if app.gog_generation.load(Ordering::SeqCst) != generation {
                     return;
@@ -358,12 +359,12 @@ impl App {
     }
 
     /// A sign-in to GOG has ended, however it was done (the store's own window,
-    /// Longboard, the person's phone): with the account and GOG's key, with nothing
+    /// Crumpet Browser, the person's phone): with the account and GOG's key, with nothing
     /// (closed or called off), or with an error.
     fn gog_signed_in(
         self: &Arc<Self>,
         ui: &AppWindow,
-        result: crumpet_fetch::Result<Option<(crumpet_fetch::gog_account::Account, String)>>,
+        result: crumpet_fetch::Result<Option<(crumpet_fetch_accounts::gog_account::Account, String)>>,
     ) {
         let store = ui.global::<Store>();
         store.set_gog_state(0);
@@ -375,7 +376,7 @@ impl App {
                 // called off meanwhile: put away earlier, a key would be left there
                 // with nobody signed in. And not kept, the person is not signed in:
                 // half would be worse.
-                if let Err(e) = self.keeper.put(crumpet_fetch::secrets::GOG, &lasting) {
+                if let Err(e) = self.keeper.put(crumpet_fetch_accounts::secrets::GOG, &lasting) {
                     return self.toast(ui, &format!("Could not sign in to GOG: {e}"), true);
                 }
                 let count = account.owned.len();
@@ -402,10 +403,11 @@ impl App {
     /// Sign in to GOG on a TV with the person's phone: the TV shows a code to scan,
     /// the phone signs in on GOG's own page in its own browser, and what GOG's
     /// sign-in ends with comes back sealed so that only this TV can read it (see
-    /// `crumpet_fetch::sealed`). For a TV with a remote and no keyboard, and for whoever
+    /// `crumpet_fetch_accounts::sealed`). For a TV with a remote and no keyboard, and for whoever
     /// would rather not type a password with one.
     pub fn gog_signin_phone(self: &Arc<Self>, ui: &AppWindow) {
-        use crumpet_fetch::{handoff, sealed};
+        use crumpet_fetch::handoff;
+        use crumpet_fetch_accounts::sealed;
         let generation = self.gog_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
         // The page the TV answers with itself says only where to look and that it worked.
@@ -434,8 +436,8 @@ impl App {
             scanned(&address);
         }
         self.job(
-            move |app| -> crumpet_fetch::Result<Option<(crumpet_fetch::gog_account::Account, String)>> {
-                use crumpet_fetch::gog_account;
+            move |app| -> crumpet_fetch::Result<Option<(crumpet_fetch_accounts::gog_account::Account, String)>> {
+                use crumpet_fetch_accounts::gog_account;
                 let started = std::time::Instant::now();
                 // The page answers for ten minutes; so long is waited, unless the
                 // person stops it first.
@@ -497,7 +499,7 @@ impl App {
         // An install may go on for most of the hour a key is good for: it gets one
         // that is new, or nearly.
         let access = self.gog_working_key(std::time::Duration::from_secs(5 * 60), true)?;
-        crumpet_fetch::gog_account::lend(&access);
+        crumpet_fetch_accounts::gog_account::lend(&access);
         Ok(())
     }
 
@@ -513,7 +515,7 @@ impl App {
         no_older_than: std::time::Duration,
         for_an_install: bool,
     ) -> crumpet_fetch::Result<String> {
-        use crumpet_fetch::{gog_account, secrets};
+        use crumpet_fetch_accounts::{gog_account, secrets};
         let _one_at_a_time = self.gog_renewing.lock().unwrap_or_else(|e| e.into_inner());
         let generation = self.gog_generation.load(Ordering::SeqCst);
         if let Some((access, had)) = self.gog_access.lock().unwrap().as_ref() {
@@ -535,7 +537,7 @@ impl App {
         // the working key in hand, and they are told, not left to find out.
         if let Err(e) = self.keeper.put(secrets::GOG, &keys.lasting) {
             if for_an_install {
-                crumpet_fetch::install::journal::note(format!(
+                crumpet_fetch_install::install::journal::note(format!(
                     "Your GOG sign-in could not be kept ({e}). This install goes on; sign in to GOG again in Settings before the next."
                 ));
             }
@@ -544,19 +546,19 @@ impl App {
         Ok(keys.access)
     }
 
-    /// Ask Longboard to sign the person in to GOG and hand back the one-time code
-    /// GOG's page ends with. Longboard asks the person first, in its own words. That
-    /// Longboard cannot be had or used (no such thing on this system, nothing to
+    /// Ask Crumpet Browser to sign the person in to GOG and hand back the one-time code
+    /// GOG's page ends with. Crumpet Browser asks the person first, in its own words. That
+    /// Crumpet Browser cannot be had or used (no such thing on this system, nothing to
     /// fetch it with, an error starting it) is an answer too, not a failed sign-in.
-    fn gog_ask_longboard(&self, generation: u64) -> ViaLongboard {
-        use crumpet_fetch::gog_account;
+    fn gog_ask_browser(&self, generation: u64) -> ViaBrowser {
+        use crumpet_fetch_accounts::gog_account;
         let going = || self.gog_generation.load(Ordering::SeqCst) == generation;
         // Installing is behind the PIN where one is set, and nobody was asked for it here.
-        if install::find_longboard(&self.dirs).is_none() && self.needs_pin_to_install("") {
-            return ViaLongboard::NeedsPin;
+        if install::find_tv_browser(&self.dirs).is_none() && self.needs_pin_to_install("") {
+            return ViaBrowser::NeedsPin;
         }
         let asked = (|| -> crumpet_fetch::Result<gog_account::HandedBack> {
-            let longboard = self.ensure_longboard(&mut |_, _| going())?;
+            let browser = self.ensure_browser(&mut |_, _| going())?;
             // The answer comes back as a file only this user can read, removed once read.
             let dir = self.dirs.cache.join("hand-back");
             std::fs::create_dir_all(&dir)?;
@@ -567,25 +569,25 @@ impl App {
             }
             let file = dir.join(GOG_HAND_BACK);
             self.forget_gog_hand_back();
-            (self.runner)(&longboard.program, &longboard.args_writing(&gog_account::longboard_args(&file), &dir))?;
-            // A Longboard that knows the request says so as soon as it has started.
+            (self.runner)(&browser.program, &browser.args_writing(&gog_account::browser_args(&file), &dir))?;
+            // A Crumpet Browser that knows the request says so as soon as it has started.
             // (Under test nothing is started, and nothing is waited for.)
             let understood_within = std::time::Duration::from_millis(if self.inline { 150 } else { 25_000 });
             gog_account::await_hand_back(&file, understood_within, std::time::Duration::from_secs(600), &going)
         })();
         self.forget_gog_hand_back();
         match asked {
-            Ok(answer) => ViaLongboard::Answered(answer),
-            // Stopped by the person while Longboard was being fetched: a no.
-            Err(Error::Cancelled) => ViaLongboard::Answered(gog_account::HandedBack::Declined),
-            Err(e) => ViaLongboard::Failed(e.to_string()),
+            Ok(answer) => ViaBrowser::Answered(answer),
+            // Stopped by the person while Crumpet Browser was being fetched: a no.
+            Err(Error::Cancelled) => ViaBrowser::Answered(gog_account::HandedBack::Declined),
+            Err(e) => ViaBrowser::Failed(e.to_string()),
         }
     }
 
-    /// Remove what a hand-back from Longboard may have left: its answer (GOG's
+    /// Remove what a hand-back from Crumpet Browser may have left: its answer (GOG's
     /// one-time code) and the mark that said it was asked. Done before asking, after
     /// the answer is read, when the person stops waiting, and on signing out: a
-    /// Longboard that answers late, to nobody, must not leave a code lying there.
+    /// Crumpet Browser that answers late, to nobody, must not leave a code lying there.
     fn forget_gog_hand_back(&self) {
         let dir = self.dirs.cache.join("hand-back");
         let _ = std::fs::remove_file(dir.join(GOG_HAND_BACK));
@@ -619,7 +621,7 @@ impl App {
         crate::achievements::clear_achievements_of(ui, gog);
         // Before the save, which writes down a key the keyring could not be told to
         // forget, to be forgotten at the next start.
-        self.keeper.forget(crumpet_fetch::secrets::GOG);
+        self.keeper.forget(crumpet_fetch_accounts::secrets::GOG);
         self.share_gog_library();
         self.update_state(ui, |state| state.gog = None);
         let _ = std::fs::remove_dir_all(self.dirs.config.join("gog-session"));
@@ -629,16 +631,16 @@ impl App {
     }
 
     /// Sign in to Steam on Steam's own page, to learn what the account owns. On a TV
-    /// the page is shown by Longboard, which a remote can drive; elsewhere in a small
+    /// the page is shown by Crumpet Browser, which a remote can drive; elsewhere in a small
     /// window of the store's own. Either way the store receives only the account's
     /// number and the ids of what it owns.
     pub fn steam_signin(self: &Arc<Self>, ui: &AppWindow) {
         let generation = self.steam_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
-        let via_longboard = store.get_shell() == Shell::Tv;
-        store.set_steam_state(if via_longboard { 2 } else { 1 });
+        let via_browser = store.get_shell() == Shell::Tv;
+        store.set_steam_state(if via_browser { 2 } else { 1 });
         self.job(
-            move |app| app.steam_ask(via_longboard, generation),
+            move |app| app.steam_ask(via_browser, generation),
             move |app, ui, result| {
                 app.record_fetched(ui);
                 if app.steam_generation.load(Ordering::SeqCst) != generation {
@@ -650,7 +652,7 @@ impl App {
                         app.steam_signed_in(ui, account);
                         // In Crumpet Store's own window: a key to keep the hours up to date
                         // can be had from Steam's page there, on the person's word.
-                        if !via_longboard {
+                        if !via_browser {
                             app.offer_steam_key(ui);
                         }
                     }
@@ -663,7 +665,7 @@ impl App {
     }
 
     /// What a finished Steam sign-in leaves behind, whichever way it was done.
-    pub fn steam_signed_in(self: &Arc<Self>, ui: &AppWindow, account: crumpet_fetch::steam_account::Account) {
+    pub fn steam_signed_in(self: &Arc<Self>, ui: &AppWindow, account: crumpet_fetch_accounts::steam_account::Account) {
         let count = account.owned.len();
         self.key_for_another_account(ui, &account.steamid);
         // Signed in just now: the next quiet look is a day away, and nothing is owed.
@@ -677,7 +679,7 @@ impl App {
     fn take_steam_account(
         self: &Arc<Self>,
         ui: &AppWindow,
-        account: crumpet_fetch::steam_account::Account,
+        account: crumpet_fetch_accounts::steam_account::Account,
         asked_again: bool,
     ) {
         // How long each game was played, where the sign-in learnt it: kept in a file
@@ -690,7 +692,7 @@ impl App {
                 let _ = std::fs::remove_file(&file);
             }
         } else {
-            let _ = crumpet_fetch::steam_played::keep(&file, &account.played);
+            let _ = crumpet_fetch_accounts::steam_played::keep(&file, &account.played);
         }
         self.store_played.lock().unwrap().retain(|id, _| !id.starts_with("steam:"));
         self.read_steam_playtime();
@@ -753,9 +755,9 @@ impl App {
                 let steamid = steamid.clone();
                 move |app| {
                     if keyed {
-                        if let Some(key) = app.keeper.take(crumpet_fetch::secrets::STEAM_KEY) {
+                        if let Some(key) = app.keeper.take(crumpet_fetch_accounts::secrets::STEAM_KEY) {
                             let http = app.catalog().http();
-                            match crumpet_fetch::steam_qr::owned_with_key(http.as_ref(), &key, &steamid) {
+                            match crumpet_fetch_accounts::steam_qr::owned_with_key(http.as_ref(), &key, &steamid) {
                                 Ok(account) => {
                                     let before = app.steam.read().unwrap().clone();
                                     return Ok(Some(serde_line(&account.keeping_what_was_owned(before.as_ref()))));
@@ -789,7 +791,8 @@ impl App {
                     Ok(Some(line)) => {
                         // Only the same account's word: the window's session could be
                         // someone else's after a sign-in another way.
-                        let Some(account) = crumpet_fetch::steam_account::parse(&line).filter(|a| a.steamid == steamid)
+                        let Some(account) =
+                            crumpet_fetch_accounts::steam_account::parse(&line).filter(|a| a.steamid == steamid)
                         else {
                             return;
                         };
@@ -812,7 +815,7 @@ impl App {
 
     /// Steam no longer took the key kept: said in Settings, and the key forgotten.
     fn say_key_refused(self: &Arc<Self>, ui: &AppWindow) {
-        self.keeper.forget(crumpet_fetch::secrets::STEAM_KEY);
+        self.keeper.forget(crumpet_fetch_accounts::secrets::STEAM_KEY);
         let _ = std::fs::remove_file(self.steam_key_marker());
         let store = ui.global::<Store>();
         store.set_steam_key_state(5);
@@ -822,7 +825,7 @@ impl App {
     /// Sign in to Steam with a code: draw it, and wait for the person to scan it with
     /// the Steam app on their phone and approve there.
     pub fn steam_signin_qr(self: &Arc<Self>, ui: &AppWindow) {
-        use crumpet_fetch::steam_qr;
+        use crumpet_fetch_accounts::steam_qr;
         let generation = self.steam_generation.fetch_add(1, Ordering::SeqCst) + 1;
         let store = ui.global::<Store>();
         store.set_steam_qr(slint::Image::default());
@@ -852,11 +855,11 @@ impl App {
     /// show what changed and ask again.
     pub(crate) fn steam_qr_wait(
         self: &Arc<Self>,
-        mut session: crumpet_fetch::steam_qr::Session,
+        mut session: crumpet_fetch_accounts::steam_qr::Session,
         generation: u64,
         since: std::time::Instant,
     ) {
-        use crumpet_fetch::steam_qr::{self, Poll};
+        use crumpet_fetch_accounts::steam_qr::{self, Poll};
         let shown = session.challenge_url.clone();
         self.job(
             move |app| {
@@ -908,11 +911,11 @@ impl App {
 
     pub(crate) fn steam_ask(
         &self,
-        via_longboard: bool,
+        via_browser: bool,
         generation: u64,
-    ) -> crumpet_fetch::Result<Option<crumpet_fetch::steam_account::Account>> {
-        use crumpet_fetch::steam_account;
-        if !via_longboard {
+    ) -> crumpet_fetch::Result<Option<crumpet_fetch_accounts::steam_account::Account>> {
+        use crumpet_fetch_accounts::steam_account;
+        if !via_browser {
             let line = (self.signin)("steam", &self.dirs.config.join("steam-session"))?;
             return line
                 .map(|line| {
@@ -923,13 +926,13 @@ impl App {
         let going = || self.steam_generation.load(Ordering::SeqCst) == generation;
         // Installing is behind the PIN where one is set, and nobody was asked for it here.
         // Never cleared: nobody was asked for the PIN for this.
-        if install::find_longboard(&self.dirs).is_none() && self.needs_pin_to_install("") {
+        if install::find_tv_browser(&self.dirs).is_none() && self.needs_pin_to_install("") {
             return Err(Error::Unsupported(
-                "On a TV you sign in to Steam in Longboard, a browser for TVs. Installing it needs this device's PIN: open Longboard's page, install it there, then sign in.".into(),
+                "On a TV you sign in to Steam in Crumpet Browser, a browser for TVs. Installing it needs this device's PIN: open Crumpet Browser's page, install it there, then sign in.".into(),
             ));
         }
         // Not there yet: fetched first, without the person having to go and get it.
-        let longboard = self.ensure_longboard(&mut |_, _| going())?;
+        let browser = self.ensure_browser(&mut |_, _| going())?;
         // The answer comes back as a file only this user can read, removed once read.
         let dir = self.dirs.cache.join("hand-back");
         std::fs::create_dir_all(&dir)?;
@@ -940,7 +943,7 @@ impl App {
         }
         let file = dir.join("steam.json");
         let _ = std::fs::remove_file(&file);
-        (self.runner)(&longboard.program, &longboard.args_writing(&steam_account::longboard_args(&file), &dir))?;
+        (self.runner)(&browser.program, &browser.args_writing(&steam_account::browser_args(&file), &dir))?;
         let answer = steam_account::await_hand_back(&file, std::time::Duration::from_secs(600), &going);
         let _ = std::fs::remove_file(&file);
         answer

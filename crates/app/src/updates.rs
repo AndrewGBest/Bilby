@@ -5,9 +5,9 @@ use crate::options::Options;
 use crate::text::{l, plural};
 use crate::{i18n, instance, App, AppWindow, Store, Waiting};
 use crumpet_fetch::catalog::UpdateStatus;
-use crumpet_fetch::install::{self, Dirs};
 use crumpet_fetch::model::{AppId, AppSummary, SourceKind};
 use crumpet_fetch::state::{now_unix, InstalledApp, State};
+use crumpet_fetch_install::install::{self, Dirs};
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -24,7 +24,7 @@ pub(crate) fn newer_own_copy(options: &Options) -> Option<PathBuf> {
         return None;
     }
     let dirs = options.dirs.clone().unwrap_or_else(Dirs::for_current_user);
-    let state = State::load(&options.state_file.clone().unwrap_or_else(|| dirs.config.join("state.json")));
+    let state = State::load(&crate::files_of(options, &dirs));
     let own = options
         .store_app
         .clone()
@@ -97,7 +97,7 @@ impl App {
         // (Firmware is not something the store would have installed by itself.)
         let system = check
             .as_ref()
-            .map(|c| c.pending.iter().filter(|p| p.manager != crumpet_fetch::os::Manager::Firmware).count())
+            .map(|c| c.pending.iter().filter(|p| p.manager != crumpet_fetch_install::os::Manager::Firmware).count())
             .unwrap_or(0);
         let device = check.as_ref().is_some_and(|c| c.restart_needed);
         let _ = ui;

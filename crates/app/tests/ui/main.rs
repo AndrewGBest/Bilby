@@ -8,10 +8,10 @@
 //! The tests are in the modules below, one per part of the store. What they share (a
 //! `Session` holding the window, and ways to press and find things in it) is here.
 
-use crumpet_fetch::install::Dirs;
 use crumpet_fetch::model::{AppId, AppSummary};
 use crumpet_fetch::state::State;
 use crumpet_fetch::Platform;
+use crumpet_fetch_install::install::Dirs;
 use crumpet_store::{
     build, App, AppCard, AppWindow, Options, PickLook, Shell, SourceChoice, Store, Theme, VersionChoice,
 };
@@ -46,7 +46,7 @@ struct Session {
     state_file: PathBuf,
     /// Files the store handed to "the system installer" (recorded, never launched).
     opened: Arc<Mutex<Vec<PathBuf>>>,
-    /// Programs the store started with arguments (Longboard, Flatpak): which, and with what.
+    /// Programs the store started with arguments (Crumpet Browser, Flatpak): which, and with what.
     web_opened: Arc<Mutex<Vec<(PathBuf, String)>>>,
     /// What the store put in the desktop's notifications.
     notified: Arc<Mutex<Vec<String>>>,
@@ -109,14 +109,19 @@ fn start_with(preset: &str, shell: Shell, seed: Option<&str>) -> Session {
 }
 
 /// The same, on a made-up machine of the test's own.
-fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn crumpet_fetch::os::Host>>) -> Session {
+fn start_on(
+    preset: &str,
+    shell: Shell,
+    seed: Option<&str>,
+    host: Option<Arc<dyn crumpet_fetch_install::os::Host>>,
+) -> Session {
     init_backend();
     crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let root = temp_root();
     let dirs = dirs_in(&root);
-    let state_file = dirs.config.join("demo-state.json");
+    let state_file = dirs.config.join("store").join("demo-settings.json");
     if let Some(json) = seed {
-        std::fs::create_dir_all(&dirs.config).unwrap();
+        std::fs::create_dir_all(dirs.config.join("store")).unwrap();
         // `{root}` in a seed stands for this session's own folder.
         std::fs::write(&state_file, json.replace("{root}", &root.display().to_string())).unwrap();
     }
@@ -130,7 +135,7 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
         let told = serde_json::json!(["github", "gitlab", "codeberg", "aur", "own", "recipe"]);
         let settings = state.as_object_mut().unwrap().entry("settings").or_insert_with(|| serde_json::json!({}));
         settings.as_object_mut().unwrap().insert("warned_sources".to_string(), told);
-        std::fs::create_dir_all(&dirs.config).unwrap();
+        std::fs::create_dir_all(dirs.config.join("store")).unwrap();
         std::fs::write(&state_file, state.to_string()).unwrap();
     }
     // A stand-in for the password prompt: it notes what it was asked to run and succeeds.
@@ -186,7 +191,7 @@ fn start_on(preset: &str, shell: Shell, seed: Option<&str>, host: Option<Arc<dyn
         notifier: Some(Arc::new(move |_title: &str, body: &str| said.lock().unwrap().push(body.to_string()))),
         runner: Some(Arc::new(move |program: &std::path::Path, args: &[String]| {
             web_record.lock().unwrap().push((program.to_path_buf(), args.join(" ")));
-            // A Longboard asked to hand something back: it says at once that it knows
+            // A Crumpet Browser asked to hand something back: it says at once that it knows
             // what was asked for, and the person agrees. A Steam library, or a
             // sign-in to GOG (GOG's one-time code).
             if let Some(to) = args.iter().find_map(|a| a.strip_prefix("--hand-back-to=")) {
@@ -389,7 +394,11 @@ impl Session {
     }
 
     fn saved(&self) -> State {
-        State::load(&self.state_file)
+        State::load(&crumpet_fetch::state::Files::of(
+            self.state_file.parent().unwrap().parent().unwrap(),
+            "store",
+            true,
+        ))
     }
 
     fn section_names(&self) -> Vec<(String, Vec<String>)> {
@@ -429,8 +438,8 @@ fn start_as_store_with(preset: &str, store_app: &str, seed: &str) -> Session {
     init_backend();
     let root = temp_root();
     let dirs = dirs_in(&root);
-    std::fs::create_dir_all(&dirs.config).unwrap();
-    std::fs::write(dirs.config.join("demo-state.json"), seed).unwrap();
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
+    std::fs::write(dirs.config.join("store").join("demo-settings.json"), seed).unwrap();
     let options = Options {
         demo: true,
         inline: true,
@@ -444,7 +453,7 @@ fn start_as_store_with(preset: &str, store_app: &str, seed: &str) -> Session {
     let (ui, app) = build(&options).unwrap();
     ui.window().set_size(slint::LogicalSize::new(1280.0, 2400.0));
     ui.show().unwrap();
-    let state_file = dirs.config.join("demo-state.json");
+    let state_file = dirs.config.join("store").join("demo-settings.json");
     Session { ui, app, dirs, state_file, opened: Arc::default(), web_opened: Arc::default(), notified: Arc::default() }
 }
 
@@ -523,8 +532,8 @@ fn start_unforced(preset: &str, seed: &str, controller: bool) -> (AppWindow, Arc
     // wait for every made-up picture to arrive step by step.
     crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
-    let state_file = dirs.config.join("demo-state.json");
-    std::fs::create_dir_all(&dirs.config).unwrap();
+    let state_file = dirs.config.join("store").join("demo-settings.json");
+    std::fs::create_dir_all(dirs.config.join("store")).unwrap();
     std::fs::write(&state_file, seed).unwrap();
     let options = Options {
         demo: true,

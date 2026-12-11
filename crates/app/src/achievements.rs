@@ -34,7 +34,10 @@ impl App {
         let id = id.to_string();
         self.job(
             move |app| {
-                let key = app.keeper.take(crumpet_fetch::secrets::STEAM_KEY).ok_or(crumpet_fetch::Error::Cancelled)?;
+                let key = app
+                    .keeper
+                    .take(crumpet_fetch_accounts::secrets::STEAM_KEY)
+                    .ok_or(crumpet_fetch::Error::Cancelled)?;
                 let http = app.catalog().http();
                 crumpet_fetch::achievements::steam(http.as_ref(), &key, &steamid, game, language)
             },
@@ -116,20 +119,20 @@ impl App {
     /// which is where GOG names it): learnt once a session, from what its cloud saves
     /// noted where they did, else from GOG. One look at a time at a game, with its
     /// saves': both unpack the same file.
-    fn gog_client_of(&self, game: u64) -> crumpet_fetch::Result<Option<crumpet_fetch::gog_saves::Client>> {
+    fn gog_client_of(&self, game: u64) -> crumpet_fetch::Result<Option<crumpet_fetch_install::gog_saves::Client>> {
         if let Some(known) = self.gog_clients.lock().unwrap().get(&game).cloned() {
             return Ok(known);
         }
         let lock = self.saves_locks.lock().unwrap().entry(game).or_default().clone();
         let _one_at_a_time = lock.lock().unwrap_or_else(|e| e.into_inner());
         let folder = self.dirs.cache.join("gog-saves");
-        let noted: Option<crumpet_fetch::gog_saves::Setup> =
+        let noted: Option<crumpet_fetch_install::gog_saves::Setup> =
             std::fs::read_to_string(folder.join(format!("{game}.json")))
                 .ok()
                 .and_then(|text| serde_json::from_str(&text).ok());
         let client = match noted {
             Some(setup) => setup.client,
-            None => crumpet_fetch::gog_saves::client_of(self.catalog().http().as_ref(), &folder, game)?,
+            None => crumpet_fetch_install::gog_saves::client_of(self.catalog().http().as_ref(), &folder, game)?,
         };
         self.gog_clients.lock().unwrap().insert(game, client.clone());
         Ok(client)
@@ -140,7 +143,7 @@ impl App {
     /// game does not ask GOG each time.
     fn gog_game_access(
         &self,
-        client: &crumpet_fetch::gog_saves::Client,
+        client: &crumpet_fetch_install::gog_saves::Client,
         generation: u64,
     ) -> crumpet_fetch::Result<(String, String)> {
         const FOR: std::time::Duration = std::time::Duration::from_secs(45 * 60);

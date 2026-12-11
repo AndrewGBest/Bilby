@@ -7,11 +7,11 @@ use crate::options::Picked;
 use crate::text::{l, plural};
 use crate::{App, AppWindow, Store, Waiting, ICON_PNG};
 use crumpet_fetch::catalog::UpdateStatus;
-use crumpet_fetch::install::{self, Action, Dirs};
 use crumpet_fetch::model::{AppId, AppSummary, SourceKind};
 use crumpet_fetch::platform::{FormFactor, Os};
 use crumpet_fetch::state::{now_unix, InstalledApp};
 use crumpet_fetch::Error;
+use crumpet_fetch_install::install::{self, Action, Dirs};
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -75,7 +75,7 @@ impl App {
                     &mut progress,
                 );
                 if from_gog {
-                    crumpet_fetch::gog_account::take_back();
+                    crumpet_fetch_accounts::gog_account::take_back();
                 }
                 done
             },
@@ -425,10 +425,10 @@ impl App {
                     }
                     !cancel.load(Ordering::SeqCst)
                 };
-                // A website on a TV opens in Longboard: fetched first when it is not there.
+                // A website on a TV opens in Crumpet Browser: fetched first when it is not there.
                 let on_a_tv = work_option.asset.info.as_ref().is_some_and(|info| info.tv);
                 if work_option.plan.action == Action::WebApp && on_a_tv {
-                    app.ensure_longboard(&mut progress)?;
+                    app.ensure_browser(&mut progress)?;
                 }
                 let http = app.catalog().http();
                 // A website's entry among the device's apps carries the site's own
@@ -499,7 +499,7 @@ impl App {
                     if let Some((file, _)) = &checked {
                         let _ = std::fs::remove_file(file);
                     }
-                    crumpet_fetch::qbittorrent::sign_in(http.as_ref(), &qbittorrent)?.add(&link)?;
+                    crumpet_fetch_install::qbittorrent::sign_in(http.as_ref(), &qbittorrent)?.add(&link)?;
                     install::Outcome {
                         message: match checked {
                             Some(_) => "Checksum verified. qBittorrent has it, and is downloading it.".to_string(),
@@ -538,14 +538,14 @@ impl App {
                         &mut progress,
                     );
                     if from_gog {
-                        crumpet_fetch::gog_account::take_back();
+                        crumpet_fetch_accounts::gog_account::take_back();
                     }
                     done?
                 };
                 // On a read-only system, once the file is here and is seen to need it:
                 // FUSE is added on top of the image, to work from the next restart.
                 if let (Some(tool), Some(file)) = (&layering, outcome.file.as_ref()) {
-                    if crumpet_fetch::needs::wants_fuse_library(file) != Some(false) {
+                    if crumpet_fetch_install::needs::wants_fuse_library(file) != Some(false) {
                         match app.stage_fuse(tool) {
                             true => {
                                 outcome.message = format!(
@@ -604,13 +604,13 @@ impl App {
                 match result {
                     Ok(mut outcome) => {
                         if fetched {
-                            outcome.message = format!("{} Longboard was installed for it.", outcome.message);
+                            outcome.message = format!("{} Crumpet Browser was installed for it.", outcome.message);
                         }
                         if on_page {
                             store.set_install_state(2);
                             store.set_install_message(l(outcome.message.as_str()));
                         }
-                        use crumpet_fetch::install::finish::{self, Keeper, Step};
+                        use crumpet_fetch_install::install::finish::{self, Keeper, Step};
                         match finish::keeper(&option.plan.action) {
                             // A command to run, or another store taking over: nothing was
                             // installed by this store, so nothing goes in its library.
@@ -869,29 +869,29 @@ impl App {
         })?;
         // Look again at what the system has, so the notice goes once it is there.
         let now = match self.fuse_given {
-            true => crumpet_fetch::needs::Fuse { library: true, mounter: true },
-            false => crumpet_fetch::needs::fuse_here(),
+            true => crumpet_fetch_install::needs::Fuse { library: true, mounter: true },
+            false => crumpet_fetch_install::needs::fuse_here(),
         };
         *self.fuse.write().unwrap() = now;
         Ok(())
     }
 
-    /// Longboard, ready to start: the copy on this device, or, when there is none, one
+    /// Crumpet Browser, ready to start: the copy on this device, or, when there is none, one
     /// the store fetches and installs here and now. The person is never sent to get it.
     /// What was installed waits in `fetched` for [`App::record_fetched`].
-    pub(crate) fn ensure_longboard(
+    pub(crate) fn ensure_browser(
         &self,
         progress: &mut dyn FnMut(u64, Option<u64>) -> bool,
-    ) -> crumpet_fetch::Result<install::Longboard> {
-        if let Some(found) = install::find_longboard(&self.dirs) {
+    ) -> crumpet_fetch::Result<install::TvBrowser> {
+        if let Some(found) = install::find_tv_browser(&self.dirs) {
             return Ok(found);
         }
         let cannot = |why: String| {
             Error::Unsupported(format!(
-                "This opens in Longboard, a browser for TVs, which Crumpet Store tried to install for you and could not: {why}"
+                "This opens in Crumpet Browser, a browser for TVs, which Crumpet Store tried to install for you and could not: {why}"
             ))
         };
-        let id = AppId::new(SourceKind::GitHub, crumpet_fetch::source::web::LONGBOARD);
+        let id = AppId::new(SourceKind::GitHub, crumpet_fetch::source::web::BROWSER);
         let details = self.catalog().details(&id).map_err(|e| cannot(e.to_string()))?;
         let release = details.release.as_ref().ok_or_else(|| cannot("it has no release yet.".into()))?;
         // The kinds the store can finish on its own, in the order it prefers them here.
@@ -911,7 +911,7 @@ impl App {
         // nothing more and no password.
         if let Some(file) = outcome.file.clone().filter(|_| outcome.store_managed) {
             let fuse = *self.fuse.read().unwrap();
-            let starts = match crumpet_fetch::needs::wants_fuse_library(&file) {
+            let starts = match crumpet_fetch_install::needs::wants_fuse_library(&file) {
                 Some(false) => fuse.mounter,
                 _ => fuse.library,
             };
@@ -933,10 +933,10 @@ impl App {
         entry.store_managed = outcome.store_managed;
         entry.flatpak = outcome.flatpak_app.clone().unwrap_or_default();
         *self.fetched.lock().unwrap() = Some(entry);
-        install::find_longboard(&self.dirs).ok_or_else(|| cannot("it was installed but cannot be found.".into()))
+        install::find_tv_browser(&self.dirs).ok_or_else(|| cannot("it was installed but cannot be found.".into()))
     }
 
-    /// Write the Longboard that [`App::ensure_longboard`] installed into the library.
+    /// Write the Crumpet Browser that [`App::ensure_browser`] installed into the library.
     /// Says whether there was one.
     pub(crate) fn record_fetched(&self, ui: &AppWindow) -> bool {
         let Some(entry) = self.fetched.lock().unwrap().take() else { return false };
@@ -946,8 +946,8 @@ impl App {
         true
     }
 
-    /// On a Linux TV a website opens in Longboard; anywhere else in the usual browser.
-    pub(crate) fn opens_sites_in_longboard(&self) -> bool {
+    /// On a Linux TV a website opens in Crumpet Browser; anywhere else in the usual browser.
+    pub(crate) fn opens_sites_in_browser(&self) -> bool {
         let platform = self.platform.read().unwrap();
         platform.os == Os::Linux && platform.form_factor == FormFactor::Tv
     }
@@ -958,7 +958,7 @@ impl App {
         if self.fuse_staged.load(Ordering::SeqCst) {
             return true;
         }
-        let added = crumpet_fetch::needs::layer_fuse(tool).is_ok();
+        let added = crumpet_fetch_install::needs::layer_fuse(tool).is_ok();
         if added {
             self.fuse_staged.store(true, Ordering::SeqCst);
             self.fuse_just_staged.store(true, Ordering::SeqCst);
@@ -1006,7 +1006,7 @@ impl App {
         let kept = self.state().installed(id).map(|a| a.found_at.clone()).filter(|at| !at.is_empty())?;
         let kept = PathBuf::from(kept);
         let new = outcome.file.as_ref().filter(|_| outcome.store_managed)?;
-        if crumpet_fetch::needs::as_appimage(new).is_none() || !new.is_file() || *new == kept {
+        if crumpet_fetch_install::needs::as_appimage(new).is_none() || !new.is_file() || *new == kept {
             return None;
         }
         // Moved where that can be done; copied across to another disk where not.

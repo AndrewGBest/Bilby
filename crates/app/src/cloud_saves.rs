@@ -1,6 +1,6 @@
 //! Saved games in GOG's cloud, for GOG games set up to run through Proton.
 //!
-//! What is moved, and when, is decided in the core (`crumpet_fetch::gog_saves`): files
+//! What is moved, and when, is decided in the core (`crumpet_fetch_install::gog_saves`): files
 //! are compared by what is in them, nothing is ever removed, a copy is put aside
 //! before anything here is replaced, and where both sides changed the person is
 //! asked. Here: finding the game's folders, its client at GOG, and the key for its
@@ -14,9 +14,10 @@
 use crate::i18n::trn;
 use crate::text::l;
 use crate::{App, AppWindow, Store};
-use crumpet_fetch::gog_saves::{self, Client, Cloud, Keep, Setup, Synced};
 use crumpet_fetch::model::{AppId, SourceKind};
-use crumpet_fetch::{install, Error};
+use crumpet_fetch::Error;
+use crumpet_fetch_install::gog_saves::{self, Client, Cloud, Keep, Setup, Synced};
+use crumpet_fetch_install::install;
 use slint::{ComponentHandle, SharedString};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -41,14 +42,14 @@ impl App {
     fn gog_game_through_proton(&self, id: &str) -> Option<u64> {
         let app = AppId::parse(id).filter(|app| app.source == SourceKind::Gog && self.owns(app))?;
         let game: u64 = app.key.parse().ok()?;
-        let folder = crumpet_fetch::winrun::folder_for(&self.dirs, &install::gog::name_of(game, "windows"));
+        let folder = crumpet_fetch_install::winrun::folder_for(&self.dirs, &install::gog::name_of(game, "windows"));
         gog_saves::install_folder(&folder.join("prefix"), game).map(|_| game)
     }
 
     /// The game's save folders on this device, by GOG's names for them: `None` where
     /// the game has no cloud saves, or is not set up here through Proton.
     fn gog_save_places(&self, game: u64) -> crumpet_fetch::Result<Option<Places>> {
-        let folder = crumpet_fetch::winrun::folder_for(&self.dirs, &install::gog::name_of(game, "windows"));
+        let folder = crumpet_fetch_install::winrun::folder_for(&self.dirs, &install::gog::name_of(game, "windows"));
         let prefix = folder.join("prefix");
         let Some(install) = gog_saves::install_folder(&prefix, game) else { return Ok(None) };
         let known = self.dirs.cache.join("gog-saves").join(format!("{game}.json"));
@@ -83,7 +84,7 @@ impl App {
     pub(crate) fn gog_saves_key(&self, client: &Client) -> crumpet_fetch::Result<Cloud> {
         let _one_at_a_time = self.gog_renewing.lock().unwrap_or_else(|e| e.into_inner());
         let signed_out = || Error::Unsupported("Sign in to GOG in Settings to keep your saves in GOG's cloud.".into());
-        let lasting = self.keeper.take(crumpet_fetch::secrets::GOG).ok_or_else(signed_out)?;
+        let lasting = self.keeper.take(crumpet_fetch_accounts::secrets::GOG).ok_or_else(signed_out)?;
         let (access, user) = gog_saves::game_key(self.catalog().http().as_ref(), client, &lasting)?;
         Ok(Cloud { access, user, client: client.clone() })
     }

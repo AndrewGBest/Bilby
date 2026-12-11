@@ -1,6 +1,6 @@
 //! Telling GOG how long the GOG games the store started were played, as GOG Galaxy
 //! does, so that the time is in the person's GOG account wherever they look at it
-//! (see `crumpet_fetch::gog_played`).
+//! (see `crumpet_fetch_accounts::gog_played`).
 //!
 //! Each time played is written down as it goes, and told when the game ends. One GOG
 //! could not be told of (no network, GOG not answering), or one cut short because
@@ -8,8 +8,8 @@
 //! told the next time a game ends, the store opens, or the person signs in to GOG.
 
 use crate::App;
-use crumpet_fetch::gog_played::{self, Session, Told};
 use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch_accounts::gog_played::{self, Session, Told};
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::{Arc, MutexGuard};

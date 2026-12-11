@@ -5,7 +5,7 @@
 use crate::{l, App, AppWindow, RecipeRow, Store};
 use crumpet_fetch::model::InstallOption;
 use crumpet_fetch::runrecipe::{self, Offer};
-use crumpet_fetch::winrun;
+use crumpet_fetch_install::winrun;
 use slint::{ComponentHandle, ModelRc, VecModel};
 use std::sync::Arc;
 
@@ -62,7 +62,7 @@ impl App {
     fn windows_installer(&self) -> Option<(String, String)> {
         let current = self.current.lock().unwrap();
         let option: &InstallOption = current.release()?.options.first()?;
-        (option.plan.action == crumpet_fetch::install::Action::WindowsApp)
+        (option.plan.action == crumpet_fetch_install::install::Action::WindowsApp)
             .then(|| (option.asset.name.clone(), option.asset.url.clone()))
     }
 

@@ -1,10 +1,10 @@
 //! What comes with a GOG game the person owns: its soundtrack, manual, artbook and
 //! the like, listed on its page and each downloaded with a press (see
-//! `crumpet_fetch::gog_account::Extra`).
+//! `crumpet_fetch_accounts::gog_account::Extra`).
 
 use crate::{App, AppWindow, ExtraRow, Store};
-use crumpet_fetch::gog_account::Extra;
 use crumpet_fetch::model::{AppId, SourceKind};
+use crumpet_fetch_accounts::gog_account::Extra;
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::sync::Arc;
 
@@ -60,8 +60,8 @@ impl App {
         let id = id.to_string();
         self.job(
             move |app| {
-                let answer = app.catalog().http().get(&crumpet_fetch::gog_account::product_url(game))?;
-                crumpet_fetch::gog_account::extras(game, &answer)
+                let answer = app.catalog().http().get(&crumpet_fetch_accounts::gog_account::product_url(game))?;
+                crumpet_fetch_accounts::gog_account::extras(game, &answer)
             },
             move |app, ui, found: crumpet_fetch::Result<Vec<Extra>>| {
                 if !ui.global::<Store>().get_app().id.as_str().eq_ignore_ascii_case(&id) {
@@ -142,7 +142,7 @@ impl App {
                         }
                         true
                     };
-                    crumpet_fetch::install::gog::save_extra(
+                    crumpet_fetch_install::install::gog::save_extra(
                         app.catalog().http().as_ref(),
                         &app.dirs_with(None),
                         game,

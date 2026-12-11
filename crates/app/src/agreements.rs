@@ -6,8 +6,8 @@ use crate::gate::Guarded;
 use crate::text::l;
 use crate::{App, AppWindow, LinkRow, Store};
 use crumpet_fetch::agreements::{self, Accepted, Agreement, How};
-use crumpet_fetch::install::Action;
 use crumpet_fetch::model::SourceKind;
+use crumpet_fetch_install::install::Action;
 use slint::{ComponentHandle, ModelRc, VecModel};
 
 impl App {

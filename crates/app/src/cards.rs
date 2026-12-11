@@ -4,9 +4,9 @@ use crate::pictures::{large_picture_for, own_icon, picture_for};
 use crate::text::{counted, initials, l, ratings_text};
 use crate::{i18n, App, AppCard, OptionRow, Store};
 use crumpet_fetch::catalog::UpdateStatus;
-use crumpet_fetch::install::{self, Action};
 use crumpet_fetch::model::{human_size, AppId, AppSummary, InstallOption, SourceKind};
 use crumpet_fetch::state::{Favourite, InstalledApp};
+use crumpet_fetch_install::install::{self, Action};
 use slint::{Model, ModelRc, SharedString, VecModel};
 
 /// How a listing shows something for adults: the card as it is, but for its logo,
@@ -301,10 +301,10 @@ impl App {
         let sale = app.discount.as_ref().filter(|_| !self.owns(&app.id));
         let discount = sale.filter(|d| d.percent > 0).map(|d| format!("−{}%", d.percent)).unwrap_or_default();
         let was = sale.map(|d| d.was.clone()).unwrap_or_default();
-        // The store itself and Longboard are made to be driven from the sofa.
+        // The store itself and Crumpet Browser are made to be driven from the sofa.
         let made_for_it = self.store_app.as_ref().is_some_and(|own| own == &app.id)
             || (app.id.source == SourceKind::GitHub
-                && app.id.key.eq_ignore_ascii_case(crumpet_fetch::source::web::LONGBOARD));
+                && app.id.key.eq_ignore_ascii_case(crumpet_fetch::source::web::BROWSER));
         let controls = match (app.controls.remote || made_for_it, app.controls.gamepad || made_for_it) {
             (true, true) => "Works with a remote control and a gamepad.",
             (true, false) => "Works with a remote control.",

@@ -1563,20 +1563,15 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 
 [[package]]
 name = "crumpet-fetch"
-version = "0.6.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.6.0#4b51a0d502c46b3707c463e92a60e692dbd067c1"
+version = "0.7.0"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.7.0#72d58b84473a34a464f48c94825fa8bd2e92cf4a"
 dependencies = [
- "aes-gcm",
- "bzip2-rs",
  "flate2",
  "fxtranslate",
  "getrandom 0.3.4",
- "keyring",
  "libc",
- "librqbit",
  "lz4_flex",
  "md-5",
- "qrcode",
  "regex",
  "ruzstd",
  "serde",
@@ -1585,15 +1580,49 @@ dependencies = [
  "sha2 0.11.3",
  "sigstore-verify",
  "tar",
- "tokio",
  "ureq",
+]
+
+[[package]]
+name = "crumpet-fetch-accounts"
+version = "0.7.0"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.7.0#72d58b84473a34a464f48c94825fa8bd2e92cf4a"
+dependencies = [
+ "aes-gcm",
+ "crumpet-fetch",
+ "getrandom 0.3.4",
+ "keyring",
+ "md-5",
+ "qrcode",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "crumpet-fetch-install"
+version = "0.7.0"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.7.0#72d58b84473a34a464f48c94825fa8bd2e92cf4a"
+dependencies = [
+ "bzip2-rs",
+ "crumpet-fetch",
+ "crumpet-fetch-accounts",
+ "flate2",
+ "getrandom 0.3.4",
+ "libc",
+ "librqbit",
+ "md-5",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "tar",
+ "tokio",
  "zip",
 ]
 
 [[package]]
 name = "crumpet-fetch-signin"
-version = "0.6.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.6.0#4b51a0d502c46b3707c463e92a60e692dbd067c1"
+version = "0.7.0"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.7.0#72d58b84473a34a464f48c94825fa8bd2e92cf4a"
 dependencies = [
  "serde_json",
  "tao",
@@ -1602,9 +1631,11 @@ dependencies = [
 
 [[package]]
 name = "crumpet-store"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "crumpet-fetch",
+ "crumpet-fetch-accounts",
+ "crumpet-fetch-install",
  "crumpet-fetch-signin",
  "gilrs",
  "i-slint-backend-testing",
@@ -1628,7 +1659,7 @@ dependencies = [
 
 [[package]]
 name = "crumpet-store-signin"
-version = "0.6.1"
+version = "0.7.0"
 dependencies = [
  "crumpet-fetch-signin",
 ]

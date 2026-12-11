@@ -174,7 +174,7 @@ script.
 
 - One change per pull request. A fix and an unrelated tidy-up are two.
 - Write the commit subject as a short sentence about what is different for someone
-  using Crumpet Store: "A web app opens in front when Longboard is already running", not
+  using Crumpet Store: "A web app opens in front when Crumpet Browser is already running", not
   "fix focus bug". Put the reasoning in the body.
 - When the change is one a person using Crumpet Store would notice, add a small file to
   [changelog.d](changelog.d/README.md) with the line as it should read in the

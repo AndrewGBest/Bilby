@@ -768,7 +768,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && (Store.steam-available) : SettingsCard {
                 title: @tr("Steam");
                 Text {
-                    text: Store.steam-signed-in ? @tr("Signed in. Crumpet Store knows {} in your Steam library, marks them Owned, and shows how long you have played them.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Longboard, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : @tr("Sign in to see which Steam games you already own and how long you have played them. Crumpet Store keeps that list on this device. Choose how:");
+                    text: Store.steam-signed-in ? @tr("Signed in. Crumpet Store knows {} in your Steam library, marks them Owned, and shows how long you have played them.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Crumpet Browser, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : @tr("Sign in to see which Steam games you already own and how long you have played them. Crumpet Store keeps that list on this device. Choose how:");
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;

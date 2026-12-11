@@ -5,11 +5,11 @@ use crate::gate::Guarded;
 use crate::options::Picked;
 use crate::text::{l, plural};
 use crate::{i18n, sound, App, AppWindow, Shell, SourceChoice, Store, Theme, WindowsApp, ICON_PNG};
-use crumpet_fetch::install::{self, Dirs};
 use crumpet_fetch::model::{AppId, SourceKind};
 use crumpet_fetch::platform::{FormFactor, Os};
 use crumpet_fetch::state::Settings;
 use crumpet_fetch::{Catalog, Platform};
+use crumpet_fetch_install::install::{self, Dirs};
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -197,7 +197,7 @@ impl App {
         store.set_gog_playtime(!settings.leave_gog_playtime);
         // GOG games are started (and timed) by the store on Linux only.
         store.set_gog_playtime_possible(cfg!(target_os = "linux"));
-        store.set_gog_galaxy_possible(crumpet_fetch::galaxy::release().is_some());
+        store.set_gog_galaxy_possible(crumpet_fetch_install::galaxy::release().is_some());
         store.set_show_essentials(!settings.hide_essentials);
         store.set_show_everything(settings.show_everything);
         // Offered only on the real device, where what it needs was looked for.
@@ -210,7 +210,7 @@ impl App {
         store.set_can_find_apps(self.platform.read().unwrap().os == crumpet_fetch::platform::Os::Linux);
         store.set_windows_apps(possible && !settings.hide_windows_apps);
         // How they run: in general, and what each installed one does differently.
-        use crumpet_fetch::winrun::{self, Choices, Proton};
+        use crumpet_fetch_install::winrun::{self, Choices, Proton};
         let general = Choices::read(&winrun::general_choices(&self.dirs));
         store.set_windows_proton(i32::from(general.proton == Proton::Ge));
         store.set_windows_overlay(general.overlay == Some(true));
@@ -504,7 +504,7 @@ impl App {
     /// The folder of an installed Windows app, by the app's id.
     pub(crate) fn windows_folder(&self, id: &str) -> Option<PathBuf> {
         let path = self.state().installed(id)?.path.clone()?;
-        crumpet_fetch::winrun::folder_of(&self.dirs, std::path::Path::new(&path))
+        crumpet_fetch_install::winrun::folder_of(&self.dirs, std::path::Path::new(&path))
     }
 
     /// Change how Windows apps run: in general, or (given an id) for one app alone.
@@ -513,9 +513,9 @@ impl App {
         &self,
         ui: &AppWindow,
         id: Option<&str>,
-        change: impl FnOnce(&mut crumpet_fetch::winrun::Choices),
+        change: impl FnOnce(&mut crumpet_fetch_install::winrun::Choices),
     ) {
-        use crumpet_fetch::winrun::{self, Choices};
+        use crumpet_fetch_install::winrun::{self, Choices};
         let file = match id {
             None => winrun::general_choices(&self.dirs),
             Some(id) => match self.windows_folder(id) {
@@ -652,7 +652,7 @@ impl App {
         store.set_storage_measuring(true);
         let (downloads, library) = (self.downloads_folder(), self.state().library);
         self.job(
-            move |app| crumpet_fetch::storage::measure(&app.dirs, &downloads, &library),
+            move |app| crumpet_fetch_install::storage::measure(&app.dirs, &downloads, &library),
             |app, ui, report| {
                 let store = ui.global::<Store>();
                 let size = crumpet_fetch::model::human_size;
@@ -695,7 +695,7 @@ impl App {
         if found.is_empty() {
             return;
         }
-        let (gone, bytes) = crumpet_fetch::storage::remove_leftovers(&found);
+        let (gone, bytes) = crumpet_fetch_install::storage::remove_leftovers(&found);
         let room = crumpet_fetch::model::human_size(bytes);
         self.toast(ui, &format!("Installers removed: {gone}. Room given back: {room}."), false);
         self.measure_storage(ui);
@@ -717,7 +717,7 @@ impl App {
     }
 
     /// Keep this device's list of apps in a folder kept in sync between the person's
-    /// devices, and bring in the others' (see `crumpet_fetch::sync`). Empty to stop.
+    /// devices, and bring in the others' (see `crumpet_fetch_accounts::sync`). Empty to stop.
     pub fn set_sync_folder(&self, ui: &AppWindow, folder: &str) {
         let folder = folder.trim().to_string();
         if !folder.is_empty() && !std::path::Path::new(&folder).is_absolute() {
@@ -732,7 +732,7 @@ impl App {
         ui.global::<Store>().set_sync_problem(false);
         self.update_state(ui, |state| {
             if state.settings.device_id.is_empty() {
-                state.settings.device_id = crumpet_fetch::sync::new_device_id();
+                state.settings.device_id = crumpet_fetch_accounts::sync::new_device_id();
             }
             state.settings.sync_folder = folder.clone();
         });
@@ -742,7 +742,7 @@ impl App {
         }
         // Written now (it is written at every change after this), and the others read.
         let state = self.state();
-        match crumpet_fetch::sync::write(std::path::Path::new(&folder), &state.settings.device_id, &state) {
+        match crumpet_fetch_accounts::sync::write(std::path::Path::new(&folder), &state.settings.device_id, &state) {
             Ok(()) => {
                 if !self.sync_now(ui) {
                     self.toast(
@@ -765,9 +765,10 @@ impl App {
             return false;
         }
         let folder = std::path::Path::new(&state.settings.sync_folder);
-        let others = crumpet_fetch::sync::others(folder, &state.settings.device_id);
+        let others = crumpet_fetch_accounts::sync::others(folder, &state.settings.device_id);
         let platform = self.platform.read().unwrap().clone();
-        let (apps, seen) = crumpet_fetch::sync::new_here(&state, others, &self.catalog().active_sources(), &platform);
+        let (apps, seen) =
+            crumpet_fetch_accounts::sync::new_here(&state, others, &self.catalog().active_sources(), &platform);
         if seen.is_empty() {
             return false;
         }
@@ -808,11 +809,11 @@ impl App {
                 )
             }
         };
-        let Some(wanted) = crumpet_fetch::bundle::read(&text) else {
+        let Some(wanted) = crumpet_fetch_accounts::bundle::read(&text) else {
             return self.toast(ui, "That file is not a list of apps saved by Crumpet Store or by winget.", true);
         };
         let platform = self.platform.read().unwrap().clone();
-        let here = crumpet_fetch::bundle::for_here(wanted, &self.catalog().active_sources(), &platform);
+        let here = crumpet_fetch_accounts::bundle::for_here(wanted, &self.catalog().active_sources(), &platform);
         let mut added = 0;
         self.update_state(ui, |state| {
             for app in here.apps {

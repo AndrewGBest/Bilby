@@ -2288,8 +2288,8 @@ msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "OpenH264 동영상 코덱은 Cisco Systems, Inc.가 제공합니다"
 
 msgctxt "TvShell"
-msgid "Opens in Longboard, driven with your remote"
-msgstr "Longboard에서 열리며 리모컨으로 조작합니다"
+msgid "Opens in Crumpet Browser, driven with your remote"
+msgstr "Crumpet Browser에서 열리며 리모컨으로 조작합니다"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
@@ -2304,8 +2304,8 @@ msgid "Or sign in to GOG with your phone"
 msgstr "또는 휴대폰으로 GOG에 로그인"
 
 msgctxt "TvShell"
-msgid "Or sign in to Steam in a browser (Longboard)"
-msgstr "또는 브라우저(Longboard)에서 Steam에 로그인"
+msgid "Or sign in to Steam in a browser (Crumpet Browser)"
+msgstr "또는 브라우저(Crumpet Browser)에서 Steam에 로그인"
 
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
@@ -3378,12 +3378,12 @@ msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "열린 창의 GOG 페이지에서 로그인하세요. 중지하려면 창을 닫으세요."
 
 msgctxt "SettingsCards"
-msgid "Sign in on Steam's page in Longboard, then choose to share your library."
-msgstr "Longboard에 열린 Steam 페이지에서 로그인한 다음 라이브러리 공유를 선택하세요."
+msgid "Sign in on Steam's page in Crumpet Browser, then choose to share your library."
+msgstr "Crumpet Browser에 열린 Steam 페이지에서 로그인한 다음 라이브러리 공유를 선택하세요."
 
 msgctxt "TvShell"
-msgid "Sign in on Steam's page in Longboard, then share your library"
-msgstr "Longboard에 열린 Steam 페이지에서 로그인한 다음 라이브러리를 공유하세요"
+msgid "Sign in on Steam's page in Crumpet Browser, then share your library"
+msgstr "Crumpet Browser에 열린 Steam 페이지에서 로그인한 다음 라이브러리를 공유하세요"
 
 msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."

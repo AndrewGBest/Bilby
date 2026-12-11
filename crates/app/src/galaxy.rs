@@ -1,9 +1,9 @@
 //! Comet, standing in for GOG Galaxy while a GOG game the store started is running,
 //! so that what the game records (achievements, statistics, leaderboards) reaches
-//! the person's GOG account (see `crumpet_fetch::galaxy`).
+//! the person's GOG account (see `crumpet_fetch_install::galaxy`).
 
 use crate::App;
-use crumpet_fetch::galaxy;
+use crumpet_fetch_install::galaxy;
 use std::collections::HashMap;
 use std::sync::{Arc, MutexGuard};
 
@@ -69,7 +69,7 @@ impl App {
         }
         self.galaxy_service_for(program);
         if let Err(e) = self.start_galaxy() {
-            crumpet_fetch::install::journal::note(format!(
+            crumpet_fetch_install::install::journal::note(format!(
                 "Comet could not be started, so what this game records may not reach your GOG account: {e}"
             ));
         }
@@ -137,7 +137,7 @@ impl App {
     /// starts all the same, the install log says why, and it is not tried again for
     /// a day, so that a start is not held up each time.
     fn galaxy_service_for(&self, program: &std::path::Path) {
-        use crumpet_fetch::winrun;
+        use crumpet_fetch_install::winrun;
         let Some(folder) = winrun::folder_of(&self.dirs, program) else { return };
         let prefix = folder.join("prefix"); // (not shown)
         let failed = folder.join(".galaxy-service-failed"); // (not shown)
@@ -160,14 +160,14 @@ impl App {
         match put {
             Ok(true) => {
                 let _ = std::fs::remove_file(&failed);
-                crumpet_fetch::install::journal::note(
+                crumpet_fetch_install::install::journal::note(
                     "GOG Galaxy's service was set up in this game's Windows, for games that look for it before they look for Comet.",
                 );
             }
             Ok(false) => {}
             Err(e) => {
                 let _ = std::fs::write(&failed, e.to_string());
-                crumpet_fetch::install::journal::note(format!(
+                crumpet_fetch_install::install::journal::note(format!(
                     "GOG Galaxy's service could not be set up in this game's Windows, so if the game looks for it, what it records may not reach your GOG account: {e}"
                 ));
             }
@@ -180,9 +180,9 @@ impl App {
     /// game would lose it): the person is told, in the install log.
     #[cfg(target_os = "linux")]
     fn galaxy_still_given(&self) {
-        let now = self.keeper.take(crumpet_fetch::secrets::GOG).map(|key| galaxy::fingerprint(&key));
+        let now = self.keeper.take(crumpet_fetch_accounts::secrets::GOG).map(|key| galaxy::fingerprint(&key));
         if now.is_some() && now != self.galaxy().given {
-            crumpet_fetch::install::journal::note(
+            crumpet_fetch_install::install::journal::note(
                 "This game started while another GOG game was running, after GOG renewed your sign-in: what it records may not reach your GOG account. Start it again once the other has ended.",
             );
         }
@@ -246,7 +246,7 @@ impl App {
         // and Comet must be given the one that works now.
         let access = self.gog_working_key(std::time::Duration::from_secs(30 * 60), false)?;
         let signed_out = || Error::Unsupported("Sign in to GOG in Settings.".into());
-        let lasting = self.keeper.take(crumpet_fetch::secrets::GOG).ok_or_else(signed_out)?;
+        let lasting = self.keeper.take(crumpet_fetch_accounts::secrets::GOG).ok_or_else(signed_out)?;
         let user = self.gog.read().unwrap().as_ref().map(|account| account.user.clone()).ok_or_else(signed_out)?;
         let known = self.galaxy().name.clone().filter(|(of, _)| *of == generation);
         let name = match known {

@@ -768,7 +768,7 @@ fn a_page_with_only_files_for_other_devices_names_them_and_opens_onto_them() {
 
 #[test]
 fn what_comes_with_a_gog_game_is_listed_to_download() {
-    use crumpet_fetch::gog_account::Extra;
+    use crumpet_fetch_accounts::gog_account::Extra;
     let extra = |id: u64, name: &str, kind: &str, count: u32, size: u64| Extra {
         id,
         name: name.into(),

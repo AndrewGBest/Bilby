@@ -220,7 +220,7 @@ fn on_a_linux_tv_a_website_is_added_and_opened_like_an_app() {
     // The site's picture, as the store keeps it once it has been fetched.
     std::fs::create_dir_all(s.dirs.cache.join("icons")).unwrap();
     std::fs::write(s.dirs.cache.join("icons").join("app-web-lichess-org.png"), b"\x89PNG stand-in").unwrap();
-    // Without Longboard the page says the store will fetch it, and adding the site does:
+    // Without Crumpet Browser the page says the store will fetch it, and adding the site does:
     // nobody is sent to install it themselves.
     s.app.open(&s.ui, "web:lichess.org");
     assert_eq!(s.store().get_app().name, "Lichess");
@@ -231,35 +231,32 @@ fn on_a_linux_tv_a_website_is_added_and_opened_like_an_app() {
     );
     s.press(Key::Return);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
-    assert!(s.store().get_install_message().contains("Longboard was installed for it"));
-    let longboard = s.dirs.applications.join("Longboard-x86_64.AppImage");
-    assert!(longboard.is_file(), "Longboard was fetched and placed");
+    assert!(s.store().get_install_message().contains("Crumpet Browser was installed for it"));
+    let browser = s.dirs.applications.join("Crumpet-Browser-x86_64.AppImage");
+    assert!(browser.is_file(), "Crumpet Browser was fetched and placed");
     let library: Vec<String> = s.saved().library.iter().map(|a| a.id.clone()).collect();
-    assert_eq!(library, ["web:lichess.org", "github:AndrewGBest/Longboard"], "both are in the library");
-    assert!(s.dirs.menu.join("bilby-github-andrewgbest-longboard.desktop").exists());
+    assert_eq!(library, ["web:lichess.org", "github:OnCrumpet/Crumpet-Browser"], "both are in the library");
+    assert!(s.dirs.menu.join("bilby-github-oncrumpet-crumpet-browser.desktop").exists());
 
-    // With Longboard there the page has nothing to warn about, and nothing more is fetched.
+    // With Crumpet Browser there the page has nothing to warn about, and nothing more is fetched.
     s.app.remove_from_library(&s.ui, "web:lichess.org");
     s.app.open(&s.ui, "web:lichess.org");
     assert_eq!(s.store().get_warning(), "");
     s.press(Key::Return);
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
-    assert!(!s.store().get_install_message().contains("Longboard was installed"));
+    assert!(!s.store().get_install_message().contains("Crumpet Browser was installed"));
     assert_eq!(s.saved().library[0].id, "web:lichess.org");
     let entry = std::fs::read_to_string(s.dirs.menu.join("bilby-web-lichess-org.desktop")).unwrap();
     assert!(entry.contains("Name=Lichess\n"), "{entry}");
-    assert!(entry.contains("Longboard-x86_64.AppImage\" \"--url=https://lichess.org/\"\n"), "{entry}");
+    assert!(entry.contains("Crumpet-Browser-x86_64.AppImage\" \"--url=https://lichess.org/\"\n"), "{entry}");
     // It carries the site's own picture, so the TV's list does not show a blank tile
-    // or Longboard's picture for every website.
+    // or Crumpet Browser's picture for every website.
     assert!(entry.contains("\nIcon=") && entry.contains("app-web-lichess-org"), "{entry}");
 
-    // The same button now opens it: Longboard is started on the site's address.
+    // The same button now opens it: Crumpet Browser is started on the site's address.
     assert!(s.store().get_can_open());
     s.press(Key::Return);
-    assert_eq!(
-        s.web_opened.lock().unwrap().as_slice(),
-        [(longboard.clone(), "--url=https://lichess.org/".to_string())]
-    );
+    assert_eq!(s.web_opened.lock().unwrap().as_slice(), [(browser.clone(), "--url=https://lichess.org/".to_string())]);
 
     // Removing it takes the entry out of the TV's app list.
     s.app.remove_from_library(&s.ui, "web:lichess.org");
@@ -403,7 +400,12 @@ fn the_tv_layout_has_a_way_back_that_a_remote_can_reach() {
     press(Key::RightArrow);
     press(Key::Return);
     assert_eq!(ui.get_effective(), Shell::Desktop);
-    assert_eq!(State::load(&state_file).settings.interface, "desktop");
+    assert_eq!(
+        State::load(&crumpet_fetch::state::Files::of(state_file.parent().unwrap().parent().unwrap(), "store", true))
+            .settings
+            .interface,
+        "desktop"
+    );
 }
 
 #[test]
@@ -570,16 +572,16 @@ fn a_tv_remote_can_switch_version_from_the_versions_list() {
 }
 
 #[test]
-fn on_a_tv_steam_sign_in_happens_in_longboard_which_hands_the_list_back() {
+fn on_a_tv_steam_sign_in_happens_in_the_browser_which_hands_the_list_back() {
     let s = start("linux-tv", Shell::Tv);
-    // Without Longboard the store fetches it first, then signs in through it.
-    let longboard = s.dirs.applications.join("Longboard-x86_64.AppImage");
-    assert!(!longboard.exists());
+    // Without Crumpet Browser the store fetches it first, then signs in through it.
+    let browser = s.dirs.applications.join("Crumpet-Browser-x86_64.AppImage");
+    assert!(!browser.exists());
     s.store().invoke_steam_signin();
-    assert!(longboard.is_file(), "{}", s.store().get_toast());
-    assert_eq!(s.saved().library[0].id, "github:AndrewGBest/Longboard");
-    let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Longboard was started");
-    assert_eq!(program, longboard);
+    assert!(browser.is_file(), "{}", s.store().get_toast());
+    assert_eq!(s.saved().library[0].id, "github:OnCrumpet/Crumpet-Browser");
+    let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Crumpet Browser was started");
+    assert_eq!(program, browser);
     assert!(args.starts_with("--hand-back=steam-library --hand-back-to="), "{args}");
     assert!(args.ends_with("--url=https://store.steampowered.com/login/?redir=&redir_ssl=1"), "{args}");
     assert!(s.store().get_steam_signed_in());
@@ -588,13 +590,13 @@ fn on_a_tv_steam_sign_in_happens_in_longboard_which_hands_the_list_back() {
 }
 
 #[test]
-fn on_a_tv_gog_sign_in_happens_in_longboard_which_hands_the_code_back() {
+fn on_a_tv_gog_sign_in_happens_in_the_browser_which_hands_the_code_back() {
     let s = start("linux-tv", Shell::Tv);
     s.store().invoke_gog_signin();
-    let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Longboard was started");
-    assert_eq!(program, s.dirs.applications.join("Longboard-x86_64.AppImage"));
+    let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Crumpet Browser was started");
+    assert_eq!(program, s.dirs.applications.join("Crumpet-Browser-x86_64.AppImage"));
     assert!(args.starts_with("--hand-back=gog-sign-in --hand-back-to="), "{args}");
-    assert!(!args.contains("--url="), "Longboard knows GOG's page itself: {args}");
+    assert!(!args.contains("--url="), "Crumpet Browser knows GOG's page itself: {args}");
     assert!(s.store().get_gog_signed_in(), "{}", s.store().get_toast());
     // The store's own sign-in window was not opened for it.
     assert!(!s.dirs.config.join("gog-session").join("cookies").exists());
@@ -623,7 +625,7 @@ fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
             seen.lock().unwrap().push(address.to_string());
             // The phone: GOG's sign-in ended with this code; sealed with the key in
             // the address, and the browser sent on to the TV with it.
-            let onward = crumpet_fetch::sealed::as_the_page_would(address, "one-time-code-1").unwrap();
+            let onward = crumpet_fetch_accounts::sealed::as_the_page_would(address, "one-time-code-1").unwrap();
             std::thread::spawn(move || {
                 use std::io::{Read, Write};
                 std::thread::sleep(std::time::Duration::from_millis(200));
@@ -636,7 +638,7 @@ fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
             });
         })),
         signin: Some(Arc::new(|_site: &str, _session: &std::path::Path| panic!("the store's own window is not used"))),
-        runner: Some(Arc::new(|_program: &std::path::Path, _args: &[String]| panic!("nor is Longboard"))),
+        runner: Some(Arc::new(|_program: &std::path::Path, _args: &[String]| panic!("nor is Crumpet Browser"))),
         ..Default::default()
     };
     let (ui, _app) = build(&options).unwrap();
@@ -652,10 +654,10 @@ fn on_a_tv_gog_sign_in_can_come_sealed_from_a_phone() {
     assert_eq!(store.get_gog_state(), 0, "and the code is gone from the screen");
 }
 
-/// A Longboard from before it could sign anyone in to GOG never says it was asked:
+/// A Crumpet Browser from before it could sign anyone in to GOG never says it was asked:
 /// the store does not wait on it, says why, and opens its own sign-in window.
 #[test]
-fn a_longboard_too_old_to_sign_in_to_gog_is_not_waited_for() {
+fn a_browser_too_old_to_sign_in_to_gog_is_not_waited_for() {
     init_backend();
     crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
@@ -685,17 +687,17 @@ fn a_longboard_too_old_to_sign_in_to_gog_is_not_waited_for() {
     store.invoke_gog_signin();
     assert!(
         started.lock().unwrap().iter().any(|args| args.starts_with("--hand-back=gog-sign-in ")),
-        "Longboard was asked first"
+        "Crumpet Browser was asked first"
     );
     assert!(dirs.config.join("gog-session").join("cookies").exists(), "then the store's own window");
     assert!(store.get_gog_signed_in(), "{}", store.get_toast());
     assert!(!dirs.cache.join("hand-back").join("gog.json.asked").exists());
 }
 
-/// Where Longboard cannot be started at all, signing in to GOG is not broken by it:
+/// Where Crumpet Browser cannot be started at all, signing in to GOG is not broken by it:
 /// the store's own window, as before there was another way.
 #[test]
-fn a_longboard_that_cannot_be_started_does_not_stop_a_gog_sign_in() {
+fn a_browser_that_cannot_be_started_does_not_stop_a_gog_sign_in() {
     init_backend();
     crumpet_fetch::demo::DOWNLOAD_STEP_MS.store(0, Ordering::Relaxed);
     let dirs = dirs_in(&temp_root());
@@ -720,11 +722,11 @@ fn a_longboard_that_cannot_be_started_does_not_stop_a_gog_sign_in() {
     store.invoke_gog_signin();
     assert!(dirs.config.join("gog-session").join("cookies").exists(), "the store's own window was used");
     assert!(store.get_gog_signed_in(), "{}", store.get_toast());
-    // The Longboard that was fetched for it is in the library all the same.
-    assert!(State::load(&dirs.config.join("demo-state.json"))
+    // The Crumpet Browser that was fetched for it is in the library all the same.
+    assert!(State::load(&crumpet_fetch::state::Files::of(&dirs.config, "store", true))
         .library
         .iter()
-        .any(|app| app.id == "github:AndrewGBest/Longboard"));
+        .any(|app| app.id == "github:OnCrumpet/Crumpet-Browser"));
 }
 
 #[test]
@@ -843,7 +845,7 @@ fn the_tv_has_a_settings_tab_with_every_setting_reachable_by_remote() {
         "Also show apps that do not run on this device",
         "Ratings and reviews",
         "Sign in to Steam with a QR code, to see what you own",
-        "Or sign in to Steam in a browser (Longboard)",
+        "Or sign in to Steam in a browser (Crumpet Browser)",
         "Family mode: nothing for adults is shown anywhere",
         "Set a PIN to guard these settings, adult content and new sources",
         "Update apps automatically",
@@ -986,7 +988,7 @@ fn on_tv_typing_with_the_search_bar_highlighted_goes_straight_into_it() {
 }
 
 #[test]
-fn on_a_tv_an_apps_page_at_its_source_opens_in_longboard() {
+fn on_a_tv_an_apps_page_at_its_source_opens_in_the_browser() {
     let s = start("linux-tv", Shell::Tv);
     s.app.open(&s.ui, "github:lumen-labs/lumen");
     // The last stop of the page is where the app comes from; OK there opens its page.
@@ -994,17 +996,17 @@ fn on_a_tv_an_apps_page_at_its_source_opens_in_longboard() {
         s.press(Key::DownArrow);
     }
     assert!(s.has("See it on GitHub  ↗"));
-    // Without Longboard on the TV it goes to whatever browser there is.
+    // Without Crumpet Browser on the TV it goes to whatever browser there is.
     s.press(Key::Return);
     assert_eq!(*s.opened.lock().unwrap(), [PathBuf::from("https://github.com/lumen-labs/lumen")]);
     assert!(s.web_opened.lock().unwrap().is_empty());
-    // With Longboard there, that is what opens it: the browser a remote can work.
-    let longboard = s.dirs.applications.join("Longboard-x86_64.AppImage");
+    // With Crumpet Browser there, that is what opens it: the browser a remote can work.
+    let browser = s.dirs.applications.join("Crumpet-Browser-x86_64.AppImage");
     std::fs::create_dir_all(&s.dirs.applications).unwrap();
-    std::fs::write(&longboard, "").unwrap();
+    std::fs::write(&browser, "").unwrap();
     s.press(Key::Return);
-    let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Longboard was started");
-    assert_eq!((program, args.as_str()), (longboard, "--url=https://github.com/lumen-labs/lumen"));
+    let (program, args) = s.web_opened.lock().unwrap().last().cloned().expect("Crumpet Browser was started");
+    assert_eq!((program, args.as_str()), (browser, "--url=https://github.com/lumen-labs/lumen"));
     assert_eq!(s.opened.lock().unwrap().len(), 1, "and not the other browser a second time");
 }
 

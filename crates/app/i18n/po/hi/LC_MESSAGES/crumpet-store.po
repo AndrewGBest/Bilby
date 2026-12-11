@@ -2291,8 +2291,8 @@ msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "OpenH264 वीडियो कोडेक Cisco Systems, Inc. द्वारा प्रदान किया गया"
 
 msgctxt "TvShell"
-msgid "Opens in Longboard, driven with your remote"
-msgstr "Longboard में खुलता है, रिमोट से चलता है"
+msgid "Opens in Crumpet Browser, driven with your remote"
+msgstr "Crumpet Browser में खुलता है, रिमोट से चलता है"
 
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
@@ -2307,8 +2307,8 @@ msgid "Or sign in to GOG with your phone"
 msgstr "या अपने फ़ोन से GOG में साइन इन करें"
 
 msgctxt "TvShell"
-msgid "Or sign in to Steam in a browser (Longboard)"
-msgstr "या ब्राउज़र (Longboard) में Steam में साइन इन करें"
+msgid "Or sign in to Steam in a browser (Crumpet Browser)"
+msgstr "या ब्राउज़र (Crumpet Browser) में Steam में साइन इन करें"
 
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
@@ -3383,12 +3383,12 @@ msgid "Sign in on GOG's page in the window that opened. Close it to stop."
 msgstr "जो विंडो खुली है उसमें GOG के पेज पर साइन इन करें। रोकने के लिए उसे बंद करें।"
 
 msgctxt "SettingsCards"
-msgid "Sign in on Steam's page in Longboard, then choose to share your library."
-msgstr "Longboard में Steam के पेज पर साइन इन करें, फिर अपनी लाइब्रेरी शेयर करना चुनें।"
+msgid "Sign in on Steam's page in Crumpet Browser, then choose to share your library."
+msgstr "Crumpet Browser में Steam के पेज पर साइन इन करें, फिर अपनी लाइब्रेरी शेयर करना चुनें।"
 
 msgctxt "TvShell"
-msgid "Sign in on Steam's page in Longboard, then share your library"
-msgstr "Longboard में Steam के पेज पर साइन इन करें, फिर अपनी लाइब्रेरी शेयर करें"
+msgid "Sign in on Steam's page in Crumpet Browser, then share your library"
+msgstr "Crumpet Browser में Steam के पेज पर साइन इन करें, फिर अपनी लाइब्रेरी शेयर करें"
 
 msgctxt "SettingsCards"
 msgid "Sign in on Steam's page in the window that opened. Close it to stop."

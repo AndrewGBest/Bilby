@@ -1,5 +1,5 @@
 //! The TV's on-screen keyboard: its keys and where the highlight goes. The same
-//! keyboard as Longboard's (its `src/shared/osk.ts`), so the two apps type alike:
+//! keyboard as Crumpet Browser's (its `src/shared/osk.ts`), so the two apps type alike:
 //! letters in alphabetical order, ten keys to a row, three faces.
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

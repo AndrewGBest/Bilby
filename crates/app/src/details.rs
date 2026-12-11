@@ -8,9 +8,9 @@ use crate::{
     App, AppCard, AppWindow, Current, Detail, HiddenRow, NewsRow, PageLink, ReviewRow, Store, VideoRow, Weighed,
 };
 use crumpet_fetch::advice;
-use crumpet_fetch::install::{self, Action};
 use crumpet_fetch::model::{age_label, AppDetails, AppId, AppSummary, SourceKind};
 use crumpet_fetch::state::{now_unix, Favourite};
+use crumpet_fetch_install::install::{self, Action};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 use std::path::PathBuf;
 use std::sync::atomic::Ordering;
@@ -648,10 +648,10 @@ impl App {
         let said = runs.map(|(_, _, rest)| rest).unwrap_or(said);
         let mut warnings: Vec<String> = Some(said).filter(|said| !said.is_empty()).into_iter().collect();
         if details.summary.id.source == SourceKind::Web
-            && self.opens_sites_in_longboard()
-            && install::find_longboard(&self.dirs).is_none()
+            && self.opens_sites_in_browser()
+            && install::find_tv_browser(&self.dirs).is_none()
         {
-            warnings.push("Websites open in Longboard, a browser for TVs. It is not on this TV yet, so Crumpet Store installs it along with this.".to_string());
+            warnings.push("Websites open in Crumpet Browser, a browser for TVs. It is not on this TV yet, so Crumpet Store installs it along with this.".to_string());
         }
         // What is no longer as it was when the person installed it comes first.
         let shown_id = details.summary.id.to_string();

@@ -2393,7 +2393,7 @@ export component TvShell inherits Rectangle {
                         }
                     }
                 } else if (root.sec == 5) {
-                    // Where the app comes from: OK opens its page there, in Longboard.
+                    // Where the app comes from: OK opens its page there, in Crumpet Browser.
                     if ((event.text == Key.Return || event.text == " ") && Store.source-page != "") {
                         Store.open-url(Store.source-page);
                     }
@@ -3200,14 +3200,14 @@ export component TvShell inherits Rectangle {
                     }
                     if root.steam-rows > 0 : TvSetting {
                         u: root.u;
-                        label: Store.steam-signed-in ? (Store.steam-note != "" ? @tr("Signed in to Steam  ·  sign in again to update your hours") : @tr("Signed in to Steam  ·  {}", Store.steam-summary)) : Store.steam-state == 3 ? @tr("Scan the code with the Steam app on your phone") : Store.steam-state != 0 ? @tr("Sign in on Steam's page in Longboard, then share your library") : @tr("Sign in to Steam with a QR code, to see what you own");
+                        label: Store.steam-signed-in ? (Store.steam-note != "" ? @tr("Signed in to Steam  ·  sign in again to update your hours") : @tr("Signed in to Steam  ·  {}", Store.steam-summary)) : Store.steam-state == 3 ? @tr("Scan the code with the Steam app on your phone") : Store.steam-state != 0 ? @tr("Sign in on Steam's page in Crumpet Browser, then share your library") : @tr("Sign in to Steam with a QR code, to see what you own");
                         value: Store.steam-state != 0 ? @tr("Cancel") : Store.steam-signed-in && Store.steam-note != "" ? @tr("Show code") : Store.steam-signed-in ? (root.armed == root.r-steam ? @tr("Press OK again") : @tr("Sign out")) : @tr("Show code");
                         on: Store.steam-signed-in;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-steam;
                     }
                     if root.steam-rows > 1 : TvSetting {
                         u: root.u;
-                        label: @tr("Or sign in to Steam in a browser (Longboard)");
+                        label: @tr("Or sign in to Steam in a browser (Crumpet Browser)");
                         value: @tr("Open");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-steam + 1;
@@ -3994,7 +3994,7 @@ export component TvShell inherits Rectangle {
                     if Store.release-age != "" : TvStat { u: root.u; value: Store.release-age; caption: @tr("last updated"); }
                 }
                 Text {
-                    text: root.remove-armed ? @tr("Press OK again to remove {} from this TV", Store.app.name) : Store.details-loading ? @tr("Checking what works on this TV…") : Store.details-error != "" ? @tr("{}  Press OK to try again.", Store.details-error) : Store.unavailable != "" ? Store.unavailable : Store.torrent-status != "" ? Store.torrent-status + (Store.torrent-detail != "" ? "   ·   " + Store.torrent-detail : "") : Store.install-state == 1 && Store.install-step != "" ? Store.install-step : Store.install-state == 1 ? @tr("Downloading…  {}%", round(Store.install-progress * 100)) : Store.install-state >= 2 ? Store.install-message : root.outside ? (Store.outside-change != "" ? @tr("Update available  ·  {}", Store.outside-change) : @tr("Update available")) : root.is-update ? @tr("Update available: you have {}", Store.installed-version) : Store.installed-version == "installed" ? @tr("Installed") : Store.installed-version != "" ? @tr("Installed  ·  {}", Store.installed-version) : Store.is-website ? @tr("Opens in Longboard, driven with your remote") : Store.options.length > 0 && Store.options[0].verified ? @tr("Crumpet Store checks the download is the genuine file") : "";
+                    text: root.remove-armed ? @tr("Press OK again to remove {} from this TV", Store.app.name) : Store.details-loading ? @tr("Checking what works on this TV…") : Store.details-error != "" ? @tr("{}  Press OK to try again.", Store.details-error) : Store.unavailable != "" ? Store.unavailable : Store.torrent-status != "" ? Store.torrent-status + (Store.torrent-detail != "" ? "   ·   " + Store.torrent-detail : "") : Store.install-state == 1 && Store.install-step != "" ? Store.install-step : Store.install-state == 1 ? @tr("Downloading…  {}%", round(Store.install-progress * 100)) : Store.install-state >= 2 ? Store.install-message : root.outside ? (Store.outside-change != "" ? @tr("Update available  ·  {}", Store.outside-change) : @tr("Update available")) : root.is-update ? @tr("Update available: you have {}", Store.installed-version) : Store.installed-version == "installed" ? @tr("Installed") : Store.installed-version != "" ? @tr("Installed  ·  {}", Store.installed-version) : Store.is-website ? @tr("Opens in Crumpet Browser, driven with your remote") : Store.options.length > 0 && Store.options[0].verified ? @tr("Crumpet Store checks the download is the genuine file") : "";
                     color: Store.details-error != "" || Store.install-state == 3 ? Theme.bad : Store.unavailable != "" || root.remove-armed ? Theme.warn : Store.install-state == 1 ? Theme.accent : Theme.ok;
                     font-size: 12 * u;
                     font-weight: 700;
@@ -5438,7 +5438,7 @@ export component TvShell inherits Rectangle {
             }
         }
     }
-    // ---- the on-screen keyboard, as in Longboard: ten keys to a row, at the bottom ----
+    // ---- the on-screen keyboard, as in Crumpet Browser: ten keys to a row, at the bottom ----
     // The system's password, asked for here because nobody can type in the system's
     // own prompt with a remote. Only how many characters there are is shown.
     if Store.password-ask : Rectangle {

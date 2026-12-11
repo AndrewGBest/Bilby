@@ -2,10 +2,10 @@
 //! in place of the real system.
 
 use crate::{sound, Shell};
-use crumpet_fetch::install::{self, Dirs};
 use crumpet_fetch::platform::PRESETS;
 use crumpet_fetch::state::Settings;
 use crumpet_fetch::{Catalog, Error, Platform};
+use crumpet_fetch_install::install::{self, Dirs};
 use std::path::PathBuf;
 use std::sync::Arc;
 
@@ -69,7 +69,7 @@ pub struct Options {
     pub opener: Option<Opener>,
     /// How an installed app is started ([`install::launch`] unless a test says otherwise).
     pub launcher: Option<Opener>,
-    /// How another program is started with arguments (Longboard on an address,
+    /// How another program is started with arguments (Crumpet Browser on an address,
     /// Flatpak to run or remove an app): the program and what to pass it.
     pub runner: Option<Runner>,
     /// How the person signs in to Steam on its own page: given a folder for the
@@ -86,7 +86,7 @@ pub struct Options {
     /// How the person is asked for a folder. For tests.
     pub picker: Option<Picker>,
     /// What the system has of FUSE (looked up when not given). For tests.
-    pub fuse: Option<crumpet_fetch::needs::Fuse>,
+    pub fuse: Option<crumpet_fetch_install::needs::Fuse>,
     /// `rpm-ostree`, on a system that is one read-only image. For tests; looked up
     /// otherwise.
     pub layering: Option<PathBuf>,
@@ -97,7 +97,7 @@ pub struct Options {
     pub notifier: Option<Notifier>,
     /// The machine whose system details and updates are shown. Defaults to this
     /// computer; the demo and previews of other devices get a made-up one.
-    pub host: Option<Arc<dyn crumpet_fetch::os::Host>>,
+    pub host: Option<Arc<dyn crumpet_fetch_install::os::Host>>,
     /// Whether a game controller is attached (looked up when not given). For tests.
     pub controller: Option<bool>,
     /// Steam's library folders, instead of the usual places. For tests.
@@ -107,9 +107,9 @@ pub struct Options {
     pub self_program: Option<PathBuf>,
     pub catalog_factory: Option<CatalogFactory>,
     /// Where sign-ins are kept, instead of the system's keyring (see
-    /// `crumpet_fetch::secrets`). For tests: the real keyring is asked only on the real
+    /// `crumpet_fetch_accounts::secrets`). For tests: the real keyring is asked only on the real
     /// device, never by the demo or a preview of another device.
-    pub vault: Option<std::sync::Arc<dyn crumpet_fetch::secrets::Vault>>,
+    pub vault: Option<std::sync::Arc<dyn crumpet_fetch_accounts::secrets::Vault>>,
     /// The app id the store looks at for its own updates. Defaults to its GitHub
     /// repository; the demo catalog has no such project, so tests name a stand-in.
     pub store_app: Option<String>,

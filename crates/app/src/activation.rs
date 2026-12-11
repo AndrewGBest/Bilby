@@ -1,7 +1,7 @@
 //! Leave for another program's window to come to the front, on Wayland.
 //!
 //! Wayland does not let a program put its own window in front of the one in use. A
-//! program that is already running and is "started" again (Longboard, asked to open
+//! program that is already running and is "started" again (Crumpet Browser, asked to open
 //! another site) can therefore only come forward if the window the person just used
 //! vouches for it: that window asks the window system for a token and hands it to the
 //! program, which presents it.

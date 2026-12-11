@@ -288,7 +288,7 @@ fn an_app_found_at_several_sources_is_one_result_with_its_sources_by_the_button(
 
 #[test]
 fn a_service_with_several_apps_leads_its_results_and_its_page_offers_the_others() {
-    // A Linux TV can use YouTube's own site (in Longboard) and the desktop apps on Flathub and GitHub.
+    // A Linux TV can use YouTube's own site (in Crumpet Browser) and the desktop apps on Flathub and GitHub.
     let s = start("linux-tv", Shell::Tv);
     s.app.search(&s.ui, "youtube");
     let first = s.store().get_results().row_data(0).unwrap();

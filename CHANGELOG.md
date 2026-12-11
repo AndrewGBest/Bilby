@@ -6,6 +6,18 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.7.0 (2026-12-10)
+
+- Longboard, the browser websites open in on a TV, is now Crumpet Browser. Crumpet
+  Store finds it under either name, fetches it from its new home, and an installed
+  Longboard is listed under its new name.
+- Your library (what you have, your favourites, the accounts you signed in to) now has
+  a file of its own, `library.json` in Crumpet's settings folder, shared by every Crumpet
+  program; Crumpet Store's own settings are in `store/settings.json` beside it. The one
+  file there was before is shared out the first time this version starts.
+- Crumpet Fetch, which Crumpet Store is built on, is now three parts (finding, accounts,
+  installing), so that other programs can take only what they need.
+
 ## 0.6.1 (2026-12-10)
 
 - "Find apps already on this computer" is offered only on Linux: it looks for
