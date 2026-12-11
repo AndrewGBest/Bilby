@@ -230,6 +230,8 @@ pub(crate) const KIND_CARD: &str = "kind:"; // (not shown)
 /// A TV's tile that installs every favourite not here yet.
 pub(crate) const INSTALL_ALL_CARD: &str = "install:favourites"; // (not shown)
 pub(crate) const BROWSE_CARD: &str = "browse:"; // (not shown)
+/// A TV's tile that searches again for something searched for lately.
+pub(crate) const RECENT_CARD: &str = "recent:"; // (not shown)
 
 impl App {
     /// The card for a listing. Something for adults is covered: see `covered`.

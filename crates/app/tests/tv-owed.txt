@@ -5,7 +5,7 @@
 #
 # name = why      shown on a TV another way, or of no use there
 # name            OWED: the TV layout lacks it. Each line is a debt to pay, not a licence.
-#                 (None is owed as of 2026-11-29. Keep it so.)
+#                 (None is owed as of 2026-12-11. Keep it so.)
 
 # ---- has a form of its own on a TV, or does not belong there ----
 app-sources = tv-choices
@@ -15,8 +15,6 @@ categories = tv-categories
 category = tv-categories
 close-to-tray = a TV has no tray
 countries = step-country
-demo = no badge on a TV
-dismiss-welcome = the welcome is not shown on a TV
 everything = tv-library-rows
 facts = the Information rows
 favourites = tv-library-rows
@@ -41,7 +39,6 @@ set-close-to-tray = a TV has no tray
 set-gamepad = on a TV the controller is the way in: no switch there to lock oneself out with
 set-country = step-country
 set-language = next-language
-show-welcome = the welcome is not shown on a TV
 picks = the banner "Today’s picks", across the top of the TV's home behind the bar, where the remote starts; Down leaves it for the first row (src/pages.rs, ui/tv.slint)
 tray-available = a TV has no tray
 browse-source = tiles in the row "Browse one source" (`browse:` in src/cards.rs)

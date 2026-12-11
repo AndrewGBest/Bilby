@@ -2608,5 +2608,9 @@
  "Websites that open like apps": "Сайты, которые открываются как приложения",
  "Windows apps, from Microsoft's community list": "Приложения Windows из списка сообщества Microsoft",
  "From:  {}": "Источник:  {}",
- "From {}. Press to switch source": "Источник: {}. Нажмите, чтобы сменить источник"
+ "From {}. Press to switch source": "Источник: {}. Нажмите, чтобы сменить источник",
+ "Recent searches": "Недавние поиски",
+ "Search again": "Искать снова",
+ "OK or Back to close.": "OK или «Назад» — закрыть.",
+ "Left and Right for more apps. OK or Back to close.": "Влево и вправо — другие приложения. OK или «Назад» — закрыть."
 }

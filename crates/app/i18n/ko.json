@@ -2530,5 +2530,9 @@
  "Websites that open like apps": "앱처럼 열리는 웹사이트",
  "Windows apps, from Microsoft's community list": "Microsoft 커뮤니티 목록의 Windows 앱",
  "From:  {}": "출처:  {}",
- "From {}. Press to switch source": "출처: {}. 눌러서 출처를 바꿉니다"
+ "From {}. Press to switch source": "출처: {}. 눌러서 출처를 바꿉니다",
+ "Recent searches": "최근 검색",
+ "Search again": "다시 검색",
+ "OK or Back to close.": "OK 또는 뒤로 가기로 닫습니다.",
+ "Left and Right for more apps. OK or Back to close.": "좌우로 다른 앱을 보고, OK 또는 뒤로 가기로 닫습니다."
 }

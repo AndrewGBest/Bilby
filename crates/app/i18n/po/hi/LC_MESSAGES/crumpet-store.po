@@ -644,6 +644,10 @@ msgctxt "SettingsCards"
 msgid "Checking for updates"
 msgstr "अपडेट जाँचना"
 
+msgctxt "TvShell"
+msgid "Checking for updates"
+msgstr "अपडेट जाँचना"
+
 msgctxt "LibraryBody"
 msgid "Checking for updates…"
 msgstr "अपडेट जाँचे जा रहे हैं…"
@@ -681,6 +685,10 @@ msgid "Choose enter when it is typed. Back cancels."
 msgstr "टाइप हो जाने पर “एंटर” चुनें। वापस बटन से रद्द होता है।"
 
 msgctxt "SettingsCards"
+msgid "Cisco, once, for its video decoder"
+msgstr "Cisco, एक बार, उसके वीडियो डिकोडर के लिए"
+
+msgctxt "TvShell"
 msgid "Cisco, once, for its video decoder"
 msgstr "Cisco, एक बार, उसके वीडियो डिकोडर के लिए"
 
@@ -765,6 +773,10 @@ msgid "Command"
 msgstr "कमांड"
 
 msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "साथ-साथ तुलना करें"
+
+msgctxt "TvShell"
 msgid "Compare side by side"
 msgstr "साथ-साथ तुलना करें"
 
@@ -1017,6 +1029,10 @@ msgid "Dark"
 msgstr "गहरा"
 
 msgctxt "DesktopShell"
+msgid "Demo catalog"
+msgstr "डेमो कैटलॉग"
+
+msgctxt "TvShell"
 msgid "Demo catalog"
 msgstr "डेमो कैटलॉग"
 
@@ -1408,6 +1424,10 @@ msgctxt "SettingsCards"
 msgid "GitHub token"
 msgstr "GitHub टोकन"
 
+msgctxt "TvShell"
+msgid "Got it"
+msgstr "ठीक है"
+
 msgctxt "Welcome"
 msgid "Got it"
 msgstr "ठीक है"
@@ -1777,6 +1797,10 @@ msgid "Leave the review at {}"
 msgstr "समीक्षा यहाँ छोड़ें: {}"
 
 msgctxt "TvShell"
+msgid "Left and Right for more apps. OK or Back to close."
+msgstr "और ऐप के लिए बाएँ और दाएँ। बंद करने के लिए OK या वापस।"
+
+msgctxt "TvShell"
 msgid "Left and Right to change"
 msgstr "बदलने के लिए बाएँ और दाएँ दबाएँ"
 
@@ -2070,7 +2094,15 @@ msgctxt "SettingsCards"
 msgid "Nothing: they are switched off"
 msgstr "कुछ नहीं: ये बंद हैं"
 
+msgctxt "TvShell"
+msgid "Nothing: they are switched off"
+msgstr "कुछ नहीं: ये बंद हैं"
+
 msgctxt "SettingsCards"
+msgid "Nothing: trailers open in another player"
+msgstr "कुछ नहीं: ट्रेलर किसी दूसरे प्लेयर में खुलते हैं"
+
+msgctxt "TvShell"
 msgid "Nothing: trailers open in another player"
 msgstr "कुछ नहीं: ट्रेलर किसी दूसरे प्लेयर में खुलते हैं"
 
@@ -2081,6 +2113,10 @@ msgstr "नंबर {0}: {1}"
 msgctxt "SettingsCards"
 msgid "OK"
 msgstr "ठीक है"
+
+msgctxt "TvShell"
+msgid "OK or Back to close."
+msgstr "बंद करने के लिए OK या वापस।"
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -2187,6 +2223,10 @@ msgid "Only apps that work on this device are listed."
 msgstr "सिर्फ़ वही ऐप दिखते हैं जो इस डिवाइस पर चलते हैं।"
 
 msgctxt "SettingsCards"
+msgid "Only the store signed in to"
+msgstr "केवल वह स्टोर जिसमें साइन इन किया गया"
+
+msgctxt "TvShell"
 msgid "Only the store signed in to"
 msgstr "केवल वह स्टोर जिसमें साइन इन किया गया"
 
@@ -2466,6 +2506,10 @@ msgctxt "SettingsCards"
 msgid "Playing a trailer the first time"
 msgstr "पहली बार कोई ट्रेलर चलाना"
 
+msgctxt "TvShell"
+msgid "Playing a trailer the first time"
+msgstr "पहली बार कोई ट्रेलर चलाना"
+
 msgctxt "SettingsCards"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "प्लगइन को Python चाहिए, जो इस डिवाइस पर इंस्टॉल नहीं है।"
@@ -2591,6 +2635,10 @@ msgid "Rating"
 msgstr "रेटिंग"
 
 msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "रेटिंग"
+
+msgctxt "TvShell"
 msgid "Rating"
 msgstr "रेटिंग"
 
@@ -3046,6 +3094,10 @@ msgctxt "SettingsCards"
 msgid "Searching or opening an app"
 msgstr "कोई ऐप खोजना या खोलना"
 
+msgctxt "TvShell"
+msgid "Searching or opening an app"
+msgstr "कोई ऐप खोजना या खोलना"
+
 msgctxt "DesktopShell"
 msgid "Searching…"
 msgstr "खोज हो रही है…"
@@ -3059,6 +3111,10 @@ msgid "Searching…"
 msgstr "खोज हो रही है…"
 
 msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "सुरक्षा"
+
+msgctxt "TvShell"
 msgid "Security"
 msgstr "सुरक्षा"
 
@@ -3507,6 +3563,10 @@ msgid "Signing in"
 msgstr "साइन इन करना"
 
 msgctxt "TvShell"
+msgid "Signing in"
+msgstr "साइन इन करना"
+
+msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "GitHub में साइन इन हो रहा है…"
 
@@ -3778,6 +3838,10 @@ msgctxt "SettingsCards"
 msgid "The service GNOME and KDE use"
 msgstr "वह सेवा जिसे GNOME और KDE इस्तेमाल करते हैं"
 
+msgctxt "TvShell"
+msgid "The service GNOME and KDE use"
+msgstr "वह सेवा जिसे GNOME और KDE इस्तेमाल करते हैं"
+
 msgctxt "SystemBody"
 msgid "The store only lists apps with a file that can be installed here. This is what it detected."
 msgstr "स्टोर सिर्फ़ वही ऐप दिखाता है जिनकी कोई फ़ाइल यहाँ इंस्टॉल हो सकती है। इसने यह पहचाना है।"
@@ -3786,7 +3850,15 @@ msgctxt "SettingsCards"
 msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
 msgstr "आपकी लाइब्रेरी के ऐप्स के स्टोर, और ख़ुद Crumpet Store के लिए GitHub"
 
+msgctxt "TvShell"
+msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
+msgstr "आपकी लाइब्रेरी के ऐप्स के स्टोर, और ख़ुद Crumpet Store के लिए GitHub"
+
 msgctxt "SettingsCards"
+msgid "The stores switched on for this device, or that app's own"
+msgstr "इस डिवाइस पर चालू स्टोर, या उस ऐप का अपना"
+
+msgctxt "TvShell"
 msgid "The stores switched on for this device, or that app's own"
 msgstr "इस डिवाइस पर चालू स्टोर, या उस ऐप का अपना"
 
@@ -3811,6 +3883,10 @@ msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "ये हर Windows ऐप पर लागू होते हैं, जब तक नीचे कोई ऐप कुछ और न कहे।"
 
 msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "ये वही काम करते हैं"
+
+msgctxt "TvShell"
 msgid "These do the same job"
 msgstr "ये वही काम करते हैं"
 
@@ -4162,6 +4238,10 @@ msgctxt "SimilarPanel"
 msgid "Used by"
 msgstr "उपयोग"
 
+msgctxt "TvShell"
+msgid "Used by"
+msgstr "उपयोग"
+
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "आपकी लाइब्रेरी के हर ऐप के लिए एक अनुरोध लगता है। GitHub की सीमा कम पड़ रही हो तो इसे बंद कर दें; लाइब्रेरी पेज से आप फिर भी जाँच सकते हैं।"
@@ -4250,6 +4330,10 @@ msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "इंस्टॉल होने का इंतज़ार है"
 
+msgctxt "TvShell"
+msgid "Welcome to Crumpet Store"
+msgstr "Crumpet Store में आपका स्वागत है"
+
 msgctxt "Welcome"
 msgid "Welcome to Crumpet Store"
 msgstr "Crumpet Store में आपका स्वागत है"
@@ -4311,6 +4395,10 @@ msgid "What will happen?"
 msgstr "क्या होगा?"
 
 msgctxt "OptionCard"
+msgid "What will happen?"
+msgstr "क्या होगा?"
+
+msgctxt "TvShell"
 msgid "What will happen?"
 msgstr "क्या होगा?"
 
@@ -4417,6 +4505,10 @@ msgstr "समीक्षा लिखें"
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"
 msgstr "हाँ, मेरी उम्र 18 या उससे ज़्यादा है"
+
+msgctxt "TvShell"
+msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
+msgstr "आप {} के ऐप देख रहे हैं। जो कुछ इस डिवाइस पर इंस्टॉल नहीं हो सकता, वह छिपा है।"
 
 msgctxt "Welcome"
 msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
@@ -4730,9 +4822,17 @@ msgctxt "DesktopShell"
 msgid "{}. Everything shown works here."
 msgstr "{}। यहाँ दिख रहा सब कुछ इस पर चलता है।"
 
+msgctxt "TvShell"
+msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
+msgstr "•  ऐप कई जगहों से आते हैं: पैकेज मैनेजर, दूसरे स्टोर और डेवलपर के अपने रिलीज़ पेज। Crumpet Store उनकी जाँच नहीं करता, इसलिए वही सॉफ़्टवेयर इंस्टॉल करें जिस पर आपको भरोसा हो।"
+
 msgctxt "Welcome"
 msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
 msgstr "•  ऐप कई जगहों से आते हैं: पैकेज मैनेजर, दूसरे स्टोर और डेवलपर के अपने रिलीज़ पेज। Crumpet Store उनकी जाँच नहीं करता, इसलिए वही सॉफ़्टवेयर इंस्टॉल करें जिस पर आपको भरोसा हो।"
+
+msgctxt "TvShell"
+msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."
+msgstr "•  न कोई खाता है, न हमारा कोई सर्वर। आपकी लाइब्रेरी और सेटिंग्स इसी डिवाइस पर एक फ़ाइल में रहती हैं।"
 
 msgctxt "Welcome"
 msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."

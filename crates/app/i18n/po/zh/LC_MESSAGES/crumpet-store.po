@@ -644,6 +644,10 @@ msgctxt "SettingsCards"
 msgid "Checking for updates"
 msgstr "检查更新"
 
+msgctxt "TvShell"
+msgid "Checking for updates"
+msgstr "检查更新"
+
 msgctxt "LibraryBody"
 msgid "Checking for updates…"
 msgstr "正在检查更新…"
@@ -681,6 +685,10 @@ msgid "Choose enter when it is typed. Back cancels."
 msgstr "输入完成后选择“确定”。按返回键取消。"
 
 msgctxt "SettingsCards"
+msgid "Cisco, once, for its video decoder"
+msgstr "Cisco，仅一次，用于获取其视频解码器"
+
+msgctxt "TvShell"
 msgid "Cisco, once, for its video decoder"
 msgstr "Cisco，仅一次，用于获取其视频解码器"
 
@@ -765,6 +773,10 @@ msgid "Command"
 msgstr "命令"
 
 msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "并排比较"
+
+msgctxt "TvShell"
 msgid "Compare side by side"
 msgstr "并排比较"
 
@@ -1017,6 +1029,10 @@ msgid "Dark"
 msgstr "深色"
 
 msgctxt "DesktopShell"
+msgid "Demo catalog"
+msgstr "演示目录"
+
+msgctxt "TvShell"
 msgid "Demo catalog"
 msgstr "演示目录"
 
@@ -1408,6 +1424,10 @@ msgctxt "SettingsCards"
 msgid "GitHub token"
 msgstr "GitHub 令牌"
 
+msgctxt "TvShell"
+msgid "Got it"
+msgstr "知道了"
+
 msgctxt "Welcome"
 msgid "Got it"
 msgstr "知道了"
@@ -1775,6 +1795,10 @@ msgid "Leave the review at {}"
 msgstr "在 {} 留下评价"
 
 msgctxt "TvShell"
+msgid "Left and Right for more apps. OK or Back to close."
+msgstr "左右键查看更多应用，按 OK 或返回关闭。"
+
+msgctxt "TvShell"
 msgid "Left and Right to change"
 msgstr "按左右键更改"
 
@@ -2067,7 +2091,15 @@ msgctxt "SettingsCards"
 msgid "Nothing: they are switched off"
 msgstr "无：已关闭"
 
+msgctxt "TvShell"
+msgid "Nothing: they are switched off"
+msgstr "无：已关闭"
+
 msgctxt "SettingsCards"
+msgid "Nothing: trailers open in another player"
+msgstr "无：预告片在其他播放器中打开"
+
+msgctxt "TvShell"
 msgid "Nothing: trailers open in another player"
 msgstr "无：预告片在其他播放器中打开"
 
@@ -2078,6 +2110,10 @@ msgstr "第 {0} 名：{1}"
 msgctxt "SettingsCards"
 msgid "OK"
 msgstr "确定"
+
+msgctxt "TvShell"
+msgid "OK or Back to close."
+msgstr "按 OK 或返回关闭。"
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -2184,6 +2220,10 @@ msgid "Only apps that work on this device are listed."
 msgstr "仅列出能在此设备上使用的应用。"
 
 msgctxt "SettingsCards"
+msgid "Only the store signed in to"
+msgstr "仅限所登录的商店"
+
+msgctxt "TvShell"
 msgid "Only the store signed in to"
 msgstr "仅限所登录的商店"
 
@@ -2463,6 +2503,10 @@ msgctxt "SettingsCards"
 msgid "Playing a trailer the first time"
 msgstr "首次播放预告片"
 
+msgctxt "TvShell"
+msgid "Playing a trailer the first time"
+msgstr "首次播放预告片"
+
 msgctxt "SettingsCards"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "插件需要 Python，而此设备上未安装。"
@@ -2588,6 +2632,10 @@ msgid "Rating"
 msgstr "评分"
 
 msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "评分"
+
+msgctxt "TvShell"
 msgid "Rating"
 msgstr "评分"
 
@@ -3043,6 +3091,10 @@ msgctxt "SettingsCards"
 msgid "Searching or opening an app"
 msgstr "搜索或打开应用"
 
+msgctxt "TvShell"
+msgid "Searching or opening an app"
+msgstr "搜索或打开应用"
+
 msgctxt "DesktopShell"
 msgid "Searching…"
 msgstr "正在搜索…"
@@ -3056,6 +3108,10 @@ msgid "Searching…"
 msgstr "正在搜索…"
 
 msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "安全"
+
+msgctxt "TvShell"
 msgid "Security"
 msgstr "安全"
 
@@ -3502,6 +3558,10 @@ msgid "Signing in"
 msgstr "登录"
 
 msgctxt "TvShell"
+msgid "Signing in"
+msgstr "登录"
+
+msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "正在登录 GitHub…"
 
@@ -3773,6 +3833,10 @@ msgctxt "SettingsCards"
 msgid "The service GNOME and KDE use"
 msgstr "GNOME 和 KDE 使用的服务"
 
+msgctxt "TvShell"
+msgid "The service GNOME and KDE use"
+msgstr "GNOME 和 KDE 使用的服务"
+
 msgctxt "SystemBody"
 msgid "The store only lists apps with a file that can be installed here. This is what it detected."
 msgstr "商店只列出有可在此安装的文件的应用。以下是它检测到的信息。"
@@ -3781,7 +3845,15 @@ msgctxt "SettingsCards"
 msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
 msgstr "你库中应用所属的商店，以及 GitHub（用于 Crumpet Store 本身）"
 
+msgctxt "TvShell"
+msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
+msgstr "你库中应用所属的商店，以及 GitHub（用于 Crumpet Store 本身）"
+
 msgctxt "SettingsCards"
+msgid "The stores switched on for this device, or that app's own"
+msgstr "本设备上已开启的商店，或该应用自己的商店"
+
+msgctxt "TvShell"
 msgid "The stores switched on for this device, or that app's own"
 msgstr "本设备上已开启的商店，或该应用自己的商店"
 
@@ -3806,6 +3878,10 @@ msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "这些设置适用于所有 Windows 应用，除非下面的某个应用另有设定。"
 
 msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "这些应用能做同样的事"
+
+msgctxt "TvShell"
 msgid "These do the same job"
 msgstr "这些应用能做同样的事"
 
@@ -4157,6 +4233,10 @@ msgctxt "SimilarPanel"
 msgid "Used by"
 msgstr "使用情况"
 
+msgctxt "TvShell"
+msgid "Used by"
+msgstr "使用情况"
+
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "应用库中的每个应用会用掉一次请求。如果 GitHub 的额度紧张，可将其关闭；你仍可在“应用库”页面检查。"
@@ -4245,6 +4325,10 @@ msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "等待安装"
 
+msgctxt "TvShell"
+msgid "Welcome to Crumpet Store"
+msgstr "欢迎使用 Crumpet Store"
+
 msgctxt "Welcome"
 msgid "Welcome to Crumpet Store"
 msgstr "欢迎使用 Crumpet Store"
@@ -4306,6 +4390,10 @@ msgid "What will happen?"
 msgstr "会发生什么？"
 
 msgctxt "OptionCard"
+msgid "What will happen?"
+msgstr "会发生什么？"
+
+msgctxt "TvShell"
 msgid "What will happen?"
 msgstr "会发生什么？"
 
@@ -4412,6 +4500,10 @@ msgstr "写评价"
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"
 msgstr "是，我已满 18 岁"
+
+msgctxt "TvShell"
+msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
+msgstr "你看到的是适用于 {} 的应用。无法在此设备上安装的内容已隐藏。"
 
 msgctxt "Welcome"
 msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
@@ -4715,9 +4807,17 @@ msgctxt "DesktopShell"
 msgid "{}. Everything shown works here."
 msgstr "{}。显示的内容都能在这里使用。"
 
+msgctxt "TvShell"
+msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
+msgstr "•  应用来自许多地方：软件包管理器、其他商店和开发者自己的发布页面。Crumpet Store 不审核它们，所以请只安装你信任的软件。"
+
 msgctxt "Welcome"
 msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
 msgstr "•  应用来自许多地方：软件包管理器、其他商店和开发者自己的发布页面。Crumpet Store 不审核它们，所以请只安装你信任的软件。"
+
+msgctxt "TvShell"
+msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."
+msgstr "•  没有账户，也没有我们的服务器。你的应用库和设置保存在此设备的一个文件中。"
 
 msgctxt "Welcome"
 msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."

@@ -2530,5 +2530,9 @@
  "Websites that open like apps": "像应用一样打开的网站",
  "Windows apps, from Microsoft's community list": "来自 Microsoft 社区列表的 Windows 应用",
  "From:  {}": "来源：  {}",
- "From {}. Press to switch source": "来源：{}。按下可切换来源"
+ "From {}. Press to switch source": "来源：{}。按下可切换来源",
+ "Recent searches": "最近搜索",
+ "Search again": "再次搜索",
+ "OK or Back to close.": "按 OK 或返回关闭。",
+ "Left and Right for more apps. OK or Back to close.": "左右键查看更多应用，按 OK 或返回关闭。"
 }

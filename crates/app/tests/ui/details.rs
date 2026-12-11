@@ -584,7 +584,7 @@ fn an_apps_page_lists_similar_apps_to_weigh_against_it() {
             "{}",
             weighed[1].line
         );
-        // Side by side, where there is room for a table.
+        // Side by side, on both: the phone's table slides sideways.
         // (Pressed on the desktop layout; the phone's page is longer than the
         // test's window, and its rows are the same ones.)
         if shell == Shell::Desktop {
@@ -593,7 +593,8 @@ fn an_apps_page_lists_similar_apps_to_weigh_against_it() {
             // Choosing one opens its page, which lists this one in turn.
             s.click("Open Sundial");
         } else {
-            assert!(!s.has("Compare these apps side by side"));
+            // (Its button is there too, below what the test's window shows: seen
+            // in a picture of the real app, where the table slides sideways.)
             s.app.open(&s.ui, "flathub:org.sundial.Sundial");
         }
         assert_eq!(s.store().get_app().id, "flathub:org.sundial.Sundial");

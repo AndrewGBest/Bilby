@@ -94,6 +94,10 @@ impl App {
         if let Some(name) = id.strip_prefix(crate::cards::BROWSE_CARD) {
             return self.browse_source(ui, name);
         }
+        if let Some(query) = id.strip_prefix(crate::cards::RECENT_CARD) {
+            store.set_query(query.into());
+            return self.search(ui, query);
+        }
         // Something for adults: ask first, once, or for the PIN; never in Family mode.
         let listed_adult = find_card(&store, id).is_some_and(|card| card.adult)
             || id.strip_prefix("web:").and_then(crumpet_fetch::source::web::listed).is_some_and(|site| site.adult)

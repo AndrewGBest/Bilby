@@ -2569,5 +2569,9 @@
  "Websites that open like apps": "Sitios web que se abren como apps",
  "Windows apps, from Microsoft's community list": "Apps de Windows, de la lista comunitaria de Microsoft",
  "From:  {}": "Desde:  {}",
- "From {}. Press to switch source": "Desde {}. Pulsa para cambiar de fuente"
+ "From {}. Press to switch source": "Desde {}. Pulsa para cambiar de fuente",
+ "Recent searches": "Búsquedas recientes",
+ "Search again": "Buscar de nuevo",
+ "OK or Back to close.": "OK o Atrás para cerrar.",
+ "Left and Right for more apps. OK or Back to close.": "Izquierda y derecha para ver más aplicaciones. OK o Atrás para cerrar."
 }

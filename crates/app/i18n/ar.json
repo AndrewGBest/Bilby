@@ -2725,5 +2725,9 @@
  "Websites that open like apps": "مواقع تُفتح مثل التطبيقات",
  "Windows apps, from Microsoft's community list": "تطبيقات Windows، من قائمة مجتمع Microsoft",
  "From:  {}": "المصدر:  {}",
- "From {}. Press to switch source": "المصدر: {}. اضغط لتبديل المصدر"
+ "From {}. Press to switch source": "المصدر: {}. اضغط لتبديل المصدر",
+ "Recent searches": "عمليات البحث الأخيرة",
+ "Search again": "ابحث مرة أخرى",
+ "OK or Back to close.": "موافق أو رجوع للإغلاق.",
+ "Left and Right for more apps. OK or Back to close.": "يسار ويمين لمزيد من التطبيقات. موافق أو رجوع للإغلاق."
 }

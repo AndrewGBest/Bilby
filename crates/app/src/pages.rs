@@ -862,6 +862,35 @@ impl App {
             // of sources to browse.)
             tv.extend(home.into_iter().filter(|row| row.apps.row_count() > 0));
             let known: Vec<AppCard> = tv.iter().flat_map(|row| row.apps.iter()).collect();
+            // What was searched for lately, to search for again with one press: a
+            // remote types slowly. (The desk and the phone have these on their
+            // search page.)
+            let recent: Vec<AppCard> = self
+                .state
+                .lock()
+                .unwrap()
+                .recent_searches
+                .iter()
+                .take(8)
+                .map(|query| {
+                    let id = format!("{}{query}", crate::cards::RECENT_CARD);
+                    AppCard {
+                        initials: crate::text::initials(query).into(),
+                        tint: tint_for(&id),
+                        name: query.into(),
+                        summary: l("Search again"),
+                        id: id.into(),
+                        ..Default::default()
+                    }
+                })
+                .collect();
+            if !recent.is_empty() {
+                tv.push(Section {
+                    title: l("Recent searches"),
+                    apps: ModelRc::new(VecModel::from(recent)),
+                    ..Default::default()
+                });
+            }
             tv.extend(self.tv_browse_row(ui, pinned, &known));
         } else {
             const TOP: usize = 6;

@@ -2530,5 +2530,9 @@
  "Websites that open like apps": "アプリのように開くウェブサイト",
  "Windows apps, from Microsoft's community list": "Microsoft のコミュニティ一覧にある Windows アプリ",
  "From:  {}": "入手元:  {}",
- "From {}. Press to switch source": "入手元: {}。押すと入手元を切り替えます"
+ "From {}. Press to switch source": "入手元: {}。押すと入手元を切り替えます",
+ "Recent searches": "最近の検索",
+ "Search again": "もう一度検索",
+ "OK or Back to close.": "OK または戻るで閉じます。",
+ "Left and Right for more apps. OK or Back to close.": "左右でほかのアプリ。OK または戻るで閉じます。"
 }

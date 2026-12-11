@@ -1105,6 +1105,12 @@ fn a_tv_reaches_the_rest_of_an_apps_page_from_more() {
     assert_eq!(s.saved().settings.reported_same.len(), 1);
     s.press(Key::Return);
     assert!(!s.store().get_same_open(), "OK on Close goes back to the list");
+    // What installing it will do is there to read, as the desk's "What will happen?".
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert!(s.has("What will happen?") && s.has("OK or Back to close."));
+    assert!(s.has("2.  Check it against the SHA-256 published with the release"));
+    s.press(Key::Return);
     // The technical details open to be read, and Back leaves each thing in turn.
     s.press(Key::DownArrow);
     s.press(Key::Return);
@@ -1539,4 +1545,56 @@ fn a_source_to_browse_says_what_it_is_and_rows_that_did_not_change_are_kept() {
     let desk = start("linux-x64-fedora", Shell::Desktop);
     let panel = desk.store().get_home_sources().iter().find(|tile| tile.name == "GitHub").unwrap();
     assert_eq!((panel.about, panel.status), (github.about.clone(), github.status.clone()));
+}
+
+#[test]
+fn a_tv_has_what_the_desk_has_the_welcome_the_comparison_and_the_rest() {
+    // The first start says what Crumpet Store is, once; OK has read it.
+    let s = start_with("linux-tv", Shell::Tv, None);
+    assert!(s.store().get_show_welcome() && s.has("Welcome to Crumpet Store") && s.has("Got it"));
+    s.press(Key::DownArrow);
+    assert!(s.store().get_show_welcome(), "nothing behind it is moved about meanwhile");
+    s.press(Key::Return);
+    assert!(!s.store().get_show_welcome() && !s.has("Welcome to Crumpet Store"));
+    assert!(s.saved().settings.welcomed);
+    // A made-up catalog says so on a TV too.
+    assert!(s.has("Demo catalog"));
+
+    // Apps that do the same job, side by side, from More.
+    let s = start("linux-x64-arch", Shell::Tv);
+    s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
+    for _ in 0..6 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert!(s.has("Compare side by side"));
+    // Past the similar app and "the same app?", to the comparison.
+    s.press(Key::DownArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    for said in ["Rating", "Licence", "Security", "Used by", "Reviewed by Flathub, Sandboxed", "8.3k installs a month"]
+    {
+        assert!(s.has(said), "the comparison does not say {said}");
+    }
+    s.press(Key::Escape);
+    assert!(s.has("Compare side by side") && !s.has("Used by"), "Back closes the table, not the list");
+
+    // What was searched for lately is a row of Home, to search again with one press.
+    let s = start("linux-tv", Shell::Tv);
+    s.app.search(&s.ui, "kestrel");
+    s.app.leave_search(&s.ui);
+    let recent = s.store().get_tv_rows().iter().find(|row| row.title == "Recent searches").expect("no such row");
+    let again: Vec<String> = recent.apps.iter().map(|card| card.name.to_string()).collect();
+    assert_eq!(again, ["kestrel"]);
+    s.store().invoke_open("recent:kestrel".into());
+    assert_eq!(s.store().get_query(), "kestrel");
+    assert!(s.store().get_tv_rows().iter().any(|row| row.title.starts_with("Top results")));
+
+    // Settings says what leaves the device, occasion by occasion.
+    let s = start("linux-tv", Shell::Tv);
+    s.store().set_page(3);
+    s.press(Key::DownArrow);
+    s.tv_down_to("Ratings and reviews");
+    let said = |text: &str| s.has(text) || s.has(&format!("{text}: Only the store signed in to"));
+    assert!(said("Signing in"), "what leaves the device is not said by occasion");
 }

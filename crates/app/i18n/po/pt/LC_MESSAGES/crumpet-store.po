@@ -644,6 +644,10 @@ msgctxt "SettingsCards"
 msgid "Checking for updates"
 msgstr "Verificar atualizações"
 
+msgctxt "TvShell"
+msgid "Checking for updates"
+msgstr "Verificar atualizações"
+
 msgctxt "LibraryBody"
 msgid "Checking for updates…"
 msgstr "Buscando atualizações…"
@@ -681,6 +685,10 @@ msgid "Choose enter when it is typed. Back cancels."
 msgstr "Escolha “enter” quando terminar de digitar. Voltar cancela."
 
 msgctxt "SettingsCards"
+msgid "Cisco, once, for its video decoder"
+msgstr "A Cisco, uma vez, pelo decodificador de vídeo"
+
+msgctxt "TvShell"
 msgid "Cisco, once, for its video decoder"
 msgstr "A Cisco, uma vez, pelo decodificador de vídeo"
 
@@ -765,6 +773,10 @@ msgid "Command"
 msgstr "Comando"
 
 msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "Comparar lado a lado"
+
+msgctxt "TvShell"
 msgid "Compare side by side"
 msgstr "Comparar lado a lado"
 
@@ -1017,6 +1029,10 @@ msgid "Dark"
 msgstr "Escuro"
 
 msgctxt "DesktopShell"
+msgid "Demo catalog"
+msgstr "Catálogo de demonstração"
+
+msgctxt "TvShell"
 msgid "Demo catalog"
 msgstr "Catálogo de demonstração"
 
@@ -1408,6 +1424,10 @@ msgctxt "SettingsCards"
 msgid "GitHub token"
 msgstr "Token do GitHub"
 
+msgctxt "TvShell"
+msgid "Got it"
+msgstr "Entendi"
+
 msgctxt "Welcome"
 msgid "Got it"
 msgstr "Entendi"
@@ -1777,6 +1797,10 @@ msgid "Leave the review at {}"
 msgstr "Onde deixar a avaliação: {}"
 
 msgctxt "TvShell"
+msgid "Left and Right for more apps. OK or Back to close."
+msgstr "Esquerda e direita para mais aplicações. OK ou Voltar para fechar."
+
+msgctxt "TvShell"
 msgid "Left and Right to change"
 msgstr "Esquerda e direita para alterar"
 
@@ -2070,7 +2094,15 @@ msgctxt "SettingsCards"
 msgid "Nothing: they are switched off"
 msgstr "Nada: estão desativadas"
 
+msgctxt "TvShell"
+msgid "Nothing: they are switched off"
+msgstr "Nada: estão desativadas"
+
 msgctxt "SettingsCards"
+msgid "Nothing: trailers open in another player"
+msgstr "Nada: os trailers abrem em outro reprodutor"
+
+msgctxt "TvShell"
 msgid "Nothing: trailers open in another player"
 msgstr "Nada: os trailers abrem em outro reprodutor"
 
@@ -2081,6 +2113,10 @@ msgstr "Número {0}: {1}"
 msgctxt "SettingsCards"
 msgid "OK"
 msgstr "OK"
+
+msgctxt "TvShell"
+msgid "OK or Back to close."
+msgstr "OK ou Voltar para fechar."
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -2187,6 +2223,10 @@ msgid "Only apps that work on this device are listed."
 msgstr "Só são listados os apps que funcionam neste dispositivo."
 
 msgctxt "SettingsCards"
+msgid "Only the store signed in to"
+msgstr "Só a loja em que se entra"
+
+msgctxt "TvShell"
 msgid "Only the store signed in to"
 msgstr "Só a loja em que se entra"
 
@@ -2466,6 +2506,10 @@ msgctxt "SettingsCards"
 msgid "Playing a trailer the first time"
 msgstr "Reproduzir um trailer pela primeira vez"
 
+msgctxt "TvShell"
+msgid "Playing a trailer the first time"
+msgstr "Reproduzir um trailer pela primeira vez"
+
 msgctxt "SettingsCards"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "Os plugins precisam do Python, que não está instalado neste dispositivo."
@@ -2591,6 +2635,10 @@ msgid "Rating"
 msgstr "Avaliação"
 
 msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "Avaliação"
+
+msgctxt "TvShell"
 msgid "Rating"
 msgstr "Avaliação"
 
@@ -3046,6 +3094,10 @@ msgctxt "SettingsCards"
 msgid "Searching or opening an app"
 msgstr "Buscar ou abrir um app"
 
+msgctxt "TvShell"
+msgid "Searching or opening an app"
+msgstr "Buscar ou abrir um app"
+
 msgctxt "DesktopShell"
 msgid "Searching…"
 msgstr "Buscando…"
@@ -3059,6 +3111,10 @@ msgid "Searching…"
 msgstr "Buscando…"
 
 msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "Segurança"
+
+msgctxt "TvShell"
 msgid "Security"
 msgstr "Segurança"
 
@@ -3507,6 +3563,10 @@ msgid "Signing in"
 msgstr "Entrar"
 
 msgctxt "TvShell"
+msgid "Signing in"
+msgstr "Entrar"
+
+msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "Entrando no GitHub…"
 
@@ -3778,6 +3838,10 @@ msgctxt "SettingsCards"
 msgid "The service GNOME and KDE use"
 msgstr "O serviço que o GNOME e o KDE usam"
 
+msgctxt "TvShell"
+msgid "The service GNOME and KDE use"
+msgstr "O serviço que o GNOME e o KDE usam"
+
 msgctxt "SystemBody"
 msgid "The store only lists apps with a file that can be installed here. This is what it detected."
 msgstr "A loja só lista apps com um arquivo que pode ser instalado aqui. Isto é o que ela detectou."
@@ -3786,7 +3850,15 @@ msgctxt "SettingsCards"
 msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
 msgstr "As lojas dos apps da sua biblioteca, e o GitHub para o próprio Crumpet Store"
 
+msgctxt "TvShell"
+msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
+msgstr "As lojas dos apps da sua biblioteca, e o GitHub para o próprio Crumpet Store"
+
 msgctxt "SettingsCards"
+msgid "The stores switched on for this device, or that app's own"
+msgstr "As lojas ativadas neste dispositivo, ou a desse app"
+
+msgctxt "TvShell"
 msgid "The stores switched on for this device, or that app's own"
 msgstr "As lojas ativadas neste dispositivo, ou a desse app"
 
@@ -3811,6 +3883,10 @@ msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "Valem para todos os apps do Windows, a menos que um app abaixo diga o contrário."
 
 msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "Estes fazem o mesmo trabalho"
+
+msgctxt "TvShell"
 msgid "These do the same job"
 msgstr "Estes fazem o mesmo trabalho"
 
@@ -4162,6 +4238,10 @@ msgctxt "SimilarPanel"
 msgid "Used by"
 msgstr "Uso"
 
+msgctxt "TvShell"
+msgid "Used by"
+msgstr "Uso"
+
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "Usa uma solicitação por app da sua biblioteca. Desative se o limite do GitHub estiver apertado; você ainda pode verificar pela página Biblioteca."
@@ -4250,6 +4330,10 @@ msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "Aguardando instalação"
 
+msgctxt "TvShell"
+msgid "Welcome to Crumpet Store"
+msgstr "Boas-vindas ao Crumpet Store"
+
 msgctxt "Welcome"
 msgid "Welcome to Crumpet Store"
 msgstr "Boas-vindas ao Crumpet Store"
@@ -4311,6 +4395,10 @@ msgid "What will happen?"
 msgstr "O que vai acontecer?"
 
 msgctxt "OptionCard"
+msgid "What will happen?"
+msgstr "O que vai acontecer?"
+
+msgctxt "TvShell"
 msgid "What will happen?"
 msgstr "O que vai acontecer?"
 
@@ -4417,6 +4505,10 @@ msgstr "Escrever uma avaliação"
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"
 msgstr "Sim, tenho 18 anos ou mais"
+
+msgctxt "TvShell"
+msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
+msgstr "Você está vendo apps para {}. Tudo o que não pode ser instalado neste dispositivo fica oculto."
 
 msgctxt "Welcome"
 msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
@@ -4730,9 +4822,17 @@ msgctxt "DesktopShell"
 msgid "{}. Everything shown works here."
 msgstr "{}. Tudo o que aparece funciona aqui."
 
+msgctxt "TvShell"
+msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
+msgstr "•  Os apps vêm de muitos lugares: gerenciadores de pacotes, outras lojas e as páginas de lançamento dos próprios desenvolvedores. O Crumpet Store não os revisa, então instale apenas software em que você confia."
+
 msgctxt "Welcome"
 msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
 msgstr "•  Os apps vêm de muitos lugares: gerenciadores de pacotes, outras lojas e as páginas de lançamento dos próprios desenvolvedores. O Crumpet Store não os revisa, então instale apenas software em que você confia."
+
+msgctxt "TvShell"
+msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."
+msgstr "•  Não há conta nem servidor nosso. Sua biblioteca e suas configurações ficam em um arquivo neste dispositivo."
 
 msgctxt "Welcome"
 msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."

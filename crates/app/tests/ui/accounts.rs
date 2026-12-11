@@ -657,3 +657,24 @@ fn home_says_where_the_persons_apps_come_from() {
     let tv = start("linux-x64-debian", Shell::Tv);
     assert!(tv.store().get_tv_rows().iter().all(|row| row.apps.row_count() > 0));
 }
+
+#[test]
+fn a_game_here_from_steam_and_owned_on_gog_is_one_card_in_the_library() {
+    // On the device from Steam, under the name Steam prints it by.
+    let seed = r#"{"library":[{"id":"steam:990001","name":"Lanternlight: Definitive Edition","version":"1"}]}"#;
+    for shell in [Shell::Desktop, Shell::Tv] {
+        let s = start_with("linux-x64-debian", shell, Some(seed));
+        s.app.gog_signin(&s.ui);
+        assert!(s.store().get_gog_signed_in(), "{}", s.store().get_toast());
+        // GOG's copy of it is not a second card under "Yours on GOG": the other game is.
+        let yours: Vec<String> = s.store().get_owned().iter().map(|card| card.name.to_string()).collect();
+        assert_eq!(yours, ["Starfall Tactics"], "{shell:?}");
+        let shelves = s.store().get_tv_library_rows();
+        let shelf = shelves.iter().find(|shelf| shelf.title == "Yours on GOG").expect("no shelf");
+        assert_eq!(shelf.apps.row_count(), 1, "{shell:?}");
+        // And the one card's page knows of both stores.
+        let sources: Vec<String> =
+            crumpet_fetch::merge::sources_of("steam:990001").into_iter().map(|member| member.id).collect();
+        assert!(sources.iter().any(|id| id == "gog:1495134320"), "{sources:?}");
+    }
+}

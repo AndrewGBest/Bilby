@@ -2569,5 +2569,9 @@
  "Websites that open like apps": "वेबसाइटें जो ऐप की तरह खुलती हैं",
  "Windows apps, from Microsoft's community list": "Windows ऐप, Microsoft की सामुदायिक सूची से",
  "From:  {}": "स्रोत:  {}",
- "From {}. Press to switch source": "स्रोत: {}. स्रोत बदलने के लिए दबाएँ"
+ "From {}. Press to switch source": "स्रोत: {}. स्रोत बदलने के लिए दबाएँ",
+ "Recent searches": "हाल की खोजें",
+ "Search again": "फिर से खोजें",
+ "OK or Back to close.": "बंद करने के लिए OK या वापस।",
+ "Left and Right for more apps. OK or Back to close.": "और ऐप के लिए बाएँ और दाएँ। बंद करने के लिए OK या वापस।"
 }

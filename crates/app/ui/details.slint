@@ -946,7 +946,8 @@ component SimilarPanel inherits VerticalLayout {
             }
         }
     }
-    if !compact && Store.weighed.length > 1 : HorizontalLayout {
+    // (On a phone too: the table is wider than the screen, and slides sideways.)
+    if Store.weighed.length > 1 : HorizontalLayout {
         alignment: start;
         Button {
             text: root.comparing ? @tr("Hide the comparison") : @tr("Compare side by side");
@@ -956,7 +957,7 @@ component SimilarPanel inherits VerticalLayout {
             clicked => { root.comparing = !root.comparing; }
         }
     }
-    if root.comparing && !compact : Rectangle {
+    if root.comparing : Rectangle {
         border-radius: Theme.corner-large;
         background: Theme.surface;
         border-width: 1px;

@@ -644,6 +644,10 @@ msgctxt "SettingsCards"
 msgid "Checking for updates"
 msgstr "アップデートの確認"
 
+msgctxt "TvShell"
+msgid "Checking for updates"
+msgstr "アップデートの確認"
+
 msgctxt "LibraryBody"
 msgid "Checking for updates…"
 msgstr "アップデートを確認中…"
@@ -681,6 +685,10 @@ msgid "Choose enter when it is typed. Back cancels."
 msgstr "入力が終わったら「確定」を選んでください。戻るボタンでキャンセルします。"
 
 msgctxt "SettingsCards"
+msgid "Cisco, once, for its video decoder"
+msgstr "Cisco に一度だけ、動画デコーダーのため"
+
+msgctxt "TvShell"
 msgid "Cisco, once, for its video decoder"
 msgstr "Cisco に一度だけ、動画デコーダーのため"
 
@@ -765,6 +773,10 @@ msgid "Command"
 msgstr "コマンド"
 
 msgctxt "SimilarPanel"
+msgid "Compare side by side"
+msgstr "並べて比較"
+
+msgctxt "TvShell"
 msgid "Compare side by side"
 msgstr "並べて比較"
 
@@ -1017,6 +1029,10 @@ msgid "Dark"
 msgstr "ダーク"
 
 msgctxt "DesktopShell"
+msgid "Demo catalog"
+msgstr "デモカタログ"
+
+msgctxt "TvShell"
 msgid "Demo catalog"
 msgstr "デモカタログ"
 
@@ -1408,6 +1424,10 @@ msgctxt "SettingsCards"
 msgid "GitHub token"
 msgstr "GitHub トークン"
 
+msgctxt "TvShell"
+msgid "Got it"
+msgstr "OK"
+
 msgctxt "Welcome"
 msgid "Got it"
 msgstr "OK"
@@ -1775,6 +1795,10 @@ msgid "Leave the review at {}"
 msgstr "{} にレビューを投稿"
 
 msgctxt "TvShell"
+msgid "Left and Right for more apps. OK or Back to close."
+msgstr "左右でほかのアプリ。OK または戻るで閉じます。"
+
+msgctxt "TvShell"
 msgid "Left and Right to change"
 msgstr "左右で変更"
 
@@ -2067,7 +2091,15 @@ msgctxt "SettingsCards"
 msgid "Nothing: they are switched off"
 msgstr "なし：オフになっています"
 
+msgctxt "TvShell"
+msgid "Nothing: they are switched off"
+msgstr "なし：オフになっています"
+
 msgctxt "SettingsCards"
+msgid "Nothing: trailers open in another player"
+msgstr "なし：予告編は別のプレーヤーで開きます"
+
+msgctxt "TvShell"
 msgid "Nothing: trailers open in another player"
 msgstr "なし：予告編は別のプレーヤーで開きます"
 
@@ -2078,6 +2110,10 @@ msgstr "{0} 位：{1}"
 msgctxt "SettingsCards"
 msgid "OK"
 msgstr "OK"
+
+msgctxt "TvShell"
+msgid "OK or Back to close."
+msgstr "OK または戻るで閉じます。"
 
 msgctxt "TvShell"
 msgid "OK pauses · Left and Right move · Up and Down for sound · Back closes"
@@ -2184,6 +2220,10 @@ msgid "Only apps that work on this device are listed."
 msgstr "このデバイスで使えるアプリだけが表示されます。"
 
 msgctxt "SettingsCards"
+msgid "Only the store signed in to"
+msgstr "サインインしたストアだけ"
+
+msgctxt "TvShell"
 msgid "Only the store signed in to"
 msgstr "サインインしたストアだけ"
 
@@ -2463,6 +2503,10 @@ msgctxt "SettingsCards"
 msgid "Playing a trailer the first time"
 msgstr "初めて予告編を再生するとき"
 
+msgctxt "TvShell"
+msgid "Playing a trailer the first time"
+msgstr "初めて予告編を再生するとき"
+
 msgctxt "SettingsCards"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "プラグインには Python が必要ですが、このデバイスにはインストールされていません。"
@@ -2588,6 +2632,10 @@ msgid "Rating"
 msgstr "評価"
 
 msgctxt "SimilarPanel"
+msgid "Rating"
+msgstr "評価"
+
+msgctxt "TvShell"
 msgid "Rating"
 msgstr "評価"
 
@@ -3043,6 +3091,10 @@ msgctxt "SettingsCards"
 msgid "Searching or opening an app"
 msgstr "アプリの検索や表示"
 
+msgctxt "TvShell"
+msgid "Searching or opening an app"
+msgstr "アプリの検索や表示"
+
 msgctxt "DesktopShell"
 msgid "Searching…"
 msgstr "検索中…"
@@ -3056,6 +3108,10 @@ msgid "Searching…"
 msgstr "検索中…"
 
 msgctxt "SimilarPanel"
+msgid "Security"
+msgstr "セキュリティ"
+
+msgctxt "TvShell"
 msgid "Security"
 msgstr "セキュリティ"
 
@@ -3502,6 +3558,10 @@ msgid "Signing in"
 msgstr "サインイン"
 
 msgctxt "TvShell"
+msgid "Signing in"
+msgstr "サインイン"
+
+msgctxt "TvShell"
 msgid "Signing in to GitHub…"
 msgstr "GitHub にサインイン中…"
 
@@ -3773,6 +3833,10 @@ msgctxt "SettingsCards"
 msgid "The service GNOME and KDE use"
 msgstr "GNOME と KDE が使うサービス"
 
+msgctxt "TvShell"
+msgid "The service GNOME and KDE use"
+msgstr "GNOME と KDE が使うサービス"
+
 msgctxt "SystemBody"
 msgid "The store only lists apps with a file that can be installed here. This is what it detected."
 msgstr "ストアには、ここにインストールできるファイルのあるアプリだけが表示されます。検出された内容は次のとおりです。"
@@ -3781,7 +3845,15 @@ msgctxt "SettingsCards"
 msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
 msgstr "ライブラリにあるアプリのストアと、Crumpet Store 自体のための GitHub"
 
+msgctxt "TvShell"
+msgid "The stores of the apps in your library, and GitHub for Crumpet Store itself"
+msgstr "ライブラリにあるアプリのストアと、Crumpet Store 自体のための GitHub"
+
 msgctxt "SettingsCards"
+msgid "The stores switched on for this device, or that app's own"
+msgstr "このデバイスでオンにしているストア、またはそのアプリのストア"
+
+msgctxt "TvShell"
 msgid "The stores switched on for this device, or that app's own"
 msgstr "このデバイスでオンにしているストア、またはそのアプリのストア"
 
@@ -3806,6 +3878,10 @@ msgid "These apply to every Windows app, unless an app below says otherwise."
 msgstr "下のアプリで別の指定がない限り、すべての Windows アプリに適用されます。"
 
 msgctxt "SimilarPanel"
+msgid "These do the same job"
+msgstr "同じことができるアプリ"
+
+msgctxt "TvShell"
 msgid "These do the same job"
 msgstr "同じことができるアプリ"
 
@@ -4157,6 +4233,10 @@ msgctxt "SimilarPanel"
 msgid "Used by"
 msgstr "利用状況"
 
+msgctxt "TvShell"
+msgid "Used by"
+msgstr "利用状況"
+
 msgctxt "SettingsCards"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "ライブラリのアプリ 1 つにつき 1 回のリクエストを使います。GitHub の利用枠が厳しいときはオフにしてください。ライブラリのページからはいつでも確認できます。"
@@ -4245,6 +4325,10 @@ msgctxt "TvShell"
 msgid "Waiting to be installed"
 msgstr "インストール待ち"
 
+msgctxt "TvShell"
+msgid "Welcome to Crumpet Store"
+msgstr "Crumpet Store へようこそ"
+
 msgctxt "Welcome"
 msgid "Welcome to Crumpet Store"
 msgstr "Crumpet Store へようこそ"
@@ -4306,6 +4390,10 @@ msgid "What will happen?"
 msgstr "どうなりますか？"
 
 msgctxt "OptionCard"
+msgid "What will happen?"
+msgstr "どうなりますか？"
+
+msgctxt "TvShell"
 msgid "What will happen?"
 msgstr "どうなりますか？"
 
@@ -4412,6 +4500,10 @@ msgstr "レビューを書く"
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"
 msgstr "はい、18 歳以上です"
+
+msgctxt "TvShell"
+msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
+msgstr "{} 向けのアプリを表示しています。このデバイスにインストールできないものは表示されません。"
 
 msgctxt "Welcome"
 msgid "You are seeing apps for {}. Anything that cannot be installed on this device is hidden."
@@ -4715,9 +4807,17 @@ msgctxt "DesktopShell"
 msgid "{}. Everything shown works here."
 msgstr "{}。表示中のものはすべてここで使えます。"
 
+msgctxt "TvShell"
+msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
+msgstr "•  アプリは、パッケージマネージャー、ほかのストア、開発者自身のリリースページなど、さまざまな場所から届きます。Crumpet Store は審査を行わないため、信頼できるソフトウェアだけをインストールしてください。"
+
 msgctxt "Welcome"
 msgid "•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."
 msgstr "•  アプリは、パッケージマネージャー、ほかのストア、開発者自身のリリースページなど、さまざまな場所から届きます。Crumpet Store は審査を行わないため、信頼できるソフトウェアだけをインストールしてください。"
+
+msgctxt "TvShell"
+msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."
+msgstr "•  アカウントも、私たちのサーバーもありません。ライブラリと設定はこのデバイス上のファイルに保存されます。"
 
 msgctxt "Welcome"
 msgid "•  There is no account and no server of ours. Your library and settings stay in a file on this device."

@@ -880,6 +880,18 @@ impl App {
     /// Games the person's GOG account owns that are not on this device: each opens
     /// its page, where its installer is fetched with their sign-in.
     pub(crate) fn gog_owned_cards(&self, state: &crate::state::State) -> Vec<AppCard> {
+        // A game that is on the device from the other store is in the library
+        // already: owned here as well, it is that one card, not a second one below
+        // it. (The two are remembered as one thing, so its page offers GOG's copy.)
+        let here: std::collections::HashMap<String, crumpet_fetch::model::AppSummary> = state
+            .library
+            .iter()
+            .filter_map(|app| {
+                let id = AppId::parse(&app.id).filter(|id| id.source != SourceKind::Gog)?;
+                let summary = crumpet_fetch::model::AppSummary::new(id, app.name.clone());
+                Some((crumpet_fetch::merge::game_key(&summary)?, summary))
+            })
+            .collect();
         self.gog_titles
             .lock()
             .unwrap()
@@ -893,6 +905,13 @@ impl App {
                 app
             })
             .filter(|app| state.installed(&app.id.to_string()).is_none())
+            .filter(|app| match crumpet_fetch::merge::game_key(app).and_then(|key| here.get(&key)) {
+                Some(installed) => {
+                    crumpet_fetch::merge::remember([installed, app]);
+                    false
+                }
+                None => true,
+            })
             .map(|app| self.card(&app))
             .collect()
     }

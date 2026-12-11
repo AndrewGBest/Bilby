@@ -842,7 +842,7 @@ component TvFact inherits Rectangle {
     accessible-label: root.name + ": " + root.value;
     HorizontalLayout {
         spacing: 12 * root.u;
-        Text { width: 130 * root.u; text: root.name; color: Theme.text-dim; font-size: 12 * root.u; }
+        Text { width: 130 * root.u; text: root.name; color: Theme.text-dim; font-size: 12 * root.u; wrap: word-wrap; }
         Text { horizontal-stretch: 1; text: root.value; color: Theme.text; font-size: 12 * root.u; wrap: word-wrap; }
     }
 }
@@ -1565,7 +1565,13 @@ export component TvShell inherits Rectangle {
     // Details and links: the same app elsewhere, the technical details, its pages,
     // and how to have it removed from where it is kept.
     property <int> o-same: root.o-sim + Store.similar.length;
-    property <int> o-tech: root.o-same + root.c-same;
+    // What installing it will do, step by step; and this app set beside the ones
+    // that do the same job. Both are read like the technical details.
+    property <int> c-weigh: Store.weighed.length > 1 ? 1 : 0;
+    property <int> c-steps: Store.options.length > 0 && !Store.is-website && (Store.options[0].steps.length > 0 || Store.options[0].command != "") ? 1 : 0;
+    property <int> o-weigh: root.o-same + root.c-same;
+    property <int> o-steps: root.o-weigh + root.c-weigh;
+    property <int> o-tech: root.o-steps + root.c-steps;
     property <int> o-home: root.o-tech + root.c-tech;
     property <int> o-links: root.o-home + root.c-home;
     property <int> o-rem: root.o-links + Store.links.length;
@@ -1602,6 +1608,12 @@ export component TvShell inherits Rectangle {
     property <int> rec-pick: 0;
     property <bool> tech-open: false;
     property <int> tech-at: 0;
+    // What is open to be read there: 0 the technical details, 1 what installing
+    // will do, 2 the comparison (where Left and Right move along the apps).
+    property <int> tech-kind: 0;
+    property <int> tech-len: root.tech-kind == 0 ? Store.technical.length : 0;
+    property <int> weigh-col: 0;
+    property <int> weigh-shown: 3;
     property <int> sm: 0;
     property <int> sm-count: Store.same-state == 3 ? 1 : Store.same-state == 1 ? (Store.signin-state == 0 ? 2 : Store.signin-state == 2 ? 1 : 0) : Store.same-state == 2 ? 0 : Store.same-picked.id != "" ? 2 : 1 + Store.same-found.length;
     changed sm-count => { root.sm = max(0, min(root.sm, root.sm-count - 1)); }
@@ -1671,8 +1683,18 @@ export component TvShell inherits Rectangle {
         } else if (root.m == root.o-same && root.c-same > 0) {
             root.sm = 0;
             Store.same-open = true;
+        } else if (root.m == root.o-weigh && root.c-weigh > 0) {
+            root.tech-at = 0;
+            root.weigh-col = 0;
+            root.tech-kind = 2;
+            root.tech-open = true;
+        } else if (root.m == root.o-steps && root.c-steps > 0) {
+            root.tech-at = 0;
+            root.tech-kind = 1;
+            root.tech-open = true;
         } else if (root.m == root.o-tech && root.c-tech > 0) {
             root.tech-at = 0;
+            root.tech-kind = 0;
             root.tech-open = true;
         } else if (root.m == root.o-home && root.c-home > 0) {
             Store.open-url(Store.homepage);
@@ -1733,9 +1755,13 @@ export component TvShell inherits Rectangle {
             }
         } else if (root.tech-open) {
             if (event.text == Key.DownArrow) {
-                root.tech-at = min(max(0, Store.technical.length - 6), root.tech-at + 1);
+                root.tech-at = min(max(0, root.tech-len - 6), root.tech-at + 1);
             } else if (event.text == Key.UpArrow) {
                 root.tech-at = max(0, root.tech-at - 1);
+            } else if (event.text == Key.RightArrow && root.tech-kind == 2) {
+                root.weigh-col = min(max(0, Store.weighed.length - root.weigh-shown), root.weigh-col + 1);
+            } else if (event.text == Key.LeftArrow && root.tech-kind == 2) {
+                root.weigh-col = max(0, root.weigh-col - 1);
             } else if (event.text == Key.Return || event.text == " ") {
                 root.tech-open = false;
             }
@@ -2038,6 +2064,13 @@ export component TvShell inherits Rectangle {
                 } else if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Backspace) {
                     Store.play(2);
                 }
+            }
+            if (Store.show-welcome && Store.gate == 0) {
+                // The first start's few words fill the screen: OK or Back has read them.
+                if (event.text == Key.Return || event.text == " " || event.text == Key.Escape || event.text == Key.Back) {
+                    Store.dismiss-welcome();
+                }
+                return accept;
             }
             if (Store.gate != 0) {
                 // A question fills the screen: every key is its answer, or Back.
@@ -2794,6 +2827,17 @@ export component TvShell inherits Rectangle {
             spacing: 10 * u;
             Image { width: 20 * u; height: 20 * u; y: 4 * u; source: @image-url("icons/logo.svg"); accessible-role: none; }
             Text { text: "Crumpet Store"; color: Theme.text; font-size: 14 * u; font-weight: 700; vertical-alignment: center; }
+            // A made-up catalog must never pass for the real one, on a TV either.
+            if Store.demo : Rectangle {
+                y: 4 * u;
+                width: demo-label.preferred-width + 14 * u;
+                height: 20 * u;
+                border-radius: 10 * u;
+                background: Theme.warn.with-alpha(0.18);
+                accessible-role: text;
+                accessible-label: @tr("Demo catalog");
+                demo-label := Text { width: parent.width; height: parent.height; text: @tr("Demo catalog"); color: Theme.warn; font-size: 10 * u; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+            }
             Rectangle { width: 14 * u; }
             TvTab {
                 u: root.u;
@@ -3439,6 +3483,12 @@ export component TvShell inherits Rectangle {
                         font-size: 12 * u;
                         wrap: word-wrap;
                     }
+                    // What goes where, a line for each occasion, as Settings has it on a desk.
+                    TvFact { u: root.u; name: @tr("Searching or opening an app"); value: @tr("The stores switched on for this device, or that app's own"); }
+                    TvFact { u: root.u; name: @tr("Checking for updates"); value: @tr("The stores of the apps in your library, and GitHub for Crumpet Store itself"); }
+                    TvFact { u: root.u; name: @tr("Ratings and reviews"); value: Store.show-ratings ? @tr("The service GNOME and KDE use") : @tr("Nothing: they are switched off"); }
+                    TvFact { u: root.u; name: @tr("Signing in"); value: @tr("Only the store signed in to"); }
+                    if Store.plays-trailers : TvFact { u: root.u; name: @tr("Playing a trailer the first time"); value: Store.openh264 ? @tr("Cisco, once, for its video decoder") : @tr("Nothing: trailers open in another player"); }
                     Rectangle { height: 4 * u; }
                     Text { text: @tr("Accounts"); color: Theme.text; font-size: 14 * u; font-weight: 700; }
                     TvSetting {
@@ -4823,7 +4873,7 @@ export component TvShell inherits Rectangle {
                 spacing: 8 * u;
                 alignment: start;
                 Text {
-                    text: Store.recipes-open ? @tr("Set up with: {}", Store.recipe-name) : root.brought-open ? @tr("What it brought") : root.tech-open ? @tr("Technical details") : Store.same-open ? @tr("Is this the same app as another listing?") : @tr("More about {}", Store.app.name);
+                    text: Store.recipes-open ? @tr("Set up with: {}", Store.recipe-name) : root.brought-open ? @tr("What it brought") : root.tech-open ? (root.tech-kind == 1 ? @tr("What will happen?") : root.tech-kind == 2 ? @tr("Compare side by side") : @tr("Technical details")) : Store.same-open ? @tr("Is this the same app as another listing?") : @tr("More about {}", Store.app.name);
                     color: Theme.text;
                     font-size: 16 * u;
                     font-weight: 700;
@@ -4888,7 +4938,74 @@ export component TvShell inherits Rectangle {
                 }
 
                 // The technical details, to read.
-                if root.tech-open : Rectangle {
+                // What installing it will do, in order, and the command it runs.
+                if root.tech-open && root.tech-kind == 1 && Store.options.length > 0 : VerticalLayout {
+                    spacing: 6 * u;
+                    Text { text: Store.options[0].label; color: Theme.text-dim; font-size: 12 * u; overflow: elide; }
+                    for step[n] in Store.options[0].steps : Text {
+                        text: (n + 1) + ".  " + step;
+                        color: Theme.text;
+                        font-size: 14 * u;
+                        wrap: word-wrap;
+                    }
+                    if Store.options[0].command != "" : Rectangle {
+                        height: said.preferred-height + 16 * u;
+                        border-radius: 8 * u;
+                        background: Theme.surface-2;
+                        said := Text {
+                            x: 12 * u;
+                            y: 8 * u;
+                            width: parent.width - 24 * u;
+                            text: Store.options[0].command;
+                            color: Theme.text;
+                            font-size: 12 * u;
+                            font-family: "monospace";
+                            wrap: char-wrap;
+                        }
+                    }
+                }
+                // This app beside the ones that do the same job, a line for each
+                // thing people choose by. Three apps fit; Left and Right bring the rest.
+                if root.tech-open && root.tech-kind == 2 : Rectangle {
+                    height: 7 * 34 * u;
+                    clip: true;
+                    VerticalLayout {
+                        x: 0;
+                        width: 150 * u;
+                        Rectangle { height: 34 * u; }
+                        for name in [@tr("Rating"), @tr("Price"), @tr("Licence"), @tr("Security"), @tr("From"), @tr("Used by")] : Rectangle {
+                            height: 34 * u;
+                            Text { width: parent.width; height: parent.height; text: name; color: Theme.text-dim; font-size: 12 * u; vertical-alignment: center; overflow: elide; }
+                        }
+                    }
+                    Rectangle {
+                        x: 150 * u;
+                        width: parent.width - 150 * u;
+                        height: parent.height;
+                        clip: true;
+                        for one[i] in Store.weighed : Rectangle {
+                            property <length> wide: parent.width / root.weigh-shown;
+                            x: (i - root.weigh-col) * self.wide;
+                            width: self.wide;
+                            height: parent.height;
+                            // The app on the page stands out from the ones set against it.
+                            background: i == 0 ? Theme.accent.with-alpha(0.10) : transparent;
+                            border-radius: 8 * u;
+                            animate x { duration: Theme.quick; }
+                            VerticalLayout {
+                                padding-left: 10 * u;
+                                padding-right: 10 * u;
+                                Rectangle { height: 34 * u; Text { width: parent.width; height: parent.height; text: one.name; color: Theme.text; font-size: 13 * u; font-weight: 700; vertical-alignment: center; overflow: elide; } }
+                                for cell in [one.rating, one.price, one.licence, one.safety, one.source, one.used] : Rectangle {
+                                    height: 34 * u;
+                                    Text { width: parent.width; height: parent.height; text: cell == "" ? "–" : cell; color: Theme.text; font-size: 12 * u; vertical-alignment: center; overflow: elide; }
+                                }
+                            }
+                        }
+                    }
+                }
+                if root.tech-open && root.tech-kind == 2 && Store.weighed.length > root.weigh-shown : Text { text: @tr("Left and Right for more apps. OK or Back to close."); color: Theme.text-dim; font-size: 12 * u; }
+                if root.tech-open && root.tech-kind == 0 : Rectangle {
                     height: 6 * 30 * u;
                     clip: true;
                     VerticalLayout {
@@ -4922,7 +5039,8 @@ export component TvShell inherits Rectangle {
                     }
                 }
                 if root.brought-open && Store.torrent-files-more > 0 : Text { text: @tr("And {} more in the folder.", Store.torrent-files-more); color: Theme.text-dim; font-size: 12 * u; }
-                if root.tech-open || root.brought-open : Text { text: @tr("Up and Down to read. OK or Back to close."); color: Theme.text-dim; font-size: 12 * u; }
+                if (root.tech-open && root.tech-kind == 0) || root.brought-open : Text { text: @tr("Up and Down to read. OK or Back to close."); color: Theme.text-dim; font-size: 12 * u; }
+                if root.tech-open && (root.tech-kind == 1 || (root.tech-kind == 2 && Store.weighed.length <= root.weigh-shown)) : Text { text: @tr("OK or Back to close."); color: Theme.text-dim; font-size: 12 * u; }
 
                 // Saying it is the same app as another listing.
                 if Store.same-open && Store.same-state == 0 && Store.same-picked.id == "" : Text {
@@ -5120,6 +5238,23 @@ export component TvShell inherits Rectangle {
                             focused: root.m == root.o-same;
                             name: @tr("Is this the same app as another listing?");
                             clicked => { root.m = root.o-same; root.more-ok(); }
+                        }
+                        if root.c-weigh > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.more-y(root.o-weigh);
+                            width: parent.width;
+                            focused: root.m == root.o-weigh;
+                            name: @tr("Compare side by side");
+                            note: @tr("These do the same job");
+                            clicked => { root.m = root.o-weigh; root.more-ok(); }
+                        }
+                        if root.c-steps > 0 : TvMoreRow {
+                            u: root.u;
+                            y: root.more-y(root.o-steps);
+                            width: parent.width;
+                            focused: root.m == root.o-steps;
+                            name: @tr("What will happen?");
+                            clicked => { root.m = root.o-steps; root.more-ok(); }
                         }
                         if root.c-tech > 0 : TvMoreRow {
                             u: root.u;
@@ -6029,6 +6164,32 @@ export component TvShell inherits Rectangle {
                         root.osk-done();
                     }
                 }
+            }
+        }
+    }
+    // ---- the first start: what Crumpet Store is, said once, as on a desk and a phone ----
+    if Store.show-welcome && Store.gate == 0 : Rectangle {
+        x: 0;
+        y: 0;
+        width: parent.width;
+        height: parent.height;
+        background: Theme.bg;
+        accessible-role: AccessibleRole.groupbox;
+        accessible-label: @tr("Welcome to Crumpet Store");
+        TouchArea { }
+        VerticalLayout {
+            x: (parent.width - self.width) / 2;
+            width: 640 * u;
+            alignment: center;
+            spacing: 14 * u;
+            Text { text: @tr("Welcome to Crumpet Store"); color: Theme.text; font-size: 30 * u; font-weight: 800; wrap: word-wrap; }
+            Text { text: "•  " + @tr("You are seeing apps for {}. Anything that cannot be installed on this device is hidden.", Store.platform-title); color: Theme.text; font-size: 15 * u; wrap: word-wrap; }
+            Text { text: @tr("•  Apps come from many places: package managers, other stores and developers' own release pages. Crumpet Store does not review them, so only install software you trust."); color: Theme.text; font-size: 15 * u; wrap: word-wrap; }
+            Text { text: @tr("•  There is no account and no server of ours. Your library and settings stay in a file on this device."); color: Theme.text; font-size: 15 * u; wrap: word-wrap; }
+            HorizontalLayout {
+                alignment: start;
+                padding-top: 10 * u;
+                TvButton { u: root.u; text: @tr("Got it"); primary: true; focused: true; clicked => { Store.dismiss-welcome(); } }
             }
         }
     }
