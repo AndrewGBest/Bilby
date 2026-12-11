@@ -19,3 +19,8 @@
 - The licence of the typeface used for Chinese, Japanese and Korean is in the notices.
 - The texts about signing in to Steam and GOG to post a review say that the sign-in
   window keeps you signed in to that site.
+- Settings no longer runs off the right edge in a window a little under full width:
+  the languages take as many to a row as there is room for.
+- The number beside Library is the number of updates the Library page gives.
+- An app's entry in the app menu is named for Crumpet (`crumpet-….desktop`), and a
+  program that runs in a terminal, such as a text editor, opens in one.

@@ -180,7 +180,11 @@ export component SettingsCards inherits Rectangle {
                         clicked => { Store.set-language(language.id); }
                     }
                 }
-                property <int> per-row: 5;
+                // As many to a row as there is room for: five across were wider than the
+                // page in a window a little under full width, and pushed every card of
+                // this page off its right edge.
+                property <length> room: min(root.width, root.widest) - 96px;
+                property <int> per-row: self.room >= 760px ? 5 : self.room >= 590px ? 4 : self.room >= 430px ? 3 : 2;
                 if !compact : VerticalLayout {
                     spacing: 12px;
                     for r in Math.ceil(Store.languages.length / parent.per-row) : HorizontalLayout {

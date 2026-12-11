@@ -31,6 +31,12 @@ done
 [ -n "${launcher:-}" ] && [ -n "${registry:-}" ] || { echo "at-spi2-core is not installed." >&3; exit 1; }
 
 home=${KEEP_HOME:-$(mktemp -d)}
+# A runtime folder of its own: the accessibility bus puts its socket in
+# $XDG_RUNTIME_DIR/at-spi, and started in the person's own it took the place of the
+# socket their desktop's screen reader was using, until they next signed in.
+XDG_RUNTIME_DIR=$home/run
+export XDG_RUNTIME_DIR
+mkdir -p "$XDG_RUNTIME_DIR" && chmod 700 "$XDG_RUNTIME_DIR"
 "$launcher" --launch-immediately >/dev/null 2>&1 &
 started=$!
 sleep 1

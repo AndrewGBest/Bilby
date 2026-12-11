@@ -32,7 +32,7 @@ fn install_an_appimage_end_to_end() {
     assert_eq!(saved.library[0].version, "v3.4.0");
     assert!(saved.library[0].store_managed);
     // And in the desktop's app menu, pointing at the file.
-    let entry = s.dirs.menu.join("bilby-github-tidewave-tidewave.desktop");
+    let entry = s.dirs.menu.join("crumpet-github-tidewave-tidewave.desktop");
     let text = std::fs::read_to_string(&entry).expect("a menu entry was written");
     assert!(text.contains("Name=Tidewave\n") && text.contains("Tidewave-3.4.0-x86_64.AppImage"), "{text}");
     assert!(s.store().get_install_message().ends_with("It is in your app menu."));

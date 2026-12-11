@@ -1564,7 +1564,7 @@ checksum = "a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6"
 [[package]]
 name = "crumpet-fetch"
 version = "0.8.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?branch=settings-out#27c97e2d40ddf818545a39afc6882bd104ce98ac"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.8.0#bfbd036d332dc7e9f5c4f49a4a90f5f0d6a6b66c"
 dependencies = [
  "flate2",
  "libc",
@@ -1583,7 +1583,7 @@ dependencies = [
 [[package]]
 name = "crumpet-fetch-accounts"
 version = "0.8.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?branch=settings-out#27c97e2d40ddf818545a39afc6882bd104ce98ac"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.8.0#bfbd036d332dc7e9f5c4f49a4a90f5f0d6a6b66c"
 dependencies = [
  "aes-gcm",
  "crumpet-fetch",
@@ -1598,7 +1598,7 @@ dependencies = [
 [[package]]
 name = "crumpet-fetch-install"
 version = "0.8.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?branch=settings-out#27c97e2d40ddf818545a39afc6882bd104ce98ac"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.8.0#bfbd036d332dc7e9f5c4f49a4a90f5f0d6a6b66c"
 dependencies = [
  "bzip2-rs",
  "crumpet-fetch",
@@ -1619,7 +1619,7 @@ dependencies = [
 [[package]]
 name = "crumpet-fetch-signin"
 version = "0.8.0"
-source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?branch=settings-out#27c97e2d40ddf818545a39afc6882bd104ce98ac"
+source = "git+https://github.com/OnCrumpet/Crumpet-Fetch?tag=v0.8.0#bfbd036d332dc7e9f5c4f49a4a90f5f0d6a6b66c"
 dependencies = [
  "serde_json",
  "tao",
@@ -9475,7 +9475,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.48.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
