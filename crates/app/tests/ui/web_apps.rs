@@ -15,7 +15,7 @@ fn a_browser_installed_another_way_is_used_for_websites() {
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     assert_eq!(s.saved().shared.library.len(), 1, "no second Crumpet Browser was fetched");
     assert!(!s.dirs.applications.exists());
-    let entry = std::fs::read_to_string(s.dirs.menu.join("bilby-web-lichess-org.desktop")).unwrap();
+    let entry = std::fs::read_to_string(s.dirs.menu.join("crumpet-web-lichess-org.desktop")).unwrap();
     assert!(
         entry
             .contains("flatpak-program\" \"run\" \"io.github.andrewgbest.Longboard\" \"--url=https://lichess.org/\"\n"),

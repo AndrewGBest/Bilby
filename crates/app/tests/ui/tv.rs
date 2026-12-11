@@ -236,7 +236,7 @@ fn on_a_linux_tv_a_website_is_added_and_opened_like_an_app() {
     assert!(browser.is_file(), "Crumpet Browser was fetched and placed");
     let library: Vec<String> = s.saved().shared.library.iter().map(|a| a.id.clone()).collect();
     assert_eq!(library, ["web:lichess.org", "github:OnCrumpet/Crumpet-Browser"], "both are in the library");
-    assert!(s.dirs.menu.join("bilby-github-oncrumpet-crumpet-browser.desktop").exists());
+    assert!(s.dirs.menu.join("crumpet-github-oncrumpet-crumpet-browser.desktop").exists());
 
     // With Crumpet Browser there the page has nothing to warn about, and nothing more is fetched.
     s.app.remove_from_library(&s.ui, "web:lichess.org");
@@ -246,7 +246,7 @@ fn on_a_linux_tv_a_website_is_added_and_opened_like_an_app() {
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     assert!(!s.store().get_install_message().contains("Crumpet Browser was installed"));
     assert_eq!(s.saved().shared.library[0].id, "web:lichess.org");
-    let entry = std::fs::read_to_string(s.dirs.menu.join("bilby-web-lichess-org.desktop")).unwrap();
+    let entry = std::fs::read_to_string(s.dirs.menu.join("crumpet-web-lichess-org.desktop")).unwrap();
     assert!(entry.contains("Name=Lichess\n"), "{entry}");
     assert!(entry.contains("Crumpet-Browser-x86_64.AppImage\" \"--url=https://lichess.org/\"\n"), "{entry}");
     // It carries the site's own picture, so the TV's list does not show a blank tile
@@ -260,7 +260,7 @@ fn on_a_linux_tv_a_website_is_added_and_opened_like_an_app() {
 
     // Removing it takes the entry out of the TV's app list.
     s.app.remove_from_library(&s.ui, "web:lichess.org");
-    assert!(!s.dirs.menu.join("bilby-web-lichess-org.desktop").exists());
+    assert!(!s.dirs.menu.join("crumpet-web-lichess-org.desktop").exists());
     assert_eq!(s.store().get_toast(), "Lichess removed from this TV's app list");
 }
 
