@@ -6,6 +6,15 @@ contact_links:
   - name: Suggest an idea
     url: https://github.com/OnCrumpet/Crumpet-Store/discussions/categories/ideas
     about: An idea that is not yet a concrete request. Talk it over first.
+  - name: The crumpet-fetch command, or how software is found and installed
+    url: https://github.com/OnCrumpet/Crumpet-Fetch/issues
+    about: Crumpet Fetch, the engine Crumpet Store is built on, and its command for a terminal.
+  - name: A recipe for an app from its maker's website
+    url: https://github.com/OnCrumpet/Crumpet-Fetch-Recipes/issues
+    about: A shared recipe that finds the wrong file, or none.
+  - name: A Windows program that does not run on Linux as set up
+    url: https://github.com/OnCrumpet/Crumpet-Fetch-Run-Recipes/issues
+    about: A shared run recipe that is wrong or missing. Crumpet Store can also file this for you from the app's page.
   - name: Report a security problem
     url: https://github.com/OnCrumpet/Crumpet-Store/security/advisories/new
     about: Privately, so that it can be fixed before it is public. See SECURITY.md.

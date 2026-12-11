@@ -1,7 +1,9 @@
 # Crumpet Store next to other stores
 
 What other stores for release files and packages offer, and where Crumpet Store stands on each
-point. Written 2026-11-20.
+point. Written 2026-11-20, when Crumpet Store was still called Bilby. What it says of
+the other stores is as of that date and has not been looked at again; what it says of
+Crumpet Store was set against the code on 2026-12-10.
 
 **How this was researched.** Only GitHub was reachable from where this was written, so
 everything about other products comes from their repositories: READMEs, release notes
@@ -31,14 +33,14 @@ Sources:
 
 | | Crumpet Store | Others, as far as their pages say |
 |---|---|---|
-| Release files **and** distribution packages in one store | GitHub, Codeberg, AUR, pacman repositories (incl. CachyOS), apt repositories | None of the stores read combines release files with the AUR and system repositories |
+| Release files **and** distribution packages in one store | GitHub, GitLab, Codeberg, the AUR, the repositories of pacman (incl. CachyOS), apt, dnf and zypper systems, Flathub, the Snap Store, winget, Homebrew | None of the stores read combines release files with the AUR and system repositories |
 | TV interface | Yes, remote-only | None mentions one |
 | No server of its own | Yes: serverless and client-only, talks only to the sources. An optional account, affiliate links and sponsored apps are planned; each will be optional and can be switched off | Komi has relied on its own service for sign-in, discovery and caching since 1.8.0, with live GitHub as fallback |
 | Says why a file is hidden | Yes, per file | Not described elsewhere |
 | Notices an app changing hands | Yes: a new publisher, or an AUR build that starts running an install script or downloading from a new host, is said on the page and asked about before the update | Not described elsewhere |
 | Similar apps from every source's own tags, set side by side | Yes | GNOME Software and Discover suggest within one catalog; none read compares across sources |
 | Linux package format, libc and emulation in the match | Yes | Komi describes CPU and OS matching |
-| Command-line twin | `crumpet-fetch` | UniGetUI, Gear Lever, AM have one; Komi and Obtainium do not describe one |
+| Command-line twin | `crumpet-fetch`, the command of Crumpet Fetch, the engine Crumpet Store is built on. A separate download, from [Fetch's releases](https://github.com/OnCrumpet/Crumpet-Fetch/releases); it reads and writes the same library | UniGetUI, Gear Lever, AM have one; Komi and Obtainium do not describe one |
 
 ## Feature by feature
 
@@ -84,11 +86,11 @@ Status: **Yes** = in Crumpet Store; **New** = added in the change that added thi
 | Rating breakdown by stars | Play, App Store, Flathub | Yes |
 | Whether the app is still maintained, in one line | not described elsewhere | **New**: actively maintained, quiet or no longer maintained, from its releases and what its source says |
 | Why this source, and how the others differ | not described elsewhere | **New** |
-| Updating the operating system | GNOME Software, Discover | Yes on pacman, apt and dnf systems, and for Flatpak. No distribution release upgrades, no updates applied during a restart |
+| Updating the operating system | GNOME Software, Discover | Yes on pacman, apt, dnf and zypper systems, for Flatpak, and for firmware where fwupd is installed. No distribution release upgrades (Ubuntu's is announced, not made), no updates applied during a restart |
 | Ratings | GNOME Software, Discover | Yes, from the same service they use (ODRS), for Flathub apps and distribution packages. One file a day; the service never learns which apps are viewed |
-| Written reviews | GNOME Software, Discover | Yes, read-only, for the apps that have them. Opening such an app's page tells the ratings service which app it was; no user id is sent. Writing reviews is not there |
+| Written reviews | GNOME Software, Discover | Yes, read and written. Opening an app that has reviews tells the ratings service which app it was; no user id is sent. A review written in Crumpet Store goes to that service, or is posted on Steam or GOG under the person's own account there; for stores that take reviews only in their own box, the page is opened. Written against stand-ins: nobody has yet sent a real review |
 | Developer profile, issues and pull requests, security advisories | Komi | **By design**: the project page is one click away and does it better |
-| Translating READMEs and notes | Komi | Not yet |
+| Translating READMEs and notes | Komi | Not yet. (Reviews are translated, on the device) |
 
 ### Installing
 
@@ -96,7 +98,7 @@ Status: **Yes** = in Crumpet Store; **New** = added in the change that added thi
 |---|---|---|
 | Picks the file for the device | Komi, Obtainium | Yes |
 | Checksum checked against what the host publishes | Komi | Yes |
-| Signature, certificate or attestation checks | Komi, Obtainium, AppImageUpdate, Zapstore | Not yet |
+| Signature, certificate or attestation checks | Komi, Obtainium, AppImageUpdate, Zapstore | Not yet for the apps it installs. For its own update, on Linux only: the new copy is put in place only where GitHub's signed build record (an attestation) says this repository's release workflow built it |
 | Shows what will happen before doing it | not described elsewhere | Yes |
 | AppImage in the app menu | Gear Lever, AppImageLauncher, AM | **New**; the replaced version's file is deleted on update |
 | Silent install on Android (Shizuku, root) | Komi; Obtainium and Zapstore in the background | Not silent: Crumpet Store hands the file to Android's own installer, which asks each time. Installing without asking (Shizuku, root): not yet |
@@ -114,7 +116,7 @@ Status: **Yes** = in Crumpet Store; **New** = added in the change that added thi
 | Pre-release channel | Komi, Obtainium | Yes, as one setting (Komi also has it per app) |
 | Checks in the background with notifications | Komi, Obtainium, UniGetUI, Gear Lever, GNOME Software | Yes: Crumpet Store can wait in the system tray, check on its own and say what is waiting |
 | Updates installed without asking | Komi, Obtainium, UniGetUI, Zapstore | Yes, when switched on in Settings; what needs the person is left for them |
-| The store updates itself | not described | Finds its own update; applying it is still a manual install |
+| The store updates itself | not described | On Linux, yes: the new AppImage is put in place and a restart offered. On Windows, macOS and Android it finds its update and offers it as any app's, and the system's installer takes the file |
 
 ### Library
 
@@ -122,17 +124,17 @@ Status: **Yes** = in Crumpet Store; **New** = added in the change that added thi
 |---|---|---|
 | Favourites kept on the device | Komi | **New** |
 | Starred repositories from an account | Komi | **By design**: needs sign-in |
-| Export and import | Komi, Obtainium, UniGetUI | Yes, in Settings and from `crumpet-fetch`. A list brought in becomes favourites, not "installed". Not Obtainium's format |
+| Export and import | Komi, Obtainium, UniGetUI | Yes, in Settings and from `crumpet-fetch` (Crumpet Fetch's command). A list brought in becomes favourites, not "installed". Not Obtainium's format |
 | One list of what is being installed, queued and done | UniGetUI | **New**: Activity, at the top of the Library |
 | What the store's files take up, and leftovers | Warehouse (Flatpak data) | **New**, for what Crumpet Store itself placed; spent installers are removed when asked |
-| Adopt apps that are already installed | Komi | Partly: Flatpaks, Steam games and the system's packages are listed, and can be opened, updated and removed. Snaps and loose AppImages are not found yet |
+| Adopt apps that are already installed | Komi | Partly: Flatpaks, snaps, Steam games and the system's packages are listed, and can be opened, updated and removed. On Linux, AppImages already on the computer can be looked for and taken on, where the file says for itself where its updates come from. Programs on Windows are not looked for |
 | Recently viewed, categories | Komi, Obtainium | Categories: yes. Recently viewed: not yet |
 
 ### Everything else
 
 | Feature | Who has it | Crumpet Store |
 |---|---|---|
-| Sign-in | Komi (optional) | **By design**: no Crumpet Store account. Signing in to GitHub, Steam or GOG is optional and stays between the device and that service |
+| Sign-in | Komi (optional) | No Crumpet Store account today, and none will ever be needed; an optional one is planned (see the README). Signing in to GitHub, Steam or GOG is optional and stays between the device and that service |
 | Light and dark themes | Komi (plus AMOLED, dynamic colour, skins) | Yes (light, dark, follow the system) |
 | Translated interface | Komi (14 languages), Obtainium | Yes: twelve languages, not yet checked by native speakers |
 | Keyboard, remote and screen-reader use | not documented elsewhere | Keyboard and remote: yes, tested. Screen readers: every control has a tested label, and on Linux a check in CI finds the buttons over AT-SPI, as Orca does; Orca itself has not been tried |

@@ -9,13 +9,14 @@
 # (Debian and Ubuntu: at-spi2-core python3-gi gir1.2-atspi-2.0). Nothing of the
 # person's own is touched: the app runs in a throw-away home, in demo mode.
 # PYTHON=path names the Python that has them, where it is not the first on the PATH.
+# CRUMPET_STORE=path/to/crumpet-store checks another build (default: target/debug/crumpet-store).
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-bilby=${BILBY:-$root/target/debug/crumpet-store}
+store=${CRUMPET_STORE:-$root/target/debug/crumpet-store}
 
 if [ "${1:-}" != "--inside" ]; then
-    [ -x "$bilby" ] || { echo "No program at $bilby: run 'cargo build -p crumpet-store' first." >&2; exit 1; }
+    [ -x "$store" ] || { echo "No program at $store: run 'cargo build -p crumpet-store' first." >&2; exit 1; }
     # What the check finds is said on 3; the programs' own chatter is left out.
     status=0
     timeout 120 dbus-run-session -- "$0" --inside 3>&1 >"${LOG:-/dev/null}" 2>&1 </dev/null || status=$?
@@ -46,8 +47,8 @@ started="$started $!"
 sleep 1
 echo '{"settings":{"welcomed":true}}' > "$home/state.json"
 env -u WAYLAND_DISPLAY HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_CACHE_HOME="$home/.cache" \
-    SLINT_BACKEND=winit-software timeout 90 xvfb-run -a "$bilby" --state "$home/state.json" --demo \
-    >"$home/bilby.log" 2>&1 &
+    SLINT_BACKEND=winit-software timeout 90 xvfb-run -a "$store" --state "$home/state.json" --demo \
+    >"$home/crumpet-store.log" 2>&1 &
 started="$started $!"
 
 status=1

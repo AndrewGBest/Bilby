@@ -26,18 +26,34 @@ an account, Crumpet Store works as it does today and its makers learn nothing.
 
 ## What stays on your device
 
-Your library, your settings and your search history are kept in one file in Crumpet Store's
-folder on your device, readable only by you. Uninstalling
-Crumpet Store and removing that folder removes them.
+Everything is kept in Crumpet's folder on your device (`~/.config/crumpet` on Linux),
+in files only you can read:
 
-Sign-ins (a GitHub sign-in, GOG's key to your account there, a torrent client's password,
-a Prowlarr or Jackett key) are
+- **Crumpet Store's own settings and your recent searches**, in `store/settings.json`
+  there.
+- **Your library**, in `library.json`: the apps you installed, your favourites, the
+  torrents you brought, the licences you accepted, and, if you signed in to Steam or
+  GOG, the list of what you own there. Every Crumpet program on the device reads this
+  one file, so the `crumpet-fetch` command sees the same library as the store.
+
+Uninstalling Crumpet Store and removing that folder removes them. On a computer where
+Bilby (as Crumpet Store was called until 0.5.2) was used, its folder is moved to
+Crumpet's the first time Crumpet Store starts. On Android, Crumpet Store is a new app
+and brings nothing across from Bilby.
+
+Sign-ins (a GitHub sign-in, GOG's key to your account there, a Steam Web API key if you
+chose to keep one, a torrent client's password, a Prowlarr or Jackett key) are
 kept in your system's keyring where there is one: encrypted, opened by your login, and
-not in Crumpet Store's own files, so not in a backup or a synced folder of them either. Where
-no keyring answers, they are kept in a file only you can read, and Settings › Accounts
-says so and shows the keyrings your system can install. Signing out removes a sign-in
-from the keyring. Removing Crumpet Store without signing out does not: what is left is listed
-under "Crumpet Store" in your keyring's own app, where it can be removed.
+not in Crumpet's own files, so not in a backup or a synced folder of them either. Where
+no keyring answers, they are kept in files only you can read, in the same folder: the
+GitHub sign-in, the torrent client's password and the Prowlarr or Jackett key in
+`library.json`, GOG's key and the Steam key in `secrets.json`. Settings › Accounts
+then says so and shows the keyrings your system can install. (On Android they are
+always in those files, inside the app's own storage, which Android keeps from other
+apps.) Signing out removes a sign-in from the keyring. Removing Crumpet
+Store without signing out does not: what is left is listed under "Crumpet" in your
+keyring's own app (as "GitHub sign-in", "GOG sign-in" and so on), where it can be
+removed.
 
 ## Whom Crumpet Store talks to, for you
 
@@ -76,6 +92,11 @@ was asked of it, and its own privacy policy applies. The
   files on this device, with nothing asked of Steam;
 - for a torrent, everyone else sharing it: they see your network address and which
   torrent you are fetching, in public;
+- Steam and GOG, for the games of theirs among your favourites that you do not have
+  yet: about every six hours while Crumpet Store is open, each is asked what those
+  games cost now, so that you can be told when one goes on sale. The store learns
+  which games (by its own numbers for them) and the country prices are asked for; no
+  sign-in is sent with it;
 - Steam, GOG and GitHub, only if you sign in to them, and only for what the README
   says.
 

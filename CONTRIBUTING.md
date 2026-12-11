@@ -24,7 +24,9 @@ You do not need to write Rust to be useful.
   "installing from winget worked on Windows 11" is as valuable as a bug.
 - **Report a wrong or missing app.** Crumpet Store works out which file fits a device from the
   file's name. When it gets one wrong, [tell us](https://github.com/OnCrumpet/Crumpet-Store/issues/new/choose);
-  the fix is usually one line and one test.
+  the fix is usually one line and one test, made in
+  [Crumpet Fetch](https://github.com/OnCrumpet/Crumpet-Fetch), the engine, where that
+  is decided.
 - **Check a translation.** The eleven translations have not been read by native
   speakers. See [Text in the interface](#text-in-the-interface).
 - **Fix something.** Issues labelled
@@ -70,6 +72,8 @@ cargo test --workspace                # every test; none need the internet
    cargo clippy --workspace --all-targets -- -D warnings
    cargo test --workspace
    python3 scripts/i18n.py --check     # only matters if interface text changed
+   python3 scripts/changelog.py --check
+   scripts/screen-reader.sh            # Linux: can a screen reader find the buttons?
    ```
 
 4. Try it in the real app when the change can be seen or pressed. `--demo` is enough
@@ -84,10 +88,18 @@ rules a change is reviewed against.
 **Where things go**
 
 - Crumpet Fetch decides; `crates/app` shows. Fetch, the engine, is its own repository
-  ([OnCrumpet/Crumpet-Fetch](https://github.com/OnCrumpet/Crumpet-Fetch)), taken here at a tag: it has no interface code and must keep
-  compiling for Android and iOS, and anything the interface shows, its `crumpet-fetch`
-  command should be able to print. A change to it is made there and reaches the store
-  with a new tag (the root `Cargo.toml` says how to work on both at once).
+  ([OnCrumpet/Crumpet-Fetch](https://github.com/OnCrumpet/Crumpet-Fetch)): three
+  crates the store builds in (`crumpet-fetch` for finding, `crumpet-fetch-accounts`
+  for the person's accounts, `crumpet-fetch-install` for installing), its
+  `crumpet-fetch` command and the sign-in window. It has no interface code and must
+  keep compiling for Android and iOS, and anything the interface shows, its command
+  should be able to print.
+- A change to the engine is a pull request to Fetch, not to this repository, and
+  reaches the store when the root `Cargo.toml` names a tag of Fetch that has it. To
+  work on both at once, keep a copy of Fetch beside this one and point Cargo at it
+  with a `[patch]` in `.cargo/config.toml`, which is not committed; the comment above
+  `[workspace.dependencies]` in the root `Cargo.toml` has the lines. A change that
+  needs both is two pull requests, Fetch's first.
 - The `.slint` files hold layout and no logic. They read properties of the global
   `Store` (`ui/types.slint`) and call its callbacks; the Rust side fills them in.
 - Anything that can be pressed can also be reached with Tab and pressed with Return.
@@ -99,11 +111,11 @@ rules a change is reviewed against.
   Sizes of text and corners come from `Theme` (`Theme.text-body`,
   `Theme.corner`), and outlines of controls from `Theme.edge`.
 - Every decision about a device takes a `&Platform`. Nothing asks the running system
-  directly outside `platform.rs`, so every device can be tested on one machine.
+  directly outside Fetch's `platform.rs`, so every device can be tested on one machine.
 - Everything on the network goes through the `Http` trait, so tests and the demo
   never touch the internet.
-- A new source is one file in Fetch's `src/source/` implementing `Source`, plus its
-  answers in `demo.rs` so the demo and the tests cover it.
+- A new source is one file in Fetch's `crates/fetch/src/source/` implementing
+  `Source`, plus its answers in `demo.rs` there so the demo and the tests cover it.
 
 **Style**
 
@@ -126,7 +138,7 @@ rules a change is reviewed against.
   It does not repeat what the code says, and it does not tell the history of the
   change (that is what the commit message is for).
 - Every module starts with a `//!` paragraph saying what it is for. Public items in
-  the core have a `///` line.
+  Fetch have a `///` line.
 - Be honest about what has been tried. Where code was written from documentation and
   never run against the real thing, say so in square brackets, as the code already
   does: `[Run for real on Debian 13. Not tried on Arch.]`
@@ -161,10 +173,12 @@ script.
 ## Tests
 
 - Every test runs without the internet. Network code is tested, in Fetch, against a
-  local server (`tests/http_sources.rs`); the interface is tested by pressing
-  its real buttons on a headless window (`crates/app/tests/ui/`).
-- A fix for a wrongly chosen file adds the file's name to Fetch's
-  `tests/corpus.rs`.
+  local server (`crates/fetch/tests/http_sources.rs` there); the interface is tested
+  by pressing its real buttons on a headless window (`crates/app/tests/ui/`).
+- A fix for a wrongly chosen file is made in Fetch, and adds the file's name to its
+  `crates/fetch/tests/corpus.rs`.
+- Something new that can be seen or pressed is built for all three layouts;
+  `cargo test -p crumpet-store --test parity` fails otherwise.
 - A change to the interface adds or extends a test in `crates/app/tests/ui/` that
   finds controls by their accessible label, the way a screen reader would.
 - CI runs the tests on Linux, Windows and macOS, and builds the Android app. Mark a

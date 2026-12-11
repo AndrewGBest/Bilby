@@ -8,6 +8,13 @@ body:
         Crumpet Store has no list of approved apps: it reads each source and works out which
         file fits your device from the file's name. When that goes wrong, the file
         names are what we need.
+
+        The deciding is done by Crumpet Fetch, the engine Crumpet Store is built on, so
+        the fix is made there. Reporting it here is fine. A
+        recipe that fetches the wrong thing from a maker's website is reported at
+        https://github.com/OnCrumpet/Crumpet-Fetch-Recipes/issues, and a Windows
+        program that does not run on Linux as set up at
+        https://github.com/OnCrumpet/Crumpet-Fetch-Run-Recipes/issues.
   - type: input
     id: app
     attributes:
@@ -31,13 +38,19 @@ body:
     id: show
     attributes:
       label: What Crumpet Store sees
-      description: Paste what `crumpet-fetch show <id>` prints, if you can. It lists the files it hid and why.
+      description: >
+        If you have Crumpet Fetch's command (a separate download, from
+        https://github.com/OnCrumpet/Crumpet-Fetch/releases), paste what
+        `crumpet-fetch show <id>` prints: it lists the files it hid and why. Otherwise
+        say what the app's page shows under "Other versions and files".
       render: text
   - type: textarea
     id: device
     attributes:
       label: Your device
-      description: Paste what `crumpet-fetch device` prints, or name the system and processor.
+      description: >
+        Name the system and processor, or, if you have Crumpet Fetch's command, paste
+        what `crumpet-fetch device` prints.
       render: text
     validations:
       required: true

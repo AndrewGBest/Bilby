@@ -23,7 +23,7 @@ body:
         - label: Desktop
         - label: TV
         - label: Phone
-        - label: Command line
+        - label: The `crumpet-fetch` command (it is Crumpet Fetch's, at https://github.com/OnCrumpet/Crumpet-Fetch, where such a request is better made)
   - type: textarea
     id: fits
     attributes:

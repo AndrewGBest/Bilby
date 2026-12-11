@@ -72,7 +72,7 @@ the download is checked, what the app can reach once installed, and who keeps it
 to date. A tick is a protection, a dash is worth knowing, a triangle is a risk, and
 the card's heading counts each.
 
-![The security details of a Flathub app, with what it asks to reach, and of an app from GitHub](docs/screenshots/desktop-safety.png)
+![The security details of a Flathub app and of an app from GitHub, one above the other: what protects you, what is a risk, and what is worth knowing](docs/screenshots/desktop-safety.png)
 
 - **It follows the file, not only the source.** A system package from GitHub says it
   installs with administrator rights; an AppImage says it is not sandboxed; a Flathub
@@ -323,15 +323,17 @@ Each source only appears on devices it applies to. A Windows user never sees the
 ## Your privacy
 
 Crumpet Store is serverless: it runs entirely on your device, with no server and no account of
-its own, so there is nobody for it to report to. Your library and settings are one file
-on your device. Crumpet Store talks directly to the sources, and what leaves your device is
-what those requests carry:
+its own, so there is nobody for it to report to. Your library and your settings are
+files on your device ([which, and where sign-ins are kept](PRIVACY.md#what-stays-on-your-device)).
+Crumpet Store talks directly to the sources, and what leaves your device is what those
+requests carry:
 
 | When you | Crumpet Store contacts | It learns |
 |---|---|---|
 | Search or open an app | Every source switched on for your device (a search), or that app's source (opening it) | What you searched for or opened, and your network address, as with any website |
 | Search | The Internet Archive, unless switched off (Settings › Sources › Torrents); and the search plugins, Prowlarr, Jackett or qBittorrent you added, which pass it on to the sites they search | What you searched for |
 | See prices | The stores that sell (Steam, GOG, Microsoft, Apple, Google Play) | The country prices are asked for: the one chosen in Settings, or this device's |
+| Keep a Steam or GOG game among your favourites | Steam or GOG, a minute after Crumpet Store opens and then about every six hours while it is open | Which of its games are asked about (the store's own numbers for them, up to fifty in one request) and the country prices are asked for, so that Crumpet Store can tell you when one goes on sale. No sign-in is sent with it, and a game you already have is not asked about |
 | Open a Steam game | ProtonDB, besides Steam | Which game (its Steam number), to say how well it runs on Linux |
 | Open Crumpet Store, or check for updates | The sources of the apps in your library, and GitHub for Crumpet Store's own releases | Which apps were checked for updates. Can be switched off for start-up |
 | Use Crumpet Store | GitHub (AreWeAntiCheatYet's list of games their anti-cheat keeps off Linux, and the shared lists of recipes), and Microsoft for winget's index where Windows apps are offered | That someone fetched those lists: the anti-cheat list once a day, the others when the copy kept on your device is old |
@@ -349,8 +351,9 @@ what those requests carry:
 | Post a review on Steam or GOG | Steam or GOG, from their own page in Crumpet Store's sign-in window | Your review, posted in public under your account there, as if you had written it on their site. The sign-in stays inside that window's own storage on this device, limited to that store's addresses; Crumpet Store hands the window your words and hears back only "posted" or why not. Sign out removes it |
 | Sign in to Steam | Steam | That this device signed in, as with any browser or app. Optional. With a QR code, Steam gives Crumpet Store a key to the account, which Crumpet Store uses once to read the list (with how long you have played each game) and then discards; in a browser, no key leaves the sign-in window or is kept: the window asks Steam itself and hands on only the list and those times, and about once a day it asks again, unseen, for as long as Steam keeps that window signed in. Either way only the list of what you own and how long you have played each is kept, on this device, and Sign out removes it with the window's own Steam session. After a sign-in in Crumpet Store's window, Crumpet Store offers to keep a Steam Web API key for your account, to keep your hours up to date: only if you say yes, after you accept Steam's terms and approve it in the Steam app; it is kept where your sign-ins are kept (your system's keyring, or where there is none a file only you can read, which Settings then says), cannot buy or sell anything or change your account (whoever holds one can also see and decline your trade offers), and Sign out takes away a key Crumpet Store made |
 | Sign in to GOG | GOG | That this device signed in. Optional. On a TV the sign-in page is shown by Crumpet Browser, which a remote can drive, and Crumpet Browser asks before it hands Crumpet Store the sign-in. GOG gives Crumpet Store a key to your account there, which Crumpet Store keeps where your sign-ins are kept (your system's keyring, where there is one) and uses to read what you own, to fetch a game's installer from GOG when you install one of those games, when you open the page of a game you own, to ask GOG how long you have played it, and, for a game run through Proton that has cloud saves, to bring its saves from GOG's cloud before it starts and send them there after it ends, and, on Linux, to hand to Comet while a GOG game you started from Crumpet Store runs and to tell GOG how long you played it (see below); signing out removes it |
+| Have "Add wishlist games to Favourites" on (Settings, Accounts) while signed in to GOG or Steam | GOG; Steam | Your wishlist is asked for under your account: GOG's about a minute after Crumpet Store starts and then about every six hours while it is open, with the key GOG gave Crumpet Store; Steam's each time the list of what you own is read. Games new on it are added to your Favourites, on this device. GOG's is not asked in family mode, nor either with the switch off |
 | Sign in to GOG on a TV with your phone | GitHub Pages, where the small page your phone opens is kept (`site/signin` in this repository); GOG, from your phone's own browser | GitHub learns that the page was opened, as any website does. **Not** which TV, nor the key: those come after the `#` of the address, which a browser sends to no server. What GOG's sign-in ends with is sealed in your phone's browser with a key that was shown only in the code on your TV's screen, and handed to your TV on your home network. Whoever sees that code on the screen has the key too, so scan it where you would type a password |
-| Sign in to GitHub | GitHub | Which account is asking. Optional; it raises GitHub's hourly limit, and for that asks for no access to the account. Reporting a problem with a recipe, or voting on one, asks for more: GitHub's `public_repo`, which can write to your public repositories, because GitHub has no narrower way to let an app open an issue. That key is then kept in your settings file on this device, and Sign out removes it |
+| Sign in to GitHub | GitHub | Which account is asking. Optional; it raises GitHub's hourly limit, and for that asks for no access to the account. Reporting a problem with a recipe, or voting on one, asks for more: GitHub's `public_repo`, which can write to your public repositories, because GitHub has no narrower way to let an app open an issue. The sign-in is kept where your sign-ins are kept (your system's keyring, or where there is none your library file, which only you can read), and Sign out removes it |
 | Play a GOG game you started from Crumpet Store, on Linux, with "Record achievements in GOG games" on (Settings, Accounts) | GitHub, where Comet's makers publish it (when a GOG game is first installed or started); GOG | GitHub learns that this device fetched Comet, an open program that stands in for GOG Galaxy, and the stand-in for Galaxy's service that some Windows games look for first (put into each Windows game's own Windows once). GOG learns your account's name (Crumpet Store asks it once, to pass on to games) and gets what the game records while you play (achievements, statistics, leaderboard scores) under your account, as Galaxy would send it. While it runs, Comet also keeps a connection to GOG's notification service open, as Galaxy does, and each time it starts checks for GOG's own Galaxy files, which some games need, fetching them where they are missing or GOG has updated them (about 100 MB). Comet is given your GOG sign-in through a pipe, never on its command line or a disk, and ends once the last such game has, after sending GOG what the game recorded (it is given up to 20 seconds for that, and 3 when you sign out of GOG), or with Crumpet Store. It does not tell GOG how long you played: Crumpet Store does that (next row) |
 | Play a GOG game you started from Crumpet Store, on Linux, with "Tell GOG how long you play" on (Settings, Accounts) | GOG | When the game ends, GOG learns under your account that you played it, when you started and for how many whole minutes, as GOG Galaxy and Heroic tell it; under a minute is not sent. Until GOG has it, that is kept on this device in a file only you can read, and sent when a game next ends, Crumpet Store next opens or you next sign in to GOG; signing out of GOG or switching this off deletes what was waiting, unsent |
 | Install or update a Windows game from your GOG library on Linux | The umu database (Open Wine Components), which Proton's shared fixes for games are found by | GOG's number for that game, to ask whether the database knows it. Nothing of you or the device |
@@ -426,7 +429,9 @@ only as trustworthy as whoever published it.
 - **Where things go.** Downloaded files are saved in `Downloads/crumpet` in your home
   folder unless you choose another folder in Settings, where you can also have Crumpet Store
   ask each time. AppImages are then moved to `Applications` in your home folder;
-  packages, Flatpaks and store apps go where your system puts them.
+  packages, Flatpaks and store apps go where your system puts them. Your settings and
+  library are in Crumpet's folder (`~/.config/crumpet` on Linux;
+  [the others](docs/DEVELOPMENT.md#where-crumpet-store-keeps-things)).
 - **Your language.** Crumpet Store comes in English, Spanish, French, German, Portuguese,
   Italian, Russian, Chinese, Japanese, Korean, Hindi and Arabic. It starts in your
   system's language; Settings can change it. Flathub's apps are described in that
@@ -441,8 +446,18 @@ only as trustworthy as whoever published it.
   Kinoite. Settings lets you choose which kind leads instead.
 - **From a terminal.** `crumpet-fetch` can search, show, install, update your apps
   (`upgrade`) and the system (`system update`), and export your library to move it to
-  another device. It does not do everything the app does: signing in is in the app
-  only.
+  another device. It is not among Crumpet Store's downloads: it is the command of
+  [Crumpet Fetch](https://github.com/OnCrumpet/Crumpet-Fetch), the engine Crumpet Store
+  is built on, and comes with
+  [Fetch's own releases](https://github.com/OnCrumpet/Crumpet-Fetch/releases). The two
+  share your library (one file, which both read and write) and a GitHub sign-in made
+  in Crumpet Store, which the command uses too. It does not do
+  everything the app does: signing in is in the app only, and the command keeps the
+  few settings of its own apart from the store's.
+- **Coming from Bilby.** Crumpet Store was called Bilby until 0.5.2. On Linux, Windows
+  and macOS, Bilby's folders (settings and library, cache, downloads) are moved to
+  Crumpet's the first time Crumpet Store starts. On Android, Crumpet Store is a new app
+  beside Bilby, and nothing comes across from it.
 
 ## Learn more
 

@@ -4,6 +4,12 @@ One package serves phones, tablets and TVs with a 64-bit ARM processor. It is th
 same Rust program as on a desktop, running inside a single Android activity, with the
 phone layout on a phone and the TV layout on a TV.
 
+Crumpet Store is a new app on Android (`io.github.oncrumpet.store`), installed beside
+Bilby, as it was called until 0.5.2, where that is there. Nothing comes across from
+Bilby: the library, the favourites and the settings start empty, and a sign-in is made
+again. (On a computer Bilby's folders are moved; Android keeps each app's files from
+every other app.)
+
 ## What works
 
 | | State |
@@ -39,12 +45,19 @@ cargo apk build --lib            # a debug package, signed with the debug key
 cargo apk run --lib              # build, install on the connected device and start it
 ```
 
+CI builds with `cargo-apk` 0.10.0.
+
 For an emulator on a PC, add `--target x86_64-linux-android` (and the Rust target of
 the same name).
 
 The package's settings (its name, permissions, the launcher entries for a phone and
 for a TV's home screen) are in `crates/app/Cargo.toml` under
 `[package.metadata.android]`. Its icon and TV banner are in `packaging/android/res`.
+
+The small part that has to be Java (handing a package to Android's installer) is
+`crates/app/android/java`, built into `crates/app/android/installer.dex`, which is
+committed so that building needs no Java. After changing the source, rebuild it with
+`scripts/android-dex.sh`; CI checks that the two still match.
 
 ## How it differs from the desktop program
 
@@ -53,9 +66,14 @@ for a TV's home screen) are in `crates/app/Cargo.toml` under
   `Options` the desktop program does. **It is only compiled for Android**, so a
   change to `Options` or `Dirs` that compiles on a desktop can still break it; CI
   builds the Android library on every push to catch that.
-- There is no command-line tool, no sign-in window and no system tray.
-- The core is built with its real network client; Crumpet Fetch on its own must also
-  keep compiling for Android without it (`--no-default-features`).
+- There is no sign-in window, no system tray, and none of Crumpet Store's own torrent
+  client. (The `crumpet-fetch` command is Crumpet Fetch's, and is not released for
+  Android.)
+- There is no system keyring of the kind a desktop has: sign-ins are kept in the
+  app's own storage, which Android keeps from other apps.
+- Crumpet Fetch is built in with its real network client. On its own, Fetch must also
+  keep compiling for Android without it (`--no-default-features` on `crumpet-fetch`),
+  which Fetch's CI checks.
 
 ## Releases
 

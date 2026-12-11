@@ -27,9 +27,9 @@ client shares (`library.json`). That one decision shapes the rest:
 - Update checks, the library and preferences are local. Nothing is synchronised, so
   there is nothing to leak.
 - Tests hold it to this. A GitHub token is sent to GitHub's API and to no other host
-  (`the_token_goes_to_the_api_and_nowhere_else`), and the state file is readable only
-  by its owner. Sign-ins are kept in the system's keyring where there is one, and
-  then not in that file at all (`secrets`).
+  (`the_token_goes_to_the_api_and_nowhere_else`, in Fetch), and both files are
+  readable only by their owner. Sign-ins are kept in the system's keyring where there
+  is one, and then not in those files at all (`secrets`).
 
 Features that use a server of Crumpet Store's own may be added later. Those planned are an
 optional Crumpet Store account (added like the sign-ins to GitHub, Steam and GOG, with extra
@@ -79,15 +79,25 @@ that idea and takes it further in four directions:
 
 ## 2. Architecture
 
+Two repositories. This one is the window (`crates/app`). Crumpet Fetch, the engine,
+is [its own](https://github.com/OnCrumpet/Crumpet-Fetch), built in from a tag: three
+crates (`crumpet-fetch` for finding, `crumpet-fetch-accounts` for the person's
+accounts, `crumpet-fetch-install` for installing), with the `crumpet-fetch` command
+and the sign-in window beside them. Where a heading below names a file (`platform.rs`,
+`install/`), it is in one of Fetch's crates unless it says `app/`; the
+[code map](DEVELOPMENT.md#where-the-code-is) says which.
+
 ```
             ┌────────────────────── crates/app (Slint) ───────────────────────┐
             │  desktop.slint        mobile.slint          tv.slint            │
             │        └──────────── global Store (types.slint) ─────────┘      │
             │        App (src/*.rs): worker threads <-> Store                 │
+            │        state.rs: the store's own settings (its own file)        │
             └───────────────────────────────┬──────────────────────────────────┘
-   crumpet-fetch (command) ─────────────────┤        crumpet-fetch-signin (sign-in window)
+   crumpet-fetch (command, in Fetch) ───────┤        crumpet-fetch-signin (sign-in window)
                                             ▼
 ┌──────────── Crumpet Fetch (github.com/OnCrumpet/Crumpet-Fetch, at a tag) ────────────┐
+│ crumpet-fetch (finding)                                                      │
 │  catalog   browse / search / details, filtered to this device                │
 │     │                                                                        │
 │     ├── index, essentials   what the home page shows (no requests)           │
@@ -97,12 +107,16 @@ that idea and takes it further in four directions:
 │     ├── rank       search order                                              │
 │     ├── asset      file name ──► format, system, processor, libc, TV         │
 │     ├── compat     (file, device) ──► Native / Compatible / Incompatible     │
-│     ├── install, needs      plan an install; carry it out; what it requires  │
 │     ├── platform   Platform::detect() / Platform::preset(name)               │
-│     ├── state      settings, library, recent searches (one local file)       │
-│     ├── os         the operating system's own updates                        │
+│     ├── library    what the person has: one file every Crumpet client shares │
 │     └── version    is this release newer than the installed one?             │
 │  http      trait Http ── NetHttp (rustls), CachedHttp, DemoHttp              │
+│ crumpet-fetch-accounts                                                       │
+│  secrets, steam_account, gog_account, github_login, sync, wishlist           │
+│ crumpet-fetch-install                                                        │
+│  install, needs   plan an install; carry it out; what it requires            │
+│  os               the operating system's own updates                         │
+│  winrun, torrent_client, storage                                             │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -391,7 +405,7 @@ Steam runs it through Proton. On a device without Steam, a game's page offers
 Only links Crumpet Store built itself from a checked number are ever opened, and they are
 checked again at the moment of opening.
 
-### Signing in to Steam, to know what is owned (`steam_account.rs`, Fetch's `crates/signin`)
+### Signing in to Steam, to know what is owned (`steam_account.rs` in Fetch's accounts crate, and its `crates/signin`)
 
 Crumpet Store marks owned games as Owned in place of their price. Steam tells a signed-in
 browser what an account owns, so the person signs in on Steam's own page and that
@@ -518,15 +532,25 @@ Counting how many people use Crumpet Store itself would need telemetry, and is r
 
 Crumpet Store treats its own project (`STORE_REPOSITORY` in `catalog.rs`) as one more app.
 At start-up it asks for the newest release with a file for this device and compares
-it with its own version. Updating places the new copy, points the app-menu entry at
-it and offers "Restart Crumpet Store now / Later"; an older copy that is started later hands
-over to the newer one. There is no separate updater and no update server: the same
-rules apply as for any app, including the checksum.
+it with its own version. On Linux, where it is an AppImage, updating places the new
+copy, points the app-menu entry at it and offers "Restart Crumpet Store now / Later";
+an older copy that is started later hands over to the newer one. Elsewhere the
+update is offered as any app's is, and the system's installer takes the file. There
+is no separate updater and no update server: the same rules apply as for any app,
+including the checksum.
+
+On Linux one more rule applies to the store's own update (`app/src/provenance.rs`):
+it is put in place only where GitHub's signed record of the build (an attestation,
+through Sigstore) says that the file with this checksum came out of this
+repository's release workflow. That check is built for Linux only; on Windows,
+macOS and Android the update is held to its published checksum and to what the
+system's own installer checks.
 
 `.github/workflows/release.yml` builds every release: an AppImage for Linux, a
-program for Windows and a disk image for Apple-silicon Macs, each with the
-command-line tool alongside, named so that Crumpet Store's own classifier picks the right one
-(`the_stores_own_release_files_resolve_on_every_desktop`).
+program for Windows, a disk image for Apple-silicon Macs and a package for Android,
+named so that Crumpet Store's own classifier picks the right one
+(`the_stores_own_release_files_resolve_on_every_desktop`, in Fetch). The
+command-line tool is not among them: it comes with Crumpet Fetch's own releases.
 
 ## 6. Installing (`install/`)
 
@@ -768,7 +792,7 @@ long a row is.
 The TV layout was shaped by use: the project's owner runs it on a Linux TV with a
 physical remote, and the navigation above is the result of that feedback.
 
-### The system's password on a TV (`askpass.rs`)
+### The system's password on a TV (`app/src/askpass.rs`)
 
 Changing the system (its packages, a new release of it) needs the password of someone
 allowed to. The system's own prompt is a box nobody can type in with a remote. So in
@@ -779,7 +803,7 @@ the number of characters typed is shown or held by the interface. In the desktop
 layout the same stand-in runs the system's `pkexec` as before. It needs `sudo` and a
 person allowed to use it.
 
-### Languages (`i18n.rs`, `scripts/i18n.py`)
+### Languages (`app/src/i18n.rs`, `scripts/i18n.py`)
 
 Crumpet Store comes in twelve languages: English, Spanish, French, German, Portuguese
 (Brazil), Italian, Russian, Chinese (Simplified), Japanese, Korean, Hindi and Arabic.
@@ -795,7 +819,7 @@ Text is written once, in English, where it is used:
 - What the code puts on screen (notices, errors, what an install did, the summaries
   in the lists Crumpet Store carries) passes through `i18n::tr` on its way to the screen. A
   message with something filled in ("Plex is in your library") is recognised by its
-  pattern ("{} is in your library"), so the code that makes messages, the core
+  pattern ("{} is in your library"), so the code that makes messages, Fetch's
   included, is unchanged and still speaks English to logs and tests.
 
 `scripts/i18n.py` gathers the English into `i18n/en.json` and writes the `.po` files
@@ -815,23 +839,35 @@ keep their English form.
 
 ## 8. Testing
 
-More than 400 tests, none needing the internet. CI runs them on Linux, Windows and
-macOS on every push, builds the Android app, and checks that the core compiles for
-iOS.
+None of the tests needs the internet. They are in two repositories, as the code is.
+CI here runs this repository's on Linux, Windows and macOS on every push and builds
+the Android app; Fetch's CI runs Fetch's on the same three systems, and checks that
+its crates compile for Android and iOS.
+
+Here (counted by `#[test]` in the source on 2026-12-10; not run for this count):
 
 | Suite | Tests | What it exercises |
 |---|---|---|
-| `crumpet-fetch` unit tests | 221 | Detection, classification, compatibility, versions, state, install plans and their execution, every source's parsing, ranking, merging, the home page |
-| `core/tests/corpus.rs` | 4 | 169 file names; the cross-system safety property; 20,000 generated names |
-| `core/tests/http_sources.rs` | 28 | The real HTTP client and the sources against a local server: headers, token scoping, rate limits, progress, cancelling, the cache, malformed answers |
-| `cli/tests/cli.rs` | 9 | The `crumpet-fetch` program end to end, including install, library, updates and `doctor` |
-| `app/tests/ui/` | 121 | The real window on Slint's headless backend: presses by accessible label, key presses, all three interfaces |
+| `app/tests/ui/` | 257 | The real window on Slint's headless backend: presses by accessible label, key presses, all three interfaces |
+| `app/tests/parity.rs` | 3 | Every layout can do what the others can (`tv-owed.txt` says how a TV shows what it shows another way) |
 | `app/tests/offline.rs` | 7 | The same window with a network that goes offline or runs out of allowance on demand, then recovers |
 | `app/tests/pictures.rs` | 1 | App pictures: fetched, decoded, shown, cached, harmless when missing |
 | `app/tests/binary.rs` | 7 | The finished program (threads, event loop, renderer) under a virtual display |
-| `app/tests/contrast.rs` | 1 | WCAG contrast of every text and background pairing, in both themes |
-| `app/tests/languages.rs` | 1 | Every language says everything, and the interface follows the one chosen |
-| App and sign-in unit tests | 18 | Option parsing, release notes, formatting, the sign-in window's rules |
+| `app/tests/contrast.rs` | 2 | WCAG contrast of every text and background pairing, in both themes |
+| `app/tests/languages.rs`, `german.rs`, `cjk_font.rs` | 4 | Every language says everything, and the interface follows the one chosen; the font carried has the letters the translations use |
+| App unit tests (`app/src/`) | 66 | Option parsing, the settings and library files, the store's own update and its build record, formatting, translating |
+| `scripts/screen-reader.sh` | | Not part of `cargo test`: on Linux, a screen reader's own interface (AT-SPI) is asked for the app's buttons |
+
+In Crumpet Fetch (counted the same way, in its `settings-out` branch):
+
+| Suite | Tests | What it exercises |
+|---|---|---|
+| `crumpet-fetch` unit tests | 320 | Detection, classification, compatibility, versions, the library file, every source's parsing, ranking, merging, the home page |
+| `crumpet-fetch-accounts` and `crumpet-fetch-install` unit tests | 173 | Sign-ins and where they are kept; install plans and their execution, the system's updates |
+| `crates/fetch/tests/corpus.rs` | 4 | The corpus of real file names; the cross-system safety property; 20,000 generated names |
+| `crates/fetch/tests/http_sources.rs` | 37 | The real HTTP client and the sources against a local server: headers, token scoping, rate limits, progress, cancelling, the cache, malformed answers |
+| `crates/cli/tests/cli.rs` | 10 | The `crumpet-fetch` program end to end, including install, library, updates and `doctor` |
+| `crates/fetch/tests/live.rs`, `crates/install/tests/live.rs` | 14 | The real stores, one search each. Left out of an ordinary run; Fetch's daily workflow runs them |
 
 What the tests guarantee, beyond behaviour:
 
@@ -839,7 +875,8 @@ What the tests guarantee, beyond behaviour:
   contrast in both themes.
 - Every control on every page fits a 320 px wide phone
   (`everything_fits_on_the_narrowest_phone`).
-- A state file that cannot be read or written produces a message, never a crash.
+- A settings or library file that cannot be read or written produces a message, never
+  a crash.
 - Nothing is ever offered for another system or processor.
 
 Beyond the tests, the store has been run for real: searches, app pages and installs
@@ -855,7 +892,7 @@ current list of what has been tried on which system.
 | Windows | Released as a single program; the full test suite passes there on every push | Signing by a registered developer |
 | macOS | Released as a disk image for Apple silicon; the full test suite passes there on every push | Signing and notarisation |
 | Android phone, tablet and TV | Released as one package for 64-bit ARM; run in an emulator ([details](ANDROID.md)) | Trying it on real phones and TVs |
-| iOS | The core compiles for iOS on every push | See below |
+| iOS | Crumpet Fetch's crates compile for iOS on every push there; the window has not been built for it | See below |
 
 ### iOS
 
@@ -915,7 +952,8 @@ that anyone can write another client for it.
   come from release authors.
 - **Only links Crumpet Store built are opened**, checked again at the moment of opening.
 - **Secrets stay put.** A GitHub token goes to GitHub's API only; a Steam key is used
-  once and dropped; the state file is private to its owner.
+  once and dropped; other sign-ins are kept in the system's keyring where there is
+  one; the settings and library files are private to their owner.
 
 ## 12. Next steps, in order of value
 

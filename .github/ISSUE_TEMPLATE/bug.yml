@@ -8,6 +8,14 @@ body:
         Thank you for taking the time. One problem per report, please.
         If an app is missing or Crumpet Store offers the wrong file for it, use the
         "Wrong or missing app" form instead.
+
+        This is the place for the app with the window. A problem with the
+        `crumpet-fetch` command goes to Crumpet Fetch
+        (https://github.com/OnCrumpet/Crumpet-Fetch/issues); one with a recipe for an
+        app from its maker's website to
+        https://github.com/OnCrumpet/Crumpet-Fetch-Recipes/issues; one with how a
+        Windows program is set up to run on Linux to
+        https://github.com/OnCrumpet/Crumpet-Fetch-Run-Recipes/issues.
   - type: textarea
     id: what
     attributes:
@@ -24,7 +32,7 @@ body:
     attributes:
       label: Crumpet Store version
       description: Shown at the bottom of Settings, or by `crumpet-store --version`.
-      placeholder: 0.1.40
+      placeholder: 0.7.0
     validations:
       required: true
   - type: dropdown
@@ -47,7 +55,6 @@ body:
         - Desktop
         - TV
         - Phone
-        - Command line (crumpet-fetch)
     validations:
       required: true
   - type: textarea
@@ -55,8 +62,9 @@ body:
     attributes:
       label: Device details
       description: >
-        On a computer, paste what `crumpet-fetch device` prints. Otherwise the system's
-        name and version (for example "Fedora Kinoite 44" or "Android 14 on a Shield TV").
+        The system's name and version (for example "Fedora Kinoite 44" or "Android 14
+        on a Shield TV"). If you have Crumpet Fetch's command, paste what
+        `crumpet-fetch device` prints instead.
       render: text
   - type: textarea
     id: more
