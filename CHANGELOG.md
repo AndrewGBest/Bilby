@@ -7,6 +7,12 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.8.1 (2026-12-11)
+
+- What `crumpet-fetch` installs or removes while Crumpet Store is open shows in the
+  Library within a few seconds, and is no longer undone the next time Crumpet Store
+  saves. The command keeps what Crumpet Store did meanwhile in the same way.
+
 ## 0.8.0 (2026-12-11)
 
 - "Paste from Bilby" is gone from Settings on Android. On a phone Crumpet Store is a
