@@ -51,6 +51,14 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     // The demo catalog gets its own library so fictional apps never mix with real ones.
     let state_path = crate::files_of(options, &dirs);
     let (mut state, opened) = State::open(&state_path);
+    // The library file as it is, apart from what an older settings file added to the
+    // state just now: what differs from this later is another client's doing.
+    let library_on_disk = match opened {
+        crate::state::Opened::Read | crate::state::Opened::Fresh if state_path.library.exists() => {
+            crumpet_fetch::library::Library::open(&state_path.library).0
+        }
+        _ => Default::default(),
+    };
     // Sign-ins are kept in the system's keyring where one answers. Only the real
     // device asks it: the demo and a preview of another device keep to a file of their
     // own, and a test says where.
@@ -180,6 +188,9 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         },
         state_path,
         state: Mutex::new(state),
+        library_on_disk: Mutex::new(library_on_disk),
+        library_stamp: Mutex::new(None),
+        library_stale: Mutex::new(None),
         keeper,
         keys_in_file,
         // Asked of the real device only: a preview of another has no desktop to ask.

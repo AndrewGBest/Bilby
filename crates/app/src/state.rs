@@ -297,6 +297,12 @@ impl State {
     /// exists. The library goes first: should only one be written, nothing the person
     /// has is missing from either.
     pub fn save(&self, files: &Files) -> Result<()> {
+        self.shared.save(&files.library)?;
+        self.save_own(files)
+    }
+
+    /// The store's own settings file, without the library.
+    fn save_own(&self, files: &Files) -> Result<()> {
         #[derive(Serialize)]
         struct Own<'a> {
             settings: &'a Settings,
@@ -310,8 +316,17 @@ impl State {
             reviewer_name: &self.reviewer_name,
             recent_searches: &self.recent_searches,
         };
-        self.shared.save(&files.library)?;
         write_private(&files.settings, serde_json::to_string_pretty(&own)?.as_bytes())
+    }
+
+    /// As [`State::save`], keeping what another Crumpet client (`crumpet-fetch`)
+    /// wrote to the shared library since `was`, which is that file as this client
+    /// last read or wrote it (see `Library::save_beside`). Says whether anything of
+    /// the other's was taken in: this state then has it too.
+    pub fn save_beside(&mut self, files: &Files, was: &mut Library) -> Result<bool> {
+        let took_in = self.shared.save_beside(&files.library, was)?;
+        self.save_own(files)?;
+        Ok(took_in)
     }
 
     /// Add or replace the library entry for an app; newest first.

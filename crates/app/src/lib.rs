@@ -210,6 +210,18 @@ pub struct App {
     /// is written over it, or the library, PIN and Family mode in it would be lost.
     state_unreadable: Option<String>,
     state: Mutex<State>,
+    /// The shared library as its file had it when Crumpet Store last read or wrote
+    /// it. Whatever the file has that differs is another client's doing
+    /// (`crumpet-fetch` installing or removing something), and is taken in, not
+    /// written over. (Locked after `state`, wherever both are.)
+    library_on_disk: Mutex<crumpet_fetch::library::Library>,
+    /// When the library file was last changed and how long it was, as last looked
+    /// at: a look that finds them the same reads nothing.
+    library_stamp: Mutex<Option<(std::time::SystemTime, u64)>>,
+    /// A save took in something another client wrote: the pages show it at the
+    /// next look. Held is the library as it was before, so that the look can tell
+    /// what changed for the page that is open.
+    library_stale: Mutex<Option<crumpet_fetch::library::Library>>,
     /// Where sign-ins are kept (the system's keyring, or a private file), and what
     /// moves between there and the settings.
     keeper: crumpet_fetch_accounts::secrets::Keeper,
@@ -558,6 +570,29 @@ impl App {
         let result = {
             let mut state = self.state.lock().unwrap();
             change(&mut state);
+            let saved = match &self.state_unreadable {
+                Some(why) => Err(why.clone()),
+                // Sign-ins go to the keyring, where there is one, and not into the file.
+                None => {
+                    let mut written = state.clone();
+                    written.sign_ins = self.keeper.stow(&state.sign_ins);
+                    let mut was = self.library_on_disk.lock().unwrap();
+                    let saved = written.save_beside(&self.state_path, &mut was).map_err(|e| e.to_string());
+                    // What `crumpet-fetch` did meanwhile is now this library's too.
+                    // The sign-ins stay as they are held here: the file's are the
+                    // ones the keyring does not hold.
+                    if saved == Ok(true) {
+                        let sign_ins = std::mem::take(&mut state.shared.sign_ins);
+                        let before = std::mem::replace(&mut state.shared, written.shared);
+                        state.shared.sign_ins = sign_ins;
+                        // Shown at the next look at the library (`look_at_library`),
+                        // once whatever asked for this change has finished showing
+                        // its own.
+                        self.library_stale.lock().unwrap().get_or_insert(before);
+                    }
+                    saved
+                }
+            };
             // The person's other devices see this one's list as it now is. (A folder
             // that cannot be written to is said in Settings, not at every change.)
             if !state.settings.sync_folder.is_empty() && !state.settings.device_id.is_empty() {
@@ -569,19 +604,50 @@ impl App {
                 // Said in Settings beside the folder, not at every change.
                 ui.global::<Store>().set_sync_problem(written.is_err());
             }
-            match &self.state_unreadable {
-                Some(why) => Err(why.clone()),
-                // Sign-ins go to the keyring, where there is one, and not into the file.
-                None => {
-                    let mut written = state.clone();
-                    written.sign_ins = self.keeper.stow(&state.sign_ins);
-                    written.save(&self.state_path).map_err(|e| e.to_string())
-                }
-            }
+            saved
         };
         if let Err(e) = result {
             self.toast(ui, &format!("Couldn't save your settings: {e}"), true);
         }
+    }
+
+    /// Look at the shared library's file, and take in what another Crumpet client
+    /// wrote to it while Crumpet Store was open: an app `crumpet-fetch` installed is
+    /// in the Library page without a restart, and one it removed is gone from it.
+    /// Costs one look at the file's date where nothing changed.
+    pub fn look_at_library(&self, ui: &AppWindow) {
+        if self.state_unreadable.is_some() {
+            return;
+        }
+        let path = &self.state_path.library;
+        let mut before = self.library_stale.lock().unwrap().take();
+        let stamp = std::fs::metadata(path).ok().and_then(|file| Some((file.modified().ok()?, file.len())));
+        if std::mem::replace(&mut *self.library_stamp.lock().unwrap(), stamp) != stamp {
+            let mut state = self.state.lock().unwrap();
+            let mut was = self.library_on_disk.lock().unwrap();
+            // Sign-ins are compared as the file holds them (see `update_state`), and
+            // nothing here has changed them since it was written.
+            let mut shared = state.shared.clone();
+            let sign_ins = std::mem::replace(&mut shared.sign_ins, was.sign_ins.clone());
+            if shared.take_in(path, &mut was) {
+                shared.sign_ins = sign_ins;
+                before.get_or_insert(std::mem::replace(&mut state.shared, shared));
+            }
+        }
+        let Some(before) = before else { return };
+        // The page of an app that is open says whether it is installed, and at which
+        // version: that follows too, unless an install of it is under way here.
+        let store = ui.global::<Store>();
+        let open = store.get_app().id.to_string();
+        if !open.is_empty() && store.get_install_state() == 0 {
+            let version =
+                |library: &crumpet_fetch::library::Library| library.installed(&open).map(|app| app.version.clone());
+            let (was, now) = (version(&before), version(&self.state.lock().unwrap().shared));
+            if was != now {
+                store.set_installed_version(now.unwrap_or_default().into());
+            }
+        }
+        self.refresh(ui);
     }
 
     /// Run `work` off the UI thread, then `done` on it. Inline under test.
@@ -804,6 +870,18 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
             if hours > 0 && last.get().elapsed() >= std::time::Duration::from_secs(u64::from(hours) * 60 * 60) {
                 last.set(std::time::Instant::now());
                 app.check_everything(&ui);
+            }
+        });
+    }
+
+    // What `crumpet-fetch` does to the library while Crumpet Store is open is seen
+    // within a few seconds: a look at one file's date each time.
+    let looking = slint::Timer::default();
+    {
+        let (app, weak) = (app.clone(), ui.as_weak());
+        looking.start(slint::TimerMode::Repeated, std::time::Duration::from_secs(3), move || {
+            if let Some(ui) = weak.upgrade() {
+                app.look_at_library(&ui);
             }
         });
     }

@@ -814,3 +814,60 @@ fn finding_apps_already_here_is_offered_only_where_there_are_appimages() {
         assert_eq!(found, offered, "{platform}");
     }
 }
+
+#[test]
+fn what_the_command_does_to_the_library_meanwhile_is_kept_and_shown() {
+    use crumpet_fetch::library::Library;
+    let s = start("linux-x64-debian", Shell::Desktop);
+    s.click("Lumen");
+    s.click("Install Debian package · x86_64");
+    let file = s.state_file.parent().unwrap().parent().unwrap().join("demo-library.json");
+    let listed =
+        |s: &Session| -> Vec<String> { s.store().get_library().iter().map(|row| row.card.id.to_string()).collect() };
+    assert_eq!(listed(&s), ["github:lumen-labs/lumen"]);
+
+    // `crumpet-fetch install` puts something of its own in the library while the
+    // store is open.
+    let by_command = |id: &str| {
+        let mut theirs = Library::open(&file).0;
+        let app = serde_json::json!({"id": id, "name": "By command", "version": "v1"});
+        theirs.record_install(serde_json::from_value(app).unwrap());
+        theirs.save(&file).unwrap();
+    };
+    by_command("github:someone/by-command");
+    // The store saves next (something was played): the command's app is still there.
+    s.app.note_played(&s.ui, "github:lumen-labs/lumen", 60);
+    let ids = |library: &Library| -> Vec<String> { library.library.iter().map(|app| app.id.clone()).collect() };
+    assert_eq!(ids(&Library::open(&file).0), ["github:someone/by-command", "github:lumen-labs/lumen"]);
+    assert_eq!(Library::open(&file).0.library[1].played, 60);
+    // And the Library page has it, at the next look.
+    s.app.look_at_library(&s.ui);
+    assert_eq!(listed(&s), ["github:someone/by-command", "github:lumen-labs/lumen"]);
+
+    // Nothing saved here at all: the look alone finds what the command installed,
+    // and what it removed.
+    by_command("github:someone/another");
+    let mut theirs = Library::open(&file).0;
+    theirs.remove("github:someone/by-command");
+    theirs.save(&file).unwrap();
+    s.app.look_at_library(&s.ui);
+    assert_eq!(listed(&s), ["github:someone/another", "github:lumen-labs/lumen"]);
+    // The page of an app that is open follows: installed by the command, it offers
+    // to install again, and removed by it (just before the store saves something
+    // of its own), to install.
+    s.app.open(&s.ui, "github:kestrel-sh/kestrel");
+    assert_eq!(s.store().get_installed_version(), "");
+    by_command("github:kestrel-sh/kestrel");
+    s.app.look_at_library(&s.ui);
+    assert_eq!(s.store().get_installed_version(), "v1");
+    let mut theirs = Library::open(&file).0;
+    theirs.remove("github:kestrel-sh/kestrel");
+    theirs.save(&file).unwrap();
+    s.app.note_played(&s.ui, "github:lumen-labs/lumen", 60);
+    s.app.look_at_library(&s.ui);
+    assert_eq!(s.store().get_installed_version(), "");
+    assert!(s.saved().installed("github:kestrel-sh/kestrel").is_none());
+    // Removing here does not bring it back, nor take the command's other one away.
+    s.app.remove_from_library(&s.ui, "github:lumen-labs/lumen");
+    assert_eq!(ids(&Library::open(&file).0), ["github:someone/another"]);
+}
