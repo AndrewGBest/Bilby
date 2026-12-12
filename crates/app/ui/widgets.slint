@@ -13,12 +13,16 @@ export component AppIcon inherits Rectangle {
     // shown whole, not as the square cut from its middle.
     in property <float> wide: 1;
     property <bool> has-picture: icon.width > 0;
+    // The picture is a good deal smaller than the box (a site's 180-pixel icon in a
+    // TV's large preview): it is drawn at its own size on a plate of the app's
+    // colour, sharp, and not stretched to a blur.
+    property <bool> little: has-picture && wide <= 1 && icon.width * 1px < root.width * 0.8;
     width: size * wide;
     height: size;
     border-radius: wide > 1 ? size * 0.1 : size * 0.26;
     clip: true;
     // Until (or unless) a picture arrives: the app's initials on its own colour.
-    background: has-picture ? Theme.surface-2 : @linear-gradient(135deg, tint.brighter(25%) 0%, tint.darker(35%) 100%);
+    background: has-picture && !little ? Theme.surface-2 : @linear-gradient(135deg, tint.brighter(25%) 0%, tint.darker(35%) 100%);
     if !has-picture : Text {
         text: initials;
         color: white;
@@ -27,11 +31,28 @@ export component AppIcon inherits Rectangle {
         horizontal-alignment: center;
         vertical-alignment: center;
     }
-    if has-picture : Image {
+    if has-picture && !little : Image {
         source: icon;
         width: 100%;
         height: 100%;
         image-fit: cover;
+    }
+    if little : Rectangle {
+        width: min(icon.width * 1px, root.width * 0.8) + root.size * 0.08;
+        height: self.width;
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        border-radius: self.width * 0.22;
+        clip: true;
+        background: #ffffff14;
+        Image {
+            source: icon;
+            width: min(icon.width * 1px, root.width * 0.8);
+            height: self.width;
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            image-fit: contain;
+        }
     }
 }
 

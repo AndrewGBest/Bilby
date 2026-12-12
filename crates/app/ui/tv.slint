@@ -112,7 +112,7 @@ component TvTile inherits Rectangle {
                 Rectangle {
                     horizontal-stretch: 1;
                     min-width: 0px;
-                    SourceChip {
+                    art-chip := SourceChip {
                         x: 0;
                         width: min(self.preferred-width, parent.width);
                         app: root.app;
@@ -121,7 +121,7 @@ component TvTile inherits Rectangle {
                         visible: root.app.source-hue > 0;
                     }
                 }
-                CornerPill { app: root.app; font-size: 12 * u; narrow: true; }
+                CornerPill { app: root.app; font-size: 12 * u; narrow: true; room: parent.width - art-chip.preferred-width - 6 * u; }
             }
             VerticalLayout {
                 x: 9 * u;

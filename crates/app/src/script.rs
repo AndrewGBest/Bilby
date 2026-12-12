@@ -456,6 +456,17 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
         format!("system_headline={}", store.get_system_headline()),
         format!("system_updates={}", store.get_system_updates().row_count()),
         format!("toast={}", store.get_toast()),
+        // How many of a TV's tiles are at each level of suiting it: made for one,
+        // workable on one, made for a desk, made for a phone.
+        format!("fit={}", {
+            let mut at = [0usize; 5];
+            for row in store.get_tv_rows().iter() {
+                for card in row.apps.iter() {
+                    at[(card.fit.clamp(0, 4)) as usize] += 1;
+                }
+            }
+            format!("tv:{} workable:{} desk:{} phone:{} unsaid:{}", at[1], at[2], at[3], at[4], at[0])
+        }),
         // Games' art drawn from fewer pixels than its tile shows: none, once settled.
         format!("pictures_soft={}", {
             let shown: Vec<String> = store

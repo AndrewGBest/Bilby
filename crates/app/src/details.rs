@@ -840,11 +840,8 @@ impl App {
     pub(crate) fn load_elsewhere(self: &Arc<Self>, ui: &AppWindow) {
         let Some(summary) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.clone()) else { return };
         let id = summary.id.to_string();
-        // Asked once for a game: what was found is kept (see `merge::remember`).
-        let stores = |member: &(String, String)| member.0.starts_with("steam:") || member.0.starts_with("gog:");
-        if self.sources_of(&id).iter().filter(|member| stores(member)).count() > 1 {
-            return;
-        }
+        // Asked once for an app in a run, whatever was found (the catalog keeps count,
+        // and what was found is kept: see `merge::remember`).
         let _ = ui;
         self.job(
             move |app| Ok((app.catalog().elsewhere(&summary), summary)),

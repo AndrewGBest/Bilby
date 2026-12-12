@@ -373,7 +373,11 @@ pub(crate) fn decode_pixels(path: &std::path::Path, edge: u32) -> Option<slint::
     let decoded = image::open(path).ok()?.to_rgba8();
     // The shorter side fills the square it is shown in; the rest is cropped there.
     // (Wide art, a game's, keeps its shape: where it is drawn wide, all of it shows.)
+    // Never enlarged: a picture of 128 across asked for at 256 was only made a blur
+    // of, twice over (here, and then by whoever drew it). It is handed on at its own
+    // size, and whoever draws it sets it on a plate (see `AppIcon`).
     let shorter = width.min(height) as f32;
+    let edge = (edge as f32).min(shorter).round().max(1.0) as u32;
     let (w, h) = (
         ((width as f32 * edge as f32 / shorter).round() as u32).max(1),
         ((height as f32 * edge as f32 / shorter).round() as u32).max(1),

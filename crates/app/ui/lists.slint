@@ -107,15 +107,27 @@ export component CornerPill inherits Rectangle {
     // 1 an update, 2 installed, 3 a caution, 4 on sale, 0 nothing to say.
     out property <int> says: app.has-update ? 1 : app.installed && !app.recent ? 2 : app.alert != "" ? 3 : app.was != "" && app.discount != "" ? 4 : 0;
     property <color> tone: says == 3 ? Theme.warn : says == 4 ? Theme.ok : Theme.accent;
+    // How much room there is for it beside the source's chip. Where its words do
+    // not fit, it says the same with a sign (a tick for installed, an arrow for a
+    // new version): the source's name is never the one cut short to make room.
+    // ("Fla…", "Git…" and "GO…" were what a TV's tiles read, once the chip also
+    // said what the app was built for.)
+    in property <length> room: 100000px;
+    property <string> words: says == 1 ? (root.narrow ? @tr("New version") : @tr("Update available")) : says == 2 ? @tr("Installed") : says == 3 ? app.alert : app.discount;
+    out property <bool> tight: root.says > 0 && root.says != 4 && measure.preferred-width + root.font-size * 1.7 > root.room;
+    measure := Text { text: root.words; font-size: root.font-size; font-weight: 700; visible: false; }
+    accessible-role: text;
+    accessible-label: root.words;
     visible: root.says > 0;
     height: root.font-size * 1.85;
-    width: root.says > 0 ? label.preferred-width + root.font-size * 1.7 : 0px;
+    width: root.says > 0 ? max(label.preferred-width + root.font-size * (root.tight ? 1.1 : 1.7), self.height) : 0px;
     border-radius: self.height / 2;
     background: says == 1 ? Theme.accent : says == 2 ? Theme.surface-2 : root.tone.with-alpha(0.14);
     border-width: says == 2 ? 1px : 0px;
     border-color: Theme.accent;
     label := Text {
-        text: says == 1 ? (root.narrow ? @tr("New version") : @tr("Update available")) : says == 2 ? @tr("Installed") : says == 3 ? app.alert : app.discount;
+        text: !root.tight ? root.words : says == 1 ? "↑" : says == 2 ? "✓" : "!";
+        accessible-role: none;
         color: says == 1 ? Theme.on-accent : root.tone;
         font-size: root.font-size;
         font-weight: 700;
@@ -1279,13 +1291,13 @@ export component CardFace inherits VerticalLayout {
     in property <bool> narrow;
     padding: root.pad;
     spacing: root.gap;
-    HorizontalLayout {
+    top-line := HorizontalLayout {
         spacing: 8px;
         Rectangle {
             horizontal-stretch: 1;
             min-width: 0px;
             height: chip.height;
-            // The chip as long as its words, but never over the corner's pill.
+            // The chip as long as its words: the corner's pill gives way (see `room`).
             chip := SourceChip {
                 x: 0;
                 width: min(self.preferred-width, parent.width);
@@ -1295,7 +1307,7 @@ export component CardFace inherits VerticalLayout {
                 visible: root.app.source-hue > 0;
             }
         }
-        CornerPill { app: root.app; font-size: root.small; narrow: root.narrow; }
+        CornerPill { app: root.app; font-size: root.small; narrow: root.narrow; room: top-line.width - chip.preferred-width - 8px; }
     }
     HorizontalLayout {
         spacing: root.gap + 2px;
