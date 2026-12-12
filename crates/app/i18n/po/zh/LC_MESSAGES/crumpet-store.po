@@ -140,6 +140,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "关于此网站"
 
+msgctxt "TvShell"
+msgid "About {}"
+msgstr "关于 {}"
+
 msgctxt "SettingsCards"
 msgid "Accept and ask Steam"
 msgstr "接受并向 Steam 申请"
@@ -347,6 +351,10 @@ msgstr "文件夹中还有 {} 个。"
 msgctxt "TvShell"
 msgid "And {} more in the folder."
 msgstr "文件夹中还有 {} 个。"
+
+msgctxt "TvShell"
+msgid "Announcement"
+msgstr "公告"
 
 msgctxt "SettingsCards"
 msgid "Any age"
@@ -1180,6 +1188,10 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "以前的日志"
 
+msgctxt "TvShell"
+msgid "Event"
+msgstr "活动"
+
 msgctxt "SettingsCards"
 msgid "Every 4 hours"
 msgstr "每 4 小时"
@@ -1264,6 +1276,10 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Crumpet Store's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "以后可能会有使用 Crumpet Store 自有服务器的功能。每一项都是可选的，并在这里有自己的开关；没有它们，商店照样能用。"
 
+msgctxt "TvShell"
+msgid "Fetching more…"
+msgstr "正在获取更多…"
+
 msgctxt "DetailsBody"
 msgid "Fetching the language pack… {}%"
 msgstr "正在获取语言包… {}%"
@@ -1271,6 +1287,10 @@ msgstr "正在获取语言包… {}%"
 msgctxt "TvShell"
 msgid "Fetching the language pack… {}%"
 msgstr "正在获取语言包… {}%"
+
+msgctxt "TvShell"
+msgid "Fetching what people wrote…"
+msgstr "正在获取大家写的评价…"
 
 msgctxt "TvShell"
 msgid "Files and versions"
@@ -1359,6 +1379,10 @@ msgstr "四位数字。设置 PIN 码后，更改此卡片中的任何内容、�
 msgctxt "SettingsCards"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "由 MangoHud 在应用上显示每秒帧数和温度。"
+
+msgctxt "TvShell"
+msgid "Free"
+msgstr "免费"
 
 msgctxt "ResultOrder"
 msgid "Free only"
@@ -1726,6 +1750,10 @@ msgctxt "SettingsCards"
 msgid "Its privacy page"
 msgstr "其隐私页面"
 
+msgctxt "TvShell"
+msgid "Its website"
+msgstr "它的网站"
+
 msgctxt "SettingsCards"
 msgid "Keep Crumpet Store in the system tray when its window is closed"
 msgstr "关闭窗口后让 Crumpet Store 留在系统托盘"
@@ -2007,6 +2035,10 @@ msgctxt "TvShell"
 msgid "More about {}"
 msgstr "关于 {} 的更多内容"
 
+msgctxt "TvShell"
+msgid "More like this"
+msgstr "更多类似的"
+
 msgctxt "ResultOrder"
 msgid "Most popular"
 msgstr "最受欢迎"
@@ -2054,6 +2086,14 @@ msgstr "从不"
 msgctxt "CornerPill"
 msgid "New version"
 msgstr "新版本"
+
+msgctxt "TvShell"
+msgid "New version"
+msgstr "新版本"
+
+msgctxt "TvShell"
+msgid "News"
+msgstr "新闻"
 
 msgctxt "Picks"
 msgid "Next pick"
@@ -2559,10 +2599,6 @@ msgctxt "TvShell"
 msgid "Picture {0} of {1}, large"
 msgstr "第 {0} 张图片，共 {1} 张，大图"
 
-msgctxt "TvShell"
-msgid "Pictures"
-msgstr "图片"
-
 msgctxt "VideoControls"
 msgid "Play"
 msgstr "播放"
@@ -2759,6 +2795,10 @@ msgctxt "SettingsCards"
 msgid "Read Steam's terms"
 msgstr "阅读 Steam 的条款"
 
+msgctxt "TvShell"
+msgid "Read it there"
+msgstr "去那里阅读"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "查看更多"
@@ -2823,6 +2863,10 @@ msgctxt "DesktopShell"
 msgid "Recent"
 msgstr "最近"
 
+msgctxt "TvShell"
+msgid "Recommend it, or not"
+msgstr "推荐，或不推荐"
+
 msgctxt "SettingsCards"
 msgid "Recommend the apps everyone knows"
 msgstr "推荐大家熟知的应用"
@@ -2870,10 +2914,6 @@ msgstr "重新安装"
 msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "重新安装"
-
-msgctxt "TvShell"
-msgid "Related"
-msgstr "相关内容"
 
 msgctxt "DetailsBody"
 msgid "Released"
@@ -4210,12 +4250,12 @@ msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "用上下键选择。按确定显示该来源的页面，按返回关闭。"
 
 msgctxt "TvShell"
-msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
-msgstr "上下键阅读。确定键前往“安全”，那里有完整说明。返回键关闭。"
-
-msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "上下键阅读，按 OK 或返回关闭。"
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK tells that one in full. Back closes."
+msgstr "上下键阅读。确定键显示完整内容。返回键关闭。"
 
 msgctxt "SettingsCards"
 msgid "Up to {}"
@@ -4474,6 +4514,10 @@ msgid "Waiting to be installed"
 msgstr "等待安装"
 
 msgctxt "TvShell"
+msgid "Watch and read it there"
+msgstr "去那里观看和阅读"
+
+msgctxt "TvShell"
 msgid "Welcome to Crumpet Store"
 msgstr "欢迎使用 Crumpet Store"
 
@@ -4497,6 +4541,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "安装 {} 时会发生什么"
 
+msgctxt "TvShell"
+msgid "What is known about it"
+msgstr "已知的情况"
+
 msgctxt "SettingsSections"
 msgid "What is shown"
 msgstr "显示内容"
@@ -4517,6 +4565,10 @@ msgctxt "TvShell"
 msgid "What it did, step by step"
 msgstr "一步一步做了什么"
 
+msgctxt "TvShell"
+msgid "What it is"
+msgstr "这是什么"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "哪些信息会离开本设备"
@@ -4536,6 +4588,10 @@ msgstr "商店依据的信息"
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "更新程序输出的内容保存在 {}"
+
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "安装时会发生什么"
 
 msgctxt "MoreLink"
 msgid "What will happen?"
@@ -4652,6 +4708,10 @@ msgstr "写评价"
 msgctxt "TvShell"
 msgid "Write a review"
 msgstr "写评价"
+
+msgctxt "TvShell"
+msgid "Write what you think of it"
+msgstr "写下你的看法"
 
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"

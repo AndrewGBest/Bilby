@@ -344,6 +344,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         top_this_week: Mutex::new(Vec::new()),
         top_asked: AtomicBool::new(false),
         review_places: Mutex::new(Vec::new()),
+        review_ratings: Mutex::new(Vec::new()),
+        review_mark: Mutex::new((String::new(), String::new())),
         elsewhere: std::sync::RwLock::new(Elsewhere::default()),
         aur: Mutex::default(),
         aur_queue: Mutex::default(),
@@ -686,6 +688,8 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_gog_cancel, |app, ui| { app.gog_cancel(ui) });
     on!(on_gog_signout, |app, ui| { app.gog_signout(ui) });
     on!(on_toggle_review_place, |app, ui, id| { app.toggle_review_place(ui, &id) });
+    on!(on_pick_review_store, |app, ui, id| { app.pick_review_store(ui, &id) });
+    on!(on_more_reviews, |app, ui| { app.more_reviews(ui) });
     on!(on_send_review, |app, ui, stars, title, text, name| {
         let draft = crumpet_fetch::reviewing::Draft {
             stars: stars.clamp(0, 5) as u8,

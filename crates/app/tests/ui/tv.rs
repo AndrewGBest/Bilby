@@ -278,18 +278,17 @@ fn on_a_tv_a_review_is_written_with_the_remote_and_the_on_screen_keyboard() {
     s.app.load_ratings(&s.ui);
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_review_places().row_count(), 1);
-    // The reviews are under their tab; Left of the first review is the button to
-    // write one.
+    // The reviews are under their tab; above the first of them is the box to
+    // write one in, where Down from the tabs lands.
     s.activate("Reviews");
     s.press(Key::DownArrow);
-    assert!(s.has("Write a review"), "offered beside the reviews");
+    assert!(s.has("Write a review"), "offered above the reviews");
     let type_out = |words: &str| {
         for letter in words.chars() {
             s.press(SharedString::from(letter.to_string()));
         }
     };
 
-    s.press(Key::LeftArrow);
     s.press(Key::Return);
     assert!(s.has("Title of your review") && s.has("Your review") && s.has("Name to show next to your review"));
     // Sending straight away says what is missing.
@@ -476,10 +475,12 @@ fn a_tv_remote_reads_reviews_and_picks_an_older_version() {
     // An app with reviews: they are a row on its page, and OK on one reads it in full.
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_reviews().row_count(), 3);
-    // The reviews are under their tab; OK reads the first.
+    // The reviews are under their tab, below the box to write one in; OK reads
+    // the first.
     s.activate("Reviews");
     s.press(Key::DownArrow);
     assert!(s.has("Review: Exactly what I wanted"), "the reviews are on the page");
+    s.press(Key::DownArrow);
     s.press(Key::Return);
     assert!(s.has("Review 1: Exactly what I wanted"));
     s.press(Key::DownArrow);
@@ -1640,4 +1641,130 @@ fn a_tv_lists_all_that_is_known_of_an_app_and_shows_what_an_install_is_doing() {
     assert!(s.has("Try again") && s.has("See the log"));
     // No tab is called "This app": what is not installed has nothing to manage.
     assert!(!s.has("This app") && !s.has("Manage"));
+}
+
+#[test]
+fn a_tv_shows_what_is_under_each_tab_of_an_apps_page() {
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    let store = s.store();
+    // Overview says what it is in its makers' words, under that name.
+    s.press(Key::DownArrow);
+    assert!(s.has("What it is"));
+    // Safety: what is known of it as a list, warnings first, beside what an
+    // install will do; OK on one tells it in full, and Back closes that.
+    while !s.has("What is known about it") {
+        s.press(Key::RightArrow);
+    }
+    assert!(s.has("What will happen when you install"));
+    let all = store.get_glance_all();
+    let first = all.row_data(0).unwrap();
+    assert!(first.mark == 2 || first.mark == 3, "a warning first: {}", first.title);
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert!(s.has("OK or Back to close.") && s.has(&format!("About {}", store.get_app().name)));
+    s.press(Key::Escape);
+    assert!(s.has("What is known about it") && store.get_details_open());
+    s.press(Key::Escape);
+
+    // What is sold to add to it has a tab of its own, with how many there are;
+    // OK on a card is that add-on's page.
+    let card = |name: &str, price: &str| AppCard {
+        id: "github:kestrel-sh/kestrel".into(),
+        name: name.into(),
+        price: price.into(),
+        ..Default::default()
+    };
+    store.set_add_ons(slint::ModelRc::new(slint::VecModel::from(vec![
+        card("Expansion", "$9.99"),
+        card("Soundtrack", "Free"),
+    ])));
+    assert!(s.has("Add-ons") && !s.has("Soundtrack"));
+    while !s.has("Soundtrack") {
+        s.press(Key::LeftArrow);
+        if s.has("What it is") {
+            s.press(Key::RightArrow);
+        }
+    }
+    assert!(s.has("Expansion") && s.has("$9.99"));
+    s.press(Key::DownArrow);
+    s.press(Key::RightArrow);
+    s.press(Key::Return);
+    assert_eq!(store.get_app().id, "github:kestrel-sh/kestrel", "the add-on's own page");
+    s.press(Key::Escape);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+
+    // What its makers posted is under News: a card each, saying what sort of post
+    // it is and what it carries; OK opens it to read, with the way to the whole.
+    let post = |kind: i32, title: &str, attached: &str| crumpet_store::NewsRow {
+        kind,
+        title: title.into(),
+        text: "Words of the post.".into(),
+        link: "https://example.org/post".into(),
+        attached: attached.into(),
+        ..Default::default()
+    };
+    store.set_news(slint::ModelRc::new(slint::VecModel::from(vec![
+        post(0, "Version 3.5.0", ""),
+        post(1, "A word from us", "video"),
+    ])));
+    s.press(Key::DownArrow);
+    while !s.has("A word from us") {
+        s.press(Key::RightArrow);
+    }
+    assert!(s.has("New version") && s.has("Announcement"));
+    s.press(Key::DownArrow);
+    s.press(Key::RightArrow);
+    s.press(Key::Return);
+    assert!(s.has("Read it there  ↗") || s.has("Watch and read it there  ↗"));
+    s.press(Key::Return);
+    // (With no Crumpet Browser on the device, the system's own opener is asked.)
+    assert_eq!(s.opened.lock().unwrap().last(), Some(&PathBuf::from("https://example.org/post")));
+    s.press(Key::Escape);
+    assert!(!s.has("Read it there  ↗") && s.has("A word from us"));
+    s.press(Key::Escape);
+
+    // Reviews: each store that has them is a row in its own terms. Steam asks
+    // whether people recommend a game, so its figure is a share and each review
+    // carries its verdict; and going down the list asks for more.
+    let row = |id: &str, name: &str, figure: &str, percent: bool, on: bool| crumpet_store::ReviewStore {
+        id: id.into(),
+        name: name.into(),
+        figure: figure.into(),
+        note: "recommend it".into(),
+        percent,
+        on,
+        hue: 0,
+    };
+    store.set_review_stores(slint::ModelRc::new(slint::VecModel::from(vec![
+        row("steam:1", "Steam", "94%", true, true),
+        row("gog:1", "GOG", "★ 4.3", false, false),
+    ])));
+    store.set_review_word("Very positive".into());
+    store.set_review_share(0.94);
+    store.set_review_yes("960k recommend it".into());
+    let said = |verdict: i32, n: usize| crumpet_store::ReviewRow {
+        verdict,
+        title: if verdict == 1 { "Recommended".into() } else { "Not recommended".into() },
+        text: format!("What number {n} thought.").into(),
+        ..Default::default()
+    };
+    store.set_reviews(slint::ModelRc::new(slint::VecModel::from(
+        (0..6).map(|n| said(1 + (n % 2) as i32, n)).collect::<Vec<_>>(),
+    )));
+    while !s.has("Very positive") {
+        s.press(Key::LeftArrow);
+    }
+    assert!(s.has("94%") && s.has("★ 4.3") && s.has("960k recommend it"));
+    assert!(s.has("Recommended") && s.has("Not recommended") && !s.has("★★★★★"));
+    assert!(!s.has("More reviews"), "they carry on by themselves");
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert!(s.has("What number 0 thought."), "OK reads the one the remote is on");
+    s.press(Key::Escape);
+    // Left is the stores; OK on another asks for that store's reviews.
+    s.press(Key::LeftArrow);
+    s.press(Key::DownArrow);
+    s.press(Key::Return);
+    assert!(store.get_review_stores().row_data(1).unwrap().on, "GOG is the one chosen");
 }

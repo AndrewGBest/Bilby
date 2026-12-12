@@ -198,6 +198,7 @@ impl App {
         let hidden = list.iter().filter(|one| one.earned.is_none() && one.hidden).count();
         store.set_achievements(ModelRc::new(VecModel::from(rows)));
         store.set_achievements_summary(crate::l(format!("Achievements earned: {earned} of {total}")));
+        store.set_achievements_share(if total == 0 { 0.0 } else { earned as f32 / total as f32 });
         store.set_achievements_hidden(if hidden == 0 {
             SharedString::new()
         } else {

@@ -140,6 +140,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "이 웹사이트 정보"
 
+msgctxt "TvShell"
+msgid "About {}"
+msgstr "{} 정보"
+
 msgctxt "SettingsCards"
 msgid "Accept and ask Steam"
 msgstr "동의하고 Steam에 요청"
@@ -347,6 +351,10 @@ msgstr "폴더에 {}개 더 있습니다."
 msgctxt "TvShell"
 msgid "And {} more in the folder."
 msgstr "폴더에 {}개 더 있습니다."
+
+msgctxt "TvShell"
+msgid "Announcement"
+msgstr "공지"
 
 msgctxt "SettingsCards"
 msgid "Any age"
@@ -1180,6 +1188,10 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "이전 로그"
 
+msgctxt "TvShell"
+msgid "Event"
+msgstr "이벤트"
+
 msgctxt "SettingsCards"
 msgid "Every 4 hours"
 msgstr "4시간마다"
@@ -1264,6 +1276,10 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Crumpet Store's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Crumpet Store 자체 서버를 쓰는 기능이 나중에 생길 수 있습니다. 모두 선택 사항이며 여기에 각자의 스위치가 있고, 그것들이 없어도 스토어는 계속 작동합니다."
 
+msgctxt "TvShell"
+msgid "Fetching more…"
+msgstr "더 가져오는 중…"
+
 msgctxt "DetailsBody"
 msgid "Fetching the language pack… {}%"
 msgstr "언어 팩을 받는 중… {}%"
@@ -1271,6 +1287,10 @@ msgstr "언어 팩을 받는 중… {}%"
 msgctxt "TvShell"
 msgid "Fetching the language pack… {}%"
 msgstr "언어 팩을 받는 중… {}%"
+
+msgctxt "TvShell"
+msgid "Fetching what people wrote…"
+msgstr "사람들이 쓴 글을 가져오는 중…"
 
 msgctxt "TvShell"
 msgid "Files and versions"
@@ -1359,6 +1379,10 @@ msgstr "숫자 네 자리입니다. PIN을 설정하면 이 카드의 항목을 
 msgctxt "SettingsCards"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "MangoHud가 앱 위에 초당 프레임 수와 온도를 표시합니다."
+
+msgctxt "TvShell"
+msgid "Free"
+msgstr "무료"
 
 msgctxt "ResultOrder"
 msgid "Free only"
@@ -1726,6 +1750,10 @@ msgctxt "SettingsCards"
 msgid "Its privacy page"
 msgstr "해당 개인정보 페이지"
 
+msgctxt "TvShell"
+msgid "Its website"
+msgstr "웹사이트"
+
 msgctxt "SettingsCards"
 msgid "Keep Crumpet Store in the system tray when its window is closed"
 msgstr "창을 닫아도 Crumpet Store를 시스템 트레이에 유지"
@@ -2007,6 +2035,10 @@ msgctxt "TvShell"
 msgid "More about {}"
 msgstr "{}에 대해 더 보기"
 
+msgctxt "TvShell"
+msgid "More like this"
+msgstr "비슷한 것 더 보기"
+
 msgctxt "ResultOrder"
 msgid "Most popular"
 msgstr "인기순"
@@ -2054,6 +2086,14 @@ msgstr "안 함"
 msgctxt "CornerPill"
 msgid "New version"
 msgstr "새 버전"
+
+msgctxt "TvShell"
+msgid "New version"
+msgstr "새 버전"
+
+msgctxt "TvShell"
+msgid "News"
+msgstr "소식"
 
 msgctxt "Picks"
 msgid "Next pick"
@@ -2559,10 +2599,6 @@ msgctxt "TvShell"
 msgid "Picture {0} of {1}, large"
 msgstr "사진 {0}/{1}, 크게 보기"
 
-msgctxt "TvShell"
-msgid "Pictures"
-msgstr "사진"
-
 msgctxt "VideoControls"
 msgid "Play"
 msgstr "재생"
@@ -2759,6 +2795,10 @@ msgctxt "SettingsCards"
 msgid "Read Steam's terms"
 msgstr "Steam 약관 읽기"
 
+msgctxt "TvShell"
+msgid "Read it there"
+msgstr "그곳에서 읽기"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "더 보기"
@@ -2823,6 +2863,10 @@ msgctxt "DesktopShell"
 msgid "Recent"
 msgstr "최근"
 
+msgctxt "TvShell"
+msgid "Recommend it, or not"
+msgstr "추천할지 말지"
+
 msgctxt "SettingsCards"
 msgid "Recommend the apps everyone knows"
 msgstr "누구나 아는 앱 추천"
@@ -2870,10 +2914,6 @@ msgstr "다시 설치"
 msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "다시 설치"
-
-msgctxt "TvShell"
-msgid "Related"
-msgstr "관련 항목"
 
 msgctxt "DetailsBody"
 msgid "Released"
@@ -4210,12 +4250,12 @@ msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "위아래로 선택합니다. 확인은 그 출처의 페이지를 보여 주고, 뒤로는 닫습니다."
 
 msgctxt "TvShell"
-msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
-msgstr "위아래로 읽습니다. 확인을 누르면 안전으로 가서 자세히 볼 수 있습니다. 뒤로를 누르면 닫습니다."
-
-msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "위아래로 읽고, OK 또는 뒤로 가기로 닫습니다."
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK tells that one in full. Back closes."
+msgstr "위아래로 읽습니다. 확인을 누르면 전체를 보여줍니다. 뒤로를 누르면 닫습니다."
 
 msgctxt "SettingsCards"
 msgid "Up to {}"
@@ -4474,6 +4514,10 @@ msgid "Waiting to be installed"
 msgstr "설치 대기 중"
 
 msgctxt "TvShell"
+msgid "Watch and read it there"
+msgstr "그곳에서 보고 읽기"
+
+msgctxt "TvShell"
 msgid "Welcome to Crumpet Store"
 msgstr "Crumpet Store에 오신 것을 환영합니다"
 
@@ -4497,6 +4541,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "{}을(를) 설치하면 일어나는 일"
 
+msgctxt "TvShell"
+msgid "What is known about it"
+msgstr "알려진 것"
+
 msgctxt "SettingsSections"
 msgid "What is shown"
 msgstr "표시 항목"
@@ -4517,6 +4565,10 @@ msgctxt "TvShell"
 msgid "What it did, step by step"
 msgstr "무엇을 했는지, 차례대로"
 
+msgctxt "TvShell"
+msgid "What it is"
+msgstr "무엇인지"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "이 기기에서 나가는 것"
@@ -4536,6 +4588,10 @@ msgstr "스토어가 참고하는 정보"
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "업데이트 프로그램이 출력한 내용은 {}에 보관됩니다"
+
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "설치하면 일어나는 일"
 
 msgctxt "MoreLink"
 msgid "What will happen?"
@@ -4652,6 +4708,10 @@ msgstr "리뷰 쓰기"
 msgctxt "TvShell"
 msgid "Write a review"
 msgstr "리뷰 쓰기"
+
+msgctxt "TvShell"
+msgid "Write what you think of it"
+msgstr "생각을 적어 보세요"
 
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"

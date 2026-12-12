@@ -140,6 +140,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "À propos de ce site web"
 
+msgctxt "TvShell"
+msgid "About {}"
+msgstr "À propos de {}"
+
 msgctxt "SettingsCards"
 msgid "Accept and ask Steam"
 msgstr "Accepter et demander à Steam"
@@ -347,6 +351,10 @@ msgstr "Et {} de plus dans le dossier."
 msgctxt "TvShell"
 msgid "And {} more in the folder."
 msgstr "Et {} de plus dans le dossier."
+
+msgctxt "TvShell"
+msgid "Announcement"
+msgstr "Annonce"
 
 msgctxt "SettingsCards"
 msgid "Any age"
@@ -1180,6 +1188,10 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "Journaux précédents"
 
+msgctxt "TvShell"
+msgid "Event"
+msgstr "Événement"
+
 msgctxt "SettingsCards"
 msgid "Every 4 hours"
 msgstr "Toutes les 4 heures"
@@ -1264,6 +1276,10 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Crumpet Store's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Des fonctions utilisant un serveur propre à Crumpet Store pourront venir plus tard. Chacune sera facultative et aura ici son propre interrupteur, et la boutique continue de fonctionner sans elles."
 
+msgctxt "TvShell"
+msgid "Fetching more…"
+msgstr "Chargement de la suite…"
+
 msgctxt "DetailsBody"
 msgid "Fetching the language pack… {}%"
 msgstr "Téléchargement du pack de langue… {} %"
@@ -1271,6 +1287,10 @@ msgstr "Téléchargement du pack de langue… {} %"
 msgctxt "TvShell"
 msgid "Fetching the language pack… {}%"
 msgstr "Téléchargement du pack de langue… {} %"
+
+msgctxt "TvShell"
+msgid "Fetching what people wrote…"
+msgstr "Chargement de ce que les gens ont écrit…"
 
 msgctxt "TvShell"
 msgid "Files and versions"
@@ -1359,6 +1379,10 @@ msgstr "Quatre chiffres. Une fois défini, le code PIN est demandé pour modifie
 msgctxt "SettingsCards"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "Images par seconde et températures, affichées sur l’application par MangoHud."
+
+msgctxt "TvShell"
+msgid "Free"
+msgstr "Gratuit"
 
 msgctxt "ResultOrder"
 msgid "Free only"
@@ -1728,6 +1752,10 @@ msgctxt "SettingsCards"
 msgid "Its privacy page"
 msgstr "Sa page de confidentialité"
 
+msgctxt "TvShell"
+msgid "Its website"
+msgstr "Son site web"
+
 msgctxt "SettingsCards"
 msgid "Keep Crumpet Store in the system tray when its window is closed"
 msgstr "Garder Crumpet Store dans la zone de notification quand sa fenêtre est fermée"
@@ -2010,6 +2038,10 @@ msgctxt "TvShell"
 msgid "More about {}"
 msgstr "Plus sur {}"
 
+msgctxt "TvShell"
+msgid "More like this"
+msgstr "Dans le même genre"
+
 msgctxt "ResultOrder"
 msgid "Most popular"
 msgstr "Les plus populaires"
@@ -2057,6 +2089,14 @@ msgstr "Jamais"
 msgctxt "CornerPill"
 msgid "New version"
 msgstr "Nouvelle version"
+
+msgctxt "TvShell"
+msgid "New version"
+msgstr "Nouvelle version"
+
+msgctxt "TvShell"
+msgid "News"
+msgstr "Actualités"
 
 msgctxt "Picks"
 msgid "Next pick"
@@ -2562,10 +2602,6 @@ msgctxt "TvShell"
 msgid "Picture {0} of {1}, large"
 msgstr "Image {0} sur {1}, agrandie"
 
-msgctxt "TvShell"
-msgid "Pictures"
-msgstr "Images"
-
 msgctxt "VideoControls"
 msgid "Play"
 msgstr "Lecture"
@@ -2762,6 +2798,10 @@ msgctxt "SettingsCards"
 msgid "Read Steam's terms"
 msgstr "Lire les conditions de Steam"
 
+msgctxt "TvShell"
+msgid "Read it there"
+msgstr "Le lire là-bas"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "Lire la suite"
@@ -2826,6 +2866,10 @@ msgctxt "DesktopShell"
 msgid "Recent"
 msgstr "Récent"
 
+msgctxt "TvShell"
+msgid "Recommend it, or not"
+msgstr "Le recommander, ou non"
+
 msgctxt "SettingsCards"
 msgid "Recommend the apps everyone knows"
 msgstr "Recommander les applications connues de tous"
@@ -2873,10 +2917,6 @@ msgstr "Réinstaller"
 msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "Réinstaller"
-
-msgctxt "TvShell"
-msgid "Related"
-msgstr "En rapport"
 
 msgctxt "DetailsBody"
 msgid "Released"
@@ -4215,12 +4255,12 @@ msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "Haut et Bas pour choisir. OK affiche la page depuis cette source, Retour ferme."
 
 msgctxt "TvShell"
-msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
-msgstr "Haut et Bas pour lire. OK ouvre Sécurité, où chacune est expliquée en entier. Retour ferme."
-
-msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "Haut et bas pour lire. OK ou Retour pour fermer."
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK tells that one in full. Back closes."
+msgstr "Haut et Bas pour lire. OK donne celui-ci en entier. Retour ferme."
 
 msgctxt "SettingsCards"
 msgid "Up to {}"
@@ -4479,6 +4519,10 @@ msgid "Waiting to be installed"
 msgstr "En attente d’installation"
 
 msgctxt "TvShell"
+msgid "Watch and read it there"
+msgstr "Le regarder et le lire là-bas"
+
+msgctxt "TvShell"
 msgid "Welcome to Crumpet Store"
 msgstr "Bienvenue dans Crumpet Store"
 
@@ -4502,6 +4546,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "Que se passe-t-il si j’installe {}"
 
+msgctxt "TvShell"
+msgid "What is known about it"
+msgstr "Ce que l’on en sait"
+
 msgctxt "SettingsSections"
 msgid "What is shown"
 msgstr "Ce qui est affiché"
@@ -4522,6 +4570,10 @@ msgctxt "TvShell"
 msgid "What it did, step by step"
 msgstr "Ce qu’elle a fait, pas à pas"
 
+msgctxt "TvShell"
+msgid "What it is"
+msgstr "Ce que c’est"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "Ce qui quitte cet appareil"
@@ -4541,6 +4593,10 @@ msgstr "Ce sur quoi la boutique se base"
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "Ce que le programme de mise à jour a dit est conservé dans {}"
+
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "Ce qui se passera à l’installation"
 
 msgctxt "MoreLink"
 msgid "What will happen?"
@@ -4657,6 +4713,10 @@ msgstr "Écrire un avis"
 msgctxt "TvShell"
 msgid "Write a review"
 msgstr "Écrire un avis"
+
+msgctxt "TvShell"
+msgid "Write what you think of it"
+msgstr "Écris ce que tu en penses"
 
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"

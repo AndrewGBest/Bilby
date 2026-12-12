@@ -455,6 +455,12 @@ pub struct App {
     top_asked: AtomicBool,
     /// Where a review of the open app can be left.
     review_places: Mutex<Vec<crumpet_fetch::reviewing::Place>>,
+    /// Each store's rating of the open app, by the app's id there: for the
+    /// breakdown under the store that is chosen on the Reviews tab.
+    review_ratings: Mutex<Vec<(String, Option<crumpet_fetch::model::Rating>)>>,
+    /// Whose reviews are shown (the app's id at that store), and the mark its
+    /// store gave for asking for the reviews after them.
+    review_mark: Mutex<(String, String)>,
     /// Where the quiet sounds of moving about go. Tests record them; a run that draws
     /// one picture and leaves makes none.
     heard: Option<Heard>,

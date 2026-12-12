@@ -140,6 +140,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "Об этом сайте"
 
+msgctxt "TvShell"
+msgid "About {}"
+msgstr "О {}"
+
 msgctxt "SettingsCards"
 msgid "Accept and ask Steam"
 msgstr "Принять и запросить у Steam"
@@ -347,6 +351,10 @@ msgstr "И ещё {} в папке."
 msgctxt "TvShell"
 msgid "And {} more in the folder."
 msgstr "И ещё {} в папке."
+
+msgctxt "TvShell"
+msgid "Announcement"
+msgstr "Объявление"
 
 msgctxt "SettingsCards"
 msgid "Any age"
@@ -1180,6 +1188,10 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "Прежние журналы"
 
+msgctxt "TvShell"
+msgid "Event"
+msgstr "Событие"
+
 msgctxt "SettingsCards"
 msgid "Every 4 hours"
 msgstr "Каждые 4 часа"
@@ -1264,6 +1276,10 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Crumpet Store's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Позже могут появиться функции, использующие собственный сервер Crumpet Store. Каждая будет необязательной и получит здесь свой переключатель, а магазин продолжит работать и без них."
 
+msgctxt "TvShell"
+msgid "Fetching more…"
+msgstr "Загружаются ещё…"
+
 msgctxt "DetailsBody"
 msgid "Fetching the language pack… {}%"
 msgstr "Загрузка языкового пакета… {}%"
@@ -1271,6 +1287,10 @@ msgstr "Загрузка языкового пакета… {}%"
 msgctxt "TvShell"
 msgid "Fetching the language pack… {}%"
 msgstr "Загрузка языкового пакета… {}%"
+
+msgctxt "TvShell"
+msgid "Fetching what people wrote…"
+msgstr "Загружается то, что написали люди…"
 
 msgctxt "TvShell"
 msgid "Files and versions"
@@ -1359,6 +1379,10 @@ msgstr "Четыре цифры. Если PIN-код задан, его спра
 msgctxt "SettingsCards"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "Кадры в секунду и температуры, которые MangoHud рисует поверх приложения."
+
+msgctxt "TvShell"
+msgid "Free"
+msgstr "Бесплатно"
 
 msgctxt "ResultOrder"
 msgid "Free only"
@@ -1730,6 +1754,10 @@ msgctxt "SettingsCards"
 msgid "Its privacy page"
 msgstr "Его страница о конфиденциальности"
 
+msgctxt "TvShell"
+msgid "Its website"
+msgstr "Его сайт"
+
 msgctxt "SettingsCards"
 msgid "Keep Crumpet Store in the system tray when its window is closed"
 msgstr "Оставлять Crumpet Store в системном трее при закрытии окна"
@@ -2013,6 +2041,10 @@ msgctxt "TvShell"
 msgid "More about {}"
 msgstr "Подробнее о {}"
 
+msgctxt "TvShell"
+msgid "More like this"
+msgstr "Похожие"
+
 msgctxt "ResultOrder"
 msgid "Most popular"
 msgstr "Самые популярные"
@@ -2060,6 +2092,14 @@ msgstr "Никогда"
 msgctxt "CornerPill"
 msgid "New version"
 msgstr "Новая версия"
+
+msgctxt "TvShell"
+msgid "New version"
+msgstr "Новая версия"
+
+msgctxt "TvShell"
+msgid "News"
+msgstr "Новости"
 
 msgctxt "Picks"
 msgid "Next pick"
@@ -2565,10 +2605,6 @@ msgctxt "TvShell"
 msgid "Picture {0} of {1}, large"
 msgstr "Изображение {0} из {1}, крупно"
 
-msgctxt "TvShell"
-msgid "Pictures"
-msgstr "Изображения"
-
 msgctxt "VideoControls"
 msgid "Play"
 msgstr "Воспроизвести"
@@ -2765,6 +2801,10 @@ msgctxt "SettingsCards"
 msgid "Read Steam's terms"
 msgstr "Прочитать условия Steam"
 
+msgctxt "TvShell"
+msgid "Read it there"
+msgstr "Читать там"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "Читать далее"
@@ -2829,6 +2869,10 @@ msgctxt "DesktopShell"
 msgid "Recent"
 msgstr "Недавние"
 
+msgctxt "TvShell"
+msgid "Recommend it, or not"
+msgstr "Рекомендовать или нет"
+
 msgctxt "SettingsCards"
 msgid "Recommend the apps everyone knows"
 msgstr "Рекомендовать приложения, которые знают все"
@@ -2876,10 +2920,6 @@ msgstr "Переустановить"
 msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "Переустановить"
-
-msgctxt "TvShell"
-msgid "Related"
-msgstr "Связанное"
 
 msgctxt "DetailsBody"
 msgid "Released"
@@ -4220,12 +4260,12 @@ msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "Вверх и вниз — выбор. OK показывает страницу оттуда, «Назад» закрывает."
 
 msgctxt "TvShell"
-msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
-msgstr "Вверх и Вниз — читать. OK открывает «Безопасность», где всё описано полностью. Назад закрывает."
-
-msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "Вверх и вниз — читать. OK или «Назад» — закрыть."
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK tells that one in full. Back closes."
+msgstr "Вверх и вниз — читать. OK показывает пункт целиком. «Назад» закрывает."
 
 msgctxt "SettingsCards"
 msgid "Up to {}"
@@ -4484,6 +4524,10 @@ msgid "Waiting to be installed"
 msgstr "Ожидает установки"
 
 msgctxt "TvShell"
+msgid "Watch and read it there"
+msgstr "Смотреть и читать там"
+
+msgctxt "TvShell"
 msgid "Welcome to Crumpet Store"
 msgstr "Добро пожаловать в Crumpet Store"
 
@@ -4507,6 +4551,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "Что произойдёт при установке {}"
 
+msgctxt "TvShell"
+msgid "What is known about it"
+msgstr "Что о нём известно"
+
 msgctxt "SettingsSections"
 msgid "What is shown"
 msgstr "Что показывать"
@@ -4527,6 +4575,10 @@ msgctxt "TvShell"
 msgid "What it did, step by step"
 msgstr "Что она сделала, шаг за шагом"
 
+msgctxt "TvShell"
+msgid "What it is"
+msgstr "Что это"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "Что покидает это устройство"
@@ -4546,6 +4598,10 @@ msgstr "На что опирается магазин"
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "То, что сообщила программа обновления, сохранено в {}"
+
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "Что произойдёт при установке"
 
 msgctxt "MoreLink"
 msgid "What will happen?"
@@ -4662,6 +4718,10 @@ msgstr "Написать отзыв"
 msgctxt "TvShell"
 msgid "Write a review"
 msgstr "Написать отзыв"
+
+msgctxt "TvShell"
+msgid "Write what you think of it"
+msgstr "Напиши, что думаешь"
 
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"

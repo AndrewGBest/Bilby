@@ -3,7 +3,7 @@
 // Every size is a multiple of `u` so the layout looks the same on a 540dp Android TV
 // surface and a 1080p or 4K desktop window.
 import { Theme } from "theme.slint";
-import { AppCard, PickLook, Section, SourceTile, Store } from "types.slint";
+import { AppCard, NewsRow, PickLook, ReviewStore, Section, SourceTile, Store } from "types.slint";
 import { AppIcon, Busy, FadeIn, ProgressBar, SafetyRows } from "widgets.slint";
 import { CardFace, CardLook, CornerPill, Price, SourceChip } from "lists.slint";
 import { VideoControls } from "overlays.slint";
@@ -1731,21 +1731,25 @@ export component TvShell inherits Rectangle {
     property <int> tab-pick: 0;
     property <string> tab-for;
     property <int> dtab: root.tab-for == Store.app.id && root.tab-there(root.tab-pick) ? root.tab-pick : 0;
-    property <[int]> tab-order: [0, 5, 6, 1, 2, 3, 4];
+    // (7 Add-ons and 8 News came later: what is sold to add to it, straight after
+    // Overview, and what its makers have said, before About.)
+    property <[int]> tab-order: [0, 7, 5, 6, 1, 2, 3, 8, 4];
     pure function tab-there(t: int) -> bool {
         return t == 0 || t == 4
+            || (t == 7 && Store.add-ons.length > 0)
+            || (t == 8 && Store.news.length > 0)
             || (t == 5 && root.removable && root.o-add > 0)
             // (Achievements are the person's own: where there are any, the game is theirs.)
             || (t == 6 && root.has-ach)
             || (t == 1 && (root.has-files || root.m-count > root.o-hid))
             || (t == 2 && !Store.details-loading)
-            || (t == 3 && (root.has-reviews || root.can-review));
+            || (t == 3 && (root.has-reviews || root.can-review || Store.review-stores.length > 0));
     }
     pure function tab-pos(t: int) -> int {
-        return t == 0 ? 0 : t == 5 ? 1 : t == 6 ? 2 : t == 1 ? 3 : t == 2 ? 4 : t == 3 ? 5 : 6;
+        return t == 0 ? 0 : t == 7 ? 1 : t == 5 ? 2 : t == 6 ? 3 : t == 1 ? 4 : t == 2 ? 5 : t == 3 ? 6 : t == 8 ? 7 : 8;
     }
     pure function tab-name(t: int) -> string {
-        return t == 0 ? @tr("Overview") : t == 5 ? @tr("Manage") : t == 6 ? @tr("Achievements") : t == 1 ? @tr("Files and versions") : t == 2 ? @tr("Safety") : t == 3 ? @tr("Reviews") : @tr("About");
+        return t == 0 ? @tr("Overview") : t == 7 ? @tr("Add-ons") : t == 8 ? @tr("News") : t == 5 ? @tr("Manage") : t == 6 ? @tr("Achievements") : t == 1 ? @tr("Files and versions") : t == 2 ? @tr("Safety") : t == 3 ? @tr("Reviews") : @tr("About");
     }
     function tab-go(t: int) {
         root.tab-pick = t;
@@ -1761,17 +1765,19 @@ export component TvShell inherits Rectangle {
         if (root.tab-try(3, d)) { return; }
         if (root.tab-try(4, d)) { return; }
         if (root.tab-try(5, d)) { return; }
-        root.tab-try(6, d);
+        if (root.tab-try(6, d)) { return; }
+        if (root.tab-try(7, d)) { return; }
+        root.tab-try(8, d);
     }
     // Is there another tab that way?
     pure function tab-more(d: int) -> bool {
-        return root.tab-is(1, d) || root.tab-is(2, d) || root.tab-is(3, d) || root.tab-is(4, d) || root.tab-is(5, d) || root.tab-is(6, d);
+        return root.tab-is(1, d) || root.tab-is(2, d) || root.tab-is(3, d) || root.tab-is(4, d) || root.tab-is(5, d) || root.tab-is(6, d) || root.tab-is(7, d) || root.tab-is(8, d);
     }
     pure function tab-is(n: int, d: int) -> bool {
-        return root.tab-pos(root.dtab) + n * d >= 0 && root.tab-pos(root.dtab) + n * d <= 6 && root.tab-there(root.tab-order[root.tab-pos(root.dtab) + n * d]);
+        return root.tab-pos(root.dtab) + n * d >= 0 && root.tab-pos(root.dtab) + n * d <= 8 && root.tab-there(root.tab-order[root.tab-pos(root.dtab) + n * d]);
     }
     function tab-try(n: int, d: int) -> bool {
-        if (root.tab-pos(root.dtab) + n * d >= 0 && root.tab-pos(root.dtab) + n * d <= 6 && root.tab-there(root.tab-order[root.tab-pos(root.dtab) + n * d])) {
+        if (root.tab-pos(root.dtab) + n * d >= 0 && root.tab-pos(root.dtab) + n * d <= 8 && root.tab-there(root.tab-order[root.tab-pos(root.dtab) + n * d])) {
             root.tab-go(root.tab-order[root.tab-pos(root.dtab) + n * d]);
             return true;
         }
@@ -1790,17 +1796,19 @@ export component TvShell inherits Rectangle {
     // details, 6 achievements, 8 a list of things to press (the rows `m-lo` up to
     // `m-hi` of the list below), 9 this release's files. -1 past the last.
     pure function tsec(t: int, n: int) -> int {
-        return t == 0 ? (n == 0 ? 1 : n == 1 ? 2 : n == 2 ? 8 : -1)
+        return t == 0 ? (n == 0 ? 1 : n == 1 ? 2 : n == 2 ? 10 : n == 3 ? 8 : -1)
             : t == 1 ? (n == 0 ? 9 : n == 1 ? 8 : -1)
-            : t == 2 ? (n == 0 ? 5 : n == 1 ? 8 : -1)
+            : t == 2 ? (n == 0 ? 13 : n == 1 ? 5 : n == 2 ? 8 : -1)
             : t == 4 ? (n == 0 ? 8 : n == 1 ? 4 : -1)
-            : n != 0 ? -1 : t == 5 ? 8 : t == 6 ? 6 : 3;
+            : n != 0 ? -1 : t == 5 ? 8 : t == 6 ? 6 : t == 7 ? 11 : t == 8 ? 12 : 3;
     }
     property <bool> has-safety: Store.safety.length > 0 || Store.runs != "" || Store.warning != "" || Store.health != "" || Store.need-note != "" || Store.source-page != "";
     // (What can be done with something not yet installed, its run recipe say, is
     // under Overview: Manage is for what the person has.)
+    // (What is sold to add to it and what its makers wrote have tabs of their own,
+    // and apps like it are a strip of tiles: none of the three is a row here.)
     property <int> m-lo: root.dtab == 0 ? (root.removable ? root.o-add : 0) : root.dtab == 1 ? root.o-hid : root.dtab == 2 ? root.o-same : root.dtab == 4 ? root.o-home : 0;
-    property <int> m-hi: root.dtab == 0 ? root.o-same : root.dtab == 1 ? root.m-count : root.dtab == 2 ? root.o-home : root.dtab == 4 ? root.o-hid : root.dtab == 5 ? root.o-add : 0;
+    property <int> m-hi: root.dtab == 0 ? root.o-add : root.dtab == 1 ? root.m-count : root.dtab == 2 ? root.o-home : root.dtab == 4 ? root.o-hid : root.dtab == 5 ? root.o-add : 0;
     // How far down the part under the tabs is moved, so that what the remote is on
     // is in view: its top and bottom there, and how far into something longer
     // than the screen the person has read.
@@ -2094,6 +2102,53 @@ export component TvShell inherits Rectangle {
     }
     // The list of things to press under a tab: Up and Down along it, and off
     // either end to what is above or below.
+    // Where the cards of add-ons or of news start under the tabs, and how far a
+    // post that is open has been read.
+    property <length> grid-y: 0;
+    property <length> post-scroll: 0;
+    property <length> post-max: 0;
+    // Among cards laid two to a row: sideways within the row, Up and Down by rows,
+    // off either end to what is above or below. OK opens the add-on's page, or the
+    // post to read.
+    pure function post-kind(kind: int) -> string {
+        return kind == 0 ? @tr("New version") : kind == 2 ? @tr("Event") : @tr("Announcement");
+    }
+    function card-key(event: KeyEvent) {
+        if (event.text == Key.RightArrow) {
+            if (Math.mod(root.card, 2) == 0 && root.card + 1 < root.card-count) {
+                root.card += 1;
+            }
+        } else if (event.text == Key.LeftArrow) {
+            if (Math.mod(root.card, 2) == 1) {
+                root.card -= 1;
+            }
+        } else if (event.text == Key.DownArrow) {
+            if (root.card + 2 < root.card-count) {
+                root.card += 2;
+            } else if (Math.mod(root.card, 2) == 0 && root.card + 1 < root.card-count && floor(root.card / 2) < floor((root.card-count - 1) / 2)) {
+                root.card += 1;
+            } else {
+                root.sec-down();
+            }
+        } else if (event.text == Key.UpArrow) {
+            if (root.card >= 2) {
+                root.card -= 2;
+            } else {
+                root.sec-up();
+            }
+        } else if (event.text == Key.Return || event.text == " ") {
+            if (root.sec == 11 && root.card < Store.add-ons.length) {
+                Store.open(Store.add-ons[root.card].id);
+            } else if (root.sec == 12 && root.card < Store.news.length) {
+                root.post-scroll = 0;
+                root.post-open = true;
+            }
+        }
+        if (root.sec == 11 || root.sec == 12) {
+            root.see(root.grid-y + floor(root.card / 2) * (root.card-tall + 8 * root.u), root.card-tall);
+        }
+    }
+    property <int> card-count: root.dtab == 7 ? Store.add-ons.length : Store.news.length;
     function list-key(event: KeyEvent) {
         if (event.text == Key.DownArrow) {
             if (root.m < root.m-hi - 1) {
@@ -2137,7 +2192,7 @@ export component TvShell inherits Rectangle {
     // Writing one: somewhere takes a review of this app.
     property <bool> can-review: Store.review-places.length > 0;
     // The highlight is on "Write a review", which sits before the first review.
-    property <bool> on-write: root.sec == 3 && root.can-review && (root.rev < 0 || !root.has-reviews);
+    property <bool> on-write: root.sec == 3 && root.rv-col == 1 && root.can-review && (root.rev < 0 || !root.has-reviews);
     property <bool> writing: false;
     changed can-review => {
         if (!root.can-review) {
@@ -2229,22 +2284,91 @@ export component TvShell inherits Rectangle {
     property <int> pics: Store.videos.length + Store.screenshots.length;
     property <bool> has-pics: root.pics > 0;
     // The last install's log is read there too, at the end, so it also makes the row.
-    property <bool> has-about: Store.about != "" || Store.notes != "" || Store.install-log != "";
+    // (What it is, in its makers' own words: their description where the source has
+    // one, else the whole of the line the top of the page shows the start of.)
+    property <bool> has-about: Store.about != "" || Store.app.summary != "" || Store.notes != "" || Store.install-log != "";
     // Which picture and which review the highlight is on in their rows.
     property <int> pic: 0;
     // A picture shown large, and the description opened to read and follow its links.
     property <bool> viewer: false;
+    // Under Reviews: which side the remote is on (0 the stores, 1 the reviews),
+    // which store's row, and where the list of reviews starts.
+    property <int> rv-col: 1;
+    property <int> rv-store: 0;
+    property <length> rev-y: 0;
+    // The store whose reviews are shown asks for a verdict, not for stars.
+    property <bool> rv-percent: root.rv-on-percent(Store.review-stores);
+    pure function rv-on-percent(stores: [ReviewStore]) -> bool {
+        return (stores.length > 0 && stores[0].on && stores[0].percent) || (stores.length > 1 && stores[1].on && stores[1].percent) || (stores.length > 2 && stores[2].on && stores[2].percent) || (stores.length > 3 && stores[3].on && stores[3].percent);
+    }
+    function rev-key(event: KeyEvent) {
+        if (root.rv-col == 0) {
+            // The stores: Up and Down among them, OK for that store's reviews,
+            // Right to what people wrote.
+            if (event.text == Key.DownArrow) {
+                root.rv-store = min(Store.review-stores.length - 1, root.rv-store + 1);
+            } else if (event.text == Key.UpArrow) {
+                if (root.rv-store > 0) {
+                    root.rv-store -= 1;
+                } else {
+                    root.sec-up();
+                }
+            } else if (event.text == Key.RightArrow && (root.has-reviews || root.can-review)) {
+                root.rv-col = 1;
+            } else if ((event.text == Key.Return || event.text == " ") && root.rv-store < Store.review-stores.length) {
+                root.rev = root.can-review ? -1 : 0;
+                Store.pick-review-store(Store.review-stores[root.rv-store].id);
+            }
+        } else if (event.text == Key.DownArrow) {
+            if (root.rev < Store.reviews.length - 1) {
+                root.rev += 1;
+                root.see(root.rev-y + root.rev * 74 * root.u, 68 * root.u);
+                // Nearing the end of what is here: the next ones are asked for.
+                if (root.rev >= Store.reviews.length - 4) {
+                    Store.more-reviews();
+                }
+            }
+        } else if (event.text == Key.UpArrow) {
+            if (root.rev > (root.can-review ? -1 : 0)) {
+                root.rev -= 1;
+                root.see(root.rev < 0 ? 0 : root.rev-y + root.rev * 74 * root.u, 68 * root.u);
+            } else {
+                root.sec-up();
+            }
+        } else if (event.text == Key.LeftArrow && Store.review-stores.length > 0) {
+            root.rv-col = 0;
+        } else if (event.text == Key.Return || event.text == " ") {
+            if (root.on-write) {
+                root.w-open();
+            } else if (root.rev >= 0 && root.rev < Store.reviews.length) {
+                root.reading = true;
+                root.rev-act = 0;
+            }
+        }
+    }
+    // Down the list of what is known of it under Safety; one of them (there, or in
+    // the list of everything) opened to be read in full; and where that list starts.
+    property <int> saf: 0;
+    property <bool> story-open: false;
+    property <int> story-at: 0;
+    property <length> saf-y: 0;
+    // Along "More like this", and among the cards of add-ons or of news.
+    property <int> like: 0;
+    property <int> card: 0;
+    // A post of its makers, opened to read in full.
+    property <bool> post-open: false;
+    property <length> card-tall: root.dtab == 7 ? 70 * u : 88 * u;
     property <bool> about-open: false;
     property <length> about-scroll: 0;
     property <length> about-max: 0;
     // In the opened description: 0 is the text, 1 and up its links.
     property <int> link: 0;
     pure function sec-exists(n: int) -> bool {
-        return (n == 1 && root.has-pics) || (n == 2 && root.has-about) || (n == 3 && (root.has-reviews || root.can-review)) || n == 4 || (n == 5 && root.has-safety) || (n == 6 && root.has-ach && Store.achievements.length > 0) || (n == 8 && root.m-hi > root.m-lo) || (n == 9 && root.has-files);
+        return (n == 1 && root.has-pics) || (n == 2 && root.has-about) || (n == 3 && (root.has-reviews || root.can-review || Store.review-stores.length > 0)) || n == 4 || (n == 5 && root.has-safety) || (n == 6 && root.has-ach && Store.achievements.length > 0) || (n == 8 && root.m-hi > root.m-lo) || (n == 9 && root.has-files) || (n == 10 && Store.similar.length > 0) || (n == 11 && Store.add-ons.length > 0) || (n == 12 && Store.news.length > 0) || (n == 13 && Store.glance-all.length > 0);
     }
     // Which stop of the open tab the remote is on: -1 on the tabs themselves.
     pure function sec-at() -> int {
-        return root.sec == 7 || root.sec == 0 ? -1 : root.tsec(root.dtab, 0) == root.sec ? 0 : root.tsec(root.dtab, 1) == root.sec ? 1 : 2;
+        return root.sec == 7 || root.sec == 0 ? -1 : root.tsec(root.dtab, 0) == root.sec ? 0 : root.tsec(root.dtab, 1) == root.sec ? 1 : root.tsec(root.dtab, 2) == root.sec ? 2 : 3;
     }
     // On to a stop, from above or from below: a list is entered at that end.
     function sec-enter(n: int, down: bool) {
@@ -2255,10 +2379,20 @@ export component TvShell inherits Rectangle {
             root.see(root.list-row, 44 * root.u);
         } else if (n == 9) {
             root.opt = down ? 0 : max(0, root.pre + root.nfiles - 1);
+        } else if (n == 3) {
+            root.rv-col = root.has-reviews || root.can-review ? 1 : 0;
+            root.rev = root.can-review ? -1 : 0;
+        } else if (n == 13) {
+            root.saf = down ? 0 : max(0, Store.glance-all.length - 1);
+            root.see(root.saf-y + root.saf * 48 * root.u, 44 * root.u);
+        } else if (n == 11 || n == 12) {
+            // The cards of add-ons or of news, two to a row.
+            root.card = down ? 0 : max(0, (n == 11 ? Store.add-ons.length : Store.news.length) - 1);
+            root.see(root.grid-y + floor(root.card / 2) * (root.card-tall + 8 * root.u), root.card-tall);
         }
     }
     function sec-try(n: int, down: bool) -> bool {
-        if (n >= 0 && n <= 2 && root.tsec(root.dtab, n) != -1 && root.sec-exists(root.tsec(root.dtab, n))) {
+        if (n >= 0 && n <= 3 && root.tsec(root.dtab, n) != -1 && root.sec-exists(root.tsec(root.dtab, n))) {
             root.sec-enter(root.tsec(root.dtab, n), down);
             return true;
         }
@@ -2275,7 +2409,7 @@ export component TvShell inherits Rectangle {
         if (root.sec == 7) {
             root.sec-go(0);
             root.line = 1;
-        } else if (!root.sec-try(root.sec-at() - 1, false) && !root.sec-try(root.sec-at() - 2, false)) {
+        } else if (!root.sec-try(root.sec-at() - 1, false) && !root.sec-try(root.sec-at() - 2, false) && !root.sec-try(root.sec-at() - 3, false)) {
             root.sec-go(7);
             root.c-top = 0;
             root.c-bot = 0;
@@ -2919,6 +3053,10 @@ export component TvShell inherits Rectangle {
                         root.viewer = false;
                     } else if (root.about-open) {
                         root.about-open = false;
+                    } else if (root.story-open) {
+                        root.story-open = false;
+                    } else if (root.post-open) {
+                        root.post-open = false;
                     } else if (root.reading) {
                         root.reading = false;
                     } else if (root.writing) {
@@ -2944,20 +3082,16 @@ export component TvShell inherits Rectangle {
                             root.log-up = false;
                         }
                     }
-                } else if (root.all-open) {
-                    // Everything known of it: Up and Down; OK goes to where its
-                    // whole story is told, under Safety.
+                } else if (root.all-open && !root.story-open) {
+                    // Everything known of it: Up and Down; OK tells the one the
+                    // remote is on in full.
                     if (event.text == Key.DownArrow) {
                         root.all-pick = min(Store.glance-all.length - 1, root.all-pick + 1);
                     } else if (event.text == Key.UpArrow) {
                         root.all-pick = max(0, root.all-pick - 1);
                     } else if (event.text == Key.Return || event.text == " ") {
-                        root.all-open = false;
-                        if (root.tab-there(2)) {
-                            root.on-col = false;
-                            root.tab-go(2);
-                            root.sec-go(7);
-                        }
+                        root.story-at = root.all-pick;
+                        root.story-open = true;
                     }
                 } else if (root.src-open) {
                     // Every source there is: Up and Down, OK takes the one the
@@ -3092,8 +3226,77 @@ export component TvShell inherits Rectangle {
                     } else if (event.text == Key.Return || event.text == " ") {
                         root.reading = false;
                     }
-                } else if (root.sec == 8) {
+                } else if (root.story-open) {
+                    // One thing known of it, in full: OK closes it, as Back does.
+                    if (event.text == Key.Return || event.text == " ") {
+                        root.story-open = false;
+                    }
+                } else if (root.post-open) {
+                    // A post opened: OK goes to where it was written (its video
+                    // plays there); Up and Down read on.
+                    if ((event.text == Key.Return || event.text == " ") && root.card < Store.news.length && Store.news[root.card].link != "") {
+                        Store.open-url(Store.news[root.card].link);
+                    } else if (event.text == Key.DownArrow) {
+                        root.post-scroll = min(root.post-max, root.post-scroll + 120 * root.u);
+                    } else if (event.text == Key.UpArrow) {
+                        root.post-scroll = max(0, root.post-scroll - 120 * root.u);
+                    }
+                } else if (root.sec == 8 && root.dtab != 4) {
                     root.list-key(event);
+                } else if (root.sec == 11 || root.sec == 12) {
+                    root.card-key(event);
+                } else if (root.sec == 6 && (event.text == Key.DownArrow || event.text == Key.UpArrow)) {
+                    // The achievements, four to a row: Up and Down by rows.
+                    if (event.text == Key.DownArrow && root.ach + 4 < Store.achievements.length) {
+                        root.ach += 4;
+                    } else if (event.text == Key.DownArrow && floor(root.ach / 4) < floor((Store.achievements.length - 1) / 4)) {
+                        root.ach = Store.achievements.length - 1;
+                    } else if (event.text == Key.DownArrow) {
+                        root.sec-down();
+                    } else if (root.ach >= 4) {
+                        root.ach -= 4;
+                    } else {
+                        root.sec-up();
+                    }
+                    if (root.sec == 6) {
+                        root.see(root.grid-y + floor(root.ach / 4) * 52 * root.u, 45 * root.u);
+                    }
+                } else if (root.sec == 3) {
+                    root.rev-key(event);
+                } else if (root.sec == 13) {
+                    // What is known of it: down the list; OK tells that one in full.
+                    if (event.text == Key.DownArrow) {
+                        if (root.saf < Store.glance-all.length - 1) {
+                            root.saf += 1;
+                            root.see(root.saf-y + root.saf * 48 * root.u, 44 * root.u);
+                        } else {
+                            root.sec-down();
+                        }
+                    } else if (event.text == Key.UpArrow) {
+                        if (root.saf > 0) {
+                            root.saf -= 1;
+                            root.see(root.saf-y + root.saf * 48 * root.u, 44 * root.u);
+                        } else {
+                            root.sec-up();
+                        }
+                    } else if (event.text == Key.Return || event.text == " ") {
+                        root.story-at = root.saf;
+                        root.story-open = true;
+                    }
+                } else if (root.sec == 8 && root.dtab == 4) {
+                    // Its website and its other pages, as buttons in a line under
+                    // its words: sideways along them.
+                    if (event.text == Key.RightArrow) {
+                        root.m = min(root.m-hi - 1, root.m + 1);
+                    } else if (event.text == Key.LeftArrow) {
+                        root.m = max(root.m-lo, root.m - 1);
+                    } else if (event.text == Key.DownArrow) {
+                        root.sec-down();
+                    } else if (event.text == Key.UpArrow) {
+                        root.sec-up();
+                    } else if (event.text == Key.Return || event.text == " ") {
+                        root.more-ok();
+                    }
                 } else if (root.sec == 0 && root.on-rel) {
                     // The game an add-on is for: OK goes to it.
                     if (event.text == Key.Return || event.text == " ") {
@@ -3205,32 +3408,30 @@ export component TvShell inherits Rectangle {
                         root.link = 0;
                         root.about-open = true;
                     }
-                } else if (root.sec == 3) {
-                    // The row of reviews: sideways along it, OK to read the one highlighted.
-                    // "Write a review" comes before the first of them.
-                    if (event.text == Key.RightArrow) {
-                        root.rev = min(Store.reviews.length - 1, root.rev + 1);
-                    } else if (event.text == Key.LeftArrow) {
-                        root.rev = max(root.can-review ? -1 : 0, root.rev - 1);
-                    } else if (event.text == Key.Return || event.text == " ") {
-                        if (root.on-write) {
-                            root.w-open();
-                        } else {
-                            root.reading = true;
-                            root.rev-act = 0;
-                        }
-                    }
                 } else if (root.sec == 5) {
                     // Where the app comes from: OK opens its page there, in Crumpet Browser.
                     if ((event.text == Key.Return || event.text == " ") && Store.source-page != "") {
                         Store.open-url(Store.source-page);
                     }
                 } else if (root.sec == 6) {
-                    // The row of achievements: sideways along it; each says all there is.
+                    // The achievements, four to a row: sideways along a row.
                     if (event.text == Key.RightArrow) {
-                        root.ach = max(0, min(Store.achievements.length - 1, root.ach + 1));
+                        if (Math.mod(root.ach, 4) < 3 && root.ach + 1 < Store.achievements.length) {
+                            root.ach += 1;
+                        }
                     } else if (event.text == Key.LeftArrow) {
-                        root.ach = max(0, root.ach - 1);
+                        if (Math.mod(root.ach, 4) > 0) {
+                            root.ach -= 1;
+                        }
+                    }
+                } else if (root.sec == 10) {
+                    // "More like this": sideways along it, OK for that app's page.
+                    if (event.text == Key.RightArrow) {
+                        root.like = min(Store.similar.length - 1, root.like + 1);
+                    } else if (event.text == Key.LeftArrow) {
+                        root.like = max(0, root.like - 1);
+                    } else if ((event.text == Key.Return || event.text == " ") && root.like < Store.similar.length) {
+                        Store.open(Store.similar[root.like].id);
                     }
                 } else if (root.sec == 4) {
                     // The details: nothing to press.
@@ -5387,14 +5588,14 @@ export component TvShell inherits Rectangle {
                         clip: true;
                         property <length> over: max(0px, tab-line.preferred-width - self.width);
                         tab-line := HorizontalLayout {
-                            x: -parent.over * root.tab-pos(root.dtab) / 6;
+                            x: -parent.over * root.tab-pos(root.dtab) / 8;
                             width: self.preferred-width;
                             spacing: 0;
                             animate x { duration: Theme.quick; easing: ease-out; }
                             for t in root.tab-order : TvPageTab {
                                 u: root.u;
                                 text: root.tab-name(t);
-                                note: t == 1 && root.nfiles > 1 ? "" + root.nfiles : "";
+                                note: t == 1 && root.nfiles > 1 ? "" + root.nfiles : t == 7 ? "" + Store.add-ons.length : "";
                                 there: root.tab-there(t);
                                 current: root.dtab == t;
                                 focused: root.dtab == t && root.sec == 7 && !root.on-fav && root.zone != 1;
@@ -5661,20 +5862,19 @@ export component TvShell inherits Rectangle {
                 property <bool> on: root.sec == 1;
                 changed on => { if (self.on) { root.see(self.y, self.height); } }
                 spacing: 8 * u;
-                Text { text: @tr("Pictures"); color: root.sec == 1 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; }
                 Rectangle {
-                    height: 118 * u;
+                    height: 92 * u;
                     clip: true;
                     Rectangle {
-                        x: -max(0, root.pic - 3) * 212 * u;
-                        width: root.pics * 212 * u;
+                        x: -max(0, root.pic - 4) * 162 * u;
+                        width: root.pics * 162 * u;
                         animate x { duration: Theme.smooth; easing: ease-out; }
                         for video[i] in Store.videos : Rectangle {
                             property <bool> focused: root.sec == 1 && root.pic == i;
-                            x: i * 212 * u + 3 * u;
+                            x: i * 162 * u + 3 * u;
                             y: 3 * u;
-                            width: 200 * u;
-                            height: 112 * u;
+                            width: 152 * u;
+                            height: 86 * u;
                             border-radius: 8 * u;
                             clip: true;
                             background: Theme.surface;
@@ -5687,11 +5887,11 @@ export component TvShell inherits Rectangle {
                             }
                             Image { width: parent.width; height: parent.height; source: video.thumb; image-fit: cover; }
                             Rectangle {
-                                width: 40 * u;
-                                height: 40 * u;
-                                border-radius: 20 * u;
+                                width: 30 * u;
+                                height: 30 * u;
+                                border-radius: 15 * u;
                                 background: Theme.tv-scrim;
-                                Text { text: "▶"; color: Theme.text; font-size: 16 * u; horizontal-alignment: center; vertical-alignment: center; }
+                                Text { text: "▶"; color: Theme.text; font-size: 12 * u; horizontal-alignment: center; vertical-alignment: center; }
                             }
                             Rectangle { border-radius: 8 * u; border-width: parent.focused ? 3 * u : 0.5 * u; border-color: parent.focused ? Theme.focus : Theme.stroke; }
                             TouchArea {
@@ -5704,10 +5904,10 @@ export component TvShell inherits Rectangle {
                         }
                         for shot[i] in Store.screenshots : Rectangle {
                             property <bool> focused: root.sec == 1 && root.pic == i + root.vids;
-                            x: (i + root.vids) * 212 * u + 3 * u;
+                            x: (i + root.vids) * 162 * u + 3 * u;
                             y: 3 * u;
-                            width: 200 * u;
-                            height: 112 * u;
+                            width: 152 * u;
+                            height: 86 * u;
                             border-radius: 8 * u;
                             clip: true;
                             background: Theme.surface;
@@ -5736,11 +5936,12 @@ export component TvShell inherits Rectangle {
                 property <bool> focused: root.sec == 2;
                 changed focused => { if (self.focused) { root.see(self.y, self.height); } }
                 // As tall as its words, up to five lines of them.
-                height: about-box.height + 48 * u;
+                height: about-box.height + 38 * u;
                 border-radius: 10 * u;
-                background: self.focused ? Theme.surface-2 : Theme.surface;
-                border-width: self.focused ? 2 * u : 0.5 * u;
-                border-color: self.focused ? Theme.focus : Theme.stroke;
+                // (Plain words on the page; the outline is only where the remote is.)
+                background: self.focused ? Theme.surface-2 : transparent;
+                border-width: self.focused ? 2 * u : 0;
+                border-color: Theme.focus;
                 accessible-role: button;
                 accessible-label: @tr("Description");
                 accessible-action-default => {
@@ -5757,7 +5958,7 @@ export component TvShell inherits Rectangle {
                         root.about-open = true;
                     }
                 }
-                Text { x: 14 * u; y: 10 * u; text: @tr("About"); color: Theme.text; font-size: 13 * u; font-weight: 700; }
+                Text { x: 14 * u; y: 10 * u; text: @tr("What it is"); color: parent.focused ? Theme.text : Theme.text-dim; font-size: 10 * u; font-weight: 700; letter-spacing: 0.6 * u; }
                 Text {
                     x: parent.width - self.width - 14 * u;
                     y: 10 * u;
@@ -5769,14 +5970,14 @@ export component TvShell inherits Rectangle {
                 about-box := Rectangle {
                     about-line := Text { text: "X"; font-size: 13 * u; visible: false; }
                     x: 14 * u;
-                    y: 34 * u;
+                    y: 28 * u;
                     width: parent.width - 28 * u;
                     height: min(about-words.preferred-height, floor(100 * u / about-line.preferred-height) * about-line.preferred-height);
                     clip: true;
                     about-words := Text {
                         y: 0;
                         width: parent.width;
-                        text: Store.about != "" ? Store.about : Store.notes != "" ? Store.notes : @tr("Install log");
+                        text: Store.about != "" ? Store.about : Store.app.summary != "" ? Store.app.summary : Store.notes != "" ? Store.notes : @tr("Install log");
                         color: Theme.text;
                         font-size: 13 * u;
                         wrap: word-wrap;
@@ -5784,105 +5985,198 @@ export component TvShell inherits Rectangle {
                     }
                 }
             }
-            // ---- reviews: a row of them; OK reads the highlighted one in full ----
-            if (root.has-reviews || root.can-review) && root.dtab == 3 : VerticalLayout {
-                spacing: 8 * u;
-                HorizontalLayout {
+            // ---- reviews: on the left each store that has them, in its own terms, and
+            // how the chosen one's fall; on the right somewhere to write one, then what
+            // people wrote there, one under another for as long as there are more ----
+            if (root.has-reviews || root.can-review || Store.review-stores.length > 0) && root.dtab == 3 : HorizontalLayout {
+                spacing: 14 * u;
+                VerticalLayout {
+                    width: 236 * u;
                     alignment: start;
-                    spacing: 14 * u;
-                    Text { text: @tr("Reviews") + (Store.app.rating != "" ? "   ★ " + Store.app.rating + "   " + Store.app.rating-count : ""); color: root.sec == 3 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; vertical-alignment: center; }
-                    if root.can-review : TvButton {
-                        u: root.u;
-                        text: @tr("Write a review");
-                        focused: root.on-write && !root.writing && root.zone != 1;
+                    spacing: 5 * u;
+                    for st[i] in Store.review-stores : Rectangle {
+                        property <bool> focused: root.sec == 3 && root.rv-col == 0 && root.rv-store == i;
+                        height: 34 * u;
+                        border-radius: 7 * u;
+                        background: st.on ? Theme.surface-2 : Theme.surface;
+                        border-width: self.focused ? 2.5 * u : 0;
+                        border-color: Theme.focus;
+                        clip: true;
                         accessible-role: button;
-                        accessible-label: self.text;
-                        accessible-action-default => { root.w-open(); }
-                        clicked => { root.w-open(); }
-                    }
-                }
-                if root.has-reviews : Rectangle {
-                    height: 138 * u;
-                    clip: true;
-                    Rectangle {
-                        x: -max(0, root.rev - 2) * 292 * u;
-                        width: Store.reviews.length * 292 * u;
-                        animate x { duration: Theme.smooth; easing: ease-out; }
-                        for review[i] in Store.reviews : Rectangle {
-                            property <bool> focused: root.sec == 3 && root.rev == i;
-                            x: i * 292 * u + 3 * u;
-                            y: 3 * u;
-                            width: 280 * u;
-                            height: 132 * u;
-                            border-radius: 10 * u;
-                            background: self.focused ? Theme.surface-2 : Theme.surface;
-                            border-width: self.focused ? 2 * u : 0.5 * u;
-                            border-color: self.focused ? Theme.focus : Theme.stroke;
-                            clip: true;
-                            accessible-role: button;
-                            accessible-label: @tr("Review: {}", review.title);
-                            accessible-action-default => {
-                                root.sec-go(3);
-                                root.rev = i;
-                                root.reading = true;
-                            root.rev-act = 0;
-                            }
-                            TouchArea {
-                                clicked => {
-                                    root.sec-go(3);
-                                    root.rev = i;
-                                    root.reading = true;
-                            root.rev-act = 0;
-                                }
-                            }
+                        accessible-label: st.name + (st.figure != "" ? ". " + st.figure + " " + st.note : ". " + st.note);
+                        accessible-item-selected: st.on;
+                        accessible-action-default => { root.sec-go(3); root.rv-col = 0; root.rv-store = i; root.rev = root.can-review ? -1 : 0; Store.pick-review-store(st.id); }
+                        TouchArea { clicked => { root.sec-go(3); root.rv-col = 0; root.rv-store = i; root.rev = root.can-review ? -1 : 0; Store.pick-review-store(st.id); } }
+                        // (The chosen one carries a bar down its left edge.)
+                        if st.on : Rectangle { x: 0; width: 2.5 * u; background: Theme.accent; }
+                        HorizontalLayout {
+                            padding-left: 11 * u;
+                            padding-right: 10 * u;
+                            spacing: 7 * u;
                             VerticalLayout {
-                                padding: 12 * u;
-                                spacing: 4 * u;
-                                alignment: start;
-                                Text { text: review.stars; color: Theme.warn; font-size: 12 * u; }
-                                Text { text: review.title; color: Theme.text; font-size: 13 * u; font-weight: 700; overflow: elide; }
+                                alignment: center;
+                                Rectangle { width: 7 * u; height: 7 * u; border-radius: 3.5 * u; background: Theme.source-hues[st.hue]; }
+                            }
+                            if st.figure != "" : Text { text: st.figure; color: st.percent ? Theme.ok : Theme.warn; font-size: 12.5 * u; font-weight: 700; vertical-alignment: center; }
+                            Text { text: st.name; color: Theme.text; font-size: 12.5 * u; font-weight: 700; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; }
+                            Text { text: st.note; color: Theme.text-dim; font-size: 10.5 * u; vertical-alignment: center; horizontal-alignment: right; }
+                        }
+                    }
+                    // A store that asks only whether people recommend it: its word for
+                    // the share who do, one line in two parts, and the two counts.
+                    if Store.review-share >= 0 : VerticalLayout {
+                        padding-top: 6 * u;
+                        spacing: 5 * u;
+                        Text { text: Store.review-word; color: Theme.text; font-size: 13 * u; font-weight: 700; }
+                        Rectangle {
+                            height: 7 * u;
+                            border-radius: 3.5 * u;
+                            clip: true;
+                            background: Theme.bad;
+                            Rectangle { x: 0; width: parent.width * Store.review-share; background: Theme.ok; }
+                        }
+                        HorizontalLayout {
+                            Text { text: Store.review-yes; color: Theme.text-dim; font-size: 10 * u; horizontal-stretch: 1; }
+                            Text { text: Store.review-no; color: Theme.text-dim; font-size: 10 * u; horizontal-alignment: right; }
+                        }
+                    }
+                    // A store with stars: how many gave five, four, down to one.
+                    if Store.review-share < 0 && Store.review-spread.length == 5 : VerticalLayout {
+                        padding-top: 6 * u;
+                        spacing: 3.5 * u;
+                        for share[i] in Store.review-spread : HorizontalLayout {
+                            spacing: 6 * u;
+                            Text { width: 9 * u; text: 5 - i; color: Theme.text-dim; font-size: 9.5 * u; vertical-alignment: center; }
+                            VerticalLayout {
+                                alignment: center;
                                 Rectangle {
-                                    height: 52 * u;
-                                    clip: true;
-                                    // Three whole lines, the last ending in "…" when there is more.
-                                    Text { y: 0; width: parent.width; height: 44 * u; text: review.text; color: Theme.text; font-size: 12 * u; wrap: word-wrap; overflow: elide; vertical-alignment: TextVerticalAlignment.top; }
+                                    height: 5 * u;
+                                    border-radius: 2.5 * u;
+                                    background: Theme.surface-2;
+                                    Rectangle { x: 0; width: parent.width * share; height: parent.height; border-radius: 2.5 * u; background: Theme.warn; }
                                 }
-                                Text { text: review.meta; color: Theme.text-dim; font-size: 12 * u; overflow: elide; }
                             }
                         }
                     }
                 }
-            }
-            // ---- achievements: a row of them, earned first ----
-            if root.has-ach && root.dtab == 6 : VerticalLayout {
-                spacing: 8 * u;
-                Text {
-                    text: Store.achievements-summary + (Store.achievements-hidden != "" ? "  ·  " + Store.achievements-hidden : "");
-                    color: root.sec == 6 ? Theme.text : Theme.text-dim;
-                    font-size: 13 * u;
-                    font-weight: 700;
-                    overflow: elide;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: start;
+                    spacing: 6 * u;
+                    // Somewhere to write one: OK begins.
+                    if root.can-review : Rectangle {
+                        property <bool> focused: root.on-write && !root.writing && root.zone != 1;
+                        height: 62 * u;
+                        border-radius: 8 * u;
+                        background: Theme.bg;
+                        border-width: self.focused ? 2.5 * u : 1 * u;
+                        border-color: self.focused ? Theme.focus : Theme.stroke;
+                        accessible-role: button;
+                        accessible-label: @tr("Write a review");
+                        accessible-action-default => { root.sec-go(3); root.rv-col = 1; root.rev = -1; root.w-open(); }
+                        TouchArea { clicked => { root.sec-go(3); root.rv-col = 1; root.rev = -1; root.w-open(); } }
+                        Text { x: 11 * u; y: 9 * u; text: root.rv-percent ? @tr("Recommend it, or not") : "★★★★★"; color: Theme.text-dim; font-size: root.rv-percent ? 11 * u : 12 * u; font-weight: 600; }
+                        Rectangle {
+                            x: parent.width - self.width - 9 * u;
+                            y: 7 * u;
+                            width: where.preferred-width + 18 * u;
+                            height: 22 * u;
+                            border-radius: 5 * u;
+                            background: Theme.surface-2;
+                            where := Text { text: Store.review-button != "" ? Store.review-button : @tr("Write a review"); color: Theme.text; font-size: 10.5 * u; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        }
+                        Text { x: 11 * u; y: 34 * u; text: @tr("Write what you think of it"); color: Theme.text-dim; font-size: 12 * u; }
+                    }
+                    if Store.reviews-fetching && Store.reviews.length == 0 : Text { text: @tr("Fetching what people wrote…"); color: Theme.text-dim; font-size: 12 * u; }
+                    if root.has-reviews : Rectangle {
+                        height: Store.reviews.length * 74 * u;
+                        init => { root.rev-y = self.y; }
+                        changed y => { root.rev-y = self.y; }
+                        for review[i] in Store.reviews : Rectangle {
+                            property <bool> focused: root.sec == 3 && root.rv-col == 1 && root.rev == i;
+                            // (There can be hundreds once more have been fetched:
+                            // only those near the remote are drawn.)
+                            visible: abs(i - max(0, root.rev)) <= 12;
+                            y: i * 74 * u;
+                            height: 68 * u;
+                            border-radius: 8 * u;
+                            background: self.focused ? Theme.surface-2 : Theme.surface;
+                            border-width: self.focused ? 2.5 * u : 0;
+                            border-color: Theme.focus;
+                            clip: true;
+                            accessible-role: button;
+                            accessible-label: @tr("Review: {}", review.title);
+                            accessible-action-default => { root.sec-go(3); root.rv-col = 1; root.rev = i; root.reading = true; root.rev-act = 0; }
+                            TouchArea { clicked => { root.sec-go(3); root.rv-col = 1; root.rev = i; root.reading = true; root.rev-act = 0; } }
+                            VerticalLayout {
+                                padding-left: 11 * u;
+                                padding-right: 11 * u;
+                                padding-top: 7 * u;
+                                padding-bottom: 6 * u;
+                                spacing: 2.5 * u;
+                                alignment: start;
+                                HorizontalLayout {
+                                    alignment: start;
+                                    spacing: 8 * u;
+                                    // Its verdict, where the store asks for one; else its stars.
+                                    if review.verdict != 0 : Rectangle {
+                                        border-radius: 4 * u;
+                                        background: (review.verdict == 1 ? Theme.ok : Theme.bad).with-alpha(0.2);
+                                        HorizontalLayout {
+                                            padding-left: 6 * u;
+                                            padding-right: 6 * u;
+                                            padding-top: 1.5 * u;
+                                            padding-bottom: 1.5 * u;
+                                            Text { text: review.title; color: review.verdict == 1 ? Theme.ok : Theme.bad; font-size: 9 * u; font-weight: 700; letter-spacing: 0.4 * u; }
+                                        }
+                                    }
+                                    if review.verdict == 0 && review.stars != "" : Text { text: review.stars; color: Theme.warn; font-size: 10.5 * u; vertical-alignment: center; }
+                                    if review.verdict == 0 && review.title != "" : Text { text: review.title; color: Theme.text; font-size: 11.5 * u; font-weight: 700; vertical-alignment: center; overflow: elide; }
+                                }
+                                Rectangle {
+                                    height: 27 * u;
+                                    clip: true;
+                                    Text { y: 0; width: parent.width; height: 27 * u; text: review.text; color: Theme.text; font-size: 11 * u; wrap: word-wrap; overflow: elide; vertical-alignment: TextVerticalAlignment.top; }
+                                }
+                                Text { text: review.meta; color: Theme.text-dim; font-size: 9.5 * u; overflow: elide; }
+                            }
+                        }
+                    }
+                    if Store.reviews-fetching && Store.reviews.length > 0 : Text { text: @tr("Fetching more…"); color: Theme.text-dim; font-size: 11 * u; }
                 }
-                // (Only hidden ones not yet earned: said above, and no row to move along.)
+            }
+            // ---- achievements: how far along the person is, then each as a tile,
+            // four to a row, those not yet earned dimmed ----
+            if root.has-ach && root.dtab == 6 : VerticalLayout {
+                spacing: 7 * u;
+                HorizontalLayout {
+                    Text { text: Store.achievements-summary; color: Theme.text; font-size: 12.5 * u; font-weight: 700; overflow: elide; horizontal-stretch: 1; }
+                    if Store.achievements-hidden != "" : Text { text: Store.achievements-hidden; color: Theme.text-dim; font-size: 12 * u; horizontal-alignment: right; }
+                }
+                Rectangle {
+                    height: 6 * u;
+                    border-radius: 3 * u;
+                    background: Theme.surface-2;
+                    Rectangle { x: 0; width: parent.width * Store.achievements-share; height: parent.height; border-radius: 3 * u; background: Theme.accent; }
+                }
+                // (Only hidden ones not yet earned: said above, and nothing to move among.)
                 if Store.achievements.length > 0 : Rectangle {
-                    height: 118 * u;
-                    clip: true;
-                    // Each card placed from the one the row starts at, and only those
-                    // near it drawn: a game can have hundreds, and a row of them all
-                    // laid side by side would run past what can be drawn.
-                    property <int> first-shown: max(0, root.ach - 2);
+                    height: ceil(Store.achievements.length / 4) * 52 * u;
+                    init => { root.grid-y = self.y; }
+                    changed y => { root.grid-y = self.y; }
                     for one[i] in Store.achievements : Rectangle {
                         property <bool> focused: root.sec == 6 && root.ach == i;
-                        visible: i >= parent.first-shown - 1 && i <= parent.first-shown + 8;
-                        x: (i - parent.first-shown) * 292 * u + 3 * u;
-                        animate x { duration: Theme.smooth; easing: ease-out; }
-                        y: 3 * u;
-                        width: 280 * u;
-                        height: 112 * u;
-                        border-radius: 10 * u;
+                        // (A game can have hundreds: only the rows near the remote are drawn.)
+                        visible: abs(floor(i / 4) - floor(root.ach / 4)) <= 8;
+                        x: Math.mod(i, 4) * (parent.width + 7 * u) / 4;
+                        y: floor(i / 4) * 52 * u;
+                        width: (parent.width - 21 * u) / 4;
+                        height: 45 * u;
+                        border-radius: 7 * u;
                         background: self.focused ? Theme.surface-2 : Theme.surface;
-                        border-width: self.focused ? 2 * u : 0.5 * u;
-                        border-color: self.focused ? Theme.focus : one.earned ? Theme.ok.with-alpha(0.5) : Theme.stroke;
+                        border-width: self.focused ? 2.5 * u : 0;
+                        border-color: Theme.focus;
+                        opacity: one.earned || self.focused ? 1 : 0.5;
                         clip: true;
                         accessible-role: text;
                         accessible-label: one.name + (one.about != "" ? ". " + one.about : "") + ". " + (one.earned ? one.when : @tr("Not earned yet")) + (one.rarity != "" ? ". " + one.rarity : "");
@@ -5893,22 +6187,89 @@ export component TvShell inherits Rectangle {
                                 root.ach = i;
                             }
                         }
-                        VerticalLayout {
-                            padding: 12 * u;
-                            spacing: 4 * u;
-                            alignment: start;
-                            Text { text: (one.earned ? "✓  " : "") + one.name; color: one.earned ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; overflow: elide; }
+                        HorizontalLayout {
+                            padding: 7 * u;
+                            spacing: 7 * u;
                             Rectangle {
-                                height: 36 * u;
-                                clip: true;
-                                Text { y: 0; width: parent.width; height: 32 * u; text: one.about; color: Theme.text; font-size: 12 * u; wrap: word-wrap; overflow: elide; vertical-alignment: TextVerticalAlignment.top; }
+                                width: 31 * u;
+                                border-radius: 6 * u;
+                                background: one.earned ? Theme.ok.with-alpha(0.24) : Theme.surface-2;
+                                Text { text: one.earned ? "✓" : ""; color: Theme.ok; font-size: 15 * u; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
                             }
-                            Text { text: one.earned ? one.when + (one.rarity != "" ? "  ·  " + one.rarity : "") : one.rarity; color: one.earned ? Theme.ok : Theme.text-dim; font-size: 12 * u; overflow: elide; }
+                            VerticalLayout {
+                                alignment: center;
+                                horizontal-stretch: 1;
+                                Text { text: one.name; color: Theme.text; font-size: 11 * u; font-weight: 700; overflow: elide; }
+                                // (With the remote on it: when it was earned and how few have it.)
+                                Text {
+                                    text: root.sec == 6 && root.ach == i && one.earned && one.when != "" ? one.when + (one.rarity != "" ? "  ·  " + one.rarity : "") : one.about != "" ? one.about : one.earned ? one.when : one.rarity != "" ? one.rarity : @tr("Not earned yet");
+                                    color: Theme.text-dim;
+                                    font-size: 9.5 * u;
+                                    overflow: elide;
+                                }
+                            }
                         }
                     }
                 }
             }
-            // ---- safety: what there is to know before trusting it, in full ----
+            // ---- safety: on the left what is known of it, warnings first, each to be
+            // opened; on the right what installing it will do, step by step ----
+            if root.dtab == 2 && Store.glance-all.length > 0 : HorizontalLayout {
+                spacing: 18 * u;
+                VerticalLayout {
+                    width: (column.width - 18 * u) / 2;
+                    alignment: start;
+                    spacing: 4 * u;
+                    Text { height: 18 * u; text: @tr("What is known about it"); color: root.sec == 13 ? Theme.text : Theme.text-dim; font-size: 10 * u; font-weight: 700; letter-spacing: 0.6 * u; }
+                    Rectangle {
+                        height: Store.glance-all.length * 48 * u;
+                        init => { root.saf-y = self.y; }
+                        changed y => { root.saf-y = self.y; }
+                        for check[i] in Store.glance-all : Rectangle {
+                            property <bool> focused: root.sec == 13 && root.saf == i;
+                            y: i * 48 * u;
+                            height: 44 * u;
+                            border-radius: 7 * u;
+                            background: self.focused ? Theme.surface-2 : Theme.surface;
+                            border-width: self.focused ? 2.5 * u : 0;
+                            border-color: Theme.focus;
+                            accessible-role: button;
+                            accessible-label: check.title + (check.note != "" ? ". " + check.note : "");
+                            accessible-action-default => { root.sec-go(13); root.saf = i; root.story-at = i; root.story-open = true; }
+                            TouchArea { clicked => { root.sec-go(13); root.saf = i; root.story-at = i; root.story-open = true; } }
+                            HorizontalLayout {
+                                padding-left: 10 * u;
+                                padding-right: 12 * u;
+                                spacing: 8 * u;
+                                TvGlance { u: root.u; mark: check.mark; title: check.title; note: check.note != "" ? check.note : check.more; }
+                                Text { text: "›"; color: Theme.text-dim; font-size: 13 * u; vertical-alignment: center; }
+                            }
+                        }
+                    }
+                }
+                if Store.options.length > 0 && !Store.is-website && (Store.options[root.steps-of].steps.length > 0 || Store.options[root.steps-of].command != "") : VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: start;
+                    spacing: 7 * u;
+                    Text { height: 15 * u; text: @tr("What will happen when you install"); color: Theme.text-dim; font-size: 10 * u; font-weight: 700; letter-spacing: 0.6 * u; }
+                    for step[i] in Store.options[root.steps-of].steps : HorizontalLayout {
+                        spacing: 8 * u;
+                        VerticalLayout {
+                            alignment: start;
+                            Rectangle {
+                                width: 19 * u;
+                                height: 19 * u;
+                                border-radius: 5 * u;
+                                background: Theme.surface-2;
+                                Text { text: i + 1; color: Theme.text-dim; font-size: 10.5 * u; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                            }
+                        }
+                        Text { horizontal-stretch: 1; text: step; color: Theme.text; font-size: 12 * u; wrap: word-wrap; }
+                    }
+                    if Store.options[root.steps-of].command != "" : Text { text: Store.options[root.steps-of].command; color: Theme.text-dim; font-size: 10.5 * u; font-family: "monospace"; wrap: word-wrap; }
+                }
+            }
+            // ---- safety, the rest: what the source itself says, in full ----
             if root.dtab == 2 && root.has-safety : VerticalLayout {
                 property <bool> on: root.sec == 5;
                 changed on => { if (self.on) { root.see(self.y, self.height); } }
@@ -5982,8 +6343,168 @@ export component TvShell inherits Rectangle {
             }
             // (Under Overview they come after the pictures and the words: what is sold
             // to add to it, what its makers wrote, apps like it.)
-            if root.dtab == 0 && root.m-hi > root.m-lo : Text { text: @tr("Related"); color: root.sec == 8 ? Theme.text : Theme.text-dim; font-size: 13 * u; font-weight: 700; }
-            if root.m-hi > root.m-lo : Rectangle {
+            // ---- add-ons: what is sold or given to add to it, a card each ----
+            if root.dtab == 7 : Rectangle {
+                height: ceil(Store.add-ons.length / 2) * (root.card-tall + 8 * u);
+                init => { root.grid-y = self.y; }
+                changed y => { root.grid-y = self.y; }
+                for card[i] in Store.add-ons : Rectangle {
+                    property <bool> focused: root.sec == 11 && root.card == i;
+                    x: Math.mod(i, 2) * (parent.width + 8 * u) / 2;
+                    y: floor(i / 2) * (root.card-tall + 8 * u);
+                    width: (parent.width - 8 * u) / 2;
+                    height: root.card-tall;
+                    border-radius: 8 * u;
+                    background: self.focused ? Theme.surface-2 : Theme.surface;
+                    border-width: self.focused ? 2.5 * u : 0;
+                    border-color: Theme.focus;
+                    accessible-role: button;
+                    accessible-label: card.name + (card.price != "" ? ". " + card.price : "");
+                    accessible-action-default => { root.sec-go(11); root.card = i; Store.open(card.id); }
+                    TouchArea { clicked => { root.sec-go(11); root.card = i; Store.open(card.id); } }
+                    HorizontalLayout {
+                        padding: 7 * u;
+                        spacing: 10 * u;
+                        Rectangle {
+                            width: 100 * u;
+                            border-radius: 5 * u;
+                            clip: true;
+                            background: card.tint;
+                            Image { width: parent.width; height: parent.height; source: Store.picture-at(card.id, card.icon, 1, Store.pictures-tick); image-fit: cover; }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 2 * u;
+                            horizontal-stretch: 1;
+                            Text { text: card.name; color: Theme.text; font-size: 13 * u; font-weight: 700; overflow: elide; }
+                            if card.summary != "" : Text { text: card.summary; color: Theme.text; font-size: 11 * u; overflow: elide; }
+                            Text {
+                                text: (card.fig1 != "" ? card.fig1 + " " + card.fig1-note : card.rating != "" ? "★ " + card.rating : "") + (card.size != "" ? (card.fig1 != "" || card.rating != "" ? "  ·  " : "") + card.size : "");
+                                color: Theme.text-dim;
+                                font-size: 10 * u;
+                                overflow: elide;
+                            }
+                        }
+                        Text {
+                            text: card.installed ? @tr("Installed") : card.price != "" ? card.price : "";
+                            color: card.installed ? Theme.text-dim : card.price == @tr("Free") ? Theme.ok : Theme.text;
+                            font-size: card.installed ? 11 * u : 13 * u;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                        }
+                    }
+                }
+            }
+            // ---- news: what its makers have said, newest first, a card each; one
+            // with a picture or a video shows it before it is opened ----
+            if root.dtab == 8 : Rectangle {
+                height: ceil(Store.news.length / 2) * (root.card-tall + 8 * u);
+                init => { root.grid-y = self.y; }
+                changed y => { root.grid-y = self.y; }
+                for post[i] in Store.news : Rectangle {
+                    property <bool> focused: root.sec == 12 && root.card == i;
+                    x: Math.mod(i, 2) * (parent.width + 8 * u) / 2;
+                    y: floor(i / 2) * (root.card-tall + 8 * u);
+                    width: (parent.width - 8 * u) / 2;
+                    height: root.card-tall;
+                    border-radius: 8 * u;
+                    background: self.focused ? Theme.surface-2 : Theme.surface;
+                    border-width: self.focused ? 2.5 * u : 0;
+                    border-color: Theme.focus;
+                    accessible-role: button;
+                    accessible-label: root.post-kind(post.kind) + ": " + post.title + (post.attached != "" ? ". " + post.attached : "");
+                    accessible-action-default => { root.sec-go(12); root.card = i; root.post-scroll = 0; root.post-open = true; }
+                    TouchArea { clicked => { root.sec-go(12); root.card = i; root.post-scroll = 0; root.post-open = true; } }
+                    HorizontalLayout {
+                        padding: 7 * u;
+                        padding-left: post.pictured ? 7 * u : 12 * u;
+                        spacing: 10 * u;
+                        if post.pictured : Rectangle {
+                            width: 132 * u;
+                            border-radius: 5 * u;
+                            clip: true;
+                            background: Theme.surface-2;
+                            Image { width: parent.width; height: parent.height; source: post.picture; image-fit: cover; }
+                            if post.video : Rectangle {
+                                width: 30 * u;
+                                height: 30 * u;
+                                border-radius: 15 * u;
+                                background: Theme.tv-scrim;
+                                Text { text: "▶"; color: Theme.text; font-size: 12 * u; horizontal-alignment: center; vertical-alignment: center; }
+                            }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            spacing: 3 * u;
+                            horizontal-stretch: 1;
+                            HorizontalLayout {
+                                alignment: start;
+                                Rectangle {
+                                    border-radius: 4 * u;
+                                    background: (post.kind == 0 ? Theme.ok : post.kind == 2 ? Theme.warn : Theme.accent).with-alpha(0.2);
+                                    HorizontalLayout {
+                                        padding-left: 6 * u;
+                                        padding-right: 6 * u;
+                                        padding-top: 1.5 * u;
+                                        padding-bottom: 1.5 * u;
+                                        Text { text: root.post-kind(post.kind); color: post.kind == 0 ? Theme.ok : post.kind == 2 ? Theme.warn : Theme.accent; font-size: 9 * u; font-weight: 700; letter-spacing: 0.4 * u; }
+                                    }
+                                }
+                            }
+                            Text { text: post.title; color: Theme.text; font-size: 13 * u; font-weight: 700; overflow: elide; }
+                            Rectangle {
+                                height: 26 * u;
+                                clip: true;
+                                Text { y: 0; width: parent.width; height: 26 * u; text: post.text; color: Theme.text; font-size: 10.5 * u; wrap: word-wrap; overflow: elide; vertical-alignment: TextVerticalAlignment.top; }
+                            }
+                            Text { text: post.meta + (post.attached != "" ? (post.meta != "" ? "  ·  " : "") + post.attached : ""); color: Theme.text-dim; font-size: 9.5 * u; overflow: elide; }
+                        }
+                    }
+                }
+            }
+            // ---- more like this: a strip of tiles, the whole width of the page ----
+            if root.dtab == 0 && Store.similar.length > 0 : VerticalLayout {
+                property <bool> on: root.sec == 10;
+                changed on => { if (self.on) { root.see(self.y, self.height); } }
+                spacing: 6 * u;
+                Text { text: @tr("More like this"); color: root.sec == 10 ? Theme.text : Theme.text-dim; font-size: 10 * u; font-weight: 700; letter-spacing: 0.6 * u; }
+                Rectangle {
+                    height: 100 * u;
+                    clip: true;
+                    Rectangle {
+                        x: -max(0, root.like - 4) * 170 * u;
+                        width: Store.similar.length * 170 * u;
+                        animate x { duration: Theme.smooth; easing: ease-out; }
+                        for card[i] in Store.similar : Rectangle {
+                            property <bool> focused: root.sec == 10 && root.like == i;
+                            // (A square icon is set on its own colour; wide art fills the top.)
+                            x: i * 170 * u + 3 * u;
+                            y: 3 * u;
+                            width: 161 * u;
+                            height: 94 * u;
+                            border-radius: 7 * u;
+                            clip: true;
+                            background: self.focused ? Theme.surface-2 : Theme.surface;
+                            accessible-role: button;
+                            accessible-label: card.name + ". " + card.source;
+                            accessible-action-default => { root.sec-go(10); root.like = i; Store.open(card.id); }
+                            TouchArea { clicked => { root.sec-go(10); root.like = i; Store.open(card.id); } }
+                            Rectangle {
+                                y: 0;
+                                height: 52 * u;
+                                background: card.tint;
+                                if card.icon.width > card.icon.height * 1.3 || card.icon.width == 0 : Image { width: parent.width; height: parent.height; source: Store.picture-at(card.id, card.icon, 1, Store.pictures-tick); image-fit: cover; }
+                                if card.icon.width <= card.icon.height * 1.3 && card.icon.width > 0 : Image { width: 40 * u; height: 40 * u; source: card.icon; image-fit: contain; }
+                                if card.icon.width == 0 : Text { text: card.initials; color: white; font-size: 18 * u; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
+                            }
+                            Text { x: 8 * u; y: 57 * u; width: parent.width - 16 * u; text: card.name; color: Theme.text; font-size: 11.5 * u; font-weight: 700; overflow: elide; }
+                            Text { x: 8 * u; y: 74 * u; width: parent.width - 16 * u; text: card.source + (card.more-sources > 0 ? "  +" + card.more-sources : ""); color: Theme.text-dim; font-size: 10 * u; overflow: elide; }
+                            Rectangle { border-radius: 7 * u; border-width: parent.focused ? 2.5 * u : 0; border-color: Theme.focus; }
+                        }
+                    }
+                }
+            }
+            if root.m-hi > root.m-lo && root.dtab != 7 && root.dtab != 8 && root.dtab != 4 : Rectangle {
                 height: root.more-y(root.m-hi) - root.more-y(root.m-lo);
                 clip: true;
                 // Where it is under the tabs, for keeping the row the remote is on in view.
@@ -6241,30 +6762,67 @@ export component TvShell inherits Rectangle {
                     }
                 }
             }
-            // ---- about: the plain facts ----
-            if root.dtab == 4 : VerticalLayout {
-                property <bool> on: root.sec == 4;
-                changed on => { if (self.on) { root.see(self.y, self.height); } }
-                spacing: 6 * u;
-                TvHeading { u: root.u; text: @tr("Information"); focused: root.sec == 4; }
-                if Store.app.source != "" : TvFact { u: root.u; name: @tr("From"); value: Store.app.source; }
-                if Store.app.author != "" && Store.app.author != Store.app.source : TvFact { u: root.u; name: @tr("Made by"); value: Store.app.author + (Store.app.verified ? " " + @tr("(confirmed by {})", Store.app.source) : ""); }
-                if Store.app.price != "" : TvFact { u: root.u; name: @tr("Price"); value: @tr("{0} on {1}", Store.app.price, Store.app.source) + (Store.app.was != "" ? "  ·  " + @tr("was {}", Store.app.was) : ""); }
-                if Store.app.downloads != "" : TvFact { u: root.u; name: @tr("Downloads"); value: Store.app.downloads + " " + Store.app.downloads-note; }
-                if Store.app.popularity != "" : TvFact { u: root.u; name: @tr("Popularity"); value: @tr("{0} on {1}", Store.app.popularity, Store.app.source); }
-                if Store.app.version != "" : TvFact { u: root.u; name: @tr("Version"); value: Store.app.version; }
-                if Store.played != "" : TvFact { u: root.u; name: @tr("Play time"); value: Store.played; }
-                if Store.release-date != "" : TvFact { u: root.u; name: @tr("Released"); value: Store.release-date; }
-                if Store.release-age != "" : TvFact { u: root.u; name: @tr("Last update"); value: Store.release-age; }
-                if Store.license != "" : TvFact { u: root.u; name: @tr("Licence"); value: Store.license-kind != "" ? Store.license-kind : Store.license; }
-                if Store.source-notes != "" : Text { text: Store.source-notes; color: Theme.text-dim; font-size: 12 * u; wrap: word-wrap; }
-                if Store.options.length > 0 && Store.app.alert == "" : TvFact { u: root.u; name: @tr("Works on"); value: Store.platform-title; }
-                if Store.options.length > 0 : TvFact { u: root.u; name: @tr("Kind of file"); value: Store.options[0].label; }
-                if Store.options.length > 0 && Store.options[0].size != "" : TvFact { u: root.u; name: @tr("Download size"); value: Store.options[0].size; }
-                // Licences installing it accepts for the person, with where to read
-                // them (asked about, with each to open, before the first install).
-                for agreement in Store.app-agreements : TvFact { u: root.u; name: @tr("Licence you accept"); value: agreement.label + "  ·  " + agreement.url; }
-                Rectangle { height: 20 * u; }
+            // ---- about: its makers' words and where its pages are, beside the plain facts ----
+            if root.dtab == 4 : HorizontalLayout {
+                spacing: 24 * u;
+                VerticalLayout {
+                    width: (column.width - 24 * u) * 0.58;
+                    alignment: start;
+                    spacing: 8 * u;
+                    Text { text: @tr("About"); color: Theme.text-dim; font-size: 10 * u; font-weight: 700; letter-spacing: 0.6 * u; }
+                    Rectangle {
+                        height: min(about4.preferred-height, 150 * u);
+                        clip: true;
+                        about4 := Text { y: 0; width: parent.width; text: Store.about != "" ? Store.about : Store.app.summary; color: Theme.text; font-size: 12.5 * u; wrap: word-wrap; vertical-alignment: TextVerticalAlignment.top; }
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        spacing: 8 * u;
+                        if root.c-home > 0 : TvButton {
+                            u: root.u;
+                            text: @tr("Its website") + "  ↗";
+                            focused: root.sec == 8 && root.m == root.o-home && root.zone != 1;
+                            clicked => { root.m = root.o-home; root.sec-go(8); root.more-ok(); }
+                        }
+                        for link[i] in Store.links : TvButton {
+                            u: root.u;
+                            text: link.label + "  ↗";
+                            focused: root.sec == 8 && root.m == root.o-links + i && root.zone != 1;
+                            clicked => { root.m = root.o-links + i; root.sec-go(8); root.more-ok(); }
+                        }
+                        if root.c-rem > 0 : TvButton {
+                            u: root.u;
+                            text: @tr("Yours? Ask the Internet Archive to remove it") + "  ↗";
+                            focused: root.sec == 8 && root.m == root.o-rem && root.zone != 1;
+                            clicked => { root.m = root.o-rem; root.sec-go(8); root.more-ok(); }
+                        }
+                    }
+                }
+                VerticalLayout {
+                    horizontal-stretch: 2;
+                    alignment: start;
+                    spacing: 7 * u;
+                    property <bool> on: root.sec == 4;
+                    changed on => { if (self.on) { root.see(self.y, self.height); } }
+                    if Store.app.source != "" : TvFact { u: root.u; narrow: true; name: @tr("From"); value: Store.app.source; }
+                    if Store.app.author != "" && Store.app.author != Store.app.source : TvFact { u: root.u; narrow: true; name: @tr("Made by"); value: Store.app.author + (Store.app.verified ? " " + @tr("(confirmed by {})", Store.app.source) : ""); }
+                    if Store.app.price != "" : TvFact { u: root.u; narrow: true; name: @tr("Price"); value: @tr("{0} on {1}", Store.app.price, Store.app.source) + (Store.app.was != "" ? "  ·  " + @tr("was {}", Store.app.was) : ""); }
+                    if Store.app.downloads != "" : TvFact { u: root.u; narrow: true; name: @tr("Downloads"); value: Store.app.downloads + " " + Store.app.downloads-note; }
+                    if Store.app.popularity != "" : TvFact { u: root.u; narrow: true; name: @tr("Popularity"); value: @tr("{0} on {1}", Store.app.popularity, Store.app.source); }
+                    if Store.app.version != "" : TvFact { u: root.u; narrow: true; name: @tr("Version"); value: Store.app.version; }
+                    if Store.played != "" : TvFact { u: root.u; narrow: true; name: @tr("Play time"); value: Store.played; }
+                    if Store.release-date != "" : TvFact { u: root.u; narrow: true; name: @tr("Released"); value: Store.release-date; }
+                    if Store.release-age != "" : TvFact { u: root.u; narrow: true; name: @tr("Last update"); value: Store.release-age; }
+                    if Store.license != "" : TvFact { u: root.u; narrow: true; name: @tr("Licence"); value: Store.license-kind != "" ? Store.license-kind : Store.license; }
+                    if Store.source-notes != "" : Text { text: Store.source-notes; color: Theme.text-dim; font-size: 12 * u; wrap: word-wrap; }
+                    if Store.options.length > 0 && Store.app.alert == "" : TvFact { u: root.u; narrow: true; name: @tr("Works on"); value: Store.platform-title; }
+                    if Store.options.length > 0 : TvFact { u: root.u; narrow: true; name: @tr("Kind of file"); value: Store.options[0].label; }
+                    if Store.options.length > 0 && Store.options[0].size != "" : TvFact { u: root.u; narrow: true; name: @tr("Download size"); value: Store.options[0].size; }
+                    // Licences installing it accepts for the person, with where to read
+                    // them (asked about, with each to open, before the first install).
+                    for agreement in Store.app-agreements : TvFact { u: root.u; narrow: true; name: @tr("Licence you accept"); value: agreement.label + "  ·  " + agreement.url; }
+                    Rectangle { height: 20 * u; }
+                }
             }
            }
               // Scrolled: what has gone up fades out under the tabs instead of being
@@ -6279,13 +6837,74 @@ export component TvShell inherits Rectangle {
           }
 
             // ---- on top of the page: a review in full, a picture large, the description opened ----
-            if root.reading || root.viewer || root.about-open || root.writing || root.more || root.src-open || root.all-open || root.log-up : Rectangle {
+            if root.reading || root.viewer || root.about-open || root.writing || root.more || root.src-open || root.all-open || root.log-up || root.post-open || root.story-open : Rectangle {
                 x: 0;
                 y: 0;
                 width: parent.width;
                 height: parent.height;
                 background: Theme.bg;
                 TouchArea { }
+            }
+            // ---- one thing known of it, in full ----
+            if root.story-open && root.story-at < Store.glance-all.length : VerticalLayout {
+                x: margin;
+                y: 20 * u;
+                width: min(820 * u, parent.width - 2 * margin);
+                spacing: 12 * u;
+                alignment: start;
+                Text { text: @tr("About {}", Store.app.name); color: Theme.text-dim; font-size: 12 * u; overflow: elide; }
+                TvGlance { u: root.u * 1.5; mark: Store.glance-all[root.story-at].mark; title: Store.glance-all[root.story-at].title; note: ""; }
+                Text {
+                    text: Store.glance-all[root.story-at].more != "" ? Store.glance-all[root.story-at].more : Store.glance-all[root.story-at].note;
+                    color: Theme.text;
+                    font-size: 15 * u;
+                    wrap: word-wrap;
+                }
+                Text { text: @tr("OK or Back to close."); color: Theme.text-dim; font-size: 12 * u; }
+            }
+            // ---- a post of its makers, in full: its picture, then its words ----
+            if root.post-open && root.card < Store.news.length : post-view := Rectangle {
+                x: margin;
+                y: 14 * u;
+                width: min(900 * u, parent.width - 2 * margin);
+                height: parent.height - 28 * u;
+                clip: true;
+                property <NewsRow> post: Store.news[root.card];
+                VerticalLayout {
+                    y: -root.post-scroll;
+                    height: self.preferred-height;
+                    spacing: 8 * u;
+                    alignment: start;
+                    init => { root.post-max = max(0px, self.preferred-height - post-view.height); }
+                    changed preferred-height => { root.post-max = max(0px, self.preferred-height - post-view.height); }
+                    animate y { duration: Theme.smooth; easing: ease-out; }
+                    Text { text: post-view.post.title; color: Theme.text; font-size: 18 * u; font-weight: 800; wrap: word-wrap; }
+                    Text { text: root.post-kind(post-view.post.kind) + (post-view.post.meta != "" ? "   ·   " + post-view.post.meta : ""); color: Theme.text-dim; font-size: 11 * u; }
+                    if post-view.post.pictured : Rectangle {
+                        height: 250 * u;
+                        border-radius: 8 * u;
+                        clip: true;
+                        background: Theme.surface;
+                        Image { width: parent.width; height: parent.height; source: post-view.post.picture; image-fit: contain; }
+                        if post-view.post.video : Rectangle {
+                            width: 46 * u;
+                            height: 46 * u;
+                            border-radius: 23 * u;
+                            background: Theme.tv-scrim;
+                            Text { text: "▶"; color: Theme.text; font-size: 18 * u; horizontal-alignment: center; vertical-alignment: center; }
+                        }
+                    }
+                    Text { text: post-view.post.text; color: Theme.text; font-size: 13 * u; wrap: word-wrap; }
+                    if post-view.post.link != "" : HorizontalLayout {
+                        alignment: start;
+                        TvButton {
+                            u: root.u;
+                            text: (post-view.post.video ? @tr("Watch and read it there") : @tr("Read it there")) + "  ↗";
+                            focused: true;
+                            clicked => { Store.open-url(post-view.post.link); }
+                        }
+                    }
+                }
             }
             // ---- "More": the rest of what an app's page can do, as one list, and
             // what opens from it ----
@@ -6527,7 +7146,7 @@ export component TvShell inherits Rectangle {
 
             }
             // ---- everything known of it, most important first ----
-            if root.all-open : VerticalLayout {
+            if root.all-open && !root.story-open : VerticalLayout {
                 x: margin;
                 y: 14 * u;
                 width: min(860 * u, parent.width - 2 * margin);
@@ -6556,7 +7175,7 @@ export component TvShell inherits Rectangle {
                         }
                     }
                 }
-                Text { text: @tr("Up and Down to read. OK goes to Safety, where each is told in full. Back closes."); color: Theme.text-dim; font-size: 12 * u; }
+                Text { text: @tr("Up and Down to read. OK tells that one in full. Back closes."); color: Theme.text-dim; font-size: 12 * u; }
             }
             // ---- what the install is doing, or last did, line by line ----
             if root.log-up : VerticalLayout {
@@ -6922,7 +7541,7 @@ export component TvShell inherits Rectangle {
                         spacing: 12 * u;
                         alignment: start;
                         animate y { duration: Theme.smooth; easing: ease-out; }
-                        if Store.about != "" : Text { text: Store.about; color: Theme.text; font-size: 15 * u; wrap: word-wrap; }
+                        if Store.about != "" || Store.app.summary != "" : Text { text: Store.about != "" ? Store.about : Store.app.summary; color: Theme.text; font-size: 15 * u; wrap: word-wrap; }
                         if Store.notes != "" : Text { text: Store.is-website ? @tr("About this website") : Store.is-package ? @tr("About this package") : @tr("What's new in {}", Store.app.version); color: Theme.text; font-size: 15 * u; font-weight: 700; }
                         if Store.notes != "" : Text { text: Store.notes; color: Theme.text-dim; font-size: 14 * u; wrap: word-wrap; }
                         // What the last install did, step by step: after everything

@@ -140,6 +140,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "Über diese Website"
 
+msgctxt "TvShell"
+msgid "About {}"
+msgstr "Über {}"
+
 msgctxt "SettingsCards"
 msgid "Accept and ask Steam"
 msgstr "Annehmen und Steam fragen"
@@ -347,6 +351,10 @@ msgstr "Und {} weitere im Ordner."
 msgctxt "TvShell"
 msgid "And {} more in the folder."
 msgstr "Und {} weitere im Ordner."
+
+msgctxt "TvShell"
+msgid "Announcement"
+msgstr "Ankündigung"
 
 msgctxt "SettingsCards"
 msgid "Any age"
@@ -1180,6 +1188,10 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "Frühere Protokolle"
 
+msgctxt "TvShell"
+msgid "Event"
+msgstr "Ereignis"
+
 msgctxt "SettingsCards"
 msgid "Every 4 hours"
 msgstr "Alle 4 Stunden"
@@ -1264,6 +1276,10 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Crumpet Store's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Funktionen, die einen eigenen Server von Crumpet Store nutzen, kommen vielleicht später. Jede wird freiwillig sein und hier einen eigenen Schalter haben, und der Store funktioniert auch ohne sie."
 
+msgctxt "TvShell"
+msgid "Fetching more…"
+msgstr "Weitere werden geholt…"
+
 msgctxt "DetailsBody"
 msgid "Fetching the language pack… {}%"
 msgstr "Sprachpaket wird geladen … {} %"
@@ -1271,6 +1287,10 @@ msgstr "Sprachpaket wird geladen … {} %"
 msgctxt "TvShell"
 msgid "Fetching the language pack… {}%"
 msgstr "Sprachpaket wird geladen … {} %"
+
+msgctxt "TvShell"
+msgid "Fetching what people wrote…"
+msgstr "Was Leute geschrieben haben, wird geholt…"
 
 msgctxt "TvShell"
 msgid "Files and versions"
@@ -1359,6 +1379,10 @@ msgstr "Vier Ziffern. Ist eine PIN gesetzt, wird sie abgefragt, um etwas in dies
 msgctxt "SettingsCards"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "Bilder pro Sekunde und Temperaturen, von MangoHud über die App gezeichnet."
+
+msgctxt "TvShell"
+msgid "Free"
+msgstr "Kostenlos"
 
 msgctxt "ResultOrder"
 msgid "Free only"
@@ -1728,6 +1752,10 @@ msgctxt "SettingsCards"
 msgid "Its privacy page"
 msgstr "Seine Datenschutzseite"
 
+msgctxt "TvShell"
+msgid "Its website"
+msgstr "Die Website dazu"
+
 msgctxt "SettingsCards"
 msgid "Keep Crumpet Store in the system tray when its window is closed"
 msgstr "Crumpet Store im Infobereich behalten, wenn das Fenster geschlossen wird"
@@ -2010,6 +2038,10 @@ msgctxt "TvShell"
 msgid "More about {}"
 msgstr "Mehr zu {}"
 
+msgctxt "TvShell"
+msgid "More like this"
+msgstr "Mehr davon"
+
 msgctxt "ResultOrder"
 msgid "Most popular"
 msgstr "Am beliebtesten"
@@ -2057,6 +2089,14 @@ msgstr "Nie"
 msgctxt "CornerPill"
 msgid "New version"
 msgstr "Neue Version"
+
+msgctxt "TvShell"
+msgid "New version"
+msgstr "Neue Version"
+
+msgctxt "TvShell"
+msgid "News"
+msgstr "Neuigkeiten"
 
 msgctxt "Picks"
 msgid "Next pick"
@@ -2562,10 +2602,6 @@ msgctxt "TvShell"
 msgid "Picture {0} of {1}, large"
 msgstr "Bild {0} von {1}, groß"
 
-msgctxt "TvShell"
-msgid "Pictures"
-msgstr "Bilder"
-
 msgctxt "VideoControls"
 msgid "Play"
 msgstr "Abspielen"
@@ -2762,6 +2798,10 @@ msgctxt "SettingsCards"
 msgid "Read Steam's terms"
 msgstr "Steams Bedingungen lesen"
 
+msgctxt "TvShell"
+msgid "Read it there"
+msgstr "Dort lesen"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "Mehr lesen"
@@ -2826,6 +2866,10 @@ msgctxt "DesktopShell"
 msgid "Recent"
 msgstr "Zuletzt gesucht"
 
+msgctxt "TvShell"
+msgid "Recommend it, or not"
+msgstr "Empfehlen oder nicht"
+
 msgctxt "SettingsCards"
 msgid "Recommend the apps everyone knows"
 msgstr "Apps empfehlen, die alle kennen"
@@ -2873,10 +2917,6 @@ msgstr "Neu installieren"
 msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "Neu installieren"
-
-msgctxt "TvShell"
-msgid "Related"
-msgstr "Dazu passend"
 
 msgctxt "DetailsBody"
 msgid "Released"
@@ -4215,12 +4255,12 @@ msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "Auf und Ab zum Auswählen. OK zeigt die Seite von dort, Zurück schließt."
 
 msgctxt "TvShell"
-msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
-msgstr "Hoch und Runter zum Lesen. OK öffnet Sicherheit, wo alles ausführlich steht. Zurück schließt."
-
-msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "Auf und ab zum Lesen. OK oder Zurück zum Schließen."
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK tells that one in full. Back closes."
+msgstr "Auf und Ab zum Lesen. OK zeigt diesen Punkt ganz. Zurück schließt."
 
 msgctxt "SettingsCards"
 msgid "Up to {}"
@@ -4479,6 +4519,10 @@ msgid "Waiting to be installed"
 msgstr "Wartet auf Installation"
 
 msgctxt "TvShell"
+msgid "Watch and read it there"
+msgstr "Dort ansehen und lesen"
+
+msgctxt "TvShell"
 msgid "Welcome to Crumpet Store"
 msgstr "Willkommen bei Crumpet Store"
 
@@ -4502,6 +4546,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "Was passiert, wenn ich {} installiere"
 
+msgctxt "TvShell"
+msgid "What is known about it"
+msgstr "Was darüber bekannt ist"
+
 msgctxt "SettingsSections"
 msgid "What is shown"
 msgstr "Was angezeigt wird"
@@ -4522,6 +4570,10 @@ msgctxt "TvShell"
 msgid "What it did, step by step"
 msgstr "Was sie getan hat, Schritt für Schritt"
 
+msgctxt "TvShell"
+msgid "What it is"
+msgstr "Was es ist"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "Was dieses Gerät verlässt"
@@ -4541,6 +4593,10 @@ msgstr "Wonach sich der Store richtet"
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "Was das Aktualisierungsprogramm ausgegeben hat, liegt in {}"
+
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "Was beim Installieren geschieht"
 
 msgctxt "MoreLink"
 msgid "What will happen?"
@@ -4657,6 +4713,10 @@ msgstr "Rezension schreiben"
 msgctxt "TvShell"
 msgid "Write a review"
 msgstr "Rezension schreiben"
+
+msgctxt "TvShell"
+msgid "Write what you think of it"
+msgstr "Schreib, was du davon hältst"
 
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"

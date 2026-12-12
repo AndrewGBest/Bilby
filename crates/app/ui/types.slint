@@ -235,6 +235,16 @@ export struct NewsRow {
     meta: string,
     text: string,
     link: string,
+    // What sort of post: 0 a new version, 1 an announcement, 2 something with dates.
+    kind: int,
+    // A picture to show with it before it is opened (its first, or a video's
+    // still); `pictured` says there is one.
+    picture: image,
+    pictured: bool,
+    // That picture stands for a video.
+    video: bool,
+    // "video", "6 pictures": what the post carries beside its words. "" for none.
+    attached: string,
 }
 
 // A run recipe that fits the open Windows program (or, with no id, "no recipe"):
@@ -324,6 +334,26 @@ export struct ReviewRow {
     translatable: bool,
     // What is shown is Crumpet Store's translation, not what was written.
     translated: bool,
+    // At a store that asks only whether people recommend it (Steam): 1 this one
+    // does, 2 it does not. 0 where reviews have stars.
+    verdict: int,
+}
+
+// One store that has reviews of the open app, as a row to choose it by: its
+// figure in its own terms ("87%" where it asks whether people recommend it,
+// "★ 4.3" where it has stars) and a few words on what the figure is.
+export struct ReviewStore {
+    // The app's id at that store.
+    id: string,
+    name: string,
+    // Which of the sources' colours (`Theme.source-hues`).
+    hue: int,
+    figure: string,
+    note: string,
+    // Its figure is a share who recommend it, not stars.
+    percent: bool,
+    // The one whose reviews are shown.
+    on: bool,
 }
 
 // One of a game's achievements, as the person has it.
@@ -734,6 +764,20 @@ export global Store {
     in-out property <int> picture: -1;
     // Written reviews, for apps a ratings service knows. Empty for every other app.
     in property <[ReviewRow]> reviews;
+    // The stores that have reviews of it, each to be chosen; and for the one
+    // chosen, how its reviews fall: a share who recommend it with the two counts
+    // (and the store's word for that share), or the spread of its stars, five to one.
+    in property <[ReviewStore]> review-stores;
+    callback pick-review-store(string);
+    in property <string> review-word;
+    in property <float> review-share: -1;
+    in property <string> review-yes;
+    in property <string> review-no;
+    in property <[float]> review-spread;
+    // There are more reviews to be had after those shown, and they are being fetched.
+    in property <bool> reviews-more;
+    in property <bool> reviews-fetching;
+    callback more-reviews();
     // Where a review of the open app can be left. Empty when nowhere takes one.
     in property <[ReviewPlace]> review-places;
     // One of the chosen places is a store's own page: the words are copied for it.
@@ -835,6 +879,8 @@ export global Store {
     // hidden ones are still to be found.
     in property <[AchievementRow]> achievements;
     in property <string> achievements-summary;
+    // How much of them the person has, 0 to 1, for a line that shows it.
+    in property <float> achievements-share;
     in property <string> achievements-hidden;
     // What comes with a GOG game the person owns, each to download.
     in property <[ExtraRow]> extras;

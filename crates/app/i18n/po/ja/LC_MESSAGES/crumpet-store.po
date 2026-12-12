@@ -140,6 +140,10 @@ msgctxt "WhatsNew"
 msgid "About this website"
 msgstr "このウェブサイトについて"
 
+msgctxt "TvShell"
+msgid "About {}"
+msgstr "{} について"
+
 msgctxt "SettingsCards"
 msgid "Accept and ask Steam"
 msgstr "同意して Steam に依頼"
@@ -347,6 +351,10 @@ msgstr "フォルダーにあと {} 個あります。"
 msgctxt "TvShell"
 msgid "And {} more in the folder."
 msgstr "フォルダーにあと {} 個あります。"
+
+msgctxt "TvShell"
+msgid "Announcement"
+msgstr "お知らせ"
 
 msgctxt "SettingsCards"
 msgid "Any age"
@@ -1180,6 +1188,10 @@ msgctxt "SystemBody"
 msgid "Earlier logs"
 msgstr "以前のログ"
 
+msgctxt "TvShell"
+msgid "Event"
+msgstr "イベント"
+
 msgctxt "SettingsCards"
 msgid "Every 4 hours"
 msgstr "4 時間ごと"
@@ -1264,6 +1276,10 @@ msgctxt "SettingsCards"
 msgid "Features that use a server of Crumpet Store's own may come later. Each will be optional and will have its own switch here, and the store keeps working without them."
 msgstr "Crumpet Store 独自のサーバーを使う機能が今後加わるかもしれません。どれも任意で、ここにそれぞれのスイッチがあり、それらがなくてもストアは動き続けます。"
 
+msgctxt "TvShell"
+msgid "Fetching more…"
+msgstr "さらに取得中…"
+
 msgctxt "DetailsBody"
 msgid "Fetching the language pack… {}%"
 msgstr "言語パックを取得中… {}%"
@@ -1271,6 +1287,10 @@ msgstr "言語パックを取得中… {}%"
 msgctxt "TvShell"
 msgid "Fetching the language pack… {}%"
 msgstr "言語パックを取得中… {}%"
+
+msgctxt "TvShell"
+msgid "Fetching what people wrote…"
+msgstr "みんなの書いたものを取得中…"
 
 msgctxt "TvShell"
 msgid "Files and versions"
@@ -1359,6 +1379,10 @@ msgstr "4 桁の数字です。PIN を設定すると、このカードの変更
 msgctxt "SettingsCards"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "MangoHud がアプリの上にフレームレートと温度を表示します。"
+
+msgctxt "TvShell"
+msgid "Free"
+msgstr "無料"
 
 msgctxt "ResultOrder"
 msgid "Free only"
@@ -1726,6 +1750,10 @@ msgctxt "SettingsCards"
 msgid "Its privacy page"
 msgstr "そのプライバシーページ"
 
+msgctxt "TvShell"
+msgid "Its website"
+msgstr "公式サイト"
+
 msgctxt "SettingsCards"
 msgid "Keep Crumpet Store in the system tray when its window is closed"
 msgstr "ウィンドウを閉じても Crumpet Store をシステムトレイに残す"
@@ -2007,6 +2035,10 @@ msgctxt "TvShell"
 msgid "More about {}"
 msgstr "{} の詳細"
 
+msgctxt "TvShell"
+msgid "More like this"
+msgstr "似ているもの"
+
 msgctxt "ResultOrder"
 msgid "Most popular"
 msgstr "人気順"
@@ -2054,6 +2086,14 @@ msgstr "しない"
 msgctxt "CornerPill"
 msgid "New version"
 msgstr "新バージョン"
+
+msgctxt "TvShell"
+msgid "New version"
+msgstr "新バージョン"
+
+msgctxt "TvShell"
+msgid "News"
+msgstr "ニュース"
 
 msgctxt "Picks"
 msgid "Next pick"
@@ -2559,10 +2599,6 @@ msgctxt "TvShell"
 msgid "Picture {0} of {1}, large"
 msgstr "画像 {0} / {1}、拡大表示"
 
-msgctxt "TvShell"
-msgid "Pictures"
-msgstr "画像"
-
 msgctxt "VideoControls"
 msgid "Play"
 msgstr "再生"
@@ -2759,6 +2795,10 @@ msgctxt "SettingsCards"
 msgid "Read Steam's terms"
 msgstr "Steam の規約を読む"
 
+msgctxt "TvShell"
+msgid "Read it there"
+msgstr "そちらで読む"
+
 msgctxt "Clamped"
 msgid "Read more"
 msgstr "続きを読む"
@@ -2823,6 +2863,10 @@ msgctxt "DesktopShell"
 msgid "Recent"
 msgstr "最近"
 
+msgctxt "TvShell"
+msgid "Recommend it, or not"
+msgstr "おすすめする、しない"
+
 msgctxt "SettingsCards"
 msgid "Recommend the apps everyone knows"
 msgstr "誰もが知っているアプリをおすすめする"
@@ -2870,10 +2914,6 @@ msgstr "再インストール"
 msgctxt "OptionCard"
 msgid "Reinstall"
 msgstr "再インストール"
-
-msgctxt "TvShell"
-msgid "Related"
-msgstr "関連"
 
 msgctxt "DetailsBody"
 msgid "Released"
@@ -4210,12 +4250,12 @@ msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "上下で選択。OK でその入手先のページを表示、戻るで閉じます。"
 
 msgctxt "TvShell"
-msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
-msgstr "上下で読みます。OK で「安全性」へ進み、詳しく読めます。戻るで閉じます。"
-
-msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "上下で読み、OK または戻るで閉じます。"
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK tells that one in full. Back closes."
+msgstr "上下で読みます。決定で全文を表示。戻るで閉じます。"
 
 msgctxt "SettingsCards"
 msgid "Up to {}"
@@ -4474,6 +4514,10 @@ msgid "Waiting to be installed"
 msgstr "インストール待ち"
 
 msgctxt "TvShell"
+msgid "Watch and read it there"
+msgstr "そちらで見て読む"
+
+msgctxt "TvShell"
 msgid "Welcome to Crumpet Store"
 msgstr "Crumpet Store へようこそ"
 
@@ -4497,6 +4541,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "{} をインストールするとどうなりますか"
 
+msgctxt "TvShell"
+msgid "What is known about it"
+msgstr "わかっていること"
+
 msgctxt "SettingsSections"
 msgid "What is shown"
 msgstr "表示する内容"
@@ -4517,6 +4565,10 @@ msgctxt "TvShell"
 msgid "What it did, step by step"
 msgstr "何をしたか、順を追って"
 
+msgctxt "TvShell"
+msgid "What it is"
+msgstr "これは何か"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "このデバイスから出ていくもの"
@@ -4536,6 +4588,10 @@ msgstr "ストアが判断に使うもの"
 msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "アップデーターの出力は {} に保存されています"
+
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "インストールすると起こること"
 
 msgctxt "MoreLink"
 msgid "What will happen?"
@@ -4652,6 +4708,10 @@ msgstr "レビューを書く"
 msgctxt "TvShell"
 msgid "Write a review"
 msgstr "レビューを書く"
+
+msgctxt "TvShell"
+msgid "Write what you think of it"
+msgstr "感想を書く"
 
 msgctxt "GateOverlay"
 msgid "Yes, I am 18 or over"

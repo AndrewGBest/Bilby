@@ -116,6 +116,117 @@ pub(crate) fn screenshot_after_script(
                                 store.set_install_message("Not enough room: it needs 79 GB and 61 GB are free.".into()); // (not shown)
                                 store.set_install_log(log.into());
                             }
+                            // What sits under a tab that only an account or a
+                            // particular store fills: a game's achievements, what is
+                            // sold to add to it, what its makers posted, and what
+                            // people wrote of it at two stores.
+                            "achievements" => {
+                                // (not shown)
+                                let one = |name: &str, about: &str, earned: bool| crate::AchievementRow {
+                                    name: name.into(),
+                                    about: about.into(),
+                                    earned,
+                                    when: if earned { "Earned 3 days ago".into() } else { "".into() }, // (not shown)
+                                    rarity: "12% of players have it".into(),                           // (not shown)
+                                };
+                                let rows = vec![
+                                    one("The Fool", "Become a mercenary", true),        // (not shown)
+                                    one("The Lovers", "Steal the Relic", true),         // (not shown)
+                                    one("The Hermit", "Find Alt Cunningham", true),     // (not shown)
+                                    one("Gun Fu", "Three quick kills, close up", true), // (not shown)
+                                    one("Stanislavski's Method", "Use dialogue options 10 times", true), // (not shown)
+                                    one("The Wheel of Fortune", "", false),             // (not shown)
+                                    one("The World", "", false),                        // (not shown)
+                                    one("Breathtaking", "", false),                     // (not shown)
+                                    one("The Sun", "", false),                          // (not shown)
+                                ];
+                                store.set_achievements(slint::ModelRc::new(slint::VecModel::from(rows)));
+                                store.set_achievements_summary("Achievements earned: 5 of 9".into()); // (not shown)
+                                store.set_achievements_share(5.0 / 9.0);
+                            }
+                            "addons" => {
+                                // (not shown)
+                                let one = |name: &str, summary: &str, price: &str, installed: bool| crate::AppCard {
+                                    id: format!("demo:{name}").into(), // (not shown)
+                                    name: name.into(),
+                                    summary: summary.into(),
+                                    price: price.into(),
+                                    installed,
+                                    size: "2 GB".into(), // (not shown)
+                                    tint: slint::Color::from_rgb_u8(0x2a, 0x31, 0x46),
+                                    ..Default::default()
+                                };
+                                let rows = vec![
+                                    one("Phantom Liberty", "A spy-thriller expansion.", "$29.99", false), // (not shown)
+                                    one("Bonus content", "Soundtrack, art booklet and wallpapers.", "Free", false), // (not shown)
+                                    one("REDmod", "The official tools for making mods.", "", true), // (not shown)
+                                ];
+                                store.set_add_ons(slint::ModelRc::new(slint::VecModel::from(rows)));
+                            }
+                            "news" => {
+                                // (not shown)
+                                let one = |kind: i32, title: &str, text: &str, attached: &str| crate::NewsRow {
+                                    kind,
+                                    title: title.into(),
+                                    text: text.into(),
+                                    meta: "Its makers  ·  2026-12-01".into(), // (not shown)
+                                    link: "https://example.org/post".into(),  // (not shown)
+                                    attached: attached.into(),
+                                    ..Default::default()
+                                };
+                                let rows =
+                                    vec![
+                                    one(0, "Patch 2.31 is out", "Fixes for handhelds, new photo mode poses, and a long list of quest fixes.", ""), // (not shown)
+                                    one(1, "Five years of the game", "A look back, a free anniversary pack, and what the team is working on next.", "6 pictures"), // (not shown)
+                                    one(2, "Half price until 2 January", "The winter sale: the game and its expansion are both 50% off.", ""), // (not shown)
+                                ];
+                                store.set_news(slint::ModelRc::new(slint::VecModel::from(rows)));
+                            }
+                            "reviews" => {
+                                // (not shown)
+                                let row = |id: &str,
+                                           name: &str,
+                                           hue: i32,
+                                           figure: &str,
+                                           note: &str,
+                                           percent: bool,
+                                           on: bool| {
+                                    crate::ReviewStore {
+                                        id: id.into(),
+                                        name: name.into(),
+                                        hue,
+                                        figure: figure.into(),
+                                        note: note.into(),
+                                        percent,
+                                        on,
+                                    }
+                                };
+                                store.set_review_stores(slint::ModelRc::new(slint::VecModel::from(vec![
+                                    row("steam:1", "Steam", 3, "94%", "recommend it", true, true), // (not shown)
+                                    row("gog:1", "GOG", 4, "★ 4.3", "18k ratings", false, false),  // (not shown)
+                                ])));
+                                store.set_review_word("Very positive".into()); // (not shown)
+                                store.set_review_share(0.94);
+                                store.set_review_yes("960k recommend it".into()); // (not shown)
+                                store.set_review_no("61k do not".into()); // (not shown)
+                                let said = |verdict: i32, text: &str| crate::ReviewRow {
+                                    verdict,
+                                    title: if verdict == 1 { "Recommended".into() } else { "Not recommended".into() }, // (not shown)
+                                    text: text.into(),
+                                    meta: "64 hours played  ·  2026-11-01".into(), // (not shown)
+                                    ..Default::default()
+                                };
+                                let rows: Vec<crate::ReviewRow> = (0..24)
+                                    .map(|n| {
+                                        match n % 3 {
+                                        2 => said(2, "Still crashes for me in the badlands after the last patch."), // (not shown)
+                                        1 => said(1, "Great story and city. Small text in the menus is hard to read from the sofa."), // (not shown)
+                                        _ => said(1, "Three years of patches turned it into the game it was meant to be."), // (not shown)
+                                    }
+                                    })
+                                    .collect();
+                                store.set_reviews(slint::ModelRc::new(slint::VecModel::from(rows)));
+                            }
                             "loading" => store.set_details_loading(true),
                             "error" => store.set_details_error(GONE.into()),
                             _ => eprintln!("unknown state \"{state}\""),

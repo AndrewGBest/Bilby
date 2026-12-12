@@ -1,13 +1,276 @@
 //! Writing a review: where it can be left, and sending it.
 
 use crate::text::l;
-use crate::{i18n, App, AppWindow, ReviewPlace, Store};
+use crate::{i18n, App, AppWindow, ReviewPlace, ReviewRow, ReviewStore, Store};
 use crumpet_fetch::model::{AppId, SourceKind};
 use crumpet_fetch::{Catalog, Error};
 use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
+use std::sync::atomic::Ordering;
 use std::sync::Arc;
 
 impl App {
+    /// What people wrote, as rows to show: who and when under each, and for a store
+    /// without stars its verdict in place of them.
+    pub(crate) fn review_rows(&self, reviews: &[crumpet_fetch::ratings::Review]) -> Vec<ReviewRow> {
+        reviews
+            .iter()
+            .map(|r| {
+                let mut meta: Vec<String> = Vec::new();
+                if !r.author.is_empty() {
+                    meta.push(r.author.clone());
+                }
+                if !r.date.is_empty() {
+                    meta.push(r.date.clone());
+                }
+                if !r.version.is_empty() {
+                    meta.push(format!("version {}", r.version));
+                }
+                if !r.language.is_empty() && r.language != crate::i18n::language() {
+                    let name = crate::i18n::languages().into_iter().find(|(code, _)| *code == r.language);
+                    if let Some((_, name)) = name {
+                        meta.push(name.to_string());
+                    }
+                }
+                ReviewRow {
+                    translatable: self.can_translate(&r.language),
+                    translated: false,
+                    // (A store without stars gives none: its verdict is the title.)
+                    stars: match r.stars {
+                        0 => SharedString::new(),
+                        n => format!("{}{}", "★".repeat(n as usize), "☆".repeat(5 - n as usize)).into(),
+                    },
+                    verdict: match (r.stars, r.title.as_str()) {
+                        (0, "Recommended") => 1,     // (not shown)
+                        (0, "Not recommended") => 2, // (not shown)
+                        _ => 0,
+                    },
+                    // What a person wrote is shown as they wrote it. Only a
+                    // store's own verdict in place of a title ("Recommended",
+                    // which comes without stars) is Crumpet Store's to translate: a
+                    // title that began with "New" came out half translated.
+                    title: match r.stars {
+                        0 => l(r.title.as_str()),
+                        _ => r.title.as_str().into(),
+                    },
+                    text: r.text.as_str().into(),
+                    meta: meta.join("  ·  ").into(),
+                    link: r.link.as_str().into(),
+                    cut: r.cut,
+                }
+            })
+            .collect()
+    }
+
+    /// One store's figure, in the terms the store itself uses: Steam asks only
+    /// whether people recommend a game, so its figure is the share who do; the
+    /// others have stars. With how many said.
+    fn review_store_row(
+        &self,
+        id: &AppId,
+        label: &str,
+        rating: Option<crumpet_fetch::model::Rating>,
+        on: bool,
+    ) -> ReviewStore {
+        let percent = id.source == SourceKind::Steam;
+        let (figure, note) = match rating {
+            Some(r) if percent => (format!("{}%", (r.stars * 20.0).round() as u32), i18n::tr("recommend it")),
+            Some(r) => (
+                format!("★ {:.1}", r.stars),
+                crate::i18n::trn_shown(
+                    "{n} rating",
+                    "{n} ratings",
+                    r.count as usize,
+                    &crumpet_fetch::model::human_count(r.count as u64),
+                ),
+            ),
+            None => (String::new(), i18n::tr("No ratings yet")),
+        };
+        ReviewStore {
+            id: id.to_string().into(),
+            name: l(label),
+            hue: crate::cards::source_hue(id.source),
+            figure: figure.into(),
+            note: note.into(),
+            percent,
+            on,
+        }
+    }
+
+    /// How the chosen store's reviews fall. Steam: the share who recommend it, the
+    /// two counts, and Steam's own word for such a share. A store with stars: how
+    /// many gave five, four, down to one, as shares of the most given.
+    /// [Steam's words and where each begins are as Steam describes them on its
+    /// own help page for review scores; they are worked out here from the counts,
+    /// not read from Steam's answer.]
+    fn show_review_spread(&self, store: &Store, id: &AppId, rating: Option<crumpet_fetch::model::Rating>) {
+        store.set_review_word(SharedString::new());
+        store.set_review_share(-1.0);
+        store.set_review_yes(SharedString::new());
+        store.set_review_no(SharedString::new());
+        store.set_review_spread(ModelRc::default());
+        let Some(r) = rating else { return };
+        if id.source == SourceKind::Steam {
+            let share = (r.stars / 5.0).clamp(0.0, 1.0);
+            let yes = (share * r.count as f32).round() as u64;
+            let no = (r.count as u64).saturating_sub(yes);
+            let pct = (share * 100.0).round() as u32;
+            let word = match (pct, r.count) {
+                (95..=100, 500..) => "Overwhelmingly positive",
+                (80..=100, 50..) => "Very positive",
+                (80..=100, _) => "Positive",
+                (70..=79, _) => "Mostly positive",
+                (40..=69, _) => "Mixed",
+                (20..=39, _) => "Mostly negative",
+                (_, 500..) => "Overwhelmingly negative",
+                (_, 50..) => "Very negative",
+                _ => "Negative",
+            };
+            store.set_review_word(l(word));
+            store.set_review_share(share);
+            let count = crumpet_fetch::model::human_count;
+            store.set_review_yes(i18n::tr("{} recommend it").replace("{}", &count(yes)).into());
+            store.set_review_no(i18n::tr("{} do not").replace("{}", &count(no)).into());
+        } else if r.spread.iter().any(|n| *n > 0) {
+            let most = r.spread.iter().copied().max().unwrap_or(1).max(1) as f32;
+            // Five stars first, as it is drawn.
+            let shares: Vec<f32> = r.spread.iter().rev().map(|n| *n as f32 / most).collect();
+            store.set_review_spread(ModelRc::new(VecModel::from(shares)));
+        }
+    }
+
+    /// The stores that have reviews of the open app, each with its figure: asked
+    /// once the page's own reviews are shown. One request per other store at most,
+    /// and none where its answer is kept from before.
+    pub(crate) fn load_review_stores(self: &Arc<Self>, generation: u64) {
+        let Some(id) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.id.clone()) else { return };
+        let own = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.rating);
+        let mut members = self.sources_of(&id.to_string());
+        if !members.iter().any(|(other, _)| other.eq_ignore_ascii_case(&id.to_string())) {
+            members.insert(0, (id.to_string(), id.source.label().to_string()));
+        }
+        self.job(
+            move |app| {
+                let catalog = app.catalog();
+                members
+                    .into_iter()
+                    .filter_map(|(member, label)| {
+                        let member = AppId::parse(&member)?;
+                        // The open one's is on the page already; another store's is
+                        // in what the store says of the app, asked for if not kept.
+                        let rating = if member == id {
+                            own.flatten().or_else(|| catalog.rating_for(&member))
+                        } else {
+                            catalog
+                                .rating_for(&member)
+                                .or_else(|| catalog.source_summary(&member).ok().and_then(|s| s.rating))
+                        };
+                        // A source with no reviews of its own to read is not a row.
+                        let reads = rating.is_some() || member == id;
+                        reads.then_some((member, label, rating))
+                    })
+                    .collect::<Vec<_>>()
+            },
+            move |app, ui, found| {
+                if app.details_generation.load(Ordering::SeqCst) != generation {
+                    return;
+                }
+                let store = ui.global::<Store>();
+                let open = store.get_app().id.to_string();
+                let rows: Vec<ReviewStore> = found
+                    .iter()
+                    .map(|(id, label, rating)| {
+                        app.review_store_row(id, label, *rating, id.to_string().eq_ignore_ascii_case(&open))
+                    })
+                    .collect();
+                if let Some((id, _, rating)) =
+                    found.iter().find(|(id, _, _)| id.to_string().eq_ignore_ascii_case(&open))
+                {
+                    app.show_review_spread(&store, id, *rating);
+                }
+                *app.review_ratings.lock().unwrap() =
+                    found.into_iter().map(|(id, _, rating)| (id.to_string(), rating)).collect();
+                store.set_review_stores(ModelRc::new(VecModel::from(rows)));
+            },
+        );
+    }
+
+    /// Show another store's reviews of the open app: its row is the one chosen,
+    /// the breakdown is its own, and what people wrote there takes the list's place.
+    pub fn pick_review_store(self: &Arc<Self>, ui: &AppWindow, id: &str) {
+        let store = ui.global::<Store>();
+        let rows = store.get_review_stores();
+        for n in 0..rows.row_count() {
+            if let Some(mut row) = rows.row_data(n) {
+                let on = row.id == id;
+                if row.on != on {
+                    row.on = on;
+                    rows.set_row_data(n, row);
+                }
+            }
+        }
+        let Some(member) = AppId::parse(id) else { return };
+        let rating = self.review_ratings.lock().unwrap().iter().find(|(known, _)| known == id).and_then(|(_, r)| *r);
+        self.show_review_spread(&store, &member, rating);
+        store.set_reviews_fetching(true);
+        let generation = self.details_generation.load(Ordering::SeqCst);
+        let asked = id.to_string();
+        self.job(
+            move |app| app.catalog().reviews_in(&member, crate::i18n::language()),
+            move |app, ui, reviews| {
+                let store = ui.global::<Store>();
+                let still = store.get_review_stores().iter().any(|row| row.on && row.id == asked.as_str());
+                if app.details_generation.load(Ordering::SeqCst) != generation || !still {
+                    return;
+                }
+                store.set_reviews(ModelRc::new(VecModel::from(app.review_rows(&reviews))));
+                store.set_reviews_more(reviews.len() >= 20);
+                store.set_reviews_fetching(false);
+                store.set_translating(-1);
+                *app.reviews.lock().unwrap() = reviews;
+                *app.review_mark.lock().unwrap() = (asked.clone(), String::new());
+            },
+        );
+    }
+
+    /// The reviews after those shown, added under them: asked for as the person
+    /// nears the end of the list. A store that has no more says so, and is not
+    /// asked again.
+    pub fn more_reviews(self: &Arc<Self>, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        if !store.get_reviews_more() || store.get_reviews_fetching() {
+            return;
+        }
+        let (of, mark) = self.review_mark.lock().unwrap().clone();
+        let Some(id) = AppId::parse(&of) else { return };
+        store.set_reviews_fetching(true);
+        let generation = self.details_generation.load(Ordering::SeqCst);
+        self.job(
+            move |app| app.catalog().reviews_after(&id, crate::i18n::language(), &mark),
+            move |app, ui, (more, next)| {
+                let store = ui.global::<Store>();
+                if app.details_generation.load(Ordering::SeqCst) != generation
+                    || app.review_mark.lock().unwrap().0 != of
+                {
+                    return;
+                }
+                store.set_reviews_fetching(false);
+                store.set_reviews_more(!next.is_empty() && !more.is_empty());
+                app.review_mark.lock().unwrap().1 = next;
+                if more.is_empty() {
+                    return;
+                }
+                // Added to the rows that are there, which stay as they are (one of
+                // them may be open, or translated).
+                let rows = app.review_rows(&more);
+                let shown = store.get_reviews();
+                let mut all: Vec<ReviewRow> = shown.iter().collect();
+                all.extend(rows);
+                store.set_reviews(ModelRc::new(VecModel::from(all)));
+                app.reviews.lock().unwrap().extend(more);
+            },
+        );
+    }
+
     /// Where a review of this app can be left: the open ratings service, and the
     /// stores the same app comes from. A store the signed-in account does not own
     /// the game at is left out, since it would refuse the review.

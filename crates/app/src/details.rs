@@ -5,9 +5,7 @@ use crate::gate::Guarded;
 use crate::pictures::{decode_picture, decode_screenshot, picture_for, picture_sizes, PICTURES};
 use crate::state::{now_unix, Favourite};
 use crate::text::{initials, l, links_in, plain_about, plain_licence, plain_notes};
-use crate::{
-    App, AppCard, AppWindow, Current, Detail, HiddenRow, NewsRow, PageLink, ReviewRow, Store, VideoRow, Weighed,
-};
+use crate::{App, AppCard, AppWindow, Current, Detail, HiddenRow, NewsRow, PageLink, Store, VideoRow, Weighed};
 use crumpet_fetch::advice;
 use crumpet_fetch::model::{age_label, AppDetails, AppId, AppSummary, SourceKind};
 use crumpet_fetch_install::install::{self, Action};
@@ -190,6 +188,11 @@ impl App {
         store.set_license_kind(SharedString::new());
         store.set_technical(ModelRc::default());
         store.set_news(ModelRc::default());
+        store.set_review_stores(ModelRc::default());
+        store.set_review_word(SharedString::new());
+        store.set_review_share(-1.0);
+        store.set_review_spread(ModelRc::default());
+        store.set_reviews_more(false);
         store.set_add_ons(ModelRc::default());
         store.set_add_ons_free(false);
         store.set_reviews_from(SharedString::new());
@@ -428,51 +431,7 @@ impl App {
                         })
                         .collect();
                     store.set_videos(ModelRc::new(VecModel::from(rows)));
-                    let rows: Vec<ReviewRow> = reviews
-                        .iter()
-                        .map(|r| {
-                            let mut meta: Vec<String> = Vec::new();
-                            if !r.author.is_empty() {
-                                meta.push(r.author.clone());
-                            }
-                            if !r.date.is_empty() {
-                                meta.push(r.date.clone());
-                            }
-                            if !r.version.is_empty() {
-                                meta.push(format!("version {}", r.version));
-                            }
-                            // One in another language than the person's says which,
-                            // by the language's own name: it is not in theirs for a
-                            // reason they can see before they start reading.
-                            if !r.language.is_empty() && r.language != crate::i18n::language() {
-                                let name = crate::i18n::languages().into_iter().find(|(code, _)| *code == r.language);
-                                if let Some((_, name)) = name {
-                                    meta.push(name.to_string());
-                                }
-                            }
-                            ReviewRow {
-                                translatable: app.can_translate(&r.language),
-                                translated: false,
-                                // (A store without stars gives none: its verdict is the title.)
-                                stars: match r.stars {
-                                    0 => SharedString::new(),
-                                    n => format!("{}{}", "★".repeat(n as usize), "☆".repeat(5 - n as usize)).into(),
-                                },
-                                // What a person wrote is shown as they wrote it. Only a
-                                // store's own verdict in place of a title ("Recommended",
-                                // which comes without stars) is Crumpet Store's to translate: a
-                                // title that began with "New" came out half translated.
-                                title: match r.stars {
-                                    0 => l(r.title.as_str()),
-                                    _ => r.title.as_str().into(),
-                                },
-                                text: r.text.as_str().into(),
-                                meta: meta.join("  ·  ").into(),
-                                link: r.link.as_str().into(),
-                                cut: r.cut,
-                            }
-                        })
-                        .collect();
+                    let rows = app.review_rows(&reviews);
                     store.set_reviews(ModelRc::new(VecModel::from(rows)));
                     // As they were written, for translating and for going back.
                     *app.reviews.lock().unwrap() = reviews.clone();
@@ -482,6 +441,12 @@ impl App {
                     let own = shown.filter(|id| app.catalog().reviews_are_the_stores(id));
                     store.set_reviews_from(own.map(|id| id.source.label()).unwrap_or_default().into());
                     app.show_review_places(ui, places);
+                    // The stores that have reviews of it, the one open first, and
+                    // whether there are more to fetch after these.
+                    *app.review_mark.lock().unwrap() = (store.get_app().id.to_string(), String::new());
+                    store.set_reviews_more(app.reviews.lock().unwrap().len() >= 20);
+                    store.set_reviews_fetching(false);
+                    app.load_review_stores(generation);
                     let mut card = store.get_app();
                     card.icon = picture_for(&card.id);
                     store.set_app(at_the_top(card));
@@ -746,26 +711,74 @@ impl App {
     pub(crate) fn load_news(self: &Arc<Self>, generation: u64) {
         let Some(id) = self.current.lock().unwrap().details.as_ref().map(|d| d.summary.id.clone()) else { return };
         self.job(
-            move |app| app.catalog().news(&id),
+            move |app| {
+                let catalog = app.catalog();
+                let mut news = catalog.news(&id);
+                // A project on a code host says what it has to say in its release
+                // notes: its newest release is its news.
+                if let Some((version, mut release)) = catalog.release_news(&id) {
+                    let version = version
+                        .strip_prefix(['v', 'V'])
+                        .filter(|rest| rest.starts_with(|c: char| c.is_ascii_digit()))
+                        .unwrap_or(&version)
+                        .to_string();
+                    release.title = crate::l(format!("Version {version}")).to_string();
+                    release.text = crate::text::brief_notes(&release.text);
+                    if !release.text.is_empty() {
+                        news.insert(0, release);
+                    }
+                }
+                news.truncate(8);
+                // Each post's picture is fetched and decoded here, off the
+                // interface's thread; a post whose picture cannot be had is shown
+                // without one.
+                let http = catalog.http();
+                let dir = app.dirs.cache.join("screenshots");
+                news.into_iter()
+                    .map(|one| {
+                        let picture = (!one.picture.is_empty())
+                            .then(|| {
+                                crumpet_fetch::screenshots::fetch(http.as_ref(), &dir, &one.picture).ok().flatten()
+                            })
+                            .flatten()
+                            .and_then(|path| decode_screenshot(&path));
+                        (one, picture)
+                    })
+                    .collect::<Vec<_>>()
+            },
             move |app, ui, news| {
                 if app.details_generation.load(Ordering::SeqCst) != generation {
                     return;
                 }
-                // The three newest: enough to see that its makers are about, and
-                // what they are saying; the rest is where each one leads.
                 let rows: Vec<NewsRow> = news
                     .into_iter()
-                    .take(3)
-                    .map(|one| NewsRow {
-                        title: one.title.into(),
-                        meta: [one.date, one.by]
-                            .into_iter()
-                            .filter(|part| !part.is_empty())
-                            .collect::<Vec<_>>()
-                            .join("  ·  ")
-                            .into(),
-                        text: one.text.into(),
-                        link: one.link.into(),
+                    .map(|(one, picture)| {
+                        use crumpet_fetch::model::NewsKind;
+                        let attached = match (one.video && picture.is_some(), one.pictures) {
+                            (true, _) => crate::l("video").to_string(),
+                            (false, 0) => String::new(),
+                            (false, n) => crate::i18n::trn("{n} picture", "{n} pictures", n),
+                        };
+                        NewsRow {
+                            title: one.title.into(),
+                            meta: [one.by, one.date]
+                                .into_iter()
+                                .filter(|part| !part.is_empty())
+                                .collect::<Vec<_>>()
+                                .join("  ·  ")
+                                .into(),
+                            text: one.text.into(),
+                            link: one.link.into(),
+                            kind: match one.kind {
+                                NewsKind::Update => 0,
+                                NewsKind::Announcement => 1,
+                                NewsKind::Event => 2,
+                            },
+                            pictured: picture.is_some(),
+                            video: one.video && picture.is_some(),
+                            picture: picture.map(slint::Image::from_rgba8).unwrap_or_default(),
+                            attached: attached.into(),
+                        }
                     })
                     .collect();
                 ui.global::<Store>().set_news(ModelRc::new(VecModel::from(rows)));

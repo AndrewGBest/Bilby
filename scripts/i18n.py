@@ -56,6 +56,8 @@ PUT_TOGETHER = [
     "Donate", "Help",
     # What an app's permissions are about, on its security details.
     "Files", "Network", "Devices",
+    # What a post of an app's makers carries beside its words.
+    "video",
     # What a review on Steam says of a game, in place of stars.
     "Recommended",
     "Installed",
