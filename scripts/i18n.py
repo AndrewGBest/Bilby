@@ -41,6 +41,9 @@ LANGUAGES = {
 # Messages the code puts together from parts, which no one literal holds.
 PUT_TOGETHER = [
     "Makers' websites",
+    # Under the two figures beside an app's main button, and where a log was saved.
+    "reviews on {}", "stars on {}", "votes on {}", "installs a month", "downloads", "recommend it",
+    "sharing it", "downloading it", "Saved to {}", "Made for this system",
     # One of the things that take room, in Settings.
     "Crumpet Store's cache",
     # How many players a game's "runs on Linux" answer rests on.

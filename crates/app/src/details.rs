@@ -121,7 +121,9 @@ impl App {
                 }
                 Gate::ConfirmAdult => {
                     let waiting = Guarded::OpenAdult(id.to_string());
-                    self.ask(ui, 1, "Adult content", "This is meant for adults. Are you 18 or over?", waiting);
+                    // (Nothing of it is shown until the answer: no picture, no description.)
+                    let text = "Its pictures and description stay hidden until you say so. Are you 18 or over?";
+                    self.ask(ui, 1, "This is marked for adults", text, waiting);
                     return;
                 }
                 Gate::Pin => {
@@ -183,6 +185,7 @@ impl App {
         store.set_health(SharedString::new());
         store.set_health_state(0);
         store.set_runs(SharedString::new());
+        store.set_runs_brief(SharedString::new());
         store.set_runs_state(0);
         store.set_license_kind(SharedString::new());
         store.set_technical(ModelRc::default());
@@ -328,6 +331,7 @@ impl App {
                         let store = ui.global::<Store>();
                         store.set_details_loading(false);
                         store.set_details_error(l(message));
+                        app.show_glance(&store);
                     }
                 }
             },
@@ -667,6 +671,19 @@ impl App {
         let line: Vec<String> =
             runs.iter().flat_map(|(_, line, _)| line.iter().map(|sentence| crate::i18n::tr(sentence))).collect();
         store.set_runs(line.join(" ").into());
+        // The same in a few words, for beside the main button: who says so.
+        const VALVE: &str = "Valve"; // (not shown)
+        const PLAYERS: &str = "players"; // (not shown)
+        let brief = match (&runs, &blocked) {
+            (None, _) => "",
+            (Some((advice::Runs::Badly, ..)), Some(_)) => "Its anti-cheat blocks it",
+            (Some((_, line, _)), _) if line.iter().any(|said| said.contains(VALVE)) => "Tested by Valve",
+            (Some((_, line, _)), _) if line.iter().any(|said| said.contains(PLAYERS)) => "Players say so",
+            (Some((advice::Runs::Well, ..)), _) => "Made for this system",
+            (Some((advice::Runs::Partly, ..)), _) => "It may need some care",
+            (Some((advice::Runs::Badly, ..)), _) => "Something stops it here",
+        };
+        store.set_runs_brief(l(brief));
         let said = runs.map(|(_, _, rest)| rest).unwrap_or(said);
         let mut warnings: Vec<String> = Some(said).filter(|said| !said.is_empty()).into_iter().collect();
         if details.summary.id.source == SourceKind::Web

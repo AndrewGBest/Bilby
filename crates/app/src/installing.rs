@@ -154,8 +154,9 @@ impl App {
             }
         }
         if self.needs_pin_to_install(&format!("install:{here}")) {
-            let why = "A PIN is needed to install or remove apps on this device.";
-            self.ask(ui, 2, "Enter the PIN", why, Guarded::Install(index));
+            let why = "Installing and removing apps on this device needs the PIN.";
+            let name = store.get_app().name;
+            self.ask(ui, 2, &format!("Enter the PIN to install {name}"), why, Guarded::Install(index));
             return;
         }
         // Every question is answered: those answers are spent on this install.
@@ -366,6 +367,7 @@ impl App {
             store.set_queued(false);
         }
         store.set_install_progress(0.0);
+        store.set_install_live(SharedString::new());
         *self.installing.lock().unwrap() = Some((details.summary.id.to_string(), asked_name.clone()));
         let cancel = Arc::new(std::sync::atomic::AtomicBool::new(false));
         *self.cancel_install.lock().unwrap() = cancel.clone();
@@ -388,7 +390,36 @@ impl App {
             move |app| {
                 // Everything it does is noted, for the person to read on the app's
                 // page if they ask: most useful when it goes wrong.
-                let (result, lines) = install::journal::keep(|| -> crumpet_fetch::Result<install::Outcome> {
+                // Each line also goes to the page as it is written, for whoever
+                // opens the log while it is still going.
+                let tell = {
+                    let weak = weak.clone();
+                    move |line: &str| {
+                        let line = line.to_string();
+                        let add = move |ui: AppWindow| {
+                            let store = ui.global::<Store>();
+                            let so_far = store.get_install_live();
+                            // The last of it: a page has room for a screenful.
+                            let mut lines: Vec<&str> = so_far.lines().collect();
+                            lines.push(&line);
+                            let from = lines.len().saturating_sub(200);
+                            store.set_install_live(lines[from..].join("\n").into());
+                        };
+                        if inline {
+                            if let Some(ui) = weak.upgrade() {
+                                add(ui);
+                            }
+                        } else {
+                            let weak = weak.clone();
+                            let _ = slint::invoke_from_event_loop(move || {
+                                if let Some(ui) = weak.upgrade() {
+                                    add(ui);
+                                }
+                            });
+                        }
+                    }
+                };
+                let (result, lines) = install::journal::keep_telling(tell, || -> crumpet_fetch::Result<install::Outcome> {
                 // FUSE from the system's repositories where it can be had. Where it
                 // cannot (no such package, or the install did not go through), the app
                 // is unpacked instead, which needs none. Either way the person is not
@@ -784,6 +815,8 @@ impl App {
                         } else {
                             store.set_install_state(3);
                             store.set_install_message(l(e.to_string()));
+                            // First among what is worth knowing of it now.
+                            app.show_glance(&store);
                         }
                     }
                 }
@@ -998,6 +1031,25 @@ impl App {
         let path = self.install_log_path(id);
         let _ = path.parent().map(std::fs::create_dir_all);
         let _ = std::fs::write(path, format!("{head}{}\n", lines.join("\n")));
+    }
+
+    /// Write the log the page has open (the install under way, else the last one)
+    /// into the downloads folder, for the person to keep or to send with a report,
+    /// and say where it went.
+    pub fn save_install_log(&self, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        let live = store.get_install_live().to_string();
+        let text = if live.trim().is_empty() { store.get_install_log().to_string() } else { live };
+        if text.trim().is_empty() {
+            return;
+        }
+        let name: String = store.get_app().name.chars().map(|c| if c.is_alphanumeric() { c } else { '-' }).collect();
+        let folder = self.downloads_folder();
+        let path = folder.join(format!("{name}-install-log.txt")); // (not shown)
+        match std::fs::create_dir_all(&folder).and_then(|()| std::fs::write(&path, format!("{}\n", text.trim_end()))) {
+            Ok(()) => self.toast(ui, &format!("Saved to {}", path.display()), false),
+            Err(e) => self.toast(ui, &format!("The log could not be saved: {e}"), true),
+        }
     }
 
     /// Put the open app's last install log where its page can show it. The page keeps

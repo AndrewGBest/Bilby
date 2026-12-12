@@ -216,6 +216,14 @@ msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "ウィッシュリストのゲームをお気に入りに追加"
 
+msgctxt "TvShell"
+msgid "Add-on for"
+msgstr "追加コンテンツ："
+
+msgctxt "TvShell"
+msgid "Add-on for {}"
+msgstr "{} の追加コンテンツ"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "追加コンテンツ"
@@ -283,6 +291,10 @@ msgstr "すべての種類"
 msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "すべての提供元"
+
+msgctxt "TvShell"
+msgid "All {} things about it"
+msgstr "全 {} 項目"
 
 msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
@@ -671,10 +683,6 @@ msgstr "アップデートを確認中…"
 msgctxt "DetailsBody"
 msgid "Checking releases against this device…"
 msgstr "このデバイスで使えるリリースを確認中…"
-
-msgctxt "TvShell"
-msgid "Checking what works on this TV…"
-msgstr "このテレビで使えるものを確認中…"
 
 msgctxt "TvShell"
 msgid "Checking…"
@@ -1149,6 +1157,10 @@ msgid "Download {}"
 msgstr "{} をダウンロード"
 
 msgctxt "TvShell"
+msgid "Downloading  ·  {}%"
+msgstr "ダウンロード中  ·  {}%"
+
+msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "ダウンロード中…  {}%"
 
@@ -1203,6 +1215,10 @@ msgstr "すべての入手先を最後まで見ました"
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{} にインストールするすべての方法"
+
+msgctxt "TvShell"
+msgid "Everything about {}"
+msgstr "{} のすべて"
 
 msgctxt "LibraryBody"
 msgid "Everything is up to date"
@@ -1419,6 +1435,10 @@ msgstr "一般"
 msgctxt "TvShell"
 msgid "General"
 msgstr "一般"
+
+msgctxt "TvShell"
+msgid "Get it anyway"
+msgstr "それでも入手"
 
 msgctxt "DetailsBody"
 msgid "Get updates again"
@@ -1646,6 +1666,10 @@ msgctxt "TvShell"
 msgid "Installing updates"
 msgstr "アップデートをインストール中"
 
+msgctxt "TvShell"
+msgid "Installing {}"
+msgstr "{} をインストールしています"
+
 msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "別の掲載と同じアプリですか？"
@@ -1659,8 +1683,12 @@ msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's ho
 msgstr "他の人が作ったリストを同梱しています：AreWeAntiCheatYet のもの（MIT）、StevenBlack の hosts と Tiuxo・brijrajparmar27 のリスト（CC BY 4.0）、Block List Project のもの、Google の Chrome UX Report（CC BY 4.0）。ProtonDB のレポートは表示する場所で取得します。"
 
 msgctxt "TvShell"
-msgid "It carries on if you leave this page"
-msgstr "このページを離れても続行されます"
+msgid "It carries on from where it stopped."
+msgstr "止まったところから続きます。"
+
+msgctxt "TvShell"
+msgid "It carries on if you leave this page."
+msgstr "このページを離れても続きます。"
 
 msgctxt "TvShell"
 msgid "It did not"
@@ -1679,8 +1707,12 @@ msgid "It goes to:"
 msgstr "送信先："
 
 msgctxt "TvShell"
-msgid "It will finish first: stopping the system's package manager half way could leave the system broken."
-msgstr "先に最後まで実行されます：システムのパッケージマネージャーを途中で止めると、システムが壊れるおそれがあります。"
+msgid "It starts when the download before it has finished."
+msgstr "前のダウンロードが終わると始まります。"
+
+msgctxt "TvShell"
+msgid "It will finish first: stopping now could leave the system half-changed."
+msgstr "先に完了します：今止めるとシステムの変更が途中で終わるおそれがあります。"
 
 msgctxt "TvShell"
 msgid "It worked"
@@ -1887,6 +1919,10 @@ msgctxt "VideoOverlay"
 msgid "Loading the video…"
 msgstr "動画を読み込み中…"
 
+msgctxt "TvShell"
+msgid "Log"
+msgstr "ログ"
+
 msgctxt "SettingsCards"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Crumpet Store を開いている間に更新を確認"
@@ -1894,6 +1930,10 @@ msgstr "Crumpet Store を開いている間に更新を確認"
 msgctxt "TvShell"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Crumpet Store を開いている間に更新を確認"
+
+msgctxt "TvShell"
+msgid "Looking it up…"
+msgstr "調べています…"
 
 msgctxt "SettingsCards"
 msgid "Looking…"
@@ -2111,6 +2151,10 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "このテレビ向けのものはまだありません。上を押して検索できます。"
 
+msgctxt "TvShell"
+msgid "Nothing has been written down yet."
+msgstr "まだ何も記録されていません。"
+
 msgctxt "SettingsCards"
 msgid "Nothing of Crumpet Store's takes any room yet."
 msgstr "Crumpet Store のものはまだ容量を使っていません。"
@@ -2300,6 +2344,10 @@ msgid "Open its page on {}"
 msgstr "{} のページを開く"
 
 msgctxt "TvShell"
+msgid "Open its store page"
+msgstr "ストアページを開く"
+
+msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "リンク {} を開く"
 
@@ -2466,6 +2514,14 @@ msgstr "{} のダウンロードを一時停止"
 msgctxt "TvShell"
 msgid "Pause the download"
 msgstr "ダウンロードを一時停止"
+
+msgctxt "TvShell"
+msgid "Paused"
+msgstr "一時停止中"
+
+msgctxt "TvShell"
+msgid "Paused  ·  {}%"
+msgstr "一時停止中  ·  {}%"
 
 msgctxt "TvShell"
 msgid "Paused. Resume carries on from where it stopped."
@@ -2650,6 +2706,10 @@ msgstr "スマートフォンのカメラで読み取る QR コード"
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "待機中"
+
+msgctxt "TvShell"
+msgid "Queued  ·  waiting its turn"
+msgstr "順番待ち  ·  待機中"
 
 msgctxt "DetailsBody"
 msgid "Queued · take it out"
@@ -3031,6 +3091,10 @@ msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "自分のアプリのリストをファイルに保存"
 
+msgctxt "TvShell"
+msgid "Save to a file"
+msgstr "ファイルに保存"
+
 msgctxt "SettingsCards"
 msgid "Save token"
 msgstr "トークンを保存"
@@ -3211,6 +3275,10 @@ msgctxt "TvShell"
 msgid "See the game"
 msgstr "ゲームを見る"
 
+msgctxt "TvShell"
+msgid "See the log"
+msgstr "ログを見る"
+
 msgctxt "UpdatesBanner"
 msgid "See them"
 msgstr "見る"
@@ -3226,6 +3294,10 @@ msgstr "容量の内訳を見る"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "このダウンロードで届いたもののうち、インストールできるものを見る"
+
+msgctxt "TvShell"
+msgid "See {}"
+msgstr "{} を見る"
 
 msgctxt "SamePanel"
 msgid "Send"
@@ -3777,6 +3849,10 @@ msgctxt "TvShell"
 msgid "Storage"
 msgstr "ストレージ"
 
+msgctxt "TvShell"
+msgid "Store page"
+msgstr "ストアページ"
+
 msgctxt "SettingsCards"
 msgid "Stores are asked for this country's prices, in its own money."
 msgstr "ストアにはこの国の価格を、その国の通貨で問い合わせます。"
@@ -3824,6 +3900,10 @@ msgstr "テレビ対応"
 msgctxt "TvShell"
 msgid "TV WORKABLE"
 msgstr "テレビで使用可"
+
+msgctxt "TvShell"
+msgid "Take it out"
+msgstr "順番から外す"
 
 msgctxt "SettingsCards"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
@@ -3876,6 +3956,14 @@ msgstr "コードは自動で更新されます。"
 msgctxt "SettingsCards"
 msgid "The largest apps Crumpet Store placed"
 msgstr "Crumpet Store が配置した中で大きいアプリ"
+
+msgctxt "TvShell"
+msgid "The last install of {}"
+msgstr "{} の前回のインストール"
+
+msgctxt "TvShell"
+msgid "The last install's log"
+msgstr "前回のインストールのログ"
 
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
@@ -3956,10 +4044,6 @@ msgstr "これらは GNOME と KDE のアプリストアが使っているサー
 msgctxt "TvShell"
 msgid "This TV"
 msgstr "このテレビ"
-
-msgctxt "TvShell"
-msgid "This app"
-msgstr "このアプリ"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."
@@ -4124,6 +4208,10 @@ msgstr "上下でリストを移動します。OK で選択中の設定を変更
 msgctxt "TvShell"
 msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "上下で選択。OK でその入手先のページを表示、戻るで閉じます。"
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
+msgstr "上下で読みます。OK で「安全性」へ進み、詳しく読めます。戻るで閉じます。"
 
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
@@ -4425,6 +4513,10 @@ msgctxt "TvShell"
 msgid "What it brought"
 msgstr "ダウンロードされたもの"
 
+msgctxt "TvShell"
+msgid "What it did, step by step"
+msgstr "何をしたか、順を追って"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "このデバイスから出ていくもの"
@@ -4697,11 +4789,11 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "最新"
 
-msgctxt "Figures"
-msgid "on {}"
-msgstr "{} より"
-
 msgctxt "TvShell"
+msgid "not on this device yet"
+msgstr "まだこのデバイスにありません"
+
+msgctxt "Figures"
 msgid "on {}"
 msgstr "{} より"
 
@@ -4740,6 +4832,10 @@ msgstr "通常 {}"
 msgctxt "WhatsNew"
 msgid "what is new"
 msgstr "新着情報"
+
+msgctxt "TvShell"
+msgid "you have it"
+msgstr "持っています"
 
 msgctxt "TvShell"
 msgid "{0} from {1}"
@@ -4810,10 +4906,6 @@ msgctxt "UpdatesBanner"
 msgid "{n} update ready"
 msgid_plural "{n} updates ready"
 msgstr[0] "{n} 件のアップデートの準備ができました"
-
-msgctxt "TvShell"
-msgid "{}  Press OK to try again."
-msgstr "{}  OK を押すともう一度試します。"
 
 msgctxt "TvShell"
 msgid "{} (cannot be written just now)"

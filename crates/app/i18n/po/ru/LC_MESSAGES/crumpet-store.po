@@ -216,6 +216,14 @@ msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "Добавлять игры из списка желаемого в избранное"
 
+msgctxt "TvShell"
+msgid "Add-on for"
+msgstr "Дополнение к"
+
+msgctxt "TvShell"
+msgid "Add-on for {}"
+msgstr "Дополнение к {}"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "Дополнения"
@@ -283,6 +291,10 @@ msgstr "Все виды"
 msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "Все источники"
+
+msgctxt "TvShell"
+msgid "All {} things about it"
+msgstr "Все сведения: {}"
 
 msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
@@ -671,10 +683,6 @@ msgstr "Проверка обновлений…"
 msgctxt "DetailsBody"
 msgid "Checking releases against this device…"
 msgstr "Проверяем, какие выпуски подходят этому устройству…"
-
-msgctxt "TvShell"
-msgid "Checking what works on this TV…"
-msgstr "Проверяем, что работает на этом телевизоре…"
 
 msgctxt "TvShell"
 msgid "Checking…"
@@ -1149,6 +1157,10 @@ msgid "Download {}"
 msgstr "Скачать {}"
 
 msgctxt "TvShell"
+msgid "Downloading  ·  {}%"
+msgstr "Загрузка  ·  {}%"
+
+msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "Загрузка…  {}%"
 
@@ -1203,6 +1215,10 @@ msgstr "Все источники просмотрены до конца"
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Все способы установки на {}"
+
+msgctxt "TvShell"
+msgid "Everything about {}"
+msgstr "Всё о {}"
 
 msgctxt "LibraryBody"
 msgid "Everything is up to date"
@@ -1419,6 +1435,10 @@ msgstr "Основные"
 msgctxt "TvShell"
 msgid "General"
 msgstr "Основные"
+
+msgctxt "TvShell"
+msgid "Get it anyway"
+msgstr "Всё равно получить"
 
 msgctxt "DetailsBody"
 msgid "Get updates again"
@@ -1650,6 +1670,10 @@ msgctxt "TvShell"
 msgid "Installing updates"
 msgstr "Установка обновлений"
 
+msgctxt "TvShell"
+msgid "Installing {}"
+msgstr "Установка {}"
+
 msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "Это то же приложение, что и другая запись?"
@@ -1663,8 +1687,12 @@ msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's ho
 msgstr "Он содержит списки, составленные другими: AreWeAntiCheatYet (MIT), hosts от StevenBlack со списками Tiuxo и brijrajparmar27 (CC BY 4.0), список Block List Project и Chrome UX Report от Google (CC BY 4.0). Отчёты ProtonDB запрашиваются там, где они показаны."
 
 msgctxt "TvShell"
-msgid "It carries on if you leave this page"
-msgstr "Продолжится, даже если уйти с этой страницы"
+msgid "It carries on from where it stopped."
+msgstr "Продолжит с того места, где остановилось."
+
+msgctxt "TvShell"
+msgid "It carries on if you leave this page."
+msgstr "Продолжится, если вы уйдёте с этой страницы."
 
 msgctxt "TvShell"
 msgid "It did not"
@@ -1683,8 +1711,12 @@ msgid "It goes to:"
 msgstr "Он отправится сюда:"
 
 msgctxt "TvShell"
-msgid "It will finish first: stopping the system's package manager half way could leave the system broken."
-msgstr "Сначала оно завершится: остановка системного менеджера пакетов на полпути может сломать систему."
+msgid "It starts when the download before it has finished."
+msgstr "Начнётся, когда закончится предыдущая загрузка."
+
+msgctxt "TvShell"
+msgid "It will finish first: stopping now could leave the system half-changed."
+msgstr "Сначала завершится: остановка сейчас может оставить систему изменённой наполовину."
 
 msgctxt "TvShell"
 msgid "It worked"
@@ -1893,6 +1925,10 @@ msgctxt "VideoOverlay"
 msgid "Loading the video…"
 msgstr "Загрузка видео…"
 
+msgctxt "TvShell"
+msgid "Log"
+msgstr "Журнал"
+
 msgctxt "SettingsCards"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Искать обновления, пока Crumpet Store открыт"
@@ -1900,6 +1936,10 @@ msgstr "Искать обновления, пока Crumpet Store открыт"
 msgctxt "TvShell"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Искать обновления, пока Crumpet Store открыт"
+
+msgctxt "TvShell"
+msgid "Looking it up…"
+msgstr "Ищем…"
 
 msgctxt "SettingsCards"
 msgid "Looking…"
@@ -2117,6 +2157,10 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "Для этого телевизора пока ничего нет. Нажмите «Вверх», чтобы искать."
 
+msgctxt "TvShell"
+msgid "Nothing has been written down yet."
+msgstr "Пока ничего не записано."
+
 msgctxt "SettingsCards"
 msgid "Nothing of Crumpet Store's takes any room yet."
 msgstr "Пока ничто из файлов Crumpet Store не занимает места."
@@ -2306,6 +2350,10 @@ msgid "Open its page on {}"
 msgstr "Открыть его страницу на {}"
 
 msgctxt "TvShell"
+msgid "Open its store page"
+msgstr "Открыть страницу в магазине"
+
+msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "Открыть ссылку {}"
 
@@ -2472,6 +2520,14 @@ msgstr "Приостановить загрузку {}"
 msgctxt "TvShell"
 msgid "Pause the download"
 msgstr "Приостановить загрузку"
+
+msgctxt "TvShell"
+msgid "Paused"
+msgstr "Приостановлено"
+
+msgctxt "TvShell"
+msgid "Paused  ·  {}%"
+msgstr "Пауза  ·  {}%"
 
 msgctxt "TvShell"
 msgid "Paused. Resume carries on from where it stopped."
@@ -2656,6 +2712,10 @@ msgstr "QR-код для сканирования камерой телефон�
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "В очереди"
+
+msgctxt "TvShell"
+msgid "Queued  ·  waiting its turn"
+msgstr "В очереди  ·  ждёт своей очереди"
 
 msgctxt "DetailsBody"
 msgid "Queued · take it out"
@@ -3037,6 +3097,10 @@ msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "Сохранить мой список приложений в файл"
 
+msgctxt "TvShell"
+msgid "Save to a file"
+msgstr "Сохранить в файл"
+
 msgctxt "SettingsCards"
 msgid "Save token"
 msgstr "Сохранить токен"
@@ -3217,6 +3281,10 @@ msgctxt "TvShell"
 msgid "See the game"
 msgstr "Открыть игру"
 
+msgctxt "TvShell"
+msgid "See the log"
+msgstr "Открыть журнал"
+
 msgctxt "UpdatesBanner"
 msgid "See them"
 msgstr "Посмотреть"
@@ -3232,6 +3300,10 @@ msgstr "Показать, что занимает место"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "Посмотреть, что из скачанного можно установить"
+
+msgctxt "TvShell"
+msgid "See {}"
+msgstr "Открыть {}"
 
 msgctxt "SamePanel"
 msgid "Send"
@@ -3787,6 +3859,10 @@ msgctxt "TvShell"
 msgid "Storage"
 msgstr "Хранилище"
 
+msgctxt "TvShell"
+msgid "Store page"
+msgstr "Страница магазина"
+
 msgctxt "SettingsCards"
 msgid "Stores are asked for this country's prices, in its own money."
 msgstr "Магазины запрашиваются о ценах этой страны в её валюте."
@@ -3834,6 +3910,10 @@ msgstr "ГОТОВО ДЛЯ ТВ"
 msgctxt "TvShell"
 msgid "TV WORKABLE"
 msgstr "РАБОТАЕТ НА ТВ"
+
+msgctxt "TvShell"
+msgid "Take it out"
+msgstr "Убрать из очереди"
 
 msgctxt "SettingsCards"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
@@ -3886,6 +3966,14 @@ msgstr "Код обновляется сам."
 msgctxt "SettingsCards"
 msgid "The largest apps Crumpet Store placed"
 msgstr "Самые большие приложения, размещённые Crumpet Store"
+
+msgctxt "TvShell"
+msgid "The last install of {}"
+msgstr "Последняя установка {}"
+
+msgctxt "TvShell"
+msgid "The last install's log"
+msgstr "Журнал последней установки"
 
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
@@ -3966,10 +4054,6 @@ msgstr "Они берутся из сервиса, которым пользую
 msgctxt "TvShell"
 msgid "This TV"
 msgstr "Этот телевизор"
-
-msgctxt "TvShell"
-msgid "This app"
-msgstr "Это приложение"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."
@@ -4134,6 +4218,10 @@ msgstr "Вверх и Вниз перемещают по списку. OK мен
 msgctxt "TvShell"
 msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "Вверх и вниз — выбор. OK показывает страницу оттуда, «Назад» закрывает."
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
+msgstr "Вверх и Вниз — читать. OK открывает «Безопасность», где всё описано полностью. Назад закрывает."
 
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
@@ -4435,6 +4523,10 @@ msgctxt "TvShell"
 msgid "What it brought"
 msgstr "Что скачалось"
 
+msgctxt "TvShell"
+msgid "What it did, step by step"
+msgstr "Что она сделала, шаг за шагом"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "Что покидает это устройство"
@@ -4707,11 +4799,11 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "новейшая"
 
-msgctxt "Figures"
-msgid "on {}"
-msgstr "в {}"
-
 msgctxt "TvShell"
+msgid "not on this device yet"
+msgstr "пока нет на этом устройстве"
+
+msgctxt "Figures"
 msgid "on {}"
 msgstr "в {}"
 
@@ -4750,6 +4842,10 @@ msgstr "раньше {}"
 msgctxt "WhatsNew"
 msgid "what is new"
 msgstr "что нового"
+
+msgctxt "TvShell"
+msgid "you have it"
+msgstr "у вас есть"
 
 msgctxt "TvShell"
 msgid "{0} from {1}"
@@ -4840,10 +4936,6 @@ msgid_plural "{n} updates ready"
 msgstr[0] "{n} обновление готово"
 msgstr[1] "{n} обновления готовы"
 msgstr[2] "{n} обновлений готово"
-
-msgctxt "TvShell"
-msgid "{}  Press OK to try again."
-msgstr "{}  Нажмите OK, чтобы повторить."
 
 msgctxt "TvShell"
 msgid "{} (cannot be written just now)"

@@ -1589,3 +1589,55 @@ fn a_tv_has_what_the_desk_has_the_welcome_the_comparison_and_the_rest() {
     let said = |text: &str| s.has(text) || s.has(&format!("{text}: Only the store signed in to"));
     assert!(said("Signing in"), "what leaves the device is not said by occasion");
 }
+
+/// Beside an app's main button a TV shows the three things most worth knowing and
+/// how many there are in all; OK on them lists every one. What an install is doing
+/// can be read while it goes, and a source's figures are its own.
+#[test]
+fn a_tv_lists_all_that_is_known_of_an_app_and_shows_what_an_install_is_doing() {
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    let store = s.store();
+    assert_eq!(store.get_glance().row_count(), 3, "three beside the button");
+    let all = store.get_glance_all();
+    assert!(all.row_count() > 3, "and the rest one press away");
+    // A warning is never left out for something good: none of the three is a tick
+    // while a warning waits in the list.
+    let marks: Vec<i32> = all.iter().map(|check| check.mark).collect();
+    let warnings = marks.iter().filter(|mark| **mark == 2 || **mark == 3).count();
+    assert!(marks.iter().take(warnings.min(3)).all(|mark| *mark == 2 || *mark == 3), "{marks:?}");
+    // Every one has a few words under it that fit beside the button.
+    assert!(all.iter().all(|check| check.note.chars().count() <= 40), "short lines");
+    assert!(s.has(&format!("All {} things about it", all.row_count())));
+    // Right from the last button is the column; OK lists them all; Back closes.
+    for _ in 0..3 {
+        s.press(Key::RightArrow);
+    }
+    s.press(Key::Return);
+    assert!(s.has("Everything about Tidewave"));
+    s.press(Key::Escape);
+    assert!(!s.has("Everything about Tidewave") && store.get_details_open());
+    // A project's figures are its stars and its downloads, not a rating made up.
+    let app = store.get_app();
+    assert!(app.fig1_note.contains("GitHub") && !app.fig1.contains('★'), "{} {}", app.fig1, app.fig1_note);
+    // While it installs, the progress says so and opens the log.
+    store.set_install_state(1);
+    store.set_install_progress(0.4);
+    store.set_install_live("Fetching the file".into());
+    assert!(s.has("Downloading  ·  40%") && s.has("Pause") && s.has("Cancel"));
+    // (Left off the column, then Left from Pause to the progress.)
+    s.press(Key::LeftArrow);
+    s.press(Key::LeftArrow);
+    s.press(Key::Return);
+    assert!(s.has("Installing Tidewave") && s.has("Save to a file"));
+    s.press(Key::Escape);
+    // Paused, it can be carried on with; failed, the log is still to be had.
+    store.set_install_state(4);
+    assert!(s.has("Paused  ·  40%") && s.has("Resume"));
+    store.set_install_state(3);
+    store.set_install_message("It could not be fetched.".into());
+    store.set_install_log("Fetching the file".into());
+    assert!(s.has("Try again") && s.has("See the log"));
+    // No tab is called "This app": what is not installed has nothing to manage.
+    assert!(!s.has("This app") && !s.has("Manage"));
+}

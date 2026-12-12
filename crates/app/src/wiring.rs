@@ -548,6 +548,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             flag.lock().unwrap().store(true, Ordering::SeqCst);
         }
     });
+    // The log on the page, written into the downloads folder.
+    on!(on_save_install_log, |app, ui| {
+        app.save_install_log(ui);
+    });
     // Pause the install under way: stopped as a cancel is, what has come kept.
     on!(on_pause_install, |app, ui| {
         let _ = ui;

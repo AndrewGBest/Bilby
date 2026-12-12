@@ -1829,8 +1829,8 @@ impl App {
             return;
         }
         if self.needs_pin_to_install(&format!("remove:{id}")) {
-            let why = "A PIN is needed to install or remove apps on this device.";
-            self.ask(ui, 2, "Enter the PIN", why, Guarded::Remove(id.to_string()));
+            let why = "Installing and removing apps on this device needs the PIN.";
+            self.ask(ui, 2, "Enter the PIN to remove it", why, Guarded::Remove(id.to_string()));
             return;
         }
         let mut removed = None;

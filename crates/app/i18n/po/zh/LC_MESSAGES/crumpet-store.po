@@ -216,6 +216,14 @@ msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "将愿望单中的游戏加入收藏"
 
+msgctxt "TvShell"
+msgid "Add-on for"
+msgstr "附加内容，属于"
+
+msgctxt "TvShell"
+msgid "Add-on for {}"
+msgstr "{} 的附加内容"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "附加内容"
@@ -283,6 +291,10 @@ msgstr "全部类型"
 msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "所有来源"
+
+msgctxt "TvShell"
+msgid "All {} things about it"
+msgstr "全部 {} 项说明"
 
 msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
@@ -671,10 +683,6 @@ msgstr "正在检查更新…"
 msgctxt "DetailsBody"
 msgid "Checking releases against this device…"
 msgstr "正在检查适合此设备的版本…"
-
-msgctxt "TvShell"
-msgid "Checking what works on this TV…"
-msgstr "正在检查哪些能在这台电视上使用…"
 
 msgctxt "TvShell"
 msgid "Checking…"
@@ -1149,6 +1157,10 @@ msgid "Download {}"
 msgstr "下载 {}"
 
 msgctxt "TvShell"
+msgid "Downloading  ·  {}%"
+msgstr "正在下载  ·  {}%"
+
+msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "正在下载…  {}%"
 
@@ -1203,6 +1215,10 @@ msgstr "所有来源都已看完"
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "在 {} 上安装的所有方式"
+
+msgctxt "TvShell"
+msgid "Everything about {}"
+msgstr "关于 {} 的一切"
 
 msgctxt "LibraryBody"
 msgid "Everything is up to date"
@@ -1419,6 +1435,10 @@ msgstr "通用"
 msgctxt "TvShell"
 msgid "General"
 msgstr "通用"
+
+msgctxt "TvShell"
+msgid "Get it anyway"
+msgstr "仍然获取"
 
 msgctxt "DetailsBody"
 msgid "Get updates again"
@@ -1646,6 +1666,10 @@ msgctxt "TvShell"
 msgid "Installing updates"
 msgstr "正在安装更新"
 
+msgctxt "TvShell"
+msgid "Installing {}"
+msgstr "正在安装 {}"
+
 msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "这和另一个条目是同一个应用吗？"
@@ -1659,8 +1683,12 @@ msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's ho
 msgstr "它附带他人制作的列表：AreWeAntiCheatYet 的列表（MIT）、StevenBlack 的 hosts 及 Tiuxo 和 brijrajparmar27 的列表（CC BY 4.0）、Block List Project 的列表，以及 Google 的 Chrome UX Report（CC BY 4.0）。ProtonDB 的报告在显示时才会获取。"
 
 msgctxt "TvShell"
-msgid "It carries on if you leave this page"
-msgstr "离开此页面后仍会继续"
+msgid "It carries on from where it stopped."
+msgstr "从上次停下的地方继续。"
+
+msgctxt "TvShell"
+msgid "It carries on if you leave this page."
+msgstr "离开此页面后仍会继续。"
 
 msgctxt "TvShell"
 msgid "It did not"
@@ -1679,8 +1707,12 @@ msgid "It goes to:"
 msgstr "它会发送到："
 
 msgctxt "TvShell"
-msgid "It will finish first: stopping the system's package manager half way could leave the system broken."
-msgstr "它会先完成：中途停止系统的软件包管理器可能会损坏系统。"
+msgid "It starts when the download before it has finished."
+msgstr "前一个下载完成后开始。"
+
+msgctxt "TvShell"
+msgid "It will finish first: stopping now could leave the system half-changed."
+msgstr "它会先完成：现在停止可能让系统改得不完整。"
 
 msgctxt "TvShell"
 msgid "It worked"
@@ -1887,6 +1919,10 @@ msgctxt "VideoOverlay"
 msgid "Loading the video…"
 msgstr "正在加载视频…"
 
+msgctxt "TvShell"
+msgid "Log"
+msgstr "日志"
+
 msgctxt "SettingsCards"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Crumpet Store 保持打开时检查更新"
@@ -1894,6 +1930,10 @@ msgstr "Crumpet Store 保持打开时检查更新"
 msgctxt "TvShell"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Crumpet Store 保持打开时检查更新"
+
+msgctxt "TvShell"
+msgid "Looking it up…"
+msgstr "正在查找…"
 
 msgctxt "SettingsCards"
 msgid "Looking…"
@@ -2111,6 +2151,10 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "暂时没有适合这台电视的内容。按上键搜索。"
 
+msgctxt "TvShell"
+msgid "Nothing has been written down yet."
+msgstr "还没有记录。"
+
 msgctxt "SettingsCards"
 msgid "Nothing of Crumpet Store's takes any room yet."
 msgstr "Crumpet Store 的内容尚未占用任何空间。"
@@ -2300,6 +2344,10 @@ msgid "Open its page on {}"
 msgstr "打开它在 {} 上的页面"
 
 msgctxt "TvShell"
+msgid "Open its store page"
+msgstr "打开其商店页面"
+
+msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "打开链接 {}"
 
@@ -2466,6 +2514,14 @@ msgstr "暂停下载 {}"
 msgctxt "TvShell"
 msgid "Pause the download"
 msgstr "暂停下载"
+
+msgctxt "TvShell"
+msgid "Paused"
+msgstr "已暂停"
+
+msgctxt "TvShell"
+msgid "Paused  ·  {}%"
+msgstr "已暂停  ·  {}%"
 
 msgctxt "TvShell"
 msgid "Paused. Resume carries on from where it stopped."
@@ -2650,6 +2706,10 @@ msgstr "用手机相机扫描的二维码"
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "已排队"
+
+msgctxt "TvShell"
+msgid "Queued  ·  waiting its turn"
+msgstr "排队中  ·  等待轮到"
 
 msgctxt "DetailsBody"
 msgid "Queued · take it out"
@@ -3031,6 +3091,10 @@ msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "将我的应用列表保存到文件"
 
+msgctxt "TvShell"
+msgid "Save to a file"
+msgstr "保存到文件"
+
 msgctxt "SettingsCards"
 msgid "Save token"
 msgstr "保存令牌"
@@ -3211,6 +3275,10 @@ msgctxt "TvShell"
 msgid "See the game"
 msgstr "查看游戏"
 
+msgctxt "TvShell"
+msgid "See the log"
+msgstr "查看日志"
+
 msgctxt "UpdatesBanner"
 msgid "See them"
 msgstr "查看"
@@ -3226,6 +3294,10 @@ msgstr "查看占用情况"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "查看这次下载带来的可安装内容"
+
+msgctxt "TvShell"
+msgid "See {}"
+msgstr "查看 {}"
 
 msgctxt "SamePanel"
 msgid "Send"
@@ -3777,6 +3849,10 @@ msgctxt "TvShell"
 msgid "Storage"
 msgstr "存储"
 
+msgctxt "TvShell"
+msgid "Store page"
+msgstr "商店页面"
+
 msgctxt "SettingsCards"
 msgid "Stores are asked for this country's prices, in its own money."
 msgstr "向商店查询该国家/地区的价格，并以其货币显示。"
@@ -3824,6 +3900,10 @@ msgstr "适合电视"
 msgctxt "TvShell"
 msgid "TV WORKABLE"
 msgstr "电视可用"
+
+msgctxt "TvShell"
+msgid "Take it out"
+msgstr "从队列中移除"
 
 msgctxt "SettingsCards"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
@@ -3876,6 +3956,14 @@ msgstr "二维码会自动刷新。"
 msgctxt "SettingsCards"
 msgid "The largest apps Crumpet Store placed"
 msgstr "Crumpet Store 放置的最大应用"
+
+msgctxt "TvShell"
+msgid "The last install of {}"
+msgstr "{} 的上次安装"
+
+msgctxt "TvShell"
+msgid "The last install's log"
+msgstr "上次安装的日志"
 
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
@@ -3956,10 +4044,6 @@ msgstr "它们来自 GNOME 和 KDE 应用商店使用的服务（odrs.gnome.org�
 msgctxt "TvShell"
 msgid "This TV"
 msgstr "这台电视"
-
-msgctxt "TvShell"
-msgid "This app"
-msgstr "此应用"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."
@@ -4124,6 +4208,10 @@ msgstr "上下键在列表中移动。确定键更改高亮的设置。左键是
 msgctxt "TvShell"
 msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "用上下键选择。按确定显示该来源的页面，按返回关闭。"
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
+msgstr "上下键阅读。确定键前往“安全”，那里有完整说明。返回键关闭。"
 
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
@@ -4425,6 +4513,10 @@ msgctxt "TvShell"
 msgid "What it brought"
 msgstr "下载内容"
 
+msgctxt "TvShell"
+msgid "What it did, step by step"
+msgstr "一步一步做了什么"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "哪些信息会离开本设备"
@@ -4697,11 +4789,11 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "最新"
 
-msgctxt "Figures"
-msgid "on {}"
-msgstr "在 {} 上"
-
 msgctxt "TvShell"
+msgid "not on this device yet"
+msgstr "还不在此设备上"
+
+msgctxt "Figures"
 msgid "on {}"
 msgstr "在 {} 上"
 
@@ -4740,6 +4832,10 @@ msgstr "原价 {}"
 msgctxt "WhatsNew"
 msgid "what is new"
 msgstr "更新内容"
+
+msgctxt "TvShell"
+msgid "you have it"
+msgstr "你已拥有"
 
 msgctxt "TvShell"
 msgid "{0} from {1}"
@@ -4810,10 +4906,6 @@ msgctxt "UpdatesBanner"
 msgid "{n} update ready"
 msgid_plural "{n} updates ready"
 msgstr[0] "{n} 个更新已准备好"
-
-msgctxt "TvShell"
-msgid "{}  Press OK to try again."
-msgstr "{}  按 OK 重试。"
 
 msgctxt "TvShell"
 msgid "{} (cannot be written just now)"

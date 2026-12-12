@@ -377,7 +377,59 @@ impl App {
             Some(other) if alert.is_empty() && platform.form_factor == crumpet_fetch::platform::FormFactor::Tv => other,
             _ => alert,
         };
+        // Beside its page's main button: two figures, in the source's own terms.
+        // Steam asks whether a game is recommended, not for stars: its share and
+        // how many said. A torrent's are who has it and who is fetching it.
+        let mut figures: Vec<(String, String)> = Vec::new();
+        let on = |words: &str| i18n::tr(words).replace("{}", &i18n::tr(app.id.source.label()));
+        match app.id.source {
+            SourceKind::Steam => {
+                if let Some(r) = rating {
+                    figures.push((format!("{}%", (r.stars * 20.0).round() as u32), i18n::tr("recommend it")));
+                    figures.push((crumpet_fetch::model::human_count(r.count as u64), on("reviews on {}")));
+                } else if let Some(n) = app.popularity.filter(|n| *n > 0) {
+                    figures.push((crumpet_fetch::model::human_count(n), i18n::tr("recommend it")));
+                }
+            }
+            SourceKind::Torrent => {
+                let known = crumpet_fetch::torrent::remembered(&app.id.key);
+                if let Some(n) = app.popularity {
+                    figures.push((crumpet_fetch::model::human_count(n), i18n::tr("sharing it")));
+                }
+                if let Some(n) = known.and_then(|torrent| torrent.leech) {
+                    figures.push((crumpet_fetch::model::human_count(n), i18n::tr("downloading it")));
+                }
+            }
+            kind => {
+                if let Some(r) = rating {
+                    figures.push((
+                        format!("★ {}", crumpet_fetch::ratings::stars_text(r)),
+                        i18n::tr(&ratings_text(r.count)),
+                    ));
+                }
+                if let Some(n) = app.popularity.filter(|n| *n > 0) {
+                    let what = match kind {
+                        SourceKind::GitHub | SourceKind::Codeberg | SourceKind::GitLab => on("stars on {}"),
+                        SourceKind::Flathub | SourceKind::Homebrew => i18n::tr("installs a month"),
+                        SourceKind::Aur => on("votes on {}"),
+                        _ => String::new(),
+                    };
+                    if !what.is_empty() {
+                        figures.push((crumpet_fetch::model::human_count(n), what));
+                    }
+                }
+                if let Some(n) = app.downloads.filter(|n| *n > 0) {
+                    figures.push((crumpet_fetch::model::human_count(n), i18n::tr("downloads")));
+                }
+            }
+        }
+        figures.truncate(2);
+        let figure = |n: usize| figures.get(n).cloned().unwrap_or_default();
         AppCard {
+            fig1: figure(0).0.into(),
+            fig1_note: figure(0).1.into(),
+            fig2: figure(1).0.into(),
+            fig2_note: figure(1).1.into(),
             adult: app.adult,
             stat: l(stat),
             tint: tint_for(&id),
@@ -459,6 +511,10 @@ impl App {
             badge: l(&app.label),
             version: version.into(),
             popularity: SharedString::new(),
+            fig1: SharedString::new(),
+            fig1_note: SharedString::new(),
+            fig2: SharedString::new(),
+            fig2_note: SharedString::new(),
             initials: initials(&app.name).into(),
             tint: tint_for(&app.id),
             tinted: false,
@@ -516,6 +572,10 @@ impl App {
             badge: SharedString::new(),
             version: installed.map(|a| a.version.clone()).unwrap_or_default().into(),
             popularity: SharedString::new(),
+            fig1: SharedString::new(),
+            fig1_note: SharedString::new(),
+            fig2: SharedString::new(),
+            fig2_note: SharedString::new(),
             initials: initials(&favourite.name).into(),
             tint: tint_for(&favourite.id),
             tinted: false,

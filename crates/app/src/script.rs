@@ -11,6 +11,7 @@ use std::path::PathBuf;
 /// interfaces are exercised headlessly (CI, documentation screenshots).
 pub(crate) fn screenshot_after_script(
     ui: &AppWindow,
+    app: std::sync::Arc<crate::App>,
     script: Vec<String>,
     settle_ms: u64,
     path: PathBuf,
@@ -83,6 +84,43 @@ pub(crate) fn screenshot_after_script(
                         ui.global::<Store>().invoke_find_apps();
                     } else if let Some(id) = other.strip_prefix("update:") {
                         ui.global::<Store>().invoke_update_app(id.into());
+                    } else if let Some(state) = other.strip_prefix("show:") {
+                        // An app's page as it is at a moment that is hard to catch
+                        // or to bring about for a picture: part way through an
+                        // install, paused, waiting, failed, still being looked up,
+                        // or with its source not answering. Only what the page
+                        // shows is set; nothing is installed.
+                        let store = ui.global::<Store>();
+                        const GONE: &str = "Its source did not answer."; // (not shown)
+                        let log = "Asked the source for its files\nOne file, 41.0 MB; 213 GB free here\nThis device stays on until it is done\nFetching tidewave-3.4.0-x86_64.AppImage"; // (not shown)
+                        match state {
+                            "installing" | "locked" => {
+                                store.set_install_state(1);
+                                store.set_install_progress(0.41);
+                                store.set_install_live(log.into());
+                                store.set_install_locked(state == "locked");
+                                if state == "locked" {
+                                    store.set_install_step(crate::text::l(
+                                        "Installing it. Your system asks for your password…",
+                                    ));
+                                }
+                            }
+                            "paused" => {
+                                store.set_install_state(4);
+                                store.set_install_progress(0.41);
+                                store.set_install_live(log.into());
+                            }
+                            "queued" => store.set_queued(true),
+                            "failed" => {
+                                store.set_install_state(3);
+                                store.set_install_message("Not enough room: it needs 79 GB and 61 GB are free.".into()); // (not shown)
+                                store.set_install_log(log.into());
+                            }
+                            "loading" => store.set_details_loading(true),
+                            "error" => store.set_details_error(GONE.into()),
+                            _ => eprintln!("unknown state \"{state}\""),
+                        }
+                        app.show_glance(&store);
                     } else if other == "pause" {
                         // Pause the install under way, as its Pause button does.
                         ui.global::<Store>().invoke_pause_install();

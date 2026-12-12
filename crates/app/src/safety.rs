@@ -139,76 +139,129 @@ impl App {
         store.set_other_sources(ModelRc::new(VecModel::from(others)));
     }
 
-    /// The four things most worth knowing of the open app at a glance
-    /// (`Store.glance`), from what its page already says at length: whether it runs
-    /// here, how it is driven, the security details in brief, what it needs first
-    /// and what is in the way. What is in the way and what to know first are never
-    /// crowded out by what is good; they are then shown good first, as a person
-    /// reads a list of ticks before its exceptions.
+    /// What is worth knowing of the open app, most important first
+    /// (`Store.glance-all`), and the three of them its page sets beside its main
+    /// button (`Store.glance`), from what the page already says at length: whether it
+    /// runs here, how well it suits the device, the security details in brief,
+    /// what it needs first and what is in the way. Each is a few words and one
+    /// short line that fits beside the button, with the whole of it kept for the
+    /// list of them all. What is in the way and what to know first are never
+    /// crowded out by what is good.
     pub(crate) fn show_glance(&self, store: &Store) {
-        // A long sentence is a title of its own kind and the sentence under it; a
-        // short one is the title; "What: the rest" is split at the colon.
+        let tr = crate::i18n::tr;
+        // A sentence of the page's own: "What: the rest" is split at the colon; a
+        // short one is its own title; a long one is told in full in the list.
         let split = |text: &str, kind: &str| -> (String, String) {
             let text = text.trim();
             match text.split_once(": ") {
-                Some((what, rest)) if what.chars().count() <= 34 => {
+                Some((what, rest)) if what.chars().count() <= 24 => {
                     let mut letters = rest.chars();
                     let rest: String =
                         letters.next().map(|c| c.to_uppercase().chain(letters).collect()).unwrap_or_default();
                     (what.to_string(), rest)
                 }
-                _ if text.chars().count() <= 36 => (text.trim_end_matches('.').to_string(), String::new()),
-                _ => (crate::i18n::tr(kind), text.to_string()),
+                _ if text.chars().count() <= 26 => (text.trim_end_matches('.').to_string(), String::new()),
+                _ => (tr(kind), String::new()),
             }
         };
-        // Each with its place among the good ones (see the order below).
-        let mut said: Vec<(i32, i32, String, String)> = Vec::new();
+        // The line under a title is short enough to be read whole beside the button;
+        // anything longer is for the list.
+        let brief = |note: &str| if note.chars().count() <= 36 { note.to_string() } else { String::new() };
+        // (mark, place among the good ones, title, the short line, the whole of it)
+        let mut said: Vec<(i32, i32, String, String, String)> = Vec::new();
         if store.get_details_loading() {
             store.set_glance(ModelRc::default());
+            store.set_glance_all(ModelRc::default());
             return;
         }
         let installed = store.get_installed_version().to_string();
         if !installed.is_empty() {
-            let version = if installed == "installed" { String::new() } else { installed };
-            said.push((0, 0, crate::i18n::tr("Installed"), version));
+            let version = if installed == "installed" { tr("On this device") } else { installed };
+            said.push((0, 0, tr("Installed"), version, String::new()));
+        }
+        // The page could not be asked for afresh: what is shown is what was kept.
+        if !store.get_details_error().is_empty() {
+            said.push((2, -1, tr("Not up to date"), tr("Its source did not answer"), store.get_details_error().into()));
+        }
+        // The last install of it stopped short.
+        if store.get_install_state() == 3 {
+            said.push((3, -2, tr("The install stopped"), tr("It did not finish"), store.get_install_message().into()));
         }
         let runs = store.get_runs().to_string();
         if !runs.is_empty() {
             let (mark, kind) = match store.get_runs_state() {
-                1 => (0, "Runs here"),
+                1 => (0, "Runs well here"),
                 3 => (3, "Will not run here"),
                 _ => (2, "May not run here"),
             };
-            said.push((mark, 1, crate::i18n::tr(kind), runs));
+            said.push((mark, 1, tr(kind), store.get_runs_brief().into(), runs));
         }
         // How well it suits the device in hand. (Violet for what works with a
-        // reservation: blue is the main button's.)
+        // reservation: blue is the main button's. Not said of what will not run:
+        // how well it would suit the device is then beside the point.)
         let fit = if store.get_runs_state() == 3 { 0 } else { store.get_app().fit };
+        let controls = store.get_app().controls.to_string();
         match fit {
-            1 => said.push((0, 2, crate::i18n::tr("TV ready"), crate::i18n::tr("Made for a remote and a big screen"))),
+            1 => said.push((
+                0,
+                2,
+                tr("TV ready"),
+                tr("Made for a remote"),
+                tr("Made for a remote control and a big screen. Everything works from the sofa."),
+            )),
             2 => said.push((
                 4,
                 2,
-                crate::i18n::tr("TV workable"),
-                crate::i18n::tr("Usable with a remote or gamepad, though not made for it"),
+                tr("TV workable"),
+                tr("A gamepad or remote works"),
+                tr("Usable with a remote control or a gamepad, but not made for it: expect some small text or awkward menus."),
             )),
-            3 => said.push((2, 2, crate::i18n::tr("Made for a desk"), crate::i18n::tr("Needs a mouse and keyboard"))),
-            4 => said.push((2, 2, crate::i18n::tr("Made for phones"), crate::i18n::tr("Needs a touch screen"))),
+            3 => said.push((
+                2,
+                2,
+                tr("Made for a desk"),
+                tr("Needs a mouse and keyboard"),
+                tr("Made for a desk. It needs a mouse and a keyboard to be of use."),
+            )),
+            4 => said.push((
+                2,
+                2,
+                tr("Made for phones"),
+                tr("Needs a touch screen"),
+                tr("Made for a touch screen held in the hand."),
+            )),
             _ => {}
         }
-        let controls = store.get_app().controls.to_string();
+        // (With how it suits the device said, how it is driven is told in the list.)
         if !controls.is_empty() {
-            let (title, note) = split(&controls, "Worth knowing");
-            said.push((0, 2, title, note));
+            let title = controls.trim_end_matches('.').to_string();
+            said.push((0, if fit == 0 { 2 } else { 20 }, title, tr("It can be driven from the sofa"), String::new()));
         }
         // The security details in brief, as its source words them: who looked at
-        // it, whether it is kept apart, whether the download is checked.
-        for (n, brief) in store.get_verdict().iter().enumerate() {
-            said.push((brief.mark, 3 + n as i32, brief.text.to_string(), String::new()));
+        // it, whether it is kept apart, whether the download is checked. Each with
+        // the few words that say what that means.
+        for (n, said_of) in store.get_verdict().iter().enumerate() {
+            let text = said_of.text.to_string();
+            let note = if text == tr("Not reviewed") {
+                "Nobody has vetted it"
+            } else if text == tr("Sandboxed") {
+                "Kept apart from your files"
+            } else if text == tr("Not sandboxed") {
+                "It can read your files"
+            } else if text == tr("Download checked") {
+                "Matches its published sum"
+            } else if text == tr("Publisher confirmed") {
+                "Its maker is who it says"
+            } else if said_of.mark == 0 {
+                "It checks what it lists"
+            } else {
+                ""
+            };
+            said.push((said_of.mark, 3 + n as i32, text, tr(note), String::new()));
         }
         let unavailable = store.get_unavailable().to_string();
         if !unavailable.is_empty() {
-            said.push((3, 0, crate::i18n::tr("Not available here"), unavailable));
+            said.push((3, 0, tr("Not available here"), brief(&unavailable), unavailable));
         }
         let mut needs = store.get_need_note().to_string();
         let helper = store.get_helper_label().to_string();
@@ -218,39 +271,66 @@ impl App {
         if !helper.is_empty() && needs.is_empty() && !warnings.is_empty() {
             needs = warnings.remove(0).to_string();
         }
-        if !needs.is_empty() || !helper.is_empty() {
-            let title = if helper.is_empty() { crate::i18n::tr("Needed first") } else { helper };
-            said.push((2, 0, title, needs));
+        if !helper.is_empty() {
+            // ("Install Steam" is the button; what is to be known is that it needs it.)
+            let title = if helper == tr("Install Steam") {
+                tr("Needs Steam")
+            } else if helper == tr("Install Chromium") {
+                tr("Needs Chromium")
+            } else {
+                tr("Needed first")
+            };
+            said.push((2, 0, title, tr("This installs it first"), needs));
+        } else if !needs.is_empty() {
+            said.push((2, 0, tr("Needed first"), tr("Added when it is installed"), needs));
+        }
+        // An add-on is of no use without what it is for.
+        let base = store.get_add_on_to();
+        if !base.id.is_empty() {
+            let name = base.name.to_string();
+            if base.installed {
+                said.push((0, -1, tr("You have the game"), name, String::new()));
+            } else {
+                said.push((2, -1, tr("Needs {}").replace("{}", &name), tr("It is not on this device"), String::new()));
+            }
         }
         for warning in warnings {
             let (title, note) = split(warning, "Worth knowing");
-            said.push((2, 9, title, note));
+            said.push((2, 9, title, brief(&note), warning.to_string()));
         }
         let health = store.get_health().to_string();
         if !health.is_empty() {
             let (title, note) = split(&health, "Worth knowing");
-            said.push((if store.get_health_state() == 3 { 2 } else { 1 }, 9, title, note));
+            said.push((if store.get_health_state() == 3 { 2 } else { 1 }, 9, title, brief(&note), health));
         }
         if store.get_is_website() {
-            said.push((1, 8, crate::i18n::tr("Opens in Crumpet Browser"), String::new()));
+            said.push((1, 8, tr("Opens in Crumpet Browser"), tr("It is a website"), String::new()));
         }
         // Most important first, and shown in that order: what is in the way; then
-        // everything to know first; then what is good or plain, by its place. With
-        // room for four, a warning is never dropped in favour of something good.
+        // everything to know first; then what is good or plain, by its place. A
+        // warning is never dropped in favour of something good.
         let class = |mark: i32| match mark {
             3 => 0,
             2 => 1,
             _ => 2,
         };
         said.sort_by_key(|(mark, place, ..)| (class(*mark), *place));
-        said.truncate(4);
-        let checks: Vec<crate::Check> = said
+        let all: Vec<crate::Check> = said
             .into_iter()
-            .map(|(mark, _, title, note)| crate::Check { mark, title: title.into(), note: note.into() })
+            .map(|(mark, _, title, note, more)| crate::Check {
+                mark,
+                title: title.into(),
+                note: note.into(),
+                more: more.into(),
+            })
             .collect();
         let same = |a: &crate::Check, b: &crate::Check| a == b;
-        if let Some(made) = crate::models::put_by(store.get_glance(), checks, same) {
+        let first: Vec<crate::Check> = all.iter().take(3).cloned().collect();
+        if let Some(made) = crate::models::put_by(store.get_glance(), first, same) {
             store.set_glance(made);
+        }
+        if let Some(made) = crate::models::put_by(store.get_glance_all(), all, same) {
+            store.set_glance_all(made);
         }
     }
 
@@ -375,21 +455,42 @@ impl App {
         let all: Vec<crate::SourceTab> = tabs.into_iter().map(|(_, tab)| tab).collect();
         store.set_source_pick(all.iter().any(|tab| tab.on && tab.why_mark == 1));
         // The switch has room for four; the one the page is on is always among them.
-        const ROOM: usize = 4;
-        let mut shown_tabs: Vec<crate::SourceTab> = all.iter().take(ROOM).cloned().collect();
-        if let Some(on) = all.iter().position(|tab| tab.on).filter(|at| *at >= ROOM) {
-            shown_tabs[ROOM - 1] = all[on].clone();
-        }
-        // With three or more, only the one shown says its fact: four prices or
-        // versions in a row are no longer read, and would not fit.
-        if all.len() > 2 {
-            for tab in shown_tabs.iter_mut().filter(|tab| !tab.on) {
-                tab.fact = Default::default();
-                tab.was = Default::default();
+        // Where their names run long (another language's, or a repository's own),
+        // it shows three, then two, before any name is cut short: the rest are one
+        // press away under "N more". Measured in letters, a little generously: what
+        // each tab adds to its words is about seven letters' room.
+        let room_for = |tabs: &[crate::SourceTab]| -> usize {
+            tabs.iter()
+                .map(|tab| {
+                    let best = if tab.why_mark == 1 { 12 } else { 0 };
+                    tab.label.chars().count() + tab.fact.chars().count() + tab.was.chars().count() + best + 7
+                })
+                .sum()
+        };
+        const LETTERS: usize = 78;
+        let fitted = |room: usize| -> Vec<crate::SourceTab> {
+            let mut shown: Vec<crate::SourceTab> = all.iter().take(room).cloned().collect();
+            if let Some(on) = all.iter().position(|tab| tab.on).filter(|at| *at >= room) {
+                shown[room - 1] = all[on].clone();
             }
+            // With three or more, only the one shown says its fact: four prices or
+            // versions in a row are no longer read, and would not fit.
+            if all.len() > 2 {
+                for tab in shown.iter_mut().filter(|tab| !tab.on) {
+                    tab.fact = Default::default();
+                    tab.was = Default::default();
+                }
+            }
+            shown
+        };
+        let mut room = all.len().min(4);
+        let mut shown_tabs = fitted(room);
+        while room > 2 && room_for(&shown_tabs) > LETTERS {
+            room -= 1;
+            shown_tabs = fitted(room);
         }
         store.set_source_at(shown_tabs.iter().position(|tab| tab.on).unwrap_or(0) as i32);
-        store.set_source_more(all.len().saturating_sub(ROOM) as i32);
+        store.set_source_more(all.len().saturating_sub(room) as i32);
         store.set_source_tabs(ModelRc::new(VecModel::from(shown_tabs)));
         store.set_source_list(ModelRc::new(VecModel::from(all)));
         self.show_glance(store);

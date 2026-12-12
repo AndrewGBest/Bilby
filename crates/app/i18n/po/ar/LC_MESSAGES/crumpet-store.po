@@ -216,6 +216,14 @@ msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "إضافة ألعاب قائمة الرغبات إلى المفضلة"
 
+msgctxt "TvShell"
+msgid "Add-on for"
+msgstr "إضافة للعبة"
+
+msgctxt "TvShell"
+msgid "Add-on for {}"
+msgstr "إضافة للعبة {}"
+
 msgctxt "AddOnsPanel"
 msgid "Add-ons"
 msgstr "الإضافات"
@@ -283,6 +291,10 @@ msgstr "كل الأنواع"
 msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "كل المصادر"
+
+msgctxt "TvShell"
+msgid "All {} things about it"
+msgstr "كل الأمور الـ {} عنه"
 
 msgctxt "GitHubLeave"
 msgid "Allow at GitHub"
@@ -671,10 +683,6 @@ msgstr "جارٍ البحث عن تحديثات…"
 msgctxt "DetailsBody"
 msgid "Checking releases against this device…"
 msgstr "جارٍ مطابقة الإصدارات مع هذا الجهاز…"
-
-msgctxt "TvShell"
-msgid "Checking what works on this TV…"
-msgstr "جارٍ التحقق مما يعمل على هذا التلفاز…"
 
 msgctxt "TvShell"
 msgid "Checking…"
@@ -1149,6 +1157,10 @@ msgid "Download {}"
 msgstr "تنزيل {}"
 
 msgctxt "TvShell"
+msgid "Downloading  ·  {}%"
+msgstr "جارٍ التنزيل  ·  {}%"
+
+msgctxt "TvShell"
 msgid "Downloading…  {}%"
 msgstr "جارٍ التنزيل…  {}%"
 
@@ -1203,6 +1215,10 @@ msgstr "تم تتبّع كل المصادر حتى نهايتها"
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "كل طرق التثبيت على {}"
+
+msgctxt "TvShell"
+msgid "Everything about {}"
+msgstr "كل شيء عن {}"
 
 msgctxt "LibraryBody"
 msgid "Everything is up to date"
@@ -1419,6 +1435,10 @@ msgstr "عام"
 msgctxt "TvShell"
 msgid "General"
 msgstr "عام"
+
+msgctxt "TvShell"
+msgid "Get it anyway"
+msgstr "احصل عليه على أي حال"
 
 msgctxt "DetailsBody"
 msgid "Get updates again"
@@ -1656,6 +1676,10 @@ msgctxt "TvShell"
 msgid "Installing updates"
 msgstr "تثبيت التحديثات"
 
+msgctxt "TvShell"
+msgid "Installing {}"
+msgstr "جارٍ تثبيت {}"
+
 msgctxt "SamePanel"
 msgid "Is this the same app as another listing?"
 msgstr "هل هذا هو التطبيق نفسه في إدراج آخر؟"
@@ -1669,8 +1693,12 @@ msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's ho
 msgstr "يتضمّن قوائم أعدّها آخرون: قائمة AreWeAntiCheatYet ‏(MIT)، وملفات hosts من StevenBlack مع قوائم Tiuxo وbrijrajparmar27 ‏(CC BY 4.0)، وقائمة Block List Project، وتقرير Chrome UX Report من Google ‏(CC BY 4.0). تُطلب تقارير ProtonDB حيث تُعرض."
 
 msgctxt "TvShell"
-msgid "It carries on if you leave this page"
-msgstr "يستمر حتى لو غادرت هذه الصفحة"
+msgid "It carries on from where it stopped."
+msgstr "يكمل من حيث توقف."
+
+msgctxt "TvShell"
+msgid "It carries on if you leave this page."
+msgstr "يستمر إذا غادرت هذه الصفحة."
 
 msgctxt "TvShell"
 msgid "It did not"
@@ -1689,8 +1717,12 @@ msgid "It goes to:"
 msgstr "تُرسَل إلى:"
 
 msgctxt "TvShell"
-msgid "It will finish first: stopping the system's package manager half way could leave the system broken."
-msgstr "سيكتمل أولًا: إيقاف مدير حزم النظام في منتصف عمله قد يترك النظام معطوبًا."
+msgid "It starts when the download before it has finished."
+msgstr "يبدأ عند انتهاء التنزيل الذي قبله."
+
+msgctxt "TvShell"
+msgid "It will finish first: stopping now could leave the system half-changed."
+msgstr "سينتهي أولاً: إيقافه الآن قد يترك النظام متغيراً نصف تغيير."
 
 msgctxt "TvShell"
 msgid "It worked"
@@ -1902,6 +1934,10 @@ msgctxt "VideoOverlay"
 msgid "Loading the video…"
 msgstr "جارٍ تحميل الفيديو…"
 
+msgctxt "TvShell"
+msgid "Log"
+msgstr "السجل"
+
 msgctxt "SettingsCards"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "البحث عن تحديثات ما دام Crumpet Store مفتوحًا"
@@ -1909,6 +1945,10 @@ msgstr "البحث عن تحديثات ما دام Crumpet Store مفتوحًا"
 msgctxt "TvShell"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "البحث عن تحديثات ما دام Crumpet Store مفتوحًا"
+
+msgctxt "TvShell"
+msgid "Looking it up…"
+msgstr "جارٍ البحث…"
 
 msgctxt "SettingsCards"
 msgid "Looking…"
@@ -2126,6 +2166,10 @@ msgctxt "TvShell"
 msgid "Nothing for this TV yet. Press Up to search."
 msgstr "لا شيء لهذا التلفاز بعد. اضغط للأعلى للبحث."
 
+msgctxt "TvShell"
+msgid "Nothing has been written down yet."
+msgstr "لم يُدوَّن شيء بعد."
+
 msgctxt "SettingsCards"
 msgid "Nothing of Crumpet Store's takes any room yet."
 msgstr "لا شيء يخص Crumpet Store يشغل مساحة بعد."
@@ -2315,6 +2359,10 @@ msgid "Open its page on {}"
 msgstr "افتح صفحته على {}"
 
 msgctxt "TvShell"
+msgid "Open its store page"
+msgstr "فتح صفحته في المتجر"
+
+msgctxt "TvShell"
 msgid "Open link {}"
 msgstr "فتح الرابط {}"
 
@@ -2481,6 +2529,14 @@ msgstr "إيقاف تنزيل {} مؤقتًا"
 msgctxt "TvShell"
 msgid "Pause the download"
 msgstr "إيقاف التنزيل مؤقتًا"
+
+msgctxt "TvShell"
+msgid "Paused"
+msgstr "متوقف مؤقتًا"
+
+msgctxt "TvShell"
+msgid "Paused  ·  {}%"
+msgstr "متوقف مؤقتاً  ·  {}%"
 
 msgctxt "TvShell"
 msgid "Paused. Resume carries on from where it stopped."
@@ -2665,6 +2721,10 @@ msgstr "رمز QR لمسحه بكاميرا هاتفك"
 msgctxt "TvShell"
 msgid "Queued"
 msgstr "في قائمة الانتظار"
+
+msgctxt "TvShell"
+msgid "Queued  ·  waiting its turn"
+msgstr "في الانتظار  ·  ينتظر دوره"
 
 msgctxt "DetailsBody"
 msgid "Queued · take it out"
@@ -3046,6 +3106,10 @@ msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "حفظ قائمة تطبيقاتي في ملف"
 
+msgctxt "TvShell"
+msgid "Save to a file"
+msgstr "حفظ في ملف"
+
 msgctxt "SettingsCards"
 msgid "Save token"
 msgstr "حفظ الرمز"
@@ -3226,6 +3290,10 @@ msgctxt "TvShell"
 msgid "See the game"
 msgstr "عرض اللعبة"
 
+msgctxt "TvShell"
+msgid "See the log"
+msgstr "عرض السجل"
+
 msgctxt "UpdatesBanner"
 msgid "See them"
 msgstr "عرضها"
@@ -3241,6 +3309,10 @@ msgstr "عرض ما يشغل المساحة"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "عرض ما جلبه هذا التنزيل ويمكن تثبيته"
+
+msgctxt "TvShell"
+msgid "See {}"
+msgstr "عرض {}"
 
 msgctxt "SamePanel"
 msgid "Send"
@@ -3802,6 +3874,10 @@ msgctxt "TvShell"
 msgid "Storage"
 msgstr "التخزين"
 
+msgctxt "TvShell"
+msgid "Store page"
+msgstr "صفحة المتجر"
+
 msgctxt "SettingsCards"
 msgid "Stores are asked for this country's prices, in its own money."
 msgstr "تُسأل المتاجر عن أسعار هذا البلد، بعملته."
@@ -3849,6 +3925,10 @@ msgstr "جاهز للتلفاز"
 msgctxt "TvShell"
 msgid "TV WORKABLE"
 msgstr "يعمل على التلفاز"
+
+msgctxt "TvShell"
+msgid "Take it out"
+msgstr "أخرجه من الانتظار"
 
 msgctxt "SettingsCards"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
@@ -3901,6 +3981,14 @@ msgstr "يتجدد الرمز تلقائيًا."
 msgctxt "SettingsCards"
 msgid "The largest apps Crumpet Store placed"
 msgstr "أكبر التطبيقات التي وضعها Crumpet Store"
+
+msgctxt "TvShell"
+msgid "The last install of {}"
+msgstr "آخر تثبيت لـ {}"
+
+msgctxt "TvShell"
+msgid "The last install's log"
+msgstr "سجل آخر تثبيت"
 
 msgctxt "ReviewForm"
 msgid "The name to show next to it"
@@ -3981,10 +4069,6 @@ msgstr "تأتي من الخدمة التي تستخدمها متاجر تطبي
 msgctxt "TvShell"
 msgid "This TV"
 msgstr "هذا التلفاز"
-
-msgctxt "TvShell"
-msgid "This app"
-msgstr "هذا التطبيق"
 
 msgctxt "LibraryItem"
 msgid "This deletes the app's file from your Applications folder."
@@ -4149,6 +4233,10 @@ msgstr "أعلى وأسفل للتنقل في القائمة. موافق يغي�
 msgctxt "TvShell"
 msgid "Up and Down to choose. OK shows the page from there, Back closes."
 msgstr "أعلى وأسفل للاختيار. موافق يعرض الصفحة من هناك، ورجوع يغلق."
+
+msgctxt "TvShell"
+msgid "Up and Down to read. OK goes to Safety, where each is told in full. Back closes."
+msgstr "أعلى وأسفل للقراءة. موافق يفتح الأمان حيث يُشرح كل أمر كاملاً. رجوع يغلق."
 
 msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
@@ -4450,6 +4538,10 @@ msgctxt "TvShell"
 msgid "What it brought"
 msgstr "ما الذي جاء به"
 
+msgctxt "TvShell"
+msgid "What it did, step by step"
+msgstr "ما فعله، خطوة بخطوة"
+
 msgctxt "SettingsCards"
 msgid "What leaves this device"
 msgstr "ما الذي يغادر هذا الجهاز"
@@ -4722,11 +4814,11 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "الأحدث"
 
-msgctxt "Figures"
-msgid "on {}"
-msgstr "على {}"
-
 msgctxt "TvShell"
+msgid "not on this device yet"
+msgstr "ليس على هذا الجهاز بعد"
+
+msgctxt "Figures"
 msgid "on {}"
 msgstr "على {}"
 
@@ -4765,6 +4857,10 @@ msgstr "كان {}"
 msgctxt "WhatsNew"
 msgid "what is new"
 msgstr "ما الجديد"
+
+msgctxt "TvShell"
+msgid "you have it"
+msgstr "لديك"
 
 msgctxt "TvShell"
 msgid "{0} from {1}"
@@ -4885,10 +4981,6 @@ msgstr[2] "{n} تحديثان جاهزان"
 msgstr[3] "{n} تحديثات جاهزة"
 msgstr[4] "{n} تحديثًا جاهزًا"
 msgstr[5] "{n} تحديث جاهز"
-
-msgctxt "TvShell"
-msgid "{}  Press OK to try again."
-msgstr "{}  اضغط OK للمحاولة مجددًا."
 
 msgctxt "TvShell"
 msgid "{} (cannot be written just now)"

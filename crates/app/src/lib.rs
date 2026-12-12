@@ -951,7 +951,8 @@ pub fn run(mut options: Options) -> Result<(), Box<dyn std::error::Error>> {
     }
 
     if let Some(path) = options.screenshot.clone() {
-        screenshot_after_script(&ui, options.script.clone(), options.settle_ms, path, options.report.clone());
+        let script = options.script.clone();
+        screenshot_after_script(&ui, app.clone(), script, options.settle_ms, path, options.report.clone());
     }
     ui.run()?;
     Ok(())

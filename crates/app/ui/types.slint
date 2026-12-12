@@ -46,6 +46,14 @@ export struct AppCard {
     controls: string,
     // The one figure a tile has room for: downloads where known, else `popularity`.
     headline: string,
+    // The two figures its page sets beside its main button, each in its source's
+    // own terms: a figure and the few words under it. Steam's are the share who
+    // recommend it and how many said; a starred store's are its stars and how many
+    // rated; a torrent's are who is sharing it. "" where the source keeps none.
+    fig1: string,
+    fig1-note: string,
+    fig2: string,
+    fig2-note: string,
     // The source has confirmed who the developer is.
     verified: bool,
     // The room it takes once installed ("64.0 MB"), where its source says.
@@ -432,6 +440,9 @@ export struct Check {
     mark: int,
     title: string,
     note: string,
+    // The whole of it, for the list of everything known: `note` is the few words
+    // that fit beside the button.
+    more: string,
 }
 
 // One source of the open app, as the switch on its page shows it.
@@ -577,6 +588,11 @@ export global Store {
     // page is on (will it run, is it safe, what is in the way). The rest is under
     // Safety.
     in property <[Check]> glance;
+    // The same, all of them, most important first: the three above stand for these.
+    in property <[Check]> glance-all;
+    // In a few words, how it is known to run here ("Tested by Valve"); "" where
+    // nothing is known. `runs` is the whole of it.
+    in property <string> runs-brief;
     // The source the page shows is the one Crumpet Store would pick for this device.
     in property <bool> source-pick;
     // What is being installed is changing the system (its package manager is at
@@ -862,6 +878,11 @@ export global Store {
     // until asked (`log-open`).
     in property <string> install-log;
     in-out property <bool> log-open;
+    // What the install under way has done so far, line by line as it happens: the
+    // last lines of it. "" when nothing is being installed.
+    in property <string> install-live;
+    // Write the log on screen into the downloads folder, and say where it went.
+    callback save-install-log();
 
     // --- activity ---------------------------------------------------------------
     // Everything the store is doing and how the last few installs ended; and how
