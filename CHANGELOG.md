@@ -7,6 +7,173 @@ any release may change how something works.
 
 ## Unreleased
 
+## 0.9.0 (2026-12-12)
+
+- A game says how well it suits a TV the same from every shop that sells it: a
+  controller Steam says drives it counts for the copy from GOG too. A Steam game's
+  tile in a list says what its page does, and a game Valve verified on the Steam
+  Deck counts as playable with a controller even where its makers never said so.
+- What Crumpet Store itself warns of on an app's page is named for what it is
+  ("Needs Crumpet Browser", "Pre-release version", "An older version"), and a
+  source's own warning by its first words, where both read "Worth knowing".
+- An app's page shows every source this device has it from, not only games' two
+  stores: Firefox from Flathub also has its tab for the system's own package.
+- On a TV, "TV" on a tile and "TV workable" on a page are said only where something
+  says a controller or a remote drives the app; being a game or a video player is
+  no longer enough.
+- A tile's source is never cut short ("Fla…"): where room is tight, "Installed" and
+  "New version" become a tick and an arrow.
+- A small icon shown large (a TV's preview of the app in focus) is sharp: Flathub's
+  come at twice the size, and one that is still too small is drawn at its own size.
+- A GOG game's page opens with what the game is, not the small print of an offer.
+- Every check beside an app's button has a line under its title, and the Safety tab
+  on a TV no longer says the same things twice.
+- A website's page has no "Files and versions" and no "web" beside its source; the
+  other ways to use the service are under "Other ways".
+- An app's page on a computer and on a phone is laid out as on a TV. The places it
+  can be had from are tabs on a band, each with its price or version (the rest are
+  one press away, side by side under "Compare"); one wide button installs, opens
+  or updates it, and turns into the progress while it does, with "Log" to watch
+  what is being done. Three things worth knowing stand beside it, warnings first,
+  and everything else has a tab of its own: Overview, Add-ons, Manage, Achievements,
+  Files and versions, Safety, Reviews, News and About. A favourite has a gold star
+  by its name.
+- Reviewing a game on Steam from a computer asks what Steam asks, whether you
+  recommend it, in place of stars.
+- On a TV a game's tile shows its picture sharp from the moment it appears. It used
+  to come up as a blur, an icon-sized copy stretched across the tile, until a larger
+  one had been decoded; on a slow machine that took seconds, and tiles passed long
+  ago went blurry again.
+- A TV's on-screen keyboard has its letters where a keyboard at a desk has them, with
+  shift and delete at the two ends of the last row of letters and one row under them
+  of the same few keys every time. A review's words get a key for a new line.
+- Typing on a phone instead is asked for, with the keyboard's last key or "On your
+  phone" where a review is written. Crumpet Store answers on the home network only
+  from then until something is sent or the keyboard is put away.
+- The box a review is written in is larger, keeps what was written, and its button
+  says what it does: "Post to Linux app stores" where Crumpet Store posts it, "Open
+  Steam to post" where the store's own page takes it.
+- Tiles say in one word what an app was made for, joined to where it comes from:
+  TV, Desk or Mobile. What was not made for a TV but works with a remote has "TV"
+  half filled, and a half-filled circle among what is known of it on its page.
+- The home page ends with "You have reached the end", how many rows from how many
+  sources there were, "Back to top" and "Refresh". On a TV it now goes on to that end
+  at all: its page stopped at its first lists.
+- A torrent's page says that it is shared in public and checked as it arrives. A
+  Steam game known not to be yours has "Buy on Steam". An add-on already yours says
+  so. Dates of reviews and news read "3 weeks ago".
+- Settings on a TV say what the setting the remote is on is and does, in a panel
+  beside the list, in the same words as on a desk.
+- On a TV, what is under an app's tabs is laid out to be read from the sofa. Overview
+  has its pictures, what it is, and a strip of apps like it. Safety lists what is
+  known of the app, warnings first, each opening to its whole story, beside the steps
+  an install takes. About has its makers' words and links beside the plain facts.
+  Achievements show how far along you are and each one as a tile.
+- A game's add-ons have a tab of their own on a TV, each a card with its picture and
+  its price, or that you have it.
+- What an app's makers have posted has a News tab on a TV: new versions,
+  announcements and events, with a post's picture or video shown before it is opened.
+  A project on GitHub shows its newest release's notes there.
+- Reviews on a TV are shown store by store, each in its own terms: Steam by how many
+  recommend the game, with each review marked Recommended or Not recommended; GOG
+  and the rest by their stars. Reviews carry on down the page as you read, where the
+  store has more.
+- On a TV, an app's page shows the three things most worth knowing beside its main
+  button, with every one of them one press away, and its figures in its source's own
+  terms: on Steam, the share who recommend it.
+- What an install is doing can be read while it goes: OK on the progress opens its
+  log, which can be saved to a file. The last install's log is under Manage.
+- A paused, waiting or failed install says so where the button is, with Resume, "Take
+  it out" or "Try again" beside it.
+- An app's page has one main button, which is always the next step (Install, Play,
+  Open, Update, or what it needs first), and the rest under tabs: Overview, Files and
+  versions, Safety, Reviews, About, and Manage for what you have. On a TV this replaces
+  the row of look-alike buttons and the "More" list.
+- Where an app comes from several places, its page has a switch between them that
+  says each one's price or version, with the full list and what sets each apart one
+  press away. On a TV the page also says at a glance, on the right, whether it will
+  run and how safe it is.
+- The home page ends, once every source has no more, with "Back to top" and "Refresh".
+- A TV has what the desk and the phone have: the welcome on the first start, the
+  "Demo catalog" mark, "What will happen?" and "Compare side by side" under More on
+  an app's page, a row of recent searches on Home, and in Settings what leaves the
+  device, occasion by occasion.
+- A phone can set similar apps side by side too: the table slides sideways.
+- A game that is on the device from Steam and owned on GOG is one card in the
+  Library, not a second one under "Yours on GOG".
+- The home page goes on for as long as its sources have more to show: coming to its
+  end brings the next of Steam's top sellers, GOG's best sellers and what is popular
+  on Flathub, again and again, until each has no more. It then simply ends. Nothing
+  is fetched before you get there, and something already on the page is not shown
+  twice.
+- On a TV, the words on a game's picture stay readable over the picture's own
+  lettering; the Library's top line says what is waiting for the system when the
+  remote is on it, where it repeated the system's name; and a source's tile shows
+  three different apps.
+- A game sold on both Steam and GOG is one page: a switch beside its buttons goes from
+  one store's copy to the other's, on a TV too ("From: Steam · GOG"), however the page
+  was opened. Its card says it has another source wherever it is shown, the home page
+  shows it once, and the page opens on the copy you have.
+- A game is recognised as the same one at both stores when one of them sells it as a
+  "Game of the Year" or "Definitive" edition.
+- On a TV, the remote starts on today's picks. One press Down leaves them for the
+  first row, whose app is then shown large at the top as on every other row, and the
+  page moves a row at a time from there. Before, the picks covered the first row's
+  preview, and the next press jumped two rows as the picture was swapped out.
+- On a TV, "Continue playing" comes after the first row of things to get, not before it.
+- A TV's Library has the system's own line of buttons ("Update system", "Update
+  firmware", "Restart now" or "Repair") above "Update all" and "Update apps", as a
+  desk's has. "Update apps" is there whenever an app has an update, and the buttons
+  stay in place, greyed, while something is being updated.
+- A TV's tiles under "Browse one source" say what each source is and what it does for
+  you, in its colour, with a few of its apps; Home's "Where your apps come from" says
+  the same on a desk and a phone.
+- On a TV, a game's wide picture fills its tile, with the name under it.
+- Moving about a TV's pages is smoother: a page is no longer rebuilt whenever
+  something finishes in the background, rows off the screen are not drawn, and the
+  highlight no longer re-lays-out a tile's words as it grows.
+- The device's page says what draws the window ("Drawn with"). Where that is without a
+  graphics card, nothing is animated and the wide fades of colour are left flat.
+- Steam games show their pictures far more often. A picture Steam refused for a
+  moment was remembered as "this game has none" for good; now it is asked for
+  again, and a game installed or kept as a favourite gets its picture without its
+  page having to be opened first.
+- Games' pictures are sharper: Steam's lists come with each game's large picture
+  where they had a small strip, a better picture replaces a smaller one kept from
+  before, and GOG's games use their large logo.
+- On a TV, the picture of the app pointed at, and of what is on sale, is drawn at
+  its own size, where a tile's small picture was stretched to four times its size. A
+  game's wide art is shown whole there.
+- Favourites, the day's picks, add-ons and apps with updates ready get their
+  pictures wherever they are listed.
+- Moving through pages is smoother while pictures arrive: they are made ready away
+  from what draws the screen.
+- Updating the system is guarded against being cut off. The device is kept from
+  shutting down, sleeping or closing its lid into sleep while anything is installed.
+  An update is not begun on a low battery, with too little room left, or while another
+  updater is at work, and nothing is installed by itself on the battery. The updater
+  carries on if Crumpet Store is closed or stops, and Cancel no longer stops the
+  system's package manager half way.
+- An update that was cut off (the power went) is noticed the next time: the system's
+  page says so and offers Repair. Failures the updater explained itself (locked, no
+  room, no network) are told in words.
+- A whole-image system (Fedora Kinoite, Silverblue) that comes back from a restart
+  without the update is told so, with the system's own reason, where it used to be
+  asked to restart again and again. A move to a new release of such a system is never
+  begun by "Update automatically".
+- A newer Crumpet Store that was damaged as it was saved, or that does not start, is no
+  longer handed over to: the copy that works keeps running.
+- On Arch, one package is not installed while the system has updates its package lists
+  already know of, which could break others; it says to update the system first.
+- Starting Crumpet Store again while it is already open (from a TV's home screen, say)
+  brings its window to the front, and the launcher stops showing it as starting.
+- A website in a TV's list of apps still opens after Crumpet Browser was updated or
+  renamed: its entry follows the browser to its new file.
+- There is one Crumpet Store in the app list, where `crumpet-fetch` updating it had
+  left a second.
+- A computer whose firmware only ever takes effect at a restart is no longer told
+  "Restart to finish updating" at every check.
+
 ## 0.8.1 (2026-12-11)
 
 - What `crumpet-fetch` installs or removes while Crumpet Store is open shows in the
