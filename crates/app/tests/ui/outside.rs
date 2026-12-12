@@ -61,6 +61,7 @@ fn its_page_offers_the_update_and_says_when_it_did_not_go_in() {
     s.app.open(&s.ui, "apt:harbor");
     assert!(s.store().get_outside_update());
     assert_eq!(s.store().get_outside_change(), "5.0.3+ds1-2ubuntu1 → 5.3.1+ds1-1");
+    s.click("Manage");
     assert!(s.has("Update available  ·  5.0.3+ds1-2ubuntu1 → 5.3.1+ds1-1"));
     s.click("Update harbor");
     assert_eq!(host.streamed.lock().unwrap().len(), 1);

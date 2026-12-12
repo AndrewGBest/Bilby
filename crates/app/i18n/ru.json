@@ -373,7 +373,6 @@
  "HBO and Warner Bros. films and series by subscription.": "Фильмы и сериалы HBO и Warner Bros. по подписке.",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "Передайте его приложению для сторонней установки (AltStore, SideStore, ...)",
  "Headlines from many newspapers.": "Заголовки из множества газет.",
- "Hide other versions and files": "Скрыть другие версии и файлы",
  "Hide steps": "Скрыть шаги",
  "Hide what the updater said": "Скрыть вывод программы обновления",
  "Hide {n} file for other devices": [
@@ -386,7 +385,6 @@
  "How Windows apps run": "Как запускаются приложения Windows",
  "Ideas collected as pictures.": "Идеи, собранные в картинках.",
  "In your browser": "В вашем браузере",
- "In your favourites": "В избранном",
  "Include pre-releases": "Включая предварительные выпуски",
  "Included with {}": "Входит в {}",
  "Independent games, many playable in the browser.": "Независимые игры, многие — прямо в браузере.",
@@ -585,7 +583,6 @@
  "Or sign in to Steam in a browser (Crumpet Browser)": "Или войдите в Steam через браузер (Crumpet Browser)",
  "Or type a folder's full path and press Enter": "Или введите полный путь к папке и нажмите Enter",
  "Other devices": "Другие устройства",
- "Other versions and files": "Другие версии и файлы",
  "Other ways to use {}": "Другие способы использовать {}",
  "Owned": "Уже есть",
  "PIN": "PIN",
@@ -2759,5 +2756,11 @@
   "{n} неделю назад",
   "{n} недели назад",
   "{n} недель назад"
- ]
+ ],
+ "Close the list of sources": "Закрыть список источников",
+ "Close the log": "Закрыть журнал",
+ "Favourite": "Избранное",
+ "Reviews on {}": "Отзывы в {}",
+ "Say whether you recommend it first.": "Сначала укажите, рекомендуете ли вы это.",
+ "on this device": "на этом устройстве"
 }

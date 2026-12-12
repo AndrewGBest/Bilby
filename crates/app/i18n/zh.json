@@ -373,7 +373,6 @@
  "HBO and Warner Bros. films and series by subscription.": "订阅观看 HBO 和 Warner Bros. 的电影和剧集。",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "交给你的侧载应用（AltStore、SideStore 等）",
  "Headlines from many newspapers.": "多家报纸的头条。",
- "Hide other versions and files": "隐藏其他版本和文件",
  "Hide steps": "隐藏步骤",
  "Hide what the updater said": "隐藏更新程序的输出",
  "Hide {n} file for other devices": [
@@ -384,7 +383,6 @@
  "How Windows apps run": "Windows 应用的运行方式",
  "Ideas collected as pictures.": "以图片收集灵感。",
  "In your browser": "在浏览器中",
- "In your favourites": "已收藏",
  "Include pre-releases": "包含预发布版",
  "Included with {}": "包含在 {} 中",
  "Independent games, many playable in the browser.": "独立游戏，许多可在浏览器中玩。",
@@ -581,7 +579,6 @@
  "Or sign in to Steam in a browser (Crumpet Browser)": "或在浏览器（Crumpet Browser）中登录 Steam",
  "Or type a folder's full path and press Enter": "或输入文件夹的完整路径并按 Enter",
  "Other devices": "其他设备",
- "Other versions and files": "其他版本和文件",
  "Other ways to use {}": "使用 {} 的其他方式",
  "Owned": "已拥有",
  "PIN": "PIN",
@@ -2677,5 +2674,11 @@
  "Posted to {}, under your account there.": "已发布到 {}，使用您在那里的账户。",
  "{n} week ago": [
   "{n} 周前"
- ]
+ ],
+ "Close the list of sources": "关闭来源列表",
+ "Close the log": "关闭日志",
+ "Favourite": "收藏",
+ "Reviews on {}": "{} 上的评价",
+ "Say whether you recommend it first.": "请先说明你是否推荐它。",
+ "on this device": "已在此设备上"
 }

@@ -168,6 +168,10 @@ msgctxt "AchievementsPanel"
 msgid "Achievements"
 msgstr "Logros"
 
+msgctxt "DetailsBody"
+msgid "Achievements"
+msgstr "Logros"
+
 msgctxt "TvShell"
 msgid "Achievements"
 msgstr "Logros"
@@ -220,6 +224,10 @@ msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "Añadir a Favoritos los juegos de tu lista de deseos"
 
+msgctxt "DetailsBody"
+msgid "Add-on for"
+msgstr "Complemento de"
+
 msgctxt "TvShell"
 msgid "Add-on for"
 msgstr "Complemento de"
@@ -229,6 +237,10 @@ msgid "Add-on for {}"
 msgstr "Complemento de {}"
 
 msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "Complementos"
+
+msgctxt "DetailsBody"
 msgid "Add-ons"
 msgstr "Complementos"
 
@@ -296,6 +308,10 @@ msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "Todas las fuentes"
 
+msgctxt "DetailsBody"
+msgid "All {} things about it"
+msgstr "Las {} cosas sobre ella"
+
 msgctxt "TvShell"
 msgid "All {} things about it"
 msgstr "Las {} cosas sobre ella"
@@ -328,17 +344,9 @@ msgctxt "TvShell"
 msgid "Always"
 msgstr "Siempre"
 
-msgctxt "DetailsBody"
-msgid "An add-on for {}. It is of no use without it."
-msgstr "Un complemento para {}. No sirve de nada sin ella."
-
 msgctxt "TvShell"
 msgid "An add-on for {}. It is of no use without it."
 msgstr "Un complemento para {}. No sirve de nada sin ella."
-
-msgctxt "DetailsBody"
-msgid "An add-on for {}. It needs that game to be of any use."
-msgstr "Un complemento para {}. Necesita ese juego para servir de algo."
 
 msgctxt "TvShell"
 msgid "An add-on for {}. It needs that game to be of any use."
@@ -492,6 +500,10 @@ msgctxt "OptionCard"
 msgid "Best for this device"
 msgstr "Lo mejor para este dispositivo"
 
+msgctxt "SourceTabs"
+msgid "Best here"
+msgstr "La mejor aquí"
+
 msgctxt "TvShell"
 msgid "Best here"
 msgstr "La mejor aquí"
@@ -547,6 +559,10 @@ msgstr "Explorando"
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "Compilar e instalar"
+
+msgctxt "DetailsBody"
+msgid "Buy anyway"
+msgstr "Comprar de todos modos"
 
 msgctxt "TvShell"
 msgid "Buy anyway"
@@ -784,6 +800,10 @@ msgctxt "TvShell"
 msgid "Clear what has finished"
 msgstr "Quitar lo que ha terminado"
 
+msgctxt "DetailsBody"
+msgid "Close"
+msgstr "Cerrar"
+
 msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "Cerrar"
@@ -796,11 +816,19 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "Cerrar"
 
+msgctxt "DetailsBody"
+msgid "Close the list of sources"
+msgstr "Cerrar la lista de fuentes"
+
+msgctxt "DetailsBody"
+msgid "Close the log"
+msgstr "Cerrar el registro"
+
 msgctxt "TvShell"
 msgid "Code to scan with a phone on the same network"
 msgstr "Código para escanear con un teléfono en la misma red"
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Comes from {}"
 msgstr "Viene de {}"
 
@@ -811,6 +839,10 @@ msgstr "Incluido"
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Comando"
+
+msgctxt "SourceTabs"
+msgid "Compare"
+msgstr "Comparar"
 
 msgctxt "TvShell"
 msgid "Compare"
@@ -1060,6 +1092,10 @@ msgctxt "TvShell"
 msgid "Crumpet Store's choice"
 msgstr "Elección de Crumpet Store"
 
+msgctxt "DetailsBody"
+msgid "DESKTOP APP"
+msgstr "APP DE ESCRITORIO"
+
 msgctxt "TvShell"
 msgid "DESKTOP APP"
 msgstr "APP DE ESCRITORIO"
@@ -1184,6 +1220,10 @@ msgctxt "TvShell"
 msgid "Download {}"
 msgstr "Descargar {}"
 
+msgctxt "DetailsBody"
+msgid "Downloading  ·  {}%"
+msgstr "Descargando  ·  {}%"
+
 msgctxt "TvShell"
 msgid "Downloading  ·  {}%"
 msgstr "Descargando  ·  {}%"
@@ -1280,6 +1320,10 @@ msgctxt "TvShell"
 msgid "Family mode: nothing for adults is shown anywhere"
 msgstr "Modo familiar: no se muestra nada para adultos en ningún lugar"
 
+msgctxt "DetailsBody"
+msgid "Favourite"
+msgstr "Favorito"
+
 msgctxt "LibraryBody"
 msgid "Favourites"
 msgstr "Favoritos"
@@ -1304,15 +1348,15 @@ msgctxt "TvShell"
 msgid "Fetching what people wrote…"
 msgstr "Trayendo lo que escribió la gente…"
 
+msgctxt "DetailsBody"
+msgid "Files and versions"
+msgstr "Archivos y versiones"
+
 msgctxt "TvShell"
 msgid "Files and versions"
 msgstr "Archivos y versiones"
 
 msgctxt "DetailsBody"
-msgid "Files that won't work on this device"
-msgstr "Archivos que no funcionan en este dispositivo"
-
-msgctxt "MoreLink"
 msgid "Files that won't work on this device"
 msgstr "Archivos que no funcionan en este dispositivo"
 
@@ -1392,6 +1436,10 @@ msgctxt "SettingsWords"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "Fotogramas por segundo y temperaturas, dibujados sobre la aplicación por MangoHud."
 
+msgctxt "DetailsBody"
+msgid "Free"
+msgstr "Gratis"
+
 msgctxt "TvShell"
 msgid "Free"
 msgstr "Gratis"
@@ -1408,10 +1456,6 @@ msgctxt "SimilarPanel"
 msgid "From"
 msgstr "De"
 
-msgctxt "SourceRow"
-msgid "From"
-msgstr "De"
-
 msgctxt "TvShell"
 msgid "From"
 msgstr "De"
@@ -1423,6 +1467,10 @@ msgstr "De sus creadores"
 msgctxt "TvShell"
 msgid "From its makers"
 msgstr "De sus creadores"
+
+msgctxt "SourceTabs"
+msgid "From {}"
+msgstr "De {}"
 
 msgctxt "TvShell"
 msgid "From {}"
@@ -1472,6 +1520,10 @@ msgctxt "TvShell"
 msgid "General"
 msgstr "General"
 
+msgctxt "DetailsBody"
+msgid "Get anyway"
+msgstr "Obtener de todos modos"
+
 msgctxt "TvShell"
 msgid "Get anyway"
 msgstr "Obtener de todos modos"
@@ -1508,17 +1560,9 @@ msgctxt "SourceRow"
 msgid "Hide"
 msgstr "Ocultar"
 
-msgctxt "MoreLink"
-msgid "Hide other versions and files"
-msgstr "Ocultar otras versiones y archivos"
-
 msgctxt "VerdictLine"
 msgid "Hide security details"
 msgstr "Ocultar detalles de seguridad"
-
-msgctxt "MoreLink"
-msgid "Hide steps"
-msgstr "Ocultar pasos"
 
 msgctxt "OptionCard"
 msgid "Hide steps"
@@ -1549,12 +1593,6 @@ msgid "Hide what the updater said"
 msgstr "Ocultar lo que dijo el actualizador"
 
 msgctxt "DetailsBody"
-msgid "Hide {n} file for other devices"
-msgid_plural "Hide {n} files for other devices"
-msgstr[0] "Ocultar {n} archivo para otros dispositivos"
-msgstr[1] "Ocultar {n} archivos para otros dispositivos"
-
-msgctxt "MoreLink"
 msgid "Hide {n} file for other devices"
 msgid_plural "Hide {n} files for other devices"
 msgstr[0] "Ocultar {n} archivo para otros dispositivos"
@@ -1595,10 +1633,6 @@ msgstr "Cómo pedir a Internet Archive que retire esto"
 msgctxt "SettingsWords"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Crumpet Store adds none. The key is kept in Crumpet Store's settings file on this device."
 msgstr "Si usas Prowlarr o Jackett, una búsqueda también puede preguntarle, y con él a todos los sitios de torrents que hayas configurado allí. Indica su dirección y la clave de API de sus propios ajustes. Qué sitios se buscan se decide allí: Crumpet Store no añade ninguno. La clave se guarda en el archivo de ajustes de Crumpet Store en este dispositivo."
-
-msgctxt "DetailsBody"
-msgid "In your favourites"
-msgstr "En tus favoritos"
 
 msgctxt "SettingsCards"
 msgid "Include pre-releases"
@@ -1696,13 +1730,17 @@ msgctxt "SettingsWords"
 msgid "Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Los instaladores y otros archivos que Crumpet Store descarga se guardan aquí. Las apps que funcionan como un solo archivo (AppImage) se mueven después a la carpeta Applications de tu carpeta personal; los paquetes, los Flatpak y las apps de tiendas van adonde los pone tu sistema."
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Installing from {}"
 msgstr "Instalando desde {}"
 
 msgctxt "TvShell"
 msgid "Installing updates"
 msgstr "Instalando actualizaciones"
+
+msgctxt "DetailsBody"
+msgid "Installing {}"
+msgstr "Instalando {}"
 
 msgctxt "TvShell"
 msgid "Installing {}"
@@ -1720,9 +1758,17 @@ msgctxt "SettingsCards"
 msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
 msgstr "Incluye listas hechas por otros: la de AreWeAntiCheatYet (MIT), los hosts de StevenBlack con listas de Tiuxo y brijrajparmar27 (CC BY 4.0), la de Block List Project y el Chrome UX Report de Google (CC BY 4.0). Los informes de ProtonDB se consultan donde se muestran."
 
+msgctxt "DetailsBody"
+msgid "It carries on from where it stopped."
+msgstr "Sigue desde donde se detuvo."
+
 msgctxt "TvShell"
 msgid "It carries on from where it stopped."
 msgstr "Sigue desde donde se detuvo."
+
+msgctxt "DetailsBody"
+msgid "It carries on if you leave this page."
+msgstr "Sigue aunque salgas de esta página."
 
 msgctxt "TvShell"
 msgid "It carries on if you leave this page."
@@ -1744,9 +1790,17 @@ msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "Se envía a:"
 
+msgctxt "DetailsBody"
+msgid "It starts when the download before it has finished."
+msgstr "Empieza cuando termine la descarga anterior."
+
 msgctxt "TvShell"
 msgid "It starts when the download before it has finished."
 msgstr "Empieza cuando termine la descarga anterior."
+
+msgctxt "DetailsBody"
+msgid "It will finish first: stopping now could leave the system half-changed."
+msgstr "Terminará primero: detenerlo ahora podría dejar el sistema a medio cambiar."
 
 msgctxt "TvShell"
 msgid "It will finish first: stopping now could leave the system half-changed."
@@ -1962,6 +2016,10 @@ msgctxt "VideoOverlay"
 msgid "Loading the video…"
 msgstr "Cargando el vídeo…"
 
+msgctxt "DetailsBody"
+msgid "Log"
+msgstr "Registro"
+
 msgctxt "TvShell"
 msgid "Log"
 msgstr "Registro"
@@ -1973,6 +2031,10 @@ msgstr "Buscar actualizaciones mientras Crumpet Store siga abierto"
 msgctxt "TvShell"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Buscar actualizaciones mientras Crumpet Store siga abierto"
+
+msgctxt "DetailsBody"
+msgid "Looking it up…"
+msgstr "Buscándolo…"
 
 msgctxt "TvShell"
 msgid "Looking it up…"
@@ -2001,6 +2063,10 @@ msgstr "Creado por"
 msgctxt "TvShell"
 msgid "Made by"
 msgstr "Creado por"
+
+msgctxt "DetailsBody"
+msgid "Manage"
+msgstr "Gestionar"
 
 msgctxt "SourcesPanel"
 msgid "Manage"
@@ -2110,6 +2176,10 @@ msgctxt "TvShell"
 msgid "New version"
 msgstr "Nueva versión"
 
+msgctxt "DetailsBody"
+msgid "News"
+msgstr "Novedades"
+
 msgctxt "TvShell"
 msgid "News"
 msgstr "Novedades"
@@ -2154,6 +2224,10 @@ msgctxt "SettingsWords"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again."
 msgstr "Ninguna todavía. Cuando una instalación acepte una licencia por ti (winget, o un programa de Windows preparado con Proton), Crumpet Store te la muestra antes y pregunta, y luego la lista aquí para volver a leerla."
 
+msgctxt "DetailsBody"
+msgid "Not available here"
+msgstr "No disponible aquí"
+
 msgctxt "TvShell"
 msgid "Not available here"
 msgstr "No disponible aquí"
@@ -2190,9 +2264,17 @@ msgctxt "VotePanel"
 msgid "Not now"
 msgstr "Ahora no"
 
+msgctxt "DetailsBody"
+msgid "Not playable here"
+msgstr "No se puede jugar aquí"
+
 msgctxt "TvShell"
 msgid "Not playable here"
 msgstr "No se puede jugar aquí"
+
+msgctxt "ReviewForm"
+msgid "Not recommended"
+msgstr "No recomendado"
 
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
@@ -2494,17 +2576,21 @@ msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "Otros dispositivos"
 
-msgctxt "MoreLink"
-msgid "Other versions and files"
-msgstr "Otras versiones y archivos"
-
 msgctxt "FamilyPanel"
 msgid "Other ways to use {}"
 msgstr "Otras formas de usar {}"
 
+msgctxt "DetailsBody"
+msgid "Overview"
+msgstr "Resumen"
+
 msgctxt "TvShell"
 msgid "Overview"
 msgstr "Resumen"
+
+msgctxt "DetailsBody"
+msgid "PHONE APP"
+msgstr "APP DE MÓVIL"
 
 msgctxt "TvShell"
 msgid "PHONE APP"
@@ -2574,9 +2660,17 @@ msgctxt "TvShell"
 msgid "Pause the download"
 msgstr "Pausar la descarga"
 
+msgctxt "DetailsBody"
+msgid "Paused"
+msgstr "En pausa"
+
 msgctxt "TvShell"
 msgid "Paused"
 msgstr "En pausa"
+
+msgctxt "DetailsBody"
+msgid "Paused  ·  {}%"
+msgstr "En pausa  ·  {}%"
 
 msgctxt "TvShell"
 msgid "Paused  ·  {}%"
@@ -2770,6 +2864,10 @@ msgctxt "TvShell"
 msgid "Queued"
 msgstr "En cola"
 
+msgctxt "DetailsBody"
+msgid "Queued  ·  waiting its turn"
+msgstr "En cola  ·  esperando su turno"
+
 msgctxt "TvShell"
 msgid "Queued  ·  waiting its turn"
 msgstr "En cola  ·  esperando su turno"
@@ -2901,6 +2999,10 @@ msgstr "Recomendar las apps que todos conocen, en Inicio y en las búsquedas"
 msgctxt "SettingsCards"
 msgid "Recommendations"
 msgstr "Recomendaciones"
+
+msgctxt "ReviewForm"
+msgid "Recommended"
+msgstr "Recomendado"
 
 msgctxt "SettingsCards"
 msgid "Record achievements in GOG games"
@@ -3094,6 +3196,10 @@ msgctxt "TvShell"
 msgid "Review: {}"
 msgstr "Reseña: {}"
 
+msgctxt "DetailsBody"
+msgid "Reviews"
+msgstr "Reseñas"
+
 msgctxt "TvShell"
 msgid "Reviews"
 msgstr "Reseñas"
@@ -3122,9 +3228,17 @@ msgctxt "TvShell"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "Las reseñas las escriben en Steam personas que tienen el juego."
 
+msgctxt "DetailsBody"
+msgid "Reviews on {}"
+msgstr "Reseñas en {}"
+
 msgctxt "SettingsCards"
 msgid "Reviews you wrote"
 msgstr "Reseñas que escribiste"
+
+msgctxt "DetailsBody"
+msgid "Safety"
+msgstr "Seguridad"
 
 msgctxt "TvShell"
 msgid "Safety"
@@ -3153,6 +3267,10 @@ msgstr "Guardar mi lista de apps en un archivo"
 msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "Guardar mi lista de apps en un archivo"
+
+msgctxt "DetailsBody"
+msgid "Save to a file"
+msgstr "Guardar en un archivo"
 
 msgctxt "TvShell"
 msgid "Save to a file"
@@ -3294,11 +3412,11 @@ msgctxt "SaleBanner"
 msgid "See all {0} in {1}"
 msgstr "Ver todo ({0}) en {1}"
 
-msgctxt "SafetyPanel"
+msgctxt "DetailsBody"
 msgid "See it on {}"
 msgstr "Verla en {}"
 
-msgctxt "SourceRow"
+msgctxt "SafetyPanel"
 msgid "See it on {}"
 msgstr "Verla en {}"
 
@@ -3306,7 +3424,7 @@ msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "Verla en {}"
 
-msgctxt "SourceRow"
+msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "Verla allí"
 
@@ -3318,21 +3436,17 @@ msgctxt "DetailsBody"
 msgid "See review {} where it was written"
 msgstr "Ver la reseña {} donde se escribió"
 
-msgctxt "DetailsBody"
-msgid "See the app"
-msgstr "Ver la aplicación"
-
 msgctxt "TvShell"
 msgid "See the app"
 msgstr "Ver la aplicación"
 
-msgctxt "DetailsBody"
-msgid "See the game"
-msgstr "Ver el juego"
-
 msgctxt "TvShell"
 msgid "See the game"
 msgstr "Ver el juego"
+
+msgctxt "DetailsBody"
+msgid "See the log"
+msgstr "Ver el registro"
 
 msgctxt "TvShell"
 msgid "See the log"
@@ -3353,6 +3467,10 @@ msgstr "Ver qué ocupa espacio"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "Ver qué trajo esta descarga que se pueda instalar"
+
+msgctxt "DetailsBody"
+msgid "See {}"
+msgstr "Ver {}"
 
 msgctxt "TvShell"
 msgid "See {}"
@@ -3587,12 +3705,6 @@ msgid "Show what the updater said"
 msgstr "Mostrar lo que dijo el actualizador"
 
 msgctxt "DetailsBody"
-msgid "Show {n} file for other devices"
-msgid_plural "Show {n} files for other devices"
-msgstr[0] "Mostrar {n} archivo para otros dispositivos"
-msgstr[1] "Mostrar {n} archivos para otros dispositivos"
-
-msgctxt "MoreLink"
 msgid "Show {n} file for other devices"
 msgid_plural "Show {n} files for other devices"
 msgstr[0] "Mostrar {n} archivo para otros dispositivos"
@@ -3910,6 +4022,10 @@ msgctxt "TvShell"
 msgid "Storage"
 msgstr "Almacenamiento"
 
+msgctxt "DetailsBody"
+msgid "Store page"
+msgstr "Página de la tienda"
+
 msgctxt "TvShell"
 msgid "Store page"
 msgstr "Página de la tienda"
@@ -3926,7 +4042,7 @@ msgctxt "SettingsWords"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "Desactiva cualquier lugar del que no quieras apps. Así queda fuera de las búsquedas y de la página de inicio; una app de ese lugar aún se puede abrir con su enlace."
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Switch to {}"
 msgstr "Cambiar a {}"
 
@@ -3958,9 +4074,17 @@ msgctxt "SourceChip"
 msgid "TV"
 msgstr "TV"
 
+msgctxt "DetailsBody"
+msgid "TV READY"
+msgstr "LISTA PARA TV"
+
 msgctxt "TvShell"
 msgid "TV READY"
 msgstr "LISTA PARA TV"
+
+msgctxt "DetailsBody"
+msgid "TV WORKABLE"
+msgstr "USABLE EN TV"
 
 msgctxt "TvShell"
 msgid "TV WORKABLE"
@@ -3973,6 +4097,10 @@ msgstr "Lista para TV"
 msgctxt "SourceChip"
 msgid "TV workable"
 msgstr "Usable en TV"
+
+msgctxt "DetailsBody"
+msgid "Take it out"
+msgstr "Quitarlo de la cola"
 
 msgctxt "TvShell"
 msgid "Take it out"
@@ -4574,6 +4702,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "Qué pasa cuando instalo {}"
 
+msgctxt "DetailsBody"
+msgid "What is known about it"
+msgstr "Lo que se sabe de ella"
+
 msgctxt "TvShell"
 msgid "What is known about it"
 msgstr "Lo que se sabe de ella"
@@ -4622,13 +4754,13 @@ msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "Lo que dijo el actualizador se guarda en {}"
 
-msgctxt "TvShell"
+msgctxt "DetailsBody"
 msgid "What will happen when you install"
 msgstr "Qué pasará al instalar"
 
-msgctxt "MoreLink"
-msgid "What will happen?"
-msgstr "¿Qué pasará?"
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "Qué pasará al instalar"
 
 msgctxt "OptionCard"
 msgid "What will happen?"
@@ -4681,6 +4813,10 @@ msgstr "Dónde se guardan los inicios de sesión"
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "Punto del vídeo"
+
+msgctxt "DetailsBody"
+msgid "Where to get {}"
+msgstr "Dónde conseguir {}"
 
 msgctxt "TvShell"
 msgid "Where to get {}"
@@ -4894,9 +5030,17 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "la más reciente"
 
+msgctxt "DetailsBody"
+msgid "not on this device yet"
+msgstr "aún no está en este dispositivo"
+
 msgctxt "TvShell"
 msgid "not on this device yet"
 msgstr "aún no está en este dispositivo"
+
+msgctxt "DetailsBody"
+msgid "on this device"
+msgstr "en este dispositivo"
 
 msgctxt "Figures"
 msgid "on {}"
@@ -5042,9 +5186,17 @@ msgctxt "SamePanel"
 msgid "{} from {}"
 msgstr "{} de {}"
 
+msgctxt "DetailsBody"
+msgid "{} keeps no ratings or download counts."
+msgstr "{} no guarda valoraciones ni recuentos de descargas."
+
 msgctxt "TvShell"
 msgid "{} keeps no ratings or download counts."
 msgstr "{} no guarda valoraciones ni recuentos de descargas."
+
+msgctxt "SourceTabs"
+msgid "{} more"
+msgstr "{} más"
 
 msgctxt "TvShell"
 msgid "{} more"

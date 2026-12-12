@@ -373,7 +373,6 @@
  "HBO and Warner Bros. films and series by subscription.": "HBO とワーナー・ブラザースの映画とドラマをサブスクリプションで。",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "サイドローディング用アプリ（AltStore、SideStore など）に渡します",
  "Headlines from many newspapers.": "さまざまな新聞の見出し。",
- "Hide other versions and files": "ほかのバージョンとファイルを隠す",
  "Hide steps": "手順を隠す",
  "Hide what the updater said": "アップデーターの出力を隠す",
  "Hide {n} file for other devices": [
@@ -384,7 +383,6 @@
  "How Windows apps run": "Windows アプリの動かし方",
  "Ideas collected as pictures.": "画像で集めるアイデア。",
  "In your browser": "ブラウザーで",
- "In your favourites": "お気に入りに登録済み",
  "Include pre-releases": "プレリリース版を含める",
  "Included with {}": "{} に含まれます",
  "Independent games, many playable in the browser.": "インディーゲーム。多くはブラウザーで遊べます。",
@@ -581,7 +579,6 @@
  "Or sign in to Steam in a browser (Crumpet Browser)": "またはブラウザー（Crumpet Browser）で Steam にサインイン",
  "Or type a folder's full path and press Enter": "またはフォルダーのフルパスを入力して Enter キーを押してください",
  "Other devices": "ほかのデバイス",
- "Other versions and files": "ほかのバージョンとファイル",
  "Other ways to use {}": "{} のほかの使い方",
  "Owned": "所有済み",
  "PIN": "PIN",
@@ -2677,5 +2674,11 @@
  "Posted to {}, under your account there.": "{} に、そちらのあなたのアカウントで投稿しました。",
  "{n} week ago": [
   "{n} 週間前"
- ]
+ ],
+ "Close the list of sources": "入手先の一覧を閉じる",
+ "Close the log": "ログを閉じる",
+ "Favourite": "お気に入り",
+ "Reviews on {}": "{} のレビュー",
+ "Say whether you recommend it first.": "まず、おすすめするかどうかを選んでください。",
+ "on this device": "このデバイスにあります"
 }

@@ -373,7 +373,6 @@
  "HBO and Warner Bros. films and series by subscription.": "सदस्यता पर HBO और Warner Bros. की फ़िल्में और सीरीज़।",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "इसे अपने साइडलोडिंग ऐप (AltStore, SideStore, ...) को दें",
  "Headlines from many newspapers.": "कई अख़बारों की सुर्खियाँ।",
- "Hide other versions and files": "अन्य वर्शन और फ़ाइलें छिपाएँ",
  "Hide steps": "चरण छिपाएँ",
  "Hide what the updater said": "अपडेटर का संदेश छिपाएँ",
  "Hide {n} file for other devices": [
@@ -385,7 +384,6 @@
  "How Windows apps run": "Windows ऐप कैसे चलते हैं",
  "Ideas collected as pictures.": "चित्रों के रूप में जमा किए गए आइडिया।",
  "In your browser": "आपके ब्राउज़र में",
- "In your favourites": "आपके पसंदीदा में",
  "Include pre-releases": "प्री-रिलीज़ शामिल करें",
  "Included with {}": "{} में शामिल",
  "Independent games, many playable in the browser.": "इंडी गेम, जिनमें से कई ब्राउज़र में खेले जा सकते हैं।",
@@ -583,7 +581,6 @@
  "Or sign in to Steam in a browser (Crumpet Browser)": "या ब्राउज़र (Crumpet Browser) में Steam में साइन इन करें",
  "Or type a folder's full path and press Enter": "या फ़ोल्डर का पूरा पाथ लिखें और Enter दबाएँ",
  "Other devices": "दूसरे डिवाइस",
- "Other versions and files": "अन्य वर्शन और फ़ाइलें",
  "Other ways to use {}": "{} इस्तेमाल करने के अन्य तरीके",
  "Owned": "आपके पास है",
  "PIN": "PIN",
@@ -2718,5 +2715,11 @@
  "{n} week ago": [
   "{n} सप्ताह पहले",
   "{n} सप्ताह पहले"
- ]
+ ],
+ "Close the list of sources": "स्रोतों की सूची बंद करें",
+ "Close the log": "लॉग बंद करें",
+ "Favourite": "पसंदीदा",
+ "Reviews on {}": "{} पर समीक्षाएँ",
+ "Say whether you recommend it first.": "पहले बताएँ कि आप इसकी सिफ़ारिश करते हैं या नहीं।",
+ "on this device": "इस डिवाइस पर"
 }

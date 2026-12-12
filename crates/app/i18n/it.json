@@ -373,7 +373,6 @@
  "HBO and Warner Bros. films and series by subscription.": "Film e serie HBO e Warner Bros. in abbonamento.",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "Passa il file alla tua app di sideloading (AltStore, SideStore, ...)",
  "Headlines from many newspapers.": "Titoli da molti giornali.",
- "Hide other versions and files": "Nascondi altre versioni e file",
  "Hide steps": "Nascondi i passaggi",
  "Hide what the updater said": "Nascondi cosa ha detto l'aggiornamento",
  "Hide {n} file for other devices": [
@@ -385,7 +384,6 @@
  "How Windows apps run": "Come vengono eseguite le app Windows",
  "Ideas collected as pictures.": "Idee raccolte in immagini.",
  "In your browser": "Nel tuo browser",
- "In your favourites": "Nei tuoi preferiti",
  "Include pre-releases": "Includi le versioni preliminari",
  "Included with {}": "Incluso con {}",
  "Independent games, many playable in the browser.": "Giochi indipendenti, molti giocabili nel browser.",
@@ -583,7 +581,6 @@
  "Or sign in to Steam in a browser (Crumpet Browser)": "Oppure accedi a Steam in un browser (Crumpet Browser)",
  "Or type a folder's full path and press Enter": "Oppure digita il percorso completo di una cartella e premi Invio",
  "Other devices": "Altri dispositivi",
- "Other versions and files": "Altre versioni e file",
  "Other ways to use {}": "Altri modi per usare {}",
  "Owned": "Posseduto",
  "PIN": "PIN",
@@ -2718,5 +2715,11 @@
  "{n} week ago": [
   "{n} settimana fa",
   "{n} settimane fa"
- ]
+ ],
+ "Close the list of sources": "Chiudi l’elenco delle fonti",
+ "Close the log": "Chiudi il registro",
+ "Favourite": "Preferito",
+ "Reviews on {}": "Recensioni su {}",
+ "Say whether you recommend it first.": "Di’ prima se lo consigli.",
+ "on this device": "su questo dispositivo"
 }

@@ -86,6 +86,7 @@ fn a_gog_games_saves_are_kept_in_step_with_gogs_cloud_and_never_overwritten_unas
     std::fs::write(game.join("Saves").join("slot1.sav"), "played here again").unwrap();
     s.store().invoke_cloud_saves_sync(0);
     assert!(s.store().get_cloud_saves_differ(), "{}", s.store().get_cloud_saves());
+    s.click("Manage");
     assert!(s.has("Keep this device's saves") && s.has("Keep the cloud's saves"));
     assert_eq!(std::fs::read_to_string(game.join("Saves").join("slot1.sav")).unwrap(), "played here again");
     // The cloud's kept: brought here, and this device's put aside first.
@@ -471,6 +472,7 @@ fn licences_an_install_accepts_are_shown_asked_about_once_and_kept_to_read() {
         on_page[1],
         ("Microsoft's core fonts licence (corefonts)".into(), "https://corefonts.sourceforge.net/eula.htm".into())
     );
+    s.click("Safety");
     assert!(s.has("Read Microsoft's core fonts licence (corefonts)"));
     // Install: asked first, with each to read; Cancel accepts nothing.
     s.store().invoke_install(0);
@@ -569,6 +571,7 @@ fn a_steam_games_page_shows_which_achievements_the_person_has() {
     assert!(!rows[1].earned && rows[1].rarity == "4.3% of players have it", "{}", rows[1].rarity);
     assert_eq!(s.store().get_achievements_hidden(), "1 hidden achievement is left to find.");
     // Each row is read out whole: what earns it, and how rare it is.
+    s.click("Achievements");
     assert!(s.has("Better Together. Finish a chamber with a friend. Not earned yet. 4.3% of players have it"));
 
     // A game the account does not own: nothing asked, nothing left over.

@@ -17,6 +17,8 @@ fn star_ratings_are_shown_where_known_and_can_be_turned_off() {
     assert_eq!(unrated.rating, "", "no rating is invented for an app the service does not know");
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_app().rating, "4.6");
+    // (Among the figures under About; the band has the two its source is known by.)
+    s.click("About");
     assert!(s.has("★ 4.6 821 ratings"));
 
     // Settings: off means gone from the screen straight away, and remembered.
@@ -46,6 +48,7 @@ fn each_app_shows_the_signs_of_use_its_source_has_and_no_others() {
     assert!(app.verified);
     assert_eq!((app.downloads.as_str(), app.downloads_note.as_str()), ("1.3M downloads", "in total"));
     assert_eq!(app.popularity, "41k installs a month");
+    s.click("Reviews");
     assert!(s.has("4.6 out of 5, from 821 ratings") && s.has("Quillpad contributors  ✓ verified"));
 
     // GitHub: stars and how often its recent files were downloaded; no rating, nobody confirmed.
@@ -94,6 +97,7 @@ fn written_reviews_appear_only_for_apps_that_have_them() {
     // (The day is said as people say it, "5 weeks ago", which depends on today.)
     assert!(first.meta.starts_with("Marta  ·  ") && first.meta.ends_with(" ago  ·  version 4.2.0"), "{}", first.meta);
     assert_eq!(reviews.row_data(2).unwrap().stars, "★★☆☆☆");
+    s.click("Reviews");
     assert!(s.has("Ratings and reviews"));
 
     // An app it does not know: no section, and the last app's reviews do not linger.
@@ -115,6 +119,7 @@ fn a_review_can_be_written_on_an_apps_page_and_sent_from_there() {
     let places = s.store().get_review_places();
     assert_eq!(places.row_count(), 1, "the ratings service the Linux app stores share");
     assert!(places.row_data(0).unwrap().from_here && places.row_data(0).unwrap().chosen);
+    s.click("Reviews");
     assert!(!s.has("Title of your review"));
     s.click("Write a review");
     assert!(s.has("Title of your review") && s.has("Your review") && s.has("Name to show next to your review"));
@@ -176,6 +181,14 @@ fn a_review_of_a_steam_or_gog_game_is_posted_there_for_the_person() {
     let place = s.store().get_review_places().row_data(0).unwrap();
     assert!(place.note.starts_with("Posted on Steam itself, in public, under your Steam account."), "{}", place.note);
     assert!(!s.store().get_review_copies() && !s.store().get_review_titled(), "nothing to paste, no title on Steam");
+    // Steam keeps no stars: the form asks what Steam asks, and nothing is sent
+    // before it is answered.
+    assert!(s.store().get_review_by_verdict());
+    s.click("Reviews");
+    s.click("Write a review");
+    assert!(s.has("Recommended") && s.has("Not recommended") && !s.has("5 stars"));
+    s.store().invoke_send_review(0, "".into(), "A farm, a town and all the time in the world.".into(), "".into());
+    assert_eq!(s.store().get_review_problem(), "Say whether you recommend it first.");
     // Too short a review goes nowhere.
     s.store().invoke_send_review(5, "".into(), "Good".into(), "".into());
     assert!(!s.store().get_review_problem().is_empty());
@@ -206,6 +219,7 @@ fn a_review_of_a_steam_or_gog_game_is_posted_there_for_the_person() {
     // GOG shows a title with a review, so one is asked for, and goes with it.
     s.app.offer_review_at(&s.ui, vec![gog]);
     assert_eq!(s.store().get_review_button(), "Post to GOG");
+    assert!(!s.store().get_review_by_verdict(), "GOG takes stars");
     assert!(s.store().get_review_titled());
     s.store().invoke_send_review(4, "".into(), "Dark, slow and worth every hour of it.".into(), "".into());
     assert_eq!(s.store().get_review_problem(), "Give your review a short title.");

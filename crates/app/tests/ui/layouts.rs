@@ -120,11 +120,18 @@ fn tab_reaches_everything_that_can_be_pressed() {
         s.app.open(&s.ui, "github:tidewave/tidewave");
         walk("app page");
         // (What each is called once it is open.)
-        for (label, open, opened) in [
-            ("Other versions and files", "Other versions and files", "versions"),
-            ("Show the security details", "Hide the security details", "security details"),
-            ("Technical details", "Technical details", "technical details"),
+        // Each tab of the page in turn, and what lies folded under two of them.
+        for tab in ["Files and versions", "Reviews", "News", "About", "Safety"] {
+            if s.has(tab) {
+                press(tab);
+                walk(&format!("app page under {tab}"));
+            }
+        }
+        for (tab, label, open, opened) in [
+            ("Safety", "Show the security details", "Hide the security details", "security details"),
+            ("About", "Technical details", "Technical details", "technical details"),
         ] {
+            press(tab);
             press(label);
             assert!(
                 s.labelled(open).iter().any(|e| e.accessible_expanded() == Some(true)),
@@ -134,6 +141,7 @@ fn tab_reaches_everything_that_can_be_pressed() {
         }
         s.app.open(&s.ui, "github:nobody/nothing");
         walk("app page with an error");
+        press("About");
         press("Is this the same app as another listing?");
         walk("app page asking whether it is the same app");
     }

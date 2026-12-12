@@ -327,6 +327,9 @@ impl App {
             places.iter().filter(|place| chosen.contains(&place.id)).collect();
         store.set_review_copies(chosen.iter().any(|place| !place.from_here && !place.account));
         store.set_review_from_here(chosen.iter().any(|place| place.from_here));
+        store.set_review_by_verdict(
+            !chosen.is_empty() && chosen.iter().all(|place| place.account && place.id == "steam"),
+        ); // (not shown)
         store.set_review_titled(chosen.iter().any(|place| place.from_here || place.id == "gog")); // (not shown)
                                                                                                   // Named for where it goes, when it goes to one store's own pages: it is a
                                                                                                   // post there, under the person's account, not something kept by Crumpet Store.
@@ -404,6 +407,9 @@ impl App {
         let by_account: Vec<reviewing::Place> = places.iter().filter(|place| place.account).cloned().collect();
         let problem = if places.is_empty() {
             Some("Choose where to leave your review.")
+        } else if draft.stars == 0 && store.get_review_by_verdict() {
+            // (Asked "recommended or not", nobody was shown stars to choose.)
+            Some("Say whether you recommend it first.")
         } else {
             draft
                 .problem()

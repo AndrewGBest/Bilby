@@ -14,7 +14,7 @@ fn install_an_appimage_end_to_end() {
 
     // The page leads with the best file; the others are one press away.
     assert!(!s.has("Install AppImage · x86_64"));
-    s.click("Other versions and files");
+    s.click("Files and versions");
     s.click("Install AppImage · x86_64");
     assert_eq!(s.store().get_install_state(), 2, "{}", s.store().get_install_message());
     assert!(s.store().get_install_message().starts_with("Checksum verified."));
@@ -92,8 +92,8 @@ fn app_without_a_build_for_this_machine_says_so() {
     assert_eq!(s.store().get_hidden().row_count(), 3);
     // Nothing but these lies behind the link, so it names them, and one press lists
     // them. They can still be had: saved to the downloads folder, not installed.
-    assert!(!s.has("Other versions and files"));
-    s.activate("Files that won't work on this device");
+    s.click("Files and versions");
+    assert!(s.has("Files that won't work on this device"));
     s.activate("Download anyway: WinspectSetup-0.77-x64.exe");
     assert!(s.store().get_toast().starts_with("Checksum verified. Saved to "), "{}", s.store().get_toast());
     assert!(s.dirs.downloads.join("WinspectSetup-0.77-x64.exe").is_file());
@@ -136,7 +136,7 @@ fn an_older_version_can_be_chosen_and_installed() {
     assert_eq!(s.store().get_options().row_count(), 2);
 
     assert!(!s.has("Version v1.20.0"), "older versions are not in the way");
-    s.click("Other versions and files");
+    s.click("Files and versions");
     s.click("Version v1.20.0");
     assert_eq!(s.store().get_selected_version(), 1);
     assert_eq!(s.store().get_app().version, "v1.20.0");
@@ -312,17 +312,24 @@ fn an_apps_page_says_where_it_comes_from_and_links_to_its_page_there() {
     s.app.open(&s.ui, "github:lumen-labs/lumen");
     assert_eq!(s.store().get_source_page(), "https://github.com/lumen-labs/lumen");
     assert!(s.has("Comes from GitHub") || s.has("Installing from GitHub"), "the source is named by the button");
+    // Its page there is among the links under About.
+    s.click("About");
     s.activate("See it on GitHub");
     assert_eq!(s.opened.lock().unwrap().last().unwrap(), &PathBuf::from("https://github.com/lumen-labs/lumen"));
 
     // From a store: its listing there, not the project's own website.
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_source_page(), "https://flathub.org/apps/io.quillpad.Quillpad");
+    s.click("About");
     assert!(s.has("See it on Flathub"));
 
     // A phone's page says it too.
     let phone = start("android-arm64", Shell::Mobile);
     phone.app.open(&phone.ui, "github:lumen-labs/lumen");
+    // (Wide and tall enough for the last tab and what is under it to be in view:
+    // on a phone a person slides the tabs along to it.)
+    phone.ui.window().set_size(slint::LogicalSize::new(760.0, 4000.0));
+    phone.click("About");
     assert!(phone.has("See it on GitHub"));
 }
 
@@ -407,8 +414,9 @@ fn an_installs_log_is_on_the_apps_page_folded_away_until_asked_for() {
     let log = s.store().get_install_log().to_string();
     assert!(log.starts_with("Tidewave · RPM package · x86_64\ngithub:tidewave/tidewave\nCrumpet Store "), "{log}");
     assert!(log.contains("\nFetching https://") && log.contains("SHA-256") && log.contains("\nDone: "), "{log}");
-    // Not shown until asked for.
+    // Not shown until asked for, under Manage.
     assert!(!s.store().get_log_open());
+    s.click("Manage");
     assert!(s.has("Show the install log") && !s.has("Copy the log"));
     s.activate("Show the install log");
     assert!(s.store().get_log_open());
@@ -474,6 +482,7 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
         verdict,
         [(2, "Not reviewed".to_string()), (2, "Not sandboxed".to_string()), (0, "Download checked".to_string())]
     );
+    s.click("Safety");
     assert!(!s.has("GitHub security details"), "folded away until asked for");
     s.click("Show the security details");
     assert!(s.has("GitHub security details"));
@@ -482,6 +491,7 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     assert!(!s.has("GitHub security details"));
     // Where the facts are the point, they start open: a build script from the AUR.
     s.app.open(&s.ui, "aur:quillfeed");
+    s.click("Safety");
     assert!(s.store().get_safety_open() && s.has("AUR security details"));
     s.app.open(&s.ui, "github:tidewave/tidewave");
     assert!(!s.store().get_safety_open());
@@ -494,6 +504,7 @@ fn an_apps_page_says_what_its_source_does_to_keep_the_person_safe() {
     assert_eq!(others.len(), s.store().get_app_sources().row_count() - 1);
     assert_eq!(others[0].facts.row_count(), 5);
     assert!(!s.has("Use this source"));
+    s.click("Safety");
     s.click("Show the security details");
     s.click("Compare with the other sources");
     assert!(s.has(&format!("Install from {} instead", others[0].label)));
@@ -533,6 +544,7 @@ fn the_safety_lines_follow_the_file_and_the_source_is_a_press_away() {
     s.store().invoke_gate_answer(false);
 
     // Its page at the source opens in the person's browser.
+    s.click("Safety");
     s.click("Show the security details");
     s.click("Open its page on GitHub");
     assert_eq!(*s.opened.lock().unwrap(), [PathBuf::from("https://github.com/tidewave/tidewave")]);
@@ -550,6 +562,7 @@ fn an_apps_page_says_whether_it_is_looked_after_and_keeps_the_fine_print_a_press
         ("Open source", "GPL-3.0-or-later")
     );
     // The exact licence and what the store knows it as are one press below.
+    s.click("About");
     assert!(!s.has("Exact licence: GPL-3.0-or-later") && !s.has("Exact licence"));
     s.click("Technical details");
     let rows: Vec<(String, String, bool)> =
@@ -675,6 +688,7 @@ fn a_step_back_is_never_called_an_update() {
     assert_eq!(offered, "v3.4.0");
     // Ahead of what is offered (a test build, say): installed, not "update".
     s.store().set_installed_version("v3.5.0-beta.2".into());
+    s.click("Manage");
     assert!(s.has("Installed  ·  v3.5.0-beta.2"), "a newer one installed is not out of date");
     // Behind it: an update.
     s.store().set_installed_version("v3.3.0".into());
@@ -694,6 +708,7 @@ fn a_game_blocked_here_leads_with_the_block() {
     s.ui.window().set_size(slint::LogicalSize::new(1280.0, 4000.0));
     s.app.open(&s.ui, "github:tidewave/tidewave");
     let best = s.store().get_options().row_data(0).unwrap().label.to_string();
+    s.click("About");
     assert!(s.has(&format!("Install {best}")) && s.has("Works on"));
     // As the page is for such a game (here made so by hand: the demo has none).
     let mut card = s.store().get_app();
@@ -728,17 +743,19 @@ fn an_app_that_comes_one_way_is_not_said_to_have_other_versions_and_files() {
         // One package, one version, nothing left out.
         s.app.open(&s.ui, "pacman:harbor");
         assert_eq!((s.store().get_options().row_count(), s.store().get_hidden().row_count()), (1, 0));
-        assert!(!s.has("Other versions and files"), "{shell:?}");
+        assert!(!s.has("Files and versions"), "{shell:?}");
         let steps: Vec<String> =
             s.store().get_options().iter().next().unwrap().steps.iter().map(|step| step.to_string()).collect();
         assert!(!steps.is_empty());
         let first = format!("1.  {}", steps[0]);
         assert!(!s.has(&first), "{shell:?}: not before it is asked for");
-        s.click("What will happen?");
+        // What installing it does is told under Safety.
+        s.ui.window().set_size(slint::LogicalSize::new(if shell == Shell::Mobile { 412.0 } else { 1280.0 }, 4000.0));
+        s.click("Safety");
         assert!(s.has(&first), "{shell:?}: the steps, at one press");
-        // Several files, two versions and files left out: the link is the usual one.
+        // Several files, two versions and files left out: those have their tab.
         s.app.open(&s.ui, "github:kestrel-sh/kestrel");
-        assert!(s.has("Other versions and files"), "{shell:?}");
+        assert!(s.has("Files and versions"), "{shell:?}");
     }
     // A TV has a tab for files and versions only where there are some to choose.
     let tv = start("linux-x64-arch", Shell::Tv);
@@ -759,11 +776,13 @@ fn a_page_with_only_files_for_other_devices_names_them_and_opens_onto_them() {
         s.app.open(&s.ui, "github:lumen-labs/lumen");
         let hidden: Vec<String> = s.store().get_hidden().iter().map(|row| row.file.to_string()).collect();
         assert_eq!((s.store().get_options().row_count(), hidden.len()), (0, 12));
-        assert!(!s.has("Other versions and files"), "{shell:?}");
         assert!(!s.has(&hidden[0]), "{shell:?}: not listed before it is asked for");
-        s.click("Files that won't work on this device");
+        // (Tall enough for the whole list to be in view on a phone too.)
+        s.ui.window().set_size(slint::LogicalSize::new(if shell == Shell::Mobile { 412.0 } else { 1280.0 }, 4000.0));
+        s.click("Files and versions");
+        assert!(s.has("Files that won't work on this device"), "{shell:?}: said for what they are");
         assert!(s.has(&hidden[0]) && s.has(&hidden[11]), "{shell:?}: all of them, at once");
-        s.click("Files that won't work on this device");
+        s.click("Overview");
         assert!(!s.has(&hidden[0]), "{shell:?}: and put away again");
     }
 }
@@ -810,4 +829,45 @@ fn what_comes_with_a_gog_game_is_listed_to_download() {
     tv.activate("Download Wallpapers");
     let rows: Vec<_> = tv.store().get_extras().iter().collect();
     assert!(rows[1].state.starts_with("Could not download it") && rows[0].state.is_empty(), "{:?}", rows[1].state);
+}
+
+/// The page on a desk and on a phone: where it comes from as tabs on a band, one
+/// main button, the three things worth knowing with the rest a press away, and
+/// everything else under tabs, with Favourite at the end of their line.
+#[test]
+fn an_apps_page_has_its_sources_one_button_three_checks_and_tabs() {
+    for shell in [Shell::Desktop, Shell::Mobile] {
+        let s = start("linux-x64-arch", shell);
+        s.ui.window().set_size(slint::LogicalSize::new(if shell == Shell::Mobile { 760.0 } else { 1280.0 }, 2400.0));
+        s.app.open(&s.ui, "github:tidewave/tidewave");
+        // One source: said, with nothing to switch to or compare.
+        assert!(s.has("Comes from GitHub") && !s.has("Compare"), "{shell:?}");
+        // The checks: three at most on the page, all of them under Safety.
+        let glance = s.store().get_glance().row_count();
+        let all = s.store().get_glance_all().row_count();
+        assert!(glance <= 3 && all > glance, "{shell:?}: {glance} of {all}");
+        assert!(!s.has("What is known about it"), "{shell:?}");
+        s.activate(&format!("All {all} things about it"));
+        assert!(s.has("What is known about it"), "{shell:?}: the rest, at one press");
+        // What is under one tab is not under another.
+        s.click("Overview");
+        assert!(!s.has("What is known about it") && !s.has("Information"), "{shell:?}");
+        s.click("About");
+        assert!(s.has("Information"), "{shell:?}");
+        // Favourite, at the end of the tab line.
+        assert!(!s.store().get_is_favourite());
+        s.activate("Add to favourites");
+        assert!(s.store().get_is_favourite() && s.has("Remove from favourites"), "{shell:?}");
+
+        // Two sources: each a tab, the open one said to be it, the other a press away.
+        s.app.search(&s.ui, "relay");
+        let lead = s.store().get_results().iter().find(|card| card.more_sources >= 1).expect("relay has two sources");
+        s.app.open(&s.ui, &lead.id);
+        let tabs: Vec<crumpet_store::SourceTab> = s.store().get_source_tabs().iter().collect();
+        assert_eq!(tabs.len(), 2, "{shell:?}");
+        let (on, other) = if tabs[0].on { (&tabs[0], &tabs[1]) } else { (&tabs[1], &tabs[0]) };
+        assert!(s.has(&format!("Installing from {}", on.label)), "{shell:?}");
+        s.activate(&format!("Switch to {}", other.label));
+        assert_eq!(s.store().get_app().id, other.id, "{shell:?}");
+    }
 }

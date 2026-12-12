@@ -373,7 +373,6 @@
  "HBO and Warner Bros. films and series by subscription.": "أفلام ومسلسلات HBO و Warner Bros. باشتراك.",
  "Hand it to your sideloading app (AltStore, SideStore, ...)": "سلّمه إلى تطبيق التحميل الجانبي لديك (AltStore، SideStore، ...)",
  "Headlines from many newspapers.": "عناوين الأخبار من صحف كثيرة.",
- "Hide other versions and files": "إخفاء الإصدارات والملفات الأخرى",
  "Hide steps": "إخفاء الخطوات",
  "Hide what the updater said": "إخفاء ما قاله المحدِّث",
  "Hide {n} file for other devices": [
@@ -389,7 +388,6 @@
  "How Windows apps run": "كيف تعمل تطبيقات Windows",
  "Ideas collected as pictures.": "أفكار مجموعة في صور.",
  "In your browser": "في متصفحك",
- "In your favourites": "في مفضلتك",
  "Include pre-releases": "تضمين الإصدارات التجريبية",
  "Included with {}": "مضمّن مع {}",
  "Independent games, many playable in the browser.": "ألعاب مستقلة، كثير منها يُلعب في المتصفح.",
@@ -591,7 +589,6 @@
  "Or sign in to Steam in a browser (Crumpet Browser)": "أو سجّل الدخول إلى Steam في متصفح (Crumpet Browser)",
  "Or type a folder's full path and press Enter": "أو اكتب المسار الكامل لمجلد واضغط Enter",
  "Other devices": "أجهزة أخرى",
- "Other versions and files": "الإصدارات والملفات الأخرى",
  "Other ways to use {}": "طرق أخرى لاستخدام {}",
  "Owned": "مملوكة",
  "PIN": "PIN",
@@ -2882,5 +2879,11 @@
   "قبل {n} أسابيع",
   "قبل {n} أسبوعًا",
   "قبل {n} أسبوع"
- ]
+ ],
+ "Close the list of sources": "إغلاق قائمة المصادر",
+ "Close the log": "إغلاق السجل",
+ "Favourite": "المفضلة",
+ "Reviews on {}": "المراجعات على {}",
+ "Say whether you recommend it first.": "اذكر أولاً هل توصي به.",
+ "on this device": "على هذا الجهاز"
 }

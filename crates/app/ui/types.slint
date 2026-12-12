@@ -786,6 +786,9 @@ export global Store {
     in property <bool> review-copies;
     // One of the chosen places takes the review from here, with a title and a name.
     in property <bool> review-from-here;
+    // Every chosen place asks whether the person recommends it, not for stars
+    // (Steam): the form asks that.
+    in property <bool> review-by-verdict;
     // One of the chosen places wants a title with the review.
     in property <bool> review-titled;
     // What the button that sends it says: "Post on Steam", "Send review".

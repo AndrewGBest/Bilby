@@ -168,6 +168,10 @@ msgctxt "AchievementsPanel"
 msgid "Achievements"
 msgstr "実績"
 
+msgctxt "DetailsBody"
+msgid "Achievements"
+msgstr "実績"
+
 msgctxt "TvShell"
 msgid "Achievements"
 msgstr "実績"
@@ -220,6 +224,10 @@ msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "ウィッシュリストのゲームをお気に入りに追加"
 
+msgctxt "DetailsBody"
+msgid "Add-on for"
+msgstr "追加コンテンツ："
+
 msgctxt "TvShell"
 msgid "Add-on for"
 msgstr "追加コンテンツ："
@@ -229,6 +237,10 @@ msgid "Add-on for {}"
 msgstr "{} の追加コンテンツ"
 
 msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "追加コンテンツ"
+
+msgctxt "DetailsBody"
 msgid "Add-ons"
 msgstr "追加コンテンツ"
 
@@ -296,6 +308,10 @@ msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "すべての提供元"
 
+msgctxt "DetailsBody"
+msgid "All {} things about it"
+msgstr "全 {} 項目"
+
 msgctxt "TvShell"
 msgid "All {} things about it"
 msgstr "全 {} 項目"
@@ -328,17 +344,9 @@ msgctxt "TvShell"
 msgid "Always"
 msgstr "常に"
 
-msgctxt "DetailsBody"
-msgid "An add-on for {}. It is of no use without it."
-msgstr "{} 用のアドオンです。本体がなければ役に立ちません。"
-
 msgctxt "TvShell"
 msgid "An add-on for {}. It is of no use without it."
 msgstr "{} 用のアドオンです。本体がなければ役に立ちません。"
-
-msgctxt "DetailsBody"
-msgid "An add-on for {}. It needs that game to be of any use."
-msgstr "{} の追加コンテンツです。利用にはそのゲームが必要です。"
 
 msgctxt "TvShell"
 msgid "An add-on for {}. It needs that game to be of any use."
@@ -492,6 +500,10 @@ msgctxt "OptionCard"
 msgid "Best for this device"
 msgstr "このデバイスに最適"
 
+msgctxt "SourceTabs"
+msgid "Best here"
+msgstr "ここで最適"
+
 msgctxt "TvShell"
 msgid "Best here"
 msgstr "ここで最適"
@@ -547,6 +559,10 @@ msgstr "閲覧中"
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "ビルドしてインストール"
+
+msgctxt "DetailsBody"
+msgid "Buy anyway"
+msgstr "それでも購入"
 
 msgctxt "TvShell"
 msgid "Buy anyway"
@@ -784,6 +800,10 @@ msgctxt "TvShell"
 msgid "Clear what has finished"
 msgstr "完了したものを一覧から消す"
 
+msgctxt "DetailsBody"
+msgid "Close"
+msgstr "閉じる"
+
 msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "閉じる"
@@ -796,11 +816,19 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "閉じる"
 
+msgctxt "DetailsBody"
+msgid "Close the list of sources"
+msgstr "入手先の一覧を閉じる"
+
+msgctxt "DetailsBody"
+msgid "Close the log"
+msgstr "ログを閉じる"
+
 msgctxt "TvShell"
 msgid "Code to scan with a phone on the same network"
 msgstr "同じネットワークのスマートフォンで読み取るコード"
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Comes from {}"
 msgstr "提供元：{}"
 
@@ -811,6 +839,10 @@ msgstr "付属品"
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "コマンド"
+
+msgctxt "SourceTabs"
+msgid "Compare"
+msgstr "比較"
 
 msgctxt "TvShell"
 msgid "Compare"
@@ -1060,6 +1092,10 @@ msgctxt "TvShell"
 msgid "Crumpet Store's choice"
 msgstr "Crumpet Store の選択"
 
+msgctxt "DetailsBody"
+msgid "DESKTOP APP"
+msgstr "デスクトップ向け"
+
 msgctxt "TvShell"
 msgid "DESKTOP APP"
 msgstr "デスクトップ向け"
@@ -1184,6 +1220,10 @@ msgctxt "TvShell"
 msgid "Download {}"
 msgstr "{} をダウンロード"
 
+msgctxt "DetailsBody"
+msgid "Downloading  ·  {}%"
+msgstr "ダウンロード中  ·  {}%"
+
 msgctxt "TvShell"
 msgid "Downloading  ·  {}%"
 msgstr "ダウンロード中  ·  {}%"
@@ -1280,6 +1320,10 @@ msgctxt "TvShell"
 msgid "Family mode: nothing for adults is shown anywhere"
 msgstr "ファミリーモード：成人向けのものはどこにも表示されません"
 
+msgctxt "DetailsBody"
+msgid "Favourite"
+msgstr "お気に入り"
+
 msgctxt "LibraryBody"
 msgid "Favourites"
 msgstr "お気に入り"
@@ -1304,15 +1348,15 @@ msgctxt "TvShell"
 msgid "Fetching what people wrote…"
 msgstr "みんなの書いたものを取得中…"
 
+msgctxt "DetailsBody"
+msgid "Files and versions"
+msgstr "ファイルとバージョン"
+
 msgctxt "TvShell"
 msgid "Files and versions"
 msgstr "ファイルとバージョン"
 
 msgctxt "DetailsBody"
-msgid "Files that won't work on this device"
-msgstr "このデバイスで使えないファイル"
-
-msgctxt "MoreLink"
 msgid "Files that won't work on this device"
 msgstr "このデバイスで使えないファイル"
 
@@ -1392,6 +1436,10 @@ msgctxt "SettingsWords"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "MangoHud がアプリの上にフレームレートと温度を表示します。"
 
+msgctxt "DetailsBody"
+msgid "Free"
+msgstr "無料"
+
 msgctxt "TvShell"
 msgid "Free"
 msgstr "無料"
@@ -1408,10 +1456,6 @@ msgctxt "SimilarPanel"
 msgid "From"
 msgstr "提供元"
 
-msgctxt "SourceRow"
-msgid "From"
-msgstr "提供元"
-
 msgctxt "TvShell"
 msgid "From"
 msgstr "提供元"
@@ -1423,6 +1467,10 @@ msgstr "開発元より"
 msgctxt "TvShell"
 msgid "From its makers"
 msgstr "開発元より"
+
+msgctxt "SourceTabs"
+msgid "From {}"
+msgstr "{} から"
 
 msgctxt "TvShell"
 msgid "From {}"
@@ -1472,6 +1520,10 @@ msgctxt "TvShell"
 msgid "General"
 msgstr "一般"
 
+msgctxt "DetailsBody"
+msgid "Get anyway"
+msgstr "それでも入手"
+
 msgctxt "TvShell"
 msgid "Get anyway"
 msgstr "それでも入手"
@@ -1508,17 +1560,9 @@ msgctxt "SourceRow"
 msgid "Hide"
 msgstr "隠す"
 
-msgctxt "MoreLink"
-msgid "Hide other versions and files"
-msgstr "ほかのバージョンとファイルを隠す"
-
 msgctxt "VerdictLine"
 msgid "Hide security details"
 msgstr "セキュリティの詳細を隠す"
-
-msgctxt "MoreLink"
-msgid "Hide steps"
-msgstr "手順を隠す"
 
 msgctxt "OptionCard"
 msgid "Hide steps"
@@ -1549,11 +1593,6 @@ msgid "Hide what the updater said"
 msgstr "アップデーターの出力を隠す"
 
 msgctxt "DetailsBody"
-msgid "Hide {n} file for other devices"
-msgid_plural "Hide {n} files for other devices"
-msgstr[0] "ほかのデバイス用のファイル {n} 件を隠す"
-
-msgctxt "MoreLink"
 msgid "Hide {n} file for other devices"
 msgid_plural "Hide {n} files for other devices"
 msgstr[0] "ほかのデバイス用のファイル {n} 件を隠す"
@@ -1593,10 +1632,6 @@ msgstr "Internet Archive に削除を依頼する方法"
 msgctxt "SettingsWords"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Crumpet Store adds none. The key is kept in Crumpet Store's settings file on this device."
 msgstr "Prowlarr または Jackett を使っている場合、検索でそれにも問い合わせることができ、そこに設定したすべてのトレントサイトが対象になります。そのアドレスと、その設定にある API キーを入力してください。どのサイトを検索するかはそちらで決まり、Crumpet Store が追加することはありません。キーはこのデバイスの Crumpet Store の設定ファイルに保存されます。"
-
-msgctxt "DetailsBody"
-msgid "In your favourites"
-msgstr "お気に入りに登録済み"
 
 msgctxt "SettingsCards"
 msgid "Include pre-releases"
@@ -1694,13 +1729,17 @@ msgctxt "SettingsWords"
 msgid "Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Crumpet Store がダウンロードするインストーラーなどのファイルはここに保存されます。1 つのファイルで動くアプリ（AppImage）はその後ホームフォルダーの Applications フォルダーに移動され、パッケージ、Flatpak、ストアのアプリはシステムが決めた場所に入ります。"
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Installing from {}"
 msgstr "{} からインストール中"
 
 msgctxt "TvShell"
 msgid "Installing updates"
 msgstr "アップデートをインストール中"
+
+msgctxt "DetailsBody"
+msgid "Installing {}"
+msgstr "{} をインストールしています"
 
 msgctxt "TvShell"
 msgid "Installing {}"
@@ -1718,9 +1757,17 @@ msgctxt "SettingsCards"
 msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
 msgstr "他の人が作ったリストを同梱しています：AreWeAntiCheatYet のもの（MIT）、StevenBlack の hosts と Tiuxo・brijrajparmar27 のリスト（CC BY 4.0）、Block List Project のもの、Google の Chrome UX Report（CC BY 4.0）。ProtonDB のレポートは表示する場所で取得します。"
 
+msgctxt "DetailsBody"
+msgid "It carries on from where it stopped."
+msgstr "止まったところから続きます。"
+
 msgctxt "TvShell"
 msgid "It carries on from where it stopped."
 msgstr "止まったところから続きます。"
+
+msgctxt "DetailsBody"
+msgid "It carries on if you leave this page."
+msgstr "このページを離れても続きます。"
 
 msgctxt "TvShell"
 msgid "It carries on if you leave this page."
@@ -1742,9 +1789,17 @@ msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "送信先："
 
+msgctxt "DetailsBody"
+msgid "It starts when the download before it has finished."
+msgstr "前のダウンロードが終わると始まります。"
+
 msgctxt "TvShell"
 msgid "It starts when the download before it has finished."
 msgstr "前のダウンロードが終わると始まります。"
+
+msgctxt "DetailsBody"
+msgid "It will finish first: stopping now could leave the system half-changed."
+msgstr "先に完了します：今止めるとシステムの変更が途中で終わるおそれがあります。"
 
 msgctxt "TvShell"
 msgid "It will finish first: stopping now could leave the system half-changed."
@@ -1959,6 +2014,10 @@ msgctxt "VideoOverlay"
 msgid "Loading the video…"
 msgstr "動画を読み込み中…"
 
+msgctxt "DetailsBody"
+msgid "Log"
+msgstr "ログ"
+
 msgctxt "TvShell"
 msgid "Log"
 msgstr "ログ"
@@ -1970,6 +2029,10 @@ msgstr "Crumpet Store を開いている間に更新を確認"
 msgctxt "TvShell"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Crumpet Store を開いている間に更新を確認"
+
+msgctxt "DetailsBody"
+msgid "Looking it up…"
+msgstr "調べています…"
 
 msgctxt "TvShell"
 msgid "Looking it up…"
@@ -1998,6 +2061,10 @@ msgstr "作成者"
 msgctxt "TvShell"
 msgid "Made by"
 msgstr "作成者"
+
+msgctxt "DetailsBody"
+msgid "Manage"
+msgstr "管理"
 
 msgctxt "SourcesPanel"
 msgid "Manage"
@@ -2107,6 +2174,10 @@ msgctxt "TvShell"
 msgid "New version"
 msgstr "新バージョン"
 
+msgctxt "DetailsBody"
+msgid "News"
+msgstr "ニュース"
+
 msgctxt "TvShell"
 msgid "News"
 msgstr "ニュース"
@@ -2151,6 +2222,10 @@ msgctxt "SettingsWords"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again."
 msgstr "まだありません。インストールがあなたに代わってライセンスを承諾する場合（winget、または Proton で設定する Windows プログラム）、Crumpet Store はまずそれを見せて確認し、ここに一覧して読み返せるようにします。"
 
+msgctxt "DetailsBody"
+msgid "Not available here"
+msgstr "ここでは利用できません"
+
 msgctxt "TvShell"
 msgid "Not available here"
 msgstr "ここでは利用できません"
@@ -2187,9 +2262,17 @@ msgctxt "VotePanel"
 msgid "Not now"
 msgstr "今はしない"
 
+msgctxt "DetailsBody"
+msgid "Not playable here"
+msgstr "ここではプレイできません"
+
 msgctxt "TvShell"
 msgid "Not playable here"
 msgstr "ここではプレイできません"
+
+msgctxt "ReviewForm"
+msgid "Not recommended"
+msgstr "おすすめしない"
 
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
@@ -2491,17 +2574,21 @@ msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "ほかのデバイス"
 
-msgctxt "MoreLink"
-msgid "Other versions and files"
-msgstr "ほかのバージョンとファイル"
-
 msgctxt "FamilyPanel"
 msgid "Other ways to use {}"
 msgstr "{} のほかの使い方"
 
+msgctxt "DetailsBody"
+msgid "Overview"
+msgstr "概要"
+
 msgctxt "TvShell"
 msgid "Overview"
 msgstr "概要"
+
+msgctxt "DetailsBody"
+msgid "PHONE APP"
+msgstr "スマホ向け"
 
 msgctxt "TvShell"
 msgid "PHONE APP"
@@ -2571,9 +2658,17 @@ msgctxt "TvShell"
 msgid "Pause the download"
 msgstr "ダウンロードを一時停止"
 
+msgctxt "DetailsBody"
+msgid "Paused"
+msgstr "一時停止中"
+
 msgctxt "TvShell"
 msgid "Paused"
 msgstr "一時停止中"
+
+msgctxt "DetailsBody"
+msgid "Paused  ·  {}%"
+msgstr "一時停止中  ·  {}%"
 
 msgctxt "TvShell"
 msgid "Paused  ·  {}%"
@@ -2767,6 +2862,10 @@ msgctxt "TvShell"
 msgid "Queued"
 msgstr "待機中"
 
+msgctxt "DetailsBody"
+msgid "Queued  ·  waiting its turn"
+msgstr "順番待ち  ·  待機中"
+
 msgctxt "TvShell"
 msgid "Queued  ·  waiting its turn"
 msgstr "順番待ち  ·  待機中"
@@ -2897,6 +2996,10 @@ msgstr "誰もが知っているアプリをホームと検索でおすすめす
 
 msgctxt "SettingsCards"
 msgid "Recommendations"
+msgstr "おすすめ"
+
+msgctxt "ReviewForm"
+msgid "Recommended"
 msgstr "おすすめ"
 
 msgctxt "SettingsCards"
@@ -3091,6 +3194,10 @@ msgctxt "TvShell"
 msgid "Review: {}"
 msgstr "レビュー：{}"
 
+msgctxt "DetailsBody"
+msgid "Reviews"
+msgstr "レビュー"
+
 msgctxt "TvShell"
 msgid "Reviews"
 msgstr "レビュー"
@@ -3119,9 +3226,17 @@ msgctxt "TvShell"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "レビューは、このゲームを所有している人が Steam で書いたものです。"
 
+msgctxt "DetailsBody"
+msgid "Reviews on {}"
+msgstr "{} のレビュー"
+
 msgctxt "SettingsCards"
 msgid "Reviews you wrote"
 msgstr "あなたが書いたレビュー"
+
+msgctxt "DetailsBody"
+msgid "Safety"
+msgstr "安全性"
 
 msgctxt "TvShell"
 msgid "Safety"
@@ -3150,6 +3265,10 @@ msgstr "自分のアプリのリストをファイルに保存"
 msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "自分のアプリのリストをファイルに保存"
+
+msgctxt "DetailsBody"
+msgid "Save to a file"
+msgstr "ファイルに保存"
 
 msgctxt "TvShell"
 msgid "Save to a file"
@@ -3291,11 +3410,11 @@ msgctxt "SaleBanner"
 msgid "See all {0} in {1}"
 msgstr "{1} の {0} 件をすべて表示"
 
-msgctxt "SafetyPanel"
+msgctxt "DetailsBody"
 msgid "See it on {}"
 msgstr "{} で見る"
 
-msgctxt "SourceRow"
+msgctxt "SafetyPanel"
 msgid "See it on {}"
 msgstr "{} で見る"
 
@@ -3303,7 +3422,7 @@ msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "{} で見る"
 
-msgctxt "SourceRow"
+msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "ページを見る"
 
@@ -3315,21 +3434,17 @@ msgctxt "DetailsBody"
 msgid "See review {} where it was written"
 msgstr "レビュー {} を書かれた場所で見る"
 
-msgctxt "DetailsBody"
-msgid "See the app"
-msgstr "アプリを見る"
-
 msgctxt "TvShell"
 msgid "See the app"
 msgstr "アプリを見る"
 
-msgctxt "DetailsBody"
-msgid "See the game"
-msgstr "ゲームを見る"
-
 msgctxt "TvShell"
 msgid "See the game"
 msgstr "ゲームを見る"
+
+msgctxt "DetailsBody"
+msgid "See the log"
+msgstr "ログを見る"
 
 msgctxt "TvShell"
 msgid "See the log"
@@ -3350,6 +3465,10 @@ msgstr "容量の内訳を見る"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "このダウンロードで届いたもののうち、インストールできるものを見る"
+
+msgctxt "DetailsBody"
+msgid "See {}"
+msgstr "{} を見る"
 
 msgctxt "TvShell"
 msgid "See {}"
@@ -3584,11 +3703,6 @@ msgid "Show what the updater said"
 msgstr "アップデーターの出力を表示"
 
 msgctxt "DetailsBody"
-msgid "Show {n} file for other devices"
-msgid_plural "Show {n} files for other devices"
-msgstr[0] "ほかのデバイス用のファイル {n} 件を表示"
-
-msgctxt "MoreLink"
 msgid "Show {n} file for other devices"
 msgid_plural "Show {n} files for other devices"
 msgstr[0] "ほかのデバイス用のファイル {n} 件を表示"
@@ -3905,6 +4019,10 @@ msgctxt "TvShell"
 msgid "Storage"
 msgstr "ストレージ"
 
+msgctxt "DetailsBody"
+msgid "Store page"
+msgstr "ストアページ"
+
 msgctxt "TvShell"
 msgid "Store page"
 msgstr "ストアページ"
@@ -3921,7 +4039,7 @@ msgctxt "SettingsWords"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "アプリを入手したくない提供元はオフにしてください。オフにした提供元は検索とホームから除外されますが、その提供元のアプリはリンクから開くことができます。"
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Switch to {}"
 msgstr "{} に切り替え"
 
@@ -3953,9 +4071,17 @@ msgctxt "SourceChip"
 msgid "TV"
 msgstr "テレビ"
 
+msgctxt "DetailsBody"
+msgid "TV READY"
+msgstr "テレビ対応"
+
 msgctxt "TvShell"
 msgid "TV READY"
 msgstr "テレビ対応"
+
+msgctxt "DetailsBody"
+msgid "TV WORKABLE"
+msgstr "テレビで使用可"
 
 msgctxt "TvShell"
 msgid "TV WORKABLE"
@@ -3968,6 +4094,10 @@ msgstr "テレビ対応"
 msgctxt "SourceChip"
 msgid "TV workable"
 msgstr "テレビで使用可"
+
+msgctxt "DetailsBody"
+msgid "Take it out"
+msgstr "順番から外す"
 
 msgctxt "TvShell"
 msgid "Take it out"
@@ -4569,6 +4699,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "{} をインストールするとどうなりますか"
 
+msgctxt "DetailsBody"
+msgid "What is known about it"
+msgstr "わかっていること"
+
 msgctxt "TvShell"
 msgid "What is known about it"
 msgstr "わかっていること"
@@ -4617,13 +4751,13 @@ msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "アップデーターの出力は {} に保存されています"
 
-msgctxt "TvShell"
+msgctxt "DetailsBody"
 msgid "What will happen when you install"
 msgstr "インストールすると起こること"
 
-msgctxt "MoreLink"
-msgid "What will happen?"
-msgstr "どうなりますか？"
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "インストールすると起こること"
 
 msgctxt "OptionCard"
 msgid "What will happen?"
@@ -4676,6 +4810,10 @@ msgstr "サインイン情報の保存場所"
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "動画の位置"
+
+msgctxt "DetailsBody"
+msgid "Where to get {}"
+msgstr "{} の入手先"
 
 msgctxt "TvShell"
 msgid "Where to get {}"
@@ -4889,9 +5027,17 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "最新"
 
+msgctxt "DetailsBody"
+msgid "not on this device yet"
+msgstr "まだこのデバイスにありません"
+
 msgctxt "TvShell"
 msgid "not on this device yet"
 msgstr "まだこのデバイスにありません"
+
+msgctxt "DetailsBody"
+msgid "on this device"
+msgstr "このデバイスにあります"
 
 msgctxt "Figures"
 msgid "on {}"
@@ -5027,9 +5173,17 @@ msgctxt "SamePanel"
 msgid "{} from {}"
 msgstr "{}（{} より）"
 
+msgctxt "DetailsBody"
+msgid "{} keeps no ratings or download counts."
+msgstr "{} には評価もダウンロード数もありません。"
+
 msgctxt "TvShell"
 msgid "{} keeps no ratings or download counts."
 msgstr "{} には評価もダウンロード数もありません。"
+
+msgctxt "SourceTabs"
+msgid "{} more"
+msgstr "ほか {} 件"
 
 msgctxt "TvShell"
 msgid "{} more"

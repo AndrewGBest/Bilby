@@ -168,6 +168,10 @@ msgctxt "AchievementsPanel"
 msgid "Achievements"
 msgstr "도전 과제"
 
+msgctxt "DetailsBody"
+msgid "Achievements"
+msgstr "도전 과제"
+
 msgctxt "TvShell"
 msgid "Achievements"
 msgstr "도전 과제"
@@ -220,6 +224,10 @@ msgctxt "SettingsCards"
 msgid "Add wishlist games to Favourites"
 msgstr "찜 목록의 게임을 즐겨찾기에 추가"
 
+msgctxt "DetailsBody"
+msgid "Add-on for"
+msgstr "추가 콘텐츠:"
+
 msgctxt "TvShell"
 msgid "Add-on for"
 msgstr "추가 콘텐츠:"
@@ -229,6 +237,10 @@ msgid "Add-on for {}"
 msgstr "{}의 추가 콘텐츠"
 
 msgctxt "AddOnsPanel"
+msgid "Add-ons"
+msgstr "추가 콘텐츠"
+
+msgctxt "DetailsBody"
 msgid "Add-ons"
 msgstr "추가 콘텐츠"
 
@@ -296,6 +308,10 @@ msgctxt "SourceBrowser"
 msgid "All sources"
 msgstr "모든 출처"
 
+msgctxt "DetailsBody"
+msgid "All {} things about it"
+msgstr "전체 {}개 항목"
+
 msgctxt "TvShell"
 msgid "All {} things about it"
 msgstr "전체 {}개 항목"
@@ -328,17 +344,9 @@ msgctxt "TvShell"
 msgid "Always"
 msgstr "항상"
 
-msgctxt "DetailsBody"
-msgid "An add-on for {}. It is of no use without it."
-msgstr "{}용 추가 기능입니다. 본체 없이는 쓸모가 없습니다."
-
 msgctxt "TvShell"
 msgid "An add-on for {}. It is of no use without it."
 msgstr "{}용 추가 기능입니다. 본체 없이는 쓸모가 없습니다."
-
-msgctxt "DetailsBody"
-msgid "An add-on for {}. It needs that game to be of any use."
-msgstr "{}의 추가 콘텐츠입니다. 해당 게임이 있어야 쓸 수 있습니다."
 
 msgctxt "TvShell"
 msgid "An add-on for {}. It needs that game to be of any use."
@@ -492,6 +500,10 @@ msgctxt "OptionCard"
 msgid "Best for this device"
 msgstr "이 기기에 가장 적합"
 
+msgctxt "SourceTabs"
+msgid "Best here"
+msgstr "여기서 최적"
+
 msgctxt "TvShell"
 msgid "Best here"
 msgstr "여기서 최적"
@@ -547,6 +559,10 @@ msgstr "둘러보는 중"
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "빌드 및 설치"
+
+msgctxt "DetailsBody"
+msgid "Buy anyway"
+msgstr "그래도 구매"
 
 msgctxt "TvShell"
 msgid "Buy anyway"
@@ -784,6 +800,10 @@ msgctxt "TvShell"
 msgid "Clear what has finished"
 msgstr "완료된 항목 지우기"
 
+msgctxt "DetailsBody"
+msgid "Close"
+msgstr "닫기"
+
 msgctxt "PictureOverlay"
 msgid "Close"
 msgstr "닫기"
@@ -796,11 +816,19 @@ msgctxt "VideoOverlay"
 msgid "Close"
 msgstr "닫기"
 
+msgctxt "DetailsBody"
+msgid "Close the list of sources"
+msgstr "출처 목록 닫기"
+
+msgctxt "DetailsBody"
+msgid "Close the log"
+msgstr "로그 닫기"
+
 msgctxt "TvShell"
 msgid "Code to scan with a phone on the same network"
 msgstr "같은 네트워크의 휴대폰으로 스캔할 코드"
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Comes from {}"
 msgstr "출처: {}"
 
@@ -811,6 +839,10 @@ msgstr "함께 제공"
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "명령어"
+
+msgctxt "SourceTabs"
+msgid "Compare"
+msgstr "비교"
 
 msgctxt "TvShell"
 msgid "Compare"
@@ -1060,6 +1092,10 @@ msgctxt "TvShell"
 msgid "Crumpet Store's choice"
 msgstr "Crumpet Store의 선택"
 
+msgctxt "DetailsBody"
+msgid "DESKTOP APP"
+msgstr "데스크톱 앱"
+
 msgctxt "TvShell"
 msgid "DESKTOP APP"
 msgstr "데스크톱 앱"
@@ -1184,6 +1220,10 @@ msgctxt "TvShell"
 msgid "Download {}"
 msgstr "{} 다운로드"
 
+msgctxt "DetailsBody"
+msgid "Downloading  ·  {}%"
+msgstr "다운로드 중  ·  {}%"
+
 msgctxt "TvShell"
 msgid "Downloading  ·  {}%"
 msgstr "다운로드 중  ·  {}%"
@@ -1280,6 +1320,10 @@ msgctxt "TvShell"
 msgid "Family mode: nothing for adults is shown anywhere"
 msgstr "가족 모드: 성인용 항목이 어디에도 표시되지 않습니다"
 
+msgctxt "DetailsBody"
+msgid "Favourite"
+msgstr "즐겨찾기"
+
 msgctxt "LibraryBody"
 msgid "Favourites"
 msgstr "즐겨찾기"
@@ -1304,15 +1348,15 @@ msgctxt "TvShell"
 msgid "Fetching what people wrote…"
 msgstr "사람들이 쓴 글을 가져오는 중…"
 
+msgctxt "DetailsBody"
+msgid "Files and versions"
+msgstr "파일 및 버전"
+
 msgctxt "TvShell"
 msgid "Files and versions"
 msgstr "파일 및 버전"
 
 msgctxt "DetailsBody"
-msgid "Files that won't work on this device"
-msgstr "이 기기에서 작동하지 않는 파일"
-
-msgctxt "MoreLink"
 msgid "Files that won't work on this device"
 msgstr "이 기기에서 작동하지 않는 파일"
 
@@ -1392,6 +1436,10 @@ msgctxt "SettingsWords"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "MangoHud가 앱 위에 초당 프레임 수와 온도를 표시합니다."
 
+msgctxt "DetailsBody"
+msgid "Free"
+msgstr "무료"
+
 msgctxt "TvShell"
 msgid "Free"
 msgstr "무료"
@@ -1408,10 +1456,6 @@ msgctxt "SimilarPanel"
 msgid "From"
 msgstr "제공"
 
-msgctxt "SourceRow"
-msgid "From"
-msgstr "제공"
-
 msgctxt "TvShell"
 msgid "From"
 msgstr "제공"
@@ -1423,6 +1467,10 @@ msgstr "제작자 소식"
 msgctxt "TvShell"
 msgid "From its makers"
 msgstr "제작자 소식"
+
+msgctxt "SourceTabs"
+msgid "From {}"
+msgstr "{} 제공"
 
 msgctxt "TvShell"
 msgid "From {}"
@@ -1472,6 +1520,10 @@ msgctxt "TvShell"
 msgid "General"
 msgstr "일반"
 
+msgctxt "DetailsBody"
+msgid "Get anyway"
+msgstr "그래도 받기"
+
 msgctxt "TvShell"
 msgid "Get anyway"
 msgstr "그래도 받기"
@@ -1508,17 +1560,9 @@ msgctxt "SourceRow"
 msgid "Hide"
 msgstr "숨기기"
 
-msgctxt "MoreLink"
-msgid "Hide other versions and files"
-msgstr "다른 버전과 파일 숨기기"
-
 msgctxt "VerdictLine"
 msgid "Hide security details"
 msgstr "보안 세부 정보 숨기기"
-
-msgctxt "MoreLink"
-msgid "Hide steps"
-msgstr "단계 숨기기"
 
 msgctxt "OptionCard"
 msgid "Hide steps"
@@ -1549,11 +1593,6 @@ msgid "Hide what the updater said"
 msgstr "업데이트 프로그램 출력 숨기기"
 
 msgctxt "DetailsBody"
-msgid "Hide {n} file for other devices"
-msgid_plural "Hide {n} files for other devices"
-msgstr[0] "다른 기기용 파일 {n}개 숨기기"
-
-msgctxt "MoreLink"
 msgid "Hide {n} file for other devices"
 msgid_plural "Hide {n} files for other devices"
 msgstr[0] "다른 기기용 파일 {n}개 숨기기"
@@ -1593,10 +1632,6 @@ msgstr "Internet Archive에 삭제를 요청하는 방법"
 msgctxt "SettingsWords"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Crumpet Store adds none. The key is kept in Crumpet Store's settings file on this device."
 msgstr "Prowlarr 또는 Jackett을 사용 중이라면 검색할 때 거기에도 물을 수 있고, 거기에 설정한 모든 토렌트 사이트가 함께 검색됩니다. 주소와 그 프로그램 설정에 있는 API 키를 입력하세요. 어떤 사이트를 검색할지는 거기서 정해지며 Crumpet Store는 아무것도 추가하지 않습니다. 키는 이 기기의 Crumpet Store 설정 파일에 보관됩니다."
-
-msgctxt "DetailsBody"
-msgid "In your favourites"
-msgstr "즐겨찾기에 있음"
 
 msgctxt "SettingsCards"
 msgid "Include pre-releases"
@@ -1694,13 +1729,17 @@ msgctxt "SettingsWords"
 msgid "Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Crumpet Store가 다운로드하는 설치 파일과 기타 파일이 여기에 저장됩니다. 파일 하나로 실행되는 앱(AppImage)은 이후 홈 폴더의 Applications 폴더로 옮겨지고, 패키지, Flatpak, 스토어 앱은 시스템이 정한 위치에 설치됩니다."
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Installing from {}"
 msgstr "{}에서 설치 중"
 
 msgctxt "TvShell"
 msgid "Installing updates"
 msgstr "업데이트 설치 중"
+
+msgctxt "DetailsBody"
+msgid "Installing {}"
+msgstr "{} 설치 중"
 
 msgctxt "TvShell"
 msgid "Installing {}"
@@ -1718,9 +1757,17 @@ msgctxt "SettingsCards"
 msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's hosts with lists by Tiuxo and brijrajparmar27 (CC BY 4.0), the Block List Project's, and the Chrome UX Report by Google (CC BY 4.0). ProtonDB's reports are asked for where they are shown."
 msgstr "다른 사람이 만든 목록을 담고 있습니다: AreWeAntiCheatYet의 목록(MIT), StevenBlack의 hosts와 Tiuxo·brijrajparmar27의 목록(CC BY 4.0), Block List Project의 목록, Google의 Chrome UX Report(CC BY 4.0). ProtonDB의 보고는 표시되는 곳에서 가져옵니다."
 
+msgctxt "DetailsBody"
+msgid "It carries on from where it stopped."
+msgstr "멈춘 곳에서 이어집니다."
+
 msgctxt "TvShell"
 msgid "It carries on from where it stopped."
 msgstr "멈춘 곳에서 이어집니다."
+
+msgctxt "DetailsBody"
+msgid "It carries on if you leave this page."
+msgstr "이 페이지를 떠나도 계속됩니다."
 
 msgctxt "TvShell"
 msgid "It carries on if you leave this page."
@@ -1742,9 +1789,17 @@ msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "보내는 곳:"
 
+msgctxt "DetailsBody"
+msgid "It starts when the download before it has finished."
+msgstr "앞의 다운로드가 끝나면 시작합니다."
+
 msgctxt "TvShell"
 msgid "It starts when the download before it has finished."
 msgstr "앞의 다운로드가 끝나면 시작합니다."
+
+msgctxt "DetailsBody"
+msgid "It will finish first: stopping now could leave the system half-changed."
+msgstr "먼저 끝냅니다: 지금 멈추면 시스템이 절반만 변경될 수 있습니다."
 
 msgctxt "TvShell"
 msgid "It will finish first: stopping now could leave the system half-changed."
@@ -1959,6 +2014,10 @@ msgctxt "VideoOverlay"
 msgid "Loading the video…"
 msgstr "동영상을 불러오는 중…"
 
+msgctxt "DetailsBody"
+msgid "Log"
+msgstr "기록"
+
 msgctxt "TvShell"
 msgid "Log"
 msgstr "기록"
@@ -1970,6 +2029,10 @@ msgstr "Crumpet Store가 열려 있는 동안 업데이트 확인"
 msgctxt "TvShell"
 msgid "Look for updates while Crumpet Store stays open"
 msgstr "Crumpet Store가 열려 있는 동안 업데이트 확인"
+
+msgctxt "DetailsBody"
+msgid "Looking it up…"
+msgstr "찾는 중…"
 
 msgctxt "TvShell"
 msgid "Looking it up…"
@@ -1998,6 +2061,10 @@ msgstr "제작"
 msgctxt "TvShell"
 msgid "Made by"
 msgstr "제작"
+
+msgctxt "DetailsBody"
+msgid "Manage"
+msgstr "관리"
 
 msgctxt "SourcesPanel"
 msgid "Manage"
@@ -2107,6 +2174,10 @@ msgctxt "TvShell"
 msgid "New version"
 msgstr "새 버전"
 
+msgctxt "DetailsBody"
+msgid "News"
+msgstr "소식"
+
 msgctxt "TvShell"
 msgid "News"
 msgstr "소식"
@@ -2151,6 +2222,10 @@ msgctxt "SettingsWords"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again."
 msgstr "아직 없습니다. 설치가 대신 라이선스에 동의하는 경우(winget, 또는 Proton으로 설정하는 Windows 프로그램) Crumpet Store가 먼저 보여 주고 묻습니다. 그다음 다시 읽을 수 있도록 여기에 나열합니다."
 
+msgctxt "DetailsBody"
+msgid "Not available here"
+msgstr "여기서는 사용할 수 없음"
+
 msgctxt "TvShell"
 msgid "Not available here"
 msgstr "여기서는 사용할 수 없음"
@@ -2187,9 +2262,17 @@ msgctxt "VotePanel"
 msgid "Not now"
 msgstr "나중에"
 
+msgctxt "DetailsBody"
+msgid "Not playable here"
+msgstr "여기서는 플레이할 수 없음"
+
 msgctxt "TvShell"
 msgid "Not playable here"
 msgstr "여기서는 플레이할 수 없음"
+
+msgctxt "ReviewForm"
+msgid "Not recommended"
+msgstr "추천하지 않음"
 
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
@@ -2491,17 +2574,21 @@ msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "다른 기기"
 
-msgctxt "MoreLink"
-msgid "Other versions and files"
-msgstr "다른 버전과 파일"
-
 msgctxt "FamilyPanel"
 msgid "Other ways to use {}"
 msgstr "{}을(를) 사용하는 다른 방법"
 
+msgctxt "DetailsBody"
+msgid "Overview"
+msgstr "개요"
+
 msgctxt "TvShell"
 msgid "Overview"
 msgstr "개요"
+
+msgctxt "DetailsBody"
+msgid "PHONE APP"
+msgstr "휴대폰 앱"
 
 msgctxt "TvShell"
 msgid "PHONE APP"
@@ -2571,9 +2658,17 @@ msgctxt "TvShell"
 msgid "Pause the download"
 msgstr "다운로드 일시 중지"
 
+msgctxt "DetailsBody"
+msgid "Paused"
+msgstr "일시 중지됨"
+
 msgctxt "TvShell"
 msgid "Paused"
 msgstr "일시 중지됨"
+
+msgctxt "DetailsBody"
+msgid "Paused  ·  {}%"
+msgstr "일시 중지  ·  {}%"
 
 msgctxt "TvShell"
 msgid "Paused  ·  {}%"
@@ -2767,6 +2862,10 @@ msgctxt "TvShell"
 msgid "Queued"
 msgstr "대기 중"
 
+msgctxt "DetailsBody"
+msgid "Queued  ·  waiting its turn"
+msgstr "대기 중  ·  차례를 기다림"
+
 msgctxt "TvShell"
 msgid "Queued  ·  waiting its turn"
 msgstr "대기 중  ·  차례를 기다림"
@@ -2897,6 +2996,10 @@ msgstr "홈과 검색에서 누구나 아는 앱 추천"
 
 msgctxt "SettingsCards"
 msgid "Recommendations"
+msgstr "추천"
+
+msgctxt "ReviewForm"
+msgid "Recommended"
 msgstr "추천"
 
 msgctxt "SettingsCards"
@@ -3091,6 +3194,10 @@ msgctxt "TvShell"
 msgid "Review: {}"
 msgstr "리뷰: {}"
 
+msgctxt "DetailsBody"
+msgid "Reviews"
+msgstr "리뷰"
+
 msgctxt "TvShell"
 msgid "Reviews"
 msgstr "리뷰"
@@ -3119,9 +3226,17 @@ msgctxt "TvShell"
 msgid "Reviews are written by people who own the game, on Steam."
 msgstr "리뷰는 게임을 보유한 사람들이 Steam에서 작성한 것입니다."
 
+msgctxt "DetailsBody"
+msgid "Reviews on {}"
+msgstr "{}의 리뷰"
+
 msgctxt "SettingsCards"
 msgid "Reviews you wrote"
 msgstr "작성한 리뷰"
+
+msgctxt "DetailsBody"
+msgid "Safety"
+msgstr "안전"
 
 msgctxt "TvShell"
 msgid "Safety"
@@ -3150,6 +3265,10 @@ msgstr "내 앱 목록을 파일로 저장"
 msgctxt "TvShell"
 msgid "Save my list of apps to a file"
 msgstr "내 앱 목록을 파일로 저장"
+
+msgctxt "DetailsBody"
+msgid "Save to a file"
+msgstr "파일로 저장"
 
 msgctxt "TvShell"
 msgid "Save to a file"
@@ -3291,11 +3410,11 @@ msgctxt "SaleBanner"
 msgid "See all {0} in {1}"
 msgstr "{1}의 {0}개 모두 보기"
 
-msgctxt "SafetyPanel"
+msgctxt "DetailsBody"
 msgid "See it on {}"
 msgstr "{}에서 보기"
 
-msgctxt "SourceRow"
+msgctxt "SafetyPanel"
 msgid "See it on {}"
 msgstr "{}에서 보기"
 
@@ -3303,7 +3422,7 @@ msgctxt "TvShell"
 msgid "See it on {}"
 msgstr "{}에서 보기"
 
-msgctxt "SourceRow"
+msgctxt "DetailsBody"
 msgid "See it there"
 msgstr "페이지 보기"
 
@@ -3315,21 +3434,17 @@ msgctxt "DetailsBody"
 msgid "See review {} where it was written"
 msgstr "리뷰 {}을(를) 작성된 곳에서 보기"
 
-msgctxt "DetailsBody"
-msgid "See the app"
-msgstr "앱 보기"
-
 msgctxt "TvShell"
 msgid "See the app"
 msgstr "앱 보기"
 
-msgctxt "DetailsBody"
-msgid "See the game"
-msgstr "게임 보기"
-
 msgctxt "TvShell"
 msgid "See the game"
 msgstr "게임 보기"
+
+msgctxt "DetailsBody"
+msgid "See the log"
+msgstr "기록 보기"
 
 msgctxt "TvShell"
 msgid "See the log"
@@ -3350,6 +3465,10 @@ msgstr "공간을 차지하는 항목 보기"
 msgctxt "DetailsBody"
 msgid "See what this download brought that can be installed"
 msgstr "이 다운로드로 받은 것 중 설치할 수 있는 것 보기"
+
+msgctxt "DetailsBody"
+msgid "See {}"
+msgstr "{} 보기"
 
 msgctxt "TvShell"
 msgid "See {}"
@@ -3584,11 +3703,6 @@ msgid "Show what the updater said"
 msgstr "업데이트 프로그램 출력 보기"
 
 msgctxt "DetailsBody"
-msgid "Show {n} file for other devices"
-msgid_plural "Show {n} files for other devices"
-msgstr[0] "다른 기기용 파일 {n}개 표시"
-
-msgctxt "MoreLink"
 msgid "Show {n} file for other devices"
 msgid_plural "Show {n} files for other devices"
 msgstr[0] "다른 기기용 파일 {n}개 표시"
@@ -3905,6 +4019,10 @@ msgctxt "TvShell"
 msgid "Storage"
 msgstr "저장 공간"
 
+msgctxt "DetailsBody"
+msgid "Store page"
+msgstr "스토어 페이지"
+
 msgctxt "TvShell"
 msgid "Store page"
 msgstr "스토어 페이지"
@@ -3921,7 +4039,7 @@ msgctxt "SettingsWords"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "앱을 받고 싶지 않은 곳은 끄세요. 그러면 검색과 홈 화면에서 제외됩니다. 그곳의 앱은 링크로는 여전히 열 수 있습니다."
 
-msgctxt "SourceRow"
+msgctxt "SourceTabs"
 msgid "Switch to {}"
 msgstr "{}(으)로 전환"
 
@@ -3953,9 +4071,17 @@ msgctxt "SourceChip"
 msgid "TV"
 msgstr "TV"
 
+msgctxt "DetailsBody"
+msgid "TV READY"
+msgstr "TV 지원"
+
 msgctxt "TvShell"
 msgid "TV READY"
 msgstr "TV 지원"
+
+msgctxt "DetailsBody"
+msgid "TV WORKABLE"
+msgstr "TV에서 사용 가능"
 
 msgctxt "TvShell"
 msgid "TV WORKABLE"
@@ -3968,6 +4094,10 @@ msgstr "TV 지원"
 msgctxt "SourceChip"
 msgid "TV workable"
 msgstr "TV에서 사용 가능"
+
+msgctxt "DetailsBody"
+msgid "Take it out"
+msgstr "대기열에서 빼기"
 
 msgctxt "TvShell"
 msgid "Take it out"
@@ -4569,6 +4699,10 @@ msgctxt "OptionCard"
 msgid "What happens when I install {}"
 msgstr "{}을(를) 설치하면 일어나는 일"
 
+msgctxt "DetailsBody"
+msgid "What is known about it"
+msgstr "알려진 것"
+
 msgctxt "TvShell"
 msgid "What is known about it"
 msgstr "알려진 것"
@@ -4617,13 +4751,13 @@ msgctxt "TvShell"
 msgid "What the updater said is kept in {}"
 msgstr "업데이트 프로그램이 출력한 내용은 {}에 보관됩니다"
 
-msgctxt "TvShell"
+msgctxt "DetailsBody"
 msgid "What will happen when you install"
 msgstr "설치하면 일어나는 일"
 
-msgctxt "MoreLink"
-msgid "What will happen?"
-msgstr "어떻게 되나요?"
+msgctxt "TvShell"
+msgid "What will happen when you install"
+msgstr "설치하면 일어나는 일"
 
 msgctxt "OptionCard"
 msgid "What will happen?"
@@ -4676,6 +4810,10 @@ msgstr "로그인 정보가 보관되는 곳"
 msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "동영상 위치"
+
+msgctxt "DetailsBody"
+msgid "Where to get {}"
+msgstr "{}을(를) 받을 수 있는 곳"
 
 msgctxt "TvShell"
 msgid "Where to get {}"
@@ -4889,9 +5027,17 @@ msgctxt "TvShell"
 msgid "newest"
 msgstr "최신"
 
+msgctxt "DetailsBody"
+msgid "not on this device yet"
+msgstr "아직 이 기기에 없음"
+
 msgctxt "TvShell"
 msgid "not on this device yet"
 msgstr "아직 이 기기에 없음"
+
+msgctxt "DetailsBody"
+msgid "on this device"
+msgstr "이 기기에 있음"
 
 msgctxt "Figures"
 msgid "on {}"
@@ -5027,9 +5173,17 @@ msgctxt "SamePanel"
 msgid "{} from {}"
 msgstr "{} ({} 제공)"
 
+msgctxt "DetailsBody"
+msgid "{} keeps no ratings or download counts."
+msgstr "{}에는 평점이나 다운로드 수가 없습니다."
+
 msgctxt "TvShell"
 msgid "{} keeps no ratings or download counts."
 msgstr "{}에는 평점이나 다운로드 수가 없습니다."
+
+msgctxt "SourceTabs"
+msgid "{} more"
+msgstr "{}개 더"
 
 msgctxt "TvShell"
 msgid "{} more"

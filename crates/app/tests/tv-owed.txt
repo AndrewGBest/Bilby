@@ -8,7 +8,6 @@
 #                 (None is owed as of 2026-12-11. Keep it so.)
 
 # ---- has a form of its own on a TV, or does not belong there ----
-app-sources = source-tabs, the tabs of sources on the band of an app's page
 ask-tv = asked only outside the TV layout
 browse-category = tv-categories
 categories = tv-categories
@@ -69,4 +68,5 @@ home-ended = the band "You have reached the end" that closes the home page, a ro
 home-end-note = the same band's second line (the row's note)
 app-family = tv-choices: the rows "Other ways to use it", first under the tab Files and versions
 app-family-name = the heading of those rows
+review-by-verdict = set only where Crumpet Store posts to Steam itself, in its sign-in window, which a TV does not have: there the words are copied and Steam's own page, opened, asks whether it is recommended
 # ---- owed ----

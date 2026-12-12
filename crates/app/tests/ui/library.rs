@@ -35,6 +35,7 @@ fn how_long_something_was_played_is_said_in_the_library_and_on_its_page() {
     }
     s.app.note_played(&s.ui, id, 15);
     assert_eq!(s.store().get_played(), "1 h 20 min played  ·  Last played today");
+    s.click("Manage");
     assert!(s.has("1 h 20 min played  ·  Last played today"));
     let saved = s.saved();
     assert_eq!(saved.library[0].played, 80 * 60 + 15);
@@ -255,6 +256,7 @@ fn apps_the_store_did_not_install_can_be_uninstalled() {
     let name = s.store().get_app().name.to_string();
     assert!(s.store().get_can_uninstall() && !s.store().get_in_library());
     let log = s.dirs.elevate.with_extension("log");
+    s.click("Manage");
     s.click(&format!("Uninstall {name}"));
     assert!(!log.exists(), "nothing happens until it is confirmed");
     // Left alone, it stops asking: a press much later does not uninstall.
@@ -431,6 +433,7 @@ fn an_app_can_be_kept_at_the_version_that_is_installed() {
     assert!(status(&s).starts_with("Update available"), "{}", status(&s));
     // Asked for on its page: the update is no longer offered, nor made with the rest.
     s.app.open(&s.ui, "github:kestrel-sh/kestrel");
+    s.click("Manage");
     s.click("Keep Kestrel at this version");
     assert!(s.store().get_held() && s.saved().shared.library[0].held);
     assert_eq!(s.store().get_updates_count(), 0);
@@ -460,6 +463,7 @@ fn each_app_updates_by_itself_or_not() {
     s.app.check_updates(&s.ui, false);
     let before = s.saved().shared.library[0].version.clone();
     s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.click("Manage");
     assert!(s.has("Updates by itself") && s.has("As in Settings (off)"));
     assert_eq!(s.store().get_app_auto_update(), 0);
     s.app.update_unattended(&s.ui);
@@ -473,6 +477,7 @@ fn each_app_updates_by_itself_or_not() {
     let s = start_with("linux-x64-arch", Shell::Desktop, Some(OLD_TIDEWAVE));
     s.app.check_updates(&s.ui, false);
     s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.click("Manage");
     s.click("Never");
     assert_eq!(s.saved().shared.library[0].auto_update, Some(false));
     s.store().invoke_set_auto_update(true);
@@ -498,6 +503,7 @@ fn each_app_updates_by_itself_or_not() {
     s.store().invoke_gate_pin("2580".into());
     s.store().invoke_gate_pin("2580".into());
     s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.click("Manage");
     s.click("Always");
     assert_eq!(s.saved().shared.library[0].auto_update, None, "not without the PIN's say");
     assert!(s.store().get_toast().contains("PIN"), "{}", s.store().get_toast());
