@@ -2682,5 +2682,11 @@
  "Say whether you recommend it first.": "먼저 추천하는지 알려 주세요.",
  "on this device": "이 기기에 있음",
  "Other ways": "다른 방법",
- "Its source says so": "출처에서 알린 내용"
+ "Its source says so": "출처에서 알린 내용",
+ "Needs Crumpet Browser": "Crumpet Browser 필요",
+ "Installed along with this": "이것과 함께 설치됩니다",
+ "Pre-release version": "사전 출시 버전",
+ "It may be unfinished": "완성되지 않았을 수 있습니다",
+ "An older version": "이전 버전",
+ "A newer one is for this device": "이 기기용 새 버전이 있습니다"
 }

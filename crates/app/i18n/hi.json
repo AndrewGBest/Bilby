@@ -2723,5 +2723,11 @@
  "Say whether you recommend it first.": "पहले बताएँ कि आप इसकी सिफ़ारिश करते हैं या नहीं।",
  "on this device": "इस डिवाइस पर",
  "Other ways": "अन्य तरीक़े",
- "Its source says so": "इसके स्रोत के अनुसार"
+ "Its source says so": "इसके स्रोत के अनुसार",
+ "Needs Crumpet Browser": "Crumpet Browser चाहिए",
+ "Installed along with this": "इसके साथ इंस्टॉल होता है",
+ "Pre-release version": "प्री-रिलीज़ संस्करण",
+ "It may be unfinished": "यह अधूरा हो सकता है",
+ "An older version": "पुराना संस्करण",
+ "A newer one is for this device": "इस डिवाइस के लिए नया उपलब्ध है"
 }

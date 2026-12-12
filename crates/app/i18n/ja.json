@@ -2682,5 +2682,11 @@
  "Say whether you recommend it first.": "まず、おすすめするかどうかを選んでください。",
  "on this device": "このデバイスにあります",
  "Other ways": "ほかの方法",
- "Its source says so": "提供元による情報"
+ "Its source says so": "提供元による情報",
+ "Needs Crumpet Browser": "Crumpet Browser が必要",
+ "Installed along with this": "これと一緒に入ります",
+ "Pre-release version": "プレリリース版",
+ "It may be unfinished": "未完成かもしれません",
+ "An older version": "古いバージョン",
+ "A newer one is for this device": "この機器には新しい版があります"
 }

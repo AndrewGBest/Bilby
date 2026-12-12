@@ -2682,5 +2682,11 @@
  "Say whether you recommend it first.": "请先说明你是否推荐它。",
  "on this device": "已在此设备上",
  "Other ways": "其他方式",
- "Its source says so": "来源如此说明"
+ "Its source says so": "来源如此说明",
+ "Needs Crumpet Browser": "需要 Crumpet Browser",
+ "Installed along with this": "会一起安装",
+ "Pre-release version": "预发布版本",
+ "It may be unfinished": "可能尚未完成",
+ "An older version": "较旧的版本",
+ "A newer one is for this device": "此设备有更新的版本"
 }

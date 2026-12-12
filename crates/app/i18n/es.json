@@ -2723,5 +2723,11 @@
  "Say whether you recommend it first.": "Di primero si lo recomiendas.",
  "on this device": "en este dispositivo",
  "Other ways": "Otras formas",
- "Its source says so": "Lo dice su fuente"
+ "Its source says so": "Lo dice su fuente",
+ "Needs Crumpet Browser": "Necesita Crumpet Browser",
+ "Installed along with this": "Se instala junto con esto",
+ "Pre-release version": "Versión preliminar",
+ "It may be unfinished": "Puede estar incompleta",
+ "An older version": "Una versión anterior",
+ "A newer one is for this device": "Hay una más nueva para este dispositivo"
 }

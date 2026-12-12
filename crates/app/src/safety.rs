@@ -147,11 +147,11 @@ impl App {
     /// short line that fits beside the button, with the whole of it kept for the
     /// list of them all. What is in the way and what to know first are never
     /// crowded out by what is good.
-    pub(crate) fn show_glance(&self, store: &Store) {
+    pub fn show_glance(&self, store: &Store) {
         let tr = crate::i18n::tr;
         // A sentence of the page's own: "What: the rest" is split at the colon; a
         // short one is its own title; a long one is told in full in the list.
-        let split = |text: &str, kind: &str| -> (String, String) {
+        let split = |text: &str| -> (String, String) {
             let text = text.trim();
             match text.split_once(": ") {
                 Some((what, rest)) if what.chars().count() <= 24 => {
@@ -163,12 +163,54 @@ impl App {
                 // Its own title, with where the word comes from under it; or too long
                 // for one: then the sentence itself is the line, as far as it goes.
                 _ if text.chars().count() <= 26 => (text.trim_end_matches('.').to_string(), tr("Its source says so")),
-                _ => (tr(kind), text.to_string()),
+                // A source's own sentence: its first few words stand for it, cut at
+                // a word. ("Worth knowing" over every such sentence said nothing.)
+                _ => {
+                    let mut title = String::new();
+                    for word in text.split_whitespace() {
+                        if !title.is_empty() && title.chars().count() + word.chars().count() + 1 > 22 {
+                            break;
+                        }
+                        if !title.is_empty() {
+                            title.push(' ');
+                        }
+                        title.push_str(word);
+                    }
+                    let whole = title.chars().count() == text.chars().count();
+                    let title = title.trim_end_matches([',', ';', ':', '.']).to_string();
+                    (if whole { title } else { format!("{title}…") }, text.to_string())
+                }
             }
+        };
+        // What the store itself warns of has a name of its own: its sentences are
+        // known here, so each is told by what it is about. Found by the sentence as
+        // the person reads it, whole or by its first part.
+        let own = |warning: &str| -> Option<(String, String)> {
+            // (Each is found by its words up to whatever is filled in: a version, say.)
+            const OWN: [(&str, &str, &str); 3] = [
+                (
+                    "Websites open in Crumpet Browser, a browser for TVs. It is not on this TV yet, so Crumpet Store installs it along with this.",
+                    "Needs Crumpet Browser",
+                    "Installed along with this",
+                ),
+                ("This is a pre-release. It may be unfinished or unstable.", "Pre-release version", "It may be unfinished"),
+                (
+                    "This is an older version. The newest for this device is {newest}.",
+                    "An older version",
+                    "A newer one is for this device",
+                ),
+            ];
+            OWN.iter()
+                .find(|(whole, _, _)| {
+                    let said = crate::i18n::tr_sentences(whole);
+                    let fixed = said.split('{').next().unwrap_or_default();
+                    !fixed.is_empty() && warning.starts_with(fixed)
+                })
+                .map(|(_, title, line)| (tr(title), tr(line)))
         };
         // The line under a title is short enough to be read whole beside the button:
         // a longer one is cut at a word, and told whole in the list. Never empty:
-        // a title alone ("Made for Windows", "Worth knowing") left the person to
+        // a title alone ("Made for Windows") left the person to
         // guess what was meant.
         let brief = |note: &str| -> String {
             let note = note.trim();
@@ -337,12 +379,12 @@ impl App {
             }
         }
         for warning in warnings {
-            let (title, note) = split(warning, "Worth knowing");
+            let (title, note) = own(warning).unwrap_or_else(|| split(warning));
             said.push((2, 9, title, brief(&note), warning.to_string()));
         }
         let health = store.get_health().to_string();
         if !health.is_empty() {
-            let (title, note) = split(&health, "Worth knowing");
+            let (title, note) = split(&health);
             said.push((if store.get_health_state() == 3 { 2 } else { 1 }, 9, title, brief(&note), health));
         }
         if store.get_is_website() {

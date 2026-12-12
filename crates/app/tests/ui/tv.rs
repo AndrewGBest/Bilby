@@ -1875,3 +1875,26 @@ fn a_tvs_settings_say_what_the_highlighted_one_does() {
          which tells that service which app it was. Nothing that identifies you is sent."
     ));
 }
+
+#[test]
+fn a_game_is_driven_the_same_from_whichever_shop_it_comes() {
+    use crumpet_fetch::model::AppSummary;
+    let s = start("linux-x64-arch", Shell::Tv);
+    let mut steam = AppSummary::new(AppId::parse("steam:770011").unwrap(), "Harbour Lights");
+    let gog = AppSummary::new(AppId::parse("gog:770012").unwrap(), "Harbour Lights");
+    // GOG says nothing of controllers: by itself its copy reads as made for a desk.
+    assert_eq!(s.app.card(&gog).fit, 3);
+    // Steam says a controller drives it, and the two are known to be one game: the
+    // copy from GOG is marked workable on a TV as the one from Steam is, on its tile
+    // and so on its page, whose tag and check are the card's.
+    steam.controls.gamepad = true;
+    crumpet_fetch::merge::remember([&steam, &gog]);
+    assert_eq!((s.app.card(&steam).fit, s.app.card(&gog).fit), (2, 2));
+    // What the store itself warns of is told by what it is about, not "Worth knowing".
+    s.click("Tidewave");
+    s.store().set_warning("This is a pre-release. It may be unfinished or unstable.".into());
+    s.app.show_glance(&s.store());
+    let titles: Vec<String> = s.store().get_glance_all().iter().map(|check| check.title.to_string()).collect();
+    assert!(titles.iter().any(|title| title == "Pre-release version"), "{titles:?}");
+    assert!(!titles.iter().any(|title| title == "Worth knowing"), "{titles:?}");
+}

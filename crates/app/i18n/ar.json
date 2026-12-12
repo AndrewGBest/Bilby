@@ -2887,5 +2887,11 @@
  "Say whether you recommend it first.": "اذكر أولاً هل توصي به.",
  "on this device": "على هذا الجهاز",
  "Other ways": "طرق أخرى",
- "Its source says so": "بحسب مصدره"
+ "Its source says so": "بحسب مصدره",
+ "Needs Crumpet Browser": "يحتاج إلى Crumpet Browser",
+ "Installed along with this": "يُثبَّت مع هذا",
+ "Pre-release version": "نسخة تجريبية",
+ "It may be unfinished": "قد تكون غير مكتملة",
+ "An older version": "نسخة أقدم",
+ "A newer one is for this device": "توجد نسخة أحدث لهذا الجهاز"
 }

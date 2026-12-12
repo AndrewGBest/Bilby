@@ -2764,5 +2764,11 @@
  "Say whether you recommend it first.": "Сначала укажите, рекомендуете ли вы это.",
  "on this device": "на этом устройстве",
  "Other ways": "Другие способы",
- "Its source says so": "Так сообщает источник"
+ "Its source says so": "Так сообщает источник",
+ "Needs Crumpet Browser": "Нужен Crumpet Browser",
+ "Installed along with this": "Устанавливается вместе с этим",
+ "Pre-release version": "Предварительная версия",
+ "It may be unfinished": "Может быть не доделана",
+ "An older version": "Старая версия",
+ "A newer one is for this device": "Для этого устройства есть новее"
 }
