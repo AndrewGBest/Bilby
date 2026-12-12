@@ -2632,15 +2632,15 @@
  "Fetching more…": "さらに取得中…",
  "Fetching what people wrote…": "みんなの書いたものを取得中…",
  "Its website": "公式サイト",
- "Mixed": "賛否両論",
+ "Mixed": "評価が分かれる",
  "More like this": "似ているもの",
  "Mostly negative": "やや不評",
  "Mostly positive": "やや好評",
  "Negative": "不評",
  "News": "ニュース",
  "No ratings yet": "まだ評価がありません",
- "Overwhelmingly negative": "圧倒的に不評",
- "Overwhelmingly positive": "圧倒的に好評",
+ "Overwhelmingly negative": "きわめて不評",
+ "Overwhelmingly positive": "きわめて好評",
  "Positive": "好評",
  "Read it there": "そちらで読む",
  "Recommend it, or not": "おすすめする、しない",
@@ -2654,7 +2654,7 @@
  "Write what you think of it": "感想を書く",
  "video": "動画",
  "{n} picture": [
-  "画像 {n} 枚"
+  "画像 {n} 点"
  ],
  "{} do not": "{} 人はおすすめしない",
  "{} recommend it": "{} 人がおすすめ"
