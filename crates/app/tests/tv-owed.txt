@@ -65,7 +65,8 @@ steam-key-answer = the same
 updates-names = the TV's top bar says how many, "Library · 2 updates", and its library has each by name, with "Update apps" above them
 updates-ready = the same: the TV's top bar and library
 home-refresh = the tile "Refresh" in the row that closes the home page (`home:refresh` in src/cards.rs)
-home-ended = the row "That is everything" that closes the home page, made with its rows (src/pages.rs)
+home-ended = the band "You have reached the end" that closes the home page, a row of its own with its two buttons (look 12; src/pages.rs, ui/tv.slint)
+home-end-note = the same band's second line (the row's note)
 app-family = tv-choices: the rows "Other ways to use it", first under the tab Files and versions
 app-family-name = the heading of those rows
 # ---- owed ----

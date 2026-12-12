@@ -432,7 +432,7 @@ export struct VersionChoice {
 
 // A row of the TV's list of other choices on an app's page: another way to use the
 // service, or the same app from another source.
-// A key of the TV's on-screen keyboard. `col` and `span` count in tenths of its width.
+// A key of the TV's on-screen keyboard. `col` and `span` count in half keys.
 export struct OskKey {
     label: string,
     row: int,
@@ -442,6 +442,8 @@ export struct OskKey {
     wide: bool,
     // The key that searches.
     go: bool,
+    // The key that asks for typing on a phone: drawn in the strip under the keys.
+    phone: bool,
 }
 
 export struct TvChoice {
@@ -879,6 +881,8 @@ export global Store {
     // hidden ones are still to be found.
     in property <[AchievementRow]> achievements;
     in property <string> achievements-summary;
+    // "Last one 3 days ago", where the store says when each was earned.
+    in property <string> achievements-last;
     // How much of them the person has, 0 to 1, for a line that shows it.
     in property <float> achievements-share;
     in property <string> achievements-hidden;
@@ -1206,12 +1210,18 @@ export global Store {
     // The TV's on-screen keyboard: its keys as they now show, and which is highlighted.
     in property <[OskKey]> osk-keys;
     in property <int> osk-at;
+    // How many rows of keys there are (the one that offers a phone not counted).
+    in property <int> osk-rows: 4;
     // Show it afresh: small letters, the highlight on the first.
     callback osk-open();
     // It is put away (Back, done, search): so is the page a phone could type from.
     callback osk-closed();
-    // While it is up on a TV: a code to scan, and the address in it, for typing on a
-    // phone on the same network instead. Empty where that cannot be done.
+    // Type it on a phone instead: asked for with the keyboard's last key, or from
+    // where a review is written; and put away again.
+    callback osk-phone();
+    callback osk-phone-stop();
+    // Once asked for on a TV: a code to scan, and the address in it, for typing on a
+    // phone on the same network instead. Empty until then, and where it cannot be done.
     in property <image> handoff-code;
     in property <string> handoff-address;
     // 0 up, 1 down, 2 left, 3 right.
@@ -1242,6 +1252,9 @@ export global Store {
     // afresh (`home-refresh`, which also goes to the top). `home-top-tick` changes
     // whenever the page should be at its top again: each layout watches it.
     in property <bool> home-ended;
+    // What is said under "You have reached the end": how many rows from how many
+    // sources, and what Refresh does.
+    in property <string> home-end-note;
     in-out property <int> home-top-tick;
     callback home-refresh();
     callback close-details();

@@ -1021,6 +1021,17 @@ fn a_torrent_download_shows_on_a_tv() {
     assert!(!s.store().get_details_open() || s.store().get_details_error() != "", "not known until it is given");
     s.store().invoke_search(format!("magnet:?xt=urn:btih:{hash}&dn=Tv%20Pack").into());
     assert!(s.store().get_details_open(), "{}", s.store().get_toast());
+    // What a torrent is, among what is known of it: that anyone can publish one,
+    // that it is shared in public, and that what arrives is checked.
+    let known: Vec<(String, String)> =
+        s.store().get_glance_all().iter().map(|row| (row.title.to_string(), row.note.to_string())).collect();
+    for wanted in [
+        ("Not reviewed", "Anyone can publish a torrent"),
+        ("Shared in public", "Others see your address"),
+        ("Checked as it arrives", "Every piece is verified"),
+    ] {
+        assert!(known.iter().any(|(title, note)| (title.as_str(), note.as_str()) == wanted), "{wanted:?} in {known:?}");
+    }
     s.store().invoke_install(0);
     if s.store().get_gate() != 0 {
         s.store().invoke_gate_answer(true);
@@ -1348,9 +1359,79 @@ fn what_a_phone_types_lands_where_the_keyboard_was_typing() {
     store.set_osk_target(0);
     s.app.typed_on_phone(&s.ui, "firefox");
     assert_eq!(store.get_query(), "firefox");
-    // Under test nothing answers on the network: no code is offered.
+    // The keyboard coming up offers no code by itself: that is asked for.
     store.invoke_osk_open();
     assert_eq!(store.get_handoff_address(), "");
+}
+
+/// The TV's keyboard: letters as on a keyboard at a desk, shift and delete at the
+/// ends of the last row of letters, and one row under them of the same few keys. A
+/// review's words get a key for a new line. Typing on a phone is the last key, and
+/// nothing answers on the network until it is pressed; a secret is given no such key.
+#[test]
+fn a_tvs_keyboard_lies_as_a_desks_does_and_a_phone_types_only_when_asked() {
+    let s = start("linux-tv", Shell::Tv);
+    let store = s.store();
+    let keys = |store: &Store| -> Vec<crumpet_store::OskKey> { store.get_osk_keys().iter().collect() };
+    let labels = |store: &Store| -> Vec<String> { keys(store).iter().map(|key| key.label.to_string()).collect() };
+    // A review's words.
+    store.set_osk_target(2);
+    store.invoke_osk_open();
+    let said = labels(&store);
+    assert_eq!(said[..10].join(""), "qwertyuiop");
+    assert_eq!(said[10..19].join(""), "asdfghjkl");
+    assert_eq!((said[19].as_str(), said[29].as_str()), ("shift", "delete"), "{said:?}");
+    assert_eq!(said[30..34], ["123", "space", "New line", "done"], "{said:?}");
+    assert_eq!(store.get_osk_rows(), 4, "the way to a phone is in the strip under the keys");
+    let last = keys(&store).len() - 1;
+    assert!(keys(&store)[last].phone && said[last].starts_with("Write it on your phone"));
+    // A new line is typed as one.
+    store.set_review_text("One".into());
+    assert!(!store.invoke_osk_tap(32));
+    store.invoke_osk_type("T".into());
+    assert_eq!(store.get_review_text(), "One\nT");
+    // Asked for, the phone's page is offered; put away again, it is gone.
+    assert_eq!(store.get_handoff_address(), "");
+    assert!(!store.invoke_osk_tap(last as i32));
+    assert_ne!(store.get_handoff_address(), "");
+    store.invoke_osk_phone_stop();
+    assert_eq!(store.get_handoff_address(), "");
+    // A search is one line: no key for another.
+    store.set_osk_target(0);
+    store.invoke_osk_open();
+    assert!(!labels(&store).iter().any(|label| label == "New line"));
+    assert_eq!(labels(&store)[30..33], ["123", "space", "search"]);
+    // A secret is never typed on a phone: its keyboard has no such key.
+    store.set_osk_target(5);
+    store.set_osk_secret(true);
+    store.invoke_osk_open();
+    assert!(!keys(&store).iter().any(|key| key.phone));
+}
+
+/// The button a review is sent with says what it does: Crumpet Store posts to the
+/// open service itself; a store that takes a review only in its own box is opened,
+/// and the button says that, not "post".
+#[test]
+fn the_button_for_a_review_says_whether_it_posts_or_opens_the_stores_page() {
+    use crumpet_fetch::reviewing::{open_place, Place};
+    let s = start("linux-tv", Shell::Tv);
+    s.app.open(&s.ui, "github:tidewave/tidewave");
+    s.app.offer_review_at(&s.ui, vec![open_place("org.example.Tidewave")]);
+    assert_eq!(s.store().get_review_button(), "Post to Linux app stores");
+    let steam = Place {
+        id: "steam".into(),
+        name: "Steam".into(),
+        from_here: false,
+        target: "https://store.steampowered.com/app/1/".into(),
+        note: "Opens Steam's page with your words copied, ready to paste.".into(),
+        key: "1".into(),
+        account: false,
+    };
+    // (On a TV a store's own page cannot post for the person: its window is not
+    // one a remote can work.)
+    s.app.offer_review_at(&s.ui, vec![steam]);
+    assert_eq!(s.store().get_review_button(), "Open Steam to post");
+    assert!(s.store().get_review_copies() && !s.store().get_review_from_here());
 }
 
 /// On a TV, the Library's Favourites row starts with a tile that installs them all,
@@ -1587,6 +1668,12 @@ fn a_tv_has_what_the_desk_has_the_welcome_the_comparison_and_the_rest() {
     s.store().set_page(3);
     s.press(Key::DownArrow);
     s.tv_down_to("Ratings and reviews");
+    // (The list shares the screen with what is said of the highlighted setting, so
+    // its lines wrap: the last occasions come into view a row or two further down.)
+    for _ in 0..2 {
+        s.press(Key::DownArrow);
+        i_slint_backend_testing::mock_elapsed_time(std::time::Duration::from_millis(400));
+    }
     let said = |text: &str| s.has(text) || s.has(&format!("{text}: Only the store signed in to"));
     assert!(said("Signing in"), "what leaves the device is not said by occasion");
 }
@@ -1767,4 +1854,24 @@ fn a_tv_shows_what_is_under_each_tab_of_an_apps_page() {
     s.press(Key::DownArrow);
     s.press(Key::Return);
     assert!(store.get_review_stores().row_data(1).unwrap().on, "GOG is the one chosen");
+}
+
+/// A TV's settings say what the highlighted one is and does, beside the list, in the
+/// words the desk has under the same setting: both read them from one place.
+#[test]
+fn a_tvs_settings_say_what_the_highlighted_one_does() {
+    let s = start("linux-tv", Shell::Tv);
+    s.store().set_page(3);
+    s.press(Key::DownArrow);
+    s.tv_down_to("Reduce motion");
+    let motion = "Reduce motion: pages and buttons change at once instead of moving.";
+    assert!(s.has(motion), "nothing is said of the highlighted setting");
+    // It follows the highlight.
+    s.tv_down_to("Ratings and reviews");
+    assert!(!s.has(motion));
+    assert!(s.has(
+        "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one \
+         file a day for every app. Written reviews are asked for when you open the page of an app that has them, \
+         which tells that service which app it was. Nothing that identifies you is sent."
+    ));
 }

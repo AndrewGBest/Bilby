@@ -70,7 +70,7 @@ PUT_TOGETHER = [
     # that starts like a command, one word in the core.
     "C library", "Interface", "of recent versions", "Show it in your downloads folder; unpack and run it from there",
     # The on-screen keyboard's wide keys.
-    "space", "delete", "search", "shift", "enter", "done",
+    "space", "delete", "search", "shift", "enter", "done", "New line",
     # An achievement earned before its store noted when.
     "Earned",
     # Kinds of what comes with a GOG game.
@@ -81,7 +81,7 @@ PUT_TOGETHER = [
 # `trn(` in the Rust code.
 COUNTED = [
     ("{n} app", "{n} apps"), ("{n} update", "{n} updates"),
-    ("{n} day ago", "{n} days ago"), ("{n} month ago", "{n} months ago"), ("{n} year ago", "{n} years ago"),
+    ("{n} day ago", "{n} days ago"), ("{n} week ago", "{n} weeks ago"), ("{n} month ago", "{n} months ago"), ("{n} year ago", "{n} years ago"),
 ]
 COUNTED_CALL = re.compile(r'\b(?:counted|trn|trn_shown)\(\s*(?:[^"()]*?,\s*)?"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|\\.)*)"', re.S)
 # Parts of the app whose text nobody is shown: they talk to the system, not the person.

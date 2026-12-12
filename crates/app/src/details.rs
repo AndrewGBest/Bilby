@@ -475,6 +475,16 @@ impl App {
         let mut details = details;
         let owned = self.owns(&details.summary.id);
         crumpet_fetch::source::steam::lead_with_its_page(&mut details, owned);
+        // Signed in to Steam, the game is known not to be the person's: its page in
+        // Steam is then where it is bought, and the button says so. (Not signed in,
+        // nobody knows, and the button only says where it leads.)
+        if !owned && self.steam.read().unwrap().is_some() {
+            for release in details.release.iter_mut().chain(details.versions.iter_mut()) {
+                if let Some(first) = release.options.first_mut().filter(|o| o.asset.url.starts_with("steam://store/")) {
+                    first.plan.verb = "Buy on Steam".to_string();
+                }
+            }
+        }
         store.set_details_loading(false);
         // The list's display name ("Tidewave") reads better than the repository's ("tidewave").
         // Something for adults that was opened by its link, not chosen from a covered
@@ -761,7 +771,7 @@ impl App {
                         };
                         NewsRow {
                             title: one.title.into(),
-                            meta: [one.by, one.date]
+                            meta: [one.by, crate::text::said_date(&one.date)]
                                 .into_iter()
                                 .filter(|part| !part.is_empty())
                                 .collect::<Vec<_>>()
@@ -808,7 +818,14 @@ impl App {
                 if store.get_app().id != shown.as_str() {
                     return;
                 }
-                store.set_add_ons(app.cards(&add_ons));
+                // One the account already has says so where its price would be.
+                let mut cards: Vec<AppCard> = add_ons.iter().map(|a| app.card(a)).collect();
+                for (card, add_on) in cards.iter_mut().zip(&add_ons) {
+                    if !card.installed && app.owns(&add_on.id) {
+                        card.price = crate::l("Yours");
+                    }
+                }
+                store.set_add_ons(ModelRc::new(VecModel::from(cards)));
                 if let Some(card) = game.and_then(|game| app.cards(&[game]).iter().next()) {
                     store.set_add_on_to(card);
                 }

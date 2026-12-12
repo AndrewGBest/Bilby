@@ -40,7 +40,7 @@ msgctxt "SettingsCards"
 msgid "A PIN is set"
 msgstr "PIN установлен"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "A folder chooser opens before each file is fetched. Backing out of it cancels the download."
 msgstr "Перед загрузкой каждого файла открывается выбор папки. Если закрыть его, загрузка отменится."
 
@@ -72,7 +72,7 @@ msgctxt "TvShell"
 msgid "A run recipe is what others found this Windows program needs in order to work here. One that enough people on a system like yours say works is used without asking; any other is yours to choose."
 msgstr "Рецепт запуска — это то, что, как выяснили другие, нужно этой программе для Windows, чтобы работать здесь. Тот, о котором достаточно людей с системой вроде вашей говорят, что он работает, применяется без вопросов; любой другой можно выбрать самому."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Crumpet Store marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share."
 msgstr "Поиск охватывает и программы, которые Internet Archive раздаёт через торренты, если загрузивший пометил их лицензией на распространение. Crumpet Store помечает каждую как «Помечено загрузившим как свободное для распространения»: эту пометку никто не проверяет, и часть этого загрузившему не принадлежит."
 
@@ -148,7 +148,7 @@ msgctxt "SettingsCards"
 msgid "Accept and ask Steam"
 msgstr "Принять и запросить у Steam"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Accepted for installs, each with where to read it."
 msgstr "Приняты при установках, у каждой указано, где её прочитать."
 
@@ -316,7 +316,7 @@ msgctxt "TvShell"
 msgid "Also show apps that do not run on this device"
 msgstr "Показывать и приложения, которые не работают на этом устройстве"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things."
 msgstr "Показывать и то, для чего загрузивший не указал прав. Каждый такой результат помечен «Загрузивший не указал прав»: многое из этого — чья-то собственность, которую Archive хранит, как библиотека."
 
@@ -388,7 +388,7 @@ msgctxt "SettingsCards"
 msgid "Approve the request in the Steam app on your phone. Crumpet Store waits a few minutes."
 msgstr "Подтвердите запрос в приложении Steam на телефоне. Crumpet Store подождёт несколько минут."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Apps can also come from a list on your own server or storage: a small file saying what the apps are and where their files live. Add its address and its apps are searched, shown on the home page and installed like any others. Nobody but its owner vouches for what is on such a list, so add only ones you trust."
 msgstr "Приложения можно брать и из списка на вашем собственном сервере или хранилище: это небольшой файл, где сказано, какие есть приложения и где лежат их файлы. Добавьте его адрес — и приложения из него будут находиться в поиске, показываться на главной и устанавливаться, как любые другие. За содержимое такого списка отвечает только его владелец, поэтому добавляйте только те, которым доверяете."
 
@@ -448,7 +448,7 @@ msgctxt "TvShell"
 msgid "Ask where to save each download"
 msgstr "Спрашивать, куда сохранять каждую загрузку"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Asks the system for its full speed while a Windows app runs."
 msgstr "Запрашивает у системы полную скорость, пока работает приложение Windows."
 
@@ -471,6 +471,14 @@ msgstr "Назад"
 msgctxt "TvShell"
 msgid "Back cancels."
 msgstr "«Назад» — отмена."
+
+msgctxt "TvShell"
+msgid "Back puts it away  ·  a real keyboard types too"
+msgstr "«Назад» убирает её  ·  обычная клавиатура тоже работает"
+
+msgctxt "TvShell"
+msgid "Back puts the keyboard away"
+msgstr "«Назад» убирает клавиатуру"
 
 msgctxt "DesktopShell"
 msgid "Back to top"
@@ -539,6 +547,10 @@ msgstr "Просмотр"
 msgctxt "DetailsBody"
 msgid "Build and install"
 msgstr "Собрать и установить"
+
+msgctxt "TvShell"
+msgid "Buy anyway"
+msgstr "Всё равно купить"
 
 msgctxt "ActivityBox"
 msgid "Cancel"
@@ -928,7 +940,7 @@ msgctxt "DetailRow"
 msgid "Copy {}"
 msgstr "Копировать: {}"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Copyright © the Crumpet Store contributors. Crumpet Store is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty."
 msgstr "Copyright © участники разработки Crumpet Store. Crumpet Store — свободная программа: её можно распространять и изменять на условиях GNU General Public License версии 3. Она предоставляется без каких-либо гарантий."
 
@@ -948,7 +960,7 @@ msgctxt "TvShell"
 msgid "Country for prices"
 msgstr "Страна для цен"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Crumpet Store adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place."
 msgstr "При первом запуске Crumpet Store добавляет себя в список приложений этого устройства, чтобы его можно было запускать, как любое другое приложение. Если вы переместите его файл, запустите его один раз с нового места."
 
@@ -964,7 +976,7 @@ msgctxt "OptionCard"
 msgid "Crumpet Store checks the download is the genuine file before installing it"
 msgstr "Crumpet Store проверяет подлинность загруженного файла перед установкой"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Crumpet Store downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Crumpet Store is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Crumpet Store."
 msgstr "Crumpet Store сам скачивает торренты в вашу папку загрузок и показывает на странице торрента, сколько уже скачано. Он скачивает, пока Crumpet Store открыт, а в следующий раз продолжает с того места, где остановился. Crumpet Store ничего из торрента не открывает и не запускает."
 
@@ -972,11 +984,11 @@ msgctxt "SettingsCards"
 msgid "Crumpet Store goes by what its sources say: Steam's adult-only marks, an app's own age rating, and its list of well-known adult sites. A site it has never heard of is not recognised, and most sources say nothing about age at all."
 msgstr "Crumpet Store опирается на то, что сообщают источники: пометки «только для взрослых» в Steam, возрастной рейтинг самого приложения и собственный список известных сайтов для взрослых. Сайт, о котором он не знает, распознан не будет, а большинство источников вообще ничего не сообщает о возрасте."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Crumpet Store goes on looking for updates there. Its tray icon opens the window again or quits Crumpet Store."
 msgstr "Crumpet Store продолжает искать обновления оттуда. Его значок в трее снова открывает окно или завершает Crumpet Store."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Crumpet Store has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address."
 msgstr "У Crumpet Store нет своего сервера. Он обращается напрямую к местам, откуда берутся приложения, и каждое из них узнаёт то же, что любой сайт: что было запрошено и сетевой адрес этого устройства."
 
@@ -992,7 +1004,7 @@ msgctxt "TvShell"
 msgid "Crumpet Store has opened none of it. Check that it is what you expected before you open anything."
 msgstr "Crumpet Store ничего из этого не открывал. Убедитесь, что это то, чего вы ждали, прежде чем что-либо открывать."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Crumpet Store installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app."
 msgstr "Crumpet Store устанавливает обновления приложений, как только находит их. Обновления, которым нужен пароль или установщик, ждут вас в Библиотеке. На странице каждого приложения это можно изменить для него."
 
@@ -1008,7 +1020,7 @@ msgctxt "SettingsCards"
 msgid "Crumpet Store keeps a Steam Web API key for your account, to keep your hours and library up to date and show your achievements."
 msgstr "Crumpet Store хранит ключ Steam Web API для вашего аккаунта, чтобы обновлять ваши часы и библиотеку и показывать ваши достижения."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Crumpet Store keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say."
 msgstr "Crumpet Store ведёт короткий список, составленный людьми: приложения и сайты, которые ищут почти все — браузер, видеоплеер, известные имена. Если включено, главная страница начинается с них в версии для этого устройства, а в поиске они стоят чуть выше. Если выключено, вы видите только то, что следует из данных самих источников."
 
@@ -1020,11 +1032,11 @@ msgctxt "TvShell"
 msgid "Crumpet Store posts this on GitHub for you, as an issue under your GitHub name that anyone can read. Only the two listings are in it."
 msgstr "Crumpet Store опубликует это на GitHub за вас — как обращение от вашего имени на GitHub, которое может прочитать любой. В нём только эти две записи."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Crumpet Store sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads."
 msgstr "Crumpet Store настраивает программы Windows для работы здесь через Proton, каждую в своей папке. Большинство работает, но не все. Для первой нужно загрузить около 700 МБ."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Crumpet Store speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Crumpet Store's settings file on this device."
 msgstr "Crumpet Store общается с qBittorrent через его веб-интерфейс, который включается в настройках qBittorrent, где ему задаются имя и пароль. Торренты передаются ему, их ход показан на их страницах, а поиск спрашивает и установленные в нём плагины. Пароль хранится в файле настроек Crumpet Store на этом устройстве."
 
@@ -1076,9 +1088,17 @@ msgctxt "TvShell"
 msgid "Description"
 msgstr "Описание"
 
+msgctxt "SourceChip"
+msgid "Desk"
+msgstr "ПК"
+
 msgctxt "SettingsCards"
 msgid "Desktop"
 msgstr "Компьютер"
+
+msgctxt "SourceChip"
+msgid "Desktop app"
+msgstr "Приложение для ПК"
 
 msgctxt "TvShell"
 msgid "Desktop layout"
@@ -1148,7 +1168,7 @@ msgctxt "SafetyRows"
 msgid "Download check"
 msgstr "Проверка загрузки"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Download hands the torrent to whichever program this device opens magnet links with. Crumpet Store cannot say how far that program has got."
 msgstr "Кнопка «Скачать» передаёт торрент программе, которой это устройство открывает магнет-ссылки. Crumpet Store не может сказать, сколько эта программа уже скачала."
 
@@ -1216,14 +1236,6 @@ msgctxt "TvShell"
 msgid "Every hour"
 msgstr "Каждый час"
 
-msgctxt "DesktopShell"
-msgid "Every source has been followed to its end"
-msgstr "Все источники просмотрены до конца"
-
-msgctxt "MobileShell"
-msgid "Every source has been followed to its end"
-msgstr "Все источники просмотрены до конца"
-
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Все способы установки на {}"
@@ -1240,7 +1252,7 @@ msgctxt "DesktopShell"
 msgid "Everything shown works here"
 msgstr "Всё показанное здесь работает"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Everything works without signing in, but GitHub then allows only 60 requests an hour for your whole network, which a few searches can use up. Signing in raises that to 5,000. Crumpet Store asks for no access to your account."
 msgstr "Всё работает и без входа, но тогда GitHub разрешает лишь 60 запросов в час на всю вашу сеть, а их могут исчерпать несколько поисков. После входа лимит вырастет до 5000. Crumpet Store не просит доступа к вашему аккаунту."
 
@@ -1348,7 +1360,7 @@ msgctxt "TvShell"
 msgid "For ages: what is rated for older children is left out too"
 msgstr "Для возраста: то, что рассчитано на детей постарше, тоже скрыто"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question."
 msgstr "Для тех, кому скрывать ничего не нужно: контент для взрослых показывается как есть, среди всего остального, и открывается без вопросов."
 
@@ -1372,11 +1384,11 @@ msgctxt "TvShell"
 msgid "Found by what they say they do. Not all of them may be alternatives."
 msgstr "Найдены по их собственным описаниям. Не все они могут быть заменой."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from."
 msgstr "Четыре цифры. Если PIN-код задан, его спрашивают, чтобы изменить что-либо в этой карточке, открыть контент для взрослых (вместо вопроса о возрасте) и добавить место, откуда берутся приложения, программы или торренты."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Frames a second and temperatures, drawn over the app by MangoHud."
 msgstr "Кадры в секунду и температуры, которые MangoHud рисует поверх приложения."
 
@@ -1428,7 +1440,7 @@ msgctxt "SettingsCards"
 msgid "GOG"
 msgstr "GOG"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Crumpet Store does not use. While a GOG game you started from Crumpet Store runs, Crumpet Store runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet."
 msgstr "Игры GOG сохраняют достижения, статистику и таблицы лидеров через GOG Galaxy, которым Crumpet Store не пользуется. Пока идёт игра GOG, запущенная из Crumpet Store, Crumpet Store запускает вместо него Comet — открытую программу, созданную для этого, чтобы ваши достижения попадали в ваш аккаунт GOG. Comet загружается у его авторов при первом запуске. Пока он работает, он получает ваш вход в GOG и ничего из него не сохраняет. Некоторые игры его пока не находят."
 
@@ -1440,7 +1452,7 @@ msgctxt "SettingsCards"
 msgid "Game controller: its D-pad or stick moves about, its lower button is OK and its right one Back. Switch this off if every press counts twice, which happens where something else (Steam, for one) already turns the controller into key presses."
 msgstr "Игровой контроллер: крестовина или стик перемещают, нижняя кнопка — ОК, правая — Назад. Отключите, если каждое нажатие считается дважды: так бывает, когда что-то ещё (например, Steam) уже превращает контроллер в нажатия клавиш."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown."
 msgstr "Игры и приложения, рассчитанные на детей постарше, тоже скрываются — по рейтингу в вашей стране (PEGI, ESRB, USK) или по собственному рейтингу приложения. У многих приложений рейтинга нет, и они показываются."
 
@@ -1448,7 +1460,7 @@ msgctxt "LibraryBody"
 msgid "Games you own there and have not installed. Open one to install it."
 msgstr "Игры, которые у вас там есть и ещё не установлены. Откройте игру, чтобы установить её."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Games you put on your Steam or GOG wishlist are added to your Favourites, where Crumpet Store shows their price and tells you when one goes on sale. Crumpet Store looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again."
 msgstr "Игры, которые вы добавляете в список желаемого Steam или GOG, попадают в избранное, где Crumpet Store показывает их цену и сообщает, когда на какую-то из них скидка. Crumpet Store проверяет при входе, а затем время от времени: список GOG несколько раз в день, а Steam — каждый раз, когда обновляется ваша библиотека Steam. Игра, которую вы убрали из избранного, снова не добавляется."
 
@@ -1461,7 +1473,7 @@ msgid "General"
 msgstr "Основные"
 
 msgctxt "TvShell"
-msgid "Get it anyway"
+msgid "Get anyway"
 msgstr "Всё равно получить"
 
 msgctxt "DetailsBody"
@@ -1582,7 +1594,7 @@ msgctxt "DetailsBody"
 msgid "How to ask the Internet Archive to remove this"
 msgstr "Как попросить Internet Archive удалить это"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Crumpet Store adds none. The key is kept in Crumpet Store's settings file on this device."
 msgstr "Если у вас работает Prowlarr или Jackett, поиск может спрашивать и его, а с ним все торрент-сайты, которые вы там настроили. Укажите его адрес и ключ API из его собственных настроек. Какие сайты просматриваются, решается там: Crumpet Store не добавляет ни одного. Ключ хранится в файле настроек Crumpet Store на этом устройстве."
 
@@ -1682,7 +1694,7 @@ msgctxt "DetailsBody"
 msgid "Installed  ·  {}"
 msgstr "Установлено  ·  {}"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Здесь сохраняются установщики и другие файлы, которые загружает Crumpet Store. Приложения из одного файла (AppImage) затем перемещаются в папку Applications в вашей домашней папке; пакеты, Flatpak и приложения из магазинов попадают туда, куда их помещает система."
 
@@ -1766,7 +1778,7 @@ msgctxt "TvShell"
 msgid "Keep my list in a synced folder"
 msgstr "Хранить мой список в синхронизируемой папке"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is."
 msgstr "Продолжать раздавать торрент другим после того, как он скачан. Если выключено, он раздаётся только во время скачивания, как и любой торрент."
 
@@ -1977,7 +1989,7 @@ msgctxt "TvShell"
 msgid "Looking…"
 msgstr "Поиск…"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Looks in your folders for AppImages that Crumpet Store did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it."
 msgstr "Ищет в ваших папках файлы AppImage, которые Crumpet Store не устанавливал. Тот, что сообщает, откуда берутся его обновления, добавляется в библиотеку. Он остаётся на месте, а обновление записывается поверх него."
 
@@ -2005,7 +2017,7 @@ msgctxt "SourcesPanel"
 msgid "Manage sources in Settings"
 msgstr "Управлять источниками в настройках"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Many apps come more than one way. Choose which Crumpet Store offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page."
 msgstr "Многие приложения доступны в нескольких вариантах. Выберите, какой Crumpet Store предлагает первым, если есть выбор. «Автоматически» подбирает то, что подходит этой системе: её собственные пакеты в большинстве случаев, Flatpak — в системах только для чтения, таких как Fedora Kinoite. На странице приложения всегда можно выбрать другой вариант."
 
@@ -2036,6 +2048,10 @@ msgstr "Измерение…"
 msgctxt "TvShell"
 msgid "Measuring…"
 msgstr "Измерение…"
+
+msgctxt "SourceChip"
+msgid "Mobile"
+msgstr "Телефон"
 
 msgctxt "TvShell"
 msgid "More about {}"
@@ -2125,7 +2141,7 @@ msgctxt "MobileShell"
 msgid "No apps for this device"
 msgstr "Нет приложений для этого устройства"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "No keyring was found on this system, so Crumpet Store keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login."
 msgstr "В этой системе не найдена связка ключей, поэтому Crumpet Store хранит данные входа в личном файле, который можете прочитать только вы. Связка ключей хранит их зашифрованными и открывается при входе в систему."
 
@@ -2137,7 +2153,7 @@ msgctxt "GateOverlay"
 msgid "No, I am not"
 msgstr "Нет"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again."
 msgstr "Пока нет. Когда установка принимает лицензию за вас (winget или программа Windows, настроенная через Proton), Crumpet Store сначала показывает её и спрашивает, а затем перечисляет здесь, чтобы её можно было перечитать."
 
@@ -2189,7 +2205,7 @@ msgctxt "MobileShell"
 msgid "Nothing featured for this device yet"
 msgstr "Для этого устройства пока нет рекомендаций"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Nothing for adults is shown anywhere, not even covered, and none of it can be opened."
 msgstr "Контент для взрослых не показывается нигде, даже в скрытом виде, и открыть его нельзя."
 
@@ -2265,11 +2281,11 @@ msgctxt "TvShell"
 msgid "Off"
 msgstr "Выкл."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Off, a search finds only what can be installed here. On, it also finds apps made for other devices and systems: marked “Not for this device”, listed last, and not installable here. The home page keeps to what runs here."
 msgstr "Если выключено, поиск находит только то, что можно установить здесь. Если включено, он находит и приложения для других устройств и систем: они помечены «Не для этого устройства», стоят в конце списка и здесь не устанавливаются. На главной странице остаётся только то, что работает здесь."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Off, adult things are only ever found by searching. On, they may also appear on the home page, covered like everywhere else."
 msgstr "Если выключено, контент для взрослых можно найти только поиском. Если включено, он может появляться и на главной странице — скрытым, как и везде."
 
@@ -2281,7 +2297,7 @@ msgctxt "TvShell"
 msgid "Offer Windows apps, set up to run here through Proton"
 msgstr "Предлагать приложения Windows, настроенные для запуска здесь через Proton"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Offer betas and release candidates as soon as they are published. They may be unstable."
 msgstr "Предлагать бета-версии и кандидаты в релизы сразу после публикации. Они могут быть нестабильными."
 
@@ -2324,6 +2340,10 @@ msgstr "На этом или любом другом устройстве отк
 msgctxt "TvShell"
 msgid "On this or any other device, open github.com/login/device and enter this code:"
 msgstr "На этом или любом другом устройстве откройте github.com/login/device и введите этот код:"
+
+msgctxt "TvShell"
+msgid "On your phone"
+msgstr "На телефоне"
 
 msgctxt "TvShell"
 msgid "On your phone or computer, open github.com/login/device and enter:"
@@ -2453,7 +2473,7 @@ msgctxt "TvShell"
 msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "Видеокодек OpenH264 предоставлен Cisco Systems, Inc."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
 msgstr "Или храните его в папке, которую синхронизируете между устройствами (например, через Syncthing, Nextcloud или Dropbox): каждое устройство хранит там свой список и подхватывает списки других. Больше никуда ничего не уходит."
 
@@ -2472,10 +2492,6 @@ msgstr "Или войдите в Steam через браузер (Crumpet Browse
 msgctxt "SettingsCards"
 msgid "Or type a folder's full path and press Enter"
 msgstr "Или введите полный путь к папке и нажмите Enter"
-
-msgctxt "TvShell"
-msgid "Or type on your phone"
-msgstr "Или наберите на телефоне"
 
 msgctxt "SettingsCards"
 msgid "Other devices"
@@ -2521,7 +2537,7 @@ msgctxt "TvShell"
 msgid "Password to sign in to qBittorrent with"
 msgstr "Пароль для входа в qBittorrent"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Crumpet Store lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own."
 msgstr "Вставьте magnet-ссылку или адрес торрент-файла в поле поиска, и у торрента будет своя страница. Своих торрент-сайтов в Crumpet Store нет: поиск находит торренты, которые авторы публикуют для своих программ, торренты Internet Archive (ниже, пока вы их не отключите) и то, что вы добавите здесь. В семейном режиме он находит только торренты авторов."
 
@@ -2585,6 +2601,10 @@ msgctxt "SettingsCards"
 msgid "Phone"
 msgstr "Телефон"
 
+msgctxt "SourceChip"
+msgid "Phone app"
+msgstr "Приложение для телефона"
+
 msgctxt "TvShell"
 msgid "Pick letters, then choose search"
 msgstr "Выберите буквы, затем нажмите «Поиск»"
@@ -2644,6 +2664,10 @@ msgstr "Плагинам нужен Python, который не установл
 msgctxt "TvShell"
 msgid "Plugins need Python, which is not installed on this device."
 msgstr "Плагинам нужен Python, который не установлен на этом устройстве."
+
+msgctxt "TvShell"
+msgid "Point your phone's camera at the code. What you type there appears on this TV. Your phone must be on the same network as this TV."
+msgstr "Наведите камеру телефона на код. То, что вы там наберёте, появится на этом телевизоре. Телефон должен быть в той же сети, что и телевизор."
 
 msgctxt "TvShell"
 msgid "Popularity"
@@ -2869,10 +2893,6 @@ msgctxt "DesktopShell"
 msgid "Recent"
 msgstr "Недавние"
 
-msgctxt "TvShell"
-msgid "Recommend it, or not"
-msgstr "Рекомендовать или нет"
-
 msgctxt "SettingsCards"
 msgid "Recommend the apps everyone knows"
 msgstr "Рекомендовать приложения, которые знают все"
@@ -2901,7 +2921,7 @@ msgctxt "TvShell"
 msgid "Reduce motion"
 msgstr "Меньше анимации"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Reduce motion: pages and buttons change at once instead of moving."
 msgstr "Меньше анимации: страницы и кнопки меняются сразу, без движения."
 
@@ -3153,13 +3173,9 @@ msgctxt "TvShell"
 msgid "Saves in GOG's cloud"
 msgstr "Сохранения в облаке GOG"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Scan a code with the Steam app on your phone. Nothing to type. Steam gives Crumpet Store a key to your account, which Crumpet Store uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."
 msgstr "Отсканируйте код приложением Steam на телефоне. Ничего вводить не нужно. Steam даёт Crumpet Store ключ к вашему аккаунту, которым Crumpet Store один раз читает, что у вас есть и сколько вы играли, а затем выбрасывает. Чтобы обновить часы, войдите снова."
-
-msgctxt "TvShell"
-msgid "Scan it with a phone on the same network."
-msgstr "Отсканируйте его телефоном в той же сети."
 
 msgctxt "TvShell"
 msgid "Scan the code with the Steam app on your phone"
@@ -3651,11 +3667,11 @@ msgctxt "TvShell"
 msgid "Sign in to Steam with a QR code, to see what you own"
 msgstr "Войти в Steam по QR-коду, чтобы видеть свои игры"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Crumpet Store keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it."
 msgstr "Войдите, чтобы увидеть, какие игры GOG у вас уже есть. Страница входа GOG откроется в небольшом окне. Crumpet Store хранит ключ, который выдаёт GOG, там же, где и другие ваши данные входа, чтобы получать ваши игры; при выходе он удаляется."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Sign in to see which Steam games you already own and how long you have played them. Crumpet Store keeps that list on this device. Choose how:"
 msgstr "Войдите, чтобы увидеть, какие игры Steam у вас уже есть и сколько вы в них играли. Crumpet Store хранит этот список на этом устройстве. Выберите способ:"
 
@@ -3767,7 +3783,7 @@ msgctxt "LibraryItem"
 msgid "Skip this version"
 msgstr "Пропустить эту версию"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "So that nothing is added to or taken off this device without it."
 msgstr "Чтобы без него на это устройство ничего нельзя было добавить и ничего нельзя было с него удалить."
 
@@ -3775,7 +3791,7 @@ msgctxt "AddOnsPanel"
 msgid "Sold separately, to add to {}. Each needs the game itself."
 msgstr "Продаются отдельно, как дополнения к {}. Для каждого нужна сама игра."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens."
 msgstr "Некоторые игры, приложения и сайты предназначены для взрослых. Они показываются отдельно: в поиске у них свой раздел, каждый результат скрыт, пока вы его не выберете, а перед открытием вас попросят подтвердить, что вы взрослый."
 
@@ -3791,7 +3807,7 @@ msgctxt "TvShell"
 msgid "Sounds: a quiet tick as you move about"
 msgstr "Звуки: тихий щелчок при перемещении"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Sounds: a quiet tick or pop as you move about and press things."
 msgstr "Звуки: тихий щелчок при перемещении и нажатиях."
 
@@ -3811,7 +3827,7 @@ msgctxt "TvShell"
 msgid "Standard"
 msgstr "Стандартный"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Standard follows Valve's own Proton and is the steady choice. GE-Proton is a community build with newer fixes, which some games need. Either is fetched the first time it is used."
 msgstr "«Стандартный» следует Proton от Valve и является надёжным выбором. GE-Proton — сборка сообщества с более новыми исправлениями, которые нужны некоторым играм. Любой из них загружается при первом использовании."
 
@@ -3903,7 +3919,7 @@ msgctxt "TvShell"
 msgid "Store page"
 msgstr "Страница магазина"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Stores are asked for this country's prices, in its own money."
 msgstr "Магазины запрашиваются о ценах этой страны в её валюте."
 
@@ -3911,7 +3927,7 @@ msgctxt "TvShell"
 msgid "Switch"
 msgstr "Сменить"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link."
 msgstr "Выключите источники, из которых вам не нужны приложения. Они исчезнут из поиска и с главной страницы; приложение оттуда по-прежнему можно открыть по ссылке."
 
@@ -3943,6 +3959,10 @@ msgctxt "SettingsCards"
 msgid "TV"
 msgstr "ТВ"
 
+msgctxt "SourceChip"
+msgid "TV"
+msgstr "ТВ"
+
 msgctxt "TvShell"
 msgid "TV READY"
 msgstr "ГОТОВО ДЛЯ ТВ"
@@ -3951,11 +3971,19 @@ msgctxt "TvShell"
 msgid "TV WORKABLE"
 msgstr "РАБОТАЕТ НА ТВ"
 
+msgctxt "SourceChip"
+msgid "TV ready"
+msgstr "Готово для ТВ"
+
+msgctxt "SourceChip"
+msgid "TV workable"
+msgstr "Работает на ТВ"
+
 msgctxt "TvShell"
 msgid "Take it out"
 msgstr "Убрать из очереди"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "Перенесите свои приложения и избранное на другое устройство, какая бы система на нём ни стояла. Список сохраняется как crumpet-store-apps.json в папке загрузок. На другом устройстве положите этот файл в его папку загрузок и загрузите его: приложения, которые есть для того устройства, попадут там в избранное, в одном нажатии от установки. Ваших настроек и учётных записей в файле нет."
 
@@ -3983,25 +4011,21 @@ msgctxt "TvShell"
 msgid "Tell GOG how long you play"
 msgstr "Сообщать GOG, сколько вы играете"
 
-msgctxt "DesktopShell"
-msgid "That is everything"
-msgstr "Это всё"
-
-msgctxt "MobileShell"
-msgid "That is everything"
-msgstr "Это всё"
-
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
 msgstr "Неверный пароль. Попробуйте ещё раз."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "The TV layout has large text and is driven with the arrow keys of a remote or keyboard. To come back from it, open This TV at the top of its screen."
 msgstr "В интерфейсе для ТВ крупный текст, а управляют им стрелками пульта или клавиатуры. Чтобы вернуться, откройте «Этот телевизор» вверху его экрана."
 
 msgctxt "SettingsCards"
 msgid "The code refreshes by itself."
 msgstr "Код обновляется сам."
+
+msgctxt "TvShell"
+msgid "The code works once, for ten minutes at most, and only while it is on screen."
+msgstr "Код действует один раз, не дольше десяти минут и только пока он на экране."
 
 msgctxt "SettingsCards"
 msgid "The largest apps Crumpet Store placed"
@@ -4067,7 +4091,7 @@ msgctxt "TvShell"
 msgid "The torrent app on this device"
 msgstr "Торрент-приложение на этом устройстве"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Their pictures are decoded by OpenH264, which Crumpet Store fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player."
 msgstr "Изображение декодирует OpenH264, который Crumpet Store загружает с сайта Cisco при первом воспроизведении трейлера, как того требует лицензия Cisco. Cisco узнаёт, что это устройство его загрузило. Если выключить, трейлеры открываются в другом проигрывателе."
 
@@ -4087,7 +4111,7 @@ msgctxt "TvShell"
 msgid "These do the same job"
 msgstr "Эти делают то же самое"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent."
 msgstr "Они берутся из сервиса, которым пользуются магазины приложений GNOME и KDE (odrs.gnome.org). Оценки в звёздах приходят раз в день одним файлом сразу для всех приложений. Текстовые отзывы запрашиваются, когда вы открываете страницу приложения, у которого они есть, — так сервис узнаёт, какое это приложение. Никаких данных, по которым можно узнать вас, не отправляется."
 
@@ -4143,7 +4167,7 @@ msgctxt "TvShell"
 msgid "To post it for you, Crumpet Store needs your permission at GitHub, once. GitHub calls it access to public repositories: it is what writing an issue takes. Crumpet Store uses it only to send what you ask it to send."
 msgstr "Чтобы опубликовать это за вас, Crumpet Store нужно один раз получить ваше разрешение на GitHub. GitHub называет его доступом к публичным репозиториям: оно требуется, чтобы написать обращение. Crumpet Store использует его только для отправки того, что вы просите отправить."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust."
 msgstr "Чтобы искать торренты, добавьте поисковые плагины, созданные для qBittorrent: каждый — небольшая программа для одного сайта, написанная кем-то другим. Плагин запускается на этом устройстве, когда вы ищете. Добавляйте только те, которым доверяете."
 
@@ -4415,6 +4439,10 @@ msgctxt "TvShell"
 msgid "Use the desktop layout, for a mouse and keyboard"
 msgstr "Использовать интерфейс для компьютера, с мышью и клавиатурой"
 
+msgctxt "TvShell"
+msgid "Use the keyboard here"
+msgstr "Набрать здесь"
+
 msgctxt "SettingsCards"
 msgid "Use the usual folder"
 msgstr "Использовать обычную папку"
@@ -4435,7 +4463,7 @@ msgctxt "TvShell"
 msgid "Used by"
 msgstr "Используют"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page."
 msgstr "Тратит по одному запросу на каждое приложение в библиотеке. Выключите, если лимит GitHub на исходе; проверить можно и со страницы «Библиотека»."
 
@@ -4535,7 +4563,7 @@ msgctxt "Welcome"
 msgid "Welcome to Crumpet Store"
 msgstr "Добро пожаловать в Crumpet Store"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "What Crumpet Store itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one."
 msgstr "То, что сам Crumpet Store разместил на этом устройстве. Приложения, установленные системой или Flatpak, учитывают они сами; на странице каждого такого приложения указан его размер, если источник его сообщает."
 
@@ -4631,7 +4659,7 @@ msgctxt "TvShell"
 msgid "What's new in {}"
 msgstr "Что нового в {}"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "When a GOG game you started from Crumpet Store ends, Crumpet Store tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Crumpet Store tells it the next time it can. Nothing else about the game is sent."
 msgstr "Когда игра из GOG, запущенная из Crumpet Store, завершается, Crumpet Store сообщает GOG, когда вы в неё играли и сколько минут, как это делает GOG Galaxy, чтобы время отображалось в вашем аккаунте GOG. Если GOG недоступен, Crumpet Store сообщит об этом в следующий раз, когда сможет. Больше ничего об игре не отправляется."
 
@@ -4675,7 +4703,7 @@ msgctxt "TvShell"
 msgid "Windows apps"
 msgstr "Приложения Windows"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Windows apps you install show up here, each with its own choices."
 msgstr "Установленные вами приложения Windows появляются здесь, каждое со своими настройками."
 
@@ -4720,6 +4748,10 @@ msgid "Write a review"
 msgstr "Написать отзыв"
 
 msgctxt "TvShell"
+msgid "Write it on your phone"
+msgstr "Напишите на телефоне"
+
+msgctxt "TvShell"
 msgid "Write what you think of it"
 msgstr "Напиши, что думаешь"
 
@@ -4738,6 +4770,14 @@ msgstr "Показаны приложения для {}. Всё, что нель
 msgctxt "SettingsCards"
 msgid "You are signed in. GitHub allows 5,000 requests an hour."
 msgstr "Вы вошли. GitHub разрешает 5000 запросов в час."
+
+msgctxt "DesktopShell"
+msgid "You have reached the end"
+msgstr "Вы дошли до конца"
+
+msgctxt "MobileShell"
+msgid "You have reached the end"
+msgstr "Вы дошли до конца"
 
 msgctxt "TvShell"
 msgid "You may be asked for your password. Keep the TV on until this finishes."
@@ -4795,7 +4835,7 @@ msgctxt "SettingsCards"
 msgid "Your reviewer number"
 msgstr "Ваш номер автора отзывов"
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Your sign-ins are kept in your system's keyring, encrypted, and not in Crumpet Store's own files."
 msgstr "Данные входа хранятся в связке ключей вашей системы, в зашифрованном виде, а не в файлах Crumpet Store."
 
@@ -4811,7 +4851,7 @@ msgctxt "TvShell"
 msgid "Your system asks for less motion, so it stays on."
 msgstr "Система просит меньше анимации, поэтому параметр остаётся включённым."
 
-msgctxt "SettingsCards"
+msgctxt "SettingsWords"
 msgid "Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Crumpet Store is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read."
 msgstr "Связка ключей вашей системы заблокирована или не ответила. Хранящиеся в ней данные входа не используются, пока Crumpet Store не будет запущен снова с разблокированной связкой, а вход, выполненный за это время, хранится в личном файле, который можете прочитать только вы."
 

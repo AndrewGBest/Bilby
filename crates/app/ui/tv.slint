@@ -6,6 +6,7 @@ import { Theme } from "theme.slint";
 import { AppCard, NewsRow, PickLook, ReviewStore, Section, SourceTile, Store } from "types.slint";
 import { AppIcon, Busy, FadeIn, ProgressBar, SafetyRows } from "widgets.slint";
 import { CardFace, CardLook, CornerPill, Price, SourceChip } from "lists.slint";
+import { SettingsWords } from "settings-words.slint";
 import { VideoControls } from "overlays.slint";
 
 // Sizes follow Android TV's guidance: content stays inside a 48dp side and 27dp
@@ -635,15 +636,25 @@ component TvTab inherits Rectangle {
 global TvSeen {
     in-out property <length> y;
     in-out property <length> height;
+    // The highlighted setting's name and what is said of it (`SettingsWords`),
+    // which the panel beside the list shows.
+    in-out property <string> title;
+    in-out property <string> explain;
 }
 
 component TvSetting inherits Rectangle {
     // The highlighted row says where it is, and again if rows above it come or go.
-    changed focused => { if (self.focused) { TvSeen.y = self.y + self.lift; TvSeen.height = self.height; } }
+    changed focused => { if (self.focused) { TvSeen.y = self.y + self.lift; TvSeen.height = self.height; TvSeen.title = self.label; TvSeen.explain = self.explain; } }
+    init => { if (self.focused) { TvSeen.title = self.label; TvSeen.explain = self.explain; } }
+    changed explain => { if (self.focused) { TvSeen.explain = self.explain; } }
+    changed label => { if (self.focused) { TvSeen.title = self.label; } }
     changed y => { if (self.focused) { TvSeen.y = self.y + self.lift; TvSeen.height = self.height; } }
     changed lift => { if (self.focused) { TvSeen.y = self.y + self.lift; TvSeen.height = self.height; } }
     // For a row inside a group of rows: how far down the list its group starts.
     in property <length> lift;
+    // What the setting is and does, in the desk's own words: shown beside the list
+    // while the remote is on it.
+    in property <string> explain;
     in property <string> label;
     in property <bool> on;
     // What to show on the right instead of On or Off.
@@ -878,7 +889,7 @@ component TvFact inherits Rectangle {
 }
 
 // One of the four things an app's page says at a glance: a round badge (a tick
-// for what is good, "!" for what to know first, a cross for what is in the way, "~"
+// for what is good, "!" for what to know first, a cross for what is in the way, a half-filled circle
 // for what works with a reservation, a dot for a plain fact), two or three words,
 // and one quiet line under them.
 component TvGlance inherits HorizontalLayout {
@@ -902,7 +913,18 @@ component TvGlance inherits HorizontalLayout {
             height: 24 * u;
             border-radius: 12 * u;
             background: root.ink.with-alpha(0.24);
-            Text { text: root.mark == 0 ? "✓" : root.mark == 2 ? "!" : root.mark == 3 ? "✕" : root.mark == 4 ? "~" : "•"; color: root.ink; font-size: 14 * u; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
+            if root.mark != 4 : Text { text: root.mark == 0 ? "✓" : root.mark == 2 ? "!" : root.mark == 3 ? "✕" : "•"; color: root.ink; font-size: 14 * u; font-weight: 800; horizontal-alignment: center; vertical-alignment: center; }
+            // Works with a reservation: a circle half filled, as the tile's "TV" is
+            // half filled for the same thing.
+            if root.mark == 4 : Rectangle {
+                width: 13 * u;
+                height: 13 * u;
+                border-radius: 6.5 * u;
+                border-width: 1.8 * u;
+                border-color: root.ink;
+                clip: true;
+                Rectangle { x: 0; width: parent.width / 2; background: root.ink; }
+            }
         }
     }
     VerticalLayout {
@@ -1698,7 +1720,7 @@ export component TvShell inherits Rectangle {
     property <bool> main-idle: root.main-off || root.waiting || ((root.busy || root.paused) && !root.has-log);
     property <int> eff-act: root.act == 0 && root.main-idle && root.n-second > 0 ? 1 : root.act;
     pure function second-text(kind: int) -> string {
-        return kind == 1 ? @tr("Open") : kind == 2 ? @tr("Pause") : kind == 3 || kind == 4 ? @tr("Cancel") : kind == 5 ? (root.need-base ? @tr("Get it anyway") : root.main-action == @tr("Open its store page") ? @tr("Store page") : root.main-action) : kind == 6 ? @tr("Store page") : kind == 7 ? @tr("Resume") : kind == 8 ? @tr("Take it out") : kind == 9 ? @tr("See the log") : "";
+        return kind == 1 ? @tr("Open") : kind == 2 ? @tr("Pause") : kind == 3 || kind == 4 ? @tr("Cancel") : kind == 5 ? (root.need-base ? (Store.app.price == "" || Store.app.price == @tr("Free") ? @tr("Get anyway") : @tr("Buy anyway")) : root.main-action == @tr("Open its store page") ? @tr("Store page") : root.main-action) : kind == 6 ? @tr("Store page") : kind == 7 ? @tr("Resume") : kind == 8 ? @tr("Take it out") : kind == 9 ? @tr("See the log") : "";
     }
     function second-press(kind: int) {
         if (kind == 1) {
@@ -1859,7 +1881,10 @@ export component TvShell inherits Rectangle {
     property <int> c-home: Store.homepage != "" ? 1 : 0;
     property <int> c-rem: Store.removal-link != "" ? 1 : 0;
     property <int> c-skip: root.is-update && Store.in-library ? 1 : 0;
-    property <int> c-steam: Store.is-steam && !Store.steam-signed-in ? 1 : 0;
+    // (Connecting Steam, for a Steam game's reviews, is beside the reviews: see
+    // `rv-connect`.)
+    property <int> c-steam: 0;
+    property <bool> rv-connect: Store.is-steam && !Store.steam-signed-in;
     property <int> c-tfiles: Store.torrent-files.length > 0 ? 1 : 0;
     property <int> c-tplace: Store.torrent-place != "" ? 1 : 0;
     property <int> c-toffer: Store.torrent-offer != "" ? 1 : 0;
@@ -2194,6 +2219,11 @@ export component TvShell inherits Rectangle {
     // The highlight is on "Write a review", which sits before the first review.
     property <bool> on-write: root.sec == 3 && root.rv-col == 1 && root.can-review && (root.rev < 0 || !root.has-reviews);
     property <bool> writing: false;
+    // The highlight is on "On your phone", beside the box.
+    property <bool> rv-phone: false;
+    // A store whose own page takes the review: the words are copied and its page
+    // opened, and whether it is recommended, or how many stars, is chosen there.
+    property <bool> w-copies: Store.review-copies && !Store.review-from-here;
     changed can-review => {
         if (!root.can-review) {
             root.writing = false;
@@ -2207,7 +2237,7 @@ export component TvShell inherits Rectangle {
     property <int> w-np: Store.review-places.length > 1 ? Store.review-places.length : 0;
     property <int> w-send: 4 + root.w-np;
     function w-move(d: int) {
-        root.w-row = max(0, min(root.w-send + 1, root.w-row + d));
+        root.w-row = max(root.w-copies ? 1 : 0, min(root.w-send + 1, root.w-row + d));
         // Where the review goes takes no title: its row is passed over.
         if (root.w-row == 1 && !Store.review-titled) {
             root.w-row += d;
@@ -2216,12 +2246,20 @@ export component TvShell inherits Rectangle {
             root.w-row += d;
         }
     }
+    // (What was written before stays: a draft is not thrown away by looking at it.)
     function w-open() {
-        root.w-row = 0;
-        root.w-stars = 0;
-        Store.review-title = "";
-        Store.review-text = "";
+        root.w-row = root.w-copies ? 2 : 0;
         root.writing = true;
+    }
+    // "On your phone": straight to the words, with the code to scan.
+    function w-phone() {
+        root.sec-go(3);
+        root.rv-col = 1;
+        root.rev = -1;
+        root.w-open();
+        root.w-row = 2;
+        root.w-type(2);
+        Store.osk-phone();
     }
     function w-type(field: int) {
         Store.osk-target = field;
@@ -2240,7 +2278,10 @@ export component TvShell inherits Rectangle {
     }
     function w-ok() {
         if (Store.review-state == 2) {
+            // Sent, or its page opened: the draft has done its work.
             root.writing = false;
+            Store.review-title = "";
+            Store.review-text = "";
         } else if (Store.review-state == 1) {
             // Being sent: nothing to press.
         } else if (root.w-row == 0) {
@@ -2296,6 +2337,7 @@ export component TvShell inherits Rectangle {
     property <int> rv-col: 1;
     property <int> rv-store: 0;
     property <length> rev-y: 0;
+    property <length> rvc-y: 0;
     // The store whose reviews are shown asks for a verdict, not for stars.
     property <bool> rv-percent: root.rv-on-percent(Store.review-stores);
     pure function rv-on-percent(stores: [ReviewStore]) -> bool {
@@ -2306,20 +2348,30 @@ export component TvShell inherits Rectangle {
             // The stores: Up and Down among them, OK for that store's reviews,
             // Right to what people wrote.
             if (event.text == Key.DownArrow) {
-                root.rv-store = min(Store.review-stores.length - 1, root.rv-store + 1);
+                root.rv-store = min(Store.review-stores.length - (root.rv-connect ? 0 : 1), root.rv-store + 1);
+                // (The row for connecting Steam is under the figures, which can be
+                // below the screen's edge: the page moves to show it.)
+                if (root.rv-store == Store.review-stores.length) {
+                    root.see(root.rvc-y, 64 * root.u);
+                }
             } else if (event.text == Key.UpArrow) {
                 if (root.rv-store > 0) {
                     root.rv-store -= 1;
+                    root.see(0, 34 * root.u);
                 } else {
                     root.sec-up();
                 }
             } else if (event.text == Key.RightArrow && (root.has-reviews || root.can-review)) {
                 root.rv-col = 1;
+                root.see(root.rev < 0 ? 0 : root.rev-y + root.rev * 74 * root.u, 68 * root.u);
+            } else if ((event.text == Key.Return || event.text == " ") && root.rv-connect && root.rv-store == Store.review-stores.length) {
+                Store.connect-steam();
             } else if ((event.text == Key.Return || event.text == " ") && root.rv-store < Store.review-stores.length) {
                 root.rev = root.can-review ? -1 : 0;
                 Store.pick-review-store(Store.review-stores[root.rv-store].id);
             }
         } else if (event.text == Key.DownArrow) {
+            root.rv-phone = false;
             if (root.rev < Store.reviews.length - 1) {
                 root.rev += 1;
                 root.see(root.rev-y + root.rev * 74 * root.u, 68 * root.u);
@@ -2328,6 +2380,10 @@ export component TvShell inherits Rectangle {
                     Store.more-reviews();
                 }
             }
+        } else if (root.on-write && event.text == Key.RightArrow && !root.rv-phone) {
+            root.rv-phone = true;
+        } else if (root.on-write && event.text == Key.LeftArrow && root.rv-phone) {
+            root.rv-phone = false;
         } else if (event.text == Key.UpArrow) {
             if (root.rev > (root.can-review ? -1 : 0)) {
                 root.rev -= 1;
@@ -2338,7 +2394,9 @@ export component TvShell inherits Rectangle {
         } else if (event.text == Key.LeftArrow && Store.review-stores.length > 0) {
             root.rv-col = 0;
         } else if (event.text == Key.Return || event.text == " ") {
-            if (root.on-write) {
+            if (root.on-write && root.rv-phone) {
+                root.w-phone();
+            } else if (root.on-write) {
                 root.w-open();
             } else if (root.rev >= 0 && root.rev < Store.reviews.length) {
                 root.reading = true;
@@ -2681,7 +2739,12 @@ export component TvShell inherits Rectangle {
             if (root.osk || Store.password-ask) {
                 // The keyboard is up: the arrows walk its keys, OK presses one, Back
                 // puts it away. A real keyboard still types.
-                if (event.text == Key.Escape || event.text == Key.Back) {
+                if (Store.handoff-address != "" && !Store.password-ask) {
+                    // Typing on a phone was asked for: OK or Back returns to the keys.
+                    if (event.text == Key.Escape || event.text == Key.Back || event.text == Key.Return || event.text == " ") {
+                        Store.osk-phone-stop();
+                    }
+                } else if (event.text == Key.Escape || event.text == Key.Back) {
                     if (Store.password-ask) {
                         Store.password-cancel();
                     } else {
@@ -3866,7 +3929,7 @@ export component TvShell inherits Rectangle {
             Text {
                 x: margin;
                 y: 124 * u;
-                width: 330 * u;
+                width: 250 * u;
                 text: @tr("Up and Down move through the list. OK changes the highlighted setting. Left is the list of sections.");
                 color: Theme.text-dim;
                 font-size: 13 * u;
@@ -3876,7 +3939,7 @@ export component TvShell inherits Rectangle {
             VerticalLayout {
                 x: margin - 8 * u;
                 y: 186 * u;
-                width: 300 * u;
+                width: 250 * u;
                 spacing: 3 * u;
                 alignment: start;
                 // This TV: a page of its own, listed above the sections and drawn apart
@@ -3955,10 +4018,29 @@ export component TvShell inherits Rectangle {
                     }
                 }
             }
+            // What the setting the remote is on is and does: the panel follows the
+            // highlight, and is empty of a setting that says it all in its name.
+            if !root.set-nav && root.zone == 0 && TvSeen.explain != "" : Rectangle {
+                x: parent.width - margin - self.width;
+                y: 76 * u;
+                width: 268 * u;
+                height: why.preferred-height;
+                border-radius: 14 * u;
+                background: Theme.surface-2;
+                accessible-role: text;
+                accessible-label: TvSeen.explain;
+                why := VerticalLayout {
+                    width: parent.width;
+                    padding: 16 * u;
+                    spacing: 8 * u;
+                    Text { text: TvSeen.title; color: Theme.text; font-size: 14 * u; font-weight: 700; wrap: word-wrap; }
+                    Text { text: TvSeen.explain; color: Theme.text; font-size: 12 * u; wrap: word-wrap; }
+                }
+            }
             Rectangle {
-                x: margin + 380 * u;
+                x: margin + 280 * u;
                 y: 70 * u;
-                width: parent.width - self.x - margin;
+                width: parent.width - self.x - margin - 284 * u;
                 height: parent.height - self.y - root.bottom;
                 clip: true;
                 VerticalLayout {
@@ -3988,6 +4070,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Use the desktop layout, for a mouse and keyboard");
+                        explain: SettingsWords.layout;
                         value: @tr("Switch");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-desk;
@@ -4004,6 +4087,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Reduce motion");
+                        explain: SettingsWords.motion;
                         on: Theme.reduce-motion;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-motion;
                         clicked => { root.sys-row = root.r-motion; root.extra-ok(); }
@@ -4017,6 +4101,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Sounds: a quiet tick as you move about");
+                        explain: SettingsWords.sounds;
                         on: Store.sounds;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-sound;
                         clicked => { Store.set-sounds(!Store.sounds); }
@@ -4024,6 +4109,7 @@ export component TvShell inherits Rectangle {
                     if root.c-menu > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Show Crumpet Store in the app menu");
+                        explain: SettingsWords.app-menu;
                         on: Store.in-menu;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-menu;
                         clicked => { root.sys-row = root.r-menu; root.extra-ok(); }
@@ -4033,6 +4119,7 @@ export component TvShell inherits Rectangle {
                     for source[i] in Store.sources : TvSetting {
                         u: root.u;
                         label: source.label;
+                        explain: SettingsWords.sources;
                         on: source.on;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.src-first + i;
                         clicked => { Store.set-source(source.id, !source.on); }
@@ -4045,6 +4132,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Kind of app to offer first when there is a choice");
+                        explain: SettingsWords.preferred;
                         inert: !Store.prefer-applies;
                         value: !Store.prefer-applies ? @tr("Not for this device") : Store.prefer-kind == 1 ? @tr("Flatpak") : Store.prefer-kind == 2 ? @tr("AppImage") : Store.prefer-kind == 3 ? @tr("System packages") : @tr("Automatic");
                         on: false;
@@ -4059,6 +4147,7 @@ export component TvShell inherits Rectangle {
                     for own[i] in Store.own-sources : TvSetting {
                         u: root.u;
                         label: @tr("Remove the source {}", own.label);
+                        explain: SettingsWords.own-sources;
                         value: root.armed == root.r-own + i ? @tr("Press OK again") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-own + i;
                         clicked => { root.sys-row = root.r-own + i; root.extra-ok(); }
@@ -4066,6 +4155,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Add this source");
+                        explain: SettingsWords.own-sources;
                         value: @tr("Address of a list of apps");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ownadd;
                         clicked => { root.sys-row = root.r-ownadd; root.extra-ok(); }
@@ -4074,6 +4164,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Torrent client");
+                        explain: Store.torrent-client == 0 ? SettingsWords.torrent-own : Store.torrent-client == 1 ? SettingsWords.torrent-system : SettingsWords.qbittorrent;
                         value: Store.torrent-client == 0 ? "Crumpet Store" : Store.torrent-client == 1 ? @tr("The torrent app on this device") : "qBittorrent";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-client;
                         clicked => { root.sys-row = root.r-client; root.extra-ok(); }
@@ -4081,6 +4172,7 @@ export component TvShell inherits Rectangle {
                     if root.c-share > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Keep sharing after a download");
+                        explain: SettingsWords.keep-sharing;
                         on: Store.torrent-share;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-share;
                         clicked => { root.sys-row = root.r-share; root.extra-ok(); }
@@ -4088,6 +4180,7 @@ export component TvShell inherits Rectangle {
                     if root.c-qb > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Address of qBittorrent's web interface");
+                        explain: SettingsWords.qbittorrent;
                         value: root.qb-addr != "" ? root.qb-addr : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-qb;
                         clicked => { root.sys-row = root.r-qb; root.extra-ok(); }
@@ -4095,6 +4188,7 @@ export component TvShell inherits Rectangle {
                     if root.c-qb > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Name to sign in to qBittorrent with");
+                        explain: SettingsWords.qbittorrent;
                         value: root.qb-name != "" ? root.qb-name : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-qb + 1;
                         clicked => { root.sys-row = root.r-qb + 1; root.extra-ok(); }
@@ -4102,6 +4196,7 @@ export component TvShell inherits Rectangle {
                     if root.c-qb > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Password to sign in to qBittorrent with");
+                        explain: SettingsWords.qbittorrent;
                         value: root.qb-pass != "" ? "••••" : Store.qbittorrent-has-password ? @tr("Password (saved)") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-qb + 2;
                         clicked => { root.sys-row = root.r-qb + 2; root.extra-ok(); }
@@ -4109,6 +4204,7 @@ export component TvShell inherits Rectangle {
                     if root.c-qb > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Connect to qBittorrent");
+                        explain: SettingsWords.qbittorrent;
                         value: "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-qb + 3;
                         clicked => { root.sys-row = root.r-qb + 3; root.extra-ok(); }
@@ -4117,6 +4213,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Address of Prowlarr or Jackett");
+                        explain: SettingsWords.indexers;
                         value: root.ix-addr != "" ? root.ix-addr : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix;
                         clicked => { root.sys-row = root.r-ix; root.extra-ok(); }
@@ -4124,6 +4221,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("API key of Prowlarr or Jackett");
+                        explain: SettingsWords.indexers;
                         value: root.ix-key != "" ? "••••" : Store.indexers-has-key ? @tr("API key (saved)") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix + 1;
                         clicked => { root.sys-row = root.r-ix + 1; root.extra-ok(); }
@@ -4131,6 +4229,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Connect to Prowlarr or Jackett");
+                        explain: SettingsWords.indexers;
                         value: "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix + 2;
                         clicked => { root.sys-row = root.r-ix + 2; root.extra-ok(); }
@@ -4138,6 +4237,7 @@ export component TvShell inherits Rectangle {
                     if root.c-ixf > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Forget this Prowlarr or Jackett");
+                        explain: SettingsWords.indexers;
                         value: root.armed == root.r-ix + 3 ? @tr("Press OK again") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ix + 3;
                         clicked => { root.sys-row = root.r-ix + 3; root.extra-ok(); }
@@ -4147,6 +4247,7 @@ export component TvShell inherits Rectangle {
                     for plugin[i] in Store.torrent-plugins : TvSetting {
                         u: root.u;
                         label: @tr("Remove the plugin {}", plugin);
+                        explain: SettingsWords.plugins;
                         value: root.armed == root.r-pl + i ? @tr("Press OK again") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-pl + i;
                         clicked => { root.sys-row = root.r-pl + i; root.extra-ok(); }
@@ -4154,6 +4255,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Add this plugin");
+                        explain: SettingsWords.plugins;
                         value: @tr("A plugin's file or address");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-pladd;
                         clicked => { root.sys-row = root.r-pladd; root.extra-ok(); }
@@ -4161,6 +4263,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Search the Internet Archive");
+                        explain: SettingsWords.archive;
                         on: Store.archive-search;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-arch;
                         clicked => { root.sys-row = root.r-arch; root.extra-ok(); }
@@ -4168,6 +4271,7 @@ export component TvShell inherits Rectangle {
                     if root.c-arch2 > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Show what has no rights stated");
+                        explain: SettingsWords.no-rights;
                         on: Store.archive-unstated;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-arch + 1;
                         clicked => { root.sys-row = root.r-arch + 1; root.extra-ok(); }
@@ -4177,6 +4281,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Recommend the apps everyone knows, on Home and in searches");
+                        explain: SettingsWords.well-known;
                         on: Store.show-essentials;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-recs;
                         clicked => { Store.set-essentials(!Store.show-essentials); }
@@ -4184,6 +4289,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Also show apps that do not run on this device");
+                        explain: SettingsWords.other-devices;
                         on: Store.show-everything;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.all-row;
                         clicked => { Store.set-show-everything(!Store.show-everything); }
@@ -4191,6 +4297,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Offer test versions of apps");
+                        explain: SettingsWords.pre-releases;
                         on: Store.include-prereleases;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-pre;
                         clicked => { Store.set-prereleases(!Store.include-prereleases); }
@@ -4199,6 +4306,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Press Left or Right for another country");
+                        explain: SettingsWords.country;
                         value: Store.country-name;
                         value-font: "Noto Sans CJK SC";
                         on: false;
@@ -4210,6 +4318,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Ratings and reviews");
+                        explain: SettingsWords.ratings;
                         on: Store.show-ratings;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ratings;
                         clicked => { Store.set-ratings(!Store.show-ratings); }
@@ -4217,6 +4326,7 @@ export component TvShell inherits Rectangle {
                     if root.c-h264 > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Play trailers in Crumpet Store, with Cisco's OpenH264");
+                        explain: SettingsWords.trailers;
                         on: Store.openh264;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-h264;
                         clicked => { Store.set-openh264(!Store.openh264); }
@@ -4224,6 +4334,7 @@ export component TvShell inherits Rectangle {
                     for agreement[i] in Store.accepted-agreements : TvSetting {
                         u: root.u;
                         label: agreement.label;
+                        explain: SettingsWords.agreements;
                         value: @tr("Read");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-acc + i;
@@ -4252,6 +4363,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: Store.has-token ? @tr("Signed in to GitHub") : Store.signin-state != 0 ? @tr("Signing in to GitHub…") : @tr("Sign in to GitHub for more searches an hour");
+                        explain: SettingsWords.github;
                         value: Store.has-token ? (root.armed == root.r-github ? @tr("Press OK again") : @tr("Sign out")) : Store.signin-state != 0 ? @tr("Cancel") : @tr("Sign in");
                         on: Store.has-token;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-github;
@@ -4273,6 +4385,7 @@ export component TvShell inherits Rectangle {
                     if root.steam-rows > 0 : TvSetting {
                         u: root.u;
                         label: Store.steam-signed-in ? (Store.steam-note != "" ? @tr("Signed in to Steam  ·  sign in again to update your hours") : @tr("Signed in to Steam  ·  {}", Store.steam-summary)) : Store.steam-state == 3 ? @tr("Scan the code with the Steam app on your phone") : Store.steam-state != 0 ? @tr("Sign in on Steam's page in Crumpet Browser, then share your library") : @tr("Sign in to Steam with a QR code, to see what you own");
+                        explain: SettingsWords.steam-phone;
                         value: Store.steam-state != 0 ? @tr("Cancel") : Store.steam-signed-in && Store.steam-note != "" ? @tr("Show code") : Store.steam-signed-in ? (root.armed == root.r-steam ? @tr("Press OK again") : @tr("Sign out")) : @tr("Show code");
                         on: Store.steam-signed-in;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-steam;
@@ -4280,6 +4393,7 @@ export component TvShell inherits Rectangle {
                     if root.steam-rows > 1 : TvSetting {
                         u: root.u;
                         label: @tr("Or sign in to Steam in a browser (Crumpet Browser)");
+                        explain: SettingsWords.steam;
                         value: @tr("Open");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-steam + 1;
@@ -4287,6 +4401,7 @@ export component TvShell inherits Rectangle {
                     if root.c-gog > 0 : TvSetting {
                         u: root.u;
                         label: Store.gog-signed-in ? @tr("Signed in. Crumpet Store knows {} in your GOG library and marks them Owned.", Store.gog-summary) : "GOG";
+                        explain: SettingsWords.gog;
                         value: Store.gog-state != 0 ? @tr("Stop waiting") : Store.gog-signed-in ? (root.armed == root.r-gog ? @tr("Press OK again") : @tr("Sign out")) : @tr("Sign in to GOG");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gog;
                         clicked => { root.sys-row = root.r-gog; root.extra-ok(); }
@@ -4294,6 +4409,7 @@ export component TvShell inherits Rectangle {
                     if root.gog-rows > 1 : TvSetting {
                         u: root.u;
                         label: @tr("Or sign in to GOG with your phone");
+                        explain: SettingsWords.gog;
                         value: @tr("Show code");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gog + 1;
@@ -4302,6 +4418,7 @@ export component TvShell inherits Rectangle {
                     if root.c-wish > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Add games on your Steam and GOG wishlists to Favourites");
+                        explain: SettingsWords.wishlists;
                         on: Store.wishlists;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wish;
                         clicked => { root.sys-row = root.r-wish; Store.set-wishlists(!Store.wishlists); }
@@ -4309,6 +4426,7 @@ export component TvShell inherits Rectangle {
                     if root.c-gal > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Record achievements in GOG games");
+                        explain: SettingsWords.gog-achievements;
                         on: Store.gog-galaxy;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gal;
                         clicked => { root.sys-row = root.r-gal; Store.set-gog-galaxy(!Store.gog-galaxy); }
@@ -4316,6 +4434,7 @@ export component TvShell inherits Rectangle {
                     if root.c-time > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Tell GOG how long you play");
+                        explain: SettingsWords.gog-playtime;
                         on: Store.gog-playtime;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-time;
                         clicked => { root.sys-row = root.r-time; Store.set-gog-playtime(!Store.gog-playtime); }
@@ -4331,6 +4450,7 @@ export component TvShell inherits Rectangle {
                     if root.c-keys > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Where sign-ins are kept");
+                        explain: Store.keys-in-keyring ? SettingsWords.keys-keyring : Store.keys-trouble ? SettingsWords.keys-trouble : SettingsWords.keys-file;
                         value: @tr("Find a keyring app");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-keys;
                         clicked => { root.sys-row = root.r-keys; root.extra-ok(); }
@@ -4353,6 +4473,7 @@ export component TvShell inherits Rectangle {
                     if Store.windows-possible : TvSetting {
                         u: root.u;
                         label: @tr("Offer Windows apps, set up to run here through Proton");
+                        explain: SettingsWords.windows;
                         on: Store.windows-apps;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.win-row;
                         clicked => { Store.set-windows-apps(!Store.windows-apps); }
@@ -4360,6 +4481,7 @@ export component TvShell inherits Rectangle {
                     if root.proton-row > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Proton version for Windows apps");
+                        explain: SettingsWords.proton;
                         value: Store.windows-proton == 1 ? @tr("GE-Proton") : @tr("Standard");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.proton-row;
@@ -4368,6 +4490,7 @@ export component TvShell inherits Rectangle {
                     if root.c-win > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Use GameMode");
+                        explain: SettingsWords.gamemode;
                         inert: !Store.has-gamemode;
                         value: !Store.has-gamemode ? @tr("Not for this device") : Store.windows-gamemode ? @tr("On") : @tr("Off");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gm;
@@ -4376,6 +4499,7 @@ export component TvShell inherits Rectangle {
                     if root.c-win > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Show performance figures");
+                        explain: SettingsWords.performance;
                         inert: !Store.has-mangohud;
                         value: !Store.has-mangohud ? @tr("Not for this device") : Store.windows-overlay ? @tr("On") : @tr("Off");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-gm + 1;
@@ -4390,6 +4514,7 @@ export component TvShell inherits Rectangle {
                                 u: root.u;
                                 lift: one-app.lift;
                                 label: @tr("Proton version for Windows apps");
+                                explain: SettingsWords.proton;
                                 value: app.proton == 1 ? @tr("Standard") : app.proton == 2 ? @tr("GE-Proton") : @tr("Same as the others");
                                 focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wa + 4 * i;
                                 clicked => { root.sys-row = root.r-wa + 4 * i; root.extra-ok(); }
@@ -4398,6 +4523,7 @@ export component TvShell inherits Rectangle {
                                 u: root.u;
                                 lift: one-app.lift;
                                 label: @tr("Show performance figures");
+                                explain: SettingsWords.performance;
                                 value: app.overlay == 1 ? @tr("On") : app.overlay == 2 ? @tr("Off") : @tr("Same as the others");
                                 focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wa + 4 * i + 1;
                                 clicked => { root.sys-row = root.r-wa + 4 * i + 1; root.extra-ok(); }
@@ -4406,6 +4532,7 @@ export component TvShell inherits Rectangle {
                                 u: root.u;
                                 lift: one-app.lift;
                                 label: @tr("Windows settings");
+                                explain: SettingsWords.windows-apps;
                                 value: "›";
                                 focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wa + 4 * i + 2;
                                 clicked => { root.sys-row = root.r-wa + 4 * i + 2; root.extra-ok(); }
@@ -4414,6 +4541,7 @@ export component TvShell inherits Rectangle {
                                 u: root.u;
                                 lift: one-app.lift;
                                 label: @tr("Open its folder");
+                                explain: SettingsWords.windows-apps;
                                 value: "›";
                                 focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-wa + 4 * i + 3;
                                 clicked => { root.sys-row = root.r-wa + 4 * i + 3; root.extra-ok(); }
@@ -4425,6 +4553,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Family mode: nothing for adults is shown anywhere");
+                        explain: SettingsWords.family;
                         on: Store.family-mode;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam;
                         clicked => { Store.set-family-mode(!Store.family-mode); }
@@ -4432,6 +4561,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: Store.family-mode ? @tr("For ages: what is rated for older children is left out too") : @tr("For ages (in Family mode)");
+                        explain: SettingsWords.ages;
                         value: Store.family-age == 0 ? @tr("Any age") : @tr("Up to {}", Store.family-age);
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 1;
                         clicked => {
@@ -4444,18 +4574,21 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: Store.family-mode ? @tr("Adult content on Home (off in Family mode)") : @tr("Adult content on Home, covered until chosen");
+                        explain: SettingsWords.adult-home;
                         on: Store.adult-on-home && !Store.family-mode;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 2;
                     }
                     TvSetting {
                         u: root.u;
                         label: Store.family-mode ? @tr("Adult content uncovered (off in Family mode)") : @tr("Show adult content uncovered, with no question");
+                        explain: SettingsWords.uncovered;
                         on: Store.adult-uncovered && !Store.family-mode;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 3;
                     }
                     TvSetting {
                         u: root.u;
                         label: Store.has-pin ? @tr("A PIN guards these settings, adult content and new sources") : @tr("Set a PIN to guard these settings, adult content and new sources");
+                        explain: SettingsWords.pin;
                         value: Store.has-pin ? @tr("Change") : @tr("Set a PIN");
                         on: Store.has-pin;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 4;
@@ -4463,12 +4596,14 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: Store.has-pin ? @tr("Ask for the PIN to install or remove apps") : @tr("Ask for the PIN to install or remove apps (set a PIN first)");
+                        explain: SettingsWords.pin-installs;
                         on: Store.pin-for-installs;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 5;
                     }
                     TvSetting {
                         u: root.u;
                         label: Store.has-pin ? @tr("Remove the PIN") : @tr("No PIN is set");
+                        explain: SettingsWords.pin;
                         value: Store.has-pin ? @tr("Remove") : "—";
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-fam + 6;
@@ -4478,6 +4613,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Check for updates when Crumpet Store opens");
+                        explain: SettingsWords.check-updates;
                         on: Store.check-updates-on-start;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-check;
                         clicked => { Store.set-check-on-start(!Store.check-updates-on-start); }
@@ -4485,6 +4621,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Update apps automatically");
+                        explain: SettingsWords.auto-update;
                         on: Store.auto-update;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.auto-row;
                         clicked => { Store.set-auto-update(!Store.auto-update); }
@@ -4492,6 +4629,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Look for updates while Crumpet Store stays open");
+                        explain: SettingsWords.tray;
                         value: Store.check-every == 0 ? @tr("Only when it opens") : Store.check-every == 1 ? @tr("Every hour") : Store.check-every == 2 ? @tr("Every 4 hours") : @tr("Every day");
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.every-row;
                         clicked => { root.sys-row = root.every-row; Store.set-check-every(Math.mod(Store.check-every + 1, 4)); }
@@ -4500,6 +4638,7 @@ export component TvShell inherits Rectangle {
                     if root.c-find > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Find apps already on this computer");
+                        explain: SettingsWords.find-apps;
                         value: Store.finding-apps ? @tr("Looking…") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-find;
                         clicked => { root.sys-row = root.r-find; root.extra-ok(); }
@@ -4522,6 +4661,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Licences and notices");
+                        explain: SettingsWords.copyright;
                         value: @tr("Open");
                         on: false;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-lic;
@@ -4555,6 +4695,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: Store.downloads-custom ? @tr("Use the usual folder") : @tr("Change the downloads folder");
+                        explain: SettingsWords.downloads;
                         value: "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-dl;
                         clicked => { root.sys-row = root.r-dl; root.extra-ok(); }
@@ -4562,6 +4703,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Ask where to save each download");
+                        explain: SettingsWords.ask-where;
                         on: Store.ask-where;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-ask;
                         clicked => { root.sys-row = root.r-ask; root.extra-ok(); }
@@ -4569,6 +4711,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Open downloads folder");
+                        explain: SettingsWords.downloads;
                         value: "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-open;
                         clicked => { root.sys-row = root.r-open; root.extra-ok(); }
@@ -4610,6 +4753,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: Store.storage-measuring ? @tr("Measuring…") : Store.storage-measured ? @tr("Measure again") : @tr("See what takes room");
+                        explain: SettingsWords.room;
                         value: "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-measure;
                         clicked => { root.sys-row = root.r-measure; root.extra-ok(); }
@@ -4622,6 +4766,7 @@ export component TvShell inherits Rectangle {
                     if root.c-left > 0 : TvSetting {
                         u: root.u;
                         label: @tr("Remove those installers");
+                        explain: SettingsWords.room;
                         value: root.armed == root.r-left ? @tr("Press OK again") : "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-left;
                         clicked => { root.sys-row = root.r-left; root.extra-ok(); }
@@ -4629,6 +4774,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Save my list of apps to a file");
+                        explain: SettingsWords.app-list;
                         value: "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-save;
                         clicked => { root.sys-row = root.r-save; root.extra-ok(); }
@@ -4636,6 +4782,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Bring in a list of apps from a file");
+                        explain: SettingsWords.app-list;
                         value: "›";
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-bring;
                         clicked => { root.sys-row = root.r-bring; root.extra-ok(); }
@@ -4644,6 +4791,7 @@ export component TvShell inherits Rectangle {
                     TvSetting {
                         u: root.u;
                         label: @tr("Keep my list in a synced folder");
+                        explain: SettingsWords.sync-folder;
                         value: Store.sync-folder == "" ? @tr("Off") : Store.sync-problem ? @tr("{} (cannot be written just now)", Store.sync-folder) : Store.sync-folder;
                         focused: root.zone == 0 && !root.set-nav && root.sys-row == root.r-sync;
                         clicked => { root.sys-row = root.r-sync; root.extra-ok(); }
@@ -4791,7 +4939,8 @@ export component TvShell inherits Rectangle {
             // shows the one thing pointed at, not a blank beside a line of text.
             // (Under the day's picks it is the first card of the first row: what the
             // remote lands on when it leaves them, there already as they go.)
-            property <AppCard> head-app: root.picks-big ? rows[1].apps[0] : root.current;
+            // (Nothing over the band that ends the page: its buttons are not apps.)
+            property <AppCard> head-app: root.picks-big ? rows[1].apps[0] : rows[root.cur-row].look == 12 ? { id: "" } : root.current;
             // The library has a line of its own above: the system, and its buttons.
             property <bool> lib-strip: root.on-library && Store.system-supported;
             property <bool> head-low: root.has-search || self.lib-strip;
@@ -5048,7 +5197,7 @@ export component TvShell inherits Rectangle {
                             }
                         }
                         // The row's title, and beside it, quieter, how the row was made.
-                        if section.look != 3 && section.look != 1 && section.look != 2 : HorizontalLayout {
+                        if section.look != 3 && section.look != 1 && section.look != 2 && section.look != 12 : HorizontalLayout {
                             x: margin;
                             y: 0;
                             width: parent.width - 2 * margin;
@@ -5079,7 +5228,49 @@ export component TvShell inherits Rectangle {
                                 vertical-alignment: center;
                             }
                         }
-                        if section.look != 3 && section.look != 1 && section.look != 2 : Rectangle {
+                        // The end of the home page: one band saying so, with the way back to
+                        // the top (where the remote lands) and the one that asks every
+                        // source again.
+                        if section.look == 12 : Rectangle {
+                            x: margin;
+                            y: 6 * u;
+                            width: parent.width - 2 * margin;
+                            height: 92 * u;
+                            border-radius: 14 * u;
+                            background: Theme.surface-2;
+                            HorizontalLayout {
+                                padding-left: 24 * u;
+                                padding-right: 24 * u;
+                                spacing: 14 * u;
+                                VerticalLayout {
+                                    horizontal-stretch: 1;
+                                    alignment: center;
+                                    spacing: 4 * u;
+                                    Text { text: section.title; color: Theme.text; font-size: 19 * u; font-weight: 700; }
+                                    Text { text: section.note; color: Theme.text-dim; font-size: 13 * u; overflow: elide; }
+                                }
+                                for app[c] in section.apps : VerticalLayout {
+                                    alignment: center;
+                                    TvButton {
+                                        u: root.u;
+                                        text: app.name;
+                                        primary: c == 0;
+                                        focused: here && c == root.cur-col;
+                                        accessible-role: button;
+                                        accessible-label: app.name;
+                                        accessible-action-default => { Store.open(app.id); }
+                                        clicked => {
+                                            root.cur-row = r;
+                                            root.cur-col = c;
+                                            root.zone = 0;
+                                            scope.focus();
+                                            Store.open(app.id);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if section.look != 3 && section.look != 1 && section.look != 2 && section.look != 12 : Rectangle {
                             x: margin - shift * (tile-w + tile-gap);
                             y: 28 * u;
                             height: tile-h;
@@ -6040,6 +6231,30 @@ export component TvShell inherits Rectangle {
                             Text { text: Store.review-no; color: Theme.text-dim; font-size: 10 * u; horizontal-alignment: right; }
                         }
                     }
+                    // A Steam game, and nobody is signed in to Steam: its reviews are
+                    // written by people who own it there.
+                    if root.rv-connect : Rectangle {
+                        property <bool> focused: root.sec == 3 && root.rv-col == 0 && root.rv-store == Store.review-stores.length;
+                        height: 64 * u;
+                        init => { root.rvc-y = self.y; }
+                        changed y => { root.rvc-y = self.y; }
+                        border-radius: 7 * u;
+                        background: Theme.surface;
+                        border-width: self.focused ? 2.5 * u : 0;
+                        border-color: Theme.focus;
+                        accessible-role: button;
+                        accessible-label: @tr("Connect your Steam account");
+                        accessible-action-default => { Store.connect-steam(); }
+                        TouchArea { clicked => { Store.connect-steam(); } }
+                        VerticalLayout {
+                            padding-left: 11 * u;
+                            padding-right: 10 * u;
+                            alignment: center;
+                            spacing: 2 * u;
+                            Text { text: @tr("Connect your Steam account"); color: Theme.text; font-size: 12 * u; font-weight: 700; overflow: elide; }
+                            Text { text: @tr("Reviews are written by people who own the game, on Steam."); color: Theme.text-dim; font-size: 10 * u; wrap: word-wrap; }
+                        }
+                    }
                     // A store with stars: how many gave five, four, down to one.
                     if Store.review-share < 0 && Store.review-spread.length == 5 : VerticalLayout {
                         padding-top: 6 * u;
@@ -6063,29 +6278,70 @@ export component TvShell inherits Rectangle {
                     horizontal-stretch: 1;
                     alignment: start;
                     spacing: 6 * u;
-                    // Somewhere to write one: OK begins.
+                    // Somewhere to write one: a box of several lines. Its top line says
+                    // what will be chosen (stars; a store that asks whether it is
+                    // recommended asks on its own page) and what the button does, in
+                    // the button's own words; OK begins. Beside it, the way to type
+                    // on a phone.
                     if root.can-review : Rectangle {
-                        property <bool> focused: root.on-write && !root.writing && root.zone != 1;
-                        height: 62 * u;
+                        property <bool> focused: root.on-write && !root.writing && root.zone != 1 && !root.rv-phone;
+                        height: 118 * u;
                         border-radius: 8 * u;
                         background: Theme.bg;
                         border-width: self.focused ? 2.5 * u : 1 * u;
                         border-color: self.focused ? Theme.focus : Theme.stroke;
                         accessible-role: button;
                         accessible-label: @tr("Write a review");
-                        accessible-action-default => { root.sec-go(3); root.rv-col = 1; root.rev = -1; root.w-open(); }
-                        TouchArea { clicked => { root.sec-go(3); root.rv-col = 1; root.rev = -1; root.w-open(); } }
-                        Text { x: 11 * u; y: 9 * u; text: root.rv-percent ? @tr("Recommend it, or not") : "★★★★★"; color: Theme.text-dim; font-size: root.rv-percent ? 11 * u : 12 * u; font-weight: 600; }
+                        accessible-action-default => { root.sec-go(3); root.rv-col = 1; root.rev = -1; root.rv-phone = false; root.w-open(); }
+                        TouchArea { clicked => { root.sec-go(3); root.rv-col = 1; root.rev = -1; root.rv-phone = false; root.w-open(); } }
+                        if !root.w-copies : Text { x: 12 * u; y: 10 * u; text: "★★★★★"; color: Theme.text-dim; font-size: 13 * u; font-weight: 600; }
                         Rectangle {
                             x: parent.width - self.width - 9 * u;
                             y: 7 * u;
-                            width: where.preferred-width + 18 * u;
-                            height: 22 * u;
-                            border-radius: 5 * u;
+                            width: where.preferred-width + 20 * u;
+                            height: 24 * u;
+                            border-radius: 6 * u;
                             background: Theme.surface-2;
-                            where := Text { text: Store.review-button != "" ? Store.review-button : @tr("Write a review"); color: Theme.text; font-size: 10.5 * u; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                            where := Text { text: Store.review-button != "" ? Store.review-button : @tr("Write a review"); color: Theme.text; font-size: 11 * u; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
                         }
-                        Text { x: 11 * u; y: 34 * u; text: @tr("Write what you think of it"); color: Theme.text-dim; font-size: 12 * u; }
+                        Rectangle {
+                            property <bool> focused: root.on-write && !root.writing && root.zone != 1 && root.rv-phone;
+                            x: parent.width - self.width - where.preferred-width - 20 * u - 17 * u;
+                            y: 7 * u;
+                            width: phone-words.preferred-width + 20 * u;
+                            height: 24 * u;
+                            border-radius: 6 * u;
+                            border-width: self.focused ? 2.5 * u : 1 * u;
+                            border-color: self.focused ? Theme.focus : Theme.stroke;
+                            accessible-role: button;
+                            accessible-label: @tr("Write it on your phone");
+                            accessible-action-default => { root.w-phone(); }
+                            TouchArea { clicked => { root.w-phone(); } }
+                            phone-words := Text { text: @tr("On your phone"); color: Theme.text; font-size: 11 * u; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; }
+                        }
+                        Text {
+                            x: 12 * u;
+                            y: 40 * u;
+                            width: parent.width - 24 * u;
+                            height: 40 * u;
+                            text: Store.review-text != "" ? Store.review-text : @tr("Write what you think of it");
+                            color: Store.review-text != "" ? Theme.text : Theme.text-dim;
+                            font-size: 12.5 * u;
+                            wrap: word-wrap;
+                            overflow: elide;
+                        }
+                        // Where it goes, in that place's own words.
+                        if Store.review-places.length > 0 : Text {
+                            x: 12 * u;
+                            y: 84 * u;
+                            width: parent.width - 24 * u;
+                            height: 28 * u;
+                            text: Store.review-places[0].note;
+                            color: Theme.text-dim;
+                            font-size: 10.5 * u;
+                            wrap: word-wrap;
+                            overflow: elide;
+                        }
                     }
                     if Store.reviews-fetching && Store.reviews.length == 0 : Text { text: @tr("Fetching what people wrote…"); color: Theme.text-dim; font-size: 12 * u; }
                     if root.has-reviews : Rectangle {
@@ -6151,7 +6407,12 @@ export component TvShell inherits Rectangle {
                 spacing: 7 * u;
                 HorizontalLayout {
                     Text { text: Store.achievements-summary; color: Theme.text; font-size: 12.5 * u; font-weight: 700; overflow: elide; horizontal-stretch: 1; }
-                    if Store.achievements-hidden != "" : Text { text: Store.achievements-hidden; color: Theme.text-dim; font-size: 12 * u; horizontal-alignment: right; }
+                    Text {
+                        text: Store.achievements-last + (Store.achievements-last != "" && Store.achievements-hidden != "" ? "   ·   " : "") + Store.achievements-hidden;
+                        color: Theme.text-dim;
+                        font-size: 12 * u;
+                        horizontal-alignment: right;
+                    }
                 }
                 Rectangle {
                     height: 6 * u;
@@ -7298,7 +7559,7 @@ export component TvShell inherits Rectangle {
                     padding-top: 8 * u;
                     TvButton { u: root.u; text: @tr("Done"); primary: true; focused: true; clicked => { root.writing = false; } }
                 }
-                if Store.review-state != 2 : TvWriteRow {
+                if Store.review-state != 2 && !root.w-copies : TvWriteRow {
                     u: root.u;
                     name: @tr("Stars");
                     value: root.w-stars == 0 ? "☆☆☆☆☆" : root.w-stars == 1 ? "★☆☆☆☆" : root.w-stars == 2 ? "★★☆☆☆" : root.w-stars == 3 ? "★★★☆☆" : root.w-stars == 4 ? "★★★★☆" : "★★★★★";
@@ -7740,59 +8001,22 @@ export component TvShell inherits Rectangle {
             Text { text: @tr("Choose done when it is typed. Back puts the keyboard away."); color: Theme.text-dim; font-size: 12 * u; }
         }
     }
-    // Beside the keys: typing on a phone instead, by scanning the code.
-    if root.osk && !Store.password-ask && Store.handoff-address != "" : Rectangle {
-        property <length> keys-w: 10 * 40 * u + 9 * 5 * u + 2 * 12 * u;
-        property <length> keys-h: 5 * 40 * u + 4 * 5 * u + 2 * 12 * u;
-        x: (parent.width + self.keys-w) / 2 + 20 * u;
-        y: parent.height - self.keys-h - root.bottom;
-        width: 190 * u;
-        height: self.keys-h;
-        border-radius: 14 * u;
-        background: Theme.tv-keys-panel;
-        border-width: 1 * u;
-        border-color: Theme.tv-keys-edge;
-        VerticalLayout {
-            padding: 12 * u;
-            spacing: 8 * u;
-            alignment: start;
-            Text {
-                text: @tr("Or type on your phone");
-                color: Theme.text;
-                font-size: 13 * u;
-                font-weight: 700;
-                wrap: word-wrap;
-            }
-            Rectangle {
-                width: 120 * u;
-                height: 120 * u;
-                border-radius: 8 * u;
-                background: Theme.tv-qr-paper;
-                accessible-role: AccessibleRole.image;
-                accessible-label: @tr("Code to scan with a phone on the same network");
-                Image {
-                    width: 110 * u;
-                    height: 110 * u;
-                    source: Store.handoff-code;
-                    image-rendering: pixelated;
-                }
-            }
-            Text {
-                text: @tr("Scan it with a phone on the same network.");
-                color: Theme.text-dim;
-                font-size: 12 * u;
-                wrap: word-wrap;
-            }
-        }
-    }
+    // The keyboard: letters as on a keyboard at a desk, one row under them of the
+    // same few keys every time, and under that one line saying what else works. What
+    // is typed is shown above, by whoever asked for the keyboard, never under it.
     if root.osk || Store.password-ask : Rectangle {
+        // Half a key and the gap beside it: rows of ten, nine and eleven keys sit
+        // centred under one another.
+        property <length> half: 22.5 * u;
         property <length> key: 40 * u;
         property <length> gap: 5 * u;
         property <length> pad: 12 * u;
+        property <length> strip: 34 * u;
+        property <bool> phone-up: Store.handoff-address != "" && !Store.password-ask;
         x: (parent.width - self.width) / 2;
         y: parent.height - self.height - root.bottom;
-        width: 10 * self.key + 9 * self.gap + 2 * self.pad;
-        height: 5 * self.key + 4 * self.gap + 2 * self.pad;
+        width: 24 * self.half - self.gap + 2 * self.pad;
+        height: Store.osk-rows * (self.key + self.gap) - self.gap + 2 * self.pad + self.strip;
         border-radius: 14 * u;
         background: Theme.tv-keys-panel;
         border-width: 1 * u;
@@ -7804,21 +8028,22 @@ export component TvShell inherits Rectangle {
         accessible-label: @tr("On-screen keyboard");
         TouchArea { }
         for k[i] in Store.osk-keys : Rectangle {
-            property <bool> on: i == Store.osk-at;
-            x: parent.pad + k.col * (parent.key + parent.gap) - (self.on ? 1.2 * u : 0);
-            y: parent.pad + k.row * (parent.key + parent.gap) - (self.on ? 1.2 * u : 0);
-            width: k.span * parent.key + (k.span - 1) * parent.gap + (self.on ? 2.4 * u : 0);
-            height: parent.key + (self.on ? 2.4 * u : 0);
+            property <bool> on: i == Store.osk-at && !parent.phone-up;
+            visible: !parent.phone-up;
+            x: parent.pad + k.col * parent.half - (self.on ? 1.2 * u : 0);
+            y: (k.phone ? parent.height - parent.pad - 28 * u : parent.pad + k.row * (parent.key + parent.gap)) - (self.on ? 1.2 * u : 0);
+            width: k.span * parent.half - parent.gap + (self.on ? 2.4 * u : 0);
+            height: (k.phone ? 28 * u : parent.key) + (self.on ? 2.4 * u : 0);
             border-radius: 7 * u;
-            background: self.on ? Theme.tv-key-on : k.go ? Theme.accent : k.wide ? Theme.tv-key-wide : Theme.tv-key;
-            border-width: self.on ? 2.4 * u : 0;
-            border-color: Theme.tv-key-edge;
+            background: self.on ? Theme.tv-key-on : k.go ? Theme.accent : k.phone ? transparent : k.wide ? Theme.tv-key-wide : Theme.tv-key;
+            border-width: self.on ? 2.4 * u : k.phone ? 1 * u : 0;
+            border-color: k.phone && !self.on ? Theme.tv-keys-edge : Theme.tv-key-edge;
             accessible-role: button;
             accessible-label: k.label == " " ? @tr("space") : k.label;
             Text {
                 text: k.label;
                 color: parent.on ? Theme.tv-key-text-on : k.go ? Theme.on-accent : k.wide ? Theme.tv-key-text-wide : Theme.tv-key-text;
-                font-size: (k.wide ? 14 : 19) * u;
+                font-size: (k.phone ? 11.5 : k.wide ? 14 : 19) * u;
                 font-weight: k.wide ? 600 : 500;
                 horizontal-alignment: center;
                 vertical-alignment: center;
@@ -7827,6 +8052,72 @@ export component TvShell inherits Rectangle {
                 clicked => {
                     if (Store.osk-tap(i)) {
                         root.osk-done();
+                    }
+                }
+            }
+        }
+        // What else works, and nothing that does not: Back, and a real keyboard.
+        if !self.phone-up : Text {
+            x: parent.pad + 4 * u;
+            y: parent.height - parent.pad - 28 * u;
+            width: 14 * parent.half - parent.pad;
+            height: 28 * u;
+            text: Store.password-ask ? @tr("Back puts the keyboard away") : @tr("Back puts it away  ·  a real keyboard types too");
+            color: Theme.text-dim;
+            font-size: 11.5 * u;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+        // Asked for with the last key: typing on a phone instead, by scanning the
+        // code. It takes the keyboard's place until something is sent or it is put away.
+        if self.phone-up : HorizontalLayout {
+            x: parent.pad + 8 * u;
+            y: parent.pad + 4 * u;
+            width: parent.width - 2 * parent.pad - 16 * u;
+            height: parent.height - 2 * parent.pad - 8 * u;
+            spacing: 22 * u;
+            Rectangle {
+                width: 150 * u;
+                height: 150 * u;
+                border-radius: 8 * u;
+                background: Theme.tv-qr-paper;
+                accessible-role: AccessibleRole.image;
+                accessible-label: @tr("Code to scan with a phone on the same network");
+                Image {
+                    width: 138 * u;
+                    height: 138 * u;
+                    source: Store.handoff-code;
+                    image-rendering: pixelated;
+                }
+            }
+            VerticalLayout {
+                alignment: start;
+                spacing: 8 * u;
+                Text { text: @tr("Write it on your phone"); color: Theme.text; font-size: 20 * u; font-weight: 800; }
+                Text {
+                    text: @tr("Point your phone's camera at the code. What you type there appears on this TV. Your phone must be on the same network as this TV.");
+                    color: Theme.text;
+                    font-size: 13 * u;
+                    wrap: word-wrap;
+                }
+                Text {
+                    text: @tr("The code works once, for ten minutes at most, and only while it is on screen.");
+                    color: Theme.text-dim;
+                    font-size: 12 * u;
+                    wrap: word-wrap;
+                }
+                HorizontalLayout {
+                    alignment: start;
+                    padding-top: 4 * u;
+                    TvButton {
+                        u: root.u;
+                        text: @tr("Use the keyboard here");
+                        primary: true;
+                        focused: true;
+                        accessible-role: button;
+                        accessible-label: @tr("Use the keyboard here");
+                        accessible-action-default => { Store.osk-phone-stop(); }
+                        clicked => { Store.osk-phone-stop(); }
                     }
                 }
             }

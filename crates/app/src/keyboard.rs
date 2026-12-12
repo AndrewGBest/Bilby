@@ -12,9 +12,9 @@ impl App {
         let model = *self.osk.lock().unwrap();
         let asking = self.password_reply.lock().unwrap().is_some();
         let mut keys = Vec::new();
-        for (row, line) in model.rows().iter().enumerate() {
-            let mut col = 0;
-            for key in line {
+        let rows = model.rows();
+        for (row, line) in rows.iter().enumerate() {
+            for (key, col) in line.iter().zip(osk::starts(line)) {
                 // "search" where it searches; where a password is typed, "enter".
                 let label = match key.kind {
                     osk::Kind::Char | osk::Kind::Symbols | osk::Kind::Letters => key.label.clone(),
@@ -22,6 +22,7 @@ impl App {
                     // Typing a review: the last key only puts the keyboard away.
                     osk::Kind::Submit if ui.global::<Store>().get_osk_target() != 0 => i18n::tr("done"),
                     osk::Kind::Shift if key.label == "SHIFT" => i18n::tr("shift").to_uppercase(),
+                    osk::Kind::Phone => format!("{}  \u{203a}", i18n::tr(&key.label)),
                     _ => i18n::tr(&key.label),
                 };
                 keys.push(OskKey {
@@ -31,23 +32,27 @@ impl App {
                     span: key.span as i32,
                     wide: key.kind != osk::Kind::Char,
                     go: key.kind == osk::Kind::Submit,
+                    phone: key.kind == osk::Kind::Phone,
                 });
-                col += key.span;
             }
         }
         let store = ui.global::<Store>();
         store.set_osk_keys(ModelRc::new(VecModel::from(keys)));
         store.set_osk_at(model.flat() as i32);
+        // The row that offers a phone is drawn in the strip under the keys.
+        store.set_osk_rows((rows.len() - usize::from(model.phone)) as i32);
     }
 
     /// OK on the highlighted key. True when it was the one that says "search".
-    pub(crate) fn osk_press(&self, ui: &AppWindow) -> bool {
+    pub(crate) fn osk_press(self: &Arc<Self>, ui: &AppWindow) -> bool {
         let key = self.osk.lock().unwrap().key();
         match key.kind {
             osk::Kind::Submit => return true,
             osk::Kind::Char => self.osk_add(ui, &key.label),
             osk::Kind::Space => self.osk_add(ui, " "),
             osk::Kind::Delete => self.osk_erase(ui),
+            osk::Kind::NewLine => self.osk_add(ui, "\n"),
+            osk::Kind::Phone => self.offer_handoff(ui),
             osk::Kind::Shift | osk::Kind::Symbols | osk::Kind::Letters => {
                 self.osk.lock().unwrap().switch_face();
                 self.show_osk(ui);
@@ -115,14 +120,32 @@ impl App {
         store.get_shell() == crate::Shell::Tv && !secret
     }
 
-    /// On a TV: while the keyboard is up, a phone on the same network may type for
+    /// The keyboard comes up afresh: small letters, the highlight on the first. A
+    /// review's words get a key for a new line; and wherever a phone may type (see
+    /// [`App::phone_may_type`]) the last row offers that.
+    pub(crate) fn open_osk(self: &Arc<Self>, ui: &AppWindow) {
+        self.stop_handoff(ui);
+        let lines = ui.global::<Store>().get_osk_target() == 2;
+        let phone = self.phone_may_type(ui);
+        *self.osk.lock().unwrap() = osk::Model { lines, phone, ..osk::Model::default() };
+        self.show_osk(ui);
+    }
+
+    /// On a TV: once asked for (the last key of the keyboard, or "On your phone" where
+    /// a review is written), a phone on the same network may type for
     /// it, through a page at a secret address shown as a code to scan (see
     /// `crumpet_fetch_accounts::handoff`). Never for a secret (the system's password, a torrent
     /// client's, an indexer's key), which would cross the home network in plain text.
     pub(crate) fn offer_handoff(self: &Arc<Self>, ui: &AppWindow) {
         self.stop_handoff(ui);
         let store = ui.global::<Store>();
-        if !self.phone_may_type(ui) || self.inline {
+        if !self.phone_may_type(ui) {
+            return;
+        }
+        // Under test nothing answers on the network: the offer is shown, as it would
+        // be, with nothing behind it.
+        if self.inline {
+            store.set_handoff_address("http://test.invalid/".into()); // (not shown)
             return;
         }
         let page = crumpet_fetch_accounts::handoff::Page {

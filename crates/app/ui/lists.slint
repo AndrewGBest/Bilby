@@ -5,7 +5,10 @@ import { ActivityRow, AppCard, HomeNews, HomeReview, PickLook, Section, SourceTi
 import { AppIcon, Chip, ChipRow, ChoiceChip, Button, Press, ProgressBar } from "widgets.slint";
 
 // Where an app comes from: its source's colour and name, with a dot for each other
-// source that has it too and how many there are.
+// source that has it too and how many there are. Joined to it, in a stronger shade
+// of the same colour, one word for what the app was made for, where that is worth
+// saying on the device in hand (`AppCard.fit`): on a TV always, elsewhere only of
+// what was made for another kind of device.
 export component SourceChip inherits Rectangle {
     in property <AppCard> app;
     in property <length> font-size: Theme.text-small;
@@ -16,6 +19,12 @@ export component SourceChip inherits Rectangle {
     in property <bool> on-picture;
     property <length> dot: root.font-size * 0.85;
     property <length> step: root.dot * 0.7;
+    // The one place these words are. Made for a TV and usable on one (a remote or a
+    // gamepad works, though it was not made for them) are both "TV": the second
+    // has only the left half of its part filled.
+    out property <string> fit-word: app.fit == 1 || app.fit == 2 ? @tr("TV") : app.fit == 3 ? @tr("Desk") : app.fit == 4 ? @tr("Mobile") : "";
+    property <bool> half: app.fit == 2;
+    clip: root.fit-word != "";
     height: root.font-size * 1.85;
     border-radius: self.height / 2;
     background: root.on-picture ? #0b0d12b8 : Theme.source-hues[app.source-hue].with-alpha(0.2);
@@ -25,7 +34,7 @@ export component SourceChip inherits Rectangle {
     horizontal-stretch: 0;
     HorizontalLayout {
         padding-left: root.font-size * 0.6;
-        padding-right: root.font-size * 0.8;
+        padding-right: root.fit-word != "" ? 0 : root.font-size * 0.8;
         spacing: root.font-size * 0.5;
         Rectangle {
             width: root.dot + app.more-hues.length * root.step;
@@ -60,6 +69,29 @@ export component SourceChip inherits Rectangle {
             font-weight: 600;
             vertical-alignment: center;
             overflow: elide;
+        }
+        if root.fit-word != "" : Rectangle {
+            horizontal-stretch: 0;
+            accessible-role: text;
+            // (Half filled, the filled half is stronger than a whole one is: from
+            // across a room the two must not be taken for each other.)
+            Rectangle {
+                x: 0;
+                width: root.half ? parent.width / 2 : parent.width;
+                background: Theme.source-hues[app.source-hue].with-alpha(root.half ? 0.8 : root.on-picture ? 0.6 : 0.45);
+            }
+            accessible-label: app.fit == 1 ? @tr("TV ready") : app.fit == 2 ? @tr("TV workable") : app.fit == 3 ? @tr("Desktop app") : @tr("Phone app");
+            HorizontalLayout {
+                padding-left: root.font-size * 0.55;
+                padding-right: root.font-size * 0.75;
+                Text {
+                    text: root.fit-word;
+                    color: root.on-picture ? white : Theme.text;
+                    font-size: root.font-size;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                }
+            }
         }
     }
 }

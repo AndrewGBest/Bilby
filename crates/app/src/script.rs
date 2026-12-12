@@ -143,6 +143,8 @@ pub(crate) fn screenshot_after_script(
                                 store.set_achievements(slint::ModelRc::new(slint::VecModel::from(rows)));
                                 store.set_achievements_summary("Achievements earned: 5 of 9".into()); // (not shown)
                                 store.set_achievements_share(5.0 / 9.0);
+                                let ago = String::from("3 days ago"); // (not shown)
+                                store.set_achievements_last(crate::l(format!("Last one {}", crate::l(ago))));
                             }
                             "addons" => {
                                 // (not shown)
@@ -160,6 +162,11 @@ pub(crate) fn screenshot_after_script(
                                     one("Phantom Liberty", "A spy-thriller expansion.", "$29.99", false), // (not shown)
                                     one("Bonus content", "Soundtrack, art booklet and wallpapers.", "Free", false), // (not shown)
                                     one("REDmod", "The official tools for making mods.", "", true), // (not shown)
+                                    // One bought and not yet fetched.
+                                    crate::AppCard {
+                                        price: crate::l("Yours"),
+                                        ..one("Soundtrack", "The whole score.", "", false) // (not shown)
+                                    },
                                 ];
                                 store.set_add_ons(slint::ModelRc::new(slint::VecModel::from(rows)));
                             }
@@ -169,7 +176,7 @@ pub(crate) fn screenshot_after_script(
                                     kind,
                                     title: title.into(),
                                     text: text.into(),
-                                    meta: "Its makers  ·  2026-12-01".into(), // (not shown)
+                                    meta: format!("Its makers  ·  {}", crate::text::said_date("2026-12-01")).into(), // (not shown)
                                     link: "https://example.org/post".into(),  // (not shown)
                                     attached: attached.into(),
                                     ..Default::default()
@@ -182,7 +189,7 @@ pub(crate) fn screenshot_after_script(
                                 ];
                                 store.set_news(slint::ModelRc::new(slint::VecModel::from(rows)));
                             }
-                            "reviews" => {
+                            "reviews" | "reviews-here" => {
                                 // (not shown)
                                 let row = |id: &str,
                                            name: &str,
@@ -213,7 +220,7 @@ pub(crate) fn screenshot_after_script(
                                     verdict,
                                     title: if verdict == 1 { "Recommended".into() } else { "Not recommended".into() }, // (not shown)
                                     text: text.into(),
-                                    meta: "64 hours played  ·  2026-11-01".into(), // (not shown)
+                                    meta: format!("64 hours played  ·  {}", crate::text::said_date("2026-11-01")).into(), // (not shown)
                                     ..Default::default()
                                 };
                                 let rows: Vec<crate::ReviewRow> = (0..24)
@@ -226,6 +233,32 @@ pub(crate) fn screenshot_after_script(
                                     })
                                     .collect();
                                 store.set_reviews(slint::ModelRc::new(slint::VecModel::from(rows)));
+                                // Somewhere to leave one: the store's own page (its
+                                // words are copied and the page opened), or, with
+                                // `reviews-here`, the open service Crumpet Store
+                                // posts to itself.
+                                let place = if state == "reviews-here" {
+                                    crumpet_fetch::reviewing::open_place("org.example.Tidewave") // (not shown)
+                                } else {
+                                    crumpet_fetch::reviewing::Place {
+                                        id: "steam".into(),    // (not shown)
+                                        name: "Steam".into(),  // (not shown)
+                                        from_here: false,
+                                        target: "https://store.steampowered.com/app/1/".into(), // (not shown)
+                                        note: "Opens Steam's page with your words copied, ready to paste. Steam takes reviews from people who own the game.".into(),
+                                        key: "1".into(), // (not shown)
+                                        account: false,
+                                    }
+                                };
+                                app.offer_review_at(&ui, vec![place]);
+                            }
+                            // The end of the home page, which a real page takes a
+                            // long walk to reach: said to have been come to, with
+                            // how far each source was in fact followed told aside.
+                            "home-end" => {
+                                eprintln!("followed: {:?}", app.later_followed());
+                                store.set_home_ended(true);
+                                app.refresh(&ui);
                             }
                             "loading" => store.set_details_loading(true),
                             "error" => store.set_details_error(GONE.into()),

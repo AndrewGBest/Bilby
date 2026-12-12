@@ -20,7 +20,7 @@ impl App {
                     meta.push(r.author.clone());
                 }
                 if !r.date.is_empty() {
-                    meta.push(r.date.clone());
+                    meta.push(crate::text::said_date(&r.date));
                 }
                 if !r.version.is_empty() {
                     meta.push(format!("version {}", r.version));
@@ -331,7 +331,11 @@ impl App {
                                                                                                   // Named for where it goes, when it goes to one store's own pages: it is a
                                                                                                   // post there, under the person's account, not something kept by Crumpet Store.
         let button = match chosen.as_slice() {
-            [one] if one.account => i18n::tr(&format!("Post on {}", one.name)),
+            // One place, and Crumpet Store posts it there itself.
+            [one] if one.account || one.from_here => i18n::tr(&format!("Post to {}", one.name)),
+            // One place that takes a review only in its own box: the button says
+            // that it opens that place, not that it posts.
+            [one] => i18n::tr(&format!("Open {} to post", one.name)),
             all if !all.is_empty() && all.iter().all(|place| !place.from_here && !place.account) => {
                 i18n::tr("Copy and open")
             }
@@ -465,7 +469,7 @@ impl App {
                     let name = i18n::tr(&place.name);
                     match app.post_through_account(place, &draft) {
                         Ok(Some(reviewing::Posted::Yes)) => {
-                            lines.push(i18n::tr(&format!("Posted on {name}, under your account there.")));
+                            lines.push(i18n::tr(&format!("Posted to {name}, under your account there.")));
                         }
                         Ok(Some(reviewing::Posted::Refused(why))) if why.is_empty() => {
                             wrong.push(i18n::tr(&format!(

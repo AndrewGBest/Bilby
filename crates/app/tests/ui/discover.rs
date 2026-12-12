@@ -397,25 +397,39 @@ fn a_heavy_list_is_fetched_only_at_the_end_of_the_home_page() {
         // (The closing banner is below what a test's window shows; its two buttons
         // are pressed here by what they call.)
         assert!(s.store().get_home_ended(), "{shell:?}");
-        // Refresh starts every source again from its beginning, at the top of the page.
-        let top = s.store().get_home_top_tick();
-        // (In a test everything answers at once, so the page has run to its end
-        // again by the time this returns: that it went to the top is what shows.)
+        // Refresh starts every source again from its beginning, at the top of the
+        // page: the first lists are fetched afresh and each source is asked for its
+        // further helpings from the first one on, as the end is come to again.
+        let (top, starts) = (s.store().get_home_top_tick(), s.app.later_starts());
+        assert!(starts > 0);
         s.store().invoke_home_refresh();
         assert_eq!(s.store().get_home_top_tick(), top + 1);
+        s.store().invoke_row_seen(last(&s).as_str().into());
+        assert_eq!(s.app.later_starts(), starts * 2, "{shell:?}: every source asked again from the start");
+        assert!(s.store().get_home_ended(), "{shell:?}");
+        assert_eq!(titles(&s), now, "{shell:?}: and the same page comes of it");
+        assert!(
+            s.store().get_home_end_note().starts_with(&format!("{} rows from ", now.len())),
+            "{}",
+            s.store().get_home_end_note()
+        );
     }
     // A TV's page ends with the same two things, as tiles in a last row of its own.
     let tv = start("android-arm64", Shell::Tv);
-    assert!(!tv.store().get_tv_rows().iter().any(|row| row.title == "That is everything"));
-    tv.store().invoke_row_seen(last(&tv).as_str().into());
+    assert!(!tv.store().get_tv_rows().iter().any(|row| row.look == 12));
+    // (A TV's page is its own rows: the end is come to at the last of those.)
+    let last_row = tv.store().get_tv_rows().iter().last().unwrap().title;
+    tv.store().invoke_row_seen(last_row);
     assert!(tv.store().get_home_ended());
     let rows = tv.store().get_tv_rows();
     let end = rows.iter().last().unwrap();
-    let tiles: Vec<String> = end.apps.iter().map(|card| card.name.to_string()).collect();
+    let buttons: Vec<String> = end.apps.iter().map(|card| card.name.to_string()).collect();
+    // One band (look 12), not tiles: what it says, and its two buttons.
     assert_eq!(
-        (end.title.as_str(), tiles),
-        ("That is everything", vec!["Back to top".to_string(), "Refresh".to_string()])
+        (end.title.as_str(), end.look, buttons),
+        ("You have reached the end", 12, vec!["Back to top".to_string(), "Refresh".to_string()])
     );
+    assert!(end.note.contains(" rows from ") && end.note.contains("Refresh asks every source again"), "{}", end.note);
     let top = tv.store().get_home_top_tick();
     tv.store().invoke_open("home:top".into());
     assert_eq!(tv.store().get_home_top_tick(), top + 1);

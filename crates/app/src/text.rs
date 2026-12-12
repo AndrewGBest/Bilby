@@ -255,6 +255,26 @@ pub(crate) fn plain_licence(licence: &str) -> String {
     }
 }
 
+/// A date as people say it: "today", "yesterday", "5 days ago", "3 weeks ago",
+/// "5 months ago", "2 years ago". What is not a date (`2026-12-10`, with or without
+/// a time after it), or lies ahead, is given back as it came.
+pub fn said_date(date: &str) -> String {
+    let day = date.get(..10).unwrap_or(date);
+    let Some(days) = crumpet_fetch::model::days_since(day, crate::state::now_unix()) else {
+        return date.to_string();
+    };
+    let counted = |n: i64, one: &str| if n == 1 { format!("1 {one} ago") } else { format!("{n} {one}s ago") };
+    let said = match days {
+        0 => "today".to_string(),
+        1 => "yesterday".to_string(),
+        d if d < 14 => counted(d, "day"),
+        d if d < 60 => counted(d / 7, "week"),
+        d if d < 730 => counted(d / 30, "month"),
+        d => counted(d / 365, "year"),
+    };
+    l(said).to_string()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -325,5 +345,23 @@ mod tests {
             &cut[cut.len() - 20..]
         );
         assert_eq!(plain_about(""), "");
+    }
+
+    #[test]
+    fn a_date_is_said_as_people_say_it() {
+        let ago = |days: u64| crumpet_fetch::model::date_from_unix((crate::state::now_unix() - days * 86_400) as i64);
+        assert_eq!(said_date(&ago(0)), "today");
+        assert_eq!(said_date(&ago(1)), "yesterday");
+        assert_eq!(said_date(&ago(5)), "5 days ago");
+        assert_eq!(said_date(&ago(22)), "3 weeks ago");
+        assert_eq!(
+            said_date(&format!("{}T10:00:00Z", ago(100))),
+            "3 months ago",
+            "a time after the date is passed over"
+        );
+        assert_eq!(said_date(&ago(800)), "2 years ago");
+        // Not a date: as it came.
+        assert_eq!(said_date("last spring"), "last spring");
+        assert_eq!(said_date(""), "");
     }
 }

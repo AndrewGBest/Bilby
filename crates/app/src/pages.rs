@@ -333,6 +333,8 @@ impl App {
                 );
             }
         }
+        // (Rows of apps: the panels among them, the sources' and the room's, are not rows.)
+        store.set_home_end_note(self.home_end_note(shown.iter().filter(|section| section.look == 0).count()));
         if let Some(made) = crate::models::put_sections(store.get_sections(), shown) {
             store.set_sections(made);
         }
@@ -895,24 +897,16 @@ impl App {
             // The end of the page, once every source has no more: a way back up, and
             // one to fetch it all afresh.
             if store.get_home_ended() {
-                let tile = |id: &str, name: &str, about: &str| AppCard {
-                    initials: crate::text::initials(name).into(),
-                    tint: tint_for(id),
-                    name: l(name),
-                    summary: l(about),
-                    id: id.into(),
-                    ..Default::default()
-                };
+                let button = |id: &str, name: &str| AppCard { name: l(name), id: id.into(), ..Default::default() };
+                let rows = tv.len();
                 tv.push(Section {
-                    title: l("That is everything"),
-                    note: l("Every source has been followed to its end"),
+                    title: l("You have reached the end"),
+                    note: self.home_end_note(rows),
+                    // One band, with its two buttons (see `ui/tv.slint`).
+                    look: 12,
                     apps: ModelRc::new(VecModel::from(vec![
-                        tile(crate::cards::HOME_TOP_CARD, "Back to top", "Start again from the first row"),
-                        tile(
-                            crate::cards::HOME_REFRESH_CARD,
-                            "Refresh",
-                            "Fetch everything afresh, and start from the top",
-                        ),
+                        button(crate::cards::HOME_TOP_CARD, "Back to top"),
+                        button(crate::cards::HOME_REFRESH_CARD, "Refresh"),
                     ])),
                     ..Default::default()
                 });
@@ -1304,6 +1298,9 @@ impl App {
                     continue;
                 }
                 at.busy = true;
+                if at.step == 0 {
+                    self.later_starts.fetch_add(1, Ordering::SeqCst);
+                }
                 asking.push((kind, at.step + 1));
             }
         }
@@ -1410,12 +1407,22 @@ impl App {
         }
     }
 
+    /// Under "You have reached the end": how much there was, and what Refresh does.
+    pub(crate) fn home_end_note(&self, rows: usize) -> SharedString {
+        let sources = self.catalog().active_sources().len();
+        crate::i18n::tr(&format!("{rows} rows from {sources} sources. Refresh asks every source again from the start."))
+            .into()
+    }
+
     /// "Refresh" at the end of the home page: every source's lists fetched afresh,
     /// from the beginning, and the page at its top.
     pub fn home_refresh(self: &Arc<Self>, ui: &AppWindow) {
         let store = ui.global::<Store>();
         store.set_home_ended(false);
         self.seen_rows.lock().unwrap().clear();
+        // From the beginning: the first lists again, and nothing more until the
+        // person has come to the end of those.
+        self.later_wanted.store(false, Ordering::SeqCst);
         self.load_collections(ui);
         self.refresh_timed(ui);
         store.set_home_top_tick(store.get_home_top_tick() + 1);
@@ -1426,6 +1433,13 @@ impl App {
     #[doc(hidden)]
     pub fn later_followed(&self) -> Vec<(SourceKind, usize, bool)> {
         self.later_paging.lock().unwrap().iter().map(|(kind, at)| (*kind, at.step, at.done)).collect()
+    }
+
+    /// For tests: how many times a source has been asked for its first further
+    /// helping. Refresh starts every source over, so each is counted again after it.
+    #[doc(hidden)]
+    pub fn later_starts(&self) -> usize {
+        self.later_starts.load(Ordering::SeqCst)
     }
 
     /// For tests: whether the lists fetched at the end of the home page were asked for.

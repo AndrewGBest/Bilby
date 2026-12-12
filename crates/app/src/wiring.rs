@@ -255,6 +255,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         later_asked: AtomicBool::new(false),
         later_paging: Mutex::new(HashMap::new()),
         later_empty: std::sync::atomic::AtomicU32::new(0),
+        later_starts: std::sync::atomic::AtomicUsize::new(0),
         collections_in: AtomicBool::new(false),
         later_wanted: AtomicBool::new(false),
         self_program: options.self_program.clone(),
@@ -453,11 +454,10 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
     on!(on_next_language, |app, ui| { app.next_language(ui) });
     on!(on_set_country, |app, ui, code| { app.set_country(ui, &code) });
     on!(on_step_country, |app, ui, forward| { app.step_country(ui, forward) });
-    on!(on_osk_open, |app, ui| {
-        *app.osk.lock().unwrap() = osk::Model::default();
-        app.show_osk(ui);
-        app.offer_handoff(ui);
-    });
+    // (The phone is not offered unasked: see `osk::Kind::Phone`.)
+    on!(on_osk_open, |app, ui| { app.open_osk(ui) });
+    on!(on_osk_phone, |app, ui| { app.offer_handoff(ui) });
+    on!(on_osk_phone_stop, |app, ui| { app.stop_handoff(ui) });
     on!(on_osk_closed, |app, ui| { app.stop_handoff(ui) });
     on!(on_osk_move, |app, ui, dir| {
         if let Some(dir) = osk::Dir::from(dir) {
@@ -817,9 +817,17 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         let store = ui.global::<Store>();
         let home =
             store.get_results().row_count() == 0 && !store.get_searching() && app.browsing.lock().unwrap().is_none();
-        let sections = store.get_sections();
-        let last = sections.row_data(sections.row_count().saturating_sub(1));
-        if home && app.collections_in.load(Ordering::SeqCst) && last.is_some_and(|row| row.title == title) {
+        // A TV's page is its own rows, which do not end as the desk's do (the desk's
+        // last, where the apps come from, is not a row there at all): its end is
+        // its own last row, the band that closes the page not counted.
+        let last = if store.get_shell() == Shell::Tv {
+            let rows = store.get_tv_rows();
+            rows.iter().filter(|row| row.look != 12).last().map(|row| row.title)
+        } else {
+            let sections = store.get_sections();
+            sections.row_data(sections.row_count().saturating_sub(1)).map(|row| row.title)
+        };
+        if home && app.collections_in.load(Ordering::SeqCst) && last.is_some_and(|last| last == title) {
             app.load_later_collections(ui);
         }
     });

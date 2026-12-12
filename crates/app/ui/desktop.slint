@@ -513,16 +513,16 @@ export component DesktopShell inherits Rectangle {
                                                 horizontal-stretch: 1;
                                                 alignment: center;
                                                 spacing: 2px;
-                                                Text { text: @tr("That is everything"); color: Theme.text; font-size: Theme.text-field; font-weight: 700; wrap: word-wrap; }
-                                                Text { text: @tr("Every source has been followed to its end"); color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
+                                                Text { text: @tr("You have reached the end"); color: Theme.text; font-size: Theme.text-field; font-weight: 700; wrap: word-wrap; }
+                                                Text { text: Store.home-end-note; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
                                             }
                                             VerticalLayout {
                                                 alignment: center;
-                                                ChoiceChip { text: @tr("Back to top"); selected: false; clicked => { home-flick.content-y = 0; } }
+                                                ChoiceChip { text: @tr("Back to top"); selected: true; clicked => { home-flick.content-y = 0; } }
                                             }
                                             VerticalLayout {
                                                 alignment: center;
-                                                ChoiceChip { text: @tr("Refresh"); selected: true; clicked => { Store.home-refresh(); } }
+                                                ChoiceChip { text: @tr("Refresh"); selected: false; clicked => { Store.home-refresh(); } }
                                             }
                                         }
                                     }

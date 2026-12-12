@@ -198,6 +198,15 @@ impl App {
         let hidden = list.iter().filter(|one| one.earned.is_none() && one.hidden).count();
         store.set_achievements(ModelRc::new(VecModel::from(rows)));
         store.set_achievements_summary(crate::l(format!("Achievements earned: {earned} of {total}")));
+        // When the newest of them was earned, where the store says when.
+        let newest = list.iter().filter_map(|one| one.earned).filter(|at| *at > 0).max();
+        store.set_achievements_last(match newest {
+            Some(at) => {
+                let ago = crumpet_fetch::model::age_label(&crumpet_fetch::model::date_from_unix(at as i64), now);
+                crate::l(format!("Last one {}", crate::l(ago)))
+            }
+            None => SharedString::new(),
+        });
         store.set_achievements_share(if total == 0 { 0.0 } else { earned as f32 / total as f32 });
         store.set_achievements_hidden(if hidden == 0 {
             SharedString::new()
@@ -225,6 +234,7 @@ pub(crate) fn clear_achievements(ui: &AppWindow) {
     let store = ui.global::<Store>();
     store.set_achievements(ModelRc::default());
     store.set_achievements_summary(SharedString::new());
+    store.set_achievements_last(SharedString::new());
     store.set_achievements_hidden(SharedString::new());
 }
 

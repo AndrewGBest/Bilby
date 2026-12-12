@@ -91,7 +91,8 @@ fn written_reviews_appear_only_for_apps_that_have_them() {
     assert_eq!(reviews.row_count(), 3);
     let first = reviews.row_data(0).unwrap();
     assert_eq!((first.stars.as_str(), first.title.as_str()), ("★★★★★", "Exactly what I wanted"));
-    assert_eq!(first.meta, "Marta  ·  2026-11-01  ·  version 4.2.0");
+    // (The day is said as people say it, "5 weeks ago", which depends on today.)
+    assert!(first.meta.starts_with("Marta  ·  ") && first.meta.ends_with(" ago  ·  version 4.2.0"), "{}", first.meta);
     assert_eq!(reviews.row_data(2).unwrap().stars, "★★☆☆☆");
     assert!(s.has("Ratings and reviews"));
 
@@ -171,7 +172,7 @@ fn a_review_of_a_steam_or_gog_game_is_posted_there_for_the_person() {
     // Steam: the button names where it goes, and what is said makes plain that it
     // is posted on Steam, under the person's own account, not kept by Crumpet Store.
     s.app.offer_review_at(&s.ui, vec![steam.clone()]);
-    assert_eq!(s.store().get_review_button(), "Post on Steam");
+    assert_eq!(s.store().get_review_button(), "Post to Steam");
     let place = s.store().get_review_places().row_data(0).unwrap();
     assert!(place.note.starts_with("Posted on Steam itself, in public, under your Steam account."), "{}", place.note);
     assert!(!s.store().get_review_copies() && !s.store().get_review_titled(), "nothing to paste, no title on Steam");
@@ -182,7 +183,7 @@ fn a_review_of_a_steam_or_gog_game_is_posted_there_for_the_person() {
     assert!(!session.join("was-posted.json").exists());
     // Written and sent: Steam's own page posts it, and the person is told so.
     s.store().invoke_send_review(5, "".into(), "A farm, a town and all the time in the world.".into(), "".into());
-    assert_eq!(s.store().get_review_result(), "Posted on Steam, under your account there.");
+    assert_eq!(s.store().get_review_result(), "Posted to Steam, under your account there.");
     assert_eq!((s.store().get_review_state(), s.store().get_review_problem().as_str()), (2, ""));
     let given: serde_json::Value =
         serde_json::from_str(&std::fs::read_to_string(session.join("was-posted.json")).unwrap()).unwrap();
@@ -204,12 +205,12 @@ fn a_review_of_a_steam_or_gog_game_is_posted_there_for_the_person() {
 
     // GOG shows a title with a review, so one is asked for, and goes with it.
     s.app.offer_review_at(&s.ui, vec![gog]);
-    assert_eq!(s.store().get_review_button(), "Post on GOG");
+    assert_eq!(s.store().get_review_button(), "Post to GOG");
     assert!(s.store().get_review_titled());
     s.store().invoke_send_review(4, "".into(), "Dark, slow and worth every hour of it.".into(), "".into());
     assert_eq!(s.store().get_review_problem(), "Give your review a short title.");
     s.store().invoke_send_review(4, "Worth it".into(), "Dark, slow and worth every hour of it.".into(), "".into());
-    assert_eq!(s.store().get_review_result(), "Posted on GOG, under your account there.");
+    assert_eq!(s.store().get_review_result(), "Posted to GOG, under your account there.");
     let given: serde_json::Value = serde_json::from_str(
         &std::fs::read_to_string(s.dirs.config.join("gog-session").join("was-posted.json")).unwrap(),
     )

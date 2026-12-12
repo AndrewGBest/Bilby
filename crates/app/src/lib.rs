@@ -566,6 +566,8 @@ pub struct App {
     /// came to be shown: a few such are followed at once, and then it waits for
     /// the person to come to the end again.
     later_empty: std::sync::atomic::AtomicU32,
+    /// How many times a source was asked for its first further helping (tests).
+    later_starts: std::sync::atomic::AtomicUsize,
     /// The sources' own lists have answered (or failed to) since the start. Until
     /// then the home page is a few rows whose last is on screen without anyone
     /// having gone to it: not the end of the page, and nothing is fetched for it.

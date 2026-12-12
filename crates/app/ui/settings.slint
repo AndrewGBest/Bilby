@@ -2,6 +2,7 @@
 
 import { Theme } from "theme.slint";
 import { VersionChoice, SourceChoice, SourceSafety, Store } from "types.slint";
+import { SettingsWords } from "settings-words.slint";
 import { Callout, ChipRow, ChoiceChip, Button, Busy, ConfirmButton, Press, Toggle, ToggleRow, SafetyRows, SafetyTally, TextField } from "widgets.slint";
 
 // A chip that can be pressed: category filters, recent searches.
@@ -210,7 +211,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 0 : SettingsCard {
                 title: @tr("Layout");
                 Text {
-                    text: @tr("The TV layout has large text and is driven with the arrow keys of a remote or keyboard. To come back from it, open This TV at the top of its screen.");
+                    text: SettingsWords.layout;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -251,7 +252,7 @@ export component SettingsCards inherits Rectangle {
                     ChoiceChip { text: @tr("Dark"); selected: Store.theme-mode == 2; clicked => { Store.set-theme(2); } }
                 }
                 ToggleRow {
-                    about: @tr("Sounds: a quiet tick or pop as you move about and press things.");
+                    about: SettingsWords.sounds;
                     label: @tr("Sounds");
                     checked: Store.sounds;
                     toggled(on) => { Store.set-sounds(on); }
@@ -263,7 +264,7 @@ export component SettingsCards inherits Rectangle {
                     toggled(on) => { Store.set-gamepad(on); }
                 }
                 ToggleRow {
-                    about: @tr("Reduce motion: pages and buttons change at once instead of moving.");
+                    about: SettingsWords.motion;
                     label: @tr("Reduce motion");
                     checked: Theme.reduce-motion;
                     toggled(on) => { Store.set-reduce-motion(on); }
@@ -279,7 +280,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 0 && (Store.can-register) : SettingsCard {
                 title: @tr("App menu");
                 ToggleRow {
-                    about: @tr("Crumpet Store adds itself to this device's list of apps the first time it runs, so it can be started like any other app. If you move its file, start it once from the new place.");
+                    about: SettingsWords.app-menu;
                     label: @tr("Show Crumpet Store in the app menu");
                     checked: Store.in-menu;
                     toggled(on) => { Store.set-in-menu(on); }
@@ -289,7 +290,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 1 : SettingsCard {
                 title: @tr("Where apps come from");
                 Text {
-                    text: @tr("Switch off any place you do not want apps from. It is then left out of searches and the home page; an app from it can still be opened by its link.");
+                    text: SettingsWords.sources;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -300,7 +301,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 1 && (Store.prefer-applies) : SettingsCard {
                 title: @tr("Preferred kind of app");
                 Text {
-                    text: @tr("Many apps come more than one way. Choose which Crumpet Store offers first when there is a choice. Automatic picks what suits this system: its own packages on most, Flatpak on a read-only system such as Fedora Kinoite. You can always pick another on an app's page.");
+                    text: SettingsWords.preferred;
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -318,7 +319,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 1 : SettingsCard {
                 title: @tr("Your own sources");
                 Text {
-                    text: @tr("Apps can also come from a list on your own server or storage: a small file saying what the apps are and where their files live. Add its address and its apps are searched, shown on the home page and installed like any others. Nobody but its owner vouches for what is on such a list, so add only ones you trust.");
+                    text: SettingsWords.own-sources;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -363,13 +364,13 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 1 : SettingsCard {
                 title: @tr("Torrents");
                 Text {
-                    text: @tr("Paste a magnet link, or the address of a torrent file, where you search, and the torrent gets a page of its own. Crumpet Store lists no torrent sites of its own: a search finds the torrents makers publish for their own software, the Internet Archive's (below, until you switch it off), and what you add here. In Family mode it finds none of these but the makers' own.");
+                    text: SettingsWords.torrents;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
                 Text {
-                    text: @tr("To search for torrents, add search plugins made for qBittorrent: each is a small program for one site, written by somebody else. A plugin runs on this device when you search. Add only ones you trust.");
+                    text: SettingsWords.plugins;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -398,20 +399,20 @@ export component SettingsCards inherits Rectangle {
                 if Store.torrent-client == 0 : VerticalLayout {
                     spacing: 8px;
                     Text {
-                        text: @tr("Crumpet Store downloads torrents itself, into your downloads folder, and says on a torrent's page how far it has got. It downloads while Crumpet Store is open, and goes on where it stopped the next time. Nothing in a torrent is opened or run by Crumpet Store.");
+                        text: SettingsWords.torrent-own;
                         color: Theme.text-dim;
                         font-size: Theme.text-body;
                         wrap: word-wrap;
                     }
                     ToggleRow {
-                        about: @tr("Keep sharing a torrent with others after it has downloaded. Off, it is shared only while it downloads, as every torrent is.");
+                        about: SettingsWords.keep-sharing;
                         label: @tr("Keep sharing after a download");
                         checked: Store.torrent-share;
                         toggled(on) => { Store.set-torrent-share(on); }
                     }
                 }
                 if Store.torrent-client == 1 : Text {
-                    text: @tr("Download hands the torrent to whichever program this device opens magnet links with. Crumpet Store cannot say how far that program has got.");
+                    text: SettingsWords.torrent-system;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -419,7 +420,7 @@ export component SettingsCards inherits Rectangle {
                 if Store.torrent-client == 2 : VerticalLayout {
                     spacing: 8px;
                     Text {
-                        text: @tr("Crumpet Store speaks to qBittorrent through its web interface, which you switch on in qBittorrent's own settings and give a name and a password. Torrents are handed to it, their progress is shown on their pages, and a search also asks the plugins installed in it. The password is kept in Crumpet Store's settings file on this device.");
+                        text: SettingsWords.qbittorrent;
                         color: Theme.text-dim;
                         font-size: Theme.text-body;
                         wrap: word-wrap;
@@ -500,13 +501,13 @@ export component SettingsCards inherits Rectangle {
                 // The Internet Archive, for whoever wants it searched.
                 Text { text: "Internet Archive"; color: Theme.text; font-size: Theme.text-label; font-weight: 600; }
                 ToggleRow {
-                    about: @tr("A search also covers the software the Internet Archive offers by torrent, where its uploader tagged it with a licence to share it under. Crumpet Store marks each \"Uploader-tagged free to share\": nobody checks the tag, and some of it is not the uploader's to share.");
+                    about: SettingsWords.archive;
                     label: @tr("Search the Internet Archive");
                     checked: Store.archive-search;
                     toggled(on) => { Store.set-archive-search(on, Store.archive-unstated); }
                 }
                 if Store.archive-search : ToggleRow {
-                    about: @tr("Also show what its uploader stated no rights for. Each is marked \"Uploader stated no rights\": much of it is somebody's property, kept by the Archive as a library keeps things.");
+                    about: SettingsWords.no-rights;
                     label: @tr("Show what has no rights stated");
                     checked: Store.archive-unstated;
                     toggled(on) => { Store.set-archive-search(true, on); }
@@ -514,7 +515,7 @@ export component SettingsCards inherits Rectangle {
                 // The person's own Prowlarr or Jackett, searched as well.
                 Text { text: @tr("Prowlarr or Jackett"); color: Theme.text; font-size: Theme.text-label; font-weight: 600; }
                 Text {
-                    text: @tr("If you run Prowlarr or Jackett, a search can also ask it, and with it every torrent site you set up there. Give its address and the API key from its own settings. Which sites are searched is decided there: Crumpet Store adds none. The key is kept in Crumpet Store's settings file on this device.");
+                    text: SettingsWords.indexers;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -569,7 +570,7 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Recommendations");
                 ToggleRow {
                     title: @tr("Recommend the apps everyone knows");
-                    about: @tr("Crumpet Store keeps a short list, chosen by people, of the apps and websites nearly everyone looks for: a browser, a video player, the big names. On, the home page starts with them in the version for this device, and they are placed a little higher in a search. Off, you get only what the sources' own figures say.");
+                    about: SettingsWords.well-known;
                     checked: Store.show-essentials;
                     toggled(on) => { Store.set-essentials(on); }
                 }
@@ -579,7 +580,7 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Other devices");
                 ToggleRow {
                     title: @tr("Also show apps that do not run on this device");
-                    about: @tr("Off, a search finds only what can be installed here. On, it also finds apps made for other devices and systems: marked “Not for this device”, listed last, and not installable here. The home page keeps to what runs here.");
+                    about: SettingsWords.other-devices;
                     checked: Store.show-everything;
                     toggled(on) => { Store.set-show-everything(on); }
                 }
@@ -589,7 +590,7 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Releases");
                 ToggleRow {
                     title: @tr("Include pre-releases");
-                    about: @tr("Offer betas and release candidates as soon as they are published. They may be unstable.");
+                    about: SettingsWords.pre-releases;
                     checked: Store.include-prereleases;
                     toggled(on) => { Store.set-prereleases(on); }
                 }
@@ -598,7 +599,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 2 : SettingsCard {
                 title: @tr("Country for prices");
                 property <int> per-row: compact ? (root.width < 450px ? 2 : 3) : 6;
-                Text { text: @tr("Stores are asked for this country's prices, in its own money."); color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
+                Text { text: SettingsWords.country; color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
                 for r in Math.ceil(Store.countries.length / self.per-row) : HorizontalLayout {
                     spacing: 8px;
                     alignment: start;
@@ -620,7 +621,7 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Ratings and reviews");
                 ToggleRow {
                     title: @tr("Show ratings and reviews");
-                    about: @tr("They come from the service the GNOME and KDE app stores use (odrs.gnome.org). Star ratings arrive as one file a day for every app. Written reviews are asked for when you open the page of an app that has them, which tells that service which app it was. Nothing that identifies you is sent.");
+                    about: SettingsWords.ratings;
                     checked: Store.show-ratings;
                     toggled(on) => { Store.set-ratings(on); }
                 }
@@ -629,7 +630,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 3 : SettingsCard {
                 title: @tr("Licences you accepted");
                 Text {
-                    text: Store.accepted-agreements.length == 0 ? @tr("None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again.") : @tr("Accepted for installs, each with where to read it.");
+                    text: Store.accepted-agreements.length == 0 ? SettingsWords.licences : SettingsWords.agreements;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -682,7 +683,7 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Trailers");
                 ToggleRow {
                     title: @tr("Play trailers in Crumpet Store");
-                    about: @tr("Their pictures are decoded by OpenH264, which Crumpet Store fetches from Cisco the first time a trailer plays, as Cisco's licence for it asks. Cisco learns that this device fetched it. Switched off, trailers open in another player.");
+                    about: SettingsWords.trailers;
                     checked: Store.openh264;
                     toggled(on) => { Store.set-openh264(on); }
                 }
@@ -691,7 +692,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 3 : SettingsCard {
                 title: @tr("What leaves this device");
                 Text {
-                    text: @tr("Crumpet Store has no server of its own. It talks directly to the places apps come from, and each of them learns what any website would: what was asked for, and this device's network address.");
+                    text: SettingsWords.what-leaves;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -720,7 +721,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && Store.keys-in-file : SettingsCard {
                 title: @tr("Where sign-ins are kept");
                 Callout {
-                    text: @tr("No keyring was found on this system, so Crumpet Store keeps your sign-ins in a private file that only you can read. A keyring keeps them encrypted and opens with your login.");
+                    text: SettingsWords.keys-file;
                 }
                 if Store.keyring-apps : HorizontalLayout {
                     alignment: start;
@@ -730,13 +731,13 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && Store.keys-trouble : SettingsCard {
                 title: @tr("Where sign-ins are kept");
                 Callout {
-                    text: @tr("Your system's keyring is locked or did not answer. Sign-ins kept there are not in use until Crumpet Store is started again with it unlocked, and one made meanwhile is kept in a private file that only you can read.");
+                    text: SettingsWords.keys-trouble;
                 }
             }
             if Store.settings-section == 4 && Store.keys-in-keyring : SettingsCard {
                 title: @tr("Where sign-ins are kept");
                 Text {
-                    text: @tr("Your sign-ins are kept in your system's keyring, encrypted, and not in Crumpet Store's own files.");
+                    text: SettingsWords.keys-keyring;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -746,7 +747,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && (Store.steam-available) : SettingsCard {
                 title: @tr("Steam");
                 Text {
-                    text: Store.steam-signed-in ? @tr("Signed in. Crumpet Store knows {} in your Steam library, marks them Owned, and shows how long you have played them.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Crumpet Browser, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : @tr("Sign in to see which Steam games you already own and how long you have played them. Crumpet Store keeps that list on this device. Choose how:");
+                    text: Store.steam-signed-in ? @tr("Signed in. Crumpet Store knows {} in your Steam library, marks them Owned, and shows how long you have played them.", Store.steam-summary) : Store.steam-state == 1 ? @tr("Sign in on Steam's page in the window that opened. Close it to stop.") : Store.steam-state == 2 ? @tr("Sign in on Steam's page in Crumpet Browser, then choose to share your library.") : Store.steam-state == 3 ? @tr("Scan this with the Steam app on your phone and approve the sign-in there.") : SettingsWords.steam;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -789,7 +790,7 @@ export component SettingsCards inherits Rectangle {
                             alignment: center;
                             Button { primary: true; text: @tr("Sign in with a QR code"); min-width: 200px; accessible-label: @tr("Sign in to Steam with a QR code"); clicked => { Store.steam-signin-qr(); } }
                         }
-                        Text { horizontal-stretch: 1; text: @tr("Scan a code with the Steam app on your phone. Nothing to type. Steam gives Crumpet Store a key to your account, which Crumpet Store uses once to read what you own and how long you have played, then throws away. To update your hours, sign in again."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
+                        Text { horizontal-stretch: 1; text: SettingsWords.steam-phone; color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; vertical-alignment: center; }
                     }
                     HorizontalLayout {
                         spacing: 12px;
@@ -836,7 +837,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && (Store.gog-available) : SettingsCard {
                 title: @tr("GOG");
                 Text {
-                    text: Store.gog-signed-in ? @tr("Signed in. Crumpet Store knows {} in your GOG library and marks them Owned.", Store.gog-summary) : Store.gog-state == 1 ? @tr("Sign in on GOG's page in the window that opened. Close it to stop.") : @tr("Sign in to see which GOG games you already own. GOG's own sign-in page opens in a small window. Crumpet Store keeps the key GOG gives it, in the same place as your other sign-ins, so that it can fetch your games; signing out removes it.");
+                    text: Store.gog-signed-in ? @tr("Signed in. Crumpet Store knows {} in your GOG library and marks them Owned.", Store.gog-summary) : Store.gog-state == 1 ? @tr("Sign in on GOG's page in the window that opened. Close it to stop.") : SettingsWords.gog;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -850,13 +851,13 @@ export component SettingsCards inherits Rectangle {
                 }
                 if Store.gog-signed-in && Store.gog-galaxy-possible : ToggleRow {
                     title: @tr("Record achievements in GOG games");
-                    about: @tr("GOG games keep achievements, statistics and leaderboards through GOG Galaxy, which Crumpet Store does not use. While a GOG game you started from Crumpet Store runs, Crumpet Store runs Comet in its place, an open program made for this, so that what you earn reaches your GOG account. Comet is fetched from its makers the first time. It is given your GOG sign-in while it runs, and keeps none of it. A few games do not find it yet.");
+                    about: SettingsWords.gog-achievements;
                     checked: Store.gog-galaxy;
                     toggled(on) => { Store.set-gog-galaxy(on); }
                 }
                 if Store.gog-signed-in && Store.gog-playtime-possible : ToggleRow {
                     title: @tr("Tell GOG how long you play");
-                    about: @tr("When a GOG game you started from Crumpet Store ends, Crumpet Store tells GOG when you played it and for how many minutes, as GOG Galaxy does, so that the time shows in your GOG account. If GOG cannot be reached, Crumpet Store tells it the next time it can. Nothing else about the game is sent.");
+                    about: SettingsWords.gog-playtime;
                     checked: Store.gog-playtime;
                     toggled(on) => { Store.set-gog-playtime(on); }
                 }
@@ -865,7 +866,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 && (Store.steam-signed-in || Store.gog-signed-in) : SettingsCard {
                 title: @tr("Wishlists");
                 ToggleRow {
-                    about: @tr("Games you put on your Steam or GOG wishlist are added to your Favourites, where Crumpet Store shows their price and tells you when one goes on sale. Crumpet Store looks when you sign in, then again from time to time: GOG's a few times a day, and Steam's whenever your Steam library is brought up to date. A game you take out of your Favourites is not added again.");
+                    about: SettingsWords.wishlists;
                     title: @tr("Add wishlist games to Favourites");
                     checked: Store.wishlists;
                     toggled(on) => { Store.set-wishlists(on); }
@@ -875,7 +876,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 4 : SettingsCard {
                 title: @tr("GitHub access");
                 Text {
-                    text: Store.has-token ? @tr("You are signed in. GitHub allows 5,000 requests an hour.") : @tr("Everything works without signing in, but GitHub then allows only 60 requests an hour for your whole network, which a few searches can use up. Signing in raises that to 5,000. Crumpet Store asks for no access to your account.");
+                    text: Store.has-token ? @tr("You are signed in. GitHub allows 5,000 requests an hour.") : SettingsWords.github;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -976,7 +977,7 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Windows apps");
                 ToggleRow {
                     title: @tr("Offer Windows apps");
-                    about: @tr("Crumpet Store sets Windows programs up to run here through Proton, each in a folder of its own. Most programs work, not all. The first one needs about 700 MB of downloads.");
+                    about: SettingsWords.windows;
                     checked: Store.windows-apps;
                     toggled(on) => { Store.set-windows-apps(on); }
                 }
@@ -994,17 +995,17 @@ export component SettingsCards inherits Rectangle {
                         ChoiceChip { text: @tr("Standard"); selected: Store.windows-proton == 0; clicked => { Store.set-windows-proton(0); } }
                         ChoiceChip { text: @tr("GE-Proton"); selected: Store.windows-proton == 1; clicked => { Store.set-windows-proton(1); } }
                     }
-                    Text { text: @tr("Standard follows Valve's own Proton and is the steady choice. GE-Proton is a community build with newer fixes, which some games need. Either is fetched the first time it is used."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+                    Text { text: SettingsWords.proton; color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
                 }
                 ToggleRow {
                     title: @tr("Show performance figures");
-                    about: Store.has-mangohud ? @tr("Frames a second and temperatures, drawn over the app by MangoHud.") : @tr("Needs MangoHud, which is not on this device. Install it and this starts working.");
+                    about: Store.has-mangohud ? SettingsWords.performance : @tr("Needs MangoHud, which is not on this device. Install it and this starts working.");
                     checked: Store.windows-overlay;
                     toggled(on) => { Store.set-windows-overlay(on); }
                 }
                 ToggleRow {
                     title: @tr("Use GameMode");
-                    about: Store.has-gamemode ? @tr("Asks the system for its full speed while a Windows app runs.") : @tr("Needs GameMode, which is not on this device. Install it and this starts working.");
+                    about: Store.has-gamemode ? SettingsWords.gamemode : @tr("Needs GameMode, which is not on this device. Install it and this starts working.");
                     checked: Store.windows-gamemode;
                     toggled(on) => { Store.set-windows-gamemode(on); }
                 }
@@ -1013,7 +1014,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 5 && Store.windows-possible : SettingsCard {
                 title: @tr("Your Windows apps");
                 if Store.windows-installed.length == 0 : Text {
-                    text: @tr("Windows apps you install show up here, each with its own choices.");
+                    text: SettingsWords.windows-apps;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -1049,14 +1050,14 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 6 : SettingsCard {
                 title: @tr("Family and adult content");
                 Text {
-                    text: @tr("Some games, apps and websites are meant for adults. They are kept apart: in a search they have a section of their own, each one covered until you choose it, and you are asked to confirm you are an adult before one opens.");
+                    text: SettingsWords.adult;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
                 }
                 ToggleRow {
                     title: @tr("Family mode");
-                    about: @tr("Nothing for adults is shown anywhere, not even covered, and none of it can be opened.") + " " + (Store.has-pin ? @tr("Switching it off needs the PIN.") : @tr("Set a PIN below so that it cannot simply be switched off."));
+                    about: SettingsWords.family + " " + (Store.has-pin ? @tr("Switching it off needs the PIN.") : @tr("Set a PIN below so that it cannot simply be switched off."));
                     checked: Store.family-mode;
                     toggled(on) => { Store.set-family-mode(on); }
                 }
@@ -1064,7 +1065,7 @@ export component SettingsCards inherits Rectangle {
                     spacing: 6px;
                     Text { text: @tr("For ages"); color: Theme.text; font-size: Theme.text-label; }
                     Text {
-                        text: @tr("Games and apps rated for older children are left out too, by the rating in your country (PEGI, the ESRB, the USK) or the app's own. Many apps have no rating, and those are shown.");
+                        text: SettingsWords.ages;
                         color: Theme.text-dim;
                         font-size: Theme.text-small;
                         wrap: word-wrap;
@@ -1093,13 +1094,13 @@ export component SettingsCards inherits Rectangle {
                 }
                 if !Store.family-mode : ToggleRow {
                     title: @tr("Adult content on the home page");
-                    about: @tr("Off, adult things are only ever found by searching. On, they may also appear on the home page, covered like everywhere else.");
+                    about: SettingsWords.adult-home;
                     checked: Store.adult-on-home;
                     toggled(on) => { Store.set-adult-on-home(on); }
                 }
                 if !Store.family-mode : ToggleRow {
                     title: @tr("Show adult content uncovered");
-                    about: @tr("For those who want no cover at all: adult things are shown as they are, among everything else, and open without a question.");
+                    about: SettingsWords.uncovered;
                     checked: Store.adult-uncovered;
                     toggled(on) => { Store.set-adult-uncovered(on); }
                 }
@@ -1109,7 +1110,7 @@ export component SettingsCards inherits Rectangle {
                         horizontal-stretch: 1;
                         spacing: 2px;
                         Text { text: Store.has-pin ? @tr("A PIN is set") : @tr("PIN"); color: Theme.text; font-size: Theme.text-label; }
-                        Text { text: @tr("Four digits. With a PIN set, it is asked for to change anything in this card, to open adult content (in place of the question about being an adult), and to add a place apps, programs or torrents come from."); color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
+                        Text { text: SettingsWords.pin; color: Theme.text-dim; font-size: Theme.text-small; wrap: word-wrap; }
                     }
                     VerticalLayout {
                         alignment: center;
@@ -1122,7 +1123,7 @@ export component SettingsCards inherits Rectangle {
                 }
                 if Store.has-pin : ToggleRow {
                     title: @tr("Ask for the PIN to install or remove apps");
-                    about: @tr("So that nothing is added to or taken off this device without it.");
+                    about: SettingsWords.pin-installs;
                     checked: Store.pin-for-installs;
                     toggled(on) => { Store.set-pin-for-installs(on); }
                 }
@@ -1138,13 +1139,13 @@ export component SettingsCards inherits Rectangle {
                 title: @tr("Updates");
                 ToggleRow {
                     title: @tr("Check for updates when the store opens");
-                    about: @tr("Uses one request per app in your library. Turn it off if GitHub's allowance is tight; you can still check from the Library page.");
+                    about: SettingsWords.check-updates;
                     checked: Store.check-updates-on-start;
                     toggled(on) => { Store.set-check-on-start(on); }
                 }
                 ToggleRow {
                     title: @tr("Update apps automatically");
-                    about: @tr("Crumpet Store installs updates to your apps as it finds them. Updates that need your password or open an installer still wait for you in the Library. Each app's page can say otherwise for that app.");
+                    about: SettingsWords.auto-update;
                     checked: Store.auto-update;
                     toggled(on) => { Store.set-auto-update(on); }
                 }
@@ -1167,7 +1168,7 @@ export component SettingsCards inherits Rectangle {
                         spacing: 3px;
                         Text { text: @tr("Find apps already on this computer"); color: Theme.text; font-size: Theme.text-label; wrap: word-wrap; }
                         Text {
-                            text: @tr("Looks in your folders for AppImages that Crumpet Store did not install. One that says where its updates come from joins your library. It stays where it is, and an update is written over it.");
+                            text: SettingsWords.find-apps;
                             color: Theme.text-dim;
                             font-size: Theme.text-small;
                             wrap: word-wrap;
@@ -1186,7 +1187,7 @@ export component SettingsCards inherits Rectangle {
                 }
                 if Store.tray-available : ToggleRow {
                     title: @tr("Keep Crumpet Store in the system tray when its window is closed");
-                    about: @tr("Crumpet Store goes on looking for updates there. Its tray icon opens the window again or quits Crumpet Store.");
+                    about: SettingsWords.tray;
                     checked: Store.close-to-tray;
                     toggled(on) => { Store.set-close-to-tray(on); }
                 }
@@ -1225,7 +1226,7 @@ export component SettingsCards inherits Rectangle {
                     wrap: word-wrap;
                 }
                 Text {
-                    text: @tr("Copyright © the Crumpet Store contributors. Crumpet Store is free software: you may share and change it under the GNU General Public License, version 3. It comes with no warranty.");
+                    text: SettingsWords.copyright;
                     color: Theme.text-dim;
                     font-size: Theme.text-body;
                     wrap: word-wrap;
@@ -1274,7 +1275,7 @@ export component SettingsCards inherits Rectangle {
                     Text { horizontal-stretch: 1; text: Store.downloads-dir; color: Theme.text; font-size: Theme.text-body; wrap: char-wrap; }
                 }
                 Text {
-                    text: @tr("Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them.");
+                    text: SettingsWords.downloads;
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -1299,7 +1300,7 @@ export component SettingsCards inherits Rectangle {
                 }
                 ToggleRow {
                     title: @tr("Ask where to save each download");
-                    about: @tr("A folder chooser opens before each file is fetched. Backing out of it cancels the download.");
+                    about: SettingsWords.ask-where;
                     checked: Store.ask-where;
                     toggled(on) => { Store.set-ask-where(on); }
                 }
@@ -1336,7 +1337,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 8 : SettingsCard {
                 title: @tr("What takes room");
                 Text {
-                    text: @tr("What Crumpet Store itself has put on this device. Apps installed by your system or by Flatpak are theirs to count; each such app's page says its size where its source gives one.");
+                    text: SettingsWords.room;
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -1378,7 +1379,7 @@ export component SettingsCards inherits Rectangle {
             if Store.settings-section == 8 : SettingsCard {
                 title: @tr("Your list of apps");
                 Text {
-                    text: @tr("Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file.");
+                    text: SettingsWords.app-list;
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;
@@ -1390,7 +1391,7 @@ export component SettingsCards inherits Rectangle {
                     Button { text: @tr("Bring in a list"); primary: false; accessible-label: @tr("Bring in a list of apps from a file"); clicked => { Store.bring-in-app-list(); } }
                 }
                 Text {
-                    text: @tr("Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else.");
+                    text: SettingsWords.sync-folder;
                     color: Theme.text-dim;
                     font-size: Theme.text-small;
                     wrap: word-wrap;

@@ -200,6 +200,7 @@ impl App {
         // reservation: blue is the main button's. Not said of what will not run:
         // how well it would suit the device is then beside the point.)
         let fit = if store.get_runs_state() == 3 { 0 } else { store.get_app().fit };
+        let torrent = store.get_app().id.starts_with("torrent:"); // (not shown)
         let controls = store.get_app().controls.to_string();
         match fit {
             1 => said.push((
@@ -242,7 +243,9 @@ impl App {
         // the few words that say what that means.
         for (n, said_of) in store.get_verdict().iter().enumerate() {
             let text = said_of.text.to_string();
-            let note = if text == tr("Not reviewed") {
+            let note = if text == tr("Not reviewed") && torrent {
+                "Anyone can publish a torrent"
+            } else if text == tr("Not reviewed") {
                 "Nobody has vetted it"
             } else if text == tr("Sandboxed") {
                 "Kept apart from your files"
@@ -258,6 +261,25 @@ impl App {
                 ""
             };
             said.push((said_of.mark, 3 + n as i32, text, tr(note), String::new()));
+        }
+        // What is true of every torrent: who can see the download, and how what
+        // arrives is checked. (That nobody reviewed it is its source's own word,
+        // among the security details above.)
+        if torrent {
+            said.push((
+                2,
+                4,
+                tr("Shared in public"),
+                tr("Others see your address"),
+                tr("While it comes down and is shared, the others sharing it can see this device's address on the internet."),
+            ));
+            said.push((
+                0,
+                5,
+                tr("Checked as it arrives"),
+                tr("Every piece is verified"),
+                tr("Each piece is checked against the torrent's own sums as it arrives; one that does not match is thrown away and fetched again."),
+            ));
         }
         let unavailable = store.get_unavailable().to_string();
         if !unavailable.is_empty() {
