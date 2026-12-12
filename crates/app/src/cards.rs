@@ -230,6 +230,10 @@ pub(crate) const KIND_CARD: &str = "kind:"; // (not shown)
 /// A TV's tile that installs every favourite not here yet.
 pub(crate) const INSTALL_ALL_CARD: &str = "install:favourites"; // (not shown)
 pub(crate) const BROWSE_CARD: &str = "browse:"; // (not shown)
+/// The two tiles that close a TV's home page once every source has no more: back
+/// to its top, and everything fetched afresh.
+pub(crate) const HOME_TOP_CARD: &str = "home:top"; // (not shown)
+pub(crate) const HOME_REFRESH_CARD: &str = "home:refresh"; // (not shown)
 /// A TV's tile that searches again for something searched for lately.
 pub(crate) const RECENT_CARD: &str = "recent:"; // (not shown)
 
@@ -350,6 +354,12 @@ impl App {
         if let Some(url) = &app.icon_url {
             self.icon_urls.lock().unwrap().insert(id.clone(), url.clone());
         }
+        // Kept for the switch between an app's sources (see `source_facts`): a
+        // price where it has one, else its version.
+        let fact = if price.is_empty() { app.version.clone().unwrap_or_default() } else { i18n::tr(&price) };
+        if !fact.is_empty() {
+            self.source_facts.lock().unwrap().insert(id.to_lowercase(), (fact, was.to_string()));
+        }
         // In the store's library, or already installed by the system's package manager.
         let installed = self.state.lock().unwrap().installed(&id).is_some()
             || app.installed_version.is_some()
@@ -408,6 +418,13 @@ impl App {
             rating: if not_here { SharedString::new() } else { rating_stars },
             verified: app.verified,
             alert: l(alert),
+            fit: match app.fit(platform.form_factor) {
+                None => 0,
+                Some(crumpet_fetch::model::Fit::TvReady) => 1,
+                Some(crumpet_fetch::model::Fit::TvWorkable) => 2,
+                Some(crumpet_fetch::model::Fit::Desk) => 3,
+                Some(crumpet_fetch::model::Fit::Phone) => 4,
+            },
             installed_size: app.installed_size.map(crumpet_fetch::model::human_size).unwrap_or_default().into(),
             // As it is here, once installed; else as its store says it will be.
             size: app.installed_size.or(app.space).map(crumpet_fetch::model::human_size).unwrap_or_default().into(),
@@ -432,6 +449,7 @@ impl App {
             _ => (app.version.clone(), false),
         };
         AppCard {
+            fit: 0,
             id: app.id.as_str().into(),
             name: app.name.as_str().into(),
             author: app.author.as_str().into(),
@@ -488,6 +506,7 @@ impl App {
         let state = self.state.lock().unwrap();
         let installed = state.installed(&favourite.id);
         AppCard {
+            fit: 0,
             id: favourite.id.as_str().into(),
             name: favourite.name.as_str().into(),
             author: favourite.author.as_str().into(),

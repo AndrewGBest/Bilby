@@ -740,12 +740,13 @@ fn an_app_that_comes_one_way_is_not_said_to_have_other_versions_and_files() {
         s.app.open(&s.ui, "github:kestrel-sh/kestrel");
         assert!(s.has("Other versions and files"), "{shell:?}");
     }
-    // A TV has a button for versions and files only where there are some to choose.
+    // A TV has a tab for files and versions only where there are some to choose.
     let tv = start("linux-x64-arch", Shell::Tv);
     tv.app.open(&tv.ui, "pacman:harbor");
-    assert!(!tv.has("Versions and files"));
+    assert!(!tv.has("Files and versions"));
     tv.app.open(&tv.ui, "github:kestrel-sh/kestrel");
-    assert!(tv.has("Versions and files"));
+    tv.activate("Files and versions");
+    assert!(tv.has("Change version"));
 }
 
 /// Where all that lies behind it is files left out as not for this device, the link
@@ -804,8 +805,8 @@ fn what_comes_with_a_gog_game_is_listed_to_download() {
     let tv = start("linux-tv", Shell::Tv);
     tv.app.open(&tv.ui, "gog:1207658924");
     tv.app.show_extras(&tv.ui, 1207658924, &list);
-    tv.activate(&format!("More about {}", tv.store().get_app().name));
-    assert!(tv.has("Comes with it"));
+    tv.activate("Files and versions");
+    assert!(tv.has("Download Soundtrack (MP3)"));
     tv.activate("Download Wallpapers");
     let rows: Vec<_> = tv.store().get_extras().iter().collect();
     assert!(rows[1].state.starts_with("Could not download it") && rows[0].state.is_empty(), "{:?}", rows[1].state);

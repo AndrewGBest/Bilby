@@ -384,6 +384,9 @@ export component DesktopShell inherits Rectangle {
                     Appear {
                         shown: !Store.details-open && Store.page == 0;
                         home-flick := Flickable {
+                            // "Refresh" at the end of the page starts it again from the top.
+                            property <int> top-tick: Store.home-top-tick;
+                            changed top-tick => { self.content-y = 0; }
                             VerticalLayout {
                                 padding: 32px;
                                 padding-top: 14px;
@@ -491,6 +494,37 @@ export component DesktopShell inherits Rectangle {
                                         }
                                         grid := CardGrid { apps: section.apps; max-rows: Store.category == "" ? 2 : 0; }
                                     }
+                                    }
+                                }
+                                // The end, once every source has no more to bring: a way back
+                                // up, and one to fetch it all afresh.
+                                if Store.home-ended && Store.category == "" && Store.sections.length > 0 : HorizontalLayout {
+                                    padding-top: 8px;
+                                    padding-bottom: 28px;
+                                    Rectangle {
+                                        border-radius: Theme.corner-large;
+                                        background: Theme.surface;
+                                        border-width: 1px;
+                                        border-color: Theme.stroke;
+                                        HorizontalLayout {
+                                            padding: 18px;
+                                            spacing: 10px;
+                                            VerticalLayout {
+                                                horizontal-stretch: 1;
+                                                alignment: center;
+                                                spacing: 2px;
+                                                Text { text: @tr("That is everything"); color: Theme.text; font-size: Theme.text-field; font-weight: 700; wrap: word-wrap; }
+                                                Text { text: @tr("Every source has been followed to its end"); color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
+                                            }
+                                            VerticalLayout {
+                                                alignment: center;
+                                                ChoiceChip { text: @tr("Back to top"); selected: false; clicked => { home-flick.content-y = 0; } }
+                                            }
+                                            VerticalLayout {
+                                                alignment: center;
+                                                ChoiceChip { text: @tr("Refresh"); selected: true; clicked => { Store.home-refresh(); } }
+                                            }
+                                        }
                                     }
                                 }
                                 if Store.sections.length == 0 : EmptyState {

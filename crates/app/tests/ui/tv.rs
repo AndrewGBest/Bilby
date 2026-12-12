@@ -183,21 +183,26 @@ fn the_tv_app_page_has_one_main_button_and_the_rest_a_step_away() {
     assert_eq!(id, "github:marquee-tv/marquee");
     assert_eq!(s.store().get_screenshots().row_count(), 3, "the page has pictures to show");
 
-    // Right moves to Favourite; OK stars the app without leaving the page.
-    s.press(Key::RightArrow);
+    // Favourite is at the end of the tabs' line: Down to the tabs, Right past the
+    // last of them, and OK stars the app without leaving the page.
+    s.press(Key::DownArrow);
+    for _ in 0..8 {
+        s.press(Key::RightArrow);
+    }
     s.press(Key::Return);
     assert!(s.store().get_is_favourite());
     assert!(s.store().get_details_open());
     assert_eq!(s.store().get_install_state(), 0, "nothing was installed by starring");
 
-    // Right again is Versions; OK opens the list, Down picks the second file, OK takes it.
-    s.press(Key::RightArrow);
-    s.press(Key::Return);
+    // The files are under their tab: Down goes in, Down again is the second file, OK
+    // takes it.
+    s.activate("Files and versions");
+    s.press(Key::DownArrow);
     s.press(Key::DownArrow);
     s.press(Key::Return);
     assert_eq!(s.store().get_install_index(), 1, "the second file, not the recommended one");
 
-    // Back closes the list first, and only then the page.
+    // Back goes up to the tabs first, and only then leaves the page.
     s.press(Key::Escape);
     assert!(s.store().get_details_open());
     s.press(Key::Escape);
@@ -273,14 +278,10 @@ fn on_a_tv_a_review_is_written_with_the_remote_and_the_on_screen_keyboard() {
     s.app.load_ratings(&s.ui);
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_review_places().row_count(), 1);
-    // Down to the foot of the page (where the app comes from, under its details) and
-    // two back up is the row of reviews; Left of the first review is the button to
+    // The reviews are under their tab; Left of the first review is the button to
     // write one.
-    for _ in 0..6 {
-        s.press(Key::DownArrow);
-    }
-    s.press(Key::UpArrow);
-    s.press(Key::UpArrow);
+    s.activate("Reviews");
+    s.press(Key::DownArrow);
     assert!(s.has("Write a review"), "offered beside the reviews");
     let type_out = |words: &str| {
         for letter in words.chars() {
@@ -453,11 +454,14 @@ fn a_tv_remote_reaches_settings_and_can_remove_an_app() {
     s.press(Key::Return);
     assert!(s.store().get_details_open() && s.store().get_in_library());
     assert!(s.has("Install again"), "an installed app is not offered as if it were new");
-    for _ in 0..3 {
-        s.press(Key::RightArrow);
+    // Remove is the last thing under Manage.
+    s.activate("Manage");
+    for _ in 0..8 {
+        s.press(Key::DownArrow);
     }
     s.press(Key::Return);
-    assert!(s.has("Confirm") && s.saved().shared.library.len() == 1, "the first OK only asks");
+    assert!(s.has("Press OK again to remove Tidewave from this TV") || s.has("Confirm"));
+    assert_eq!(s.saved().shared.library.len(), 1, "the first OK only asks");
     s.press(Key::Return);
     assert!(s.saved().shared.library.is_empty());
     assert!(!s.store().get_in_library() && !s.has("Remove"));
@@ -472,13 +476,9 @@ fn a_tv_remote_reads_reviews_and_picks_an_older_version() {
     // An app with reviews: they are a row on its page, and OK on one reads it in full.
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
     assert_eq!(s.store().get_reviews().row_count(), 3);
-    // Down to the foot of the page (where the app comes from, under its details) and
-    // two back up is the row of reviews; OK reads the first.
-    for _ in 0..6 {
-        s.press(Key::DownArrow);
-    }
-    s.press(Key::UpArrow);
-    s.press(Key::UpArrow);
+    // The reviews are under their tab; OK reads the first.
+    s.activate("Reviews");
+    s.press(Key::DownArrow);
     assert!(s.has("Review: Exactly what I wanted"), "the reviews are on the page");
     s.press(Key::Return);
     assert!(s.has("Review 1: Exactly what I wanted"));
@@ -498,10 +498,9 @@ fn a_tv_remote_reads_reviews_and_picks_an_older_version() {
     assert!(s.has("☆  Favourite"), "the favourites button says what it is");
     let versions = s.store().get_versions().row_count();
     assert!(versions > 1, "the demo app has older releases");
-    // Main button, Favourite, Versions: OK opens the list, on its "Change version" row.
-    s.press(Key::RightArrow);
-    s.press(Key::RightArrow);
-    s.press(Key::Return);
+    // Under Files and versions, the first row is "Change version".
+    s.activate("Files and versions");
+    s.press(Key::DownArrow);
     assert!(s.has("Change version"));
     assert_eq!(s.store().get_selected_version(), 0);
     let newest = s.store().get_app().version;
@@ -512,12 +511,12 @@ fn a_tv_remote_reads_reviews_and_picks_an_older_version() {
     assert_eq!(s.store().get_selected_version(), 1, "an older version was picked from the list");
     assert_ne!(s.store().get_app().version, newest);
     assert!(s.has("Change version"), "and the list of releases closed again");
-    // Left and Right do not change the version; Left leaves the list for the buttons.
+    // Left and Right do not change the version, nor leave the page.
     s.press(Key::RightArrow);
     assert_eq!(s.store().get_selected_version(), 1);
     s.press(Key::LeftArrow);
     assert_eq!(s.store().get_selected_version(), 1);
-    assert!(!s.has("Change version") && s.store().get_details_open());
+    assert!(s.store().get_details_open());
 }
 
 /// A file that is not the first may be less safe than what the page says (not
@@ -525,7 +524,7 @@ fn a_tv_remote_reads_reviews_and_picks_an_older_version() {
 /// the remote is on, before OK is pressed, as a desk does on every file's row.
 #[test]
 fn on_a_tv_the_file_the_remote_is_on_says_what_is_different_about_its_security() {
-    let s = start("linux-x64-fedora", Shell::Tv);
+    let s = start_with("linux-x64-fedora", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
     s.app.open(&s.ui, "github:tidewave/tidewave");
     let options: Vec<crumpet_store::OptionRow> = s.store().get_options().iter().collect();
     let said = |row: &crumpet_store::OptionRow| row.safety.iter().map(|fact| fact.text.to_string()).collect::<Vec<_>>();
@@ -536,10 +535,9 @@ fn on_a_tv_the_file_the_remote_is_on_says_what_is_different_about_its_security()
         |text: &str| ["A protection", "Worth knowing", "A risk"].iter().any(|mark| s.has(&format!("{mark}: {text}")));
     let own = "Not sandboxed. It can access your files and anything else you can.";
     assert!(!shown(own), "not on the page, which speaks of the first file");
-    // Main button, star, then Versions and files: OK opens the list on the first file.
-    s.press(Key::RightArrow);
-    s.press(Key::RightArrow);
-    s.press(Key::Return);
+    // Under Files and versions, Down goes in on the first file.
+    s.activate("Files and versions");
+    s.press(Key::DownArrow);
     assert!(!shown(own), "the first file is what the page describes");
     s.press(Key::DownArrow);
     assert!(shown(own), "the second file says what is different about it");
@@ -564,10 +562,9 @@ fn a_tv_remote_can_switch_version_from_the_versions_list() {
     assert!(choices[1..].iter().all(|c| c.heading.is_empty()));
     assert!(choices.iter().all(|c| !c.name.contains("instead") && c.note.ends_with("unofficial")));
     let first = choices[0].clone();
-    // Main button, star, then Versions: OK opens the list with the choices on top.
-    s.press(Key::RightArrow);
-    s.press(Key::RightArrow);
-    s.press(Key::Return);
+    // Under Files and versions, the other ways to use it come first.
+    s.activate("Files and versions");
+    s.press(Key::DownArrow);
     assert!(s.has(first.name.as_str()) && s.has("Other ways to use YouTube"));
     s.press(Key::Return);
     assert_eq!(s.store().get_app().id, first.id, "OK on a version opens it");
@@ -748,15 +745,18 @@ fn a_tv_app_page_is_sections_to_move_down_through_and_open() {
     s.press(Key::Escape);
     assert!(s.store().get_details_open(), "Back closes the description, not the page");
     s.press(Key::Escape);
-    assert!(!s.store().get_details_open(), "and Back again closes the page");
+    assert!(s.store().get_details_open(), "Back again goes up to the tabs");
+    s.press(Key::Escape);
+    assert!(!s.store().get_details_open(), "and once more closes the page");
     s.app.open(&s.ui, "github:lumen-labs/lumen");
     s.press(Key::RightArrow);
     s.press(Key::LeftArrow);
 
     // Further down are the app's own details, not the device's.
     let from = format!("From: {}", s.store().get_app().source);
+    s.activate("About");
     let mut seen = s.has(&from);
-    for _ in 0..6 {
+    for _ in 0..3 {
         s.press(Key::DownArrow);
         seen |= s.has(&from);
     }
@@ -991,13 +991,12 @@ fn on_tv_typing_with_the_search_bar_highlighted_goes_straight_into_it() {
 
 #[test]
 fn on_a_tv_an_apps_page_at_its_source_opens_in_the_browser() {
-    let s = start("linux-tv", Shell::Tv);
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
     s.app.open(&s.ui, "github:lumen-labs/lumen");
-    // The last stop of the page is where the app comes from; OK there opens its page.
-    for _ in 0..6 {
-        s.press(Key::DownArrow);
-    }
-    assert!(s.has("See it on GitHub  ↗"));
+    // Under Safety, with what its source does to keep the person safe, is the way
+    // to its page there; OK opens it.
+    s.activate("Safety");
+    s.tv_down_until("See it on GitHub  ↗");
     // Without Crumpet Browser on the TV it goes to whatever browser there is.
     s.press(Key::Return);
     assert_eq!(*s.opened.lock().unwrap(), [PathBuf::from("https://github.com/lumen-labs/lumen")]);
@@ -1077,17 +1076,14 @@ fn a_tv_can_reach_the_projects_own_page() {
 
 #[test]
 fn a_tv_reaches_the_rest_of_an_apps_page_from_more() {
-    let s = start("linux-tv", Shell::Tv);
+    let s = start_with("linux-tv", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
     s.store().invoke_open("github:kestrel-sh/kestrel".into());
-    // Along the buttons to the last of them, More, and into its list.
-    for _ in 0..6 {
-        s.press(Key::RightArrow);
-    }
-    s.press(Key::Return);
-    assert!(s.has("Is this the same app as another listing?") && s.has("Technical details"));
+    // Under Safety, with the rest of what there is to know before trusting it.
+    s.activate("Safety");
+    s.tv_down_until("Is this the same app as another listing?");
     // Saying it is the same app as another listing: its name is typed on the
     // keyboard (here, put where the keyboard puts it), found, picked and sent.
-    s.press(Key::Return);
+    s.activate("Is this the same app as another listing?");
     assert!(s.store().get_same_open());
     s.store().set_same_query("player".into());
     s.store().invoke_same_search("player".into());
@@ -1118,7 +1114,7 @@ fn a_tv_reaches_the_rest_of_an_apps_page_from_more() {
     s.press(Key::Escape);
     assert!(s.has("Technical details") && s.store().get_details_open());
     s.press(Key::Escape);
-    assert!(!s.has("Technical details") && s.store().get_details_open(), "Back closes the list, not the page");
+    assert!(s.store().get_details_open(), "Back goes up to the tabs, not off the page");
 }
 
 #[test]
@@ -1138,10 +1134,8 @@ fn a_tv_chooses_a_run_recipe_and_says_whether_it_worked() {
     .unwrap();
     s.store().invoke_open("github:winspect/winspect".into());
     assert_eq!(s.store().get_vote_state(), 1);
-    for _ in 0..6 {
-        s.press(Key::RightArrow);
-    }
-    s.press(Key::Return);
+    s.activate("Manage");
+    s.press(Key::DownArrow);
     // First in the list: which recipe it is set up with, then whether it worked.
     assert!(s.has("Set up with: Winspect") && s.has("It worked") && s.has("It did not") && s.has("Keep this version"));
     s.press(Key::Return);
@@ -1431,18 +1425,20 @@ fn a_tv_games_page_has_a_row_of_achievements_to_move_along() {
         "Second. About Second. Not earned yet. 50% of players have it",
         "Third. About Third. Not earned yet. 50% of players have it",
     );
-    // Down through the page reaches the row; Right moves along it and stops at its end.
-    s.tv_down_to(first);
+    // Under their tab; Right moves along the row and stops at its end.
+    s.activate("Achievements");
+    s.press(Key::DownArrow);
+    assert!(s.tv_on(first));
     s.press(Key::RightArrow);
     assert!(s.tv_on(second));
     for _ in 0..3 {
         s.press(Key::RightArrow);
     }
     assert!(s.tv_on(third), "the last stays highlighted");
-    // Down goes on past it to the details, and Up comes back to it.
-    s.press(Key::DownArrow);
-    assert!(!s.tv_on(third));
+    // Up goes to the tabs, and Down comes back to it.
     s.press(Key::UpArrow);
+    assert!(!s.tv_on(third));
+    s.press(Key::DownArrow);
     assert!(s.tv_on(third));
     // Only hidden ones not yet earned: said, with no row for the remote to rest on.
     s.app.show_achievements(&s.ui, &[one("Secret", None, true)]);
@@ -1560,18 +1556,13 @@ fn a_tv_has_what_the_desk_has_the_welcome_the_comparison_and_the_rest() {
     // A made-up catalog says so on a TV too.
     assert!(s.has("Demo catalog"));
 
-    // Apps that do the same job, side by side, from More.
-    let s = start("linux-x64-arch", Shell::Tv);
+    // Apps that do the same job, side by side, under Safety. (Without motion: the
+    // page is where it is going at once, as the test's clock stands still.)
+    let s = start_with("linux-x64-arch", Shell::Tv, Some(r#"{"settings":{"welcomed":true,"reduce_motion":true}}"#));
     s.app.open(&s.ui, "flathub:io.quillpad.Quillpad");
-    for _ in 0..6 {
-        s.press(Key::RightArrow);
-    }
-    s.press(Key::Return);
-    assert!(s.has("Compare side by side"));
-    // Past the similar app and "the same app?", to the comparison.
-    s.press(Key::DownArrow);
-    s.press(Key::DownArrow);
-    s.press(Key::Return);
+    s.activate("Safety");
+    s.tv_down_until("Compare side by side");
+    s.activate("Compare side by side");
     for said in ["Rating", "Licence", "Security", "Used by", "Reviewed by Flathub, Sandboxed", "8.3k installs a month"]
     {
         assert!(s.has(said), "the comparison does not say {said}");

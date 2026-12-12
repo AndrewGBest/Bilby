@@ -387,14 +387,42 @@ fn a_heavy_list_is_fetched_only_at_the_end_of_the_home_page() {
         assert_eq!(second.apps.row_count(), 2);
         // Then it has no more, says so, and is not asked again; nor is any other
         // source, all of which ended at their first asking. The page ends there,
-        // with nothing said about it.
+        // and says so, with a way back to its top and one to fetch it all afresh.
         let followed = s.app.later_followed();
         let fdroid = followed.iter().find(|(kind, ..)| *kind == crumpet_fetch::model::SourceKind::FDroid);
         assert_eq!(fdroid.map(|(_, step, done)| (*step, *done)), Some((3, true)));
         assert!(followed.iter().all(|(_, _, done)| *done), "{followed:?}");
         s.store().invoke_row_seen(last(&s).as_str().into());
         assert_eq!(titles(&s), now, "the same page, however often its end is seen");
+        // (The closing banner is below what a test's window shows; its two buttons
+        // are pressed here by what they call.)
+        assert!(s.store().get_home_ended(), "{shell:?}");
+        // Refresh starts every source again from its beginning, at the top of the page.
+        let top = s.store().get_home_top_tick();
+        // (In a test everything answers at once, so the page has run to its end
+        // again by the time this returns: that it went to the top is what shows.)
+        s.store().invoke_home_refresh();
+        assert_eq!(s.store().get_home_top_tick(), top + 1);
     }
+    // A TV's page ends with the same two things, as tiles in a last row of its own.
+    let tv = start("android-arm64", Shell::Tv);
+    assert!(!tv.store().get_tv_rows().iter().any(|row| row.title == "That is everything"));
+    tv.store().invoke_row_seen(last(&tv).as_str().into());
+    assert!(tv.store().get_home_ended());
+    let rows = tv.store().get_tv_rows();
+    let end = rows.iter().last().unwrap();
+    let tiles: Vec<String> = end.apps.iter().map(|card| card.name.to_string()).collect();
+    assert_eq!(
+        (end.title.as_str(), tiles),
+        ("That is everything", vec!["Back to top".to_string(), "Refresh".to_string()])
+    );
+    let top = tv.store().get_home_top_tick();
+    tv.store().invoke_open("home:top".into());
+    assert_eq!(tv.store().get_home_top_tick(), top + 1);
+    assert!(tv.store().get_home_ended() && !tv.store().get_details_open());
+    tv.store().invoke_open("home:refresh".into());
+    assert_eq!(tv.store().get_home_top_tick(), top + 2);
+    assert!(!tv.store().get_details_open());
 }
 
 /// What a games store has on sale is a banner of its own on a desktop and a phone: how

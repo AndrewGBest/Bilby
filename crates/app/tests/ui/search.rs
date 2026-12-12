@@ -300,13 +300,19 @@ fn an_apps_sources_stay_with_it_and_a_tv_switches_with_one_button() {
     assert!(sources.len() >= 2, "{}", sources.len());
     let (here, other) = (sources.iter().find(|c| c.on).unwrap(), sources.iter().find(|c| !c.on).unwrap());
     assert_eq!(here.id, lead.as_str());
-    // A TV has one button for it beside the others, which says where the page is
-    // from and goes round the sources.
+    // A TV has a switch for it above its buttons, each source with what is worth
+    // knowing of it; the one the page is on is marked, and another is one press away.
     let line = s.store().get_sources_line().to_string();
     assert!(line.starts_with(here.label.as_str()) && line.contains(other.label.as_str()), "{line}");
+    let tabs: Vec<crumpet_store::SourceTab> = s.store().get_source_tabs().iter().collect();
+    assert_eq!(tabs.len(), sources.len());
+    assert!(tabs.iter().filter(|tab| tab.on).count() == 1 && tabs[s.store().get_source_at() as usize].on);
+    assert!(s.has(&format!("From {}", here.label)));
     let next = s.store().get_next_source().to_string();
-    s.click(&format!("From {line}. Press to switch source"));
+    let to = sources.iter().find(|c| c.id == next.as_str()).unwrap().label.to_string();
+    s.click(&format!("Show it from {to}"));
     assert_eq!(s.store().get_app().id, next.as_str());
+    assert!(s.has(&format!("From {to}")), "the switch is on the source now shown");
     let turned = s.store().get_sources_line().to_string();
     assert!(!turned.starts_with(here.label.as_str()) && turned.contains(here.label.as_str()), "{turned}");
     assert_eq!(s.store().get_app_sources().row_count(), sources.len());
@@ -356,7 +362,8 @@ fn a_service_with_several_apps_leads_its_results_and_its_page_offers_the_others(
         "whose it is, is always said"
     );
     assert_eq!(vacuum.note, "YouTube's TV interface, as an app");
-    // On the TV they are behind a button of their own, though a website has no files.
+    // On the TV they are under a tab of their own, though a website has no files.
+    s.activate("Files and versions");
     assert!(s.has("Other ways to use YouTube"));
 
     // An app someone else made names the service's own, once, and not the other players.

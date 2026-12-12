@@ -535,6 +535,10 @@ pub struct App {
     aur_queue: Mutex<VecDeque<String>>,
     /// Icon addresses the sources gave, by app id.
     icon_urls: Mutex<HashMap<String, String>>,
+    /// What each app cost or which version it had when it was last on a card, by
+    /// its id: `(price or version, price before a sale)`. An app's page says it of
+    /// its other sources, whose pages are not open, in the switch between them.
+    source_facts: Mutex<HashMap<String, (String, String)>>,
     catalog_factory: CatalogFactory,
     /// The machine itself, what it is, and what the last look for updates found.
     host: Arc<dyn crumpet_fetch_install::os::Host>,

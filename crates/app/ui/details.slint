@@ -1084,8 +1084,11 @@ component SourceRow inherits HorizontalLayout {
     }
     // A few sources side by side; more (torrents of the app join it too) in a row that
     // slides, so the words beside it keep their room.
-    for source in Store.app-sources.length > 1 && Store.app-sources.length <= 3 ? Store.app-sources : [] : ChoiceChip {
-        text: source.label;
+    // Each says what is worth weighing against the others: two shops' prices side
+    // by side, or which version each place has. With three or more, only the one the
+    // page is on does: a row of prices or versions is no longer read.
+    for source in Store.source-list.length > 1 && Store.source-list.length <= 3 ? Store.source-list : [] : ChoiceChip {
+        text: source.label + ((Store.source-list.length <= 2 || source.on) && source.fact != "" ? "  ·  " + source.fact : "");
         selected: source.on;
         accessible-label: source.on ? @tr("Installing from {}", source.label) : @tr("Switch to {}", source.label);
         clicked => {
@@ -1094,13 +1097,13 @@ component SourceRow inherits HorizontalLayout {
             }
         }
     }
-    if Store.app-sources.length > 3 : ChipRow {
+    if Store.source-list.length > 3 : ChipRow {
         height: 32px;
         min-width: 160px;
         preferred-width: 380px;
         horizontal-stretch: 1;
-        for source in Store.app-sources : ChoiceChip {
-            text: source.label;
+        for source in Store.source-list : ChoiceChip {
+            text: source.label + (source.on && source.fact != "" ? "  ·  " + source.fact : "");
             selected: source.on;
             accessible-label: source.on ? @tr("Installing from {}", source.label) : @tr("Switch to {}", source.label);
             clicked => {

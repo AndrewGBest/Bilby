@@ -370,6 +370,10 @@ impl App {
         let cancel = Arc::new(std::sync::atomic::AtomicBool::new(false));
         *self.cancel_install.lock().unwrap() = cancel.clone();
         self.install_changes_system.store(option.plan.action == Action::RunCommand, Ordering::SeqCst);
+        if on_page || !queued {
+            // Its page offers no Cancel for what cannot be stopped half way.
+            store.set_install_locked(option.plan.action == Action::RunCommand);
+        }
         *self.install_started.lock().unwrap() = Some(std::time::Instant::now());
         self.show_activity(ui);
 

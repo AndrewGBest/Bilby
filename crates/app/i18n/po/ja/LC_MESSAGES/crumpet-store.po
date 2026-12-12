@@ -164,6 +164,10 @@ msgctxt "AchievementsPanel"
 msgid "Achievements"
 msgstr "実績"
 
+msgctxt "TvShell"
+msgid "Achievements"
+msgstr "実績"
+
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "アクティビティ"
@@ -448,9 +452,21 @@ msgctxt "TvShell"
 msgid "Back cancels."
 msgstr "「戻る」でキャンセルします。"
 
+msgctxt "DesktopShell"
+msgid "Back to top"
+msgstr "上に戻る"
+
+msgctxt "MobileShell"
+msgid "Back to top"
+msgstr "上に戻る"
+
 msgctxt "OptionCard"
 msgid "Best for this device"
 msgstr "このデバイスに最適"
+
+msgctxt "TvShell"
+msgid "Best here"
+msgstr "ここで最適"
 
 msgctxt "ResultOrder"
 msgid "Best match"
@@ -764,13 +780,13 @@ msgctxt "ExtrasPanel"
 msgid "Comes with it"
 msgstr "付属品"
 
-msgctxt "TvShell"
-msgid "Comes with it"
-msgstr "付属品"
-
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "コマンド"
+
+msgctxt "TvShell"
+msgid "Compare"
+msgstr "比較"
 
 msgctxt "SimilarPanel"
 msgid "Compare side by side"
@@ -928,10 +944,6 @@ msgctxt "SettingsCards"
 msgid "Crumpet Store cannot write to that folder just now. Your list will be written there again when the folder is back."
 msgstr "Crumpet Store は今そのフォルダーに書き込めません。フォルダーが戻れば、リストはまたそこに書き込まれます。"
 
-msgctxt "TvShell"
-msgid "Crumpet Store checks the download is the genuine file"
-msgstr "Crumpet Store がダウンロードしたファイルが本物か確認します"
-
 msgctxt "OptionCard"
 msgid "Crumpet Store checks the download is the genuine file before installing it"
 msgstr "Crumpet Store がインストール前にダウンロードしたファイルが本物か確認します"
@@ -1020,6 +1032,10 @@ msgctxt "TvShell"
 msgid "Crumpet Store's choice"
 msgstr "Crumpet Store の選択"
 
+msgctxt "TvShell"
+msgid "DESKTOP APP"
+msgstr "デスクトップ向け"
+
 msgctxt "SettingsCards"
 msgid "Dark"
 msgstr "ダーク"
@@ -1055,10 +1071,6 @@ msgstr "デスクトップレイアウト"
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "詳細"
-
-msgctxt "TvShell"
-msgid "Details and links"
-msgstr "詳細とリンク"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -1180,6 +1192,14 @@ msgctxt "TvShell"
 msgid "Every hour"
 msgstr "1 時間ごと"
 
+msgctxt "DesktopShell"
+msgid "Every source has been followed to its end"
+msgstr "すべての入手先を最後まで見ました"
+
+msgctxt "MobileShell"
+msgid "Every source has been followed to its end"
+msgstr "すべての入手先を最後まで見ました"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{} にインストールするすべての方法"
@@ -1237,8 +1257,8 @@ msgid "Fetching the language pack… {}%"
 msgstr "言語パックを取得中… {}%"
 
 msgctxt "TvShell"
-msgid "Files for other devices"
-msgstr "ほかのデバイス向けのファイル"
+msgid "Files and versions"
+msgstr "ファイルとバージョン"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -1353,12 +1373,8 @@ msgid "From its makers"
 msgstr "開発元より"
 
 msgctxt "TvShell"
-msgid "From {}. Press to switch source"
-msgstr "入手元: {}。押すと入手元を切り替えます"
-
-msgctxt "TvShell"
-msgid "From:  {}"
-msgstr "入手元:  {}"
+msgid "From {}"
+msgstr "{} から"
 
 msgctxt "SettingsCards"
 msgid "GE-Proton"
@@ -1618,10 +1634,6 @@ msgctxt "DetailsBody"
 msgid "Installed  ·  {}"
 msgstr "インストール済み  ·  {}"
 
-msgctxt "TvShell"
-msgid "Installed  ·  {}"
-msgstr "インストール済み  ·  {}"
-
 msgctxt "SettingsCards"
 msgid "Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Crumpet Store がダウンロードするインストーラーなどのファイルはここに保存されます。1 つのファイルで動くアプリ（AppImage）はその後ホームフォルダーの Applications フォルダーに移動され、パッケージ、Flatpak、ストアのアプリはシステムが決めた場所に入ります。"
@@ -1647,6 +1659,10 @@ msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's ho
 msgstr "他の人が作ったリストを同梱しています：AreWeAntiCheatYet のもの（MIT）、StevenBlack の hosts と Tiuxo・brijrajparmar27 のリスト（CC BY 4.0）、Block List Project のもの、Google の Chrome UX Report（CC BY 4.0）。ProtonDB のレポートは表示する場所で取得します。"
 
 msgctxt "TvShell"
+msgid "It carries on if you leave this page"
+msgstr "このページを離れても続行されます"
+
+msgctxt "TvShell"
 msgid "It did not"
 msgstr "動かなかった"
 
@@ -1661,6 +1677,10 @@ msgstr "送信先："
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "送信先："
+
+msgctxt "TvShell"
+msgid "It will finish first: stopping the system's package manager half way could leave the system broken."
+msgstr "先に最後まで実行されます：システムのパッケージマネージャーを途中で止めると、システムが壊れるおそれがあります。"
 
 msgctxt "TvShell"
 msgid "It worked"
@@ -1773,6 +1793,10 @@ msgstr "最終確認：{}"
 msgctxt "TvShell"
 msgid "Last checked {}"
 msgstr "最終確認：{}"
+
+msgctxt "TvShell"
+msgid "Last update"
+msgstr "最終更新"
 
 msgctxt "SettingsCards"
 msgid "Layout"
@@ -1899,6 +1923,10 @@ msgctxt "SourcesPanel"
 msgid "Manage"
 msgstr "管理"
 
+msgctxt "TvShell"
+msgid "Manage"
+msgstr "管理"
+
 msgctxt "SourcesPanel"
 msgid "Manage sources in Settings"
 msgstr "設定でソースを管理"
@@ -1936,16 +1964,8 @@ msgid "Measuring…"
 msgstr "測定中…"
 
 msgctxt "TvShell"
-msgid "More"
-msgstr "その他"
-
-msgctxt "TvShell"
 msgid "More about {}"
 msgstr "{} の詳細"
-
-msgctxt "TvShell"
-msgid "More choices"
-msgstr "ほかの選択肢"
 
 msgctxt "ResultOrder"
 msgid "Most popular"
@@ -2035,6 +2055,10 @@ msgctxt "SettingsCards"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again."
 msgstr "まだありません。インストールがあなたに代わってライセンスを承諾する場合（winget、または Proton で設定する Windows プログラム）、Crumpet Store はまずそれを見せて確認し、ここに一覧して読み返せるようにします。"
 
+msgctxt "TvShell"
+msgid "Not available here"
+msgstr "ここでは利用できません"
+
 msgctxt "AchievementsPanel"
 msgid "Not earned yet"
 msgstr "未解除"
@@ -2066,6 +2090,10 @@ msgstr "今はしない"
 msgctxt "VotePanel"
 msgid "Not now"
 msgstr "今はしない"
+
+msgctxt "TvShell"
+msgid "Not playable here"
+msgstr "ここではプレイできません"
 
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
@@ -2331,10 +2359,6 @@ msgctxt "TvShell"
 msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "OpenH264 Video Codec は Cisco Systems, Inc. が提供しています"
 
-msgctxt "TvShell"
-msgid "Opens in Crumpet Browser, driven with your remote"
-msgstr "Crumpet Browser で開き、リモコンで操作します"
-
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
 msgstr "または、デバイス間で同期しているフォルダー（Syncthing、Nextcloud、Dropbox など）に置くこともできます。各デバイスがそこに自分のリストを置き、ほかのデバイスのリストを取り込みます。ほかの場所には何も送られません。"
@@ -2372,8 +2396,12 @@ msgid "Other ways to use {}"
 msgstr "{} のほかの使い方"
 
 msgctxt "TvShell"
-msgid "Other ways to use {}"
-msgstr "{} のほかの使い方"
+msgid "Overview"
+msgstr "概要"
+
+msgctxt "TvShell"
+msgid "PHONE APP"
+msgstr "スマホ向け"
 
 msgctxt "SettingsCards"
 msgid "PIN"
@@ -2416,6 +2444,10 @@ msgid "Pause"
 msgstr "一時停止"
 
 msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "一時停止"
+
+msgctxt "TvShell"
 msgid "Pause"
 msgstr "一時停止"
 
@@ -2763,6 +2795,14 @@ msgctxt "SettingsCards"
 msgid "Reduce motion: pages and buttons change at once instead of moving."
 msgstr "動きを減らす：ページやボタンが動かずにすぐ切り替わります。"
 
+msgctxt "DesktopShell"
+msgid "Refresh"
+msgstr "更新"
+
+msgctxt "MobileShell"
+msgid "Refresh"
+msgstr "更新"
+
 msgctxt "DetailsBody"
 msgid "Reinstall"
 msgstr "再インストール"
@@ -2962,6 +3002,10 @@ msgstr "レビューは、このゲームを所有している人が Steam で�
 msgctxt "SettingsCards"
 msgid "Reviews you wrote"
 msgstr "あなたが書いたレビュー"
+
+msgctxt "TvShell"
+msgid "Safety"
+msgstr "安全性"
 
 msgctxt "SettingsCards"
 msgid "Same as the others"
@@ -3350,6 +3394,10 @@ msgstr "フォルダーで表示"
 msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "フォルダーで表示"
+
+msgctxt "TvShell"
+msgid "Show it from {}"
+msgstr "{} のページを表示"
 
 msgctxt "Clamped"
 msgid "Show less"
@@ -3769,6 +3817,14 @@ msgctxt "SettingsCards"
 msgid "TV"
 msgstr "テレビ"
 
+msgctxt "TvShell"
+msgid "TV READY"
+msgstr "テレビ対応"
+
+msgctxt "TvShell"
+msgid "TV WORKABLE"
+msgstr "テレビで使用可"
+
 msgctxt "SettingsCards"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "お持ちのアプリとお気に入りを、どんなシステムの別のデバイスにも持っていけます。リストはダウンロードフォルダーに crumpet-store-apps.json として保存されます。別のデバイスでは、そのファイルをそちらのダウンロードフォルダーに置いて取り込んでください。そのデバイス向けにあるアプリがお気に入りに入り、ワンタッチでインストールできます。設定やアカウントはファイルに含まれません。"
@@ -3796,6 +3852,14 @@ msgstr "プレイ時間を GOG に伝える"
 msgctxt "TvShell"
 msgid "Tell GOG how long you play"
 msgstr "プレイ時間を GOG に伝える"
+
+msgctxt "DesktopShell"
+msgid "That is everything"
+msgstr "これで全部です"
+
+msgctxt "MobileShell"
+msgid "That is everything"
+msgstr "これで全部です"
 
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
@@ -4058,6 +4122,10 @@ msgid "Up and Down move through the list. OK changes the highlighted setting. Le
 msgstr "上下でリストを移動します。OK で選択中の設定を変更します。左はセクションの一覧です。"
 
 msgctxt "TvShell"
+msgid "Up and Down to choose. OK shows the page from there, Back closes."
+msgstr "上下で選択。OK でその入手先のページを表示、戻るで閉じます。"
+
+msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "上下で読み、OK または戻るで閉じます。"
 
@@ -4136,14 +4204,6 @@ msgstr "アップデートがあります  ·  現在 {0}、最新は {1}"
 msgctxt "DetailsBody"
 msgid "Update available  ·  {}"
 msgstr "アップデートがあります  ·  {}"
-
-msgctxt "TvShell"
-msgid "Update available  ·  {}"
-msgstr "アップデートがあります  ·  {}"
-
-msgctxt "TvShell"
-msgid "Update available: you have {}"
-msgstr "アップデートがあります：現在 {}"
 
 msgctxt "SystemBody"
 msgid "Update firmware"
@@ -4441,6 +4501,10 @@ msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "動画の位置"
 
+msgctxt "TvShell"
+msgid "Where to get {}"
+msgstr "{} の入手先"
+
 msgctxt "SettingsCards"
 msgid "Windows apps"
 msgstr "Windows アプリ"
@@ -4617,23 +4681,11 @@ msgctxt "TvShell"
 msgid "and {} more"
 msgstr "ほか {} 件"
 
-msgctxt "TvShell"
-msgid "best for this TV"
-msgstr "このテレビに最適"
-
 msgctxt "Figures"
 msgid "download"
 msgstr "ダウンロード"
 
-msgctxt "TvShell"
-msgid "download"
-msgstr "ダウンロード"
-
 msgctxt "Figures"
-msgid "last updated"
-msgstr "最終更新"
-
-msgctxt "TvShell"
 msgid "last updated"
 msgstr "最終更新"
 
@@ -4656,6 +4708,10 @@ msgstr "{} より"
 msgctxt "RatingSummary"
 msgid "out of 5"
 msgstr "5 点満点"
+
+msgctxt "TvShell"
+msgid "picked for this TV"
+msgstr "このテレビ向けに選択"
 
 msgctxt "TvShell"
 msgid "space"
@@ -4716,14 +4772,14 @@ msgid_plural "{n} characters typed"
 msgstr[0] "{n} 文字入力済み"
 
 msgctxt "TvShell"
-msgid "{n} file for other devices is not listed."
-msgid_plural "{n} files for other devices are not listed."
-msgstr[0] "ほかのデバイス用のファイル {n} 件は表示されていません。"
-
-msgctxt "TvShell"
 msgid "{n} link"
 msgid_plural "{n} links"
 msgstr[0] "{n} 件のリンク"
+
+msgctxt "TvShell"
+msgid "{n} more source"
+msgid_plural "{n} more sources"
+msgstr[0] "ほか {n} 件の入手先"
 
 msgctxt "SafetyTally"
 msgid "{n} protection"
@@ -4778,6 +4834,14 @@ msgstr "{} ダウンロード"
 msgctxt "SamePanel"
 msgid "{} from {}"
 msgstr "{}（{} より）"
+
+msgctxt "TvShell"
+msgid "{} keeps no ratings or download counts."
+msgstr "{} には評価もダウンロード数もありません。"
+
+msgctxt "TvShell"
+msgid "{} more"
+msgstr "ほか {} 件"
 
 msgctxt "SafetyPanel"
 msgid "{} security details"

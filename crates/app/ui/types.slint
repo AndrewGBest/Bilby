@@ -56,6 +56,9 @@ export struct AppCard {
     // A few words when something about it should be known before choosing it:
     // "No longer maintained", "Not released yet". "" for nearly everything.
     alert: string,
+    // How well it suits the device in hand, where that is worth saying: 0 not said,
+    // 1 made for a TV, 2 usable on one, 3 made for a desk, 4 made for phones.
+    fit: int,
     // How many other sources have this same app (0 when this is the only one).
     more-sources: int,
     // Which source it comes from, as a place in `Theme.source-hues` (0 for none),
@@ -421,6 +424,35 @@ export struct SourceSafety {
     tally: [int],
 }
 
+// One of the few things an app's page says at a glance, beside its main button:
+// a mark (0 good, 1 a plain fact, 2 worth knowing first, 3 in the way, 4 for
+// information: it works, with a reservation), two or three
+// words, and one quiet line under them.
+export struct Check {
+    mark: int,
+    title: string,
+    note: string,
+}
+
+// One source of the open app, as the switch on its page shows it.
+export struct SourceTab {
+    // The app's id at that source.
+    id: string,
+    label: string,
+    // Which of the sources' colours (`Theme.source-hues`).
+    hue: int,
+    // What is worth knowing of it beside the others: its price, its version, or
+    // that it is the person's already ("Yours", "Installed"). "" when not known.
+    fact: string,
+    // A price before a sale, to strike through beside the one in `fact`.
+    was: string,
+    on: bool,
+    // The one thing that sets it apart, for the list of them all; and whether that
+    // is why Crumpet Store shows it first (1) or a caution (2).
+    why: string,
+    why-mark: int,
+}
+
 export struct SourceChoice {
     // Its short name: "flathub", "steam".
     id: string,
@@ -531,6 +563,25 @@ export global Store {
     // page is on first; and the id of the one a press of it goes to.
     in property <string> sources-line;
     in property <string> next-source;
+    // The same sources for the switch on the page: the person's own first
+    // (installed, then owned), then Crumpet Store's pick, then the rest. `source-tabs` are
+    // those the switch has room for (four at most, the one shown always among
+    // them), `source-more` how many it leaves to the list of them all,
+    // `source-list`. Empty where there is one source: nothing to switch.
+    in property <[SourceTab]> source-tabs;
+    in property <[SourceTab]> source-list;
+    in property <int> source-more;
+    // Which of `source-tabs` the page is showing.
+    in property <int> source-at;
+    // At a glance: the four things most worth knowing of the app from the source the
+    // page is on (will it run, is it safe, what is in the way). The rest is under
+    // Safety.
+    in property <[Check]> glance;
+    // The source the page shows is the one Crumpet Store would pick for this device.
+    in property <bool> source-pick;
+    // What is being installed is changing the system (its package manager is at
+    // work): it cannot be stopped half way, so no Cancel is offered.
+    in property <bool> install-locked;
     // The other ways to use the service this app belongs to, that work on this device
     // ("YouTube": VacuumTube, FreeTube, ...). On the service's own app, everything
     // else; on an app someone else made, the service's own.
@@ -1119,6 +1170,13 @@ export global Store {
     callback browse-category(string);
     // A row of apps (by its title) has come into view: its websites' icons may be fetched.
     callback row-seen(string);
+    // The home page has gone on to its end: every source has said it has no more.
+    // The page then closes with a way back to its top, and one to fetch everything
+    // afresh (`home-refresh`, which also goes to the top). `home-top-tick` changes
+    // whenever the page should be at its top again: each layout watches it.
+    in property <bool> home-ended;
+    in-out property <int> home-top-tick;
+    callback home-refresh();
     callback close-details();
     callback retry-details();
     callback select-version(int);

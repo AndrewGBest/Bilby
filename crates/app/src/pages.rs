@@ -892,6 +892,31 @@ impl App {
                 });
             }
             tv.extend(self.tv_browse_row(ui, pinned, &known));
+            // The end of the page, once every source has no more: a way back up, and
+            // one to fetch it all afresh.
+            if store.get_home_ended() {
+                let tile = |id: &str, name: &str, about: &str| AppCard {
+                    initials: crate::text::initials(name).into(),
+                    tint: tint_for(id),
+                    name: l(name),
+                    summary: l(about),
+                    id: id.into(),
+                    ..Default::default()
+                };
+                tv.push(Section {
+                    title: l("That is everything"),
+                    note: l("Every source has been followed to its end"),
+                    apps: ModelRc::new(VecModel::from(vec![
+                        tile(crate::cards::HOME_TOP_CARD, "Back to top", "Start again from the first row"),
+                        tile(
+                            crate::cards::HOME_REFRESH_CARD,
+                            "Refresh",
+                            "Fetch everything afresh, and start from the top",
+                        ),
+                    ])),
+                    ..Default::default()
+                });
+            }
         } else {
             const TOP: usize = 6;
             // Things for adults are never among the top results or the other rows:
@@ -1138,6 +1163,7 @@ impl App {
                 self.show_source_comparison(&store);
             }
         }
+        self.show_source_tabs(&store);
         store.set_app_family_name(family.map(|f| f.name.as_str()).unwrap_or_default().into());
         store.set_app_family(ModelRc::new(VecModel::from(versions)));
 
@@ -1225,26 +1251,8 @@ impl App {
                 heading: if n == 0 { format!("Other ways to use {service}").into() } else { SharedString::new() },
             });
         }
-        let name = store.get_app().name;
-        for (n, source) in store.get_app_sources().iter().filter(|c| !c.on).enumerate() {
-            rows.push(TvChoice {
-                id: source.id,
-                name: format!("From {}", source.label).into(),
-                note: l(format!("The same {name}, from another source")),
-                heading: if n == 0 { format!("Other places to get {name}").into() } else { SharedString::new() },
-            });
-        }
-        // And the apps that do the same job, each with what people choose by.
-        let weighed = store.get_weighed();
-        for (n, other) in store.get_similar().iter().enumerate() {
-            let line = weighed.row_data(n + 1).map(|facts| facts.line).unwrap_or_default();
-            rows.push(TvChoice {
-                id: other.id,
-                name: other.name,
-                note: if line.is_empty() { other.summary } else { line },
-                heading: if n == 0 { l("Similar apps") } else { SharedString::new() },
-            });
-        }
+        // (Its other sources are in the switch at the top of its page, and the apps
+        // that do the same job under Overview: neither is a choice of file.)
         store.set_tv_choices(ModelRc::new(VecModel::from(rows)));
         store.set_helper_id(helper.0.into());
         store.set_helper_label(l(helper.1));
@@ -1300,6 +1308,7 @@ impl App {
             }
         }
         if asking.is_empty() {
+            self.show_home_end(ui);
             return;
         }
         self.job(
@@ -1371,6 +1380,7 @@ impl App {
                 // Nothing new came to be shown (a helping of things the page has, or
                 // that do not run here) and the person is still at the end, where no
                 // row will come into view to ask again: the next helping, a few times.
+                app.show_home_end(ui);
                 let shown_more = last(&store) != was;
                 let empty = if shown_more { 0 } else { app.later_empty.fetch_add(1, Ordering::SeqCst) + 1 };
                 if shown_more {
@@ -1380,6 +1390,35 @@ impl App {
                 }
             },
         );
+    }
+
+    /// Say so once the home page has no more to bring: every source in use has
+    /// answered that it has none left. (One that failed is waited for and asked
+    /// again: the page has not ended while it may yet have more.) The page then
+    /// closes with "Back to top" and "Refresh".
+    fn show_home_end(&self, ui: &AppWindow) {
+        let ended = {
+            let paging = self.later_paging.lock().unwrap();
+            let sources = self.catalog().active_sources();
+            !sources.is_empty() && sources.iter().all(|kind| paging.get(kind).is_some_and(|at| at.done))
+        };
+        let store = ui.global::<Store>();
+        if store.get_home_ended() != ended {
+            store.set_home_ended(ended);
+            // A TV's closing row is one of its rows: drawn with them.
+            self.refresh_timed(ui);
+        }
+    }
+
+    /// "Refresh" at the end of the home page: every source's lists fetched afresh,
+    /// from the beginning, and the page at its top.
+    pub fn home_refresh(self: &Arc<Self>, ui: &AppWindow) {
+        let store = ui.global::<Store>();
+        store.set_home_ended(false);
+        self.seen_rows.lock().unwrap().clear();
+        self.load_collections(ui);
+        self.refresh_timed(ui);
+        store.set_home_top_tick(store.get_home_top_tick() + 1);
     }
 
     /// For tests: how far each source has been followed at the end of the home page,

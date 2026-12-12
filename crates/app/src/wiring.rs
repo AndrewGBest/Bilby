@@ -245,6 +245,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
         launcher: options.launcher.clone().unwrap_or_else(|| Arc::new(install::launch)),
         runner: options.runner.clone().unwrap_or_else(|| Arc::new(install::launch_with)),
         icon_urls: Mutex::new(HashMap::new()),
+        source_facts: Mutex::new(HashMap::new()),
         catalog_factory,
         host,
         system,
@@ -814,6 +815,7 @@ pub fn build(options: &Options) -> Result<(AppWindow, Arc<App>), Box<dyn std::er
             app.load_later_collections(ui);
         }
     });
+    on!(on_home_refresh, |app, ui| { app.home_refresh(ui) });
     on!(on_set_auto_update, |app, ui, on| { app.request_setting(ui, Change::AutoUpdate(on)) });
     on!(on_set_windows_apps, |app, ui, on| {
         if !app.real_device {

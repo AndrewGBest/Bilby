@@ -139,6 +139,262 @@ impl App {
         store.set_other_sources(ModelRc::new(VecModel::from(others)));
     }
 
+    /// The four things most worth knowing of the open app at a glance
+    /// (`Store.glance`), from what its page already says at length: whether it runs
+    /// here, how it is driven, the security details in brief, what it needs first
+    /// and what is in the way. What is in the way and what to know first are never
+    /// crowded out by what is good; they are then shown good first, as a person
+    /// reads a list of ticks before its exceptions.
+    pub(crate) fn show_glance(&self, store: &Store) {
+        // A long sentence is a title of its own kind and the sentence under it; a
+        // short one is the title; "What: the rest" is split at the colon.
+        let split = |text: &str, kind: &str| -> (String, String) {
+            let text = text.trim();
+            match text.split_once(": ") {
+                Some((what, rest)) if what.chars().count() <= 34 => {
+                    let mut letters = rest.chars();
+                    let rest: String =
+                        letters.next().map(|c| c.to_uppercase().chain(letters).collect()).unwrap_or_default();
+                    (what.to_string(), rest)
+                }
+                _ if text.chars().count() <= 36 => (text.trim_end_matches('.').to_string(), String::new()),
+                _ => (crate::i18n::tr(kind), text.to_string()),
+            }
+        };
+        // Each with its place among the good ones (see the order below).
+        let mut said: Vec<(i32, i32, String, String)> = Vec::new();
+        if store.get_details_loading() {
+            store.set_glance(ModelRc::default());
+            return;
+        }
+        let installed = store.get_installed_version().to_string();
+        if !installed.is_empty() {
+            let version = if installed == "installed" { String::new() } else { installed };
+            said.push((0, 0, crate::i18n::tr("Installed"), version));
+        }
+        let runs = store.get_runs().to_string();
+        if !runs.is_empty() {
+            let (mark, kind) = match store.get_runs_state() {
+                1 => (0, "Runs here"),
+                3 => (3, "Will not run here"),
+                _ => (2, "May not run here"),
+            };
+            said.push((mark, 1, crate::i18n::tr(kind), runs));
+        }
+        // How well it suits the device in hand. (Violet for what works with a
+        // reservation: blue is the main button's.)
+        let fit = if store.get_runs_state() == 3 { 0 } else { store.get_app().fit };
+        match fit {
+            1 => said.push((0, 2, crate::i18n::tr("TV ready"), crate::i18n::tr("Made for a remote and a big screen"))),
+            2 => said.push((
+                4,
+                2,
+                crate::i18n::tr("TV workable"),
+                crate::i18n::tr("Usable with a remote or gamepad, though not made for it"),
+            )),
+            3 => said.push((2, 2, crate::i18n::tr("Made for a desk"), crate::i18n::tr("Needs a mouse and keyboard"))),
+            4 => said.push((2, 2, crate::i18n::tr("Made for phones"), crate::i18n::tr("Needs a touch screen"))),
+            _ => {}
+        }
+        let controls = store.get_app().controls.to_string();
+        if !controls.is_empty() {
+            let (title, note) = split(&controls, "Worth knowing");
+            said.push((0, 2, title, note));
+        }
+        // The security details in brief, as its source words them: who looked at
+        // it, whether it is kept apart, whether the download is checked.
+        for (n, brief) in store.get_verdict().iter().enumerate() {
+            said.push((brief.mark, 3 + n as i32, brief.text.to_string(), String::new()));
+        }
+        let unavailable = store.get_unavailable().to_string();
+        if !unavailable.is_empty() {
+            said.push((3, 0, crate::i18n::tr("Not available here"), unavailable));
+        }
+        let mut needs = store.get_need_note().to_string();
+        let helper = store.get_helper_label().to_string();
+        let warned = store.get_warning().to_string();
+        let mut warnings: Vec<&str> = warned.split('\n').filter(|line| !line.trim().is_empty()).collect();
+        // What it needs first, and the page's word on why, are one thing to know.
+        if !helper.is_empty() && needs.is_empty() && !warnings.is_empty() {
+            needs = warnings.remove(0).to_string();
+        }
+        if !needs.is_empty() || !helper.is_empty() {
+            let title = if helper.is_empty() { crate::i18n::tr("Needed first") } else { helper };
+            said.push((2, 0, title, needs));
+        }
+        for warning in warnings {
+            let (title, note) = split(warning, "Worth knowing");
+            said.push((2, 9, title, note));
+        }
+        let health = store.get_health().to_string();
+        if !health.is_empty() {
+            let (title, note) = split(&health, "Worth knowing");
+            said.push((if store.get_health_state() == 3 { 2 } else { 1 }, 9, title, note));
+        }
+        if store.get_is_website() {
+            said.push((1, 8, crate::i18n::tr("Opens in Crumpet Browser"), String::new()));
+        }
+        // Most important first, and shown in that order: what is in the way; then
+        // everything to know first; then what is good or plain, by its place. With
+        // room for four, a warning is never dropped in favour of something good.
+        let class = |mark: i32| match mark {
+            3 => 0,
+            2 => 1,
+            _ => 2,
+        };
+        said.sort_by_key(|(mark, place, ..)| (class(*mark), *place));
+        said.truncate(4);
+        let checks: Vec<crate::Check> = said
+            .into_iter()
+            .map(|(mark, _, title, note)| crate::Check { mark, title: title.into(), note: note.into() })
+            .collect();
+        let same = |a: &crate::Check, b: &crate::Check| a == b;
+        if let Some(made) = crate::models::put_by(store.get_glance(), checks, same) {
+            store.set_glance(made);
+        }
+    }
+
+    /// The open app's sources for the switch on its page (`Store.source-tabs` and
+    /// the list of them all): the copy the person has first (installed, then owned),
+    /// then the one Crumpet Store would pick, then the rest as they were found. Each
+    /// says the one thing about it worth weighing against the others: what it
+    /// costs, or which version it has; and, for the list, what sets it apart.
+    pub(crate) fn show_source_tabs(&self, store: &Store) {
+        let here = store.get_app().id.to_string();
+        let sources: Vec<crate::SourceChoice> = store.get_app_sources().iter().collect();
+        if sources.len() < 2 {
+            store.set_source_tabs(ModelRc::default());
+            store.set_source_list(ModelRc::default());
+            store.set_source_more(0);
+            store.set_source_pick(false);
+            self.show_glance(store);
+            return;
+        }
+        let system = self.platform.read().unwrap().os_name.clone();
+        let versions = self.alternate_versions.lock().unwrap().clone();
+        let kept = self.source_facts.lock().unwrap().clone();
+        let picks = self.lead_why.lock().unwrap().clone();
+        let entry = |id: &str| -> Option<AppSummary> {
+            let mut app = AppSummary::new(AppId::parse(id)?, "");
+            app.version = versions.get(id).cloned();
+            Some(app)
+        };
+        let chosen_kind = AppId::parse(&here).map(|id| id.source);
+        let chosen: Vec<Fact> = chosen_kind.map(|kind| safety::of_source(kind, &system)).unwrap_or_default();
+        let mut chosen_app = entry(&here);
+        let shown = store.get_app().version.to_string();
+        if let (Some(app), false) = (chosen_app.as_mut(), shown.is_empty()) {
+            app.version = Some(shown.clone());
+        }
+        // Why the search showed a source first, in the few words a list has room for.
+        let short = |why: &str| -> &'static str {
+            use crumpet_fetch::merge::{Why, RECOMMENDED};
+            if why == RECOMMENDED {
+                "Crumpet Store's pick for a system like this"
+            } else if why == Why::Easier.sentence() {
+                "Installs it for you, with nothing to set up"
+            } else if why == Why::Native.sentence() {
+                "Made for this system"
+            } else {
+                "The closest match, and the most used"
+            }
+        };
+        let mut tabs: Vec<(u8, crate::SourceTab)> = sources
+            .iter()
+            .map(|source| {
+                let id = source.id.to_string();
+                let parsed = AppId::parse(&id);
+                let kind = parsed.as_ref().map(|id| id.source);
+                let installed = self.state.lock().unwrap().installed(&id).is_some();
+                let owned = parsed.as_ref().is_some_and(|id| self.owns(id));
+                let pick = picks.get(&id).map(|why| short(why));
+                let (price, was) = kept.get(&id.to_lowercase()).cloned().unwrap_or_default();
+                let version = if source.on && !shown.is_empty() {
+                    shown.clone()
+                } else {
+                    versions.get(&id).cloned().unwrap_or_default()
+                };
+                // A price is what differs between shops; between places that give
+                // it away, the version.
+                let priced = matches!(kind, Some(SourceKind::Steam | SourceKind::Gog)) && !price.is_empty();
+                let (fact, was) = if installed {
+                    (crate::i18n::tr("Installed"), String::new())
+                } else if owned {
+                    (crate::i18n::tr("Yours"), String::new())
+                } else if priced {
+                    (price, was)
+                } else if !version.is_empty() {
+                    (version, String::new())
+                } else {
+                    (price, was)
+                };
+                // What sets it apart: why it is first; else how it differs from the
+                // one on the page; else what kind of place it is.
+                let differs = match (&chosen_app, entry(&id), kind) {
+                    (Some(mine), Some(other), Some(kind)) if !source.on => {
+                        advice::differs(&chosen, mine, &safety::of_source(kind, &system), &other)
+                    }
+                    _ => Vec::new(),
+                };
+                let caution = differs.iter().any(|what| what.starts_with("not ") || what.starts_with("older"));
+                let (why, mark) = match pick {
+                    Some(why) => (crate::i18n::tr(why), 1),
+                    None if !differs.is_empty() => {
+                        let said: Vec<String> = differs.iter().map(|what| crate::i18n::tr(what)).collect();
+                        let said = said.join(", ");
+                        let mut letters = said.chars();
+                        let said =
+                            letters.next().map(|first| first.to_uppercase().chain(letters).collect()).unwrap_or(said);
+                        (said, if caution { 2 } else { 0 })
+                    }
+                    None => (kind.map(|kind| crate::i18n::tr(kind.about())).unwrap_or_default(), 0),
+                };
+                let rank = if installed {
+                    0
+                } else if owned {
+                    1
+                } else if pick.is_some() {
+                    2
+                } else {
+                    3
+                };
+                let tab = crate::SourceTab {
+                    id: source.id.clone(),
+                    label: source.label.clone(),
+                    hue: kind.map(crate::cards::source_hue).unwrap_or(0),
+                    fact: fact.into(),
+                    was: was.into(),
+                    on: source.on,
+                    why: why.into(),
+                    why_mark: mark,
+                };
+                (rank, tab)
+            })
+            .collect();
+        tabs.sort_by_key(|(rank, _)| *rank);
+        let all: Vec<crate::SourceTab> = tabs.into_iter().map(|(_, tab)| tab).collect();
+        store.set_source_pick(all.iter().any(|tab| tab.on && tab.why_mark == 1));
+        // The switch has room for four; the one the page is on is always among them.
+        const ROOM: usize = 4;
+        let mut shown_tabs: Vec<crate::SourceTab> = all.iter().take(ROOM).cloned().collect();
+        if let Some(on) = all.iter().position(|tab| tab.on).filter(|at| *at >= ROOM) {
+            shown_tabs[ROOM - 1] = all[on].clone();
+        }
+        // With three or more, only the one shown says its fact: four prices or
+        // versions in a row are no longer read, and would not fit.
+        if all.len() > 2 {
+            for tab in shown_tabs.iter_mut().filter(|tab| !tab.on) {
+                tab.fact = Default::default();
+                tab.was = Default::default();
+            }
+        }
+        store.set_source_at(shown_tabs.iter().position(|tab| tab.on).unwrap_or(0) as i32);
+        store.set_source_more(all.len().saturating_sub(ROOM) as i32);
+        store.set_source_tabs(ModelRc::new(VecModel::from(shown_tabs)));
+        store.set_source_list(ModelRc::new(VecModel::from(all)));
+        self.show_glance(store);
+    }
+
     /// How each other source of the open app differs from the one on the page, in
     /// one line: "Flathub: sandboxed, reviewed". Only what differs is said.
     fn show_source_notes(&self, store: &Store, chosen: &[Fact]) {

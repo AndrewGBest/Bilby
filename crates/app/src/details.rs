@@ -51,6 +51,14 @@ impl App {
     /// page's switch (or of anything that has one source only).
     pub fn switch_source(self: &Arc<Self>, ui: &AppWindow, id: &str) {
         let store = ui.global::<Store>();
+        // The end of a TV's home page: its two tiles are not apps.
+        if id == crate::cards::HOME_TOP_CARD {
+            store.set_home_top_tick(store.get_home_top_tick() + 1);
+            return;
+        }
+        if id == crate::cards::HOME_REFRESH_CARD {
+            return self.home_refresh(ui);
+        }
         if id == SYSTEM_CARD {
             store.set_details_open(false);
             // The device page is listed in Settings.
@@ -212,6 +220,7 @@ impl App {
             0
         };
         store.set_install_state(state);
+        store.set_install_locked(state == 1 && self.install_changes_system.load(Ordering::SeqCst));
         if state == 4 {
             store.set_install_index(0);
             store.set_install_message(crate::text::l("Paused. Resume carries on from where it stopped."));

@@ -164,6 +164,10 @@ msgctxt "AchievementsPanel"
 msgid "Achievements"
 msgstr "Conquistas"
 
+msgctxt "TvShell"
+msgid "Achievements"
+msgstr "Conquistas"
+
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "Atividade"
@@ -448,9 +452,21 @@ msgctxt "TvShell"
 msgid "Back cancels."
 msgstr "Voltar cancela."
 
+msgctxt "DesktopShell"
+msgid "Back to top"
+msgstr "Voltar ao topo"
+
+msgctxt "MobileShell"
+msgid "Back to top"
+msgstr "Voltar ao topo"
+
 msgctxt "OptionCard"
 msgid "Best for this device"
 msgstr "Melhor para este dispositivo"
+
+msgctxt "TvShell"
+msgid "Best here"
+msgstr "A melhor aqui"
 
 msgctxt "ResultOrder"
 msgid "Best match"
@@ -764,13 +780,13 @@ msgctxt "ExtrasPanel"
 msgid "Comes with it"
 msgstr "Incluído"
 
-msgctxt "TvShell"
-msgid "Comes with it"
-msgstr "Incluído"
-
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "Comando"
+
+msgctxt "TvShell"
+msgid "Compare"
+msgstr "Comparar"
 
 msgctxt "SimilarPanel"
 msgid "Compare side by side"
@@ -928,10 +944,6 @@ msgctxt "SettingsCards"
 msgid "Crumpet Store cannot write to that folder just now. Your list will be written there again when the folder is back."
 msgstr "O Crumpet Store não consegue gravar nessa pasta agora. Sua lista voltará a ser gravada lá quando a pasta estiver de volta."
 
-msgctxt "TvShell"
-msgid "Crumpet Store checks the download is the genuine file"
-msgstr "O Crumpet Store verifica se o download é o arquivo genuíno"
-
 msgctxt "OptionCard"
 msgid "Crumpet Store checks the download is the genuine file before installing it"
 msgstr "O Crumpet Store verifica se o download é o arquivo genuíno antes de instalar"
@@ -1020,6 +1032,10 @@ msgctxt "TvShell"
 msgid "Crumpet Store's choice"
 msgstr "Escolha do Crumpet Store"
 
+msgctxt "TvShell"
+msgid "DESKTOP APP"
+msgstr "APP DE DESKTOP"
+
 msgctxt "SettingsCards"
 msgid "Dark"
 msgstr "Escuro"
@@ -1055,10 +1071,6 @@ msgstr "Layout de computador"
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "Detalhes"
-
-msgctxt "TvShell"
-msgid "Details and links"
-msgstr "Detalhes e links"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -1180,6 +1192,14 @@ msgctxt "TvShell"
 msgid "Every hour"
 msgstr "A cada hora"
 
+msgctxt "DesktopShell"
+msgid "Every source has been followed to its end"
+msgstr "Todas as fontes foram percorridas até o fim"
+
+msgctxt "MobileShell"
+msgid "Every source has been followed to its end"
+msgstr "Todas as fontes foram percorridas até o fim"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "Todas as formas de instalar em {}"
@@ -1237,8 +1257,8 @@ msgid "Fetching the language pack… {}%"
 msgstr "Baixando o pacote de idioma… {}%"
 
 msgctxt "TvShell"
-msgid "Files for other devices"
-msgstr "Arquivos para outros dispositivos"
+msgid "Files and versions"
+msgstr "Arquivos e versões"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -1353,12 +1373,8 @@ msgid "From its makers"
 msgstr "Dos criadores"
 
 msgctxt "TvShell"
-msgid "From {}. Press to switch source"
-msgstr "De {}. Prima para mudar de fonte"
-
-msgctxt "TvShell"
-msgid "From:  {}"
-msgstr "De:  {}"
+msgid "From {}"
+msgstr "De {}"
 
 msgctxt "SettingsCards"
 msgid "GE-Proton"
@@ -1620,10 +1636,6 @@ msgctxt "DetailsBody"
 msgid "Installed  ·  {}"
 msgstr "Instalado  ·  {}"
 
-msgctxt "TvShell"
-msgid "Installed  ·  {}"
-msgstr "Instalado  ·  {}"
-
 msgctxt "SettingsCards"
 msgid "Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Os instaladores e outros arquivos que o Crumpet Store baixa são salvos aqui. Os apps que rodam como um único arquivo (AppImages) são depois movidos para a pasta Applications na sua pasta pessoal; pacotes, Flatpaks e apps de lojas vão para onde o sistema os coloca."
@@ -1649,6 +1661,10 @@ msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's ho
 msgstr "Ele traz listas feitas por outros: a do AreWeAntiCheatYet (MIT), os hosts do StevenBlack com listas de Tiuxo e brijrajparmar27 (CC BY 4.0), a do Block List Project e o Chrome UX Report do Google (CC BY 4.0). Os relatórios do ProtonDB são consultados onde aparecem."
 
 msgctxt "TvShell"
+msgid "It carries on if you leave this page"
+msgstr "Continua mesmo que você saia desta página"
+
+msgctxt "TvShell"
 msgid "It did not"
 msgstr "Não funcionou"
 
@@ -1663,6 +1679,10 @@ msgstr "Ela vai para:"
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "Ela vai para:"
+
+msgctxt "TvShell"
+msgid "It will finish first: stopping the system's package manager half way could leave the system broken."
+msgstr "Vai terminar primeiro: parar o gerenciador de pacotes do sistema no meio do caminho poderia deixar o sistema quebrado."
 
 msgctxt "TvShell"
 msgid "It worked"
@@ -1775,6 +1795,10 @@ msgstr "Última verificação: {}"
 msgctxt "TvShell"
 msgid "Last checked {}"
 msgstr "Última verificação: {}"
+
+msgctxt "TvShell"
+msgid "Last update"
+msgstr "Última atualização"
 
 msgctxt "SettingsCards"
 msgid "Layout"
@@ -1902,6 +1926,10 @@ msgctxt "SourcesPanel"
 msgid "Manage"
 msgstr "Gerenciar"
 
+msgctxt "TvShell"
+msgid "Manage"
+msgstr "Gerenciar"
+
 msgctxt "SourcesPanel"
 msgid "Manage sources in Settings"
 msgstr "Gerenciar as fontes em Configurações"
@@ -1939,16 +1967,8 @@ msgid "Measuring…"
 msgstr "Medindo…"
 
 msgctxt "TvShell"
-msgid "More"
-msgstr "Mais"
-
-msgctxt "TvShell"
 msgid "More about {}"
 msgstr "Mais sobre {}"
-
-msgctxt "TvShell"
-msgid "More choices"
-msgstr "Mais opções"
 
 msgctxt "ResultOrder"
 msgid "Most popular"
@@ -2038,6 +2058,10 @@ msgctxt "SettingsCards"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again."
 msgstr "Nenhuma ainda. Quando uma instalação aceitar uma licença por você (winget, ou um programa do Windows preparado pelo Proton), o Crumpet Store a mostra antes e pergunta, depois a lista aqui para ler de novo."
 
+msgctxt "TvShell"
+msgid "Not available here"
+msgstr "Não disponível aqui"
+
 msgctxt "AchievementsPanel"
 msgid "Not earned yet"
 msgstr "Ainda não conquistada"
@@ -2069,6 +2093,10 @@ msgstr "Agora não"
 msgctxt "VotePanel"
 msgid "Not now"
 msgstr "Agora não"
+
+msgctxt "TvShell"
+msgid "Not playable here"
+msgstr "Não dá para jogar aqui"
 
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
@@ -2334,10 +2362,6 @@ msgctxt "TvShell"
 msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "Codec de vídeo OpenH264 fornecido pela Cisco Systems, Inc."
 
-msgctxt "TvShell"
-msgid "Opens in Crumpet Browser, driven with your remote"
-msgstr "Abre no Crumpet Browser, usado com o controle remoto"
-
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
 msgstr "Ou mantenha-a em uma pasta que você sincroniza entre seus dispositivos (com Syncthing, Nextcloud ou Dropbox, por exemplo): cada dispositivo guarda ali sua lista e traz as dos outros. Nada vai para outro lugar."
@@ -2375,8 +2399,12 @@ msgid "Other ways to use {}"
 msgstr "Outras formas de usar {}"
 
 msgctxt "TvShell"
-msgid "Other ways to use {}"
-msgstr "Outras formas de usar {}"
+msgid "Overview"
+msgstr "Visão geral"
+
+msgctxt "TvShell"
+msgid "PHONE APP"
+msgstr "APP DE CELULAR"
 
 msgctxt "SettingsCards"
 msgid "PIN"
@@ -2419,6 +2447,10 @@ msgid "Pause"
 msgstr "Pausar"
 
 msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "Pausar"
+
+msgctxt "TvShell"
 msgid "Pause"
 msgstr "Pausar"
 
@@ -2766,6 +2798,14 @@ msgctxt "SettingsCards"
 msgid "Reduce motion: pages and buttons change at once instead of moving."
 msgstr "Reduzir movimento: páginas e botões mudam de uma vez, sem animação."
 
+msgctxt "DesktopShell"
+msgid "Refresh"
+msgstr "Atualizar"
+
+msgctxt "MobileShell"
+msgid "Refresh"
+msgstr "Atualizar"
+
 msgctxt "DetailsBody"
 msgid "Reinstall"
 msgstr "Reinstalar"
@@ -2965,6 +3005,10 @@ msgstr "As avaliações são escritas no Steam por quem tem o jogo."
 msgctxt "SettingsCards"
 msgid "Reviews you wrote"
 msgstr "Avaliações que você escreveu"
+
+msgctxt "TvShell"
+msgid "Safety"
+msgstr "Segurança"
 
 msgctxt "SettingsCards"
 msgid "Same as the others"
@@ -3353,6 +3397,10 @@ msgstr "Mostrar na pasta"
 msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "Mostrar na pasta"
+
+msgctxt "TvShell"
+msgid "Show it from {}"
+msgstr "Mostrar a partir de {}"
 
 msgctxt "Clamped"
 msgid "Show less"
@@ -3774,6 +3822,14 @@ msgctxt "SettingsCards"
 msgid "TV"
 msgstr "TV"
 
+msgctxt "TvShell"
+msgid "TV READY"
+msgstr "PRONTO PARA TV"
+
+msgctxt "TvShell"
+msgid "TV WORKABLE"
+msgstr "UTILIZÁVEL NA TV"
+
 msgctxt "SettingsCards"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "Leve os apps que você tem e seus favoritos para outro dispositivo, seja qual for o sistema dele. A lista é salva como crumpet-store-apps.json na pasta de downloads. No outro dispositivo, coloque esse arquivo na pasta de downloads dele e traga-o: os apps que existem para aquele dispositivo viram favoritos lá, a um toque de serem instalados. Suas configurações e contas não vão no arquivo."
@@ -3801,6 +3857,14 @@ msgstr "Informar à GOG quanto tempo você joga"
 msgctxt "TvShell"
 msgid "Tell GOG how long you play"
 msgstr "Informar à GOG quanto tempo você joga"
+
+msgctxt "DesktopShell"
+msgid "That is everything"
+msgstr "Isso é tudo"
+
+msgctxt "MobileShell"
+msgid "That is everything"
+msgstr "Isso é tudo"
 
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
@@ -4063,6 +4127,10 @@ msgid "Up and Down move through the list. OK changes the highlighted setting. Le
 msgstr "Cima e Baixo percorrem a lista. OK altera a configuração destacada. Esquerda é a lista de seções."
 
 msgctxt "TvShell"
+msgid "Up and Down to choose. OK shows the page from there, Back closes."
+msgstr "Cima e Baixo para escolher. OK mostra a página a partir dali, Voltar fecha."
+
+msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "Cima e baixo para ler. OK ou Voltar para fechar."
 
@@ -4141,14 +4209,6 @@ msgstr "Atualização disponível  ·  você tem a {0}, a mais recente é a {1}"
 msgctxt "DetailsBody"
 msgid "Update available  ·  {}"
 msgstr "Atualização disponível  ·  {}"
-
-msgctxt "TvShell"
-msgid "Update available  ·  {}"
-msgstr "Atualização disponível  ·  {}"
-
-msgctxt "TvShell"
-msgid "Update available: you have {}"
-msgstr "Atualização disponível: você tem a {}"
 
 msgctxt "SystemBody"
 msgid "Update firmware"
@@ -4446,6 +4506,10 @@ msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "Ponto do vídeo"
 
+msgctxt "TvShell"
+msgid "Where to get {}"
+msgstr "Onde obter {}"
+
 msgctxt "SettingsCards"
 msgid "Windows apps"
 msgstr "Apps do Windows"
@@ -4622,23 +4686,11 @@ msgctxt "TvShell"
 msgid "and {} more"
 msgstr "e mais {}"
 
-msgctxt "TvShell"
-msgid "best for this TV"
-msgstr "melhor para esta TV"
-
 msgctxt "Figures"
 msgid "download"
 msgstr "download"
 
-msgctxt "TvShell"
-msgid "download"
-msgstr "download"
-
 msgctxt "Figures"
-msgid "last updated"
-msgstr "última atualização"
-
-msgctxt "TvShell"
 msgid "last updated"
 msgstr "última atualização"
 
@@ -4661,6 +4713,10 @@ msgstr "em {}"
 msgctxt "RatingSummary"
 msgid "out of 5"
 msgstr "de 5"
+
+msgctxt "TvShell"
+msgid "picked for this TV"
+msgstr "escolhido para esta TV"
 
 msgctxt "TvShell"
 msgid "space"
@@ -4723,16 +4779,16 @@ msgstr[0] "{n} caractere digitado"
 msgstr[1] "{n} caracteres digitados"
 
 msgctxt "TvShell"
-msgid "{n} file for other devices is not listed."
-msgid_plural "{n} files for other devices are not listed."
-msgstr[0] "{n} arquivo para outros dispositivos não está listado."
-msgstr[1] "{n} arquivos para outros dispositivos não estão listados."
-
-msgctxt "TvShell"
 msgid "{n} link"
 msgid_plural "{n} links"
 msgstr[0] "{n} link"
 msgstr[1] "{n} links"
+
+msgctxt "TvShell"
+msgid "{n} more source"
+msgid_plural "{n} more sources"
+msgstr[0] "mais {n} fonte"
+msgstr[1] "mais {n} fontes"
 
 msgctxt "SafetyTally"
 msgid "{n} protection"
@@ -4793,6 +4849,14 @@ msgstr "Download de {}"
 msgctxt "SamePanel"
 msgid "{} from {}"
 msgstr "{} de {}"
+
+msgctxt "TvShell"
+msgid "{} keeps no ratings or download counts."
+msgstr "{} não mantém avaliações nem contagens de downloads."
+
+msgctxt "TvShell"
+msgid "{} more"
+msgstr "mais {}"
 
 msgctxt "SafetyPanel"
 msgid "{} security details"

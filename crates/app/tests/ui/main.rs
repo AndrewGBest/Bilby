@@ -341,6 +341,18 @@ impl Session {
         }
     }
 
+    /// On a TV app's page: press Down until something with this label has come into
+    /// view under the tabs (what is below the screen is not there to be found).
+    fn tv_down_until(&self, label: &str) {
+        for _ in 0..12 {
+            if self.has(label) {
+                return;
+            }
+            self.press(Key::DownArrow);
+        }
+        assert!(self.has(label), "{label:?} was not reached by going down the page");
+    }
+
     /// Trigger the element's default accessible action, as a screen reader would.
     fn activate(&self, label: &str) {
         let found = self.labelled(label);

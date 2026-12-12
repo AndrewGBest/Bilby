@@ -193,6 +193,9 @@ export component MobileShell inherits Rectangle {
                         }
                         home-flick := Flickable {
                             vertical-stretch: 1;
+                            // "Refresh" at the end of the page starts it again from the top.
+                            property <int> top-tick: Store.home-top-tick;
+                            changed top-tick => { self.content-y = 0; }
                             VerticalLayout {
                                 alignment: start;
                                 padding-bottom: 16px;
@@ -325,6 +328,33 @@ export component MobileShell inherits Rectangle {
                                                 selected: false;
                                                 accessible-label: @tr("Show all {0} in {1}", section.apps.length, section.title);
                                                 clicked => { Store.category = section.title; Store.browse-category(section.title); }
+                                            }
+                                        }
+                                    }
+                                }
+                                // The end, once every source has no more to bring: a way back
+                                // up, and one to fetch it all afresh.
+                                if Store.home-ended && Store.category == "" && Store.sections.length > 0 : HorizontalLayout {
+                                    padding: 12px;
+                                    padding-bottom: 28px;
+                                    Rectangle {
+                                        border-radius: Theme.corner-large;
+                                        background: Theme.surface;
+                                        border-width: 1px;
+                                        border-color: Theme.stroke;
+                                        VerticalLayout {
+                                            padding: 14px;
+                                            spacing: 10px;
+                                            VerticalLayout {
+                                                spacing: 2px;
+                                                Text { text: @tr("That is everything"); color: Theme.text; font-size: Theme.text-field; font-weight: 700; wrap: word-wrap; }
+                                                Text { text: @tr("Every source has been followed to its end"); color: Theme.text-dim; font-size: Theme.text-body; wrap: word-wrap; }
+                                            }
+                                            HorizontalLayout {
+                                                alignment: start;
+                                                spacing: 8px;
+                                                ChoiceChip { text: @tr("Back to top"); selected: false; clicked => { home-flick.content-y = 0; } }
+                                                ChoiceChip { text: @tr("Refresh"); selected: true; clicked => { Store.home-refresh(); } }
                                             }
                                         }
                                     }

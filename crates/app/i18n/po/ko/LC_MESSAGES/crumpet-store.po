@@ -164,6 +164,10 @@ msgctxt "AchievementsPanel"
 msgid "Achievements"
 msgstr "도전 과제"
 
+msgctxt "TvShell"
+msgid "Achievements"
+msgstr "도전 과제"
+
 msgctxt "ActivityBox"
 msgid "Activity"
 msgstr "활동"
@@ -448,9 +452,21 @@ msgctxt "TvShell"
 msgid "Back cancels."
 msgstr "뒤로 버튼을 누르면 취소됩니다."
 
+msgctxt "DesktopShell"
+msgid "Back to top"
+msgstr "맨 위로"
+
+msgctxt "MobileShell"
+msgid "Back to top"
+msgstr "맨 위로"
+
 msgctxt "OptionCard"
 msgid "Best for this device"
 msgstr "이 기기에 가장 적합"
+
+msgctxt "TvShell"
+msgid "Best here"
+msgstr "여기서 최적"
 
 msgctxt "ResultOrder"
 msgid "Best match"
@@ -764,13 +780,13 @@ msgctxt "ExtrasPanel"
 msgid "Comes with it"
 msgstr "함께 제공"
 
-msgctxt "TvShell"
-msgid "Comes with it"
-msgstr "함께 제공"
-
 msgctxt "CommandBox"
 msgid "Command"
 msgstr "명령어"
+
+msgctxt "TvShell"
+msgid "Compare"
+msgstr "비교"
 
 msgctxt "SimilarPanel"
 msgid "Compare side by side"
@@ -928,10 +944,6 @@ msgctxt "SettingsCards"
 msgid "Crumpet Store cannot write to that folder just now. Your list will be written there again when the folder is back."
 msgstr "Crumpet Store가 지금 그 폴더에 쓸 수 없습니다. 폴더가 돌아오면 목록이 다시 그곳에 기록됩니다."
 
-msgctxt "TvShell"
-msgid "Crumpet Store checks the download is the genuine file"
-msgstr "Crumpet Store가 다운로드한 파일이 정품인지 확인합니다"
-
 msgctxt "OptionCard"
 msgid "Crumpet Store checks the download is the genuine file before installing it"
 msgstr "Crumpet Store가 설치하기 전에 다운로드한 파일이 정품인지 확인합니다"
@@ -1020,6 +1032,10 @@ msgctxt "TvShell"
 msgid "Crumpet Store's choice"
 msgstr "Crumpet Store의 선택"
 
+msgctxt "TvShell"
+msgid "DESKTOP APP"
+msgstr "데스크톱 앱"
+
 msgctxt "SettingsCards"
 msgid "Dark"
 msgstr "어둡게"
@@ -1055,10 +1071,6 @@ msgstr "데스크톱 레이아웃"
 msgctxt "LibraryItem"
 msgid "Details"
 msgstr "세부 정보"
-
-msgctxt "TvShell"
-msgid "Details and links"
-msgstr "세부 정보 및 링크"
 
 msgctxt "LibraryItem"
 msgid "Details of {}"
@@ -1180,6 +1192,14 @@ msgctxt "TvShell"
 msgid "Every hour"
 msgstr "매시간"
 
+msgctxt "DesktopShell"
+msgid "Every source has been followed to its end"
+msgstr "모든 출처를 끝까지 살펴보았습니다"
+
+msgctxt "MobileShell"
+msgid "Every source has been followed to its end"
+msgstr "모든 출처를 끝까지 살펴보았습니다"
+
 msgctxt "DetailsBody"
 msgid "Every way to install on {}"
 msgstr "{}에 설치하는 모든 방법"
@@ -1237,8 +1257,8 @@ msgid "Fetching the language pack… {}%"
 msgstr "언어 팩을 받는 중… {}%"
 
 msgctxt "TvShell"
-msgid "Files for other devices"
-msgstr "다른 기기용 파일"
+msgid "Files and versions"
+msgstr "파일 및 버전"
 
 msgctxt "DetailsBody"
 msgid "Files that won't work on this device"
@@ -1353,12 +1373,8 @@ msgid "From its makers"
 msgstr "제작자 소식"
 
 msgctxt "TvShell"
-msgid "From {}. Press to switch source"
-msgstr "출처: {}. 눌러서 출처를 바꿉니다"
-
-msgctxt "TvShell"
-msgid "From:  {}"
-msgstr "출처:  {}"
+msgid "From {}"
+msgstr "{} 제공"
 
 msgctxt "SettingsCards"
 msgid "GE-Proton"
@@ -1618,10 +1634,6 @@ msgctxt "DetailsBody"
 msgid "Installed  ·  {}"
 msgstr "설치됨  ·  {}"
 
-msgctxt "TvShell"
-msgid "Installed  ·  {}"
-msgstr "설치됨  ·  {}"
-
 msgctxt "SettingsCards"
 msgid "Installers and other files Crumpet Store downloads are saved here. Apps that run as one file (AppImages) are then moved to the Applications folder in your home folder; packages, Flatpaks and store apps go where your system puts them."
 msgstr "Crumpet Store가 다운로드하는 설치 파일과 기타 파일이 여기에 저장됩니다. 파일 하나로 실행되는 앱(AppImage)은 이후 홈 폴더의 Applications 폴더로 옮겨지고, 패키지, Flatpak, 스토어 앱은 시스템이 정한 위치에 설치됩니다."
@@ -1647,6 +1659,10 @@ msgid "It carries lists others made: AreWeAntiCheatYet's (MIT), StevenBlack's ho
 msgstr "다른 사람이 만든 목록을 담고 있습니다: AreWeAntiCheatYet의 목록(MIT), StevenBlack의 hosts와 Tiuxo·brijrajparmar27의 목록(CC BY 4.0), Block List Project의 목록, Google의 Chrome UX Report(CC BY 4.0). ProtonDB의 보고는 표시되는 곳에서 가져옵니다."
 
 msgctxt "TvShell"
+msgid "It carries on if you leave this page"
+msgstr "이 페이지를 떠나도 계속됩니다"
+
+msgctxt "TvShell"
 msgid "It did not"
 msgstr "작동하지 않음"
 
@@ -1661,6 +1677,10 @@ msgstr "보내는 곳:"
 msgctxt "TvShell"
 msgid "It goes to:"
 msgstr "보내는 곳:"
+
+msgctxt "TvShell"
+msgid "It will finish first: stopping the system's package manager half way could leave the system broken."
+msgstr "먼저 끝까지 진행됩니다: 시스템 패키지 관리자를 중간에 멈추면 시스템이 손상될 수 있습니다."
 
 msgctxt "TvShell"
 msgid "It worked"
@@ -1773,6 +1793,10 @@ msgstr "마지막 확인: {}"
 msgctxt "TvShell"
 msgid "Last checked {}"
 msgstr "마지막 확인: {}"
+
+msgctxt "TvShell"
+msgid "Last update"
+msgstr "마지막 업데이트"
 
 msgctxt "SettingsCards"
 msgid "Layout"
@@ -1899,6 +1923,10 @@ msgctxt "SourcesPanel"
 msgid "Manage"
 msgstr "관리"
 
+msgctxt "TvShell"
+msgid "Manage"
+msgstr "관리"
+
 msgctxt "SourcesPanel"
 msgid "Manage sources in Settings"
 msgstr "설정에서 소스 관리"
@@ -1936,16 +1964,8 @@ msgid "Measuring…"
 msgstr "측정 중…"
 
 msgctxt "TvShell"
-msgid "More"
-msgstr "더 보기"
-
-msgctxt "TvShell"
 msgid "More about {}"
 msgstr "{}에 대해 더 보기"
-
-msgctxt "TvShell"
-msgid "More choices"
-msgstr "다른 선택지"
 
 msgctxt "ResultOrder"
 msgid "Most popular"
@@ -2035,6 +2055,10 @@ msgctxt "SettingsCards"
 msgid "None yet. When an install accepts a licence for you (winget, or a Windows program set up through Proton), Crumpet Store shows it first and asks, then lists it here to read again."
 msgstr "아직 없습니다. 설치가 대신 라이선스에 동의하는 경우(winget, 또는 Proton으로 설정하는 Windows 프로그램) Crumpet Store가 먼저 보여 주고 묻습니다. 그다음 다시 읽을 수 있도록 여기에 나열합니다."
 
+msgctxt "TvShell"
+msgid "Not available here"
+msgstr "여기서는 사용할 수 없음"
+
 msgctxt "AchievementsPanel"
 msgid "Not earned yet"
 msgstr "아직 달성하지 않음"
@@ -2066,6 +2090,10 @@ msgstr "나중에"
 msgctxt "VotePanel"
 msgid "Not now"
 msgstr "나중에"
+
+msgctxt "TvShell"
+msgid "Not playable here"
+msgstr "여기서는 플레이할 수 없음"
 
 msgctxt "DesktopShell"
 msgid "Nothing featured for this device yet"
@@ -2331,10 +2359,6 @@ msgctxt "TvShell"
 msgid "OpenH264 Video Codec provided by Cisco Systems, Inc."
 msgstr "OpenH264 동영상 코덱은 Cisco Systems, Inc.가 제공합니다"
 
-msgctxt "TvShell"
-msgid "Opens in Crumpet Browser, driven with your remote"
-msgstr "Crumpet Browser에서 열리며 리모컨으로 조작합니다"
-
 msgctxt "SettingsCards"
 msgid "Or keep it in a folder you keep in sync between your devices (with Syncthing, Nextcloud or Dropbox, say): each device keeps its own list there and brings in the others'. Nothing goes anywhere else."
 msgstr "또는 기기 간에 동기화하는 폴더(예: Syncthing, Nextcloud, Dropbox)에 보관하세요. 각 기기는 그곳에 자신의 목록을 두고 다른 기기의 목록을 가져옵니다. 다른 곳으로는 아무것도 가지 않습니다."
@@ -2372,8 +2396,12 @@ msgid "Other ways to use {}"
 msgstr "{}을(를) 사용하는 다른 방법"
 
 msgctxt "TvShell"
-msgid "Other ways to use {}"
-msgstr "{}을(를) 사용하는 다른 방법"
+msgid "Overview"
+msgstr "개요"
+
+msgctxt "TvShell"
+msgid "PHONE APP"
+msgstr "휴대폰 앱"
 
 msgctxt "SettingsCards"
 msgid "PIN"
@@ -2416,6 +2444,10 @@ msgid "Pause"
 msgstr "일시정지"
 
 msgctxt "DetailsBody"
+msgid "Pause"
+msgstr "일시정지"
+
+msgctxt "TvShell"
 msgid "Pause"
 msgstr "일시정지"
 
@@ -2763,6 +2795,14 @@ msgctxt "SettingsCards"
 msgid "Reduce motion: pages and buttons change at once instead of moving."
 msgstr "동작 줄이기: 페이지와 버튼이 움직이지 않고 바로 바뀝니다."
 
+msgctxt "DesktopShell"
+msgid "Refresh"
+msgstr "다시 불러오기"
+
+msgctxt "MobileShell"
+msgid "Refresh"
+msgstr "다시 불러오기"
+
 msgctxt "DetailsBody"
 msgid "Reinstall"
 msgstr "다시 설치"
@@ -2962,6 +3002,10 @@ msgstr "리뷰는 게임을 보유한 사람들이 Steam에서 작성한 것입�
 msgctxt "SettingsCards"
 msgid "Reviews you wrote"
 msgstr "작성한 리뷰"
+
+msgctxt "TvShell"
+msgid "Safety"
+msgstr "안전"
 
 msgctxt "SettingsCards"
 msgid "Same as the others"
@@ -3350,6 +3394,10 @@ msgstr "폴더에서 보기"
 msgctxt "DetailsBody"
 msgid "Show in folder"
 msgstr "폴더에서 보기"
+
+msgctxt "TvShell"
+msgid "Show it from {}"
+msgstr "{}의 페이지 보기"
 
 msgctxt "Clamped"
 msgid "Show less"
@@ -3769,6 +3817,14 @@ msgctxt "SettingsCards"
 msgid "TV"
 msgstr "TV"
 
+msgctxt "TvShell"
+msgid "TV READY"
+msgstr "TV 지원"
+
+msgctxt "TvShell"
+msgid "TV WORKABLE"
+msgstr "TV에서 사용 가능"
+
 msgctxt "SettingsCards"
 msgid "Take the apps you have and your favourites to another device, whatever system it runs. The list is saved as crumpet-store-apps.json in the downloads folder. On the other device, put that file in its downloads folder and bring it in: the apps that exist for that device become favourites there, each one press from installed. Your settings and accounts are not in the file."
 msgstr "가지고 있는 앱과 즐겨찾기를 어떤 시스템의 다른 기기로든 가져가세요. 목록은 다운로드 폴더에 crumpet-store-apps.json으로 저장됩니다. 다른 기기에서 그 파일을 그 기기의 다운로드 폴더에 넣고 가져오면, 그 기기에서 쓸 수 있는 앱이 즐겨찾기에 들어가 한 번만 누르면 설치할 수 있습니다. 설정과 계정은 파일에 들어 있지 않습니다."
@@ -3796,6 +3852,14 @@ msgstr "플레이 시간을 GOG에 알리기"
 msgctxt "TvShell"
 msgid "Tell GOG how long you play"
 msgstr "플레이 시간을 GOG에 알리기"
+
+msgctxt "DesktopShell"
+msgid "That is everything"
+msgstr "이것이 전부입니다"
+
+msgctxt "MobileShell"
+msgid "That is everything"
+msgstr "이것이 전부입니다"
 
 msgctxt "TvShell"
 msgid "That was not the password. Try again."
@@ -4058,6 +4122,10 @@ msgid "Up and Down move through the list. OK changes the highlighted setting. Le
 msgstr "위와 아래로 목록을 이동합니다. 확인은 강조된 설정을 바꿉니다. 왼쪽은 섹션 목록입니다."
 
 msgctxt "TvShell"
+msgid "Up and Down to choose. OK shows the page from there, Back closes."
+msgstr "위아래로 선택합니다. 확인은 그 출처의 페이지를 보여 주고, 뒤로는 닫습니다."
+
+msgctxt "TvShell"
 msgid "Up and Down to read. OK or Back to close."
 msgstr "위아래로 읽고, OK 또는 뒤로 가기로 닫습니다."
 
@@ -4136,14 +4204,6 @@ msgstr "업데이트 가능  ·  현재 {0}, 최신 {1}"
 msgctxt "DetailsBody"
 msgid "Update available  ·  {}"
 msgstr "업데이트 있음  ·  {}"
-
-msgctxt "TvShell"
-msgid "Update available  ·  {}"
-msgstr "업데이트 있음  ·  {}"
-
-msgctxt "TvShell"
-msgid "Update available: you have {}"
-msgstr "업데이트 가능: 현재 {}"
 
 msgctxt "SystemBody"
 msgid "Update firmware"
@@ -4441,6 +4501,10 @@ msgctxt "VideoControls"
 msgid "Where the video is"
 msgstr "동영상 위치"
 
+msgctxt "TvShell"
+msgid "Where to get {}"
+msgstr "{}을(를) 받을 수 있는 곳"
+
 msgctxt "SettingsCards"
 msgid "Windows apps"
 msgstr "Windows 앱"
@@ -4487,7 +4551,7 @@ msgstr "지원 기기"
 
 msgctxt "SafetyRows"
 msgid "Worth knowing"
-msgstr "알아 두면 좋은 점"
+msgstr "알아 둘 점"
 
 msgctxt "ReviewForm"
 msgid "Write a review"
@@ -4617,23 +4681,11 @@ msgctxt "TvShell"
 msgid "and {} more"
 msgstr "외 {}개"
 
-msgctxt "TvShell"
-msgid "best for this TV"
-msgstr "이 TV에 가장 적합"
-
 msgctxt "Figures"
 msgid "download"
 msgstr "다운로드"
 
-msgctxt "TvShell"
-msgid "download"
-msgstr "다운로드"
-
 msgctxt "Figures"
-msgid "last updated"
-msgstr "마지막 업데이트"
-
-msgctxt "TvShell"
 msgid "last updated"
 msgstr "마지막 업데이트"
 
@@ -4656,6 +4708,10 @@ msgstr "{} 기준"
 msgctxt "RatingSummary"
 msgid "out of 5"
 msgstr "5점 만점"
+
+msgctxt "TvShell"
+msgid "picked for this TV"
+msgstr "이 TV용으로 선택됨"
 
 msgctxt "TvShell"
 msgid "space"
@@ -4716,14 +4772,14 @@ msgid_plural "{n} characters typed"
 msgstr[0] "{n}자 입력됨"
 
 msgctxt "TvShell"
-msgid "{n} file for other devices is not listed."
-msgid_plural "{n} files for other devices are not listed."
-msgstr[0] "다른 기기용 파일 {n}개는 표시되지 않습니다."
-
-msgctxt "TvShell"
 msgid "{n} link"
 msgid_plural "{n} links"
 msgstr[0] "링크 {n}개"
+
+msgctxt "TvShell"
+msgid "{n} more source"
+msgid_plural "{n} more sources"
+msgstr[0] "출처 {n}개 더"
 
 msgctxt "SafetyTally"
 msgid "{n} protection"
@@ -4778,6 +4834,14 @@ msgstr "다운로드 {}"
 msgctxt "SamePanel"
 msgid "{} from {}"
 msgstr "{} ({} 제공)"
+
+msgctxt "TvShell"
+msgid "{} keeps no ratings or download counts."
+msgstr "{}에는 평점이나 다운로드 수가 없습니다."
+
+msgctxt "TvShell"
+msgid "{} more"
+msgstr "{}개 더"
 
 msgctxt "SafetyPanel"
 msgid "{} security details"
