@@ -465,7 +465,8 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
                     at[(card.fit.clamp(0, 4)) as usize] += 1;
                 }
             }
-            format!("tv:{} workable:{} desk:{} phone:{} unsaid:{}", at[1], at[2], at[3], at[4], at[0])
+            let said = "tv:{} workable:{} desk:{} phone:{} unsaid:{}"; // (not shown)
+            at[1..].iter().chain(&at[..1]).fold(said.to_string(), |said, n| said.replacen("{}", &n.to_string(), 1))
         }),
         // Games' art drawn from fewer pixels than its tile shows: none, once settled.
         format!("pictures_soft={}", {

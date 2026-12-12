@@ -2488,6 +2488,10 @@ msgctxt "SafetyPanel"
 msgid "Open its page on {}"
 msgstr "{} पर इसका पेज खोलें"
 
+msgctxt "DetailsBody"
+msgid "Open its store page"
+msgstr "इसका स्टोर पेज खोलें"
+
 msgctxt "TvShell"
 msgid "Open its store page"
 msgstr "इसका स्टोर पेज खोलें"
@@ -2575,6 +2579,10 @@ msgstr "या फ़ोल्डर का पूरा पाथ लिखे�
 msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "दूसरे डिवाइस"
+
+msgctxt "TvShell"
+msgid "Other ways"
+msgstr "अन्य तरीक़े"
 
 msgctxt "FamilyPanel"
 msgid "Other ways to use {}"

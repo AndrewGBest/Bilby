@@ -2486,6 +2486,10 @@ msgctxt "SafetyPanel"
 msgid "Open its page on {}"
 msgstr "{}에서 페이지 열기"
 
+msgctxt "DetailsBody"
+msgid "Open its store page"
+msgstr "스토어 페이지 열기"
+
 msgctxt "TvShell"
 msgid "Open its store page"
 msgstr "스토어 페이지 열기"
@@ -2573,6 +2577,10 @@ msgstr "또는 폴더의 전체 경로를 입력하고 Enter를 누르세요"
 msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "다른 기기"
+
+msgctxt "TvShell"
+msgid "Other ways"
+msgstr "다른 방법"
 
 msgctxt "FamilyPanel"
 msgid "Other ways to use {}"

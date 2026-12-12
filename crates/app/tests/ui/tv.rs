@@ -563,8 +563,8 @@ fn a_tv_remote_can_switch_version_from_the_versions_list() {
     assert!(choices[1..].iter().all(|c| c.heading.is_empty()));
     assert!(choices.iter().all(|c| !c.name.contains("instead") && c.note.ends_with("unofficial")));
     let first = choices[0].clone();
-    // Under Files and versions, the other ways to use it come first.
-    s.activate("Files and versions");
+    // Under Other ways, the other ways to use it come first.
+    s.activate("Other ways");
     s.press(Key::DownArrow);
     assert!(s.has(first.name.as_str()) && s.has("Other ways to use YouTube"));
     s.press(Key::Return);

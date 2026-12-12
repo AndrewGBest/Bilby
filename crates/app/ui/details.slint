@@ -1622,7 +1622,7 @@ component SourceTabs inherits HorizontalLayout {
                 Rectangle { width: 8px; height: 8px; border-radius: 4px; background: Theme.source-hues[Store.app.source-hue]; }
             }
             Text { text: @tr("From {}", Store.app.source); color: Theme.text; font-size: Theme.text-body; font-weight: 600; vertical-alignment: center; accessible-role: none; }
-            if Store.app.version != "" : Text { text: Store.app.version; color: Theme.text-dim; font-size: Theme.text-body; vertical-alignment: center; accessible-role: none; }
+            if Store.app.version != "" && !Store.is-website : Text { text: Store.app.version; color: Theme.text-dim; font-size: Theme.text-body; vertical-alignment: center; accessible-role: none; }
         }
     }
 }
@@ -1771,7 +1771,7 @@ export component DetailsBody inherits Rectangle {
     property <int> s1: root.going ? (root.locked ? 0 : Store.install-step == "" ? 2 : 3) : root.paused ? 7 : root.waiting ? 8 : root.main-helper || root.need-base ? (root.has-own ? 5 : 0) : root.failed && Store.install-log != "" ? 9 : (root.is-update || root.outside) && Store.can-open ? 1 : root.main-off && Store.source-page != "" ? 6 : 0;
     property <int> s2: root.going && !root.locked && Store.install-step == "" ? 3 : root.paused ? 4 : 0;
     pure function second-text(kind: int) -> string {
-        return kind == 1 ? @tr("Open") : kind == 2 ? @tr("Pause") : kind == 3 || kind == 4 ? @tr("Cancel") : kind == 5 ? (root.need-base ? (Store.app.price == "" || Store.app.price == @tr("Free") ? @tr("Get anyway") : @tr("Buy anyway")) : root.action) : kind == 6 ? @tr("Store page") : kind == 7 ? @tr("Resume") : kind == 8 ? @tr("Take it out") : @tr("See the log");
+        return kind == 1 ? @tr("Open") : kind == 2 ? @tr("Pause") : kind == 3 || kind == 4 ? @tr("Cancel") : kind == 5 ? (root.need-base ? (Store.app.price == "" || Store.app.price == @tr("Free") ? @tr("Get anyway") : @tr("Buy anyway")) : root.action == @tr("Open its store page") ? @tr("Store page") : root.action) : kind == 6 ? @tr("Store page") : kind == 7 ? @tr("Resume") : kind == 8 ? @tr("Take it out") : @tr("See the log");
     }
     pure function second-label(kind: int) -> string {
         return kind == 2 ? @tr("Pause downloading {}", Store.app.name) : kind == 3 ? @tr("Cancel") + " " + root.best.label : kind == 4 ? @tr("Cancel downloading {}", Store.app.name) : kind == 5 ? root.action + " " + (root.open-instead || root.outside ? Store.app.name : root.best.label) : kind == 7 ? @tr("Resume") + " " + root.best.label : kind == 8 ? @tr("Queued · take it out") + " " + root.best.label : kind == 1 ? @tr("Open") + " " + Store.app.name : root.second-text(kind);
@@ -2272,7 +2272,9 @@ export component DetailsBody inherits Rectangle {
             if root.blocked && Store.runs != "" && !Store.details-loading : Callout { text: Store.runs; tone: Store.runs-state == 3 ? Theme.bad : Theme.warn; }
             // (Where the main button is the thing needed, it has said so.)
             if root.tab == 0 && root.has-option && root.best.note != "" && !root.main-helper : Callout { text: root.best.note; }
-            if root.tab == 0 && Store.warning != "" : Callout { text: Store.warning; }
+            // (Not where the main button already says it: "Install Steam" beside
+            // "Steam is not installed on this device." said one thing twice.)
+            if root.tab == 0 && Store.warning != "" && Store.helper-label == "" : Callout { text: Store.warning; }
             if Store.removal-link != "" : HorizontalLayout {
                 alignment: start;
                 Button {
@@ -2778,7 +2780,9 @@ export component DetailsBody inherits Rectangle {
                     }
                 }
             }
-            if root.tab == 0 && (Store.app.controls != "") : Text { text: Store.app.controls; color: Theme.ok; font-size: Theme.text-body; font-weight: 600; wrap: word-wrap; }
+            // (How it is driven is one of the checks beside the button; shown here
+            // only where there are none.)
+            if root.tab == 0 && Store.glance.length == 0 && (Store.app.controls != "") : Text { text: Store.app.controls; color: Theme.ok; font-size: Theme.text-body; font-weight: 600; wrap: word-wrap; }
 
 
             // Someone who already has the app wants to know what changed, as in any store.

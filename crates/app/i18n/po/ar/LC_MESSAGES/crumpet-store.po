@@ -2496,6 +2496,10 @@ msgctxt "SafetyPanel"
 msgid "Open its page on {}"
 msgstr "افتح صفحته على {}"
 
+msgctxt "DetailsBody"
+msgid "Open its store page"
+msgstr "فتح صفحته في المتجر"
+
 msgctxt "TvShell"
 msgid "Open its store page"
 msgstr "فتح صفحته في المتجر"
@@ -2583,6 +2587,10 @@ msgstr "أو اكتب المسار الكامل لمجلد واضغط Enter"
 msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "أجهزة أخرى"
+
+msgctxt "TvShell"
+msgid "Other ways"
+msgstr "طرق أخرى"
 
 msgctxt "FamilyPanel"
 msgid "Other ways to use {}"

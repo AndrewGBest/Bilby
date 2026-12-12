@@ -363,7 +363,7 @@ fn a_service_with_several_apps_leads_its_results_and_its_page_offers_the_others(
     );
     assert_eq!(vacuum.note, "YouTube's TV interface, as an app");
     // On the TV they are under a tab of their own, though a website has no files.
-    s.activate("Files and versions");
+    s.activate("Other ways");
     assert!(s.has("Other ways to use YouTube"));
 
     // An app someone else made names the service's own, once, and not the other players.

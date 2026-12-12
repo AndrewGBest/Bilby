@@ -2486,6 +2486,10 @@ msgctxt "SafetyPanel"
 msgid "Open its page on {}"
 msgstr "打开它在 {} 上的页面"
 
+msgctxt "DetailsBody"
+msgid "Open its store page"
+msgstr "打开其商店页面"
+
 msgctxt "TvShell"
 msgid "Open its store page"
 msgstr "打开其商店页面"
@@ -2573,6 +2577,10 @@ msgstr "或输入文件夹的完整路径并按 Enter"
 msgctxt "SettingsCards"
 msgid "Other devices"
 msgstr "其他设备"
+
+msgctxt "TvShell"
+msgid "Other ways"
+msgstr "其他方式"
 
 msgctxt "FamilyPanel"
 msgid "Other ways to use {}"

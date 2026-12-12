@@ -160,13 +160,33 @@ impl App {
                         letters.next().map(|c| c.to_uppercase().chain(letters).collect()).unwrap_or_default();
                     (what.to_string(), rest)
                 }
-                _ if text.chars().count() <= 26 => (text.trim_end_matches('.').to_string(), String::new()),
-                _ => (tr(kind), String::new()),
+                // Its own title, with where the word comes from under it; or too long
+                // for one: then the sentence itself is the line, as far as it goes.
+                _ if text.chars().count() <= 26 => (text.trim_end_matches('.').to_string(), tr("Its source says so")),
+                _ => (tr(kind), text.to_string()),
             }
         };
-        // The line under a title is short enough to be read whole beside the button;
-        // anything longer is for the list.
-        let brief = |note: &str| if note.chars().count() <= 36 { note.to_string() } else { String::new() };
+        // The line under a title is short enough to be read whole beside the button:
+        // a longer one is cut at a word, and told whole in the list. Never empty:
+        // a title alone ("Made for Windows", "Worth knowing") left the person to
+        // guess what was meant.
+        let brief = |note: &str| -> String {
+            let note = note.trim();
+            if note.chars().count() <= 36 {
+                return note.to_string();
+            }
+            let mut cut = String::new();
+            for word in note.split_whitespace() {
+                if cut.chars().count() + word.chars().count() + 1 > 33 {
+                    break;
+                }
+                if !cut.is_empty() {
+                    cut.push(' ');
+                }
+                cut.push_str(word);
+            }
+            format!("{}…", cut.trim_end_matches([',', ';', ':', '.']))
+        };
         // (mark, place among the good ones, title, the short line, the whole of it)
         let mut said: Vec<(i32, i32, String, String, String)> = Vec::new();
         if store.get_details_loading() {
@@ -425,6 +445,10 @@ impl App {
                     (crate::i18n::tr("Yours"), String::new())
                 } else if priced {
                     (price, was)
+                } else if kind == Some(SourceKind::Web) {
+                    // A website has no version ("web" was what stood here); its
+                    // address is under its name already.
+                    (String::new(), String::new())
                 } else if !version.is_empty() {
                     (version, String::new())
                 } else {

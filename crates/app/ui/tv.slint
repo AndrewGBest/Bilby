@@ -754,7 +754,10 @@ component TvButton inherits Rectangle {
     accessible-action-default => { if (root.enabled) { root.clicked(); } }
     height: 34 * u;
     // As wide as its words; a bar takes what room there is beside the others.
-    min-width: label.preferred-width + 28 * u + (root.bar && root.note != "" ? 60 * u : 0);
+    // (A bar's words may be long, "Installing it. Your system asks for your
+    // password…": it is cut short before the note beside it is pushed under the
+    // column of checks.)
+    min-width: root.bar ? min(label.preferred-width + 28 * u + (root.note != "" ? 60 * u : 0), 250 * u) : label.preferred-width + 28 * u;
     max-width: root.bar ? 10000 * u : self.min-width;
     horizontal-stretch: root.bar ? 1 : 0;
     Rectangle {
@@ -1773,7 +1776,7 @@ export component TvShell inherits Rectangle {
         return t == 0 ? 0 : t == 7 ? 1 : t == 5 ? 2 : t == 6 ? 3 : t == 1 ? 4 : t == 2 ? 5 : t == 3 ? 6 : t == 8 ? 7 : 8;
     }
     pure function tab-name(t: int) -> string {
-        return t == 0 ? @tr("Overview") : t == 7 ? @tr("Add-ons") : t == 8 ? @tr("News") : t == 5 ? @tr("Manage") : t == 6 ? @tr("Achievements") : t == 1 ? @tr("Files and versions") : t == 2 ? @tr("Safety") : t == 3 ? @tr("Reviews") : @tr("About");
+        return t == 0 ? @tr("Overview") : t == 7 ? @tr("Add-ons") : t == 8 ? @tr("News") : t == 5 ? @tr("Manage") : t == 6 ? @tr("Achievements") : t == 1 ? (Store.is-website ? @tr("Other ways") : @tr("Files and versions")) : t == 2 ? @tr("Safety") : t == 3 ? @tr("Reviews") : @tr("About");
     }
     function tab-go(t: int) {
         root.tab-pick = t;
@@ -5564,7 +5567,8 @@ export component TvShell inherits Rectangle {
                                             Rectangle { width: 7 * u; height: 7 * u; border-radius: 3.5 * u; background: Theme.source-hues[Store.app.source-hue]; }
                                         }
                                         Text { text: @tr("From {}", Store.app.source); color: Theme.text; font-size: 12 * u; font-weight: 600; vertical-alignment: center; }
-                                        if Store.app.version != "" : Text { text: Store.app.version; color: Theme.text-dim; font-size: 12 * u; vertical-alignment: center; }
+                                        // (A website has no version: "web" stood here.)
+                                        if Store.app.version != "" && !Store.is-website : Text { text: Store.app.version; color: Theme.text-dim; font-size: 12 * u; vertical-alignment: center; }
                                     }
                                 }
                             }
@@ -6539,7 +6543,9 @@ export component TvShell inherits Rectangle {
                 spacing: 6 * u;
                 // Is it safe, and is it looked after: a few words each, then the
                 // facts behind them.
-                if Store.verdict.length > 0 && !Store.details-loading : HorizontalLayout {
+                // (All of these are rows of the list above, where there is one: said
+                // once. They stay for a page whose list is empty.)
+                if Store.glance-all.length == 0 && Store.verdict.length > 0 && !Store.details-loading : HorizontalLayout {
                     spacing: 14 * u;
                     alignment: start;
                     for brief in Store.verdict : Text {
@@ -6549,17 +6555,17 @@ export component TvShell inherits Rectangle {
                         font-weight: 700;
                     }
                 }
-                if Store.runs != "" && !Store.details-loading : Text {
+                if Store.glance-all.length == 0 && Store.runs != "" && !Store.details-loading : Text {
                     text: Store.runs;
                     color: Store.runs-state == 1 ? Theme.ok : Store.runs-state == 3 ? Theme.bad : Theme.warn;
                     font-size: 12 * u;
                     font-weight: 700;
                     wrap: word-wrap;
                 }
-                if Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: 12 * u; font-weight: 700; wrap: word-wrap; }
-                if Store.warning != "" : Text { text: Store.warning; color: Theme.warn; font-size: 12 * u; wrap: word-wrap; }
-                if Store.need-note != "" : Text { text: Store.need-note; color: Theme.warn; font-size: 12 * u; wrap: word-wrap; }
-                if Store.health != "" && !Store.details-loading : Text {
+                if Store.glance-all.length == 0 && Store.app.controls != "" : Text { text: Store.app.controls; color: Theme.ok; font-size: 12 * u; font-weight: 700; wrap: word-wrap; }
+                if Store.glance-all.length == 0 && Store.warning != "" : Text { text: Store.warning; color: Theme.warn; font-size: 12 * u; wrap: word-wrap; }
+                if Store.glance-all.length == 0 && Store.need-note != "" : Text { text: Store.need-note; color: Theme.warn; font-size: 12 * u; wrap: word-wrap; }
+                if Store.glance-all.length == 0 && Store.health != "" && !Store.details-loading : Text {
                     text: Store.health;
                     color: Store.health-state == 3 ? Theme.warn : Theme.text-dim;
                     font-size: 12 * u;

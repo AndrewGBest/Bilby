@@ -7,3 +7,8 @@
   "New version" become a tick and an arrow.
 - A small icon shown large (a TV's preview of the app in focus) is sharp: Flathub's
   come at twice the size, and one that is still too small is drawn at its own size.
+- A GOG game's page opens with what the game is, not the small print of an offer.
+- Every check beside an app's button has a line under its title, and the Safety tab
+  on a TV no longer says the same things twice.
+- A website's page has no "Files and versions" and no "web" beside its source; the
+  other ways to use the service are under "Other ways".
