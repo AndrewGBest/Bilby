@@ -29,6 +29,11 @@ pub(crate) struct Picture {
     small: slint::Image,
     path: PathBuf,
     sizes: Sizes,
+    /// How many pixels its shorter side was decoded at. A game's wide art is
+    /// decoded at the size a tile draws it from the start (see [`first_edge`]).
+    edge: u32,
+    /// Whether that is as large as a tile draws it, or as large as the file is.
+    whole: bool,
 }
 
 /// How many pixels across a picture is drawn, on this screen and in this layout: in a
@@ -42,6 +47,9 @@ pub(crate) struct Sizes {
     pub small: u32,
     pub top: u32,
     pub pick: u32,
+    /// The shorter side of a game's wide art as a tile draws it, where a layout has
+    /// tiles that are the art (a TV's); elsewhere the same as `small`.
+    pub wide: u32,
 }
 
 thread_local! {
@@ -65,21 +73,36 @@ thread_local! {
 
 /// How many larger pictures are kept decoded. A TV's preview of the app pointed at
 /// asks for one for every app the person passes, each a megabyte or more on a
-/// sharp screen: the oldest make way. What is on screen holds its own.
-const LARGE_KEPT: usize = 96;
+/// sharp screen: the ones not asked for longest make way. What is on screen is asked
+/// for again at every repaint, so it is never among them.
+const LARGE_KEPT: usize = 128;
 
-/// Keep a larger picture, and let the ones decoded longest ago go past [`LARGE_KEPT`].
+thread_local! {
+    /// The larger pictures kept, least recently asked for first.
+    static LARGE_ORDER: RefCell<std::collections::VecDeque<(String, u32)>> = const { RefCell::new(std::collections::VecDeque::new()) };
+}
+
+/// A larger picture was asked for again: it is the last to go.
+fn touch_large(at: &(String, u32)) {
+    LARGE_ORDER.with(|order| {
+        let mut order = order.borrow_mut();
+        if order.back() != Some(at) {
+            if let Some(index) = order.iter().position(|kept| kept == at) {
+                order.remove(index);
+            }
+            order.push_back(at.clone());
+        }
+    });
+}
+
+/// Keep a larger picture, and let the ones asked for longest ago go past [`LARGE_KEPT`].
 fn keep_large(at: (String, u32), image: slint::Image) {
-    thread_local! {
-        static ORDER: RefCell<std::collections::VecDeque<(String, u32)>> = const { RefCell::new(std::collections::VecDeque::new()) };
-    }
     LARGE.with(|large| {
         let mut large = large.borrow_mut();
-        ORDER.with(|order| {
+        large.insert(at.clone(), image);
+        touch_large(&at);
+        LARGE_ORDER.with(|order| {
             let mut order = order.borrow_mut();
-            if large.insert(at.clone(), image).is_none() {
-                order.push_back(at);
-            }
             while order.len() > LARGE_KEPT {
                 if let Some(oldest) = order.pop_front() {
                     large.remove(&oldest);
@@ -87,6 +110,92 @@ fn keep_large(at: (String, u32), image: slint::Image) {
             }
         });
     });
+}
+
+/// How many games' art is kept decoded at a tile's size at once. Each is some
+/// hundreds of kilobytes (402 KB on a 1080p TV, 870 KB at most), and a home page
+/// that goes on and on can pass thousands: past this many, the ones not on or near
+/// the screen for longest are kept at an icon's size again ([`trim_wide`]), and
+/// decoded afresh if the person comes back to them.
+const WIDE_KEPT: usize = 320;
+
+thread_local! {
+    /// When each picture was last asked for or arrived, by a count that only grows.
+    static USED: RefCell<HashMap<String, u64>> = RefCell::new(HashMap::new());
+    static USED_NOW: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+fn used(key: &str) {
+    let now = USED_NOW.with(|now| {
+        now.set(now.get() + 1);
+        now.get()
+    });
+    USED.with(|used| {
+        used.borrow_mut().insert(key.to_string(), now);
+    });
+}
+
+/// Past [`WIDE_KEPT`] pieces of wide art at a tile's size, shrink the ones longest
+/// unused to an icon's size. Cheap (a few hundred pixels across, made smaller), so
+/// done where it is noticed, on the interface's thread.
+fn trim_wide() {
+    PICTURES.with(|pictures| {
+        let mut pictures = pictures.borrow_mut();
+        let mut large: Vec<(u64, String)> = pictures
+            .iter()
+            .filter(|(_, picture)| picture.edge > picture.sizes.small)
+            .map(|(key, _)| (USED.with(|used| used.borrow().get(key).copied().unwrap_or(0)), key.clone()))
+            .collect();
+        if large.len() <= WIDE_KEPT {
+            return;
+        }
+        large.sort();
+        let spare = large.len() - WIDE_KEPT;
+        for (_, key) in large.into_iter().take(spare) {
+            let Some(picture) = pictures.get_mut(&key) else { continue };
+            let Some(pixels) = picture.small.to_rgba8() else { continue };
+            let (width, height) = (pixels.width(), pixels.height());
+            let shorter = width.min(height).max(1) as f32;
+            let edge = picture.sizes.small;
+            let (w, h) = (
+                ((width as f32 * edge as f32 / shorter).round() as u32).max(1),
+                ((height as f32 * edge as f32 / shorter).round() as u32).max(1),
+            );
+            let Some(whole) = image::RgbaImage::from_raw(width, height, pixels.as_bytes().to_vec()) else { continue };
+            let sized = image::imageops::resize(&whole, w, h, image::imageops::FilterType::Triangle);
+            picture.small = slint::Image::from_rgba8(slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(
+                sized.as_raw(),
+                w,
+                h,
+            ));
+            picture.edge = edge;
+            picture.whole = false;
+        }
+    });
+}
+
+/// How many of these apps' pictures are, right now, drawn from fewer pixels than a
+/// tile shows them at: a game's art standing in at an icon's size while its
+/// tile-size copy is decoded, or shrunk again since ([`trim_wide`]). For a
+/// scripted run's report: it should be none once a page has settled.
+pub(crate) fn soft_count(ids: &[String]) -> usize {
+    ids.iter()
+        .filter(|id| {
+            let Some(id) = AppId::parse(id) else { return false };
+            let key = crumpet_fetch::icons::app_key(&id);
+            PICTURES.with(|pictures| {
+                pictures.borrow().get(&key).is_some_and(|picture| {
+                    let size = picture.small.size();
+                    let wide = is_wide(size.width, size.height) || !picture.whole;
+                    let file_short = image::image_dimensions(&picture.path).map(|(w, h)| w.min(h)).unwrap_or(0);
+                    let wanted = picture.sizes.wide.min(file_short);
+                    wide && picture.sizes.wide > picture.sizes.small
+                        && picture.edge < wanted
+                        && !LARGE.with(|large| large.borrow().contains_key(&(key.clone(), wanted)))
+                })
+            })
+        })
+        .count()
 }
 
 /// Say what decodes the larger pictures asked for (see `WANTED`). `None` for a run
@@ -233,17 +342,18 @@ pub(crate) fn tinted(card: AppCard) -> AppCard {
 pub(crate) fn picture_sizes(ui: &AppWindow) -> Sizes {
     let window = ui.window();
     let scale = window.scale_factor().max(1.0);
-    let (small, top, pick) = match ui.global::<Store>().get_shell() {
-        // The TV layout is drawn in 540ths of the screen's height.
+    let (small, top, pick, wide) = match ui.global::<Store>().get_shell() {
+        // The TV layout is drawn in 540ths of the screen's height. A tile there is
+        // about 120 of them high, and a game's art fills it.
         Shell::Tv => {
             let unit = window.size().height as f32 / 540.0;
-            (32.0 * unit, 60.0 * unit, 150.0 * unit)
+            (32.0 * unit, 60.0 * unit, 150.0 * unit, 120.0 * unit)
         }
-        Shell::Mobile => (48.0 * scale, 64.0 * scale, 96.0 * scale),
-        _ => (44.0 * scale, 88.0 * scale, 132.0 * scale),
+        Shell::Mobile => (48.0 * scale, 64.0 * scale, 96.0 * scale, 48.0 * scale),
+        _ => (44.0 * scale, 88.0 * scale, 132.0 * scale, 44.0 * scale),
     };
     let edge = |size: f32, most: u32| (size.round() as u32).clamp(24, most);
-    Sizes { small: edge(small, 256), top: edge(top, 512), pick: edge(pick, 1024) }
+    Sizes { small: edge(small, 256), top: edge(top, 512), pick: edge(pick, 1024), wide: edge(wide, 512) }
 }
 
 /// The largest picture decoded at all, across. A larger one is shrunk first: sources
@@ -278,13 +388,36 @@ pub(crate) fn decode_pixels(path: &std::path::Path, edge: u32) -> Option<slint::
     Some(slint::SharedPixelBuffer::<slint::Rgba8Pixel>::clone_from_slice(sized.as_raw(), w, h))
 }
 
+/// Is a picture of this shape a game's wide art (a store's capsule), which a TV's
+/// tile shows whole, and not an icon?
+fn is_wide(width: u32, height: u32) -> bool {
+    height > 0 && width as f32 > height as f32 * 1.3
+}
+
+/// How large a picture is decoded the first time, by its shorter side: an icon at a
+/// tile's icon size; a game's wide art at the size a tile draws it, though never
+/// larger than the file is. (It used to be decoded at an icon's size like the rest
+/// and stretched three and a half times across its tile until a larger copy had
+/// been decoded: every game's tile came up as a blur first, and on a slow machine
+/// stayed one for seconds.) Second: whether that is all a tile will ever need.
+pub(crate) fn first_edge(path: &std::path::Path, sizes: Sizes) -> (u32, bool) {
+    match image::image_dimensions(path) {
+        Ok((width, height)) if is_wide(width, height) && sizes.wide > sizes.small => {
+            let most = width.min(height);
+            (sizes.wide.min(most).max(sizes.small.min(most)), true)
+        }
+        _ => (sizes.small, true),
+    }
+}
+
 fn decode_at(path: &std::path::Path, edge: u32) -> Option<slint::Image> {
     decode_pixels(path, edge).map(slint::Image::from_rgba8)
 }
 
 /// Decode a cached picture at a tile's size, remembering where it is for the larger ones.
 pub(crate) fn decode_picture(path: &std::path::Path, sizes: Sizes) -> Option<Picture> {
-    Some(Picture { small: decode_at(path, sizes.small)?, path: path.to_path_buf(), sizes })
+    let (edge, whole) = first_edge(path, sizes);
+    Some(Picture { small: decode_at(path, edge)?, path: path.to_path_buf(), sizes, edge, whole })
 }
 
 /// The same from pixels decoded elsewhere (see `decode_pixels`).
@@ -293,7 +426,10 @@ pub(crate) fn picture_of(
     path: &std::path::Path,
     sizes: Sizes,
 ) -> Picture {
-    Picture { small: slint::Image::from_rgba8(pixels), path: path.to_path_buf(), sizes }
+    let (edge, whole) = first_edge(path, sizes);
+    // (As it was in fact decoded: the file may have been replaced since.)
+    let edge = edge.min(pixels.width().min(pixels.height()).max(1));
+    Picture { small: slint::Image::from_rgba8(pixels), path: path.to_path_buf(), sizes, edge, whole }
 }
 
 /// Decode a cached screenshot, scaled down to what a page can use. Tiny images are
@@ -322,6 +458,8 @@ pub(crate) enum Drawn {
     Tile,
     Top,
     Pick,
+    /// A game's wide art filling a tile.
+    Wide,
 }
 
 /// The app's own logo when one is known, else its owner's picture, at the size of a tile.
@@ -352,17 +490,27 @@ pub(crate) fn picture_at(id: &str, drawn: Drawn) -> slint::Image {
             .map(|(key, picture)| (key.clone(), picture.clone()))
     });
     let Some((key, picture)) = found else { return slint::Image::default() };
+    used(&key);
     let edge = match drawn {
         Drawn::Tile => return picture.small,
         Drawn::Top => picture.sizes.top,
         Drawn::Pick => picture.sizes.pick,
+        Drawn::Wide => picture.sizes.wide,
     };
-    // No larger than a tile's on this screen: the tile's own.
-    if edge <= picture.sizes.small {
+    // No larger than it was decoded at the first time: that one.
+    if edge <= picture.edge {
         return picture.small;
     }
+    // Nor larger than the file itself: a second decode would only be the same
+    // pixels stretched here, not there.
+    let file_short = image::image_dimensions(&picture.path).map(|(w, h)| w.min(h)).unwrap_or(u32::MAX);
+    if picture.edge >= file_short {
+        return picture.small;
+    }
+    let edge = edge.min(file_short);
     let at = (key, edge);
     if let Some(image) = LARGE.with(|kept| kept.borrow().get(&at).cloned()) {
+        touch_large(&at);
         return image;
     }
     if DECODER.with(|decoder| decoder.borrow().is_none()) {
@@ -399,7 +547,14 @@ pub(crate) fn picture_drawn(id: &str, given: slint::Image, size: i32) -> slint::
     if given.size().width == 0 {
         return given;
     }
-    let found = picture_at(id, if size >= 2 { Drawn::Pick } else { Drawn::Top });
+    let found = picture_at(
+        id,
+        match size {
+            3 => Drawn::Wide,
+            2 => Drawn::Pick,
+            _ => Drawn::Top,
+        },
+    );
     if found.size().width > 0 {
         found
     } else {
@@ -842,7 +997,7 @@ impl App {
                                 // that will not decode is simply not shown.
                                 Ok(path) => {
                                     let path = path?;
-                                    let pixels = decode_pixels(&path, sizes.small)?;
+                                    let pixels = decode_pixels(&path, first_edge(&path, sizes).0)?;
                                     Some((key, path, pixels))
                                 }
                                 // The network let it down, which says nothing about the
@@ -876,9 +1031,11 @@ impl App {
                     PICTURES.with(|pictures| {
                         for (key, path, pixels) in found {
                             forget_large(&key);
+                            used(&key);
                             pictures.borrow_mut().insert(key, picture_of(pixels, &path, sizes));
                         }
                     });
+                    trim_wide();
                     app.repaint_pictures(ui);
                 },
             );
@@ -1075,6 +1232,34 @@ mod tests {
         // What cannot be seen does not count.
         let found = icon_colour(&icon(&[((240, 30, 30, 0), 900), ((30, 160, 60, 255), 100)])).unwrap();
         assert!(found.green() > found.red(), "{found:?}");
+    }
+
+    #[test]
+    fn a_games_wide_art_is_decoded_at_its_tiles_size_the_first_time() {
+        use super::{decode_pixels, first_edge, Sizes};
+        let dir = std::env::temp_dir().join(format!("crumpet-wide-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let save = |name: &str, w: u32, h: u32| {
+            let path = dir.join(name);
+            image::RgbaImage::from_pixel(w, h, image::Rgba([40, 90, 200, 255])).save(&path).unwrap();
+            path
+        };
+        // A 1080p TV: an icon is 64 across, a tile's art 240 high.
+        let tv = Sizes { small: 64, top: 120, pick: 300, wide: 240 };
+        let capsule = save("capsule.png", 616, 353);
+        assert_eq!(first_edge(&capsule, tv), (240, true));
+        let pixels = decode_pixels(&capsule, first_edge(&capsule, tv).0).unwrap();
+        // Whole, in its own shape, and as high as the tile: never an icon stretched.
+        assert_eq!((pixels.width(), pixels.height()), (419, 240));
+        // A small strip from an old cache is not blown up: it is as large as it is.
+        let strip = save("strip.png", 231, 87);
+        assert_eq!(first_edge(&strip, tv).0, 87);
+        // An icon is an icon, and a layout with no such tiles treats art as one.
+        let logo = save("logo.png", 256, 256);
+        assert_eq!(first_edge(&logo, tv).0, 64);
+        let desk = Sizes { small: 44, top: 88, pick: 132, wide: 44 };
+        assert_eq!(first_edge(&capsule, desk).0, 44);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]

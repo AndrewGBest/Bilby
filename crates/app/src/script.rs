@@ -456,6 +456,17 @@ pub(crate) fn describe(ui: &AppWindow) -> String {
         format!("system_headline={}", store.get_system_headline()),
         format!("system_updates={}", store.get_system_updates().row_count()),
         format!("toast={}", store.get_toast()),
+        // Games' art drawn from fewer pixels than its tile shows: none, once settled.
+        format!("pictures_soft={}", {
+            let shown: Vec<String> = store
+                .get_tv_rows()
+                .iter()
+                .chain(store.get_sections().iter())
+                .flat_map(|row| row.apps.iter().map(|card| card.id.to_string()).collect::<Vec<_>>())
+                .chain(store.get_results().iter().map(|card| card.id.to_string()))
+                .collect();
+            crate::pictures::soft_count(&shown)
+        }),
     ]
     .join("\n")
         + "\n"

@@ -77,8 +77,10 @@ component TvTile inherits Rectangle {
             Image {
                 width: parent.width;
                 height: parent.height;
-                // At the tile's own size once that is decoded; the small one until then.
-                source: root.near ? Store.picture-at(app.id, app.icon, 2, Store.pictures-tick) : app.icon;
+                // The tile's picture is decoded at this size from the start. (Asked
+                // for by size all the same: one shrunk since, to save memory after
+                // hundreds of others, is decoded again when the tile is near.)
+                source: root.near ? Store.picture-at(app.id, app.icon, 3, Store.pictures-tick) : app.icon;
                 image-fit: cover;
                 accessible-role: none;
             }
